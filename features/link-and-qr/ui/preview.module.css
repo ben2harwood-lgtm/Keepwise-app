@@ -1,6 +1,6 @@
 .preview {
   display: grid;
-  gap: 1.25rem;
+  gap: var(--kw-space-5);
   min-width: 0;
 }
 
@@ -28,8 +28,6 @@
 .preview button {
   justify-self: start;
   min-height: 44px;
-  padding: 0.55rem 0.85rem;
-  font: inherit;
 }
 
 .result {

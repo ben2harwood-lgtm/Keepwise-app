@@ -5,7 +5,7 @@ import { requireLibraryAccess } from "../../../lib/guard";
 import { getMemberSchema } from "../../../lib/member/content";
 import { MemberFrame } from "../../../lib/member/ui";
 import { AcademyStatus } from "../../../components/academy/AcademyProgress";
-import { TRACKS } from "../../../lib/academy/tracks";
+import { TRACKS, trackSummary } from "../../../lib/academy/tracks";
 import styles from "../../../components/academy/academy.module.css";
 
 export const metadata = { title: "Academy" };
@@ -23,7 +23,7 @@ export default async function AcademyPage() {
           <p style={{ margin: 0 }}>First mission · {track.activities[0].mission.title}</p>
         </article>
       </li>)}</ul>
-      <AcademyStatus baseSchema={getMemberSchema()} />
+      <AcademyStatus baseSchema={getMemberSchema()} tracks={TRACKS.map(trackSummary)} />
       <FamilyCourseLink />
       <p className={styles.small}>Every case is made up. Practice answers aren’t saved or sent. If you mark an activity done, that and the day are kept in this browser only.</p>
     </div>

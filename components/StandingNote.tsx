@@ -39,7 +39,8 @@ export function StandingNote({ standing, state, payment }: StandingDetails) {
   if (standing === "none") return null;
   const showMessage = state?.kind === "waiting" || state?.kind === "expired";
   const paidAt = typeof payment === "string" ? payment : payment?.paidAt;
-  const showDeadline = showMessage || (standing === "past_due" && typeof payment === "object" && paymentRefund(payment).right);
+  const showDeadline = showMessage || ((standing === "past_due" || state?.kind === "ended") &&
+    typeof payment === "object" && paymentRefund(payment).right);
   return (
     <div data-standing={standing} data-membership-state={state?.kind ?? (standing === "waiting" ? "waiting" : undefined)}>
       <p role="status">{showMessage ? state.message : STANDING_WORDS[standing]}</p>
@@ -49,7 +50,7 @@ export function StandingNote({ standing, state, payment }: StandingDetails) {
         ? <WaitingDeadline payment={payment} />
         : showDeadline && payment && <p>{refundMessage(payment)}</p>}
       {standing === "refunded" && <RefundedHelp />}
-      <Link className="button button-primary" href="/account">Go to your account</Link>
+      <Link prefetch={false} className="button button-primary" href="/account">Go to your account</Link>
     </div>
   );
 }

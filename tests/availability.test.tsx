@@ -9,7 +9,7 @@ import EvidenceCardRoute from "../app/trust/evidence/[slug]/page";
 import * as release from "../lib/release";
 import * as product from "../components/marketing/product";
 import { parsePage } from "../scripts/content/free-launch-link-audit.mjs";
-import { middleware } from "../middleware";
+import { serve as middleware } from "../middleware";
 
 beforeEach(() => {
   for (const flag of ["KEEPWISE_RELEASE", "KEEPWISE_STUDY", "KEEPWISE_PREVIEW", "LAUNCH_ALL"]) vi.stubEnv(flag, "");

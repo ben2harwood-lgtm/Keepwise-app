@@ -1,3 +1,5 @@
+import { OFFLINE_NOTICE } from "../../lib/household/offline-copy";
+import { appOfflineEnabled } from "../../lib/pwa/app-offline";
 import { claims } from "../../lib/trust/claims-slim.generated.json";
 import { searchMetadata } from "@/lib/search";
 import React from "react";
@@ -5,12 +7,19 @@ import type { Metadata } from "next";
 import { icoRegistration, PrivacySummary } from "../../components/TrustNotes";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
+import { foundingDisclosed } from "../../lib/billing/founding";
 import { PRIVACY_VERIFICATION, VERIFIED_HOST } from "../../lib/privacy-verification";
 import { PAYMENT_RETENTION } from "../../lib/payment-retention";
+import { approved as groupApproved } from "../../lib/household/copy";
 import { legal, legalReady, noticeDetails, privacyChecked, privacyNoticeReady, retentionRunning, sharingOn, syncLive } from "../../lib/legal";
 
 // Publish each new notice line only after its own wording has been approved.
 const approved = (id: string) => claims.some(c => c.id === id && c.status === "approved");
+// The member tools' and newer child details' lines (CLM-7820..7824) show together with the tools themselves:
+// one approval group ("notice", lib/household/approval.mjs) opens both, so neither can appear first.
+const toolsNotice = () => groupApproved("notice");
+// What approved adults see about each child (CLM-7823): its own group, opened with the sharing screens' lines.
+const sharingDetails = () => groupApproved("sharing-details");
 
 export const metadata: Metadata = { ...searchMetadata("/privacy"), title: "Privacy notice, in plain English" };
 // Built on each request, to match the release, contact settings and household sharing.
@@ -53,7 +62,7 @@ export default async function PrivacyPage() {
             </section>
             <section>
               <h2>Your rights.</h2>
-              <p>You can ask to see, correct or delete what we hold or restrict how we use it. You can ask for a portable copy of information you gave us when we process it automatically on the basis of consent or a contract.{membership && " Your account page lets you download your email address and purchase details."}{syncLive() && " We cannot read or export a shared household plan, so download it from your browser. Deleting your account removes your browsers from our server's list and signs you out, but it does not wipe your devices: the plan and keys stay on each browser until you stop sharing there with “Also remove the household plan from this browser” ticked, or clear this site's data there. The shared plan stays for any other approved adults."} You can complain to the Information Commissioner&apos;s Office (ico.org.uk) if you are unhappy with how we handle it.{email && ` Email ${email}.`}</p>
+              <p>You can ask to see, correct or delete what we hold or restrict how we use it. You can ask for a portable copy of information you gave us when we process it automatically on the basis of consent or a contract.{accounts && foundingDisclosed() ? " Your account page lets you download your email address, any purchase details and any free-year record." : membership && " Your account page lets you download your email address and purchase details."}{syncLive() && " We cannot read or export a shared household plan, so download it from your browser. Deleting your account removes your browsers from our server’s list and signs you out. It also clears the plan and its keys from the browser you delete it in. On your other browsers, and on all of them if you schedule deletion or ask us to delete your account by email, they stay until you sign out there, stop sharing there with “Also remove the household plan from this browser” ticked, or clear this site’s data there. The shared plan stays for any other approved adults."} You can complain to the Information Commissioner&apos;s Office (ico.org.uk) if you are unhappy with how we handle it.{email && ` Email ${email}.`}</p>
             </section>
             <section id="children">
               <h2>For children: {course ? "the family course and the guides" : "reading the guides"}.</h2>
@@ -121,9 +130,9 @@ function AccountPrivacy({ checked, membership, course, email }: { checked: boole
           <li>Your email address, so you can sign in.</li>
           <li>When your account was made and when you last signed in.</li>
           {membership && <li>Your purchase and membership: each payment&apos;s amount and date, the payment provider&apos;s reference, whether it was refunded, your renewal date and whether renewal is switched off, and when you asked at checkout for your membership to start straight away.</li>}
-          <li>That you ticked &quot;I am an adult signing in to my own account&quot;.</li>
           <li>{checked ? <>Ordinary technical details {legal.hostingProvider} handles when any page is opened, such as the time of a request and the internet address it came from. It uses them to deliver the page and to stop attacks.</> : "When you open a page, we receive your internet address and the page address at the time of the request."}</li>
         </ul>
+        <p>When you ask for a sign-in code, you tick a box to say you are an adult signing in to your own account. We don’t send a code without it, and we don’t keep a record of the tick.</p>
       </section>
       {membership && checked && <section>
         <h2>What we get from Stripe.</h2>
@@ -133,6 +142,12 @@ function AccountPrivacy({ checked, membership, course, email }: { checked: boole
         <h2>What stays on your device.</h2>
         <FirstPhonePrivacy />
         <p>Your progress in the library{course && ", including which family course sessions you chose to mark finished,"} and anything you note in the household planner are kept in your browser on your device. They are not sent to us and we cannot see them{syncLive() ? ", with one exception: if you share your household plan, it is sent to us locked, and while sharing is on every later change you make to the household map is sent automatically, so check before you change something like a recovery contact (see below)" : ""}. Clearing this site&apos;s data in your browser removes what is kept there.</p>
+        {toolsNotice() && <>
+          <p>That includes your household map and what you save in the member tools: plan steps and who does them, agreements and dates, checklists, which recovery option and storage place you chose, and your format and support preferences. They are tied to the account signed in on this browser and removed when you sign out or another account signs in.</p>
+          <p>Some tools only work on something while the tab is open: a photo or QR image you choose, a web address or text you paste, or files you pick for a backup check. Your browser does the work. Nothing is saved or sent to us, and it is gone when you clear the tool or close the tab.</p>
+          <p>Downloads and printouts are yours to keep private: calendar reminders, text and JSON files, image exports, household backups and receipts, carer briefs and printed sheets. Clearing the browser does not remove those copies. If you add a calendar reminder to a shared calendar, other people may see it.</p>
+        </>}
+        {appOfflineEnabled() && <p>{OFFLINE_NOTICE.privacy.wording}</p>}
       </section>
       {syncLive() && <section id="household-sharing">
         <h2>If you share your household plan.</h2>
@@ -147,13 +162,22 @@ function AccountPrivacy({ checked, membership, course, email }: { checked: boole
           <li>a count of your recent sharing requests and when the current ten-minute count started, to stop misuse. It is overwritten as you use sharing and deleted with your account.</li>
         </ul>
         <p><strong>What other adults see.</strong> Every approved adult in a household can see and change the whole shared plan, including who can recover each person&apos;s accounts, who people check with, and dated marks and check-ins. Every approved adult can invite, approve and remove others; there is no administrator. Each approved adult sees every other adult&apos;s email address partly hidden (its first letter and the part after the @), which browsers belong to each adult, and each browser&apos;s join date and short code. When you ask to join, the approved adults see your partly hidden email, request date and short code straight away, before anyone approves you. You see none of theirs until you are approved.</p>
+        {sharingDetails() && <p>Every approved adult also sees what the map says about each child: their age band and when you last confirmed it, devices, apps and AI tools, phone times and where their phone charges, when their phone was last replaced, the school’s AI and device rules, spending rules, and whether they live across two homes.</p>}
         <p><strong>Leaving.</strong> Leaving the household (from the sharing screen or your account page), removing a browser, removing an adult or deleting your account removes those browsers from our server&apos;s list. We send no email when someone leaves or is removed, but the other adults will see the change the next time they look. While any other approved adult remains, the locked shared plan, including any entries about you, stays on our server and on their devices. When you stop sharing on a browser, it tries to delete its keys and asks our server to remove it, and the screen tells you whether each step worked. It removes its copy of the plan only if you tick “Also remove the household plan from this browser”; otherwise the plan as it was stays readable there. Another open tab of this site can stop the browser deleting them: close other tabs and try again if it says so. If our server could not be reached, the browser stays listed there until you retry from that screen (keep it open), remove the browser from another approved browser, or use “Leave shared households” on your account page. A household with no approved browsers left is deleted, along with any browsers still waiting to join.</p>
-        <p><strong>On your device.</strong> Your browser keeps its own key, the household key, reference numbers for the household and the browser, version numbers, the last copy it shared and which person on the household map you are, in this site&apos;s storage. Stopping sharing on this browser removes the keys when it reports success, and removes the plan only if you tick “Also remove the household plan from this browser” and it reports the plan as removed. Clearing this site&apos;s data removes everything. Leaving from another device or deleting your account does not: on a shared computer, clear this site&apos;s data there too.</p>
+        <p><strong>On your device.</strong> Your browser keeps its own key, the household key, reference numbers for the household and the browser, version numbers, the last copy it shared and which person on the household map you are, in this site&apos;s storage. Stopping sharing on this browser removes the keys when it reports success, and removes the plan only if you tick “Also remove the household plan from this browser” and it reports the plan as removed. Clearing this site&apos;s data removes everything. Deleting your account clears the plan and its keys only from the browser you delete it in. Leaving from your account page or another device, scheduling deletion or asking us to delete your account by email clears nothing on this one, so sign out here or clear this site’s data, above all on a shared computer.</p>
         <p><strong>Why we hold it.</strong> To share the plan between the adults who asked for it, and to check household membership so that approved adults in a member&apos;s household can use the member library while that membership lasts. They see that their access comes from a membership in the household and when it runs until, but not whose it is. For the adult whose membership it is, this is part of our contract. For the other adults, it is our legitimate interest in giving them the sharing and access they asked for, which they can end at any time by leaving. The request count is our legitimate interest in keeping sharing reliable and stopping misuse.</p>
+      </section>}
+      {foundingDisclosed() && <section id="founding-families">
+        <h2>If you join as a Founding Family.</h2>
+        <p><strong>Your free year.</strong> When you use an invitation code, we record that your account used one, when you used it and when your free year ends. If we end it early, we record that date too. A code can carry a short note, such as which batch of invitations it came from. We don’t put names in it. We keep unused codes only in a scrambled form. We use this to give you the free year under our contract with you.</p>
+        <p><strong>Feedback.</strong> We email you for feedback about 2, 6 and 12 weeks after you start, and to tell you before your free year ends. Replying is optional and doesn’t affect your free year. We use what you tell us to improve KeepWise, which is our legitimate interest. Please leave out children’s personal details. To stop the feedback emails, email hello@keepwise.uk.</p>
+        <p><strong>Quotes.</strong> We only quote you with your consent, and we say you had a free membership. You can take your consent back at any time by emailing hello@keepwise.uk, and we will stop using the quote.</p>
+        <p><strong>How long.</strong> We keep the free-year record with your account, and count your free year as a membership when we work out how long to keep the account (see below). If your account is deleted, we keep the dates and the note, with nothing that links them to you. We delete your feedback 24 months after your free year ends, or sooner if you ask.</p>
       </section>}
       <section>
         <h2>About children.</h2>
         <p>The first-phone questions do not ask for a child&apos;s name, date of birth, school, photos, messages or account names.{course && " The family course certificate has an optional box for names: you can leave it blank, and names typed there stay on that page and are only used to print it. Anyone with access to the PDF or printer may see them."}</p>
+        {toolsNotice() && <p>The household map can hold, for each child, fixed choices you pick: an age band and when you last confirmed it, devices, apps and AI tools, phone times and where their phone charges, when their phone was last replaced, the school’s rules on AI and devices at home, spending rules, and whether they live across two homes. It has no space for names, dates of birth, schools or addresses. It stays in your browser unless you share your household plan, and then every approved adult in the household sees it. Accounts and memberships are for adults. Children do not sign in.</p>}
       </section>
       <section>
         <h2>Emails we send.</h2>
@@ -162,10 +186,11 @@ function AccountPrivacy({ checked, membership, course, email }: { checked: boole
           <p>We record your current choices and when you opted in. We send optional emails only with your consent. You can choose quarterly check-in reminders when available. Weekly scam radar sign-up is closed. To stop either email, use its unsubscribe link or your email settings.</p>
           <p>For membership notices, we record the message reference and any reports of sending, delivery or failure. We use these to retry failed notices and calculate cancellation and refund deadlines. Deleting your account removes your email choices and linked delivery history. The date we gave you cancellation information can stay on the payment record.</p>
         </> : <p>We email you a code to sign in.</p>}
+        {foundingDisclosed() && <p>If you join as a Founding Family, we also email you for feedback and to tell you before your free year ends.</p>}
       </section>
       <section>
         <h2>Cookies.</h2>
-        <p>One cookie keeps you signed in, for up to an hour. Two more last ten minutes while you sign in; one of them holds the email address you typed, so the code from the email works. These are needed for signing in, so we do not ask before setting them. If account deletion is unfinished, a receipt cookie lets you resume it for up to one hour.{approved("CLM-1000") && " After deletion, the receipt cookie stays for up to one hour so that retrying shows the result without deleting anything again."} No advertising or tracking cookies.</p>
+        <p>One cookie keeps you signed in, for up to an hour. Up to three more last ten minutes while you sign in. One checks that the sign-in finishes in the browser that asked for it, and one holds the email address you typed, so the code from the email works. These two are needed for signing in, so we do not ask before setting them. If you tick “Keep me signed in”, a third remembers that until you use the link or code, and then two more last for up to 30 days from your last emailed link or code. One renews your sign-in, and one stops an old sign-in coming back after you sign out. We set those three only if you tick the box. Signing out removes them, and “Sign out everywhere” in your account ends your sign-in on all your devices. If account deletion is unfinished, a receipt cookie lets you resume it for up to one hour.{approved("CLM-1000") && " After deletion, the receipt cookie stays for up to one hour so that retrying shows the result without deleting anything again."} No advertising or tracking cookies.</p>
       </section>
       <section>
         <h2>Why we hold it and the legal basis.</h2>

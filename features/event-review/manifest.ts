@@ -12,7 +12,8 @@ export const manifest = {
   evidenceMethod: "Uses the event you choose and this browser’s date.",
   limitations: ["Review suggestions start only when you pick an event."],
   sourceIds: [],
-  reviewStatus: "draft",
+  // Withdrawn 21 Dec 2026 (focused release): replaced by household-changes (#household-review).
+  reviewStatus: "withdrawn",
   release: "dark",
   dependencies: [],
   supportOwner: "KeepWise",

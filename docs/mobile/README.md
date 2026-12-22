@@ -18,6 +18,7 @@ The sharing rows describe the enabled flow. The checker stays off in store build
 | Family check-in reminder (off, monthly, every 3 months) as a local notification, no server | yes | yes | `www/app.js`, `www/logic.js` |
 | Emergency contacts that work with no connection, with tap-to-call | yes | yes | `www/emergency.html` |
 | Home screen that opens instantly and offline | yes | yes | `www/index.html` |
+| Household plan opens with no connection (A4, off until the site sets `KEEPWISE_APP_OFFLINE=1`; see `docs/KW161.md`) | yes | yes | `lib/pwa/worker.js`, `components/household/SavedOnPhone.tsx`; native `openEmergency`, `setPlanSaved`, `planSaved`; and A3's `householdUnlocked` (true only while the lock is on and passed) |
 | Share a screenshot or photo into the checker | `CheckThis` accepts one image | `SEND image/*` | `SharedImageInbox`, `ShareImage.java` |
 
 ## Household lock (A3, Tier 2, held for review)
@@ -122,6 +123,9 @@ fails closed:
    first paint even when Android injects the guard after load. Keep `data-kw-commitment` on the member's
    own renewal or receipt sentence only. Never wrap a paid receipt link in a buy marker.
 
+On Account, the server leaves the amounts of past payments out for the apps. Their dates and status, the renewal price and
+terms, cancelling, refunds and the receipt links stay.
+
 Before the first submission, walk the app signed out and signed in: no sales offers or buy buttons. Check existing renewals and receipts.
 
 ## Sign-in that stays and course resume (A6)
@@ -165,6 +169,7 @@ npm ci
 npm test                         # store rules, share link, reminders, offline page vs app/emergency
 node scripts/configure.mjs       # store builds: https://keepwise.uk (default)
 node scripts/configure.mjs https://keepwise-preview.ben2harwood.workers.dev   # test builds only; don't commit
+node scripts/configure.mjs --plan-offline   # A4: only once the site sets KEEPWISE_APP_OFFLINE=1; don't commit
 npx cap sync
 node scripts/icons.mjs           # redraw icons and splash from the KeepWise mark (needs Playwright)
 ```

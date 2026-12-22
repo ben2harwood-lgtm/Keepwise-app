@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { NextRequest } from "next/server";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { getAdultSession } from "../lib/auth/session";
-import { middleware } from "../middleware";
+import { serve as middleware } from "../middleware";
 import { isLaunchPath, LAUNCH_PATHS, RENEWAL_PATH } from "../lib/launch";
 import { FREE_SITE_PATHS, FREE_SITE_PREFIXES, isFreeSitePath, servedPath } from "../lib/release";
 import { checkoutPath, SUBSCRIPTION_BILLING_READY } from "../lib/checkout";
@@ -22,6 +22,7 @@ import { MemberFrame } from "../lib/member/ui";
 import RootLayout from "../app/layout";
 import LibraryLayout from "../app/library/layout";
 import { Mdx } from "../components/Mdx";
+import { precompileMdx } from "./helpers/mdx";
 import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
 import robots from "../app/robots";
@@ -41,7 +42,7 @@ vi.mock("next/navigation", async original => ({
   useRouter: () => ({ push: () => { throw new Error("Unexpected navigation while rendering"); } }),
 }));
 // Static R1 rendering includes the deletion page. This adult has no erasure receipt.
-vi.mock("next/headers", () => ({ cookies: async () => new Map() }));
+vi.mock("next/headers", () => ({ headers: async () => new Headers(), cookies: async () => new Map() }));
 vi.mock("../lib/auth/session", () => ({
   authConfigured: () => false,
   getAdultSession: vi.fn(async () => ({ status: "authenticated", user: { id: "adult", email: "adult@example.invalid", hasPaidPurchase: true } })),
@@ -57,24 +58,11 @@ vi.mock("../lib/billing/membership-account", async (importOriginal) => ({
 }));
 vi.mock("../lib/billing/refund", () => ({ refundablePurchase: async () => null }));
 
-// React 18 static rendering can't await a nested server component. Compile the real
-// MDX with the wrapper's own options and components, then render it in each mode.
-const compiled = new Map<string, ReactElement>();
-vi.mock("next-mdx-remote/rsc", () => ({
-  MDXRemote: ({ source }: { source: string }) => {
-    const body = compiled.get(source);
-    if (!body) throw new Error("Missing compiled MDX");
-    return body;
-  },
-}));
+// Content bodies are precompiled by the test setup. Compile the inline example the same way.
 const example = "[Closed](/library/playbooks/grooming?from=guide#help) [Open](/library?agreement=shorts#plan) [Official](https://example.org/)";
 beforeAll(async () => {
   vi.stubGlobal("React", React);
-  const { MDXRemote } = await vi.importActual<typeof import("next-mdx-remote/rsc")>("next-mdx-remote/rsc");
-  for (const source of [example, ...[...byType("platform"), ...byType("guide")].map((d) => d.body)]) {
-    const remote = Mdx({ source }).props.children;
-    compiled.set(source, await MDXRemote(remote.props));
-  }
+  await precompileMdx(example);
 });
 
 afterAll(() => vi.unstubAllGlobals());
@@ -91,6 +79,9 @@ const held = [
   "/course", "/course/record", "/course/the-voice-and-the-ask/paper", "/for-schools/family-challenge",
   "/library/family-agreement", "/library/x/academy", "/library/playbooks/grooming",
 ];
+
+// These tests render every public page, which takes over 4 seconds on a quiet machine. The usual limit is 5.
+vi.setConfig({ testTimeout: 30_000 });
 
 describe("child-facing and closed pages", () => {
   it("holds direct and nested routes in R0 and ordinary R1, preserving preview and the course-only study", () => {
@@ -262,7 +253,18 @@ describe("school services stay on hold", () => {
   });
 });
 
-it.each(["r0", "r1"])("%s renders no internal anchor to a closed or held page", async (release) => {
+it("r0m keeps member links and hides Pricing in both desktop and mobile navigation", () => {
+  vi.stubEnv("KEEPWISE_RELEASE", "r0m");
+  const header = parsePage(renderToStaticMarkup(<SiteHeader />));
+  for (const selector of ["nav", "details"]) {
+    const menu = header.querySelector(selector);
+    expect(menu.querySelector('a[href="/library"]')?.text, selector).toBe("Library");
+    expect(menu.querySelector('a[href="/account"]')?.text, selector).toBe("Your account");
+    expect(menu.querySelector('a[href="/pricing"]'), selector).toBeNull();
+  }
+});
+
+it.each(["r0", "r0m", "r1"])("%s renders no internal anchor to a closed or held page", async (release) => {
   vi.stubEnv("KEEPWISE_RELEASE", release);
   const failures: string[] = [];
   const paths = new Set<string>();
@@ -274,8 +276,13 @@ it.each(["r0", "r1"])("%s renders no internal anchor to a closed or held page", 
     for (const id of ids) if (status(base + "/" + id) === 200) paths.add(base + "/" + id);
   }
   expect(paths.has("/checkout/system")).toBe(release === "r1");
-  expect(paths.has("/account/delete")).toBe(release === "r1");
-  expect(paths.has("/library/platforms/tiktok")).toBe(release === "r1");
+  expect(paths.has("/account/delete")).toBe(release !== "r0");
+  expect(paths.has("/library/platforms/tiktok")).toBe(release !== "r0");
+  // Members, no checkout: the member side is open and every way to buy is closed.
+  if (release === "r0m") {
+    for (const path of ["/pricing", "/gift", "/checkout/system"]) expect(paths.has(path), path).toBe(false);
+    for (const path of ["/sign-in", "/account", "/library", "/founding"]) expect(paths.has(path), path).toBe(true);
+  }
   expect(paths.has("/guides/first-iphone")).toBe(true);
   if (release === "r0") {
     for (const path of [...FREE_SITE_PATHS, ...sitemapPaths(false)]) expect(paths.has(path), path).toBe(true);
@@ -295,7 +302,8 @@ it.each(["r0", "r1"])("%s renders no internal anchor to a closed or held page", 
   }
   expect(failures).toEqual([]);
   if (release === "r0") console.log(`R0 launch audit passed on ${screens.length} pages.`);
-});
+  // Renders every page in the release; the member tools added more pages than fit the 5 s default.
+}, 30_000);
 
 // Include pages with no incoming link and generated slugs beyond the gate's samples.
 function signedOutRoutes(release: string) {

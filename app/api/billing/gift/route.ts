@@ -1,5 +1,6 @@
 import { createHash, randomBytes } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { PAY_FRESH_SECONDS, recentlyProved } from "../../../../lib/auth/renewal";
 import { getAdultSession } from "../../../../lib/auth/session";
 import { appOrigin, AUTH_HEADERS, readAuthForm, sameOriginPost } from "../../../../lib/auth/policy";
 import { checkoutOpenNow, databaseCheckoutIo, prepareCheckout, START_NOW_FIELD, startNowWording, SUBSCRIPTION_BILLING_READY } from "../../../../lib/checkout";
@@ -51,6 +52,7 @@ export async function POST(request: Request): Promise<Response> {
       if (action === "buy") {
         const price = stripePriceId("gift");
         if (!price) return redirect("/gift?result=held");
+        if (!recentlyProved(session.signedInAt, PAY_FRESH_SECONDS)) return redirect("/sign-in?reason=pay&next=%2Fgift");
         const io = databaseCheckoutIo(db, session.user, nativeCheckoutSession(config, origin), price,
           nativeTerminalUnpaid(config, origin), checkoutContext(config, origin));
         return redirect(await prepareCheckout("gift", io, wording, now));
@@ -73,6 +75,8 @@ export async function POST(request: Request): Promise<Response> {
       await refund(db, buyer, intent, config);
       return redirect("/gift?result=refund");
     }
+    // The code is worth a year's membership to whoever holds it.
+    if (!recentlyProved(session.signedInAt, PAY_FRESH_SECONDS)) return redirect("/sign-in?reason=pay&next=%2Fgift");
     const code = randomBytes(16).toString("hex");
     const { error } = await db.rpc("kws_issue_gift", { buyer, intent, mode, digest: digest(code), replacing: action === "replace" });
     if (error) return redirect("/gift?result=held");

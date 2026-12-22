@@ -1,4 +1,5 @@
 import React from "react";
+import { ClearSavedChoices } from "./ClearSavedChoices";
 import type { Choice } from "../../lib/household/browser-privacy";
 
 export default function BrowserPrompt({ choose }: {
@@ -9,6 +10,7 @@ export default function BrowserPrompt({ choose }: {
       <h1>Sign in to continue</h1>
       <p>Saved choices are hidden because the session ended.</p>
       <a className="button button-primary" href="/sign-in">Sign in</a>
+      <ClearSavedChoices />
     </> : <>
       <h1>Are the choices saved in this browser yours?</h1>
       <p>Only include choices you made yourself. Starting fresh removes the saved choices and progress from this browser.</p>

@@ -1,0 +1,144 @@
+/**
+ * "Keep me signed in" (Ben, 21 Dec 2026). The provider's access token lasts an hour. When the adult ticks the box, a
+ * second cookie holds the provider's renewal token, and middleware.ts swaps it for a new hour until 30 days after the
+ * last emailed code. The limit is read from the token here, never from the cookie's date, and never extends.
+ * Edge-safe: no Node built-ins, because middleware imports this file.
+ */
+export const SESSION_COOKIE = "kw_adult_session";
+export const RENEW_COOKIE = "kw_adult_renew";
+/**
+ * Set only by a sign-in and removed by a sign-out, never by a renewal. Its random value also starts the renewal cookie.
+ * A renewal already under way when the adult signs out can put its cookies back afterwards, but not this one, so they
+ * are refused.
+ */
+export const KEPT_COOKIE = "kw_adult_kept";
+/** Remembers the tick from the email request until the link or code is used (path /auth, ten minutes). */
+export const KEEP_COOKIE = "kw_auth_keep";
+export const KEEP_SECONDS = 30 * 24 * 60 * 60;
+/** Paying, restarting renewal and getting a gift code ask for a new emailed code when the last one is older than this. */
+export const PAY_FRESH_SECONDS = 60 * 60;
+/** Renew a little early, so the token can't run out between here and the page. */
+const EARLY_SECONDS = 60;
+const RENEW_TIMEOUT_MS = 5000;
+
+export function tokenClaims(token: string): Record<string, unknown> | null {
+  if (token.length > 8192) return null;
+  const parts = token.split(".");
+  if (parts.length !== 3 || !parts.every(Boolean)) return null;
+  try {
+    const bytes = Uint8Array.from(atob(parts[1].replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
+    const claims: unknown = JSON.parse(new TextDecoder().decode(bytes));
+    return claims && typeof claims === "object" && !Array.isArray(claims) ? claims as Record<string, unknown> : null;
+  } catch { return null; }
+}
+const time = (value: unknown): number | null =>
+  typeof value === "number" && Number.isSafeInteger(value) && value > 0 ? value : null;
+export const tokenTime = (token: string, field: "iat" | "exp"): number | null => time(tokenClaims(token)?.[field]);
+
+/**
+ * When the adult last proved the email address was theirs, in seconds. Renewal gives a token a new issue time, so
+ * anything that needs a recent sign-in must use this and never `iat`. Null when the provider did not say.
+ */
+export function provedAt(token: string): number | null {
+  const claims = tokenClaims(token);
+  if (!claims || !Array.isArray(claims.amr)) return null;
+  const times = claims.amr.flatMap(entry => entry && typeof entry === "object" && entry.method !== "token_refresh"
+    ? time(entry.timestamp) ?? [] : []);
+  return times.length ? Math.max(...times) : null;
+}
+/** Seconds of the 30 days left; 0 when they are over, or when the sign-in time is missing or in the future. */
+export function keepSecondsLeft(token: string, now = Date.now()): number {
+  const proved = provedAt(token);
+  const seconds = Math.floor(now / 1000);
+  if (proved === null || proved > seconds + EARLY_SECONDS) return 0;
+  return Math.max(0, Math.min(KEEP_SECONDS, proved + KEEP_SECONDS - seconds));
+}
+export function recentlyProved(at: number | undefined, withinSeconds: number, now = Date.now()): boolean {
+  if (!at || !Number.isSafeInteger(at)) return false;
+  const age = now - at * 1000;
+  return age >= 0 && age < withinSeconds * 1000;
+}
+
+const validRenewToken = (value: string | undefined): value is string => !!value && /^[A-Za-z0-9._~-]{8,4096}$/.test(value);
+export function needsRenewal(session: string | undefined, renew: string | undefined, now = Date.now()): boolean {
+  if (!renew) return false;
+  const expires = session ? tokenTime(session, "exp") : null;
+  return expires === null || expires * 1000 <= now + EARLY_SECONDS * 1000;
+}
+
+export type Renewal =
+  | { status: "renewed"; session: string; renew: string; sessionSeconds: number; keepSeconds: number }
+  /** Signed out elsewhere, account deleted, or the 30 days are over. */
+  | { status: "ended" }
+  /** The provider could not be reached. Keep the cookie and try again on the next page. */
+  | { status: "unavailable" };
+
+/**
+ * One exchange with the provider. Supabase accepts the token before the current one, at any time, and answers with the
+ * current one, so tabs renewing together and a lost answer are both safe. It accepts older ones for ten seconds. Any
+ * other reuse ends the session (supabase.com/docs/guides/auth/sessions, read 21 Dec 2026).
+ */
+export async function renewSession(renew: string, env = process.env, now = Date.now()): Promise<Renewal> {
+  if (!validRenewToken(renew)) return { status: "ended" };
+  const url = env.SUPABASE_URL;
+  const key = env.SUPABASE_ANON_KEY ?? env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!url || !key) return { status: "unavailable" };
+  try {
+    const target = new URL("/auth/v1/token?grant_type=refresh_token", url);
+    const local = env.NODE_ENV !== "production" && ["localhost", "127.0.0.1", "[::1]"].includes(target.hostname);
+    if (target.protocol !== "https:" && !local) return { status: "unavailable" };
+    const response = await fetch(target, {
+      method: "POST", cache: "no-store", redirect: "error", signal: AbortSignal.timeout(RENEW_TIMEOUT_MS),
+      headers: { apikey: key, "Content-Type": "application/json" }, body: JSON.stringify({ refresh_token: renew }),
+    });
+    if (!response.ok) return { status: [400, 401, 403, 404, 422].includes(response.status) ? "ended" : "unavailable" };
+    const body = await response.json() as { access_token?: unknown; refresh_token?: unknown };
+    if (typeof body.access_token !== "string" || typeof body.refresh_token !== "string" || !validRenewToken(body.refresh_token)) {
+      return { status: "unavailable" };
+    }
+    const expires = tokenTime(body.access_token, "exp");
+    const sessionSeconds = expires === null ? 0 : Math.min(3600, Math.floor(expires - now / 1000));
+    const keepSeconds = keepSecondsLeft(body.access_token, now);
+    if (sessionSeconds <= 0 || keepSeconds <= 0) {
+      // The provider has just renewed a sign-in that is over here, so end it there too.
+      await fetch(new URL("/auth/v1/logout?scope=local", url), {
+        method: "POST", cache: "no-store", redirect: "error", signal: AbortSignal.timeout(RENEW_TIMEOUT_MS),
+        headers: { apikey: key, Authorization: `Bearer ${body.access_token}` },
+      }).catch(() => null);
+      return { status: "ended" };
+    }
+    return { status: "renewed", session: body.access_token, renew: body.refresh_token,
+      sessionSeconds: Math.min(sessionSeconds, keepSeconds), keepSeconds };
+  } catch { return { status: "unavailable" }; }
+}
+
+type RequestCookies = { get(name: string): { value: string } | undefined };
+const MARK = /^[a-f0-9]{32}$/;
+export const newKeptMark = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, "0")).join("");
+export const renewCookieValue = (mark: string, token: string) => `${mark}.${token}`;
+/** The provider's renewal token and the sign-in it belongs to. */
+function readRenewCookie(cookies: RequestCookies): { mark: string; token: string } | null {
+  const value = cookies.get(RENEW_COOKIE)?.value;
+  if (!value || !MARK.test(value.slice(0, 32)) || value[32] !== ".") return null;
+  return { mark: value.slice(0, 32), token: value.slice(33) };
+}
+/** True when a renewal cookie is here without the sign-in it came from: this browser has signed out since. */
+export function signedOutSince(cookies: RequestCookies): boolean {
+  return !!cookies.get(RENEW_COOKIE)?.value && readRenewCookie(cookies)?.mark !== (cookies.get(KEPT_COOKIE)?.value ?? "");
+}
+/** What middleware.ts may renew. Null when the adult did not ask to stay signed in, or has signed out since. */
+export function keptSignIn(cookies: RequestCookies): { mark: string; token: string } | null {
+  return signedOutSince(cookies) ? null : readRenewCookie(cookies);
+}
+/**
+ * A token the provider will accept for ending a sign-in. When the hour is over it renews once, only in memory: the
+ * new cookies are never sent, because the browser is being signed out. Null when there is none to be had. It takes
+ * cookies left by a late renewal too, so signing out again ends those as well.
+ */
+export async function tokenToRevoke(cookies: RequestCookies): Promise<string | null> {
+  const token = cookies.get(SESSION_COOKIE)?.value;
+  const renew = readRenewCookie(cookies)?.token;
+  if (!renew || !needsRenewal(token, renew)) return token ?? null;
+  const renewal = await renewSession(renew);
+  return renewal.status === "renewed" ? renewal.session : null;
+}

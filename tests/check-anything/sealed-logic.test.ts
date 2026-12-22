@@ -25,7 +25,9 @@ const SEALED_AT_F66FCDF3: Record<string, string> = {
   "features/request-check/logic/analyse.ts": "55c2b84d52aa00162ad782c096f1607d3431c0896e99e55e56dd82b5a52678e9",
   "features/request-check/logic/bundle.ts": "389578fa3895c94399663d246e0c6e19efdee1e05b8ad0e9e009eb8a0026c2ac",
   "features/request-check/logic/matching.ts": "940b027de34981c2de232f5cc712bd0e4e222b607b5da8b2ffc7b26207904294",
-  "features/request-check/logic/text-span.ts": "551de8935c1f0f8e430da7dbda2b2ad520610668c9c54c32adf67e8ec5b3a9d8",
+  // #384 moved text-span.ts byte for byte to features/_kit (same hash); the old path is now a one-line re-export.
+  "features/_kit/text-span.ts": "551de8935c1f0f8e430da7dbda2b2ad520610668c9c54c32adf67e8ec5b3a9d8",
+  "features/request-check/logic/text-span.ts": "7513da6151af40ce441672afaa19ef8c096af02f61338541ba4526f04416114c",
   "features/request-check/logic/english-words.generated.ts": "4e855308f0473f0f096cdec769dcb52430db5f6adedd0cef928e83bf3cc2a515",
   "features/request-check/ui/present-result.ts": "604b5134067b0bbb42dce90dacb7e1891acb44cdf92d8702b00a345e3aa2cdc9",
   "features/link-and-qr/logic/address.ts": "938b29941f2cb010f7ef7aa253e01be030cd382ea15ab3f0d25b51f066360ddf",

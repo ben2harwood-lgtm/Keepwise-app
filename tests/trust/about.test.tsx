@@ -18,6 +18,7 @@ import { People } from "../../components/trust/People";
 import { Testimonials } from "../../components/trust/Testimonials";
 import people from "../../content/trust/people.json";
 import { claims } from "../../lib/trust/claims-slim.generated.json";
+import { addPendingClaims } from "../setup/pending-claims";
 import { getGuides } from "../../lib/guides";
 import { freshnessSummary } from "../../lib/trust/freshness";
 import * as release from "../../lib/release";
@@ -27,6 +28,7 @@ import { trustViolations } from "../../scripts/trust-lint.mjs";
 
 vi.mock("../../components/Mdx", () => ({ Mdx: () => null }));
 
+addPendingClaims(claims);
 const original = claims.slice();
 const today = new Date().toISOString().slice(0, 10);
 const guide = getGuides()[0];

@@ -615,7 +615,7 @@ export function SextortionRoutes() {
       <h3 className={styles.h3}>Sextortion or blackmail in progress</h3>
       <p>{"Someone threatening to share a nude or intimate image or video unless you pay or do what they want."}</p>
       <ul className={styles.report} data-sextortion-routes>
-        <li><strong>If anyone is in immediate danger or someone is threatening violence, call <a href="tel:999">999</a> now.</strong></li>
+        <li><strong>If anyone is in immediate danger, call <a href="tel:999">999</a> now. If someone is threatening violence, call <a href="tel:999">999</a> now.</strong></li>
         <li>{"If anyone has harmed themselves or might, call 999 now. If you or your child are struggling to cope, call Samaritans free, any time, on 116 123. It is not your fault, or your child's."}</li>
         <li><strong>Stop replying. Don&apos;t pay, and don&apos;t send any more images or videos.</strong> Paying tends to invite more demands.</li>
         <li>{"Before you block them, write down their usernames, what they said and any payment details, because blocking can hide the chat. Don't delete the chat, and never screenshot a nude or sexual image or video. Then block them."}</li>

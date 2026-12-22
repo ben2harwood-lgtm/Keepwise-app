@@ -3,13 +3,16 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
 import type { SupabaseClient } from "@supabase/supabase-js";
-const mocks = vi.hoisted(() => ({ session: vi.fn(), client: vi.fn(), verify: vi.fn(), db: vi.fn(), cookie: undefined as string | undefined }));
+const mocks = vi.hoisted(() => ({ session: vi.fn(), client: vi.fn(), verify: vi.fn(), db: vi.fn(), cookie: undefined as string | undefined, held: true }));
+// Sharing is held off in this build (lib/sync/held.ts); one test lifts the hold to describe the release that opens it.
+vi.mock("../lib/sync/held", () => ({ sharingHeld: () => mocks.held }));
 vi.mock("../lib/auth/session", () => ({ getAdultSession: mocks.session, getAuthClient: mocks.client, verifyProviderIdentity: mocks.verify }));
 vi.mock("../lib/db", () => ({ getDb: mocks.db }));
 vi.mock("next/headers", () => ({ cookies: () => ({ get: () => mocks.cookie ? { value: mocks.cookie } : undefined }) }));
 import { POST } from "../app/auth/delete-account/route";
 import Page from "../app/account/delete/page";
 import { deleteProviderUser, eraseAccount, erasureReceipt, ERASURE_COOKIE, finishErasure, receiptHash } from "../lib/account-erasure";
+import { DELETED_COPIES, DELETION_COPIES, SHARED_COPIES } from "../lib/deletion-copies";
 import { isLaunchPath } from "../lib/launch";
 const APP = "https://example.test";
 const SUBJECT = "00000000-0000-4000-8000-000000000001";
@@ -48,7 +51,7 @@ beforeEach(() => {
     } }),
   }) } as unknown as SupabaseClient;
   mocks.db.mockReturnValue(db);
-  mocks.session.mockResolvedValue({ status: "authenticated", issuedAt: Math.floor(Date.now()/1000), user: { id: "server-adult" } });
+  mocks.session.mockResolvedValue({ status: "authenticated", signedInAt: Math.floor(Date.now()/1000), user: { id: "server-adult" } });
 });
 afterEach(() => vi.unstubAllEnvs());
 
@@ -182,6 +185,13 @@ describe("adult account erasure", () => {
     rpc.mockResolvedValue({ data: { pending: false, due: null }, error: null });
     const html = renderToStaticMarkup(await Page({}));
     expect(html).toContain('action="/auth/delete-account"'); expect(html).toContain('type="checkbox"');
+    // Google Play checks that this page names the app, including before sign-in.
+    mocks.session.mockResolvedValueOnce({ status: "absent", user: null });
+    for (const page of [html, renderToStaticMarkup(await Page({}))]) {
+      expect(page).toContain(DELETION_COPIES);
+      expect(page).toContain("Delete your KeepWise account");
+      expect(page).toContain("This deletes your account for the KeepWise app on iPhone and Android and for keepwise.uk.");
+    }
     expect(html).toContain("six years"); expect(html).toContain("Request any refund first");
     expect(html).toContain("Access ends straight away"); expect(html).toContain("No email is sent");
     expect(html).not.toMatch(/name="(user_id|subject|email)"|width:375px/);
@@ -193,15 +203,17 @@ describe("adult account erasure", () => {
     mocks.session.mockResolvedValue({ status: "absent", user: null });
     expect(renderToStaticMarkup(await Page({ searchParams: Promise.resolve({ state: "done" }) }))).not.toContain("Your account has been deleted");
     mocks.cookie = receipt; job = { subject: null };
-    expect(renderToStaticMarkup(await Page({}))).toContain("Choices, plans and downloaded files saved on your own devices remain there.");
-    expect(renderToStaticMarkup(await Page({}))).toContain("Your account has been deleted");
+    const done = renderToStaticMarkup(await Page({ searchParams: Promise.resolve({ state: "done" }) }));
+    expect(done).toContain("Your account has been deleted"); expect(done).toContain(DELETED_COPIES);
+    // Only the address above clears this browser, so the finished page is never shown anywhere else.
+    await expect(Page({})).rejects.toMatchObject({ digest: expect.stringContaining("/account/delete?state=done") });
     mocks.session.mockResolvedValue({ status: "unlinked", user: null });
     expect(renderToStaticMarkup(await Page({}))).not.toContain("Your account has been deleted");
   });
 });
 
 it.each(["expired", "absent", "authenticated"])("returns %s or stale sessions to fresh sign-in before confirming", async status => {
-  mocks.session.mockResolvedValue({ status, user: { id: "server-adult" }, issuedAt: Math.floor(Date.now()/1000) - 601 });
+  mocks.session.mockResolvedValue({ status, user: { id: "server-adult" }, signedInAt: Math.floor(Date.now()/1000) - 601 });
   const response = await POST(request());
   expect(response.status).toBe(303);
   expect(response.headers.get("location")).toBe(APP + "/sign-in?next=/account/delete");
@@ -249,4 +261,14 @@ it("fails closed on an absent receipt key before initiating erasure", async () =
   expect(response.cookies.get(ERASURE_COOKIE)).toBeUndefined();
   expect(rpc).not.toHaveBeenCalled();
   expect(provider).not.toHaveBeenCalled();
+});
+
+it("tells an adult who shares a plan which browsers keep it", async () => {
+  rpc.mockResolvedValue({ data: { pending: false, due: null }, error: null });
+  expect(renderToStaticMarkup(await Page({}))).not.toContain(SHARED_COPIES);
+  vi.stubEnv("KEEPWISE_RELEASE", "r1"); vi.stubEnv("LAUNCH_ALL", "1");
+  // Held off: no browser can share, so the page says nothing about shared copies.
+  expect(renderToStaticMarkup(await Page({}))).not.toContain(SHARED_COPIES);
+  mocks.held = false;
+  try { expect(renderToStaticMarkup(await Page({}))).toContain(SHARED_COPIES); } finally { mocks.held = true; }
 });

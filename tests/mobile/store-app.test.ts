@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
-import { middleware } from "../../middleware";
+import { serve as middleware } from "../../middleware";
 import { isStoreApp, isStoreAppBlockedPath } from "../../lib/store-app";
 
 const APP_UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 26_1 like Mac OS X) AppleWebKit/605.1.15 KeepWiseApp/1 (ios)";

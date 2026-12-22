@@ -12,7 +12,8 @@ export const manifest = {
   evidenceMethod: "Shows the commitments you chose, the practice you marked and the review choice you made.",
   limitations: ["The practice changes no accounts or settings. Reload to clear choices."],
   sourceIds: ["h11-nspcc-phones", "h11-esafety-agreements"],
-  reviewStatus: "draft",
+  // Withdrawn 21 Dec 2026 (focused release): replaced by the live /library/tools/independence-review planner.
+  reviewStatus: "withdrawn",
   release: "dark",
   dependencies: [],
   supportOwner: "KeepWise",

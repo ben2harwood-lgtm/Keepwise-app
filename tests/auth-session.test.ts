@@ -230,6 +230,11 @@ describe("verified-subject account provisioning", () => {
 });
 
 describe("auth request policy", () => {
+  it("returns invitees to the founding form without passing along codes or allowing subpaths", () => {
+    expect(safeReturnPath("/founding")).toBe("/founding");
+    expect(safeReturnPath("/founding?code=private#token")).toBe("/founding");
+    expect(safeReturnPath("/founding/extra")).toBe("/library");
+  });
   it.each(["https://evil.test", "//evil.test", "/\\evil.test", "/%2f%2fevil.test", "/admin/blocks", "/auth/callback?token_hash=x",
     "/checkout/stay-current", "/plan/other", "/planning"])(
     "rejects unsafe or unsupported return paths: %s", (path) => expect(safeReturnPath(path)).toBe("/library"),
@@ -328,6 +333,6 @@ describe("KW-S2 auto-renewing membership access", () => {
 
 it("uses only the verified browser token's own issuance time for deletion freshness", async () => {
   const jwt = token(undefined, { iat: NOW / 1000 - 601 });
-  expect(await resolveAdultSession(jwt, io(), NOW)).toMatchObject({ status: "authenticated", issuedAt: NOW / 1000 - 601 });
+  expect(await resolveAdultSession(jwt, io(), NOW)).toMatchObject({ status: "authenticated", signedInAt: NOW / 1000 - 601 });
   expect(await resolveAdultSession(jwt, { ...io(), verify: async () => null }, NOW)).toEqual({ status: "invalid", user: null });
 });

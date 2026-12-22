@@ -3,14 +3,14 @@ import { NextRequest } from "next/server";
 import { renderToStaticMarkup } from "react-dom/server";
 import Page from "../app/account/delete/page";
 import { POST } from "../app/auth/delete-account/route";
-import { middleware } from "../middleware";
+import { serve as middleware } from "../middleware";
 import { freshForDeletion } from "../lib/account-erasure";
 
 const mocks = vi.hoisted(() => ({ db: vi.fn(), cancel: vi.fn(), session: vi.fn() }));
 vi.mock("../lib/auth/session", () => ({ authConfigured: () => true, getAdultSession: mocks.session }));
 vi.mock("../lib/db", () => ({ getDb: mocks.db }));
 vi.mock("../lib/notices/acknowledgement", () => ({ requestCancellation: mocks.cancel }));
-vi.mock("next/headers", () => ({ cookies: () => ({ get: () => undefined }) }));
+vi.mock("next/headers", () => ({ headers: async () => new Headers(), cookies: () => ({ get: () => undefined }) }));
 const origin = "https://fixture.example";
 const period = "2030-06-01T23:30:00Z";
 const user = { id: "adult", hasPaidPurchase: true };
@@ -21,7 +21,7 @@ beforeEach(() => {
   vi.stubEnv("KEEPWISE_RELEASE", "r1");
   vi.stubEnv("APP_URL", origin);
   vi.stubEnv("ERASURE_RECEIPT_SECRET", "r".repeat(32));
-  mocks.session.mockResolvedValue({ status: "authenticated", issuedAt: Math.floor(Date.now()/1000), user });
+  mocks.session.mockResolvedValue({ status: "authenticated", signedInAt: Math.floor(Date.now()/1000), user });
   mocks.cancel.mockResolvedValue(true);
   rpc.mockResolvedValue({ data: { due: null, pending: false } });
   subs = [{ id: "own", user_id: user.id, plan: "family-year", status: "active", current_period_end: period }];
@@ -46,7 +46,7 @@ for (const ua of ["Safari", "KeepWiseApp/1 (ios)", "KeepWiseApp/1 (android)"]) {
       expect(middleware(new NextRequest(origin + "/auth/delete-account", { method: "POST", headers })).status).toBe(200);
       if (status === "none") {
         subs = [];
-        mocks.session.mockResolvedValue({ status: "authenticated", issuedAt: Math.floor(Date.now()/1000), user: { ...user, hasPaidPurchase: false } });
+        mocks.session.mockResolvedValue({ status: "authenticated", signedInAt: Math.floor(Date.now()/1000), user: { ...user, hasPaidPurchase: false } });
       }
       else if (status === "ended") Object.assign(subs[0], { status: "canceled", ended_at: "2025-01-01" });
       else if (status === "cancelling") subs[0].cancel_at_period_end = true;
@@ -120,7 +120,7 @@ it("shows the scheduled date and withdrawal on Account without a query flag", as
 });
 
 it("does not show destructive controls on a stale sign-in and offers email reauthentication", async () => {
-  mocks.session.mockResolvedValue({ status: "authenticated", issuedAt: Math.floor(Date.now()/1000) - 601, user });
+  mocks.session.mockResolvedValue({ status: "authenticated", signedInAt: Math.floor(Date.now()/1000) - 601, user });
   const html = await page();
   expect(html).toContain("/sign-in?next=/account/delete");
   expect(html).not.toContain('value="queue"');

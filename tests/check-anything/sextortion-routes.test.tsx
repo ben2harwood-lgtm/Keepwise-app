@@ -14,11 +14,11 @@ function result(text: string) {
   return { outcome, html: renderToStaticMarkup(<MessageResult outcome={outcome} text={text} headingRef={null} />) };
 }
 
-// The final blackmail block (v3), section 1, word for word, as Ben signed it off on 22 Dec 2026 (main web 999 line).
+// The final blackmail block (v3), section 1, word for word, as Ben signed it off on 22 Dec 2026, matching the joined help pages (CLM-324-001).
 const BLOCK = [
   "Sextortion or blackmail in progress",
   "Someone threatening to share a nude or intimate image or video unless you pay or do what they want.",
-  "If anyone is in immediate danger or someone is threatening violence, call 999 now.",
+  "If anyone is in immediate danger, call 999 now. If someone is threatening violence, call 999 now.",
   "If anyone has harmed themselves or might, call 999 now. If you or your child are struggling to cope, call Samaritans free, any time, on 116 123. It is not your fault, or your child's.",
   "Stop replying. Don't pay, and don't send any more images or videos. Paying tends to invite more demands.",
   "Before you block them, write down their usernames, what they said and any payment details, because blocking can hide the chat. Don't delete the chat, and never screenshot a nude or sexual image or video. Then block them.",
@@ -47,7 +47,7 @@ describe("a message that threatens to share someone's pictures", () => {
       expect(routes).toContain(`href="${href}"`);
     }
     expect([...routes.matchAll(/<strong>([\s\S]*?)<\/strong>/g)].map((m) => words(m[1]))).toEqual([
-      "If anyone is in immediate danger or someone is threatening violence, call 999 now.",
+      "If anyone is in immediate danger, call 999 now. If someone is threatening violence, call 999 now.",
       "Stop replying. Don't pay, and don't send any more images or videos.",
     ]);
   });

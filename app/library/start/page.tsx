@@ -22,7 +22,7 @@ export default async function PlanStartPage() {
       <section className={styles.start}>
         <div className="container narrow">
           <p className="eyebrow">
-            <Link href="/library">Library</Link> &nbsp;/&nbsp; Household Plan
+            <Link prefetch={false} href="/library">Library</Link> &nbsp;/&nbsp; Household Plan
           </p>
           <h1 className="page-title">Your plan will appear here.</h1>
           <p className="page-lede">
@@ -51,7 +51,7 @@ export default async function PlanStartPage() {
             the accounts are private and who can message your child.
           </p>
           <p className={styles.explore}>
-            <Link className={`button button-primary ${styles.sample}`} href="/library">
+            <Link prefetch={false} className={`button button-primary ${styles.sample}`} href="/library">
               Explore the library
             </Link>
           </p>

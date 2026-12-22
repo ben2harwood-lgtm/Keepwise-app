@@ -9,19 +9,19 @@ import { chromium } from "playwright-core";
 
 const root = fileURLToPath(new URL("../../..", import.meta.url));
 const { outputFiles } = await build({
-  absWorkingDir: root, bundle: true, write: false,
+  absWorkingDir: root, bundle: true, write: false, outdir: "t11-out", loader: { ".module.css": "local-css" },
   define: { "process.env.NODE_ENV": '"production"' },
   stdin: { resolveDir: root, contents: `
     import React from "react";
     import { createRoot } from "react-dom/client";
-    import SharedDeviceHandBack from "./features/shared-device-hand-back/ui";
+    import SharedDeviceHandBack from "./features/device-handover/ui/hand-back";
     createRoot(document.querySelector("main")).render(React.createElement(SharedDeviceHandBack));
   ` },
 });
 
 const profile = await mkdtemp(join(tmpdir(), "hand-back-test-"));
 const origin = "https://fictional-household.test";
-const script = outputFiles[0].text;
+const script = outputFiles.find(({ path }) => path.endsWith(".js")).text;
 let browser;
 try {
   browser = await open();
@@ -31,13 +31,13 @@ try {
     localStorage.setItem("unrelated", "keep");
     sessionStorage.setItem("unrelated", "keep");
   });
-  const guest = page.getByRole("button", { name: "Guest session" });
+  const guest = page.getByRole("radio", { name: "Guest session" });
   const notification = page.getByRole("button", { name: "Hide the pretend lock-screen preview" });
   const download = page.getByRole("button", { name: "Put away the pretend downloaded file" });
   const completion = page.getByRole("heading", { name: "All four fictional surfaces have been handled." });
   const clear = page.getByRole("button", { name: "End and clear practice" });
   await guest.focus();
-  await page.keyboard.press("Enter");
+  await page.keyboard.press("Space");
   await page.getByRole("button", { name: "Practise closing the guest window" }).focus();
   await page.keyboard.press("Enter");
   await assertFocused(notification);
@@ -56,17 +56,17 @@ try {
     [["unrelated"], ["unrelated"]]);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 375);
 
-  await page.getByRole("button", { name: "Shared household device" }).click();
+  await page.getByRole("radio", { name: "Shared household device" }).click();
   await page.goto(origin + "/other");
   await page.goBack({ waitUntil: "commit" });
   await empty(page);
-  await page.getByRole("button", { name: "Personal device" }).click();
+  await page.getByRole("radio", { name: "Personal device" }).click();
   await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true })));
   await empty(page);
-  await page.getByRole("button", { name: "Personal device" }).click();
+  await page.getByRole("radio", { name: "Personal device" }).click();
   await page.reload();
   await empty(page);
-  await page.getByRole("button", { name: "Guest session" }).click();
+  await page.getByRole("radio", { name: "Guest session" }).click();
   await browser.close();
 
   browser = await open();
@@ -98,10 +98,10 @@ try {
     return page;
   }
   async function empty(page) {
-    await page.getByRole("button", { name: "Guest session" }).waitFor();
+    await page.getByRole("radio", { name: "Guest session" }).waitFor();
     await page.getByRole("button", { name: "End and clear practice" }).waitFor({ state: "hidden" });
-    for (const choice of await page.getByRole("group", { name: "Choose a pretend device" }).getByRole("button").all()) {
-      assert.equal(await choice.getAttribute("aria-pressed"), "false");
+    for (const choice of await page.getByRole("group", { name: "Choose a pretend device" }).getByRole("radio").all()) {
+      assert.equal(await choice.isChecked(), false);
     }
   }
   async function assertFocused(control) {

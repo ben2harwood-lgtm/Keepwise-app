@@ -252,11 +252,11 @@ Online content that depicts, encourages or normalises self-harm, suicide, or eat
 1. Stay calm and non-judgemental — open with curiosity ("I've noticed… I'm here, not angry").
 2. Don't force instant deletion of a community a struggling teen leans on — work on safer settings and reducing harmful feeds.
 3. Report the harmful content in-app.
-4. Signpost by severity — immediate danger to life: **999**. Urgent mental-health crisis: **NHS 111 (select option 2 for mental health, 24/7)** or A&E. Non-urgent route to CAMHS: via the **GP**.
+4. Signpost by severity — immediate danger to life: **999**. Urgent mental-health crisis: in England, Scotland or Wales, call **111** and choose the mental health option; in Northern Ireland, call **Lifeline 0808 808 8000**; or go to A&E. Non-urgent route to CAMHS: via the **GP**.
 5. Distress signpost: **Childline 0800 1111** · **Shout (text) 85258** · **Samaritans 116 123** · **Beat (eating disorders) 0808 801 0677** · full list **Bearings/emergency**.
 
 **Official sources**
-NHS 111 (mental health, 24/7) · Samaritans 116 123 · Beat 0808 801 0677 · Childline childline.org.uk · Online Safety Act / age assurance: Ofcom — ofcom.org.uk
+NHS 111 (England, Wales) · NHS 24 111 (Scotland) · Lifeline 0808 808 8000 (Northern Ireland) · Samaritans 116 123 · Beat 0808 801 0677 · Childline childline.org.uk · Online Safety Act / age assurance: Ofcom — ofcom.org.uk
 
 *Re-verify every number and URL at publish and quarterly.*
 

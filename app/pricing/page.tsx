@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { interestReady, plusCopy, showPlusPanel, withdrawalCopy } from "../../lib/plus-interest";
 import { PlusInterest } from "./PlusInterest";
+import { registerInterest, withdrawInterest } from "./plus-actions";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
 import { BuyBox } from "../../components/BuyBox";
@@ -54,7 +55,7 @@ function Membership({ plus = false, development = false, now, canBuy }: {
       {!plus && <p>If you pay monthly today (UK time), your plan renews automatically on {firstRenewalDate(now, "month")} at {monthPrice} a month unless you cancel. {MONTHLY_REMINDERS}</p>}
       <p>{paymentTerms}{compare && ` ${comparison.rights}`}</p>
       <PurchaseNotes surface="/pricing" />
-      {canBuy && <BuyBox withFree={false} choices={choices} />}
+      {canBuy && <BuyBox sales withFree={false} choices={choices} />}
     </article>
   );
 }
@@ -103,10 +104,10 @@ export default async function PricingPage() {
                 <li>{plusCopy.circle}</li>
                 <li>{plusCopy.cards}</li>
               </ul>
-              <PlusInterest copy={interestReady() ? plusCopy : undefined} withdrawal={plusCopy} />
+              <PlusInterest copy={interestReady() ? plusCopy : undefined} withdrawal={plusCopy} actions={{ register: registerInterest, withdraw: withdrawInterest }} />
             </div>
           </section>
-        ) : withdrawal && <PlusInterest withdrawal={withdrawal} />}
+        ) : withdrawal && <PlusInterest withdrawal={withdrawal} actions={{ register: registerInterest, withdraw: withdrawInterest }} />}
       </main>
       <SiteFooter />
     </>

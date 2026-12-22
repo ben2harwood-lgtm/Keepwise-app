@@ -140,6 +140,27 @@
   .relative { position: absolute; inset: 0; max-width: none; color: inherit; }
 }
 
+/* The carer brief and the shared rules for both homes: one column, one printed page, printed on their own. */
+.brief { display: grid; gap: var(--kw-space-4); max-width: var(--kw-measure-text); line-height: var(--kw-leading-body); color: var(--kw-color-text-strong); }
+.briefKicker { margin: 0; color: var(--kw-color-accent); font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; font-size: var(--kw-text-caption); }
+.briefTitle { margin: 0; font-family: var(--kw-font-display); font-weight: 400; font-size: var(--kw-text-title-1); line-height: var(--kw-leading-title); color: var(--kw-color-text-strong); }
+.briefPart { display: grid; gap: var(--kw-space-2); padding-top: var(--kw-space-3); border-top: 1px solid var(--kw-color-border); }
+.briefLine { margin: 0; }
+.briefBig { margin: 0; font-family: var(--kw-font-display); font-size: var(--kw-text-title-2); line-height: var(--kw-leading-title); }
+.briefList { display: grid; gap: var(--kw-space-2); margin: 0; padding-left: 1.25em; }
+.briefWrite { display: block; min-height: 2.5em; border-bottom: 2px solid var(--kw-color-border-strong); }
+.briefSheet { display: grid; gap: var(--kw-space-2); margin: 0; }
+.briefSheet dt { font-weight: 700; }
+.briefSheet dd { margin: 0; }
+@media print {
+  :global(body):has(.brief) * { visibility: hidden; }
+  :global(body):has(.brief) .brief,
+  :global(body):has(.brief) .brief * { visibility: visible; }
+  .brief { position: absolute; inset: 0; max-width: none; gap: var(--kw-space-2); color: inherit; font-size: 11pt; }
+  .briefBig { font-size: 15pt; }
+  .briefTitle { font-size: 20pt; }
+}
+
 /* A text link beside 44px buttons gets the same tap target. */
 .tapLink { display: inline-flex; align-items: center; min-height: 44px; }
 

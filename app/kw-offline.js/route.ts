@@ -2,18 +2,22 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { COURSE_SESSIONS } from "../../lib/course/sessions";
 import { getGuides } from "../../lib/guides";
-import { pwaEnabled } from "../../lib/pwa/config";
+import { appOfflineEnabled } from "../../lib/pwa/app-offline";
+import { APP_OFFLINE_PAGES, pwaEnabled } from "../../lib/pwa/config";
 import { isFreeSiteOnly, servedPath } from "../../lib/release";
 
 // Compile the same public slugs as /guides/[slug] into the standalone worker.
 export const dynamic = "force-static";
 
 export function GET() {
-  const config = pwaEnabled() ? {
+  const web = pwaEnabled();
+  const app = appOfflineEnabled() ? APP_OFFLINE_PAGES.filter(path => servedPath(path)) : [];
+  const config = web || app.length ? {
     // A6: published course sessions and their paper versions. The app asks for the current and next only.
-    course: COURSE_SESSIONS.flatMap(({ href }) => href && servedPath(href) ? [href, href + "/paper"] : []),
-    guides: ["/guides", ...getGuides().map(({ slug }) => "/guides/" + slug)],
+    course: web ? COURSE_SESSIONS.flatMap(({ href }) => href && servedPath(href) ? [href, href + "/paper"] : []) : [],
+    guides: web ? ["/guides", ...getGuides().map(({ slug }) => "/guides/" + slug)] : [],
     household: !isFreeSiteOnly(),
+    app,
   } : null;
   const worker = readFileSync(join(process.cwd(), "lib/pwa/worker.js"), "utf8");
   return new Response(`const config = ${JSON.stringify(config)};\n${worker}`, {

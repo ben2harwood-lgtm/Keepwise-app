@@ -38,7 +38,6 @@
   max-inline-size: 100%;
 }
 
-.tool button,
 .tool input {
   font: inherit;
 }
@@ -51,7 +50,7 @@
 }
 
 .tool :focus-visible {
-  outline: 2px solid var(--ink, currentColor);
+  outline: 2px solid var(--kw-color-focus);
   outline-offset: 3px;
 }
 
@@ -104,4 +103,18 @@
   flex-wrap: wrap;
   gap: 0.5rem;
   margin-block-start: 0.75rem;
+}
+
+.covers {
+  display: grid;
+  gap: var(--kw-space-2);
+  padding: 0;
+  list-style: none;
+}
+
+.covers li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kw-space-2) var(--kw-space-3);
 }
