@@ -27662,6 +27662,44 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
+      "id": "CLM-3979",
+      "wording": "A download includes your first-phone answers, dated set-up ticks, completed lessons, tool choices and the openings you picked in Practise a conversation.",
+      "sources": [
+        "lib/household/fold-words.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/household/fold-words.ts (COPY_HOLDS, COPY_PARTS, COPY_ALSO), shown by components/MemberHousehold.tsx in the Keep a copy fold; lib/member/browser.ts backupFor (what a download holds); tests/household/member-pending-wording.test.tsx",
+      "scope": "Member household page (/library/household), Keep a copy fold. Adult-held. Plain words for what a download holds, launch review 22 Dec.",
+      "owner": "KW-352/household-page",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-3980",
+      "wording": "The download also includes your household map and the steps you’ve marked done on it.",
+      "sources": [
+        "lib/household/fold-words.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/household/fold-words.ts (COPY_HOLDS, COPY_PARTS, COPY_ALSO), shown by components/MemberHousehold.tsx in the Keep a copy fold; lib/member/browser.ts backupFor (what a download holds); tests/household/member-pending-wording.test.tsx",
+      "scope": "Member household page (/library/household), Keep a copy fold. Adult-held. Plain words for what a download holds, launch review 22 Dec.",
+      "owner": "KW-352/household-page",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes.",
+      "fixedParts": [
+        "The download also includes ",
+        "your household map",
+        "the steps you’ve marked done on it",
+        "saved choices for "
+      ]
+    },
+    {
       "id": "CLM-3465",
       "wording": "Find a guide, lesson or tool by searching the available library on this device.",
       "sources": [

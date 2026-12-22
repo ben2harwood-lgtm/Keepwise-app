@@ -16,6 +16,7 @@ import { emptyBackup, parseBackupFile, type MemberBackup } from "../lib/member/s
 import { MEMBER_CHANGE_EVENT, downloadBackup, readBackup, restoreBackup, updateMember } from "../lib/member/browser";
 import { PairingNote } from "./FirstPhonePlan";
 import { CONVERSATION_STAGES, isTicked, keysFor, recheckFor, tickLine } from "./FirstPhoneWalkthrough";
+import { COPY_ALSO, COPY_HOLDS, COPY_OTHERS, COPY_PARTS } from "../lib/household/fold-words";
 
 type ClearScope = "all" | "map";
 
@@ -29,6 +30,18 @@ async function prepareClear() {
 function stepCount(progress: MemberBackup["progress"]) {
   const plans = progress.version === 3 ? Object.values(progress.completed) : [progress];
   return plans.reduce((count, plan) => count + Object.keys(plan.completed).length, 0);
+}
+
+/**
+ * Folded (household-page): the saved parts a download also holds, by the names a parent knows them by. The map and its
+ * marks read as one sentence (COPY_ALSO); a part with no plain name is listed by its stored name, as before.
+ */
+export function alsoIncludes(slices: readonly string[]): string {
+  const known = slices.filter((slug) => COPY_PARTS[slug]);
+  const others = slices.filter((slug) => !COPY_PARTS[slug]).map((slug) => slug.replace(/-/g, " "));
+  if (!others.length && known.length === 2) return COPY_ALSO;
+  const parts = [...known.map((slug) => COPY_PARTS[slug]), ...(others.length ? [COPY_OTHERS + others.join(", ")] : [])];
+  return `The download also includes ${parts.length > 1 ? parts.slice(0, -1).join(", ") + " and " + parts.at(-1) : parts[0]}.`;
 }
 
 export function MemberHousehold({ schema, facts, courses, tools }: {
@@ -160,9 +173,9 @@ export function MemberHousehold({ schema, facts, courses, tools }: {
       className="button button-secondary" aria-haspopup="dialog" disabled={!ready} onClick={() => { setFrom("clear"); askToClear("map"); }}>Clear only the household map</button>}
   </>;
   const copySection = <section className="no-print"><h2>Download and restore</h2>
-      <p>A download includes first-phone answers, dated set-up ticks, completed lessons, tool choices and fictional branch choices. Restoring replaces those saved choices in this browser. Keep your download somewhere private. Signing out hides saved choices and tries to clear them from this browser. Files you have downloaded stay on your device. Only this account can restore a new household download here.</p>
+      <p>{folded ? COPY_HOLDS : "A download includes first-phone answers, dated set-up ticks, completed lessons, tool choices and fictional branch choices."} Restoring replaces those saved choices in this browser. Keep your download somewhere private. Signing out hides saved choices and tries to clear them from this browser. Files you have downloaded stay on your device. Only this account can restore a new household download here.</p>
       {schema.sliceReaders && <p>{slices.length > 0
-        ? `The download also includes saved choices for ${slices.map((slug) => slug.replace(/-/g, " ")).join(", ")}.`
+        ? folded ? alsoIncludes(slices) : `The download also includes saved choices for ${slices.map((slug) => slug.replace(/-/g, " ")).join(", ")}.`
         : "There are no saved choices from additional tools in this browser."}</p>}
       <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem" }}>
         <button type="button" style={memberButton} className="button button-primary" disabled={!ready} onClick={() => { setFrom("copy"); void download(); }}>{folded ? "Download your saved plan" : "Download household JSON"}</button>

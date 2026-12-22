@@ -127,6 +127,8 @@ describe("member pages with today's open groups", () => {
 
   it("show the household page exactly as before while household-page is closed", async () => {
     const page = await memberPages(OPEN);
+    // Keep a copy's earlier words stay while the group is closed (CLM-3979 and CLM-3980 wait for Ben).
+    expect(page).toContain("tool choices and fictional branch choices.");
     for (const old of ["Download household JSON", "Restore household JSON", "Household JSON file to preview", "Which account unlocks which", "Routines"])
       expect(page).toContain(old);
     for (const id of ["CLM-3931", "CLM-3932", "CLM-3933", "CLM-3934", "CLM-3935", "CLM-3936", "CLM-3937", "CLM-3938", "CLM-3939", "CLM-3940",
@@ -145,9 +147,22 @@ describe("member pages with today's open groups", () => {
     const html = renderToStaticMarkup(<MemberHousehold schema={schema} facts={{ apps, pairings, steps }} courses={[]} tools={[]} />);
     expect(html).toContain('<details id="keep-a-copy"');
     const page = await memberPages(open);
-    for (const id of ["CLM-3931", "CLM-3932", "CLM-3933", "CLM-3934", "CLM-3935", "CLM-3936", "CLM-3937", "CLM-3938", "CLM-3941", "CLM-3943", "CLM-3897", "CLM-3977"])
+    for (const id of ["CLM-3931", "CLM-3932", "CLM-3933", "CLM-3934", "CLM-3935", "CLM-3936", "CLM-3937", "CLM-3938", "CLM-3941", "CLM-3943", "CLM-3897", "CLM-3977", "CLM-3979"])
       expect(page, id).toContain(normalise(claims.find((c) => c.id === id)!.wording).replace(/ ·$/, ""));
     expect(page).not.toMatch(/Download household JSON/);
+    // Keep a copy in plain words: no "fictional branch choices", no stored part names.
+    expect(page).not.toMatch(/fictional branch choices|household marks|saved choices for household map/);
+  });
+});
+
+describe("Keep a copy's plain list of saved parts (household-page)", () => {
+  it("names the map and its marks as a parent knows them, and any other part as before", async () => {
+    const { alsoIncludes } = await import("../../components/MemberHousehold");
+    expect(alsoIncludes(["household-map", "household-marks"])).toBe(claims.find((c) => c.id === "CLM-3980")!.wording);
+    expect(alsoIncludes(["household-map"])).toBe("The download also includes your household map.");
+    expect(alsoIncludes(["household-map", "household-marks", "academy-progress"]))
+      .toBe("The download also includes your household map, the steps you’ve marked done on it and saved choices for academy progress.");
+    expect(alsoIncludes(["household-map", "household-marks", "academy-progress"])).not.toContain("household marks");
   });
 });
 

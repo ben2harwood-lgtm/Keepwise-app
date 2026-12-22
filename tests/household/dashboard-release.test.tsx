@@ -80,7 +80,9 @@ it("requires a complete register, Ben and a dated editor for every section", () 
   for (const group of LATER.split(",")) expect(dashboardApprovals()).not.toContain(group);
   for (const [id, group] of [["CLM-3940","household-page"],["CLM-3896","problem-line"],["CLM-3897","times-step"],["CLM-3977","plurals"]])
     expect(dashboardApprovals(pend(id),"2026-12-11")).toBe(`dashboard,times,child,provider,directory,${W3},notice,sharing-details,menu,search,${LATER}`.replace(","+group, ""));
-  expect(rows.filter(c => c.owner === "KW-352/household-page").map(c => c.id)).toEqual(Array.from({length:13}, (_, i) => "CLM-" + (3931 + i)));
+  // CLM-3979 and CLM-3980: Keep a copy's plain words (launch review, 22 Dec), a second run of the same group.
+  expect(rows.filter(c => c.owner === "KW-352/household-page").map(c => c.id)).toEqual([...Array.from({length:13}, (_, i) => "CLM-" + (3931 + i)), "CLM-3979", "CLM-3980"]);
+  expect(dashboardApprovals(pend("CLM-3980"),"2026-12-11")).not.toContain("household-page");
   expect(rows.filter(c => c.owner === "KW-352/search").map(c => [c.id, c.wording, c.status])).toEqual([["CLM-3976", "Find a guide or tool", "pending-ben"]]);
   expect(dashboardApprovals(signed.slice(1))).not.toContain("dashboard");
   expect(dashboardApprovals(signed.map(c => ({...c,editor:""})))).toBe("");
