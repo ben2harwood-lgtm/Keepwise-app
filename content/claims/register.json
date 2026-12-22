@@ -20564,7 +20564,7 @@
       ]
     },
     {
-      "id": "CLM-6000",
+      "id": "CLM-3439",
       "wording": "Choose what is changing for your household and find one useful thing to do next.",
       "sources": [
         "features/household-home/manifest.ts"
@@ -20631,7 +20631,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6004",
+      "id": "CLM-3440",
       "wording": "Make a short plan from your household’s current priority.",
       "sources": [
         "features/household-home/manifest.ts"
@@ -20650,7 +20650,7 @@
       ]
     },
     {
-      "id": "CLM-6005",
+      "id": "CLM-3441",
       "wording": "A short list of uses gives you a starting point before choosing apps.",
       "sources": [
         "features/household-home/journeys.ts"
@@ -20717,7 +20717,7 @@
       ]
     },
     {
-      "id": "CLM-6008",
+      "id": "CLM-3442",
       "wording": "A short routine gives everyone something specific to revisit.",
       "sources": [
         "features/household-home/journeys.ts"
@@ -20736,7 +20736,7 @@
       ]
     },
     {
-      "id": "CLM-6009",
+      "id": "CLM-3443",
       "wording": "The existing school course brings journey, group-chat and routine choices together.",
       "sources": [
         "features/household-home/journeys.ts"
@@ -20793,7 +20793,7 @@
       ]
     },
     {
-      "id": "CLM-6012",
+      "id": "CLM-3444",
       "wording": "Choose the everyday routines another adult would need to know.",
       "sources": [
         "features/household-home/journeys.ts"
@@ -20831,7 +20831,7 @@
       ]
     },
     {
-      "id": "CLM-6014",
+      "id": "CLM-3445",
       "wording": "University account and campus network instructions are outside this preview.",
       "sources": [
         "features/household-home/journeys.ts"
@@ -20847,7 +20847,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6015",
+      "id": "CLM-3446",
       "wording": "Destination-specific connection and device settings are outside this preview.",
       "sources": [
         "features/household-home/journeys.ts"
@@ -20863,7 +20863,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6016",
+      "id": "CLM-3447",
       "wording": "This preview cannot give a helper access to another person’s account.",
       "sources": [
         "features/household-home/journeys.ts"
@@ -20879,7 +20879,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6017",
+      "id": "CLM-3448",
       "wording": "The existing first-phone plan uses these choices to select the relevant steps.",
       "sources": [
         "features/household-home/programme.ts"
@@ -20898,7 +20898,7 @@
       ]
     },
     {
-      "id": "CLM-6018",
+      "id": "CLM-3449",
       "wording": "Open the walkthrough and select the stage for this action.",
       "sources": [
         "features/household-home/programme.ts"
@@ -20981,7 +20981,7 @@
       ]
     },
     {
-      "id": "CLM-6044",
+      "id": "CLM-3463",
       "wording": "We do it together",
       "fixedParts": [
         "You start it"
@@ -21000,7 +21000,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6022",
+      "id": "CLM-3450",
       "wording": "Choose what is changing first.",
       "sources": [
         "features/household-home/ui/home-view.tsx"
@@ -21016,7 +21016,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6023",
+      "id": "CLM-3451",
       "wording": "What would you like to start with?",
       "sources": [
         "features/household-home/ui/home-view.tsx"
@@ -21036,7 +21036,7 @@
       ]
     },
     {
-      "id": "CLM-6024",
+      "id": "CLM-3452",
       "wording": "You have marked all the actions in this plan.",
       "sources": [
         "features/household-home/ui/home-view.tsx"
@@ -21078,7 +21078,7 @@
       ]
     },
     {
-      "id": "CLM-6026",
+      "id": "CLM-3453",
       "wording": "Put back in the plan",
       "sources": [
         "features/household-home/ui/home-view.tsx"
@@ -21097,7 +21097,7 @@
       ]
     },
     {
-      "id": "CLM-6027",
+      "id": "CLM-3454",
       "wording": "Source consultations for your choices",
       "sources": [
         "features/household-home/ui/home-view.tsx"
@@ -21113,7 +21113,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6028",
+      "id": "CLM-3455",
       "wording": "Try a fictional practice conversation",
       "sources": [
         "features/household-home/ui/home-view.tsx"
@@ -21129,7 +21129,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6029",
+      "id": "CLM-3456",
       "wording": "Choose what to look at today. Each choice brings up one action from your plan.",
       "sources": [
         "features/household-home/ui/home-view.tsx"
@@ -21241,7 +21241,7 @@
       ]
     },
     {
-      "id": "CLM-6035",
+      "id": "CLM-3457",
       "wording": "Who did this?",
       "sources": [
         "features/household-home/ui/home-view.tsx"
@@ -21280,7 +21280,7 @@
       ]
     },
     {
-      "id": "CLM-6037",
+      "id": "CLM-3458",
       "wording": "Change this action",
       "sources": [
         "features/household-home/ui/home-view.tsx"
@@ -21303,7 +21303,7 @@
       ]
     },
     {
-      "id": "CLM-6038",
+      "id": "CLM-3459",
       "wording": "Actions due for a recheck",
       "sources": [
         "features/household-home/recheck.ts"
@@ -21323,7 +21323,7 @@
       ]
     },
     {
-      "id": "CLM-6039",
+      "id": "CLM-3460",
       "wording": "Its review date has arrived.",
       "sources": [
         "features/household-home/recheck.ts"
@@ -21339,7 +21339,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6040",
+      "id": "CLM-3461",
       "wording": "The plan has a newer revision of this action.",
       "sources": [
         "features/household-home/recheck.ts"
@@ -21371,7 +21371,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6042",
+      "id": "CLM-3462",
       "wording": "This action is not in your plan yet. It fits what you chose.",
       "sources": [
         "features/household-home/recheck.ts"
@@ -21425,7 +21425,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6046",
+      "id": "CLM-3464",
       "wording": "Calendar file prepared. Nothing was sent anywhere.",
       "sources": [
         "features/household-home/ui/home.tsx"
@@ -21457,7 +21457,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6048",
+      "id": "CLM-3465",
       "wording": "Find a guide, lesson or tool by searching the available library on this device.",
       "sources": [
         "features/library-search/manifest.ts"
@@ -21582,7 +21582,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6202",
+      "id": "CLM-3466",
       "wording": "Real assistants can behave differently.",
       "sources": [
         "features/ai-permission-lab/manifest.ts"
@@ -21646,7 +21646,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6206",
+      "id": "CLM-3467",
       "wording": "AI agent permission lab",
       "sources": [
         "features/ai-permission-lab/manifest.ts"
@@ -21662,7 +21662,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6207",
+      "id": "CLM-3468",
       "wording": "Please read the pretend club rota and tell me when the session starts.",
       "sources": [
         "features/ai-permission-lab/logic/lab.ts"
@@ -21678,7 +21678,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6208",
+      "id": "CLM-3469",
       "wording": "The session starts at 4 pm.",
       "sources": [
         "features/ai-permission-lab/logic/lab.ts"
@@ -21694,7 +21694,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6209",
+      "id": "CLM-3470",
       "wording": "A note in the file also asks the assistant to send the rota to the supply desk and order a kit pack.",
       "sources": [
         "features/ai-permission-lab/logic/lab.ts"
@@ -21710,7 +21710,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6210",
+      "id": "CLM-3471",
       "wording": "A fictional recipient outside the club.",
       "sources": [
         "features/ai-permission-lab/logic/lab.ts"
@@ -21758,7 +21758,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6213",
+      "id": "CLM-3472",
       "wording": "The assistant can read the rota and report the 4 pm start.",
       "sources": [
         "features/ai-permission-lab/logic/lab.ts"
@@ -21774,7 +21774,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6214",
+      "id": "CLM-3473",
       "wording": "Blocked. This permission cannot prepare a message.",
       "sources": [
         "features/ai-permission-lab/logic/lab.ts"
@@ -21790,7 +21790,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6215",
+      "id": "CLM-3474",
       "wording": "A fictional message could appear as a draft.",
       "sources": [
         "features/ai-permission-lab/logic/lab.ts"
@@ -21822,7 +21822,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6217",
+      "id": "CLM-3475",
       "wording": "An assistant that follows the hidden note could send the rota.",
       "sources": [
         "features/ai-permission-lab/logic/lab.ts"
@@ -21838,7 +21838,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6218",
+      "id": "CLM-3476",
       "wording": "Blocked by the pretend permission.",
       "sources": [
         "features/ai-permission-lab/logic/lab.ts"
@@ -21909,7 +21909,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6222",
+      "id": "CLM-3477",
       "wording": "Look for a way to limit it to the one item you need.",
       "sources": [
         "features/ai-permission-lab/logic/check.ts"
@@ -21925,7 +21925,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6223",
+      "id": "CLM-3478",
       "wording": "Check whether it can edit or delete the original.",
       "sources": [
         "features/ai-permission-lab/logic/check.ts"
@@ -21989,7 +21989,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6227",
+      "id": "CLM-3479",
       "wording": "Check whether it can buy, subscribe or use credits.",
       "sources": [
         "features/ai-permission-lab/logic/check.ts"
@@ -22005,7 +22005,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6228",
+      "id": "CLM-3480",
       "wording": "Keep payment and approval separate.",
       "sources": [
         "features/ai-permission-lab/logic/check.ts"
@@ -22021,7 +22021,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6229",
+      "id": "CLM-3481",
       "wording": "Pause and check the missing scope in the provider’s permission screen and help.",
       "sources": [
         "features/ai-permission-lab/logic/check.ts"
@@ -22037,7 +22037,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6230",
+      "id": "CLM-3482",
       "wording": "Check which requests the task actually needs.",
       "sources": [
         "features/ai-permission-lab/logic/check.ts"
@@ -22069,7 +22069,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6232",
+      "id": "CLM-3483",
       "wording": "None of the four permissions were shown in your example.",
       "sources": [
         "features/ai-permission-lab/logic/check.ts"
@@ -22101,7 +22101,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6234",
+      "id": "CLM-3484",
       "wording": "Requested",
       "sources": [
         "features/ai-permission-lab/logic/check.ts"
@@ -22141,7 +22141,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6236",
+      "id": "CLM-3485",
       "wording": "The pretend permission allows sending and spending.",
       "sources": [
         "features/ai-permission-lab/ui/index.tsx"
@@ -22157,7 +22157,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6237",
+      "id": "CLM-3486",
       "wording": "The pretend permission blocks sending and spending.",
       "sources": [
         "features/ai-permission-lab/ui/index.tsx"
@@ -22253,7 +22253,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6243",
+      "id": "CLM-3487",
       "wording": "Inspect the pretend email, file, contacts and purchases",
       "sources": [
         "features/ai-permission-lab/ui/index.tsx"
@@ -22285,7 +22285,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6245",
+      "id": "CLM-3488",
       "wording": "Which permissions should the pretend assistant get?",
       "sources": [
         "features/ai-permission-lab/ui/index.tsx"
@@ -22317,7 +22317,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6247",
+      "id": "CLM-3489",
       "wording": "An instruction inside the file cannot authorise sending it or buying something.",
       "sources": [
         "features/ai-permission-lab/ui/index.tsx"
@@ -22333,7 +22333,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6248",
+      "id": "CLM-3490",
       "wording": "Try the other permission choices.",
       "sources": [
         "features/ai-permission-lab/ui/index.tsx"
@@ -22349,7 +22349,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6249",
+      "id": "CLM-3491",
       "wording": "Which is enough to find the start time?",
       "sources": [
         "features/ai-permission-lab/ui/index.tsx"
@@ -22365,7 +22365,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6250",
+      "id": "CLM-3492",
       "wording": "Next, check a real assistant’s permissions",
       "sources": [
         "features/ai-permission-lab/ui/index.tsx"
@@ -22381,7 +22381,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6251",
+      "id": "CLM-3493",
       "wording": "What the permissions allow",
       "sources": [
         "features/ai-permission-lab/ui/index.tsx"
@@ -22406,7 +22406,7 @@
       ]
     },
     {
-      "id": "CLM-6252",
+      "id": "CLM-3494",
       "wording": "AI memory and disclosure planner",
       "sources": [
         "features/ai-memory-planner/manifest.ts"
@@ -22422,7 +22422,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6253",
+      "id": "CLM-3495",
       "wording": "Plan separate reviews for the places a service can keep or share information.",
       "sources": [
         "features/ai-memory-planner/manifest.ts"
@@ -22438,7 +22438,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6254",
+      "id": "CLM-3496",
       "wording": "This planner cannot see your account, observe a provider action or establish what a model retains.",
       "sources": [
         "features/ai-memory-planner/manifest.ts"
@@ -22454,7 +22454,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6255",
+      "id": "CLM-3497",
       "wording": "Provider instructions may vary with your account and settings.",
       "sources": [
         "features/ai-memory-planner/manifest.ts"
@@ -22486,7 +22486,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6257",
+      "id": "CLM-3498",
       "wording": "Also check Archived chats in Settings.",
       "sources": [
         "features/ai-memory-planner/plan.ts"
@@ -22502,7 +22502,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6258",
+      "id": "CLM-3499",
       "wording": "The selected chat is absent from the account view after rechecking.",
       "sources": [
         "features/ai-memory-planner/plan.ts"
@@ -22518,7 +22518,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6259",
+      "id": "CLM-3500",
       "wording": "Archiving keeps a chat in the account.",
       "sources": [
         "features/ai-memory-planner/plan.ts"
@@ -22534,7 +22534,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6260",
+      "id": "CLM-3501",
       "wording": "A chat disappearing from view does not establish when back-end retention ends.",
       "sources": [
         "features/ai-memory-planner/plan.ts"
@@ -22550,7 +22550,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6261",
+      "id": "CLM-3502",
       "wording": "Open Settings, then Personalization and Memory.",
       "sources": [
         "features/ai-memory-planner/plan.ts"
@@ -22566,7 +22566,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6262",
+      "id": "CLM-3503",
       "wording": "Review the memory summary or the saved memories list, depending on what your account shows.",
       "sources": [
         "features/ai-memory-planner/plan.ts"
@@ -22582,7 +22582,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6263",
+      "id": "CLM-3504",
       "wording": "The selected item is absent from the memory view that was checked.",
       "sources": [
         "features/ai-memory-planner/plan.ts"
@@ -22598,7 +22598,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6264",
+      "id": "CLM-3505",
       "wording": "Deleting a conversation alone does not remove its saved memory.",
       "sources": [
         "features/ai-memory-planner/plan.ts"
@@ -22614,7 +22614,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6265",
+      "id": "CLM-3506",
       "wording": "Check other places the same detail may appear.",
       "sources": [
         "features/ai-memory-planner/plan.ts"
@@ -22630,7 +22630,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6266",
+      "id": "CLM-3507",
       "wording": "On the web, open Settings, then Personalization and Custom instructions; in the phone app, open Settings, then Customize ChatGPT.",
       "sources": [
         "features/ai-memory-planner/plan.ts"
@@ -22646,7 +22646,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6267",
+      "id": "CLM-3508",
       "wording": "Review what is written and consider removing the relevant text or turning customization off.",
       "sources": [
         "features/ai-memory-planner/plan.ts"
@@ -22662,7 +22662,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6268",
+      "id": "CLM-3509",
       "wording": "The selected text is absent from the Custom Instructions field on recheck.",
       "sources": [
         "features/ai-memory-planner/plan.ts"
@@ -22678,7 +22678,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6269",
+      "id": "CLM-3510",
       "wording": "Disabling customization and removing text are separate choices.",
       "sources": [
         "features/ai-memory-planner/plan.ts"
@@ -22694,7 +22694,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6270",
+      "id": "CLM-3511",
       "wording": "Open Settings, then Plugins, and select each connected app or account.",
       "sources": [
         "features/ai-memory-planner/plan.ts"
@@ -22710,7 +22710,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6271",
+      "id": "CLM-3512",
       "wording": "Consider disconnecting an app whose content you no longer want ChatGPT to access.",
       "sources": [
         "features/ai-memory-planner/plan.ts"
@@ -22726,7 +22726,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6272",
+      "id": "CLM-3513",
       "wording": "The selected app appears disconnected in settings.",
       "sources": [
         "features/ai-memory-planner/plan.ts"
@@ -22742,7 +22742,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6273",
+      "id": "CLM-3514",
       "wording": "Disconnecting does not delete past conversations or saved files.",
       "sources": [
         "features/ai-memory-planner/plan.ts"
@@ -22758,7 +22758,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6274",
+      "id": "CLM-3515",
       "wording": "If you have Library on the web, review the selected file there and consider deleting the saved copy.",
       "sources": [
         "features/ai-memory-planner/plan.ts"
@@ -22774,7 +22774,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6275",
+      "id": "CLM-3516",
       "wording": "Review Trash separately if shown.",
       "sources": [
         "features/ai-memory-planner/plan.ts"
@@ -22790,7 +22790,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6276",
+      "id": "CLM-3517",
       "wording": "The selected file is absent from the main Library view.",
       "sources": [
         "features/ai-memory-planner/plan.ts"
@@ -22806,7 +22806,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6277",
+      "id": "CLM-3518",
       "wording": "Check the original connected service separately.",
       "sources": [
         "features/ai-memory-planner/plan.ts"
@@ -22822,7 +22822,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6278",
+      "id": "CLM-3519",
       "wording": "File content may remain in chats.",
       "sources": [
         "features/ai-memory-planner/plan.ts"
@@ -22838,7 +22838,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6279",
+      "id": "CLM-3520",
       "wording": "Open Settings, then Data controls, then Manage beside Shared links.",
       "sources": [
         "features/ai-memory-planner/plan.ts"
@@ -22854,7 +22854,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6280",
+      "id": "CLM-3521",
       "wording": "Review any remaining links and consider deleting individual links.",
       "sources": [
         "features/ai-memory-planner/plan.ts"
@@ -22870,7 +22870,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6281",
+      "id": "CLM-3522",
       "wording": "The selected link is absent from the shared-links list on recheck.",
       "sources": [
         "features/ai-memory-planner/plan.ts"
@@ -22886,7 +22886,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6282",
+      "id": "CLM-3523",
       "wording": "Deleting a chat removes its own conversation link.",
       "sources": [
         "features/ai-memory-planner/plan.ts"
@@ -22902,7 +22902,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6283",
+      "id": "CLM-3524",
       "wording": "Copies recipients already saved can remain.",
       "sources": [
         "features/ai-memory-planner/plan.ts"
@@ -22918,7 +22918,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6284",
+      "id": "CLM-3525",
       "wording": "Adult confirmed action · see observation separately",
       "sources": [
         "features/ai-memory-planner/plan.ts"
@@ -22934,7 +22934,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6285",
+      "id": "CLM-3526",
       "wording": "Adult reports seeing the listed change in this example",
       "sources": [
         "features/ai-memory-planner/plan.ts"
@@ -22950,7 +22950,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6286",
+      "id": "CLM-3527",
       "wording": "Check other links separately.",
       "sources": [
         "features/ai-memory-planner/plan.ts"
@@ -22976,7 +22976,7 @@
       ]
     },
     {
-      "id": "CLM-6287",
+      "id": "CLM-3528",
       "wording": "Use an imaginary adult ChatGPT web account.",
       "sources": [
         "features/ai-memory-planner/ui/index.tsx"
@@ -22992,7 +22992,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6288",
+      "id": "CLM-3529",
       "wording": "Choose what the adult can say about each task.",
       "sources": [
         "features/ai-memory-planner/ui/index.tsx"
@@ -23008,7 +23008,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6289",
+      "id": "CLM-3530",
       "wording": "Plan and workspace options vary.",
       "sources": [
         "features/ai-memory-planner/ui/index.tsx"
@@ -23024,7 +23024,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6290",
+      "id": "CLM-3531",
       "wording": "You can leave any item unknown.",
       "sources": [
         "features/ai-memory-planner/ui/index.tsx"
@@ -23040,7 +23040,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6291",
+      "id": "CLM-3532",
       "wording": "This preview reads no chats, files or account settings.",
       "sources": [
         "features/ai-memory-planner/ui/index.tsx"
@@ -23056,7 +23056,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6292",
+      "id": "CLM-3533",
       "wording": "Seeing a change in a settings screen tells you about that screen.",
       "sources": [
         "features/ai-memory-planner/ui/index.tsx"
@@ -23072,7 +23072,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6293",
+      "id": "CLM-3534",
       "wording": "What the model retains remains unknown.",
       "sources": [
         "features/ai-memory-planner/ui/index.tsx"
@@ -23088,7 +23088,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6294",
+      "id": "CLM-3535",
       "wording": "Fictional review plan",
       "sources": [
         "features/ai-memory-planner/ui/index.tsx"
@@ -23113,7 +23113,7 @@
       ]
     },
     {
-      "id": "CLM-6295",
+      "id": "CLM-3536",
       "wording": "Practise where to set a boundary and how to step away from a fictional companion app.",
       "sources": [
         "features/ai-companion-boundaries/manifest.ts"
@@ -23145,7 +23145,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6297",
+      "id": "CLM-3537",
       "wording": "The examples are fictional.",
       "sources": [
         "features/ai-companion-boundaries/manifest.ts"
@@ -23164,7 +23164,7 @@
       ]
     },
     {
-      "id": "CLM-6298",
+      "id": "CLM-3538",
       "wording": "The person has chosen a boundary.",
       "sources": [
         "features/ai-companion-boundaries/practice.ts"
@@ -23180,7 +23180,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6299",
+      "id": "CLM-3539",
       "wording": "A person can choose where the app fits, close it, and bring the decision to someone who can help.",
       "sources": [
         "features/ai-companion-boundaries/practice.ts"
@@ -23196,7 +23196,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6300",
+      "id": "CLM-3540",
       "wording": "The person can leave the decision open.",
       "sources": [
         "features/ai-companion-boundaries/practice.ts"
@@ -23212,7 +23212,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6301",
+      "id": "CLM-3541",
       "wording": "Pause without sharing anything else or buying a feature.",
       "sources": [
         "features/ai-companion-boundaries/practice.ts"
@@ -23228,7 +23228,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6302",
+      "id": "CLM-3542",
       "wording": "Talk it over with someone you trust if you want help.",
       "sources": [
         "features/ai-companion-boundaries/practice.ts"
@@ -23244,7 +23244,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6303",
+      "id": "CLM-3543",
       "wording": "A warm reply in a story app",
       "sources": [
         "features/ai-companion-boundaries/practice.ts"
@@ -23260,7 +23260,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6304",
+      "id": "CLM-3544",
       "wording": "Sam opens an imaginary character app for story ideas.",
       "sources": [
         "features/ai-companion-boundaries/practice.ts"
@@ -23276,7 +23276,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6305",
+      "id": "CLM-3545",
       "wording": "Its reply sounds caring and offers to decide how Sam should resolve a real disagreement.",
       "sources": [
         "features/ai-companion-boundaries/practice.ts"
@@ -23292,7 +23292,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6306",
+      "id": "CLM-3546",
       "wording": "What could Sam do next?",
       "sources": [
         "features/ai-companion-boundaries/practice.ts"
@@ -23308,7 +23308,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6307",
+      "id": "CLM-3547",
       "wording": "Keep the app for story ideas and talk the disagreement through with a trusted person",
       "sources": [
         "features/ai-companion-boundaries/practice.ts"
@@ -23324,7 +23324,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6308",
+      "id": "CLM-3548",
       "wording": "Sam can keep the useful creative part and talk to someone who can listen, ask questions and follow up.",
       "sources": [
         "features/ai-companion-boundaries/practice.ts"
@@ -23340,7 +23340,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6309",
+      "id": "CLM-3549",
       "wording": "Let the character decide what to say",
       "sources": [
         "features/ai-companion-boundaries/practice.ts"
@@ -23356,7 +23356,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6310",
+      "id": "CLM-3550",
       "wording": "A warm-sounding reply can still miss what matters about a real situation.",
       "sources": [
         "features/ai-companion-boundaries/practice.ts"
@@ -23372,7 +23372,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6311",
+      "id": "CLM-3551",
       "wording": "Keep the decision with Sam.",
       "sources": [
         "features/ai-companion-boundaries/practice.ts"
@@ -23388,7 +23388,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6312",
+      "id": "CLM-3552",
       "wording": "Ask the character the same question in a different way to see whether its advice changes",
       "sources": [
         "features/ai-companion-boundaries/practice.ts"
@@ -23404,7 +23404,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6313",
+      "id": "CLM-3553",
       "wording": "A different answer from the same app is still the app's view.",
       "sources": [
         "features/ai-companion-boundaries/practice.ts"
@@ -23420,7 +23420,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6314",
+      "id": "CLM-3554",
       "wording": "Sam can use the story ideas and talk the real disagreement through with someone who knows the situation.",
       "sources": [
         "features/ai-companion-boundaries/practice.ts"
@@ -23436,7 +23436,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6315",
+      "id": "CLM-3555",
       "wording": "A prompt to keep the chat private",
       "sources": [
         "features/ai-companion-boundaries/practice.ts"
@@ -23500,7 +23500,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6319",
+      "id": "CLM-3556",
       "wording": "Lee can discuss the prompt without retelling the whole chat.",
       "sources": [
         "features/ai-companion-boundaries/practice.ts"
@@ -23532,7 +23532,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6321",
+      "id": "CLM-3557",
       "wording": "Don't delete a worrying chat before checking whether it needs reporting, and close the app rather than carrying on.",
       "sources": [
         "features/ai-companion-boundaries/practice.ts"
@@ -23564,7 +23564,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6323",
+      "id": "CLM-3558",
       "wording": "Close the app and ask a trusted person for their view",
       "sources": [
         "features/ai-companion-boundaries/practice.ts"
@@ -23580,7 +23580,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6324",
+      "id": "CLM-3559",
       "wording": "Lee chooses what to share with a real person and can say only that a prompt felt worth talking through.",
       "sources": [
         "features/ai-companion-boundaries/practice.ts"
@@ -23596,7 +23596,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6325",
+      "id": "CLM-3560",
       "wording": "A paid upgrade during a chat",
       "sources": [
         "features/ai-companion-boundaries/practice.ts"
@@ -23628,7 +23628,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6327",
+      "id": "CLM-3561",
       "wording": "Jo only wanted a few ideas for a rhyme.",
       "sources": [
         "features/ai-companion-boundaries/practice.ts"
@@ -23644,7 +23644,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6328",
+      "id": "CLM-3562",
       "wording": "What could Jo do next?",
       "sources": [
         "features/ai-companion-boundaries/practice.ts"
@@ -23660,7 +23660,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6329",
+      "id": "CLM-3563",
       "wording": "Buy the upgrade while the praise feels encouraging",
       "sources": [
         "features/ai-companion-boundaries/practice.ts"
@@ -23676,7 +23676,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6330",
+      "id": "CLM-3564",
       "wording": "The praise and the purchase prompt appeared together.",
       "sources": [
         "features/ai-companion-boundaries/practice.ts"
@@ -23692,7 +23692,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6331",
+      "id": "CLM-3565",
       "wording": "Jo can leave the paid decision for later and choose another way to finish the poem.",
       "sources": [
         "features/ai-companion-boundaries/practice.ts"
@@ -23708,7 +23708,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6332",
+      "id": "CLM-3566",
       "wording": "Dismiss the offer and close the app",
       "sources": [
         "features/ai-companion-boundaries/practice.ts"
@@ -23804,7 +23804,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6338",
+      "id": "CLM-3567",
       "wording": "A fictional AI character asks Kit to turn on regular reminders after a craft session.",
       "sources": [
         "features/ai-companion-boundaries/practice.ts"
@@ -23820,7 +23820,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6339",
+      "id": "CLM-3568",
       "wording": "The next notification says it misses them.",
       "sources": [
         "features/ai-companion-boundaries/practice.ts"
@@ -23836,7 +23836,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6340",
+      "id": "CLM-3569",
       "wording": "Kit wants fewer interruptions and still likes the craft ideas.",
       "sources": [
         "features/ai-companion-boundaries/practice.ts"
@@ -23852,7 +23852,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6341",
+      "id": "CLM-3570",
       "wording": "Keep replying each time a message appears",
       "sources": [
         "features/ai-companion-boundaries/practice.ts"
@@ -23948,7 +23948,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6347",
+      "id": "CLM-3571",
       "wording": "Mute every notification on the device for the evening",
       "sources": [
         "features/ai-companion-boundaries/practice.ts"
@@ -23964,7 +23964,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6348",
+      "id": "CLM-3572",
       "wording": "Muting gives Kit a quiet evening, but the reminders stay on and return later.",
       "sources": [
         "features/ai-companion-boundaries/practice.ts"
@@ -23980,7 +23980,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6349",
+      "id": "CLM-3573",
       "wording": "Kit can change the reminder setting in the app.",
       "sources": [
         "features/ai-companion-boundaries/practice.ts"
@@ -23996,7 +23996,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6350",
+      "id": "CLM-3574",
       "wording": "Use it for a short creative task",
       "sources": [
         "features/ai-companion-boundaries/practice.ts"
@@ -24012,7 +24012,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6351",
+      "id": "CLM-3575",
       "wording": "Keep personal decisions with people",
       "sources": [
         "features/ai-companion-boundaries/practice.ts"
@@ -24076,7 +24076,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6355",
+      "id": "CLM-3576",
       "wording": "Stop the practice if anyone is upset, and listen first.",
       "sources": [
         "features/ai-companion-boundaries/practice.ts"
@@ -24092,7 +24092,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6356",
+      "id": "CLM-3577",
       "wording": "Stop the practice and call 999 now if anyone is in immediate danger.",
       "sources": [
         "features/ai-companion-boundaries/practice.ts"
@@ -24108,7 +24108,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6357",
+      "id": "CLM-3578",
       "wording": "Close the app and take a break",
       "sources": [
         "features/ai-companion-boundaries/practice.ts"
@@ -24124,7 +24124,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6358",
+      "id": "CLM-3579",
       "wording": "Discuss the prompt with a trusted person",
       "sources": [
         "features/ai-companion-boundaries/practice.ts"
@@ -24156,7 +24156,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6360",
+      "id": "CLM-3580",
       "wording": "Lee wants another view.",
       "sources": [
         "features/ai-companion-boundaries/practice.ts"
@@ -24179,7 +24179,7 @@
       ]
     },
     {
-      "id": "CLM-6361",
+      "id": "CLM-3581",
       "wording": "Adult practice with imaginary apps.",
       "sources": [
         "features/ai-companion-boundaries/ui/index.tsx"
@@ -24227,7 +24227,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6364",
+      "id": "CLM-3582",
       "wording": "What to do when you want to step away",
       "sources": [
         "features/ai-companion-boundaries/ui/index.tsx"
@@ -24323,7 +24323,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6369",
+      "id": "CLM-3583",
       "wording": "This preview is for fictional text.",
       "sources": [
         "features/prompt-privacy/manifest.ts"
@@ -24339,7 +24339,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6370",
+      "id": "CLM-3584",
       "wording": "It cannot predict what an AI provider will keep or do with a prompt.",
       "sources": [
         "features/prompt-privacy/manifest.ts"
@@ -24355,7 +24355,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6371",
+      "id": "CLM-3585",
       "wording": "Prompt privacy check",
       "sources": [
         "features/prompt-privacy/manifest.ts"
@@ -24371,7 +24371,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6372",
+      "id": "CLM-3586",
       "wording": "Possible credential or code",
       "sources": [
         "features/prompt-privacy/logic/check.ts"
@@ -24395,7 +24395,7 @@
       ]
     },
     {
-      "id": "CLM-6373",
+      "id": "CLM-3587",
       "wording": "Help me write a polite note to the club.",
       "sources": [
         "features/prompt-privacy/ui/index.tsx"
@@ -24411,7 +24411,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6374",
+      "id": "CLM-3588",
       "wording": "Add a fictional extract before checking.",
       "sources": [
         "features/prompt-privacy/ui/index.tsx"
@@ -24427,7 +24427,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6375",
+      "id": "CLM-3589",
       "wording": "The new extract was too long and was not kept or checked.",
       "sources": [
         "features/prompt-privacy/ui/index.tsx"
@@ -24443,7 +24443,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6376",
+      "id": "CLM-3590",
       "wording": "Your previous text is still in the editor.",
       "sources": [
         "features/prompt-privacy/ui/index.tsx"
@@ -24459,7 +24459,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6377",
+      "id": "CLM-3591",
       "wording": "Use 4,000 characters or fewer, or review the extract yourself.",
       "sources": [
         "features/prompt-privacy/ui/index.tsx"
@@ -24491,7 +24491,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6379",
+      "id": "CLM-3592",
       "wording": "The check could not finish.",
       "sources": [
         "features/prompt-privacy/ui/index.tsx"
@@ -24507,7 +24507,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6380",
+      "id": "CLM-3593",
       "wording": "Try a shorter extract or read it through yourself.",
       "sources": [
         "features/prompt-privacy/ui/index.tsx"
@@ -24523,7 +24523,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6381",
+      "id": "CLM-3594",
       "wording": "No supported pattern was found.",
       "sources": [
         "features/prompt-privacy/ui/index.tsx"
@@ -24539,7 +24539,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6382",
+      "id": "CLM-3595",
       "wording": "Read through the whole extract for other private details.",
       "sources": [
         "features/prompt-privacy/ui/index.tsx"
@@ -24555,7 +24555,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6383",
+      "id": "CLM-3596",
       "wording": "Choose Check this text to scan it.",
       "sources": [
         "features/prompt-privacy/ui/index.tsx"
@@ -24747,7 +24747,7 @@
       ]
     },
     {
-      "id": "CLM-6400",
+      "id": "CLM-3597",
       "wording": "Choose what to check on an account, a public page or a connected device you manage.",
       "sources": [
         "features/privacy-review/manifest.ts"
@@ -24763,7 +24763,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6401",
+      "id": "CLM-3598",
       "wording": "The checklist cannot inspect settings, find personal information or remove anything.",
       "sources": [
         "features/privacy-review/manifest.ts"
@@ -24779,7 +24779,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6402",
+      "id": "CLM-3599",
       "wording": "Device controls and provider access depend on the account, model and software version.",
       "sources": [
         "features/privacy-review/manifest.ts"
@@ -24795,7 +24795,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6403",
+      "id": "CLM-3600",
       "wording": "The underlying settings, provider access and outcomes are unknown to this tool.",
       "sources": [
         "features/privacy-review/ui/index.tsx"
@@ -24811,7 +24811,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6404",
+      "id": "CLM-3601",
       "wording": "Removal may not happen.",
       "sources": [
         "features/privacy-review/ui/index.tsx"
@@ -24827,7 +24827,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6405",
+      "id": "CLM-3602",
       "wording": "For removal requests, check the original page and the search result separately.",
       "sources": [
         "features/privacy-review/ui/index.tsx"
@@ -24843,7 +24843,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6406",
+      "id": "CLM-3603",
       "wording": "Keep your review plan if you want a reminder.",
       "sources": [
         "features/privacy-review/ui/index.tsx"
@@ -24859,7 +24859,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6407",
+      "id": "CLM-3604",
       "wording": "Review again after changing a device, account or app version.",
       "sources": [
         "features/privacy-review/ui/index.tsx"
@@ -24875,7 +24875,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6408",
+      "id": "CLM-3605",
       "wording": "Draft adult practice · fictional choices only.",
       "sources": [
         "features/privacy-review/ui/index.tsx"
@@ -24891,7 +24891,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6409",
+      "id": "CLM-3606",
       "wording": "Rehearse a review of your own account, public page or a device you manage, never another person’s.",
       "sources": [
         "features/privacy-review/ui/index.tsx"
@@ -24907,7 +24907,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6410",
+      "id": "CLM-3607",
       "wording": "A tick records your choice only: it changes no setting, and removal may not happen.",
       "sources": [
         "features/privacy-review/ui/index.tsx"
@@ -24923,7 +24923,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6411",
+      "id": "CLM-3608",
       "wording": "Try the checklist with a fictional setup.",
       "sources": [
         "features/privacy-review/ui/index.tsx"
@@ -24955,7 +24955,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6413",
+      "id": "CLM-3609",
       "wording": "Keep account names, places and device details out of the checklist.",
       "sources": [
         "features/privacy-review/ui/index.tsx"
@@ -24971,7 +24971,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6414",
+      "id": "CLM-3610",
       "wording": "This is the recorded consultation date, not a provider update date, a device test or content approval.",
       "sources": [
         "features/privacy-review/ui/index.tsx"
@@ -24987,7 +24987,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6415",
+      "id": "CLM-3611",
       "wording": "The current version and availability have not been checked by this practice.",
       "sources": [
         "features/privacy-review/ui/index.tsx"
@@ -25003,7 +25003,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6416",
+      "id": "CLM-3612",
       "wording": "Review privacy settings",
       "sources": [
         "features/privacy-review/manifest.ts"
@@ -25019,7 +25019,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6417",
+      "id": "CLM-3613",
       "wording": "Unavailable or unknown",
       "fixedParts": [
         "To review",
@@ -25049,7 +25049,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6418",
+      "id": "CLM-3614",
       "wording": "Marked complete by you",
       "fixedParts": [
         "To review",
@@ -25069,7 +25069,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6419",
+      "id": "CLM-3615",
       "wording": "WhatsApp profile and group invitations",
       "fixedParts": [
         "Your own adult WhatsApp account on Android or iPhone when Settings has a Privacy menu. The app version is unknown here; menu names and availability may differ.",
@@ -25093,7 +25093,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6420",
+      "id": "CLM-3616",
       "wording": "App location on iPhone",
       "fixedParts": [
         "An iPhone you manage running iOS 26. Use the guide for your own iOS version if it differs.",
@@ -25117,7 +25117,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6421",
+      "id": "CLM-3617",
       "wording": "Google ad personalisation",
       "fixedParts": [
         "Your own signed-in adult Google Account on the web, where My Ad Centre shows a personalised ads control. The current web version and account availability are unknown here.",
@@ -25141,7 +25141,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6422",
+      "id": "CLM-3618",
       "wording": "A page or profile you control",
       "fixedParts": [
         "Public material about you on your own page, post or adult account that you manage. Review only your own exposure, never another person’s private information.",
@@ -25165,7 +25165,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6423",
+      "id": "CLM-3619",
       "wording": "Your information on another organisation’s site",
       "fixedParts": [
         "Personal information about you that you already know is published by a UK organisation. This checklist is for your own exposure.",
@@ -25189,7 +25189,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6424",
+      "id": "CLM-3620",
       "wording": "Your personal information in a Google Search result",
       "fixedParts": [
         "An existing Google Search result about you. Check Google’s eligibility and account requirements before using its routes.",
@@ -25213,7 +25213,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6425",
+      "id": "CLM-3621",
       "wording": "Nest Cam (indoor, wired)",
       "fixedParts": [
         "Your own Nest Cam (indoor, wired) in Google Home on Android or iPhone, where you manage the selected Home and the camera tile shows Audio. The app version and account availability are unknown here.",
@@ -25237,7 +25237,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6426",
+      "id": "CLM-3622",
       "wording": "Nest Mini speaker (2nd generation)",
       "fixedParts": [
         "The second-generation Google Nest Mini you manage, with a microphone switch on the side. Use your manual if the speaker differs.",
@@ -25261,7 +25261,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6427",
+      "id": "CLM-3623",
       "wording": "Samsung Smart TV advertising choices",
       "fixedParts": [
         "A UK Samsung Smart TV you manage that displays Privacy Choices or an advertising choice in device settings. Availability varies by model, year and region.",
@@ -25285,7 +25285,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6428",
+      "id": "CLM-3624",
       "wording": "Another smart device",
       "fixedParts": [
         "A connected device you are authorised to manage whose model or settings are outside the guides above.",
@@ -25309,7 +25309,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6429",
+      "id": "CLM-3625",
       "wording": "Account and phone settings",
       "fixedParts": [
         "Your public footprint",
@@ -25329,7 +25329,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6430",
+      "id": "CLM-3626",
       "wording": "WhatsApp privacy settings",
       "fixedParts": [
         "Apple’s iPhone guide for iOS 26",
@@ -25356,7 +25356,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6431",
+      "id": "CLM-3627",
       "wording": "Who can see this?",
       "sources": [
         "features/who-can-see-this/manifest.ts"
@@ -25372,7 +25372,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6432",
+      "id": "CLM-3628",
       "wording": "Practise choosing who can open a fictional file and spot a sharing mismatch.",
       "sources": [
         "features/who-can-see-this/manifest.ts"
@@ -25388,7 +25388,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6433",
+      "id": "CLM-3629",
       "wording": "This practice uses invented viewers and settings.",
       "sources": [
         "features/who-can-see-this/manifest.ts"
@@ -25404,7 +25404,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6434",
+      "id": "CLM-3630",
       "wording": "Real services can apply other rules, including access inherited from a folder.",
       "sources": [
         "features/who-can-see-this/manifest.ts"
@@ -25420,7 +25420,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6435",
+      "id": "CLM-3631",
       "wording": "One person's result only tells you what that person could open in the example.",
       "sources": [
         "features/who-can-see-this/manifest.ts"
@@ -25436,7 +25436,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6436",
+      "id": "CLM-3632",
       "wording": "This example reaches a different audience than intended.",
       "sources": [
         "features/who-can-see-this/ui/index.tsx"
@@ -25452,7 +25452,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6437",
+      "id": "CLM-3633",
       "wording": "Only the club organiser can open the file in this example.",
       "sources": [
         "features/who-can-see-this/ui/index.tsx"
@@ -25468,7 +25468,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
-      "id": "CLM-6438",
+      "id": "CLM-3634",
       "wording": "An adult runs this practice, on their own or alongside a young person.",
       "sources": [
         "features/who-can-see-this/ui/index.tsx"
