@@ -82,6 +82,8 @@ public class StoreRulesPlugin extends Plugin {
     public void openEmergency(PluginCall call) {
         getActivity().runOnUiThread(() -> {
             call.resolve();
+            // Help replaces the page: a queued lock screen must not overwrite emergency help or keep it hidden.
+            supersedeQueuedLock();
             getBridge().getWebView().loadUrl(getBridge().getLocalUrl() + "/emergency.html");
         });
     }
