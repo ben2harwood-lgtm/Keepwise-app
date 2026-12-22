@@ -8,7 +8,7 @@ import { AGE_BAND_LABELS, DEVICES, SPEND_RULES } from "../../lib/household/catal
 import { allActions, bandsToConfirm, buildPlan, checkInState, nextReview, yearlyCheckIn, type Pillar } from "../../lib/household/plan";
 import { modeLabel, modeOf, nightOf } from "../../lib/household/routine";
 import { DEVICE_STATE_WORDS, deviceStatuses, uncoveredDevices } from "../../lib/household/device-status";
-import { personLabel, type HouseholdMap, type PersonId } from "../../lib/household/state";
+import { personLabel, personPhrase, type HouseholdMap, type PersonId } from "../../lib/household/state";
 import { approved } from "../../lib/household/copy";
 import { YEARLY } from "../../lib/household/yearly-copy";
 import { AgeUpCards } from "./AgeUp";
@@ -97,8 +97,8 @@ export function Glance({ map, viewer, today, childCard = false, academy = EMPTY_
   const fuller = approved("yearly-check-in");
   const yearlyNow = fuller && yearlyCheckIn(map, today);
   const yearlyNext = fuller && yearlyCheckIn(map, checkIn.dueOn);
-  // No check-in is due, only a child's age group: Today asks that one question, as the household page does.
-  const ageGroup = fuller && !checkIn.due ? bandsToConfirm(map, today)[0] : undefined;
+  // No check-in is due, only a child's age group: Today asks about each one, as the household page does.
+  const ageGroups = fuller && !checkIn.due ? bandsToConfirm(map, today) : [];
   const name = (id: PersonId) => {
     const person = map.people.find(p => p.id === id);
     return person ? personLabel(map, person, viewer) : null;
@@ -136,9 +136,12 @@ export function Glance({ map, viewer, today, childCard = false, academy = EMPTY_
           <p className={styles.count}>{plan.done} of {plan.total} things done</p>
         </header>
         <progress className={styles.bar} max={Math.max(plan.total, 1)} value={plan.done} aria-hidden="true" />
-        {reviewDue ? <ol className={styles.steps}><li>
+        {ageGroups.length > 0 ? <ol className={styles.steps}>{ageGroups.map(p => <li key={p.k ?? p.id}>
           <NextLink href={home + "#check-in"}><StepIcon pillar="grow" />
-            <span><b>{ageGroup ? `Is ${personLabel(map, ageGroup, viewer).replace(/^Your /, "your ")} still age ${AGE_BAND_LABELS[ageGroup.ageBand!]}?` : yearlyNow ? YEARLY.heading : "Family check-in"}</b><small>{ageGroup ? YEARLY.ageGroup : yearlyNow ? YEARLY.minutes : "About 15 min · Everyone"}</small></span><span aria-hidden="true">→</span></NextLink>
+            <span><b>Is {personPhrase(map, p, viewer)} still age {AGE_BAND_LABELS[p.ageBand!]}?</b><small>{YEARLY.ageGroup}</small></span><span aria-hidden="true">→</span></NextLink>
+        </li>)}</ol> : reviewDue ? <ol className={styles.steps}><li>
+          <NextLink href={home + "#check-in"}><StepIcon pillar="grow" />
+            <span><b>{yearlyNow ? YEARLY.heading : "Family check-in"}</b><small>{yearlyNow ? YEARLY.minutes : "About 15 min · Everyone"}</small></span><span aria-hidden="true">→</span></NextLink>
         </li></ol> : plan.thisWeek.length > 0 ? <ol className={styles.steps}>
           {plan.thisWeek.map(a => {
             const owner = a.owner ? name(a.owner) : null;

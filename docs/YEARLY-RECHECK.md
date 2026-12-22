@@ -20,7 +20,7 @@ age group or a new phone needs nothing here: step 1 already asks, and the plan f
 ## Finishing, and age groups on their own
 
 "We've done our check-in" always finishes it, answered or not, and takes the adult to the top of the card, where it says so.
-A child's age group that still needs an answer is then one question on the closed card and on Today. It no longer opens the
+A child's age group that still needs an answer is then a question on the closed card, on Today and, when nothing else is left, under This week. It no longer opens the
 whole check-in. When a check-in is due, the dashboard card says so instead of showing a past date.
 
 ## Ticks

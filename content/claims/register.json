@@ -44069,7 +44069,7 @@
     },
     {
       "id": "CLM-416-009",
-      "wording": "One question · About 1 min",
+      "wording": "Time for your family check-in",
       "sources": [
         "lib/household/yearly-copy.ts"
       ],
@@ -44084,7 +44084,7 @@
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
-        "Time for your family check-in"
+        "About 1 min"
       ]
     }
   ]

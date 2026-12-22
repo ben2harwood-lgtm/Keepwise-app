@@ -26,7 +26,7 @@ export function CheckIn({ map, plan, today, save, onEdit, onConfirmed }: {
   /** After the adult confirms a child's band: leads into that child's rules review (components/household/AgeUp.tsx). */
   onConfirmed?: (id: Person["id"]) => void;
 }) {
-  const { label } = useViewer(map);
+  const { label, phrase } = useViewer(map);
   const state = checkInState(map, today);
   const [open, setOpen] = useState(false);
   const [note, setNote] = useState("");
@@ -75,7 +75,7 @@ export function CheckIn({ map, plan, today, save, onEdit, onConfirmed }: {
   ];
 
   const ageGroups = bands.map((p) => <div key={p.id} className={styles.row}>
-    <span className={styles.rowLabel}>Is {label(p).replace(/^Your /, "your ")} still age {AGE_BAND_LABELS[p.ageBand!]}?</span>
+    <span className={styles.rowLabel}>Is {fuller ? phrase(p) : label(p)} still age {AGE_BAND_LABELS[p.ageBand!]}?</span>
     <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => { if (save(confirmBand(map, p.id, today))) onConfirmed?.(p.id); }}>Yes, still right</button>
     <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => onEdit(p.id)}>Change it</button>
   </div>);
@@ -105,10 +105,10 @@ export function CheckIn({ map, plan, today, save, onEdit, onConfirmed }: {
     {fuller && <p role="status" className={styles.small} style={{ marginTop: 0 }}>{finished}</p>}
     {!showSteps ? <>
       {ageGroups}
-      <p style={{ marginTop: 0 }}>
-        {state.last && !finished ? `Last done ${formatDay(state.last)}. ` : ""}{yearlyNext ? <>Next one on {formatDay(state.dueOn)}. {Y.next}</>
+      {!finished && <p style={{ marginTop: 0 }}>
+        {state.last ? `Last done ${formatDay(state.last)}. ` : ""}{yearlyNext ? <>Next one on {formatDay(state.dueOn)}. {Y.next}</>
           : <>Next one on {formatDay(state.dueOn)}: fifteen minutes together to keep the plan current.</>}
-      </p>
+      </p>}
       <div className={`${styles.row} ${styles.noPrint}`}>
         <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => calendar(state.dueOn)}>Add it to your calendar</button>
         <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => { setOpen(true); setFinished(""); if (fuller) keep({ ...(ticks ?? startTicks(map, today)), open: true }); }}>Start one now</button>
