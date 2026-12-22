@@ -62,6 +62,12 @@ describe("finding a guide by name", () => {
     expect(findGuides(slugs, "you").slice(0, 3)).toEqual(["youtube", "youtube-kids", "youtube-supervised"]);
   });
 
+  it("sends parents to Amazon's usual help address", () => {
+    const urls = getPlatformCatalogue().map(({ source }) => source.providerUrl).filter((url) => url?.includes("amazon"));
+    expect(urls).toHaveLength(2);
+    for (const url of urls) expect(url).toMatch(/^https:\/\/www\.amazon\.co\.uk\/gp\/help\/customer\/display\.html\?nodeId=[A-Z0-9]+$/);
+  });
+
   it("links to free guides that exist", () => {
     for (const slug of FREE_GUIDES) expect(existsSync(`content/guides/${slug}.mdx`)).toBe(true);
   });
