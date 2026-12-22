@@ -73,7 +73,7 @@ function createAuthClient(url: string, key: string, signal?: AbortSignal): Supab
 export async function verifyProviderIdentity(client: SupabaseClient, token: string): Promise<VerifiedIdentity | null> {
   const { data, error } = await client.auth.getUser(token);
   if (error) {
-    if (error.status && error.status < 500 && error.status !== 429) return null;
+    if (error.status && error.status >= 400 && error.status < 500 && error.status !== 429) return null;
     throw new Error("auth_unavailable");
   }
   const user = data.user;
