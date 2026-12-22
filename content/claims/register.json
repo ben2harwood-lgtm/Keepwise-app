@@ -13590,7 +13590,7 @@
     },
     {
       "id": "CLM-9621",
-      "wording": "Mentions gift cards or crypto. Genuine organisations don't ask to be paid this way.",
+      "wording": "Mentions gift cards or crypto. Scammers often ask to be paid this way.",
       "sources": ["components/check-anything/CheckAnything.tsx"],
       "surfaces": ["/library/check"],
       "kind": "boundary",
@@ -13702,7 +13702,7 @@
     },
     {
       "id": "CLM-9629",
-      "wording": "Asks about a payment or charge you may not know about. Check it in your banking app or on the back of your card, not through this message.",
+      "wording": "Asks about a payment or charge you may not know about. Check it in your banking app, or call the number on the back of your card.",
       "sources": ["components/check-anything/CheckAnything.tsx"],
       "surfaces": ["/library/check"],
       "kind": "boundary",
@@ -13716,7 +13716,7 @@
     },
     {
       "id": "CLM-9630",
-      "wording": "Uses a famous name or a \"mentor\" to sell an investment. Famous people don't endorse these.",
+      "wording": "Uses a famous name or a \"mentor\" to sell an investment. Scammers often fake these.",
       "sources": ["components/check-anything/CheckAnything.tsx"],
       "surfaces": ["/library/check"],
       "kind": "boundary",
@@ -25893,6 +25893,20 @@
         "The first hour",
         "Find official help"
       ]
+    },
+    {
+      "id": "CLM-FOLLOWUP-001",
+      "wording": "If someone is in danger, or a crime is happening right now, call <span className={styles.number}>999</span>.",
+      "sources": ["app/first-hour/page.tsx"],
+      "surfaces": ["/first-hour"],
+      "kind": "boundary",
+      "evidence": "The top line of /first-hour, word for word as PR 374 merged it (d4797f5a) and unchanged on ultimate since. Ben signed off that page's wording in PR 374 on 21 Dec 2026. Registered in its source form (the span only styles the number; the visible text is \"If someone is in danger, or a crime is happening right now, call 999.\") so other pages can reuse it exactly.",
+      "scope": "Urgent band at the top of /first-hour. Signposting only.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The page, official guidance or service availability changes."
     }
   ]
 }
