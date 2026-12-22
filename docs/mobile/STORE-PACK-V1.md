@@ -29,7 +29,7 @@ Checker off.
 | Apple 4.2 minimum functionality | Low to medium with the full offering. A web view of a website is the classic rejection. | Ship the native features first (Face ID lock, widgets, offline pages, local reminders). Reviewer note lists them. Never submit the bare shell. |
 | Apple 3.1.1 in-app purchase | **High.** The app opens member courses and the member library, which are paid for on the website. 3.1.1 says unlocking "access to premium content" must use in-app purchase. The free-companion exception, 3.1.3(f), names only paid web tools "for VoIP, Cloud Storage, Email Services, or Web Hosting", with no "such as", so KeepWise does not fit it. No other part of 3.1.3 fits (section 2a). | **Decided 22 Dec (Ben, card): Plan B1.** The membership goes on sale as an Apple in-app subscription on iPhone and iPad (brief A7, built by the bridge, critical). The iPhone app follows in early February; Android and the website launch in late January. The 6 Jan early submission is dropped. |
 | Apple 5.1.1(v) account deletion | Required because the app lets people sign in to an account. | In-app route to `/account/delete` (built). Verify on devices with a test account. |
-| Apple 2.1 reviewer access | Reviewers can't read an inbox for sign-in codes. | PR 321 (merged) gives one synthetic reviewer account with a fixed, expiring code. Create it a day before submission and paste it in App Review Information. |
+| Apple 2.1 reviewer access | Reviewers can't read an inbox for sign-in codes. | PR 321 (merged) gives one synthetic reviewer account with a fixed, expiring code. Create it a day before submission and paste it in App Review Information. Apple also needs a second account that has a membership (A7, see 2b). |
 | Apple 2.3 accurate metadata | Listing must match the build. | LISTING.md drops any section whose feature isn't live. |
 | Apple Kids category, Play Families policy | Content is about children but the app is for adults. Choosing Kids or a child audience brings strict ads, data and parental-gate rules. | Apple: not Kids category, no "Made for Kids". Play target audience: 18 and over only; "not designed for children"; accounts are adult-only (privacy notice says so). |
 | Age rating | Emergency and guide pages name sextortion, grooming and self-harm services. | Answer honestly: mature or suggestive themes and medical or treatment information, infrequent. Expect Apple 13+, Play PEGI 12 or Teen. |
@@ -138,8 +138,10 @@ Apple submission needs **two demo accounts**, both listed in App Review Informat
 the purchase screen shows and can be used in the sandbox, and one with a membership, so the reviewer can open
 member content (a member never sees the purchase screen). Name in the note which account does what. Today there is one
 reviewer sign-in (`lib/auth/reviewer.ts`), with no membership: A7 must add the second one, re-grant its
-membership whenever it is recreated after a deletion, and allow sandbox purchases only for reviewer accounts.
-Check both before every submission.
+membership whenever it is recreated after a deletion, and accept sandbox purchases only from reviewer accounts and a
+named list of internal test accounts (the TestFlight testers in step 12 and the test iPhone in step 13). Apple reviews
+purchases in the sandbox even on the production build, so the server must accept them from the reviewer accounts
+during review. Check both before every submission.
 
 ## 4. Privacy answers (pre-filled, provisional)
 
@@ -293,9 +295,10 @@ then re-attest, and ship a new iOS build with a matching manifest, before sharin
 8. Offline plan (A4): open the plan, go offline, reopen the app: the plan reads with the "Saved on this phone" note.
 9. Widgets (A5): add all three; Who to contact buttons open the confirm-and-call sheet; the code word widget never
    shows the word; check-in shows the right days.
-10. Delete my account: offline note when offline; online, the deletion flow completes and signs out. With a
-    Apple subscription (A7), the page offers both "delete now" and deletion at the end of the paid period (Apple
-    requires the "delete now" choice), with the warning that Apple billing must be cancelled in Apple's settings
+10. Delete my account: offline note when offline; online, the deletion flow completes and signs out. With an
+    Apple subscription (A7), the page offers both "delete now" and deletion at the end of the paid period (our
+    choice: Apple requires that deletion can be started in the app and that people are told how billing and
+    cancellation work), with the warning that Apple billing must be cancelled in Apple's settings
     shown first. Test both. A web member today gets scheduled deletion only; a "delete now" choice for them is a
     pending follow-up in the membership thread. Test it once it lands.
 11. Light and dark mode, largest text size, VoiceOver or TalkBack on home and Who to contact: everything reads
