@@ -1,0 +1,68 @@
+{
+  "topic": "friendship-and-belonging",
+  "appliesTo": "Mostly children and teenagers aged about nine to eighteen, with some studies of young adults. Where the country is stated it is mostly the United States, with one study from Denmark. Several studies are old or small, and we read only the published summaries.",
+  "answers": [
+    {
+      "heading": "Does time online help or harm my child's friendships?",
+      "certainty": "limited",
+      "why": "These are mostly snapshot surveys that cannot show which comes first, one is from before social media apps, and the camp study was small and not randomised.",
+      "text": "Chatting online with friends they already knew was linked with closer friendships, and more screen time in nine and ten year olds went with slightly better peer relationships. Young adults who used social media most felt most isolated. A small study found preteens got better at reading faces after five screen-free days at camp.",
+      "claims": [
+        "valkenburg-2007-online-communication-friend-closeness-1",
+        "paulich-2021-abcd-screen-time-1",
+        "primack-2017-social-media-isolation-young-adults-1",
+        "uhls-2014-screen-free-camp-1"
+      ]
+    },
+    {
+      "heading": "Do likes and comparing themselves with others affect how teenagers feel?",
+      "certainty": "limited",
+      "why": "The likes finding was repeated across experiments, but in a simulated app over a short time, and the comparison finding comes from one survey.",
+      "text": "Teenagers randomly given few likes in a test felt more rejected and lower in mood, and those already bullied at school were most affected. Using social media to compare themselves and seek feedback was linked with more low mood, especially for girls. Some teenagers described working hard to look popular online.",
+      "claims": [
+        "lee-2020-fewer-likes-1",
+        "lee-2020-fewer-likes-2",
+        "nesi-2015-social-comparison-feedback-seeking-1",
+        "yau-2019-teen-self-presentation-norms-1"
+      ]
+    },
+    {
+      "heading": "Can online spaces give young people support and a sense of belonging?",
+      "certainty": "limited",
+      "why": "The studies describe what young people said or pool snapshot surveys, several used self-selected groups, and none tested whether online support changes how they feel later.",
+      "text": "LGBTQ+ young people described finding support, information and community online, especially when cut off at home. Support from others online was linked with higher self-esteem but not clearly with less depression. Game streams and online chat worked as places to hang out, and socially anxious young people valued them for sharing personal things.",
+      "claims": [
+        "craig-2021-lgbtq-social-media-benefits-1",
+        "fish-2020-lgbtq-online-support-pandemic-1",
+        "zhou-2022-online-social-support-1",
+        "hamilton-2014-twitch-communities-ethnography-1",
+        "valkenburg-2007-online-communication-friend-closeness-2"
+      ]
+    },
+    {
+      "heading": "Are chatbots good company for lonely teenagers?",
+      "certainty": "limited",
+      "why": "This is a single Danish survey at one point in time, collected before the newest companion apps became popular.",
+      "text": "Teenagers who turned to chatbots for support were lonelier and felt less supported by people. Lonely teenagers may seek out chatbots, so this does not show that chatbots cause loneliness.",
+      "claims": [
+        "herbener-2025-chatbot-loneliness-danish-2"
+      ]
+    }
+  ],
+  "differ": {
+    "text": "Some surveys linked time online with closer friendships or better peer relationships, while another linked heavy social media use with feeling isolated. The studies looked at different ages and different kinds of use, and the benefit appeared mainly when young people talked with friends they already knew.",
+    "claims": [
+      "valkenburg-2007-online-communication-friend-closeness-1",
+      "paulich-2021-abcd-screen-time-1",
+      "primack-2017-social-media-isolation-young-adults-1"
+    ]
+  },
+  "uncertainty": "Nobody can yet say whether time online changes friendships and belonging, or whether lonelier or more sociable young people simply use it differently. Little of this research covers today's apps or companion chatbots.",
+  "forYou": {
+    "text": "Ask your child who they talk to most online, and encourage chatting with friends they already know from school or clubs.",
+    "why": "Online chatting was linked with closer friendships only for young people who mainly talked with existing friends rather than strangers. This comes from one older survey, so treat it as a sensible step rather than a proven one."
+  },
+  "changeMind": "Studies that follow the same children over several years and record who they talk to online and how, including with chatbots, alongside how connected they feel.",
+  "checkedOn": "2026-12-21",
+  "register": "CLM-6426"
+}

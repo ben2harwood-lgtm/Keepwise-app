@@ -73,7 +73,7 @@ it("requires exact approval for each line, including the reason for certainty", 
     { ...first, headline: first.headline + "!" },
     { ...first, caveats: [...first.caveats!, "Unregistered limit"] },
     { ...first, claims: [claim, pending.claims[0]] },
-    { ...first, claims: [{ ...claim, certaintyWhy: "Unregistered reason" }] },
+    { ...first, claims: [{ ...claim, certainty: "limited" as const, certaintyWhy: "Unregistered reason" }] },
     { ...first, claims: [] },
   ]) expect(renderToStaticMarkup(<StudyCard source={source} />)).toBe("");
 });

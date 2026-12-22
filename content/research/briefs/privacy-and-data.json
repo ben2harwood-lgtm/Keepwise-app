@@ -1,0 +1,42 @@
+{
+  "topic": "privacy-and-data",
+  "appliesTo": "Children from about age six to their late teens, their parents, and the apps they use. The studies are international, with a few from the UK and the US, and we read only the abstracts.",
+  "answers": [
+    {
+      "heading": "Do children's apps track them?",
+      "certainty": "limited",
+      "why": "Two very large automated scans agree, but they tested Android apps only, several years ago, before newer rules for children's apps.",
+      "text": "Most apps scanned contained third-party trackers, and apps aimed at children were among the worst. Most popular free children's apps tested in the US may have broken US children's privacy law, mainly through tracking tools built into them. Apps may have changed since.",
+      "claims": ["binns-2018-app-third-party-tracking-1", "binns-2018-app-third-party-tracking-2", "reyes-2018-childrens-apps-tracking-1", "reyes-2018-childrens-apps-tracking-2"]
+    },
+    {
+      "heading": "Do children understand how their data is used?",
+      "certainty": "limited",
+      "why": "Two small studies that talked with children, one in UK schools, and a map of the research that found few studies of young children.",
+      "text": "Children as young as six could spot risks like oversharing or using their real name, but knew less about tracking and in-game promotions. Older children mostly thought of privacy as what they tell friends and family, and misunderstood how schools and companies collect and use their data.",
+      "claims": ["zhao-2019-young-children-privacy-risks-1", "stoilova-2020-digital-by-default-1", "stoilova-2021-privacy-evidence-map-1"]
+    },
+    {
+      "heading": "Do parental control and tracking apps carry privacy risks?",
+      "certainty": "limited",
+      "why": "One technical test of products from several years ago, some of which may have been fixed since, and one small self-selected survey of parents.",
+      "text": "A technical test found security and privacy flaws were widespread in parental control tools, including ways family data could leak or an attacker could take control. Parents in a small survey disagreed about whether tracking children is sensible family logistics or surveillance.",
+      "claims": ["ali-2020-parental-control-security-risks-1", "mavoa-2023-parents-child-tracking-attitudes-1"]
+    },
+    {
+      "heading": "Do digital skills help teenagers?",
+      "certainty": "limited",
+      "why": "One review of snapshot surveys, so it shows links, not causes, and few of its studies looked at harm directly.",
+      "text": "Among teenagers, stronger digital skills were linked with more benefits online, and skill at judging information was linked with the best outcomes. Stronger skills were also indirectly linked with more exposure to online risks, but not clearly with harm.",
+      "claims": ["livingstone-2023-digital-skills-outcomes-review-1", "livingstone-2023-digital-skills-outcomes-review-2"]
+    }
+  ],
+  "uncertainty": "Little research includes young children or looks at how companies, rather than friends, use children's data. Much of the app testing is several years old, so nobody can say how far apps have changed since.",
+  "forYou": {
+    "text": "With a younger child, look together at what a new app asks to know and whether it shows adverts. With a teenager, talk about how companies, not just friends, collect and use what they share.",
+    "why": "Young children could spot oversharing but missed tracking and in-game promotions, and older children thought about privacy mainly in terms of friends and family. The step itself is our suggestion, and no study here tested it."
+  },
+  "changeMind": "Recent tests of the apps UK children use, and studies that check whether teaching children about data changes what they do.",
+  "checkedOn": "2026-12-21",
+  "register": "CLM-6415"
+}

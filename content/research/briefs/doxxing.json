@@ -1,0 +1,35 @@
+{
+  "topic": "doxxing",
+  "appliesTo": "Secondary school students in Hong Kong, adults in online experiments, posts on a few doxing sites, and a small group of parent bloggers. None of the studies is from the UK.",
+  "answers": [
+    {
+      "heading": "How common is doxing among teenagers?",
+      "certainty": "limited",
+      "why": "One survey in a single city, read as an abstract. It did not measure the harm to the people targeted.",
+      "text": "In one survey of secondary school students in Hong Kong, just over one in ten said they had taken part in doxing. Girls more often looked for social details about others, while boys more often looked for identifying details and where someone lives.",
+      "claims": ["chen-2019-adolescent-doxing-1", "chen-2019-adolescent-doxing-2"]
+    },
+    {
+      "heading": "Why do people dox others?",
+      "certainty": "limited",
+      "why": "One study of three sites over a few months and two short online experiments with adults, all read as abstracts. None looked at children's behaviour.",
+      "text": "On the sites studied, justice and revenge were the motives given most often. In experiments, adults saw online harassment as more deserved when the target had done wrong, and seeing someone step in made it seem less justified. Platform anti-abuse efforts were linked with fewer victims closing or restricting their accounts.",
+      "claims": ["snyder-2017-doxing-measured-2", "blackwell-2018-harassment-perceived-justified-1", "blackwell-2018-harassment-perceived-justified-2"]
+    },
+    {
+      "heading": "Does what parents share online matter?",
+      "certainty": "limited",
+      "why": "Interviews with a small group of parent bloggers, who are not typical parents. The study describes their dilemmas, not any effect on children.",
+      "text": "Parent bloggers struggled with the fact that writing about their own parenting made parts of their children's lives public. Nobody has measured what this means for the children later.",
+      "claims": ["blum-ross-2017-sharenting-1"]
+    }
+  ],
+  "uncertainty": "We have very little research on doxing, none of it from the UK and none following children over time. Nobody can yet say how many UK children are targeted or how it affects them.",
+  "forYou": {
+    "text": "Talk with your teenager about keeping their address and school off public profiles, and about not joining in when others hunt down someone's details, even if that person seems to deserve it.",
+    "why": "Among students who doxed, boys were more likely than girls to look for where someone lives, and adults judged harassment as more deserved when the target had done wrong, though seeing someone step in reduced that. The step itself is our suggestion, and no study here tested it."
+  },
+  "changeMind": "UK studies of how often children are doxed, who does it, and what helps those targeted.",
+  "checkedOn": "2026-12-21",
+  "register": "CLM-6414"
+}

@@ -1,0 +1,70 @@
+{
+  "topic": "extremism-and-misogyny",
+  "appliesTo": "Mostly adults and online posts, with a few studies of teenagers in Finland, London and several other countries. Most data are from the US and Europe, some are several years old, and we read only the abstracts.",
+  "answers": [
+    {
+      "heading": "How often do young people come across hateful material online?",
+      "certainty": "limited",
+      "why": "These are snapshot surveys from a handful of countries, one of them only of Facebook users, and the data are now several years old.",
+      "text": "In a Finnish survey of teenage Facebook users, most had seen hateful material and about one in five had been targeted by it. Seeing it was linked with being very active online, weaker family ties and being victimised offline. How much young people saw differed between countries, possibly linked to laws against hate speech.",
+      "claims": [
+        "oksanen-2014-online-hate-young-finns-1",
+        "oksanen-2014-online-hate-young-finns-2",
+        "hawdon-2017-online-hate-four-nations-1"
+      ]
+    },
+    {
+      "heading": "Do recommendations lead people towards extreme videos?",
+      "certainty": "limited",
+      "why": "None of these studies looked at children. They used different methods, from automated profiles to tracked adult browsing, and some had support from Google or co-authors from Microsoft Research.",
+      "text": "The research disagrees. Among US adults, a small group watched most extreme videos, often after subscribing, and researchers found little evidence that recommendations explained this. An automated test found such suggestions were rare at each step but reached many test profiles, and some accounts that commented on milder channels later commented on more extreme ones.",
+      "claims": [
+        "chen-2023-youtube-subscriptions-extremist-channels-1",
+        "chen-2023-youtube-subscriptions-extremist-channels-2",
+        "hosseinmardi-2021-youtube-radical-content-consumption-1",
+        "hosseinmardi-2021-youtube-radical-content-consumption-2",
+        "haroon-2023-youtube-recommendation-audit-1",
+        "haroon-2023-youtube-recommendation-audit-2",
+        "ribeiro-2020-youtube-radicalisation-audit-1"
+      ]
+    },
+    {
+      "heading": "Why might misogynist influencers appeal to boys?",
+      "certainty": "limited",
+      "why": "This rests on one small focus group in one city and two German experiments with adults that measured willingness to share, not actual sharing.",
+      "text": "In a small London study, some boys aged thirteen and fourteen saw a misogynist influencer's videos as jokes, and researchers thought his advice on dating and money helped sexist ideas appeal. German experiments found people rated videos with stronger stories as more persuasive, whether the videos were extremist or challenged extremism.",
+      "claims": [
+        "haslop-2024-teen-boys-misogynist-influencer-1",
+        "haslop-2024-teen-boys-misogynist-influencer-2",
+        "frischlich-2019-narrative-persuasion-1"
+      ]
+    },
+    {
+      "heading": "What do these online groups say?",
+      "certainty": "limited",
+      "why": "These are analyses of posts from a few forums whose writers' ages were unknown.",
+      "text": "Studies of posts in online forums found some blamed women or defended violence, and one group used stories about who was to blame to justify violence. The posts cannot show who would act on these ideas.",
+      "claims": [
+        "o-malley-2022-incel-subculture-posts-1",
+        "baele-2021-incel-violent-worldview-1"
+      ]
+    }
+  ],
+  "differ": {
+    "text": "An automated test and a study of comment histories suggest recommendations can put problematic channels in front of many test profiles, and that some commenters went on to more extreme channels. Studies that tracked real adults found such viewing was concentrated in a small group who often subscribed or arrived through links from elsewhere. The likely reason is method: test profiles and comments show what can happen, while browsing data shows what people actually watched.",
+    "claims": [
+      "haroon-2023-youtube-recommendation-audit-2",
+      "ribeiro-2020-youtube-radicalisation-audit-1",
+      "chen-2023-youtube-subscriptions-extremist-channels-1",
+      "hosseinmardi-2021-youtube-radical-content-consumption-2"
+    ]
+  },
+  "uncertainty": "Nobody can say yet how many UK children see extreme or misogynist content, or whether seeing it changes what they believe or do.",
+  "forYou": {
+    "text": "If your child, especially a boy of about twelve or older, mentions an influencer who blames women or another group, ask together how the influencer makes money and what he wants viewers to believe.",
+    "why": "Boys in a London study saw a misogynist influencer's videos as jokes, and researchers thought his practical advice helped the ideas appeal. The step itself is our suggestion, and no study here tested it."
+  },
+  "changeMind": "Studies that follow UK children over time to measure what extreme or misogynist content they see and whether their views change, or trials of ways to help them question it.",
+  "checkedOn": "2026-12-21",
+  "register": "CLM-6409"
+}

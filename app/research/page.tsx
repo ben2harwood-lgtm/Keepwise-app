@@ -8,8 +8,9 @@ import { HubBand } from "../../components/research/HubBand";
 import { HubSearch, type SearchItem } from "../../components/research/HubSearch";
 import { Strength } from "../../components/research/Strength";
 import { checkedLabel } from "../../components/topics/PlatformEntryPage";
-import { CERTAINTY, G2_CLEARED, KIND_NAMES, LEGAL_STATUS, getChanges, getDigests, getLibrarySources, getSources, type Certainty, type LegalStatus, type SourceKind } from "../../lib/research/library";
+import { CERTAINTY, G2_CLEARED, KIND_NAMES, LEGAL_STATUS, getChanges, getLibrarySources, getSources, type Certainty, type LegalStatus, type SourceKind } from "../../lib/research/library";
 import { THEMES } from "../../lib/research/topics";
+import { approvedDigests } from "../../lib/research/briefs";
 import { AGE_NAMES, DIGEST_TOPIC, themeName, FILTER_AGES, certaintyMix, evidenceMap, getTopic, publicTopics, studyAges, topicHasPage, topicStudies } from "../../lib/research/hub";
 import { legal } from "../../lib/legal";
 import trust from "../../components/trust/Trust.module.css";
@@ -31,7 +32,7 @@ function heat(n: number, max: number): number {
 /** /research: the research hub home (docs/research/HUB.md). Data: content/research/. */
 export default function ResearchLibrary() {
   const today = new Date().toISOString().slice(0, 10);
-  const digests = getDigests();
+  const digests = approvedDigests();
   const library = getLibrarySources();
   const drafts = digests.filter((d) => d.approval.status !== "approved").length;
   const email = legal.supportEmail !== "to be confirmed" ? legal.supportEmail : null;
@@ -123,27 +124,29 @@ export default function ResearchLibrary() {
             </ul>
           </section>
 
-          <section className={styles.section} aria-labelledby="big-h">
-            <p className={styles.kicker}>The big questions</p>
-            <h2 id="big-h" className={styles.h2}>Short answers, with how sure we can be</h2>
-            <ul className={styles.grid}>
-              {digests.map((d) => {
-                const first = d.answers[0];
-                const topic = getTopic(DIGEST_TOPIC[d.slug] ?? "");
-                return (
-                  <li key={d.slug}>
-                    <Link className={styles.question} href={`/research/${d.slug}`}>
-                      {topic && <span className={styles.eyebrow}>{topic.name}</span>}
-                      <h3 className={styles.questionTitle}>{d.question}</h3>
-                      {first && <p>{first.text}</p>}
-                      {first && <Strength certainty={first.certainty} kind={first.kind} onDark />}
-                      <p>{d.approval.status === "approved" ? "Approved" : "Draft"} · Checked <time dateTime={d.checkedOn}>{checkedLabel(d.checkedOn)}</time></p>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
+          {digests.length > 0 && (
+            <section className={styles.section} aria-labelledby="big-h">
+              <p className={styles.kicker}>The big questions</p>
+              <h2 id="big-h" className={styles.h2}>Short answers, with how sure we can be</h2>
+              <ul className={styles.grid}>
+                {digests.map((d) => {
+                  const first = d.answers[0];
+                  const topic = getTopic(DIGEST_TOPIC[d.slug] ?? "");
+                  return (
+                    <li key={d.slug}>
+                      <Link className={styles.question} href={`/research/${d.slug}`}>
+                        {topic && <span className={styles.eyebrow}>{topic.name}</span>}
+                        <h3 className={styles.questionTitle}>{d.question}</h3>
+                        {first && <p>{first.text}</p>}
+                        {first && <Strength certainty={first.certainty} kind={first.kind} onDark />}
+                        <p>{d.approval.status === "approved" ? "Approved" : "Draft"} · Checked <time dateTime={d.checkedOn}>{checkedLabel(d.checkedOn)}</time></p>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          )}
 
           <section className={styles.section} aria-labelledby="map-h">
             <p className={styles.kicker}>Evidence map</p>
