@@ -72,7 +72,7 @@ export const FOUR_NATION_WORDS: Record<NonNullable<BullyingRecord["nation"]>, st
 type ByNation = Record<NonNullable<BullyingRecord["nation"]>, string>;
 /** What the school can be expected to do. */
 export const SCHOOL_DUTY: ByNation = {
-  england: "Every state school must have a behaviour policy that includes how it prevents bullying. Its head teacher can also act on bullying that happens outside school. Ask for the policy.",
+  england: "Every state school must have a behaviour policy that covers bullying. Its head teacher can also act on bullying that happens outside school. Ask for the policy.",
   wales: "Welsh Government guidance says schools should act when online bullying affects a child's wellbeing, even outside school hours. Ask for the anti-bullying policy.",
   scotland: "Ask for the school's anti-bullying policy, and ask the school to record what has happened.",
   ni: "Every school funded by the government must have an anti-bullying policy. It may not be able to act on everything that happens online outside school, so ask for the policy and what it can do.",
