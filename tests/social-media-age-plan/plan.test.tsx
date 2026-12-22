@@ -293,6 +293,15 @@ describe("when the household map changes after the plan is saved", () => {
     expect(savePlan(first, today, (current) => current)[MAP_SLICE]).toBe(first[MAP_SLICE]);
     expect(savePlan({}, today, (current) => current)).toEqual({ [PLAN_SLICE]: emptyPlan() });
   });
+  it("keeps that link for children added or left out after the plan was first saved", () => {
+    const slices = { ...on(grown), [PLAN_SLICE]: emptyPlan() };
+    const [one, two] = newOnMap(emptyPlan(), slices, today).children;
+    const saved = savePlan(slices, today, (current) => leaveOutChild(addMapChild(current, one.child), two.child.from!));
+    const plan = readSlice(saved[PLAN_SLICE])!;
+    for (const tag of [plan.children[0].from, plan.leftOut![0]]) expect(tag).toMatch(/^[a-z0-9]{8}$/);
+    expect(newOnMap(plan, saved, today)).toEqual({ apps: [], children: [] });
+    expect(bandLabels(plan, saved)).toEqual(["13 to 14"]);
+  });
   it("still offers a child added after the only one was cleared", () => {
     const slices = on(grown);
     const both = planFromMap(slices, today)!;

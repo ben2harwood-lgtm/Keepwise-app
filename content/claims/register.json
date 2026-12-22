@@ -44449,7 +44449,7 @@
       "sources": ["features/social-media-age-plan/plan.ts"],
       "surfaces": ["/library/x/social-media-age-plan"],
       "kind": "sources",
-      "evidence": "Our guides to TikTok, Instagram, Discord and Reddit each give 13 as that app's age limit, with the app's own page as their source (content/guides/tiktok-family-pairing.mdx, instagram-teen-accounts.mdx, discord-family-center.mdx, reddit-for-teens.mdx). The app pages weren't reopened for this line.",
+      "evidence": "lib/first-phone/facts.ts records 13 as the minimum age for TikTok, Instagram, Snapchat and Discord, each with the app's own terms or help page as its source. Those pages weren't reopened for this line.",
       "scope": "Member tool KW136, switched off. Adult-held. Sensitive: legal. Ben reads it, after an outside check.",
       "owner": "KW136/social-media-age-plan",
       "status": "pending-ben",
@@ -45697,6 +45697,18 @@
     {
       "id": "CLM-412-149",
       "wording": "Add to the plan",
+      "sources": ["features/social-media-age-plan/ui/planner.tsx"],
+      "surfaces": ["/library/x/social-media-age-plan"],
+      "kind": "boundary",
+      "evidence": "Label, instruction or ordinary family advice in the plan. See tests/social-media-age-plan/plan.test.tsx.",
+      "scope": "Member tool KW136, switched off. Adult-held. Routine.",
+      "owner": "KW136/social-media-age-plan",
+      "status": "pending-ben",
+      "withdrawWhen": "The rules are approved, changed or dropped, a source page changes, or the wording changes."
+    },
+    {
+      "id": "CLM-412-150",
+      "wording": "Don’t add this",
       "sources": ["features/social-media-age-plan/ui/planner.tsx"],
       "surfaces": ["/library/x/social-media-age-plan"],
       "kind": "boundary",

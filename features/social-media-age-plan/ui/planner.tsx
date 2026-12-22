@@ -67,7 +67,7 @@ function FoldedStep(props: StepProps) {
 function NewOnMap({ news, ready, count, change, onAnswer }: { news: MapNews; ready: boolean; count: number; change: Change; onAnswer: (added?: number) => void }) {
   const row = (key: string, text: string, about: string, add: Parameters<Change>[0], leave: Parameters<Change>[0], show?: number) => <li key={key}>
     <p>{text}</p>
-    <div className={styles.actions}>{([["Add to the plan", add, show], ["Leave out", leave, undefined]] as const).map(([label, updater, added]) =>
+    <div className={styles.actions}>{([["Add to the plan", add, show], ["Don’t add this", leave, undefined]] as const).map(([label, updater, added]) =>
       <button key={label} type="button" className="button button-secondary" style={memberButton} disabled={!ready}
         onClick={() => { change(updater); onAnswer(added); }}>{label}<span className={styles.hidden}>: {about}</span></button>)}</div>
   </li>;

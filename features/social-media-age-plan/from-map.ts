@@ -85,13 +85,22 @@ export function newOnMap(state: PlanState, slices: Slices, today: string): MapNe
 }
 
 /**
- * Every change to the plan goes through here. The first save gives everyone on the map their lasting tag in the same
- * write, as sharing would do later: a number can be reused, so a plan that remembered numbers would lose its children.
+ * Every change to the plan goes through here. A save also gives everyone on the map their lasting tag, as sharing would
+ * do later, and swaps it in for any number-and-day tag the plan holds: once tagged, those numbers no longer match.
  */
 export function savePlan<T>(slices: Readonly<Record<string, T>>, today: string, updater: (plan: PlanState) => PlanState): Record<string, T | StoredMap | PlanState> {
-  const map = slices[PLAN_SLICE] === undefined ? readHouseholdMap(slices[MAP_SLICE]) : null;
-  const next = map ? { ...slices, [MAP_SLICE]: tagEveryone(map) } : slices;
-  return { ...next, [PLAN_SLICE]: updater(currentPlan(next, today)) };
+  const plan = updater(currentPlan(slices, today));
+  const map = readHouseholdMap(slices[MAP_SLICE]);
+  if (!map) return { ...slices, [PLAN_SLICE]: plan };
+  const tagged = tagEveryone(map);
+  const before = childrenOnMap(slices).children;
+  const lasting = new Map(before.map(({ person, ref }) => [ref, tagged.people.find(({ id }) => id === person.id)!.k!]));
+  const swap = (ref: string) => lasting.get(ref) ?? ref;
+  return { ...slices, [MAP_SLICE]: tagged, [PLAN_SLICE]: {
+    ...plan,
+    children: plan.children.map((child) => child.from ? { ...child, from: swap(child.from) } : child),
+    ...(plan.leftOut && { leftOut: plan.leftOut.map(swap) }),
+  } };
 }
 
 /** "11 to 12", so a parent can tell which child is which. Nothing once the child has left the map. */
