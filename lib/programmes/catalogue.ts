@@ -552,7 +552,7 @@ function travel(): ProgrammeStep[] {
 /* ---------- A new console ---------- */
 
 const CONSOLE_TOOL: Record<ConsoleId, string> = {
-  playstation: "Family management on your PlayStation account, or the PlayStation App",
+  playstation: "Family management on your PlayStation account, or the PlayStation Family app",
   xbox: "the Xbox Family Settings app",
   switch: "the Nintendo Switch Parental Controls app",
   "pc-games": "Steam Families, or the family settings in each launcher",
