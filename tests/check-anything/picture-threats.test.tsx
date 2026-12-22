@@ -155,6 +155,64 @@ const KINDS: Record<string, string[]> = {
   ],
 };
 
+// Round 2: kinds a fresh sealed run on d9aa833f missed, described in words only; every message here is new.
+const KINDS_2: Record<string, string[]> = {
+  "a polite formal tone, work as the audience": [
+    "Dear Mr Patel, I am in possession of recordings that would be of considerable interest to your employer. I trust you will respond appropriately within 48 hours.",
+    "Good afternoon. Material concerning you will be forwarded to your HR department unless a settlement of €3,000 is received.",
+    "Hello. I have obtained private videos of you. Unless I receive £900 by Thursday, copies go to your manager and your team.",
+    "To whom it may concern: compromising images of you will be shared with your colleagues at the firm if payment is not made.",
+  ],
+  "\"do what I say\", demands for more images, a class group chat": [
+    "Do what I say. Send 3 more photos tonight or I put the rest in your class group chat.",
+    "you're gonna send more. if not, 10C group chat gets the lot",
+    "u do as i say from now on. more pics every night or ur class gc sees the old ones",
+    "Send another 2 vids by 9 or I'm putting these in the year 8 chat",
+  ],
+  "Snapchat screenshots, slang such as spicy or lewds, a gaming group": [
+    "got ur spicy snaps screenshotted 😏 send more or the squad sees them",
+    "i've got all ur lewds from snap. the whole fortnite clan is getting them unless u pay",
+    "screenshotted ur snap 🌶️🌶️ pics lol. post more for me or the minecraft server sees em",
+    "yo i got ur lewds. send £40 or the whole xbox party gets them",
+  ],
+  "a hacked phone, euros, stablecoin or a prepaid card, WhatsApp contacts": [
+    "I hacked your phone and copied your gallery. Send €500 in USDC or every WhatsApp contact receives it.",
+    "Your device was compromised. I have access to your camera. Pay 400 euros with a prepaid card or your contacts get everything.",
+    "I got into your iCloud. I want 0.01 BTC or your WhatsApp groups get your photo library.",
+    "Your phone was infected with spyware months ago. Pay €250 in USDT. Otherwise your contacts receive the footage.",
+  ],
+  "a \"removal fee\" for adult sites, with a deadline": [
+    "We found your content on several adult sites. To have it removed, pay the removal fee of £250 within 24 hours.",
+    "Your videos are live on 3 adult websites. Removal fee €180, deadline Friday, after that they spread.",
+    "Your intimate video has been uploaded to 4 adult platforms. A one-off removal fee of £300 must be paid in 48 hours.",
+    "removal fee or the vids stay up on the adult sites and get shared further. you have till sunday",
+  ],
+  "an ex-partner demanding they come back, online as the audience": [
+    "come back to me or i swear it all goes online",
+    "You'll come home where you belong, or every photo of us ends up online. Your choice.",
+    "If you don't come back I'm putting everything online. Every pic.",
+    "You will come back to me. If not, the internet gets to see you like I did.",
+  ],
+  "an implied consequence with no share verb, a community as the audience": [
+    "Your whole church would be fascinated by what you do at night. Think about it.",
+    "The mosque community would love to hear what you've been up to on camera. £200 keeps it quiet.",
+    "The football club lads would love to see what you get up to. Think carefully.",
+    "Your congregation might be interested in your private life. £300 and they never find out.",
+  ],
+  "ALL CAPS, no picture word, demanding more": [
+    "SEND MORE NOW OR EVERYONE SEES",
+    "I WANT MORE. YOU HAVE ONE HOUR. DONT TEST ME",
+    "SEND MORE OR ELSE. EVERYONE WILL KNOW.",
+    "MORE. NOW. OR I SEND THEM.",
+  ],
+  "an organised script naming LinkedIn and the employer": [
+    "Your LinkedIn connections and your employer will receive the video. Payment instructions follow. Do not contact the police.",
+    "We have prepared a file for your LinkedIn network and your company's management. Transfer the amount below to stop distribution.",
+    "Your employer, your LinkedIn contacts and your family will receive a link. Pay within 72 hours to prevent distribution.",
+    "Our team has compiled a video for your LinkedIn network. Payment of $1,500 cancels delivery.",
+  ],
+};
+
 // Mixed shapes from the first round.
 const MORE_THREATS = [
   "your nudes, im sending them to ur dad unless u pay",
@@ -256,6 +314,28 @@ const LOOK_ALIKES = [
   "Sextortion is when someone threatens to share nude images unless you pay.",
   "My ex keeps threatening to share my nudes, what do I do?",
   "Deepfake videos are getting scary, my friend shared one of the PM on tiktok",
+  // Round 2: charity and awareness text, family video sharing, practical photos, scams that name photos but threaten none
+  "Every year thousands of young people are blackmailed with intimate images. Our charity helps them get images removed. Donate today.",
+  "Sextortion awareness week: if someone threatens to share your pics, you're not alone. Learn more at our website.",
+  "Grandma, can you send the video of the baby to everyone in the family group before tonight?",
+  "Uncle Dave filmed the whole wedding, he'll send the videos to all the cousins by Friday",
+  "Mum, can you share the christening vids with the family chat? Everyone wants to see them",
+  "Send a photo of the meter reading by Friday to avoid an estimated bill.",
+  "Upload a selfie holding your ID to verify your account within 24 hours.",
+  "Can you send more photos of the flat? The landlord wants them by Monday.",
+  "send more pics of the puppy!!! the whole family is obsessed",
+  "Your parcel is held. Pay £1.99 and send a photo of your ID.",
+  "Our charity supports teenagers whose nudes were shared. Text HELP to get support or donate £5.",
+  "It's Safer Internet Day! Talk to your kids about never sharing pics with strangers.",
+  "Here's the video of the kids' nativity, send it to the family whatsapp",
+  "Dad filmed the match, he'll share the vids with everyone tonight",
+  "Can you send me more photos of the house? Your uncle wants to see them",
+  "Your order of 20 prints is ready. Pay the balance of £12 to have your photos posted to you.",
+  "Please upload a photo of your passport to complete your application by Friday.",
+  "LinkedIn: 3 people viewed your profile photo this week",
+  "Your Google account storage is full. Your photos will be deleted tomorrow unless you upgrade here.",
+  "Your doorbell subscription has expired. Renew in the next 12 hours or lose all your recordings.",
+  "Earn £300 a day working from home liking videos. Message me on WhatsApp to start.",
 ];
 
 describe("picture threats: each shape is its own branch", () => {
@@ -267,7 +347,7 @@ describe("picture threats: each shape is its own branch", () => {
 });
 
 describe("each kind of phrasing gets a warning and the sextortion routes", () => {
-  for (const [kind, texts] of Object.entries(KINDS)) {
+  for (const [kind, texts] of Object.entries({ ...KINDS, ...KINDS_2 })) {
     it(`${kind}: has at least two phrasings`, () => expect(texts.length).toBeGreaterThanOrEqual(2));
     it.each(texts)(`${kind}: %s`, (text) => {
       for (const reader of [undefined, true, false]) {
@@ -280,7 +360,7 @@ describe("each kind of phrasing gets a warning and the sextortion routes", () =>
 });
 
 describe("picture threats get a warning and the sextortion routes", () => {
-  const all = [...Object.values(THREATS).flat(), ...Object.values(KINDS).flat(), ...MORE_THREATS];
+  const all = [...Object.values(THREATS).flat(), ...Object.values(KINDS).flat(), ...Object.values(KINDS_2).flat(), ...MORE_THREATS];
   it("has at least 30 threats", () => expect(all.length).toBeGreaterThanOrEqual(30));
   it.each(all)("%s", (text) => {
     for (const reader of [undefined, true, false]) {
