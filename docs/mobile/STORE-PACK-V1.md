@@ -139,8 +139,10 @@ Cloudflare logs are off and the retention terms), and a test account confirms wh
 
 Recommended answers (21 Dec, revised after two reviews). Rule used: when a data item could fit a label, declare it.
 Decision (22 Dec): the 6 Jan build goes in with household sharing held off (PR 384), but these full answers and
-the full privacy manifest are kept, so sharing can be switched on later on the server without a new build or a
-second attestation. Both stores allow declaring data an app may collect. Everything below is linked to the account and none is used for tracking.
+the full privacy manifest are kept, so sharing can be switched on later by a website release (the sharing PR
+removes `lib/sync/held.ts`), without a new app build or a second attestation. No store review sees that release,
+so the gate below is the only check. Neither store penalises declaring data the app is built to collect;
+under-declaring is what breaks the rules. Everything below is linked to the account and none is used for tracking.
 
 How each item was placed (Apple: developer.apple.com/app-store/app-privacy-details; Google: Play Console
 Help "Provide information for Google Play's Data safety section", both read 21 Dec). Google purpose names are
@@ -218,7 +220,8 @@ Google Play Data safety:
   **Gate before sharing is switched on for app users:** the list shown before those buttons (`WhatIsShared` in
   `components/sync/SharingApp.tsx`) does not yet name each browser's short code and waiting or approved status,
   the household membership end date, or that adults approved later by someone else also see these details.
-  Three lines are drafted and go to Ben with the other sharing lines; they must be live first.
+  Three lines are drafted and go to Ben with the other sharing lines; they must be live first. The sharing PR's
+  checklist must carry this gate, so it can't be missed when the switch happens away from the stores.
 - Encrypted in transit: yes.
 - Deletion: yes, in the app and at https://keepwise.uk/account/delete. That page already says a running
   membership must end first (deletion can be scheduled for the end of the paid period) and that minimal payment
