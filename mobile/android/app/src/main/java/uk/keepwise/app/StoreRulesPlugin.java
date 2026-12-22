@@ -78,6 +78,8 @@ public class StoreRulesPlugin extends Plugin {
         if (course != null && course >= 0 && course <= 10) saveCourse(course);
         getActivity().runOnUiThread(() -> {
             call.resolve();
+            // Home replaces the page: a queued lock screen must not overwrite Home or keep it hidden.
+            supersedeQueuedLock();
             getBridge().getWebView().loadUrl(getBridge().getLocalUrl() + "/index.html");
         });
     }
@@ -252,6 +254,23 @@ public class StoreRulesPlugin extends Plugin {
             JSObject response = new JSObject();
             response.put("available", available());
             response.put("enabled", enabled());
+            call.resolve(response);
+        });
+    }
+
+    // A4: true only while the lock is in force and has been passed in this session. Off, unavailable or locked:
+    // false, so a switched-off lock never opens the plan offline. Only the boolean, and only to the bundled pages
+    // or the KeepWise site.
+    @PluginMethod public void householdUnlocked(PluginCall call) {
+        getActivity().runOnUiThread(() -> {
+            String page = view().getUrl();
+            if (page == null || !(page.startsWith(getBridge().getLocalUrl() + "/") ||
+                    page.startsWith(getContext().getString(R.string.keepwise_site) + "/"))) {
+                call.reject("Not available here");
+                return;
+            }
+            JSObject response = new JSObject();
+            response.put("unlocked", session.unlocked && enabled());
             call.resolve(response);
         });
     }
