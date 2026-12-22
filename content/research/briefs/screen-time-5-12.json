@@ -1,0 +1,73 @@
+{
+  "topic": "screen-time-5-12",
+  "appliesTo": "Children from about five to twelve. Most studies are from the United States, with others from Ireland and across Europe, plus international reviews, and we read the abstracts only.",
+  "answers": [
+    {
+      "heading": "Is more screen time linked with my child's mood and behaviour?",
+      "certainty": "limited",
+      "why": "Many studies and several reviews agree on a small average link, but results varied widely between studies and almost none could show cause.",
+      "text": "Children who spent longer on screens had slightly more behaviour and emotional difficulties on average. The links were small, and in one large study family income mattered more than screen time. More screen time also went with better friendships in that study.",
+      "claims": [
+        "eirich-2022-behaviour-problems-1",
+        "nagata-2024-screen-time-mental-health-abcd-1",
+        "nagata-2025-social-media-depression-early-adolescence-1",
+        "paulich-2021-abcd-screen-time-1",
+        "hinkley-2014-idefics-media-wellbeing-1",
+        "stiglic-2019-review-of-reviews-1",
+        "liu-2016-screen-time-depression-dose-response-1",
+        "tandon-2021-activity-screens-mental-health-pandemic-2"
+      ]
+    },
+    {
+      "heading": "Is there a right number of hours a day?",
+      "certainty": "limited",
+      "why": "Few studies tested specific limits, and the estimates that exist come from surveys that cannot set a target for one child.",
+      "text": "No clear daily limit has been found. A review of reviews found the evidence for any particular threshold was weak. Researchers argue that what children do on screens, and how, matters as well as how long.",
+      "claims": [
+        "stiglic-2019-review-of-reviews-2",
+        "liu-2016-screen-time-depression-dose-response-2",
+        "k-2020-screen-time-mayhem-1",
+        "aap-2026-digital-ecosystems-policy-2",
+        "aap-2026-digital-ecosystems-policy-1"
+      ]
+    },
+    {
+      "heading": "Does it matter what they do on screens?",
+      "certainty": "mixed",
+      "why": "Good studies point in different directions for the same activity, such as gaming, and they measured different outcomes.",
+      "text": "Results differ by activity. One review found no clear link between overall screen time and school results, but more TV and gaming went with slightly lower scores. A large US study linked more gaming with slightly bigger gains on thinking tests. Researchers suggest looking for apps with a clear learning goal that get children talking.",
+      "claims": [
+        "adelantado-renau-2019-academic-performance-1",
+        "sauce-2022-digital-media-intelligence-1",
+        "nagata-2024-screen-time-mental-health-abcd-2",
+        "hinkley-2014-idefics-media-wellbeing-1",
+        "hirsh-pasek-2015-educational-apps-pillars-1"
+      ]
+    },
+    {
+      "heading": "Does getting a phone early matter?",
+      "certainty": "limited",
+      "why": "One Irish study that followed the same children over time, and phones then were less capable than today's.",
+      "text": "Irish researchers found no clear overall link between getting a phone earlier and wellbeing at thirteen. Girls who got phones earlier scored slightly lower on some measures of behaviour and how they saw their school ability.",
+      "claims": [
+        "dempsey-2020-early-phone-ownership-ireland-1",
+        "dempsey-2020-early-phone-ownership-ireland-2"
+      ]
+    }
+  ],
+  "differ": {
+    "text": "Studies disagree about gaming. One review linked it with slightly lower school scores, while a US study that followed children for two years linked it with slightly bigger gains on thinking tests. They measured different things, school results against test scores, and used different designs.",
+    "claims": [
+      "adelantado-renau-2019-academic-performance-1",
+      "sauce-2022-digital-media-intelligence-1"
+    ]
+  },
+  "uncertainty": "Nobody can yet say whether screens cause the small differences seen, or whether children who are already struggling use screens more. Much of the research also predates today's apps and short videos.",
+  "forYou": {
+    "text": "Rather than counting hours alone, ask your child what they do on screens and check that sleep, play and time moving still fit into the day.",
+    "why": "No clear daily limit has been found and links with mood and behaviour were small. US doctors' advice notes that apps built to hold attention can push out movement and sleep."
+  },
+  "changeMind": "Trials that change how children aged five to twelve use screens and measure mood, behaviour and learning over a year or more.",
+  "checkedOn": "2026-12-21",
+  "register": "CLM-6401"
+}

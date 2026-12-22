@@ -1,0 +1,74 @@
+{
+  "topic": "algorithms-and-feeds",
+  "appliesTo": "Mostly adults in the United States, studied through Facebook, YouTube and Twitter data, often around elections. A few smaller studies covered teenagers in the US, China and elsewhere. We read only the abstracts or summary pages.",
+  "answers": [
+    {
+      "heading": "Do feeds keep showing young people more of the same?",
+      "certainty": "limited",
+      "why": "The review mixed surveys, interviews, computer models and platform tests, with few studies that followed young people over time. The Facebook study measured adults during one US election, and Meta staff worked on it with the company paying the running costs.",
+      "text": "Often, yes. A review of studies of young people found feeds tended to show more of the same views, and some young people noticed but found it hard to change what they saw. Among US adults on Facebook, most of what people saw came from like-minded sources.",
+      "claims": [
+        "ahmmad-2025-filter-bubbles-youth-1",
+        "nyhan-2023-facebook-like-minded-sources-1"
+      ]
+    },
+    {
+      "heading": "Does changing the feed change what people think?",
+      "certainty": "limited",
+      "why": "These were large trials, but all came from the same US election project, in which Meta staff took part and the company paid the running costs. They involved adults only, lasted three months, and could have missed small or slower changes.",
+      "text": "Not in the trials found so far. Switching adults to a newest-first feed sharply cut their time on the apps, and removing shared posts cut how much political news they saw. Neither change, nor cutting posts from like-minded sources, made a clear difference to political attitudes over three months.",
+      "claims": [
+        "guess-2023-feed-algorithm-experiment-1",
+        "guess-2023-feed-algorithm-experiment-2",
+        "guess-2023-facebook-reshares-removed-1",
+        "guess-2023-facebook-reshares-removed-2",
+        "nyhan-2023-facebook-like-minded-sources-2"
+      ]
+    },
+    {
+      "heading": "Do likes and strong emotions shape what gets seen and shared?",
+      "certainty": "limited",
+      "why": "The teenage study was a single small lab task. The sharing studies counted public posts on Twitter and Facebook, mostly by writers of unknown age, and cannot show why people shared them.",
+      "text": "In a small lab study, teenagers were more likely to like photos that already had many likes, including photos of risky behaviour such as drinking. Studies of public posts, mostly by writers of unknown age, found that false news, posts mixing moral judgement with emotion, and posts mentioning political opponents were shared more often.",
+      "claims": [
+        "sherman-2016-power-of-the-like-1",
+        "vosoughi-2018-false-news-spreads-faster-1",
+        "brady-2017-moral-emotion-spread-1",
+        "rathje-2021-out-group-animosity-engagement-1"
+      ]
+    },
+    {
+      "heading": "Do recommendations push people towards extreme videos?",
+      "certainty": "limited",
+      "why": "None of these studies looked at children. They used very different methods, from automated test profiles to comment histories and tracked adult browsing, and some had support from Google or co-authors from Microsoft Research.",
+      "text": "The studies disagree. An automated test found suggestions from problematic channels were rare at each step but reached many test profiles, and some commenters moved from milder to more extreme channels. Studies of real adult viewers found a small group watched most such videos, often after subscribing, and little evidence that recommendations explained the pattern.",
+      "claims": [
+        "haroon-2023-youtube-recommendation-audit-1",
+        "haroon-2023-youtube-recommendation-audit-2",
+        "ribeiro-2020-youtube-radicalisation-audit-1",
+        "chen-2023-youtube-subscriptions-extremist-channels-1",
+        "chen-2023-youtube-subscriptions-extremist-channels-2",
+        "hosseinmardi-2021-youtube-radical-content-consumption-1",
+        "hosseinmardi-2021-youtube-radical-content-consumption-2"
+      ]
+    }
+  ],
+  "differ": {
+    "text": "An automated test and a study of comment histories suggest recommendations can put problematic channels in front of many test profiles, and that some commenters went on to more extreme channels. Studies that tracked real adults found such viewing was concentrated in a small group who often subscribed or arrived through links from elsewhere. The likely reason is method: test profiles and comments show what can happen, while browsing data shows what people actually watched.",
+    "claims": [
+      "haroon-2023-youtube-recommendation-audit-2",
+      "ribeiro-2020-youtube-radicalisation-audit-1",
+      "chen-2023-youtube-subscriptions-extremist-channels-1",
+      "chen-2023-youtube-subscriptions-extremist-channels-2",
+      "hosseinmardi-2021-youtube-radical-content-consumption-2"
+    ]
+  },
+  "uncertainty": "Almost none of this research looked at what children's own feeds show them. Whether feeds change how young people think or feel over months or years is unknown.",
+  "forYou": {
+    "text": "With a child of about eleven or older, scroll their feed together now and then, pause on the next suggestion, and look at how to hide suggestions they don't want.",
+    "why": "Young people in the review noticed their feeds repeating similar views but found it hard to change them, and the automated test showed unwanted suggestions can reach many profiles even when they are rare. The step itself is our suggestion, and no study here tested it."
+  },
+  "changeMind": "Studies of children's own accounts, ideally trials that change what feeds show and follow young people for longer than a few months, run independently of the platforms.",
+  "checkedOn": "2026-12-21",
+  "register": "CLM-6407"
+}

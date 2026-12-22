@@ -3,13 +3,13 @@
   "order": 6,
   "shelf": "older-relatives",
   "question": "What helps older relatives avoid scams?",
-  "appliesTo": "Older adults and the family members who help them. The review is UK-led and draws on international studies; the Age UK programme ran in England and Wales.",
+  "appliesTo": "Older adults and the family members who help them. The review is UK-led and draws on international studies; the Age UK programme ran in England and Wales, and the email experiment was outside the UK.",
   "answers": [
     {
       "heading": "What makes some older people more likely to be caught out?",
       "certainty": "limited",
       "why": "One review explains likely mechanisms; it doesn't test them.",
-      "text": "The research suggests possible reasons, such as isolation, health problems that affect thinking or mood, valuable assets that may attract scammers, less confidence with online security, and how convincing the scam is.",
+      "text": "One review suggests possible reasons, such as isolation, health problems that affect thinking or mood, valuable assets that may attract scammers, less confidence with online security, and how convincing the scam is.",
       "claims": [
         "burton-risk-factors"
       ]
@@ -18,7 +18,7 @@
       "heading": "What actually prevents losses?",
       "certainty": "limited",
       "why": "The studies here measure calls blocked, confidence or caution, not money lost.",
-      "text": "These studies didn't establish a reduction in money lost. Call blockers stopped nearly all suspected scam calls on the participating lines where they were active. In one email experiment, training made people more cautious without making them better at telling genuine emails from fraudulent ones.",
+      "text": "These studies didn't establish a reduction in money lost. In one Age UK programme, call blockers stopped nearly all suspected scam calls on the participating lines where they were active. In one email experiment, people who had training labelled more emails as scams but got no better at telling genuine emails from fraudulent ones.",
       "claims": [
         "burton-only-awareness",
         "ageuk-call-blockers",
@@ -27,7 +27,7 @@
     }
   ],
   "uncertainty": "The studies we found don't show which kind of help reduces the money older people lose to scams.",
-  "implication": "Set up practical steps together, such as a call blocker and an agreed person to call before paying anyone.",
+  "implication": "We suggest setting up practical steps together, such as a call blocker and an agreed person to call before paying anyone. The studies here didn't measure whether these steps reduce money lost.",
   "evidence": [
     {
       "claims": [

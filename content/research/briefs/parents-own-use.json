@@ -1,0 +1,67 @@
+{
+  "topic": "parents-own-use",
+  "appliesTo": "Parents and their children, mostly babies, toddlers and primary-age children, with some studies of young teenagers and of adults generally. The studies come from the United States, Europe, Canada and Australia, and we read the abstracts only.",
+  "answers": [
+    {
+      "heading": "Does my own screen use shape my child's?",
+      "certainty": "limited",
+      "why": "One large US survey of young teenagers at a single point in time, plus a workgroup review. Families differ in many ways, so it cannot show cause.",
+      "text": "In a large US survey, parents' own screen use was linked with more screen time and more problem use in young teenagers. A review of the research also lists parents' own media use among the things that shape children's.",
+      "claims": [
+        "nagata-2025-media-parenting-practices-1",
+        "coyne-2017-parenting-and-digital-media-review-1"
+      ]
+    },
+    {
+      "heading": "Does my phone get in the way of time with my child?",
+      "certainty": "limited",
+      "why": "Several small studies point the same way, but most were short lab tasks or watched a few families once. One used all-day recordings of a single Australian group.",
+      "text": "Parents who used a phone during time with their young children were seen to start fewer interactions with them, and babies often became upset when a parent stopped responding to look at a phone. In Australian homes, more screen time was linked with fewer words between adults and toddlers. Parents asked to use their phones more felt more distracted and less connected to their children.",
+      "claims": [
+        "radesky-2015-mothers-phones-structured-task-2",
+        "radesky-2014-caregiver-phones-meals-1",
+        "stockdale-2020-phone-still-face-infants-1",
+        "brushe-2024-parent-child-talk-1",
+        "kushlev-2019-smartphones-distract-parents-1"
+      ]
+    },
+    {
+      "heading": "Is it linked with my child's behaviour?",
+      "certainty": "limited",
+      "why": "Two small surveys in which parents rated both their own use and their child's behaviour, and a review of observational studies with small links. The link could run either way.",
+      "text": "Parents who reported more interruptions from their devices also reported more behaviour difficulties in their young children. Caregivers using screens during daily routines were linked with poorer social and emotional outcomes in children. A child's behaviour might also lead a parent to turn to their phone.",
+      "claims": [
+        "mcdaniel-2018-technoference-behaviour-1",
+        "sundqvist-2020-family-technoference-behaviour-1",
+        "mallawaarachchi-2024-screen-use-contexts-2"
+      ]
+    },
+    {
+      "heading": "What about sharing photos of my child online?",
+      "certainty": "limited",
+      "why": "Two small studies, one of interviews with parent bloggers and one of public photos. They describe dilemmas, not effects on children.",
+      "text": "Parent bloggers struggled with the fact that sharing their own parenting made parts of their children's lives public. Public family photos mostly showed an ideal happy family, and researchers noted a tension between showing good parenting and managing a child's identity.",
+      "claims": [
+        "blum-ross-2017-sharenting-1",
+        "le-2017-instagram-family-snapshot-1",
+        "le-2017-instagram-family-snapshot-2"
+      ]
+    }
+  ],
+  "differ": {
+    "text": "Lab studies differ on how much a brief phone interruption matters. Babies often got upset when a parent looked at a phone, but in another study they could still copy actions after a short texting break, and a paper questionnaire distracted mothers as much as a phone did. The likely reason is that the studies measured different things, and being distracted may matter more than the device itself.",
+    "claims": [
+      "stockdale-2020-phone-still-face-infants-1",
+      "konrad-2021-texting-imitation-learning-1",
+      "konrad-2021-mother-child-phone-interruption-1"
+    ]
+  },
+  "uncertainty": "Nobody can yet say whether everyday parental phone use has lasting effects on children. Most studies are small, short or based on parents' own reports, and none here is clearly from the UK.",
+  "forYou": {
+    "text": "Pick a few times each day, such as meals, play and bedtime with a young child, when your phone goes out of reach with alerts off, and ask before sharing photos of an older child.",
+    "why": "Across several small studies, parents on a phone responded less to their young children, and sharing raised dilemmas about the child's own story."
+  },
+  "changeMind": "Studies that follow UK families over time and measure parents' phone use directly, or trials of phone-free family time that track children's behaviour and language.",
+  "checkedOn": "2026-12-21",
+  "register": "CLM-6429"
+}

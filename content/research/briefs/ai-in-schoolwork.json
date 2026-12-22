@@ -1,0 +1,84 @@
+{
+  "topic": "ai-in-schoolwork",
+  "appliesTo": "Mostly university students and adults, with a smaller number of trials in secondary schools. The research is international, most of it lasted weeks rather than years, and we read abstracts only.",
+  "answers": [
+    {
+      "heading": "Can AI tools help children learn?",
+      "certainty": "mixed",
+      "why": "Reviews of many studies found a benefit, but they disagree on its size, most studies were short and with university students, and positive results are more likely to be published.",
+      "text": "Sometimes. Reviews found a boost to learning, from small to large, and tutors built around good teaching, or guided by teachers, did well in trials. But the boost shrank once missing negative studies were allowed for, and some tests may have measured the AI's work rather than the student's.",
+      "claims": [
+        "laun-2025-chatbots-education-meta-1",
+        "laun-2025-chatbots-education-meta-2",
+        "wu-2024-chatbots-learning-meta-1",
+        "deng-2025-chatgpt-learning-review-1",
+        "de-2025-ai-tutoring-nigeria-1",
+        "kestin-2025-ai-tutor-rct-1",
+        "wang-2024-tutor-copilot-trial-1",
+        "meyer-2024-llm-feedback-writing-1",
+        "pardos-2024-chatgpt-maths-hints-1",
+        "li-2026-chatgpt-critical-creative-thinking-1"
+      ]
+    },
+    {
+      "heading": "Can using AI for homework get in the way of learning?",
+      "certainty": "limited",
+      "why": "Several randomised trials point the same way, but most were with university students, on one task or subject, over a short time. The survey studies only show links.",
+      "text": "It can. In a trial with secondary school maths students, those given an open chatbot did better while they had it, then worse than students who never had it once it was taken away. A tutor designed to give hints rather than answers largely avoided the drop. University studies found similar signs of leaning on the tool rather than learning from it.",
+      "claims": [
+        "bastani-2025-ai-without-guardrails-1",
+        "bastani-2025-ai-without-guardrails-2",
+        "fan-2025-metacognitive-laziness-1",
+        "darvishi-2024-ai-assistance-student-agency-1",
+        "stadler-2024-llm-vs-search-inquiry-1",
+        "li-2026-chatgpt-critical-creative-thinking-2",
+        "zhai-2024-over-reliance-ai-dialogue-1",
+        "gerlich-2025-cognitive-offloading-1",
+        "abbas-2024-chatgpt-students-procrastination-2",
+        "tao-2026-genai-school-risks-1",
+        "tao-2026-genai-school-risks-2"
+      ]
+    },
+    {
+      "heading": "How many children use AI for schoolwork?",
+      "kind": "survey",
+      "why": "Surveys describe what children say they do. The UK figure comes from a charity's summary page, and the teenage survey was done early, before use grew.",
+      "text": "Schoolwork is one of the main reasons UK children use AI chatbots, and in one survey of teenagers use rose with age. Teenagers who find planning and focusing harder rated AI as more useful for getting assignments done.",
+      "claims": [
+        "internet-matters-2025-me-myself-and-ai-1",
+        "klarin-2024-adolescents-genai-schoolwork-1",
+        "klarin-2024-adolescents-genai-schoolwork-2"
+      ]
+    },
+    {
+      "heading": "Can teachers tell when work was written by AI?",
+      "certainty": "limited",
+      "why": "Two tests agree, but both checked the tools available a few years ago, and detectors change.",
+      "text": "Not reliably. Tests found AI-writing detectors were inaccurate and easy to fool, and they often wrongly flagged writing by people whose first language is not English.",
+      "claims": [
+        "weber-wulff-2023-ai-text-detectors-tested-1",
+        "weber-wulff-2023-ai-text-detectors-tested-2",
+        "liang-2023-ai-detectors-non-native-writers-1"
+      ]
+    }
+  ],
+  "differ": {
+    "text": "Reviews pooling many studies found AI helped learning, while several trials found students did better with AI but learned no more, or did worse once it was taken away. The likely reason is that many studies measured work done with the AI's help, while the trials that took the tool away measured what students could do on their own.",
+    "claims": [
+      "laun-2025-chatbots-education-meta-1",
+      "wu-2024-chatbots-learning-meta-1",
+      "deng-2025-chatgpt-learning-review-1",
+      "bastani-2025-ai-without-guardrails-1",
+      "fan-2025-metacognitive-laziness-1",
+      "darvishi-2024-ai-assistance-student-agency-1"
+    ]
+  },
+  "uncertainty": "Almost no studies have followed school pupils for more than a few weeks, so nobody knows how everyday AI use for homework affects learning over years.",
+  "forYou": {
+    "text": "For secondary school homework, encourage your child to ask the AI for hints or to check an answer they have already worked out, not to produce the answer, and ask them to explain the work back to you in their own words.",
+    "why": "In a trial with secondary school students, a tutor that gave hints rather than answers largely avoided the drop seen with an open chatbot, and a review of school studies pointed to valuing the process over the finished product."
+  },
+  "changeMind": "Trials with school pupils that last a term or longer and test what they can do without the AI, comparing open chatbots with tools designed to give hints.",
+  "checkedOn": "2026-12-21",
+  "register": "CLM-6419"
+}
