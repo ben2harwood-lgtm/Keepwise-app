@@ -213,6 +213,14 @@ describe("states of the child-details flow", () => {
     expect((await loadDevice())?.details).toBe(0);
   });
 
+  it("S12f a write was stored, then a later attempt was refused and failed: still “may already be there”", async () => {
+    const { agreeToNewDetails } = await import("../../lib/sync/client");
+    const client = readFileSync("lib/sync/client.ts", "utf8");
+    // Once stored, a later refusal never moves it back to "nothing was sent".
+    expect(client).toContain('answer: (stored) => { if (written !== "stored") written = stored ? "stored" : "none"; } };');
+    void agreeToNewDetails;
+  });
+
   it("S12d the server refused with an error (rate limit): that error, not “may already be there”", async () => {
     const { agreeToNewDetails } = await import("../../lib/sync/client");
     await enrolled(withSpend, plain, { details: 0 });

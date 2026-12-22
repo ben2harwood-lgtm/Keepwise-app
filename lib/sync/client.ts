@@ -609,7 +609,7 @@ export async function agreeToNewDetails(schema: MemberSchema): Promise<SyncStatu
     // "stored" once the server took it. A write the server answered with a refusal (ok: false, rate limit, any
     // error it sent) wrote nothing, so it goes back to "none" and a later failure says what it says.
     let written: "none" | "out" | "stored" = "none";
-    const track: SendTrack = { out: () => { written = "out"; }, answer: (stored) => { written = stored ? "stored" : "none"; } };
+    const track: SendTrack = { out: () => { written = "out"; }, answer: (stored) => { if (written !== "stored") written = stored ? "stored" : "none"; } };
     const status = await syncOnce(schema, true, track).catch((error: unknown) => {
       // A clear that couldn't finish keeps its own message: it says what to do next.
       if (written === "none" || (error instanceof SyncProblem && error.message === "clear_incomplete")) throw error;
