@@ -42479,38 +42479,6 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
-      "id": "CLM-3873",
-      "wording": "Every adult and browser that has access or is waiting to join, with a partly hidden email, each browser’s short code, and the date they joined or asked to join.",
-      "sources": [
-        "components/sync/SharingApp.tsx"
-      ],
-      "surfaces": [
-        "/library/household/sharing"
-      ],
-      "kind": "privacy",
-      "evidence": "lib/sync/client.ts openContents and readContents throw record_rejected before the plan they read is merged, shown or sent; tests/sync/cleared.test.ts (a record that can't be opened).",
-      "scope": "Sharing screen, when the household's plan arrives but can't be opened or read in this browser. Shown only once sharing is open, which needs every row in the notice group approved.",
-      "owner": "KW-352/sharing-details",
-      "status": "withdrawn",
-      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
-    },
-    {
-      "id": "CLM-3874",
-      "wording": "If an adult’s member library access comes from the household, they see the date it runs until, but not whose membership it is.",
-      "sources": [
-        "components/sync/SharingApp.tsx"
-      ],
-      "surfaces": [
-        "/library/household/sharing"
-      ],
-      "kind": "privacy",
-      "evidence": "lib/sync/client.ts openContents and readContents throw record_rejected before the plan they read is merged, shown or sent; tests/sync/cleared.test.ts (a record that can't be opened).",
-      "scope": "Sharing screen, when the household's plan arrives but can't be opened or read in this browser. Shown only once sharing is open, which needs every row in the notice group approved.",
-      "owner": "KW-352/sharing-details",
-      "status": "withdrawn",
-      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
-    },
-    {
       "id": "CLM-3875",
       "wording": "Adults approved later, by you or by anyone else in the household, will see all of this too.",
       "sources": [
