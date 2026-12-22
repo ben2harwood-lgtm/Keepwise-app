@@ -89,6 +89,9 @@ export function pageFigures(html) {
   return (text.match(FIGURE) ?? []).map((f) => f.toLowerCase().replace(/\s+/g, "").replace(/percent$/, "%")).sort();
 }
 
+/** Forget a changed page that is still waiting for a person, so that clearing its recheck can't accept it. */
+const withoutPending = ({ pendingFingerprint: _fp, pendingFigures: _figs, pendingDocuments: _docs, ...recorded }) => recorded;
+
 /** Short stable hash of a page's figures (order-free), so state.json stays small. */
 export function figuresHash(figures) {
   return createHash("sha256").update(figures.join("|")).digest("hex").slice(0, 16);
@@ -184,6 +187,28 @@ function readJson(root, file, fallback) {
   return existsSync(p) ? JSON.parse(readFileSync(p, "utf8")) : fallback;
 }
 
+/** Longer than any holding page, shorter than any advice. */
+const STAND_IN_WORDS = 200;
+
+/**
+ * Some sites answer an automated visit with a holding or "are you human" page that looks like a success. It gives
+ * itself away when one site sends the same short page, with no figures or documents, for two different addresses.
+ * Returns each such address with that page's fingerprint. A holding page seen at only one address isn't caught.
+ */
+function standIns(pagesFetched) {
+  const seen = new Map();
+  for (const [url, page] of pagesFetched) {
+    const text = fetched(page) ? pageText(page.html) : "";
+    if (!text || text.split(" ").length > STAND_IN_WORDS || pageFigures(page.html).length || pageDocuments(page.html, url).length) continue;
+    const { hostname, pathname } = new URL(url);
+    const key = `${hostname} ${text}`;
+    seen.set(key, [...(seen.get(key) ?? []), { url, pathname, fp: simhash(text) }]);
+  }
+  return new Map([...seen.values()].filter((same) => new Set(same.map(({ pathname }) => pathname)).size > 1).flat().map(({ url, fp }) => [url, fp]));
+}
+
+const fetched = (page) => page?.status >= 200 && page.status < 300 && Boolean(page.html?.trim());
+
 /**
  * One watch run. `fetchPage(url)` resolves to { status, html } or throws. Returns the new state, the new rechecks
  * and a report; writes nothing itself.
@@ -205,6 +230,7 @@ export async function runWatch({ root = ROOT, fetchPage, now = new Date().toISOS
     }
   };
   await Promise.all(Array.from({ length: Math.min(concurrency, entries.length) }, worker));
+  const standIn = standIns(pagesFetched);
   for (const [url, pages] of entries) {
     const before = state.sources[url];
     const page = pagesFetched.get(url);
@@ -212,9 +238,11 @@ export async function runWatch({ root = ROOT, fetchPage, now = new Date().toISOS
     const existing = open.get(url);
     if (existing) existing.pages = [...new Set([...existing.pages, ...pages])].sort();
     report.checked++;
-    if (!(page?.status >= 200 && page.status < 300) || !page.html?.trim()) {
-      report.unreachable.push({ url, status: page?.status ?? 0, pages });
-      if (before) next.sources[url] = before;
+    if (!fetched(page) || standIn.has(url)) {
+      report.unreachable.push({ url, status: standIn.has(url) ? 0 : page?.status ?? 0, pages });
+      // An earlier run may have taken this stand-in for the source, as its baseline or as a change to it.
+      const mistaken = standIn.get(url);
+      if (before && before.fingerprint !== mistaken) next.sources[url] = before.pendingFingerprint === mistaken ? withoutPending(before) : before;
       continue;
     }
     const fp = simhash(pageText(page.html));
@@ -242,7 +270,7 @@ export async function runWatch({ root = ROOT, fetchPage, now = new Date().toISOS
       next.sources[url] = keep ? base : { ...base, pendingFingerprint: fp, pendingFigures: figs, pendingDocuments: docs };
     } else {
       report.unchanged++;
-      next.sources[url] = base;
+      next.sources[url] = withoutPending(base); // It may have changed and gone back.
     }
   }
   // A first fetch gives us a baseline, but no comparison. A partial run cannot advance full coverage.

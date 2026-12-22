@@ -236,6 +236,60 @@ describe("watch run", () => {
     expect(src(cleared).pendingDocuments).toBeUndefined();
   });
 
+  it("counts one page sent for two addresses as a failed fetch, not a change or a baseline", async () => {
+    const root = sandbox();
+    const url = "https://example.gov.uk/scam-texts";
+    const other = "https://example.gov.uk/other";
+    fs.writeFileSync(path.join(root, "content/guides/other.mdx"), `---\nslug: other\nsourceLinks:\n  - title: "Other"\n    url: "${other}"\n---\n`);
+    const OTHER = PAGE.replace(words(400, "w"), words(400, "other"));
+    const real = async (at: string) => ({ status: 200, html: at === other ? OTHER : PAGE });
+    const blocked = async () => ({ status: 200, html: "<p>Checking that you are human</p>" });
+    save(root, await runWatch({ root, fetchPage: real, today: "2026-12-07" }));
+    const before = fs.readFileSync(path.join(root, "content/watch/state.json"), "utf8");
+
+    const out = await runWatch({ root, fetchPage: blocked, today: "2026-12-08" });
+    expect(out.report.unreachable).toMatchObject([{ url: other }, { url }]);
+    expect(out.rechecks.rechecks).toEqual([]);
+    expect(out.state.sources).toEqual(JSON.parse(before).sources);
+
+    // An earlier run took the stand-in for the source. It is dropped, so the real page is a first record, not a change.
+    const { fingerprint, ...rest } = src({ state: JSON.parse(before) });
+    save(root, { state: { sources: { [url]: { ...rest, fingerprint: simhash(pageText("<p>Checking that you are human</p>")) } } }, rechecks: { rechecks: [] } });
+    const dropped = await runWatch({ root, fetchPage: blocked, today: "2026-12-09" });
+    expect(dropped.state.sources).toEqual({});
+    save(root, dropped);
+    const back = await runWatch({ root, fetchPage: real, today: "2026-12-10" });
+    expect(back.report.baseline).toEqual([other, url]);
+    expect(src(back).fingerprint).toBe(fingerprint);
+
+    // It took the stand-in for a change. Clearing that recheck keeps the real page as the baseline.
+    const mistaken = JSON.parse(before);
+    mistaken.sources[url].pendingFingerprint = simhash(pageText("<p>Checking that you are human</p>"));
+    save(root, { state: mistaken, rechecks: { rechecks: [{ url, raisedOn: "2026-12-08", pages: [] }] } });
+    const still = await runWatch({ root, fetchPage: blocked, today: "2026-12-09" });
+    expect(still.rechecks.rechecks).toHaveLength(1);
+    expect(src(clearRecheck({ state: still.state, rechecks: still.rechecks }, url, "2026-12-09"))).toEqual(JSON.parse(before).sources[url]);
+
+    // One real page at two addresses is still compared, and so is one address with two queries.
+    const twice = await runWatch({ root, fetchPage: async () => ({ status: 200, html: PAGE }) });
+    expect(twice.report.unreachable).toEqual([]);
+    fs.writeFileSync(path.join(root, "content/guides/other.mdx"), `---\nslug: other\nsourceLinks:\n  - title: "Other"\n    url: "${url}?hl=en"\n---\n`);
+    expect((await runWatch({ root, fetchPage: blocked })).report.unreachable).toEqual([]);
+  });
+
+  it("keeps the recorded page when a changed page goes back before anyone clears the recheck", async () => {
+    const root = sandbox();
+    const url = "https://example.gov.uk/scam-texts";
+    const first = await runWatch({ root, fetchPage: async () => ({ status: 200, html: PAGE }), today: "2026-12-07" });
+    save(root, first);
+    save(root, await runWatch({ root, fetchPage: async () => ({ status: 200, html: "<p>Down for repairs</p>" }), today: "2026-12-08" }));
+    const back = await runWatch({ root, fetchPage: async () => ({ status: 200, html: PAGE }), today: "2026-12-09" });
+    expect(back.rechecks.rechecks).toHaveLength(1);
+    const cleared = clearRecheck({ state: back.state, rechecks: back.rechecks }, url, "2026-12-09");
+    expect(cleared.rechecks.rechecks).toEqual([]);
+    expect(src(cleared).fingerprint).toBe(src(first).fingerprint);
+  });
+
   it("records figures for older state without raising a recheck", async () => {
     const root = sandbox();
     const first = await runWatch({ root, fetchPage: async () => ({ status: 200, html: PAGE }), today: "2026-12-07" });
