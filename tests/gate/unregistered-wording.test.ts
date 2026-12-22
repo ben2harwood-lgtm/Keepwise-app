@@ -1,10 +1,10 @@
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { copyBlocks } from "../../scripts/gate/copy-text.mjs";
-import { launchFiles, markdownBlocks, registeredBy, sentences, unregistered, withBase } from "../../scripts/gate/unregistered-wording.mjs";
+import { compare, launchFiles, markdownBlocks, registeredBy, sentences, unregistered } from "../../scripts/gate/unregistered-wording.mjs";
 
 const claim = (wording: string, extra = {}) => ({ id: "CLM-001", status: "pending-ben", wording, ...extra });
 const words = (body: string) => copyBlocks("app/x/page.tsx", `export const P = () => <main>${body}</main>;`, { whole: true })
@@ -21,15 +21,22 @@ describe("gate: sentences missing from the claims register", () => {
     expect(copyBlocks("lib/x.ts", `if (a) throw new Error("The payment provider did not answer in time."); console.warn("This is only a log message.");`, { whole: true })).toEqual([]);
   });
 
+  it("reads eight words or more without a full stop, joined text and components among words", () => {
+    expect(words(`<li>Ask who can see the photos before you post them</li>`)).toHaveLength(1);
+    expect(words(`<p>We never store <Term>your messages</Term> on our servers.</p>`)).toEqual(["We never store your messages on our servers."]);
+    const blocks = copyBlocks("lib/x.ts", `const a = "We never sell your " + "family data to " + who + ".";\nconst b = ["Nothing here is ever sent.", "It stays on this phone."].join(" ");`, { whole: true });
+    expect(blocks.map((b: { text: string }) => b.text)).toEqual(["We never sell your family data to  … .", "Nothing here is ever sent.", "It stays on this phone."]);
+  });
+
   it("finds words in props, conditions and data", () => {
     expect(words(`{open ? "Your plan is saved on this phone." : null}<Note text="Nobody else can see this plan." />`))
       .toEqual(["Your plan is saved on this phone.", "Nobody else can see this plan."]);
   });
 
   it("reads Markdown by block, with the title and summary, without comments or code", () => {
-    const found = markdownBlocks(`---\ntitle: "A calm guide to one new phone."\nslug: x\n---\n\n## Start here with your child\n\n- **Turn it on first.** Then sit down\n  together.\n- Agree one rule tonight.\n\n{/* Not shown to any reader. */}\n\`\`\`\nnot shown at all here.\n\`\`\`\n`)
+    const found = markdownBlocks(`---\ntitle: "A calm guide to one new phone."\nslug: x\n---\n\n## Start here with your child\n\n- **Turn it on first.** Then sit down\n  together.\n- Agree one rule tonight.\n\n<Callout\n  title="Do this part before bed."\n/>\n\n{/* Not shown to any reader. */}\n\`\`\`\nnot shown at all here.\n\`\`\`\n`)
       .flatMap((b: { text: string }) => sentences(b.text));
-    expect(found).toEqual(["A calm guide to one new phone.", "Turn it on first.", "Then sit down together.", "Agree one rule tonight."]);
+    expect(found).toEqual(["A calm guide to one new phone.", "Do this part before bed.", "Turn it on first.", "Then sit down together.", "Agree one rule tonight."]);
   });
 
   it("counts a sentence as registered whatever its status, unless the claim is withdrawn", () => {
@@ -49,13 +56,11 @@ describe("gate: comparing with the main branch", () => {
   const git = (...args: string[]) => execFileSync("git", ["-C", root, "-c", "user.name=t", "-c", "user.email=t@example.test", ...args]);
   const page = (text: string) => writeFileSync(join(root, "app/shown/page.tsx"), `import { Note } from "@/components/Note";\nexport default function P() { return <main><p>${text}</p><Note /></main>; }`);
   const register = (...wording: string[]) => writeFileSync(join(root, "content/claims/register.json"), JSON.stringify({ claims: wording.map((w) => claim(w)) }));
-  const fresh = async () => {
-    const [head, base] = [await unregistered(root), await withBase("HEAD", unregistered, root)];
-    return [...head.found].filter(([key]) => !base.found.has(key)).map(([, v]) => v.sentence);
-  };
+  const fresh = async () => (await compare("HEAD", root)).fresh.map((v: { sentence: string }) => v.sentence);
+  const run = () => spawnSync(process.execPath, ["scripts/gate/unregistered-wording.mjs", "--base", "HEAD", "--root", root], { encoding: "utf8" });
   beforeAll(() => {
     root = mkdtempSync(join(tmpdir(), "kw-wording-"));
-    for (const dir of ["app/shown", "app/hidden", "components", "lib", "content/claims", "content/guides"]) mkdirSync(join(root, dir), { recursive: true });
+    for (const dir of ["app/shown", "app/hidden", "components", "lib", "content/claims", "content/guides", "content/playbooks", "content/evidence"]) mkdirSync(join(root, dir), { recursive: true });
     cpSync("tsconfig.json", join(root, "tsconfig.json"));
     writeFileSync(join(root, "lib/launch.ts"), `export const isLaunchPath = (path: string) => path === "/shown";`);
     writeFileSync(join(root, "components/Note.tsx"), `export const Note = () => <p>An old line nobody registered.</p>;`);
@@ -69,7 +74,7 @@ describe("gate: comparing with the main branch", () => {
 
   it("reads launch pages, what they import and the guides, but not closed pages", async () => {
     expect(await launchFiles(root)).toEqual(["app/shown/page.tsx", "components/Note.tsx", "content/guides/one.mdx"]);
-    expect([...(await unregistered(root)).found.values()].map((v) => v.sentence)).toEqual(["An old line nobody registered."]);
+    expect([...unregistered(await launchFiles(root), root).found.values()].map((v) => v.sentence)).toEqual(["An old line nobody registered."]);
   });
 
   it("lets old lines through and stops a new one until it is registered", async () => {
@@ -78,6 +83,35 @@ describe("gate: comparing with the main branch", () => {
     expect(await fresh()).toEqual(["This new line is not in it."]);
     register("The guide has a registered line.", "This line is in the register.", "This new line is not in it.");
     expect(await fresh()).toEqual([]);
+  });
+
+  it("fails the command, not just the count", () => {
+    register("The guide has a registered line.", "This line is in the register.");
+    page("This line is in the register.");
+    expect(run().status).toBe(0);
+    page("This new line is not in it.");
+    const { status, stderr } = run();
+    expect(status).toBe(1);
+    expect(stderr).toContain('app/shown/page.tsx:2 "This new line is not in it."');
+  });
+
+  it("reads every folder that pages load by name", async () => {
+    page("This line is in the register.");
+    const extra = [["content/playbooks/two.mdx", "This playbook line is brand new.\n"], ["content/evidence/a.json", `{"unknowns": ["Nobody has measured this yet.", "A second gap we found."]}`]];
+    for (const [file, text] of extra) writeFileSync(join(root, file), text);
+    expect((await fresh()).sort()).toEqual(["A second gap we found.", "Nobody has measured this yet.", "This playbook line is brand new."]);
+    for (const [file] of extra) rmSync(join(root, file));
+  });
+
+  it("lets code move and a word become a value, but not a closed page open", async () => {
+    writeFileSync(join(root, "app/shown/page.tsx"), `import P2 from "../hidden/page";\nconst n = "nobody";\nexport default function P() { return <main><P2 /><p>An old line {n} registered.</p></main>; }`);
+    expect(await fresh()).toEqual([]);
+    page("This line is in the register.");
+    writeFileSync(join(root, "lib/launch.ts"), `// opened\nexport const isLaunchPath = (path: string) => path === "/shown" || path === "/hidden";`);
+    writeFileSync(join(root, "app/hidden/page.tsx"), `export default function P() { return <p>A closed page nobody can open.</p>; }\n`);
+    // Modules are cached by path in this process, so ask the command.
+    expect(run().stderr).toContain("A closed page nobody can open.");
+    git("checkout", "-q", "--", "lib/launch.ts", "app/hidden/page.tsx");
   });
 
   it("stops a line whose claim was taken out of the register", async () => {

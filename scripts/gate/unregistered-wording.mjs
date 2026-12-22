@@ -5,8 +5,9 @@
  *   node scripts/gate/unregistered-wording.mjs --base <ref>    fail on any that <ref> didn't already have
  *   add --list to print every one, old and new
  * It reads source files, so it needs no build and also sees states a crawl misses, such as errors and closed panels.
- * What already sits on the base branch is reported but doesn't fail. Comparing with the base, not a saved list, means
- * nobody can add a sentence to an exceptions file, and two pull requests never clash over one.
+ * What already sits anywhere on the base branch is reported but doesn't fail, so moving code never does. Opening a page
+ * is different: its unregistered sentences count as new, because readers see them for the first time. Comparing with
+ * the base, not a saved list, means nobody can add a sentence to an exceptions file, and pull requests never clash.
  * To fix a failure, add the sentence to content/claims/register.json as pending. Only its approver marks it approved.
  */
 import { execFileSync } from "node:child_process";
@@ -19,8 +20,8 @@ import { ROOT, importClosure, pageFiles, routeEntryFiles, routeFromPageFile } fr
 import { visibleText } from "./visible-text.mjs";
 import { claimText } from "../approved-wording.mjs";
 
-/** Content folders whose Markdown is shown to readers. Pages load it by name, so imports don't lead to it. */
-export const CONTENT_DIRS = ["content/guides", "content/playbooks", "content/platforms", "content/agebands", "content/currency", "content/research/library"];
+/** Folders shown to readers that pages load by name, so imports don't lead to them. */
+export const CONTENT_DIRS = ["content/evidence", "lib/member/data", "content/guides", "content/playbooks", "content/platforms", "content/agebands", "content/currency", "content/research/library"];
 /** Data the app imports that isn't page copy: the register itself, generated indexes and check settings. */
 const NOT_COPY = /^(content\/claims\/|scripts\/)|\.generated\.|\.(css|scss|d\.ts)$/;
 
@@ -59,11 +60,15 @@ export function markdownBlocks(source) {
   const shown = [...front.matchAll(/^(?:title|description|summary|lede|question|answer):\s*(.+)$/gm)].map((m) => ({ text: m[1].replace(/^["']|["']$/g, ""), line: source.slice(0, source.indexOf(m[0])).split("\n").length }));
   const blocks = [];
   let block = null;
-  copyBlocks("x.md", source)[0].text.replace(/\{?\/\*[\s\S]*?\*\/\}?|<!--[\s\S]*?-->/g, (m) => m.replace(/[^\n]/g, " ")).split("\n").forEach((raw, i) => {
+  const blank = (m) => m.replace(/[^\n]/g, " ");
+  const body = copyBlocks("x.md", source)[0].text.replace(/\{?\/\*[\s\S]*?\*\/\}?|<!--[\s\S]*?-->/g, blank);
+  body.replace(/<\/?[A-Z]\w*(?:[^>"]|"[^"]*")*>/g, (tag, at) => {
+    for (const m of tag.matchAll(/\s[a-z]\w*="([^"]*\s[^"]*)"/g)) blocks.push({ text: m[1], line: body.slice(0, at + m.index).split("\n").length });
+    return blank(tag);
+  }).split("\n").forEach((raw, i) => {
     const line = raw.trim();
-    if (!line || /^(#{1,6}\s|[-*+]\s|\d+[.)]\s|>|\||<\/?[A-Z]|import\s|export\s)/.test(line)) block = null;
+    if (!line || /^(#{1,6}\s|[-*+]\s|\d+[.)]\s|>|\||import\s|export\s)/.test(line)) block = null;
     if (!line || /^(import|export)\s/.test(line)) return;
-    for (const m of line.matchAll(/\s[a-z]+="([^"]*\s[^"]*)"/g)) if (line.startsWith("<")) blocks.push({ text: m[1], line: i + 1 });
     for (const cell of line.startsWith("|") ? line.split("|") : [line.replace(/^(#{1,6}|[-*+]|\d+[.)]|>)\s+/, "")]) {
       if (block && !line.startsWith("|")) block.text += ` ${cell}`;
       else blocks.push(block = { text: cell, line: i + 1 });
@@ -74,44 +79,80 @@ export function markdownBlocks(source) {
 
 const walk = (dir) => !existsSync(dir) ? [] : readdirSync(dir, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)]);
 
-/** Every file whose words can show on a launch page. */
-export async function launchFiles(root = ROOT) {
+const tree = (root, dir) => walk(join(root, dir)).map((f) => f.slice(root.length + 1).replaceAll("\\", "/"));
+const copyFiles = (files) => [...files].filter((f) => /\.(tsx?|jsx?|mjs|json|mdx?)$/.test(f) && !NOT_COPY.test(f)).sort();
+
+export async function launchPages(root = ROOT) {
   const { isLaunchPath } = await import(pathToFileURL(join(root, "lib/launch.ts")).href);
-  const cache = new Map();
-  const files = new Set();
-  for (const page of pageFiles(root)) {
-    if (!isLaunchPath(routeFromPageFile(page).replace(/\[[^\]]+\]/g, "x"))) continue;
-    for (const f of importClosure(routeEntryFiles(page, root), root, cache)) files.add(f);
-  }
-  for (const dir of CONTENT_DIRS) for (const f of walk(join(root, dir))) if (/\.mdx?$/.test(f)) files.add(f.slice(root.length + 1).replaceAll("\\", "/"));
-  return [...files].filter((f) => !NOT_COPY.test(f)).sort();
+  return pageFiles(root).filter((page) => isLaunchPath(routeFromPageFile(page).replace(/\[[^\]]+\]/g, "x")));
 }
 
-/** Unregistered sentences in one tree, keyed by their normalised words. */
-export async function unregistered(root = ROOT) {
-  const registered = registeredBy(JSON.parse(readFileSync(join(root, "content/claims/register.json"), "utf8")).claims);
-  const found = new Map();
-  let checked = 0;
-  for (const file of await launchFiles(root)) {
+/** Every file whose words can show on these pages. */
+export function filesFor(pages, root = ROOT) {
+  const cache = new Map();
+  return copyFiles(new Set(pages.flatMap((page) => [...importClosure(routeEntryFiles(page, root), root, cache)])));
+}
+
+/** Every file whose words can show at launch: the pages, the content they load by name, and HTML sent by a route. */
+export async function launchFiles(root = ROOT) {
+  const html = tree(root, "app").filter((f) => /\/route\.tsx?$/.test(f) && readFileSync(join(root, f), "utf8").includes("text/html"));
+  return copyFiles(new Set([...filesFor(await launchPages(root), root), ...html, ...CONTENT_DIRS.flatMap((dir) => tree(root, dir))]));
+}
+
+/** Every sentence in these files, keyed by its normalised words. */
+export function sentencesIn(files, root = ROOT) {
+  const all = new Map();
+  for (const file of files) {
     const source = readFileSync(join(root, file), "utf8");
     for (const { text, line } of /\.mdx?$/.test(file) ? markdownBlocks(source) : copyBlocks(file, source, { whole: true })) {
-      for (const sentence of sentences(text)) {
-        const key = normalise(sentence);
-        checked++;
-        if (!found.has(key) && !registered(sentence)) found.set(key, { file, line, sentence });
-      }
+      for (const sentence of sentences(text)) if (!all.has(normalise(sentence))) all.set(normalise(sentence), { file, line, sentence });
     }
   }
-  return { found, checked };
+  return all;
+}
+
+const claimsIn = (root) => JSON.parse(readFileSync(join(root, "content/claims/register.json"), "utf8")).claims;
+
+/** Sentences in these files that the register doesn't hold. */
+export function unregistered(files, root = ROOT) {
+  const registered = registeredBy(claimsIn(root));
+  const all = sentencesIn(files, root);
+  return { found: new Map([...all].filter(([, v]) => !registered(v.sentence))), checked: all.size };
+}
+
+/** Sentences `root` shows that aren't registered and weren't already there, unregistered, at `ref`. */
+export async function compare(ref, root = ROOT) {
+  const { found, checked } = unregistered(await launchFiles(root), root);
+  const pages = await launchPages(root);
+  return withBase(ref, async (base) => {
+    const shown = await launchFiles(base);
+    const before = new Set(await launchPages(base));
+    const opened = new Set(filesFor(pages.filter((page) => !before.has(page)), root).filter((f) => !shown.includes(f)));
+    const there = sentencesIn(shown, base);
+    const anywhere = sentencesIn(copyFiles(["app", "components", "features", "lib", "content"].flatMap((dir) => tree(base, dir))), base);
+    // Only a claim that was removed or reworded can turn an old registered sentence into an unregistered one.
+    const now = new Set(claimsIn(root).filter((c) => c.status !== "withdrawn").flatMap(claimText).map(normalise));
+    const wasRegistered = registeredBy(claimsIn(base).filter((c) => c.status !== "withdrawn" && claimText(c).some((l) => !now.has(normalise(l)))));
+    const oldText = [...anywhere.keys()].join("\n");
+    // A word swapped for a value, such as {price}, leaves a gap. The words around it are still the old sentence.
+    const oldWithGap = ({ sentence }) => {
+      const parts = sentence.split("…").map(normalise).filter(Boolean);
+      const old = parts.join("\\b.*\\b");
+      return sentence.includes("…") && parts.join(" ").split(" ").length >= 4 && new RegExp(`^${old}\\b|\\b${old}$`, "m").test(oldText);
+    };
+    const fresh = [...found].filter(([key, v]) => wasRegistered(v.sentence)
+      || !there.has(key) && (opened.has(v.file) || !(anywhere.has(key) || oldWithGap(v)))).map(([, v]) => v);
+    return { found, checked, fresh };
+  }, root);
 }
 
 /** The base branch's files in a temporary folder, for reading only. */
-export async function withBase(ref, use, root = ROOT) {
+export async function withBase(ref, read, root = ROOT) {
   const dir = mkdtempSync(join(tmpdir(), "kw-base-"));
   try {
     const tar = execFileSync("git", ["-C", root, "archive", ref], { maxBuffer: 2 ** 30 });
     execFileSync("tar", ["-x", "-C", dir], { input: tar });
-    return await use(dir);
+    return await read(dir);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 }
 
@@ -119,9 +160,8 @@ async function main() {
   const args = process.argv.slice(2);
   const base = args.includes("--base") ? args[args.indexOf("--base") + 1] : null;
   if (args.includes("--base") && !base) throw new Error("--base needs a branch or commit");
-  const { found, checked } = await unregistered();
-  const old = base ? (await withBase(base, unregistered)).found : found;
-  const fresh = [...found].filter(([key]) => !old.has(key)).map(([, v]) => v);
+  const root = args.includes("--root") ? resolve(args[args.indexOf("--root") + 1]) : ROOT; // Another checkout, for tests.
+  const { found, checked, fresh = [] } = base ? await compare(base, root) : unregistered(await launchFiles(root), root);
   const at = (p) => `${p.file}:${p.line} "${p.sentence.slice(0, 200)}"`;
   if (args.includes("--list")) for (const p of found.values()) console.log(`  ○ ${at(p)}`);
   const total = `${found.size} older sentences on launch pages aren't in the claims register (${checked} read)`;

@@ -31,6 +31,19 @@ export function copyBlocks(file, source, { whole = false } = {}) {
     const body = source.replace(/^---\n[\s\S]*?\n---\n/, (m) => m.replace(/[^\n]/g, " ")).replace(/```[\s\S]*?```/g, (m) => m.replace(/[^\n]/g, " "));
     return [{ text: body, line: 1 }];
   }
+  if (file.endsWith(".json") && whole) {
+    const blocks = [];
+    let from = 0;
+    JSON.parse(source, (key, value) => {
+      if (typeof value !== "string" || !prose(value)) return value;
+      // Values arrive in file order, so searching on from the last one gives the right line.
+      const at = source.indexOf(JSON.stringify(value), from);
+      if (at >= 0) from = at;
+      blocks.push({ text: value, line: source.slice(0, from).split("\n").length });
+      return value;
+    });
+    return blocks;
+  }
   if (file.endsWith(".json")) {
     const blocks = [];
     const lines = source.split("\n");
@@ -53,7 +66,8 @@ export function copyBlocks(file, source, { whole = false } = {}) {
       if (ts.isCallExpression(p)) {
         const callee = p.expression;
         const name = ts.isIdentifier(callee) ? callee.text : ts.isPropertyAccessExpression(callee) ? callee.name.text : "";
-        if (SKIP_CALLS.has(name)) return true;
+        // Joined and filled-in text is still read, so only the plain mode skips it.
+        if (SKIP_CALLS.has(name) && !(whole && (name === "join" || name === "replace"))) return true;
       }
       if (ts.isPropertyAssignment(p) && p.name === node) return true;
       if (ts.isPropertyAssignment(p) && /^(className|style|href|src|id|key|type|path|url|icon|tone|variant)$/.test(p.name.getText(sf))) return true;
@@ -62,7 +76,15 @@ export function copyBlocks(file, source, { whole = false } = {}) {
     return false;
   };
 
-  const inline = (node) => whole && ts.isJsxElement(node) && INLINE.has(node.openingElement.tagName.getText(sf));
+  /** An inline tag, or a component that sits among words, such as <Term>. */
+  const inline = (node) => {
+    if (!whole || !ts.isJsxElement(node)) return false;
+    const tag = node.openingElement.tagName.getText(sf);
+    return INLINE.has(tag) || (/^[A-Z]/.test(tag) && !!node.parent.children?.some((c) => ts.isJsxText(c) && /[A-Za-z]/.test(c.text)));
+  };
+  const plus = (node) => !!node && ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.PlusToken;
+  const operands = (node) => plus(node) ? [...operands(node.left), ...operands(node.right)] : [node];
+  const isText = (node) => ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node);
   const flat = (node) => node.children.map((child) => {
     if (ts.isJsxText(child)) return child.text;
     if (ts.isJsxExpression(child) && child.expression && (ts.isStringLiteral(child.expression) || ts.isNoSubstitutionTemplateLiteral(child.expression))) return child.expression.text;
@@ -71,6 +93,13 @@ export function copyBlocks(file, source, { whole = false } = {}) {
   }).join("");
 
   const visit = (node) => {
+    if (whole && plus(node) && operands(node).some(isText)) {
+      const parts = operands(node);
+      const text = parts.map((p) => isText(p) ? p.text : " … ").join("");
+      if (prose(text) && !skipped(node)) blocks.push({ text, line: lineOf(node) });
+      for (const p of parts) if (!isText(p)) visit(p);
+      return;
+    }
     if (whole && (ts.isJsxElement(node) || ts.isJsxFragment(node))) {
       // An inline tag inside another element was already read as part of it.
       const inside = inline(node) && (ts.isJsxElement(node.parent) || ts.isJsxFragment(node.parent));
