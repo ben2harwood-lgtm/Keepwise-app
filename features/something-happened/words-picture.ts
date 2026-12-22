@@ -45,9 +45,9 @@ export const PICTURE = {
 
   ourReview: "The school hasn't given a day, so we've suggested a week after you told them. Ask the school for its own day.",
   again: "It can be reported again at any time. Report the new post in the app too. When you've done that, change the date above and choose “We don't know yet”.",
-  /** The "tell the school today" line and the one after it match the emergency page's own draft. Change them together. */
-  schoolYes: "Talk to your child first about who at school will know. Then, if other children are sharing it, tell the school's safeguarding or child-protection lead today. Don't send them the picture or video. If your child isn't safe, tell the school even if they don't want you to.",
-  schoolLater: "If your child isn't safe, tell the school today, even if they don't want you to. If they're safe, you can wait. Ask what worries them and who they'd be happy to tell. Explain that the school may be able to help stop it spreading. You can call the NSPCC for advice first.",
+  /** schoolYes is the emergency page's own line, word for word (child-picture draft v3). Change them together. */
+  schoolYes: "If other children are sharing it, talk to your child first. If they agree, tell the school's safeguarding or child-protection lead today. If they aren't safe, you may need to tell the school even if they say no. Don't send anyone the picture or video.",
+  schoolLater: "If your child isn't safe, you may need to tell the school even if they don't want you to. If they're safe, you can wait. Ask what worries them and who they'd be happy to tell. Explain that the school may be able to help stop it spreading. You can call the NSPCC for advice first.",
   bullying: "Is the school not doing enough? Go back and choose “A child is being bullied online” to see how to complain.",
   staff: "If someone who works at the school is involved, don't speak to that person about it. If there are threats of violence, or someone is in danger now, call 999. If the picture is sexual, or there are other threats, call the police on 101 first. Otherwise tell the head teacher. If it's the head teacher, tell the chair of governors, the council or the police.",
   childline: "Your child can talk to Childline free, any time, on 0800 1111.",
@@ -64,7 +64,7 @@ export const KIND_WORDS: Record<NonNullable<PictureRecord["kind"]>, string> = {
 export const PRESSURE_WORDS = { yes: "Yes, or I'm not sure", no: "No, none of these" } as const;
 export const PRESSURES = [
   "Threats, or asking for money or more pictures",
-  "A nude or sexual picture passed on without your child's agreement, or shared to hurt or humiliate them",
+  "A nude or sexual picture passed on without your child's agreement",
   "Pressure to send it, or to meet",
   "A nude or sexual picture of a child under 13",
   "An adult, or someone your child only knows online",
