@@ -24,6 +24,8 @@ struct CapacitorApp: App {
                     SceneDelegateProxy.shared.handle(userActivity: activity)
                 }
                 .onChange(of: scenePhase) { phase in
+                    if phase == .inactive { KeepWiseBridgeViewController.current?.rules.cover() }
+                    if phase == .active { KeepWiseBridgeViewController.current?.rules.resume() }
                     // Pick up a pending share when the user returns to KeepWise.
                     if phase == .active { KeepWiseBridgeViewController.current?.openPendingShare() }
                     // Leaving the app (for example to share something else) drops a picture still waiting.

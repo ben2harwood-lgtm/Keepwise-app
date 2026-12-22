@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Household lock · KeepWise</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body class="lock-screen">
+  <header class="brand">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4v7l6.5-7H20l-7 7.6L20.5 21h-5L10 13.5l-1 1V21H5z"/></svg>
+    KeepWise
+  </header>
+  <main>
+    <div id="locked">
+      <div class="card lock-mark">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 8V6q0-2 2-2h2m8 0h2q2 0 2 2v2m0 8v2q0 2-2 2h-2m-8 0H6q-2 0-2-2v-2M9 10v1m6-1v1m-3-1v3h-1m-1.5 3q2.5 2 5 0"/>
+        </svg>
+      </div>
+      <h1 id="heading" aria-label="Your household plan is locked."><span id="subject">Your household plan</span><br><span>is locked.</span></h1>
+      <p class="note" id="lock-status" role="status">Use your device to unlock.</p>
+    </div>
+    <section id="callback" hidden tabindex="-1">
+      <h1>Your family code word card</h1>
+      <div class="card">
+        <h2>When to call back</h2>
+        <p>If a call, voice note, text or video asks for money, a code, a password or secrecy, stop and hang up. Call back on a number you already have, even if they sound right and know your code word.</p>
+        <a class="back" id="make-card" hidden>Open the callback card tool</a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <button class="button" id="unlock" type="button">Unlock
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+    </button>
+    <a class="back" href="index.html">Home</a>
+    <a class="help" href="emergency.html">Who to contact never needs unlocking</a>
+  </footer>
+  <script src="site.js"></script>
+  <script src="lock.js"></script>
+</body>
+</html>
