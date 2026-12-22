@@ -1,5 +1,4 @@
 import { OfflineNote } from "../components/OfflineNote";
-import { parentLines } from "../lib/first-phone/parent-lines";
 import React, { Children, isValidElement, type ReactElement, type ReactNode } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { readFileSync, readdirSync, statSync } from "node:fs";
@@ -644,11 +643,11 @@ describe("KW-A2 /plan", () => {
       const t = text(html);
       const plan = buildFirstPhonePlan(choices);
       expect(t).toContain(plan.pairing.title);
-      // The free plan shows what a parent can act on; notes on where the makers' pages disagree or say nothing stay
-      // in the fact file and member pages (red-team 18 Dec 2026, lib/first-phone/parent-lines.ts).
-      for (const line of parentLines([...plan.pairing.where, ...plan.pairing.can, ...plan.pairing.cannot])) expect(t, line).toContain(line);
-      for (const n of plan.pairing.notSaid) expect(t).not.toContain(n.text);
-      expect(t).not.toMatch(/pages? do(?:es)? not say|give three different answers/);
+      for (const line of [...plan.pairing.where, ...plan.pairing.can, ...plan.pairing.cannot]) expect(t, line).toContain(line);
+      for (const n of plan.pairing.notSaid) {
+        expect(t).toContain(n.text);
+        expect(html).toContain(`href="${n.link.url.replace(/&/g, "&amp;")}"`);
+      }
       for (const step of plan.steps) {
         expect(t).toContain(step.title);
         expect(t).toContain(step.whatItIsFor);

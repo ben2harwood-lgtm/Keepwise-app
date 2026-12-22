@@ -5,16 +5,12 @@ import HomePage from "../app/page";
 import WhatYouGetPage from "../app/what-you-get/page";
 import HowItWorksPage from "../app/how-it-works/page";
 import SamplePage from "../app/sample/page";
-import ChecklistPage from "../app/checklist/page";
 import CodeWordPage from "../app/code-word/page";
 import FirstHourPage from "../app/first-hour/page";
-import { SiteHeader } from "../components/SiteHeader";
 import { CodeWordBuilder } from "../components/free-tools/CodeWordBuilder";
-import { brand } from "../lib/brand";
 import { offer } from "../lib/offer";
 import { FEATURES, MOMENTS } from "../components/marketing/product";
-import { LAUNCH_PATHS, shouldServe } from "../lib/launch";
-import { isSourceNote, parentLine } from "../lib/first-phone/parent-lines";
+import { buildFirstPhonePlan } from "../lib/first-phone/plan";
 
 /** Red-team review, 18 Dec 2026 (keepwise-redteam REPORT-2026-12-18: K2, F1, F3, C1, Polish). */
 
@@ -23,30 +19,15 @@ afterEach(() => { vi.unstubAllEnvs(); });
 const text = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/&#x27;|&apos;/g, "'").replace(/\s+/g, " ");
 const marketing = () => [HomePage(), WhatYouGetPage(), HowItWorksPage()].map((p) => renderToStaticMarkup(p));
 
-describe("/sample shows steps, not research notes", () => {
-  it.each(["", "1"])("drops the source-conflict notes (preview %s)", (preview) => {
-    vi.stubEnv("KEEPWISE_PREVIEW", preview);
-    const page = text(renderToStaticMarkup(SamplePage()));
-    for (const phrase of [/pages give three different answers/i, /pages? do(?:es)? not say/i, /\bdisagree\b/i,
-      /Its getting-started page/, /FAQ says nearly all/, /Google's dedicated page and its FAQ/, /pages checked give no/]) {
-      expect(page).not.toMatch(phrase);
-    }
-    expect(page).toContain("Set up Family Link supervision");
-    expect(page).toContain("Some settings can be managed in a web browser at familylink.google.com.");
-    expect(page).toMatch(/check the setting on the phone itself/);
-  });
-
-  it("points to the free Android and iPhone guides", () => {
+describe("/sample", () => {
+  it("points to the free Android and iPhone guides and keeps every limit in the plan", () => {
     vi.stubEnv("KEEPWISE_RELEASE", "r1");
     const html = renderToStaticMarkup(SamplePage());
     expect(html).toContain('href="/guides/first-android"');
     expect(html).toContain('href="/guides/first-iphone"');
-  });
-
-  it("keeps the actionable part of a mixed line and drops a note's follow-on sentence", () => {
-    expect(parentLine("Google's pages do not say \"use the real date\" in so many words. They treat the birthday as the basis for which rules apply.")).toBeNull();
-    expect(parentLine("The Google pages checked give no check for this step. To correct the date, Google gives Family Link > Birthday.")).toBe("To correct the date, Google gives Family Link > Birthday.");
-    expect(isSourceNote("Google says the child is warned just before a screen-time lock.")).toBe(false);
+    const plan = buildFirstPhonePlan({ ageBand: "11-12", childPhone: "android", parentPhone: "iphone", apps: [] }, "2026-11-14");
+    const limits = [...plan.pairing.cannot, ...plan.pairing.notSaid.map((n) => n.text), ...plan.steps.flatMap((step) => [...step.limit])];
+    for (const line of limits) expect(html, line).toContain(renderToStaticMarkup(<>{line}</>));
   });
 });
 
@@ -147,6 +128,6 @@ describe("small accessibility fixes", () => {
     const more = html.split("fp-more")[1] ?? "";
     const links = [...more.matchAll(/<a [^>]*>/g)].map((m) => m[0]);
     expect(links.length).toBeGreaterThan(0);
-    for (const link of links) expect(link).toMatch(/aria-label="[^"]+, page \d+ \([^)]+\)"/);
+    for (const link of links) expect(link).toMatch(/aria-label="[^"]+ \(\d+\), [^"]+"/);
   });
 });

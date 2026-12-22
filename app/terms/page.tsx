@@ -70,8 +70,9 @@ function FreeTerms({ accounts, membershipProposed }: { accounts: boolean; member
         <p>You may print or download the materials for your household and share them with people who look after your child. Please do not sell or republish them, disrupt the site or use it to harm anyone.</p>
         <p>We may update the guides as devices and apps change. If a step differs from the maker’s instructions, follow the maker’s instructions. See our <Link href="/privacy">privacy notice</Link> for what stays on your device.</p>
       </section>
-      {/* Red-team 18 Dec 2026 (payments D1): checkout and emails link here, so the anchor exists while membership is not on sale. */}
-      {membershipProposed && <section id="cancelling">
+      {/* Red-team 18 Dec 2026 (payments D1): checkout and emails link here, so the anchor exists before membership goes on sale.
+          True only while nobody can have paid, so it goes when live buying is built (SUBSCRIPTION_BILLING_READY). */}
+      {membershipProposed && !SUBSCRIPTION_BILLING_READY && <section id="cancelling">
         <h2>Cancelling and refunds</h2>
         <p>Membership is not on sale yet, so there is nothing to cancel or refund. The cancellation and refund terms will be on this page before membership can be bought.</p>
       </section>}

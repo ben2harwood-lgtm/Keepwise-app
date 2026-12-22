@@ -45,11 +45,6 @@ const privacy = async () => render(await Privacy());
 const pricing = async () => render(await Pricing());
 const checkout = async () => render(await Checkout({ params: Promise.resolve({ tier: "system" }) }));
 
-/** Buy boxes show only once /pricing is back on the launch list (lib/release.ts pricingShown); LAUNCH_ALL stands in. */
-function openCheckout() {
-  vi.stubEnv("LAUNCH_ALL", "1");
-}
-
 function approve(...lines: string[]) {
   for (const wording of lines) {
     const i = claims.findIndex(c => c.owner === "KW-TRUST-B" && c.wording === wording);
@@ -106,7 +101,6 @@ it("links only a confirmed ICO reference, with no placeholder or empty link", as
 });
 
 it("requires Stripe configuration as well as approval and keeps the payment line alongside the actions", async () => {
-  openCheckout();
   approve(stripe);
   expect(await pricing()).not.toContain(stripe);
   configureTestSales();
@@ -118,7 +112,6 @@ it("requires Stripe configuration as well as approval and keeps the payment line
 });
 
 it("keeps renewal and refund together, links the terms and avoids repeating pricing disclosures", async () => {
-  openCheckout();
   approve(renewal);
   expect(render(<Home />)).not.toContain(renewal);
   approve(refund);
@@ -179,7 +172,6 @@ it("does not reuse an approval on another surface, after expiry or without Ben",
 });
 
 it("keeps approved terms with the buy action and out of a pending purchase", () => {
-  openCheckout();
   approve(refund, renewal);
   for (const page of [HowItWorks(), WhatYouGet(), <LibraryLockedView sales={salesShown()} email={null} />]) {
     const html = render(page);

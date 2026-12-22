@@ -20,7 +20,6 @@ import {
 } from "../lib/first-phone/choices";
 import type { NotSaid, Pairing } from "../lib/first-phone/facts";
 import { todayLocal } from "../lib/first-phone/progress";
-import { checkOnYourPhone, parentLine, parentLines } from "../lib/first-phone/parent-lines";
 import { OfflineNote } from "./OfflineNote";
 
 /**
@@ -55,31 +54,24 @@ function NotSaidList({ items }: { items: NotSaid[] }) {
 }
 
 /** The pairing note: what the parent's phone can and cannot do for the child's. Shown before any step. */
-export function PairingNote({ pairing, maker, parentView = false }: {
-  pairing: Pairing;
-  maker: "Apple" | "Google";
-  /** The free /plan: hide the notes on where the maker's pages disagree or say nothing (lib/first-phone/parent-lines.ts). */
-  parentView?: boolean;
-}) {
-  const lines = parentView ? parentLines : (list: readonly string[]) => [...list];
+export function PairingNote({ pairing, maker }: { pairing: Pairing; maker: "Apple" | "Google" }) {
   return (
     <section className="fp-box" data-pairing aria-labelledby="fp-pairing-title">
       <p className="eyebrow">Read this first</p>
       <h2 id="fp-pairing-title">{pairing.title}</h2>
       <h3>Where the settings are changed</h3>
       <ul className="fp-list">
-        {lines(pairing.where).map((line) => <li key={line}>{line}</li>)}
+        {pairing.where.map((line) => <li key={line}>{line}</li>)}
       </ul>
       <h3>What you can do</h3>
       <ul className="fp-list">
-        {lines(pairing.can).map((line) => <li key={line}>{line}</li>)}
+        {pairing.can.map((line) => <li key={line}>{line}</li>)}
       </ul>
       <h3>Limits</h3>
       <ul className="fp-list">
-        {lines(pairing.cannot).map((line) => <li key={line}>{line}</li>)}
+        {pairing.cannot.map((line) => <li key={line}>{line}</li>)}
       </ul>
-      {parentView && <p>{checkOnYourPhone(maker)}</p>}
-      {!parentView && pairing.notSaid.length > 0 && (
+      {pairing.notSaid.length > 0 && (
         <>
           <h3>What {maker}&apos;s pages do not say</h3>
           <NotSaidList items={pairing.notSaid} />
@@ -138,7 +130,7 @@ export function FirstPhonePlanView({
         <span className="fine"> Anyone using this browser can see saved answers until you untick this box or clear them. Otherwise they disappear when you reload or close this tab.</span>
       </label>}
 
-      <PairingNote pairing={pairing} maker={maker} parentView />
+      <PairingNote pairing={pairing} maker={maker} />
 
       <section data-steps aria-labelledby="fp-steps-title">
         <h2 className="fp-heading" id="fp-steps-title">Your steps, in order</h2>
@@ -190,9 +182,9 @@ export function FirstPhonePlanView({
                       </span>
                     ))}
                   </li>
-                  {app.notSaid && parentLine(app.notSaid.text) && (
+                  {app.notSaid && (
                     <li>
-                      {parentLine(app.notSaid.text)}{" "}
+                      {app.notSaid.text}{" "}
                       <a href={app.notSaid.link.url} rel="noopener noreferrer">{app.notSaid.link.label}</a>
                     </li>
                   )}
@@ -236,7 +228,7 @@ export function FirstPhonePlanView({
                   {group.urls.slice(1).map((url, i) => (
                     <span key={url}>
                       {i > 0 && ", "}
-                      <a href={url} rel="noopener noreferrer" aria-label={`${group.label}, page ${i + 2} (${host(url)})`}>{host(url)} ({i + 2})</a>
+                      <a href={url} rel="noopener noreferrer" aria-label={`${host(url)} (${i + 2}), ${group.label}`}>{host(url)} ({i + 2})</a>
                     </span>
                   ))}
                 </li>

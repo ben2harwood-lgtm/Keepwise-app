@@ -7,7 +7,7 @@ import React, { useEffect, useState } from "react";
  * browser's own error page. While this tab is offline, say so plainly and keep the parent on the page they have.
  */
 export const OFFLINE_PLAN =
-  "You're offline. Your plan stays on this screen: don't reload or close this tab until you're back online. You can still print it.";
+  "You're offline. Your plan stays on this screen: don't reload or close this tab until you're back online.";
 export const OFFLINE_QUESTIONS =
   "You're offline. Your answers are still here. When you're back online, tap the last button again to see your plan.";
 
