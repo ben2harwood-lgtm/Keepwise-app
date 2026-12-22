@@ -18,7 +18,7 @@
 .yours > div + div { margin-top: var(--kw-space-2); }
 .yours h2 small { margin-left: var(--kw-space-1); letter-spacing: 0; color: var(--kw-color-text-muted); font-family: var(--kw-font-text); font-size: var(--kw-text-small); }
 .muted { color: var(--kw-color-text-muted); font-size: var(--kw-text-small); }
-.missing { margin-top: var(--kw-space-3); }
+.page .missing { margin-top: var(--kw-space-3); }
 .missing summary { display: flex; align-items: center; min-height: var(--kw-tap); cursor: pointer; }
 .missing summary u { margin-left: 0.4em; }
 .change { display: inline-flex; align-items: center; min-height: var(--kw-tap); }
