@@ -43,8 +43,8 @@ export const MENU_SECTIONS: readonly MenuSection[] = [
   { id: "family", title: "My family", items: [
     { id: "times", label: "Phone times", href: HOUSEHOLD + "#routines", group: "times", needs: "child" },
     { id: "code", label: "Family code word", href: "/code-word" },
-    // The carer brief only. The two-homes page shares w3-homes, so this opens only with that whole group.
-    { id: "rules", label: "Our rules on paper", href: HOUSEHOLD + "#carer-brief", group: "w3-homes", needs: "child" },
+    // The carer brief only. It opens with w3-carer, without the two-homes page.
+    { id: "rules", label: "Our rules on paper", href: HOUSEHOLD + "#carer-brief", group: "w3-carer", needs: "child" },
     { id: "copy", label: "Keep a copy of your plan", href: HOUSEHOLD + "#keep-a-copy" },
   ] },
   { id: "learn", title: "Learn", items: [

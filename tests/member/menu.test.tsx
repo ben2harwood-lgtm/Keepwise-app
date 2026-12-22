@@ -73,7 +73,7 @@ describe("member side menu", () => {
     }
     for (const { slug, release } of manifests) if (release !== "enabled")
       expect(shown.map(i => i.href)).not.toContain(`/library/x/${slug}`);
-    // Today: the carer brief (w3-homes) and the capabilities are closed, so none of them shows.
+    // Today: the carer brief (w3-carer) and the capabilities are closed, so none of them shows.
     expect(shown.map(i => i.id)).not.toEqual(expect.arrayContaining(["rules"]));
     expect(shown.map(i => i.id)).not.toContain("happened");
     expect(shown.map(i => i.id)).not.toContain("clean");
