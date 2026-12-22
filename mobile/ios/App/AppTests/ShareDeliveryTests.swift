@@ -203,3 +203,32 @@ final class CheckerPageTests: XCTestCase {
         XCTAssertFalse(StoreRules.isBlocked(URL(string: "https://keepwise.uk/library/check")))
     }
 }
+
+final class HouseholdLockTests: XCTestCase {
+    func testPaths() {
+        for path in ["/library", "/LiBrArY/?next=x", "//LIBRARY//household#x", "/%6cibrary/%68ousehold/child",
+                     "/guides/../library/household-new", "/../library%5chousehold", "/library%252fhousehold",
+                     "/library/other/%2e%2e/household", "/code-word"] {
+            XCTAssertTrue(HouseholdLock.requiresUnlock(URL(string: "https://keepwise.uk" + path)), path)
+        }
+        for path in ["/", "/emergency", "/library/../emergency", "/library/household/../../emergency",
+                     "/library/guides", "/library/check", "/library-other", "/guides?next=/library"] {
+            XCTAssertFalse(HouseholdLock.requiresUnlock(URL(string: "https://keepwise.uk" + path)), path)
+        }
+        XCTAssertFalse(HouseholdLock.requiresUnlock(URL(string: "capacitor://localhost/emergency.html")))
+        XCTAssertFalse(HouseholdLock.requiresUnlock(URL(string: "https://example.org/library")))
+    }
+
+    func testColdStartAndBackground() {
+        var lock = HouseholdLock()
+        XCTAssertFalse(lock.unlocked)
+        let now = ContinuousClock.now
+        lock.unlocked = true
+        lock.leave(now)
+        lock.resume(now.advanced(by: .seconds(299)))
+        XCTAssertTrue(lock.unlocked)
+        lock.leave(now)
+        lock.resume(now.advanced(by: .seconds(300)))
+        XCTAssertFalse(lock.unlocked)
+    }
+}
