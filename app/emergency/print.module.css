@@ -1,27 +1,6 @@
-/* Red-team 18 Dec (L2): the child threatened or blackmailed steps, tap-to-call numbers and the situation list. */
+/* Red-team 18 Dec (L2): the blackmail block, tap-to-call numbers and the situation list. */
 .crisis {
   padding: var(--kw-space-5, 24px) 0;
-}
-
-.crisisTitle {
-  margin: 0 0 8px;
-  font-size: 1.5rem;
-  line-height: 1.25;
-}
-
-.crisisLede {
-  margin: 0 0 12px;
-}
-
-.steps {
-  margin: 0;
-  padding-left: 1.5em;
-  line-height: 1.6;
-}
-
-.steps > li {
-  margin: 0 0 12px;
-  padding-left: 4px;
 }
 
 /* Numbers and links in running text stay inline (WCAG 2.2 SC 2.5.8 inline exception), so tap areas on
@@ -42,10 +21,6 @@
 .jump a:focus-visible {
   outline: 3px solid currentColor;
   outline-offset: 2px;
-}
-
-.newTab {
-  font-weight: 400;
 }
 
 .jump {
@@ -100,7 +75,7 @@
 
   .sheet {
     color: black;
-    font: 11.5pt/1.25 Arial, sans-serif;
+    font: 11pt/1.15 Arial, sans-serif;
   }
 
   .sheet h1 {
@@ -110,33 +85,38 @@
   }
 
   .sheet article {
-    margin-top: 8pt;
+    margin-top: 5pt;
     padding: 0;
     border: 0;
     background: white;
-    break-inside: avoid;
+    break-inside: auto;
   }
 
   .sheet article h3 {
     margin: 0;
     color: black;
     font: bold 13pt/1.2 Arial, sans-serif;
+    break-after: avoid;
   }
 
   .sheet p {
     max-width: none;
-    margin: 3pt 0 0;
+    margin: 2pt 0 0;
     color: black !important;
     font: inherit;
     letter-spacing: normal;
+    break-inside: avoid;
+  }
+
+  .sheet article h4 {
+    margin: 4pt 0 0;
+    color: black;
+    font: bold 11pt/1.2 Arial, sans-serif;
+    break-after: avoid;
   }
 
   .jump {
     display: none !important;
-  }
-
-  .newTab {
-    display: none;
   }
 
   .sheet a[href^="https://"]::after {
@@ -146,7 +126,7 @@
   }
 
   .sources p {
-    margin: 10pt 0 0;
+    margin: 6pt 0 0;
     font: 9pt/1.2 Arial, sans-serif;
     break-inside: avoid;
   }

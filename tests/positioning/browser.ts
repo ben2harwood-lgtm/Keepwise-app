@@ -46,7 +46,7 @@ try {
       await visible(page.locator("main").getByText(limits));
       const urgent = hero.locator(".kw-home-urgent");
       await visible(urgent);
-      assert.equal(await urgent.getAttribute("href"), "/first-hour");
+      assert.deepEqual(await urgent.locator("a").evaluateAll((links) => links.map((a) => a.getAttribute("href"))), ["/emergency#child-threatened", "/first-hour"]);
       const box = await urgent.boundingBox();
       assert(box && box.y >= 0 && box.y + box.height <= height, "Urgent help must fit before scrolling");
       for (const [name, path] of firstClicks) {

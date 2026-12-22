@@ -4,7 +4,6 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { brand } from "../../lib/brand";
 import { WhatNext } from "../../components/free-tools/WhatNext";
-import { crisisRouteEnabled } from "../../lib/crisis-route";
 import styles from "./print.module.css";
 
 export const metadata: Metadata = {
@@ -30,6 +29,17 @@ const COPY = {
   HARM_KINDS: "Bullying, fake accounts, or harmful material.",
   CRISIS: "For urgent mental health help in England, Scotland or Wales, call 111 and choose the mental health option. In Northern Ireland, call Lifeline on 0808 808 8000.",
   FREE: "This page is free to read.",
+  SUPPORT: "If anyone has harmed themselves or might, call 999 now. If you or your child are struggling to cope, call Samaritans free, any time, on 116 123.",
+  STOP: "Stop replying. Don't pay.",
+  PROOF: "Before you block them, write down their usernames, what they said and any payment details, because blocking can hide the chat. Don't delete the chat, and never screenshot a nude or sexual image or video. Then block them.",
+  STILL_REPORT: "If you've already blocked them or deleted the chat, still report it.",
+  NOT_FAULT: "It is not your fault, or your child's.",
+  UNDER_18: "If you're under 18, or anyone pictured was under 18 when it was taken",
+  ALREADY_HAVE: "If you already have it, in a message or on your device, ask the police straight away what to do with it, and don't keep it longer than they tell you to.",
+  TELL_ADULT: "If you're under 18, tell a trusted adult.",
+  ADULT: "If you and everyone pictured were 18 or over when it was taken",
+  ADULT_HELPLINE: "The Revenge Porn Helpline supports adults anywhere in the UK: 0345 6000 459, 10am to 4pm, Monday to Friday. It closes on bank holidays and for longer at Christmas, so check its website for holiday hours. Don't wait for it to open before you call the police.",
+  ADULT_STOPNCII: "StopNCII can help stop an intimate image or video of you being shared on platforms that take part, even if it is only a threat so far. You need to already have a copy (don't ask the blackmailer for one), and to have been 18 or over when it was taken. If you were under 18 when it was taken, use Take It Down instead.",
   HACKED: "Hacked account? Use the service's own account recovery, from a device you trust. Report Harmful Content does not review hacked accounts.",
 } as const;
 
@@ -56,17 +66,22 @@ function Tel({ n }: { n: string }) {
   return <a className={styles.tel} href={`tel:${n.replace(/ /g, "")}`}>{n}</a>;
 }
 
-/** An official site, opened in a new tab so this page stays open. The link says so in words. */
-function External({ href, children }: { href: string; children: React.ReactNode }) {
-  return (
-    <a href={href} target="_blank" rel="noopener noreferrer">
-      {children}<span className={styles.newTab}> (opens in a new tab)</span>
-    </a>
-  );
+/** Words in the adult blackmail lines that open an official page. */
+const ADULT_LINKS: Record<string, string> = {
+  "check its website": "https://revengepornhelpline.org.uk/",
+  "StopNCII": "https://stopncii.org/",
+  "Take It Down": "https://takeitdown.ncmec.org/",
+};
+
+/** One of the lines above, word for word, with its phone numbers and official sites made tappable. */
+function Tappable({ line }: { line: string }) {
+  return line.split(/(999|101|116 123|0345 6000 459|check its website|StopNCII|Take It Down)/).map((part, i) => {
+    if (i % 2 === 0) return part;
+    return ADULT_LINKS[part] ? <a key={i} href={ADULT_LINKS[part]}>{part}</a> : <Tel key={i} n={part} />;
+  });
 }
 
 const SITUATIONS = [
-  { id: "sextortion", label: "Sextortion or blackmail" },
   { id: "image-shared", label: "A nude or sexual image or video of an under-18" },
   { id: "grooming", label: "Suspected grooming" },
   { id: "scam", label: "A scam, fraud or money lost" },
@@ -77,7 +92,6 @@ const SITUATIONS = [
 ] as const;
 
 export default function EmergencyPage() {
-  const childSteps = crisisRouteEnabled();
   return (
     <>
       <header className="site-header">
@@ -117,39 +131,11 @@ export default function EmergencyPage() {
           </div>
         </section>
 
-        {/* Dark until its claims are approved (lib/crisis-route.ts). Every step reuses the cards' wording below exactly. */}
-        {childSteps && (
-          <section id="child-threatened" className={styles.crisis} aria-labelledby="child-threatened-title">
-            <div className="container narrow">
-              <h2 id="child-threatened-title" className={styles.crisisTitle}>
-                If your child is being threatened or blackmailed
-              </h2>
-              <p className={styles.crisisLede}>For example, someone is threatening to share a nude or intimate image or video unless your child pays or sends more. Take these steps in order.</p>
-              <ol className={styles.steps}>
-                <li><strong>If anyone is in immediate danger or someone is threatening violence, call <Tel n="999" /> now.</strong></li>
-                <li>If there is no immediate danger, report the blackmail to police on <Tel n="101" /> now. {COPY.NEVER_SEEN}</li>
-                <li><strong>Stop all contact. Don&apos;t pay.</strong> Paying tends to invite more demands.</li>
-                <li>{COPY.IMG_WARNING}</li>
-                <li>For suspected online child sexual abuse or grooming, you can also report to <External href="https://www.ceop.police.uk/ceop-reporting/">CEOP</External>.</li>
-                <li><External href="https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/">Report Remove</External> {COPY.REPORT_REMOVE} <External href="https://takeitdown.ncmec.org/">Take It Down</External> {COPY.TAKE_IT_DOWN}</li>
-                <li>It is not the child&apos;s fault. <External href="https://www.childline.org.uk/">Childline</External> (under-19s): <Tel n="0800 1111" />. NSPCC Helpline: <Tel n="0808 800 5000" /> (phone Mon–Fri 10am–4pm).</li>
-              </ol>
-            </div>
-          </section>
-        )}
-
-        <nav className={`container narrow ${styles.jump}`} aria-labelledby="situations-title">
-          <h2 id="situations-title" className={styles.jumpTitle}>{childSteps ? "Something else? Find your situation" : "Find your situation"}</h2>
-          <ul>
-            {SITUATIONS.map((s) => (
-              <li key={s.id}><a href={`#${s.id}`}>{s.label}</a></li>
-            ))}
-          </ul>
-        </nav>
-
         <section className="section" style={{ paddingTop: 0 }} aria-labelledby="who-to-contact">
           <h2 id="who-to-contact" className="visually-hidden">Who to contact</h2>
-          <div className="container two-card-grid">
+          {/* One block for every age, first on the page, in the same words as the offline copy. The home and
+              start pages link to #child-threatened. */}
+          <div id="child-threatened" className={`container narrow ${styles.crisis}`}>
             <article id="sextortion" className="emergency-card">
               <h3>Sextortion or blackmail in progress</h3>
               <p>
@@ -159,24 +145,46 @@ export default function EmergencyPage() {
                 <strong>
                   If anyone is in immediate danger or someone is threatening
                   violence, call <Tel n="999" /> now.
-                </strong>{" "}
-                If there is no immediate danger, report the blackmail to police on{" "}
-                <Tel n="101" /> now. {COPY.NEVER_SEEN}
+                </strong>
               </p>
+              <p><Tappable line={COPY.SUPPORT} /> {COPY.NOT_FAULT}</p>
+              <p><strong>{COPY.STOP}</strong> Paying tends to invite more demands.</p>
+              <p>{COPY.PROOF}</p>
               <p>
-                <strong>Stop all contact. Don&apos;t pay.</strong>{" "}
-                {COPY.IMG_WARNING} Tell a trusted adult and
-                use the routes below.
+                If there is no immediate danger, report the blackmail to police on{" "}
+                <Tel n="101" /> now. {COPY.NEVER_SEEN} {COPY.STILL_REPORT}
+              </p>
+              <h4>{COPY.UNDER_18}</h4>
+              <p>{COPY.IMG_WARNING} {COPY.ALREADY_HAVE}</p>
+              <p>
+                {COPY.TELL_ADULT} <a href="https://www.childline.org.uk/">Childline</a> (under-19s): <Tel n="0800 1111" />.
               </p>
               <p>
                 For suspected online child sexual abuse or grooming, you can also
                 report to{" "}
                 <a href="https://www.ceop.police.uk/ceop-reporting/">CEOP</a>.
-                Paying tends to invite more demands. It is not the child&apos;s
-                fault.
               </p>
+              <p>
+                <a href="https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/">Report Remove</a>{" "}
+                {COPY.REPORT_REMOVE}{" "}
+                <a href="https://takeitdown.ncmec.org/">Take It Down</a> {COPY.TAKE_IT_DOWN}
+              </p>
+              <h4>{COPY.ADULT}</h4>
+              <p><Tappable line={COPY.ADULT_HELPLINE} /></p>
+              <p><Tappable line={COPY.ADULT_STOPNCII} /></p>
             </article>
+          </div>
 
+          <nav className={`container narrow ${styles.jump}`} aria-labelledby="situations-title">
+            <h2 id="situations-title" className={styles.jumpTitle}>Something else? Find your situation</h2>
+            <ul>
+              {SITUATIONS.map((s) => (
+                <li key={s.id}><a href={`#${s.id}`}>{s.label}</a></li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="container two-card-grid">
             <article id="image-shared" className="emergency-card">
               <h3>A nude or sexual image or video of an under-18 — shared or threatened</h3>
               <p>{COPY.NUDIFY}</p>

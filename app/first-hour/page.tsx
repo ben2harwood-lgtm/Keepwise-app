@@ -1,13 +1,13 @@
 import { searchMetadata } from "@/lib/search";
 import React from "react";
 import Link from "next/link";
-import { crisisRouteEnabled } from "../../lib/crisis-route";
 import type { Metadata } from "next";
 import { brand } from "../../lib/brand";
 import { PrintButton } from "../../components/free-tools/PrintButton";
 import { WhatNext } from "../../components/free-tools/WhatNext";
 import { EasyRead, EasyReadLink, FacilitatorNote, RecallPrompt, ReturnHook } from "../../components/free-tools/LearningExtras";
 import { ImmediateSteps } from "./ImmediateSteps";
+import { precautions } from "./precautions";
 import styles from "../../components/free-tools/FreeTools.module.css";
 
 export const metadata: Metadata = {
@@ -157,13 +157,8 @@ export default function FirstHourPage() {
             </div>
             <p className={styles.doFirst}>Don&apos;t delete other evidence yet. Write down what happened while it&apos;s fresh.</p>
             <ul>
-              {/* Red-team F2: the condition comes first so a stressed reader sees it before "screenshot".
-                  Dark until approved (lib/crisis-route.ts); the current approved line shows until then. */}
-              {crisisRouteEnabled() ? (
-                <li><strong>Only if no image or video is visible, and never an image or video of anyone under 18:</strong> screenshot the messages, the profile and any website address.</li>
-              ) : (
-                <li><strong>Only if no image or video is visible:</strong> Screenshot the messages, the profile and any website address.</li>
-              )}
+              {/* Red-team F2: the condition comes first so a stressed reader sees it before "screenshot". */}
+              <li><strong>Only if no image or video is visible, and never an image or video of anyone under 18:</strong> screenshot the messages, the profile and any website address.</li>
               <li>Note the number that called you, the time, and the account details you paid.</li>
               <li>Keep emails, receipts and bank statements together.</li>
             </ul>
@@ -251,14 +246,14 @@ export default function FirstHourPage() {
             checks={[
               "If you see a payment on your bank statement that you don't know, then call your bank straight away.",
               "If anyone contacts you offering to get your money back for a fee, then stop and don't pay. It is very likely another scam.",
-              "If you have not yet told someone you trust, then tell one person this week.",
+              "If you have not yet told someone you trust, tell one person this week. If you're under 18, tell a trusted adult.",
               "If you were given a reference number, then keep it until the bank or police say the case is closed.",
             ]}
           />
 
           <FacilitatorNote
             ifWrong="If they replied, paid or clicked, don't ask why. Say: 'Thank you for telling me. Let's do the next step.' Blame makes people hide things."
-            light="Do one step, then a pause and a drink of water. Doing the steps in order matters more than doing them fast."
+            light="Once everyone is safe and any urgent 999 or bank call is done, do one step, then a pause and a drink of water. Doing the steps in order matters more than doing them fast."
             stop="Do steps 1 to 3 first. If they are too upset to go on, the rest can wait until later today. If they feel very low, call Samaritans on 116 123 with them."
           />
 
@@ -266,9 +261,9 @@ export default function FirstHourPage() {
             {/* 999 comes first, in the urgent band's own words. Steps 1 and 2 reuse the approved 21 Dec lines word for word. */}
             <p><strong>If someone is in danger, or a crime is happening right now, call 999.</strong></p>
             <ImmediateSteps
-              disconnect={COPY.SCREEN}
+              disconnect={precautions.disconnect}
               bank={<><li>{COPY.CALL_BANK}</li><li>{COPY.LANDLINE}</li><li>{COPY.ABOUT_159}</li></>}
-              beforePasswords={<li>{REMOVE_APP}</li>}
+              beforePasswords={precautions.beforePasswords}
             />
             <h3>4. Write down what happened</h3>
             <ul>
@@ -287,7 +282,7 @@ export default function FirstHourPage() {
               <li>{"We can't say if you will get money back."}</li>
               <li>Your bank decides.</li>
               <li>You can ask them to look again.</li>
-              <li>Tell one person you trust.</li>
+              <li>Tell one person you trust. If you&apos;re under 18, tell a trusted adult.</li>
               <li>Feeling very low? Samaritans, any time: 116 123.</li>
             </ul>
             <p>These numbers come from the full page above, last checked 6 December 2026.</p>

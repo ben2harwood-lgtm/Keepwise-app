@@ -3133,7 +3133,7 @@ a.kw-mk-moment__inner:hover {
   text-transform: uppercase;
 }
 
-/* Crisis route (dark, lib/crisis-route.ts): a choice between the child steps and the adult scam steps. */
+/* Crisis route: a choice between the child steps and the adult scam steps. */
 .kw-home-urgent--choices {
   display: grid;
   gap: var(--kw-space-3, 12px);

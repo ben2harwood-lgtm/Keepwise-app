@@ -6,7 +6,6 @@ import StartPage from "../../app/start/page";
 import EmergencyPage from "../../app/emergency/page";
 import FirstHourPage from "../../app/first-hour/page";
 import { parsePage } from "../../scripts/content/free-launch-link-audit.mjs";
-import { crisisRouteEnabled } from "../../lib/crisis-route";
 
 /**
  * Red-team 18 Dec 2026, findings L2, K1 and F2 ("Crisis route"). A parent whose child is being threatened or
@@ -15,8 +14,6 @@ import { crisisRouteEnabled } from "../../lib/crisis-route";
  */
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }), usePathname: () => "/start" }));
-// The crisis route is dark until its pending claims are approved (lib/crisis-route.ts). These tests switch it on.
-beforeEach(() => vi.stubEnv("CRISIS_ROUTE_PREVIEW", "1"));
 afterEach(() => vi.unstubAllEnvs());
 
 type Node = ReturnType<typeof parsePage>;
@@ -28,28 +25,13 @@ function dialsDisplayedNumber(link: Node) {
   return numbers.length === 1 && link.getAttribute("href") === "tel:" + numbers[0].replace(/ /g, "");
 }
 
-describe("dark by default: pending claims never render", () => {
-  it("is on only with CRISIS_ROUTE_PREVIEW=1 on a development or test server", () => {
-    expect(crisisRouteEnabled({ NODE_ENV: "test", CRISIS_ROUTE_PREVIEW: "1" })).toBe(true);
-    expect(crisisRouteEnabled({ NODE_ENV: "development", CRISIS_ROUTE_PREVIEW: "1" })).toBe(true);
-    expect(crisisRouteEnabled({ NODE_ENV: "production", CRISIS_ROUTE_PREVIEW: "1" })).toBe(false);
-    expect(crisisRouteEnabled({ CRISIS_ROUTE_PREVIEW: "1" })).toBe(false);
-    expect(crisisRouteEnabled({ NODE_ENV: "test" })).toBe(false);
-  });
-
-  it("shows none of the pending wording when off, and keeps the current home, /start and /first-hour copy", () => {
-    vi.stubEnv("CRISIS_ROUTE_PREVIEW", "");
+describe("approved wording", () => {
+  it("shows the three lines Ben approved on 22 December 2026", () => {
     const register = JSON.parse(readFileSync("content/claims/register.json", "utf8")).claims;
-    const pending = register.filter((c: { id: string }) => ["CLM-2100", "CLM-2101", "CLM-2103", "CLM-2112"].includes(c.id));
-    expect(pending.map((c: { status: string }) => c.status)).toEqual(["pending-ben", "pending-ben", "pending-ben", "pending-ben"]);
-    const html = [HomePage, StartPage, EmergencyPage, FirstHourPage].map((P) => renderToStaticMarkup(P())).join(" ");
-    const words = text(parsePage(html));
-    for (const c of pending) expect(words).not.toContain(c.wording);
-    expect(html).not.toContain(CHILD_ROUTE);
-    expect(html).not.toContain('id="child-threatened"');
-    expect(words).toContain("Only if no image is visible: Screenshot the messages");
-    const home = parsePage(renderToStaticMarkup(HomePage()));
-    expect(home.querySelector(".kw-home-urgent").getAttribute("href")).toBe("/first-hour");
+    const approved = register.filter((c: { id: string }) => ["CLM-2100", "CLM-2101", "CLM-2112"].includes(c.id));
+    expect(approved.map((c: { status: string }) => c.status)).toEqual(["approved", "approved", "approved"]);
+    const words = text(parsePage([HomePage, StartPage, EmergencyPage, FirstHourPage].map((P) => renderToStaticMarkup(P())).join(" ")));
+    for (const c of approved) expect(words).toContain(c.wording);
   });
 });
 
@@ -73,7 +55,7 @@ describe("home: 'Something has happened' offers a clear choice", () => {
 });
 
 describe("/start: the child route sits above the questions", () => {
-  it("links to the child steps before the first-phone questions", () => {
+  it("links to the blackmail help before the first-phone questions", () => {
     const html = renderToStaticMarkup(StartPage());
     const page = parsePage(html);
     const link = page.querySelector(`.page-hero a[href="${CHILD_ROUTE}"]`);
@@ -83,7 +65,7 @@ describe("/start: the child route sits above the questions", () => {
   });
 });
 
-describe("/emergency: the child threatened or blackmailed steps", () => {
+describe("/emergency: the blackmail help the home and start pages link to", () => {
   let html: string, page: Node, box: Node;
   beforeEach(() => {
     html = renderToStaticMarkup(EmergencyPage());
@@ -93,33 +75,15 @@ describe("/emergency: the child threatened or blackmailed steps", () => {
 
   it("comes before the incident cards", () => {
     expect(box).toBeTruthy();
-    expect(html.indexOf('id="child-threatened"')).toBeLessThan(html.indexOf("emergency-card"));
-    expect(text(box.querySelector("h2"))).toMatch(/child.*threatened.*blackmail/i);
-  });
-
-  it("numbers the steps in the right order: 999, 101, stop contact, no images, report, removal, talk", () => {
-    const steps: string[] = box.querySelectorAll("ol > li").map(text);
-    expect(steps.length).toBeGreaterThanOrEqual(6);
-    const at = (pattern: RegExp) => steps.findIndex((s) => pattern.test(s));
-    const order = [/\b999\b/, /\b101\b/, /Stop all contact/, /Do not save, screenshot/, /CEOP/, /Report Remove/, /Childline.*\(under-19s\)/];
-    const positions = order.map(at);
-    for (const p of positions) expect(p).toBeGreaterThanOrEqual(0);
-    expect([...positions].sort((a, b) => a - b)).toEqual(positions);
-    expect(steps[0]).toMatch(/^If anyone is in immediate danger/);
-  });
-
-  it("uses the approved 21 Dec image and removal wording (pictures or videos)", () => {
-    const steps: string[] = box.querySelectorAll("ol > li").map(text);
-    const removal = steps.find((s) => /Report Remove/.test(s))!;
-    expect(removal).toContain("(Childline + Internet Watch Foundation) can help under-18s remove a sexual image or video of themselves that is online.");
-    expect(removal).toContain("can help the person pictured stop a sexual image or video spreading on platforms that take part, if they were under 18 when it was taken. That includes one they're worried will be shared.");
-    expect(removal).not.toMatch(/pre-emptively/);
+    const cards = page.querySelectorAll("article.emergency-card");
+    expect(text(cards[0].querySelector("h3"))).toBe("Sextortion or blackmail in progress");
+    expect(box.querySelectorAll("article.emergency-card")).toEqual([cards[0]]);
   });
 
   it("gives tap-to-call links that dial the number shown", () => {
     const tel = box.querySelectorAll('a[href^="tel:"]');
     expect(tel.map((a: Node) => a.getAttribute("href"))).toEqual(
-      expect.arrayContaining(["tel:999", "tel:101", "tel:08001111", "tel:08088005000"]),
+      expect.arrayContaining(["tel:999", "tel:116123", "tel:101", "tel:08001111", "tel:03456000459"]),
     );
     for (const link of page.querySelectorAll('a[href^="tel:"]')) expect(dialsDisplayedNumber(link), link.toString()).toBe(true);
   });
@@ -127,25 +91,22 @@ describe("/emergency: the child threatened or blackmailed steps", () => {
   it("makes every number on the page tap-to-call", () => {
     for (const card of page.querySelectorAll("article.emergency-card")) {
       const dialled = card.querySelectorAll('a[href^="tel:"]').map(text).join(" ");
-      for (const n of text(card).match(/\b(?:999|101|0800 1111|0808 800 5000|116 123|0300 123 2040)\b/g) ?? []) {
+      for (const n of text(card).match(/\b(?:999|101|0800 1111|0808 800 5000|116 123|0300 123 2040|0345 6000 459)\b/g) ?? []) {
         expect(dialled, `${text(card.querySelector("h3"))}: ${n}`).toContain(n);
       }
     }
   });
 
-  it("links the official reporting and removal routes, opened safely with visible new-tab text", () => {
-    const external = box.querySelectorAll('a[href^="https:"]');
-    expect(external.map((a: Node) => a.getAttribute("href"))).toEqual([
+  it("links the official reporting, removal and support routes for both ages", () => {
+    expect(box.querySelectorAll('a[href^="https:"]').map((a: Node) => a.getAttribute("href"))).toEqual([
+      "https://www.childline.org.uk/",
       "https://www.ceop.police.uk/ceop-reporting/",
       "https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/",
       "https://takeitdown.ncmec.org/",
-      "https://www.childline.org.uk/",
+      "https://revengepornhelpline.org.uk/",
+      "https://stopncii.org/",
+      "https://takeitdown.ncmec.org/",
     ]);
-    for (const a of external) {
-      expect(a.getAttribute("target")).toBe("_blank");
-      expect(a.getAttribute("rel")).toMatch(/\bnoopener\b/);
-      expect(text(a)).toMatch(/opens in a new tab/);
-    }
   });
 
   it("keeps the checked NSPCC phone hours exactly", () => {
@@ -156,6 +117,29 @@ describe("/emergency: the child threatened or blackmailed steps", () => {
   it("never calls anything safe and sells nothing", () => {
     const words = text(box);
     expect(words).not.toMatch(/\bsafe\b|£|price|buy|checkout/i);
+  });
+});
+
+describe("/emergency: the blackmail card's child and adult routes", () => {
+  const card = () => parsePage(renderToStaticMarkup(EmergencyPage())).querySelector("#sextortion");
+
+  it("gives everyone 999, crisis support, 'don't pay', the details to keep and 101 before either age heading", () => {
+    const words = text(card());
+    const order = ["call 999 now", "116 123", "Stop replying. Don't pay.", "Before you block them", "Then block them.", "police on 101 now", "If you're under 18, or anyone pictured was under 18 when it was taken", "Report Remove", "If you and everyone pictured were 18 or over when it was taken"].map((s) => words.indexOf(s));
+    expect(order.every((i) => i >= 0)).toBe(true);
+    expect([...order].sort((a, b) => a - b)).toEqual(order);
+  });
+
+  it("says what to do with an under-18 image already held, inside the under-18 part", () => {
+    const words = text(card());
+    const held = words.indexOf("If you already have it, in a message or on your device, ask the police straight away what to do with it, and don't keep it longer than they tell you to.");
+    expect(held).toBeGreaterThan(words.indexOf("If you're under 18, or anyone pictured was under 18 when it was taken"));
+    expect(held).toBeLessThan(words.indexOf("If you and everyone pictured were 18 or over when it was taken"));
+  });
+
+  it("links the adult services to their own sites", () => {
+    const links = card().querySelectorAll("a").map((a: Node) => a.getAttribute("href"));
+    expect(links).toEqual(expect.arrayContaining(["tel:03456000459", "tel:116123", "https://revengepornhelpline.org.uk/", "https://stopncii.org/", "https://takeitdown.ncmec.org/"]));
   });
 });
 

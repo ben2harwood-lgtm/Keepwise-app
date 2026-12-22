@@ -214,7 +214,9 @@ describe("KW-A1 membership offer", () => {
       /countdown/i, /\bdiscount\b/i,
     ];
     for (const html of [homeHtml, pricingHtml, checkoutHtml, emergencyHtml, renderToStaticMarkup(await TermsPage()), renderToStaticMarkup(await PrivacyPage())]) {
-      const t = text(html);
+      // Red-team 18 Dec (L2): home's "Something has happened" choice names the child blackmail route to /emergency.
+      // That one signpost line may say "blackmailed"; everything else on home still gets the full list.
+      const t = html === homeHtml ? text(html).replace("My child is being threatened or blackmailed.", "") : text(html);
       // The emergency signpost legitimately names blackmail, sextortion and so on, so it gets the banned-word list only.
       const res = html === emergencyHtml ? banned : [...dead, ...banned];
       for (const re of res) expect(t, String(re)).not.toMatch(re);
