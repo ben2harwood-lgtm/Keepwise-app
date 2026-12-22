@@ -50,6 +50,11 @@ describe("member side menu", () => {
     const open = memberMenu(everything);
     expect(open.top.map(i => i.id)).toEqual(["happened", "account"]);
     expect(open.sections.find(s => s.id === "check")!.items[0].id).toBe("happened");
+    // Find official help is always there, whatever the household and whatever else is closed: one tap on the rail,
+    // two on a phone (the menu button, then the link). Something's happened sits at the top only while it is open.
+    for (const home of [{ known: false, map: false, child: false }, { known: true, map: false, child: false }, anyHome])
+      for (const menu of [shut, open, memberMenu({ ...everything, approved: () => false, featureOpen: () => false })])
+        expect(forHousehold(menu, home).sections.find(s => s.id === "check")!.items.map(i => i.href)).toContain("/emergency");
     // Help by situation stays off on 3 January: no item could ever open it.
     expect(JSON.stringify(ALL_MENU_ITEMS)).not.toContain("situation-help");
   });
