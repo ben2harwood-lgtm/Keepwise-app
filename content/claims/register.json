@@ -26411,7 +26411,11 @@
       "evidence": "features/household-home/manifest.ts; tests/ult/g1-tools/household-home-folds.test.tsx",
       "scope": "Member tool household-home. Adult-held.",
       "owner": "KW-tools/household-home",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -26427,7 +26431,11 @@
       "evidence": "features/household-home/manifest.ts; tests/ult/g1-tools/household-home-folds.test.tsx",
       "scope": "Member tool household-home. Adult-held.",
       "owner": "KW-tools/household-home",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -26443,7 +26451,11 @@
       "evidence": "features/household-home/manifest.ts; tests/ult/g1-tools/household-home-folds.test.tsx",
       "scope": "Member tool household-home. Adult-held.",
       "owner": "KW-tools/household-home",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -26691,7 +26703,11 @@
       "evidence": "features/household-home/journeys.ts; tests/ult/g1-tools/household-home-folds.test.tsx",
       "scope": "Member tool household-home. Adult-held.",
       "owner": "KW-tools/household-home",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -27009,7 +27025,11 @@
       "evidence": "features/household-home/ui/home-view.tsx; tests/ult/g1-tools/household-home-folds.test.tsx",
       "scope": "Member tool household-home. Adult-held.",
       "owner": "KW-tools/household-home",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes.",
       "fixedParts": [
         "The file is made in this browser. Nothing is sent anywhere."
@@ -27215,7 +27235,11 @@
       "evidence": "features/household-home/recheck.ts; tests/ult/g1-tools/household-home-folds.test.tsx",
       "scope": "Member tool household-home. Adult-held.",
       "owner": "KW-tools/household-home",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes.",
       "fixedParts": [
         "Recheck session",
@@ -27237,7 +27261,11 @@
       "evidence": "features/household-home/ui/home.tsx; tests/ult/g1-tools/household-home-folds.test.tsx",
       "scope": "Member tool household-home. Adult-held.",
       "owner": "KW-tools/household-home",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -27253,7 +27281,11 @@
       "evidence": "features/household-home/ui/home.tsx; tests/ult/g1-tools/household-home-folds.test.tsx",
       "scope": "Member tool household-home. Adult-held.",
       "owner": "KW-tools/household-home",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -27285,7 +27317,11 @@
       "evidence": "features/library-search/ui/search.tsx; tests/ult/t15/library-search.test.tsx",
       "scope": "Member tool library-search. Adult-held.",
       "owner": "KW-tools/library-search",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes.",
       "fixedParts": [
         "Find it"
@@ -27362,7 +27398,11 @@
       "evidence": "features/library-search/ui/search.tsx; tests/ult/t15/library-search.test.tsx",
       "scope": "Member tool library-search. Adult-held.",
       "owner": "KW-tools/library-search",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -27442,7 +27482,11 @@
       "evidence": "features/ai-permission-lab/logic/lab.ts, logic/check.ts and tests/ult/t10/lab.test.ts.",
       "scope": "Member tool ai-permission-lab. Adult-held.",
       "owner": "KW-tools/ai-permission-lab",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -27458,7 +27502,11 @@
       "evidence": "features/ai-permission-lab/logic/lab.ts, logic/check.ts and tests/ult/t10/lab.test.ts.",
       "scope": "Member tool ai-permission-lab. Adult-held.",
       "owner": "KW-tools/ai-permission-lab",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -28266,7 +28314,11 @@
       "evidence": "features/ai-memory-planner/plan.ts and tests/ult/h16/practice.test.ts.",
       "scope": "Member tool ai-memory-planner. Adult-held.",
       "owner": "KW-tools/ai-memory-planner",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -28868,7 +28920,11 @@
       "evidence": "features/ai-memory-planner/plan.ts and tests/ult/h16/practice.test.ts.",
       "scope": "Member tool ai-memory-planner. Adult-held.",
       "owner": "KW-tools/ai-memory-planner",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -28957,7 +29013,11 @@
       "evidence": "features/ai-companion-boundaries/practice.ts and tests/ult/h16/practice.test.ts.",
       "scope": "Member tool ai-companion-boundaries. Adult-held.",
       "owner": "KW-tools/ai-companion-boundaries",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -29264,7 +29324,11 @@
       "evidence": "features/ai-companion-boundaries/practice.ts and tests/ult/h16/practice.test.ts.",
       "scope": "Member tool ai-companion-boundaries. Adult-held.",
       "owner": "KW-tools/ai-companion-boundaries",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -29280,7 +29344,11 @@
       "evidence": "features/ai-companion-boundaries/practice.ts and tests/ult/h16/practice.test.ts.",
       "scope": "Member tool ai-companion-boundaries. Adult-held.",
       "owner": "KW-tools/ai-companion-boundaries",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -29296,7 +29364,11 @@
       "evidence": "features/ai-companion-boundaries/practice.ts and tests/ult/h16/practice.test.ts.",
       "scope": "Member tool ai-companion-boundaries. Adult-held.",
       "owner": "KW-tools/ai-companion-boundaries",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -29312,7 +29384,11 @@
       "evidence": "features/ai-companion-boundaries/practice.ts and tests/ult/h16/practice.test.ts.",
       "scope": "Member tool ai-companion-boundaries. Adult-held.",
       "owner": "KW-tools/ai-companion-boundaries",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -29328,7 +29404,11 @@
       "evidence": "features/ai-companion-boundaries/practice.ts and tests/ult/h16/practice.test.ts.",
       "scope": "Member tool ai-companion-boundaries. Adult-held.",
       "owner": "KW-tools/ai-companion-boundaries",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -29344,7 +29424,11 @@
       "evidence": "features/ai-companion-boundaries/practice.ts and tests/ult/h16/practice.test.ts.",
       "scope": "Member tool ai-companion-boundaries. Adult-held.",
       "owner": "KW-tools/ai-companion-boundaries",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -29360,7 +29444,11 @@
       "evidence": "features/ai-companion-boundaries/practice.ts and tests/ult/h16/practice.test.ts.",
       "scope": "Member tool ai-companion-boundaries. Adult-held.",
       "owner": "KW-tools/ai-companion-boundaries",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -29376,7 +29464,11 @@
       "evidence": "features/ai-companion-boundaries/practice.ts and tests/ult/h16/practice.test.ts.",
       "scope": "Member tool ai-companion-boundaries. Adult-held.",
       "owner": "KW-tools/ai-companion-boundaries",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -29392,7 +29484,11 @@
       "evidence": "features/ai-companion-boundaries/practice.ts and tests/ult/h16/practice.test.ts.",
       "scope": "Member tool ai-companion-boundaries. Adult-held.",
       "owner": "KW-tools/ai-companion-boundaries",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -29408,7 +29504,11 @@
       "evidence": "features/ai-companion-boundaries/practice.ts and tests/ult/h16/practice.test.ts.",
       "scope": "Member tool ai-companion-boundaries. Adult-held.",
       "owner": "KW-tools/ai-companion-boundaries",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -29920,7 +30020,11 @@
       "evidence": "features/ai-companion-boundaries/practice.ts and tests/ult/h16/practice.test.ts.",
       "scope": "Member tool ai-companion-boundaries. Adult-held.",
       "owner": "KW-tools/ai-companion-boundaries",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -30255,7 +30359,11 @@
       "evidence": "features/prompt-privacy/logic/check.ts, tests/ult/t6/check.test.ts and tests/ult/prompt-privacy/fixtures.test.ts.",
       "scope": "Member tool prompt-privacy. Adult-held.",
       "owner": "KW-tools/prompt-privacy",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -30271,7 +30379,11 @@
       "evidence": "features/prompt-privacy/logic/check.ts, tests/ult/t6/check.test.ts and tests/ult/prompt-privacy/fixtures.test.ts.",
       "scope": "Member tool prompt-privacy. Adult-held.",
       "owner": "KW-tools/prompt-privacy",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -30431,7 +30543,11 @@
       "evidence": "features/prompt-privacy/logic/check.ts, tests/ult/t6/check.test.ts and tests/ult/prompt-privacy/fixtures.test.ts.",
       "scope": "Member tool prompt-privacy. Adult-held.",
       "owner": "KW-tools/prompt-privacy",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -30447,7 +30563,11 @@
       "evidence": "features/prompt-privacy/logic/check.ts, tests/ult/t6/check.test.ts and tests/ult/prompt-privacy/fixtures.test.ts.",
       "scope": "Member tool prompt-privacy. Adult-held.",
       "owner": "KW-tools/prompt-privacy",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -30591,7 +30711,11 @@
       "evidence": "tests/ult/fin-h8/privacy-boundaries.test.tsx and tests/ult/h8/privacy-review.test.tsx",
       "scope": "Member tool privacy-review. Adult-held.",
       "owner": "KW-tools/privacy-review",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -30623,7 +30747,11 @@
       "evidence": "tests/ult/fin-h8/privacy-boundaries.test.tsx and tests/ult/h8/privacy-review.test.tsx",
       "scope": "Member tool privacy-review. Adult-held.",
       "owner": "KW-tools/privacy-review",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -30671,7 +30799,11 @@
       "evidence": "tests/ult/fin-h8/privacy-boundaries.test.tsx and tests/ult/h8/privacy-review.test.tsx",
       "scope": "Member tool privacy-review. Adult-held.",
       "owner": "KW-tools/privacy-review",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -30735,7 +30867,11 @@
       "evidence": "tests/ult/fin-h8/privacy-boundaries.test.tsx and tests/ult/h8/privacy-review.test.tsx",
       "scope": "Member tool privacy-review. Adult-held.",
       "owner": "KW-tools/privacy-review",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -31001,7 +31137,11 @@
       "evidence": "tests/ult/fin-h8/privacy-boundaries.test.tsx and tests/ult/h8/privacy-review.test.tsx",
       "scope": "Member tool privacy-review. Adult-held. Review guide \"publisher\"; official source consulted 27 November 2026.",
       "owner": "KW-tools/privacy-review",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -31025,7 +31165,11 @@
       "evidence": "tests/ult/fin-h8/privacy-boundaries.test.tsx and tests/ult/h8/privacy-review.test.tsx",
       "scope": "Member tool privacy-review. Adult-held. Review guide \"search-result\"; official source consulted 27 November 2026.",
       "owner": "KW-tools/privacy-review",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -31539,7 +31683,11 @@
       "evidence": "tests/ult/tools-g3/photo-cleaner.test.tsx, tests/ult/t1/photo.test.ts and tests/ult/t8/compiler.test.ts",
       "scope": "Member tool photo-cleaner. Adult-held.",
       "owner": "KW-tools/photo-cleaner",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -31603,7 +31751,11 @@
       "evidence": "tests/ult/tools-g3/photo-cleaner.test.tsx, tests/ult/t1/photo.test.ts and tests/ult/t8/compiler.test.ts",
       "scope": "Member tool photo-cleaner. Adult-held.",
       "owner": "KW-tools/photo-cleaner",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -31731,7 +31883,11 @@
       "evidence": "tests/ult/tools-g3/photo-cleaner.test.tsx, tests/ult/t1/photo.test.ts and tests/ult/t8/compiler.test.ts",
       "scope": "Member tool photo-cleaner. Adult-held.",
       "owner": "KW-tools/photo-cleaner",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -31763,7 +31919,11 @@
       "evidence": "tests/ult/tools-g3/photo-cleaner.test.tsx, tests/ult/t1/photo.test.ts and tests/ult/t8/compiler.test.ts",
       "scope": "Member tool photo-cleaner. Adult-held.",
       "owner": "KW-tools/photo-cleaner",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -31827,7 +31987,11 @@
       "evidence": "tests/ult/tools-g3/photo-cleaner.test.tsx, tests/ult/t1/photo.test.ts and tests/ult/t8/compiler.test.ts",
       "scope": "Member tool photo-cleaner. Adult-held.",
       "owner": "KW-tools/photo-cleaner",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -32051,7 +32215,11 @@
       "evidence": "tests/ult/tools-g3/photo-cleaner.test.tsx, tests/ult/t1/photo.test.ts and tests/ult/t8/compiler.test.ts",
       "scope": "Member tool photo-cleaner. Adult-held.",
       "owner": "KW-tools/photo-cleaner",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -32375,7 +32543,11 @@
       "evidence": "tests/ult/tools-g3/link-and-qr.test.tsx, tests/ult/t2/address.test.ts and tests/ult/t2/qr-image.test.ts",
       "scope": "Member tool link-and-qr. Adult-held.",
       "owner": "KW-tools/link-and-qr",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -32759,7 +32931,11 @@
       "evidence": "tests/ult/tools-g3/link-and-qr.test.tsx, tests/ult/t2/address.test.ts and tests/ult/t2/qr-image.test.ts",
       "scope": "Member tool link-and-qr. Adult-held.",
       "owner": "KW-tools/link-and-qr",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -33222,7 +33398,11 @@
       "evidence": "features/device-handover; tests/ult/h14/device-handover.test.tsx, tests/ult/t11/rehearsal.test.ts, tests/ult/t11/browser.mjs and tests/ult/g4/focused-release.test.tsx",
       "scope": "Member tool device-handover. Adult-held.",
       "owner": "KW-tools/device-handover",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -33270,7 +33450,11 @@
       "evidence": "features/device-handover; tests/ult/h14/device-handover.test.tsx, tests/ult/t11/rehearsal.test.ts, tests/ult/t11/browser.mjs and tests/ult/g4/focused-release.test.tsx",
       "scope": "Member tool device-handover. Adult-held.",
       "owner": "KW-tools/device-handover",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -34265,7 +34449,11 @@
       "evidence": "features/device-handover; tests/ult/h14/device-handover.test.tsx, tests/ult/t11/rehearsal.test.ts, tests/ult/t11/browser.mjs and tests/ult/g4/focused-release.test.tsx",
       "scope": "Member tool device-handover. Adult-held.",
       "owner": "KW-tools/device-handover",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -34396,7 +34584,11 @@
       "evidence": "features/device-handover; tests/ult/h14/device-handover.test.tsx, tests/ult/t11/rehearsal.test.ts, tests/ult/t11/browser.mjs and tests/ult/g4/focused-release.test.tsx",
       "scope": "Member tool device-handover. Adult-held.",
       "owner": "KW-tools/device-handover",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -34444,7 +34636,11 @@
       "evidence": "features/device-handover; tests/ult/h14/device-handover.test.tsx, tests/ult/t11/rehearsal.test.ts, tests/ult/t11/browser.mjs and tests/ult/g4/focused-release.test.tsx",
       "scope": "Member tool device-handover. Adult-held.",
       "owner": "KW-tools/device-handover",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -34572,7 +34768,11 @@
       "evidence": "features/device-handover; tests/ult/h14/device-handover.test.tsx, tests/ult/t11/rehearsal.test.ts, tests/ult/t11/browser.mjs and tests/ult/g4/focused-release.test.tsx",
       "scope": "Member tool device-handover. Adult-held.",
       "owner": "KW-tools/device-handover",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -34607,7 +34807,11 @@
       "evidence": "features/backup-restore-drill; tests/ult/t4/backup-restore-drill.test.ts, tests/ult/fin-t4/restore-boundary.test.ts, tests/ult/fin-t4/geometry.browser.mjs and tests/ult/g4/focused-release.test.tsx",
       "scope": "Member tool backup-restore-drill. Adult-held.",
       "owner": "KW-tools/backup-restore-drill",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -34952,7 +35156,11 @@
       "evidence": "features/backup-restore-drill; tests/ult/t4/backup-restore-drill.test.ts, tests/ult/fin-t4/restore-boundary.test.ts, tests/ult/fin-t4/geometry.browser.mjs and tests/ult/g4/focused-release.test.tsx",
       "scope": "Member tool backup-restore-drill. Adult-held.",
       "owner": "KW-tools/backup-restore-drill",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -35016,7 +35224,11 @@
       "evidence": "features/backup-restore-drill; tests/ult/t4/backup-restore-drill.test.ts, tests/ult/fin-t4/restore-boundary.test.ts, tests/ult/fin-t4/geometry.browser.mjs and tests/ult/g4/focused-release.test.tsx",
       "scope": "Member tool backup-restore-drill. Adult-held.",
       "owner": "KW-tools/backup-restore-drill",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -35144,7 +35356,11 @@
       "evidence": "features/backup-restore-drill; tests/ult/t4/backup-restore-drill.test.ts, tests/ult/fin-t4/restore-boundary.test.ts, tests/ult/fin-t4/geometry.browser.mjs and tests/ult/g4/focused-release.test.tsx",
       "scope": "Member tool backup-restore-drill. Adult-held.",
       "owner": "KW-tools/backup-restore-drill",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -35179,7 +35395,11 @@
       "evidence": "features/household-coordination; tests/ult/h2/household-coordination.test.ts and tests/ult/g4/focused-release.test.tsx",
       "scope": "Member tool household-coordination. Adult-held.",
       "owner": "KW-tools/household-coordination",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -35195,7 +35415,11 @@
       "evidence": "features/household-coordination; tests/ult/h2/household-coordination.test.ts and tests/ult/g4/focused-release.test.tsx",
       "scope": "Member tool household-coordination. Adult-held.",
       "owner": "KW-tools/household-coordination",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -35211,7 +35435,11 @@
       "evidence": "features/household-coordination; tests/ult/h2/household-coordination.test.ts and tests/ult/g4/focused-release.test.tsx",
       "scope": "Member tool household-coordination. Adult-held.",
       "owner": "KW-tools/household-coordination",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes.",
       "fixedParts": [
         "First agreement",
@@ -35579,7 +35807,11 @@
       "evidence": "features/household-coordination; tests/ult/h2/household-coordination.test.ts and tests/ult/g4/focused-release.test.tsx",
       "scope": "Member tool household-coordination. Adult-held.",
       "owner": "KW-tools/household-coordination",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -35787,7 +36019,11 @@
       "evidence": "features/household-coordination; tests/ult/h2/household-coordination.test.ts and tests/ult/g4/focused-release.test.tsx",
       "scope": "Member tool household-coordination. Adult-held.",
       "owner": "KW-tools/household-coordination",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -35819,7 +36055,11 @@
       "evidence": "features/household-coordination; tests/ult/h2/household-coordination.test.ts and tests/ult/g4/focused-release.test.tsx",
       "scope": "Member tool household-coordination. Adult-held.",
       "owner": "KW-tools/household-coordination",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -35835,7 +36075,11 @@
       "evidence": "features/household-coordination; tests/ult/h2/household-coordination.test.ts and tests/ult/g4/focused-release.test.tsx",
       "scope": "Member tool household-coordination. Adult-held.",
       "owner": "KW-tools/household-coordination",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -35899,7 +36143,11 @@
       "evidence": "features/my-way; tests/ult/h10/accessibility.test.ts and tests/ult/g4/focused-release.test.tsx",
       "scope": "Member tool my-way. Adult-held.",
       "owner": "KW-tools/my-way",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -36226,7 +36474,11 @@
       "evidence": "features/my-way; tests/ult/h10/accessibility.test.ts and tests/ult/g4/focused-release.test.tsx",
       "scope": "Member tool my-way. Adult-held.",
       "owner": "KW-tools/my-way",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -36242,7 +36494,11 @@
       "evidence": "features/my-way; tests/ult/h10/accessibility.test.ts and tests/ult/g4/focused-release.test.tsx",
       "scope": "Member tool my-way. Adult-held.",
       "owner": "KW-tools/my-way",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -36258,7 +36514,11 @@
       "evidence": "features/my-way; tests/ult/h10/accessibility.test.ts and tests/ult/g4/focused-release.test.tsx",
       "scope": "Member tool my-way. Adult-held.",
       "owner": "KW-tools/my-way",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes.",
       "fixedParts": [
         "Choose extra support",
@@ -36285,7 +36545,11 @@
       "evidence": "features/my-way; tests/ult/h10/accessibility.test.ts and tests/ult/g4/focused-release.test.tsx",
       "scope": "Member tool my-way. Adult-held.",
       "owner": "KW-tools/my-way",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -36914,7 +37178,11 @@
       "evidence": "features/real-cost-lab/manifest.ts and tests/ult/t5/real-cost-lab.test.tsx.",
       "scope": "Member tool real-cost-lab. Adult-held.",
       "owner": "KW-tools/real-cost-lab",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes.",
       "fixedParts": [
         "The checklist is saved in this browser for your account only and cleared when you sign out. A household download can include it."
@@ -37371,7 +37639,11 @@
       "evidence": "features/real-cost-lab/ui/exit-checklist.tsx and tests/ult/t5/real-cost-lab.test.tsx.",
       "scope": "Member tool real-cost-lab. Adult-held.",
       "owner": "KW-tools/real-cost-lab",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -37387,7 +37659,11 @@
       "evidence": "features/real-cost-lab/ui/exit-checklist.tsx and tests/ult/t5/real-cost-lab.test.tsx.",
       "scope": "Member tool real-cost-lab. Adult-held.",
       "owner": "KW-tools/real-cost-lab",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -37419,7 +37695,11 @@
       "evidence": "features/real-cost-lab/ui/exit-checklist.tsx and tests/ult/t5/real-cost-lab.test.tsx.",
       "scope": "Member tool real-cost-lab. Adult-held.",
       "owner": "KW-tools/real-cost-lab",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -37489,7 +37769,11 @@
       "evidence": "features/real-cost-lab/ui/exit-checklist.tsx and tests/ult/t5/real-cost-lab.test.tsx.",
       "scope": "Member tool real-cost-lab. Adult-held.",
       "owner": "KW-tools/real-cost-lab",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -37540,7 +37824,11 @@
       "evidence": "features/real-cost-lab/ui/exit-checklist.tsx and tests/ult/t5/real-cost-lab.test.tsx.",
       "scope": "Member tool real-cost-lab. Adult-held.",
       "owner": "KW-tools/real-cost-lab",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -37556,7 +37844,11 @@
       "evidence": "features/real-cost-lab/ui/exit-checklist.tsx and tests/ult/t5/real-cost-lab.test.tsx.",
       "scope": "Member tool real-cost-lab. Adult-held.",
       "owner": "KW-tools/real-cost-lab",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes.",
       "fixedParts": [
         "Reopen this page to see the saved list."
@@ -37575,7 +37867,11 @@
       "evidence": "features/real-cost-lab/ui/exit-checklist.tsx and tests/ult/t5/real-cost-lab.test.tsx.",
       "scope": "Member tool real-cost-lab. Adult-held.",
       "owner": "KW-tools/real-cost-lab",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes.",
       "fixedParts": [
         "Use Household browser data to clear them or restore a valid download."
@@ -37618,7 +37914,11 @@
       "evidence": "features/real-cost-lab/ui/exit-checklist.tsx and tests/ult/t5/real-cost-lab.test.tsx.",
       "scope": "Member tool real-cost-lab. Adult-held.",
       "owner": "KW-tools/real-cost-lab",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes.",
       "fixedParts": [
         "Uncertain",
@@ -37799,7 +38099,11 @@
       "evidence": "features/real-cost-lab/ui/commitment-form.tsx and tests/ult/t5/real-cost-lab.test.tsx.",
       "scope": "Member tool real-cost-lab. Adult-held.",
       "owner": "KW-tools/real-cost-lab",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes.",
       "fixedParts": [
         "Edit commitment details",
@@ -37947,7 +38251,11 @@
       "evidence": "features/account-guidance/ui/account-guidance.tsx and tests/ult/h4/account-guidance.test.tsx.",
       "scope": "Member tool account-guidance. Adult-held.",
       "owner": "KW-tools/account-guidance",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -38017,7 +38325,11 @@
       "evidence": "features/account-guidance/ui/account-guidance.tsx and tests/ult/h4/account-guidance.test.tsx.",
       "scope": "Member tool account-guidance. Adult-held.",
       "owner": "KW-tools/account-guidance",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes.",
       "fixedParts": [
         "our guide to a hacked account or a lost phone"
@@ -38087,7 +38399,11 @@
       "evidence": "features/account-guidance/ui/account-guidance.tsx and tests/ult/h4/account-guidance.test.tsx.",
       "scope": "Member tool account-guidance. Adult-held.",
       "owner": "KW-tools/account-guidance",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes.",
       "fixedParts": [
         "Anyone who uses this browser profile can see them.",
@@ -38620,7 +38936,11 @@
       "evidence": "features/evidence-workspace/manifest.ts and tests/ult/t7/evidence-workspace.test.tsx.",
       "scope": "Member tool evidence-workspace. Adult-held.",
       "owner": "KW-tools/evidence-workspace",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -39555,7 +39875,11 @@
       "evidence": "features/evidence-workspace/ui/index.tsx and tests/ult/t7/evidence-workspace.test.tsx.",
       "scope": "Member tool evidence-workspace. Adult-held.",
       "owner": "KW-tools/evidence-workspace",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes.",
       "fixedParts": [
         "Source consulted"
@@ -39660,7 +39984,11 @@
       "evidence": "features/evidence-workspace/ui/credential-reader.tsx and tests/ult/t7/evidence-workspace.test.tsx.",
       "scope": "Member tool evidence-workspace. Adult-held.",
       "owner": "KW-tools/evidence-workspace",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -39676,7 +40004,11 @@
       "evidence": "features/evidence-workspace/ui/credential-reader.tsx and tests/ult/t7/evidence-workspace.test.tsx.",
       "scope": "Member tool evidence-workspace. Adult-held.",
       "owner": "KW-tools/evidence-workspace",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes.",
       "fixedParts": [
         "Cancel check",
@@ -39850,7 +40182,11 @@
       "evidence": "lib/member/image-warning.tsx, shown before the file input in features/photo-cleaner, features/evidence-workspace and features/link-and-qr. Matches the /emergency image card (signed off 21 Dec).",
       "scope": "Member tools that take an image file. Adult-held.",
       "owner": "KW-tools/image-warning",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -39868,7 +40204,11 @@
       "evidence": "lib/member/image-warning.tsx, shown before the file input in features/photo-cleaner, features/evidence-workspace and features/link-and-qr. Matches the /emergency image card (signed off 21 Dec).",
       "scope": "Member tools that take an image file. Adult-held.",
       "owner": "KW-tools/image-warning",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -39886,7 +40226,11 @@
       "evidence": "lib/member/image-warning.tsx, shown before the file input in features/photo-cleaner, features/evidence-workspace and features/link-and-qr. Matches the /emergency image card (signed off 21 Dec).",
       "scope": "Member tools that take an image file. Adult-held.",
       "owner": "KW-tools/image-warning",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -39902,7 +40246,11 @@
       "evidence": "features/ai-companion-boundaries/practice.ts; links to /emergency, which lists 101, CEOP, Childline and Samaritans.",
       "scope": "Member tool ai-companion-boundaries. Adult-held.",
       "owner": "KW-tools/ai-companion-boundaries",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -39918,7 +40266,11 @@
       "evidence": "lib/sync/details.ts, lib/sync/client.ts (new_details hold), lib/household/approval.mjs (notice group opens the notice lines and the wave 3 features together); tests/sync/new-details.test.ts, tests/household/dashboard-release.test.tsx. Checked against the code: /mnt/project-files/dashboard/wording/data-table-v2.md.",
       "scope": "Privacy notice and sharing screens for the member tools and the newer child details on the household map. Shown only when every row in the notice group is approved.",
       "owner": "KW-352/notice",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -39934,7 +40286,11 @@
       "evidence": "lib/sync/details.ts, lib/sync/client.ts (new_details hold), lib/household/approval.mjs (notice group opens the notice lines and the wave 3 features together); tests/sync/new-details.test.ts, tests/household/dashboard-release.test.tsx. Checked against the code: /mnt/project-files/dashboard/wording/data-table-v2.md.",
       "scope": "Privacy notice and sharing screens for the member tools and the newer child details on the household map. Shown only when every row in the notice group is approved.",
       "owner": "KW-352/notice",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -39950,7 +40306,11 @@
       "evidence": "lib/sync/details.ts, lib/sync/client.ts (new_details hold), lib/household/approval.mjs (notice group opens the notice lines and the wave 3 features together); tests/sync/new-details.test.ts, tests/household/dashboard-release.test.tsx. Checked against the code: /mnt/project-files/dashboard/wording/data-table-v2.md.",
       "scope": "Privacy notice and sharing screens for the member tools and the newer child details on the household map. Shown only when every row in the notice group is approved.",
       "owner": "KW-352/notice",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -39982,7 +40342,11 @@
       "evidence": "lib/sync/details.ts, lib/sync/client.ts (new_details hold), lib/household/approval.mjs (notice group opens the notice lines and the wave 3 features together); tests/sync/new-details.test.ts, tests/household/dashboard-release.test.tsx. Checked against the code: /mnt/project-files/dashboard/wording/data-table-v2.md.",
       "scope": "Privacy notice and sharing screens for the member tools and the newer child details on the household map. Shown only when every row in the notice group is approved.",
       "owner": "KW-352/notice",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -39998,7 +40362,11 @@
       "evidence": "Same words Ben approved on 21 Dec for /first-hour (LANDLINE in app/first-hour/page.tsx, PR 374), now in the relative's large-type view. tests/household.",
       "scope": "Relative's large-type view and printout on the household map. Adult-held.",
       "owner": "KW-352/relative",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": []
     },
@@ -40326,7 +40694,11 @@
       "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
       "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
       "owner": "KW-352/w3-homes",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Back to the map",
@@ -40579,7 +40951,11 @@
       "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
       "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
       "owner": "KW-352/w3-homes",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -40595,7 +40971,11 @@
       "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
       "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
       "owner": "KW-352/w3-homes",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -40785,7 +41165,11 @@
       "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
       "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
       "owner": "KW-352/w3-homes",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -40911,7 +41295,11 @@
       "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
       "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
       "owner": "KW-352/w3-homes",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -40927,7 +41315,11 @@
       "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
       "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
       "owner": "KW-352/w3-homes",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -40943,7 +41335,11 @@
       "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
       "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
       "owner": "KW-352/w3-homes",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -40981,7 +41377,11 @@
       "evidence": "components/household/SchoolLink.tsx, lib/household/state.ts (readHouseholdMap) and tests/household/school-link.test.tsx.",
       "scope": "Household school and spending rules per child. Fixed choices only; no school name, amount typed in or purchase data. Adult-held.",
       "owner": "KW-352/w3-school",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -41074,7 +41474,11 @@
       "evidence": "components/household/SchoolLink.tsx, lib/household/state.ts (readHouseholdMap) and tests/household/school-link.test.tsx.",
       "scope": "Household school and spending rules per child. Fixed choices only; no school name, amount typed in or purchase data. Adult-held.",
       "owner": "KW-352/w3-school",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -41152,7 +41556,11 @@
       "evidence": "lib/household/age-up.ts, components/household/AgeUp.tsx and tests/household/age-up.test.tsx. Check due, not-due, under-11 and unapproved states.",
       "scope": "Member dashboard and household page. Adult-held. Age band and band-confirmation day only; no birthdays.",
       "owner": "KW-352/w3-birthday",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -41169,7 +41577,11 @@
       "evidence": "lib/household/age-up.ts, components/household/AgeUp.tsx and tests/household/age-up.test.tsx. Check due, not-due, under-11 and unapproved states.",
       "scope": "Member dashboard and household page. Adult-held. Age band and band-confirmation day only; no birthdays.",
       "owner": "KW-352/w3-birthday",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -41186,7 +41598,11 @@
       "evidence": "lib/household/age-up.ts, components/household/AgeUp.tsx and tests/household/age-up.test.tsx. Check due, not-due, under-11 and unapproved states.",
       "scope": "Member dashboard and household page. Adult-held. Age band and band-confirmation day only; no birthdays.",
       "owner": "KW-352/w3-birthday",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -41619,7 +42035,11 @@
       "evidence": "lib/household/age-up.ts, components/household/AgeUp.tsx and tests/household/age-up.test.tsx. Check due, not-due, under-11 and unapproved states.",
       "scope": "Member dashboard and household page. Adult-held. Age band and band-confirmation day only; no birthdays.",
       "owner": "KW-352/w3-birthday",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {

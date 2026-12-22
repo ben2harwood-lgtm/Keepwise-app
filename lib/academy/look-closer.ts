@@ -12,8 +12,8 @@ export interface Card { id: string; track: TrackId; activity: string; step: Choi
 
 export const ROUND_SIZE = 3;
 
-/** Every choice step in a Spot the fakes activity, in academy order. */
-export const CARDS: readonly Card[] = TRACKS.flatMap((track) => track.activities
+/** Every choice step in a Spot the fakes activity of an age track, in academy order (the age choice lists ages only). */
+export const CARDS: readonly Card[] = TRACKS.filter((track) => track.id !== "adults").flatMap((track) => track.activities
   .filter((activity) => activity.pillar === "spot")
   .flatMap((activity) => activity.practice.flatMap((step, i) => step.kind === "choice"
     ? [{ id: `${track.id}/${activity.id}/${i}`, track: track.id, activity: activity.id, step }] : [])));
