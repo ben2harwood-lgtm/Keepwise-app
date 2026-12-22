@@ -62,6 +62,11 @@ describe("wording Astra has checked", () => {
     expect(check(change)).toContain("Ben must read this one");
   });
 
+  it("keeps tools and files that only share a legal page's name with Astra", () => {
+    expect(benReads({ ...base, surfaces: ["/library/x/privacy-review"], sources: ["lib/household/offline-copy.ts"] })).toBeNull();
+    expect(benReads({ ...base, surfaces: ["iOS and Android offline emergency page"] })).not.toBeNull();
+  });
+
   it("keeps ordinary price, health and legal lines with Astra", () => {
     for (const line of ["You can ask for a refund within 14 days.", "Screens before bed can make it harder to sleep.", "Consumer law gives you other rights."]) {
       expect(benReads({ ...base, wording: line })).toBeNull();
