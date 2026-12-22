@@ -68,7 +68,10 @@ Worker can do neither, so the [Cloudflare bundle workflow](../../.github/workflo
 [`workerd-pages.mjs`](workerd-pages.mjs) on the r1 Worker from its dry run. It opens the member pages in workerd as a
 made-up paid member, an adult with no membership and a signed-out visitor, with a stand-in for the sign-in and data
 provider. It fails on any page that errors or misses its own heading and text, on member text shown to anyone else or
-in a public file, and on a held course in the Worker. Locally, after the bundle steps in that workflow:
+in a public file, and on a held course in the Worker. For the two non-member visitors it searches every response body, whatever the page ends as (a redirect, not
+found or an error), RSC payload included. Member text includes the opening lines of every legacy library article
+(age-band packs, playbooks, modules, conversations, the what's-changing note); the age-band, playbook and
+conversation pages themselves are off the launch list, so only a `LAUNCH_ALL=1` build opens them. Locally, after the bundle steps in that workflow:
 `npx wrangler deploy --dry-run --outdir .wrangler/dry-run && node scripts/gate/workerd-pages.mjs`. It also checks the family dashboard's approved wording, and every member tool (`/library/x`) the build registers; an r1
 build registers none, so run it with `LAUNCH_ALL=1` on an all-routes build to cover them.
 
