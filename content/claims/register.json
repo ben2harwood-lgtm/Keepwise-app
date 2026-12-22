@@ -40995,14 +40995,14 @@
       "id": "CLM-7604",
       "wording": "It goes with a step still open in your household plan.",
       "sources": [
-        "components/household/LearnRow.tsx"
+        "components/household/NextLesson.tsx"
       ],
       "surfaces": [
-        "/library"
+        "/library/courses"
       ],
       "kind": "boundary",
-      "evidence": "lib/academy/next-lesson.ts and tests/household/learn.test.tsx. Fixed reasons only; no names; academy pages appear only when switched on.",
-      "scope": "Member dashboard and academy practice. Adult-held; local plan dates and fixed choices only.",
+      "evidence": "lib/academy/next-lesson.ts, lib/academy/course-fallback.ts and tests/household/learn.test.tsx. Fixed reasons only; no names; academy pages appear only when switched on.",
+      "scope": "Top of Learn (/library/courses), off Today since 22 Dec, and academy practice. Adult-held; local plan dates and fixed choices only.",
       "owner": "KW-352/w3-learn",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
@@ -41017,14 +41017,14 @@
       "id": "CLM-7605",
       "wording": "It fits a device or app on your household map.",
       "sources": [
-        "components/household/LearnRow.tsx"
+        "components/household/NextLesson.tsx"
       ],
       "surfaces": [
-        "/library"
+        "/library/courses"
       ],
       "kind": "boundary",
-      "evidence": "lib/academy/next-lesson.ts and tests/household/learn.test.tsx. Fixed reasons only; no names; academy pages appear only when switched on.",
-      "scope": "Member dashboard and academy practice. Adult-held; local plan dates and fixed choices only.",
+      "evidence": "lib/academy/next-lesson.ts, lib/academy/course-fallback.ts and tests/household/learn.test.tsx. Fixed reasons only; no names; academy pages appear only when switched on.",
+      "scope": "Top of Learn (/library/courses), off Today since 22 Dec, and academy practice. Adult-held; local plan dates and fixed choices only.",
       "owner": "KW-352/w3-learn",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
@@ -41033,14 +41033,14 @@
       "id": "CLM-7606",
       "wording": "It’s the next one in a track you’ve started.",
       "sources": [
-        "components/household/LearnRow.tsx"
+        "components/household/NextLesson.tsx"
       ],
       "surfaces": [
-        "/library"
+        "/library/courses"
       ],
       "kind": "boundary",
-      "evidence": "lib/academy/next-lesson.ts and tests/household/learn.test.tsx. Fixed reasons only; no names; academy pages appear only when switched on.",
-      "scope": "Member dashboard and academy practice. Adult-held; local plan dates and fixed choices only.",
+      "evidence": "lib/academy/next-lesson.ts, lib/academy/course-fallback.ts and tests/household/learn.test.tsx. Fixed reasons only; no names; academy pages appear only when switched on.",
+      "scope": "Top of Learn (/library/courses), off Today since 22 Dec, and academy practice. Adult-held; local plan dates and fixed choices only.",
       "owner": "KW-352/w3-learn",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
@@ -41049,14 +41049,14 @@
       "id": "CLM-7607",
       "wording": "It fits an age band on your household map.",
       "sources": [
-        "components/household/LearnRow.tsx"
+        "components/household/NextLesson.tsx"
       ],
       "surfaces": [
-        "/library"
+        "/library/courses"
       ],
       "kind": "boundary",
-      "evidence": "lib/academy/next-lesson.ts and tests/household/learn.test.tsx. Fixed reasons only; no names; academy pages appear only when switched on.",
-      "scope": "Member dashboard and academy practice. Adult-held; local plan dates and fixed choices only.",
+      "evidence": "lib/academy/next-lesson.ts, lib/academy/course-fallback.ts and tests/household/learn.test.tsx. Fixed reasons only; no names; academy pages appear only when switched on.",
+      "scope": "Top of Learn (/library/courses), off Today since 22 Dec, and academy practice. Adult-held; local plan dates and fixed choices only.",
       "owner": "KW-352/w3-learn",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
@@ -41065,14 +41065,14 @@
       "id": "CLM-7608",
       "wording": "A short one for the adults who hold the plan.",
       "sources": [
-        "components/household/LearnRow.tsx"
+        "components/household/NextLesson.tsx"
       ],
       "surfaces": [
-        "/library"
+        "/library/courses"
       ],
       "kind": "boundary",
-      "evidence": "lib/academy/next-lesson.ts and tests/household/learn.test.tsx. Fixed reasons only; no names; academy pages appear only when switched on.",
-      "scope": "Member dashboard and academy practice. Adult-held; local plan dates and fixed choices only.",
+      "evidence": "lib/academy/next-lesson.ts, lib/academy/course-fallback.ts and tests/household/learn.test.tsx. Fixed reasons only; no names; academy pages appear only when switched on.",
+      "scope": "Top of Learn (/library/courses), off Today since 22 Dec, and academy practice. Adult-held; local plan dates and fixed choices only.",
       "owner": "KW-352/w3-learn",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."

@@ -5,6 +5,7 @@
  * the dashboard (/library), the household page (/library/household) and the library layout (the side menu).
  */
 import React from "react";
+import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { claims } from "../../content/claims/register.json";
@@ -58,6 +59,15 @@ const noop = () => {};
 const recheck = (over: Partial<RecheckViewProps>) => <RecheckView map={homes.family} record={null} today="2028-01-15" changed={[]} email={null}
   emailOn={false} pending={false} note="" emailNote="" actions={{ done: noop, stop: noop, resume: noop, toggleEmail: noop, saveEmail: noop }} {...over} />;
 
+/** /library/courses for a member whose household has a child with a phone. */
+async function coursesPage() {
+  session.mockResolvedValue({ status: "authenticated", user: { hasPaidPurchase: true } });
+  vi.spyOn(member, "useMember").mockReturnValue(stateFor(homes.newChild) as unknown as ReturnType<typeof member.useMember>);
+  vi.spyOn(sharing, "useSharingHere").mockReturnValue({ loaded: true, shared: false, viewer: null } as ReturnType<typeof sharing.useSharingHere>);
+  const Courses = (await import("../../app/library/courses/page")).default;
+  return renderToStaticMarkup(await Courses());
+}
+
 /** Every member page this branch touches, rendered for each home with the given groups. */
 async function memberPages(groups: string) {
   vi.stubEnv("KEEPWISE_DASHBOARD_COPY", groups);
@@ -84,6 +94,8 @@ async function memberPages(groups: string) {
   // that). With household-page open, render it folded, due and not yet due, to show its new hint.
   if (groups.split(",").includes("household-page")) for (const today of ["2028-01-15", day]) out.push(renderToStaticMarkup(recheck({ today, folded: true })));
   out.push(renderToStaticMarkup(<Layout><p>Page</p></Layout>));
+  // The top of Learn (the next lesson card, the programmes link) and the member frame every library page shares.
+  out.push(await coursesPage());
   return normalise(out.join("\n"));
 }
 // As the rendered-claims gate: a line that is also approved wording (an old button label reused as a fold title) is fine.
@@ -134,5 +146,38 @@ describe("member pages with today's open groups", () => {
     for (const id of ["CLM-3931", "CLM-3932", "CLM-3933", "CLM-3934", "CLM-3935", "CLM-3936", "CLM-3937", "CLM-3938", "CLM-3941", "CLM-3943", "CLM-3897", "CLM-3977"])
       expect(page, id).toContain(normalise(claims.find((c) => c.id === id)!.wording).replace(/ ·$/, ""));
     expect(page).not.toMatch(/Download household JSON/);
+  });
+});
+
+describe("the member frame and the top of Learn (22 Dec)", () => {
+  it("with every new group closed, show the old row of links and nothing new", async () => {
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", OPEN);
+    const html = await coursesPage();
+    expect(html).toContain('<nav aria-label="Member library"');
+    for (const label of ["Family dashboard", "Household", "Courses", "Tools", "Practice", "App guides", "Programmes", "Emails"])
+      expect(html).toContain(`>${label}</a>`);
+    // The page starts with its title and the course list, as before: no lesson card, no programmes link under the list.
+    expect(html).toMatch(/<h1 class="page-title">Courses<\/h1><p>Choose a course/);
+    expect(html).not.toMatch(/Suggested next lesson|Step-by-step programmes|lesson-heading/);
+  });
+
+  it("with the menu group open, drop the old row at every width (one navigation), and link the programmes under the courses", async () => {
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", `${OPEN},menu`);
+    const html = await coursesPage();
+    expect(html).not.toContain("Member library");
+    expect(html).not.toMatch(/>Emails<\/a>/);
+    expect(html).toContain('<a href="/library/programmes">Step-by-step programmes</a>');
+    // The emergency line under every page stays.
+    expect(html).toContain('<a href="/emergency">Something happening now? Official help</a>');
+    // Emails moved to Your account, which already links them.
+    expect(readFileSync("app/account/page.tsx", "utf8")).toContain('href="/library/emails">Choose your emails</Link>');
+  });
+
+  it("with w3-lesson open, put the next lesson at the top of Learn, opening the lesson it names", async () => {
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", `${OPEN},w3-lesson`);
+    const html = normalise(await coursesPage());
+    expect(html).toMatch(/^.*Suggested next lesson Make the first-week plan Their First Phone/);
+    expect(html.indexOf("Suggested next lesson")).toBeLessThan(html.indexOf("Choose a course"));
+    expect(await coursesPage()).toContain('href="/library/courses/their-first-phone#lesson-1"');
   });
 });

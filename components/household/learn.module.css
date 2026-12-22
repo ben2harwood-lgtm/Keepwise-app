@@ -4,7 +4,7 @@
  */
 .row { display: grid; gap: var(--kw-space-5); grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 900px) { .row { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); } }
-.row h2 {
+.row h2, .lesson h2 {
   margin: 0;
   color: var(--kw-color-text-strong);
   font-family: var(--kw-font-display);
@@ -13,7 +13,9 @@
   line-height: var(--kw-leading-title);
   overflow-wrap: anywhere;
 }
-.row p { margin: 0; }
+.row p, .lesson p { margin: 0; }
+/* At the top of Learn (/library/courses), above the course list. */
+.top { margin-bottom: var(--kw-space-6); }
 .eyebrow {
   margin: 0;
   color: var(--kw-color-text-muted);
