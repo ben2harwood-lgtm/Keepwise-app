@@ -1,0 +1,35 @@
+{
+  "topic": "livestreaming",
+  "appliesTo": "Mostly teenagers and young adults who watch game livestreams, with one study from China, one pooled international review, and the rest not saying where. None of the studies looked at children streaming themselves.",
+  "answers": [
+    {
+      "heading": "Do livestreams affect what teenagers buy or eat?",
+      "certainty": "limited",
+      "why": "One snapshot survey of teenagers and one review of food promotions in games and from influencers, both read as abstracts. They show links, not causes, and few studies in the review looked at livestreams.",
+      "text": "Teenagers who remembered junk food adverts on game livestreams were more likely to buy and eat those foods. A review found the same pattern for food promotions in games and from influencers, mostly over the short term.",
+      "claims": ["evans-2023-livestream-food-marketing-1", "evans-2023-game-influencer-food-marketing-meta-1"]
+    },
+    {
+      "heading": "Why do viewers give money to streamers?",
+      "certainty": "limited",
+      "why": "Two older surveys, one of paying viewers only and one in China, read as abstracts. Neither separated children from adults.",
+      "text": "Viewers who felt a one-sided bond with a streamer were more likely to support them, including with money, and lonely viewers were more likely to give practical help. Reward systems, gifts and fan group chats were a big part of what kept viewers engaged.",
+      "claims": ["wohn-2018-why-viewers-pay-streamers-1", "wohn-2018-why-viewers-pay-streamers-2", "lu-2018-live-streaming-china-practices-1"]
+    },
+    {
+      "heading": "Is watching game streams a problem for young people?",
+      "certainty": "limited",
+      "why": "One survey and one older study of a single platform, read as abstracts. Neither measured harm directly.",
+      "text": "One survey sorted young viewers into casual, social, hobby and problematic groups, with heavier users more often in the hobby and problematic groups. An older study described game streams as online hangouts where informal communities formed.",
+      "claims": ["cabeza-ram-rez-2021-game-streaming-youth-1", "hamilton-2014-twitch-communities-ethnography-1"]
+    }
+  ],
+  "uncertainty": "We have only a few small studies, mostly from abroad and some several years old. Nobody can yet say what happens when children stream themselves, or whether watching streams changes how much they spend over time.",
+  "forYou": {
+    "text": "If your child watches game streams, talk together about how gifts, subscriptions and food adverts on streams can encourage viewers to spend, and check whether their account can spend money.",
+    "why": "Viewers who felt close to a streamer were more likely to pay them, and teenagers who remembered food adverts on streams were more likely to buy those foods. The step itself is our suggestion, and no study here tested it."
+  },
+  "changeMind": "Studies that follow UK children over time, separate children from adults, and look at children who stream themselves as well as those who watch.",
+  "checkedOn": "2026-12-21",
+  "register": "CLM-6413"
+}

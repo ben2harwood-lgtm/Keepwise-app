@@ -1,0 +1,80 @@
+{
+  "topic": "screen-time-teens",
+  "appliesTo": "Teenagers, mainly aged about twelve to seventeen. The studies come mostly from the United States and the UK, with others from Canada, Ireland, Norway, Australia and international reviews, and we read the abstracts or summaries only.",
+  "answers": [
+    {
+      "heading": "Is time on screens linked with my teenager's wellbeing?",
+      "certainty": "limited",
+      "why": "Large surveys and reviews mostly agree the average link is small, but nearly all measured use and wellbeing at the same time, and some studies found no clear link at all.",
+      "text": "On average, more screen time went with slightly lower wellbeing, but the link was very small in the largest studies. Moderate use was not linked with lower wellbeing among fifteen-year-olds in England, and young people in one study did not feel worse on days they used more technology. Heavier use, especially of social media, showed clearer links in some studies.",
+      "claims": [
+        "orben-2019-specification-curve-1",
+        "orben-2019-time-use-diaries-1",
+        "orben-2020-review-of-reviews-teens-screens-1",
+        "orben-2020-review-of-reviews-teens-screens-2",
+        "odgers-2020-annual-research-review-1",
+        "przybylski-2017-goldilocks-1",
+        "jensen-2019-daily-tech-mental-health-ema-1",
+        "boers-2019-screen-time-depression-1",
+        "us-surgeon-general-2023-social-media-advisory-2",
+        "twenge-2018-teen-wellbeing-after-2012-2",
+        "twenge-2018-screen-time-wellbeing-1",
+        "liu-2016-screen-time-depression-dose-response-1",
+        "stiglic-2019-review-of-reviews-1",
+        "vuorre-2024-global-wellbeing-internet-age-1"
+      ]
+    },
+    {
+      "heading": "Does how they use their phone matter more than hours?",
+      "certainty": "limited",
+      "why": "Reviews consistently link problem phone use with low mood and poor sleep, but every study was a snapshot with different measures, so it is unclear which comes first.",
+      "text": "Phone use that feels out of control was consistently linked with low mood, anxiety, stress and poor sleep. These links could run either way. Hours recorded by a phone cannot show whether use is causing problems.",
+      "claims": [
+        "sohn-2019-problematic-smartphone-use-2",
+        "elhai-2017-problematic-smartphone-use-review-1",
+        "parry-2021-self-report-vs-logged-use-meta-1",
+        "parry-2021-self-report-vs-logged-use-meta-2",
+        "k-2020-screen-time-mayhem-1"
+      ]
+    },
+    {
+      "heading": "Do school programmes cut screen time?",
+      "certainty": "mixed",
+      "why": "A large, well-run Australian trial found no change, while a review of many programmes found reductions that publication bias may have inflated.",
+      "text": "A large school trial in Australia made no clear difference to recreational screen time after two years. A review of many programmes found bigger reductions in use that got in the way of daily life than in total time, especially when parents or outside leaders were involved.",
+      "claims": [
+        "champion-2023-health4life-trial-1",
+        "mavc-2025-school-programmes-screen-time-meta-1",
+        "mavc-2025-school-programmes-screen-time-meta-2"
+      ]
+    },
+    {
+      "heading": "Does phone use at night matter?",
+      "certainty": "limited",
+      "why": "A few surveys, each taken at one point in time, and the largest dates from some years ago.",
+      "text": "Teenagers who used devices more around bedtime reported shorter sleep and took longer to fall asleep. Owning a smartphone went with more media use in bed and later bedtimes, and poor sleep partly explained the link between media use in bed and low mood.",
+      "claims": [
+        "hysing-2015-devices-sleep-norway-1",
+        "lemola-2015-teen-night-media-sleep-mood-1",
+        "lemola-2015-teen-night-media-sleep-mood-2"
+      ]
+    }
+  ],
+  "differ": {
+    "text": "Some researchers found teenagers who reported a little electronic communication were the happiest and noted a fall in average wellbeing in US school surveys after the early twenty-tens. Others, using the same kinds of large surveys, found the link was very small and that wellbeing across countries showed no consistent link with internet spread. The groups analysed the data in different ways and asked different questions.",
+    "claims": [
+      "twenge-2018-teen-wellbeing-after-2012-1",
+      "twenge-2018-teen-wellbeing-after-2012-2",
+      "orben-2019-specification-curve-1",
+      "vuorre-2024-global-wellbeing-internet-age-1"
+    ]
+  },
+  "uncertainty": "Nobody can yet say whether screens cause the small differences seen, or which teenagers are most affected. Average results can hide larger effects for some young people.",
+  "forYou": {
+    "text": "Ask your teenager whether their phone ever gets in the way of sleep, schoolwork or time with friends, and agree one change together if it does.",
+    "why": "Use that feels out of control and use at bedtime were linked with poor sleep and low mood, while links with total hours were very small in the largest studies."
+  },
+  "changeMind": "Studies that follow the same teenagers over time using recorded phone data, and trials that change how teenagers use phones and measure sleep and mood.",
+  "checkedOn": "2026-12-21",
+  "register": "CLM-6402"
+}

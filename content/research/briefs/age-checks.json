@@ -1,0 +1,52 @@
+{
+  "topic": "age-checks",
+  "appliesTo": "Children and teenagers of all ages, with one study of Australian under-sixteens, a European analysis of law and research, an OECD policy paper and a UK Ofcom survey. We read the abstracts or summary pages only.",
+  "answers": [
+    {
+      "heading": "Do minimum age laws keep under-sixteens off social media?",
+      "certainty": "limited",
+      "why": "One early study of a few hundred Australian young people, who reported their own use soon after the law began.",
+      "text": "Soon after Australia's under-sixteen social media law began, most under-sixteens in one study were still using the platforms covered, mostly through their own accounts. Some got round the rules, for example with a fake account or a private browser. Longer-term effects are not yet known.",
+      "claims": [
+        "barnes-2026-australia-minimum-age-1",
+        "barnes-2026-australia-minimum-age-2"
+      ]
+    },
+    {
+      "heading": "Do online age checks work?",
+      "certainty": "limited",
+      "why": "A legal and social analysis focused on Europe, not a study that measured how well checks work. The technology is changing fast.",
+      "text": "An analysis of law and research in Europe found age checks, as currently used, were often ineffective at keeping children away from online risks. It also found they could put children's privacy and their right to be heard at risk.",
+      "claims": [
+        "livingstone-2024-age-assurance-childrens-rights-1",
+        "livingstone-2024-age-assurance-childrens-rights-2"
+      ]
+    },
+    {
+      "heading": "What are companies expected to build in?",
+      "kind": "policy",
+      "why": "This is a policy framework from the OECD, an international body, rather than evidence of what works. We read its summary only.",
+      "text": "The OECD proposes that companies build care for children into digital services from the start, including practical tools, a culture of looking out for children and ways to reduce harm.",
+      "claims": [
+        "oecd-2024-digital-safety-by-design-1"
+      ]
+    },
+    {
+      "heading": "Are young UK children already on social media?",
+      "kind": "statistics",
+      "why": "This is an Ofcom survey of UK families. Answers may miss what children or parents did not report, and we read the summary page only.",
+      "text": "Ofcom found about two in five UK children aged three to twelve had a social media profile.",
+      "claims": [
+        "ofcom-2025-children-media-literacy-1"
+      ]
+    }
+  ],
+  "uncertainty": "Nobody can yet say whether age laws or age checks change what children see or how they feel over time. The only study of a law is early and from Australia, and none here measures how well checks work in the UK.",
+  "forYou": {
+    "text": "Don't rely on an app's age limit or age check alone. Ask your child which apps and accounts they use, and if they are under the minimum age, talk together about why the limit is there.",
+    "why": "Most under-sixteens in the Australian study kept using covered platforms, and the European analysis found age checks often ineffective as currently used."
+  },
+  "changeMind": "Studies that follow UK children before and after age checks are enforced, measuring what they see and how they feel, not only whether they still hold accounts.",
+  "checkedOn": "2026-12-21",
+  "register": "CLM-6430"
+}

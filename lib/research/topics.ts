@@ -86,7 +86,8 @@ export type TopicId = (typeof TOPICS)[number]["id"];
 
 export const HELD_TOPICS: ReadonlySet<string> = new Set(TOPICS.filter((t) => "held" in t && t.held).map((t) => t.id));
 
-export const AGE_BANDS = ["0-4", "5-7", "8-10", "11-13", "14-17", "parents", "all"] as const;
+/** "adults" marks studies of adults who were not studied as parents (students, players, users), so they never match a child age. */
+export const AGE_BANDS = ["0-4", "5-7", "8-10", "11-13", "14-17", "parents", "adults", "all"] as const;
 export type AgeBand = (typeof AGE_BANDS)[number];
 
 /** How a study was done. Shown as its own badge, never as a strength rating. */

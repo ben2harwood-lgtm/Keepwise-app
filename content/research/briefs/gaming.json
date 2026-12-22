@@ -1,0 +1,84 @@
+{
+  "topic": "gaming",
+  "appliesTo": "Children and teenagers from about eight to eighteen, with several studies of adult players. The research is international, mostly from the United States and Europe, and we read the abstracts only.",
+  "answers": [
+    {
+      "heading": "Are violent games linked with aggression?",
+      "certainty": "mixed",
+      "why": "Several large reviews disagree about the size of the link, depending on which studies they included and how they allowed for earlier aggression.",
+      "text": "Some reviews found a small link between violent games and later aggression, strongest in early teenagers. Others found the link with aggressive behaviour was negligible, and a UK survey of teenagers found no clear link. Either way, the links were small.",
+      "claims": [
+        "anderson-2010-violent-games-aggression-meta-1",
+        "prescott-2018-violent-games-aggression-1",
+        "burkhardt-2022-violent-games-age-1",
+        "ferguson-2020-apa-reanalysis-1",
+        "ferguson-2015-video-games-children-meta-1",
+        "przybylski-2019-violent-games-registered-report-1"
+      ]
+    },
+    {
+      "heading": "How common is problem gaming?",
+      "certainty": "limited",
+      "why": "Reviews agree it affects a minority, but estimates varied widely depending on the questionnaire used, a questionnaire cannot diagnose a child, and the links with other difficulties come from studies that cannot show which came first.",
+      "text": "A minority of young people met questionnaire criteria for gaming disorder, more often boys than girls. Most adult players in one set of surveys reported no symptoms. Problem gaming was linked with stress, long sessions, family problems, poorer school results and anxiety, but these studies cannot show which came first.",
+      "claims": [
+        "gao-2022-gaming-disorder-prevalence-1",
+        "gao-2022-gaming-disorder-prevalence-2",
+        "stevens-2021-gaming-disorder-prevalence-1",
+        "stevens-2021-gaming-disorder-prevalence-2",
+        "mihara-2017-gaming-disorder-epidemiology-review-1",
+        "mihara-2017-gaming-disorder-epidemiology-review-2",
+        "przybylski-2017-gaming-disorder-clinical-relevance-1",
+        "przybylski-2017-gaming-disorder-clinical-relevance-2",
+        "cabeza-ram-rez-2021-game-streaming-youth-1"
+      ]
+    },
+    {
+      "heading": "Can gaming help thinking skills?",
+      "certainty": "limited",
+      "why": "Some studies point to small gains, but most training studies involved young adults, publication bias may inflate them, and the one children's trial tested a purpose-built game.",
+      "text": "Children who gamed more scored slightly better on some thinking tests in two large US studies, though one also found more attention difficulties and symptoms of depression reported by parents. Action game training was linked with gains on attention tests, mainly in young adults. A purpose-built game improved reading in one trial, and some of its authors had commercial interests in the game.",
+      "claims": [
+        "chaarani-2022-gaming-cognition-1",
+        "chaarani-2022-gaming-cognition-2",
+        "sauce-2022-digital-media-intelligence-1",
+        "bediou-2018-action-games-1",
+        "pasqualotto-2022-video-game-reading-1",
+        "k-hn-2014-video-game-training-brain-1",
+        "granic-2014-benefits-of-games-1"
+      ]
+    },
+    {
+      "heading": "Is ordinary gaming linked with mood and wellbeing?",
+      "certainty": "limited",
+      "why": "A few surveys and one study of recorded play, several with adults, and some with help from game companies.",
+      "text": "Links between gaming and children's wellbeing were small in both directions. In adults, recorded play time showed little link with how players felt over six weeks, and one study with data from Electronic Arts and Nintendo found a small positive link. In one US study, video games were among the screen activities most linked with later low mood. An older study of game streaming described viewers forming informal online communities.",
+      "claims": [
+        "przybylski-2014-gaming-adjustment-1",
+        "ferguson-2015-video-games-children-meta-1",
+        "vuorre-2022-gaming-telemetry-1",
+        "johannes-2021-gaming-wellbeing-1",
+        "nagata-2024-screen-time-mental-health-abcd-2",
+        "hamilton-2014-twitch-communities-ethnography-1"
+      ]
+    }
+  ],
+  "differ": {
+    "text": "Research groups disagree about violent games. Some reviews found a small link with later aggression that held after allowing for earlier aggression. Others found much smaller or negligible links. The reviews included different studies and used different methods.",
+    "claims": [
+      "anderson-2010-violent-games-aggression-meta-1",
+      "prescott-2018-violent-games-aggression-1",
+      "burkhardt-2022-violent-games-age-1",
+      "ferguson-2020-apa-reanalysis-1",
+      "ferguson-2015-video-games-children-meta-1"
+    ]
+  },
+  "uncertainty": "Nobody can yet say which children are most likely to develop problems with gaming, or whether gaming causes the small differences seen. Much of the evidence on wellbeing comes from adults.",
+  "forYou": {
+    "text": "Rather than focusing only on the type of game, notice whether gaming is crowding out schoolwork, family time or other activities, and talk it through together if it is.",
+    "why": "Links between ordinary gaming and aggression or wellbeing were small, while problem gaming, which affects a minority, went with long sessions, family problems and poorer school results."
+  },
+  "changeMind": "Studies that follow children over years using recorded play data, and agreement between research groups on how to measure aggression and problem gaming.",
+  "checkedOn": "2026-12-21",
+  "register": "CLM-6404"
+}

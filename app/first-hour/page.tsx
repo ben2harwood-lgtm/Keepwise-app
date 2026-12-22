@@ -20,7 +20,7 @@ export const metadata: Metadata = {
  *  - Never promises a refund, an outcome or a deadline. Reimbursement is described as rules that MAY apply.
  *  - Right for each UK nation: Report Fraud covers England, Wales and Northern Ireland; Scotland reports
  *    to Police Scotland on 101.
- *  - Facts checked 6 Dec 2026 (sources listed at the foot of the page). Recheck monthly.
+ *  - Facts checked 6 Dec 2026, steps 1 to 3 re-checked 21 Dec 2026 (sources listed at the foot of the page). Recheck monthly.
  */
 
 const STEPS = [
@@ -34,6 +34,19 @@ const STEPS = [
 ] as const;
 
 const IMAGE_WARNING = "Never screenshot, save or forward a nude or sexual image of anyone under 18, even as evidence.";
+
+/** Changed 21 December 2026. Each line is registered word for word in content/claims/register.json. */
+const COPY = {
+  SCREEN: "Can someone see or control your screen? Disconnect that device from the internet now: turn off its Wi-Fi and mobile data, or unplug its network cable. Then use a different phone if you can.",
+  CALL_BANK: "Use a different phone if you can. Call your bank on the number on your card or statement, or dial 159 yourself.",
+  LANDLINE: "If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to the scammer.",
+  ABOUT_159: "159 connects you to your own bank and covers most UK current accounts. If it doesn't work for your bank or phone, use the number on your card or statement. Your phone provider sets the call charge. 159 will never call you. Don't use a number a caller gives you. The sooner the bank knows, the more it may be able to do.",
+  CALL_EVEN_IF: "Approved a payment, or shared a bank login, bank code or card details? Call even if nothing has left your account.",
+  RECEIVED: "Money arrived that you weren't expecting, and someone wants it passed on? Don't send it. Tell your bank now.",
+  PASSWORD: "If you gave away a password, change it now, starting with your email. Use a different device from the one the scammer reached.",
+  CODE: "Gave away a sign-in code? If you can still get in, change the password and sign out all other devices. If you can't, start the service's own account recovery now. Type its address yourself.",
+  CARD: "If you gave card details, call the bank or card provider and ask them to block the card. Don't use a banking app on a device the scammer may have reached.",
+} as const;
 
 function Step({ n, id, title, children }: { n: number; id: string; title: string; children: React.ReactNode }) {
   return (
@@ -97,23 +110,21 @@ export default function FirstHourPage() {
 
         <div className={`narrow ${styles.stack}`}>
           <Step n={1} id="stop" title="Stop all contact">
+            <p className={styles.doFirst}>{COPY.SCREEN}</p>
             <p className={styles.doFirst}>Hang up, stop replying, and don&apos;t send any more money.</p>
             <ul>
               <li>Don&apos;t argue or tell them you know. Just stop.</li>
               <li>If they call back pretending to be your bank, the police or a lawyer, hang up. Real ones will never ask you to move money to keep it safe.</li>
-              <li>If you let someone control your computer or phone, turn off its Wi-Fi or mobile data now.</li>
             </ul>
           </Step>
 
           <Step n={2} id="bank" title="Call your bank">
-            <p className={styles.doFirst}>
-              Call the number on the back of your card, or call <span className={styles.number}>159</span>.
-            </p>
-            <p>
-              159 connects you to your own bank and covers most UK current accounts. Scammers can&apos;t fake it. The sooner the bank knows, the more it may be able to do.
-            </p>
+            <p className={styles.doFirst}>{COPY.CALL_BANK}</p>
+            <p>{COPY.LANDLINE}</p>
+            <p>{COPY.ABOUT_159}</p>
             <ul>
-              <li>On a landline, wait five minutes or use a different phone, because the line can stay connected to the scammer.</li>
+              <li>{COPY.CALL_EVEN_IF}</li>
+              <li>{COPY.RECEIVED}</li>
               <li>Ask the bank to try to stop or recall the payment, block your cards, and check for any other payments or new payees.</li>
               <li>Write down the date, the time, who you spoke to and any reference number.</li>
               <li>Paid by card on a website? Call your card provider in the same way.</li>
@@ -121,12 +132,13 @@ export default function FirstHourPage() {
           </Step>
 
           <Step n={3} id="secure" title="Secure your accounts">
-            <p className={styles.doFirst}>If you gave a password or a code, change it now, starting with your email.</p>
+            <p className={styles.doFirst}>{COPY.PASSWORD}</p>
             <ul>
+              <li>{COPY.CODE}</li>
               <li>Your email can reset everything else, so do it first. Then banking, then anything that uses the same password.</li>
               <li>Turn on 2-step verification wherever you can.</li>
               <li>If you installed an app because someone asked you to, remove it. Don&apos;t use online banking on that device until it has been checked.</li>
-              <li>If you gave card details, freeze the card in your banking app or ask the bank to cancel it.</li>
+              <li>{COPY.CARD}</li>
             </ul>
           </Step>
 
@@ -221,7 +233,7 @@ export default function FirstHourPage() {
             </div>
             <h2 id="sources" className={styles.srOnly}>Sources</h2>
             <p className={styles.source}>
-              Last checked 6 December 2026 against: Stop Scams UK (159); Report Fraud and Police Scotland (reporting routes); the Payment Systems Regulator (reimbursement rules and protections for vulnerable customers); UK Finance Annual Fraud Report 2026 (authorised push payment fraud losses for 2025); the Financial Ombudsman Service; the National Cyber Security Centre; Samaritans. This is general guidance, not legal or financial advice. {brand.name} is not an emergency service and can&apos;t act for you with your bank or the police.
+              Last checked 6 December 2026 against: Stop Scams UK (159); Report Fraud and Police Scotland (reporting routes); the Payment Systems Regulator (reimbursement rules and protections for vulnerable customers); UK Finance Annual Fraud Report 2026 (authorised push payment fraud losses for 2025); the Financial Ombudsman Service; the National Cyber Security Centre; Samaritans. Steps 1 to 3 re-checked 21 December 2026 against Stop Scams UK, Report Fraud, Stop! Think Fraud, the Metropolitan Police, Age UK, Which?, the Financial Conduct Authority and the National Cyber Security Centre. This is general guidance, not legal or financial advice. {brand.name} is not an emergency service and can&apos;t act for you with your bank or the police.
             </p>
           </section>
           <WhatNext page="/first-hour" />

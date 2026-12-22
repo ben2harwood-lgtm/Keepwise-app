@@ -18,7 +18,7 @@
       ]
     },
     {
-      "heading": "Is an hour a proven safe limit?",
+      "heading": "Has research proven that an hour is the right limit?",
       "certainty": "limited",
       "why": "Most of the research is cross-sectional, and the panel found no clear point where harm starts.",
       "text": "No. The panel says its limit is a practical, precautionary judgement, not a line drawn from research.",
@@ -28,7 +28,7 @@
       ]
     }
   ],
-  "uncertainty": "Research can't yet say how much screen time causes harm, or at what age. The advice is a sensible precaution, not a proven threshold.",
+  "uncertainty": "Research can't yet say whether there is a level of screen time at which harm starts, or at what age. The advice is a sensible precaution, not a proven threshold.",
   "implication": "Use screens with your child where you can, keep them away from meals and bedtime, and remember a video call with grandparents is a shared activity, not solo use.",
   "evidence": [
     {
@@ -59,7 +59,7 @@
     ]
   },
   "wedDo": {
-    "text": "Follow the official advice as a guide, put shared use first, and protect mealtimes and the hour before bed.",
+    "text": "Follow the official advice as a guide, put shared use first, and keep mealtimes and the hour before bed screen-free.",
     "why": "These routines are concrete, and they don't depend on counting exact minutes."
   },
   "changeMind": "Studies that follow young children over time and show a clear level of use where harm starts, or none.",

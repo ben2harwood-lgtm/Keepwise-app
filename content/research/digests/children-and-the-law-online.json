@@ -27,7 +27,7 @@
       ]
     }
   ],
-  "uncertainty": "Parliament hasn't voted yet, Ofcom's guidance is still out for consultation, and the initial list of large services isn't due until May 2027.",
+  "uncertainty": "Parliament hasn't voted yet. A motion objecting to the draft rules was tabled in the House of Lords on 15 December 2026 and has not been debated. Ofcom's guidance is still out for consultation, and the initial list of large services isn't due until May 2027.",
   "implication": "This draft changes nothing for your family today. Keep using each app's own teen settings. We aim to update this page at each step; we check Parliament's timeline by hand, so a vote may take a few days to appear here.",
   "legal": [
     {
@@ -43,7 +43,7 @@
       "measure": "ICO Children's code (age appropriate design code)",
       "status": "in-force",
       "territory": "UK",
-      "affects": "Online services likely to be used by children that use their personal data",
+      "affects": "Online services likely to be accessed by children that use their personal data",
       "date": "2021-09-02",
       "dateMeaning": "Transition year ended",
       "sourceId": "ico-childrens-code"
@@ -120,7 +120,7 @@
     }
   ],
   "underpinsGuides": false,
-  "checkedOn": "2026-12-11",
+  "checkedOn": "2026-12-21",
   "events": [
     {
       "date": "2027-01-27",

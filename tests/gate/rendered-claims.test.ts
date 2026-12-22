@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import FirstHour from "../../app/first-hour/page";
@@ -7,7 +8,7 @@ import { claims } from "../../content/claims/register.json";
 import { assemblePlan } from "../../lib/first-phone/assemble";
 import { parseAnswersFile, STORAGE_KEY } from "../../lib/first-phone/choices";
 import { publicFacts } from "../../lib/first-phone/plan";
-import { checkPage, checkRenderedClaims, publicRoutes } from "../../scripts/gate/rendered-claims.mjs";
+import { checkPage, checkRenderedClaims, CRASH_COPY, publicRoutes } from "../../scripts/gate/rendered-claims.mjs";
 
 const claim = { id: "CLM-123", status: "approved", surfaces: ["/"], wording: "Losses rose 12.5%." };
 
@@ -26,6 +27,22 @@ describe("rendered claims gate", () => {
     const copy = "We don’t monitor,\n investigate, or intervene.";
     expect(checkRenderedClaims("/elsewhere", copy, [{ ...emergency, status }]).join()).toContain(`/elsewhere: CLM-007 is ${status}`);
     expect(checkRenderedClaims("/elsewhere", "Unrelated copy.", [{ ...emergency, status }])).toEqual([]);
+  });
+
+  it.each([
+    ["bold and italics", "**If** a friend gets a _strange_ message, **then** I warn them.", "If a friend gets a strange message, then I warn them."],
+    ["a link", "Report it to [the bank](https://example.test/a_(b)) today.", "Report it to the bank today."],
+    ["HTML", '<h2>Call</h2>\n <p><strong>Ring <a href="tel:101">101</a></strong>, then wait.</p>', "Call\n\nRing 101, then wait."],
+  ])("finds pending wording registered with %s", (_name, wording, copy) => {
+    expect(checkRenderedClaims("/guides/x", copy, [{ ...claim, wording, status: "pending-ben" }]).join()).toContain("CLM-123 is pending-ben");
+    expect(checkRenderedClaims("/guides/x", copy, [{ ...claim, wording }])).toEqual([]);
+  });
+
+  it.each(["lines", "fixedParts", "scenes"])("finds the other wording a pending claim holds in %s, unless an approved claim has it too", (field) => {
+    const held = { ...claim, id: "CLM-124", wording: "Something else entirely.", status: "pending-ben", [field]: ["Open the app", "Ask them to open the app."] };
+    const copy = "First, open the app. Ask them to open the app.";
+    expect(checkRenderedClaims("/guides/x", copy, [held])).toEqual(['/guides/x: CLM-124 is pending-ben: "ask them to open the app."']);
+    expect(checkRenderedClaims("/guides/x", copy, [held, { ...claim, wording: "First, open the app. Ask them to open the app." }])).toEqual([]);
   });
 
   it("checks the actual first-hour figure, even when the number stays the same but the claim changes", () => {
@@ -96,5 +113,9 @@ describe("rendered claims gate", () => {
     expect((await run("Error", 500)).join()).toContain("HTTP 500");
     expect((await run("Sign in", 200, "/sign-in")).join()).toContain("landed on");
     expect((await run("  ")).join()).toContain("empty");
+    expect((await run("This page couldn\u2019t load\nA server error occurred. Reload to try again.")).join()).toContain("crashed");
+    // The words come from Next. If an upgrade changes them, change CRASH_COPY too.
+    expect(readFileSync("node_modules/next/dist/client/components/builtin/app-error.js", "utf8")).toContain(CRASH_COPY);
+    expect(readFileSync("node_modules/next/dist/client/components/builtin/global-error.js", "utf8")).toContain(CRASH_COPY);
   });
 });
