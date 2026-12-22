@@ -73,6 +73,7 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 
 | PR / branch | Lane | Builder | Tier | What |
 | --- | --- | --- | --- | --- |
+| `claude/kw-redteam-infra` (PR 330) | Team 1 Gate and release | Codex (repair) | 2 | Bound per-IP request history, test recovery after rejected retries and exempt the signed email delivery webhook |
 | `astra/kw-app-a3` | Team 13 Store apps | Codex | 2 | Device authentication for the dashboard, household plan and callback card. Independent review and device checks pending. |
 | `astra/kw-research-fix-ai` (PR 358) | Research library | Codex | 2 | Final AI research fixes. Separate family suggestions from findings and keep the Guess relative increase unscaled. Pending Ben. |
 | `claude/kw-appcards` (PR 313) | KW-APPCARDS | Codex (repair) | 2 | Keep policy numbers in source comparisons and prevent dry confirmations from writing state |
