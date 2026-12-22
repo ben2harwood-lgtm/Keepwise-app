@@ -20,7 +20,7 @@ export const sources = {
   "ai-family-safety-block-apps": { label: "Block or unblock apps with Family Safety", publisher: "Microsoft", href: "https://support.microsoft.com/en-gb/family-safety/block-or-unblock-apps-with-microsoft-family-safety", supports: "How to block an app, and that it's repeated for each app and device." },
   "ai-meta-terms": { label: "Meta AI terms", publisher: "Meta", href: "https://www.facebook.com/legal/ai-terms", supports: "Nobody under 13 may use Meta's AIs." },
   "ai-meta-parent-insights": { label: "What parents can see about Meta AI", publisher: "Meta", href: "https://about.fb.com/news/2026/04/helping-parents-understand-conversations-their-teens-are-having-with-ai/", supports: "Parents who supervise a Teen Account see topics from the past seven days, not conversations; extended to the Meta AI app in October 2026." },
-  "ai-meta-parent-alerts": { label: "Alerts to parents about distress", publisher: "Meta", href: "https://about.fb.com/news/2026/07/keeping-parents-informed-teens-distress-conversations-meta-ai/", supports: "Supervising parents are told if a chat on Instagram, Facebook or Messenger suggests a risk of suicide or self-harm." },
+  "ai-meta-parent-alerts": { label: "Alerts to parents about distress", publisher: "Meta", href: "https://about.fb.com/news/2026/07/keeping-parents-informed-teens-distress-conversations-meta-ai/", supports: "Supervising parents are told if a chat on Instagram suggests a risk of suicide or self-harm; rolling out on Facebook and Messenger from October 2026." },
   "ai-meta-characters": { label: "Meta’s approach to teens and AI", publisher: "Meta", href: "https://about.fb.com/news/2025/10/teen-ai-safety-approach/", supports: "Meta said in January 2026 that it would pause teens' access to AI characters." },
   "ai-snapchat-terms": { label: "Snap terms of service", publisher: "Snap", href: "https://www.snap.com/terms?lang=en-GB", supports: "The services, My AI included, aren't directed to under-13s." },
   "ai-snapchat-my-ai": { label: "Limit my teen’s access to My AI", publisher: "Snap", href: "https://help.snapchat.com/hc/en-gb/articles/22628526282772-How-do-I-limit-my-teen-s-access-to-My-AI", supports: "A parent can disable My AI from Family Centre." },
@@ -111,7 +111,7 @@ export const apps: AiApp[] = [
     age: "13 and over.",
     link: { status: "yes", text: "This works through supervision on Instagram, Facebook, Messenger or the Meta AI app. You can see the topics your teen asked Meta AI about in the past seven days, not the conversations." },
     limit: { status: "part", text: "Supervision lets you set time limits and breaks. On Instagram and in the Meta AI app, there’s also a stricter content setting that limits what Meta AI will talk about." },
-    alert: { status: "yes", text: "You’re told if a chat on Instagram, Facebook or Messenger suggests a risk of suicide or self-harm. Meta says a person checks each one first. The page doesn’t mention alerts for chats in the Meta AI app." },
+    alert: { status: "yes", text: "You’re told if a chat on Instagram suggests a risk of suicide or self-harm. In October 2026, Meta said it was rolling this out on Facebook and Messenger too, so you may not have it yet. Meta says a person checks each one first. The page doesn’t mention alerts for chats in the Meta AI app." },
     know: [
       "You need to have supervision set up with your teen first.",
       "These pages don’t mention Meta AI inside WhatsApp, so don’t assume the tools work there.",
