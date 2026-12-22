@@ -38,9 +38,9 @@ try {
     // Seven steps, other incidents and easy-read, or eight emergency contacts.
     const sections = page.locator(firstHour ? "main section[id], section[aria-labelledby=other]" : "main article");
     // The bullying card (held in lib/safety/picture-help.ts) adds a ninth contact and, only while it shows, a third sheet.
-    // Tried on 22 December 2026, with narrower margins and shorter web addresses: printing only the card's first steps ran
-    // 16 lines over two sheets, two columns ran 18 over, and 10pt type ran 11 over. Two sheets needed both 10pt type and
-    // a cut-down card, so a frightened parent would get small print with steps missing. Without the card, two is the limit.
+    // Two sheets is possible at 11pt with every step kept, but only with almost no space between lines and paragraphs,
+    // and repeated web addresses removed. A small edit could then push it over. We chose a third sheet that is easy to
+    // read instead (22 December 2026). Without the card, two is the limit.
     const bullying = await page.locator("#bullying").count();
     const banner = page.locator(firstHour ? '[aria-label="Urgent help"]' : ".emergency-band");
     const urgentText = await banner.innerText();
