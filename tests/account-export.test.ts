@@ -34,6 +34,7 @@ function database(fail?: string) {
     billing_intents: [intent],
     billing_subscriptions: [sub],
     billing_payments: [first, renewal, refunded],
+    kw_founding_grants: [],
     get kwn_payment_dates() { return this.billing_payments; },
   };
   const from = vi.fn((table: string) => ({
@@ -70,6 +71,7 @@ it("exports each paid invoice once, with the account amounts, first receipt peri
   expect(data.payments).toEqual([refunded, renewal, first]);
   expect(data.refunds).toEqual([{ subscription_id: sub.id, invoice_id: refunded.invoice_id, payment_id: refunded.payment_id,
     amount_pence: refunded.amount_pence, refunded_at: refunded.refunded_at }]);
+  expect(data.founding).toEqual([]);
   expect(JSON.stringify(data)).not.toMatch(/auth_subject|private-subject|user_id/);
 
   const account = renderToStaticMarkup(await AccountPage({}));
@@ -83,6 +85,15 @@ it("exports each paid invoice once, with the account amounts, first receipt peri
   const receipt = renderToStaticMarkup(await ReceiptPage({ searchParams: Promise.resolve({ purchase: intent.id }) }));
   expect(receipt).toContain(`KeepWise Family · ${gbpPence(first.amount_pence)} GBP`);
   expect(receipt).toContain("Paid until: 29 February 2028");
+});
+
+it("includes this adult's own Founding Families free year, and nobody else's", async () => {
+  const { rows } = database();
+  const year = { label: "first ten", redeemed_at: "2027-01-10T10:00:00Z", ends_at: "2028-01-10T10:00:00Z", revoked_at: null };
+  rows.kw_founding_grants.push({ ...year, recipient_id: adult.id, code_hash: null }, { ...year, recipient_id: "covered" });
+  const data = await (await GET()).json();
+  expect(data.founding).toEqual([year]);
+  expect(data.scope).toContain("Founding Families free year");
 });
 
 it.each([{ auth_subject: "another-subject" }, { intent_id: "another-checkout" }])("rejects a subscription with a mismatched binding %j", async mismatch => {

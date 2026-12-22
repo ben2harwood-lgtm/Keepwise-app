@@ -12,6 +12,7 @@ import Checkout from "../app/checkout/[tier]/page";
 import { getCurrentUser } from "../lib/access";
 import { claims } from "../lib/trust/claims-slim.generated.json";
 import { configureTestSales } from "./setup/legal-sales";
+import { addPendingClaims } from "./setup/pending-claims";
 import { lintText } from "../lib/content-lint.mjs";
 
 const registration = vi.hoisted(() => ({ icoRef: undefined as string | undefined }));
@@ -26,6 +27,7 @@ vi.mock("../lib/legal", async original => ({
   ...await original<typeof import("../lib/legal")>(), canSell: () => true,
 }));
 
+addPendingClaims(claims);
 const original = claims.slice();
 const stripe = "Payments are handled by Stripe. We never see or store your card number.";
 const renewal = "Your plan renews automatically unless you cancel in your account.";

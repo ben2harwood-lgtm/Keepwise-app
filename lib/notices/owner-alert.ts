@@ -1,0 +1,51 @@
+/**
+ * The daily "something needs you" email about required notices, sent to the support inbox. The Worker keeps no logs
+ * (wrangler.jsonc, the privacy notice), so a console line alone would never reach Ben. Only opaque ledger keys and
+ * counts go in it: no address, name or household content.
+ */
+import { createHash } from "node:crypto";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type { RunReport } from "./job";
+import type { EmailSender } from "./provider";
+
+const SUPPORT = "hello@keepwise.uk";
+/** Renewals this far back are checked, the same reach as the renewal notice (DEFAULT_WINDOWS.coolingOffWithinDays). */
+const MISSED_WITHIN_DAYS = 400;
+const LISTED = 50;
+
+interface Missed { kind: string; key: string; renewed_at: string }
+
+const listed = (lines: string[]) => lines.length > LISTED ? [...lines.slice(0, LISTED), `and ${lines.length - LISTED} more`] : lines;
+
+/**
+ * Records reminders that never arrived before their renewal, then emails support about those, about reminders still
+ * undelivered, and about notices past their last safe day. A missed reminder is marked as told only once the
+ * provider accepts the email, so a failed alert is tried again on the next run. Returns the number of lines sent.
+ */
+export async function alertOwner(db: SupabaseClient, sender: EmailSender | null, report: RunReport, now: Date): Promise<number> {
+  const at = now.toISOString();
+  const { data, error } = await db.rpc("kwn_note_missed", { at, within_days: MISSED_WITHIN_DAYS });
+  if (error) throw new Error("notices_kwn_note_missed");
+  const missed = (data ?? []) as Missed[];
+  const unresolved = (report.renewalSupport ?? []).map((r) => `${r.kind}: ${r.unresolved} not confirmed delivered`);
+  // One left over from this run's batch goes in the next, a few minutes later.
+  const late = report.exceptions.filter((e) => e.reason !== "batched").map((e) => `${e.kind} ${e.key}: ${e.reason}, last safe day ${e.lastSafeDay}`);
+  const lines = [
+    ...(missed.length ? ["Renewals that went ahead without a reminder arriving first. The member can cancel for 12 months, so check each one:",
+      ...listed(missed.map((m) => `${m.kind} ${m.key}`))] : []),
+    ...(unresolved.length ? ["Reminders to check in notice_sends:", ...unresolved] : []),
+    ...(late.length ? ["Notices at or past their last safe day:", ...listed(late)] : []),
+  ];
+  if (!lines.length || !sender) return 0;
+  const text = ["See docs/notices/NOTICES.md, When a reminder fails.", "", ...lines].join("\n");
+  const digest = createHash("sha256").update(text).digest("hex");
+  await sender.send({ to: SUPPORT, subject: "KeepWise renewal emails need attention", text, html: `<pre>${text}</pre>`,
+    // The same facts on the same day are one email, however often the job runs.
+    idempotencyKey: `renewal-support:${at.slice(0, 10)}:${digest}` });
+  if (missed.length) {
+    // Only the ones named in the email. The rest go in the next one.
+    const marked = await db.rpc("kwn_missed_alerted", { at, keys: missed.slice(0, LISTED).map((m) => `${m.kind} ${m.key}`) });
+    if (marked.error) throw new Error("notices_kwn_missed_alerted");
+  }
+  return lines.length;
+}

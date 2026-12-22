@@ -157,7 +157,7 @@ describe("KW-A1 membership offer", () => {
       expect(cards[2]).not.toContain("£11");
       for (const [card, price] of [[cards[1], "£99"], [cards[2], "£199"]]) {
         expect(card).toContain(`renews automatically on 31 January 2028 at ${price} a year unless you cancel`);
-        expect(card).toContain("about 30 days and again about 7 days before each yearly renewal");
+        expect(card).toContain("between 30 and 8 days before each yearly renewal, and again in the 7 days before it");
         expect(card).toContain("Cancel any time in one step from your account.");
         expect(card).toContain("full refund within 14 days of every payment, including renewals.");
       }
@@ -439,7 +439,7 @@ describe("membership key information (Ben, 11 Dec: charge on the day access star
     expect(december).toContain("First renewal: 18 December 2027 if you pay before midnight tonight (UK time), and a day later if you pay after it: always 365 days after the day you pay, at £99 (about £8.25 a month)");
     expect(december).toContain("renews automatically every year");
     expect(december).toContain(RENEWAL_REMINDER_LINE);
-    expect(RENEWAL_REMINDER_LINE).toContain("about 30 days and again about 7 days before each yearly renewal");
+    expect(RENEWAL_REMINDER_LINE).toContain("between 30 and 8 days before each yearly renewal, and again in the 7 days before it");
     expect(december).toContain("in one step, from your account page");
     expect(december).toContain("by the end of the 14th day after the day you pay (or of the next working day, if that day is a weekend or a bank holiday anywhere in the UK), and get the whole payment back");
     expect(december).toContain("We promise the same after every yearly renewal.");

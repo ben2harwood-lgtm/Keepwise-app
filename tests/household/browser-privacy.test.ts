@@ -8,6 +8,8 @@ import { emptyBackup, MEMBER_KEY, MEMBER_SLICES_KEY } from "../../lib/member/sta
 import * as sync from "../../lib/sync/client";
 import { sliceReaders } from "../../features/_shell/generated-state";
 import { startMap, setFamilyTime, splitHousehold } from "../../lib/household/state";
+import { readAnswers, setAnswers } from "../../lib/first-phone/browser";
+import type { FirstPhoneChoices } from "../../lib/first-phone/choices";
 import { browserSession } from "../../lib/household/browser-session";
 
 const session = vi.hoisted(() => vi.fn());
@@ -137,6 +139,18 @@ describe("shared browser", () => {
     window.localStorage.setItem(MEMBER_KEY, "existing");
     await openBrowser(async () => adult("b"), async () => "discard");
     expect(window.localStorage.getItem(MEMBER_KEY)).toBeNull();
+  });
+
+  it("forgets answers held only in this tab when the adult changes or discards", async () => {
+    const answers = { ageBand: "11-12", childPhone: "iphone", parentPhone: "iphone", apps: [] } as FirstPhoneChoices;
+    await signIn("a");
+    setAnswers(answers);
+    expect(readAnswers()).not.toBeNull();
+    await signIn("b");
+    expect(readAnswers()).toBeNull();
+    setAnswers(answers);
+    await signOut();
+    expect(readAnswers()).toBeNull();
   });
 
   it("does not attach to an account that changed during the prompt", async () => {

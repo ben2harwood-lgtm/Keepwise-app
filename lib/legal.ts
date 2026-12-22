@@ -1,9 +1,10 @@
 import { isPreviewSite } from "./preview";
-import { servedPath } from "./release";
+import { servedPath, salesShown } from "./release";
 import { validEmail } from "./auth/policy";
 import { getCurrentUser } from "./access";
 import { accountPurchases } from "./billing/account";
 import { stripeConfig } from "./billing/fulfilment";
+import { hasSubscription } from "./billing/membership-account";
 import { checkoutOpenNow, liveCheckoutAllowed } from "./checkout";
 import { getDb } from "./db";
 import { senderSettings } from "./notices/provider";
@@ -48,11 +49,14 @@ export const libraryRequirements = "You need an up-to-date web browser and an in
 async function hasMembershipOrPurchase() {
   const user = await getCurrentUser();
   if (!user) return false;
-  if (user.hasPaidPurchase || user.viaHousehold || user.viaGift) return true;
+  // Under r0m (members, no checkout) a Founding Families grant is not a purchase: it shows the free terms.
+  if (user.hasPaidPurchase || user.viaHousehold || (user.viaGift && salesShown())) return true;
   const db = getDb();
   if (!db) return false;
   try {
-    return (await accountPurchases(db, user)).length > 0;
+    // An unfinished checkout has neither a paid or refunded purchase nor a verified subscription.
+    return (await accountPurchases(db, user)).some(purchase => purchase.paid_at || purchase.refunded)
+      || await hasSubscription(db, user);
   } catch {
     return false;
   }

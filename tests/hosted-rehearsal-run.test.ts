@@ -62,6 +62,7 @@ function accountFixture(start: string) {
       payment_id: payment, amount_pence: amount, currency: "GBP", paid_at: start, period_end: end,
       refunded: row.refunded, retired_at: null,
     }], error: null };
+    if (table === "kw_founding_grants") return { data: [], error: null };
     const data = table === "billing_subscriptions" ? [sub] : payments;
     return { data, error: null, single: () => ({ data: data[0], error: null }) };
   } }) });
