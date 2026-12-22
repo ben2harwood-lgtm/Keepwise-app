@@ -84,6 +84,7 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 | `claude/free-tools-return-easyread-f1x` (PR 336) | Team 6 Free tools | Codex repair | 2 | Easy-read type and first-hour landline and device precautions. Bank and landline lines now reuse the approved 21 Dec wording from PR 374. Hold for Ben and independent emergency wording review |
 | `astra/kw-app-a3` | Team 13 Store apps | Codex | 2 | Device authentication for the dashboard, household plan and callback card. Independent review and device checks pending. |
 | `astra/kw-research-fix-ai` (PR 358) | Research library | Codex | 2 | Final AI research fixes. Separate family suggestions from findings and keep the Guess relative increase unscaled. Pending Ben. |
+| `claude/g1-guides-playbooks-x7k2` (PR 343) | Team 8 Content | Codex repair | 1 | Account recovery, reporting age and police and CEOP referrals. Independent emergency wording check pending |
 | `claude/kw-appcards` (PR 313) | KW-APPCARDS | Codex (repair) | 2 | Keep policy numbers in source comparisons and prevent dry confirmations from writing state |
 | `astra/kw-app-a1` | Team 13 Store apps | Codex | 1 | A1 bundled glass shell, local fonts and offline visual checks. Checker and charging stay closed. |
 | `claude/edu-l3-privacy-ai-q7m3` (PR 337) | Team 11 Programmes and academy | Codex | 1 | Correct Mia’s photo retake and saved location feedback for ages 13–14. Wording pending Ben. |
