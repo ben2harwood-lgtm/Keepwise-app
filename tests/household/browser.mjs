@@ -56,7 +56,7 @@ const { outputFiles } = await build({
     };
     // As on /library/household: the map, then the download, restore and clear controls for the whole member record.
     const render = () => root.render(pages[location.pathname] ?? React.createElement(BrowserGate, { checkAction: window.testSession },
-      React.createElement(HouseholdApp, { baseSchema, syncOn: true }),
+      React.createElement(HouseholdApp, { baseSchema, site: "live" }),
       React.createElement(HouseholdWithSlices, { schema: baseSchema, facts, courses: [], tools: [] })));
     window.addEventListener("popstate", render);
     render();

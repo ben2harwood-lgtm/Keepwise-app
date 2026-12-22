@@ -19,10 +19,12 @@ import { deviceCode } from "../../lib/sync/crypto";
 import {
   SyncProblem, approveDevice, cancelInvites, codeFor, confirmJoin, declineDevice, joinHousehold, loadDevice, makeInvite, peekNow,
   removeFromHousehold, restoreWithCode, retryLeave, setViewer, sharingState, startHousehold, stopSharing, syncNow, type Member, type SharingState,
+  agreeToNewDetails, detailsListed, detailsWaiting,
   type StopResult, type SyncStatus,
 } from "../../lib/sync/client";
 import { HelpIfWorried, QuickExit } from "./HelpIfWorried";
 import { approved } from "../../lib/household/copy";
+import type { SharingSite } from "../../lib/sync/switch";
 import { noticeText } from "./notices";
 import styles from "./sharing.module.css";
 
@@ -41,17 +43,33 @@ const PROBLEMS: Record<string, string> = {
   household_full: "This household is full (6 adults or 12 browsers).",
   request_changed: "That request changed. Nothing was approved. Check the code again.",
   sign_in_required: "Please sign in again. You can still stop sharing on this browser below.",
-  rollback: "The shared plan looked older than the copy here, so nothing was changed. Try again later.",
+  rollback: "The shared plan looked older than the copy here, so this browser didn’t use it. Try again later.",
   key_unverified: "This browser couldn’t check the household’s new key, so it didn’t use it. Ask an adult in the household to remove this browser, then join again.",
   not_on_roster: "This browser isn’t on the household’s own list of approved browsers. Ask an adult to remove it, then join again.",
   use_leave: "To take this browser or your own account out, use Stop sharing below.",
-  cleared_here: "The plan was cleared in this browser, so nothing is sent or brought back. Stop sharing below to finish, or join again later.",
+  cleared_here: "The plan was cleared in this browser, so nothing more is sent or brought back. Stop sharing below to finish, or join again later.",
   clear_incomplete: "The plan was cleared in this browser, but a copy that had just arrived couldn’t be removed, so it may still be here. Nothing more is sent or brought back. Use “Clear only the household map” or “Clear everything saved in this browser” on the Household page again, then stop sharing below.",
-  wrong_household: "This browser’s sharing record doesn’t match the household, so nothing was sent. Stop sharing below, then join again.",
-  not_sharing: "Sharing was stopped on this browser, so nothing was sent.",
+  wrong_household: "This browser’s sharing record doesn’t match the household. Stop sharing below, then join again.",
+  not_sharing: "Sharing was stopped on this browser, or was being stopped, while this ran, so it didn’t finish. Check below whether this browser still shares.",
+  agree_unconfirmed: "We couldn’t confirm whether the new details reached the shared plan, so they may already be there.",
+  record_rejected: "The shared plan couldn’t be read here, so this browser didn’t use it.",
 };
-const say = (error: unknown) =>
-  PROBLEMS[error instanceof SyncProblem ? error.message : ""] ?? "Sharing couldn’t be reached. Nothing was sent and nothing in this browser was changed.";
+/** The line for any failure without its own: a request may have reached the server before its reply was lost. */
+const UNREACHED = "We couldn’t reach sharing just now, so we can’t confirm whether anything changed. Use Check again before you try a second time.";
+/** Problems the adult must act on, said after the "couldn't confirm" line when agreeing ends on one of them. */
+const ALSO_SAY = ["cleared_here", "clear_incomplete", "not_on_roster", "key_unverified", "wrong_household", "sign_in_required", "record_rejected"];
+/** Said only once the "sharing-details" wording is approved; before that the general line stands in. */
+const NEW_DETAILS = "This browser has new child details that weren’t on the list when sharing started, so they weren’t sent. Read what’s new on this page first.";
+const say = (error: unknown) => {
+  const code = error instanceof SyncProblem ? error.message : "";
+  if (code === "new_details" && detailsListed()) return NEW_DETAILS;
+  const cause = error instanceof SyncProblem ? error.cause_ ?? "" : "";
+  if (code === "agree_unconfirmed" && ALSO_SAY.includes(cause)) return `${PROBLEMS.agree_unconfirmed} ${PROBLEMS[cause]}`;
+  // A request may have reached the server before its reply was lost: never "nothing was sent" without proof.
+  return PROBLEMS[code] ?? UNREACHED;
+};
+/** The line on the newer child details (lib/sync/details.ts), in every list of what the other adults see. */
+const CHILD_DETAILS = "For each child: when their age band was last confirmed, where their phone charges and when it was last replaced, the school’s AI and device rules, spending rules, and whether they live across two homes.";
 const time = (iso: string) => new Date(iso).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
 
 /** What the other adults can see and do: said in full before starting, joining and approving. */
@@ -61,6 +79,7 @@ export function WhatIsShared() {
     <ul className={styles.points}>
       {approved("times") && <li>Everyone you approve can see and change the family’s phone times and phone-free places. Changes made while sharing is paused will be sent when it resumes.</li>}
       <li>Everyone on the map by role and age band, what devices, apps and AI tools each person uses, and their main account type.</li>
+      {detailsListed() && <li>{CHILD_DETAILS}</li>}
       <li>Who can get each person back into their accounts, and who each person checks with before acting on an urgent request.</li>
       <li>Which steps are done or set aside, and on which day; the dates of household check-ins; and a short list of recent steps, some linked to a person.</li>
       <li>Every adult and browser that has access or has asked to join: a partly hidden email, a short code for the browser, whether it is approved or still waiting, and the date they joined or asked.</li>
@@ -77,7 +96,7 @@ export function WhatIsShared() {
 }
 
 /** Always shown when this browser shares, whatever the network or sign-in state. */
-function StopHere({ schema, onDone }: { schema: MemberSchema; onDone: (result: StopResult) => void }) {
+function StopHere({ schema, onDone, site }: { schema: MemberSchema; onDone: (result: StopResult) => void; site: SharingSite }) {
   const [clear, setClear] = useState(false);
   const [busy, setBusy] = useState(false);
   const stop = async (everywhere: boolean) => { setBusy(true); try { onDone(await stopSharing(schema, everywhere, clear)); } finally { setBusy(false); } };
@@ -85,7 +104,9 @@ function StopHere({ schema, onDone }: { schema: MemberSchema; onDone: (result: S
     <h2 id="stop-h" className={styles.h2}>Stop sharing</h2>
     <ul className={styles.points}>
       <li>This browser tries to delete its sharing keys first, even offline or signed out, and the next screen tells you whether that worked. Once they are deleted it can’t read or send anything new. Another open KeepWise tab can stop the delete.</li>
-      <li>No one is emailed. The other adults will see this browser (or your account) leave the list the next time their screen checks, which can be straight away.</li>
+      <li>{site === "off" ? "No one is emailed. Sharing is switched off, so the household list can’t change now: only this browser’s keys can be deleted."
+        : site === "paused" ? "No one is emailed. Sharing is paused, so the other adults can’t see the household list until it resumes."
+        : "No one is emailed. The other adults will see this browser (or your account) leave the list the next time their screen checks, which can be straight away."}</li>
       <li>Your entry on the plan, its history and recovery details stay on the shared plan, and in other people’s browsers and any screenshots. Leaving doesn’t take back what they’ve already seen.</li>
     </ul>
     <label className={styles.check}>
@@ -99,22 +120,34 @@ function StopHere({ schema, onDone }: { schema: MemberSchema; onDone: (result: S
   </section>;
 }
 
-function StopReport({ result, onRetry, busy }: { result: StopResult; onRetry: () => void; busy: boolean }) {
-  const unreached = result.server === "failed";
+function StopReport({ result, onRetry, busy, site }: { result: StopResult; onRetry: () => void; busy: boolean; site: SharingSite }) {
+  // Switched off (not paused), the server answers nothing, so a retry could never work. Paused, leaving still works,
+  // but nothing is shared, nobody sees the list and nobody can remove a browser until sharing resumes.
+  const off = site === "off"; const live = site === "live";
+  const unreached = !off && result.server === "failed";
   return <section className={styles.glass} role="status" aria-labelledby="stopped-h">
     <h2 id="stopped-h" className={styles.h2}>What happened</h2>
     <ul className={styles.points}>
       <li>This browser: {result.local === "done" ? "stopped. Its sharing keys are deleted."
         : result.local === "unconfirmed" ? "not confirmed. This tab’s sharing keys are deleted, but browser storage couldn’t tell your other KeepWise tabs, so one that is joining or recovering could still save new keys. Close every other KeepWise tab and press Stop sharing again below."
         : result.server === "done" ? "its sharing keys couldn’t be deleted, perhaps because another KeepWise tab is open. It is off the household list, so it gets nothing new, but the old keys are still stored here. Close other KeepWise tabs and press Stop sharing again below."
+        : !live ? "still holds its sharing keys: they couldn’t be deleted, perhaps because another KeepWise tab is open. Close other KeepWise tabs and press Stop sharing again below."
         : "still shares: its keys couldn’t be deleted, perhaps because another KeepWise tab is open. Close other KeepWise tabs and press Stop sharing again below."}</li>
       <li>The household list: {result.server === "done" ? (result.everywhere ? "you and all your browsers have been taken off it." : "this browser has been taken off it.")
         : result.server === "not-needed" ? "nothing to change."
-        : result.server === "unknown" ? "not asked, because this browser’s sharing record couldn’t be read. If it was in a household, the other adults may still see it listed until one of them removes it."
+        : off && result.server === "failed" ? (result.everywhere
+          ? "not changed. Sharing is switched off, so your browsers can’t be taken off the household list now. Your other browsers may still hold sharing keys: stop sharing on each of them."
+          : "not changed. Sharing is switched off, so this browser can’t be taken off the household list now.")
+        : result.server === "unknown" ? (live ? "not asked, because this browser’s sharing record couldn’t be read. If it was in a household, the other adults may still see it listed until one of them removes it."
+          : "not asked, because this browser’s sharing record couldn’t be read. If it was in a household, it may still be on the household list.")
+        : !live ? (result.everywhere
+          ? "not confirmed: the request failed or its answer was lost. Your other browsers may still hold sharing keys and be on the household list when sharing resumes. Try again when you’re online and signed in, or stop sharing on each of them."
+          : result.local === "failed" ? "not confirmed either, so this browser may still be on the household list, and could read and change the plan again when sharing resumes. Close other KeepWise tabs, then press Stop sharing again; or use “Leave shared households” on your account page when it’s shown there."
+          : "not confirmed: the request failed or its answer was lost, so this browser may still be on the household list. Try again when you’re online and signed in.")
         : result.everywhere ? "not confirmed: the request failed or its answer was lost. Your other browsers may still be connected and able to see and change the plan, and the other adults may still see them listed. Try again when you’re online and signed in, or stop sharing on each of them."
         : result.local === "done" ? "not confirmed: the request failed or its answer was lost, so the other adults may still see this browser listed until you try again or someone removes it. It can’t read anything new."
         : result.local === "unconfirmed" ? "not confirmed: the request failed or its answer was lost, so the other adults may still see this browser listed. Until you close your other KeepWise tabs and stop sharing again, one of them could still be in the household."
-        : "not confirmed either, so this browser may still be in the household and able to read and change the plan. Close other KeepWise tabs, then press Stop sharing again; or use “Leave shared households” on your account page from any browser."}</li>
+        : "not confirmed either, so this browser may still be in the household and able to read and change the plan. Close other KeepWise tabs, then press Stop sharing again; or use “Leave shared households” on your account page when it’s shown there."}</li>
       {result.othersTold === false && result.local !== "unconfirmed" && <li>Other tabs: browser storage couldn’t record the stop for other KeepWise tabs. Close any other KeepWise tabs now, in case one of them is joining or recovering.</li>}
       <li>The plan on this browser: {result.plan === "cleared" ? "removed." : result.plan === "kept" ? "kept here." : "couldn’t be removed. Use Household to clear it."}</li>
     </ul>
@@ -141,16 +174,24 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
   const [approved, setApproved] = useState<{ adult: string; check: string } | null>(null);
   const [stopped, setStopped] = useState<StopResult | null>(null);
   const [notes, setNotes] = useState<string[]>([]);
+  // Newer child details held back on this browser until its adult has read the line (lib/sync/details.ts).
+  const [detailsHeld, setDetailsHeld] = useState(false);
 
-  /** Look only. Never sends this browser's edits. */
-  const look = useCallback(async () => {
+  /**
+   * Look only. Never sends this browser's edits. `known` is a status an action has just returned: it is used as it is,
+   * with no second request that could fail. After an action that worked (`kept`), a failed look never replaces what
+   * the action said: the screen empties and offers Check again instead.
+   */
+  const look = useCallback(async (known?: SyncStatus, kept = false) => {
     // A record that can't be read may still be a household's: keep Stop on screen rather than hide it.
     let unreadable = false;
     const me = await loadDevice().catch(() => { unreadable = true; return undefined; });
     setEnrolled(!!me || unreadable);
     if (!signedIn) { setStatus(me ? null : { kind: "off" }); return; }
-    try { setStatus(await peekNow()); } catch (error) { setMessage(say(error)); setStatus(null); }
-  }, [signedIn]);
+    if (known) setStatus(known);
+    else try { setStatus(await peekNow()); } catch (error) { setMessage((said) => kept && said ? said : say(error)); setStatus(null); }
+    setDetailsHeld(detailsListed() && await detailsWaiting(schema).catch(() => false));
+  }, [signedIn, schema]);
   useEffect(() => {
     // The invite token travels in the link’s #fragment, which browsers never send to a server.
     const match = /^#join=([A-Za-z0-9_-]{43})$/.exec(window.location.hash);
@@ -165,23 +206,27 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
       .then((pairs) => setCodes(Object.fromEntries(pairs)));
   }, [status]);
 
-  async function act(work: () => Promise<void>, done?: string) {
+  /** An action, then a look. The action may say what happened itself (setMessage) and return the status it ended on. */
+  async function act(work: () => Promise<SyncStatus | void>, done?: string) {
     setBusy(true); setMessage("");
-    try { await work(); if (done) setMessage(done); await look(); }
-    catch (error) { setMessage(say(error)); }
+    let worked = false;
+    try { const known = await work(); worked = true; if (done) setMessage(done); await look(known ?? undefined, true); }
+    // A failed action also looks again (keeping what it said), so the page shows the state it really ended in.
+    catch (error) { if (!worked) { setMessage(say(error)); await look(undefined, true); } }
     finally { setBusy(false); }
   }
   const button = (primary = false) => `button ${primary ? "button-primary" : "button-secondary"} ${styles.button}`;
   // The stop panel goes only once this browser's keys really are gone, so a blocked delete can be tried again.
-  const stopPanel = enrolled ? <StopHere schema={schema} onDone={(result) => {
-    setStopped(result);
+  const stopPanel = enrolled ? <StopHere schema={schema} site="live" onDone={(result) => {
+    // What happened is now in the report: an older line ("Check again", "Stop sharing below") would sit beside it.
+    setStopped(result); setMessage("");
     if (result.local === "done") { setEnrolled(false); setStatus({ kind: "off" }); }
   }} /> : null;
   const retry = () => { if (stopped?.device) void act(async () => { setStopped({ ...stopped, server: await retryLeave(stopped.device!, stopped.everywhere) }); }); };
 
   return <div className={styles.root}>
     <div className={styles.topBar}><QuickExit /></div>
-    {stopped && <StopReport result={stopped} busy={busy} onRetry={retry} />}
+    {stopped && <StopReport result={stopped} busy={busy} onRetry={retry} site="live" />}
     {!signedIn && <p>Please <a href="/sign-in?next=/library/household/sharing">sign in</a> to start, join or manage sharing. If someone sent you an invite link, open it again once you’re signed in.</p>}
 
     {status?.kind === "off" && signedIn && !stopped && <>
@@ -244,7 +289,7 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
       <p className={styles.code}>{status.check}</p>
       <p className={styles.small}>Only carry on if they match. Nothing from the household is used on this browser until you do.</p>
       <div className={styles.actions}>
-        <button type="button" className={button(true)} disabled={busy} onClick={() => act(() => confirmJoin(status.check), "You’re in. Choose below which person you are on the map, then open Household to see the shared plan.")}>They match</button>
+        <button type="button" className={button(true)} disabled={busy} onClick={() => act(() => confirmJoin(status.check), "You’re in. Open your household: the plan arrives there, and it asks which person you are before showing the map.")}>They match</button>
       </div>
       <p className={styles.small}>If they don’t match, use Stop sharing below.</p>
     </section>}
@@ -259,6 +304,21 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
         <h2 id="notes-h" className={styles.h2}>Two changes overlapped</h2>
         <ul className={styles.points}>{notes.map((note) => <li key={note}>{note}</li>)}</ul>
         <div className={styles.actions}><button type="button" className={button()} onClick={() => setNotes([])}>OK</button></div>
+      </section>}
+      {detailsHeld && <section className={`${styles.glass} ${styles.tinted}`} aria-labelledby="details-h">
+        <h2 id="details-h" className={styles.h2}>New child details on your plan</h2>
+        <p>The list of what other adults see has changed since this browser started sharing. This browser won’t send any of the new or changed child details below until you agree. If you agree, every approved adult will see all of these:</p>
+        <ul className={styles.points}><li>{CHILD_DETAILS}</li></ul>
+        <p className={styles.small}>If you’d rather not share the school rules, spending rules or two-homes choices, set them back to “Not answered yet” or “One home” on the Household page.</p>
+        <div className={styles.actions}>
+          <button type="button" className={button(true)} disabled={busy} onClick={() => act(async () => {
+            // Anything short of a confirmed success says it couldn't confirm, with whatever state the page ended in
+            // (removed, stopped) shown below it: a write may have gone out first.
+            const { status: ended, confirmed } = await agreeToNewDetails(schema);
+            setMessage(confirmed ? "The new details are now on the shared plan." : PROBLEMS.agree_unconfirmed);
+            return ended;
+          })}>Share these details</button>
+        </div>
       </section>}
       {recoveryCode && <section className={`${styles.glass} ${styles.tinted}`} aria-labelledby="rc-h">
         <h2 id="rc-h" className={styles.h2}>Your recovery code</h2>
@@ -326,7 +386,10 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
             const result = await syncNow(schema);
             const notes = result.kind === "synced" ? result.notices.map(noticeText) : [];
             setNotes(notes);
-          }, "This browser’s plan and the shared plan are now the same.")}>Send and get changes now</button>
+            // Said only if it ended synced; the page then shows the status this sync ended on, with no second request.
+            if (result.kind === "synced") setMessage("This browser’s plan and the shared plan are now the same.");
+            return result;
+          })}>Send and get changes now</button>
         </div>
         {invite && <div>
           <h3 className={styles.h3}>Send this link to one adult</h3>
@@ -339,6 +402,9 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
       <ViewerChoice status={status} busy={busy} onChoose={(viewer) => act(() => setViewer(viewer), "Saved on this browser.")} />
     </>}
 
+    {(status === null || (message === UNREACHED && status.kind !== "pending" && status.kind !== "synced")) && signedIn && !stopped && <div className={styles.actions}>
+      <button type="button" className={button()} disabled={busy} onClick={() => act(async () => undefined)}>Check again</button>
+    </div>}
     {stopPanel}
     <HelpIfWorried />
     <p role="status" aria-live="polite" className={styles.small}>{message}</p>
@@ -403,7 +469,7 @@ function QrCode({ text }: { text: string }) {
 function RestoreForm({ busy, onRestore }: { busy: boolean; onRestore: (code: string) => void }) {
   const [code, setCode] = useState("");
   return <form onSubmit={(event) => { event.preventDefault(); onRestore(code); }}>
-    <p className={styles.small}>Sign in with the same account first. This adds this browser to your household, and it shows in the list for every adult.</p>
+    <p className={styles.small}>Sign in with the same account first. This adds this browser to your household, and it shows in the list for every adult. The household’s plan then replaces any household plan in this browser. <a href="/library/household">Download a copy first</a> if you want to keep yours.</p>
     <label htmlFor="rc">Recovery code</label>
     <input id="rc" className={styles.input} autoComplete="off" spellCheck={false} value={code} onChange={(event) => setCode(event.target.value)} />
     <div className={styles.actions}><button type="submit" className={`button button-secondary ${styles.button}`} disabled={busy || code.length < 20}>Use recovery code</button></div>
@@ -414,7 +480,8 @@ function RestoreForm({ busy, onRestore }: { busy: boolean; onRestore: (code: str
  * Sharing switched off for the site: a browser that joined earlier (a test) still holds keys and a record, so it is
  * never told its plan only stays here; it gets the Stop control, which needs no network or sign-in.
  */
-export function SharingOff({ baseSchema, paused = false }: { baseSchema: MemberSchema; paused?: boolean }) {
+export function SharingOff({ baseSchema, site }: { baseSchema: MemberSchema; site: Exclude<SharingSite, "live"> }) {
+  const paused = site === "paused";
   const schema = useMemo(() => ({ ...baseSchema, sliceReaders }), [baseSchema]);
   const [state, setState] = useState<"checking" | SharingState>("checking");
   const [stopped, setStopped] = useState<StopResult | null>(null);
@@ -428,15 +495,15 @@ export function SharingOff({ baseSchema, paused = false }: { baseSchema: MemberS
   return <div className={styles.root}>
     <div className={styles.topBar}><QuickExit /></div>
     {paused
-      ? <p>Sharing the plan between adults is paused. Nothing new is shared. To take yourself out of a shared household from any browser, use “Leave shared households” on your <a href="/account">account page</a>.</p>
+      ? <p>Sharing the plan between adults is paused. Nothing new is shared. To take yourself out of a shared household from any browser, you can use “Leave shared households” on your <a href="/account">account page</a> when it’s shown there.</p>
       : <p>Sharing the plan between adults is being tested and isn’t switched on yet.</p>}
-    {stopped && <StopReport result={stopped} busy={busy} onRetry={retry} />}
+    {stopped && <StopReport result={stopped} busy={busy} onRetry={retry} site={site} />}
     {state === "checking" && <p role="status">Checking this browser…</p>}
     {state === "private" && !stopped && <p>Your plan stays in this browser.</p>}
     {(state === "shared" || state === "unknown") && !(stopped?.local === "done") && <>
       <p>{state === "shared" ? "This browser still has sharing keys from earlier, so it may still be in a shared household. Stop sharing here to delete them."
         : "We couldn’t check whether this browser still shares, so we can’t say the plan stays only here. If it joined a household before, stop sharing here."}</p>
-      <StopHere schema={schema} onDone={(result) => { setStopped(result); if (result.local === "done") setState("private"); }} />
+      <StopHere schema={schema} site={site} onDone={(result) => { setStopped(result); if (result.local === "done") setState("private"); }} />
     </>}
     <HelpIfWorried />
   </div>;

@@ -108,7 +108,7 @@ it("applies the same sharing and read decision in both real views, including a p
   const read = vi.spyOn(member,"useMember").mockReturnValue(saved);
   const here = vi.spyOn(sharing,"useSharingHere");
   const render = () => renderToStaticMarkup(<><HouseholdGlance baseSchema={schema} />
-    <HouseholdApp baseSchema={schema} syncPaused /></>);
+    <HouseholdApp baseSchema={schema} site="paused" /></>);
   for (const info of [{loaded:false},{unknown:true},{waiting:true},{cleared:true},{unchosen:true},{starting:true},{viewer:"p9" as const}]) {
     here.mockReturnValue({...local,shared:true,...info});
     expect(render()).not.toMatch(/iPhone|11 to 12|household-question|Mark done|Create a map/);

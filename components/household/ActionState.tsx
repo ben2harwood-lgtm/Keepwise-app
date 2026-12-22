@@ -35,8 +35,8 @@ export function ActionState({ map, action, today }: Props) {
     </span>}
     {c && <span style={{ display: "block" }}>
       <strong>{withdrawn(action)
-        ? since ? "Since you did this, we withdrew the guide" : "We withdrew the guide for this"
-        : "Since you did this, we corrected the guide"}</strong> ({formatDay(c.fixedOn)}): {c.what}
+        ? since ? "Since this was done, we withdrew the guide" : "We withdrew the guide for this"
+        : "Since this was done, we corrected the guide"}</strong> ({formatDay(c.fixedOn)}): {c.what}
       {withdrawn(action) && " Don’t follow the old guide."}
       {corrections && <>{" "}<NextLink href="/trust/corrections">See every correction<span className="visually-hidden"> (to {action.title})</span></NextLink></>}
     </span>}
