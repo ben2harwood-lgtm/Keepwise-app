@@ -71,7 +71,13 @@ describe("renewing with the provider", () => {
     expect(needsRenewal(OLD, undefined, NOW)).toBe(false);
   });
   it.each([400, 401, 403])("a %i means it has ended", async status => {
-    vi.stubGlobal("fetch", answer(status)); expect(await renewSession("renew-token")).toEqual({ status: "ended" });
+    vi.stubGlobal("fetch", answer(status, { code: status, error_code: "refresh_token_not_found", msg: "Invalid Refresh Token" }));
+    expect(await renewSession("renew-token")).toEqual({ status: "ended" });
+    // The same status from a firewall page, or about our own key, is not about this sign-in.
+    for (const body of ["<p>Blocked</p>", JSON.stringify({ message: "Invalid API key", hint: "Check your key" }), ""]) {
+      vi.stubGlobal("fetch", vi.fn(async () => new Response(body, { status })));
+      expect(await renewSession("renew-token")).toEqual({ status: "unavailable" });
+    }
   });
   it.each([429, 500, 503])("a %i keeps the cookie for next time", async status => {
     vi.stubGlobal("fetch", answer(status)); expect(await renewSession("renew-token")).toEqual({ status: "unavailable" });
@@ -110,7 +116,7 @@ describe("middleware", () => {
     expect(response.headers.get("cache-control")).toContain("no-store");
   });
   it("forgets both cookies when the sign-in was ended elsewhere", async () => {
-    vi.stubGlobal("fetch", answer(400));
+    vi.stubGlobal("fetch", answer(400, { error_code: "refresh_token_not_found" }));
     const response = await visit("/library", { [SESSION_COOKIE]: OLD, ...KEPT });
     expect(response.cookies.get(SESSION_COOKIE)?.maxAge).toBe(0); expect(response.cookies.get(RENEW_COOKIE)?.maxAge).toBe(0); expect(response.cookies.get(KEPT_COOKIE)?.maxAge).toBe(0);
     expect(response.headers.get("x-middleware-request-cookie") ?? "").not.toContain("kw_adult");

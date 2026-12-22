@@ -42,7 +42,7 @@ async function call(env, job) {
   const secret = job.name === "retention" ? env.RETENTION_JOB_SECRET : env.NOTICES_JOB_SECRET;
   try {
     const response = await env.APP.fetch(new Request(new URL(job.path, env.APP_URL), {
-      method: "POST", headers: { Authorization: `Bearer ${secret ?? ""}`, "Content-Type": "application/json" },
+      method: "POST", redirect: "manual", headers: { Authorization: `Bearer ${secret ?? ""}`, "Content-Type": "application/json" },
       body: JSON.stringify(job.body), signal: AbortSignal.timeout(TIMEOUT_MS),
     }));
     await response.body?.cancel();

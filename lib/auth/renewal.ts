@@ -74,6 +74,16 @@ export type Renewal =
   | { status: "unavailable" };
 
 /**
+ * True only when the sign-in service itself says no. A page from a proxy or firewall, or a complaint about our key, can
+ * carry the same status, and must not sign anyone out.
+ */
+async function refused(response: Response): Promise<boolean> {
+  if (![400, 401, 403, 404, 422].includes(response.status)) return false;
+  const body = await response.json().catch(() => null) as { error_code?: unknown; error?: unknown } | null;
+  return typeof body?.error_code === "string" || typeof body?.error === "string";
+}
+
+/**
  * One exchange with the provider. Supabase accepts the token before the current one, at any time, and answers with the
  * current one, so tabs renewing together and a lost answer are both safe. It accepts older ones for ten seconds. Any
  * other reuse ends the session (supabase.com/docs/guides/auth/sessions, read 21 Dec 2026).
@@ -93,7 +103,7 @@ export async function renewSession(renew: string, env = process.env, now = Date.
       method: "POST", cache: "no-store", redirect: "manual", signal: AbortSignal.timeout(RENEW_TIMEOUT_MS),
       headers: { apikey: key, "Content-Type": "application/json" }, body: JSON.stringify({ refresh_token: renew }),
     });
-    if (!response.ok) return { status: [400, 401, 403, 404, 422].includes(response.status) ? "ended" : "unavailable" };
+    if (!response.ok) return { status: await refused(response) ? "ended" : "unavailable" };
     const body = await response.json() as { access_token?: unknown; refresh_token?: unknown };
     if (typeof body.access_token !== "string" || typeof body.refresh_token !== "string" || !validRenewToken(body.refresh_token)) {
       return { status: "unavailable" };
