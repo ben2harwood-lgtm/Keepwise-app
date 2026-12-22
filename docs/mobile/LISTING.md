@@ -14,10 +14,10 @@ submission. Drop the section (and its keyword) if its dependency isn't met:
 | --- | --- |
 | Who to contact, code word, first hour, reminders, guides | Ships today (bundled pages and free site) |
 | Face ID or fingerprint on the code word and plan | A3 merged (PR 370) |
-| Family course | The course released on keepwise.uk (held today; it may open early). Without it, the guides heading is "GUIDES" and its text ends after "AI." |
+| Family course | The course released on keepwise.uk (held today; it may open early). Without it, use the no-course version below: guides heading "GUIDES", its text ending after "AI.", no `course` keyword, no Course session screenshot |
 | Your household plan, offline plan | Sign-in live on keepwise.uk (R0m or R1) and A4 merged |
-| Home Screen widgets | A5 merged (not merged on 22 Dec; drop the section and the promotional text's mention if A5 misses the build) |
-| Members' features in "Your household plan" | Each one switched on for 3 Jan (list: the fit thread's "On or off on 3 January"). On a free-first iPhone app, drop the section |
+| Home Screen widgets | Widgets built for that store's app. A5 (PR 418) is Android only and not merged on 22 Dec: drop the section from the App Store description, and keep it on Play only if PR 418 is in the build |
+| Members' features in "Your household plan" | Each one actually switched on in the release at submission (on 3 Jan planned: this week's steps, family check-in, family updates, keep a copy of your plan). If Ben chooses a free-first iPhone app (not decided), drop the section there |
 
 Never describe, on 3 Jan: sharing between adults, breach checks, a message, link or photo checker, AI answers,
 The Light, the under-16 plan or the research hub. The code word is the spoken word only.
@@ -71,6 +71,10 @@ See [STORE-PACK-V1.md](STORE-PACK-V1.md) for privacy answers, review risks, revi
 > KeepWise doesn't handle emergencies. If someone is in immediate danger, call 999.
 
 - **What's New (1.0):** First release.
+
+**No-course version (pending Ben, with CLM-5402 to 5413):**
+- Promotional text: Who to call works with no signal. A family code word, check-in reminders and step-by-step guides, together in one calm place.
+- Play short description: Who to call offline, a family code word, check-in reminders and guides.
 
 ## Google Play
 
