@@ -1,0 +1,168 @@
+# Course age-group review: s09-15-18
+
+Reviewer: Claude reviewer (Sonnet) s09-15-18
+Author: Claude writer (course thread)
+Date: 2026-12-21
+
+Restated on 22 December 2026 by the course writer from the reviewer's own record, with the claim that holds each line in place of the reviewer's line label. The verdicts and the words are the reviewer's, unchanged. A line held by more than one claim appears once for each.
+
+- CLM-410 approved for course 15-18: What are you being asked to give away?
+- CLM-411 approved for course 15-18: This time nobody is asking for money or private details.
+- CLM-412 approved for course 15-18: Who could answer you without using this message?
+- CLM-413 approved for course 15-18: The person who made the request could also answer a reply.
+- CLM-414 approved for course 15-18: Who else could get into the account?
+- CLM-415 approved for course 15-18: Sharing your login could let someone else use your account.
+- CLM-416 approved for course 15-18: What would you need to see for yourself before you believed this?
+- CLM-417 approved for course 15-18: Checking the original can show whether the details match.
+- CLM-442 approved for course 15-18: What would you do if this message had never arrived?
+- CLM-777 approved for course 15-18, adults: Adult, ask once. What would you do with the key if the owner couldn’t be reached?
+- CLM-2620 approved for course 15-18: Good place to stop for today
+- CLM-2621 approved for course 15-18: Break here
+- CLM-2623 approved for course 15-18: When you come back, the second half starts with one question about the first half.
+- CLM-2625 approved for course 15-18: Welcome back
+- CLM-2628 approved for course 15-18: Already in the phone before today: The flat next door and Flat owner.
+- CLM-2628 approved for course 15-18: Already in the phone before today: Training centre bookings and A classmate on the daytime course.
+- CLM-3094 approved for course 15-18: And before that
+- CLM-6039 approved for course 15-18: In about seven days, open the “Seven days later” page from the paper version together. It’s a new case. We don’t save your practice answers. If you mark this session finished, this browser keeps the session and day.
+- CLM-6207 approved for course 15-18: When and where it first appeared. Look for the earliest copy and who posted it.
+- CLM-6251 approved for course 15-18: Maker check: on a pretend message from a saved contact, change one detail so it no longer fits your plan. Which detail changed our plan? Show how you’d check it. Put it back.
+- CLM-6253 approved for course 15-18: Which warning signs can you remember? Point, say them or pass.
+- CLM-6254 approved for course 15-18: Need a clue? Think about what a message wants you to do, and how fast.
+- CLM-2750 approved for course 15-18: Don’t send a password in a message. Open the game’s own help with an adult.
+- CLM-8430 approved for course 15-18: Which words try to stop you asking anyone for help?
+- CLM-8431 approved for course 15-18: A message worries you and you can’t tell if it’s real. What do you do?
+- CLM-8432 approved for course 15-18: What would you do with each of these?
+- CLM-349-002 approved for course 15-18: You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.
+- CLM-349-002 approved for course 15-18: One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.
+- CLM-349-002 approved for course 15-18: A week later
+- CLM-349-002 approved for course 15-18: Your if-then plan
+- CLM-349-003 approved for course 15-18: Before we start
+- CLM-349-003 approved for course 15-18: Check first
+- CLM-349-003 approved for course 15-18: Go ahead
+- CLM-349-003 approved for course 15-18: Leave alone
+- CLM-349-007 approved for course 15-18: Your friend isn't sure either.
+- CLM-349-008 approved for course 15-18: Warning signs
+- CLM-349-008 approved for course 15-18: What you just did
+- CLM-349-010 approved for course 15-18: From session 7: A clip looks new. What do you check first? Try first, or pass.
+- CLM-349-010 approved for course 15-18: Need a clue? Think about time and place.
+- CLM-349-010 approved for course 15-18: You can say ‘Looking forward to it’ or leave it for later.
+- CLM-349-010 approved for course 15-18: A worrying message
+- CLM-349-010 approved for course 15-18: Your game account will close
+- CLM-349-010 approved for course 15-18: That’s the worry it wants you to feel. Which words keep you from asking?
+- CLM-349-010 approved for course 15-18: unless you sign in here,
+- CLM-349-010 approved for course 15-18: When you can’t tell
+- CLM-349-010 approved for course 15-18: Ask them in person or on a number you already have.
+- CLM-349-010 approved for course 15-18: Don’t reply.
+- CLM-349-010 approved for course 15-18: Who can help without using this message?
+- CLM-349-010 approved for course 15-18: Your grown-up opens the game app the usual way. The account is fine.
+- CLM-349-010 approved for course 15-18: Four messages
+- CLM-349-010 approved for course 15-18: Grandma, about the lunch you planned together: “See you at Sunday lunch!”
+- CLM-349-010 approved for course 15-18: A new number: “It’s Dad, new phone. Send me the code that just came.”
+- CLM-349-010 approved for course 15-18: Never send the code. Check on Dad separately.
+- CLM-349-010 approved for course 15-18: In a week, think privately about who else could help if your first choice was unavailable.
+- CLM-349-010 approved for course 15-18: Last time you read a message for what it asks. If money had already moved, what would you do first? Say it in your own words.
+- CLM-349-010 approved for course 15-18: The spare key
+- CLM-349-010 approved for course 15-18: You’re finishing a paid pet-sitting job. The owner is away and you’ve had two different instructions for returning the key. What do you do?
+- CLM-349-010 approved for course 15-18: Message signed “the neighbour”
+- CLM-349-010 approved for course 15-18: I’ve come to collect the flat key. The owner said to leave it under the planter if I miss you.
+- CLM-349-010 approved for course 15-18: Ask what the cat is called
+- CLM-349-010 approved for course 15-18: Knowing a pet’s name doesn’t establish permission to collect a key.
+- CLM-349-010 approved for course 15-18: The neighbour might know the cat’s name too.
+- CLM-349-010 approved for course 15-18: Keep the key and ask the owner directly.
+- CLM-349-010 approved for course 15-18: Keep the key with me and ask the owner
+- CLM-349-010 approved for course 15-18: You can wait for clear instructions before handing over access. Shared a key photo or gate code, or a key already gone? Tell the owner straight away so they can check access, and don’t go to get it back alone.
+- CLM-349-010 approved for course 15-18: The key stays in your pocket.
+- CLM-349-010 approved for course 15-18: You can check whether the handover changed.
+- CLM-349-010 approved for course 15-18: Put the key under the planter, as the message says
+- CLM-349-010 approved for course 15-18: Let’s try that choice again. Anyone who knows the spot could pick it up.
+- CLM-349-010 approved for course 15-18: Someone unexpected could collect the key.
+- CLM-349-010 approved for course 15-18: Keep it with you until the owner confirms the plan.
+- CLM-349-010 approved for course 15-18: Who can authorise a handover?
+- CLM-349-010 approved for course 15-18: Which number do you choose?
+- CLM-349-010 approved for course 15-18: Flat owner
+- CLM-349-010 approved for course 15-18: The owner says, “I haven’t arranged a collection. Keep the key for our usual handover tomorrow.” Follow that plan and leave the message unanswered.
+- CLM-349-010 approved for course 15-18: The owner picks up.
+- CLM-349-010 approved for course 15-18: You can ask about the collection yourself.
+- CLM-349-010 approved for course 15-18: Owner’s number supplied by the neighbour
+- CLM-349-010 approved for course 15-18: The person asking for the key picked that number.
+- CLM-349-010 approved for course 15-18: Someone else could confirm the neighbour’s story.
+- CLM-349-010 approved for course 15-18: Use your own contact for the owner.
+- CLM-349-010 approved for course 15-18: The flat next door
+- CLM-349-010 approved for course 15-18: Asking can help. A neighbour may be helpful, but they can’t say who the owner sent. Who hired you?
+- CLM-349-010 approved for course 15-18: The next-door flat doesn’t know.
+- CLM-349-010 approved for course 15-18: You didn’t hand over access until someone you already had a way to reach said so. That is the habit: when you can’t tell, ask on a channel you already have.
+- CLM-349-010 approved for course 15-18, adults: Now you are the one being asked. The adult plays each family member.
+- CLM-349-010 approved for course 15-18: A younger sibling asks you
+- CLM-349-010 approved for course 15-18: Younger sibling
+- CLM-349-010 approved for course 15-18: A message in my game says it's from the game and needs my password to give me a prize.
+- CLM-349-010 approved for course 15-18: "I think it's a scam, so just ignore it and carry on playing your game"
+- CLM-349-010 approved for course 15-18: Close, but help them check rather than just giving a verdict.
+- CLM-349-010 approved for course 15-18: Your sibling might still wonder about the prize.
+- CLM-349-010 approved for course 15-18: Offer to look at the game’s help together.
+- CLM-349-010 approved for course 15-18: "Go on then, it's a prize. Send it, and change your password afterwards in case it's a trick, just to be careful"
+- CLM-349-010 approved for course 15-18: Let’s try that choice again. The ask is a password.
+- CLM-349-010 approved for course 15-18: Someone could use your sibling’s account.
+- CLM-349-010 approved for course 15-18: Keep the password private and check together.
+- CLM-349-010 approved for course 15-18: Your sibling keeps the password private.
+- CLM-349-010 approved for course 15-18: You can read the help page side by side.
+- CLM-349-010 approved for course 15-18: A grandparent asks you
+- CLM-349-010 approved for course 15-18: Grandparent
+- CLM-349-010 approved for course 15-18: My bank texted, I need to confirm my details with this link.
+- CLM-349-010 approved for course 15-18: "Let's not tap it. Let's call the number on your card together."
+- CLM-349-010 approved for course 15-18: Your grandparent finds the card.
+- CLM-349-010 approved for course 15-18: They can lead the call with you beside them.
+- CLM-349-010 approved for course 15-18: Let’s try that choice again. The link came from the message.
+- CLM-349-010 approved for course 15-18: The details could go straight to the sender.
+- CLM-349-010 approved for course 15-18: Leave it closed and help find the card.
+- CLM-349-010 approved for course 15-18: "Reply to the text and ask the sender whether it's really the bank"
+- CLM-349-010 approved for course 15-18: Let’s try that choice again. A reply goes to the same sender. Use a number you already have.
+- CLM-349-010 approved for course 15-18: The text sender replies helpfully.
+- CLM-349-010 approved for course 15-18: Find the card and call the number on it.
+- CLM-349-010 approved for course 15-18: The adult asks you
+- CLM-349-010 approved for course 15-18: Adult
+- CLM-349-010 approved for course 15-18: This one's from my work email, it's just the usual payslip notice.
+- CLM-349-010 approved for course 15-18: "Forward it to a friend and ask them to check it for you"
+- CLM-349-010 approved for course 15-18: Forwarding doesn't settle it. The check is opening payroll the way you usually do.
+- CLM-349-010 approved for course 15-18: Open payroll yourself, not from the email.
+- CLM-349-010 approved for course 15-18: "That looks normal. If you're unsure, open payroll the way you usually do."
+- CLM-349-010 approved for course 15-18: Yes. It sounds routine, but the message alone can’t tell us who sent it. If you need the payslip, open payroll the usual way.
+- CLM-349-010 approved for course 15-18: The notice needs no reply.
+- CLM-349-010 approved for course 15-18: You can check the payslip through the usual route.
+- CLM-349-010 approved for course 15-18: "It's definitely a scam, so delete it and don't open anything"
+- CLM-349-010 approved for course 15-18: You can’t tell that from the message alone. It sounds routine and asks you to do nothing. Open payroll the usual way if you need the payslip.
+- CLM-349-010 approved for course 15-18: A routine update could be missed.
+- CLM-349-010 approved for course 15-18: Check what the notice actually asks for.
+- CLM-349-010 approved for course 15-18: Pretend a week has passed. You’ve paid a deposit for a daytime course. You asked to join the evening waiting list, but your new shift clashes with the first evening class. What do you decide?
+- CLM-349-010 approved for course 15-18: Workshop waiting list
+- CLM-349-010 approved for course 15-18: A place has opened up on the evening course. We can move your deposit if you let us know today.
+- CLM-349-010 approved for course 15-18: Cancel my shift straight away to take the place
+- CLM-349-010 approved for course 15-18: You could lose a shift before you know whether the switch is possible.
+- CLM-349-010 approved for course 15-18: You could lose a shift before the place is confirmed.
+- CLM-349-010 approved for course 15-18: Keep the shift while you check.
+- CLM-349-010 approved for course 15-18: Dismiss it because I don’t know who the sender is
+- CLM-349-010 approved for course 15-18: You asked to join the evening waiting list. There’s a way to settle this.
+- CLM-349-010 approved for course 15-18: A useful place might go to someone else.
+- CLM-349-010 approved for course 15-18: Check with the centre before deciding.
+- CLM-349-010 approved for course 15-18: Keep my booking while I ask about the offer
+- CLM-349-010 approved for course 15-18: You can find out what’s available before giving up a place or changing shifts.
+- CLM-349-010 approved for course 15-18: Your place stays booked.
+- CLM-349-010 approved for course 15-18: You can compare the offer with your work rota.
+- CLM-349-010 approved for course 15-18: Can the deposit move?
+- CLM-349-010 approved for course 15-18: Who can check your booking and the waiting list?
+- CLM-349-010 approved for course 15-18: Training centre bookings
+- CLM-349-010 approved for course 15-18: Bookings confirms the evening place is yours if you want it and the deposit transfers in full. Check your rota and decide with the centre whether to switch.
+- CLM-349-010 approved for course 15-18: The centre checks the booking.
+- CLM-349-010 approved for course 15-18: You can weigh up the new time against your shift.
+- CLM-349-010 approved for course 15-18: Enquiries number in the offer
+- CLM-349-010 approved for course 15-18: That puts you back in touch with the sender you’re unsure of.
+- CLM-349-010 approved for course 15-18: The same offer comes back without a booking record.
+- CLM-349-010 approved for course 15-18: Try the centre independently.
+- CLM-349-010 approved for course 15-18: A classmate on the daytime course
+- CLM-349-010 approved for course 15-18: Asking can help. A classmate may know the course, but not your deposit. Who holds the booking?
+- CLM-349-010 approved for course 15-18: Your classmate hasn’t heard of the offer.
+- CLM-349-010 approved for course 15-18: The phrase
+- CLM-349-010 approved for course 15-18: Example: "Let's check together: who sent it, what does it ask, and how can we check on a trusted number we found separately?"
+- CLM-349-010 approved for course 15-18: Write or say: "If someone asks me whether a message is real and I can't tell, then I ..."
+- CLM-349-010 approved for course 15-18: Example: "If someone asks me and I can't tell, then I say 'let's check together' and we use a number or app we already have."
+- CLM-349-010 approved for course 15-18: When someone asks me
+- CLM-349-010 approved for course 15-18: I say: "Let's check together."

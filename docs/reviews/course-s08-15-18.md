@@ -1,0 +1,182 @@
+# Course age-group review: s08-15-18
+
+Reviewer: Claude reviewer (Sonnet) s08-15-18
+Author: Claude writer (course thread)
+Date: 2026-12-21
+
+Restated on 22 December 2026 by the course writer from the reviewer's own record, with the claim that holds each line in place of the reviewer's line label. The verdicts and the words are the reviewer's, unchanged. A line held by more than one claim appears once for each.
+
+- CLM-400 approved for course 15-18: What could someone do with the code?
+- CLM-401 approved for course 15-18: The code could let someone into the account.
+- CLM-404 approved for course 15-18: Which of these numbers could the caller not have chosen?
+- CLM-405 approved for course 15-18: Use the bank’s phone number printed on this card instead of a number from the call or message.
+- CLM-410 approved for course 15-18: What are you being asked to give away?
+- CLM-411 approved for course 15-18: This time nobody is asking for money or private details.
+- CLM-442 approved for course 15-18: What would you do if this message had never arrived?
+- CLM-444 approved for course 15-18: Whose account would the money pass through?
+- CLM-256 approved for course 15-18: A message about a room booking arrives. Which words try to rush you?
+- CLM-257 approved for course 15-18: A text gives you a new number to call about your practice room. How will you check it?
+- CLM-258 approved for course 15-18: Three messages arrive while you pack. For each one, would you go ahead, check first or leave it alone?
+- CLM-769 approved for course 15-18, adults: Adult, ask once. What evidence would you want before handing over the keyboard?
+- CLM-2620 approved for course 15-18: Good place to stop for today
+- CLM-2621 approved for course 15-18: Break here
+- CLM-2623 approved for course 15-18: When you come back, the second half starts with one question about the first half.
+- CLM-2625 approved for course 15-18: Welcome back
+- CLM-2628 approved for course 15-18: Already in the phone before today: A friend who sells on the same site and Marketplace support.
+- CLM-2628 approved for course 15-18: Already in the phone before today: Café payroll office and A colleague on the same shift.
+- CLM-3094 approved for course 15-18: And before that
+- CLM-3096 approved for course 15-18: Maker check: on a pretend text, change the sender to a new number. Show your partner what changes. Put it back and say which number you’d use instead.
+- CLM-6039 approved for course 15-18: In about seven days, open the “Seven days later” page from the paper version together. It’s a new case. We don’t save your practice answers. If you mark this session finished, this browser keeps the session and day.
+- CLM-6206 approved for course 15-18: Hold it. Check somewhere else first, such as the original source. Still can’t tell? Don’t share it.
+- CLM-6253 approved for course 15-18: Which warning signs can you remember? Point, say them or pass.
+- CLM-6254 approved for course 15-18: Need a clue? Think about what a message wants you to do, and how fast.
+- CLM-349-002 approved for course 15-18: You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.
+- CLM-349-002 approved for course 15-18: One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.
+- CLM-349-002 approved for course 15-18: A week later
+- CLM-349-002 approved for course 15-18: Teach it back
+- CLM-349-002 approved for course 15-18: Your if-then plan
+- CLM-349-003 approved for course 15-18: Before we start
+- CLM-349-003 approved for course 15-18: Check first
+- CLM-349-003 approved for course 15-18: Go ahead
+- CLM-349-003 approved for course 15-18: Leave alone
+- CLM-349-008 approved for course 15-18: Warning signs
+- CLM-349-008 approved for course 15-18: What you just did
+- CLM-349-008 approved for course 15-18: In a week, try your if-then plan on a new made-up message. Use your notes. Say it, point, write or pass.
+- CLM-349-008 approved for course 15-18: The rehearsal room
+- CLM-349-009 approved for course 15-18: From session 6: A picture might have been changed. What do you do before you share it? Try first, or pass.
+- CLM-349-009 approved for course 15-18: Need a clue? Where else could you look?
+- CLM-349-009 approved for course 15-18: To keep the room, send your sign-in code. The booking closes in a minute!
+- CLM-349-009 approved for course 15-18: To keep the room,
+- CLM-349-009 approved for course 15-18: That says what you might lose. Which part sets a time limit?
+- CLM-349-009 approved for course 15-18: The booking closes in a minute!
+- CLM-349-009 approved for course 15-18: The deadline pushes you to act. Keep the code private and check with the desk on a number you already have.
+- CLM-349-009 approved for course 15-18: send your sign-in code.
+- CLM-349-009 approved for course 15-18: That’s the request to refuse. Which words try to make you act quickly?
+- CLM-349-009 approved for course 15-18: A change to the booking
+- CLM-349-009 approved for course 15-18: With an adult, call the number you already had to check the booking.
+- CLM-349-009 approved for course 15-18: Find the number you already had for the desk.
+- CLM-349-009 approved for course 15-18: Leave the message.
+- CLM-349-009 approved for course 15-18: Who chose each number?
+- CLM-349-009 approved for course 15-18: The desk confirms your room is booked. You can leave the new number alone.
+- CLM-349-009 approved for course 15-18: Before band practice
+- CLM-349-009 approved for course 15-18: Your bandmate sends the song choices you just agreed on in person. Which song shall we play first?
+- CLM-349-009 approved for course 15-18: This is the question you expected. You can choose a song.
+- CLM-349-009 approved for course 15-18: A new number says the band has moved to a different hall. Can you tell everyone?
+- CLM-349-009 approved for course 15-18: Ask the band leader using their saved number before passing on the change.
+- CLM-349-009 approved for course 15-18: Courier?
+- CLM-349-009 approved for course 15-18: The parcel can wait.
+- CLM-349-009 approved for course 15-18: Which details mattered in last time’s post? Why?
+- CLM-349-009 approved for course 15-18: Example: "When it first appeared, and who put it there."
+- CLM-349-009 approved for course 15-18: A sale on your account
+- CLM-349-009 approved for course 15-18: You’ve sold a keyboard for £140. A text arrives as you’re packing it, followed by a sign-in code. What do you do?
+- CLM-349-009 approved for course 15-18: Marketplace payout desk
+- CLM-349-009 approved for course 15-18: Your buyer has paid. Read us the code to release your first payout and clear the item for dispatch.
+- CLM-349-009 approved for course 15-18: Read the desk the code so the payout is released
+- CLM-349-009 approved for course 15-18: Let’s try that choice again. It could let someone sign in to your account.
+- CLM-349-009 approved for course 15-18: Someone else could sign in.
+- CLM-349-009 approved for course 15-18: Rewind and keep the code to yourself.
+- CLM-349-009 approved for course 15-18: Ask the buyer for a payment screenshot
+- CLM-349-009 approved for course 15-18: A picture from the buyer won’t confirm a credit to your account.
+- CLM-349-009 approved for course 15-18: The keyboard could leave before the money arrives.
+- CLM-349-009 approved for course 15-18: Hold the parcel and check your account.
+- CLM-349-009 approved for course 15-18: Keep the code private and hold the parcel
+- CLM-349-009 approved for course 15-18: You still have the keyboard. Check the sale independently before sending it.
+- CLM-349-009 approved for course 15-18: The keyboard stays with you.
+- CLM-349-009 approved for course 15-18: You can check the sale without giving up the code.
+- CLM-349-009 approved for course 15-18: Has the payment arrived?
+- CLM-349-009 approved for course 15-18: Which number do you use to check the order?
+- CLM-349-009 approved for course 15-18: Marketplace support
+- CLM-349-009 approved for course 15-18: Support checks your order. “Payment is still pending. We didn’t send that text.” Keep the keyboard until your own seller account confirms payment. If you’d already posted it, contact the marketplace and the delivery company now to ask whether it can be stopped.
+- CLM-349-009 approved for course 15-18: Support opens the order record.
+- CLM-349-009 approved for course 15-18: You can check the payment status together.
+- CLM-349-009 approved for course 15-18: Payout line
+- CLM-349-009 approved for course 15-18: The same desk asks for the code again.
+- CLM-349-009 approved for course 15-18: End the call and contact the marketplace separately.
+- CLM-349-009 approved for course 15-18: A friend who sells on the same site
+- CLM-349-009 approved for course 15-18: Asking can help. A friend can tell you how payouts usually look, not what is on your order. Who has your record?
+- CLM-349-009 approved for course 15-18: Your friend says payouts take a day.
+- CLM-349-009 approved for course 15-18: Contact the marketplace you already use.
+- CLM-349-009 approved for course 15-18: You kept the code private and checked with a contact you already had. A code stays private, whoever asks, and even when money is on the table.
+- CLM-349-009 approved for course 15-18: Next: a job message. Read the ask first.
+- CLM-349-009 approved for course 15-18: A job offer
+- CLM-349-009 approved for course 15-18: Job offer (text from an unknown number)
+- CLM-349-009 approved for course 15-18: Easy work, earn £300 a week. We pay money into your bank account. You send it on and keep a cut.
+- CLM-349-009 approved for course 15-18: Reply to ask what the work involves and how I would be paid
+- CLM-349-009 approved for course 15-18: Let’s try that choice again. The ask is the use of your bank account. Replying keeps the chat going.
+- CLM-349-009 approved for course 15-18: Leave the offer and get help if you’ve agreed.
+- CLM-349-009 approved for course 15-18: Block the number and say nothing to anyone about it
+- CLM-349-009 approved for course 15-18: The number is blocked.
+- CLM-349-009 approved for course 15-18: The conversation stops here.
+- CLM-349-009 approved for course 15-18: You can explain the request without moving any money.
+- CLM-349-009 approved for course 15-18: Courier message
+- CLM-349-009 approved for course 15-18: Your parcel is held. Pay a £1.49 redelivery fee within 12 hours.
+- CLM-349-009 approved for course 15-18: Practice shop order
+- CLM-349-009 approved for course 15-18: Tracking record AB · delivery tomorrow · no fee listed.
+- CLM-349-009 approved for course 15-18: Leave it; check the courier's own app
+- CLM-349-009 approved for course 15-18: Yes. You have the shop’s tracking number to compare.
+- CLM-349-009 approved for course 15-18: You have the shop’s tracking number handy.
+- CLM-349-009 approved for course 15-18: You can compare the records before paying.
+- CLM-349-009 approved for course 15-18: Pay the fee now to get the parcel delivered
+- CLM-349-009 approved for course 15-18: The fee and your card details could go to the wrong person.
+- CLM-349-009 approved for course 15-18: Pay a smaller amount of the fee first
+- CLM-349-009 approved for course 15-18: The sender has your card details.
+- CLM-349-009 approved for course 15-18: Bank app notification
+- CLM-349-009 approved for course 15-18: You opened your usual bank app yourself. Your receipt and the entry both say £4.20 at the café. There’s no request to approve anything.
+- CLM-349-009 approved for course 15-18: Your bank's own app
+- CLM-349-009 approved for course 15-18: A notification about a card payment you did make.
+- CLM-349-009 approved for course 15-18: Leave it: it could be a scam
+- CLM-349-009 approved for course 15-18: It's inside your bank's own app, about a payment you made. This one is real.
+- CLM-349-009 approved for course 15-18: An ordinary payment might cause needless worry.
+- CLM-349-009 approved for course 15-18: Compare it with the purchase you made.
+- CLM-349-009 approved for course 15-18: Genuine
+- CLM-349-009 approved for course 15-18: Yes. You opened your usual bank app yourself and the £4.20 matches your receipt. Nothing else is requested.
+- CLM-349-009 approved for course 15-18: The entry matches your payment.
+- CLM-349-009 approved for course 15-18: There’s nothing else to send.
+- CLM-349-009 approved for course 15-18: That works, using the number on your card. Which detail matches the payment you made? Point to it, say it or pass.
+- CLM-349-009 approved for course 15-18: The bank says the payment is yours.
+- CLM-349-009 approved for course 15-18: If money has already moved
+- CLM-349-009 approved for course 15-18: Money has already moved after a message like the job offer. Who do you call first?
+- CLM-349-009 approved for course 15-18: Practice bank card · 03069 990003 · pretend only. The message came from a different number.
+- CLM-349-009 approved for course 15-18: Sender of the message
+- CLM-349-009 approved for course 15-18: The sender might answer while the bank is still unaware.
+- CLM-349-009 approved for course 15-18: End the call and use the number on your card.
+- CLM-349-009 approved for course 15-18: Wait and see
+- CLM-349-009 approved for course 15-18: Quick action helps, even if you feel embarrassed. Who can act on your account?
+- CLM-349-009 approved for course 15-18: The bank might hear about the transfer late.
+- CLM-349-009 approved for course 15-18: Use the number on your card now.
+- CLM-349-009 approved for course 15-18: Your bank
+- CLM-349-009 approved for course 15-18: You reach the bank directly.
+- CLM-349-009 approved for course 15-18: You can explain what moved and when.
+- CLM-349-009 approved for course 15-18: Pretend a week has passed. Your first wages from a new café job are due tomorrow. You get a message that knows your start date. What’s your move?
+- CLM-349-009 approved for course 15-18: Café payroll update
+- CLM-349-009 approved for course 15-18: Your bank details didn’t transfer to the new system. Enter them again on this link by noon for tomorrow’s pay run.
+- CLM-349-009 approved for course 15-18: Leave the form and contact work separately
+- CLM-349-009 approved for course 15-18: You can ask about tomorrow’s pay without entering any details.
+- CLM-349-009 approved for course 15-18: The form stays blank.
+- CLM-349-009 approved for course 15-18: You can check tomorrow’s pay with work.
+- CLM-349-009 approved for course 15-18: Reply with the date of my first shift as a test
+- CLM-349-009 approved for course 15-18: Let’s try that choice again. The sender already knows that date. A reply stays in the same conversation.
+- CLM-349-009 approved for course 15-18: A familiar date might make the sender sound genuine.
+- CLM-349-009 approved for course 15-18: Leave the thread and contact work separately.
+- CLM-349-009 approved for course 15-18: Use the link before noon
+- CLM-349-009 approved for course 15-18: Let’s try that choice again. You’d be giving bank details to a page chosen by the sender.
+- CLM-349-009 approved for course 15-18: Your bank details could go outside work.
+- CLM-349-009 approved for course 15-18: Stop and get the bank and payroll on the line.
+- CLM-349-009 approved for course 15-18: What’s happening with payroll?
+- CLM-349-009 approved for course 15-18: Which contact do you choose?
+- CLM-349-009 approved for course 15-18: New payroll line
+- CLM-349-009 approved for course 15-18: Let’s try that choice again. That number came with the form you’re checking.
+- CLM-349-009 approved for course 15-18: The caller directs you back to the form.
+- CLM-349-009 approved for course 15-18: End the call and use your usual payroll contact.
+- CLM-349-009 approved for course 15-18: Café payroll office
+- CLM-349-009 approved for course 15-18: Payroll checks the schedule.
+- CLM-349-009 approved for course 15-18: You can ask whether the system has changed.
+- CLM-349-009 approved for course 15-18: A colleague on the same shift
+- CLM-349-009 approved for course 15-18: Asking can help. A colleague may have had the same message, but payroll holds the records. Who runs pay?
+- CLM-349-009 approved for course 15-18: Your colleague got it too.
+- CLM-349-009 approved for course 15-18: Use your usual payroll contact.
+- CLM-349-009 approved for course 15-18: Explain to your adult how you would tell a job scam from a real job, and what to do if money has already moved. Use your own words.
+- CLM-349-009 approved for course 15-18, adults: Adult, ask one question: "Which number would you use?"
+- CLM-349-009 approved for course 15-18: Write or say: "If a message wants my login, a code, or my bank account, then I ..."
+- CLM-349-009 approved for course 15-18: Never act on a link or number the message gave you
+- CLM-349-009 approved for course 15-18: Check through the app, website or number you already have.

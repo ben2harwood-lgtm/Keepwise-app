@@ -1,0 +1,215 @@
+# Course age-group review: s08-12-14
+
+Reviewer: Claude reviewer (Sonnet) s08-12-14
+Author: Claude writer (course thread)
+Date: 2026-12-21
+
+Restated on 22 December 2026 by the course writer from the reviewer's own record, with the claim that holds each line in place of the reviewer's line label. The verdicts and the words are the reviewer's, unchanged. A line held by more than one claim appears once for each.
+
+- CLM-400 approved for course 12-14: What could someone do with the code?
+- CLM-401 approved for course 12-14: The code could let someone into the account.
+- CLM-410 approved for course 12-14: What are you being asked to give away?
+- CLM-411 approved for course 12-14: This time nobody is asking for money or private details.
+- CLM-442 approved for course 12-14: What would you do if this message had never arrived?
+- CLM-256 approved for course 12-14: A message about a room booking arrives. Which words try to rush you?
+- CLM-257 approved for course 12-14: A text gives you a new number to call about your practice room. How will you check it?
+- CLM-258 approved for course 12-14: Three messages arrive while you pack. For each one, would you go ahead, check first or leave it alone?
+- CLM-768 approved for course 12-14, adults: Adult, ask once. How could the club test a microphone without your sign-in code?
+- CLM-2620 approved for course 12-14: Good place to stop for today
+- CLM-2621 approved for course 12-14: Break here
+- CLM-2623 approved for course 12-14: When you come back, the second half starts with one question about the first half.
+- CLM-2625 approved for course 12-14: Welcome back
+- CLM-2628 approved for course 12-14: Already in the phone before today: A friend on the media club and School media club.
+- CLM-2628 approved for course 12-14: Already in the phone before today: Reading challenge desk and A friend in the reading challenge.
+- CLM-3094 approved for course 12-14: And before that
+- CLM-3096 approved for course 12-14: Maker check: on a pretend text, change the sender to a new number. Show your partner what changes. Put it back and say which number you’d use instead.
+- CLM-6039 approved for course 12-14: In about seven days, open the “Seven days later” page from the paper version together. It’s a new case. We don’t save your practice answers. If you mark this session finished, this browser keeps the session and day.
+- CLM-6206 approved for course 12-14: Hold it. Check somewhere else first, such as the original source. Still can’t tell? Don’t share it.
+- CLM-6253 approved for course 12-14: Which warning signs can you remember? Point, say them or pass.
+- CLM-6254 approved for course 12-14: Need a clue? Think about what a message wants you to do, and how fast.
+- CLM-2918 approved for course 12-14: You started the reset in your usual game app. It’s waiting for a code.
+- CLM-349-002 approved for course 12-14: You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.
+- CLM-349-002 approved for course 12-14: One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.
+- CLM-349-002 approved for course 12-14: A week later
+- CLM-349-002 approved for course 12-14: Teach it back
+- CLM-349-002 approved for course 12-14: Your if-then plan
+- CLM-349-002 approved for course 12-14: Fresh case
+- CLM-349-003 approved for course 12-14: Before we start
+- CLM-349-003 approved for course 12-14: Check first
+- CLM-349-003 approved for course 12-14: Go ahead
+- CLM-349-003 approved for course 12-14: Leave alone
+- CLM-349-008 approved for course 12-14: Warning signs
+- CLM-349-008 approved for course 12-14: What you just did
+- CLM-349-008 approved for course 12-14: Your friend isn’t sure either.
+- CLM-349-008 approved for course 12-14: In a week, try your if-then plan on a new made-up message. Use your notes. Say it, point, write or pass.
+- CLM-349-008 approved for course 12-14: The rehearsal room
+- CLM-349-009 approved for course 12-14: From session 6: A picture might have been changed. What do you do before you share it? Try first, or pass.
+- CLM-349-009 approved for course 12-14: Need a clue? Where else could you look?
+- CLM-349-009 approved for course 12-14: Ask the desk you already know.
+- CLM-349-009 approved for course 12-14: You check with the club.
+- CLM-349-009 approved for course 12-14: To keep the room, send your sign-in code. The booking closes in a minute!
+- CLM-349-009 approved for course 12-14: To keep the room,
+- CLM-349-009 approved for course 12-14: That says what you might lose. Which part sets a time limit?
+- CLM-349-009 approved for course 12-14: The booking closes in a minute!
+- CLM-349-009 approved for course 12-14: The deadline pushes you to act. Keep the code private and check with the desk on a number you already have.
+- CLM-349-009 approved for course 12-14: send your sign-in code.
+- CLM-349-009 approved for course 12-14: That’s the request to refuse. Which words try to make you act quickly?
+- CLM-349-009 approved for course 12-14: A change to the booking
+- CLM-349-009 approved for course 12-14: With an adult, call the number you already had to check the booking.
+- CLM-349-009 approved for course 12-14: Find the number you already had for the desk.
+- CLM-349-009 approved for course 12-14: Leave the message.
+- CLM-349-009 approved for course 12-14: Who chose each number?
+- CLM-349-009 approved for course 12-14: The desk confirms your room is booked. You can leave the new number alone.
+- CLM-349-009 approved for course 12-14: Before band practice
+- CLM-349-009 approved for course 12-14: Your bandmate sends the song choices you just agreed on in person. Which song shall we play first?
+- CLM-349-009 approved for course 12-14: This is the question you expected. You can choose a song.
+- CLM-349-009 approved for course 12-14: A new number says the band has moved to a different hall. Can you tell everyone?
+- CLM-349-009 approved for course 12-14: Ask the band leader using their saved number before passing on the change.
+- CLM-349-009 approved for course 12-14: How does your answer change if a person asks for the code?
+- CLM-349-009 approved for course 12-14, adults: If I started it in our usual app, I use the code there. If a person asks, I share nothing and get help. Adult, ask “What if it sounds like me?”
+- CLM-349-009 approved for course 12-14: What did you do before passing on last time’s news? Why?
+- CLM-349-009 approved for course 12-14: Example: "When and where it first appeared, and who posted it."
+- CLM-349-009 approved for course 12-14: The team stream
+- CLM-349-009 approved for course 12-14: You’re due to commentate on a school match. A sign-in code arrives while you’re eating lunch. What do you do?
+- CLM-349-009 approved for course 12-14: Broadcast crew message
+- CLM-349-009 approved for course 12-14: We’re testing the microphones. Send over the code on your phone so we can add you to the stream. Questions? Ring our Setup line.
+- CLM-349-009 approved for course 12-14: Keep the code and check the setup
+- CLM-349-009 approved for course 12-14: You can sort out your place on the stream without sharing a code.
+- CLM-349-009 approved for course 12-14: The code stays with you.
+- CLM-349-009 approved for course 12-14: You can ask how the crew tests the stream.
+- CLM-349-009 approved for course 12-14: Ask for a picture of the microphones first
+- CLM-349-009 approved for course 12-14: A picture of the kit won’t tell you who wants access, and it keeps the chat going.
+- CLM-349-009 approved for course 12-14: A photo arrives with another request for the code.
+- CLM-349-009 approved for course 12-14: Step away and check with the club.
+- CLM-349-009 approved for course 12-14: Send the code to the crew so I am added
+- CLM-349-009 approved for course 12-14: Let’s try that choice again. Someone could use it to sign in as you.
+- CLM-349-009 approved for course 12-14: Someone could get into the stream account.
+- CLM-349-009 approved for course 12-14: Go back and keep the code private.
+- CLM-349-009 approved for course 12-14: Who runs the broadcast?
+- CLM-349-009 approved for course 12-14: Which number do you use to ask about the test?
+- CLM-349-009 approved for course 12-14: Setup line
+- CLM-349-009 approved for course 12-14: Let’s try that choice again. The sender chose that number too.
+- CLM-349-009 approved for course 12-14: The caller asks for the code again.
+- CLM-349-009 approved for course 12-14: End the call and use your club contact.
+- CLM-349-009 approved for course 12-14: A friend on the media club
+- CLM-349-009 approved for course 12-14: Asking can help. A friend may know the plan, but the club lead decides who is on the stream. Who runs it?
+- CLM-349-009 approved for course 12-14: Use your club contact.
+- CLM-349-009 approved for course 12-14: School media club
+- CLM-349-009 approved for course 12-14: The club lead says, “We test the mics in the hall. You’re already on the list. We didn’t ask for a code.” Tell the lead about the message.
+- CLM-349-009 approved for course 12-14: The club lead listens.
+- CLM-349-009 approved for course 12-14: You can check the plan for the hall.
+- CLM-349-009 approved for course 12-14: You kept the code private and asked a contact you already had. A sign-in code is a key. It stays private, whoever asks.
+- CLM-349-009 approved for course 12-14: Message A
+- CLM-349-009 approved for course 12-14: Courier?
+- CLM-349-009 approved for course 12-14: Your parcel is held. Pay a £1.49 redelivery fee within 12 hours using the link below.
+- CLM-349-009 approved for course 12-14: Leave it and check the courier app
+- CLM-349-009 approved for course 12-14: Yes. The ask is money, fast, through a route the message gave you.
+- CLM-349-009 approved for course 12-14: The link stays closed.
+- CLM-349-009 approved for course 12-14: You can look for the parcel in the app.
+- CLM-349-009 approved for course 12-14: Reply "stop" to the sender to end the texts
+- CLM-349-009 approved for course 12-14: Let’s try that choice again. Replying to a text you don't recognise tells the sender your number works. Leave it and check the courier's own app.
+- CLM-349-009 approved for course 12-14: The sender knows your number is active.
+- CLM-349-009 approved for course 12-14: Pay through the link
+- CLM-349-009 approved for course 12-14: The sender might collect the fee and your card details.
+- CLM-349-009 approved for course 12-14: The parcel can wait.
+- CLM-349-009 approved for course 12-14: Message B
+- CLM-349-009 approved for course 12-14: New number
+- CLM-349-009 approved for course 12-14: Hi Sam, it's Mum. New number, my phone broke. Don't call, I'm in a meeting. A code is about to arrive on your phone. Send it straight over.
+- CLM-349-009 approved for course 12-14: Send the code
+- CLM-349-009 approved for course 12-14: Let’s try that choice again. A code is a key to an account.
+- CLM-349-009 approved for course 12-14: The sender could sign in as you.
+- CLM-349-009 approved for course 12-14: Keep the code private and check separately.
+- CLM-349-009 approved for course 12-14: Call Mum on her saved number
+- CLM-349-009 approved for course 12-14: Yes. The ask is a code, with "don't call". A code stays private, whoever asks. If Mum doesn’t answer, or someone else might have her phone, check face to face or ask another trusted person.
+- CLM-349-009 approved for course 12-14: Mum’s usual phone rings.
+- CLM-349-009 approved for course 12-14: The code stays off the call.
+- CLM-349-009 approved for course 12-14: Reply to the new number to ask
+- CLM-349-009 approved for course 12-14: Let’s try that choice again. That's the same channel as the message. Use a number you already have.
+- CLM-349-009 approved for course 12-14: The same sender says it’s Mum.
+- CLM-349-009 approved for course 12-14: Leave that chat and use your contacts.
+- CLM-349-009 approved for course 12-14: Message C
+- CLM-349-009 approved for course 12-14: Security alert?
+- CLM-349-009 approved for course 12-14: Unusual sign-in noticed. Verify your password within 24 hours.
+- CLM-349-009 approved for course 12-14: Ignore it and carry on as normal
+- CLM-349-009 approved for course 12-14: Not tapping is right, but it's worth opening the real app yourself to check for an alert.
+- CLM-349-009 approved for course 12-14: Nothing happens, and you still don't know if there's a real alert.
+- CLM-349-009 approved for course 12-14: Open the app and look.
+- CLM-349-009 approved for course 12-14: Verify through the message as it asks
+- CLM-349-009 approved for course 12-14: Let’s try that choice again. The ask is your password, within 24 hours.
+- CLM-349-009 approved for course 12-14: A password could reach the sender.
+- CLM-349-009 approved for course 12-14: Close it. If you typed a password, use another device you trust to get the account back now.
+- CLM-349-009 approved for course 12-14: Open the real app yourself
+- CLM-349-009 approved for course 12-14: Yes. Open it the usual way and look for alerts. No alert doesn’t prove all is well, so if you shared a password or code, act now.
+- CLM-349-009 approved for course 12-14: You can check for an alert there.
+- CLM-349-009 approved for course 12-14: Message D
+- CLM-349-009 approved for course 12-14: Club
+- CLM-349-009 approved for course 12-14: trainig cancelled tonight, hall flooded. nothing to do, updates on the club site as normal.
+- CLM-349-009 approved for course 12-14: Check the club site first
+- CLM-349-009 approved for course 12-14: Yes. Spelling isn't the test. A cancellation changes the plan, so check the usual club site before changing plans. A reply is optional.
+- CLM-349-009 approved for course 12-14: Now you know whether to pack your kit.
+- CLM-349-009 approved for course 12-14: Reply to ask the club if it's real
+- CLM-349-009 approved for course 12-14: A reply goes back to the same sender, so it can’t prove who they are. Before you change plans, open the club site the usual way to check.
+- CLM-349-009 approved for course 12-14: The reply comes from the same place.
+- CLM-349-009 approved for course 12-14: Check the usual club page before changing plans.
+- CLM-349-009 approved for course 12-14: It's a scam: look at the typo
+- CLM-349-009 approved for course 12-14: You might turn up for cancelled training.
+- CLM-349-009 approved for course 12-14: Look past the typo at what the club asks.
+- CLM-349-009 approved for course 12-14: Game
+- CLM-349-009 approved for course 12-14: Your account will be banned in 1 hour. Log in here to appeal.
+- CLM-349-009 approved for course 12-14: Wait for the hour to run out and see
+- CLM-349-009 approved for course 12-14: Waiting doesn't help when the message wants a login. Check in the game itself.
+- CLM-349-009 approved for course 12-14: The hour passes and nothing changes in the game.
+- CLM-349-009 approved for course 12-14: Open the game and look for a notice.
+- CLM-349-009 approved for course 12-14: Check in the game itself
+- CLM-349-009 approved for course 12-14: Yes. The ask is log in, the deadline is 1 hour, and the link came from inside the message.
+- CLM-349-009 approved for course 12-14: The game opens without the message.
+- CLM-349-009 approved for course 12-14: You can look for a notice there.
+- CLM-349-009 approved for course 12-14: Log in through the link
+- CLM-349-009 approved for course 12-14: Let’s try that choice again. The link came from inside the message: same channel, in disguise.
+- CLM-349-009 approved for course 12-14: Close the page.
+- CLM-349-009 approved for course 12-14: Your password reset
+- CLM-349-009 approved for course 12-14: Practice email
+- CLM-349-009 approved for course 12-14: [practice code] or use this reset link.
+- CLM-349-009 approved for course 12-14: Use the email link instead
+- CLM-349-009 approved for course 12-14: The link could take you elsewhere.
+- CLM-349-009 approved for course 12-14: Return to the app you opened.
+- CLM-349-009 approved for course 12-14: Request another email to check the first
+- CLM-349-009 approved for course 12-14: What would another email prove?
+- CLM-349-009 approved for course 12-14: A second email arrives.
+- CLM-349-009 approved for course 12-14: Look at the box you opened.
+- CLM-349-009 approved for course 12-14: Use the box in the game app
+- CLM-349-009 approved for course 12-14: Use that box only. Ignore the email link. If you didn’t start it or someone asks for the code, stop and get help.
+- CLM-349-009 approved for course 12-14: The code stays in the pretend app.
+- CLM-349-009 approved for course 12-14: No link was needed.
+- CLM-349-009 approved for course 12-14: Pretend a week has passed. You’ve been collecting points in the library reading challenge. You’re one book away from the next level. What now?
+- CLM-349-009 approved for course 12-14: Reading trail alert
+- CLM-349-009 approved for course 12-14: Your points expire at five. Use this link to sign in and move them to your new card.
+- CLM-349-009 approved for course 12-14: Leave the link and check my points elsewhere
+- CLM-349-009 approved for course 12-14: You can find out what happens to your points without opening that link.
+- CLM-349-009 approved for course 12-14: Your card stays as it is.
+- CLM-349-009 approved for course 12-14: You can check the reading points first.
+- CLM-349-009 approved for course 12-14: Reply asking how many points I have left
+- CLM-349-009 approved for course 12-14: Let’s try that choice again. A convincing answer still wouldn’t tell you where the link goes, and it keeps the chat going.
+- CLM-349-009 approved for course 12-14: A number comes back from the same sender.
+- CLM-349-009 approved for course 12-14: Leave the chat and check your card elsewhere.
+- CLM-349-009 approved for course 12-14: Sign in through the alert
+- CLM-349-009 approved for course 12-14: Let’s try that choice again. You could give your login to whoever made the page.
+- CLM-349-009 approved for course 12-14: Your login could go to the wrong place.
+- CLM-349-009 approved for course 12-14: What happens to the points?
+- CLM-349-009 approved for course 12-14: Where do you ask about the change of card?
+- CLM-349-009 approved for course 12-14: Card transfer line
+- CLM-349-009 approved for course 12-14: Let’s try that choice again. That number comes from the same alert as the link.
+- CLM-349-009 approved for course 12-14: The caller offers the same transfer.
+- CLM-349-009 approved for course 12-14: End the call and find the challenge desk.
+- CLM-349-009 approved for course 12-14: Reading challenge desk
+- CLM-349-009 approved for course 12-14: The desk checks your record. “Your card is current and your points carry on until July. There’s no transfer today.” Leave the link unopened.
+- CLM-349-009 approved for course 12-14: The desk looks up the card.
+- CLM-349-009 approved for course 12-14: You can check what happens to your points.
+- CLM-349-009 approved for course 12-14: A friend in the reading challenge
+- CLM-349-009 approved for course 12-14: Asking can help. A friend knows their card, not yours. Who keeps the records?
+- CLM-349-009 approved for course 12-14: Your friend got the same alert.
+- CLM-349-009 approved for course 12-14: Explain to your adult how you read a message: what do you look at first, and what do you ignore? Say it before you see ours.
+- CLM-349-009 approved for course 12-14: Example: "I ignore the logo and the spelling. I read the ask and the deadline. If the way to check came from the message, I check somewhere else."
+- CLM-349-009 approved for course 12-14, adults: Adult, ask one question: "What would you do if it said it was from someone you know?"
+- CLM-349-009 approved for course 12-14: A code by text is a key
+- CLM-349-009 approved for course 12-14: Sign-in codes stay private, whoever asks, even someone you know. Check through the app, site or number you already have.

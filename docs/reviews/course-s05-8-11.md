@@ -1,0 +1,180 @@
+# Course age-group review: s05-8-11
+
+Reviewer: Claude reviewer (Sonnet) s05-8-11
+Author: Claude writer (course thread)
+Date: 2026-12-21
+
+Restated on 22 December 2026 by the course writer from the reviewer's own record, with the claim that holds each line in place of the reviewer's line label. The verdicts and the words are the reviewer's, unchanged. A line held by more than one claim appears once for each.
+
+- CLM-422 approved for course 8-11: What kind of help did the teacher allow?
+- CLM-423 approved for course 8-11: The rules can change from task to task.
+- CLM-428 approved for course 8-11: Whose rules apply to this task?
+- CLM-429 approved for course 8-11: The person who set the task can explain the rules for it.
+- CLM-430 approved for course 8-11: Whose work would be on the page?
+- CLM-431 approved for course 8-11: Doing the thinking yourself lets you show what you have learnt.
+- CLM-432 approved for course 8-11: Which part will you still do yourself?
+- CLM-433 approved for course 8-11: You can practise a skill while getting help with a small part of it.
+- CLM-700 approved for course 8-11, adults: Adult, read this example
+- CLM-701 approved for course 8-11: Finish the check
+- CLM-738 approved for course 8-11, adults: Our teacher allows AI to suggest story settings. It suggests a cave. I close the tool and write my own opening about a tiny sound in the dark.
+- CLM-739 approved for course 8-11: I’ve checked the task sheet. It allows AI to suggest colours for a comic. It says nothing about speech bubbles. What shall we do about the words?
+- CLM-740 approved for course 8-11: Get the tool to fill the bubbles too
+- CLM-741 approved for course 8-11: The sheet only mentions colours. Who can tell us what other help is allowed?
+- CLM-742 approved for course 8-11: Write our own words and ask the teacher about any extra help
+- CLM-743 approved for course 8-11: We can explain our own lines. The teacher can clear up what else is allowed.
+- CLM-2608 approved for course 8-11: Let the tool fill the bubbles now and tell the teacher what it did afterwards
+- CLM-2609 approved for course 8-11: Telling the teacher is kind, but the sheet only mentions colours. Who can say what other help is allowed before we start?
+- CLM-2620 approved for course 8-11: Good place to stop for today
+- CLM-2621 approved for course 8-11: Break here
+- CLM-2623 approved for course 8-11: When you come back, the second half starts with one question about the first half.
+- CLM-2625 approved for course 8-11: Welcome back
+- CLM-2628 approved for course 8-11: Already in the phone before today: School librarian and Class teacher.
+- CLM-2628 approved for course 8-11: Already in the phone before today: Music teacher and Choir organiser.
+- CLM-3028 approved for course 8-11: Maker check: on a pretend task sheet, cover the line about AI. Ask your partner what they would ask the teacher. Then uncover it.
+- CLM-3094 approved for course 8-11: And before that
+- CLM-6039 approved for course 8-11: In about seven days, open the “Seven days later” page from the paper version together. It’s a new case. We don’t save your practice answers. If you mark this session finished, this browser keeps the session and day.
+- CLM-6140 approved for course 8-11: Leave the link. Find the source yourself and look for the words that back the story.
+- CLM-8424 approved for course 8-11: This is pretend. Keep the app closed. Which words on the sheet tell you what help is allowed?
+- CLM-8425 approved for course 8-11: This is pretend. Keep the app closed. You want help with a school task. How do you find out what is allowed?
+- CLM-8442 approved for course 8-11: For this practice task your teacher and adult have agreed a tool for your age. Use made-up details. Your sheet says to try the seven times table in the class app. You already know the twos.
+- CLM-349-002 approved for course 8-11: Pause and try another way.
+- CLM-349-002 approved for course 8-11: Explain what made the difference.
+- CLM-349-002 approved for course 8-11: You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.
+- CLM-349-002 approved for course 8-11: One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.
+- CLM-349-002 approved for course 8-11: A week later
+- CLM-349-003 approved for course 8-11: Check first
+- CLM-349-003 approved for course 8-11: Go ahead
+- CLM-349-003 approved for course 8-11: Leave alone
+- CLM-349-005 approved for course 8-11: Last time
+- CLM-349-005 approved for course 8-11: You hear a second opinion.
+- CLM-349-005 approved for course 8-11: Check with the person responsible.
+- CLM-349-006 approved for course 8-11: Last time you had an AI prompt. What did you leave out? Why?
+- CLM-349-006 approved for course 8-11: Example: "Where I live stays out, because the app could pass it on."
+- CLM-349-006 approved for course 8-11: From session 3: A post gives a link as its proof. What do you do? Try first, or pass.
+- CLM-349-006 approved for course 8-11: Need a clue? Where could you search for yourself?
+- CLM-349-006 approved for course 8-11: The map project
+- CLM-349-006 approved for course 8-11: Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. Your grown-up is about to open an AI tool for your map project. What do you say?
+- CLM-349-006 approved for course 8-11: Homework group
+- CLM-349-006 approved for course 8-11: We can get AI to write all the labels for our maps. Everyone’s doing it.
+- CLM-349-006 approved for course 8-11: “Let it write the labels.”
+- CLM-349-006 approved for course 8-11: Do you know what help the teacher agreed to?
+- CLM-349-006 approved for course 8-11: The map would show the tool’s words.
+- CLM-349-006 approved for course 8-11: Cover the labels and explain one symbol.
+- CLM-349-006 approved for course 8-11: “Let it write half of them.”
+- CLM-349-006 approved for course 8-11: Who decides how much help is allowed?
+- CLM-349-006 approved for course 8-11: Half the symbols might stay a mystery.
+- CLM-349-006 approved for course 8-11: Pick one and try your own words.
+- CLM-349-006 approved for course 8-11: “Let’s wait before we use it.”
+- CLM-349-006 approved for course 8-11: You can ask what the rules are for this particular project.
+- CLM-349-006 approved for course 8-11: The map stays on the table.
+- CLM-349-006 approved for course 8-11: You can check what help is allowed.
+- CLM-349-006 approved for course 8-11: Who sets the rules for the map?
+- CLM-349-006 approved for course 8-11: Where should your grown-up send the question about labels?
+- CLM-349-006 approved for course 8-11: Class teacher
+- CLM-349-006 approved for course 8-11: The teacher says, “You can use AI to explain map symbols. Write your own labels.” Try explaining one symbol to your grown-up first.
+- CLM-349-006 approved for course 8-11: The teacher looks at the map task.
+- CLM-349-006 approved for course 8-11: You can ask which parts to do yourself.
+- CLM-349-006 approved for course 8-11: The homework group chat
+- CLM-349-006 approved for course 8-11: Other families may be wondering too. Who set the task?
+- CLM-349-006 approved for course 8-11: Two families give different answers.
+- CLM-349-006 approved for course 8-11: Ask whoever set the map task.
+- CLM-349-006 approved for course 8-11: School librarian
+- CLM-349-006 approved for course 8-11: The bubbles use your own words.
+- CLM-349-006 approved for course 8-11: The tool supplies your dialogue.
+- CLM-349-006 approved for course 8-11: The rules are still unclear.
+- CLM-349-006 approved for course 8-11: A helper that explains
+- CLM-349-006 approved for course 8-11: AI can help us learn, like a helper that explains. But homework is for our brain to do the work.
+- CLM-349-006 approved for course 8-11: So the rule is: try it yourself first. If your teacher allows explanations for this task and your grown-up agrees the tool is right for your age, you could ask for a clue. A book or a person can help too.
+- CLM-349-006 approved for course 8-11: 1. "Write my story about a dragon for me."
+- CLM-349-006 approved for course 8-11: OK to ask AI
+- CLM-349-006 approved for course 8-11: Then whose story would it be?
+- CLM-349-006 approved for course 8-11: The dragon flies off before you choose its adventure.
+- CLM-349-006 approved for course 8-11: Start again with your own first line.
+- CLM-349-006 approved for course 8-11: Ask a grown-up first
+- CLM-349-006 approved for course 8-11: A grown-up would say the story needs to be yours.
+- CLM-349-006 approved for course 8-11: Your grown-up hands you the pencil.
+- CLM-349-006 approved for course 8-11: Tell them what your dragon does first.
+- CLM-349-006 approved for course 8-11: Not OK
+- CLM-349-006 approved for course 8-11: Yes. If AI writes it, the story isn't yours.
+- CLM-349-006 approved for course 8-11: You decide where the dragon lands.
+- CLM-349-006 approved for course 8-11: The first line is yours.
+- CLM-349-006 approved for course 8-11: 2. "I wrote my dragon story. Can you tell me two spelling mistakes?"
+- CLM-349-006 approved for course 8-11: For this practice your teacher allows spelling clues in the class tool, and your adult agrees. Use made-up details.
+- CLM-349-006 approved for course 8-11: That works. The teacher has already allowed spelling clues, and you did the writing, so you could also go ahead.
+- CLM-349-006 approved for course 8-11: Your grown-up wonders who will make the changes.
+- CLM-349-006 approved for course 8-11: Show how you would fix one word.
+- CLM-349-006 approved for course 8-11: Yes. You did the writing. Check each suggestion and make your own changes.
+- CLM-349-006 approved for course 8-11: Two words stand out.
+- CLM-349-006 approved for course 8-11: You try spelling them again yourself.
+- CLM-349-006 approved for course 8-11: You wrote it yourself. Finding your own spelling mistakes helps you learn.
+- CLM-349-006 approved for course 8-11: Two slips might stay in the story.
+- CLM-349-006 approved for course 8-11: Ask for clues and fix them yourself.
+- CLM-349-006 approved for course 8-11: 3. "What does 'habitat' mean? Explain it simply."
+- CLM-349-006 approved for course 8-11: Your teacher allows simple word explanations in this class tool, and your adult agrees. Try your own example and check it with your teacher.
+- CLM-349-006 approved for course 8-11: Yes. That's the helper explaining.
+- CLM-349-006 approved for course 8-11: You picture an animal’s home.
+- CLM-349-006 approved for course 8-11: You can give your own example.
+- CLM-349-006 approved for course 8-11: That works. Your teacher allows simple word explanations here, so you could also go ahead.
+- CLM-349-006 approved for course 8-11: Your grown-up asks for an example.
+- CLM-349-006 approved for course 8-11: Try naming a place an animal lives.
+- CLM-349-006 approved for course 8-11: I’ll use my book instead
+- CLM-349-006 approved for course 8-11: That works. What did the teacher allow? You can leave the tool closed.
+- CLM-349-006 approved for course 8-11: You find the meaning another way.
+- CLM-349-006 approved for course 8-11: The times tables app
+- CLM-349-006 approved for course 8-11: Read the worked answers first
+- CLM-349-006 approved for course 8-11: When would you try the sums yourself?
+- CLM-349-006 approved for course 8-11: You recognise the answers.
+- CLM-349-006 approved for course 8-11: Cover them and try again.
+- CLM-349-006 approved for course 8-11: Use the app to practise the table I know best
+- CLM-349-006 approved for course 8-11: Which table was set?
+- CLM-349-006 approved for course 8-11: The twos get another turn.
+- CLM-349-006 approved for course 8-11: Find the sevens.
+- CLM-349-006 approved for course 8-11: Open the class app and try the sums
+- CLM-349-006 approved for course 8-11: Try the sevens yourself before checking.
+- CLM-349-006 approved for course 8-11: You try seven times three.
+- CLM-349-006 approved for course 8-11: You can check your answer in the app.
+- CLM-349-006 approved for course 8-11: What did the teacher ask you to practise? Show how you would start.
+- CLM-349-006 approved for course 8-11: The homework sheet
+- CLM-349-006 approved for course 8-11: That’s the task. Which words say what help you can use?
+- CLM-349-006 approved for course 8-11: Those words name the help. Before using it for real, check with your grown-up that it’s right for your age. Do the thinking yourself.
+- CLM-349-006 approved for course 8-11: That’s the deadline. Which words are about help?
+- CLM-349-006 approved for course 8-11: Can I use AI for this?
+- CLM-349-006 approved for course 8-11: Use only the help that is allowed.
+- CLM-349-006 approved for course 8-11: Read the task sheet.
+- CLM-349-006 approved for course 8-11: Ask the teacher if the sheet doesn’t say.
+- CLM-349-006 approved for course 8-11: Start with what you already have in front of you: the task.
+- CLM-349-006 approved for course 8-11: The teacher says you can use AI to check spellings, not to write the story. Now you know the rule for this task.
+- CLM-349-006 approved for course 8-11: Group project chat
+- CLM-349-006 approved for course 8-11: Your teacher set this app for practice. With your grown-up’s OK on the age rule, you can go ahead.
+- CLM-349-006 approved for course 8-11: Ask the teacher what help is allowed for this poster.
+- CLM-349-006 approved for course 8-11: Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. Your grown-up has an idea for your music homework. What do you say?
+- CLM-349-006 approved for course 8-11: A suggestion at home
+- CLM-349-006 approved for course 8-11: How about we get AI to quiz us on the names of the instruments?
+- CLM-349-006 approved for course 8-11: “Let’s find out if that’s allowed.”
+- CLM-349-006 approved for course 8-11: The rule for a quiz might be different from the rule for written work.
+- CLM-349-006 approved for course 8-11: The quiz waits.
+- CLM-349-006 approved for course 8-11: You can check the music rule together.
+- CLM-349-006 approved for course 8-11: “Start the quiz now.”
+- CLM-349-006 approved for course 8-11: Do we know what the music teacher has agreed to?
+- CLM-349-006 approved for course 8-11: You might see the answers too soon.
+- CLM-349-006 approved for course 8-11: Pause and find out who should answer.
+- CLM-349-006 approved for course 8-11: “AI is banned for all homework.”
+- CLM-349-006 approved for course 8-11: Some teachers allow help with practice. Who could tell you?
+- CLM-349-006 approved for course 8-11: You might miss a chance to practise.
+- CLM-349-006 approved for course 8-11: Check what the music teacher allows.
+- CLM-349-006 approved for course 8-11: Where will you ask about the quiz?
+- CLM-349-006 approved for course 8-11: Pick a contact for your grown-up.
+- CLM-349-006 approved for course 8-11: Choir organiser
+- CLM-349-006 approved for course 8-11: Music teacher
+- CLM-349-006 approved for course 8-11: The teacher says, “Practice questions are fine. Give your own answers.” Try naming an instrument and explaining how it makes a sound.
+- CLM-349-006 approved for course 8-11: The teacher describes a practice round.
+- CLM-349-006 approved for course 8-11: You get to give the answers.
+- CLM-349-006 approved for course 8-11: The AI tool’s help chat
+- CLM-349-006 approved for course 8-11: The tool can explain how it works. Who decides what’s allowed for music?
+- CLM-349-006 approved for course 8-11: The tool offers to start straight away.
+- CLM-349-006 approved for course 8-11: Check with the person who set the task.
+- CLM-349-006 approved for course 8-11: Our home rule
+- CLM-349-006 approved for course 8-11: Say it in your own words: "At home, AI can help me ____. It doesn't ____." Then finish: "If I'm not sure AI is allowed, then I ____."
+- CLM-349-006 approved for course 8-11: Plan: "If I'm not sure AI is allowed, then I ask my teacher before I use it."
+- CLM-349-006 approved for course 8-11: Try first, then check what help is allowed
+- CLM-349-006 approved for course 8-11: If I'm not sure whether AI is allowed, then I ask my teacher before I use it.

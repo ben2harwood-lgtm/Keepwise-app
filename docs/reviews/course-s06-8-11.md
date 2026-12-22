@@ -1,0 +1,206 @@
+# Course age-group review: s06-8-11
+
+Reviewer: Claude reviewer (Sonnet) s06-8-11
+Author: Claude writer (course thread)
+Date: 2026-12-21
+
+Restated on 22 December 2026 by the course writer from the reviewer's own record, with the claim that holds each line in place of the reviewer's line label. The verdicts and the words are the reviewer's, unchanged. A line held by more than one claim appears once for each.
+
+- CLM-436 approved for course 8-11: What do you know so far about where this came from?
+- CLM-437 approved for course 8-11: A picture or clip alone may not tell you how it was made or changed.
+- CLM-253 approved for course 8-11: Someone sends a picture for your display. Which words push you to share quickly?
+- CLM-254 approved for course 8-11: A photo for the show programme seems to have two moons. How will you decide what to call it?
+- CLM-255 approved for course 8-11: You’re helping to choose pictures. What would you do with each request?
+- CLM-700 approved for course 8-11, adults: Adult, read this example
+- CLM-701 approved for course 8-11: Finish the check
+- CLM-746 approved for course 8-11, adults: A photo shows a giant snail beside a park bench. I hold off sharing and ask the photographer. She held a toy close to the camera. I label it as a camera trick.
+- CLM-747 approved for course 8-11: A picture shows our playground full of bubbles. I’ve held it back from the newsletter. What would help us find out how it was made?
+- CLM-748 approved for course 8-11: Ask the photographer to show the original picture
+- CLM-749 approved for course 8-11: The original shows an empty playground. We can label the bubbles as an edit.
+- CLM-750 approved for course 8-11: Zoom in to see if the bubbles look real
+- CLM-751 approved for course 8-11: Even a tidy edit can look real. Who could show us the picture before any changes?
+- CLM-2610 approved for course 8-11: Ask the newsletter readers whether they saw bubbles that day
+- CLM-2611 approved for course 8-11: Readers might remember, but they can only tell us what they think. Who could show us the picture before any changes?
+- CLM-2620 approved for course 8-11: Good place to stop for today
+- CLM-2621 approved for course 8-11: Break here
+- CLM-2623 approved for course 8-11: When you come back, the second half starts with one question about the first half.
+- CLM-2625 approved for course 8-11: Welcome back
+- CLM-2628 approved for course 8-11: Already in the phone before today: Club treasurer and Noor, club photographer.
+- CLM-2628 approved for course 8-11: Already in the phone before today: Rink manager and Skating instructor.
+- CLM-3094 approved for course 8-11: And before that
+- CLM-6039 approved for course 8-11: In about seven days, open the “Seven days later” page from the paper version together. It’s a new case. We don’t save your practice answers. If you mark this session finished, this browser keeps the session and day.
+- CLM-8444 approved for course 8-11: The school page shows your class meeting lambs on a trip you remember. Grandad asks for a copy.
+- CLM-349-002 approved for course 8-11: Pause and try another way.
+- CLM-349-002 approved for course 8-11: Try the decision again.
+- CLM-349-002 approved for course 8-11: Explain what made the difference.
+- CLM-349-002 approved for course 8-11: You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.
+- CLM-349-002 approved for course 8-11: One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.
+- CLM-349-002 approved for course 8-11: A week later
+- CLM-349-003 approved for course 8-11: Check first
+- CLM-349-003 approved for course 8-11: Go ahead
+- CLM-349-003 approved for course 8-11: Leave alone
+- CLM-349-005 approved for course 8-11: Last time
+- CLM-349-005 approved for course 8-11: You hear a second opinion.
+- CLM-349-005 approved for course 8-11: Check with the person responsible.
+- CLM-349-007 approved for course 8-11: Last time we had homework. What did we need to know before using AI? Why?
+- CLM-349-007 approved for course 8-11: Example: "For this task, may I use AI to do this one thing?"
+- CLM-349-007 approved for course 8-11: From session 4: An AI app asks for something private. What do you do? Try first, or pass.
+- CLM-349-007 approved for course 8-11: Need a clue? What could go in its place?
+- CLM-349-007 approved for course 8-11: An entry for the photo wall
+- CLM-349-007 approved for course 8-11: Your grown-up wants to put this picture in the club’s wildlife photo show. What do you say?
+- CLM-349-007 approved for course 8-11: A picture sent round the club
+- CLM-349-007 approved for course 8-11: Three white foxes in a row by the pond! Photo by Noor.
+- CLM-349-007 approved for course 8-11: “Put it up as a photo.”
+- CLM-349-007 approved for course 8-11: What do you know about how it was made?
+- CLM-349-007 approved for course 8-11: Visitors might count too many foxes.
+- CLM-349-007 approved for course 8-11: Take it down and check how it was made.
+- CLM-349-007 approved for course 8-11: “Keep it off the wall for now.”
+- CLM-349-007 approved for course 8-11: You have time to find out where the picture came from.
+- CLM-349-007 approved for course 8-11: The wall has a space left.
+- CLM-349-007 approved for course 8-11: You can ask how the foxes got there.
+- CLM-349-007 approved for course 8-11: “Label it a drawing.”
+- CLM-349-007 approved for course 8-11: An unusual scene can still be a photo.
+- CLM-349-007 approved for course 8-11: The artist might wonder where that label came from.
+- CLM-349-007 approved for course 8-11: Ask how the picture began.
+- CLM-349-007 approved for course 8-11: Who could tell you about the picture?
+- CLM-349-007 approved for course 8-11: Who should your grown-up ask how it was made?
+- CLM-349-007 approved for course 8-11: Club treasurer
+- CLM-349-007 approved for course 8-11: Noor, club photographer
+- CLM-349-007 approved for course 8-11: Noor says, “I put three copies of one fox into a picture for a puzzle.” You can label it as a puzzle picture if Noor agrees.
+- CLM-349-007 approved for course 8-11: Noor opens the first picture.
+- CLM-349-007 approved for course 8-11: You can compare the foxes together.
+- CLM-349-007 approved for course 8-11: The chat that passed it on
+- CLM-349-007 approved for course 8-11: Each person may have seen the same copy. Who made it?
+- CLM-349-007 approved for course 8-11: The chat sends another copy.
+- CLM-349-007 approved for course 8-11: Find the person behind the camera.
+- CLM-349-007 approved for course 8-11: The original gives you a comparison.
+- CLM-349-007 approved for course 8-11: A closer view still leaves doubts.
+- CLM-349-007 approved for course 8-11: Readers disagree.
+- CLM-349-007 approved for course 8-11: We don't decide by looking
+- CLM-349-007 approved for course 8-11: Choose a place for each picture. Use the wall for a photo we can use, a label for a made or changed picture, or the tray if we need to check.
+- CLM-349-007 approved for course 8-11: Computers can make pictures that look completely real. And real photos can look too good to be true.
+- CLM-349-007 approved for course 8-11: So we don't decide by looking. We ask: who shared it first? Does anyone else we trust have it?
+- CLM-349-007 approved for course 8-11: Our class nature wall has empty frames. Let's decide where each picture goes.
+- CLM-349-007 approved for course 8-11: 1. A whale the size of a ferry
+- CLM-349-007 approved for course 8-11: Clue card
+- CLM-349-007 approved for course 8-11: Shared first by an account called "AmazingSeaPics", then copied to three other sites.
+- CLM-349-007 approved for course 8-11: On the wall once permission is confirmed
+- CLM-349-007 approved for course 8-11: Who shared it first? Can we trust them?
+- CLM-349-007 approved for course 8-11: Visitors might believe the whale was that big.
+- CLM-349-007 approved for course 8-11: Move it to the tray and trace the picture.
+- CLM-349-007 approved for course 8-11: Wall plus a made sticker
+- CLM-349-007 approved for course 8-11: We don't know it's made. We just can't tell yet.
+- CLM-349-007 approved for course 8-11: The sticker might be a guess too.
+- CLM-349-007 approved for course 8-11: Keep the picture aside while you check.
+- CLM-349-007 approved for course 8-11: Leave it in the tray
+- CLM-349-007 approved for course 8-11: Yes. There's no first source we can trust.
+- CLM-349-007 approved for course 8-11: The whale waits in the tray.
+- CLM-349-007 approved for course 8-11: You can look for the first copy.
+- CLM-349-007 approved for course 8-11: 2. A sunset on three sites
+- CLM-349-007 approved for course 8-11: It is on three sites. None of them names who took it.
+- CLM-349-007 approved for course 8-11: Yes. Three sites, and none names who took it. We can’t tell yet where it came from.
+- CLM-349-007 approved for course 8-11: The sunset waits beside the other pictures.
+- CLM-349-007 approved for course 8-11: You can keep looking for the photographer.
+- CLM-349-007 approved for course 8-11: Three sites, and none names who took it. We can’t tell yet where it came from.
+- CLM-349-007 approved for course 8-11: A visitor asks who took the sunset.
+- CLM-349-007 approved for course 8-11: Put it aside and look for a name.
+- CLM-349-007 approved for course 8-11: Keep it aside and look for who took it.
+- CLM-349-007 approved for course 8-11: 3. A mountain so perfect it looks made
+- CLM-349-007 approved for course 8-11: A national park's own website shows it, with a photographer's name next to it.
+- CLM-349-007 approved for course 8-11: The mountain waits in the tray.
+- CLM-349-007 approved for course 8-11: You can read the park page again.
+- CLM-349-007 approved for course 8-11: Nothing here says it was made. Look at what the park's page shows.
+- CLM-349-007 approved for course 8-11: The sticker would tell visitors something we don't know.
+- CLM-349-007 approved for course 8-11: Read the park page again.
+- CLM-349-007 approved for course 8-11: Your teacher checks permission first.
+- CLM-349-007 approved for course 8-11: Once they confirm, the mountain goes up with the credit they agree.
+- CLM-349-007 approved for course 8-11: 4. A robin
+- CLM-349-007 approved for course 8-11: The class teacher says she took it. It is also in the school's newsletter.
+- CLM-349-007 approved for course 8-11: Nothing says this one was made. Check who took it.
+- CLM-349-007 approved for course 8-11: The sticker would say something we don't know.
+- CLM-349-007 approved for course 8-11: Ask who took the picture.
+- CLM-349-007 approved for course 8-11: Yes. We know who took it. The picture waits until she confirms we can use it here and how to credit it.
+- CLM-349-007 approved for course 8-11: Once she confirms, the robin goes up with its credit.
+- CLM-349-007 approved for course 8-11: Your class can find it in the newsletter.
+- CLM-349-007 approved for course 8-11: That works. It can wait in the tray. Ask your teacher to check we have permission for this display and how to credit it. Once they confirm, put it up.
+- CLM-349-007 approved for course 8-11: The robin waits in the tray.
+- CLM-349-007 approved for course 8-11: Your teacher checks permission.
+- CLM-349-007 approved for course 8-11: 5. A dragon the class made
+- CLM-349-007 approved for course 8-11: The class made it with an AI tool. It would hang next to the real photos.
+- CLM-349-007 approved for course 8-11: Put it up with the other photos
+- CLM-349-007 approved for course 8-11: People looking at the wall wouldn't know it's a made picture. How could they find out?
+- CLM-349-007 approved for course 8-11: Someone might think the class met a dragon.
+- CLM-349-007 approved for course 8-11: Add a note about how you made it.
+- CLM-349-007 approved for course 8-11: Keep it off the wall for good
+- CLM-349-007 approved for course 8-11: Made pictures can be fun and honest if we say what they are.
+- CLM-349-007 approved for course 8-11: The class's work stays hidden.
+- CLM-349-007 approved for course 8-11: Try it again with a sticker.
+- CLM-349-007 approved for course 8-11: Yes. It's made, and we say so. Ask first. If we can show it, add a label saying how we made it.
+- CLM-349-007 approved for course 8-11: Visitors notice the sticker.
+- CLM-349-007 approved for course 8-11: You can tell them how the class made the dragon.
+- CLM-349-007 approved for course 8-11: Our class trip
+- CLM-349-007 approved for course 8-11: Tell Grandad about the lambs. Leave the class photo on the school page.
+- CLM-349-007 approved for course 8-11: You remember the trip. You can enjoy the story without copying the photo.
+- CLM-349-007 approved for course 8-11: Grandad hears about the lambs.
+- CLM-349-007 approved for course 8-11: The picture stays on the page.
+- CLM-349-007 approved for course 8-11: Send him a copy because I was there
+- CLM-349-007 approved for course 8-11: Let’s try that choice again. Who else is in the picture?
+- CLM-349-007 approved for course 8-11: Others’ pictures could travel too.
+- CLM-349-007 approved for course 8-11: Tell the story instead.
+- CLM-349-007 approved for course 8-11: Say the photo cannot have been changed
+- CLM-349-007 approved for course 8-11: What does your memory tell you about the file?
+- CLM-349-007 approved for course 8-11: You remember the outing.
+- CLM-349-007 approved for course 8-11: You don’t know the editing history.
+- CLM-349-007 approved for course 8-11: What can we tell Grandad without sending anyone’s picture?
+- CLM-349-007 approved for course 8-11: A picture for the show
+- CLM-349-007 approved for course 8-11: Look at these lights. It’s our stage. Share it this second!
+- CLM-349-007 approved for course 8-11: Look at these lights.
+- CLM-349-007 approved for course 8-11: That tells you where to look. Which words rush the decision?
+- CLM-349-007 approved for course 8-11: Share it this second!
+- CLM-349-007 approved for course 8-11: That leaves no time to ask who took the picture. Hold it while you check.
+- CLM-349-007 approved for course 8-11: It’s our stage.
+- CLM-349-007 approved for course 8-11: That names a place. Which words give you a deadline?
+- CLM-349-007 approved for course 8-11: Two moons over the stage
+- CLM-349-007 approved for course 8-11: Ask the photographer for the original.
+- CLM-349-007 approved for course 8-11: Compare the two pictures before choosing a label.
+- CLM-349-007 approved for course 8-11: Hold the photo back.
+- CLM-349-007 approved for course 8-11: What could tell you whether the photo changed?
+- CLM-349-007 approved for course 8-11: The original shows one moon. The photographer added the other for fun. Ask before using it and label it as an edit.
+- CLM-349-007 approved for course 8-11: Pictures for the programme
+- CLM-349-007 approved for course 8-11: An unknown sender asks you to remove the artist’s name and say you drew the cover.
+- CLM-349-007 approved for course 8-11: Keep the artist’s name in place and show the request to an adult.
+- CLM-349-007 approved for course 8-11: Three people send the same photo of a broken stage. Can you tell everyone the show is off?
+- CLM-349-007 approved for course 8-11: Three copies can come from one photo. Ask the organiser on a number you already have.
+- CLM-349-007 approved for course 8-11: The artist sitting with you sends the drawing you just watched them finish. Do you like the new colours?
+- CLM-349-007 approved for course 8-11: You saw the drawing being made. It’s fine to tell the artist what you like.
+- CLM-349-007 approved for course 8-11: Your grown-up is about to show a clip at the ice rink awards. What do you say?
+- CLM-349-007 approved for course 8-11: Skating fan page
+- CLM-349-007 approved for course 8-11: Watch the whole team spin in a perfect star at yesterday’s show!
+- CLM-349-007 approved for course 8-11: “Tell everyone it’s a trick.”
+- CLM-349-007 approved for course 8-11: A real routine can look surprising.
+- CLM-349-007 approved for course 8-11: The skater might miss out on a cheer.
+- CLM-349-007 approved for course 8-11: Look for another view of the spin.
+- CLM-349-007 approved for course 8-11: “Play it as yesterday’s highlight.”
+- CLM-349-007 approved for course 8-11: What tells you which show the clip came from?
+- CLM-349-007 approved for course 8-11: The crowd might cheer an unchecked clip.
+- CLM-349-007 approved for course 8-11: Pause and look for another view.
+- CLM-349-007 approved for course 8-11: “Hang on before we play it.”
+- CLM-349-007 approved for course 8-11: What could help you decide whether the team really did that?
+- CLM-349-007 approved for course 8-11: The screen stays paused.
+- CLM-349-007 approved for course 8-11: You can check the spin together.
+- CLM-349-007 approved for course 8-11: Where will you ask about the spin?
+- CLM-349-007 approved for course 8-11: Choose who your grown-up calls about the routine.
+- CLM-349-007 approved for course 8-11: Rink manager
+- CLM-349-007 approved for course 8-11: The manager points to the team’s own film from yesterday. A spectator’s recording from the other side shows the same star. The two films show the spin happened. Ask the rink manager to check permission for this use and how to credit whoever filmed it.
+- CLM-349-007 approved for course 8-11: The manager finds another view.
+- CLM-349-007 approved for course 8-11: You can watch the spin from two sides.
+- CLM-349-007 approved for course 8-11: Skating instructor
+- CLM-349-007 approved for course 8-11: Fan page
+- CLM-349-007 approved for course 8-11: The page posted the claim. Who else saw the show?
+- CLM-349-007 approved for course 8-11: The fans send the same clip back.
+- CLM-349-007 approved for course 8-11: Ask someone at the rink.
+- CLM-349-007 approved for course 8-11: Our hold rule
+- CLM-349-007 approved for course 8-11: Say it in your own words: "If I can't tell if a picture is real, then I ____." Then teach it to your grown-up, as if they're the one learning it.
+- CLM-349-007 approved for course 8-11: Example: "If I can't tell if a picture is real, then I hold it and ask who shared it first."
+- CLM-349-007 approved for course 8-11: Hold it, then check somewhere else
+- CLM-349-007 approved for course 8-11: If I can't tell if a picture is real, then I hold it and ask who shared it first.

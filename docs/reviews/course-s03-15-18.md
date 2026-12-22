@@ -1,0 +1,203 @@
+# Course age-group review: s03-15-18
+
+Reviewer: Claude reviewer (Sonnet) s03-15-18
+Author: Claude writer (course thread)
+Date: 2026-12-21
+
+Restated on 22 December 2026 by the course writer from the reviewer's own record, with the claim that holds each line in place of the reviewer's line label. The verdicts and the words are the reviewer's, unchanged. A line held by more than one claim appears once for each.
+
+- CLM-416 approved for course 15-18: What would you need to see for yourself before you believed this?
+- CLM-417 approved for course 15-18: Checking the original can show whether the details match.
+- CLM-418 approved for course 15-18: Which words, if any, back up that part of the story?
+- CLM-419 approved for course 15-18: A source can agree with part of a story and say nothing about the rest.
+- CLM-250 approved for course 15-18: A friend wants you to share this. Which words set a deadline for posting it?
+- CLM-251 approved for course 15-18: A poster says the art club gives everyone paint. How would you check before putting it up?
+- CLM-252 approved for course 15-18: You’re making a stall sign with the club. Choose what to do with each message.
+- CLM-729 approved for course 15-18, adults: Adult, ask once. Which part of the terms changes who can pay for the tools?
+- CLM-2620 approved for course 15-18: Good place to stop for today
+- CLM-2621 approved for course 15-18: Break here
+- CLM-2623 approved for course 15-18: When you come back, the second half starts with one question about the first half.
+- CLM-2625 approved for course 15-18: Welcome back
+- CLM-2628 approved for course 15-18: Already in the phone before today: Another apprentice and Apprenticeship office.
+- CLM-2628 approved for course 15-18: Already in the phone before today: Night market bookings and Stall next door.
+- CLM-3026 approved for course 15-18: Maker check. Council notice: free rides for under-16s on Saturday 14th from 10am to noon only. Poster: free rides for under-16s all Saturday. Point to the missing limit and put it back.
+- CLM-3094 approved for course 15-18: And before that
+- CLM-6039 approved for course 15-18: In about seven days, open the “Seven days later” page from the paper version together. It’s a new case. We don’t save your practice answers. If you mark this session finished, this browser keeps the session and day.
+- CLM-8438 approved for course 15-18: Which line can the school paper print from this card alone?
+- CLM-8439 approved for course 15-18: An institute says all teenagers need a study lamp. Who paid for the work? These are fictional results. Which would you check first?
+- CLM-2929 approved for course 15-18: Which result could tell you who benefits?
+- CLM-2930 approved for course 15-18: Look for independent records, even when another page repeats the story.
+- CLM-349-002 approved for course 15-18: You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.
+- CLM-349-002 approved for course 15-18: One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.
+- CLM-349-002 approved for course 15-18: A week later
+- CLM-349-002 approved for course 15-18: Teach it back
+- CLM-349-002 approved for course 15-18: Your if-then plan
+- CLM-349-003 approved for course 15-18: Before we start
+- CLM-349-003 approved for course 15-18: Check first
+- CLM-349-003 approved for course 15-18: Go ahead
+- CLM-349-003 approved for course 15-18: Leave alone
+- CLM-349-004 approved for course 15-18: From session 1: A message asks for money, a code or a password, and gives a deadline. What do you do? Try first, or pass.
+- CLM-349-004 approved for course 15-18: Need a clue? Which number would you trust?
+- CLM-349-004 approved for course 15-18: The banner team
+- CLM-349-004 approved for course 15-18: The club notes say every banner gets a prize. Post it before the bell!
+- CLM-349-004 approved for course 15-18: The club notes say
+- CLM-349-004 approved for course 15-18: That names a source. Which words give you less time to read it?
+- CLM-349-004 approved for course 15-18: every banner gets a prize.
+- CLM-349-004 approved for course 15-18: Post it before the bell!
+- CLM-349-004 approved for course 15-18: The bell sets a deadline. Pause and read which banners the notes actually mention.
+- CLM-349-004 approved for course 15-18: Paint for everyone?
+- CLM-349-004 approved for course 15-18: Match the poster to the line about paint.
+- CLM-349-004 approved for course 15-18: Pause the poster.
+- CLM-349-004 approved for course 15-18: Find the club’s own list.
+- CLM-349-004 approved for course 15-18: Which record tells you who gets paint?
+- CLM-349-004 approved for course 15-18: The list says paint for the mural team. Change the poster so it names that team.
+- CLM-349-004 approved for course 15-18: The craft club chat
+- CLM-349-004 approved for course 15-18: A friend says the hall plan gives every stall a sink. Can you put that on the sign?
+- CLM-349-004 approved for course 15-18: Read the hall plan with an adult. Which stalls have sinks?
+- CLM-349-004 approved for course 15-18: Your partner beside you sends two sketches as agreed. Shall we use the round sign or the square one?
+- CLM-349-004 approved for course 15-18: You planned this together. You can pick a shape.
+- CLM-349-004 approved for course 15-18: An unknown account says to copy their prize claim onto every stall sign and hide who wrote it.
+- CLM-349-004 approved for course 15-18: Leave the claim off the signs and show the request to an adult.
+- CLM-349-004 approved for course 15-18, adults: From last time: an AI hands you a reference. What do you do before it goes in your work, and what if you can't find it? Say it, point or write it. The adult listens.
+- CLM-349-004 approved for course 15-18: Example: "I find it and read it. If I can't find it, I leave it out."
+- CLM-349-004 approved for course 15-18: The tools allowance
+- CLM-349-004 approved for course 15-18: You’re about to spend £90 on tools for your apprenticeship. What do you do?
+- CLM-349-004 approved for course 15-18: Trainee forum
+- CLM-349-004 approved for course 15-18: Buy the kit yourself and claim it back. The starter handbook has a whole page on equipment costs.
+- CLM-349-004 approved for course 15-18: Wait before spending my own money
+- CLM-349-004 approved for course 15-18: Find the sentence that covers buying your own tools.
+- CLM-349-004 approved for course 15-18: Your money stays put.
+- CLM-349-004 approved for course 15-18: You can check which kits the scheme covers.
+- CLM-349-004 approved for course 15-18: Buy the kit and keep my receipt
+- CLM-349-004 approved for course 15-18: A receipt proves what you spent. Will this purchase qualify?
+- CLM-349-004 approved for course 15-18: You could be left with the bill.
+- CLM-349-004 approved for course 15-18: Pause the purchase and check the ordering rules.
+- CLM-349-004 approved for course 15-18: Assume I have to pay for everything
+- CLM-349-004 approved for course 15-18: The page may offer help on specific terms.
+- CLM-349-004 approved for course 15-18: You might pay for kit the office supplies.
+- CLM-349-004 approved for course 15-18: Ask how to order it first.
+- CLM-349-004 approved for course 15-18: Whose terms apply?
+- CLM-349-004 approved for course 15-18: Who can read you the rule for your intake?
+- CLM-349-004 approved for course 15-18: Kit shop recommended in the thread
+- CLM-349-004 approved for course 15-18: The seller can price the tools. Your training provider sets the terms.
+- CLM-349-004 approved for course 15-18: The shop can sell you a kit but can’t confirm your allowance.
+- CLM-349-004 approved for course 15-18: Check with the scheme instead.
+- CLM-349-004 approved for course 15-18: Apprenticeship office
+- CLM-349-004 approved for course 15-18: The office reads, “We pay suppliers directly for approved kits. We cannot refund personal purchases.” Order through the office instead.
+- CLM-349-004 approved for course 15-18: The office finds the approved list.
+- CLM-349-004 approved for course 15-18: You can ask who places the order.
+- CLM-349-004 approved for course 15-18: Another apprentice
+- CLM-349-004 approved for course 15-18: Another apprentice can tell you what happened to them. Intakes can differ. Who sets the rule for yours?
+- CLM-349-004 approved for course 15-18: They paid for their own kit in a different year.
+- CLM-349-004 approved for course 15-18: A coursework paragraph with three references
+- CLM-349-004 approved for course 15-18: "School uniform improves exam results [1]. A 2019 survey found most parents support uniform [2]. Uniform also reduces bullying, according to the Standards Board [3]."
+- CLM-349-004 approved for course 15-18: All three references are made up for practice, and so is the Standards Board. Rule on each before any hint.
+- CLM-349-004 approved for course 15-18: [1] Study summary (made up)
+- CLM-349-004 approved for course 15-18: Pupils at schools that introduced uniform reported feeling more part of the school. Exam results were not measured.
+- CLM-349-004 approved for course 15-18: [2] Survey page (made up)
+- CLM-349-004 approved for course 15-18: A made-up school asked 40 of its parents. 28 said they preferred a uniform. The page gives no year.
+- CLM-349-004 approved for course 15-18: [3] News article (made up)
+- CLM-349-004 approved for course 15-18: An article about a school's Standards Board report. The Standards Board is a made-up regulator. The article mentions the school's uniform and, separately, its anti-bullying work, without linking them.
+- CLM-349-004 approved for course 15-18: "Uniform improves exam results" [1]
+- CLM-349-004 approved for course 15-18: Doesn't back the exam claim
+- CLM-349-004 approved for course 15-18: Yes. It measured belonging, not results, so the exam claim goes. If belonging fits your essay, that's a different sentence: "In one study, pupils reported feeling more part of the school after uniform was introduced."
+- CLM-349-004 approved for course 15-18: The exam claim comes out of the draft.
+- CLM-349-004 approved for course 15-18: You can consider the finding about belonging separately.
+- CLM-349-004 approved for course 15-18: Backs it
+- CLM-349-004 approved for course 15-18: Look for exam results in [1].
+- CLM-349-004 approved for course 15-18: A reader might expect exam data.
+- CLM-349-004 approved for course 15-18: Replace the claim with what pupils reported.
+- CLM-349-004 approved for course 15-18: Backs it a bit: it says pupils felt better
+- CLM-349-004 approved for course 15-18: Feeling better isn't exam results. Look at what [1] measured.
+- CLM-349-004 approved for course 15-18: The draft leans on feelings to claim results.
+- CLM-349-004 approved for course 15-18: Say what the study measured, and nothing more.
+- CLM-349-004 approved for course 15-18: "A 2019 survey found most parents support uniform" [2]
+- CLM-349-004 approved for course 15-18: Look for the year, and for how many parents were asked. What does [2] give?
+- CLM-349-004 approved for course 15-18: The survey might appear to speak for every parent.
+- CLM-349-004 approved for course 15-18: Limit the sentence to those who replied.
+- CLM-349-004 approved for course 15-18: Doesn't back it at all
+- CLM-349-004 approved for course 15-18: It backs part of it: 28 of the 40 parents asked preferred uniform. Keep what the page says.
+- CLM-349-004 approved for course 15-18: A genuine finding might disappear from the essay.
+- CLM-349-004 approved for course 15-18: Keep what the respondents said.
+- CLM-349-004 approved for course 15-18: Backs a narrower claim
+- CLM-349-004 approved for course 15-18: Yes: "In one survey of 40 parents at one school, 28 preferred uniform." The page gives no year, so drop "2019", and it doesn't speak for "most parents" everywhere.
+- CLM-349-004 approved for course 15-18: Your sentence sticks to the respondents.
+- CLM-349-004 approved for course 15-18: The missing year stays out.
+- CLM-349-004 approved for course 15-18: "Uniform reduces bullying, according to the Standards Board" [3]
+- CLM-349-004 approved for course 15-18: Backs part of it, so keep the sentence
+- CLM-349-004 approved for course 15-18: Both topics are in the article, but nothing joins them. Each part needs its own sentence.
+- CLM-349-004 approved for course 15-18: The essay joins two facts the article keeps apart.
+- CLM-349-004 approved for course 15-18: Say each thing on its own.
+- CLM-349-004 approved for course 15-18: Doesn't back it
+- CLM-349-004 approved for course 15-18: Yes. The article mentions both but never links them. Drop it.
+- CLM-349-004 approved for course 15-18: The paragraph no longer joins unrelated findings.
+- CLM-349-004 approved for course 15-18: Each statement can stand on its own evidence.
+- CLM-349-004 approved for course 15-18: Backs it: both are in the article
+- CLM-349-004 approved for course 15-18: Let’s try that choice again. Being in the same article isn't the same as one causing the other.
+- CLM-349-004 approved for course 15-18: Readers might infer a link the author never made.
+- CLM-349-004 approved for course 15-18: Separate the two topics.
+- CLM-349-004 approved for course 15-18: Explain it to the adult
+- CLM-349-004 approved for course 15-18: In one sentence, tell the adult why [3] doesn't count.
+- CLM-349-004 approved for course 15-18: Example: "The article talks about uniform and about bullying, but it never says one affects the other."
+- CLM-349-004 approved for course 15-18: The new bus route
+- CLM-349-004 approved for course 15-18: Council timetable
+- CLM-349-004 approved for course 15-18: Route 14 · from 3 March
+- CLM-349-004 approved for course 15-18: The council timetable lists Route 14 from 3 March.
+- CLM-349-004 approved for course 15-18: That is the published start date. To say buses actually ran, we’d need a record from the day.
+- CLM-349-004 approved for course 15-18: Your report cites the timetable.
+- CLM-349-004 approved for course 15-18: The first journey remains unconfirmed.
+- CLM-349-004 approved for course 15-18: The council ran its first Route 14 bus on 3 March.
+- CLM-349-004 approved for course 15-18: Let’s try that choice again. Where are the operator and actual journey recorded?
+- CLM-349-004 approved for course 15-18: Readers may assume a bus ran.
+- CLM-349-004 approved for course 15-18: Report only what was scheduled.
+- CLM-349-004 approved for course 15-18: Leave out the date until we can interview a driver
+- CLM-349-004 approved for course 15-18: Which date can you give with a qualification?
+- CLM-349-004 approved for course 15-18: The timetable goes unused.
+- CLM-349-004 approved for course 15-18: Separate the plan from the journey.
+- CLM-349-004 approved for course 15-18: What would you need to print ‘the first bus ran’? Try again with an operator log showing the first departure on 4 March.
+- CLM-349-004 approved for course 15-18: Who is behind the institute?
+- CLM-349-004 approved for course 15-18: Institute • About our work
+- CLM-349-004 approved for course 15-18: The institute describes its aims. What could confirm who paid?
+- CLM-349-004 approved for course 15-18: The page lists its aims.
+- CLM-349-004 approved for course 15-18: There are no accounts here.
+- CLM-349-004 approved for course 15-18: Education news • Study lamp report
+- CLM-349-004 approved for course 15-18: The report quotes the institute alone.
+- CLM-349-004 approved for course 15-18: The quotation matches.
+- CLM-349-004 approved for course 15-18: Find an independent record.
+- CLM-349-004 approved for course 15-18: Research directory • Institute profile
+- CLM-349-004 approved for course 15-18: Linked accounts list the lamp seller’s grant.
+- CLM-349-004 approved for course 15-18: The grant says nothing about results.
+- CLM-349-004 approved for course 15-18: You’re deciding whether to sell your handmade badges at a night market. Should you budget for a table?
+- CLM-349-004 approved for course 15-18: Stallholders’ chat
+- CLM-349-004 approved for course 15-18: Your pitch fee covers a folding table. Check the equipment section of the booking terms.
+- CLM-349-004 approved for course 15-18: Spend the table money on more stock
+- CLM-349-004 approved for course 15-18: The section might list equipment you can hire separately.
+- CLM-349-004 approved for course 15-18: You might run short if hire costs extra.
+- CLM-349-004 approved for course 15-18: Keep the money aside until you check.
+- CLM-349-004 approved for course 15-18: Leave the table cost open for now
+- CLM-349-004 approved for course 15-18: You need the part that says what comes with your pitch.
+- CLM-349-004 approved for course 15-18: Your budget still has room for hire.
+- CLM-349-004 approved for course 15-18: You can check what the pitch includes.
+- CLM-349-004 approved for course 15-18: Book a table elsewhere straight away
+- CLM-349-004 approved for course 15-18: You could end up paying twice.
+- CLM-349-004 approved for course 15-18: Check your booking before hiring elsewhere.
+- CLM-349-004 approved for course 15-18: What comes with the pitch?
+- CLM-349-004 approved for course 15-18: Where can you get the exact terms for your booking?
+- CLM-349-004 approved for course 15-18: Seller who went to last year’s event
+- CLM-349-004 approved for course 15-18: Their booking may have had different terms.
+- CLM-349-004 approved for course 15-18: Last year’s deal might have changed.
+- CLM-349-004 approved for course 15-18: Check this year’s confirmation with the organiser.
+- CLM-349-004 approved for course 15-18: Stall next door
+- CLM-349-004 approved for course 15-18: Asking can help. A neighbour has their own pitch terms. Who holds yours?
+- CLM-349-004 approved for course 15-18: The neighbour has a different pitch.
+- CLM-349-004 approved for course 15-18: Night market bookings
+- CLM-349-004 approved for course 15-18: They read, “One folding table included with every indoor pitch.” Your confirmation says indoor, so you can take table hire off your budget.
+- CLM-349-004 approved for course 15-18: The team finds your pitch details.
+- CLM-349-004 approved for course 15-18: You can ask which terms apply indoors.
+- CLM-349-004 approved for course 15-18: Explain to the adult why [3] doesn't count even though both topics are in the article. You can use your notes.
+- CLM-349-004 approved for course 15-18: Example: "Being in the same article isn't the same as one thing causing the other. The article never links them."
+- CLM-349-004 approved for course 15-18, adults: Adult, ask one question: "What would the article need to say?"
+- CLM-349-004 approved for course 15-18: Finish this plan. Say it, point, write or pass: "If a reference mentions two things but never links them, then I ..."
+- CLM-349-004 approved for course 15-18: Example: "If a reference mentions two things but never links them, then I write each on its own, and I don't join them." If I can find only a repost, I hold the claim. I can say what I still need.
+- CLM-349-004 approved for course 15-18: Your check before a reference goes in
+- CLM-349-004 approved for course 15-18: I read the part of the source that matters, and write only what it actually says.

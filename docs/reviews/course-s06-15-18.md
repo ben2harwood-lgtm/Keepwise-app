@@ -1,0 +1,185 @@
+# Course age-group review: s06-15-18
+
+Reviewer: Claude reviewer (Sonnet) s06-15-18
+Author: Claude writer (course thread)
+Date: 2026-12-21
+
+Restated on 22 December 2026 by the course writer from the reviewer's own record, with the claim that holds each line in place of the reviewer's line label. The verdicts and the words are the reviewer's, unchanged. A line held by more than one claim appears once for each.
+
+- CLM-416 approved for course 15-18: What would you need to see for yourself before you believed this?
+- CLM-417 approved for course 15-18: Checking the original can show whether the details match.
+- CLM-436 approved for course 15-18: What do you know so far about where this came from?
+- CLM-437 approved for course 15-18: A picture or clip alone may not tell you how it was made or changed.
+- CLM-438 approved for course 15-18: Where and when did this first appear?
+- CLM-439 approved for course 15-18: An old post can look new when someone shares it again.
+- CLM-253 approved for course 15-18: Someone sends a picture for your display. Which words push you to share quickly?
+- CLM-254 approved for course 15-18: A photo for the show programme seems to have two moons. How will you decide what to call it?
+- CLM-255 approved for course 15-18: You’re helping to choose pictures. What would you do with each request?
+- CLM-753 approved for course 15-18, adults: Adult, ask once. What would a buyer need to know about the edit?
+- CLM-2620 approved for course 15-18: Good place to stop for today
+- CLM-2621 approved for course 15-18: Break here
+- CLM-2623 approved for course 15-18: When you come back, the second half starts with one question about the first half.
+- CLM-2625 approved for course 15-18: Welcome back
+- CLM-2628 approved for course 15-18: Already in the phone before today: Shop assistant and Bryn.
+- CLM-2628 approved for course 15-18: Already in the phone before today: Esme and Video competition desk.
+- CLM-3094 approved for course 15-18: And before that
+- CLM-6039 approved for course 15-18: In about seven days, open the “Seven days later” page from the paper version together. It’s a new case. We don’t save your practice answers. If you mark this session finished, this browser keeps the session and day.
+- CLM-2913 approved for course 15-18: Which caption changes both place and time? Use the prepared cards privately. No filming or posting.
+- CLM-349-002 approved for course 15-18: You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.
+- CLM-349-002 approved for course 15-18: One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.
+- CLM-349-002 approved for course 15-18: A week later
+- CLM-349-003 approved for course 15-18: Check first
+- CLM-349-003 approved for course 15-18: Go ahead
+- CLM-349-003 approved for course 15-18: Leave alone
+- CLM-349-004 approved for course 15-18: A post
+- CLM-349-005 approved for course 15-18: Last time
+- CLM-349-005 approved for course 15-18: You hear a second opinion.
+- CLM-349-005 approved for course 15-18: Check with the person responsible.
+- CLM-349-007 approved for course 15-18: From session 4: An AI app asks for something private. What do you do? Try first, or pass.
+- CLM-349-007 approved for course 15-18: Need a clue? What could go in its place?
+- CLM-349-007 approved for course 15-18: A picture for the show
+- CLM-349-007 approved for course 15-18: Look at these lights. It’s our stage. Share it this second!
+- CLM-349-007 approved for course 15-18: Look at these lights.
+- CLM-349-007 approved for course 15-18: That tells you where to look. Which words rush the decision?
+- CLM-349-007 approved for course 15-18: Share it this second!
+- CLM-349-007 approved for course 15-18: That leaves no time to ask who took the picture. Hold it while you check.
+- CLM-349-007 approved for course 15-18: It’s our stage.
+- CLM-349-007 approved for course 15-18: That names a place. Which words give you a deadline?
+- CLM-349-007 approved for course 15-18: Two moons over the stage
+- CLM-349-007 approved for course 15-18: Ask the photographer for the original.
+- CLM-349-007 approved for course 15-18: Compare the two pictures before choosing a label.
+- CLM-349-007 approved for course 15-18: Hold the photo back.
+- CLM-349-007 approved for course 15-18: What could tell you whether the photo changed?
+- CLM-349-007 approved for course 15-18: The original shows one moon. The photographer added the other for fun. Ask before using it and label it as an edit.
+- CLM-349-007 approved for course 15-18: Pictures for the programme
+- CLM-349-007 approved for course 15-18: An unknown sender asks you to remove the artist’s name and say you drew the cover.
+- CLM-349-007 approved for course 15-18: Keep the artist’s name in place and show the request to an adult.
+- CLM-349-007 approved for course 15-18: Three people send the same photo of a broken stage. Can you tell everyone the show is off?
+- CLM-349-007 approved for course 15-18: Three copies can come from one photo. Ask the organiser on a number you already have.
+- CLM-349-007 approved for course 15-18: The artist sitting with you sends the drawing you just watched them finish. Do you like the new colours?
+- CLM-349-007 approved for course 15-18: You saw the drawing being made. It’s fine to tell the artist what you like.
+- CLM-349-007 approved for course 15-18: Hold it, then check somewhere else
+- CLM-349-007 approved for course 15-18: Trail
+- CLM-349-007 approved for course 15-18: Elsewhere
+- CLM-349-007 approved for course 15-18: How it looks doesn't settle it. What does the trail show?
+- CLM-349-007 approved for course 15-18: If a surprising post arrives, then I hold it and check somewhere else.
+- CLM-349-007 approved for course 15-18: Last time you had coursework. What would you do before using AI and afterwards? Why?
+- CLM-349-007 approved for course 15-18: The jacket listing
+- CLM-349-007 approved for course 15-18: You’re selling your old jacket. A friend sends back a brighter version of your listing photo. The frayed cuff looks new. What do you post?
+- CLM-349-007 approved for course 15-18: Photo from Bryn
+- CLM-349-007 approved for course 15-18: I just sorted the lighting. This one should get you the full asking price.
+- CLM-349-007 approved for course 15-18: Hold the listing and compare it with the jacket
+- CLM-349-007 approved for course 15-18: A buyer needs to see the condition of the cuff.
+- CLM-349-007 approved for course 15-18: You lay the cuff beside the image.
+- CLM-349-007 approved for course 15-18: There’s time to account for the difference.
+- CLM-349-007 approved for course 15-18: Use it and mention better lighting
+- CLM-349-007 approved for course 15-18: That doesn’t explain why the wear has disappeared.
+- CLM-349-007 approved for course 15-18: A buyer might miss the loose threads.
+- CLM-349-007 approved for course 15-18: Hold the listing and show the cuff clearly.
+- CLM-349-007 approved for course 15-18: Decide the whole jacket was generated
+- CLM-349-007 approved for course 15-18: A change to one area wouldn’t establish that.
+- CLM-349-007 approved for course 15-18: A real item might get dismissed.
+- CLM-349-007 approved for course 15-18: Check what changed in the picture.
+- CLM-349-007 approved for course 15-18: What changed in the edit?
+- CLM-349-007 approved for course 15-18: Who can walk you through the edits?
+- CLM-349-007 approved for course 15-18: Buyer who liked the preview
+- CLM-349-007 approved for course 15-18: They’ve only seen the preview.
+- CLM-349-007 approved for course 15-18: The buyer can only describe the preview.
+- CLM-349-007 approved for course 15-18: Ask whoever edited it.
+- CLM-349-007 approved for course 15-18: Shop assistant
+- CLM-349-007 approved for course 15-18: Bryn
+- CLM-349-007 approved for course 15-18: Bryn opens the edit history. “The clean-up tool filled in those loose threads.” Take a fresh close-up and describe the wear before listing.
+- CLM-349-007 approved for course 15-18: Bryn opens the earlier version.
+- CLM-349-007 approved for course 15-18: You can compare the cuff before and after.
+- CLM-349-007 approved for course 15-18: A politician "admits" a scandal
+- CLM-349-007 approved for course 15-18: Account made this week
+- CLM-349-007 approved for course 15-18: A transcript of a politician admitting a scandal, with a news outlet's logo pasted on.
+- CLM-349-007 approved for course 15-18: The outlet's own site and account don't have it.
+- CLM-349-007 approved for course 15-18: Share
+- CLM-349-007 approved for course 15-18: Let’s try that choice again. A logo can be pasted on.
+- CLM-349-007 approved for course 15-18: A quote could spread under the wrong name.
+- CLM-349-007 approved for course 15-18: Hold it and look for the original transcript.
+- CLM-349-007 approved for course 15-18: Hold
+- CLM-349-007 approved for course 15-18: Yes. The outlet's own channel is the check, and it isn't there.
+- CLM-349-007 approved for course 15-18: The quote stays unconfirmed.
+- CLM-349-007 approved for course 15-18: You can wait for the outlet’s own version.
+- CLM-349-007 approved for course 15-18: It's genuine
+- CLM-349-007 approved for course 15-18: What does the outlet's own site show?
+- CLM-349-007 approved for course 15-18: A familiar logo could give a rumour weight.
+- CLM-349-007 approved for course 15-18: Check the outlet’s own channels.
+- CLM-349-007 approved for course 15-18: A shaky flood video
+- CLM-349-007 approved for course 15-18: A shaky phone video of a flood in a (made-up) town, with odd colours.
+- CLM-349-007 approved for course 15-18: First posted today by a resident who names themself and the street.
+- CLM-349-007 approved for course 15-18: The town council's account posted its own photos of the same street flooding today, and a local paper's reporter filmed it separately from another angle.
+- CLM-349-007 approved for course 15-18: Ask the person who posted it if it's real
+- CLM-349-007 approved for course 15-18: They named themselves. The council and a local reporter support the flood here today, but they can’t establish this clip’s editing history.
+- CLM-349-007 approved for course 15-18: The resident says yes, it's real.
+- CLM-349-007 approved for course 15-18: The other sources already show the flood.
+- CLM-349-007 approved for course 15-18: Hold: the colours look wrong
+- CLM-349-007 approved for course 15-18: A real flood might go unrecognised.
+- CLM-349-007 approved for course 15-18: Compare the street with independent pictures.
+- CLM-349-007 approved for course 15-18: The reports support the flood here today. I can’t tell whether this clip was edited.
+- CLM-349-007 approved for course 15-18: The independent pictures support the flood. Two copies of one clip would give only one source.
+- CLM-349-007 approved for course 15-18: The street lines up across different recordings.
+- CLM-349-007 approved for course 15-18: You can explain why the colour mattered less.
+- CLM-349-007 approved for course 15-18: Free train travel this weekend
+- CLM-349-007 approved for course 15-18: An "official" image announcing free train travel this weekend.
+- CLM-349-007 approved for course 15-18: Nothing on the train company's site.
+- CLM-349-007 approved for course 15-18: Yes. No trustworthy first source. Check the operator's own site before anyone plans a trip.
+- CLM-349-007 approved for course 15-18: Your travel budget still includes the fare.
+- CLM-349-007 approved for course 15-18: You can check the offer first.
+- CLM-349-007 approved for course 15-18: Let’s try that choice again. No trustworthy first source.
+- CLM-349-007 approved for course 15-18: A friend could set off without money for a fare.
+- CLM-349-007 approved for course 15-18: Check the operator’s terms before sharing.
+- CLM-349-007 approved for course 15-18: Share it with "is this real??"
+- CLM-349-007 approved for course 15-18: Sharing with a question still spreads it. Hold it and check the operator's site.
+- CLM-349-007 approved for course 15-18: Friends pass it on without the question.
+- CLM-349-007 approved for course 15-18: The operator's site says nothing.
+- CLM-349-007 approved for course 15-18: An old flood clip
+- CLM-349-007 approved for course 15-18: Practice archive
+- CLM-349-007 approved for course 15-18: River Road, North Town · filmed last March.
+- CLM-349-007 approved for course 15-18: Current roads notice
+- CLM-349-007 approved for course 15-18: River Road, South Town · open today at 9am.
+- CLM-349-007 approved for course 15-18: South Town last March
+- CLM-349-007 approved for course 15-18: Compare the month too.
+- CLM-349-007 approved for course 15-18: Only the town changes.
+- CLM-349-007 approved for course 15-18: Find a change of time too.
+- CLM-349-007 approved for course 15-18: North Town today
+- CLM-349-007 approved for course 15-18: Compare the town too.
+- CLM-349-007 approved for course 15-18: Only the date changes.
+- CLM-349-007 approved for course 15-18: Find a change of place too.
+- CLM-349-007 approved for course 15-18: South Town today
+- CLM-349-007 approved for course 15-18: Both details conflict with the archive. The old clip cannot establish whether the road is open now.
+- CLM-349-007 approved for course 15-18: You spot two changes.
+- CLM-349-007 approved for course 15-18: The current notice gives a time to check.
+- CLM-349-007 approved for course 15-18: Which record would you check before changing a journey? Correct the caption.
+- CLM-349-007 approved for course 15-18: You’re choosing a clip to audition for a paid dance role. The jump seems to hang in the air. The panel wants normal speed. What do you submit?
+- CLM-349-007 approved for course 15-18: Rehearsal file from Esme
+- CLM-349-007 approved for course 15-18: Here’s your solo from Tuesday, straight from the camera. Filename: solo-tuesday-original.
+- CLM-349-007 approved for course 15-18: Hold the upload until I know the playback speed
+- CLM-349-007 approved for course 15-18: You can compare the clip with the recording before the deadline.
+- CLM-349-007 approved for course 15-18: Your submission stays open.
+- CLM-349-007 approved for course 15-18: You can check the timing against the original.
+- CLM-349-007 approved for course 15-18: Send the file because the name says original
+- CLM-349-007 approved for course 15-18: A filename can stay the same after an edit.
+- CLM-349-007 approved for course 15-18: An altered clip might go in under its old name.
+- CLM-349-007 approved for course 15-18: Compare it with the camera recording.
+- CLM-349-007 approved for course 15-18: Speed it up until the jump looks right
+- CLM-349-007 approved for course 15-18: That would alter the performance you’re being asked to show.
+- CLM-349-007 approved for course 15-18: The edit would change your performance.
+- CLM-349-007 approved for course 15-18: Return to the untouched recording.
+- CLM-349-007 approved for course 15-18: How long was the take?
+- CLM-349-007 approved for course 15-18: Who has the camera file to compare?
+- CLM-349-007 approved for course 15-18: Video competition desk
+- CLM-349-007 approved for course 15-18: Esme
+- CLM-349-007 approved for course 15-18: Esme plays the camera original alongside your copy. The music and movement match at normal speed throughout. Ask the teacher or organiser to check you can submit this recording, and make sure everyone shown agrees.
+- CLM-349-007 approved for course 15-18: Esme lines up both takes.
+- CLM-349-007 approved for course 15-18: You can follow the movement against the music.
+- CLM-349-007 approved for course 15-18: Another applicant who watched the clip
+- CLM-349-007 approved for course 15-18: They can judge the jump by eye, but they don’t have the original.
+- CLM-349-007 approved for course 15-18: Another opinion still leaves the timing uncertain.
+- CLM-349-007 approved for course 15-18: Ask whoever has the original.
+- CLM-349-007 approved for course 15-18: Walk the adult through a trail
+- CLM-349-007 approved for course 15-18: Use the prepared flood cards only. Explain what they support and what remains unknown. What if both places shared one person’s video?
+- CLM-349-007 approved for course 15-18: The two places to check before you believe a clip: who posted it first, and someone who checked the event separately. Two reposts can use one recording.
+- CLM-349-007 approved for course 15-18: Plan: "If a surprising post arrives, then I hold it and check somewhere else."

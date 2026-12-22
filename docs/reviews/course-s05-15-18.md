@@ -1,0 +1,187 @@
+# Course age-group review: s05-15-18
+
+Reviewer: Claude reviewer (Sonnet) s05-15-18
+Author: Claude writer (course thread)
+Date: 2026-12-21
+
+Restated on 22 December 2026 by the course writer from the reviewer's own record, with the claim that holds each line in place of the reviewer's line label. The verdicts and the words are the reviewer's, unchanged. A line held by more than one claim appears once for each.
+
+- CLM-422 approved for course 15-18: What kind of help did the teacher allow?
+- CLM-423 approved for course 15-18: The rules can change from task to task.
+- CLM-428 approved for course 15-18: Whose rules apply to this task?
+- CLM-429 approved for course 15-18: The person who set the task can explain the rules for it.
+- CLM-430 approved for course 15-18: Whose work would be on the page?
+- CLM-431 approved for course 15-18: Doing the thinking yourself lets you show what you have learnt.
+- CLM-745 approved for course 15-18, adults: Adult, ask once. How would you use your test results to show that the whole evaluation is your own work?
+- CLM-2620 approved for course 15-18: Good place to stop for today
+- CLM-2621 approved for course 15-18: Break here
+- CLM-2623 approved for course 15-18: When you come back, the second half starts with one question about the first half.
+- CLM-2625 approved for course 15-18: Welcome back
+- CLM-2628 approved for course 15-18: Already in the phone before today: Design technician and Design course leader.
+- CLM-2628 approved for course 15-18: Already in the phone before today: Business tutor and Business class rep.
+- CLM-3028 approved for course 15-18: Maker check: on a pretend task sheet, cover the line about AI. Ask your partner what they would ask the teacher. Then uncover it.
+- CLM-3094 approved for course 15-18: And before that
+- CLM-6039 approved for course 15-18: In about seven days, open the “Seven days later” page from the paper version together. It’s a new case. We don’t save your practice answers. If you mark this session finished, this browser keeps the session and day.
+- CLM-6140 approved for course 15-18: Leave the link. Find the source yourself and look for the words that back the story.
+- CLM-6292 approved for course 15-18: Check the awarding body’s rules and your task instructions. For permitted JCQ use, name the tool and the date it generated the material.
+- CLM-8424 approved for course 15-18: This is pretend. Keep the app closed. Which words on the sheet tell you what help is allowed?
+- CLM-8425 approved for course 15-18: This is pretend. Keep the app closed. You want help with a school task. How do you find out what is allowed?
+- CLM-8426 rejected: This is pretend. Keep the app closed. Your group is making a poster about rivers. What would you do with each message? Reason: Check 3 (suits the age): a primary-school style group task (a poster about rivers) is shown to 15-18; use a task at this level.
+- CLM-8443 approved for course 15-18: On a fictional practice course your teacher and adult agreed a tool for your age and this task. You used it for spelling and grammar on a made-up paragraph. The course requires a declaration. What goes on the cover sheet?
+- CLM-349-002 approved for course 15-18: You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.
+- CLM-349-002 approved for course 15-18: One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.
+- CLM-349-002 approved for course 15-18: A week later
+- CLM-349-002 approved for course 15-18: Pay
+- CLM-349-002 approved for course 15-18: Leave the offer and start from your notes.
+- CLM-349-003 approved for course 15-18: Check first
+- CLM-349-003 approved for course 15-18: Go ahead
+- CLM-349-003 approved for course 15-18: Leave alone
+- CLM-349-005 approved for course 15-18: Last time
+- CLM-349-005 approved for course 15-18: You hear a second opinion.
+- CLM-349-005 approved for course 15-18: Check with the person responsible.
+- CLM-349-006 approved for course 15-18: From session 3: A post gives a link as its proof. What do you do? Try first, or pass.
+- CLM-349-006 approved for course 15-18: Need a clue? Where could you search for yourself?
+- CLM-349-006 approved for course 15-18: The homework sheet
+- CLM-349-006 approved for course 15-18: That’s the task. Which words say what help you can use?
+- CLM-349-006 approved for course 15-18: Those words name the help. Before using it for real, check with your grown-up that it’s right for your age. Do the thinking yourself.
+- CLM-349-006 approved for course 15-18: That’s the deadline. Which words are about help?
+- CLM-349-006 approved for course 15-18: Can I use AI for this?
+- CLM-349-006 approved for course 15-18: Use only the help that is allowed.
+- CLM-349-006 approved for course 15-18: Read the task sheet.
+- CLM-349-006 approved for course 15-18: Ask the teacher if the sheet doesn’t say.
+- CLM-349-006 approved for course 15-18: Start with what you already have in front of you: the task.
+- CLM-349-006 approved for course 15-18: The teacher says you can use AI to check spellings, not to write the story. Now you know the rule for this task.
+- CLM-349-006 approved for course 15-18: Group project chat
+- CLM-349-006 approved for course 15-18: Your teacher set this app for practice. With your grown-up’s OK on the age rule, you can go ahead.
+- CLM-349-006 approved for course 15-18: Ask the teacher what help is allowed for this poster.
+- CLM-349-006 approved for course 15-18: Ask first
+- CLM-349-006 approved for course 15-18: What would you change in last time’s personal statement prompt? Why?
+- CLM-349-006 approved for course 15-18: Example: "I kept the whole draft out, including the referee’s details."
+- CLM-349-006 approved for course 15-18: The assessed prototype
+- CLM-349-006 approved for course 15-18: Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. Your design qualification depends partly on showing how your prototype changed. A coursemate sends this tip. What’s your next step?
+- CLM-349-006 approved for course 15-18: Studio group
+- CLM-349-006 approved for course 15-18: Give AI your build notes and let it write the evaluation. We’re allowed to use it for planning.
+- CLM-349-006 approved for course 15-18: Submit the generated evaluation with a credit
+- CLM-349-006 approved for course 15-18: A credit won’t show that you made the judgements being assessed.
+- CLM-349-006 approved for course 15-18: The assessor might see the tool’s judgement.
+- CLM-349-006 approved for course 15-18: Set it aside and explain one test result yourself.
+- CLM-349-006 approved for course 15-18: Use its conclusions in my own words
+- CLM-349-006 approved for course 15-18: The reasoning would still come from the tool.
+- CLM-349-006 approved for course 15-18: The wording changes but the conclusion still comes from the tool.
+- CLM-349-006 approved for course 15-18: Return to your own test notes.
+- CLM-349-006 approved for course 15-18: Draft my own evaluation and check the brief
+- CLM-349-006 approved for course 15-18: You can explain which change worked and why you made it.
+- CLM-349-006 approved for course 15-18: Your draft follows your test results.
+- CLM-349-006 approved for course 15-18: You can check where planning help fits.
+- CLM-349-006 approved for course 15-18: Where’s the boundary?
+- CLM-349-006 approved for course 15-18: Who can clarify the assessment conditions?
+- CLM-349-006 approved for course 15-18: Graduate who posted a sample evaluation
+- CLM-349-006 approved for course 15-18: A previous submission can’t tell you this year’s rules.
+- CLM-349-006 approved for course 15-18: An old example might lead you outside this year’s rules.
+- CLM-349-006 approved for course 15-18: Check the current brief.
+- CLM-349-006 approved for course 15-18: Design course leader
+- CLM-349-006 approved for course 15-18: The leader reads the brief. “AI may suggest a timetable only. All evaluation must be your own.” Use your test results to explain one change.
+- CLM-349-006 approved for course 15-18: The leader opens the assessment brief.
+- CLM-349-006 approved for course 15-18: You can ask about planning and evaluation separately.
+- CLM-349-006 approved for course 15-18: Design technician
+- CLM-349-006 approved for course 15-18: The rules for coursework
+- CLM-349-006 approved for course 15-18: Ask your teacher which awarding body and rules cover this task. Where JCQ rules apply, submit only your own work. (Read on jcq.org.uk on 20 Dec 2026. Rules change, so check your school's current rules.)
+- CLM-349-006 approved for course 15-18: Hand in a fixed copy of your prompts and its replies, explain how you used them and include your original if AI changed it. Identify quoted AI wording. Check and cite the original sources yourself.
+- CLM-349-006 approved for course 15-18: JCQ treats AI misuse as malpractice; penalties can include losing marks or disqualification. For Qualifications Scotland assessments, check your subject rules.
+- CLM-349-006 approved for course 15-18: AI makes practice questions for revision, which the teacher said is fine
+- CLM-349-006 approved for course 15-18: That works. The teacher has already said it's fine, so you could also go ahead and note it.
+- CLM-349-006 approved for course 15-18: You might delay a useful practice round.
+- CLM-349-006 approved for course 15-18: Look back at the permission already given.
+- CLM-349-006 approved for course 15-18: Fine
+- CLM-349-006 approved for course 15-18: Yes. Practice, allowed by the person in charge. Answer the first question without help, then check yourself.
+- CLM-349-006 approved for course 15-18: A practice question is ready.
+- CLM-349-006 approved for course 15-18: You can answer it without help.
+- CLM-349-006 approved for course 15-18: Don't
+- CLM-349-006 approved for course 15-18: That works. You can practise on paper or stop here.
+- CLM-349-006 approved for course 15-18: A chance to test your recall could pass.
+- CLM-349-006 approved for course 15-18: You can practise on paper or stop here.
+- CLM-349-006 approved for course 15-18: AI suggests a structure for coursework; the teacher hasn't said anything about AI
+- CLM-349-006 approved for course 15-18: Ask the teacher first
+- CLM-349-006 approved for course 15-18: Yes. Assessed work, no permission yet. Write your question: "May I use AI to suggest a structure?"
+- CLM-349-006 approved for course 15-18: Your outline stays open.
+- CLM-349-006 approved for course 15-18: You can ask specifically about structure.
+- CLM-349-006 approved for course 15-18: Let’s try that choice again. It's assessed work, and you don't have permission yet.
+- CLM-349-006 approved for course 15-18: An unapproved outline could shape the whole assignment.
+- CLM-349-006 approved for course 15-18: Set it aside and check the brief.
+- CLM-349-006 approved for course 15-18: Fine, and record it
+- CLM-349-006 approved for course 15-18: Recording is good, but you need permission first. Ask the teacher, then record.
+- CLM-349-006 approved for course 15-18: Your log might record help the teacher never allowed.
+- CLM-349-006 approved for course 15-18: Check permission before using the outline.
+- CLM-349-006 approved for course 15-18: The teacher allowed AI for research; you used it to find sources for coursework
+- CLM-349-006 approved for course 15-18: Allowed, but there's one more thing to do.
+- CLM-349-006 approved for course 15-18: You might lose track of how you found a source.
+- CLM-349-006 approved for course 15-18: Record the help and check each source yourself.
+- CLM-349-006 approved for course 15-18: The teacher allowed it for research. Check the awarding body’s rules and the task instructions too.
+- CLM-349-006 approved for course 15-18: You could miss a permitted starting point.
+- CLM-349-006 approved for course 15-18: Check the research rule and keep a record.
+- CLM-349-006 approved for course 15-18: Yes, if the awarding body’s rules and the task instructions allow it too. Name the tool and the date it generated the material, keep a fixed copy of your prompts and its replies, and check and cite each source yourself.
+- CLM-349-006 approved for course 15-18: You can trace the suggestions back to the tool.
+- CLM-349-006 approved for course 15-18: There’s a record to compare with the originals.
+- CLM-349-006 approved for course 15-18: "I'll write your coursework for you, £40, no one will know"
+- CLM-349-006 approved for course 15-18: Let’s try that choice again. The work must be yours.
+- CLM-349-006 approved for course 15-18: Yes. JCQ rules require the work you hand in to be your own. Ask your teacher what help you can get.
+- CLM-349-006 approved for course 15-18: Your work stays yours to explain.
+- CLM-349-006 approved for course 15-18: You can seek help within the course rules.
+- CLM-349-006 approved for course 15-18: Message the seller to ask what it covers
+- CLM-349-006 approved for course 15-18: Let’s try that choice again. Replying keeps the chat going with someone selling work you must do yourself. Leave the offer and ask your teacher for real help.
+- CLM-349-006 approved for course 15-18: The seller sends a longer message and a price list.
+- CLM-349-006 approved for course 15-18: You can ask your teacher for real help.
+- CLM-349-006 approved for course 15-18: Spelling and grammar
+- CLM-349-006 approved for course 15-18: I used [tool] on [date] to check spelling and grammar. I decided which corrections to make.
+- CLM-349-006 approved for course 15-18: Both permitted uses are recorded.
+- CLM-349-006 approved for course 15-18: The reader sees the help you used.
+- CLM-349-006 approved for course 15-18: Your own decisions are clear.
+- CLM-349-006 approved for course 15-18: I checked my own draft before handing it in.
+- CLM-349-006 approved for course 15-18: Which tool helped?
+- CLM-349-006 approved for course 15-18: The reader sees only your part.
+- CLM-349-006 approved for course 15-18: Name both checks.
+- CLM-349-006 approved for course 15-18: I used [tool] on [date] to check spelling only.
+- CLM-349-006 approved for course 15-18: Let’s try that choice again. What else did the tool check?
+- CLM-349-006 approved for course 15-18: The declaration misses grammar.
+- CLM-349-006 approved for course 15-18: Correct it before submission.
+- CLM-349-006 approved for course 15-18: Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. Your college is grading a live business pitch. You have one evening to rehearse. What do you do?
+- CLM-349-006 approved for course 15-18: Pitch partner
+- CLM-349-006 approved for course 15-18: The college AI tool can play a sceptical investor. Shall we get it to challenge our costs?
+- CLM-349-006 approved for course 15-18: Let it rewrite the cost slide first
+- CLM-349-006 approved for course 15-18: The figures and the argument are part of your pitch.
+- CLM-349-006 approved for course 15-18: The slide might hide a gap in your figures.
+- CLM-349-006 approved for course 15-18: Return to the calculation and explain it aloud.
+- CLM-349-006 approved for course 15-18: Drop the rehearsal altogether because AI came up
+- CLM-349-006 approved for course 15-18: You can still challenge each other’s figures.
+- CLM-349-006 approved for course 15-18: You might miss a chance to spot a mistake.
+- CLM-349-006 approved for course 15-18: Question each other about one cost.
+- CLM-349-006 approved for course 15-18: Find out which rehearsal help the course permits
+- CLM-349-006 approved for course 15-18: There’s a difference between facing a question and having a tool answer it.
+- CLM-349-006 approved for course 15-18: Your figures stay in your hands.
+- CLM-349-006 approved for course 15-18: You can check what sort of rehearsal is allowed.
+- CLM-349-006 approved for course 15-18: What’s allowed in rehearsal?
+- CLM-349-006 approved for course 15-18: Whose answer applies to your pitch?
+- CLM-349-006 approved for course 15-18: Business tutor
+- CLM-349-006 approved for course 15-18: Your tutor says, “Practice questions are allowed. Log the tool use and answer from your own calculations.” Rehearse explaining where your costs came from.
+- CLM-349-006 approved for course 15-18: Your tutor checks the rehearsal rules.
+- CLM-349-006 approved for course 15-18: You can plan how to practise the pitch.
+- CLM-349-006 approved for course 15-18: Tool provider’s training line
+- CLM-349-006 approved for course 15-18: The provider knows the features. Your course sets the assessment rules.
+- CLM-349-006 approved for course 15-18: The trainer demonstrates a feature without knowing your brief.
+- CLM-349-006 approved for course 15-18: Ask the course tutor instead.
+- CLM-349-006 approved for course 15-18: Business class rep
+- CLM-349-006 approved for course 15-18: Tell the adult
+- CLM-349-006 approved for course 15-18: Teach the adult your school's rule, or the question you'll ask the teacher tomorrow. Then finish: "If a coursework task doesn't mention AI, then I ____."
+- CLM-349-006 approved for course 15-18: Example: "For my history coursework, may I use AI to suggest sources?"
+- CLM-349-006 approved for course 15-18: Plan: "If a coursework task doesn't mention AI, then I ask the teacher before I use it."
+- CLM-349-006 approved for course 15-18: Before using AI on coursework
+- CLM-349-006 approved for course 15-18: My rule: for coursework I ask my teacher which awarding body and rules cover the task. Where JCQ rules apply, I submit only my own work. For allowed use, I hand in the tool name, date, prompts and replies in a fixed form such as screenshots, explain how I used them, and include my original if AI changed my work. I identify any AI text I used directly, and check and cite the original sources myself.
+- CLM-349-006 approved for course 15-18: For Qualifications Scotland assessments, check your subject rules first. Tell your teacher about any permitted AI use and explain how you used it. Check the answer for mistakes and bias. Use reliable published sources. Don’t list the chatbot as a source.
+- CLM-349-006 approved for course 15-18: If a coursework task doesn't mention AI, then I ask the teacher before I use it.
+- CLM-349-021 rejected: Write a story about winter. Use the class app to practise. Hand it in on Friday. Reason: Check 3 (suits the age): a primary-school style task ('a story about winter', 'the class app') is shown to 15-18; use a coursework or revision example at this level.
+- CLM-349-022 rejected: Write a story about winter. Reason: Check 3 (suits the age): a primary-school style task ('a story about winter', 'the class app') is shown to 15-18; use a coursework or revision example at this level.
+- CLM-349-023 rejected: Use the class app to practise. Reason: Check 3 (suits the age): a primary-school style task ('a story about winter', 'the class app') is shown to 15-18; use a coursework or revision example at this level.
+- CLM-349-024 rejected: Hand it in on Friday. Reason: Check 3 (suits the age): a primary-school style task ('a story about winter', 'the class app') is shown to 15-18; use a coursework or revision example at this level.
+- CLM-349-025 rejected: Your teacher’s class page says: practise your spellings on the class app tonight. Reason: Check 3 (suits the age): practising spellings on a class app is a primary-school situation, shown here to 15-18.
+- CLM-349-026 rejected: A group member asks if you can get AI to write the poster title. Reason: Check 3 (suits the age): a primary-school style group task (a poster about rivers) is shown to 15-18; use a task at this level.
+- CLM-349-027 rejected: Someone you don’t know offers to make the whole poster for you, for money. Reason: Check 3 (suits the age): a primary-school style group task (a poster about rivers) is shown to 15-18; use a task at this level.

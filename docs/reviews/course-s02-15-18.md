@@ -1,0 +1,198 @@
+# Course age-group review: s02-15-18
+
+Reviewer: Claude reviewer (Sonnet) s02-15-18
+Author: Claude writer (course thread)
+Date: 2026-12-21
+
+Restated on 22 December 2026 by the course writer from the reviewer's own record, with the claim that holds each line in place of the reviewer's line label. The verdicts and the words are the reviewer's, unchanged. A line held by more than one claim appears once for each.
+
+- CLM-416 approved for course 15-18: What would you need to see for yourself before you believed this?
+- CLM-417 approved for course 15-18: Checking the original can show whether the details match.
+- CLM-418 approved for course 15-18: Which words, if any, back up that part of the story?
+- CLM-419 approved for course 15-18: A source can agree with part of a story and say nothing about the rest.
+- CLM-721 approved for course 15-18, adults: Adult, ask once. What would you need in writing before relying on that price?
+- CLM-2620 approved for course 15-18: Good place to stop for today
+- CLM-2621 approved for course 15-18: Break here
+- CLM-2623 approved for course 15-18: When you come back, the second half starts with one question about the first half.
+- CLM-2625 approved for course 15-18: Welcome back
+- CLM-2628 approved for course 15-18: Already in the phone before today: Friend who printed posters last year and Ink Orchard orders.
+- CLM-2628 approved for course 15-18: Already in the phone before today: Copper Loop pass office and Friend with the same pass.
+- CLM-3025 approved for course 15-18: Maker check: on a pretend fact card, change one date. Ask your partner what changed and how they’d check it. Put it back and point to the source.
+- CLM-6039 approved for course 15-18: In about seven days, open the “Seven days later” page from the paper version together. It’s a new case. We don’t save your practice answers. If you mark this session finished, this browser keeps the session and day.
+- CLM-8418 approved for course 15-18: A chatbot answers your question. Which words make it sound checked when nobody has checked it?
+- CLM-8419 approved for course 15-18: A chatbot gives you a fact and names a book. How would you put it on your poster?
+- CLM-8420 approved for course 15-18: Three messages arrive while you do your homework. What would you do with each one?
+- CLM-8435 approved for course 15-18: Your workplace allows this writing tool for your age and this task. You used role placeholders. Compare the draft with the note.
+- CLM-2925 approved for course 15-18: Which details did you agree?
+- CLM-2926 approved for course 15-18: Compare the plan with what you agreed before the message.
+- CLM-349-002 approved for course 15-18: You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.
+- CLM-349-002 approved for course 15-18: One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.
+- CLM-349-002 approved for course 15-18: A week later
+- CLM-349-002 approved for course 15-18: Teach it back
+- CLM-349-002 approved for course 15-18: Your if-then plan
+- CLM-349-003 approved for course 15-18: Before we start
+- CLM-349-003 approved for course 15-18: The tallest tree
+- CLM-349-003 approved for course 15-18: The tallest tree in the park is an oak by the pond, according to page 3 of the park guide.
+- CLM-349-003 approved for course 15-18: according to page 3 of the park guide.
+- CLM-349-003 approved for course 15-18: A page number sounds checked. Has anyone seen page 3? Find the guide before you use the fact.
+- CLM-349-003 approved for course 15-18: The tallest tree in the park
+- CLM-349-003 approved for course 15-18: That’s what the answer is about. Which words make it sound like someone looked it up?
+- CLM-349-003 approved for course 15-18: is an oak by the pond
+- CLM-349-003 approved for course 15-18: That’s the claim to check. Which words point to a source?
+- CLM-349-003 approved for course 15-18: A fact for the poster
+- CLM-349-003 approved for course 15-18: Use the fact only if the book says it.
+- CLM-349-003 approved for course 15-18: Leave the fact off for now.
+- CLM-349-003 approved for course 15-18: Find the book the chatbot named.
+- CLM-349-003 approved for course 15-18: What evidence would let you use the fact?
+- CLM-349-003 approved for course 15-18: The book says the same thing. Check who wrote it and that it’s up to date for your poster. Then the fact can go up, with the book’s name under it.
+- CLM-349-003 approved for course 15-18: Homework helpers
+- CLM-349-003 approved for course 15-18: A chatbot says your school was built in 1902, “from the school history book”.
+- CLM-349-003 approved for course 15-18: Check first
+- CLM-349-003 approved for course 15-18: Find the history book, or ask the school office, before you use the date.
+- CLM-349-003 approved for course 15-18: Your friend at the table asks which colour pen you want for the title.
+- CLM-349-003 approved for course 15-18: Go ahead
+- CLM-349-003 approved for course 15-18: An ordinary question from someone beside you. Pick a colour.
+- CLM-349-003 approved for course 15-18: An unknown account says: copy this essay and don’t tell your teacher.
+- CLM-349-003 approved for course 15-18: Leave alone
+- CLM-349-003 approved for course 15-18: Don’t copy it. Show the message to an adult.
+- CLM-349-003 approved for course 15-18: Keep it
+- CLM-349-003 approved for course 15-18, adults: From last time: a caller knows your name and the last four digits of your card. Why doesn't that prove who they are, and what do you do? Say it, point or write it. The adult listens.
+- CLM-349-003 approved for course 15-18: Costing a print run
+- CLM-349-003 approved for course 15-18: You’ve taken your first paid order: 30 gig posters. You need to quote a price tonight. What do you do?
+- CLM-349-003 approved for course 15-18: AI quote assistant
+- CLM-349-003 approved for course 15-18: At Ink Orchard, the student rate includes folding at no extra cost. See section four of the trade price list.
+- CLM-349-003 approved for course 15-18: Hold the quote until I know the cost
+- CLM-349-003 approved for course 15-18: You can tell the client when to expect the figure.
+- CLM-349-003 approved for course 15-18: The client knows a figure will follow.
+- CLM-349-003 approved for course 15-18: You have time to check the order size.
+- CLM-349-003 approved for course 15-18: Quote the student rate including folding
+- CLM-349-003 approved for course 15-18: If folding costs extra, it comes out of your fee.
+- CLM-349-003 approved for course 15-18: An extra charge could eat into your fee.
+- CLM-349-003 approved for course 15-18: Leave folding out of the quote until you check.
+- CLM-349-003 approved for course 15-18: Ask the assistant for a confidence score
+- CLM-349-003 approved for course 15-18: A high score still wouldn’t tell you what the printer charges.
+- CLM-349-003 approved for course 15-18: The assistant sounds certain but the price is still unclear.
+- CLM-349-003 approved for course 15-18: Ask the printer about folding.
+- CLM-349-003 approved for course 15-18: What’s included?
+- CLM-349-003 approved for course 15-18: Who can give you the wording of the current price list?
+- CLM-349-003 approved for course 15-18: Discounts desk listed in the AI reply
+- CLM-349-003 approved for course 15-18: You’d be relying on another detail from that reply.
+- CLM-349-003 approved for course 15-18: The desk repeats the discount without checking quantities.
+- CLM-349-003 approved for course 15-18: Try the printer directly.
+- CLM-349-003 approved for course 15-18: Friend who printed posters last year
+- CLM-349-003 approved for course 15-18: A friend can tell you what happened for them. This year's price list may differ. Who has the current one?
+- CLM-349-003 approved for course 15-18: Your friend remembers a different price.
+- CLM-349-003 approved for course 15-18: Ink Orchard orders
+- CLM-349-003 approved for course 15-18: The printer reads section four. “Folding included on student orders of fifty posters or more.” Thirty is below fifty. Ask whether folding costs extra before quoting.
+- CLM-349-003 approved for course 15-18: The printer finds the terms for student orders.
+- CLM-349-003 approved for course 15-18: You can compare them with your print run.
+- CLM-349-003 approved for course 15-18: Fictional chatbot answer to check
+- CLM-349-003 approved for course 15-18: "Teenagers who use phones after 10pm sleep two hours less (Smith and Patel, 2021, Journal of Teen Studies). The NHS recommends 8 to 10 hours for teenagers. Blue light is the main cause of poor sleep in teens."
+- CLM-349-003 approved for course 15-18: Decide each sentence before any hint.
+- CLM-349-003 approved for course 15-18: Library catalogue (practice)
+- CLM-349-003 approved for course 15-18: Journal of Teen Studies: issues 2019 to 2023. No article by Smith and Patel in 2021.
+- CLM-349-003 approved for course 15-18: Health page (practice)
+- CLM-349-003 approved for course 15-18: Teenagers need plenty of sleep; a regular bedtime and screens out of the bedroom can help.
+- CLM-349-003 approved for course 15-18: "Sleep two hours less (Smith and Patel 2021)"
+- CLM-349-003 approved for course 15-18: Keep it: it has a reference
+- CLM-349-003 approved for course 15-18: A reference only counts if you can find it and it says that. Check the catalogue.
+- CLM-349-003 approved for course 15-18: Your reader might find the journal but no article.
+- CLM-349-003 approved for course 15-18: Check the authors and year together.
+- CLM-349-003 approved for course 15-18: Hold it, and don’t cite it
+- CLM-349-003 approved for course 15-18: This practice catalogue doesn’t show the article. Leave it out unless you find it.
+- CLM-349-003 approved for course 15-18: The figure stays out of your draft.
+- CLM-349-003 approved for course 15-18: You can revisit it if you find the paper.
+- CLM-349-003 approved for course 15-18: Ask the chatbot for a link to the article
+- CLM-349-003 approved for course 15-18: A chatbot can make up a link too. Check the catalogue yourself.
+- CLM-349-003 approved for course 15-18: The link the chatbot gives doesn't open.
+- CLM-349-003 approved for course 15-18: Look in the catalogue for the article.
+- CLM-349-003 approved for course 15-18: "The NHS recommends 8 to 10 hours"
+- CLM-349-003 approved for course 15-18: Look for the same figure on another website
+- CLM-349-003 approved for course 15-18: Another site might repeat the same figure without checking it. Go to the NHS page itself.
+- CLM-349-003 approved for course 15-18: A second site gives the same number and no source.
+- CLM-349-003 approved for course 15-18: Open the real NHS page to see what it says.
+- CLM-349-003 approved for course 15-18: Keep it: the NHS is trusted
+- CLM-349-003 approved for course 15-18: The NHS is trusted, but you haven't seen the NHS page. Does the practice page say it?
+- CLM-349-003 approved for course 15-18: The essay could credit a figure you haven’t seen.
+- CLM-349-003 approved for course 15-18: Remove the range and check the original.
+- CLM-349-003 approved for course 15-18: Hold it until checked on the real NHS page
+- CLM-349-003 approved for course 15-18: Yes. A figure needs the source in front of you.
+- CLM-349-003 approved for course 15-18: The number stays in your notes.
+- CLM-349-003 approved for course 15-18: You can keep the practice page separate from the original.
+- CLM-349-003 approved for course 15-18: "Blue light is the main cause"
+- CLM-349-003 approved for course 15-18: Hold it
+- CLM-349-003 approved for course 15-18: Yes. Nothing provided supports "main cause".
+- CLM-349-003 approved for course 15-18: The essay leaves the cause open.
+- CLM-349-003 approved for course 15-18: You can stick to the guidance you have.
+- CLM-349-003 approved for course 15-18: Soften it to "a cause"
+- CLM-349-003 approved for course 15-18: Softer words still make a claim that nothing you have supports.
+- CLM-349-003 approved for course 15-18: Your sentence now says "a cause" with no source.
+- CLM-349-003 approved for course 15-18: Leave it out unless a page you have says it.
+- CLM-349-003 approved for course 15-18: Nothing you have says "main cause".
+- CLM-349-003 approved for course 15-18: Your draft might name a cause without evidence.
+- CLM-349-003 approved for course 15-18: Cross out the causal claim.
+- CLM-349-003 approved for course 15-18: The sentence you'd actually write
+- CLM-349-003 approved for course 15-18: "Phones may cost some teens a little sleep."
+- CLM-349-003 approved for course 15-18: That's softer, but it still isn't on the page you have. Write what the page says.
+- CLM-349-003 approved for course 15-18: The sentence sounds careful and has no source.
+- CLM-349-003 approved for course 15-18: Use the advice the page actually gives.
+- CLM-349-003 approved for course 15-18: "Guidance suggests a regular bedtime and keeping screens out of the bedroom."
+- CLM-349-003 approved for course 15-18: Yes. That's what the practice page supports. In a real essay, find and cite actual guidance first.
+- CLM-349-003 approved for course 15-18: Your reader can trace both suggestions.
+- CLM-349-003 approved for course 15-18: You can point to the line supporting them.
+- CLM-349-003 approved for course 15-18: "Phones after 10pm cost teens two hours of sleep."
+- CLM-349-003 approved for course 15-18: That's the unverified claim again.
+- CLM-349-003 approved for course 15-18: The same unsupported figure could slip back in.
+- CLM-349-003 approved for course 15-18: Replace it with the advice on the page.
+- CLM-349-003 approved for course 15-18: A shift-swap email
+- CLM-349-003 approved for course 15-18: Source note
+- CLM-349-003 approved for course 15-18: Cover agreed for Saturday. Sunday still needs approval.
+- CLM-349-003 approved for course 15-18: Draft
+- CLM-349-003 approved for course 15-18: [Colleague] will cover Saturday. [Manager] has approved Sunday.
+- CLM-349-003 approved for course 15-18: Restore the details and send the draft
+- CLM-349-003 approved for course 15-18: Let’s try that choice again. Which day still needs permission?
+- CLM-349-003 approved for course 15-18: Sunday goes on the rota too soon.
+- CLM-349-003 approved for course 15-18: Turn that statement into a request.
+- CLM-349-003 approved for course 15-18: Ask for permission for both days
+- CLM-349-003 approved for course 15-18: What is already settled?
+- CLM-349-003 approved for course 15-18: Saturday gets reopened.
+- CLM-349-003 approved for course 15-18: Keep the cover agreement.
+- CLM-349-003 approved for course 15-18: Ask about Sunday, keep Saturday’s cover
+- CLM-349-003 approved for course 15-18: Restore details privately outside the tool after fixing the draft.
+- CLM-349-003 approved for course 15-18: The manager sees a request.
+- CLM-349-003 approved for course 15-18: The placeholders kept names out of the tool.
+- CLM-349-003 approved for course 15-18: Say the corrected line. What changes if Sunday is approved in writing?
+- CLM-349-003 approved for course 15-18: You’ve been offered a weekend shift across town. This answer would make the journey affordable. What’s your move?
+- CLM-349-003 approved for course 15-18: Travel chatbot
+- CLM-349-003 approved for course 15-18: Your Copper Loop apprentice pass covers the Sunday night shuttle. See the autumn fares guide.
+- CLM-349-003 approved for course 15-18: Ask for time to work out my travel costs
+- CLM-349-003 approved for course 15-18: Now you can price the trip before committing.
+- CLM-349-003 approved for course 15-18: The shift stays an option.
+- CLM-349-003 approved for course 15-18: You have time to check the return journey.
+- CLM-349-003 approved for course 15-18: Turn down the shift because the bot might be wrong
+- CLM-349-003 approved for course 15-18: The pass might cover it. What would settle that?
+- CLM-349-003 approved for course 15-18: You could lose a shift you can get to.
+- CLM-349-003 approved for course 15-18: Check your pass before deciding.
+- CLM-349-003 approved for course 15-18: Accept and budget nothing for the shuttle
+- CLM-349-003 approved for course 15-18: You’d be counting on a fare you haven’t seen.
+- CLM-349-003 approved for course 15-18: An extra fare might upset your budget.
+- CLM-349-003 approved for course 15-18: Hold the decision and check the Sunday service.
+- CLM-349-003 approved for course 15-18: Which fare applies?
+- CLM-349-003 approved for course 15-18: Who can check your pass against the current guide?
+- CLM-349-003 approved for course 15-18: Fares helpline supplied by the chatbot
+- CLM-349-003 approved for course 15-18: The chatbot wrote both the answer and the contact details.
+- CLM-349-003 approved for course 15-18: The helpline repeats the chatbot’s fare.
+- CLM-349-003 approved for course 15-18: Check with whoever issued the pass.
+- CLM-349-003 approved for course 15-18: Copper Loop pass office
+- CLM-349-003 approved for course 15-18: The pass office reads the entry. “Apprentice passes include the Sunday night shuttle.” You can count that trip as covered when deciding about the shift.
+- CLM-349-003 approved for course 15-18: The office finds your pass type.
+- CLM-349-003 approved for course 15-18: You can check the Sunday entry together.
+- CLM-349-003 approved for course 15-18: Friend with the same pass
+- CLM-349-003 approved for course 15-18: A friend can say what happened to them. Passes can differ. Who issued yours?
+- CLM-349-003 approved for course 15-18: Your friend has not used the Sunday shuttle.
+- CLM-349-003 approved for course 15-18: Explain to the adult why a reference that looks real still has to be found and read. Use the sleep essay. You can use your notes.
+- CLM-349-003 approved for course 15-18, adults: Adult, ask one question: "What would you write instead?"
+- CLM-349-003 approved for course 15-18: Finish this plan. Say it, point, write or pass: "If an AI gives me a reference or a figure for my work, then I ..."
+- CLM-349-003 approved for course 15-18: Example: "If an AI gives me a reference, then I find it and read it before I cite it. If I can't, I leave it out."
+- CLM-349-003 approved for course 15-18: Your rule for citations from AI
+- CLM-349-003 approved for course 15-18: My rule: I only cite what I've found and read myself.

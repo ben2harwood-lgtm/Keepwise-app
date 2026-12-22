@@ -1,0 +1,208 @@
+# Course age-group review: s06-12-14
+
+Reviewer: Claude reviewer (Sonnet) s06-12-14
+Author: Claude writer (course thread)
+Date: 2026-12-21
+
+Restated on 22 December 2026 by the course writer from the reviewer's own record, with the claim that holds each line in place of the reviewer's line label. The verdicts and the words are the reviewer's, unchanged. A line held by more than one claim appears once for each.
+
+- CLM-416 approved for course 12-14: What would you need to see for yourself before you believed this?
+- CLM-417 approved for course 12-14: Checking the original can show whether the details match.
+- CLM-436 approved for course 12-14: What do you know so far about where this came from?
+- CLM-437 approved for course 12-14: A picture or clip alone may not tell you how it was made or changed.
+- CLM-438 approved for course 12-14: Where and when did this first appear?
+- CLM-439 approved for course 12-14: An old post can look new when someone shares it again.
+- CLM-253 approved for course 12-14: Someone sends a picture for your display. Which words push you to share quickly?
+- CLM-254 approved for course 12-14: A photo for the show programme seems to have two moons. How will you decide what to call it?
+- CLM-255 approved for course 12-14: You’re helping to choose pictures. What would you do with each request?
+- CLM-752 approved for course 12-14, adults: Adult, ask once. What would you tell someone who thinks the mural is finished?
+- CLM-2620 approved for course 12-14: Good place to stop for today
+- CLM-2621 approved for course 12-14: Break here
+- CLM-2623 approved for course 12-14: When you come back, the second half starts with one question about the first half.
+- CLM-2625 approved for course 12-14: Welcome back
+- CLM-2628 approved for course 12-14: Already in the phone before today: Wall owner and Zali.
+- CLM-2628 approved for course 12-14: Already in the phone before today: Pip and Team referee.
+- CLM-3094 approved for course 12-14: And before that
+- CLM-6039 approved for course 12-14: In about seven days, open the “Seven days later” page from the paper version together. It’s a new case. We don’t save your practice answers. If you mark this session finished, this browser keeps the session and day.
+- CLM-8445 approved for course 12-14: Which caption conflicts with this earlier copy? Point to the record before explaining.
+- CLM-349-002 approved for course 12-14: You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.
+- CLM-349-002 approved for course 12-14: One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.
+- CLM-349-002 approved for course 12-14: A week later
+- CLM-349-002 approved for course 12-14: Fresh case
+- CLM-349-003 approved for course 12-14: Check first
+- CLM-349-003 approved for course 12-14: Go ahead
+- CLM-349-003 approved for course 12-14: Leave alone
+- CLM-349-003 approved for course 12-14: Hold it
+- CLM-349-005 approved for course 12-14: Last time
+- CLM-349-005 approved for course 12-14: You hear a second opinion.
+- CLM-349-005 approved for course 12-14: Check with the person responsible.
+- CLM-349-007 approved for course 12-14: Example: "For this task, may I use AI to do this one thing?"
+- CLM-349-007 approved for course 12-14: From session 4: An AI app asks for something private. What do you do? Try first, or pass.
+- CLM-349-007 approved for course 12-14: Need a clue? What could go in its place?
+- CLM-349-007 approved for course 12-14: A picture for the show
+- CLM-349-007 approved for course 12-14: Look at these lights. It’s our stage. Share it this second!
+- CLM-349-007 approved for course 12-14: Look at these lights.
+- CLM-349-007 approved for course 12-14: That tells you where to look. Which words rush the decision?
+- CLM-349-007 approved for course 12-14: Share it this second!
+- CLM-349-007 approved for course 12-14: That leaves no time to ask who took the picture. Hold it while you check.
+- CLM-349-007 approved for course 12-14: It’s our stage.
+- CLM-349-007 approved for course 12-14: That names a place. Which words give you a deadline?
+- CLM-349-007 approved for course 12-14: Two moons over the stage
+- CLM-349-007 approved for course 12-14: Ask the photographer for the original.
+- CLM-349-007 approved for course 12-14: Compare the two pictures before choosing a label.
+- CLM-349-007 approved for course 12-14: Hold the photo back.
+- CLM-349-007 approved for course 12-14: What could tell you whether the photo changed?
+- CLM-349-007 approved for course 12-14: The original shows one moon. The photographer added the other for fun. Ask before using it and label it as an edit.
+- CLM-349-007 approved for course 12-14: Pictures for the programme
+- CLM-349-007 approved for course 12-14: An unknown sender asks you to remove the artist’s name and say you drew the cover.
+- CLM-349-007 approved for course 12-14: Keep the artist’s name in place and show the request to an adult.
+- CLM-349-007 approved for course 12-14: Three people send the same photo of a broken stage. Can you tell everyone the show is off?
+- CLM-349-007 approved for course 12-14: Three copies can come from one photo. Ask the organiser on a number you already have.
+- CLM-349-007 approved for course 12-14: The artist sitting with you sends the drawing you just watched them finish. Do you like the new colours?
+- CLM-349-007 approved for course 12-14: You saw the drawing being made. It’s fine to tell the artist what you like.
+- CLM-349-007 approved for course 12-14: Last time you had a school task. What decided how you could use AI? Why?
+- CLM-349-007 approved for course 12-14: The school mural
+- CLM-349-007 approved for course 12-14: You run the art club feed. A picture shows a huge octopus painted across the school roof. How do you caption it?
+- CLM-349-007 approved for course 12-14: Art club inbox
+- CLM-349-007 approved for course 12-14: Our new rooftop mural is finished! Picture by Zali.
+- CLM-349-007 approved for course 12-14: Call it a photo of the finished mural
+- CLM-349-007 approved for course 12-14: The picture could show a plan for the roof.
+- CLM-349-007 approved for course 12-14: People might look for paint on the roof.
+- CLM-349-007 approved for course 12-14: Hold the post and check what Zali made.
+- CLM-349-007 approved for course 12-14: Leave the post in drafts for now
+- CLM-349-007 approved for course 12-14: You can find out what Zali made before choosing the caption.
+- CLM-349-007 approved for course 12-14: The caption is still yours to change.
+- CLM-349-007 approved for course 12-14: You have time to check with the artist.
+- CLM-349-007 approved for course 12-14: Label it an AI picture
+- CLM-349-007 approved for course 12-14: An unusual subject doesn’t tell you how the picture was made.
+- CLM-349-007 approved for course 12-14: A drawing might get the wrong credit.
+- CLM-349-007 approved for course 12-14: Ask how the image was made.
+- CLM-349-007 approved for course 12-14: How was the picture made?
+- CLM-349-007 approved for course 12-14: Who do you ask about the roof?
+- CLM-349-007 approved for course 12-14: Zali
+- CLM-349-007 approved for course 12-14: Zali says, “I drew the octopus over a photo to show my idea. We haven’t painted anything.” Call it a design sketch. Keep it in drafts until the teacher or organiser checks we can use the original and the edit here. Ask how to credit the makers. Check everyone shown agrees.
+- CLM-349-007 approved for course 12-14: Zali opens the original picture.
+- CLM-349-007 approved for course 12-14: You can ask about the octopus.
+- CLM-349-007 approved for course 12-14: Fan who reposted the picture
+- CLM-349-007 approved for course 12-14: They saw a copy. Who made the image?
+- CLM-349-007 approved for course 12-14: The fan only has a copy.
+- CLM-349-007 approved for course 12-14: Go back to the person who made it.
+- CLM-349-007 approved for course 12-14: Wall owner
+- CLM-349-007 approved for course 12-14: The four checks
+- CLM-349-007 approved for course 12-14: 1. A famous footballer "announces" a transfer
+- CLM-349-007 approved for course 12-14: Trail
+- CLM-349-007 approved for course 12-14: From an account with an odd name. No sports news outlet has it.
+- CLM-349-007 approved for course 12-14: Forward
+- CLM-349-007 approved for course 12-14: Let’s try that choice again. No trustworthy first source yet.
+- CLM-349-007 approved for course 12-14: A rumour could reach the whole team.
+- CLM-349-007 approved for course 12-14: Pause and look for the original announcement.
+- CLM-349-007 approved for course 12-14: Hold it and check somewhere else
+- CLM-349-007 approved for course 12-14: Yes. That is the routine. Nobody you can trust carries it yet, so keep it out of the chat and look for a separate report.
+- CLM-349-007 approved for course 12-14: The rumour stops with you.
+- CLM-349-007 approved for course 12-14: You can wait for a separate report.
+- CLM-349-007 approved for course 12-14: Tell the chat it's probably fake
+- CLM-349-007 approved for course 12-14: You can't tell yet either way. Hold it and look for who posted it first.
+- CLM-349-007 approved for course 12-14: The chat splits into believers and doubters.
+- CLM-349-007 approved for course 12-14: Say "can't tell yet" and look for the original.
+- CLM-349-007 approved for course 12-14: 2. "SCHOOL CLOSED TOMORROW" with the school crest
+- CLM-349-007 approved for course 12-14: Forwarded twice. Nothing on the school's website.
+- CLM-349-007 approved for course 12-14: Ask in the group chat if it's true
+- CLM-349-007 approved for course 12-14: Asking is fair, but the chat can't settle it. Check the school's own site or ask a teacher.
+- CLM-349-007 approved for course 12-14: Three people say they heard it too.
+- CLM-349-007 approved for course 12-14: Nobody has the school's own word yet.
+- CLM-349-007 approved for course 12-14: Let’s try that choice again. A crest can be copied.
+- CLM-349-007 approved for course 12-14: Families could change plans overnight.
+- CLM-349-007 approved for course 12-14: Leave the post and check with school.
+- CLM-349-007 approved for course 12-14: Check the school's own site or ask a teacher; don't forward
+- CLM-349-007 approved for course 12-14: Yes. The school's own channel is the check.
+- CLM-349-007 approved for course 12-14: The notice stays out of the group chat.
+- CLM-349-007 approved for course 12-14: You can check tomorrow’s plans directly.
+- CLM-349-007 approved for course 12-14: 3. A giant shark beside a ferry
+- CLM-349-007 approved for course 12-14: Reposted thousands of times. No first source.
+- CLM-349-007 approved for course 12-14: Yes. Reposts are copies, not witnesses. Look for who posted it first.
+- CLM-349-007 approved for course 12-14: The ferry picture stays put.
+- CLM-349-007 approved for course 12-14: You can look beyond the reposts.
+- CLM-349-007 approved for course 12-14: Let’s try that choice again. Thousands of reposts isn't a source.
+- CLM-349-007 approved for course 12-14: The shark gains another audience.
+- CLM-349-007 approved for course 12-14: Hold the picture and trace the first post.
+- CLM-349-007 approved for course 12-14: Zoom in to check if the shark is a model
+- CLM-349-007 approved for course 12-14: Looking at the picture alone can't settle it. Who posted it first?
+- CLM-349-007 approved for course 12-14: You zoom in and argue about the fins.
+- CLM-349-007 approved for course 12-14: Look for the first post instead.
+- CLM-349-007 approved for course 12-14: 4. A clip that looks strange
+- CLM-349-007 approved for course 12-14: Odd lighting, jerky. First posted by a named news outlet's own account, which says its reporter filmed it at the scene today.
+- CLM-349-007 approved for course 12-14: Elsewhere
+- CLM-349-007 approved for course 12-14: Two other news outlets report the same event today, with their own reporters' footage.
+- CLM-349-007 approved for course 12-14: Ask a friend what they think
+- CLM-349-007 approved for course 12-14: A friend's guess is a guess. The trail already shows a named first source and independent reports.
+- CLM-349-007 approved for course 12-14: Your friend isn't sure either.
+- CLM-349-007 approved for course 12-14: Look at the first source and the other outlets.
+- CLM-349-007 approved for course 12-14: Hold it: it looks fake
+- CLM-349-007 approved for course 12-14: How it looks doesn't settle it. What does the trail show?
+- CLM-349-007 approved for course 12-14: A real report might get dismissed.
+- CLM-349-007 approved for course 12-14: Compare the other crews’ footage.
+- CLM-349-007 approved for course 12-14: The reports support today’s event
+- CLM-349-007 approved for course 12-14: Separate reporters support the event. I can’t tell whether this clip was edited.
+- CLM-349-007 approved for course 12-14: The different angles fit together.
+- CLM-349-007 approved for course 12-14: You can explain why you trust the report.
+- CLM-349-007 approved for course 12-14: A friend of a friend
+- CLM-349-007 approved for course 12-14: A "photo" of a celebrity at your local supermarket.
+- CLM-349-007 approved for course 12-14: Let’s try that choice again. Who posted it first?
+- CLM-349-007 approved for course 12-14: A rumour about the supermarket could spread.
+- CLM-349-007 approved for course 12-14: Look for the first witness before sharing.
+- CLM-349-007 approved for course 12-14: Yes. Provenance, not pixels. Look for who was there first.
+- CLM-349-007 approved for course 12-14: The sighting stays unconfirmed.
+- CLM-349-007 approved for course 12-14: Nobody needs to act on it yet.
+- CLM-349-007 approved for course 12-14: Reply "lol is that real?"
+- CLM-349-007 approved for course 12-14: A reply won’t tell us where it came from. Hold it and look for who posted it first.
+- CLM-349-007 approved for course 12-14: Others join in with guesses.
+- CLM-349-007 approved for course 12-14: The sighting is still unconfirmed.
+- CLM-349-007 approved for course 12-14: The earlier beach picture
+- CLM-349-007 approved for course 12-14: Public practice image · beach crowd
+- CLM-349-007 approved for course 12-14: Prepared archive result · identical picture shared last August. Capture date unknown.
+- CLM-349-007 approved for course 12-14: Crowds today
+- CLM-349-007 approved for course 12-14: The picture was already online last August.
+- CLM-349-007 approved for course 12-14: You find the earlier copy.
+- CLM-349-007 approved for course 12-14: It cannot show a scene first captured today.
+- CLM-349-007 approved for course 12-14: Shared last August
+- CLM-349-007 approved for course 12-14: Check the posting date.
+- CLM-349-007 approved for course 12-14: The archive agrees.
+- CLM-349-007 approved for course 12-14: Which caption claims a new scene?
+- CLM-349-007 approved for course 12-14: Crowded beach, date unknown
+- CLM-349-007 approved for course 12-14: A posting date needn’t be the day the picture was taken.
+- CLM-349-007 approved for course 12-14: The capture date stays open.
+- CLM-349-007 approved for course 12-14: Look for an incompatible date.
+- CLM-349-007 approved for course 12-14: Give the picture a caption that separates posting from capture.
+- CLM-349-007 approved for course 12-14: You’re picking clips for the end-of-term reel. A ball seems to bounce backwards into a hoop. What do you do?
+- CLM-349-007 approved for course 12-14: Trick shot group
+- CLM-349-007 approved for course 12-14: One take, no edits. Filmed by Pip at break.
+- CLM-349-007 approved for course 12-14: Set it aside until I know how it was filmed
+- CLM-349-007 approved for course 12-14: The bounce alone doesn’t settle whether the clip was reversed.
+- CLM-349-007 approved for course 12-14: The clip waits outside the reel.
+- CLM-349-007 approved for course 12-14: There’s time to see the whole take.
+- CLM-349-007 approved for course 12-14: Put it in the edited clips section
+- CLM-349-007 approved for course 12-14: A surprising bounce can happen on camera too.
+- CLM-349-007 approved for course 12-14: A real trick shot could get the wrong label.
+- CLM-349-007 approved for course 12-14: Look for an unbroken recording.
+- CLM-349-007 approved for course 12-14: Use it as the winning one-take shot
+- CLM-349-007 approved for course 12-14: The caption makes that claim. What backs it up?
+- CLM-349-007 approved for course 12-14: The prize might rest on a caption.
+- CLM-349-007 approved for course 12-14: Check the original take before choosing.
+- CLM-349-007 approved for course 12-14: Can you see the full take?
+- CLM-349-007 approved for course 12-14: Who could show you the recording from before the throw?
+- CLM-349-007 approved for course 12-14: Team referee
+- CLM-349-007 approved for course 12-14: Account running a trick shot poll
+- CLM-349-007 approved for course 12-14: A vote tells you what people think they saw.
+- CLM-349-007 approved for course 12-14: The vote is split.
+- CLM-349-007 approved for course 12-14: Find the person who filmed it.
+- CLM-349-007 approved for course 12-14: Pip
+- CLM-349-007 approved for course 12-14: Pip shows you the continuous original, from setting up the angled board to retrieving the ball. It was a single take. Ask Pip and the teacher to check permission before it goes in the reel, and make sure everyone shown agrees.
+- CLM-349-007 approved for course 12-14: Pip finds the full recording.
+- CLM-349-007 approved for course 12-14: You can follow the ball from start to finish.
+- CLM-349-007 approved for course 12-14: Defend your call
+- CLM-349-007 approved for course 12-14: Pick one post and say it to the adult: "It looked ____, but the trail showed ____, so I decided ____." Then finish: "If a surprising post arrives, then I ____."
+- CLM-349-007 approved for course 12-14: The reports support the event. I can’t tell whether this clip was edited.
+- CLM-349-007 approved for course 12-14: If I have only a repost, I leave it unshared.
+- CLM-349-007 approved for course 12-14: Provenance, not pixels
+- CLM-349-007 approved for course 12-14: How it looks doesn't settle it. Where it came from helps, but it can’t prove a file wasn’t changed. Say what’s still unknown.
+- CLM-349-007 approved for course 12-14: If a surprising post arrives, then I hold it and check somewhere else.

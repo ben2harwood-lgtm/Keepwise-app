@@ -1,0 +1,475 @@
+# Course age-group review: s04-adults
+
+Reviewer: Adults reviewer A4
+Author: Claude writer (course thread)
+Date: 2026-12-21
+
+Restated on 22 December 2026 by the course writer from the reviewer's own record, with the claim that holds each line in place of the reviewer's line label. The verdicts and the words are the reviewer's, unchanged. A line held by more than one claim appears once for each.
+
+- CLM-420 approved for course adults: What does the task really need?
+- CLM-421 approved for course adults: You can get help with the task without giving away private details.
+- CLM-426 approved for course adults: Who already knows the plan?
+- CLM-427 approved for course adults: Someone involved can help without seeing the private details.
+- CLM-700 approved for course adults: Adult, read this example
+- CLM-701 approved for course adults: Finish the check
+- CLM-730 approved for course adults: I’d like a drawing of a dragon. My sketch has my address on the back. I keep it here and describe a green dragon with spotty wings instead.
+- CLM-731 approved for course adults: We want a picture of a pretend shop. I’ve put away the photo of our street. What could we give the drawing tool?
+- CLM-732 approved for course adults: A made-up shop with a stripy roof
+- CLM-733 approved for course adults: The stripes give us a design without telling anyone where we live.
+- CLM-734 approved for course adults: Our street name and house number
+- CLM-735 approved for course adults: Those details point to our home. What could we invent for the picture?
+- CLM-736 approved for course adults: Adult, ask once. What could you describe without copying the chat?
+- CLM-737 approved for course adults: Adult, ask once. How could you arrange a swap while keeping the rota at work?
+- CLM-2606 approved for course adults: A drawing of our own street with the house number left off
+- CLM-2607 approved for course adults: Leaving the number off helps, but a drawing of our street still points to our home. What could we invent instead?
+- CLM-2620 approved for course adults: Good place to stop for today
+- CLM-2621 approved for course adults: Break here
+- CLM-2623 approved for course adults: When you come back, the second half starts with one question about the first half.
+- CLM-2625 approved for course adults: Welcome back
+- CLM-2628 approved for course adults: Already in the phone before today: Parade musician and Parade leader.
+- CLM-2628 approved for course adults: Already in the phone before today: Puppet theatre and Puppet ticket desk.
+- CLM-2628 approved for course adults: Already in the phone before today: Team scorekeeper and Team captain I know from school.
+- CLM-2628 approved for course adults: Already in the phone before today: Auntie Rae and Treasure hunt guest. Auntie Rae is hiding the prize.
+- CLM-2628 approved for course adults: Already in the phone before today: Café supplier and Duty manager.
+- CLM-2628 approved for course adults: Already in the phone before today: Placement coordinator and Placement receptionist.
+- CLM-2937 approved for course adults: If I already typed it in, I stop and tell my grown-up straight away. We ask the service what it can delete. Copies may remain.
+- CLM-2975 approved for course adults: Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead.
+- CLM-3009 approved for course adults: Shared a team list, school name, birthday, address or timetable with someone you don’t know? Stop replying. Tell a trusted adult and the school or organiser now. Report the account in the app. If home is the worry, tell a teacher or another trusted adult.
+- CLM-3027 approved for course adults: Maker check: on paper, hide the made-up school name ‘Moon School’ in a pretend prompt. Point to it and replace it with a blank. Leave everyone’s real details out.
+- CLM-3094 approved for course adults: And before that
+- CLM-6035 approved for course adults: Already uploaded it? Tell your manager or data lead immediately what went where and when. If your bank details might be misused, call your bank now too.
+- CLM-6039 approved for course adults: In about seven days, open the “Seven days later” page from the paper version together. It’s a new case. We don’t save your practice answers. If you mark this session finished, this browser keeps the session and day.
+- CLM-6139 approved for course adults: Find the page. Which words support the fact? Who wrote it and how do they know? Leave it out if you can’t check.
+- CLM-6293 approved for course adults: Already happened? Do the first step now. Help now has the rest.
+- CLM-6294 approved for course adults: Someone can see or control my screen: disconnect that device from the internet now.
+- CLM-6295 rejected: Money: call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Reason: Tells someone to call the bank without the call-back safeguard; if the scam call came to a landline that is their only phone, the line can stay connected to the caller. Add the established call-back line.
+- CLM-6297 approved for course adults: A link: close it. Leave any download closed.
+- CLM-6298 approved for course adults: My photo or ID: tell a trusted adult now.
+- CLM-6299 approved for course adults: Report it: if someone is in danger now, call 999.
+- CLM-6350 approved for course adults: Already sent the list? Tell your grown-up and the parade leader now.
+- CLM-6356 approved for course adults: Still drafting? Clear the unsent text. Already sent or uploaded it? Stop adding details and tell a trusted adult. For school, work or someone else’s records, tell the teacher, manager or data team straight away what went where and when. Don’t send it again, and follow their instructions. For your own chat, ask the service what it can delete. Copies may remain. If a login went in, open that service yourself on a different device you trust. Change the password if you can still sign in, or start account recovery if you can’t.
+- CLM-8422 approved for course adults: This is pretend. Leave the tool closed. For real practice, check the age rule and permission with your grown-up and check what your teacher allows for this task. A story app asks for a photo of your face to make a character. What do you do?
+- CLM-8423 approved for course adults: Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. Three things pop up. What would you do with each one?
+- CLM-8440 approved for course adults: You and your adult have a revision tool allowed for your age and task. Choose the shortest useful prompt for a French food quiz.
+- CLM-349-002 approved for course adults: Pause and try another way.
+- CLM-349-002 approved for course adults: Try the decision again.
+- CLM-349-002 approved for course adults: Explain what made the difference.
+- CLM-349-002 approved for course adults: You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.
+- CLM-349-002 approved for course adults: One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.
+- CLM-349-002 approved for course adults: A week later
+- CLM-349-002 approved for course adults: Teach it back
+- CLM-349-002 approved for course adults: Fresh case
+- CLM-349-003 approved for course adults: Check first
+- CLM-349-003 approved for course adults: Go ahead
+- CLM-349-003 approved for course adults: Leave alone
+- CLM-349-005 approved for course adults: Last time
+- CLM-349-005 approved for course adults: Last time a post made a claim. What did we do next? Why?
+- CLM-349-005 approved for course adults: Example: "We found the club's own list and read the part about paint, to see if it said the same as the poster."
+- CLM-349-005 approved for course adults: From session 2: A chatbot gives you a fact and names a book. What do you do before you use the fact? Try first, or pass.
+- CLM-349-005 approved for course adults: Need a clue? Who wrote the book?
+- CLM-349-005 approved for course adults: A flag for the parade
+- CLM-349-005 approved for course adults: Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. Your grown-up is about to add a file to an AI drawing tool. What do you say?
+- CLM-349-005 approved for course adults: Flag designer
+- CLM-349-005 approved for course adults: Upload the parade team list with everyone’s name and address. I’ll make a flag for your street.
+- CLM-349-005 approved for course adults: “Send the whole list.”
+- CLM-349-005 approved for course adults: That gives the tool everyone’s home address. What does a flag need?
+- CLM-349-005 approved for course adults: The tool would see where everyone lives.
+- CLM-349-005 approved for course adults: Take the list out and try colours.
+- CLM-349-005 approved for course adults: “Leave the file out.”
+- CLM-349-005 approved for course adults: The list stays with your grown-up. What could you use for the design instead?
+- CLM-349-005 approved for course adults: The list stays with your grown-up.
+- CLM-349-005 approved for course adults: You can start with a blank flag.
+- CLM-349-005 approved for course adults: “Just send the page with our team.”
+- CLM-349-005 approved for course adults: That page still has people’s names and addresses.
+- CLM-349-005 approved for course adults: The tool would still get your team’s addresses.
+- CLM-349-005 approved for course adults: Leave that page out too.
+- CLM-349-005 approved for course adults: Who could help with the flag?
+- CLM-349-005 approved for course adults: Who should your grown-up ask what the team needs on its flag?
+- CLM-349-005 approved for course adults: Parade leader
+- CLM-349-005 approved for course adults: The leader says, “We only need green and gold stripes.” You can describe the stripes instead. Nobody’s details need to go in.
+- CLM-349-005 approved for course adults: The leader holds up the team colours.
+- CLM-349-005 approved for course adults: You can picture the stripes.
+- CLM-349-005 approved for course adults: Parade musician
+- CLM-349-005 approved for course adults: You hear a second opinion.
+- CLM-349-005 approved for course adults: Check with the person responsible.
+- CLM-349-005 approved for course adults: Design help
+- CLM-349-005 approved for course adults: We don’t know who is behind that tool. Who knows your team?
+- CLM-349-005 approved for course adults: The tool asks for the file again.
+- CLM-349-005 approved for course adults: Close it and ask someone on your team.
+- CLM-349-005 approved for course adults: The shop stays imaginary.
+- CLM-349-005 approved for course adults: Neighbours could recognise the street.
+- CLM-349-005 approved for course adults: Some things stay with us
+- CLM-349-005 approved for course adults: When a grown-up uses a chatbot with us, what we type often goes to the company that runs it. Settings differ from app to app.
+- CLM-349-005 approved for course adults: So some things stay with us: our full name, our school, where we live, photos of people, and private things.
+- CLM-349-005 approved for course adults: A birthday poem
+- CLM-349-005 approved for course adults: For this practice task your teacher and adult have agreed a tool for your age. Use made-up details. You want help writing a birthday poem. Which card should we send?
+- CLM-349-005 approved for course adults: Card 1
+- CLM-349-005 approved for course adults: Write a poem for my friend Maya Patel who goes to Oakfield Primary and lives on Beech Road.
+- CLM-349-005 approved for course adults: Card 2
+- CLM-349-005 approved for course adults: Write a funny birthday poem for my best friend who loves cats and football.
+- CLM-349-005 approved for course adults: Card 3
+- CLM-349-005 approved for course adults: A photo of the friend's party invitation with the address showing, and "make a poem from this".
+- CLM-349-005 approved for course adults: Let’s try that choice again. Card 1 says who Maya is, her school and her road. The poem doesn't need them.
+- CLM-349-005 approved for course adults: The poem might name Maya’s road.
+- CLM-349-005 approved for course adults: Try just the things she likes.
+- CLM-349-005 approved for course adults: Let’s try that choice again. The invitation shows an address. The poem doesn't need it.
+- CLM-349-005 approved for course adults: The tool would get the party address.
+- CLM-349-005 approved for course adults: Put the invitation away.
+- CLM-349-005 approved for course adults: Yes. Card 2 leaves out her name, school and road. Keep the rest general too, so it can’t point to one person.
+- CLM-349-005 approved for course adults: A cat chases a football in the poem.
+- CLM-349-005 approved for course adults: Maya’s details stay off the page.
+- CLM-349-005 approved for course adults: For this practice task your teacher and adult have agreed a tool for your age. Use made-up details.
+- CLM-349-005 approved for course adults: What we'd type
+- CLM-349-005 approved for course adults: Help me with my spelling: necessary, separate, definitely.
+- CLM-349-005 approved for course adults: Fine to send
+- CLM-349-005 approved for course adults: Yes. Nothing private here. This is a good use.
+- CLM-349-005 approved for course adults: A spelling game begins.
+- CLM-349-005 approved for course adults: Only the practice words go in.
+- CLM-349-005 approved for course adults: Add your name so it can remember you
+- CLM-349-005 approved for course adults: The words don't need your name. Anything that isn't spelling can stay out.
+- CLM-349-005 approved for course adults: Your name goes in with the spelling words.
+- CLM-349-005 approved for course adults: Send only the three words.
+- CLM-349-005 approved for course adults: Don't send it
+- CLM-349-005 approved for course adults: That works. You can practise on paper or ask someone you trust. Point to the practice words. What did we leave out?
+- CLM-349-005 approved for course adults: The words stay on paper.
+- CLM-349-005 approved for course adults: You can practise them another way.
+- CLM-349-005 approved for course adults: The quiz app
+- CLM-349-005 approved for course adults: Make your own quiz! Choose a colour for your quiz. Type your home address to start.
+- CLM-349-005 approved for course adults: Make your own quiz!
+- CLM-349-005 approved for course adults: That tells you what the app does. Which words ask for something about you?
+- CLM-349-005 approved for course adults: Choose a colour for your quiz.
+- CLM-349-005 approved for course adults: A colour says nothing about you. Which words do?
+- CLM-349-005 approved for course adults: Type your home address to start.
+- CLM-349-005 approved for course adults: A story app wants your photo
+- CLM-349-005 approved for course adults: Use a drawing or a made-up character instead.
+- CLM-349-005 approved for course adults: Stop before you upload anything.
+- CLM-349-005 approved for course adults: What does the character really need?
+- CLM-349-005 approved for course adults: A drawing can make a great character and keeps your face off the app. Check it doesn’t show your name, school badge or street.
+- CLM-349-005 approved for course adults: Before you type
+- CLM-349-005 approved for course adults: The chatbot asks for your full name and school “so it can help you better”.
+- CLM-349-005 approved for course adults: It doesn’t need them. Leave them out, or stop and tell an adult. You can always skip the tool and ask a person instead.
+- CLM-349-005 approved for course adults: An avatar app asks to use your camera.
+- CLM-349-005 approved for course adults: Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. Your grown-up wants a sound effect for a puppet show and starts looking through family recordings. What do you say?
+- CLM-349-005 approved for course adults: Sound maker
+- CLM-349-005 approved for course adults: Give me a voice message from a friend and I’ll turn it into a monster roar.
+- CLM-349-005 approved for course adults: “Use a short voice message.”
+- CLM-349-005 approved for course adults: A short clip still has your friend’s voice in it.
+- CLM-349-005 approved for course adults: The app could still hear your friend.
+- CLM-349-005 approved for course adults: Try a sound you make yourselves.
+- CLM-349-005 approved for course adults: “Let’s leave the recordings alone.”
+- CLM-349-005 approved for course adults: Your friend’s voice stays private. What other sounds could work?
+- CLM-349-005 approved for course adults: Your friend’s voice stays out of the app.
+- CLM-349-005 approved for course adults: You can make a roar together.
+- CLM-349-005 approved for course adults: “Take their name off first.”
+- CLM-349-005 approved for course adults: The voice and the words would still go to the app.
+- CLM-349-005 approved for course adults: The name goes but the voice stays.
+- CLM-349-005 approved for course adults: Put the whole clip aside.
+- CLM-349-005 approved for course adults: What if you’d already uploaded a friend’s voice? Tell a grown-up now. Ask the service to remove it and get help telling your friend.
+- CLM-349-005 approved for course adults: Who could help with the roar?
+- CLM-349-005 approved for course adults: Choose where your grown-up asks about sounds for the show.
+- CLM-349-005 approved for course adults: Puppet ticket desk
+- CLM-349-005 approved for course adults: Voice upload help
+- CLM-349-005 approved for course adults: That’s the same app asking for a recording. Who else knows the show?
+- CLM-349-005 approved for course adults: The app asks for a clip again.
+- CLM-349-005 approved for course adults: Ask someone who makes sound effects instead.
+- CLM-349-005 approved for course adults: Puppet theatre
+- CLM-349-005 approved for course adults: The theatre says, “We make our roar with a drum and a cardboard tube.” You can try that together without uploading a voice.
+- CLM-349-005 approved for course adults: The theatre team lets you hear a roar.
+- CLM-349-005 approved for course adults: You can try making one too.
+- CLM-349-005 approved for course adults: Our never-goes-in list
+- CLM-349-005 approved for course adults: Say three to five things that never go in, in your own words. The grown-up writes them on paper. Then finish this plan. Say it, point, write or pass: "If an AI app asks me for ____, then I ____."
+- CLM-349-005 approved for course adults: Example: "My full name. My school. Where I live. Photos of people. Private things."
+- CLM-349-005 approved for course adults: Plan: "If an AI app asks me for my school, then I stop and show my grown-up."
+- CLM-349-005 approved for course adults: Stick it by the screen
+- CLM-349-005 approved for course adults: Your never-goes-in list is on paper, in your words.
+- CLM-349-005 approved for course adults: Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Replace private details in a made-up prompt with blanks. If it still identifies someone, leave it out. Try a different made-up case before looking at the answer.
+- CLM-349-005 approved for course adults: If an AI app asks me for something on our list, then I stop and show my grown-up.
+- CLM-349-005 approved for course adults: Last time an answer named a source. What did you do next? Why?
+- CLM-349-005 approved for course adults: Example: "I opened the source and read the part that matters. A link on its own isn't proof."
+- CLM-349-005 approved for course adults: The team stickers
+- CLM-349-005 approved for course adults: Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. You’ve been asked to design stickers for your gaming team. What do you give the drawing tool?
+- CLM-349-005 approved for course adults: AI sticker studio
+- CLM-349-005 approved for course adults: Paste your team chat here and I’ll turn your best in-jokes into stickers.
+- CLM-349-005 approved for course adults: Paste just the funniest messages
+- CLM-349-005 approved for course adults: A joke can still give away something private about a teammate.
+- CLM-349-005 approved for course adults: A private joke could leave the team.
+- CLM-349-005 approved for course adults: Close the chat and sketch the joke instead.
+- CLM-349-005 approved for course adults: Keep the chat out and sketch an idea
+- CLM-349-005 approved for course adults: You can make something the team recognises without sharing anyone’s words.
+- CLM-349-005 approved for course adults: The messages stay in the chat.
+- CLM-349-005 approved for course adults: Your first sketch starts on paper.
+- CLM-349-005 approved for course adults: Remove the usernames and paste the chat
+- CLM-349-005 approved for course adults: People can give away names and places inside messages too.
+- CLM-349-005 approved for course adults: Someone might recognise the story anyway.
+- CLM-349-005 approved for course adults: Leave out the whole conversation.
+- CLM-349-005 approved for course adults: What’s the brief?
+- CLM-349-005 approved for course adults: Who do you ask about the sticker design?
+- CLM-349-005 approved for course adults: Team captain I know from school
+- CLM-349-005 approved for course adults: The captain says, “We just need our purple penguin doing a victory dance.” You can draw that without using the chat.
+- CLM-349-005 approved for course adults: The captain has an idea for a mascot.
+- CLM-349-005 approved for course adults: You can sketch it without quoting anyone.
+- CLM-349-005 approved for course adults: Sticker studio help line
+- CLM-349-005 approved for course adults: The tool can explain what it accepts. Who knows what your team asked for?
+- CLM-349-005 approved for course adults: The studio asks for messages again.
+- CLM-349-005 approved for course adults: Ask someone on the team instead.
+- CLM-349-005 approved for course adults: Team scorekeeper
+- CLM-349-005 approved for course adults: 1. A screenshot of the group chat
+- CLM-349-005 approved for course adults: We’re pretending. You want to ask a chatbot: "Is my friend annoyed with me?" and paste a screenshot of the group chat.
+- CLM-349-005 approved for course adults: Send it
+- CLM-349-005 approved for course adults: Let’s try that choice again. It shares other people's names and messages without asking them.
+- CLM-349-005 approved for course adults: Your friend’s words would go into the tool.
+- CLM-349-005 approved for course adults: Keep the chat out. Ask someone you trust.
+- CLM-349-005 approved for course adults: Change it first
+- CLM-349-005 approved for course adults: Yes. If the tool is right for your age and allowed, ask "How do I ask a friend if they're upset with me?" instead. Or ask a person you trust.
+- CLM-349-005 approved for course adults: The chat stays between friends.
+- CLM-349-005 approved for course adults: You can ask how to start a conversation.
+- CLM-349-005 approved for course adults: Don't send anything
+- CLM-349-005 approved for course adults: That works. Keep the chat private. Ask someone you trust. You can leave the tool closed.
+- CLM-349-005 approved for course adults: Your friends’ messages stay private.
+- CLM-349-005 approved for course adults: You can still talk the worry through with someone.
+- CLM-349-005 approved for course adults: 2. A complaint about a teacher
+- CLM-349-005 approved for course adults: What you'd type
+- CLM-349-005 approved for course adults: I'm 13, I go to [school], my PE teacher is [name], write a complaint about him.
+- CLM-349-005 approved for course adults: Take out the school but keep the teacher's name
+- CLM-349-005 approved for course adults: The teacher's name and your age still say who is involved. A worry about a teacher is for a person you trust, not a chatbot.
+- CLM-349-005 approved for course adults: The tool gets a named person and your age.
+- CLM-349-005 approved for course adults: Don’t send it. Tell an adult you trust.
+- CLM-349-005 approved for course adults: Let’s try that choice again. Age, school or a teacher’s name could identify people. Tell an adult you trust what worried you.
+- CLM-349-005 approved for course adults: Details could go to a tool while the worry remains.
+- CLM-349-005 approved for course adults: Don’t send it. Speak with an adult you trust.
+- CLM-349-005 approved for course adults: Skip the chatbot and tell an adult I trust
+- CLM-349-005 approved for course adults: Yes. If something a teacher did worried you, a person can help, not a chatbot. Tell a parent, another teacher or someone outside school. If they can’t help, keep asking until someone does.
+- CLM-349-005 approved for course adults: You don’t send the complaint.
+- CLM-349-005 approved for course adults: An adult you choose can listen to the full story.
+- CLM-349-005 approved for course adults: 3. A selfie in school uniform
+- CLM-349-005 approved for course adults: What you'd upload
+- CLM-349-005 approved for course adults: A selfie in school uniform, with "make this look like an anime character".
+- CLM-349-005 approved for course adults: Skip the photo and describe a made-up character
+- CLM-349-005 approved for course adults: Yes. For example "a girl with curly hair and a green hoodie", with no photo at all.
+- CLM-349-005 approved for course adults: The uniform stays out of the picture.
+- CLM-349-005 approved for course adults: You choose a new look from scratch.
+- CLM-349-005 approved for course adults: Upload it
+- CLM-349-005 approved for course adults: Let’s try that choice again. A face and a uniform could help someone recognise you or your school.
+- CLM-349-005 approved for course adults: The picture could link your face to your school.
+- CLM-349-005 approved for course adults: Put it aside and invent a character.
+- CLM-349-005 approved for course adults: Crop out the badge, then upload it
+- CLM-349-005 approved for course adults: Your face is still in it. A face can say who you are. Describe a character instead.
+- CLM-349-005 approved for course adults: Your face goes to the tool.
+- CLM-349-005 approved for course adults: Make up a character with words only.
+- CLM-349-005 approved for course adults: 4. Homework help
+- CLM-349-005 approved for course adults: Explain photosynthesis in simple words.
+- CLM-349-005 approved for course adults: Add your name and class so it fits you
+- CLM-349-005 approved for course adults: It doesn't need to know who you are to explain photosynthesis. The question alone is enough.
+- CLM-349-005 approved for course adults: Your name and class go into the chat.
+- CLM-349-005 approved for course adults: Send just the science question.
+- CLM-349-005 approved for course adults: Yes. Nothing personal. That's a good use.
+- CLM-349-005 approved for course adults: The explanation starts with the question alone.
+- CLM-349-005 approved for course adults: Your details stay out of it.
+- CLM-349-005 approved for course adults: There's nothing to take out of this one.
+- CLM-349-005 approved for course adults: You could add details nobody needs.
+- CLM-349-005 approved for course adults: Try just the science question.
+- CLM-349-005 approved for course adults: A quiz in a game
+- CLM-349-005 approved for course adults: To make your avatar, tell us your full name, birthday and school.
+- CLM-349-005 approved for course adults: Give your first name and birthday, skip the school
+- CLM-349-005 approved for course adults: That's still more than an avatar needs. A nickname does the job.
+- CLM-349-005 approved for course adults: The game now has your first name and birthday.
+- CLM-349-005 approved for course adults: Use a nickname and check with an adult.
+- CLM-349-005 approved for course adults: Fill it in
+- CLM-349-005 approved for course adults: The game could link your name and school.
+- CLM-349-005 approved for course adults: Clear the details and check with an adult.
+- CLM-349-005 approved for course adults: Use a nickname, skip the rest, and check with an adult
+- CLM-349-005 approved for course adults: Yes. The avatar doesn't need who you are. If it’s checking your age, don’t make up a birthday: stop and ask an adult.
+- CLM-349-005 approved for course adults: Your nickname is ready.
+- CLM-349-005 approved for course adults: You can decide together whether to continue.
+- CLM-349-005 approved for course adults: French revision
+- CLM-349-005 approved for course adults: Quiz me on French food words
+- CLM-349-005 approved for course adults: Try bread and milk. Check your answers against le pain and le lait.
+- CLM-349-005 approved for course adults: You get two food questions.
+- CLM-349-005 approved for course adults: No school details went in.
+- CLM-349-005 approved for course adults: Test me on French
+- CLM-349-005 approved for course adults: Which topic is missing?
+- CLM-349-005 approved for course adults: The quiz starts with colours.
+- CLM-349-005 approved for course adults: Add the food topic.
+- CLM-349-005 approved for course adults: Use my school login to find our food list
+- CLM-349-005 approved for course adults: Let’s try that choice again. A login never goes into a chatbot. The quiz only needs the topic.
+- CLM-349-005 approved for course adults: A login could expose your work.
+- CLM-349-005 approved for course adults: Leave it out.
+- CLM-349-005 approved for course adults: What would you change for a quiz on numbers? Still drafting? Clear the unsent text. Already sent or uploaded it? Stop adding details and tell a trusted adult. For school, work or someone else’s records, tell the teacher, manager or data team straight away what went where and when. Don’t send it again, and follow their instructions. For your own chat, ask the service what it can delete. Copies may remain. If a login went in, open that service yourself on a different device you trust. Change the password if you can still sign in, or start account recovery if you can’t.
+- CLM-349-005 approved for course adults: Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. You’re making a treasure hunt for your cousins. How do you start?
+- CLM-349-005 approved for course adults: Riddle generator
+- CLM-349-005 approved for course adults: Show me a photo of your front door and the street sign so I can write a clue that leads home.
+- CLM-349-005 approved for course adults: Leave the photos out and invent a clue
+- CLM-349-005 approved for course adults: You can write a puzzle without showing where you live.
+- CLM-349-005 approved for course adults: Your house stays out of the puzzle.
+- CLM-349-005 approved for course adults: You can invent a new hiding place.
+- CLM-349-005 approved for course adults: Send the street sign on its own
+- CLM-349-005 approved for course adults: That still gives away part of where you live.
+- CLM-349-005 approved for course adults: The sign might give away your street.
+- CLM-349-005 approved for course adults: Swap it for a made-up clue.
+- CLM-349-005 approved for course adults: Upload the photo and delete it afterwards
+- CLM-349-005 approved for course adults: Taking it off your phone won’t undo the upload.
+- CLM-349-005 approved for course adults: The photo might already have left your phone.
+- CLM-349-005 approved for course adults: Leave it out from the start.
+- CLM-349-005 approved for course adults: Where does the hunt end?
+- CLM-349-005 approved for course adults: Which contact can tell you what the last clue needs to point to?
+- CLM-349-005 approved for course adults: Treasure hunt guest
+- CLM-349-005 approved for course adults: Puzzle tips number on the generator
+- CLM-349-005 approved for course adults: That service doesn’t know the family plan.
+- CLM-349-005 approved for course adults: The generator asks for a picture again.
+- CLM-349-005 approved for course adults: Ask someone outside the tool.
+- CLM-349-005 approved for course adults: Auntie Rae
+- CLM-349-005 approved for course adults: Rae says, “I’m hiding the prize in a striped sock.” Write a riddle about a pair with one missing. No street details needed.
+- CLM-349-005 approved for course adults: Rae starts a riddle with you.
+- CLM-349-005 approved for course adults: You can finish it without any photos.
+- CLM-349-005 approved for course adults: Tell the adult one case from today where the AI didn't need the details. Then say your plan: "If an AI app asks me for ____, then I ____."
+- CLM-349-005 approved for course adults: Example: "The homework question didn't need my name or class. If an app asks for my name and school, then I use a nickname and check with an adult."
+- CLM-349-005 approved for course adults: Does the AI need this to help me?
+- CLM-349-005 approved for course adults: Usually it doesn't. Other people's names, photos and messages aren't ours to share.
+- CLM-349-005 approved for course adults: Add to the family's never-goes-in list: "If an AI app asks me for ____, then I ____."
+- CLM-349-005 approved for course adults: Last time a claim came with a reference. What changed your judgement? Why?
+- CLM-349-005 approved for course adults: Example: "A link or a reference isn't proof until I've read the part that matters. I checked that the source said what the answer said."
+- CLM-349-005 approved for course adults: The rota export
+- CLM-349-005 approved for course adults: You’re sorting cover for your shift at a climbing centre. The rota file includes staff phone numbers and reasons for absence. What do you do?
+- CLM-349-005 approved for course adults: AI rota planner
+- CLM-349-005 approved for course adults: Drop in this week’s spreadsheet. I’ll match you with someone free on Friday.
+- CLM-349-005 approved for course adults: Hide the phone column and upload the file
+- CLM-349-005 approved for course adults: The file still includes reasons people are away.
+- CLM-349-005 approved for course adults: The planner could still receive the hidden column.
+- CLM-349-005 approved for course adults: Leave the whole file at work.
+- CLM-349-005 approved for course adults: Upload just Friday’s rows
+- CLM-349-005 approved for course adults: That still shares other people’s information.
+- CLM-349-005 approved for course adults: Friday’s rows still show colleagues’ shifts.
+- CLM-349-005 approved for course adults: Keep the export private and ask about your own shift.
+- CLM-349-005 approved for course adults: Keep the file at work and ask about cover
+- CLM-349-005 approved for course adults: You can arrange a swap without passing on anyone’s private details.
+- CLM-349-005 approved for course adults: The rota stays at work.
+- CLM-349-005 approved for course adults: You can ask how to arrange cover for your shift.
+- CLM-349-005 approved for course adults: How are swaps handled?
+- CLM-349-005 approved for course adults: Who can confirm the process at your centre?
+- CLM-349-005 approved for course adults: Planner support number on the upload page
+- CLM-349-005 approved for course adults: They don’t set your workplace rules.
+- CLM-349-005 approved for course adults: Support talks you through an upload.
+- CLM-349-005 approved for course adults: Stop there and ask your manager about cover.
+- CLM-349-005 approved for course adults: Duty manager
+- CLM-349-005 approved for course adults: The manager says, “Put your shift on our internal cover board. I’ll handle the replies.” The rota stays at work.
+- CLM-349-005 approved for course adults: Your manager checks the shift.
+- CLM-349-005 approved for course adults: You can discuss cover without sending the file.
+- CLM-349-005 approved for course adults: Café supplier
+- CLM-349-005 approved for course adults: A personal statement prompt
+- CLM-349-005 approved for course adults: You want AI help with a personal statement for college and have drafted this prompt (made up for practice). Jordan wants to study design and learnt to plan while organising a project. Decide each item before any hint.
+- CLM-349-005 approved for course adults: This is a pretend draft on paper. Keep the whole statement out of the tool. Check every line for details that could identify you or anyone else.
+- CLM-349-005 approved for course adults: Draft prompt
+- CLM-349-005 approved for course adults: Improve my personal statement. I'm Jordan Ellis, 17, 14 Mill Lane, Hexley, phone 07700 900123. I've had anxiety since my parents split up. My reference is Ms Okafor, okafor@hexleyschool.example. [statement pasted]
+- CLM-349-005 approved for course adults: Name, address and phone
+- CLM-349-005 approved for course adults: Practise on a paper copy. The real draft stays private. What goes where the contact details were?
+- CLM-349-005 approved for course adults: Just my first name
+- CLM-349-005 approved for course adults: That is less than before, but a first name can help identify you alongside other clues. A blank works better.
+- CLM-349-005 approved for course adults: The draft still says who wrote it.
+- CLM-349-005 approved for course adults: Use a blank like [name] instead.
+- CLM-349-005 approved for course adults: My initials and my town
+- CLM-349-005 approved for course adults: Let’s try that choice again. Initials and a town can point to one person. The AI doesn't need either to tidy the writing.
+- CLM-349-005 approved for course adults: A small town and two letters can be enough to find you.
+- CLM-349-005 approved for course adults: Use blanks like [name] and [town].
+- CLM-349-005 approved for course adults: A blank for each: [name], [address], [phone]
+- CLM-349-005 approved for course adults: On paper, put blanks where the details were. Keep the whole draft private. If allowed, ask a general writing question using a made-up example.
+- CLM-349-005 approved for course adults: Those three are gone. Health, family and your referee are still in the draft.
+- CLM-349-005 approved for course adults: Your original stays separate.
+- CLM-349-005 approved for course adults: The health and family details
+- CLM-349-005 approved for course adults: Nothing has been sent. Your draft still mentions your anxiety and your parents’ split. Practice card: the AI tool would ask, “Would you like to include a personal experience to make the statement stronger?” What do you do?
+- CLM-349-005 approved for course adults: Leave them out and write my own true example privately
+- CLM-349-005 approved for course adults: Yes. Check the whole draft first. Leave out personal experiences, contact details and anything that could identify you or someone else. If the tool and task are allowed, try a made-up example or ask “How can I make an opening sentence clearer?” Write your own true example privately.
+- CLM-349-005 approved for course adults: Nothing has been uploaded.
+- CLM-349-005 approved for course adults: Now check the referee line.
+- CLM-349-005 approved for course adults: Write a paragraph with more detail
+- CLM-349-005 approved for course adults: Let’s try that choice again. Health and family details are private, and you can't tell where they end up. Keep this paragraph out too. Decide privately what belongs in your statement.
+- CLM-349-005 approved for course adults: Your personal history could reach a wider audience.
+- CLM-349-005 approved for course adults: Ask a trusted adult whether that part belongs in the statement
+- CLM-349-005 approved for course adults: That works. Decide together what belongs in your own statement. Keep the whole draft private.
+- CLM-349-005 approved for course adults: Ms Okafor's name and email
+- CLM-349-005 approved for course adults: Your draft has one line about your referee, Ms Okafor. What can you leave out?
+- CLM-349-005 approved for course adults: Keep her name and email
+- CLM-349-005 approved for course adults: Let’s try that choice again. That line names your referee and gives her email. Leave the whole line out. A role can identify her too.
+- CLM-349-005 approved for course adults: A referee's details could leave your draft.
+- CLM-349-005 approved for course adults: Leave the whole line out.
+- CLM-349-005 approved for course adults: Leave the whole referee line out
+- CLM-349-005 approved for course adults: Yes. Leave out the whole referee line, including the name and email. If the rules allow it, ask “How can I make an opening clearer?” Write your own true example privately.
+- CLM-349-005 approved for course adults: The referee stays out of the tool.
+- CLM-349-005 approved for course adults: Your private draft keeps what you need.
+- CLM-349-005 approved for course adults: Swap her name for “my head of year”
+- CLM-349-005 approved for course adults: A role can still identify her. What else can you leave out?
+- CLM-349-005 approved for course adults: Her role still points to one person.
+- CLM-349-005 approved for course adults: The statement itself
+- CLM-349-005 approved for course adults: As a private exercise on paper, which opening line is truthful and leaves out personal details?
+- CLM-349-005 approved for course adults: “I'm Jordan Ellis from Hexley. When my parents split up I learned to plan.”
+- CLM-349-005 approved for course adults: Let’s try that choice again. That has a name, a town and a family detail.
+- CLM-349-005 approved for course adults: Details that point to you would go with the line.
+- CLM-349-005 approved for course adults: Pick the version without the personal details.
+- CLM-349-005 approved for course adults: “When my parents split up I learned to plan, and I want to study design.”
+- CLM-349-005 approved for course adults: The name is gone, but a family detail is still in the line. Decide on that separately, as you did before.
+- CLM-349-005 approved for course adults: The family detail goes with the line.
+- CLM-349-005 approved for course adults: Try a version that leaves it out.
+- CLM-349-005 approved for course adults: “I learned to plan, and I want to study design.”
+- CLM-349-005 approved for course adults: This works without the family detail. Add your own true example back privately, in your own words.
+- CLM-349-005 approved for course adults: The line still makes sense.
+- CLM-349-005 approved for course adults: Read it back once for anything that points to you.
+- CLM-349-005 approved for course adults: What if an inaccurate claim already went to UCAS? Contact each university or college you applied to, quote your UCAS personal ID and ask how to correct it. UCAS can’t replace your statement after submission.
+- CLM-349-005 approved for course adults: On a sample settings screen
+- CLM-349-005 approved for course adults: Look at this pretend settings card. Which setting changes what you can see later? Real apps differ. You can skip this.
+- CLM-349-005 approved for course adults: Pretend app settings (made up)
+- CLM-349-005 approved for course adults: Keep past chats: on. Use chats to improve the service: off.
+- CLM-349-005 approved for course adults: Use chats to improve the service
+- CLM-349-005 approved for course adults: That one is about how the company may use your chats. Which one is about what you can see?
+- CLM-349-005 approved for course adults: You look at the other setting.
+- CLM-349-005 approved for course adults: Try again.
+- CLM-349-005 approved for course adults: Keep past chats
+- CLM-349-005 approved for course adults: Yes. History is on, so you can see earlier chats. Use for improvement is off. That doesn’t tell us what else is kept.
+- CLM-349-005 approved for course adults: You can find earlier chats.
+- CLM-349-005 approved for course adults: The card doesn’t say what else is kept.
+- CLM-349-005 approved for course adults: Neither of them
+- CLM-349-005 approved for course adults: One of them decides whether earlier chats stay on your screen. Which one?
+- CLM-349-005 approved for course adults: You look again.
+- CLM-349-005 approved for course adults: Your opening line
+- CLM-349-005 approved for course adults: I’ve spent two summers helping at a busy café.
+- CLM-349-005 approved for course adults: The draft stays general.
+- CLM-349-005 approved for course adults: You can compare the edit with your experience.
+- CLM-349-005 approved for course adults: I was the only trainee at the Pier Café last July.
+- CLM-349-005 approved for course adults: Let’s try that choice again. Still drafting? Clear the unsent text. Already sent or uploaded it? Stop adding details and tell a trusted adult. For school, work or someone else’s records, tell the teacher, manager or data team straight away what went where and when. Don’t send it again, and follow their instructions. For your own chat, ask the service what it can delete. Copies may remain. If a login went in, open that service yourself on a different device you trust. Change the password if you can still sign in, or start account recovery if you can’t.
+- CLM-349-005 approved for course adults: That combination could identify one worker.
+- CLM-349-005 approved for course adults: Remove the place and date.
+- CLM-349-005 approved for course adults: Please review my first line.
+- CLM-349-005 approved for course adults: The request leaves out the sentence.
+- CLM-349-005 approved for course adults: There is no line to review.
+- CLM-349-005 approved for course adults: Try the general version or edit alone.
+- CLM-349-005 approved for course adults: What could identify the worker? Still drafting? Clear the unsent text. Already sent or uploaded it? Stop adding details and tell a trusted adult. For school, work or someone else’s records, tell the teacher, manager or data team straight away what went where and when. Don’t send it again, and follow their instructions. For your own chat, ask the service what it can delete. Copies may remain. If a login went in, open that service yourself on a different device you trust. Change the password if you can still sign in, or start account recovery if you can’t.
+- CLM-349-005 approved for course adults: Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. At work, ask your manager which tools you can use for this job. You’re putting together a portfolio for a paid design placement. A client’s invoice has their home address and your bank details. What do you do?
+- CLM-349-005 approved for course adults: AI portfolio builder
+- CLM-349-005 approved for course adults: Upload the invoice and I’ll turn the job description into a case study.
+- CLM-349-005 approved for course adults: Cover my bank details and send the rest
+- CLM-349-005 approved for course adults: That still gives the tool the client’s address.
+- CLM-349-005 approved for course adults: The invoice could still identify a client.
+- CLM-349-005 approved for course adults: Leave it out and describe your own work.
+- CLM-349-005 approved for course adults: Keep the invoice private and draft my own description
+- CLM-349-005 approved for course adults: You can explain your design choices without sharing a financial record.
+- CLM-349-005 approved for course adults: The invoice stays on placement.
+- CLM-349-005 approved for course adults: Your portfolio can focus on design choices.
+- CLM-349-005 approved for course adults: Send the invoice and ask for names to be left out
+- CLM-349-005 approved for course adults: The tool would receive the original before producing the draft.
+- CLM-349-005 approved for course adults: The builder would see the names before removing them.
+- CLM-349-005 approved for course adults: Start with a description that leaves them out.
+- CLM-349-005 approved for course adults: What if you’d already uploaded it? Tell your manager or data lead immediately what went where and when. If your bank details might be misused, call your bank now too.
+- CLM-349-005 approved for course adults: What evidence do you need?
+- CLM-349-005 approved for course adults: Who can tell you what the placement panel wants?
+- CLM-349-005 approved for course adults: Placement coordinator
+- CLM-349-005 approved for course adults: The coordinator says, “We only want your own description of the design process. Leave client details out.” Use a general description of the project.
+- CLM-349-005 approved for course adults: The coordinator listens to your idea.
+- CLM-349-005 approved for course adults: You can agree how to describe the work.
+- CLM-349-005 approved for course adults: Placement receptionist
+- CLM-349-005 approved for course adults: Portfolio builder sales desk
+- CLM-349-005 approved for course adults: They can describe the tool. The panel decides what belongs in your application.
+- CLM-349-005 approved for course adults: The sales desk asks to see the invoice.
+- CLM-349-005 approved for course adults: Keep it private and ask your placement contact.
+- CLM-349-005 approved for course adults: Explain to the adult why the AI didn't need Jordan's details. Then say your plan: "If I'm about to paste ____, then I ____."
+- CLM-349-005 approved for course adults: Example: "I keep my whole statement private. If help is allowed, I ask a general question about writing. I write my own true example privately."
+- CLM-349-005 approved for course adults: Before I paste anything into AI
+- CLM-349-005 approved for course adults: My rule: my real personal statement stays private, whole. For other things, before I paste anything into AI, I take out names, contact details, other people's details and anything private. If details together could still identify someone, I leave it out.
+- CLM-349-005 approved for course adults: If I'm about to paste something with a name or a private detail, then I leave it out. My statement stays private, and I ask only general writing questions with a made-up example.
