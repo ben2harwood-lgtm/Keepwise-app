@@ -40,7 +40,7 @@ export const GUIDE_LIST: Record<string, Listing> = {
   gmail: { name: "Gmail", group: SOCIAL, words: "google email" },
 
   playstation: { name: "PlayStation", group: GAMES, words: "ps4 ps5 sony" },
-  xbox: { name: "Xbox", group: GAMES, words: "x box microsoft" },
+  xbox: { name: "Xbox", group: GAMES, words: "x box one microsoft" },
   "nintendo-switch": { name: "Nintendo Switch", group: GAMES },
   roblox: { name: "Roblox", group: GAMES, words: "robux" },
   minecraft: { name: "Minecraft", group: GAMES },
@@ -107,7 +107,7 @@ const CONTROLS = /\bparent(al)? controls?\b/;
 const MAKER = /^(apple|google|amazon|microsoft)$/;
 
 /** Words people add around a name: "tiktok app", "iphone 15 pro", "how to set up roblox". Dropped only if nothing matches. */
-const EXTRA = /^(\d+|a|an|the|my|our|for|on|in|to|how|set|up|setup|app|apps|game|games|guide|settings|pro|max|mini|plus|air|new|old|child|childs|son|sons|daughter|daughters|kid|kids|children|childrens|online|one|series|x|s|what|are|is|turn|get|find)$/;
+const EXTRA = /^(\d+|a|an|the|my|our|for|on|in|to|how|set|up|setup|app|apps|game|games|guide|settings|pro|max|mini|plus|air|new|old|child|childs|son|sons|daughter|daughters|kid|kids|children|childrens|online|series|x|s|what|are|is)$/;
 
 export function findGuides(slugs: readonly string[], query: string): string[] {
   // "Roblox parental controls" means the Roblox guide. Without a name ("my kids parental controls"), or with only a

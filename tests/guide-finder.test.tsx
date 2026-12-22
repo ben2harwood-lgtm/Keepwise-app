@@ -89,7 +89,7 @@ describe("finding a guide by name", () => {
   });
 
   it("finds nothing for something we don't cover, or for no words", () => {
-    for (const query of ["", "  ", "?!", "not-a-real-app", "facebook", "facebook app", "monkey", "the app", "groomed", "<script>", "monkey parental controls"]) expect(findGuides(slugs, query)).toEqual([]);
+    for (const query of ["", "  ", "?!", "not-a-real-app", "facebook", "facebook app", "one drive", "find my friends", "monkey", "the app", "groomed", "<script>", "monkey parental controls"]) expect(findGuides(slugs, query)).toEqual([]);
   });
 });
 
