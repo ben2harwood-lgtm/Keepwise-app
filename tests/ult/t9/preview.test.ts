@@ -34,6 +34,21 @@ describe("KW131 pretend audience", () => {
     ]);
   });
 
+  it("shows access inherited from a shared folder reaching an unnamed person", () => {
+    expect(previewAudience("folder", "organiser")).toMatchObject([
+      { id: "organiser", canOpen: true, mismatch: null },
+      { id: "helper", canOpen: true, mismatch: "Unexpected access", context: "Has no link, but can open the shared folder" },
+      { id: "forwarded", canOpen: false, mismatch: null },
+      { id: "visitor", canOpen: false, mismatch: null },
+    ]);
+  });
+
+  it("is adult-held and says so before the controls", () => {
+    expect(manifest.audience).toEqual(["adult"]);
+    const html = renderToStaticMarkup(React.createElement(WhoCanSeeThisScreen));
+    expect(html.indexOf("An adult runs this practice")).toBeLessThan(html.indexOf("How should people get access?"));
+  });
+
   it("renders the preview's labelled practice controls", () => {
     const html = renderToStaticMarkup(React.createElement(WhoCanSeeThisScreen));
     expect(html).toContain("Preview who can open it");

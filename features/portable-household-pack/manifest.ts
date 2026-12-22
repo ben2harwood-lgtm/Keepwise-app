@@ -15,7 +15,8 @@ export const manifest = {
     "The pack carries no account access. Copies already downloaded stay wherever you put them.",
   ],
   sourceIds: [],
-  reviewStatus: "draft",
+  // Withdrawn 21 Dec 2026 (focused release): replaced by /library/household (household browser data download and restore).
+  reviewStatus: "withdrawn",
   release: "dark",
   dependencies: ["KW001"],
   supportOwner: "Household programme",

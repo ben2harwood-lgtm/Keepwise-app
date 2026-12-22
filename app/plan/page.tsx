@@ -11,7 +11,8 @@ import { canAccessLibrary } from "../../lib/guard";
 import { getCurrentUser } from "../../lib/access";
 import { renewalNotice } from "../../components/RenewalNotice";
 import { planNotice } from "../../components/StandingNote";
-import { isFreeSiteOnly, salesShown } from "../../lib/release";
+import { isFreeSiteOnly } from "../../lib/release";
+import { salesOpen } from "../../lib/sales-open";
 
 // Per request: membership is read from the signed-in adult's session, never baked in when the site is built.
 export const dynamic = "force-dynamic";
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
 export default async function PlanPage() {
   // R0 (lib/release.ts): no accounts, so no member button, standing note or buy link.
   const freeOnly = isFreeSiteOnly();
-  const sales = salesShown();
+  const sales = await salesOpen();
   const isMember = !freeOnly && await canAccessLibrary();
   const user = freeOnly ? null : await getCurrentUser();
   const notice = isMember || freeOnly ? null : await planNotice(user);

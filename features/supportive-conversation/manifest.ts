@@ -12,7 +12,8 @@ export const manifest = {
   evidenceMethod: "Shows the wording from the selected fictional practice branch.",
   limitations: ["The page uses fixed phrases. It accepts no account or personal details."],
   sourceIds: ["h11-nspcc-conversations"],
-  reviewStatus: "draft",
+  // Withdrawn 21 Dec 2026 (focused release): replaced by /library/conversations (opening and follow-up selector).
+  reviewStatus: "withdrawn",
   release: "dark",
   dependencies: [],
   supportOwner: "KeepWise",

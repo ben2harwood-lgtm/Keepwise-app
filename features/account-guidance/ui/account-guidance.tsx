@@ -1,10 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import type { MemberSchema } from "../../../lib/member/types";
 import { useMember } from "../../../lib/member/browser";
 import { accessChoices, breachChoices, setupChoices, sources, type PracticeChoice } from "../preview";
 import { emptyReadiness, readSlice, readinessChecks, storageOptions, type Readiness } from "../state";
+import styles from "./account-guidance.module.css";
 
 const slug = "account-guidance";
 
@@ -19,10 +21,9 @@ function Walkthrough({ prompt, choices }: { prompt: string; choices: PracticeCho
   const [choice, setChoice] = useState("");
   const result = choices.find((item) => item.id === choice);
   return <>
-    <label>
-      {prompt}{" "}
-      <select value={choice} onChange={(event) => setChoice(event.target.value)}
-        style={{ display: "block", width: "100%", maxWidth: "26rem" }}>
+    <label className={styles.field}>
+      {prompt}
+      <select className={styles.select} value={choice} onChange={(event) => setChoice(event.target.value)}>
         <option value="">Choose a fictional example</option>
         {choices.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
       </select>
@@ -56,7 +57,7 @@ function ReadinessPlanner({ schema }: { schema: MemberSchema }) {
 
   return <section aria-labelledby="readiness-heading">
     <h2 id="readiness-heading">Recovery readiness checklist</h2>
-    <p>Practice ticks and the storage category are saved in this browser and included in its household backup. Use a private browser profile for this checklist.</p>
+    <p>Practice ticks and the storage category are saved in this browser and included in its household backup. Anyone who uses this browser profile can see them. To remove them, choose “Clear readiness choices”.</p>
     <fieldset disabled={!ready}>
       <legend>Fictional recovery preparations</legend>
       <ul>
@@ -68,15 +69,15 @@ function ReadinessPlanner({ schema }: { schema: MemberSchema }) {
           </label>
         </li>)}
       </ul>
-      <label>Where the instructions are kept{" "}
-        <select value={checklist.instructionsLocation} onChange={(event) => {
+      <label className={styles.field}>Where the instructions are kept
+        <select className={styles.select} value={checklist.instructionsLocation} onChange={(event) => {
           const option = storageOptions.find(([key]) => key === event.target.value);
           if (option) save({ instructionsLocation: option[0] });
         }}>
           {storageOptions.map(([key, label]) => <option key={key} value={key}>{label}</option>)}
         </select>
       </label>
-      <p><button type="button" onClick={clear}>Clear readiness choices</button></p>
+      <p><button type="button" className="button button-secondary" onClick={clear}>Clear readiness choices</button></p>
     </fieldset>
     <p role="status">{message}</p>
     <SourceLink source={sources.recovery} />
@@ -90,6 +91,7 @@ export function AccountGuidance({ schema }: { schema: MemberSchema }) {
       <h2 id="breach-heading">Breach notice practice</h2>
       <p>A notice describes possible exposure. It does not establish that anyone signed in.</p>
       <Walkthrough prompt="What did the owner see?" choices={breachChoices} />
+      <p>If an account has already been taken over, read <Link href="/guides/hacked-account-or-lost-phone" prefetch={false}>our guide to a hacked account or a lost phone</Link>.</p>
     </section>
     <section aria-labelledby="sign-in-heading">
       <h2 id="sign-in-heading">Sign-in set-up</h2>

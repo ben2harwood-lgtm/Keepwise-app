@@ -1,33 +1,70 @@
+/* My Way to Do It: Version B task on the capability glass panel. Tokens only. */
 .task {
   display: grid;
-  gap: 0.9rem;
+  gap: var(--kw-space-4);
   min-inline-size: 0;
   overflow-wrap: anywhere;
 }
 
 .task fieldset {
+  display: grid;
+  gap: var(--kw-space-2);
   min-inline-size: 0;
 }
 
-.task button,
-.task summary,
-.choice {
-  min-block-size: 2.75rem;
-  padding: 0.4rem 0.65rem;
+.task summary {
+  min-block-size: var(--kw-tap);
+  padding: var(--kw-space-2) var(--kw-space-3);
+  cursor: pointer;
 }
 
 .choice {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: var(--kw-space-3);
+  min-block-size: var(--kw-tap);
+  padding: var(--kw-space-2) var(--kw-space-3);
+  border: 1px solid var(--kw-color-border);
+  border-radius: var(--kw-radius-sm);
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+  cursor: pointer;
 }
 
-.task input {
+.choice:has(:checked) {
+  border-color: var(--kw-color-accent);
+  background: var(--kw-color-accent-soft);
+}
+
+.task input[type="radio"],
+.task input[type="checkbox"] {
   flex: none;
+  inline-size: auto;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--kw-color-accent);
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: var(--kw-space-3);
+}
+
+.actions :global(.button) {
+  max-inline-size: 100%;
+  white-space: normal;
+}
+
+/* Simple and one-step views: larger text and controls, shorter instructions. */
+.simple {
+  font-size: var(--kw-text-body-lg);
+}
+
+.simple .choice,
+.simple .actions :global(.button) {
+  min-block-size: calc(var(--kw-tap) + var(--kw-space-3));
 }

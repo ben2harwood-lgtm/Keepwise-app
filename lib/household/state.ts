@@ -9,8 +9,8 @@
  */
 import { list, oneOf, readRecord, uniqueTextList, validDay } from "../../contracts/primitives";
 import {
-  CONSOLES, PHONES, ACCOUNTS, AGE_BANDS, AI_TOOLS, APPS, AWAY_TIMES, CHARGE_PLACES, DEVICES, FREE_PLACES, MAX_TRUSTED, MODES, MORNING_TIMES, RELATIONS, RELATIONS_FOR, ROLES, SHARED, TRUSTED_OUTSIDE, isMobile, keys,
-  type AccountId, type AwayTime, type FreePlace, type Mode, type MorningTime, type TrustedOutside, type AgeBand, type AiToolId, type AppKey, type DeviceId, type Mobile, type NewPhone, type Relation, type Role, type SharedId,
+  CONSOLES, PHONES, ACCOUNTS, type Homes, SCHOOL_AI, SCHOOL_DEVICE_HOME, SPEND_RULES, AGE_BANDS, AI_TOOLS, APPS, AWAY_TIMES, CHARGE_PLACES, DEVICES, FREE_PLACES, MAX_TRUSTED, MODES, MORNING_TIMES, RELATIONS, RELATIONS_FOR, ROLES, SHARED, TRUSTED_OUTSIDE, isMobile, keys,
+  type AccountId, type SchoolAi, type SchoolDeviceHome, type SpendRule, type AwayTime, type FreePlace, type Mode, type MorningTime, type TrustedOutside, type AgeBand, type AiToolId, type AppKey, type DeviceId, type Mobile, type NewPhone, type Relation, type Role, type SharedId,
 } from "./catalogue";
 
 export const SLICE = "household-map";
@@ -52,6 +52,14 @@ export type Person = {
   routine?: Routine;
   /** Private legacy list. Never displayed, synchronised or included in downloads. */
   trusted?: Trusted[];
+  /** Children only, each absent until chosen: what the school allows for AI and homework, */
+  schoolAi?: SchoolAi;
+  /** whether a school device comes home, */
+  schoolHome?: SchoolDeviceHome;
+  /** and the household's in-app spending rule. Fixed choices; an allowance is a band, never an amount typed in. */
+  spend?: SpendRule;
+  /** A child who also spends time in another home. Absent means one home; only "two" is stored. Children only. */
+  homes?: "two";
   devices: DeviceId[];
   apps: AppKey[];
   ai: AiToolId[];
@@ -162,8 +170,12 @@ function readPerson(value: unknown): Person | null {
     account: oneOf(keys(ACCOUNTS)),
     recovery: isLink,
     checksWith: isLink,
+    homes: oneOf(["two"]),
     k: (value: unknown) => typeof value === "string" && /^[a-z0-9]{8}$/.test(value),
-  }, ["relation", "ageBand", "bandOn", "swapped", "charge", "away", "routine", "trusted", "k"]);
+    schoolAi: oneOf(keys(SCHOOL_AI)),
+    schoolHome: oneOf(keys(SCHOOL_DEVICE_HOME)),
+    spend: oneOf(keys(SPEND_RULES)),
+  }, ["relation", "ageBand", "bandOn", "swapped", "charge", "away", "routine", "trusted", "homes", "k", "schoolAi", "schoolHome", "spend"]);
   if (!person) return null;
   const child = person.role === "child";
   // A child has an age band and no relation; everyone else has no age band. Relations must fit the role.
@@ -172,6 +184,9 @@ function readPerson(value: unknown): Person | null {
     if (person.role === "you" || person.role === "child" || !RELATIONS_FOR[person.role].includes(person.relation)) return null;
   }
   if (person.trusted !== undefined && (!child || person.trusted.includes(person.id))) return null;
+  // School and spending rules belong to a child only.
+  if (!child && (person.schoolAi !== undefined || person.schoolHome !== undefined || person.spend !== undefined)) return null;
+  if (person.homes !== undefined && !child) return null;
   if (person.recovery === "outside" || person.recovery === person.id || person.checksWith === "self" || person.checksWith === person.id) return null;
   return person;
 }
@@ -662,9 +677,28 @@ export function finishCheckIn(map: HouseholdMap, today: string): HouseholdMap {
   return { ...map, checkIns: [...earlier, today].slice(-MAX_CHECK_INS) };
 }
 
+/** Say whether a child also spends time in another home. One home is stored as no field at all. */
+export function setHomes(map: HouseholdMap, id: PersonId, homes: Homes): HouseholdMap {
+  return { ...map, people: map.people.map((p) => {
+    if (p.id !== id || p.role !== "child") return p;
+    const { homes: _old, ...rest } = p;
+    return homes === "two" ? { ...rest, homes: "two" as const } : rest;
+  }) };
+}
+
 /** The adult says a child's age band is still right; it is asked again in a year. */
 export function confirmBand(map: HouseholdMap, id: PersonId, today: string): HouseholdMap {
   return { ...map, people: map.people.map((p) => p.id === id && p.role === "child" ? { ...p, bandOn: today } : p) };
+}
+
+/** A child's school and spending rules, one field at a time. Null clears the choice; adults never carry these. */
+export type ChildRules = Pick<Person, "schoolAi" | "schoolHome" | "spend">;
+export function setChildRule<K extends keyof ChildRules>(map: HouseholdMap, id: PersonId, field: K, value: ChildRules[K] | null): HouseholdMap {
+  return { ...map, people: map.people.map((p) => {
+    if (p.id !== id || p.role !== "child") return p;
+    const { [field]: _old, ...rest } = p;
+    return (value == null ? rest : { ...rest, [field]: value }) as Person;
+  }) };
 }
 
 /** The same person as a phrase inside a sentence: "your partner", "your child", "Child 2", "the other adult". */
