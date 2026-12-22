@@ -277,6 +277,24 @@ describe("watch run", () => {
     expect((await runWatch({ root, fetchPage: blocked })).report.unreachable).toEqual([]);
   });
 
+  it("counts a page with no readable words as a failed fetch, even at one address", async () => {
+    const root = sandbox();
+    const url = "https://example.gov.uk/scam-texts";
+    const blank = async () => ({ status: 200, html: "<html><head><script>check()</script></head><body></body></html>" });
+    const first = await runWatch({ root, fetchPage: async () => ({ status: 200, html: PAGE }), today: "2026-12-07" });
+    save(root, first);
+    const out = await runWatch({ root, fetchPage: blank, today: "2026-12-08" });
+    expect(out.report.unreachable).toMatchObject([{ url }]);
+    expect(out.rechecks.rechecks).toEqual([]);
+    expect(out.state.sources).toEqual(first.state.sources);
+
+    // An earlier run took the empty page for a change, or for the source itself.
+    save(root, { state: { sources: { [url]: { ...src(first), pendingFingerprint: simhash("") } } }, rechecks: { rechecks: [] } });
+    expect((await runWatch({ root, fetchPage: blank })).state.sources).toEqual(first.state.sources);
+    save(root, { state: { sources: { [url]: { ...src(first), fingerprint: simhash("") } } }, rechecks: { rechecks: [] } });
+    expect((await runWatch({ root, fetchPage: blank })).state.sources).toEqual({});
+  });
+
   it("keeps the recorded page when a changed page goes back before anyone clears the recheck", async () => {
     const root = sandbox();
     const url = "https://example.gov.uk/scam-texts";
