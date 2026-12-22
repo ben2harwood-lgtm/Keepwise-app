@@ -74,6 +74,9 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 
 | PR / branch | Lane | Builder | Tier | What |
 | --- | --- | --- | --- | --- |
+| `claude/track-15-16-k2x7` (PR 325) | Team 11 Programmes and academy | Codex | 1 | Rounds 1 and 2. Keep the payments job refusal unconditional and distinguish app checkout from direct bank transfers for ages 15–16. Wording pending Ben |
+| `claude/academy-17-18-track-k3x7` (PR 327) | Team 11 Programmes and academy | Codex (repair) | 1 | Accept both independent bank-app checks and an agreed backup recovery number in the 17–18 practice rounds and printed answer keys |
+| `claude/lessons-accounts-backup-l2x` (PR 335) | Team 11 Programmes and academy | Codex repair | 1 | Adult password and recovery lessons. Clarify where to change the password and when the spare tablet needs the lost phone. Wording pending Ben. |
 | `claude/founding-families-grants` (PR 328) | Team 2 Money, account and legal / Team 1 Gate and release | Codex (repair) | 2 | Return invitees to the founding form after sign-in, count founding cover in account retention and keep member navigation visible in r0m |
 | PR 312 (`claude/check-anything-links-fix`) | Team 5 Check anything | Codex | 2 | Keep browser-only checks out of the Cloudflare worker. Preview stays closed. Independent review required. |
 | `astra/kw-app-a2` | Team 13 Store apps / Gate and release / Content | Codex | 1 | A2 in-app website layout, Learn, course styling and bundled Home navigation |
@@ -82,6 +85,7 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 | `astra/kw-research-fix-ai` (PR 358) | Research library | Codex | 2 | Final AI research fixes. Separate family suggestions from findings and keep the Guess relative increase unscaled. Pending Ben. |
 | `claude/kw-appcards` (PR 313) | KW-APPCARDS | Codex (repair) | 2 | Keep policy numbers in source comparisons and prevent dry confirmations from writing state |
 | `astra/kw-app-a1` | Team 13 Store apps | Codex | 1 | A1 bundled glass shell, local fonts and offline visual checks. Checker and charging stay closed. |
+| `claude/edu-l3-privacy-ai-q7m3` (PR 337) | Team 11 Programmes and academy | Codex | 1 | Correct Mia’s photo retake and saved location feedback for ages 13–14. Wording pending Ben. |
 | `claude/project-thread-oxu67m` | Team 13 Store apps | Claude | 1 | Store pack v1: listing draft v2 (CLM-5402 to 5413 pending-ben), review risks, privacy answers, release order, device script, critical path. Docs only. |
 | PR 321 (`claude/project-thread-4d1yly`) | S1 Auth / Team 13 Store apps | Codex | 2 | Round 1 repair. Reserve reviewer attempts atomically before comparing codes. Independent review required. |
 | `astra/kw-research-gate` | Research library | Codex | 1 | Require approved wording for each study before it appears in the hub. |
@@ -94,6 +98,7 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 | `astra/kw-pentest-scope` | S2 Hosting and release | Codex | 1 | [Draft penetration test scope and Cyber Essentials Plus readiness checklist](launch/PENTEST-AND-CE-PLUS-DRAFT.md) for Ben. Documentation only. |
 | `astra/kw-golive-checklist` | S2 Hosting and release | Codex | 1 | [Draft go-live checklist for Ben](launch/GO-LIVE-CHECKLIST-DRAFT.md) covering decisions and evidence by feature. No switches changed. |
 | `astra/kw-dark-routes-guard` | Gate and release | Codex | 1 | Check search, navigation and public links against release switches and capability manifests in R0 and R1 |
+| `claude/lessons-scams-money-l1x9` (PR 333) | Team 11 Programmes and academy | Codex | 1 | Round 1 covers full web addresses in link and QR activities. Round 2 requires a call to a known number for the group trip payment. Wording pending Ben |
 | `astra/kw-store-h1h3` | Team 13 Store apps | Codex | 2 | Foreground iPad share replacement and Android provider timeouts and saturation. Checker stays off. Device checks pending |
 | `astra/kw-store-m1d` | Team 13 Store apps / Team 6 Free tools | Codex | 2 | PR 297 S8 follow-up checks that each offline call link dials its one displayed number. No wording changes |
 | `astra/kw-store-m1b` (PR 295) | Team 13 Store apps | Codex | 2 | Keep checker entry points out of OFF packages alongside signing and privacy checks |

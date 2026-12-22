@@ -92,6 +92,9 @@ const held = [
   "/library/family-agreement", "/library/x/academy", "/library/playbooks/grooming",
 ];
 
+// These tests render every public page, which takes over 4 seconds on a quiet machine. The usual limit is 5.
+vi.setConfig({ testTimeout: 30_000 });
+
 describe("child-facing and closed pages", () => {
   it("holds direct and nested routes in R0 and ordinary R1, preserving preview and the course-only study", () => {
     for (const path of held) {
