@@ -92,7 +92,7 @@ describe("rendered claims gate", () => {
         const record = JSON.parse(answers);
         expect(record.keep).toBe(true);
         const plan = assemblePlan(publicFacts, parseChoices(record.choices)!, "2026-12-13");
-        html = renderToStaticMarkup(FirstPhonePlanView({ plan, isMember: false }));
+        html = renderToStaticMarkup(FirstPhonePlanView({ plan, isMember: false, sales: true }));
       },
       goto: async () => ({ ok: () => html.includes("data-pairing") }),
       url: () => url,

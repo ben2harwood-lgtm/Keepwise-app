@@ -1,0 +1,55 @@
+/* Member capability pages (/library/x/<slug>): the same glass panel as live tools, plus fixes for
+   the site-wide form rules in app/brand.css, which stretch every input and set every label as a caption. */
+.panel {
+  display: grid;
+  gap: var(--kw-space-4);
+  padding: clamp(var(--kw-space-4), 4vw, var(--kw-space-5));
+  margin-block: var(--kw-space-5);
+}
+
+.panel :global(:is(input[type="checkbox"], input[type="radio"])) {
+  flex: none;
+  inline-size: auto;
+  width: auto;
+  margin: 0.2em 0 0;
+  padding: 0;
+  accent-color: var(--kw-color-accent);
+}
+
+.panel :global(label:has(> input:is([type="checkbox"], [type="radio"]))) {
+  display: flex;
+  gap: var(--kw-space-2);
+  align-items: flex-start;
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.panel :global(.button:not(.button-primary, .button-secondary, .button-dark)),
+.panel :global(button:not([class])) {
+  min-height: 44px;
+  padding: 0 var(--kw-space-4);
+  border: 1px solid var(--kw-glass-border);
+  border-radius: var(--radius-control);
+  background: var(--kw-glass-bg);
+  color: var(--kw-color-accent);
+  font: 650 16px/1 var(--font-sans);
+  cursor: pointer;
+}
+
+.panel :global(fieldset) {
+  min-width: 0;
+  border: 1px solid var(--kw-glass-border);
+  border-radius: var(--kw-radius-lg);
+  padding: var(--kw-space-3) var(--kw-space-4);
+}
+
+.limits {
+  padding: clamp(var(--kw-space-4), 4vw, var(--kw-space-5));
+}
+
+.limits h2 {
+  margin: 0 0 var(--kw-space-2);
+  font-size: var(--kw-text-title-3);
+}

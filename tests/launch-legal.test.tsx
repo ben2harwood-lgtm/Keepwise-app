@@ -6,6 +6,8 @@ import { parseEnv } from "node:util";
 import { SiteHeader } from "../components/SiteHeader";
 import { companyDisclosure } from "./helpers/company";
 import { configureTestSales } from "./setup/legal-sales";
+// Describes the legal pages as they will be once the sharing pull request lifts the hold (lib/sync/held.ts).
+vi.mock("../lib/sync/held", () => ({ sharingHeld: () => false }));
 
 const verified = vi.hoisted(() => ({ value: true }));
 const account = vi.hoisted(() => ({ session: vi.fn(), purchases: vi.fn(), subscriptions: vi.fn() }));
@@ -236,7 +238,7 @@ describe("legal notices by release", () => {
     fixture();
     vi.stubEnv("SYNC_PAUSED", "1");
     expect((await notices()).terms).toContain("only the adult who holds the membership can use it to sign in to the library");
-    vi.stubEnv("LAUNCH_ALL", "1");
+    vi.stubEnv("LAUNCH_ALL", "1"); vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "notice");
     const { terms } = await notices();
     expect(terms).toContain("approved adults in your household");
     expect(terms).not.toContain("only the adult who holds the membership can use it to sign in to the library");

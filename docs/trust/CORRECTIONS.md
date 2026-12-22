@@ -5,15 +5,21 @@ is withdrawn from `/trust` and `/trust/corrections`. See [the drill](DRILL.md) b
 
 ## Source watcher
 
-Use the Source watcher workflow with network access. Review the results PR before merging. The first fetch of
-each URL establishes its baseline. Only subsequent fetches can show a change. Check the listed failures and
+The Source watcher workflow runs weekly, or by hand. It saves its results to the `watch/source-rechecks` branch and
+updates the public issue "Source watcher results". It comments there when it raises a recheck or a run fails. Open a
+draft pull request from the branch and review it before merging, because the results change `/trust/report`. Then
+delete the branch: the next run stops if the branch is already merged. The first fetch of each URL establishes its
+baseline. Only subsequent fetches can show a change. Check the listed failures and
 dependent pages by hand, then retry. An empty queue alone gives no evidence of coverage.
 
 `content/watch/state.json` records the latest run even on quiet weeks. Last full fetch means every URL in
 that run's non-empty inventory returned usable content. It says nothing about whether anyone checked the advice.
 The public report uses the merged snapshot. Compare its date with the scheduled run and investigate gaps.
-After checking all pages for a changed URL, use `node scripts/sources/watch.mjs --clear URL` and review the
-state and queue changes together. Clearing a recheck does not count as a fetch.
+Open the source before acting on a recheck: some sites send the watcher a holding page instead of the real one.
+After checking all pages for a changed URL, run the workflow by hand with that address in its `clear` box. It clears
+the recheck, checks every source again and says so on the issue. To do it on a branch instead, use
+`node scripts/sources/watch.mjs --clear URL` and review the state and queue changes together. Clearing a recheck
+does not count as a fetch.
 
 ## Steps
 

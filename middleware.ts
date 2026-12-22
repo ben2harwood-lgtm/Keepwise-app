@@ -6,6 +6,7 @@ import { isStudyBuild, shouldServe } from "./lib/launch";
 import { membershipAccessDays } from "./lib/membership";
 import { accountPathAllowed, deletionRollback, isFreeSiteOnly, isFreeSitePath, isMembersNoCheckout, isSalesPath } from "./lib/release";
 import { PREVIEW_ROBOTS_HEADER, PREVIEW_ROBOTS_TXT, isPreviewSite } from "./lib/preview";
+import { HOLDING_HEADERS, HOLDING_ROBOTS, holdingAnswer, holdingHtml, holdingOn, LIVE_HOST, openWhileHolding, siteHost } from "./lib/holding";
 import { isStoreApp, isStoreAppBlockedPath } from "./lib/store-app";
 import { syncPaused } from "./lib/sync/switch";
 import { allowHeader, clientIp, isLimitedPath, methodSupported, overLimit } from "./lib/edge-guard";
@@ -21,6 +22,11 @@ export function serve(request: NextRequest) {
       status: 405, headers: { Allow: allowHeader(request.nextUrl.pathname), "content-type": "text/plain; charset=utf-8", "Cache-Control": "no-store" },
     });
   }
+  // One address for the site: sign-in refuses posts from www, and its cookies belong to keepwise.uk alone.
+  if (siteHost(request.headers.get("host")) === `www.${LIVE_HOST}`) {
+    return new NextResponse(null, { status: 308, headers: {
+      Location: `https://${LIVE_HOST}${request.nextUrl.pathname.replace(/^\/+/, "/")}${request.nextUrl.search}` } });
+  }
   // Per-IP limit on /api and /auth (lib/edge-guard.ts). Webhooks and health checks are exempt.
   if (isLimitedPath(request.nextUrl.pathname) && overLimit(clientIp(request.headers))) {
     return new NextResponse("Too many requests. Please wait a minute and try again.", {
@@ -33,14 +39,25 @@ export function serve(request: NextRequest) {
   const storeAppPath = isStoreAppBlockedPath(request.nextUrl.pathname);
   const storeApp = isStoreApp(request.headers.get("user-agent"));
   const learn = request.nextUrl.pathname.replace(/\/+$/, "") === "/app/learn";
+  // The quiet opening (lib/holding.ts). A sign-in cookie or the app's name is enough to be shown the real site.
+  const holding = holdingAnswer(request.nextUrl.pathname,
+    storeApp || request.cookies.has(SESSION_COOKIE) || request.cookies.has(RENEW_COOKIE), request.headers.get("host"));
   let response: NextResponse;
-  if (storeAppPath && storeApp) response = notFound();
+  if (holding === "page") response = holdingPage();
+  else if (holding === "closed" || (storeAppPath && storeApp)) response = notFound();
   else if (learn && !isPreviewSite()) response = storeApp ? NextResponse.next() : notFound();
   else response = releaseResponse(request);
   // Keep both variants of buying routes and all store app refusals out of shared caches.
   if (learn || storeAppPath || (storeApp && response.status === 404)) {
     response.headers.append("Vary", "User-Agent");
     response.headers.set("Cache-Control", "no-store");
+  }
+  if (holdingOn(request.headers.get("host"))) {
+    response.headers.set("X-Robots-Tag", HOLDING_ROBOTS);
+    // A hidden page shown to the app or a member must never be kept and handed to a stranger. Some caches ignore Vary.
+    if (!openWhileHolding(request.nextUrl.pathname)) response.headers.set("Cache-Control", "no-store");
+    // This replaces Next's own Vary on Cloudflare, so it repeats those names.
+    response.headers.append("Vary", "User-Agent, Cookie, rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch");
   }
   return response;
 }
@@ -136,6 +153,11 @@ function releaseResponse(request: NextRequest) {
   // Household sharing paused (lib/sync/switch.ts): the route stays reachable so people can still leave; it refuses anything else.
   if (request.nextUrl.pathname === "/api/sync" && syncPaused()) return NextResponse.next();
   return notFound();
+}
+
+function holdingPage() {
+  return new NextResponse(holdingHtml(), { headers: {
+    "content-type": "text/html; charset=utf-8", "Cache-Control": "no-store", ...HOLDING_HEADERS } });
 }
 
 function notFound() {

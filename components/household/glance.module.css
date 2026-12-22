@@ -80,6 +80,10 @@
 }
 .heroLink:hover { background: var(--kw-art-cream); }
 .heroLink:focus-visible { outline: 3px solid var(--kw-white); outline-offset: 3px; }
+/* A quieter second route from tonight's picture: the carer brief. */
+.heroAside { display: inline-flex; align-items: center; min-height: var(--kw-tap); color: var(--kw-white); font-weight: 700; text-underline-offset: 0.2em; }
+.heroAside:hover { color: var(--kw-art-cream); }
+.heroAside:focus-visible { outline: 3px solid var(--kw-white); outline-offset: 3px; }
 
 .week { display: grid; align-content: start; gap: var(--kw-space-3); padding: clamp(var(--kw-space-4), 3vw, var(--kw-space-6)); min-width: 0; }
 .week header, .household header {

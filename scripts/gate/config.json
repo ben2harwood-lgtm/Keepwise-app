@@ -36,7 +36,7 @@
     "/library/playbooks/[slug]": ["/library/playbooks/ai-companions"],
     "/library/practice/[slug]": ["/library/practice/phone-before-box"],
     "/library/tools/[slug]": ["/library/tools/household-plan"],
-    "/library/x/[feature]": ["/library/x/ai-at-home"]
+    "/library/x/[feature]": ["/library/x/ai-permission-lab"]
   },
   "member": {
     "$comment": "Checked as the gate's made-up paid member (scripts/gate/member.mjs): the local test stack behind a TLS proxy, the real sign-in, a made-up payment. A route matches a prefix exactly or below it. {purchase} is that member's purchase id.",

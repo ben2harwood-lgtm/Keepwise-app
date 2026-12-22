@@ -22,6 +22,7 @@ import { MemberFrame } from "../lib/member/ui";
 import RootLayout from "../app/layout";
 import LibraryLayout from "../app/library/layout";
 import { Mdx } from "../components/Mdx";
+import { precompileMdx } from "./helpers/mdx";
 import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
 import robots from "../app/robots";
@@ -57,24 +58,11 @@ vi.mock("../lib/billing/membership-account", async (importOriginal) => ({
 }));
 vi.mock("../lib/billing/refund", () => ({ refundablePurchase: async () => null }));
 
-// React 18 static rendering can't await a nested server component. Compile the real
-// MDX with the wrapper's own options and components, then render it in each mode.
-const compiled = new Map<string, ReactElement>();
-vi.mock("next-mdx-remote/rsc", () => ({
-  MDXRemote: ({ source }: { source: string }) => {
-    const body = compiled.get(source);
-    if (!body) throw new Error("Missing compiled MDX");
-    return body;
-  },
-}));
+// Content bodies are precompiled by the test setup. Compile the inline example the same way.
 const example = "[Closed](/library/playbooks/grooming?from=guide#help) [Open](/library?agreement=shorts#plan) [Official](https://example.org/)";
 beforeAll(async () => {
   vi.stubGlobal("React", React);
-  const { MDXRemote } = await vi.importActual<typeof import("next-mdx-remote/rsc")>("next-mdx-remote/rsc");
-  for (const source of [example, ...[...byType("platform"), ...byType("guide")].map((d) => d.body)]) {
-    const remote = Mdx({ source }).props.children;
-    compiled.set(source, await MDXRemote(remote.props));
-  }
+  await precompileMdx(example);
 });
 
 afterAll(() => vi.unstubAllGlobals());
@@ -315,7 +303,8 @@ it.each(["r0", "r0m", "r1"])("%s renders no internal anchor to a closed or held 
   }
   expect(failures).toEqual([]);
   if (release === "r0") console.log(`R0 launch audit passed on ${screens.length} pages.`);
-});
+  // Renders every page in the release; the member tools added more pages than fit the 5 s default.
+}, 30_000);
 
 // Include pages with no incoming link and generated slugs beyond the gate's samples.
 function signedOutRoutes(release: string) {

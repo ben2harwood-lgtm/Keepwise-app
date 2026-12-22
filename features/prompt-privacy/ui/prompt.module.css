@@ -1,0 +1,33 @@
+/* KW022 layout. Version B tokens only. */
+/* The site-wide pill radius clipped the first characters of the text, so the editor uses a card radius. */
+.editor {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  padding: var(--kw-space-3);
+  border-radius: var(--kw-radius-md);
+  font: inherit;
+  resize: vertical;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kw-space-2);
+}
+
+.findings {
+  padding: var(--kw-space-4);
+}
+
+.findings h2 {
+  margin: 0 0 var(--kw-space-2);
+  font-size: var(--kw-text-title-3);
+}
+
+.match {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

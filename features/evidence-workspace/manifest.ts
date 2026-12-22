@@ -16,7 +16,8 @@ export const manifest = {
     "The other exercises use fictional examples and stay on this page.",
   ],
   sourceIds: ["t7-c2pa-explainer", "t7-google-image-search"],
-  reviewStatus: "draft",
+  // Held 21 Dec: the bundled @contentauth/c2pa-web licence and third-party notice check is not done.
+  reviewStatus: "held",
   release: "dark",
   dependencies: [],
   supportOwner: "Editorial",
