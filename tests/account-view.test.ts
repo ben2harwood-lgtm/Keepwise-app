@@ -13,6 +13,7 @@ vi.mock("../lib/billing/founding", async original => ({
 vi.mock("../lib/billing/account", async (original) => ({
   ...(await original<typeof import("../lib/billing/account")>()), accountPurchases: vi.fn(),
 }));
+vi.mock("../components/RefreshWhileConfirming", () => ({ RefreshWhileConfirming: () => null })); // Needs a browser; see library-confirming.test.tsx.
 vi.mock("../lib/notices/waiting", () => ({ confirmationWaitingFor: vi.fn(), latestPurchaseCopyFor: vi.fn() }));
 vi.mock("../lib/billing/local", () => ({ localBillingUrl: vi.fn(), localBillingRequest: vi.fn() }));
 vi.mock("../lib/billing/membership-account", async (original) => ({

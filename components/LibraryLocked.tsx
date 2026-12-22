@@ -40,7 +40,8 @@ export async function LibraryLocked({ returned = false }: { returned?: boolean }
   }
   // A refunded buyer keeps their record of the purchase.
   const record = user && standing === "refunded" ? await latestPurchaseCopyFor(user.id) : null;
-  const confirming = user && (standing === "confirming" || (standing === "none" && returned));
+  // "waiting" here means the payment is known but its confirmation isn't stored yet: Stripe sends the two separately.
+  const confirming = user && (standing === "confirming" || standing === "waiting" || (standing === "none" && returned));
   return <>
     {confirming && <RefreshWhileConfirming />}
     <LibraryLockedView sales={await salesOpen()} record={record?.invoice ?? null} email={user?.email ?? null} returned={returned} {...details} />
@@ -55,14 +56,14 @@ export async function LibraryLocked({ returned = false }: { returned?: boolean }
 export function LibraryLockedView({ email, sales, returned = false, standing = "none", state, payment, endsAt = null, record = null }:
   Partial<StandingDetails> & { email: string | null; sales: boolean; returned?: boolean; endsAt?: string | null; record?: string | null }) {
   const shown: Standing = !email ? "none" : standing === "none" && returned ? "confirming" : standing;
-  const paying = shown === "confirming" || shown === "pending";
+  const paying = shown === "confirming" || shown === "pending" || shown === "waiting";
   // r0m (members, no checkout) and the quiet opening: nothing here may offer a purchase. Invitees are pointed to their Founding Families code instead.
   return (
     <main data-membership-state={email && shown === "none" ? "unpaid" : undefined}>
       <section className="page-hero">
         <div className="container narrow">
           <p className="eyebrow">{paying ? "Your membership" : "Members only"}</p>
-          <h1 className="page-title">{paying ? "We are confirming your payment." : "This is part of the household membership."}</h1>
+          <h1 className="page-title">{shown === "waiting" ? "We are confirming your membership." : paying ? "We are confirming your payment." : "This is part of the household membership."}</h1>
           {shown === "none" && sales && <p className="page-lede">{offer.whatItIs}</p>}
           {!email ? (
             <p>Already a member? <Link prefetch={false} href="/sign-in?next=/library">Sign in with your email</Link>.</p>

@@ -17,3 +17,9 @@ it("waits while the page is hidden, and stops when it is left", () => {
   vi.advanceTimersByTime(5_000); expect(refresh).toHaveBeenCalledTimes(1);
   stop(); vi.advanceTimersByTime(20_000); expect(refresh).toHaveBeenCalledTimes(1);
 });
+it("never asks without a connection, because a failed refresh would replace the page", () => {
+  const refresh = vi.fn(); let online = false;
+  keepAsking(refresh, { visibilityState: "visible" }, () => online);
+  vi.advanceTimersByTime(20_000); expect(refresh).not.toHaveBeenCalled();
+  online = true; vi.advanceTimersByTime(5_000); expect(refresh).toHaveBeenCalledTimes(1);
+});

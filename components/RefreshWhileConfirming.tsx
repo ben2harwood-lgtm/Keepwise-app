@@ -7,10 +7,11 @@ const EVERY_MS = 5_000;
 const TRIES = 24;
 
 /** Calls refresh every few seconds, for two minutes, while the page is in view. Returns the way to stop. */
-export function keepAsking(refresh: () => void, page: { visibilityState: string }): () => void {
+export function keepAsking(refresh: () => void, page: { visibilityState: string }, online = () => navigator.onLine !== false): () => void {
   let left = TRIES;
   const timer = setInterval(() => {
-    if (page.visibilityState === "hidden") return;
+    // Next.js answers a failed refresh by loading the whole page, so never ask without a connection.
+    if (page.visibilityState === "hidden" || !online()) return;
     refresh();
     if (--left <= 0) clearInterval(timer);
   }, EVERY_MS);
