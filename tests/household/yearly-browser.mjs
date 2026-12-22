@@ -20,9 +20,9 @@ const { outputFiles } = await build({
     import { HouseholdGlance } from "./components/household/HouseholdGlance";
     import { startMap, tagEveryone, splitHousehold, updatePerson } from "./lib/household/state";
     const baseSchema = { lessonKeys: [], tools: [], practice: [], phoneStepKeys: [] };
-    window.seed = () => {
+    window.seed = (done = ["2027-04-04","2027-07-04","2027-10-03"]) => {
       const map = tagEveryone(splitHousehold({...updatePerson(startMap({adults:["partner"],children:["11-12"],older:[]}, "2027-01-03"), "p3", {devices:["iphone"]}),
-        checkIns: ["2027-04-04","2027-07-04","2027-10-03"]})[0]);
+        checkIns: done})[0]);
       localStorage.setItem("member:slices:v2", JSON.stringify({"household-map":map}));
       window.dispatchEvent(new StorageEvent("storage", {key:"member:slices:v2"}));
     };
@@ -83,6 +83,19 @@ try {
     const kept = JSON.parse(await page.evaluate(k => localStorage.getItem(k), TICKS));
     assert.deepEqual(Object.keys(kept).sort(), ["day", "done", "open", "since", "v"]);
     assert.doesNotMatch(await page.evaluate(() => localStorage.getItem("member:slices:v2")), /"changed"|"phones"/);
+    // Finishing with the age group unanswered still finishes, and says so on screen with the focus there.
+    const before = await page.evaluate(() => localStorage.getItem("member:slices:v2"));
+    await card.getByRole("button", { name: "We’ve done our check-in" }).click();
+    const recorded = card.getByText(/^Check-in recorded\./);
+    await recorded.waitFor();
+    await page.waitForFunction(() => document.activeElement?.id === "check-in");
+    const box = await recorded.boundingBox();
+    assert.ok(box.y >= 0 && box.y + box.height <= page.viewportSize().height, "the message is on screen");
+    assert.equal(await card.getByRole("checkbox").count(), 0);
+    await picture("finished", card);
+    await page.evaluate(([k, v]) => localStorage.setItem(k, v), ["member:slices:v2", before]);
+    await page.reload();
+    await card.getByRole("checkbox").first().waitFor();
     // The child's age group is asked in the same visit.
     await card.getByRole("button", { name: "Yes, still right" }).click();
     await card.getByRole("button", { name: "Yes, still right" }).waitFor({ state: "detached" });
@@ -96,6 +109,16 @@ try {
     await page.getByText("Next family check-in").waitFor();
     assert.equal(await page.getByRole("link", { name: /check-in/i }).count(), 1);
     await page.getByText("2 April 2028").waitFor();
+    // Finishing the one before a yearly one: it was an ordinary check-in, and the next is the longer one.
+    await page.evaluate(() => window.seed(["2027-04-04","2027-07-04"]));
+    await page.clock.setFixedTime(new Date("2027-10-03T18:00:00Z"));
+    await page.goto(origin + "/library/household#check-in");
+    await card.getByRole("button", { name: "We’ve done our check-in" }).click();
+    await card.getByText("Check-in recorded. The next one is on 2 January 2028. It’s the yearly one, so allow about half an hour.").waitFor();
+    assert.equal(await page.locator("#check-in").textContent(), "Family check-in");
+    await page.clock.setFixedTime(new Date("2028-01-03T18:00:00Z"));
+    await page.evaluate(() => window.seed(["2027-04-04","2027-07-04","2027-10-03","2028-01-02"]));
+    await page.reload();
     // An ordinary one, started early and set aside, keeps its ticks but doesn't reopen itself.
     await page.goto(origin + "/library/household#check-in");
     await card.getByRole("button", { name: "Start one now" }).click();

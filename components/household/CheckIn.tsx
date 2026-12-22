@@ -27,17 +27,19 @@ export function CheckIn({ map, plan, today, save, onEdit, onConfirmed }: {
   /** After the adult confirms a child's band: leads into that child's rules review (components/household/AgeUp.tsx). */
   onConfirmed?: (id: Person["id"]) => void;
 }) {
-  const { label } = useViewer(map);
+  const { label, phrase } = useViewer(map);
   const state = checkInState(map, today);
   const [open, setOpen] = useState(false);
   const [note, setNote] = useState("");
+  const [finished, setFinished] = useState("");
   const again = rechecks(plan);
-  const showSteps = state.due || bandsToConfirm(map, today).length > 0 || open;
   // The yearly steps and the ticks open together, once their wording is approved.
   const fuller = approved("yearly-check-in");
+  // A child's age group alone is one question, asked on the closed card: a finished check-in must look finished.
+  const showSteps = state.due || open || (!fuller && bandsToConfirm(map, today).length > 0);
   const yearly = fuller && yearlyCheckIn(map, today);
   // Age groups are confirmed a year after they were set, often the day after this. Ask now, so it isn't a second visit.
-  const bands = bandsToConfirm(map, yearly ? addDays(today, CHECK_IN_DAYS) : today);
+  const bands = bandsToConfirm(map, yearly && showSteps ? addDays(today, CHECK_IN_DAYS) : today);
   const yearlyNext = fuller && yearlyCheckIn(map, state.dueOn);
   const [ticks, setTicks] = useState<Ticks | null>(null);
   const [unsaved, setUnsaved] = useState(false);
@@ -73,6 +75,27 @@ export function CheckIn({ map, plan, today, save, onEdit, onConfirmed }: {
     ...(kids && servedPath(Y_AGREEMENT) ? [{ step: "agreement" as const, ...Y.agreement, href: Y_AGREEMENT }] : []),
   ];
 
+  const ageGroups = bands.map((p) => <div key={p.id} className={styles.row}>
+    <span className={styles.rowLabel}>Is {fuller ? phrase(p) : label(p)} still age {AGE_BAND_LABELS[p.ageBand!]}?</span>
+    <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => { if (save(confirmBand(map, p.id, today))) onConfirmed?.(p.id); }}>Yes, still right</button>
+    <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => onEdit(p.id)}>Change it</button>
+  </div>);
+
+  function finish() {
+    if (!save(finishCheckIn(map, today))) return;
+    const recorded = `Check-in recorded. The next one is on ${formatDay(addDays(today, CHECK_IN_DAYS))}.`;
+    setOpen(false);
+    if (!fuller) return setNote(recorded);
+    keep(null);
+    setNote("");
+    setFinished(recorded);
+    // The steps have gone, so the page is much shorter: take the adult to the top of the card, where it says so.
+    requestAnimationFrame(() => {
+      const heading = document.getElementById("check-in");
+      heading?.focus({ preventScroll: true });
+      heading?.scrollIntoView({ block: "start" });
+    });
+  }
   async function calendar(day: string) {
     try {
       setNote(fileMessage(await downloadCalendarReminder(day, "review"),
@@ -82,15 +105,17 @@ export function CheckIn({ map, plan, today, save, onEdit, onConfirmed }: {
   }
 
   return <section className={`${styles.glass} ${state.due ? styles.tinted : ""}`} aria-labelledby="check-in">
-    <h2 tabIndex={-1} id="check-in" className={styles.h2}>{state.due ? (yearly ? Y.due : "Time for your family check-in") : (showSteps ? yearly : yearlyNext) ? Y.heading : "Family check-in"}</h2>
+    <h2 tabIndex={-1} id="check-in" className={styles.h2}>{state.due ? (yearly ? Y.due : "Time for your family check-in") : (showSteps ? yearly : yearlyNext && !finished) ? Y.heading : "Family check-in"}</h2>
+    {fuller && <p role="status" className={styles.small} style={{ marginTop: 0 }}>{finished}{finished && yearlyNext && ` ${Y.next}`}</p>}
     {!showSteps ? <>
-      <p style={{ marginTop: 0 }}>
+      {ageGroups}
+      {!finished && <p style={{ marginTop: 0 }}>
         {state.last ? `Last done ${formatDay(state.last)}. ` : ""}{yearlyNext ? <>Next one on {formatDay(state.dueOn)}. {Y.next}</>
           : <>Next one on {formatDay(state.dueOn)}: fifteen minutes together to keep the plan current.</>}
-      </p>
+      </p>}
       <div className={`${styles.row} ${styles.noPrint}`}>
         <button type="button" className={`button button-secondary ${styles.button}`} data-kw-save onClick={() => void calendar(state.dueOn)}>Add it to your calendar</button>
-        <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => { setOpen(true); if (fuller) keep({ ...(ticks ?? startTicks(map, today)), open: true }); }}>Start one now</button>
+        <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => { setOpen(true); setFinished(""); if (fuller) keep({ ...(ticks ?? startTicks(map, today)), open: true }); }}>Start one now</button>
       </div>
     </> : <>
       <p style={{ marginTop: 0 }}>{yearly ? Y.intro : "Fifteen minutes, ideally together. Four steps."}{fuller && ` ${Y.ticks}`}</p>
@@ -98,11 +123,7 @@ export function CheckIn({ map, plan, today, save, onEdit, onConfirmed }: {
         <li className={styles.task}>
           <h3 className={styles.h3}>1. What’s changed?</h3>
           <p style={{ margin: 0 }}>A new phone, console, app or AI tool? Someone new to look out for? Update the map first: the plan follows it.</p>
-          {bands.map((p) => <div key={p.id} className={styles.row}>
-            <span className={styles.rowLabel}>Is {label(p)} still age {AGE_BAND_LABELS[p.ageBand!]}?</span>
-            <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => { if (save(confirmBand(map, p.id, today))) onConfirmed?.(p.id); }}>Yes, still right</button>
-            <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => onEdit(p.id)}>Change it</button>
-          </div>)}
+          {ageGroups}
           <p style={{ margin: 0 }}><a href="#the-map">Go to the map</a></p>
           {done("changed", "What’s changed?")}
         </li>
@@ -137,9 +158,7 @@ export function CheckIn({ map, plan, today, save, onEdit, onConfirmed }: {
         </li>)}
       </ol>
       <div className={`${styles.actions} ${styles.noPrint}`}>
-        <button type="button" className={`button button-primary ${styles.button}`} onClick={() => {
-          if (save(finishCheckIn(map, today))) { setOpen(false); if (fuller) keep(null); setNote(`Check-in recorded. The next one is on ${formatDay(addDays(today, CHECK_IN_DAYS))}.`); }
-        }}>We’ve done our check-in</button>
+        <button type="button" className={`button button-primary ${styles.button}`} onClick={finish}>We’ve done our check-in</button>
         {!state.due && <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => { setOpen(false); if (ticks) keep({ ...ticks, open: false }); }}>Not now</button>}
       </div>
     </>}
