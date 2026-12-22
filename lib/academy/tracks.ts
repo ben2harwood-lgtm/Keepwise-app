@@ -8,7 +8,11 @@
  * no statistics without a claims register entry; no topics held for the safeguarding review (G2): no AI companions,
  * and of online harms only cyberbullying, online challenges, livestreaming and doxxing. No course scenarios.
  */
-import { hmm, no, ok, type Option, type Route, type Step } from "../../components/course/types";
+import { L3_13_14, L3_15_16, L3_17_18, L3_ADULTS } from "./tracks-privacy-ai";
+import { L2_ADULTS } from "./tracks-accounts-backup";
+import { L1_13_14, L1_15_16, L1_17_18, L1_ADULTS } from "./tracks-scams-money";
+import type { Option, Route, Step } from "../../components/course/types";
+import { hmm, no, ok } from "./steps";
 
 export type Pillar = "spot" | "setup" | "grow";
 export const PILLARS: Record<Pillar, string> = {
@@ -200,7 +204,7 @@ const AGES_11_12: Activity[] = [{
     ] },
     { kind: "choice", title: "Someone is being picked on", lead: "Someone posts a picture of J in the chat. Don’t keep, save or forward J’s picture. What do you do?", cards: [{ from: "Someone in the chat (made up)", text: "lol look at this pic of J, add your best caption 🤣" }], options: [
       no("Add a caption, everyone else is", "Joining in makes it bigger, even as a joke."),
-      { label: "Take a screenshot of J’s picture to show a grown-up", outcome: "retry", feedback: "Don’t save the picture. Tell a grown-up what happened instead." },
+      { label: "Take a screenshot of J’s picture to show a grown-up", outcome: "retry", feedback: "Don’t save or share the picture. Tell a grown-up what happened instead." },
       ok("Tell a grown-up you trust what happened", "Yes. You can tell them without joining in or showing the picture."),
       ok("Message J privately to check they’re OK", "That’s kind. Telling a grown-up as well helps sort it."),
     ] },
@@ -209,7 +213,7 @@ const AGES_11_12: Activity[] = [{
       hmm("Ask your friend to delete it", "That’s a good start. You can still tell a grown-up, even if they delete it."),
       ok("Tell a grown-up what you saw", "Yes. It’s harder when it’s a friend, and telling a grown-up is still right."),
     ] },
-    { kind: "say", title: "Say it as an if-then", prompt: "Finish this in your own words: “If someone in a chat is being picked on, then I ...”", example: ["Example: “If someone in a chat is being picked on, then I don’t join in, I don’t save the picture, and I tell a grown-up I trust.”"] },
+    { kind: "say", title: "Say it as an if-then", prompt: "Finish this in your own words: “If someone in a chat is being picked on, then I ...”", example: ["Example: “If someone in a chat is being picked on, then I don’t join in, I don’t save or share pictures or videos of them, and I tell a grown-up I trust.”"] },
     end("check the group settings on your messaging app together."),
   ],
   mission: { title: "Group chat settings, together", steps: [
@@ -317,308 +321,463 @@ const AGES_11_12: Activity[] = [{
 /* ---------- Ages 13 to 14 ---------- */
 
 const AGES_13_14: Activity[] = [{
-  id: "ad-or-opinion", title: "Ad or opinion?", pillar: "spot", minutes: 15,
-  summary: "Creators are often paid to post. Spotting an ad helps you decide how much to trust it.",
+  id: "ad-or-opinion", title: "Ad or opinion?", pillar: "spot", minutes: 12,
+  summary: "After this, you can say how you’d tell if a post is paid, and what you’d check before you buy. Creators and friends can both gain from a post.",
   practice: [
-    { kind: "read", title: "Paid posts", body: [
-      "Creators can be paid to talk about products. UK rules say they should label it, with words like “ad” or “paid partnership”.",
-      "Not every creator does. So it helps to look for the clues yourself.",
+    { kind: "choice", title: "A creator you like", lead: "A creator you follow posts a glowing review. You’ve liked their videos for a year. What do you make of it?", cards: [{ from: "Creator post (made up)", text: "obsessed with this skin serum, cleared my skin in 3 DAYS 😍 use my code GLOW20 #gifted" }], options: [
+      hmm("Trust it, because they’ve been honest with you before and you’ve liked their videos for a year", "Being honest before counts for something. A code and #gifted still mean they gain when you buy. What else could you check?"),
+      no("It works: the comments are full of happy people, and lots of them say the same thing", "Comments can be from fans, or from people who got the same code. Look at who has nothing to gain from the post."),
+      ok("Probably paid or gifted: the code and #gifted are clues", "Yes. A code usually means they earn from it. That doesn’t make them a liar, and it does change how much weight to give the post."),
     ] },
-    { kind: "choice", title: "A glowing review", cards: [{ from: "Creator post (made up)", text: "obsessed with this skin serum, cleared my skin in 3 DAYS 😍 use my code GLOW20 #gifted" }], options: [
-      ok("It’s probably paid or gifted: the code and #gifted are clues", "Yes. A discount code usually means they earn from it."),
-      no("They’d only say it if it was true", "They might believe it. But being paid changes what gets said."),
-      hmm("It has lots of likes, so it works", "Likes show it’s popular, not that it works."),
+    { kind: "read", title: "What you just did", body: [
+      "You asked: what does this person gain? Paid posts, gifted items and codes all pay the person who posts.",
+      "Creators are meant to make clear when a post is an ad, with words like “ad” or “paid partnership”. Many do. Some don’t.",
+      "The rule: look for the clues, then ask what they gain. That’s your call to make, and being paid doesn’t always mean they’re lying.",
     ] },
-    { kind: "choice", title: "Before buying", lead: "You want to try it. What’s a sensible check?", options: [
-      ok("Look for reviews from people who weren’t paid", "Yes, and check what the product actually claims on its own label."),
-      no("Buy it now before the code runs out", "Hurry is a sales tool. The code will be back."),
+    { kind: "choice", title: "When a friend is the source", lead: "Your close friend messages you about the same serum. You trust them. Then they add one more line.", message: { from: "Your friend (made up)", text: "my cousin sells it, get 20 quid off with my link and I get a free one 😂 order tonight?" }, options: [
+      ok("Say thanks, and check what the serum really claims before you order", "Yes. You can like your friend and still check. The label on the product and reviews from people with nothing to gain tell you more than the post."),
+      hmm("Order it tonight, because it saves money and your friend would get one too", "Saving money is a fair reason. Does the price mean it works? Have a look at what the product itself says first."),
+      no("Say no and tell them they’re only trying to make money from you", "Your friend may just be sharing a deal. Try asking: “Is it any good, or is it just the free one?”"),
+      hmm("Ask your friend if they’ve used it", "Good question. Their answer is one view. Add a view from someone with nothing to gain."),
     ] },
-    { kind: "say", title: "Name the clues", prompt: "Teen, name two clues that a post might be paid.", example: ["Examples: “ad”, “gifted”, a discount code, a link to buy, “paid partnership”."] },
-    end("find three posts in your feed and sort them: ad, maybe, or not."),
+    { kind: "choice", title: "No label at all", lead: "A video from a creator has no “ad” label. They say: “Not sponsored, just my honest opinion.” The product is a sleep supplement they say “fixes your sleep”. The label rule doesn’t help here. What do you do?", options: [
+      no("No label means nobody paid them, so the video is just an honest opinion", "A missing label doesn’t tell you what is behind the video. Look at the clues in the video and where the claim comes from."),
+      hmm("See if they’ve posted about the same brand before, and how often", "That’s a useful clue. It doesn’t tell you if the claim is true, so you need a second check."),
+      ok("Treat it as an opinion, ask what they gain, and check the claim somewhere that isn’t them", "Yes. An opinion is worth hearing. Check a sleep claim with a source that isn’t selling or sharing it, such as the NHS, and ask an adult or pharmacist before you take any supplement."),
+      no("Ignore every creator from now on, because they’re all selling something", "Many opinions are real, and a lot of what you watch is just people enjoying things. What could help you sort the two?"),
+    ] },
+    { kind: "say", title: "Teach it back", prompt: "Teen, explain to your adult how you’d tell an ad from an opinion, in your own words. Then finish: “If a post makes me want to buy, then I ...” Adult: just listen, then ask “what would you check next?”", example: ["Example: “If a post makes me want to buy, then I look for ‘ad’ or a code, ask what they gain, and check the claim somewhere else.”"] },
+    end("find three posts in your feed and sort them: ad, maybe, or not.", ["Recall: without scrolling up, name two clues that a post might be paid.", "Come back in a week and see if your sort still looks right. Nothing is stored."]),
   ],
   mission: { title: "Sort your feed", steps: [
-    "Scroll your feed together for five minutes.",
-    "Sort what you see: clearly an ad, maybe paid, or not.",
-    "Talk about which creators you trust and why.",
+    "Pick a day this week and a time when you and your adult are both around.",
+    "Scroll your feed for five minutes. Sort what you see: clearly an ad, maybe paid, or not.",
+    "Choose one post and show your adult how you checked the claim.",
+    "Agree one if-then: “If a post makes me want to buy, then I wait a day and check it somewhere else.”",
   ] },
-  talk: ["Which creators do you trust most?", "Have you ever bought something because of a post?"],
+  talk: ["Which creators do you trust most, and why?", "Have you ever bought something because of a post?", "Adult: if your teen got one wrong, say “that one is tricky, what would you look at next?” and move on. Stop if it turns into a row."],
 }, {
-  id: "lost-phone-plan", title: "If your phone is lost", pillar: "setup", minutes: 15,
-  summary: "Know how you’d get your accounts back before you need to.",
+  id: "lost-phone-plan", title: "If your phone is lost", pillar: "setup", minutes: 12,
+  summary: "After this, you can say your plan for getting your accounts back if your phone goes missing, and set up the way in before you need it.",
   practice: [
-    { kind: "read", title: "Your phone has the keys", body: [
-      "Your phone often holds the codes that let you back into your accounts.",
-      "If it’s lost, you need another way in. Setting that up now takes ten minutes.",
+    { kind: "choice", title: "Phone gone", lead: "You left your phone on the bus. You’re at a friend’s house now. It has your messages, photos and the codes for your accounts. What do you do first?", options: [
+      hmm("Ring your number from your friend’s phone", "Worth a try, but lock it first. Someone could open it before they answer. Then ring."),
+      no("Sign in to your accounts on the first computer you can find, to check for messages", "Another person’s device can keep your sign-in. Use your own settings or a device you trust to find and lock the phone."),
+      hmm("Wait a day to see if someone hands it in, since buses often send things to lost property", "It might turn up. In the meantime it can still open your accounts, so lock it."),
+      ok("Use a device you trust to lock or find it with Find My or Find Hub, then tell your adult", "Yes. Lock first, then look for it."),
     ] },
-    { kind: "choice", title: "Phone gone", lead: "You left your phone on the bus. You’re home. What first?", options: [
-      ok("Use a grown-up’s device to find or lock it with Find My or Find Hub", "Yes. Lock it first, then try to find it."),
-      hmm("Wait and hope someone hands it in", "They might. Turning on remote lock straight away helps keep others out once the phone connects."),
+    { kind: "read", title: "What you just did", body: [
+      "Your phone often holds the codes that let you into your accounts. If it’s lost, you need another way in.",
+      "The rule: lock first, then get back in using a way you set up earlier. Setting it up takes about ten minutes.",
     ] },
-    { kind: "choice", title: "Getting back in", lead: "Your accounts want a code sent to the lost phone.", options: [
-      ok("Use the backup codes or recovery email you set up", "Yes. That’s why setting them up first matters."),
-      no("Ask a stranger online to help you get in", "Anyone offering to recover accounts for you is likely to take them."),
+    { kind: "choice", title: "Getting back in", lead: "Your account wants a code sent to the lost phone. You saved your backup codes in the Notes app, on the same phone.", options: [
+      hmm("Order a new SIM and use the code when it arrives in the post", "That can work for texts, and tell your mobile provider too. It takes time, and not every account sends codes that way. What else did you set up?"),
+      no("Ask a stranger online who says they can get you back in for a small fee", "People who offer this often want your login for themselves. Try your own recovery email or the app’s own help page."),
+      ok("Use your recovery email, or a paper copy of the codes if you have one", "Yes. A way in that doesn’t depend on the lost phone is the point. Next, put your codes on paper."),
     ] },
-    { kind: "say", title: "Your plan", prompt: "Teen, say your three-step plan if your phone goes missing.", example: ["Example: “Lock it, tell a grown-up, then use my backup codes to get into my accounts.”"] },
-    end("set up recovery for your two main accounts."),
+    { kind: "choice", title: "Nobody is around", lead: "You’re on a school trip with no adult from home. Your phone is gone and you can’t get to your recovery email either.", options: [
+      ok("Tell the trip leader and lock the phone from a trusted device", "Yes. You do the first step yourself and the rest can wait. Recovery isn’t a race."),
+      hmm("Wait until you’re home and do nothing until then, so you don’t make it worse", "Waiting is understandable. Locking takes two minutes and stops others using it."),
+      no("Sign in to your accounts on a friend’s phone and stay signed in so you can chat", "Your login can stay on their phone, and their things may mix with yours. Ask the trip leader to help you use a trusted device, and sign out after."),
+    ] },
+    { kind: "say", title: "Teach it back", prompt: "Teen, tell your adult your plan if your phone goes missing, in your own words. Then finish: “If my phone goes missing, then I ...”", example: ["Example: “If my phone goes missing, then I lock it from a device I trust, tell someone, and use my backup codes from paper.”"] },
+    end("set up recovery for your two main accounts.", ["Recall: name where your backup codes are kept, without looking.", "Come back next month and check your recovery email still opens. Nothing is stored."]),
   ],
   mission: { title: "Set up recovery", steps: [
+    "Pick a time this week when you and your adult can both look at your accounts, and decide what your adult needs to know and what stays yours.",
     "For your two main accounts, check the recovery email and phone are ones you can get into.",
-    "Save backup codes somewhere at home, not on the phone.",
+    "Write backup codes on paper and keep them at home, not on the phone.",
     "Check Find My or Find Hub is on.",
+    "Agree one if-then: “If my phone goes missing, then I lock it first and use my paper codes.”",
   ], link: { href: "/guides/hacked-account-or-lost-phone", label: "Read: hacked account or lost phone" } },
-  talk: ["Which account would be worst to lose?", "Who would you call first?"],
+  talk: ["Which account would be worst to lose?", "Who would you contact first?", "Adult: if the plan has a gap, say “good find, let’s fix that one” and leave it there. Stop if it feels like a test."],
 }, {
-  id: "screenshot-problem", title: "The screenshot problem", pillar: "grow", minutes: 10,
-  summary: "Anything sent can be screenshotted and shared. Think about others’ messages and photos too.",
+  id: "screenshot-problem", title: "The screenshot problem", pillar: "grow", minutes: 12,
+  summary: "After this, you can say what you’d do before passing on someone else’s message or photo, and what you’d do if you’ve already shared one.",
   practice: [
-    { kind: "read", title: "Nothing really disappears", body: [
-      "Even disappearing messages can be screenshotted. Once something is shared, you can’t control where it goes.",
-      "That goes for other people’s messages too.",
+    { kind: "choice", title: "A private message", lead: "A friend sends you a private message about a falling-out. A classmate hears about it and messages you.", message: { from: "Classmate (made up)", text: "send me a screenshot of what Sam said about Jo 👀" }, options: [
+      no("Send it, because they wrote it and it’s Sam’s own choice what happens to it", "Sam wrote it for you. Where else could it end up once you send it on?"),
+      hmm("Tell Sam someone is asking for it", "That helps Sam. You still need to answer your classmate."),
+      ok("Say no: it was written to you", "Yes. A screenshot moves a message to people it wasn’t written for."),
+      no("Send just the part that isn’t about Jo, as that bit is harmless", "A smaller piece is still Sam’s message. Say no to the whole thing."),
     ] },
-    { kind: "choice", title: "A private message", lead: "A friend sends you a private message about a falling-out. Someone asks you to share it.", options: [
-      ok("Keep it private: it wasn’t sent for others", "Yes. Sharing it could hurt your friend."),
-      no("Share it, it’s funny", "It might feel funny now. For your friend it might not be."),
+    { kind: "read", title: "What you just did", body: [
+      "Even disappearing messages can be screenshotted. Once something is shared on, you can’t control where it goes.",
+      "The rule: ask who it was written for before you pass it on. That’s true for messages, photos and voice notes.",
     ] },
-    { kind: "choice", title: "A photo of someone else", lead: "You took a silly photo of a friend. Post it?", options: [
-      ok("Ask them first", "Yes. It’s their face. Asking first is fair."),
-      hmm("Post it on a close-friends story only", "Smaller is better, but screenshots can still spread it. Ask first."),
+    { kind: "choice", title: "When your close friend sends it to you", lead: "Your best friend sends you a screenshot from a group chat you’re not in.", message: { from: "Your best friend (made up)", text: "look what Alex said about you!! 😳 should I send this round?" }, options: [
+      hmm("Reply to Alex straight away and ask what they meant by it", "It makes sense to want to. Anger and hurt can lead to a quick reply. Sleeping on it first can help."),
+      ok("Thank your friend, ask them not to send it round, and take time before you decide what to do", "Yes. It’s hard to read something like this. You can talk to Alex later, in person, or with an adult."),
+      no("Say yes and send it round, so everyone sees what Alex is really like", "It would feel fair in the moment. It spreads Alex’s message to more people, and it can come back on you."),
+      hmm("Ask your friend how they got the screenshot", "Fair question. A next step could be to ask them not to send it on."),
     ] },
-    { kind: "say", title: "Ask first", prompt: "Teen, say how you’d ask a friend before posting a photo of them.", example: ["Example: “Is it OK if I post this one? I can pick another.”"] },
-    end("check who can see your stories and posts."),
+    { kind: "choice", title: "When you’ve already shared it", lead: "You posted a photo of a friend from a party on your story three hours ago. They message you.", message: { from: "Your friend (made up)", text: "can you take that down? I look awful" }, options: [
+      hmm("Take it down quietly and say nothing, so it doesn’t turn into a thing", "Taking it down helps. A line like “sorry, it’s gone” helps your friend know."),
+      no("Say it’s too late now, because other people have already seen it", "It’s true that some people saw it. You can still take it down and ask them not to pass it on."),
+      ok("Take it down now, say sorry, and ask anyone who has a copy not to pass it on", "Yes. You can’t undo it all. You can still limit it."),
+      hmm("Ask a grown-up to get it removed", "Asking is never wrong. Here you can take it down yourself first, and an adult can help if it spreads."),
+    ] },
+    { kind: "say", title: "Teach it back", prompt: "Teen, explain to your adult what you’d do before sharing a message or photo that isn’t just yours. Then finish: “If a message or photo isn’t mine, then I ...”", example: ["Example: “If a message or photo isn’t mine, then I ask the person it’s about before I pass it on.”"] },
+    end("check who can see your stories and posts.", ["Recall: say the question to ask before you pass something on.", "Next week, notice one time you almost forwarded something. Nothing is stored."]),
   ],
   mission: { title: "Who sees your posts", steps: [
-    "Open privacy settings on your main app together.",
+    "Choose a time this week to open privacy settings on your main app with your adult nearby.",
     "Check who can see stories, posts and your friends list.",
     "Remove any followers you don’t actually know.",
+    "Agree one if-then: “If someone sends me a photo, video or message that isn’t theirs, then I don’t pass it on and I tell them why.”",
   ], link: { href: "/guides/instagram-teen-accounts", label: "Open the Instagram guide" } },
-  talk: ["Has a screenshot ever caused trouble at school?", "What would you do if a photo of you was shared without asking?"],
+  talk: ["Has a screenshot ever caused trouble at school?", "What would you do if a photo of you was shared without asking?", "Adult: if your teen says they’ve shared something, say “thanks for telling me, what would help now?” Don’t ask who else. Stop if it gets heated."],
 }, {
   id: "why-this-feed", title: "Why am I seeing this?", pillar: "grow", minutes: 10,
-  summary: "Feeds learn from what you watch. You can steer them.",
+  summary: "After this, you can say why your feed shows what it does and name two things you can do to change it.",
   practice: [
-    { kind: "read", title: "The feed learns", body: [
-      "Apps notice what you watch, pause on and share, then show you more of it.",
-      "That can be great for hobbies. It can also fill a feed with one thing until it takes over your evenings.",
+    { kind: "choice", title: "Your feed changes", lead: "After a few clips of one game, your feed is nearly all that game, and your evenings vanish into it. What do you do?", options: [
+      hmm("Keep scrolling and wait, because it’ll probably change by itself soon", "It might. The feed learns from what you do, so scrolling past without a choice teaches it little."),
+      ok("Use “not interested”, and follow more of what you like", "Yes. You steer it with what you do."),
+      hmm("Delete the app", "That’s one choice and it’s yours to make. It also drops the parts you like. A smaller step may do the job."),
+      ok("Set your own timer for the evenings", "Yes. A limit you choose is easier to keep than one set for you."),
     ] },
-    { kind: "choice", title: "Your feed changes", lead: "After watching a few clips of one game, your feed is nothing but that game, and evenings vanish into it.", options: [
-      ok("Use “not interested”, and watch more of what you actually like", "Yes. You can steer the feed."),
-      hmm("Keep scrolling, it’ll change", "It might, but it learns from what you do. Steering helps it change faster."),
-      ok("Talk to someone about how the evenings are going", "Yes. That matters as much as the settings."),
+    { kind: "read", title: "What you just did", body: [
+      "Apps notice what you watch, pause on and share, then show you more of it. That can be great for hobbies.",
+      "The rule: what you do teaches the feed. You can steer it, and you can set the limit yourself.",
     ] },
-    { kind: "say", title: "Steer it", prompt: "Teen, name one thing you’d like more of in your feed.", example: ["Example: “More football skills, less drama.”"] },
-    end("tidy your feed for ten minutes together."),
+    { kind: "choice", title: "A creator you like", lead: "A creator you like starts posting angry videos about people they’ve fallen out with. Your feed fills with more. You notice you feel wound up after.", options: [
+      hmm("Unfollow the creator", "A fair choice. The feed may keep suggesting the same kind of video, so check other things as well."),
+      no("Comment to argue with them, so they know you disagree and others can see it", "On many apps, comments and replies can count as interest, so the feed may show you more. Look for a way to tell it you want less."),
+      ok("Use “not interested” on the ones that wind you up, even from someone you like", "Yes. How a feed makes you feel is a good clue, and you can tell it so."),
+      hmm("Watch to the end to see what they say", "Curiosity is normal. On many apps, finishing a video can tell the feed you want more. Is that what you want?"),
+    ] },
+    { kind: "choice", title: "When the tools don’t work", lead: "You’ve pressed “not interested” a few times and the same videos keep coming. The rule alone isn’t enough. What next?", options: [
+      no("Give up, because the app decides everything you see anyway", "The app has a lot of say, but it doesn’t have all of it. Look in settings for a reset."),
+      ok("Try a reset, search for what you want, take a break", "Yes. Several small steps can work where one doesn’t. Try one tonight."),
+      hmm("Keep pressing “not interested” every time one comes up, however long it takes", "It can help over time. Add a second step to speed it up."),
+      hmm("Ask a friend how they sort theirs", "A friend’s tips may help. Settings differ between apps, so check yours too."),
+    ] },
+    { kind: "say", title: "Teach it back", prompt: "Teen, explain to your adult why your feed shows what it does, and one way you can change it. Then finish: “If my feed starts to take over, then I ...”", example: ["Example: “If my feed starts to take over, then I use not interested, reset it or set a timer.”"] },
+    end("tidy your feed for ten minutes.", ["Recall: name two things you can do to change your feed.", "Next week, check whether your feed looks different. Nothing is stored."]),
   ],
   mission: { title: "Tidy the feed", steps: [
+    "Pick a time this week. Your adult can sit with you or stay nearby, your choice.",
     "Find the “not interested” or “show less” option on your main app.",
-    "Use it on three things you don’t want more of.",
-    "Follow two accounts for something you love.",
+    "Use it on three things you don’t want more of, and follow two accounts for something you love.",
+    "Agree one if-then: “If my feed starts to take over, then I steer it and set my own timer.”",
   ], link: { href: "/guides/tiktok-family-pairing", label: "Open the TikTok guide" } },
-  talk: ["What does your feed think you like?", "Is it right?"],
+  talk: ["What does your feed think you like? Is it right?", "How do you feel after an hour of scrolling?", "Adult: if your teen says it’s fine, say “good, I’m glad” and let it go. Stop if it turns into a lecture."],
 }];
 
 /* ---------- Ages 15 to 16 ---------- */
 
+/** A wrong turn at 15 to 16: says what is true, then what to look at next. */
+type Opt1516 = Extract<Step, { kind: "choice" }>["options"][number];
+const miss1516 = (label: string, feedback: string): Opt1516 => ({ label, outcome: "retry", feedback });
+
 const AGES_15_16: Activity[] = [{
-  id: "easy-money", title: "“Easy money” job offers", pillar: "spot", minutes: 15,
-  summary: "A real job doesn’t ask you to pay to start. Fees upfront are the warning sign.",
+  id: "easy-money", title: "“Easy money” job offers", pillar: "spot", minutes: 12,
+  summary: "After this, you can name what a real job never asks for (money first, or a way into your bank account) and say what you’d do instead.",
   practice: [
-    { kind: "read", title: "When a job costs you money", body: [
+    { kind: "choice", title: "A job post", lead: "You want some weekend money. You see this in a local jobs group. What do you do?", cards: [{ from: "Post in a local jobs group (made up)", text: "Earn from home packing orders! Flexible hours. Just £30 for your starter kit, refunded after your first week." }], options: [
+      hmm("Scroll past it", "That’s a fair choice. Add one step: report the post to the group admin so others don’t pay."),
+      miss1516("Pay the £30, you get it back in a week", "Not quite. A promise to refund it doesn’t mean you’ll get it. Look at the post: does it name a company or an address you can check? If you’ve already paid, tell an adult and your bank straight away."),
+      ok("Don’t pay. Check the company on Companies House", "Yes. A real employer has a name you can check, and it pays you."),
+      hmm("Read the comments under it for people who say they did the job", "Partly. Comments can be written by the poster’s own accounts. Add a place they don’t control, such as a review site."),
+    ] },
+    { kind: "read", title: "What you just did", body: [
       "Part-time work from home can be real. But some “jobs” are built to take money from you, not pay you.",
-      "The common sign: you have to pay something first, for a starter kit, training or a sign-up fee.",
+      "The rule: a real job pays you. It doesn’t ask you to pay first, for a kit, training or a sign-up fee.",
     ] },
-    { kind: "choice", title: "A job post", cards: [{ from: "Post in a local jobs group (made up)", text: "Earn from home packing orders! Flexible hours. Just £30 for your starter kit, refunded after your first week." }], options: [
-      no("Pay the £30, it gets refunded", "Once it’s paid, it’s hard to get back. A real employer pays you, not the other way round."),
-      ok("Don’t pay, and look the company up somewhere else", "Yes. Search the company’s name plus “reviews” or “scam”, and ask an adult."),
-      hmm("Message them to ask if it’s real", "They’ll say yes. Check somewhere they don’t control."),
+    { kind: "choice", title: "Money arrives first", lead: "A different job, a different trick. After a short chat, a cheque for £250 is paid into your bank account. Then the “manager” messages you.", message: { from: "“Manager” (made up)", text: "That’s your first week paid early! Our supplier needs £200 of it today, please send it on. Keep the £50." }, options: [
+      miss1516("Send the £200 on to the supplier and keep the £50 for yourself", "Not quite. The £250 may be someone else’s money, and your bank may take it back from you. Look at who has really lost out here."),
+      ok("Send nothing. Tell your bank who asked and why", "Yes. Being paid first, then asked to pass money on, is a known pattern."),
+      miss1516("Wait until it shows as cleared in your account, then send it", "Not quite. Cleared means the money has arrived. It doesn’t tell you whose money it is. If it came from a crime, passing it on can get your account closed, and may be against the law. Don’t send it. Tell your bank and an adult you trust."),
+      hmm("Block the “manager” and leave the money where it is", "Good start. Add one step: tell your bank about the payment so they can sort it out."),
     ] },
-    { kind: "choice", title: "Already paid", lead: "A friend paid the £30 yesterday and now the post has gone.", options: [
-      ok("Tell them to call their bank now and tell an adult", "Yes. The sooner the bank knows, the more it can try."),
-      no("Tell them to keep quiet, it’s only £30", "Telling the bank and an adult can help, and may stop others being caught too."),
+    { kind: "choice", title: "A friend’s offer", lead: "The rule “don’t pay first” doesn’t fit this one, because nobody asks you to pay. Your friend says they earn £50 a week from a “payments job”. They message you.", message: { from: "Your friend (made up)", text: "My boss needs more accounts. Let them pay into yours as well. You get £20 each time, just give me your sort code and number." }, options: [
+      hmm("Ask your friend who the money belongs to, and what the account is for, before you decide", "A fair question to ask. Even if your friend’s explanation sounds convincing, say no. Don’t share your account details or use your account to receive and pass on their money."),
+      miss1516("Share only your sort code and account number, and keep your card to yourself", "Not quite. Those two numbers are what lets money be paid in. Look at what the account will be used for."),
+      miss1516("Try it once with a small amount", "Not quite. One payment is enough for your account to be used. Look for the question that matters: whose money is it?"),
+      ok("Say no, and tell your friend why. Offer to look at the job together", "Yes. Letting money pass through your account for someone else can get it closed, and may be against the law. Tell an adult you trust, as your friend may need help. If you’ve already shared your details or had money come in, tell your bank too."),
     ] },
-    { kind: "say", title: "Say no out loud", prompt: "Teen, say your rule for job offers.", example: ["Example: “If a job wants me to pay first, it’s not a job.”"] },
-    end("check your bank app’s security settings together."),
+    { kind: "say", title: "Say it as an if-then", prompt: "First, recall: in the job post, what did they want you to do? Then finish this in your own words, and say it out loud to the adult: “If a job wants me to pay first, or to pass money on, then I ...”", example: ["Example: “If a job wants me to pay first, or to pass money on, then I stop, don’t send anything, and tell my bank and a grown-up.”"] },
+    end("check your bank app’s settings together.", ["Adult alongside: if they pick a wrong option, ask “what would you look at next?” and let them try again. Keep it light. Stop when the 12 minutes are up and carry on another day."]),
   ],
   mission: { title: "Bank app check", steps: [
     "Open your bank app’s security settings together.",
     "Turn on payment notifications and check the app lock.",
-    "Save the number on the back of your bank card in your contacts, and 159, which connects you to many UK banks if you think it’s a scam.",
+    "Save the number on the back of your bank card in your contacts. You can also dial 159 yourself, if your bank takes part. 159 will never call you.",
+    "Next week, look at the job posts in your feed and sort them: pays you, or asks for money.",
+    "Agree one if-then: “If a job asks me to pay or to pass money on, then I stop and tell my bank and a grown-up.”",
   ], link: { href: "/first-hour", label: "Open the first-hour steps" } },
-  talk: ["Have you seen job offers like this online?", "What would a real first job ask you for?"],
+  talk: ["What would a real first job ask you for, and what would it never ask for?", "If a friend told you about a job that pays into your account, what would you say?", "Adult: if your teen got one wrong, say “that one is tricky, what would you check next?” and move on. Stop if it turns into a row."],
 }, {
-  id: "search-yourself", title: "Search yourself", pillar: "grow", minutes: 15,
-  summary: "Colleges and employers may look you up. See what they’d find, and tidy it.",
+  id: "search-yourself", title: "Search yourself", pillar: "grow", minutes: 12,
+  summary: "After this, you can check what comes up when someone searches your name, and change what you can.",
   practice: [
-    { kind: "read", title: "Your footprint", body: [
+    { kind: "choice", title: "Your name, searched", lead: "You search your own name. The top result is a public account from when you were 12. It shows your full name, your school and a photo in uniform. What do you do first?", options: [
+      hmm("Delete the whole account straight away, photos and all", "That works for this account. Add one step: search again in a few days to see what else shows up."),
+      miss1516("Post new things so the old one sinks down the page", "Not quite. New posts don’t remove old ones, and they add more for people to find. Look at the old account’s own settings instead."),
+      miss1516("Leave it, nobody scrolls back that far", "Not quite. A search takes seconds, and this one shows your school. Look at what the post shows, then change who can see it."),
+      ok("Make the account private, or delete the post", "Yes. You have changed what is easy to find, and you can search again to check."),
+    ] },
+    { kind: "read", title: "What you just did", body: [
       "Everything public you post adds up to a picture of you. Later, colleges, employers and others might look you up.",
-      "You can check what’s out there and change some of it.",
+      "You can check what’s out there and change some of it. You can’t change everything, so what you post now matters too.",
     ] },
-    { kind: "choice", title: "An old post", lead: "You find a public post from when you were 12, with your full name and school.", options: [
-      ok("Delete it or make it private", "Yes. Tidying your own posts reduces what’s easy to find."),
-      hmm("Leave it, nobody looks at old posts", "Some people do. It takes a minute to change."),
+    { kind: "choice", title: "A tagged photo", lead: "A friend posts a photo from a party and tags you. It’s public. You don’t like how you look in it.", options: [
+      ok("Remove the tag, then ask your friend to take it down", "Yes. Most friends take a photo down when you ask."),
+      hmm("Remove the tag from your profile and say nothing to your friend", "That takes it off your profile. The photo is still public, so add a message asking your friend to take it down."),
+      miss1516("Do nothing, because it’s their post and their call", "Not quite. It’s their post, but you can still remove the tag and ask. Look for the tag settings in the app."),
+      hmm("Report the photo to the app as something you don’t want shown", "Reporting is there if asking doesn’t work. Try a message to your friend first, as it’s quicker."),
     ] },
-    { kind: "choice", title: "A tag", lead: "A friend tagged you in a photo you don’t like.", options: [
-      ok("Remove the tag and ask them to take it down", "Yes. Most apps let you remove tags."),
-      no("Do nothing, it’s their post", "You can still remove the tag and ask."),
+    { kind: "choice", title: "It’s a friend’s page", lead: "Now it’s someone else’s. Searching for fun, you find an old gaming profile of your friend. It shows their real name, their school and the road they live on.", options: [
+      miss1516("Post it in the group chat so they and everyone else see it", "Not quite. That shows it to everyone in the chat. Look for a private way to tell them."),
+      ok("Message them privately and offer to help change it", "Yes. You can’t change their page, but you can help them do it."),
+      hmm("Screenshot the page and send the picture to them", "Telling them is the right idea. A screenshot makes one more copy, so send the link or just say where to look."),
+      miss1516("Ignore it, it’s their page", "Not quite. You can’t edit their page, but telling them takes a minute. Look for a private message to send."),
     ] },
-    { kind: "say", title: "What do you want found?", prompt: "Teen, say one thing you’d be glad for someone to find about you online.", example: ["Example: “My music, my sports results, my volunteering.”"] },
-    end("search your name and tidy what you find."),
+    { kind: "say", title: "Say it as an if-then", prompt: "First, recall: what did the old account show about you? Then finish this in your own words, and say it out loud to the adult: “If I find something about me, or a friend, that I’d rather wasn’t public, then I ...”", example: ["Example: “If I find something about me or a friend that I’d rather wasn’t public, then I change who can see it, and message my friend privately.”"] },
+    end("search your name and tidy what you find.", ["Adult alongside: if they pick a wrong option, say what is hard about it, then ask what they’d try next. Keep it light, and let them choose what to change. Stop when the 12 minutes are up."]),
   ],
   mission: { title: "Footprint check", steps: [
     "Search your full name in a private browser window.",
     "Change or delete anything you don’t want public.",
     "Review tags and who can tag you.",
+    "In a month, search again and see what changed.",
+    "Agree one if-then: “If I find something I’d rather wasn’t public, then I change it that day and tell a grown-up if I can’t.”",
   ], link: { href: "/guides/what-a-photo-gives-away", label: "Read: what a photo gives away" } },
-  talk: ["What surprised you?", "What would you like your online self to say?"],
+  talk: ["What came up when you searched your name, and what would you change?", "What would you say to a friend whose old page shows where they live?", "Adult: if your teen finds something they’d rather hide, say “thanks for showing me, what would help?” Don’t ask for the details. Stop if it feels like a telling-off."],
 }, {
-  id: "two-step", title: "Two-step and passwords", pillar: "setup", minutes: 15,
-  summary: "Passkeys where an app offers them, otherwise a different password for each account plus two-step sign-in, make an account much harder to take.",
+  id: "two-step", title: "Two-step and passwords", pillar: "setup", minutes: 12,
+  summary: "After this, you can set up a strong sign-in for an account and say what to do when someone asks you for a code.",
   practice: [
-    { kind: "read", title: "One password everywhere?", body: [
+    { kind: "choice", title: "A leak", lead: "An email says a site you used once has had its passwords leaked. You used the same password for your email. What do you do first?", options: [
+      hmm("Change the password on the site that leaked", "That’s needed. Your email uses the same password, so change that one too."),
+      ok("Change your email password and turn on two-step", "Yes. Email can reset the others, so it comes first."),
+      miss1516("Add a number to the end of your old password and keep going", "Not quite. Passwords with a small change are easy to guess from the old one. Look for a completely different one."),
+      miss1516("Leave it, you hardly use that site", "Not quite. The leaked password still opens your email. Look at which other accounts use it."),
+    ] },
+    { kind: "read", title: "What you just did", body: [
       "If you use the same password everywhere, one leak opens every account.",
-      "Two fixes: a different password for each account (a password manager remembers them), and two-step sign-in.",
+      "Two fixes: a different password for each account (a passkey, or a password manager that remembers them), and two-step sign-in, so a password alone isn’t enough.",
     ] },
-    { kind: "choice", title: "A leak", lead: "A site you used once says its passwords leaked. You used the same password for your email.", options: [
-      ok("Change your email password now and turn on two-step", "Yes. Email is the key to everything else."),
-      no("Ignore it, you never use that site", "The leaked password still opens your email."),
+    { kind: "choice", title: "Choosing a password", lead: "You’re making a new account. What do you pick?", options: [
+      miss1516("Your name and birth year", "Not quite. People can guess it from your profile. Look at what a stranger could find out about you."),
+      hmm("Three random words you remember, the same on all your accounts", "Long and random is good. Using it everywhere is the problem, so use a different one each time."),
+      ok("A passkey, or a long password from a password manager", "Yes. The NCSC recommends passkeys over passwords where they’re offered, and a password manager makes long passwords easy."),
     ] },
-    { kind: "choice", title: "Choosing a password", options: [
-      ok("A passkey if the app offers one, or a long password saved in a password manager", "Yes. The NCSC says passkeys first; a password manager makes long passwords easy."),
-      no("Your name and birth year", "Easy to guess from your profile."),
+    { kind: "choice", title: "A friend asks for a code", lead: "Passwords aren’t the only thing people ask for. A text arrives with a sign-in code you didn’t ask for. Seconds later, your friend messages you.", message: { from: "Your friend (made up)", text: "omg sorry, I typed your number by mistake. Can you send me the code that just came? I’m locked out" }, options: [
+      miss1516("Send it, it’s your friend", "Not quite. A code opens an account, and it may not be your friend sending this. Look at who the code is really for."),
+      hmm("Call your friend to check it’s really them who is asking", "Calling is never wrong. But even if it’s them, don’t pass the code on. Tell them to ask the app to send a new code to their own phone."),
+      miss1516("Send a screenshot of the text so they can read it themselves", "Not quite. A screenshot still hands over the code. Look for a way to help that doesn’t pass it on."),
+      ok("Send nothing. Warn your friend another way, and tell an adult", "Yes. A code sent to your phone is for you only, even if you trust who’s asking. Their account may have been taken over, so ring them on a number you already have. Tell an adult too."),
     ] },
-    { kind: "say", title: "Explain it", prompt: "Teen, explain two-step sign-in to the adult in one sentence.", example: ["Example: “Even with my password, they’d need the code from my phone.”"] },
-    end("turn on two-step for your email and main social app."),
+    { kind: "say", title: "Say it as an if-then", prompt: "First, recall: what did the leak in the first case put at risk? Then explain two-step to the adult in one sentence, and finish: “If anyone asks me for a code or a password, even a friend, then I ...”", example: ["Example: “Even with my password, they’d need the code from my phone.”", "Example: “If anyone asks me for a code or a password, even a friend, then I don’t send it and I help them another way.”"] },
+    end("turn on two-step for your email and main social app.", ["Adult alongside: if they pick a wrong option, say what makes it hard, then ask what they’d look at next. Keep it light. Don’t ask to see their passwords. Stop when the 12 minutes are up."]),
   ],
   mission: { title: "Lock down two accounts", steps: [
     "Turn on two-step sign-in for your email.",
     "Do the same for your main social app.",
     "Set up a passkey where an app offers one, or try a password manager, such as the one built into the phone.",
+    "Next week, check that you can still get into both accounts with the new sign-in.",
+    "Agree one if-then: “If anyone asks me for a code or a password, then I say no and tell a grown-up.”",
   ] },
-  talk: ["Which accounts would you most hate to lose?", "Does anyone else know your passwords?"],
+  talk: ["Which account would you most hate to lose, and is it locked with two-step yet?", "What would you say if a friend asked you for a code?", "Adult: if your teen says they’ve shared a code or password, say “thanks for telling me, let’s change it now.” Don’t ask whose fault it was. Stop if it gets heated."],
 }, {
-  id: "buying-and-selling", title: "Buying and selling online", pillar: "spot", minutes: 15,
-  summary: "Keep the payment and the chat inside the app. Moving off it is the warning sign.",
+  id: "buying-and-selling", title: "Buying and selling online", pillar: "spot", minutes: 12,
+  summary: "After this, you can keep a deal in the app, and check a payment is real before you hand anything over.",
   practice: [
-    { kind: "read", title: "Marketplaces", body: [
+    { kind: "choice", title: "A buyer", lead: "You’re selling an old pair of trainers on a marketplace app. A buyer messages you. What do you do?", message: { from: "Buyer (made up)", text: "I'll pay extra if you take payment by bank transfer instead, and message me on WhatsApp, easier" }, options: [
+      miss1516("Agree, because it’s extra money", "Not quite. Moving off the app takes away its buyer and seller help. Look at what changes if the deal leaves the app."),
+      ok("Say: “I only sell through the app, sorry”", "Yes. A short answer is enough."),
+      miss1516("Keep the payment in the app, but give them your WhatsApp number to chat", "Not quite. Your number goes to someone you don’t know. Look for a way to chat inside the app."),
+      hmm("Stop replying and let the message sit", "That’s a fair choice. Add one step: report the message in the app so others are warned."),
+    ] },
+    { kind: "read", title: "What you just did", body: [
       "Selling old clothes or buying a second-hand console is normal. Many problems start when someone moves the deal off the app.",
-      "Inside the app, there’s often some buyer protection. Outside, there usually isn’t.",
+      "Many apps give some buyer or seller help when you pay through them. Outside the app, they usually can’t. The rule: payment and chat stay in the app.",
     ] },
-    { kind: "choice", title: "A buyer", message: { from: "Buyer (made up)", text: "I'll pay extra if you take payment by bank transfer instead, and message me on WhatsApp, easier" }, options: [
-      no("Agree, extra money", "Moving off the app is the common sign of a scam."),
-      ok("Keep the chat and payment in the app", "Yes. Say: “I only sell through the app.”"),
+    { kind: "choice", title: "A bargain", lead: "A console is half the usual price. The seller wants payment first, by bank transfer. What do you do?", options: [
+      ok("Walk away, or pay through the app checkout", "Yes. A low price plus “pay first by transfer” is a pattern."),
+      hmm("Ask for more photos of the console from the seller", "Fine to ask. Photos can be copied from elsewhere, so look at the payment method too."),
+      miss1516("Pay a small deposit by bank transfer to hold it for you", "Not quite. A deposit is still money sent outside the app, and it can be hard to get back. Look at what the app’s checkout would offer. If you’ve already sent money this way, tell an adult and your bank straight away."),
     ] },
-    { kind: "choice", title: "A bargain", lead: "A console is half the usual price, but the seller wants payment first by bank transfer.", options: [
-      ok("Walk away, or pay only through the app’s checkout", "Yes. Too cheap plus pay-first by transfer is a pattern."),
-      hmm("Ask for more photos", "Photos can be copied. The payment method is what matters."),
+    { kind: "choice", title: "No app this time", lead: "The in-app rule doesn’t help here. Your friend is selling their old bike face to face, and the buyer is at the door. Your friend sends you a screenshot.", message: { from: "Buyer’s screenshot (made up)", text: "Payment sent: £120 to Sam. Status: complete. Please hand over the bike." }, options: [
+      ok("Say: hand it over once the £120 shows in your own bank app", "Yes. Your own account is the proof, not a picture the buyer sent."),
+      miss1516("Tell your friend it looks real, so they can hand the bike over", "Not quite. Anyone can make a screenshot like this. Look for what your friend can see in their own account."),
+      hmm("Ask the buyer to send the screenshot again, to be sure", "A second one won’t prove it. Add one step: look in your own account."),
+      miss1516("Hand it over, and sort it out later if the money doesn’t arrive", "Not quite. After the bike has gone, it’s hard to get it back. Look at whether the payment is in your account first."),
     ] },
-    { kind: "say", title: "Your line", prompt: "Teen, say your line for someone who wants to move off the app.", example: ["Example: “Sorry, I only pay and chat through the app.”"] },
-    end("check the buyer and seller protection on the app you use."),
+    { kind: "say", title: "Say it as an if-then", prompt: "First, recall: what was the first buyer asking you to move? Then finish this in your own words, and say it out loud to the adult: “If someone wants to move the chat or the payment off the app, then I ...”", example: ["Example: “If someone wants to move the chat or the payment off the app, then I say I only sell through the app.”"] },
+    end("check the buyer and seller help on the app you use.", ["Adult alongside: if they pick a wrong option, say what makes it hard, then ask what they’d check next. Keep it light. Stop when the 12 minutes are up."]),
   ],
-  mission: { title: "Know your app’s protection", steps: [
+  mission: { title: "Know your app’s help", steps: [
     "Open the help pages of the marketplace you use.",
-    "Find what protection you get if you pay in the app.",
+    "Find what help you get if you pay in the app.",
     "Agree with an adult: anything over a set amount, you check together first.",
+    "If you sell through the app’s checkout, check that the order shows as paid in the app before you post the item.",
+    "If a buyer pays you directly by bank transfer, check that the money has arrived in your own bank account before you hand over the item.",
+    "Agree one if-then: “If anyone asks me to move a deal off the app, then I say no and tell a grown-up.”",
   ] },
-  talk: ["Have you bought or sold anything online?", "What went well?"],
+  talk: ["What was the last thing you bought or sold online, and how did you pay?", "What would you say to a buyer who wants to move the chat to another app?", "Adult: if your teen says a deal went wrong, say “thank you for telling me, it isn’t your fault.” If they sent money or shared bank details, help them call the bank straight away, on the number on their card. Then report it in the app and to Report Fraud on 0300 123 2040, or call 101 in Scotland. Stop if it turns into a lecture."],
 }];
 
 /* ---------- Ages 17 to 18 ---------- */
 
+/** Shared adult note and return hook for the 17-18 track. The hook stores nothing: it is a prompt to say aloud. */
+const NOTE_17_18 = "For the adult: if they pick a wrong option, ask what made it look right, then say what is hard about it. Asking or calling someone is never wrong. Keep it light, and stop if it gets tense. Nothing here is stored.";
+const done17 = (mission: string, back: string): Step => end(mission, [
+  "Say your if-then aloud to the adult before you finish, in your own words.",
+  `Next time you open Academy: ${back}`,
+  NOTE_17_18,
+]);
+
 const AGES_17_18: Activity[] = [{
   id: "payment-apps", title: "Payment apps and requests", pillar: "spot", minutes: 15,
-  summary: "Bank transfers are hard to reverse. Check who you’re paying before you send.",
+  summary: "Bank transfers are hard to reverse. After this, you can name the check you make before paying someone new, and what you do when a message says to hurry.",
   practice: [
-    { kind: "read", title: "Money moves fast", body: [
-      "Bank transfers and payment apps move money in seconds. That’s handy, and it’s why scammers like them.",
-      "Before you pay someone new, check who they are on a number or app you already trust.",
+    { kind: "choice", title: "Rent deposit", lead: "You’ve found a room you like. You haven’t seen it yet. What do you do?", message: { from: "Landlord (made up)", text: "Lots of interest in the room. Send the £400 deposit today to secure it, viewing next week." }, options: [
+      no("Send the £400 now, so the room is held until the viewing next week", "A room can look real in photos and still not exist. Once the money has gone, it is hard to get back. Look at what you can check before any money moves."),
+      hmm("Ask for a photo of their ID, and pay if it looks right", "Asking is reasonable. An ID photo can be copied, so it doesn’t replace seeing the room. Ask to view first, and for a contract."),
+      ok("View it first, and pay once there’s a contract or an agent", "Yes. See it, check who they are, then pay."),
+      no("Send £50 now as a smaller deposit to hold it", "A smaller amount can still be lost, and it makes the next ask easier to say yes to. Try asking to view first."),
     ] },
-    { kind: "choice", title: "Rent deposit", message: { from: "Landlord (made up)", text: "Lots of interest in the room. Send the £400 deposit today to secure it, viewing next week." }, options: [
-      no("Pay to secure it", "Pay-before-viewing is a common rental scam."),
-      ok("View it first, and pay through a letting agent or with a contract", "Yes. See it, check the landlord, then pay."),
+    { kind: "read", title: "What you just did", body: [
+      "Bank transfers and payment apps move money in seconds. That is handy, and it is why scammers like them.",
+      "The check: see what you’re paying for, check who you’re paying, then pay. A hurry is a reason to slow down.",
     ] },
-    { kind: "choice", title: "Your bank warns you", lead: "The bank app says: “The account name doesn’t match.”", options: [
-      ok("Stop and check with the person on a known number", "Yes. The warning is there for a reason."),
-      no("Send anyway, banks are cautious", "The name check is a warning worth stopping for."),
+    { kind: "choice", title: "Your bank warns you", lead: "You’re about to pay a landlord whose agent gave you the account details. Your bank app shows a warning. What do you do?", cards: [{ from: "Bank app (made up)", text: "The account name doesn’t match the name you entered." }], options: [
+      hmm("Ring the number the landlord texted from, and ask if the name is right", "Asking someone is never wrong. This number came from the message, so the person who answers may not be the agent. Ring the agent’s number from their own website or app instead."),
+      no("Send £1 first to see if it works", "A small payment can go through and still tell you nothing about who owns the account. Let the warning decide."),
+      ok("Pause, and check the name with the agent’s own website or a number you found", "Yes. The warning is there for a reason. Wait for a name that matches."),
+      no("Send it anyway, the name is probably just spelled differently on the account", "It might be. If you can’t tell, don’t guess with money. Check the name first."),
     ] },
-    { kind: "say", title: "Your check", prompt: "Say your check before paying someone new.", example: ["Example: “I see it or meet them, I check the name matches, and I never pay just because I’m rushed.”"] },
-    end("set up payment alerts and a spending limit."),
+    { kind: "choice", title: "A bank you know, and a deadline", lead: "You get a text while you’re at work. It uses your bank’s name and a clock is ticking. What do you do?", cards: [{ from: "Northbank (made up)", text: "Northbank fraud team: £850 payment to “A. Turner” is pending. Not you? Move your money to a holding account within 30 minutes: northbank-help.example" }], options: [
+      no("Tap the link and move the money, it’s your bank’s name", "A name and a logo can be copied. Be wary of any message that asks you to move money to another account. Open your bank app yourself."),
+      ok("Ignore the text and open your bank app yourself", "Yes. A deadline plus a name you trust is the pattern. Go to the bank the way you always do."),
+      ok("Check your bank app for the £850 payment, and leave the text alone", "Good first move. Add one thing: if the payment is there or you tapped the link, ring the number on your card straight away."),
+      no("Reply STOP to cancel the payment", "A reply tells them the number works. Leave the text, and look in your bank app yourself."),
+    ] },
+    { kind: "choice", title: "When the rule isn’t enough", lead: "You viewed the room, met the agent and signed. The day before you move in, this email arrives. What do you do?", cards: [{ from: "Email from the agent (made up)", text: "Our bank details have changed. Please send the first month’s rent to the new account below by 5pm." }], options: [
+      no("Pay it, you’ve met them and it has the contract’s name on it", "You did the first checks well. An email can still be sent by someone else, so a changed account needs a new check."),
+      ok("Ring the agent on the number in your contract and ask them to confirm", "Yes. Meeting someone once doesn’t cover a change that comes later. Check the change on a number you already trust."),
+      no("Reply to the email and ask if the new details are right", "The reply goes to whoever sent it. Check on a number from your contract."),
+      hmm("Pay the old account from your contract and tell the agent", "That avoids the new details. Still ring the agent so they know someone may be pretending to be them."),
+    ] },
+    { kind: "say", title: "Say it as an if-then", prompt: "Finish this in your own words, then say it aloud to the adult: “If someone new asks me to pay, or a message says to hurry, then I ...”", example: ["Example: “If someone new asks me to pay, or a message says to hurry, then I stop, and check the name and who they are on a number or site I found myself.”"] },
+    done17("set up payment alerts and a spending limit.", "say your payment check without looking, then pick one thing to change."),
   ],
   mission: { title: "Payment set-up", steps: [
     "Turn on instant payment notifications in your bank app.",
     "Check the daily transfer limit and lower it if you can.",
-    "Save 159 in your contacts. It connects you to many UK banks if you think a call or message is a scam.",
+    "Save the number on your bank card in your contacts. You can also dial 159 yourself, if your bank takes part. 159 will never call you.",
+    "Tell one person you trust, such as a parent, carer or flatmate, by the weekend what you changed.",
+    "Agree one if-then: “If a message uses my bank’s name and says to hurry, then I open my bank app myself.”",
   ], link: { href: "/first-hour", label: "Open the first-hour steps" } },
-  talk: ["What would you do if you paid a scammer?", "Who would you call first?"],
+  talk: ["Which message has used a bank’s name to hurry you, and what did you do?", "Who would you ring first if money went to the wrong account?", "Adult: if your young person got one wrong, say “that one is tricky, what would you look at next?” and move on. Stop if it turns into a row."],
 }, {
-  id: "tickets", title: "Tickets and festivals", pillar: "spot", minutes: 10,
-  summary: "Fake resale tickets are common. Use official resale, and pay in a way you can get back.",
+  id: "tickets", title: "Tickets and festivals", pillar: "spot", minutes: 12,
+  summary: "Fake resale tickets are common. After this, you can name two things that make a ticket offer risky, and where you’d buy instead.",
   practice: [
-    { kind: "read", title: "Sold out, then not", body: [
+    { kind: "choice", title: "Before you read on", lead: "First, from the last activity: what is your check before paying someone new? Say it, then try this. A gig you want has sold out and you see this post. What do you do?", cards: [{ from: "Social post (made up)", text: "2x tickets, can't go anymore 😭 face value, bank transfer only, first to DM" }], options: [
+      no("DM fast, before someone else gets there first and the tickets are gone", "First to DM and bank transfer only push you to hurry and leave you no way back. Look for another way to buy."),
+      hmm("Ask for a screenshot of the tickets first", "Asking is fine. A screenshot can be copied or sold to several people. Look for the official route as well."),
+      hmm("Check whether the seller’s account is new, or has other posts", "That’s a good clue to look at. A real-looking account can still be hacked or bought, so it can’t be the only check."),
+      ok("Skip it, and use the event’s official resale instead", "Yes. Official resale is the route the event itself runs, so start there, even if there’s a small fee."),
+    ] },
+    { kind: "read", title: "What you just did", body: [
       "When a gig sells out, fake resale posts appear fast.",
-      "Official resale sites, and paying by card, can give you ways to get your money back that a bank transfer to a stranger doesn’t.",
+      "A bank transfer to a stranger is hard to get back. So slow down before sending one, and look for the event’s own resale first.",
     ] },
-    { kind: "choice", title: "A post", cards: [{ from: "Social post (made up)", text: "2x tickets, can't go anymore 😭 face value, bank transfer only, first to DM" }], options: [
-      no("DM fast before someone else does", "First-to-DM and bank-transfer-only are pressure and no protection."),
-      ok("Use the event’s official resale instead", "Yes. Official resale cancels the old ticket and issues a valid one to you, even if there’s a small fee."),
+    { kind: "choice", title: "Search for the gig", lead: "You search for the event. The top result looks like the official page. What do you do?", cards: [{ from: "Search result, marked “Ad” (made up)", text: "Official Tickets: Sold Out? Get Yours Today. Only 4 left." }], options: [
+      hmm("Check for the padlock in the address bar", "A padlock shows the connection is private, not who runs the site. Read the address carefully too."),
+      no("Buy from it, the word “official” is in the title and it says only 4 left", "Anyone can put a word in a title. Find the real page another way."),
+      no("Pay by bank transfer, as it offers a small discount for that", "A discount for the way that is hardest to get back is a reason to pause. Use a card on a page you trust."),
+      ok("Type the venue’s address yourself and find resale from there", "Yes. The rule “use official resale” only works if you arrive at the real one."),
     ] },
-    { kind: "say", title: "Explain the risk", prompt: "Explain to the adult why “bank transfer only” is a warning sign.", example: ["Example: “If it’s a scam, a bank transfer is much harder to get back than paying by card or through official resale. Even so, I’d call my bank straight away.”"] },
-    end("find the official resale for one event you’d go to."),
+    { kind: "choice", title: "A friend of a friend", lead: "Tonight’s gig. A friend of a friend, who you’ve never met, has a spare ticket and says they’re on their way out. What do you do?", cards: [{ from: "Message (made up)", text: "Send £60 now and I’ll forward the ticket as soon as I'm on the train" }], options: [
+      no("Send half now to show good faith, and the rest when it arrives", "Half can still be lost. Ask for the ticket to arrive first."),
+      hmm("Ask your friend to vouch for them before you pay anything", "A good step. Their word helps. Their account could be hacked, so check the ticket arrives in your account."),
+      ok("Ask for the ticket through the ticketing app first, then pay", "Yes. Money and ticket should move at the same time, in a way you can check."),
+    ] },
+    { kind: "say", title: "Explain it, then plan", prompt: "Explain to the adult why “bank transfer only” is a warning sign, then finish: “If a ticket offer says first to DM or bank transfer only, then I ...”", example: ["Example: “If it’s a scam, a bank transfer is much harder to get back than paying by card or through official resale. If a ticket offer says first to DM or bank transfer only, then I walk away and use official resale.”"] },
+    done17("find the official resale for one event you’d go to.", "name the two warning signs from the post, then find one more event."),
   ],
   mission: { title: "Know the official route", steps: [
     "Pick one event you’d like to go to.",
     "Find its official ticket and resale site.",
-    "Check whether your card gives purchase protection.",
+    "Check whether your card gives you a way to ask for your money back.",
+    "Show the page to one friend by Friday, so you both know where to go.",
+    "Agree one if-then: “If a ticket offer says bank transfer only, then I walk away and use official resale.”",
   ] },
-  talk: ["Have friends lost money on tickets?", "What’s your rule for buying from strangers?"],
+  talk: ["Where would you look first for a ticket to a sold-out gig?", "What would make you walk away from an offer?", "Adult: if your young person says they’ve been caught out, say “thanks for telling me, let’s sort the next step”. If any money has gone, or they shared card or bank details, they should call their bank straight away on the number on their card, or 159 if their bank takes part. Don’t press for details. Stop if it gets heated."],
 }, {
   id: "moving-out-accounts", title: "Accounts when you leave home", pillar: "setup", minutes: 15,
-  summary: "New accounts, shared houses and shared streaming logins. Set it up so it’s yours.",
+  summary: "New accounts, shared houses and shared streaming logins. After this, you can name two accounts to move to your own details, and the first thing to change in a shared house.",
   practice: [
-    { kind: "read", title: "Your accounts, your keys", body: [
+    { kind: "choice", title: "Recovery details", lead: "First, recall: what is your check before paying someone new? Say it, then try this. You’re packing to move out. Your Apple or Google account still recovers to a parent’s phone number. What do you do?", options: [
+      hmm("Leave it for now, a parent can read you a code if you’re ever locked out", "That works while the number stays the same and they are around. If they change number, you could be locked out. Plan to move it."),
+      ok("Add your own number first, then agree with them when theirs comes off", "Yes. Your own number first, so you’re never without a way in."),
+      no("Delete the recovery number and add nothing", "Then it can be much harder to get back in if you forget your password. Add your own before you remove theirs."),
+      ok("Add your own number and leave theirs as a back-up", "That’s a fair choice if you both want it. Check what they could see or reset, and talk about it."),
+    ] },
+    { kind: "read", title: "What you just did", body: [
       "Leaving home often means a family account becomes yours, or you join a new shared house.",
-      "It’s a good time to make sure your recovery details are yours, and shared logins are ones you’re happy to share.",
+      "Whoever gets the recovery codes can get into the account. Make sure those details are yours, and shared logins are ones you are happy to share.",
     ] },
-    { kind: "choice", title: "Recovery details", lead: "Your Apple or Google account still recovers to a parent’s phone number.", options: [
-      ok("Agree with them and change it to yours, or add both", "Yes. Talk about it, then update it."),
-      hmm("Leave it, it’s fine", "It might be. But if they change number, you could be locked out."),
+    { kind: "choice", title: "Shared house Wi-Fi", lead: "Your new house has the router’s default password on a sticker. What do you do?", options: [
+      no("Leave it. It’s on the router in the house, so it’s only people living here who have seen it", "Anyone who has been in the house, including earlier tenants, could have read it. Change it."),
+      hmm("Set up a guest network for visitors and keep the main one as it is", "A guest network is a good idea. The sticker password still opens the main network, so change that too."),
+      ok("Change the Wi-Fi and router admin passwords together, and share the new one", "Yes. Do it together, so everyone knows the new one."),
     ] },
-    { kind: "choice", title: "Shared house Wi-Fi", lead: "Your new house has the router’s default password on a sticker.", options: [
-      ok("Change the Wi-Fi and router passwords together", "Yes. Previous tenants or visitors who saw the sticker could still have it."),
-      no("Leave it, it works", "Everyone who saw the sticker can use it."),
+    { kind: "choice", title: "A housemate moves out", lead: "Sam, who shared your streaming login and the bills app, has moved out. Sam’s family still use the login on their TV. What do you do?", options: [
+      hmm("Message Sam and ask them to delete the app and the saved login on their devices", "Asking is kind. Deleting the app on Sam’s phone doesn’t remove the login on other devices. Change the password as well."),
+      ok("Change the password, sign out all devices and tell the housemates staying", "Yes. This isn’t about Sam. A login should only be held by the people who share the house now."),
+      no("Leave it, Sam is a friend and wouldn’t misuse it", "Sam may well be a friend. The login may still be saved on TVs and phones you can’t see. Change it, and tell Sam."),
     ] },
-    { kind: "say", title: "Your handover", prompt: "Say which accounts you’ll move to your own details.", example: ["Example: “My phone account, my email recovery, and my bank app.”"] },
-    end("move one account’s recovery details to your own."),
+    { kind: "say", title: "Say it as an if-then", prompt: "Finish this in your own words, then say it aloud to the adult: “If I move home, change number or someone leaves the house, then I ...”", example: ["Example: “If I move home, change number or someone leaves the house, then I check recovery details and shared logins, and change what is still theirs.”"] },
+    done17("move one account’s recovery details to your own.", "say which two accounts you moved, and name one you haven’t yet."),
   ],
   mission: { title: "Make it yours", steps: [
     "List accounts that recover to someone else’s phone or email.",
     "Agree which to change, together.",
-    "Update one today.",
+    "Update one today, and one more by the weekend.",
+    "Agree one if-then: “If I change number or move, then I update my recovery details that week.”",
   ], link: { href: "/library/platforms/broadband-router", label: "Open the router guide" } },
-  talk: ["Which family accounts do you share?", "What should change when you move out?"],
+  talk: ["Which accounts still recover to someone else’s phone or email?", "Who needs a say before you change a shared login?", "Adult: if the plan has a gap, say “good find, let’s fix that one” and leave it there. Stop if it feels like a test."],
 }, {
   id: "be-the-helper", title: "Being the family’s helper", pillar: "grow", minutes: 15,
-  summary: "You may become the person relatives ask for help. Help without taking over.",
+  summary: "You may become the person relatives ask for help. After this, you can help without taking over, and say the one thing you never keep.",
   practice: [
-    { kind: "read", title: "When Grandad asks", body: [
+    { kind: "choice", title: "His new online banking", lead: "First, recall: what is your check before paying someone new? Say it, then try this. Your grandad is setting up online banking. He asks you to choose a password for him and write it in his diary. What do you do?", options: [
+      no("Choose it for him and keep a copy in your phone, just in case he forgets", "That puts the key to his money in your hands. A password works best when only he holds it."),
+      ok("Sit with him while he picks his own password or passkey and types it", "Yes. His sign-in, chosen with him, that you don’t keep."),
+      hmm("Write the password in his diary for him, as he asked", "It’s his choice, and many people keep a written list at home. Let him pick it, and keep the diary away from the bank card."),
+      no("Set up his account with your email so you can reset it for him", "Then you hold the way into his money. Use his own email and phone."),
+    ] },
+    { kind: "read", title: "What you just did", body: [
       "Older relatives often ask younger people for tech help. You can help them stay in charge of their own things.",
-      "Showing beats doing it for them. And never take their passwords.",
+      "Showing beats doing it for them. Never keep their passwords or codes. They can always say no, and so can you.",
     ] },
-    { kind: "choice", title: "His new online banking", lead: "Your grandad is setting up online banking and asks you to choose a password for him and write it in his diary.", options: [
-      ok("Help him set up a passkey if the bank offers one, or choose a long password with him that he types himself", "Yes. His sign-in, chosen with him, that you don’t keep."),
-      hmm("Choose it for him and keep a copy just in case", "Kind, but it means you hold the key to his money. Better that he knows it and you don’t."),
+    { kind: "choice", title: "Setting up his phone", lead: "Grandad then says: “Just do it all for me, love.” What do you do?", options: [
+      hmm("Do it for him quickly this once, then show him properly next time he asks", "Quicker today. Without trying it himself, he may need you each time. Let him tap at least one step."),
+      ok("Do it together with him tapping, and write the steps down in his words", "Yes. Then he can do it again without you."),
+      no("Take his phone home and finish it there", "You’d have his phone and everything on it. Do it with him there, so he sees each step."),
     ] },
-    { kind: "choice", title: "Setting up his phone", lead: "He asks you to just do it all for him.", options: [
-      ok("Do it together, with him tapping", "Yes. Then he can do it again without you."),
-      hmm("Do it for him quickly", "Quicker today, but he’ll need you every time."),
+    { kind: "choice", title: "When you’re not there", lead: "Gran rings you on her mobile. A caller on her landline says he is from her bank, and wants a code from one of her texts. You are at work. What do you tell her?", options: [
+      no("Hang up, then ring the bank back from the landline straight away", "Hanging up is right. With some calls the line can stay open, so the next call could reach the same person. Use another phone. If the landline is her only phone, she should first ring someone whose voice she knows, or wait at least 10 to 15 minutes."),
+      no("Read the code to him so he can check it’s her", "She shouldn’t read a code out to someone who rang her. She should hang up, use a different phone if she can, and call the bank on the number on her card."),
+      no("Stay on the line and ask him lots of questions to see if he’s really from the bank", "A good scammer has answers. She should hang up, use a different phone if she can, and call the bank on the number on her card."),
+      ok("Hang up, use her mobile, and ring the number on her card", "Yes. Her mobile is a separate line. “Call back” on its own isn’t enough if the landline is still open."),
     ] },
-    { kind: "say", title: "Explain the rule", prompt: "Explain the callback rule as you would to a grandparent.", example: ["Example: “If anyone asks for money or a code, hang up and call them back on a number you already have.”"] },
-    end("help one relative check one setting, with them doing it."),
+    { kind: "say", title: "Say it as an if-then", prompt: "Finish this in your own words, then explain the callback rule to the adult as you would to a grandparent: “If a relative asks me to set up or fix something with money or logins, then I ...”", example: ["Example: “If a relative asks me to set up something with money or logins, then I sit with them, they tap, and I never keep their passwords or codes.”", "The callback rule: “If anyone asks for money or a code, hang up. Call back from a different phone, on a number you already have. If the landline is your only phone, first ring someone whose voice you know, or wait at least 10 to 15 minutes.”"] },
+    done17("help one relative check one setting, with them doing it.", "say the one thing you never keep, and name who you helped."),
   ],
   mission: { title: "Help one person", steps: [
     "Choose one relative who might want help.",
     "Ask what they’d like to be able to do.",
-    "Show them one thing, and let them do it.",
+    "Show them one thing, and let them do it, this week.",
+    "Agree one if-then: “If a relative asks me to take over, then I show them and they tap.”",
   ], link: { href: "/code-word", label: "Make a callback card for them" } },
-  talk: ["Who in the family asks you for tech help?", "What do they find hardest?"],
+  talk: ["Who in the family asks you for tech help, and what do they find hardest?", "How do you help without holding their passwords?", "Adult: if your young person feels stuck helping, say “you can always say not today” and agree one small task. Stop if it turns into a row."],
 }];
 
 /* ---------- Adults ---------- */
@@ -640,7 +799,7 @@ const ADULTS: Activity[] = [{
     { kind: "read", title: "What you just did", body: [
       "Aim: after this, you can start a talk calmly, keep it going when they close up, and put it right if you got it wrong.",
       "Three things help most. Talk little and often, not one big talk. Ask open questions, like “what happened?”, rather than “why did you do that?”. And say the line that matters most: “You won’t be in trouble for telling me.”",
-      "That line is a promise about trouble, not about action. If a child is in danger, you still act.",
+      "That line is a promise about trouble, not about action. If a child is at risk, you still act. If they’re in danger now, call 999.",
       "You’ll try the hard moments next. You can get any of them wrong here. Nothing is stored.",
     ] },
     { kind: "choice", title: "“It’s nothing”", lead: "Your opener worked a little. But now they shrug and say, “It’s nothing.” You can see it isn’t. What do you say?", options: [
@@ -698,7 +857,7 @@ const ADULTS: Activity[] = [{
     ] },
     { kind: "choice", title: "“That’s spying”", lead: "Your 16-year-old says you’ve got no right to see their screen time or their location. “That’s spying.” What do you say?", options: [
       ok("“Fair. Let’s look at what’s on and agree what stays.”", "Yes. You’re treating them as someone with a say, and you keep your worry in the conversation."),
-      miss("“While you live under my roof, you do as you’re told.”", "That can end the talk, and the setting stays beaten. Try again: ask what feels unfair, and agree something together."),
+      miss("“While you live under my roof, you do as you’re told.”", "That can end the talk, and they may just hide more. Try again: ask what feels unfair, and agree something together."),
       hmm("“Okay, I’ll turn everything off and we’ll see how it goes.”", "It shows you listened. But you may still want some of it. Go through the settings together and keep what you both agree on."),
     ] },
     { kind: "say", title: "Say it aloud", prompt: "Choose one setting you use. Say aloud why, as you’d say it to your child. Then finish: “If my child gets round a limit, then I ...”", example: ["Example: “Purchases need my OK so nothing gets bought by accident.”", "Example plan: “If my child gets round a limit, then I ask what it was getting in the way of, and we agree a new one.”"] },
@@ -766,14 +925,14 @@ const ADULTS: Activity[] = [{
     ] },
     { kind: "read", title: "What you just did", body: [
       "Aim: after this, you can help a parent or grandparent online and leave them in charge.",
-      "Helping can drift into doing everything for them. They stay more confident when they can do things themselves, and when they know the callback rule: if anyone asks for money or a code, hang up and call back on a number you found yourself, such as the one on your card.",
+      "Helping can drift into doing everything for them. They stay more confident when they can do things themselves, and when they know the callback rule: if anyone asks for money or a code, hang up. Call back from a different phone, on a number you found yourself, such as the one on your card. If a landline is the only phone, first ring someone whose voice you know, or wait at least 10 to 15 minutes.",
       "Show, don’t do. Avoid holding their passwords.",
     ] },
     { kind: "choice", title: "The phone call", lead: "Your grandad rings you, worried. Someone said they’re from his bank and told him to move his money to a “safe account”. You’re not there. What do you say?", options: [
       miss("“You should never answer your phone to numbers you don’t know”", "That blames him, and it makes him less likely to ring you next time. Try again: tell him what to do right now."),
       miss("“Ask for their name and a number you can ring them back on”", "A number a caller gives you can lead straight back to them. Try again: use a number you found yourself, such as the one on the back of his card."),
-      ok("“Hang up, and ring the number on your card. I’ll ring too.”", "Yes. A real bank won’t mind. He feels backed up, and the callback rule does the work."),
-      hmm("“Stay on the line and tell me what they’re saying to you”", "Staying close is kind. The key step is that he hangs up and calls the bank on a number he already has."),
+      ok("“Hang up, use a different phone if you can, and ring the number on your card. I’ll ring too.”", "Yes. A real bank won’t mind. If the landline is his only phone, he should first ring someone whose voice he knows, or wait at least 10 to 15 minutes. He feels backed up, and the callback rule does the work."),
+      hmm("“Stay on the line and tell me what they’re saying to you”", "Staying close is kind. The key step is that he hangs up, uses a different phone if he can, and calls the bank on a number he already has. If the landline is his only phone, he should first ring someone whose voice he knows, or wait at least 10 to 15 minutes."),
     ] },
     { kind: "choice", title: "“I can do it myself”", lead: "A week later, he says, “I can do it myself, I don’t want you looking over my shoulder.” What do you say?", options: [
       hmm("“Okay, I’ll leave you to it then, if that’s what you want”", "You’re respecting him. But he may not know where to turn when stuck. Add that you’re at the end of the phone."),
@@ -793,7 +952,7 @@ const ADULTS: Activity[] = [{
     "Leave them the callback card, and tell them the callback rule in your own words.",
     "Agree one if-then: “If you’re ever unsure about a call or message, then you ring me before you pay or share anything.”",
   ], link: { href: "/library/programmes", label: "Open Programmes" } },
-  talk: ["Where do I step in too fast?", "What would help me trust them to try?", "Who could I talk to? A friend, your child’s school safeguarding lead, or the NSPCC helpline on 0808 800 5000 (Monday to Friday, 10am to 4pm)."],
+  talk: ["Where do I step in too fast?", "What would help me trust them to try?", "Who could I talk to? A friend, or someone else in the family. If money or bank details are at risk, your relative should ring their bank first, using the callback rule on this page."],
 }];
 
 export const TRACKS: readonly Track[] = [
@@ -802,13 +961,13 @@ export const TRACKS: readonly Track[] = [
   { id: "11-12", name: "Ages 11 to 12", ages: "Ages 11 to 12, with an adult", band: "11-12", route: "together", course: "Together or Alongside",
     how: "Side by side, or the child leads with an adult nearby. 10 to 15 minutes each.", activities: AGES_11_12 },
   { id: "13-14", name: "Ages 13 to 14", ages: "Ages 13 to 14, adult alongside", band: "13-14", route: "alongside", course: "Alongside",
-    how: "The teen leads, the adult joins for the talk. 10 to 15 minutes each.", activities: AGES_13_14 },
+    how: "The teen leads, the adult joins for the talk. 10 to 15 minutes each.", activities: [...AGES_13_14, ...L1_13_14, ...L3_13_14] },
   { id: "15-16", name: "Ages 15 to 16", ages: "Ages 15 to 16, adult alongside", band: "15-16", route: "hard-cases", course: "Hard cases",
-    how: "The teen leads. Talk it through together after. About 15 minutes each.", activities: AGES_15_16 },
+    how: "The teen leads. Talk it through together after. About 15 minutes each.", activities: [...AGES_15_16, ...L1_15_16, ...L3_15_16] },
   { id: "17-18", name: "Ages 17 to 18", ages: "Ages 17 to 18, adult alongside", band: "17-18", route: "hard-cases", course: "Hard cases",
-    how: "Getting ready for independence. Talk it through together after. About 15 minutes each.", activities: AGES_17_18 },
+    how: "Getting ready for independence. Talk it through together after. About 15 minutes each.", activities: [...AGES_17_18, ...L1_17_18, ...L3_17_18] },
   { id: "adults", name: "For adults", ages: "Parents, carers and helpers", route: "alongside", course: "any route, alongside your child",
-    how: "On your own, or with another adult. About 10 to 15 minutes each.", activities: ADULTS },
+    how: "On your own, or with another adult. About 10 to 15 minutes each.", activities: [...ADULTS, ...L1_ADULTS, ...L2_ADULTS, ...L3_ADULTS] },
 ];
 
 export const findTrack = (id: string) => TRACKS.find((t) => t.id === id) ?? null;
@@ -822,3 +981,9 @@ export const findActivity = (track: string, activity: string) => {
 export function activityRoute(track: Track, activity: Activity): Route {
   return { id: track.route, name: track.name, ages: track.ages, how: track.how, steps: activity.practice };
 }
+
+/** The names a browser component needs to show progress, without the lesson text. */
+export interface TrackSummary { id: TrackId; name: string; band: Track["band"]; activities: { id: string; title: string; mission: string }[] }
+export const trackSummary = (t: Track): TrackSummary => ({
+  id: t.id, name: t.name, band: t.band, activities: t.activities.map((a) => ({ id: a.id, title: a.title, mission: a.mission.title })),
+});

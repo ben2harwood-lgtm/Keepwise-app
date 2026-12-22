@@ -6,7 +6,7 @@ import { requireLibraryAccess } from "../../../../lib/guard";
 import { getMemberSchema } from "../../../../lib/member/content";
 import { MemberFrame } from "../../../../lib/member/ui";
 import { TrackStatus } from "../../../../components/academy/AcademyProgress";
-import { PILLARS, findTrack } from "../../../../lib/academy/tracks";
+import { PILLARS, findTrack, trackSummary } from "../../../../lib/academy/tracks";
 import styles from "../../../../components/academy/academy.module.css";
 
 export const metadata = { title: "Academy track" };
@@ -18,7 +18,7 @@ export default async function TrackPage({ params }: { params: Promise<{ track: s
   return <MemberFrame title={`Academy: ${track.name}`}>
     <div className={styles.stack}>
       <p className={styles.lede}>{track.how}</p>
-      <TrackStatus baseSchema={getMemberSchema()} track={track.id} />
+      <TrackStatus baseSchema={getMemberSchema()} track={trackSummary(track)} />
       <ol className={styles.list}>{track.activities.map((a) => <li key={a.id}>
         <article className={`${styles.glass} ${styles.card}`}>
           <span className={styles.tag}>{PILLARS[a.pillar]} · about {a.minutes} minutes</span>
