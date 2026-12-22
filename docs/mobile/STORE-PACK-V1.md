@@ -304,6 +304,26 @@ then re-attest, and ship a new iOS build with a matching manifest, before sharin
    Restore purchases on a second device opens it there; cancel in Apple's subscription settings, and access stays
    to the end of the period; let a sandbox subscription expire, and access ends; a member who paid on the web sees
    no purchase screen; a refund (sandbox) ends access.
+13. iPhone only: saved choices survive Safari's 7-day storage rule. In Safari, WebKit deletes a site's
+   browser storage (localStorage, IndexedDB) after seven days of Safari use with no interaction on that site,
+   and members' household choices, ticked steps and progress live only there. Apple documents no such rule for
+   apps. WebKit says tracking prevention is on in every WKWebView app, and that Home Screen web apps keep their
+   own day counter. So an app counter that runs only while the app is in use is likely, but it is not proven.
+   Our worst case: someone who opens the app every day but uses only the bundled home (Who to contact). That
+   home is not keepwise.uk, so keepwise.uk sees no interaction.
+   a. Soak test (the real proof): on the first TestFlight build (from Fri 1 Jan), sign in on the test iPhone
+      and save household choices, tick two steps and finish one course session; note them. Then, every day for
+      at least 9 calendar days, open the app and use only the bundled home (tap Who to contact, read it, close).
+      Never open Plan, Learn or any keepwise.uk page. On day 10 open Plan, Learn and the household page.
+      Pass: everything is still there. Must finish before the App Store submission (about 25 Jan).
+   b. Safari control, same phone, same days: save choices at keepwise.uk in Safari, then use Safari every day
+      only on other sites. Day 10: record whether Safari kept or lost them. This shows the rule was live.
+   c. Quick clock check (one sitting, rough only): turn off automatic date and time, then move the clock forward
+      one day at a time for 8 days, opening only the bundled home each day. Do the same in Safari as a control.
+      Use the result only if the Safari control lost its data; otherwise the clock change didn't trigger the rule
+      and only (a) counts. Set the clock back afterwards.
+   If the app loses data in (a) or (c), stop the iPhone submission and tell the coordinator. The fixes are Ben's
+   choice: a server copy of the plan (Tier 2, privacy notice change), or the app's own on-device backup.
 
 ## 7. Critical path: Android and web late January, iPhone early February
 
@@ -326,7 +346,7 @@ threads (quiet opening, membership) may need it earlier; ask them before moving 
 | Wed 23 Dec | Google Play ID and trader verification submitted | Google can take several working days; holidays slow both |
 | 26 to 31 Dec | A2, A3, A4, A6 merged; A7 plan agreed and build started (bridge) | Codex/Astra out until 26 Dec; CI queue per push |
 | As soon as Apple verifies | Ben: Paid Applications Agreement, bank and tax forms, Small Business Program | Subscriptions can't be tested in the sandbox until the agreement is active |
-| Fri 1 Jan | Signing set up (step 3), first TestFlight and Play internal builds | Needs steps 1 and 2 done |
+| Fri 1 Jan | Signing set up (step 3), first TestFlight and Play internal builds; start the iPhone storage soak (section 6 step 13a, 10 days) | Needs steps 1 and 2 done |
 | Tue 5 Jan | Latest day for Ben's sign-in setup | Later than this squeezes the device test |
 | Fri 8 Jan | Sign-in live on keepwise.uk; reviewer account; privacy record filled; deletion verified | Without it Android can't be device-tested or reviewed |
 | Mon 11 Jan | Android device test passed; A5 widgets merged | Needs Ben's Android phone |
