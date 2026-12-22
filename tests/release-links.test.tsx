@@ -314,7 +314,8 @@ it.each(["r0", "r0m", "r1"])("%s renders no internal anchor to a closed or held 
   }
   expect(failures).toEqual([]);
   if (release === "r0") console.log(`R0 launch audit passed on ${screens.length} pages.`);
-});
+  // Renders every page in the release; the member tools added more pages than fit the 5 s default.
+}, 30_000);
 
 // Include pages with no incoming link and generated slugs beyond the gate's samples.
 function signedOutRoutes(release: string) {

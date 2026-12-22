@@ -121,7 +121,7 @@ export const reviews = [
     group: "footprint",
     title: "Your information on another organisation’s site",
     applies: "Personal information about you that you already know is published by a UK organisation. This checklist is for your own exposure.",
-    limits: "The organisation considers the request under its applicable rules and may decline. Removal is not guaranteed. Copies elsewhere can remain.",
+    limits: "The organisation decides whether to remove it under the rules that apply to it. Copies elsewhere can remain.",
     sources: ["h8-ico-erasure"],
     tasks: [
       { id: "publisher-route", title: "Find the organisation’s own request route", instruction: "Find its official privacy or contact page yourself. Note which item you are asking it to review outside this checklist." },
@@ -133,7 +133,7 @@ export const reviews = [
     group: "footprint",
     title: "Your personal information in a Google Search result",
     applies: "An existing Google Search result about you. Check Google’s eligibility and account requirements before using its routes.",
-    limits: "Removing a Search result leaves the source page in place. Removal is not guaranteed. Google decides what qualifies, and other search services may still list it.",
+    limits: "Removing a Search result leaves the source page in place. Google decides what qualifies, and other search services may still list it.",
     sources: ["h8-google-removal", "h8-ico-erasure"],
     tasks: [
       { id: "source-page", title: "Separate the search result from the original page", instruction: "Check whether the original page still shows the information. If it does, decide separately whether to contact the publisher through its official route." },

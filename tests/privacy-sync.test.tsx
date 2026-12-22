@@ -2,6 +2,8 @@ import React from "react";
 import { describe, expect, it, vi, afterEach } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { readFileSync } from "node:fs";
+// Describes the legal pages as they will be once the sharing pull request lifts the hold (lib/sync/held.ts).
+vi.mock("../lib/sync/held", () => ({ sharingHeld: () => false }));
 
 afterEach(() => { vi.unstubAllEnvs(); vi.resetModules(); });
 

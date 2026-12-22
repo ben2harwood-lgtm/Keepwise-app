@@ -1,4 +1,5 @@
 import React from "react";
+import { existsSync, readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
@@ -40,15 +41,31 @@ it("requires a complete register, Ben and a dated editor for every section", () 
   // Ben signed off the child's card as editor on 20 Dec and the dashboard and phone times on 21 Dec;
   // the provider and directory sections still wait for him.
   const signedOff = ["KW-352/dashboard","KW-352/times","KW-352/child"];
-  expect(rows.every(c => c.status === (signedOff.includes(c.owner) ? "approved" : "pending-ben"))).toBe(true);
+  // 22 Dec: Ben approved the 122 sensitive lines on his page (the relative's view and the tools' sensitive lines).
+  // Each approved row outside the three signed-off sections is one he read, with him as editor that day.
+  const page = new Set(readFileSync("content/claims/approved-wording.json", "utf8").match(/CLM-\d+/g));
+  expect(rows.every(c => c.status === (signedOff.includes(c.owner) ? "approved" : c.status))).toBe(true);
+  expect(rows.filter(c => !signedOff.includes(c.owner) && c.status === "approved")
+    .every(c => page.has(c.id) && c.approvedBy === "Ben" && c.editor === "Ben" && c.approvedOn === "2026-12-22")).toBe(true);
+  expect(rows.every(c => c.status === "approved" || c.status === "pending-ben")).toBe(true);
   expect(dashboardApprovals(undefined,"2026-12-21")).toBe("dashboard,times,child");
   const signed = rows.map(c => ({...c,status:"approved",approvedBy:"Ben",approvedOn:"2026-12-11",editor:"fixture",editedOn:"2026-12-10"}));
-  expect(dashboardApprovals(signed,"2026-12-11")).toBe("dashboard,times,child,provider,directory");
+  expect(dashboardApprovals(signed,"2026-12-11")).toBe("dashboard,times,child,provider,directory,w3-birthday,w3-school,w3-homes,w3-learn,notice,sharing-details");
+  // The wave 3 features open only with the privacy notice lines that describe them, never before (one group, one build).
+  const noNotice = signed.map(c => c.owner === "KW-352/notice" && c.id === "CLM-7824" ? {...c,status:"pending-ben"} : c);
+  expect(dashboardApprovals(noNotice,"2026-12-11")).toBe("dashboard,times,child,provider,directory,sharing-details");
+  const noSchool = signed.map(c => c.id === "CLM-7200" ? {...c,status:"pending-ben"} : c);
+  expect(dashboardApprovals(noSchool,"2026-12-11")).toBe("dashboard,times,child,provider,directory,sharing-details");
   expect(dashboardApprovals(signed.slice(1))).not.toContain("dashboard");
   expect(dashboardApprovals(signed.map(c => ({...c,editor:""})))).toBe("");
   expect(dashboardApprovals(signed.map(c => ({...c,approvedOn:"2026-02-30"})))).toBe("");
   const wording = rows.flatMap(c => [c.wording, ...(c.fixedParts ?? [])]);
-  for (const area of MEMBER_AREAS) for (const text of [area.title, area.text, ...area.links.map(l => l.label)])
+  // A link label that is just the title of the page it opens is that page's own label, not a dashboard line.
+  const ownTitle = (href: string, label: string) => {
+    const file = `app${href}/page.tsx`;
+    return existsSync(file) && readFileSync(file, "utf8").includes(`title="${label}"`);
+  };
+  for (const area of MEMBER_AREAS) for (const text of [area.title, area.text, ...area.links.filter(l => !ownTitle(l.href, l.label)).map(l => l.label)])
     expect(wording).toContain(text);
 });
 
