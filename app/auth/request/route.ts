@@ -5,6 +5,7 @@ import {
   appOrigin, AUTH_HEADERS, cookieOptions, EMAIL_COOKIE, FLOW_COOKIE, FLOW_MAX_AGE,
   newFlowNonce, readAuthForm, safeReturnPath, sameOriginPost, validEmail,
 } from "../../../lib/auth/policy";
+import { KEEP_COOKIE } from "../../../lib/auth/renewal";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -42,6 +43,9 @@ export async function POST(request: Request) {
     response.cookies.set(FLOW_COOKIE, nonce, cookieOptions(FLOW_MAX_AGE, "/auth"));
     // Kept only in this browser, never in an address, so the emailed code can be typed here.
     response.cookies.set(EMAIL_COOKIE, email, cookieOptions(FLOW_MAX_AGE, "/auth"));
+    // The tick travels with this browser's request, so it holds for the link and for the code.
+    const keep = form.get("keep") === "yes";
+    response.cookies.set(KEEP_COOKIE, keep ? "1" : "", cookieOptions(keep ? FLOW_MAX_AGE : 0, "/auth"));
     return response;
   } catch {
     resultUrl.searchParams.set("reason", "unavailable");

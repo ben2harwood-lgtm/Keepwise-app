@@ -9,7 +9,7 @@ import robots from "../../app/robots";
 import { sitemapPaths } from "../../app/sitemap";
 import { claims } from "../../content/claims/register.json";
 import * as release from "../../lib/release";
-import { middleware } from "../../middleware";
+import { serve as middleware } from "../../middleware";
 
 beforeEach(() => {
   for (const key of ["KEEPWISE_RELEASE", "KEEPWISE_PREVIEW", "KEEPWISE_STUDY", "LAUNCH_ALL"]) vi.stubEnv(key, "");

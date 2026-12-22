@@ -34,6 +34,6 @@ export default async function ReceiptPage(props: { searchParams: Promise<{ purch
     {receipt.refund && <p>{receipt.refund}</p>}
     <p>Status: {receipt.refunded ? "Refund confirmed" : "Paid"}</p>
     {purchase.session_id?.startsWith("cs_test_local_") && <p>Fictional local payment. This is a rehearsal receipt.</p>}
-    <p><PrintButton /></p><Link href="/account">Back to your account</Link>
+    <p><PrintButton /></p><Link prefetch={false} href="/account">Back to your account</Link>
   </div></div></main><SiteFooter /></>;
 }

@@ -4,7 +4,7 @@ import { NextRequest } from "next/server";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, expect, it, vi } from "vitest";
 import RootLayout from "../../app/layout";
-import { middleware } from "../../middleware";
+import { serve as middleware } from "../../middleware";
 import { isLaunchPath } from "@/lib/launch";
 import { isStoreAppBlockedPath } from "@/lib/store-app";
 import { affectedRoutes } from "../../scripts/gate/routes.mjs";

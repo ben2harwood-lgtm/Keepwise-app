@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
+import { ClearHiddenChoices } from "../../components/household/ClearSavedChoices";
 import { brand } from "../../lib/brand";
 import { authConfigured, getAdultSession } from "../../lib/auth/session";
 import { safeReturnPath } from "../../lib/auth/policy";
@@ -15,11 +16,14 @@ export default async function SignInPage(props: {
 }) {
   const searchParams = await props.searchParams;
   const next = safeReturnPath(searchParams?.next);
-  const reconfirm = next === "/account/delete";
+  const reason = typeof searchParams?.reason === "string" ? searchParams.reason : "";
+  const paying = reason === "pay";
+  const deleting = next === "/account/delete";
   const available = authConfigured();
   const session = await getAdultSession();
-  const reason = typeof searchParams?.reason === "string" ? searchParams.reason : "";
   const codeAsked = searchParams?.sent === "1" || reason === "code-invalid";
+  // An adult who is already signed in may be here to confirm it's them, so each later step must keep the form and code box.
+  const reconfirm = deleting || paying || codeAsked || ["code-no-request", "invalid", "expired", "unavailable"].includes(reason);
   const notice = !available || reason === "unavailable" || session.status === "unavailable"
     ? "Sign-in is not available at the moment. Please try again later."
     : reason === "code-invalid"
@@ -30,7 +34,9 @@ export default async function SignInPage(props: {
           ? "That link has expired, or it was opened in a different browser from the one that asked. Go back to the browser where you asked and type the code from the email there, or request a new email here."
           : reason === "link-required"
             ? "This sign-in could not be linked to an existing account. Please contact support using the details on your receipt."
-            : searchParams?.signed_out === "1" ? "You are signed out on this browser."
+            : reason === "still-signed-in" ? "We could not sign you out everywhere, so your other devices may still be signed in. Please try again."
+            : searchParams?.signed_out === "everywhere" ? "You are signed out on every device."
+              : searchParams?.signed_out === "1" ? "You are signed out on this browser."
               : searchParams?.sent === "1" ? "Your sign-in request was accepted. If an email can be sent to that address, it holds a link and a code. Open the link in this browser, or type the code below." : null;
   const codeForm = available ? (
               <form method="post" action="/auth/code" data-sign-in-code>
@@ -51,14 +57,14 @@ export default async function SignInPage(props: {
             {session.status === "authenticated" && !reconfirm ? (
               <>
                 <p className="page-lede">Signed in as {session.user.email}.</p>
-                <p><Link className="button button-primary" href={next}>Continue</Link></p>
+                <p><Link className="button button-primary" href={next} prefetch={false}>Continue</Link></p>
                 <form method="post" action="/auth/sign-out">
                   <button className="button button-secondary" type="submit">Sign out of this browser</button>
                 </form>
               </>
             ) : (
               <>
-                {reconfirm && <p>Sign in again to review and confirm account deletion.</p>}
+                {paying ? <p>To carry on, use a new sign-in email to confirm it’s you.</p> : deleting && <p>Sign in again to review and confirm account deletion.</p>}
                 <p className="page-lede">Use your own adult email address. We will email you a one-use sign-in link and code; there is no password to remember.</p>
                 {notice ? <p className="memo" role="status">{notice}</p> : null}
                 {codeAsked ? codeForm : null}
@@ -67,10 +73,12 @@ export default async function SignInPage(props: {
                   <p><label htmlFor="adult-email">Your email address</label></p>
                   <input id="adult-email" name="email" type="email" autoComplete="email" maxLength={254} required disabled={!available} />
                   <p><label><input name="adult" type="checkbox" value="yes" required disabled={!available} style={{ width: "auto", marginRight: 8 }} />I am an adult signing in to my own account.</label></p>
+                  <p><label><input name="keep" type="checkbox" value="yes" disabled={!available} style={{ width: "auto", marginRight: 8 }} />Keep me signed in on this device for up to 30 days. Leave this unticked on a device a child uses.</label></p>
                   <button className={codeAsked ? "button button-secondary" : "button button-primary"} type="submit" disabled={!available}>{codeAsked ? "Email me a new link and code" : "Email me a sign-in link"}</button>
                 </form>
                 {codeAsked ? null : codeForm}
-                <p className="fine">The email has a link and a code for the same sign-in. Use one of them, once, within ten minutes. Open the link in this browser, or, if you read the email on another device or in a mail app, type the code here. Sessions last up to an hour; you can request another link when needed. Signing in does not purchase anything.</p>
+                <p className="fine">The email has a link and a code for the same sign-in. Use one of them, once, within ten minutes. Open the link in this browser, or, if you read the email on another device or in a mail app, type the code here. Without the 30-day tick, you are signed out after an hour. Signing in does not purchase anything.</p>
+                {codeAsked ? null : <ClearHiddenChoices />}
               </>
             )}
           </div>

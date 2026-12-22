@@ -1,4 +1,5 @@
 /** KW-S2 step 4: renewal, immediate cancellation and refunds for the signed-in adult's own membership. */
+import { PAY_FRESH_SECONDS, recentlyProved } from "../../../../lib/auth/renewal";
 import { getAdultSession } from "../../../../lib/auth/session";
 import { AUTH_HEADERS, readAuthForm, sameOriginPost } from "../../../../lib/auth/policy";
 import { getDb } from "../../../../lib/db";
@@ -33,6 +34,10 @@ export async function POST(request: Request): Promise<Response> {
     const session = await getAdultSession();
     if (session.status !== "authenticated") {
       return new Response(null, { status: 303, headers: { ...AUTH_HEADERS, Location: "/sign-in?next=%2Faccount" } });
+    }
+    // These start or restart a charge. Cancelling and refunds never ask for a new code: leaving must stay easy.
+    if ((action === "upgrade" || action === "resume") && !recentlyProved(session.signedInAt, PAY_FRESH_SECONDS)) {
+      return new Response(null, { status: 303, headers: { ...AUTH_HEADERS, Location: "/sign-in?reason=pay&next=%2Faccount" } });
     }
     const db = getDb();
     if (!db) return back("held");

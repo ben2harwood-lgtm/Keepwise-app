@@ -50,7 +50,7 @@ export function StandingNote({ standing, state, payment }: StandingDetails) {
         ? <WaitingDeadline payment={payment} />
         : showDeadline && payment && <p>{refundMessage(payment)}</p>}
       {standing === "refunded" && <RefundedHelp />}
-      <Link className="button button-primary" href="/account">Go to your account</Link>
+      <Link prefetch={false} className="button button-primary" href="/account">Go to your account</Link>
     </div>
   );
 }

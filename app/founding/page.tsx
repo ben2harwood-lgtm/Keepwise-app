@@ -47,7 +47,7 @@ export default async function FoundingPage({ searchParams }: { searchParams: Pro
         {ends ? <section className="kw-glass">
           <h2>Your free year is running</h2>
           <p>Your Family membership is free until {ukDay(ends)}. It ends by itself and will never charge you.</p>
-          <p><Link className="button button-primary" href="/library">Open your library</Link></p>
+          <p><Link prefetch={false} className="button button-primary" href="/library">Open your library</Link></p>
         </section> : unavailable ? <p role="status">This isn’t available just now. Please try again later or email hello@keepwise.uk.</p> :
         <form className="kw-glass" method="post" action="/api/billing/founding" data-kw-buy>
           <h2>Use your invitation code</h2>

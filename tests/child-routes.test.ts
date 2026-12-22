@@ -1,7 +1,7 @@
 import { readdirSync } from "node:fs";
 import { NextRequest } from "next/server";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { middleware } from "../middleware";
+import { serve as middleware } from "../middleware";
 import { isLaunchPath } from "../lib/launch";
 import { servedPath } from "../lib/release";
 import { TRACKS } from "../lib/academy/tracks";

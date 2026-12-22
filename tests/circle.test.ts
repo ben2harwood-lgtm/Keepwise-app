@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
-import { middleware } from "../middleware";
+import { serve as middleware } from "../middleware";
 import { circleEnabled, circleTester, circleLimits } from "../lib/circle/entitlement";
 import { preparePlan, readPlan } from "../lib/circle/plan";
 import { circleAction } from "../app/circle/action";

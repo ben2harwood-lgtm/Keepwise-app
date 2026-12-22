@@ -15,7 +15,7 @@ function build(flags: Partial<Record<string, string>>) {
   for (const flag of FLAGS) vi.stubEnv(flag, flags[flag] ?? "");
   vi.stubEnv("NODE_ENV", "production");
 }
-const opens = (path: string) => middleware(new NextRequest(`https://keepwise.test${path}`)).status !== 404;
+const opens = async (path: string) => (await middleware(new NextRequest(`https://keepwise.test${path}`))).status !== 404;
 
 afterEach(() => vi.unstubAllEnvs());
 
@@ -26,10 +26,11 @@ describe("academy wording that no age-group reviewer has passed", () => {
     for (const { path, lines } of pages.filter((page) => page.path.split("/").length > 4)) expect(lines.length, path).toBeGreaterThan(10);
   });
 
-  it.each(BUILDS)("cannot be opened in a hosted build: %o", (flags) => {
+  it.each(BUILDS)("cannot be opened in a hosted build: %o", async (flags) => {
     build(flags);
     const passed = passedLines();
-    const open = pages.filter((page) => opens(page.path) && unreviewed(page, passed).length > 0).map(({ path }) => path);
+    const open: string[] = [];
+    for (const page of pages) if (await opens(page.path) && unreviewed(page, passed).length > 0) open.push(page.path);
     // A page listed here was switched on before its words were reviewed. Review the words, or switch it off again.
     expect(open).toEqual([]);
   });
@@ -42,12 +43,12 @@ describe("academy wording that no age-group reviewer has passed", () => {
     }
   });
 
-  it("notices a page that is open with one changed line", () => {
+  it("notices a page that is open with one changed line", async () => {
     const page = { path: "/library/academy/8-10/example", ages: ["8-10", "adults"], lines: ["Ask first.", "Then tap."] };
     const passed = new Map([["8-10", new Set(["Ask first.", "Then tap."])], ["adults", new Set(["Ask first."])]]);
     expect(unreviewed(page, passed)).toEqual(["Then tap."]);
     // LAUNCH_ALL shows that the address itself works, so a 404 above means closed and not mistyped.
     build({ LAUNCH_ALL: "1" });
-    expect(opens("/library/academy/8-10")).toBe(true);
+    expect(await opens("/library/academy/8-10")).toBe(true);
   });
 });
