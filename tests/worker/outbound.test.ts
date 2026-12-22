@@ -22,6 +22,7 @@ import { renewSession } from "./lib/auth/renewal";
 import { stripeConfig, stripeRequest } from "./lib/billing/fulfilment";
 import { getDb } from "./lib/db";
 import { getAuthClient } from "./lib/auth/session";
+import { isTemporaryAuthFailure } from "./lib/auth/policy";
 import { resendSender } from "./lib/notices/provider";
 export default { async fetch(request) {
   const settle = async work => { try { return { value: await work() }; } catch (error) { return { error: String(error?.message ?? error) }; } };
@@ -33,6 +34,11 @@ export default { async fetch(request) {
     case "/database": return Response.json(await settle(async () => { const { data, error } = await getDb().from("users").select("id"); return { data, failed: !!error }; }));
     case "/sign-out-everywhere": return Response.json(await settle(async () => ({ failed: !!(await getDb().auth.admin.signOut("madeup", "global")).error })));
     case "/sign-in-email": return Response.json(await settle(async () => ({ failed: !!(await getAuthClient().auth.signInWithOtp({ email: "adult@example.test" })).error })));
+    case "/code": case "/link": return Response.json(await settle(async () => {
+      const { data, error } = await getAuthClient().auth.verifyOtp(new URL(request.url).pathname === "/code"
+        ? { email: "adult@example.test", token: "12345678", type: "email" } : { token_hash: "a".repeat(40), type: "email" });
+      return error ? (isTemporaryAuthFailure(error) ? "unavailable" : "refused") : data.session?.access_token;
+    }));
     case "/email": return Response.json(await settle(() => resendSender({ from: "a@example.test", apiKey: "madeup" })
       .send({ to: "adult@example.test", subject: "Made up", text: "Made up", html: "<p>Made up</p>", idempotencyKey: "once" })));
     case "/refused": return Response.json(await settle(() => fetch("https://provider.example/", { redirect: "error" }).then(r => r.status)));
@@ -131,4 +137,29 @@ it.each([301, 302, 303, 307, 308])("never follows a %s with a key or token, and 
   expect((await ask("/email")).error).toBe(`send_failed:status_${status}`);
   expect(calls).toHaveLength(8);
   expect(calls.filter(call => call.url.includes("elsewhere"))).toEqual([]);
+});
+
+/** The real sign-in client reads these answers itself, so what it makes of each body is part of the test. */
+it.each(["/code", "/link"])("tells an outage from a wrong code: %s", async route => {
+  const location = { location: "https://elsewhere.example/" };
+  const html = { "content-type": "text/html" };
+  for (const outage of [
+    ...[301, 302, 303, 307, 308].flatMap(status => [
+      () => new WorkerResponse(null, { status, headers: location }),
+      () => new WorkerResponse("<p>Moved</p>", { status, headers: { ...location, ...html } }),
+      () => WorkerResponse.json({ msg: "moved" }, { status, headers: location }),
+    ]),
+    ...[403, 500, 502, 503].map(status => () => new WorkerResponse("<p>Try later</p>", { status, headers: html })),
+    () => WorkerResponse.json({ msg: "slow down" }, { status: 429 }),
+    () => WorkerResponse.json({ msg: "broken" }, { status: 500 }),
+  ]) {
+    calls = [];
+    answer = outage;
+    expect(await ask(route)).toEqual({ value: "unavailable" });
+    expect(calls.map(call => call.url)).toEqual(["https://provider.example/auth/v1/verify"]);
+  }
+  answer = () => WorkerResponse.json({ code: 403, error_code: "otp_expired", msg: "Token has expired or is invalid" }, { status: 403 });
+  expect(await ask(route)).toEqual({ value: "refused" });
+  answer = () => WorkerResponse.json({ access_token: session, refresh_token: "next-token", token_type: "bearer", expires_in: 3600, user: { id: "adult" } });
+  expect(await ask(route)).toEqual({ value: session });
 });

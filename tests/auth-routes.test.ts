@@ -201,7 +201,7 @@ describe("emailed code typed in the browser that asked (cross-device sign-in)", 
     expect(mocks.verifyOtp).not.toHaveBeenCalled();
   });
   it("keeps the request on a wrong code so a typo can be fixed, and mints nothing", async () => {
-    mocks.verifyOtp.mockResolvedValue({ data: { session: null }, error: { message: "private token details" } });
+    mocks.verifyOtp.mockResolvedValue({ data: { session: null }, error: { message: "private token details" , status: 403 } });
     const response = await typeCode(codePost("code=000000"));
     expect(reasonOf(response)).toBe("code-invalid");
     expect(response.cookies.get(SESSION_COOKIE)).toBeUndefined();
