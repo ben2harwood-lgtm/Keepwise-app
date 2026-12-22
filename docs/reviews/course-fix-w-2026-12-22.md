@@ -17,8 +17,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-030 approved for course 8-11, 12-14, 15-18, adults: Someone asked for a WhatsApp code
 - CLM-349-030 approved for course 8-11, 12-14, 15-18, adults: A chatbot asked about me
 - CLM-349-030 approved for course 8-11, 12-14, 15-18, adults: AI and homework
-- CLM-349-030 approved for course 8-11, 12-14, 15-18, adults: You don’t need to share details. If you need help now,
-- CLM-349-030 approved for course 8-11, 12-14, 15-18, adults: find help first
 - CLM-349-030 approved for course 8-11, 12-14, 15-18, adults: Age route for the youngest player
 - CLM-349-030 approved for course 8-11, 12-14, 15-18, adults: Choose later
 - CLM-349-030 approved for course 8-11, 12-14, 15-18, adults: Together · Ages 8 to 11

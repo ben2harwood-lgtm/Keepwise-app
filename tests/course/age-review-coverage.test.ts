@@ -112,7 +112,8 @@ describe("course age-group review coverage", () => {
       const html = renderToStaticMarkup(React.createElement(Page));
       // Only the page's own content: the site header and footer are not course wording.
       const main = /<main[\s\S]*<\/main>/.exec(html)?.[0] ?? html;
-      const lines = main.replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/g, "").split(/<[^>]+>/)
+      // A link inside a sentence is part of that sentence, so it is checked as one line.
+      const lines = main.replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/g, "").replace(/<\/?a\b[^>]*>/g, "").split(/<[^>]+>/)
         .map(text => clean(text.replace(/&amp;/g, "&").replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">")));
       for (const line of new Set(lines)) if (/\p{L}{2}/u.test(line) && !covered(line, true)) missing.push(`${dir}: ${line}`);
     }

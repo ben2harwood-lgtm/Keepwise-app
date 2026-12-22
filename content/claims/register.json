@@ -57468,6 +57468,19 @@
         {
           "area": "course",
           "audience": [
+            "8-11",
+            "12-14",
+            "15-18",
+            "adults"
+          ],
+          "review": "docs/reviews/course-fix-x-2026-12-22.md",
+          "reviewer": "Claude Opus 5.5 reviewer X (fresh)",
+          "author": "Claude (course thread)",
+          "on": "2026-12-22"
+        },
+        {
+          "area": "course",
+          "audience": [
             "adults"
           ],
           "review": "docs/reviews/course-front-page-adults.md",

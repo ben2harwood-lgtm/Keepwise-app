@@ -84,7 +84,7 @@ export function CoursePath() {
           {situations.map((item) => <option key={item.session} value={item.session}>{item.label}</option>)}
         </select>
         <p className={styles.hint}>
-          You don’t need to share details. If you need help now, <a href="/emergency">find help first</a>.
+          You don’t need to share details. If anyone is in immediate danger, call 999. For other urgent help, <a href="/emergency">get help now</a>.
         </p>
         <label className={styles.label} htmlFor="age-route">Age route for the youngest player</label>
         <select id="age-route" className={styles.input} value={ageRoute} onChange={(event) => setAgeRoute(event.target.value)}>
