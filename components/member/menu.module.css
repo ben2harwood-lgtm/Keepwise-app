@@ -23,9 +23,12 @@
   background: none;
 }
 
-/* The page keeps its own container; inside the shell the column already gives it its width. */
-.main :global(main > .container) {
-  padding-inline: 0;
+/* The page keeps its own container; beside the rail the column already gives it its width. Phones and tablets have no
+   rail, so the container keeps its side padding there and text never touches the screen edge. */
+@media (min-width: 961px) {
+  .main :global(main > .container) {
+    padding-inline: 0;
+  }
 }
 
 .rail {
