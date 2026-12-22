@@ -90,4 +90,44 @@ final class FileRulesTests: XCTestCase {
         sheets.sweep()
         XCTAssertFalse(FileManager.default.fileExists(atPath: root.path))
     }
+
+    func testShareSheetNeverOffersTheClipboardPhotosOrContacts() {
+        XCTAssertTrue(FileRules.excludedActivities.contains(.copyToPasteboard))
+        XCTAssertTrue(FileRules.excludedActivities.contains(.saveToCameraRoll))
+        XCTAssertTrue(FileRules.excludedActivities.contains(.assignToContact))
+    }
+
+    func testShareSheetWaitsWhileAnExtensionIsCancelledInsideIt() {
+        // A share extension was cancelled but the sheet is still open: keep waiting.
+        XCTAssertEqual(FileRules.sheetStep(completed: false, activityChosen: true, failed: false, stillPresented: true), .wait)
+        XCTAssertEqual(FileRules.sheetStep(completed: false, activityChosen: true, failed: true, stillPresented: true), .wait)
+        // Finished: an action completed, the sheet was closed, or it is no longer on screen.
+        XCTAssertEqual(FileRules.sheetStep(completed: true, activityChosen: true, failed: false, stillPresented: true), .shared)
+        XCTAssertEqual(FileRules.sheetStep(completed: true, activityChosen: true, failed: false, stillPresented: false), .shared)
+        XCTAssertEqual(FileRules.sheetStep(completed: false, activityChosen: false, failed: false, stillPresented: true), .cancelled)
+        XCTAssertEqual(FileRules.sheetStep(completed: false, activityChosen: true, failed: false, stillPresented: false), .cancelled)
+        XCTAssertEqual(FileRules.sheetStep(completed: false, activityChosen: false, failed: true, stillPresented: false), .failed)
+        XCTAssertEqual(FileRules.sheetStep(completed: false, activityChosen: true, failed: true, stillPresented: false), .failed)
+    }
+
+    func testBecomingActiveChecksAnOpenSheetBeforeSweeping() throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("FileRulesTests-" + UUID().uuidString)
+        let sheets = FileSheets(root: root)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let file = try XCTUnwrap(sheets.write(Data("hello".utf8), name: "notes.txt"))
+        XCTAssertTrue(sheets.claim())
+        var checks = 0
+        // Still on screen: the check waits, so the file stays.
+        sheets.openSheetCheck = { checks += 1 }
+        sheets.becameActive()
+        XCTAssertEqual(checks, 1)
+        XCTAssertTrue(FileManager.default.fileExists(atPath: file.path))
+        // Gone without a callback: the check finishes it (deletes and releases), and the sweep then runs.
+        sheets.openSheetCheck = { checks += 1; sheets.remove(file.deletingLastPathComponent()); sheets.release() }
+        sheets.becameActive()
+        XCTAssertEqual(checks, 2)
+        XCTAssertFalse(sheets.isOpen)
+        XCTAssertNil(sheets.openSheetCheck)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: root.path))
+    }
 }

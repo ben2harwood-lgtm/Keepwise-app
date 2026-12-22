@@ -20,7 +20,6 @@ import android.print.PrintDocumentAdapter;
 import android.print.PrintJob;
 import android.print.PrintJobInfo;
 import android.print.PrintManager;
-import android.provider.DocumentsContract;
 import android.os.SystemClock;
 import android.view.View;
 import android.webkit.WebView;
@@ -429,15 +428,9 @@ public class StoreRulesPlugin extends Plugin {
     private void saveResult(ActivityResult result) {
         PluginCall call = saving;
         saving = null;
-        if (call == null) {
-            // The activity was rebuilt while the picker was open, so its save is gone: write nothing, and remove the
-            // empty file the picker made rather than leave it looking like a save.
-            Uri lost = result.getData() == null ? null : result.getData().getData();
-            if (result.getResultCode() == Activity.RESULT_OK && lost != null) {
-                try { DocumentsContract.deleteDocument(getContext().getContentResolver(), lost); } catch (Exception ignored) { }
-            }
-            return;
-        }
+        // The activity was rebuilt while the picker was open, so its save is gone: write nothing. The chosen
+        // document is left alone (it may be an existing file the person chose to overwrite).
+        if (call == null) return;
         if (result.getResultCode() == Activity.RESULT_CANCELED) {
             JSObject response = new JSObject();
             response.put("outcome", "cancelled");
@@ -456,7 +449,7 @@ public class StoreRulesPlugin extends Plugin {
                 byte[] bytes = StoreRules.decodeFile(call.getString("base64"));
                 call.getData().remove("base64");
                 if (bytes != null) {
-                    try (OutputStream out = resolver.openOutputStream(target)) {
+                    try (OutputStream out = resolver.openOutputStream(target, "wt")) {
                         if (out != null) {
                             out.write(bytes);
                             written = true;
@@ -466,10 +459,8 @@ public class StoreRulesPlugin extends Plugin {
             } catch (Exception | OutOfMemoryError e) {
                 written = false;
             }
-            if (!written) {
-                // Don't leave an empty or partial file behind where the person chose to save.
-                try { DocumentsContract.deleteDocument(resolver, target); } catch (Exception ignored) { }
-            }
+            // On failure nothing is deleted: the picker can return an existing file the person chose to replace,
+            // and the app can't tell that apart from a new one. The call just rejects.
             boolean done = written;
             getActivity().runOnUiThread(() -> {
                 if (saving == call) saving = null;

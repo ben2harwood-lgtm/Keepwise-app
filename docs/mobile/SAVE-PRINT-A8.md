@@ -3,6 +3,8 @@
 The website asks the `StoreRules` plugin, never the browser, to save a file or print. Both apps answer only while the
 page on screen is on the KeepWise site (`KWSite` on iPhone, `keepwise_site` on Android, the site half of the
 `householdUnlocked` check). Anything else, including the bundled pages, is refused.
+The check looks at the main page's URL, the same as `householdUnlocked`, not at which frame made the call, so the
+site must not embed third-party frames on pages where the plugin is reachable.
 
 | Call | Answer |
 |---|---|
@@ -25,14 +27,16 @@ One sheet at a time: a second save or print while one is open rejects with "busy
 ## How each app does it
 
 - **iPhone and iPad.** The file is written to `tmp/KeepWiseFiles/<random>/` with complete file protection and
-  shared with the system share sheet (no Save to Photos, no Assign to Contact). The folder is deleted when the sheet
-  closes, whatever happened. `shared` only when the sheet reports it completed. The whole `KeepWiseFiles` folder is
+  shared with the system share sheet (no Save to Photos, no Assign to Contact, no Copy). The folder is deleted when
+  the sheet closes, whatever happened. `shared` only when the sheet reports it completed. Cancelling a share
+  extension inside the sheet doesn't finish it; a sheet that disappears without a final callback is finished on the
+  next return to the app. The whole `KeepWiseFiles` folder is
   swept on start and whenever the app becomes active, never while a sheet is open. On iPad the sheet points at the
   middle of the page. Print uses the system print sheet with the page itself; no file.
 - **Android.** Only the system "save to" picker (`ACTION_CREATE_DOCUMENT`). No temporary file, no FileProvider: the
-  base64 is decoded only after a place is chosen, written straight there, then dropped. If the write fails, the
-  half-made file is removed. If the app is killed while the picker is open, the save is lost and nothing is written
-  later (an empty file the picker made is removed when the app comes back). Print uses the system print sheet with
+  base64 is decoded only after a place is chosen, written straight there (truncating, so replacing a larger file
+  leaves no old tail), then dropped. Nothing is ever deleted: the picker may return an existing file the person chose
+  to replace. If the app is killed while the picker is open, the save is lost and nothing is written later. Print uses the system print sheet with
   the page itself; no file.
 
 ## Manual device test (both apps)
@@ -42,13 +46,13 @@ Use a signed-in member on the KeepWise site, with the web side's save and print 
 1. **Shared.** Save a backup (.json), the recovery code (.txt) and a privacy export. iPhone: pick Save to Files,
    then Mail. Android: pick a Downloads folder, then Drive. Expect "shared"; the file opens with the right content.
 2. **Cancelled.** Open the sheet or picker and close it without choosing. Expect "cancelled"; no "saved" message.
-   Android: no empty file left in the folder you were browsing.
-3. **Failed.** Android: save to a provider that refuses writes (or with no space). Expect a rejection and no
-   half-written file. iPhone: start a share to an extension and make it fail; expect "cancelled" or a rejection.
+   iPhone: open an extension (for example Mail), cancel it, then pick Save to Files: expect "shared".
+3. **Failed.** Android: save to a provider that refuses writes (or with no space). Expect a rejection. Also replace a
+   larger existing backup with a smaller one: the result must open cleanly (no old tail). iPhone: start a share to an extension and make it fail; expect "cancelled" or a rejection.
 4. **Busy.** Tap save twice quickly, or print while a save sheet is open. The second rejects with "busy".
 5. **Kill and relaunch.** Open the sheet or picker, then kill the app from the app switcher and open it again.
    iPhone: `tmp/KeepWiseFiles` is gone (check with the Xcode container download or the Files debug build).
-   Android: nothing written later; the empty picker file, if any, is removed.
+   Android: nothing written later (an empty file the picker made may remain; it is left alone on purpose).
 6. **Temporary folder (iPhone).** After each of 1 to 3, `tmp/KeepWiseFiles` holds nothing.
 7. **Print.** Print a household plan page. Expect the print sheet, the page's print layout, "opened" after
    printing or saving as PDF, and "cancelled" after closing it. No file is left behind.

@@ -27,7 +27,7 @@ struct CapacitorApp: App {
                     if phase == .inactive { KeepWiseBridgeViewController.current?.rules.cover() }
                     if phase == .active { KeepWiseBridgeViewController.current?.rules.resume() }
                     // A8: clear files left by a share sheet (never while one is open).
-                    if phase == .active { FileSheets.shared.sweep() }
+                    if phase == .active { FileSheets.shared.becameActive() }
                     // Pick up a pending share when the user returns to KeepWise.
                     if phase == .active { KeepWiseBridgeViewController.current?.openPendingShare() }
                     // Leaving the app (for example to share something else) drops a picture still waiting.
