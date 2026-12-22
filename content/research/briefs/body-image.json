@@ -1,0 +1,57 @@
+{
+  "topic": "body-image",
+  "appliesTo": "Teenagers aged about eleven to seventeen, plus several experiments with young women at university. Most studies are from outside the UK, mainly Europe, North America and pooled international studies, and we read only the abstracts or summary pages.",
+  "answers": [
+    {
+      "heading": "Is social media use linked with how teenagers feel about their bodies?",
+      "certainty": "limited",
+      "why": "A large pooling of studies and an earlier review agree on a small link, but most studies took a single snapshot, relied on what teenagers said about themselves and often used unrepresentative groups. They cannot show which came first.",
+      "text": "Slightly, on average. Teenagers who use social media more tend to report a little more worry about their bodies, and the link looked stronger in studies of Instagram and of groups with more girls. In a US survey, nearly half of teenagers said social media made them feel worse about their bodies, but a Dutch study found most teenagers showed little or no link between their use and how they felt about themselves.",
+      "claims": [
+        "fortunato-2026-body-image-meta-1",
+        "fortunato-2026-body-image-meta-2",
+        "holland-2016-sns-body-image-review-1",
+        "us-surgeon-general-2023-social-media-advisory-3",
+        "valkenburg-2021-person-specific-self-esteem-1"
+      ]
+    },
+    {
+      "heading": "Do edited or idealised pictures make a difference?",
+      "certainty": "limited",
+      "why": "Several small experiments point the same way, but most involved young women rather than children, and all measured feelings only straight afterwards. We read only the abstracts.",
+      "text": "In short experiments, girls and young women felt worse about their bodies straight after seeing edited or idealised pictures, and less dissatisfied after natural or 'Instagram versus reality' posts. Many girls spotted filters but missed changes to body shape. No study here measured whether these feelings lasted.",
+      "claims": [
+        "kleemans-2018-manipulated-instagram-photos-girls-1",
+        "kleemans-2018-manipulated-instagram-photos-girls-2",
+        "tiggemann-2020-instagram-vs-reality-1",
+        "hogue-2019-engaging-attractive-peers-body-image-1",
+        "maes-2025-body-positive-views-1"
+      ]
+    },
+    {
+      "heading": "Will cutting back on social media help?",
+      "certainty": "limited",
+      "why": "This rests on a single small trial of university students who knew which group they were in, followed for only three weeks.",
+      "text": "Possibly, a little. In one Canadian trial, distressed students who were asked to limit social media on their phones to an hour a day felt slightly better about their looks and weight after three weeks than those who carried on as usual. They were older than school children, heavy users and mostly female, so this may not apply to your child.",
+      "claims": [
+        "thai-2024-reducing-use-body-esteem-1"
+      ]
+    }
+  ],
+  "differ": {
+    "text": "Pooled studies find a small link between social media use and body worries on average. A Dutch study that checked in with teenagers repeatedly over three weeks found most showed little or no link, while a few felt better and a few felt worse. Averages can hide large differences between individual teenagers.",
+    "claims": [
+      "fortunato-2026-body-image-meta-1",
+      "valkenburg-2021-person-specific-self-esteem-1",
+      "valkenburg-2021-person-specific-self-esteem-2"
+    ]
+  },
+  "uncertainty": "Nobody can say yet whether social media changes how teenagers feel about their bodies over months or years, or whether teenagers who already feel worse use it more. Few studies here looked at UK children, and none tested anything with children under fourteen.",
+  "forYou": {
+    "text": "If your child is about eleven or older, ask which accounts or posts leave them feeling worse about their looks, and offer to mute or unfollow one together.",
+    "why": "In short experiments, girls and young women felt worse after edited or idealised pictures and less dissatisfied after natural ones, and the link with body worries looked stronger in studies with more girls. The step itself is our suggestion, and no study here tested it."
+  },
+  "changeMind": "Studies that follow UK children over time, or trials with under eighteens, showing whether changing what they see or how long they spend shifts how they feel about their bodies for longer than a few weeks.",
+  "checkedOn": "2026-12-21",
+  "register": "CLM-6406"
+}

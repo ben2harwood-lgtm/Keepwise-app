@@ -1,0 +1,80 @@
+{
+  "topic": "attention-and-learning",
+  "appliesTo": "Children from preschool to eighteen, plus several experiments with university students and adults. Most studies are from the United States, Canada and international reviews, we read the abstracts only, and some are old.",
+  "answers": [
+    {
+      "heading": "Are screens linked with attention problems?",
+      "certainty": "limited",
+      "why": "Reviews agree on a small link, but they measured attention in different ways and few studies could show which came first.",
+      "text": "More screen use was linked with slightly more behaviours associated with ADHD. Studies that followed children over time found the order ran both ways, with attention difficulties sometimes coming first. In young children, total screen time showed no clear link with skills such as following instructions and controlling impulses.",
+      "claims": [
+        "beyens-2018-screen-media-adhd-four-decades-1",
+        "beyens-2018-screen-media-adhd-four-decades-2",
+        "nikkelen-2014-media-adhd-1",
+        "ra-2018-digital-media-adhd-1",
+        "thorell-2024-adhd-longitudinal-review-1",
+        "tamana-2019-preschool-inattention-child-cohort-1",
+        "christakis-2004-early-tv-attention-1",
+        "bustamante-2023-executive-function-1"
+      ]
+    },
+    {
+      "heading": "Does what young children watch matter for focus and learning?",
+      "certainty": "limited",
+      "why": "Mostly small, short experiments and older studies of TV, so they say little about lasting effects or today's apps.",
+      "text": "Straight after one fast-paced cartoon, four-year-olds did less well on thinking tasks, and background TV broke up toddlers' play. An educational app helped toddlers wait for a reward more than a cartoon did, and some apps were linked with better early maths. In the US in the late nineteen-sixties, access to an educational TV programme was linked with children staying on track at school.",
+      "claims": [
+        "lillard-2011-fast-paced-tv-1",
+        "schmidt-2008-background-tv-toy-play-1",
+        "huber-2018-screen-content-executive-function-1",
+        "griffith-2020-apps-learning-review-1",
+        "kearney-2019-sesame-street-1",
+        "zimmerman-2005-tv-before-three-cognition-1",
+        "zimmerman-2005-tv-before-three-cognition-2"
+      ]
+    },
+    {
+      "heading": "Is reading on paper better than reading on a screen?",
+      "certainty": "limited",
+      "why": "Two large reviews agree on a small paper advantage for information texts but not for stories. They mixed children and adults, the effects were small, and we read the abstracts only.",
+      "text": "For information texts, readers understood slightly more on paper, especially when they were short of time. For stories there was no clear difference. Readers also judged how well they had understood more accurately on paper.",
+      "claims": [
+        "delgado-2018-paper-versus-screen-reading-meta-1",
+        "delgado-2018-paper-versus-screen-reading-meta-2",
+        "clinton-2019-paper-versus-screen-reading-review-1",
+        "clinton-2019-paper-versus-screen-reading-review-2"
+      ]
+    },
+    {
+      "heading": "Do phones get in the way of schoolwork?",
+      "certainty": "limited",
+      "why": "Mostly small experiments with university students, some of which later studies did not confirm, and one review of school results with snapshot studies only.",
+      "text": "University students felt more restless and found it harder to concentrate during a week with alerts on and phones nearby. Having a phone on the desk lowered scores in two experiments, but a later review found no reliable overall effect. Across children and teenagers, overall screen time showed no clear link with school results, though more TV and gaming did.",
+      "claims": [
+        "kushlev-2016-phone-notifications-inattention-1",
+        "kushlev-2016-phone-notifications-inattention-2",
+        "ward-2017-brain-drain-phone-presence-1",
+        "mueller-2014-laptop-versus-longhand-notes-1",
+        "ophir-2009-media-multitaskers-control-1",
+        "mark-2008-cost-of-interruptions-1",
+        "adelantado-renau-2019-academic-performance-1"
+      ]
+    }
+  ],
+  "differ": {
+    "text": "Studies differ on which comes first. Some found screen use came before attention difficulties, others found the reverse, and an early US study linking TV with later attention problems was not confirmed in a reanalysis. Different measures of screen use and attention probably explain much of this.",
+    "claims": [
+      "thorell-2024-adhd-longitudinal-review-1",
+      "ra-2018-digital-media-adhd-1",
+      "christakis-2004-early-tv-attention-1"
+    ]
+  },
+  "uncertainty": "Nobody can yet say whether screens cause attention difficulties or whether children who find it hard to focus are drawn to screens. Little research tests today's short-video feeds.",
+  "forYou": {
+    "text": "During homework, try putting phones in another room with alerts switched off, and see whether your child finds it easier to concentrate.",
+    "why": "Students reported less restlessness and better concentration with alerts off and phones put away, though that study involved university students, not children."
+  },
+  "changeMind": "Studies that follow children over years with recorded screen data, and classroom trials testing phone rules or paper reading with school-age children.",
+  "checkedOn": "2026-12-21",
+  "register": "CLM-6405"
+}

@@ -1,0 +1,35 @@
+{
+  "topic": "in-app-spending",
+  "appliesTo": "Young children's apps, games played by teenagers and adults, and viewers who pay streamers. Most studies do not say where they took place, one counted games in China, and all were read as abstracts.",
+  "answers": [
+    {
+      "heading": "Do apps for young children push adverts and purchases?",
+      "certainty": "limited",
+      "why": "Two small studies of apps used by young children, one exploratory, both from several years ago. App stores and rules have changed since.",
+      "text": "Nearly all apps used by young children in one sample contained advertising, including apps labelled educational, and some offered in-app purchases. Another study found manipulative designs, such as attractive lures, in many apps young children used, and purchase pressure was more common in apps used by children from lower-income homes.",
+      "claims": ["meyer-2019-ads-in-childrens-apps-1", "meyer-2019-ads-in-childrens-apps-2", "radesky-2022-manipulative-design-apps-1", "radesky-2022-manipulative-design-apps-2"]
+    },
+    {
+      "heading": "What spending tricks do games use?",
+      "certainty": "limited",
+      "why": "Players' own accounts, a count of games in one country's app store, and one snapshot survey. They describe what exists, not how much children spend.",
+      "text": "Players described many spending techniques, including in-game currencies, pay-to-win and game design built to drive spending, and the authors thought several may not fit UK consumer rules. Almost all top-grossing iPhone games in China contained loot boxes, and nearly half of young gamers in one survey had engaged with them.",
+      "claims": ["petrovskaya-2022-unfair-game-monetisation-1", "petrovskaya-2022-unfair-game-monetisation-2", "xiao-2024-loot-box-disclosure-china-1", "kristiansen-2020-loot-boxes-adolescent-gamers-1"]
+    },
+    {
+      "heading": "Why do people pay streamers?",
+      "certainty": "limited",
+      "why": "One older survey of viewers who had already paid a streamer, with ages not given.",
+      "text": "Viewers who felt a one-sided bond with a streamer were more likely to support them, including with money, and lonely viewers were more likely to give practical help.",
+      "claims": ["wohn-2018-why-viewers-pay-streamers-1", "wohn-2018-why-viewers-pay-streamers-2"]
+    }
+  ],
+  "uncertainty": "We have only a few studies here, and none measures how much UK children actually spend, who overspends, or whether spending limits and purchase approval make a difference.",
+  "forYou": {
+    "text": "Set purchases on your child's app store account to need your approval, and with a young child, choose apps without adverts or purchase prompts where you can, even if they are labelled educational.",
+    "why": "Adverts and purchase prompts were common in apps young children used, and apps labelled educational carried adverts as often as others. The approval setting is our suggestion, and no study here tested it."
+  },
+  "changeMind": "Studies of what UK children actually spend in apps and games, and trials of whether purchase approval or spending limits change it.",
+  "checkedOn": "2026-12-21",
+  "register": "CLM-6417"
+}

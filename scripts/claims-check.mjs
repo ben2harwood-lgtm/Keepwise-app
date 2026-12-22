@@ -9,6 +9,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { heldClaims } from "../lib/held-claims.ts";
+import { approvedWording, approvedWordingProblems } from "./approved-wording.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const STATUSES = new Set(["pending-ben", "approved", "withdrawn"]);
@@ -21,7 +22,7 @@ export function checkRegister(register, { root = ROOT, today = new Date().toISOS
   if (!Array.isArray(register?.claims)) return ["register.claims must be an array"];
   for (const c of register.claims) {
     const at = c?.id ?? "(no id)";
-    if (!/^CLM-(?:\d{3}|[1-9]\d{3})$/.test(c?.id ?? "")) problems.push(`${at}: id must look like CLM-001 or CLM-1000`);
+    if (!/^CLM-(?:\d{3}|[1-9]\d{3}|[1-9]\d{2,4}-\d{3})$/.test(c?.id ?? "")) problems.push(`${at}: id must look like CLM-001, CLM-1000 or, for a new claim, CLM-384-001 with its pull request number`);
     if (ids.has(c.id)) problems.push(`${at}: duplicate id`);
     ids.add(c.id);
     for (const field of ["wording", "evidence", "scope", "owner", "withdrawWhen"]) {
@@ -58,7 +59,7 @@ export function checkRegister(register, { root = ROOT, today = new Date().toISOS
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const register = JSON.parse(readFileSync(join(ROOT, "content/claims/register.json"), "utf8"));
-  const problems = checkRegister(register);
+  const problems = [...checkRegister(register), ...approvedWordingProblems(register, approvedWording())];
   if (problems.length) {
     console.error(`Claims register FAILED:\n${problems.map((p) => `  ✖ ${p}`).join("\n")}`);
     process.exitCode = 1;

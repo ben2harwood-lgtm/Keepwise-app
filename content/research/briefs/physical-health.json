@@ -1,0 +1,68 @@
+{
+  "topic": "physical-health",
+  "appliesTo": "Children from babies to seventeen, mostly in reviews that pool studies from many countries, with single surveys from the United States and elsewhere. Much of the evidence on weight is about television and is more than a few years old, and we read only the published summaries.",
+  "answers": [
+    {
+      "heading": "Is screen time linked with my child's weight and fitness?",
+      "certainty": "limited",
+      "why": "Reviews agree on a link, and trials that cut screen time reduced weight gain, but those trials were mostly about television and the reviews are old or of mixed quality.",
+      "text": "Reviews linked more screen time with higher body fat, overweight and lower fitness. Trials that cut children's screen time, mostly television, reduced weight gain. This may work through less eating while watching, fewer food adverts and more sleep. Reviews found weak evidence for any one daily limit.",
+      "claims": [
+        "stiglic-2019-review-of-reviews-1",
+        "stiglic-2019-review-of-reviews-2",
+        "fang-2019-screen-time-obesity-1",
+        "robinson-2017-screen-media-obesity-1",
+        "robinson-2017-screen-media-obesity-2",
+        "tremblay-2011-sedentary-behaviour-review-1"
+      ]
+    },
+    {
+      "heading": "Do phones and tablets affect children's eyesight?",
+      "certainty": "mixed",
+      "why": "Two reviews point in different directions, and no study in them measured screen time reliably.",
+      "text": "One review linked more time on smartphones and tablets with a higher chance of short-sightedness. Another found that only some studies showed a link, and its pooled analysis found none, though newer studies leaned towards one.",
+      "claims": [
+        "foreman-2021-smart-devices-myopia-1",
+        "lanca-2020-screen-time-myopia-review-1",
+        "lanca-2020-screen-time-myopia-review-2"
+      ]
+    },
+    {
+      "heading": "Do food adverts from influencers and games change what children eat?",
+      "certainty": "limited",
+      "why": "A pooled review and a smaller review agree, but most studies measured eating straight afterwards, and the livestream study was a single survey.",
+      "text": "Children who saw food promoted in games or by influencers tended to prefer those foods and ate more soon afterwards. Vegetable promotions showed no clear change. Teenagers who remembered junk food marketing on game livestreams were more likely to buy and eat it.",
+      "claims": [
+        "evans-2023-game-influencer-food-marketing-meta-1",
+        "powell-2024-influencers-health-outcomes-1",
+        "evans-2023-livestream-food-marketing-1"
+      ]
+    },
+    {
+      "heading": "What is the official advice for children under five?",
+      "kind": "official-advice",
+      "why": "This is World Health Organization advice, built on reviews of mostly observational studies rather than on a single finding of harm.",
+      "text": "The World Health Organization advises no seated screen time for babies and one-year-olds. For children aged two to four, it advises no more than one hour a day, and less if possible.",
+      "claims": [
+        "who-2019-under-5-activity-sleep-screens-1",
+        "who-2019-under-5-activity-sleep-screens-2"
+      ]
+    }
+  ],
+  "differ": {
+    "text": "Reviews of short-sightedness disagree. One found a link with smartphone and tablet time and another's pooled analysis did not. Screen time was measured poorly, and time outdoors and schoolwork may explain part of the difference.",
+    "claims": [
+      "foreman-2021-smart-devices-myopia-1",
+      "lanca-2020-screen-time-myopia-review-1",
+      "lanca-2020-screen-time-myopia-review-2"
+    ]
+  },
+  "uncertainty": "Nobody can yet say whether phones, tablets and social media affect weight the way television did, whether screens themselves or less time outdoors explain the link with short-sightedness, or how food promotions shape eating over months and years.",
+  "forYou": {
+    "text": "For a child under five, keep seated screen time short, none for babies and one-year-olds and no more than an hour a day from age two, and swap some of it for reading a story together.",
+    "why": "This follows World Health Organization advice for under-fives, which rests on reviews of mostly observational studies."
+  },
+  "changeMind": "Trials that cut phone and tablet time and measure weight, fitness and eyesight, and studies that measure screen time with devices rather than by asking.",
+  "checkedOn": "2026-12-21",
+  "register": "CLM-6424"
+}
