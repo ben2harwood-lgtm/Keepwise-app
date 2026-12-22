@@ -8,17 +8,18 @@ import type { MemberSchema } from "../../../lib/member/types";
 import { memberButton } from "../../../lib/member/ui";
 import { sliceReaders } from "../../_shell/generated-state";
 import { downloadPlanCalendar, planCalendar } from "../calendar";
-import { NOT_ON_MAP, PLAN_SLICE, bandLabels, currentPlan } from "../from-map";
+import { NOT_ON_MAP, PLAN_SLICE, bandLabels, currentPlan, newOnMap, type MapNews } from "../from-map";
 import { AGES, AGE_LABELS, buildPlan, sourceOrder, type PlanStep } from "../plan";
 import { sameStepFor } from "../progress";
-import { EXPECTED_APPS, OTHER_APPS, expectedApps, otherApps, rules as currentRules, sources, type Rules } from "../rules";
+import { EXPECTED_APPS, OTHER_APPS, expectedApps, isExpected, otherApps, rules as currentRules, sources, type AppId, type Rules } from "../rules";
 import {
-  MAX_CHILDREN, addChild, emptyPlan, markStep, removeChild, setAge, toggleApp, toggleStep, type PlanState,
+  MAX_CHILDREN, addChild, addMapChild, answerApps, emptyPlan, leaveOutChild, markStep, removeChild, setAge, toggleApp, toggleStep, type PlanState,
 } from "../state";
 import styles from "./plan.module.css";
 
 type Change = (updater: (current: PlanState) => PlanState) => void;
 
+const appName = (app: AppId) => isExpected(app) ? expectedApps[app].name : otherApps[app].name;
 const listOf = (names: readonly string[]) => names.length < 2 ? names.join() : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
 const childNames = (indexes: readonly number[]) => listOf(indexes.map((i) => `Child\u00a0${i + 1}`));
 interface StepProps { step: PlanStep; today: string; doneOn?: string; index: number; others: number[]; onToggle: () => void; onMarkAll: () => void }
@@ -43,12 +44,12 @@ function StepBody({ step, doneOn, index, others, onToggle, onMarkAll }: StepProp
     {step.warning && <p className={styles.warning}>{step.warning} <a href="/emergency">Official help</a></p>}
     <label className={styles.done}>
       <input type="checkbox" checked={Boolean(doneOn)} onChange={onToggle} />
-      <span>{doneOn ? `Marked complete by you on ${formatDay(doneOn)}` : "Mark as done"}<span className={styles.hidden}>: {step.title}</span></span>
+      <span>{doneOn ? `Marked complete by you on ${formatDay(doneOn)}` : others.length ? `Mark as done for ${childNames([index])}` : "Mark as done"}<span className={styles.hidden}>: {step.title}</span></span>
     </label>
-    {!doneOn && others.length > 0 && <p className={`${styles.both} no-print`}>
-      <button type="button" className="button button-secondary" style={memberButton} onClick={onMarkAll}>
-        Mark as done for {childNames([index, ...others].sort((a, b) => a - b))}<span className={styles.hidden}>: {step.title}</span></button>
-    </p>}
+    {!doneOn && others.length > 0 && <label className={`${styles.done} no-print`}>
+      <input type="checkbox" checked={false} onChange={onMarkAll} />
+      <span>Mark as done for {childNames([index, ...others].sort((a, b) => a - b))}<span className={styles.hidden}>: {step.title}</span></span>
+    </label>}
   </>;
 }
 
@@ -60,6 +61,28 @@ function FoldedStep(props: StepProps) {
       <StepBody {...props} />
     </details>
   </li>;
+}
+
+/** Apps and children the household map has gained since this plan was saved. */
+function NewOnMap({ news, ready, count, change, onAnswer }: { news: MapNews; ready: boolean; count: number; change: Change; onAnswer: (added?: number) => void }) {
+  const row = (key: string, text: string, about: string, add: Parameters<Change>[0], leave: Parameters<Change>[0], show?: number) => <li key={key}>
+    <p>{text}</p>
+    <div className={styles.actions}>{([["Add to the plan", add, show], ["Leave out", leave, undefined]] as const).map(([label, updater, added]) =>
+      <button key={label} type="button" className="button button-secondary" style={memberButton} disabled={!ready}
+        onClick={() => { change(updater); onAnswer(added); }}>{label}<span className={styles.hidden}>: {about}</span></button>)}</div>
+  </li>;
+  return <section aria-label="New on your household map" className={`${styles.notice} ${styles.news} no-print`}>
+    <h2>New on your household map</h2>
+    <ul>
+      {news.apps.map(({ index, apps }) => {
+        const about = `${childNames([index])}, ${listOf(apps.map(appName))}`;
+        return row(`apps-${index}`, `${childNames([index])}: ${listOf(apps.map(appName))}.`, about,
+          (s) => answerApps(s, index, apps, true), (s) => answerApps(s, index, apps, false), index);
+      })}
+      {news.children.map(({ child, band }) => row(child.from!, `Another child, ${band} now.`, `another child, ${band} now`,
+        (s) => addMapChild(s, child), (s) => leaveOutChild(s, child.from!), count))}
+    </ul>
+  </section>;
 }
 
 /** A closed <details> prints as its heading alone, so open them all for the print and close them again after. */
@@ -76,12 +99,13 @@ function useOpenForPrint(area: React.RefObject<HTMLElement | null>) {
   }, [area]);
 }
 
-export function PlannerView({ state, ready, message, today, rules = currentRules, bands = [], saved = true, change }: {
+export function PlannerView({ state, ready, message, today, rules = currentRules, bands = [], saved = true, news, change }: {
   state: PlanState; ready: boolean; message: string; today: string; rules?: Rules; change: Change;
   /** Each child's age band on the household map, where the plan came from it. */
   bands?: readonly (string | undefined)[];
   /** False while the choices are only a start from the household map, for the parent to check. */
   saved?: boolean;
+  news?: MapNews;
 }) {
   const [picked, setPicked] = useState(0);
   const [editing, setEditing] = useState(false);
@@ -137,6 +161,10 @@ export function PlannerView({ state, ready, message, today, rules = currentRules
       onMarkAll: () => { focusNext.current = nextHeading; change((s) => markStep(s, [index, ...others], step.id, today)); },
     };
   };
+  // The next step comes first, with "not law yet" above it. The fuller explanation follows, folded for someone coming back.
+  const info = plan && plan.notices.filter(({ tone }) => tone === "info").map(({ title, text }) => started
+    ? <details key={title} className={styles.notice}><summary><strong>{title}</strong></summary><p>{text}</p></details>
+    : <div key={title} className={styles.notice} data-tone="info"><p><strong>{title}</strong></p><p>{text}</p></div>);
   const names = plan ? [...plan.covered, ...plan.others.map(({ name }) => name)] : [];
 
   const fromMap = child.from && <p className={styles.fromMap}>We’ve filled in what we could from your household map. Check the age and apps, and change anything that’s wrong. The map doesn’t ask about {listOf(NOT_ON_MAP.map((id) => expectedApps[id].name))}, so add those if your child uses them.</p>;
@@ -148,6 +176,8 @@ export function PlannerView({ state, ready, message, today, rules = currentRules
       {state.children.length < MAX_CHILDREN && <button type="button" className="button button-secondary" style={memberButton} disabled={!ready}
         onClick={() => { change(addChild); show(state.children.length); }}>Add another child</button>}
     </div>}
+    {saved && news && news.apps.length + news.children.length > 0 && <NewOnMap news={news} ready={ready} count={state.children.length} change={change}
+      onAnswer={(added) => { if (added !== undefined) show(added); choices.current?.focus(); }} />}
     <div ref={choices} tabIndex={-1} role="group" aria-label="Your choices" className={`kw-glass ${styles.choices} no-print`}>
       {!formOpen && child.age ? <div className={styles.chosen}>
         <p><strong>{AGE_LABELS[child.age]}</strong>{rules.stage === "stopped" || today >= rules.starts ? "" : ` on ${formatDay(rules.starts)}`}</p>
@@ -191,23 +221,24 @@ export function PlannerView({ state, ready, message, today, rules = currentRules
 
     {ready && plan && !formOpen && <section aria-labelledby={planHeading} className={styles.plan}>
       <h2 id={planHeading} tabIndex={-1}>{state.children.length > 1 ? `Child ${index + 1}: what to do, and when` : "What to do, and when"}</h2>
-      {plan.notices.map(({ tone, title, text }) => started && tone === "info"
-        ? <details key={title} className={styles.notice}><summary><strong>{title}</strong></summary><p>{text}</p></details>
-        : <div key={title} className={styles.notice} data-tone={tone}><p><strong>{title}</strong></p><p>{text}</p></div>)}
+      {plan.notices.filter(({ tone }) => tone !== "info").map(({ tone, title, text }) =>
+        <div key={title} className={styles.notice} data-tone={tone}><p><strong>{title}</strong></p><p>{text}</p></div>)}
+      {rules.stage === "draft" && today < rules.starts && <p className={styles.notLaw}>Not law yet, so the date could change.</p>}
       {!started && <p className={styles.summary}>{plan.summary}</p>}
 
-      {plan.steps.length > 0 && <>
+      {plan.steps.length > 0 ? <>
         <h3 id={nextHeading} tabIndex={-1} className={styles.group}>{next ? "Do this next" : "You’ve marked every step as done"}</h3>
         {next && <div key={next.id} className={`${styles.step} ${styles.next}`}>
           <p className={styles.date}><StepDay step={next} today={today} /></p>
           <h4>{next.title}</h4>
           <StepBody {...stepProps(next)} />
         </div>}
+        {info}
         {comingUp.length > 0 && <><h3 className={styles.group}>After that</h3>
           <ol className={styles.steps}>{comingUp.map((step) => <FoldedStep key={step.id} {...stepProps(step)} />)}</ol></>}
         {finished.length > 0 && <><h3 className={styles.group}>Done</h3>
           <ol className={styles.steps}>{finished.map((step) => <FoldedStep key={step.id} {...stepProps(step)} />)}</ol></>}
-      </>}
+      </> : info}
 
       <div className={`${styles.actions} no-print`}>
         {toAdd.length > 0 && <button type="button" className="button button-primary" style={memberButton}
@@ -255,5 +286,5 @@ export default function SocialMediaAgePlan({ baseSchema }: { baseSchema: MemberS
     } : member);
   };
   return <PlannerView state={plan} ready={ready} message={message} today={today} change={change}
-    bands={bandLabels(plan, slices)} saved={slices[PLAN_SLICE] !== undefined || !plan.children.some(({ from }) => from)} />;
+    bands={bandLabels(plan, slices)} news={newOnMap(plan, slices, today)} saved={slices[PLAN_SLICE] !== undefined || !plan.children.some(({ from }) => from)} />;
 }

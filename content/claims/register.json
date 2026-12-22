@@ -44019,18 +44019,6 @@
       "withdrawWhen": "The rules are approved, changed or dropped, a source page changes, or the wording changes."
     },
     {
-      "id": "CLM-412-002",
-      "wording": "13 to 15",
-      "sources": ["features/social-media-age-plan/plan.ts"],
-      "surfaces": ["/library/x/social-media-age-plan"],
-      "kind": "boundary",
-      "evidence": "Label, instruction or ordinary family advice in the plan. See tests/social-media-age-plan/plan.test.tsx.",
-      "scope": "Member tool KW136, switched off. Adult-held. Routine.",
-      "owner": "KW136/social-media-age-plan",
-      "status": "pending-ben",
-      "withdrawWhen": "The rules are approved, changed or dropped, a source page changes, or the wording changes."
-    },
-    {
       "id": "CLM-412-003",
       "wording": "16 or over",
       "sources": ["features/social-media-age-plan/plan.ts"],
@@ -45130,18 +45118,6 @@
       "withdrawWhen": "The rules are approved, changed or dropped, a source page changes, or the wording changes."
     },
     {
-      "id": "CLM-412-094",
-      "wording": "Online games",
-      "sources": ["features/social-media-age-plan/rules.ts"],
-      "surfaces": ["/library/x/social-media-age-plan"],
-      "kind": "sources",
-      "evidence": "Label, instruction or ordinary family advice in the plan. See tests/social-media-age-plan/plan.test.tsx.",
-      "scope": "Member tool KW136, switched off. Adult-held. Routine.",
-      "owner": "KW136/social-media-age-plan",
-      "status": "pending-ben",
-      "withdrawWhen": "The rules are approved, changed or dropped, a source page changes, or the wording changes."
-    },
-    {
       "id": "CLM-412-095",
       "wording": "The rules leave out services whose main job is playing games. The government plans separate limits later in 2027 on strangers contacting under-16s and on livestreaming, including in games.",
       "sources": ["features/social-media-age-plan/rules.ts"],
@@ -45154,18 +45130,6 @@
       "withdrawWhen": "The rules are approved, changed or dropped, a source page changes, or the wording changes."
     },
     {
-      "id": "CLM-412-096",
-      "wording": "YouTube Kids",
-      "sources": ["features/social-media-age-plan/rules.ts"],
-      "surfaces": ["/library/x/social-media-age-plan"],
-      "kind": "sources",
-      "evidence": "Label, instruction or ordinary family advice in the plan. See tests/social-media-age-plan/plan.test.tsx.",
-      "scope": "Member tool KW136, switched off. Adult-held. Routine.",
-      "owner": "KW136/social-media-age-plan",
-      "status": "pending-ben",
-      "withdrawWhen": "The rules are approved, changed or dropped, a source page changes, or the wording changes."
-    },
-    {
       "id": "CLM-412-097",
       "wording": "The government’s expected list names YouTube but doesn’t mention YouTube Kids. We can’t tell yet how it will be treated.",
       "sources": ["features/social-media-age-plan/rules.ts"],
@@ -45173,18 +45137,6 @@
       "kind": "sources",
       "evidence": "GOV.UK announcement of 7 December 2026, https://www.gov.uk/government/news/childhood-first-government-raises-social-media-age-to-16-from-may-2027, the GOV.UK fact sheet updated 18 September 2026, and Draft Online Safety (Restriction on Access to Services by Children Under 16) Regulations 2027, read in full at https://www.legislation.gov.uk/ukdsi/2027/9780348289893 on 2026-12-22.",
       "scope": "Member tool KW136, switched off. Adult-held. Sensitive: legal. Ben reads it, after an outside check.",
-      "owner": "KW136/social-media-age-plan",
-      "status": "pending-ben",
-      "withdrawWhen": "The rules are approved, changed or dropped, a source page changes, or the wording changes."
-    },
-    {
-      "id": "CLM-412-098",
-      "wording": "An AI chatbot",
-      "sources": ["features/social-media-age-plan/rules.ts"],
-      "surfaces": ["/library/x/social-media-age-plan"],
-      "kind": "sources",
-      "evidence": "Label, instruction or ordinary family advice in the plan. See tests/social-media-age-plan/plan.test.tsx.",
-      "scope": "Member tool KW136, switched off. Adult-held. Routine.",
       "owner": "KW136/social-media-age-plan",
       "status": "pending-ben",
       "withdrawWhen": "The rules are approved, changed or dropped, a source page changes, or the wording changes."
@@ -45336,18 +45288,6 @@
     {
       "id": "CLM-412-111",
       "wording": "How to get a copy from each app",
-      "sources": ["features/social-media-age-plan/ui/planner.tsx"],
-      "surfaces": ["/library/x/social-media-age-plan"],
-      "kind": "boundary",
-      "evidence": "Label, instruction or ordinary family advice in the plan. See tests/social-media-age-plan/plan.test.tsx.",
-      "scope": "Member tool KW136, switched off. Adult-held. Routine.",
-      "owner": "KW136/social-media-age-plan",
-      "status": "pending-ben",
-      "withdrawWhen": "The rules are approved, changed or dropped, a source page changes, or the wording changes."
-    },
-    {
-      "id": "CLM-412-112",
-      "wording": "Official help",
       "sources": ["features/social-media-age-plan/ui/planner.tsx"],
       "surfaces": ["/library/x/social-media-age-plan"],
       "kind": "boundary",
@@ -45611,18 +45551,6 @@
       "withdrawWhen": "The rules are approved, changed or dropped, a source page changes, or the wording changes."
     },
     {
-      "id": "CLM-412-134",
-      "wording": "Done",
-      "sources": ["features/social-media-age-plan/ui/planner.tsx"],
-      "surfaces": ["/library/x/social-media-age-plan"],
-      "kind": "boundary",
-      "evidence": "Label, instruction or ordinary family advice in the plan. See tests/social-media-age-plan/plan.test.tsx.",
-      "scope": "Member tool KW136, switched off. Adult-held. Routine.",
-      "owner": "KW136/social-media-age-plan",
-      "status": "pending-ben",
-      "withdrawWhen": "The rules are approved, changed or dropped, a source page changes, or the wording changes."
-    },
-    {
       "id": "CLM-412-135",
       "wording": "Add these dates to my calendar",
       "sources": ["features/social-media-age-plan/ui/planner.tsx"],
@@ -45666,18 +45594,6 @@
       "kind": "privacy",
       "evidence": "features/social-media-age-plan/state.ts: fixed choices only, saved with the member's other choices in this browser. See tests/social-media-age-plan/plan.test.tsx.",
       "scope": "Member tool KW136, switched off. Adult-held. Sensitive: privacy. Ben reads it, after an outside check.",
-      "owner": "KW136/social-media-age-plan",
-      "status": "pending-ben",
-      "withdrawWhen": "The rules are approved, changed or dropped, a source page changes, or the wording changes."
-    },
-    {
-      "id": "CLM-412-139",
-      "wording": "Keep it",
-      "sources": ["features/social-media-age-plan/ui/planner.tsx"],
-      "surfaces": ["/library/x/social-media-age-plan"],
-      "kind": "boundary",
-      "evidence": "Label, instruction or ordinary family advice in the plan. See tests/social-media-age-plan/plan.test.tsx.",
-      "scope": "Member tool KW136, switched off. Adult-held. Routine.",
       "owner": "KW136/social-media-age-plan",
       "status": "pending-ben",
       "withdrawWhen": "The rules are approved, changed or dropped, a source page changes, or the wording changes."
@@ -45731,18 +45647,6 @@
       "withdrawWhen": "The rules are approved, changed or dropped, a source page changes, or the wording changes."
     },
     {
-      "id": "CLM-412-144",
-      "wording": "Later on",
-      "sources": ["features/social-media-age-plan/ui/planner.tsx"],
-      "surfaces": ["/library/x/social-media-age-plan"],
-      "kind": "boundary",
-      "evidence": "Label, instruction or ordinary family advice in the plan. See tests/social-media-age-plan/plan.test.tsx.",
-      "scope": "Member tool KW136, switched off. Adult-held. Routine.",
-      "owner": "KW136/social-media-age-plan",
-      "status": "pending-ben",
-      "withdrawWhen": "The rules are approved, changed or dropped, a source page changes, or the wording changes."
-    },
-    {
       "id": "CLM-412-145",
       "wording": "Where this comes from",
       "sources": ["features/social-media-age-plan/ui/planner.tsx"],
@@ -45759,6 +45663,66 @@
       "wording": "Last checked on",
       "sources": ["features/social-media-age-plan/ui/planner.tsx"],
       "surfaces": ["/library/x/social-media-age-plan"],
+      "kind": "boundary",
+      "evidence": "Label, instruction or ordinary family advice in the plan. See tests/social-media-age-plan/plan.test.tsx.",
+      "scope": "Member tool KW136, switched off. Adult-held. Routine.",
+      "owner": "KW136/social-media-age-plan",
+      "status": "pending-ben",
+      "withdrawWhen": "The rules are approved, changed or dropped, a source page changes, or the wording changes."
+    },
+    {
+      "id": "CLM-412-147",
+      "wording": "Not law yet, so the date could change.",
+      "sources": ["features/social-media-age-plan/ui/planner.tsx"],
+      "surfaces": ["/library/x/social-media-age-plan"],
+      "kind": "sources",
+      "evidence": "Draft Online Safety (Restriction on Access to Services by Children Under 16) Regulations 2027, read in full at https://www.legislation.gov.uk/ukdsi/2027/9780348289893 on 2026-12-22; Parliament's timeline, https://statutoryinstruments.parliament.uk/instrument/z5Gku103/timeline/k4HP9bwQ, opened 2026-12-22: laid 8 December, no vote yet; and the government's Kids Online Safety pages (https://kidsonlinesafety.campaign.gov.uk/social-media-changes-for-under-16s-questions-you-might-have/), opened 2026-12-22.",
+      "scope": "Member tool KW136, switched off. Adult-held. Sensitive: legal. Ben reads it, after an outside check.",
+      "owner": "KW136/social-media-age-plan",
+      "status": "pending-ben",
+      "withdrawWhen": "The rules are approved, changed or dropped, a source page changes, or the wording changes."
+    },
+    {
+      "id": "CLM-412-148",
+      "wording": "New on your household map",
+      "sources": ["features/social-media-age-plan/ui/planner.tsx"],
+      "surfaces": ["/library/x/social-media-age-plan"],
+      "kind": "boundary",
+      "evidence": "Label, instruction or ordinary family advice in the plan. See tests/social-media-age-plan/plan.test.tsx.",
+      "scope": "Member tool KW136, switched off. Adult-held. Routine.",
+      "owner": "KW136/social-media-age-plan",
+      "status": "pending-ben",
+      "withdrawWhen": "The rules are approved, changed or dropped, a source page changes, or the wording changes."
+    },
+    {
+      "id": "CLM-412-149",
+      "wording": "Add to the plan",
+      "sources": ["features/social-media-age-plan/ui/planner.tsx"],
+      "surfaces": ["/library/x/social-media-age-plan"],
+      "kind": "boundary",
+      "evidence": "Label, instruction or ordinary family advice in the plan. See tests/social-media-age-plan/plan.test.tsx.",
+      "scope": "Member tool KW136, switched off. Adult-held. Routine.",
+      "owner": "KW136/social-media-age-plan",
+      "status": "pending-ben",
+      "withdrawWhen": "The rules are approved, changed or dropped, a source page changes, or the wording changes."
+    },
+    {
+      "id": "CLM-412-150",
+      "wording": "Leave out",
+      "sources": ["features/social-media-age-plan/ui/planner.tsx"],
+      "surfaces": ["/library/x/social-media-age-plan"],
+      "kind": "boundary",
+      "evidence": "Label, instruction or ordinary family advice in the plan. See tests/social-media-age-plan/plan.test.tsx.",
+      "scope": "Member tool KW136, switched off. Adult-held. Routine.",
+      "owner": "KW136/social-media-age-plan",
+      "status": "pending-ben",
+      "withdrawWhen": "The rules are approved, changed or dropped, a source page changes, or the wording changes."
+    },
+    {
+      "id": "CLM-412-151",
+      "wording": "Check what’s new for your under-16 social media plan",
+      "sources": ["features/social-media-age-plan/household.ts"],
+      "surfaces": ["/library"],
       "kind": "boundary",
       "evidence": "Label, instruction or ordinary family advice in the plan. See tests/social-media-age-plan/plan.test.tsx.",
       "scope": "Member tool KW136, switched off. Adult-held. Routine.",

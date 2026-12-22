@@ -53,7 +53,12 @@
 .planner summary:focus-visible { outline: 2px solid var(--kw-color-focus); outline-offset: 2px; }
 .step summary .date, .step summary h4, .more summary h2 { grid-column: 1; margin: 0; }
 .step details[open] > summary { margin-block-end: var(--kw-space-3); }
-.both { margin: var(--kw-space-3) 0 0; }
+.done + .done { display: flex; }
+.notLaw { margin: 0 0 var(--kw-space-3); font-weight: 700; color: var(--kw-color-text-strong); }
+.planner .news { margin-block: 0 var(--kw-space-4); }
+.planner .news h2 { margin: 0 0 var(--kw-space-3); font-size: var(--kw-text-title-3); }
+.news ul { display: grid; gap: var(--kw-space-4); margin: 0; padding: 0; list-style: none; }
+.news li p { margin-block-end: var(--kw-space-2); }
 .more { margin-block: var(--kw-space-5); }
 .actions .hint { flex-basis: 100%; margin: 0; }
 .chosen p { margin: 0 0 var(--kw-space-2); }

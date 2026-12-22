@@ -3,7 +3,7 @@ import { AGE_BAND_LABELS, type AiToolId, type AppKey } from "../../lib/household
 import { SLICE as MAP_SLICE, addDays, readHouseholdMap, type Person } from "../../lib/household/state";
 import type { Age } from "./plan";
 import { APP_IDS, EXPECTED_APPS, rules, type AppId } from "./rules";
-import { emptyChild, emptyPlan, readSlice, type PlanState } from "./state";
+import { MAX_CHILDREN, emptyChild, emptyPlan, readSlice, type Child, type PlanState } from "./state";
 
 export const PLAN_SLICE = "social-media-age-plan";
 type Slices = Readonly<Record<string, unknown>>;
@@ -42,12 +42,19 @@ export function ageFromBand({ ageBand, bandOn }: Pick<Person, "ageBand" | "bandO
   return ageBand === "5-10" ? "under-13" : ageBand === "13-14" ? "13-15" : null;
 }
 
+type MapChild = { person: Person; ref: string };
+function appsOf(person: Person): AppId[] {
+  const used = new Set([...person.apps.map((app) => MAP_APPS[app]), ...(person.ai.some(isChatbot) ? ["chatbot" as const] : [])]);
+  return APP_IDS.filter((id) => used.has(id));
+}
+function startChild({ person, ref }: MapChild, today: string): Child {
+  const apps = appsOf(person);
+  return { ...emptyChild(), age: ageFromBand(person, today > rules.starts ? today : rules.starts), apps, from: ref, seen: apps };
+}
+
 /** Each child on the map, with their apps, and their age on the start day where the map settles it. */
 export function planFromMap(slices: Slices, today: string): PlanState | null {
-  const children = childrenOnMap(slices).children.map(({ person, ref }) => {
-    const used = new Set([...person.apps.map((app) => MAP_APPS[app]), ...(person.ai.some(isChatbot) ? ["chatbot" as const] : [])]);
-    return { ...emptyChild(), age: ageFromBand(person, today > rules.starts ? today : rules.starts), apps: APP_IDS.filter((id) => used.has(id)), from: ref };
-  });
+  const children = childrenOnMap(slices).children.map((child) => startChild(child, today));
   return children.length ? { version: 1, children } : null;
 }
 
@@ -55,6 +62,25 @@ export function planFromMap(slices: Slices, today: string): PlanState | null {
 export function currentPlan(slices: Slices, today: string): PlanState {
   if (slices[PLAN_SLICE] !== undefined) return readSlice(slices[PLAN_SLICE]) ?? emptyPlan();
   return planFromMap(slices, today) ?? emptyPlan();
+}
+
+export type MapNews = { apps: { index: number; apps: AppId[] }[]; children: { child: Child; band: string }[] };
+/**
+ * What the map has gained since the plan was saved. A new child is offered only while a child in the plan is still on
+ * the map: with none, the plan was made by hand or the map was started again, and everyone would look new.
+ */
+export function newOnMap(state: PlanState, slices: Slices, today: string): MapNews {
+  const { children } = childrenOnMap(slices);
+  const apps = state.children.flatMap(({ from, apps: inPlan, seen = [] }, index) => {
+    const match = from && children.find(({ ref }) => ref === from);
+    const fresh = match ? appsOf(match.person).filter((app) => !inPlan.includes(app) && !seen.includes(app)) : [];
+    return fresh.length ? [{ index, apps: fresh }] : [];
+  });
+  const inPlan = new Set(state.children.map(({ from }) => from));
+  if (!children.some(({ ref }) => inPlan.has(ref))) return { apps, children: [] };
+  return { apps, children: children
+    .filter(({ ref }) => !inPlan.has(ref) && !state.leftOut?.includes(ref)).slice(0, MAX_CHILDREN - state.children.length)
+    .map((child) => ({ child: startChild(child, today), band: AGE_BAND_LABELS[child.person.ageBand!] })) };
 }
 
 /** "11 to 12", so a parent can tell which child is which. Nothing once the child has left the map. */

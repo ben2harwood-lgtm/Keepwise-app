@@ -9,9 +9,9 @@ import { manifest } from "../../features/social-media-age-plan/manifest";
 import { AGES, buildPlan, noticesFor, sourceOrder, STEP_IDS, type Age } from "../../features/social-media-age-plan/plan";
 import { APP_IDS, EXPECTED_APPS, OTHER_APPS, expectedApps, rules, sources, type AppId, type Rules } from "../../features/social-media-age-plan/rules";
 import {
-  MAX_CHILDREN, addChild, emptyPlan, markStep, readSlice, removeChild, setAge, toggleApp, toggleStep, type PlanState,
+  MAX_CHILDREN, addChild, addMapChild, answerApps, emptyPlan, leaveOutChild, markStep, readSlice, removeChild, setAge, toggleApp, toggleStep, type PlanState,
 } from "../../features/social-media-age-plan/state";
-import { MAP_APPS, NOT_ON_MAP, PLAN_SLICE, ageFromBand, bandLabels, currentPlan, planFromMap } from "../../features/social-media-age-plan/from-map";
+import { MAP_APPS, NOT_ON_MAP, PLAN_SLICE, ageFromBand, bandLabels, currentPlan, newOnMap, planFromMap } from "../../features/social-media-age-plan/from-map";
 import { openSteps, sameStepFor } from "../../features/social-media-age-plan/progress";
 import { fitFor } from "../../features/social-media-age-plan/household";
 import { PlannerView } from "../../features/social-media-age-plan/ui/planner";
@@ -147,6 +147,7 @@ describe("saved choices", () => {
       for (const app of APP_IDS) full = toggleApp(full, i, app);
       for (const step of STEP_IDS) full = toggleStep(setAge(full, i, "13-15"), i, step, today);
     }
+    full = { version: 1, children: full.children.map((child, i) => ({ ...child, from: `p1${i}@${today}`, seen: [...APP_IDS] })), leftOut: full.children.map((_, i) => `p2${i}@${today}`) };
     expect(addChild(full)).toBe(full);
     expect(readSlice(full)).toEqual(full);
     expect(JSON.stringify(full).length).toBeLessThan(8000);
@@ -246,6 +247,53 @@ describe("starting from the household map", () => {
   });
 });
 
+describe("when the household map changes after the plan is saved", () => {
+  const made = startMap({ adults: [], children: ["13-14"], older: [] }, today);
+  const grown = startMap({ adults: [], children: ["13-14", "11-12"], older: [] }, today);
+  for (const map of [made, grown]) map.people.find(({ role }) => role === "child")!.apps = ["tiktok"];
+  const on = (map: typeof made) => ({ [MAP_SLICE]: splitHousehold(map)[0] });
+  const withApps = (apps: ("tiktok" | "snapchat" | "roblox")[]) => on({ ...made, people: made.people.map((person) => person.role === "child" ? { ...person, apps } : person) });
+  const plan = planFromMap(on(made), today)!;
+
+  it("offers a new app once, and adding it reopens the app-by-app steps", () => {
+    expect(newOnMap(plan, on(made), today)).toEqual({ apps: [], children: [] });
+    const later = withApps(["tiktok", "snapchat"]);
+    expect(newOnMap(plan, later, today).apps).toEqual([{ index: 0, apps: ["snapchat"] }]);
+    const added = answerApps(toggleStep(plan, 0, "copies", today), 0, ["snapchat"], true);
+    expect(added.children[0]).toMatchObject({ apps: ["tiktok", "snapchat"], done: [] });
+    const left = answerApps(plan, 0, ["snapchat"], false);
+    expect(left.children[0].apps).toEqual(["tiktok"]);
+    for (const answered of [added, left]) {
+      expect(newOnMap(answered, later, today).apps).toEqual([]);
+      expect(readSlice(answered)).toEqual(answered);
+    }
+    // Unticking an app the map still lists is an answer too.
+    expect(newOnMap(toggleApp(plan, 0, "tiktok"), on(made), today).apps).toEqual([]);
+  });
+  it("offers a new child once, never for a plan made by hand or a map started again", () => {
+    const [found] = newOnMap(plan, on(grown), today).children;
+    expect(found).toMatchObject({ band: "11 to 12", child: { age: null, apps: [], done: [] } });
+    const added = addMapChild(plan, found.child);
+    expect(added.children).toHaveLength(2);
+    expect(addMapChild(added, found.child)).toBe(added);
+    const left = leaveOutChild(plan, found.child.from!);
+    for (const answered of [added, left, removeChild(added, 1)]) {
+      expect(newOnMap(answered, on(grown), today).children).toEqual([]);
+      expect(readSlice(answered)).toEqual(answered);
+    }
+    expect(newOnMap(setAge(emptyPlan(), 0, "13-15"), on(grown), today).children).toEqual([]);
+    expect(newOnMap(plan, on({ ...grown, madeOn: "2027-01-10" }), today)).toEqual({ apps: [], children: [] });
+  });
+  it("says so above the plan, and in This week when nothing else is due", () => {
+    const later = withApps(["tiktok", "snapchat", "roblox"]);
+    const html = renderToStaticMarkup(<PlannerView state={plan} ready message="" today={today} news={newOnMap(plan, later, today)} change={() => {}} />);
+    expect(html).toContain("New on your household map");
+    expect(html).toContain("Child\u00a01: Snapchat and Online games.");
+    expect(fitFor({ ...later, [PLAN_SLICE]: plan }, today, rules).week).toMatchObject({ key: `${PLAN_SLICE}:new:child-1-snapchat-games`, kind: "due" });
+    expect(fitFor({ ...later, [PLAN_SLICE]: plan }, rules.starts, rules).week?.key).not.toContain(":new:");
+  });
+});
+
 describe("what to do next", () => {
   const two = [0, 1].reduce((s, i) => toggleApp(setAge(s, i, "13-15"), i, "tiktok"), addChild(emptyPlan()));
   const step = (id: string, age: Age = "13-15", apps: AppId[] = ["tiktok"]) => buildPlan(age, apps, today, rules).steps.find((s) => s.id === id)!;
@@ -258,6 +306,11 @@ describe("what to do next", () => {
     expect(html).not.toMatch(/<details[^>]*open/);
     expect(html).not.toContain("<fieldset");
     expect(html).toContain("This isn’t law yet, so the date could change");
+    for (const page of [html, view(two)]) {
+      expect(page.indexOf("Not law yet, so the date could change.")).toBeLessThan(page.indexOf("Do this next"));
+      expect(page.indexOf("This isn’t law yet")).toBeGreaterThan(page.indexOf("Do this next"));
+    }
+    expect(view(two, today, { ...rules, stage: "law" })).not.toContain("Not law yet");
     // An out-of-date warning never folds away.
     expect(view(toggleStep(two, 0, "talk", today), "2027-02-20")).toMatch(/data-tone="caution"><p><strong>This page may be out of date/);
   });

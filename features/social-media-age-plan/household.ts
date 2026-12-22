@@ -1,7 +1,7 @@
 /** What the family dashboard shows about this plan: one step in This week, and a link on each child's card. */
 import type { HouseholdFitter } from "../../contracts/household-fit";
 import { addDays } from "../../lib/household/state";
-import { MAP_APPS, PLAN_SLICE, childrenOnMap } from "./from-map";
+import { MAP_APPS, PLAN_SLICE, childrenOnMap, newOnMap } from "./from-map";
 import type { PlanStep, StepId } from "./plan";
 import { openSteps } from "./progress";
 import { isExpected, rules as currentRules, type Rules } from "./rules";
@@ -44,6 +44,15 @@ export function fitFor(slices: Parameters<HouseholdFitter>[0], today: string, ru
   const lastDay = ({ id, day }: PlanStep) => id === "copies" && rules.starts > day ? rules.starts : addDays(day, SHOW.after);
   const due = openSteps(plan, today, rules).filter(({ step }) => today >= addDays(step.day, -SHOW.before) && today <= lastDay(step));
   const next = due.find(({ step }) => step.id === "copies") ?? due[0];
+  if (!next && today < rules.starts) {
+    // Every step can be marked before a child gets another app, so the plan has to ask to be opened again.
+    const news = newOnMap(plan, slices, today);
+    if (news.apps.length + news.children.length) return { cards, week: {
+      // Named for what's new, so answering or skipping one doesn't silence the next.
+      key: `${PLAN_SLICE}:new:${[...news.apps.map(({ index, apps }) => `child-${index + 1}-${apps.join("-")}`), ...news.children.map(({ child }) => child.from)].join(":")}`,
+      kind: "due", from: today, minutes: 5, href: HREF, title: "Check what’s new for your under-16 social media plan",
+    } };
+  }
   return { cards, week: next ? {
     key: `${PLAN_SLICE}:${next.step.id}:child-${next.index + 1}`, kind: "due", from: addDays(next.step.day, -SHOW.before), minutes: MINUTES[next.step.id],
     // Away from the plan's own notice, a draft start date has to say it isn't certain.
