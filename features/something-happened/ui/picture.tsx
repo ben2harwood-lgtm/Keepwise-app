@@ -84,10 +84,10 @@ function Remove(part: PicturePart) {
       <p>{PICTURE.noCopy}</p>
       <p><Outside href="https://takeitdown.ncmec.org/">Take It Down</Outside> {COPIED.takeItDown}</p>
     </>}
+    {/* Written down first, because asking or reporting can make it disappear. */}
+    {kind === "other" && <p>{COPIED.note}</p>}
     {kind === "other" && <p>{record.pressure === "no" ? PICTURE.ask : PICTURE.dontContact}</p>}
     {kind && <>
-      {/* Written down first, because reporting or blocking can make it disappear. */}
-      {kind === "other" && <p>{COPIED.note}</p>}
       <p>{COPIED.button}</p>
       {kind === "other" && <p>{PICTURE.harmful} <Outside href="https://reportharmfulcontent.com/">Report Harmful Content</Outside></p>}
       {!record.left && <ContactForm id="removal" words={CONTACT_WORDS.removal} reference={false} part={part} />}
