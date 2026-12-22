@@ -654,7 +654,7 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
             guard bundledPage || (site.map { page.absoluteString.hasPrefix($0 + "/") } ?? false) else {
                 return call.reject("Not available here")
             }
-            call.resolve(["unlocked": !self.covered && self.session.unlocked && self.enabled])
+            call.resolve(["unlocked": self.session.unlocked && self.enabled])
         }
     }
 
