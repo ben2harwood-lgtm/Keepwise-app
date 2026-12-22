@@ -1,0 +1,68 @@
+/* Hub search (KW133): one search row and result cards in the Version B glass look. */
+.search {
+  display: grid;
+  gap: var(--kw-space-4);
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(10rem, 14rem);
+  gap: var(--kw-space-3);
+  align-items: end;
+}
+
+@media (max-width: 40rem) {
+  .fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.field {
+  display: grid;
+  gap: var(--kw-space-2);
+  margin: 0;
+}
+
+.field label {
+  color: var(--kw-color-text-strong);
+  font: 650 var(--kw-text-body)/var(--kw-leading-body) var(--kw-font-text);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.field :is(input, select) {
+  min-height: var(--kw-tap);
+  border: 1px solid var(--kw-color-border-strong);
+  border-radius: var(--kw-radius-pill);
+  background: var(--kw-color-surface);
+}
+
+.status {
+  margin: 0;
+  color: var(--kw-color-text-muted);
+}
+
+.results {
+  display: grid;
+  gap: var(--kw-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.results li {
+  display: grid;
+  gap: var(--kw-space-1);
+  padding: var(--kw-space-3) var(--kw-space-4);
+}
+
+.results a {
+  color: var(--kw-color-link);
+  font-weight: 650;
+  text-underline-offset: 0.16em;
+}
+
+.kind {
+  color: var(--kw-color-text-muted);
+  font-size: var(--kw-text-small);
+}

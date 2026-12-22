@@ -118,9 +118,9 @@ describe("continuity pack", () => {
   });
 
   it("registers only draft, dark previews and a source with pending human review", () => {
-    for (const manifest of [moveManifest, packManifest]) {
-      expect(parseCapabilityManifest(manifest)).toMatchObject({ release: "dark", reviewStatus: "draft" });
-    }
+    expect(parseCapabilityManifest(packManifest)).toMatchObject({ release: "dark", reviewStatus: "draft" });
+    // contact-move is withdrawn: folded into recovery-map (focused release).
+    expect(parseCapabilityManifest(moveManifest)).toMatchObject({ release: "dark", reviewStatus: "withdrawn" });
     expect(parseSourceRecord(source)).toMatchObject({ status: "draft", review: null });
     expect(moveManifest.sourceIds).toContain(source.id);
   });

@@ -13,7 +13,8 @@ export const manifest = {
   evidenceMethod: "Shows authored feedback for each branch of a fictional exercise.",
   limitations: ["Choices last while this page stays open."],
   sourceIds: [],
-  reviewStatus: "draft",
+  // Withdrawn 21 Dec 2026 (focused release): replaced by the Academy lesson engine; kept as an internal fixture only.
+  reviewStatus: "withdrawn",
   release: "dark",
   dependencies: [],
   supportOwner: brand.name,

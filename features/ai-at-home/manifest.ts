@@ -12,7 +12,8 @@ export const manifest = {
   evidenceMethod: "Dated primary sources, structured choices and fictional exercises.",
   limitations: ["Use fictional examples. Choices last until the page closes or reloads.", "A school or teacher determines permission for the particular task."],
   sourceIds: ["dfe-ai-education", "ofqual-assessments", "openai-uk-terms", "openai-parent-controls", "openai-privacy-center", "google-gemini-accounts", "google-gemini-supervised", "google-gemini-privacy", "snap-terms", "snap-my-ai", "snap-parent-controls", "ico-data-minimisation", "ofcom-source-checking"],
-  reviewStatus: "draft",
+  // Withdrawn 21 Dec 2026 (focused release): replaced by ai-permission-lab (permissions, copied), the live ai-homework-agreement tool, /library/platforms/ai-chatbots and the Academy.
+  reviewStatus: "withdrawn",
   release: "dark",
   dependencies: [],
   supportOwner: "KeepWise",

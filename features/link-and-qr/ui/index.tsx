@@ -4,8 +4,10 @@ import React, { useRef, useState, type ChangeEvent, type FormEvent } from "react
 import { ResultCard, type ResultObservation } from "../../_kit/result";
 import { addressNotes, explainAddress, hostRelationships, MAX_ADDRESS_LENGTH, type AddressResult } from "../logic/address";
 import { decodeQrFile } from "../logic/qr-image";
+import { memberButton } from "../../../lib/member/ui";
 import { describeQrPayload, type QrPayload } from "../logic/qr-payload";
 import styles from "./preview.module.css";
+import { ImageWarning } from "../../../lib/member/image-warning";
 
 const addressErrors = {
   empty: "Enter a web address to compare.",
@@ -108,6 +110,7 @@ export default function LinkAndQrScreen() {
 
   return (
     <div className={styles.preview}>
+      <p>An adult runs this check. If a young person shows you a link or a QR code, ask them not to open it yet, then look at it together here.</p>
       <section aria-labelledby="t2-address">
         <h2 id="t2-address">Compare a web address</h2>
         <form className={styles.fields} onSubmit={compare}>
@@ -121,7 +124,7 @@ export default function LinkAndQrScreen() {
             <textarea rows={2} maxLength={MAX_ADDRESS_LENGTH} value={address} autoComplete="off" autoCapitalize="none" spellCheck={false}
               onChange={(event) => { setAddress(event.currentTarget.value); setAddressResult(null); }} />
           </label>
-          <button type="submit">Compare address</button>
+          <button type="submit" className="button button-primary" style={memberButton}>Compare address</button>
         </form>
         <p role="status">{addressResult && "Address result ready."}</p>
         {addressResult && <PreviewResult title="Address result" examined="The supplied address and optional expected host."
@@ -130,6 +133,7 @@ export default function LinkAndQrScreen() {
       <section aria-labelledby="t2-qr">
         <h2 id="t2-qr">Read a QR image</h2>
         <p id="t2-image-help">Choose a fictional PNG or JPEG up to 8 MB. The image is read on this page.</p>
+        <ImageWarning />
         <label className={styles.fields}>
           QR image
           <input type="file" accept="image/png,image/jpeg" aria-describedby="t2-image-help" onChange={chooseImage} />
@@ -138,7 +142,7 @@ export default function LinkAndQrScreen() {
         {qrResult && <PreviewResult title="QR result" examined="One QR code from the selected image."
           observations={qrObservations(qrResult)} />}
       </section>
-      <button type="button" onClick={clear}>Clear inputs and results</button>
+      <button type="button" className="button button-secondary" style={memberButton} onClick={clear}>Clear inputs and results</button>
     </div>
   );
 }

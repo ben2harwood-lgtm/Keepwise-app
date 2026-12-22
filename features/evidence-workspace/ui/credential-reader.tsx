@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { checkCredentials, maxCredentialFileBytes, type CredentialResult } from "../credentials";
 import styles from "./workspace.module.css";
+import { ImageWarning } from "../../../lib/member/image-warning";
 
 const outcomeText = {
   absent: "No embedded manifest found",
@@ -55,6 +56,7 @@ export function CredentialReader() {
   return <section className={styles.panel} aria-labelledby="jpeg-credentials">
     <h2 id="jpeg-credentials">Read a JPEG’s embedded Content Credentials</h2>
     <p>Use a fictional or public example. The reader loads on demand and processes the file in this browser.</p>
+    <ImageWarning />
     <label>JPEG to examine
       <input ref={input} type="file" accept=".jpeg,.jpg,image/jpeg" style={{ maxWidth: "100%" }} onChange={(event) => {
         const chosen = event.currentTarget.files?.[0] ?? null;
@@ -71,8 +73,8 @@ export function CredentialReader() {
         setImage(chosen);
       }} />
     </label>
-    <p><button type="button" disabled={!image || busy} onClick={() => void examine()}>Examine JPEG locally</button>{" "}
-      <button type="button" onClick={clear}>{busy ? "Cancel check" : "Clear"}</button></p>
+    <p className={styles.actions}><button type="button" className="button button-secondary" disabled={!image || busy} onClick={() => void examine()}>Examine JPEG locally</button>
+      <button type="button" className="button button-secondary" onClick={clear}>{busy ? "Cancel check" : "Clear"}</button></p>
     <div role="status">
       {busy && <p>Checking the file in this browser…</p>}
       {result && <>

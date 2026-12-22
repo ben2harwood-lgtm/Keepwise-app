@@ -1,0 +1,50 @@
+/*
+ * Wave 3 (w3-learn) row on the Today dashboard: what's due this week beside the suggested next lesson.
+ * Matches glance.module.css (Version B dashboard). Tokens only (docs/design/DESIGN-SYSTEM.md).
+ */
+.row { display: grid; gap: var(--kw-space-5); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .row { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); } }
+.row h2 {
+  margin: 0;
+  color: var(--kw-color-text-strong);
+  font-family: var(--kw-font-display);
+  font-weight: 400;
+  font-size: var(--kw-text-title-2);
+  line-height: var(--kw-leading-title);
+  overflow-wrap: anywhere;
+}
+.row p { margin: 0; }
+.eyebrow {
+  margin: 0;
+  color: var(--kw-color-text-muted);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: var(--kw-text-caption);
+}
+.muted { color: var(--kw-color-text-muted); font-size: var(--kw-text-small); }
+.note { color: var(--kw-color-text-muted); font-size: var(--kw-text-caption); }
+.more { justify-self: start; font-weight: 700; }
+
+.due, .lesson { display: grid; align-content: start; gap: var(--kw-space-3); padding: clamp(var(--kw-space-4), 3vw, var(--kw-space-6)); min-width: 0; }
+.lesson { background: var(--kw-sage-100); }
+
+.list { list-style: none; margin: 0; padding: 0; display: grid; }
+.list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kw-space-2) var(--kw-space-4);
+  min-height: var(--kw-tap);
+  padding-block: var(--kw-space-3);
+}
+.list li + li { border-top: 1px solid var(--kw-color-border); }
+.list li > span:first-child { min-width: 0; flex: 1 1 14rem; }
+.list b { display: block; font-weight: 700; line-height: 1.3; color: var(--kw-color-text-strong); overflow-wrap: anywhere; }
+.list small { display: block; color: var(--kw-color-text-muted); font-size: var(--kw-text-small); }
+.list small[data-kind="now"] { color: var(--kw-color-text-strong); font-weight: 700; }
+.list [role="status"] { flex-basis: 100%; font-size: var(--kw-text-small); color: var(--kw-color-text-muted); }
+.list [role="status"]:empty { display: none; }
+.calendar { min-height: var(--kw-tap); max-width: 100%; white-space: normal; font-size: var(--kw-text-small); }
+.calendar:focus-visible { outline: 3px solid var(--kw-color-focus); outline-offset: 2px; }

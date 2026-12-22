@@ -14,7 +14,7 @@ export const manifest = {
     "A match applies to this sample at the time of comparison.",
     "You describe where the selected copy came from. The rest of your backup and the route used to restore it are outside this check.",
   ],
-  sourceIds: [],
+  sourceIds: ["SRC-15-NCSC-BACKUP", "SRC-15-APPLE-RESTORE"],
   reviewStatus: "draft",
   release: "dark",
   dependencies: [],

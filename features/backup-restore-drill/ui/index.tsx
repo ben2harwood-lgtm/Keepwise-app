@@ -2,6 +2,7 @@
 
 import React, { useRef, useState, type ChangeEvent } from "react";
 import { ResultCard } from "../../_kit/result";
+import styles from "./drill.module.css";
 import {
   checkRestoreSample, createRestoreSample, readRestoreReference, restoreLocations,
   type RestoreLocation, type RestoreOutcome, type RestoreReceipt,
@@ -117,69 +118,67 @@ export default function BackupRestoreDrill() {
     prepareButton.current?.focus();
   }
 
-  const button = "button button-secondary";
-  const buttonStyle: React.CSSProperties = {
-    maxWidth: "100%", whiteSpace: "normal", overflowWrap: "anywhere",
-    boxSizing: "border-box", padding: "10px 16px", lineHeight: 1.35,
-  };
+  const button = `button button-secondary ${styles.button}`;
   return (
     <>
-      <fieldset disabled={busy} style={{ minWidth: 0 }}>
+      <fieldset disabled={busy} className={styles.step}>
         <legend>Prepare the drill</legend>
         <p>Save the sample and reference files. Keep the reference handy. Include the sample in a backup you control.</p>
         <p>Use only the harmless sample generated here, never personal files. Files selected for this comparison are read in this tab, without uploading them or connecting to a backup provider.</p>
-        <button type="button" className={button} style={buttonStyle} ref={prepareButton} onClick={prepare}>Prepare a sample</button>
+        <button type="button" className={button} ref={prepareButton} onClick={prepare}>Prepare a sample</button>
         {sample && (
-          <p>
-            <button type="button" className={button} style={buttonStyle} onClick={() => save(sample.text, sample.sampleFilename, "text/plain;charset=utf-8")}>Download sample</button>{" "}
-            <button type="button" className={button} style={buttonStyle} onClick={() => save(JSON.stringify(sample.reference), sample.referenceFilename, "application/json")}>Download reference</button>
+          <p className={styles.actions}>
+            <button type="button" className={button} onClick={() => save(sample.text, sample.sampleFilename, "text/plain;charset=utf-8")}>Download sample</button>
+            <button type="button" className={button} onClick={() => save(JSON.stringify(sample.reference), sample.referenceFilename, "application/json")}>Download reference</button>
           </p>
         )}
       </fieldset>
-      <fieldset disabled={busy} style={{ minWidth: 0 }}>
+      <fieldset disabled={busy} className={styles.step}>
         <legend>Compare a restored copy</legend>
         <p>Restore only the sample to a separate location using the backup you chose. Keep your original file.</p>
         <p>Do not delete the original or restore a whole device for this drill. Selecting an identical file does not prove that it came from a backup or that other files can be recovered.</p>
-        <p>
-          <label>
-            Reference file from an earlier drill{" "}
-            <input type="file" accept=".json,application/json" style={{ maxWidth: "100%" }}
+        <div className={styles.file}>
+          <span id="drill-reference-file">Reference file from an earlier drill</span>
+          <label className={button}>
+            Choose reference file
+            <input type="file" className="visually-hidden" accept=".json,application/json" aria-describedby="drill-reference-file"
                    onChange={(event) => void loadReference(chosenFile(event))} />
           </label>
-        </p>
+        </div>
         {reference && (
           <>
             <p>Reference ready for sample {reference.sampleId.slice(0, 8)}.</p>
-            <p style={{ overflowWrap: "anywhere" }}>Local sample SHA-256: <code>{reference.sha256}</code></p>
-            <p>
-              <label>
-                Where you got the copy (reported by you){" "}
-                <select
-                  value={location}
-                  onChange={(event) => {
-                    setLocation(event.currentTarget.value as RestoreLocation);
-                    setResult(null);
-                    setMessage("");
-                  }}
-                >
-                  {Object.entries(restoreLocations).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
-                </select>
-              </label>
+            <p className={styles.hash}>Local sample SHA-256: <code>{reference.sha256}</code></p>
+            <p className={styles.field}>
+              <label htmlFor="drill-location">Where you got the copy (reported by you)</label>
+              <select
+                id="drill-location"
+                value={location}
+                onChange={(event) => {
+                  setLocation(event.currentTarget.value as RestoreLocation);
+                  setResult(null);
+                  setMessage("");
+                }}
+              >
+                {Object.entries(restoreLocations).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+              </select>
             </p>
-            <p>
-              <label>
-                Select the restored sample{" "}
-                <input type="file" style={{ maxWidth: "100%" }} accept=".txt,text/plain" onChange={(event) => {
-                  const file = chosenFile(event);
-                  if (file) void compare(file);
-                }} />
+            <div className={styles.file}>
+              <span id="drill-restored-file">Select the restored sample</span>
+              <label className={button}>
+                Choose restored sample
+                <input type="file" className="visually-hidden" accept=".txt,text/plain" aria-describedby="drill-restored-file"
+                       onChange={(event) => {
+                         const file = chosenFile(event);
+                         if (file) void compare(file);
+                       }} />
               </label>
-            </p>
-            <button type="button" className={button} style={buttonStyle} onClick={() => compare(null)}>I could not find the copy</button>
+            </div>
+            <button type="button" className={button} onClick={() => compare(null)}>I could not find the copy</button>
           </>
         )}
       </fieldset>
-      {reference && <p><button type="button" className={button} style={buttonStyle} disabled={busy} onClick={clearDrill}>Clear drill</button></p>}
+      {reference && <p><button type="button" className={button} disabled={busy} onClick={clearDrill}>Clear drill</button></p>}
       <p role="status">{message}</p>
       <p>The drill stays in this tab until you clear it or leave. Downloaded samples, references and receipts stay where you saved them.</p>
       {result && (
@@ -193,7 +192,7 @@ export default function BackupRestoreDrill() {
           unknown={`Location you reported: ${restoreLocations[result.adultReportedLocation]}. The backup provider and restoration route were not observed. This result applies only to this sample at this time; it does not establish that a real backup is recoverable.`}
           next={outcomeCopy[result.outcome].next}
           repeat="Select another restored copy to compare again. Use the saved reference to resume this drill later."
-          actions={<button type="button" className={button} style={buttonStyle}
+          actions={<button type="button" className={button}
             onClick={() => save(JSON.stringify(result, null, 2), "household-restore-receipt.json", "application/json")}>Download receipt</button>}
         />
       )}

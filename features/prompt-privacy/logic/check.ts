@@ -1,4 +1,4 @@
-import { sliceTextSpan, type TextSpan } from "../../request-check/logic/text-span";
+import { sliceTextSpan, type TextSpan } from "../../_kit/text-span";
 
 export const MAX_PROMPT_LENGTH = 4_000;
 const MAX_MATCHES = 60;

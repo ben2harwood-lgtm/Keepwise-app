@@ -9,11 +9,13 @@ import * as marks from "../../components/guides/FreshnessMark";
 import { getGuide, getGuides, type Guide } from "../../lib/guides";
 import { getPlatformEntries, getPlatformEntry } from "../../lib/topics/platforms";
 import * as watch from "../../lib/trust/rechecks";
-import state from "../../content/watch/state.json";
+import recorded from "../../content/watch/state.json";
 
 vi.mock("../../components/Mdx", () => ({ Mdx: () => null }));
 vi.mock("next/server", () => ({ connection: vi.fn() }));
 
+// The watcher rewrites this file each week, so its type must not depend on which sources it holds.
+const state = recorded as { sources: Record<string, object> };
 const guide = getGuide("roblox-chat-and-spending")!;
 const entry = getPlatformEntry("roblox")!;
 const source = guide.sourceLinks.find(s => s.consultedOn)!;

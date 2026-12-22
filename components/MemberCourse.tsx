@@ -1,14 +1,30 @@
 "use client";
 import { memberButton } from "../lib/member/ui";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import type { Course, MemberSchema } from "../lib/member/types";
 import { useMember } from "../lib/member/browser";
 import type { MemberState } from "../lib/member/state";
 import { todayLocal } from "../lib/first-phone/progress";
 
+/** "#lesson-3" names the third lesson (library search links to lessons this way). Anything else names none. */
+export function lessonFromHash(hash: string, count: number): number | null {
+  const match = /^#lesson-([1-9]\d{0,2})$/.exec(hash);
+  const lesson = match ? Number(match[1]) : 0;
+  return lesson >= 1 && lesson <= count ? lesson - 1 : null;
+}
+
 export function MemberCourse({ course, schema }: { course: Course; schema: MemberSchema }) {
   const [index, setIndex] = useState(0);
   const { state, ready, update, message } = useMember(schema);
+  useEffect(() => {
+    const open = () => {
+      const lesson = lessonFromHash(window.location.hash, course.lessons.length);
+      if (lesson !== null) setIndex(lesson);
+    };
+    open();
+    window.addEventListener("hashchange", open);
+    return () => window.removeEventListener("hashchange", open);
+  }, [course.lessons.length]);
   return <MemberCourseView course={course} index={index} setIndex={setIndex} state={state} ready={ready} update={update} message={message} />;
 }
 export function MemberCourseView({ course, index, setIndex, state, ready, update, message }: {

@@ -1,3 +1,4 @@
+import type React from "react";
 import Link from "next/link";
 import { Mdx } from "@/components/Mdx";
 import type { ContentDoc } from "@/lib/content";
@@ -11,11 +12,13 @@ export function ContentArticle({
   kicker,
   backHref = "/library",
   backLabel = "All guidance",
+  children,
 }: {
   doc: ContentDoc;
   kicker: string;
   backHref?: string;
   backLabel?: string;
+  children?: React.ReactNode;
 }) {
   return (
     <main>
@@ -53,6 +56,7 @@ export function ContentArticle({
               ))}
             </div>
           )}
+          {children}
         </div>
       </section>
     </main>
