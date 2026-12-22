@@ -27416,6 +27416,22 @@
       ]
     },
     {
+      "id": "CLM-3895",
+      "wording": "Search the library",
+      "sources": [
+        "features/library-search/ui/search.tsx"
+      ],
+      "surfaces": [
+        "/library/x/library-search"
+      ],
+      "kind": "boundary",
+      "evidence": "tests/ult/t15/library-search.test.tsx",
+      "scope": "Member tool library-search. Adult-held. Accessible name of the search landmark.",
+      "owner": "KW-tools/library-search",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
       "id": "CLM-6049",
       "wording": "Coverage follows the releases and routes enabled in this build.",
       "sources": [
@@ -30911,6 +30927,38 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
+      "id": "CLM-3893",
+      "wording": "Your review plan",
+      "sources": [
+        "features/privacy-review/ui/index.tsx"
+      ],
+      "surfaces": [
+        "/library/x/privacy-review"
+      ],
+      "kind": "boundary",
+      "evidence": "tests/ult/h8/privacy-review.test.tsx and tests/ult/fin-h8/privacy-boundaries.test.tsx",
+      "scope": "Member tool privacy-review. Adult-held. Result card heading.",
+      "owner": "KW-tools/privacy-review",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-3894",
+      "wording": "The checklist choices made on this page.",
+      "sources": [
+        "features/privacy-review/ui/index.tsx"
+      ],
+      "surfaces": [
+        "/library/x/privacy-review"
+      ],
+      "kind": "boundary",
+      "evidence": "tests/ult/h8/privacy-review.test.tsx and tests/ult/fin-h8/privacy-boundaries.test.tsx",
+      "scope": "Member tool privacy-review. Adult-held. What the result card examined.",
+      "owner": "KW-tools/privacy-review",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
       "id": "CLM-3605",
       "wording": "Draft adult practice · fictional choices only.",
       "sources": [
@@ -31407,10 +31455,12 @@
       "id": "CLM-3627",
       "wording": "Who can see this?",
       "sources": [
-        "features/who-can-see-this/manifest.ts"
+        "features/who-can-see-this/manifest.ts",
+        "features/privacy-review/ui/sharing-practice.tsx"
       ],
       "surfaces": [
-        "/library/x/who-can-see-this"
+        "/library/x/who-can-see-this",
+        "/library/x/privacy-review"
       ],
       "kind": "boundary",
       "evidence": "tests/ult/t9/preview.test.ts",
@@ -31439,10 +31489,12 @@
       "id": "CLM-3629",
       "wording": "This practice uses invented viewers and settings.",
       "sources": [
-        "features/who-can-see-this/manifest.ts"
+        "features/who-can-see-this/manifest.ts",
+        "features/privacy-review/ui/sharing-practice.tsx"
       ],
       "surfaces": [
-        "/library/x/who-can-see-this"
+        "/library/x/who-can-see-this",
+        "/library/x/privacy-review"
       ],
       "kind": "boundary",
       "evidence": "tests/ult/t9/preview.test.ts",
@@ -31455,10 +31507,12 @@
       "id": "CLM-3630",
       "wording": "Real services can apply other rules, including access inherited from a folder.",
       "sources": [
-        "features/who-can-see-this/manifest.ts"
+        "features/who-can-see-this/manifest.ts",
+        "features/privacy-review/ui/sharing-practice.tsx"
       ],
       "surfaces": [
-        "/library/x/who-can-see-this"
+        "/library/x/who-can-see-this",
+        "/library/x/privacy-review"
       ],
       "kind": "boundary",
       "evidence": "tests/ult/t9/preview.test.ts",
@@ -31487,15 +31541,15 @@
       "id": "CLM-3632",
       "wording": "This example reaches a different audience than intended.",
       "sources": [
-        "features/who-can-see-this/ui/index.tsx"
+        "features/privacy-review/ui/sharing-practice.tsx"
       ],
       "surfaces": [
-        "/library/x/who-can-see-this"
+        "/library/x/privacy-review"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/t9/preview.test.ts",
-      "scope": "Member tool who-can-see-this. Adult-held.",
-      "owner": "KW-tools/who-can-see-this",
+      "evidence": "tests/ult/t9/preview.test.ts and tests/ult/h8/privacy-review.test.tsx",
+      "scope": "Member tool privacy-review, its fictional sharing practice (folded in from who-can-see-this). Adult-held.",
+      "owner": "KW-tools/privacy-review",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
@@ -31503,15 +31557,15 @@
       "id": "CLM-3633",
       "wording": "Only the club organiser can open the file in this example.",
       "sources": [
-        "features/who-can-see-this/ui/index.tsx"
+        "features/privacy-review/ui/sharing-practice.tsx"
       ],
       "surfaces": [
-        "/library/x/who-can-see-this"
+        "/library/x/privacy-review"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/t9/preview.test.ts",
-      "scope": "Member tool who-can-see-this. Adult-held.",
-      "owner": "KW-tools/who-can-see-this",
+      "evidence": "tests/ult/t9/preview.test.ts and tests/ult/h8/privacy-review.test.tsx",
+      "scope": "Member tool privacy-review, its fictional sharing practice (folded in from who-can-see-this). Adult-held.",
+      "owner": "KW-tools/privacy-review",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
@@ -31519,15 +31573,15 @@
       "id": "CLM-3634",
       "wording": "An adult runs this practice, on their own or alongside a young person.",
       "sources": [
-        "features/who-can-see-this/ui/index.tsx"
+        "features/privacy-review/ui/sharing-practice.tsx"
       ],
       "surfaces": [
-        "/library/x/who-can-see-this"
+        "/library/x/privacy-review"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/t9/preview.test.ts",
-      "scope": "Member tool who-can-see-this. Adult-held.",
-      "owner": "KW-tools/who-can-see-this",
+      "evidence": "tests/ult/t9/preview.test.ts and tests/ult/h8/privacy-review.test.tsx",
+      "scope": "Member tool privacy-review, its fictional sharing practice (folded in from who-can-see-this). Adult-held.",
+      "owner": "KW-tools/privacy-review",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
@@ -31535,15 +31589,15 @@
       "id": "CLM-6439",
       "wording": "Pretend only.",
       "sources": [
-        "features/who-can-see-this/ui/index.tsx"
+        "features/privacy-review/ui/sharing-practice.tsx"
       ],
       "surfaces": [
-        "/library/x/who-can-see-this"
+        "/library/x/privacy-review"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/t9/preview.test.ts",
-      "scope": "Member tool who-can-see-this. Adult-held.",
-      "owner": "KW-tools/who-can-see-this",
+      "evidence": "tests/ult/t9/preview.test.ts and tests/ult/h8/privacy-review.test.tsx",
+      "scope": "Member tool privacy-review, its fictional sharing practice (folded in from who-can-see-this). Adult-held.",
+      "owner": "KW-tools/privacy-review",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
@@ -31551,15 +31605,15 @@
       "id": "CLM-6440",
       "wording": "A fictional club rota is meant for the club organiser alone.",
       "sources": [
-        "features/who-can-see-this/ui/index.tsx"
+        "features/privacy-review/ui/sharing-practice.tsx"
       ],
       "surfaces": [
-        "/library/x/who-can-see-this"
+        "/library/x/privacy-review"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/t9/preview.test.ts",
-      "scope": "Member tool who-can-see-this. Adult-held.",
-      "owner": "KW-tools/who-can-see-this",
+      "evidence": "tests/ult/t9/preview.test.ts and tests/ult/h8/privacy-review.test.tsx",
+      "scope": "Member tool privacy-review, its fictional sharing practice (folded in from who-can-see-this). Adult-held.",
+      "owner": "KW-tools/privacy-review",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
@@ -31567,15 +31621,15 @@
       "id": "CLM-6441",
       "wording": "How should people get access?",
       "sources": [
-        "features/who-can-see-this/ui/index.tsx"
+        "features/privacy-review/ui/sharing-practice.tsx"
       ],
       "surfaces": [
-        "/library/x/who-can-see-this"
+        "/library/x/privacy-review"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/t9/preview.test.ts",
-      "scope": "Member tool who-can-see-this. Adult-held.",
-      "owner": "KW-tools/who-can-see-this",
+      "evidence": "tests/ult/t9/preview.test.ts and tests/ult/h8/privacy-review.test.tsx",
+      "scope": "Member tool privacy-review, its fictional sharing practice (folded in from who-can-see-this). Adult-held.",
+      "owner": "KW-tools/privacy-review",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
@@ -31583,15 +31637,15 @@
       "id": "CLM-6442",
       "wording": "Who is named on this pretend file?",
       "sources": [
-        "features/who-can-see-this/ui/index.tsx"
+        "features/privacy-review/ui/sharing-practice.tsx"
       ],
       "surfaces": [
-        "/library/x/who-can-see-this"
+        "/library/x/privacy-review"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/t9/preview.test.ts",
-      "scope": "Member tool who-can-see-this. Adult-held.",
-      "owner": "KW-tools/who-can-see-this",
+      "evidence": "tests/ult/t9/preview.test.ts and tests/ult/h8/privacy-review.test.tsx",
+      "scope": "Member tool privacy-review, its fictional sharing practice (folded in from who-can-see-this). Adult-held.",
+      "owner": "KW-tools/privacy-review",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
@@ -31599,15 +31653,15 @@
       "id": "CLM-6443",
       "wording": "A visitor without a link is only one example.",
       "sources": [
-        "features/who-can-see-this/ui/index.tsx"
+        "features/privacy-review/ui/sharing-practice.tsx"
       ],
       "surfaces": [
-        "/library/x/who-can-see-this"
+        "/library/x/privacy-review"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/t9/preview.test.ts",
-      "scope": "Member tool who-can-see-this. Adult-held.",
-      "owner": "KW-tools/who-can-see-this",
+      "evidence": "tests/ult/t9/preview.test.ts and tests/ult/h8/privacy-review.test.tsx",
+      "scope": "Member tool privacy-review, its fictional sharing practice (folded in from who-can-see-this). Adult-held.",
+      "owner": "KW-tools/privacy-review",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
@@ -31615,15 +31669,15 @@
       "id": "CLM-6444",
       "wording": "Compare their result with the guest who received a forwarded link and with the named recipient.",
       "sources": [
-        "features/who-can-see-this/ui/index.tsx"
+        "features/privacy-review/ui/sharing-practice.tsx"
       ],
       "surfaces": [
-        "/library/x/who-can-see-this"
+        "/library/x/privacy-review"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/t9/preview.test.ts",
-      "scope": "Member tool who-can-see-this. Adult-held.",
-      "owner": "KW-tools/who-can-see-this",
+      "evidence": "tests/ult/t9/preview.test.ts and tests/ult/h8/privacy-review.test.tsx",
+      "scope": "Member tool privacy-review, its fictional sharing practice (folded in from who-can-see-this). Adult-held.",
+      "owner": "KW-tools/privacy-review",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
@@ -31631,15 +31685,15 @@
       "id": "CLM-6445",
       "wording": "Access given to a folder can reach the files saved inside it, even when the file names one person.",
       "sources": [
-        "features/who-can-see-this/ui/index.tsx"
+        "features/privacy-review/ui/sharing-practice.tsx"
       ],
       "surfaces": [
-        "/library/x/who-can-see-this"
+        "/library/x/privacy-review"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/t9/preview.test.ts",
-      "scope": "Member tool who-can-see-this. Adult-held.",
-      "owner": "KW-tools/who-can-see-this",
+      "evidence": "tests/ult/t9/preview.test.ts and tests/ult/h8/privacy-review.test.tsx",
+      "scope": "Member tool privacy-review, its fictional sharing practice (folded in from who-can-see-this). Adult-held.",
+      "owner": "KW-tools/privacy-review",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
@@ -31647,15 +31701,15 @@
       "id": "CLM-6446",
       "wording": "Club organiser named, file saved in a folder shared with the backup helper",
       "sources": [
-        "features/who-can-see-this/logic/preview.ts"
+        "features/privacy-review/sharing.ts"
       ],
       "surfaces": [
-        "/library/x/who-can-see-this"
+        "/library/x/privacy-review"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/t9/preview.test.ts",
-      "scope": "Member tool who-can-see-this. Adult-held.",
-      "owner": "KW-tools/who-can-see-this",
+      "evidence": "tests/ult/t9/preview.test.ts and tests/ult/h8/privacy-review.test.tsx",
+      "scope": "Member tool privacy-review, its fictional sharing practice (folded in from who-can-see-this). Adult-held.",
+      "owner": "KW-tools/privacy-review",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
@@ -31663,15 +31717,15 @@
       "id": "CLM-6447",
       "wording": "Has no link, but can open the shared folder",
       "sources": [
-        "features/who-can-see-this/logic/preview.ts"
+        "features/privacy-review/sharing.ts"
       ],
       "surfaces": [
-        "/library/x/who-can-see-this"
+        "/library/x/privacy-review"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/t9/preview.test.ts",
-      "scope": "Member tool who-can-see-this. Adult-held.",
-      "owner": "KW-tools/who-can-see-this",
+      "evidence": "tests/ult/t9/preview.test.ts and tests/ult/h8/privacy-review.test.tsx",
+      "scope": "Member tool privacy-review, its fictional sharing practice (folded in from who-can-see-this). Adult-held.",
+      "owner": "KW-tools/privacy-review",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
@@ -31685,15 +31739,15 @@
         "Pretend viewer results"
       ],
       "sources": [
-        "features/who-can-see-this/ui/index.tsx"
+        "features/privacy-review/ui/sharing-practice.tsx"
       ],
       "surfaces": [
-        "/library/x/who-can-see-this"
+        "/library/x/privacy-review"
       ],
       "kind": "boundary",
       "evidence": "tests/ult/t9/preview.test.ts",
-      "scope": "Member tool who-can-see-this. Adult-held. Labels, headings and short interface text.",
-      "owner": "KW-tools/who-can-see-this",
+      "scope": "Member tool privacy-review, its fictional sharing practice (folded in from who-can-see-this). Adult-held. Labels, headings and short interface text.",
+      "owner": "KW-tools/privacy-review",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
@@ -31714,15 +31768,15 @@
         "Intended viewer blocked"
       ],
       "sources": [
-        "features/who-can-see-this/logic/preview.ts"
+        "features/privacy-review/sharing.ts"
       ],
       "surfaces": [
-        "/library/x/who-can-see-this"
+        "/library/x/privacy-review"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/t9/preview.test.ts",
+      "evidence": "tests/ult/t9/preview.test.ts and tests/ult/h8/privacy-review.test.tsx",
       "scope": "Member tool who-can-see-this. Adult-held. Labels, headings and short interface text.",
-      "owner": "KW-tools/who-can-see-this",
+      "owner": "KW-tools/privacy-review",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
@@ -31874,6 +31928,73 @@
       "kind": "boundary",
       "evidence": "tests/ult/tools-g3/photo-cleaner.test.tsx, tests/ult/t1/photo.test.ts and tests/ult/t8/compiler.test.ts",
       "scope": "Member tool photo-cleaner. Adult-held.",
+      "owner": "KW-tools/photo-cleaner",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-3889",
+      "wording": "The copy carries pixels only.",
+      "sources": [
+        "features/photo-cleaner/ui/photo-editor.tsx"
+      ],
+      "surfaces": [
+        "/library/x/photo-cleaner"
+      ],
+      "kind": "boundary",
+      "evidence": "tests/ult/tools-g3/photo-cleaner.test.tsx, tests/ult/t1/photo.test.ts and tests/ult/t8/compiler.test.ts",
+      "scope": "Member tool photo-cleaner, Before you share list (accessible-description point folded in from privacy-export, KW113). Adult-held.",
+      "owner": "KW-tools/photo-cleaner",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-3890",
+      "wording": "If someone you share it with needs the picture described, add a short text description alongside it.",
+      "sources": [
+        "features/photo-cleaner/ui/photo-editor.tsx"
+      ],
+      "surfaces": [
+        "/library/x/photo-cleaner"
+      ],
+      "kind": "boundary",
+      "evidence": "tests/ult/tools-g3/photo-cleaner.test.tsx, tests/ult/t1/photo.test.ts and tests/ult/t8/compiler.test.ts",
+      "scope": "Member tool photo-cleaner, Before you share list (accessible-description point folded in from privacy-export, KW113). Adult-held.",
+      "owner": "KW-tools/photo-cleaner",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-3891",
+      "wording": "Edited photo preview",
+      "sources": [
+        "features/photo-cleaner/ui/photo-editor.tsx"
+      ],
+      "surfaces": [
+        "/library/x/photo-cleaner"
+      ],
+      "kind": "boundary",
+      "evidence": "tests/ult/tools-g3/photo-cleaner.test.tsx, tests/ult/t1/photo.test.ts and tests/ult/t8/compiler.test.ts",
+      "scope": "Member tool photo-cleaner. Adult-held. Text alternative for the preview canvas.",
+      "owner": "KW-tools/photo-cleaner",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-3892",
+      "wording": "Choose an image file of",
+      "fixedParts": [
+        "MiB or less."
+      ],
+      "sources": [
+        "features/photo-cleaner/logic/image-file.ts"
+      ],
+      "surfaces": [
+        "/library/x/photo-cleaner"
+      ],
+      "kind": "boundary",
+      "evidence": "tests/ult/tools-g3/photo-cleaner.test.tsx, tests/ult/t1/photo.test.ts and tests/ult/t8/compiler.test.ts",
+      "scope": "Member tool photo-cleaner. Adult-held. Error shown when a file is over the size limit; the limit in MiB follows.",
       "owner": "KW-tools/photo-cleaner",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
@@ -33230,6 +33351,22 @@
       "kind": "boundary",
       "evidence": "tests/ult/tools-g3/link-and-qr.test.tsx, tests/ult/t2/address.test.ts and tests/ult/t2/qr-image.test.ts",
       "scope": "Member tool link-and-qr. Adult-held.",
+      "owner": "KW-tools/link-and-qr",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-3888",
+      "wording": "That doesn't show who runs the site.",
+      "sources": [
+        "features/link-and-qr/logic/address.ts"
+      ],
+      "surfaces": [
+        "/library/x/link-and-qr"
+      ],
+      "kind": "boundary",
+      "evidence": "tests/ult/fin-t2/comparison.test.tsx and tests/ult/t2/address.test.ts",
+      "scope": "Member tool link-and-qr. Adult-held. Follows \"The parsed host matches the expected host.\" (CLM-6539) so a matching host is never read as a sign the site is genuine.",
       "owner": "KW-tools/link-and-qr",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."

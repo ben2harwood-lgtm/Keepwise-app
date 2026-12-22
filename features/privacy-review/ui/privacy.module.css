@@ -62,3 +62,47 @@
   outline: 3px solid var(--kw-color-focus);
   outline-offset: 2px;
 }
+
+/* The site-wide label rule sets every label as an uppercase caption. These labels name a control, so read as text. */
+.selection label,
+.task label,
+.option {
+  font-size: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+/* Fictional sharing practice (folded in from KW131, who-can-see-this). */
+.choices {
+  margin-block: 1rem;
+}
+
+.choices legend {
+  font-weight: 650;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 44px;
+  font-weight: inherit;
+}
+
+.viewers {
+  display: grid;
+  gap: var(--kw-space-2);
+  padding: 0;
+  list-style: none;
+}
+
+.viewers li {
+  padding: var(--kw-space-3) var(--kw-space-4);
+  border: 1px solid var(--kw-glass-border);
+  border-radius: var(--kw-radius-md);
+}
+
+.option input:focus-visible {
+  outline: 3px solid var(--kw-color-focus);
+  outline-offset: 2px;
+}

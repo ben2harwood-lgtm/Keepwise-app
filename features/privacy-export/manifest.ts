@@ -15,9 +15,9 @@ export const manifest = {
     "The PNG carries edited pixels. Text and other information in the original file may need a separate accessible description.",
   ],
   sourceIds: [],
-  // 2026-12-21: folded into photo-cleaner (KW037) as its export-and-verify step. Held so it no longer
-  // shows as a second library entry; the logic lives in features/photo-cleaner/logic/verify.ts.
-  reviewStatus: "held",
+  // Withdrawn 22 Dec 2026 (focused release): replaced by photo-cleaner (KW037), as its export-and-verify step;
+  // the logic lives in features/photo-cleaner/logic/verify.ts.
+  reviewStatus: "withdrawn",
   release: "dark",
   dependencies: ["KW037"],
   supportOwner: "Privacy education",

@@ -67,5 +67,24 @@ it("renders a labelled choice and no input for credentials, identifiers or free 
   expect(markup).toContain("<optgroup label=\"Account and phone settings\">");
   expect(markup).toContain("<optgroup label=\"Connected home\">");
   expect(markup).toContain("fictional setup");
-  expect(markup).not.toMatch(/<(?:form|input|textarea)\b/);
+  // The folded sharing practice (KW131) adds fixed radio choices only: still no free text, credentials or identifiers.
+  expect(markup).not.toMatch(/<(?:textarea|form)\b/);
+  expect(markup.match(/<input\b[^>]*>/g)?.every((input) => input.includes('type="radio"')) ?? true).toBe(true);
+});
+
+describe("folded sharing practice (formerly who-can-see-this, KW131)", () => {
+  it("renders the fictional audience practice under its own heading after the review chooser", () => {
+    const html = renderToStaticMarkup(<PrivacyReviewScreen />);
+    expect(html.indexOf("Choose a review")).toBeLessThan(html.indexOf("<h2"));
+    expect(html).toMatch(/<h2 id="[^"]+">Who can see this\?<\/h2>/);
+    expect(html.indexOf("An adult runs this practice")).toBeLessThan(html.indexOf("How should people get access?"));
+    expect(html).toContain("Real services can apply other rules, including access inherited from a folder.");
+    expect(html).toContain('role="group" aria-label="Pretend sharing controls"');
+    expect(html).toContain("Preview who can open it");
+  });
+
+  it("lists the sharing source and search terms that send people here", () => {
+    expect(manifest.sourceIds).toContain("household-sharing-google-drive");
+    expect(manifest.searchTerms).toContain("who can see this");
+  });
 });

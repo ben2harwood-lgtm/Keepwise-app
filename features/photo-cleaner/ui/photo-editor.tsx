@@ -223,6 +223,7 @@ export function PhotoEditor({ image, info }: { image: ImageBitmap; info: PhotoIn
         <li>Look for names, faces, uniforms, badges, reflections, address signs and other location clues.</li>
         <li>Ask people shown if they are comfortable with the intended audience. Check any relevant school or club rules.</li>
         <li>Check who can see or forward the post and what the caption, location tag or other photos reveal.</li>
+        <li>The copy carries pixels only. If someone you share it with needs the picture described, add a short text description alongside it.</li>
       </ul>
       <p>These are checks for you to make. Identifying clues can remain in the picture or be added when you share it.</p>
       <label className={styles.option}>
