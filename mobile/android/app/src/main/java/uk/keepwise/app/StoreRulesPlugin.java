@@ -270,7 +270,7 @@ public class StoreRulesPlugin extends Plugin {
                 return;
             }
             JSObject response = new JSObject();
-            response.put("unlocked", session.unlocked && enabled());
+            response.put("unlocked", !away && session.unlocked && enabled());
             call.resolve(response);
         });
     }

@@ -197,8 +197,8 @@ test("A4: householdUnlocked answers only a yes or no from the lock session, on b
   const android = body(plugin, "public void householdUnlocked(");
   const ios = body(bridge, "@objc func householdUnlocked(");
   // True only while the lock is in force and passed: a locked, switched-off or unavailable lock answers false.
-  assert.match(android, /response\.put\("unlocked", session\.unlocked && enabled\(\)\);\s*call\.resolve\(response\);/);
-  assert.match(ios, /call\.resolve\(\["unlocked": self\.session\.unlocked && self\.enabled\]\)/);
+  assert.match(android, /response\.put\("unlocked", !away && session\.unlocked && enabled\(\)\);\s*call\.resolve\(response\);/);
+  assert.match(ios, /call\.resolve\(\["unlocked": !self\.covered && self\.session\.unlocked && self\.enabled\]\)/);
   // Only the boolean: one key, no URL, page or setting data, and it never changes the session.
   for (const method of [android, ios]) {
     assert.equal(method.match(/"unlocked"/g)?.length, 1);
