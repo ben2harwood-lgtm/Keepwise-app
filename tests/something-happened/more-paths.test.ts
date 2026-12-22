@@ -58,6 +58,7 @@ describe("online bullying: what to do next", () => {
     const home: BullyingRecord = { ...firstDay, school: "no", checkIns: ["today", "week"] };
     expect(nextBullying(home, "2027-01-12")).toMatchObject({ id: "review-home", on: "2027-01-18" });
     expect(nextBullying({ ...home, stopped: "no" }, "2027-01-18")).toMatchObject({ id: "still-going", step: "school" });
+    expect(nextBullying({ ...home, checkIns: ["today", "week", "month"] }, "2027-01-25")).toEqual({ id: "review-home", step: "school", on: null });
     expect(id({ ...home, stopped: "no" }, "2027-02-10")).toBe("check-in");
   });
   it("is finished only once it has stopped, or been left, and every check-in is done", () => {
@@ -84,7 +85,8 @@ describe("online bullying: what to do next", () => {
 describe("a hacked account: what to do next", () => {
   const id = (record: AccountRecord, today: string) => nextAccount(record, today).id;
   const secured: AccountRecord = {
-    ...emptyAccount, startedOn: "2027-01-11", money: "no", access: "in", lock: ["password", "signout"], others: ["email", "details", "same", "twostep"],
+    ...emptyAccount, startedOn: "2027-01-11", money: "no", email: true, access: "in", lock: ["password", "signout"],
+    others: ["details", "same", "twostep", "devices"],
     warned: true, noReport: true,
   };
 
@@ -104,11 +106,18 @@ describe("a hacked account: what to do next", () => {
     expect(id({ ...out, others: [] }, "2027-01-11")).toBe("others");
     expect(id(out, "2027-01-12")).toBe("ask-service");
     expect(id({ ...out, answerOn: "2027-01-14" }, "2027-01-14")).toBe("wait-service");
-    expect(id({ ...out, answerOn: "2027-01-14", others: [] }, "2027-01-15")).toBe("chase-service");
+    expect(id({ ...out, answerOn: "2027-01-14" }, "2027-01-15")).toBe("chase-service");
     expect(id({ ...out, answerOn: "2027-01-30" }, "2027-01-18")).toBe("check-in");
     // Back in: locking them out is the next thing again, and the old date no longer chases.
     expect(id({ ...out, access: "back", answerOn: "2027-01-14" }, "2027-01-20")).toBe("lock");
     expect(accountDone(out, "access")).toBe(false);
+  });
+  it("checks email before the account, and asks again for every check once they're back in", () => {
+    expect(id({ ...emptyAccount, money: "no" }, "2027-01-11")).toBe("email");
+    const out: AccountRecord = { ...secured, access: "out", lock: [], contacts: { recovery: on("2027-01-11") }, answerOn: "2027-01-14" };
+    expect(changedAccount(out, { access: "back" })).toMatchObject({ email: false, lock: [], others: [], answerOn: null });
+    expect(changedAccount(secured, { access: "out" })).toMatchObject({ email: true, lock: [], others: secured.others });
+    expect(changedAccount(secured, { access: "back" }).lock).toEqual(secured.lock);
   });
   it("lets an adult choose not to report, and finishes after the second look", () => {
     expect(id({ ...secured, noReport: false }, "2027-01-11")).toBe("report");

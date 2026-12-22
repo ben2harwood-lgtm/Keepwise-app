@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { todayLocal } from "../../../lib/first-phone/progress";
 import { longDay } from "../logic/days";
-import { APPROVED, NEW } from "../words";
+import { NEW } from "../words";
 import { KeepPanel, useCanPrint, useKept } from "./keep";
 import type { Part } from "./parts";
 import type { Plan } from "./plan";
@@ -72,7 +72,7 @@ export function Path<R extends object, Step extends string, Id extends string>({
   const offer = started && kept.state === "off";
 
   return <div className={styles.path}>
-    <p className={styles.urgent}>{APPROVED.danger}</p>
+    <p className={styles.urgent}>{plan.danger}</p>
     <p>{plan.notThis} <a href="/emergency">Emergency signpost</a></p>
 
     <section className={`card ${styles.next}`} aria-labelledby={`next-${problem}`}>

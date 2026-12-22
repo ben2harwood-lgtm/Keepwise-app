@@ -94,8 +94,7 @@
 .problem:hover { border-color: var(--kw-color-accent); }
 .back { margin-block-start: var(--kw-space-5); }
 .list { display: grid; gap: var(--kw-space-2); margin: 0; padding-inline-start: 1.25em; }
-details.warning summary { min-height: var(--kw-tap); font-weight: 650; cursor: pointer; }
-:is(details.warning, .more) > :not(summary) { margin-block-start: var(--kw-space-3); }
+.stack { display: grid; gap: var(--kw-space-3); }
 
 .steps {
   display: grid;

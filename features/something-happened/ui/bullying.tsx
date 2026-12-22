@@ -21,7 +21,15 @@ type BullyingPart = Part<BullyingRecord>;
 
 function Listen({ record, change }: BullyingPart) {
   return <>
+    <div className={`${styles.warning} ${styles.stack}`}>
+      <p><strong>{BULLYING.hurting}</strong></p>
+      <p><strong>{APPROVED.lifeAtRisk}</strong></p>
+      <p>{COPIED.suicidal}</p>
+      <p>{APPROVED.crisis}</p>
+    </div>
     <p>{COPIED.glad}</p>
+    <p>{BULLYING.secret}</p>
+    <p>{BULLYING.joined}</p>
     <p>{COPIED.phone}</p>
     <p>{BULLYING.childline}</p>
     {TALK.map((id) => <Tick key={id} checked={record.talk.includes(id)}
@@ -42,9 +50,11 @@ function Crime(part: BullyingPart) {
     <ul className={styles.list}>{CRIMES.map((crime) => <li key={crime}>{crime}</li>)}</ul>
     <Choice legend="Is any of this happening?" options={YES_NO} words={CRIME_WORDS} value={record.crime} onChange={(crime) => change({ crime })} />
     {record.crime === "yes" && <>
-      {record.contacts.police && callPolice}
+      {callPolice}
       <ContactForm id="police" words={CONTACT_WORDS.police} part={part} />
     </>}
+    <p className={styles.warning}>{BULLYING.adult}</p>
+    <p>{BULLYING.nspcc}</p>
   </>;
 }
 
@@ -73,7 +83,7 @@ function School(part: BullyingPart) {
   const { record, change, copy } = part;
   const { contacts, nation, stopped } = record;
   const review = reviewDate(record);
-  const again = stopped === "no" || contacts.complaint !== undefined;
+  const again = stopped === "no" || (stopped === null && contacts.complaint !== undefined);
   const further = nation && FURTHER[nation];
   return <>
     <Choice legend="Is anyone from your child’s school involved?" options={YES_NO} words={SCHOOL_WORDS} value={record.school}
@@ -83,6 +93,8 @@ function School(part: BullyingPart) {
       <Choice legend="Where is the school?" options={FOUR_NATIONS} words={FOUR_NATION_WORDS} value={nation} onChange={(next) => change({ nation: next })} />
       {nation && <p>{SCHOOL_DUTY[nation]}</p>}
       <p>{BULLYING.who}</p>
+      <p>{BULLYING.lead}</p>
+      <p>{BULLYING.staff}</p>
       <p>{BULLYING.ask}</p>
       <p>{BULLYING.family}</p>
       <p>{BULLYING.holiday}</p>
@@ -141,7 +153,7 @@ function After({ record, change, today }: BullyingPart) {
 function rows(record: BullyingRecord, today: string): Row[] {
   const { contacts, stopped, settled } = record;
   const over = stopped === "yes" || settled;
-  const review = contacts.complaint || stopped !== null ? null : reviewDate(record);
+  const review = record.school !== "yes" || contacts.complaint || stopped !== null ? null : reviewDate(record);
   return [
     ...contactRows(CONTACTS, contacts, CONTACT_WORDS, ["school", "complaint"]),
     [review?.from === "school" ? "The day you agreed with the school" : "Go back to the school on", dated(review?.on)],
@@ -153,7 +165,7 @@ function rows(record: BullyingRecord, today: string): Row[] {
 }
 
 export const bullying: Plan<BullyingRecord, BullyingStep, BullyingNextId> = {
-  problem: "bullying", parse: parseBullying, empty: emptyBullying, changed: changedBullying, notThis: BULLYING.notThis,
+  problem: "bullying", parse: parseBullying, empty: emptyBullying, changed: changedBullying, danger: COPIED.danger, notThis: BULLYING.notThis,
   begin: (startedOn) => ({ startedOn }),
   steps: BULLYING_STEPS, stepWords: BULLYING_STEP_WORDS, done: bullyingDone, next: nextBullying, nextWords: BULLYING_NEXT,
   actions: { police: callPolice },

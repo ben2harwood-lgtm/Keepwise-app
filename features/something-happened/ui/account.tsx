@@ -9,7 +9,7 @@ import { checkInOn, NATIONS, PEOPLE, toggled, YES_NO } from "../logic/shared";
 import { APPROVED, NATION_WORDS, NEW } from "../words";
 import {
   ACCESS_WORDS, ACCOUNT, ACCOUNT_CHECK_INS, ACCOUNT_CONTACT_WORDS as CONTACT_WORDS, ACCOUNT_COPIED as COPIED, ACCOUNT_MONEY_WORDS, ACCOUNT_NEXT,
-  ACCOUNT_PEOPLE, ACCOUNT_SOURCES, ACCOUNT_STEP_WORDS, HOME_LINES, LOCK_WORDS, OTHERS_WORDS, WARN,
+  ACCOUNT_PEOPLE, ACCOUNT_SOURCES, ACCOUNT_STEP_WORDS, EMAIL_CHECK, HOME_LINES, LOCK_WORDS, OTHERS_WORDS, WARN,
 } from "../words-account";
 import { Call, CheckIns, Choice, ContactForm, DateField, Due, Outside, Tick, type Part } from "./parts";
 import { checkInRow, contactRows, dated, type Plan, type Row } from "./plan";
@@ -20,18 +20,21 @@ type AccountPart = Part<AccountRecord>;
 const callBank = <>
   <p className={styles.lead}>{APPROVED.callBank}</p>
   <Call number="159" />
-  <p>{APPROVED.landline}</p>
 </>;
+
+const homeCard = <p><strong>{ACCOUNT.homeCard}</strong></p>;
 
 function Money(part: AccountPart) {
   const { record, change } = part;
   return <>
+    <Choice legend="Whose account is it?" options={PEOPLE} words={ACCOUNT_PEOPLE} value={record.who} onChange={(who) => change({ who })} />
+    {record.who === "child" && <><p>{ACCOUNT.child}</p><p>{NEW.childTalk}</p></>}
     <p>{ACCOUNT.device}</p>
     <p>{ACCOUNT.money}</p>
     <Choice legend="Could they have taken money, or seen bank or card details?" options={YES_NO} words={ACCOUNT_MONEY_WORDS} value={record.money}
       onChange={(money) => change({ money })} />
     {record.money === "yes" && <>
-      {record.contacts.bank && callBank}
+      {callBank}
       <p>{APPROVED.about159}</p>
       <ContactForm id="bank" words={CONTACT_WORDS.bank} part={part} />
       <p>{ACCOUNT.tricked}</p>
@@ -43,13 +46,19 @@ function Access(part: AccountPart) {
   const { record, change, copy } = part;
   const { access, contacts } = record;
   return <>
-    <details className={styles.warning}>
-      <summary>{ACCOUNT.homeAsk}</summary>
+    <div className={`${styles.warning} ${styles.stack}`}>
+      <p><strong>{ACCOUNT.homeAsk}</strong></p>
       <p>{ACCOUNT.home}</p>
-      <ul className={styles.list}>{HOME_LINES.map(([who, number, hours]) => <li key={number}>
-        {who}: <a href={`tel:${number.replace(/ /g, "")}`}>{number}</a>{hours && ` (${hours})`}
-      </li>)}</ul>
-    </details>
+      <details className={styles.more}>
+        <summary>{ACCOUNT.homeLines}</summary>
+        <p>{ACCOUNT.homeHours}</p>
+        <ul className={styles.list}>{HOME_LINES.map(([who, number, hours]) => <li key={number}>
+          {who}: <a href={`tel:${number.replace(/ /g, "")}`}>{number}</a>{hours && ` (${hours})`}
+        </li>)}</ul>
+      </details>
+    </div>
+    <p>{COPIED.emailFirst}</p>
+    <Tick checked={record.email} onChange={() => change({ email: !record.email })}>{EMAIL_CHECK}</Tick>
     <Choice legend="Can you still sign in?" options={ACCESS} words={ACCESS_WORDS} value={access} onChange={(next) => change({ access: next })} />
     {access === "out" && <>
       <p className={styles.lead}>{COPIED.recovery}</p>
@@ -70,7 +79,7 @@ function Access(part: AccountPart) {
 
 function Others({ record, change }: AccountPart) {
   return <>
-    <p>{COPIED.emailFirst}</p>
+    <p>{ACCOUNT.homeCard}</p>
     <p>Tick each one when it’s done, or if it doesn’t apply.</p>
     {OTHERS.map((id) => <Tick key={id} checked={record.others.includes(id)}
       onChange={() => change({ others: toggled(record.others, id) })}>{OTHERS_WORDS[id]}</Tick>)}
@@ -96,8 +105,6 @@ function After({ record, change, today }: AccountPart) {
   return <>
     <CheckIns ids={LOOK_BACK} words={ACCOUNT_CHECK_INS} dateFor={(id) => checkInOn(record.startedOn, id)} ticked={record.checkIns} today={today}
       onToggle={(id) => change({ checkIns: toggled(record.checkIns, id) })} />
-    <Choice legend="Whose account is it?" options={PEOPLE} words={ACCOUNT_PEOPLE} value={record.who} onChange={(who) => change({ who })} />
-    {record.who === "child" && <><p>{ACCOUNT.child}</p><p>{NEW.childTalk}</p></>}
   </>;
 }
 
@@ -113,10 +120,10 @@ function rows(record: AccountRecord, today: string): Row[] {
 }
 
 export const account: Plan<AccountRecord, AccountStep, AccountNextId> = {
-  problem: "account", parse: parseAccount, empty: emptyAccount, changed: changedAccount, notThis: NEW.notThis,
+  problem: "account", parse: parseAccount, empty: emptyAccount, changed: changedAccount, danger: APPROVED.danger, notThis: NEW.notThis,
   begin: (startedOn) => ({ startedOn }),
   steps: ACCOUNT_STEPS, stepWords: ACCOUNT_STEP_WORDS, done: accountDone, next: nextAccount, nextWords: ACCOUNT_NEXT,
-  actions: { bank: callBank },
+  actions: { bank: callBank, email: homeCard, lock: homeCard, others: homeCard },
   bodies: { money: Money, access: Access, others: Others, report: Report, after: After },
   contactSteps: { bank: "money", recovery: "access", report: "report" },
   rows, sources: ACCOUNT_SOURCES,

@@ -158,7 +158,7 @@ function rows(record: PathRecord, today: string): Row[] {
 }
 
 export const money: Plan<PathRecord, (typeof STEPS)[number], keyof typeof NEXT_WORDS> = {
-  problem: "money", parse: parseRecord, empty: emptyRecord, changed, notThis: NEW.notThis,
+  problem: "money", parse: parseRecord, empty: emptyRecord, changed, danger: APPROVED.danger, notThis: NEW.notThis,
   steps: STEPS, stepWords: STEP_WORDS, done: stepDone, next: nextAction, nextWords: NEXT_WORDS,
   actions: { bank: callBank },
   bodies: { bank: Bank, secure: Secure, keep: Keep, report: Report, chase: Chase, after: After },

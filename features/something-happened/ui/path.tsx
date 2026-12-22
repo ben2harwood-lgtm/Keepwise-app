@@ -11,11 +11,6 @@ import { Path } from "./frame";
 import { money } from "./money";
 import styles from "./path.module.css";
 
-const chosenIn = (state: unknown): Problem | null => {
-  const chosen = (state as { problem?: unknown } | null)?.problem;
-  return PROBLEMS.find((problem) => problem === chosen) ?? null;
-};
-
 export function SomethingHappened({ start = null, day }: { start?: Problem | null; day?: string }) {
   const [problem, setProblem] = useState<Problem | null>(start);
   const [visited, setVisited] = useState<readonly Problem[]>(start ? [start] : []);
@@ -23,6 +18,7 @@ export function SomethingHappened({ start = null, day }: { start?: Problem | nul
   const question = useRef<HTMLHeadingElement>(null);
   const headings = { money: useRef<HTMLHeadingElement>(null), account: useRef<HTMLHeadingElement>(null), bullying: useRef<HTMLHeadingElement>(null) };
   const moved = useRef(false);
+  const marks = useRef(new Map<string, Problem | null>());
 
   function show(chosen: Problem | null) {
     moved.current = true;
@@ -30,17 +26,19 @@ export function SomethingHappened({ start = null, day }: { start?: Problem | nul
     if (chosen) setVisited((list) => list.includes(chosen) ? list : [...list, chosen]);
   }
 
-  // The browser's own back button returns to the question instead of leaving the page and losing what was typed. The
-  // address never changes, so the kind of problem isn't left in the browser's history for someone else to read.
+  // The browser's own back button returns to the question instead of leaving the page and losing what was typed. Its
+  // history holds only a random mark. What the mark means stays in this open page, so nobody else can read it there.
   function choose(chosen: Problem | null) {
-    try { window.history.pushState({ ...window.history.state, problem: chosen }, ""); } catch { /* the buttons still work */ }
+    try {
+      const mark = String(Math.random());
+      window.history.pushState({ ...window.history.state, mark }, "");
+      marks.current.set(mark, chosen);
+    } catch { /* the buttons still work */ }
     show(chosen);
   }
   useEffect(() => {
-    // A reload stays on the same problem.
-    const last = chosenIn(window.history.state);
-    if (last) show(last);
-    const back = (event: PopStateEvent) => show(chosenIn(event.state));
+    // A link within the page also lands here, with no state at all. That isn't a move back.
+    const back = (event: PopStateEvent) => { if (event.state) show(marks.current.get(event.state.mark) ?? null); };
     window.addEventListener("popstate", back);
     return () => window.removeEventListener("popstate", back);
   }, []);

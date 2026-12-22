@@ -15,6 +15,7 @@ const { outputFiles } = await build({
       const who = document.cookie.match(/who=(\\w+)/)?.[1];
       return who ? { owner: who, member: true, backup: btoa(who.repeat(32)), expires: Date.now() + 6e6 } : null;
     };
+    if (!history.state) history.replaceState({}, "");
     createRoot(document.getElementById("root")).render(<BrowserGate checkAction={check}>
       {location.pathname.startsWith("/library/x") ? <SomethingHappened /> : <p id="other">Other page</p>}
       <form action="/auth/sign-out" method="post"><button>Sign out now</button></form>
@@ -73,6 +74,7 @@ await Promise.all([
     ok('no sideways scroll', await p.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 0);
     const before = await raw(p);
     await p.reload();
+    await choose(p, 'Money was sent');
     await p.waitForTimeout(400);
     ok('comes back', await next(p) === 'Secure your accounts' && (await p.locator('#money-bank').innerText()).includes('AB 123'));
     ok('opening changes nothing', await raw(p) === before);
@@ -140,7 +142,7 @@ await Promise.all([
     await w.c.close();
   }),
   run('time', async () => { const w = await world(); const p = await w.open(); await bank(p); await keep(p); await p.close(); let q = await w.open('http://kw.test/library', '2028-01-10T10:00:00Z'); ok('kept at 12 months less a day', await raw(q) !== null); await q.close(); q = await w.open('http://kw.test/library', '2028-01-11T10:00:00Z'); await q.waitForTimeout(200); ok('gone at 12 months from another page', await raw(q) === null); await w.c.close(); }),
-  run('damaged', async () => { const w = await world(); let p = await w.open(); await p.evaluate(k => localStorage.setItem(k, '{oops'), KEY); await p.reload(); await p.waitForTimeout(400); ok('damaged explained', (await txt(p)).includes('can\'t be opened')); await bank(p); ok('damaged not overwritten', await raw(p) === '{oops'); await p.getByRole('button', { name: 'Delete this record' }).click(); await p.getByRole('button', { name: 'Delete it now' }).click(); ok('damaged deleted', await raw(p) === null); await w.c.close(); }),
+  run('damaged', async () => { const w = await world(); let p = await w.open(); await p.evaluate(k => localStorage.setItem(k, '{oops'), KEY); await p.reload(); await choose(p, 'Money was sent'); await p.waitForTimeout(400); ok('damaged explained', (await txt(p)).includes('can\'t be opened')); await bank(p); ok('damaged not overwritten', await raw(p) === '{oops'); await p.getByRole('button', { name: 'Delete this record' }).click(); await p.getByRole('button', { name: 'Delete it now' }).click(); ok('damaged deleted', await raw(p) === null); await w.c.close(); }),
   run('full', async () => { const w = await world(); const p = await w.open(); await bank(p); await p.evaluate(() => { Storage.prototype.setItem = () => { throw new Error('full'); }; }); await keep(p); ok('full storage explained', (await txt(p)).includes("couldn't be kept") && await raw(p) === null); await w.c.close(); }),
   run('app', async () => { const w = await world({ userAgent: 'Mozilla KeepWiseApp/1' }); const p = await w.open(); await bank(p); ok('no print button in the apps', await p.getByRole('button', { name: 'Print a copy' }).count() === 0 && !/print/i.test((await p.locator('#root').innerText()).replace('or printed', ''))); await w.c.close(); }),
   run('behind', async () => { const w = await world(); const p = await w.open(); await bank(p); await keep(p); await p.evaluate(() => { const real = Storage.prototype.setItem; window.mend = () => { Storage.prototype.setItem = real; }; Storage.prototype.setItem = () => { throw new Error('full'); }; }); await p.getByRole('button', { name: /Secure your accounts/ }).first().click(); await p.locator('#money-secure input').first().check(); const all = await p.locator('body').innerText(); ok('a change that is not kept is never called kept', !all.includes('Changes you make are kept') && !all.includes('Kept on this device') && all.split("latest changes aren't kept").length === 2); await p.evaluate(() => window.mend()); await p.getByRole('button', { name: 'Try again' }).click(); ok('try again keeps it', (await raw(p)).includes('"password"') && (await txt(p)).includes('Kept on this device')); await w.c.close(); }),
@@ -184,6 +186,7 @@ await Promise.all([
     await p.getByLabel("Yes, or I'm not sure").first().check();
     ok('the police come first', await p.locator('#next-bullying').innerText() === 'Tell the police');
     await shot('bullying-2');
+    ok('the number is in the step too', await p.locator('#bullying-crime a[href="tel:101"]').isVisible());
     await p.getByLabel('No, none of these').check();
     await step(/Keep what you'll need/);
     ok('the image warning is the first thing in the step', (await p.locator('#bullying-keep').innerText()).startsWith('Never screenshot, save or forward a nude'));
@@ -228,7 +231,9 @@ await Promise.all([
     ok('nothing typed is lost by looking elsewhere', await p.locator('#account-money input[type=text]').inputValue() === 'HALF 1');
     await p.getByRole('button', { name: "I've called the bank" }).and(p.locator(':visible')).click();
     await step(/Take the account back/);
-    await p.getByText('Could it be a partner').click();
+    ok('the warning about someone at home is in view', (await p.locator('#account-access').innerText()).includes('can show them that you know'));
+    await p.getByText('Who to call').click();
+    await p.locator('#account-access input[type=checkbox]').first().check();
     await p.getByLabel("No, I'm locked out").check();
     await p.getByRole('button', { name: "I've asked for the account back" }).click();
     await p.getByLabel(/hear by/).and(p.locator('#account-access input')).fill('2027-01-13');
@@ -245,8 +250,8 @@ await Promise.all([
     ok('no sideways scroll in account', !(await wide()));
     ok('typing in one keeps nothing new', await keys() === 'member:incident:bullying:v1');
     await p.reload();
-    await p.locator('#next-account').waitFor();
-    ok('a reload stays on the same problem', await p.locator('#next-account').isVisible());
+    await p.locator('h2', { hasText: 'What happened?' }).waitFor();
+    ok('the browser history never names the problem', !/account|bullying|money/.test(await p.evaluate(() => JSON.stringify(history.state))));
     await p.goto('http://kw.test/library');
     await p.goto(P);
     await choose(p, 'being bullied online');

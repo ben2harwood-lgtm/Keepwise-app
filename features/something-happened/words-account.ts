@@ -13,7 +13,10 @@ export const ACCOUNT = {
   money: "Look for payments, orders or game purchases you don't recognise, in the account itself and in your bank app.",
   tricked: "Were you tricked into sending money? Go back and choose “Money was sent to a scammer” instead.",
   homeAsk: "Could it be a partner, an ex or someone you live with?",
-  home: "Changing a password can show them that you know. If you're afraid of them, get advice first, from a phone they can't check. These lines are free, and open day and night unless they say otherwise.",
+  homeCard: "Could it be a partner, an ex or someone you live with? Read the warning in step 2 first.",
+  home: "Changing a password can show them that you know. If you're afraid of them, get advice first, from a phone they can't check.",
+  homeLines: "Who to call",
+  homeHours: "These lines are free, and open day and night unless they say otherwise.",
   helpers: "Anyone who messages offering to get an account back for you is very likely a scammer, even if other people say it worked.",
   noDate: "Ask when you'll hear back. If the service gives you a day, put it here.",
   lost: "Make a new account and tell your contacts. If the lost one was an email account, give your new address to your bank, your phone network and anyone else who used it.",
@@ -42,12 +45,13 @@ export const LOCK_WORDS: Record<AccountRecord["lock"][number], string> = {
   signout: "Sign out all other devices. Look in the account's settings, under security or privacy.",
 };
 export const OTHERS_WORDS: Record<AccountRecord["others"][number], string> = {
-  email: "Check your email account for forwarding rules or filters you didn't set up, and delete them. They can send your messages to someone else.",
   details: "Check that the recovery phone number and email address on the account are yours.",
   same: "Change the password anywhere else you used the same one.",
   twostep: ACCOUNT_COPIED.twostep,
+  devices: "Update your phone, computer and apps.",
 };
 export const ACCOUNT_PEOPLE = { me: "Mine", adult: "Another adult’s", child: "A child’s" } as const;
+export const EMAIL_CHECK = "Check your email account for forwarding rules or filters you didn't set up. They can send your messages to someone else. Write down what you find, then delete them. If you can't get into your email, tick this for now. We'll ask again when you're back in.";
 export const WARN = "Tell people who know the account not to trust messages from it for now, especially ones asking for money or a code.";
 
 export const ACCOUNT_STEP_WORDS: Record<AccountStep, { title: string; done: string }> = {
@@ -61,6 +65,7 @@ export const ACCOUNT_STEP_WORDS: Record<AccountStep, { title: string; done: stri
 export const ACCOUNT_NEXT: Record<AccountNextId, { title: string; text: string }> = {
   money: { title: "Check for money first", text: "One quick question, because a bank can sometimes stop a payment if it knows soon." },
   bank: { title: "Call the bank", text: "Do this before anything else on the page." },
+  email: { title: "Check your email first", text: "Whoever controls your email can reset everything else." },
   access: { title: "Try to sign in", text: "Your answer sets the next steps." },
   recover: { title: "Start the service's own recovery", text: "Do it from a device you trust." },
   lock: { title: "Lock them out", text: "Change the password, then sign out every other device." },
@@ -69,7 +74,7 @@ export const ACCOUNT_NEXT: Record<AccountNextId, { title: string; text: string }
   report: { title: "Report it, if you want to", text: "Choose where you live to see who to tell." },
   "ask-service": { title: "Look for an answer from the service", text: "Check its messages, then change your answer in step 2 when you're back in." },
   "wait-service": { title: "Wait for the service", text: "It said you'd hear by the day below. Change your answer in step 2 when you're back in." },
-  "chase-service": { title: "Go back to the service", text: "The day below has passed. Try its recovery page again, and put in any new day it gives you." },
+  "chase-service": { title: "Go back to the service", text: "The day below has passed. Try its recovery page again, and put in any new day it gives you, or clear the date." },
   "check-in": { title: "Look again", text: "See step 5 for what to check." },
   finished: { title: "Nothing left to do", text: "Every step is marked complete by you." },
 };

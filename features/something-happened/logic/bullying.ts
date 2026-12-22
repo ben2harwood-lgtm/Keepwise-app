@@ -87,7 +87,9 @@ function followUp(record: BullyingRecord, today: string): BullyingNext | null {
   if (over(record)) return null;
   if (record.school !== "yes") {
     if (stopped === "no") return { id: "still-going", step: "school", on: null };
-    return { id: "review-home", step: "school", on: checkInOn(record.startedOn, "week") };
+    // Once the week is up the question stands until it's answered, without a date that looks missed.
+    const week = checkInOn(record.startedOn, "week");
+    return { id: "review-home", step: "school", on: week && today < week ? week : null };
   }
   if (!contacts.school) return { id: "school", step: "school", on: null };
   if (contacts.further) return { id: "wait-further", step: "school", on: null };

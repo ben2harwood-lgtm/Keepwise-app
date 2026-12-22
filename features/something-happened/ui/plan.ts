@@ -14,6 +14,8 @@ export type Plan<R, Step extends string, Id extends string> = Slot<R> & {
   changed: (record: R, next: Partial<R>) => R;
   /** Set once, with the adult's first answer. */
   begin?: (today: string) => Partial<R>;
+  /** The 999 line at the top. */
+  danger: string;
   /** The line that sends an adult with a more urgent problem to the emergency page. */
   notThis: string;
   steps: readonly Step[];
