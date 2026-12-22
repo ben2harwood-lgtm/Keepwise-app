@@ -44083,7 +44083,7 @@
       "wording": "We have requested your refund. Refunds usually take 5 to 10 working days to arrive.",
       "sources": ["app/account/page.tsx"],
       "surfaces": ["/account"],
-      "kind": "price",
+      "kind": "outcome",
       "evidence": "Shown after a refund request for a payment from an earlier membership is accepted by Stripe. See app/api/account/membership/route.ts and tests/rejoin.test.tsx.",
       "scope": "Adults who bought again after a membership ended. Renumber to the real pull request.",
       "owner": "Team 2 Money, account and legal",
