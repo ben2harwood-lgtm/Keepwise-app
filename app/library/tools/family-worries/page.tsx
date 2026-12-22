@@ -23,7 +23,7 @@ export default async function FamilyWorriesPage() {
       </li>)}</ul>
     </nav>
     {journeys.map((journey) => {
-      const registered = journey.capability && !CLOSED_CAPABILITIES.includes(journey.capability.slug) && getCapability(journey.capability.slug, preview);
+      const registered = journey.capability && !CLOSED_CAPABILITIES.includes(journey.capability.slug) ? getCapability(journey.capability.slug, preview) : undefined;
       const capability = journey.capability && shouldServe(`/library/x/${journey.capability.slug}`, process.env.LAUNCH_ALL) ? registered : undefined;
       return <section key={journey.id} id={`worry-${journey.id}`} aria-labelledby={`title-${journey.id}`} className={`card ${styles.journey}`}>
         <h2 id={`title-${journey.id}`}>{journey.title}</h2>
