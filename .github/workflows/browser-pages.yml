@@ -1,0 +1,151 @@
+name: Browser pages
+
+# Shared by browser.yml (pull requests) and browser-nightly.yml. Works out the pages, checks them on up to five
+# machines at once, then fails unless every part ran and passed.
+on:
+  workflow_call:
+    inputs:
+      base_sha: { type: string, default: "" }
+      routes: { type: string, default: "" }
+      report_only: { type: boolean, default: false }
+
+permissions:
+  contents: read
+
+env:
+  NEXT_TELEMETRY_DISABLED: "1"
+  GATE_TOOLS_DIR: ${{ github.workspace }}/../gate-tools
+
+jobs:
+  plan:
+    name: Choose pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      count: ${{ steps.plan.outputs.count }}
+      shards: ${{ steps.plan.outputs.shards }}
+      indirect: ${{ steps.plan.outputs.indirect }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0, persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: "24", cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - id: plan
+        env:
+          BASE_REF: ${{ inputs.base_sha }}
+          INPUT_ROUTES: ${{ inputs.routes }}
+        run: |
+          node scripts/gate/shards.mjs --base "$BASE_REF" --routes "$INPUT_ROUTES" > plan.txt
+          cat plan.txt | tee -a "$GITHUB_OUTPUT"
+
+  check:
+    name: Pages, part ${{ matrix.shard.part }}
+    needs: plan
+    if: needs.plan.outputs.count != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0, persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            scripts/gate/tools/package-lock.json
+      - run: npm ci --no-audit --no-fund
+
+      - name: Build this change
+        env: { LAUNCH_ALL: "1" }
+        run: npm run build
+
+      - name: Build the base branch (for the JavaScript budget)
+        if: inputs.base_sha != ''
+        env:
+          LAUNCH_ALL: "1"
+          BASE_SHA: ${{ inputs.base_sha }}
+        run: |
+          git worktree add ../base "$BASE_SHA"
+          cd ../base && npm ci --no-audit --no-fund && npm run build
+
+      - name: Install gate tools (axe-core, Lighthouse, Playwright)
+        run: |
+          mkdir -p "$GATE_TOOLS_DIR" && cp scripts/gate/tools/package.json scripts/gate/tools/package-lock.json "$GATE_TOOLS_DIR"/
+          npm ci --prefix "$GATE_TOOLS_DIR" --no-audit --no-fund
+
+      - name: Run browser checks
+        env:
+          LAUNCH_ALL: "1"
+          CHROME_PATH: /usr/bin/google-chrome
+          ROUTES: ${{ matrix.shard.routes }}
+          PART: ${{ matrix.shard.part }}
+          INDIRECT: ${{ needs.plan.outputs.indirect }}
+          HAS_BASE: ${{ inputs.base_sha != '' }}
+          REPORT_ONLY: ${{ inputs.report_only }}
+        run: |
+          npx next start -p 3100 > server.log 2>&1 &
+          base_arg=""
+          if [ "$HAS_BASE" = "true" ]; then (cd ../base && npx next start -p 3200 > ../base-server.log 2>&1 &); base_arg="--base-url http://localhost:3200"; fi
+          for i in $(seq 1 60); do curl -sf http://localhost:3100/ >/dev/null && break; sleep 1; done
+          if [ -n "$base_arg" ]; then for i in $(seq 1 60); do curl -sf http://localhost:3200/ >/dev/null && break; sleep 1; done; fi
+          # Member pages (/account, /library/*): sign in as the made-up paid test member (scripts/gate/member.mjs).
+          # Same builds, second servers on 3101 (this change) and 3201 (base), pointed at the local test stack.
+          member_arg=""
+          if node -e 'const c=require("./scripts/gate/config.json"); process.exit(process.env.ROUTES.split(",").some((r)=>c.member.routes.some((p)=>r===p||r.startsWith(p+"/")))?0:1)'; then
+            node scripts/gate/member.mjs up --out gate-out/member > member-stack.log 2>&1 &
+            for i in $(seq 1 120); do [ -f gate-out/member/member.env ] && break; sleep 1; done
+            ( set -a; . gate-out/member/member.env; set +a; APP_URL=https://localhost:3101 npx next start -p 3101 > member-server.log 2>&1 & )
+            for i in $(seq 1 60); do curl -sf http://localhost:3101/ >/dev/null && break; sleep 1; done
+            node scripts/gate/member.mjs pay --out gate-out/member --server http://localhost:3101
+            member_arg="--member gate-out/member/member.json --member-url http://localhost:3101"
+            if [ -n "$base_arg" ]; then
+              ( cd ../base && set -a && . "$GITHUB_WORKSPACE/gate-out/member/member.env" && set +a && APP_URL=https://localhost:3201 npx next start -p 3201 > ../base-member-server.log 2>&1 & )
+              for i in $(seq 1 60); do curl -sf http://localhost:3201/ >/dev/null && break; sleep 1; done
+              member_arg="$member_arg --base-member-url http://localhost:3201"
+            fi
+          fi
+          set +e
+          # Walks every signed-out launch page by itself, so one part does it for all of them.
+          claims_status=0
+          if [ "$PART" = 1 ]; then node scripts/gate/rendered-claims.mjs --url http://localhost:3100; claims_status=$?; fi
+          node scripts/gate/browser.mjs --url http://localhost:3100 --routes "$ROUTES" --indirect "$INDIRECT" --out gate-out $base_arg $member_arg
+          status=$?
+          set -e
+          if [ "$claims_status" != 0 ]; then
+            echo "**Rendered claims failed.** See the browser check log for the pages and wording." >> gate-out/report.md
+            status=1
+          fi
+          cat gate-out/report.md >> "$GITHUB_STEP_SUMMARY"
+          if [ "$REPORT_ONLY" = "true" ]; then echo "Report only; not failing."; exit 0; fi
+          exit $status
+
+      - name: Attach screenshots and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-report-${{ matrix.shard.part }}
+          path: gate-out/
+          retention-days: 14
+
+  verdict:
+    name: Every part ran
+    needs: [plan, check]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          PLAN: ${{ needs.plan.result }}
+          COUNT: ${{ needs.plan.outputs.count }}
+          CHECK: ${{ needs.check.result }}
+        run: |
+          echo "plan $PLAN, $COUNT pages, checks $CHECK"
+          test "$PLAN" = success
+          # No page touched is the only reason the checks may be skipped.
+          if [ "$COUNT" = 0 ]; then test "$CHECK" = skipped; else [[ "$COUNT" =~ ^[1-9][0-9]*$ ]] && test "$CHECK" = success; fi

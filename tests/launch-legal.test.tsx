@@ -272,10 +272,10 @@ describe("launch legal settings and copy", () => {
     }
   });
 
-  it("explains the billing calendar and the yearly-only Plus plan in the membership terms", async () => {
-    fixture();
+  it.each(["", "1"])("explains the billing calendar, and calls Plus available only when it is on sale (PLUS_ON_SALE=%s)", async (plus) => {
+    fixture(); vi.stubEnv("PLUS_ON_SALE", plus);
     const { terms } = await notices();
-    expect(text(terms)).toContain("Family Plus is available yearly only.");
+    expect(text(terms).includes("Family Plus is available yearly only.")).toBe(plus === "1");
     expect(text(terms)).toContain("If a month is shorter, we use its last day");
     expect(text(terms)).toContain("UK clocks change");
   });

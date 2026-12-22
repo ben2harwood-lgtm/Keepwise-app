@@ -2,7 +2,19 @@ import fs from "node:fs";
 import path from "node:path";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+// Digests render only once Ben approves their register entry (lib/research/briefs.ts). Page tests switch approval on.
+const approval = vi.hoisted(() => ({ all: false }));
+vi.mock("../../lib/research/briefs", async (orig) => {
+  const m = await orig<typeof import("../../lib/research/briefs")>();
+  const lib = await import("../../lib/research/library");
+  return {
+    ...m,
+    isApprovedDigest: (...a: Parameters<typeof m.isApprovedDigest>) => approval.all || m.isApprovedDigest(...a),
+    approvedDigests: () => (approval.all ? lib.getDigests() : m.approvedDigests()),
+  };
+});
 import { FIGURES, NEVER } from "../../scripts/gate/claims-lint.mjs";
 import {
   G2_CLEARANCE_LIMITS, G2_CLEARED, G2_HELD_TERMS, SHELVES, benCheckedAll, checkLibrary, checkedLine, digestClaimIds, getClaim, getDigests, getSourcesForChecks, reviewFor, windowFor,
@@ -146,7 +158,7 @@ describe("review dates", () => {
 
   it("puts the law digest's next review before Ofcom's consultation closes", () => {
     const law = getDigests().find((d) => d.slug === "children-and-the-law-online")!;
-    expect(reviewFor(law, "2026-12-11", []).reviewBy).toBe("2027-01-10");
+    expect(reviewFor(law, "2026-12-21", []).reviewBy).toBe("2027-01-20");
   });
 
   it("tells a changed source apart from a recheck a person has started", () => {
@@ -182,7 +194,19 @@ function deadLinks(html: string): string[] {
   });
 }
 
+describe("pages while summaries await Ben's approval", () => {
+  it("lists no digest on the hub home and sends digest pages to their topic page", async () => {
+    const html = renderToStaticMarkup(<ResearchLibrary />);
+    for (const d of getDigests()) expect(html).not.toContain(d.answers[0].text);
+    const d = getDigests().find((x) => x.slug === "social-media-and-teenage-mental-health")!;
+    await expect(DigestRoute({ params: Promise.resolve({ slug: d.slug }) })).rejects.toThrow(/NEXT_REDIRECT/);
+  });
+});
+
 describe("pages", () => {
+  beforeEach(() => { approval.all = true; });
+  afterEach(() => { approval.all = false; });
+
   it("renders the library home with every digest and the held shelf note", () => {
     const html = renderToStaticMarkup(<ResearchLibrary />);
     for (const d of getDigests()) expect(html).toContain(`/research/${d.slug}`);
@@ -210,12 +234,12 @@ describe("pages", () => {
 
   it("the served page flags the Q8 deadline on the reader's clock, with no rebuild", () => {
     const q8 = getDigests().find((d) => d.slug === "children-and-the-law-online")!;
-    const review = reviewFor(q8, "2026-12-11");
-    expect(review.reviewBy).toBe("2027-01-10");
-    expect(isOverdue(review.reviewBy, new Date("2027-01-10T12:00:00"))).toBe(false);
-    expect(isOverdue(review.reviewBy, new Date("2027-01-11T09:00:00"))).toBe(true);
+    const review = reviewFor(q8, "2026-12-21");
+    expect(review.reviewBy).toBe("2027-01-20");
+    expect(isOverdue(review.reviewBy, new Date("2027-01-20T12:00:00"))).toBe(false);
+    expect(isOverdue(review.reviewBy, new Date("2027-01-21T09:00:00"))).toBe(true);
     // The static build (rendered "today") carries the client check beside every checked status.
-    const html = renderToStaticMarkup(<DigestView digest={q8} today="2026-12-11" />);
+    const html = renderToStaticMarkup(<DigestView digest={q8} today="2026-12-21" />);
     expect(html).toContain("Review due by");
     expect(html).not.toContain("data-overdue");
   });

@@ -14,7 +14,7 @@
       <div class="brand">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4v7l6.5-7H20l-7 7.6L20.5 21h-5L10 13.5l-1 1V21H5z"/></svg>
         KeepWise
-        <button type="button" disabled aria-label="App lock unavailable">
+        <button type="button" id="lock-settings" disabled aria-label="App lock unavailable" aria-controls="lock-options" aria-expanded="false">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V7a4 4 0 0 1 8 0"/></svg>
         </button>
       </div>
@@ -32,6 +32,18 @@
         </div>
       </section>
     </header>
+
+    <section id="lock-options" class="card" hidden>
+      <label class="lock-choice">
+        Lock my household plan
+        <input type="checkbox" id="lock-choice" disabled>
+      </label>
+      <p class="note" id="lock-note" role="status"></p>
+    </section>
+    <a id="family-card" class="card" href="lock.html#card" hidden>
+      <span><strong id="family-label"></strong><span aria-hidden="true">••••••</span></span>
+      <span class="back">Show</span>
+    </a>
 
     <section class="card reminder" aria-labelledby="remind-title">
       <div class="next">
@@ -112,6 +124,7 @@
   <script src="site.js"></script>
   <script src="logic.js"></script>
   <script src="app.js"></script>
+  <script src="lock-settings.js"></script>
   <script src="reminder-tap.js"></script>
 </body>
 </html>
