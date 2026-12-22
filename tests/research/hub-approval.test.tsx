@@ -14,7 +14,7 @@ import { certaintyMix, evidenceMap, topicStudies } from "../../lib/research/hub"
 // Capture the actual client props. Empty search markup alone cannot show what was sent.
 vi.mock("../../components/research/HubSearch", () => ({ HubSearch: vi.fn(() => null) }));
 
-vi.mock("../../content/claims/register.json", async () => {
+vi.mock("../../lib/trust/claims-slim.generated.json", async () => {
   const { sources } = await import("../../content/research/library/ai.json");
   const claims = sources.slice(0, 3).map((s, i) => ({
     wording: s.headline,

@@ -1,6 +1,6 @@
 import React from "react";
 import { connection } from "next/server";
-import { claims } from "../../content/claims/register.json";
+import { claims } from "../../lib/trust/claims-slim.generated.json";
 import state from "../../content/watch/state.json";
 import { httpsUrl, validDay } from "../../contracts/primitives";
 import type { Guide, GuideSource } from "../../lib/guides";

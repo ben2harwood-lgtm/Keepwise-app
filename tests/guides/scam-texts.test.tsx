@@ -7,7 +7,7 @@ import GuidesIndex from "../../app/guides/page";
 import robots from "../../app/robots";
 import sitemap, { sitemapPaths } from "../../app/sitemap";
 import { Mdx } from "../../components/Mdx";
-import { claims } from "../../content/claims/register.json";
+import { claims } from "../../lib/trust/claims-slim.generated.json";
 import * as drafts from "../../content/guides/scam-texts";
 import { getGuide, guidesForArea } from "../../lib/guides";
 
