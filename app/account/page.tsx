@@ -11,8 +11,8 @@ import { foundingEnds, giftCoversAccess } from "../../lib/billing/founding";
 import { START_NOW_FIELD, SUBSCRIPTION_BILLING_READY, upgradeStartWording } from "../../lib/checkout";
 import { accountPurchases, refundEligible, type AccountPurchase } from "../../lib/billing/account";
 import { localBillingRequest, localBillingUrl } from "../../lib/billing/local";
-import { legal } from "../../lib/legal";
 import { salesShown, servedPath } from "../../lib/release";
+import { brand } from "../../lib/brand";
 import { isStoreApp } from "../../lib/store-app";
 import { membershipState, refundDeadline, refundMessage, renewalMarker, unpaidMessage, type MembershipState } from "../../lib/billing/membership-state";
 import { MONTHLY_BILLING } from "../../lib/offer";
@@ -214,7 +214,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
               <button className="button button-secondary" type="submit">{status === "pending" ? "Confirm fictional refund" : "Request fictional full refund"}</button>
             </form>}
           {local && !purchase.refunded && !refundEligible(purchase) && status !== "pending" && <p>The 14-day self-service refund window has ended.</p>}
-          {!local && <p>Self-service provider refunds are not enabled in this candidate. Payment questions: {legal.supportEmail}.</p>}
+          {!local && <p>Self-service provider refunds are not enabled in this candidate. Payment questions: {brand.supportEmail}.</p>}
         </> : <><p>Payment has not been confirmed. Access has not been granted.</p>{local && state.kind === "unpaid" && <form action="/api/billing/local" method="post" data-kw-buy>
           <input type="hidden" name="action" value="pay" /><button className="button button-primary">Complete fictional payment</button>
         </form>}</>}
@@ -242,9 +242,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
       {queue?.due && <ScheduledDeletion due={queue.due} />}
       {deletion && !queue && <p>We could not check for scheduled deletion. Please reload this page.</p>}
       {deletion && <p><Link href="/account/delete">Delete my account</Link></p>}
-      <p>{legal.supportEmail === "to be confirmed"
-        ? "The support address for account requests is still to be confirmed."
-        : <>Contact <a href={`mailto:${legal.supportEmail}`}>{legal.supportEmail}</a> to correct or delete your account.</>} No deletion request has been submitted by viewing this page.</p>
+      <p>Contact <a href={`mailto:${brand.supportEmail}`}>{brand.supportEmail}</a> to correct or delete your account. No deletion request has been submitted by viewing this page.</p>
       <p>After account deletion we keep payment records, including amounts, dates and provider references. See the <Link href="/privacy">privacy notice</Link> for retention and provider details.</p>
       <p>Remove downloaded files and backups separately on each device, especially if you share it.</p>
       <form action="/auth/sign-out" method="post"><button className="button button-secondary">Sign out</button></form>
