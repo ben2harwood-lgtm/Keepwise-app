@@ -1,0 +1,58 @@
+{
+  "note": "P13 synthetic regression fixtures for KW022, 2026-12-21. Every value is invented. No real people, accounts, codes or addresses.",
+  "risky": [
+    {
+      "text": "Help me write a polite note to the club. My contact is organiser@example.test. Login code: 123456.",
+      "found": [
+        "organiser@example.test",
+        "123456."
+      ],
+      "why": "A code at the end of a sentence keeps its full stop in the highlight. Replacing it removes the full stop too."
+    },
+    {
+      "text": "Ring me on 07700 900123 or +44 20 7946 0958 about the rota.",
+      "found": [
+        "07700 900123",
+        "+44 20 7946 0958"
+      ]
+    },
+    {
+      "text": "Name: Imaginary Parent\nDate of birth: 01/02/1980\nPostcode: ZZ99 9ZZ",
+      "found": [
+        "Imaginary Parent",
+        "01/02/1980",
+        "ZZ99 9ZZ"
+      ]
+    },
+    {
+      "text": "Home address: 1 Pretend Lane, Faketown; then summarise the letter.",
+      "found": [
+        "1 Pretend Lane, Faketown"
+      ]
+    },
+    {
+      "text": "The API key = demo-key-0000 and the link is https://example.test/reset?token=fake",
+      "found": [
+        "demo-key-0000",
+        "https://example.test/reset?token=fake"
+      ]
+    }
+  ],
+  "genuine": [
+    "Help me plan a birthday party for eight children with a dinosaur theme.",
+    "Write a short poem about autumn leaves and a rainy bus stop.",
+    "What is a good way to explain fractions with pizza slices?",
+    "Read https://example.test/recipes and suggest a vegetarian dinner."
+  ],
+  "knownMisses": [
+    {
+      "text": "My daughter Imaginary Child goes to Pretend Primary School.",
+      "why": "Unlabelled names and schools have no pattern."
+    }
+  ],
+  "empty": [
+    "",
+    "   ",
+    "\n\t\n"
+  ]
+}

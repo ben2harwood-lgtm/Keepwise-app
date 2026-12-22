@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import matter from "gray-matter";
+import { parseFrontmatter } from "./frontmatter";
 import { allContent } from "./content";
 import { allBlocks, loadBlock } from "./blocks/registry";
 import { contentHash } from "./blocks/publish";
@@ -31,7 +31,7 @@ function readExact(file: string): string | null {
 }
 function observation(id: string): ObservedSource {
   const raw = readExact(id);
-  const parsed = raw !== null && id.endsWith(".mdx") ? matter(raw) : null;
+  const parsed = raw !== null && id.endsWith(".mdx") ? parseFrontmatter(raw) : null;
   return {
     id, fileHash: raw === null ? null : contentHash(raw), version: null,
     bodyHash: parsed ? contentHash(parsed.content) : null,
@@ -65,7 +65,7 @@ export function observeContentVersions(asOf: Date): { sources: ObservedSource[];
   const loaded = allContent();
   for (const file of contentFiles("content")) {
     const raw = readExact(file)!;
-    const parsed = matter(raw);
+    const parsed = parseFrontmatter(raw);
     const slug = parsed.data.slug ?? path.basename(file, ".mdx");
     // Existing loader owns the content identities and body semantics. Refuse stale/ambiguous mappings.
     const docs = loaded.filter(doc => doc.slug === slug && doc.body === parsed.content);

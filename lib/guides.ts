@@ -1,9 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
-import matter from "gray-matter";
 import { publishedScamTexts } from "../content/guides/scam-texts";
 import { readRecord, text, validDay } from "../contracts/primitives";
 import { byType, type ContentDoc } from "./content";
+import { parseFrontmatter } from "./frontmatter";
 import { getArea, type TopicArea } from "./topics/areas";
 
 /**
@@ -33,7 +33,7 @@ const GUIDES_DIR = path.join(process.cwd(), "content", "guides");
 
 function extras(slug: string): Pick<Guide, "kind" | "areaSlug" | "sourceLinks" | "deviceTest"> {
   const file = path.join(GUIDES_DIR, `${slug}.mdx`);
-  const data = fs.existsSync(file) ? matter(fs.readFileSync(file, "utf8")).data : {};
+  const data = fs.existsSync(file) ? parseFrontmatter(fs.readFileSync(file, "utf8")).data : {};
   const links = Array.isArray(data.sourceLinks) ? data.sourceLinks : [];
   return {
     kind: typeof data.kind === "string" ? data.kind : "Guide",

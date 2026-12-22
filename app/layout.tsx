@@ -9,7 +9,8 @@ import { brand } from "@/lib/brand";
 import { Analytics } from "@/components/Analytics";
 import { PreviewBanner } from "@/components/PreviewBanner";
 import { OfflineReading } from "@/components/OfflineReading";
-import { APP_OFFLINE_PAGES, appOfflineEnabled, manifestPath, pwaEnabled } from "@/lib/pwa/config";
+import { appOfflineEnabled } from "@/lib/pwa/app-offline";
+import { APP_OFFLINE_PAGES, manifestPath, pwaEnabled } from "@/lib/pwa/config";
 
 export const metadata: Metadata = {
   ...(pwaEnabled() ? { manifest: manifestPath } : {}),
