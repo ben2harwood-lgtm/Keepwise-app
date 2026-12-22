@@ -23,7 +23,7 @@ export function WhoDoesWhat({ map, plan }: { map: HouseholdMap; plan: Plan }) {
   const undecided = open.filter((a) => !a.owner || !team.some((p) => p.id === a.owner));
   return <section className={styles.glass} aria-labelledby="who-does-what">
     <h2 id="who-does-what" className={styles.h2}>Who does what</h2>
-    <p className={styles.muted}>{team.length > 1 ? "Agree who takes each action, then pick their name on it. Everyone can still see the whole plan."
+    <p className={styles.muted}>{team.length > 1 ? "Agree who takes each action, then choose them on it. Choosing someone doesn’t hide anything on the plan."
       : "Pick an action to take on, so it’s clear what’s yours and what’s still to decide."}</p>
     {share}
     <ul className={styles.list}>
@@ -45,7 +45,7 @@ export function WhoDoesWhat({ map, plan }: { map: HouseholdMap; plan: Plan }) {
  */
 export function HouseholdRecord({ map, plan }: { map: HouseholdMap; plan: Plan }) {
   const { label, viewer } = useViewer(map);
-  const { shared } = usePageFlags();
+  const { shared, pausedHere, clearedHere } = usePageFlags();
   const titles = new Map(plan.actions.map((a) => [a.key, a.title]));
   const rows: { day: string; text: string }[] = [
     ...logEntries(map).flatMap((entry) => {
@@ -60,10 +60,11 @@ export function HouseholdRecord({ map, plan }: { map: HouseholdMap; plan: Plan }
   const ordered = rows.map((row, i) => ({ ...row, i })).sort((a, b) => b.day.localeCompare(a.day) || a.i - b.i).slice(0, MAX_LOG);
   return <section aria-labelledby="household-record">
     <h2 id="household-record" className={styles.h2}>Your household record</h2>
-    <p className={styles.muted}>{shared
+    {/* A plan that was shared holds other adults' marks, also while sharing is off here. */}
+    <p className={styles.muted}>{shared || pausedHere || clearedHere
       ? "What was marked done and decided on the shared plan, newest day first (the order within a day isn’t kept). It doesn’t say which adult marked it. It records what was marked, not anything KeepWise has checked on your devices."
-      : "What you’ve marked done and decided here, newest day first (the order within a day isn’t kept). It records what you marked, not anything KeepWise has checked on your devices."}</p>
-    {ordered.length === 0 ? <p>Nothing marked yet. When you mark an action done or agree who’s doing it, it shows here.</p>
+      : "What was marked done and decided on this plan, newest day first (the order within a day isn’t kept). It records what was marked, not anything KeepWise has checked on your devices."}</p>
+    {ordered.length === 0 ? <p>Nothing marked yet. Most actions you mark done, and who’s doing them, show here.</p>
       : <details className={styles.glass}>
         <summary><strong>Recent entries</strong> ({ordered.length})</summary>
         <ul className={styles.list}>{ordered.map((row) => <li key={`${row.i}`}>

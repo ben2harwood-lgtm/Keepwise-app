@@ -5,7 +5,7 @@ import { getCourses, getTools, getMemberSchema } from "../../../lib/member/conte
 import { MemberFrame } from "../../../lib/member/ui";
 import { HouseholdApp } from "../../../components/household/HouseholdApp";
 import { HouseholdSync } from "../../../components/sync/HouseholdSync";
-import { syncLive, syncPaused } from "../../../lib/sync/switch";
+import { sharingSite } from "../../../lib/sync/switch";
 import { shouldServe } from "../../../lib/launch";
 import { childCardShown } from "../../../lib/household/kids";
 import { HouseholdWithSlices } from "../../../features/household-data/ui/household-with-slices";
@@ -20,14 +20,14 @@ export default async function HouseholdPage() {
   await requireLibraryAccess();
   const schema = getMemberSchema();
   const courses = getCourses().map(({ id, title, lessons }) => ({ id, title, lessons: lessons.map(({ title }) => ({ title })) }));
-  const syncOn = syncLive();
+  const site = sharingSite();
   const tools = getTools().map(({ id, title }) => ({ id, title }));
   const recheck = await yearlyRecheckData();
   return <MemberFrame title="Your household">
-    <SavedOnPhone copy={offlinePlanCopy()} syncOn={syncOn} />
+    <SavedOnPhone copy={offlinePlanCopy()} syncOn={site === "live"} />
     <StorageNotice baseSchema={schema} markKept={markPlanKept} restoreHref="#backup" />
-    <HouseholdSync baseSchema={schema} enabled={syncOn} />
-    <HouseholdApp baseSchema={schema} syncOn={syncOn} syncPaused={syncPaused()} corrections={shouldServe("/trust/corrections", process.env.LAUNCH_ALL)}
+    <HouseholdSync baseSchema={schema} enabled={site === "live"} />
+    <HouseholdApp baseSchema={schema} site={site} corrections={shouldServe("/trust/corrections", process.env.LAUNCH_ALL)}
       childCard={childCardShown()} />
     {recheck && <YearlyRecheckCard baseSchema={schema} changed={recheck.changed} email={recheck.email} />}
     <h2 style={{ marginTop: "var(--kw-space-8)" }}>Everything else saved in this browser</h2>

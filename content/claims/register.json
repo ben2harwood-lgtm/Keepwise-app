@@ -41862,6 +41862,534 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
+      "id": "CLM-7825",
+      "wording": "For each child: when their age band was last confirmed, where their phone charges and when it was last replaced, the school’s AI and device rules, spending rules, and whether they live across two homes.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/sync/details.ts, lib/sync/client.ts (new_details hold), lib/household/approval.mjs (notice group opens the notice lines and the wave 3 features together); tests/sync/new-details.test.ts, tests/household/dashboard-release.test.tsx. Checked against the code: /mnt/project-files/dashboard/wording/data-table-v2.md.",
+      "scope": "Privacy notice and sharing screens for the member tools and the newer child details on the household map. Shown only when every row in the notice group is approved.",
+      "owner": "KW-352/sharing-details",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7826",
+      "wording": "This browser has new child details that weren’t on the list when sharing started, so it holds them back until you agree. Read what’s new on this page first.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/sync/details.ts, lib/sync/client.ts (new_details hold), lib/household/approval.mjs (notice group opens the notice lines and the wave 3 features together); tests/sync/new-details.test.ts, tests/household/dashboard-release.test.tsx. Checked against the code: /mnt/project-files/dashboard/wording/data-table-v2.md.",
+      "scope": "Privacy notice and sharing screens for the member tools and the newer child details on the household map. Shown only when every row in the notice group is approved.",
+      "owner": "KW-352/sharing-details",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7827",
+      "wording": "This browser has new child details to share that weren’t on the list when sharing started, so it holds them back until you agree. Open Sharing to read what’s new.",
+      "sources": [
+        "components/sync/HouseholdSync.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/sync/details.ts, lib/sync/client.ts (new_details hold), lib/household/approval.mjs (notice group opens the notice lines and the wave 3 features together); tests/sync/new-details.test.ts, tests/household/dashboard-release.test.tsx. Checked against the code: /mnt/project-files/dashboard/wording/data-table-v2.md.",
+      "scope": "Privacy notice and sharing screens for the member tools and the newer child details on the household map. Shown only when every row in the notice group is approved.",
+      "owner": "KW-352/sharing-details",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7828",
+      "wording": "New child details on your plan",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/sync/details.ts, lib/sync/client.ts (new_details hold), lib/household/approval.mjs (notice group opens the notice lines and the wave 3 features together); tests/sync/new-details.test.ts, tests/household/dashboard-release.test.tsx. Checked against the code: /mnt/project-files/dashboard/wording/data-table-v2.md.",
+      "scope": "Privacy notice and sharing screens for the member tools and the newer child details on the household map. Shown only when every row in the notice group is approved.",
+      "owner": "KW-352/sharing-details",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7829",
+      "wording": "The list of what other adults see has changed since this browser started sharing. This browser won’t send any of the new or changed child details below until you agree. If you agree, every approved adult will see all of these:",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/sync/details.ts, lib/sync/client.ts (new_details hold), lib/household/approval.mjs (notice group opens the notice lines and the wave 3 features together); tests/sync/new-details.test.ts, tests/household/dashboard-release.test.tsx. Checked against the code: /mnt/project-files/dashboard/wording/data-table-v2.md.",
+      "scope": "Privacy notice and sharing screens for the member tools and the newer child details on the household map. Shown only when every row in the notice group is approved.",
+      "owner": "KW-352/sharing-details",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7830",
+      "wording": "If you’d rather not share the school rules, spending rules or two-homes choices, set them back to “Not answered yet” or “One home” on the Household page.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/sync/details.ts, lib/sync/client.ts (new_details hold), lib/household/approval.mjs (notice group opens the notice lines and the wave 3 features together); tests/sync/new-details.test.ts, tests/household/dashboard-release.test.tsx. Checked against the code: /mnt/project-files/dashboard/wording/data-table-v2.md.",
+      "scope": "Privacy notice and sharing screens for the member tools and the newer child details on the household map. Shown only when every row in the notice group is approved.",
+      "owner": "KW-352/sharing-details",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7831",
+      "wording": "Share these details",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/sync/details.ts, lib/sync/client.ts (new_details hold), lib/household/approval.mjs (notice group opens the notice lines and the wave 3 features together); tests/sync/new-details.test.ts, tests/household/dashboard-release.test.tsx. Checked against the code: /mnt/project-files/dashboard/wording/data-table-v2.md.",
+      "scope": "Privacy notice and sharing screens for the member tools and the newer child details on the household map. Shown only when every row in the notice group is approved.",
+      "owner": "KW-352/sharing-details",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7832",
+      "wording": "The new details are now on the shared plan.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/sync/details.ts, lib/sync/client.ts (new_details hold), lib/household/approval.mjs (notice group opens the notice lines and the wave 3 features together); tests/sync/new-details.test.ts, tests/household/dashboard-release.test.tsx. Checked against the code: /mnt/project-files/dashboard/wording/data-table-v2.md.",
+      "scope": "Privacy notice and sharing screens for the member tools and the newer child details on the household map. Shown only when every row in the notice group is approved.",
+      "owner": "KW-352/sharing-details",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-3851",
+      "wording": "The household’s plan then replaces any household plan in this browser.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/sync/client.ts restoreWithCode (base: null, so the first sync takes the household's plan in place of this browser's); tests/sync/details-states.test.ts.",
+      "scope": "Recovery-code form on the sharing screen. Shown only once sharing is open, which needs every row in the notice group approved.",
+      "owner": "KW-352/sharing-details",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-3852",
+      "wording": "We couldn’t confirm whether the new details reached the shared plan, so they may already be there.",
+      "sources": [
+        "lib/sync/problems.ts"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/sync/client.ts agreeToNewDetails (agree_unconfirmed once the plan has gone out and the reply was lost or sharing stopped meanwhile); tests/sync/details-states.test.ts S12b.",
+      "scope": "Sharing screen, after pressing Share these details. Shown only once sharing is open, which needs every row in the notice group approved.",
+      "owner": "KW-352/sharing-details",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-3853",
+      "wording": "We couldn’t reach sharing just now, so we can’t confirm whether anything changed. Use Check again before you try a second time.",
+      "sources": [
+        "lib/sync/problems.ts"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "components/sync/SharingApp.tsx say(): the line for any failure without its own message. A request may have reached the server before its reply was lost, so the line doesn't say nothing was sent or changed.",
+      "scope": "Sharing screen, after an action or a check fails without a more specific message. Shown only once sharing is open, which needs every row in the notice group approved.",
+      "owner": "KW-352/sharing-details",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-3854",
+      "wording": "The shared plan couldn’t be read here, so this browser didn’t use it.",
+      "sources": [
+        "lib/sync/problems.ts"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/sync/client.ts openContents and readContents throw record_rejected before the plan they read is merged, shown or sent; tests/sync/cleared.test.ts (a record that can't be opened).",
+      "scope": "Sharing screen, when the household's plan arrives but can't be opened or read in this browser. Shown only once sharing is open, which needs every row in the notice group approved.",
+      "owner": "KW-352/sharing-details",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-3855",
+      "wording": "That didn’t go ahead, so nothing changed. Use Check again before you try a second time.",
+      "sources": [
+        "lib/sync/problems.ts"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/sync/client.ts openContents and readContents throw record_rejected before the plan they read is merged, shown or sent; tests/sync/cleared.test.ts (a record that can't be opened).",
+      "scope": "Sharing screen, when the household's plan arrives but can't be opened or read in this browser. Shown only once sharing is open, which needs every row in the notice group approved.",
+      "owner": "KW-352/sharing-details",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-3856",
+      "wording": "The shared plan didn’t take this browser’s changes, so they are kept in this browser. Check the Sharing page.",
+      "sources": [
+        "lib/sync/problems.ts"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/sync/client.ts openContents and readContents throw record_rejected before the plan they read is merged, shown or sent; tests/sync/cleared.test.ts (a record that can't be opened).",
+      "scope": "Sharing screen, when the household's plan arrives but can't be opened or read in this browser. Shown only once sharing is open, which needs every row in the notice group approved.",
+      "owner": "KW-352/sharing-details",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-3857",
+      "wording": "Another window on this browser changed sharing at the same time, so this wasn’t saved. Try again.",
+      "sources": [
+        "lib/sync/problems.ts"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/sync/client.ts openContents and readContents throw record_rejected before the plan they read is merged, shown or sent; tests/sync/cleared.test.ts (a record that can't be opened).",
+      "scope": "Sharing screen, when the household's plan arrives but can't be opened or read in this browser. Shown only once sharing is open, which needs every row in the notice group approved.",
+      "owner": "KW-352/sharing-details",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-3858",
+      "wording": "The household took the change, but sharing was stopped on this browser at the same moment. Check from a browser that still shares.",
+      "sources": [
+        "lib/sync/problems.ts"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/sync/client.ts openContents and readContents throw record_rejected before the plan they read is merged, shown or sent; tests/sync/cleared.test.ts (a record that can't be opened).",
+      "scope": "Sharing screen, when the household's plan arrives but can't be opened or read in this browser. Shown only once sharing is open, which needs every row in the notice group approved.",
+      "owner": "KW-352/sharing-details",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-3859",
+      "wording": "This browser is no longer in the household, so this didn’t go ahead.",
+      "sources": [
+        "lib/sync/problems.ts"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/sync/client.ts openContents and readContents throw record_rejected before the plan they read is merged, shown or sent; tests/sync/cleared.test.ts (a record that can't be opened).",
+      "scope": "Sharing screen, when the household's plan arrives but can't be opened or read in this browser. Shown only once sharing is open, which needs every row in the notice group approved.",
+      "owner": "KW-352/sharing-details",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-3860",
+      "wording": "That request changed, so this browser didn’t approve it. Check the code again.",
+      "sources": [
+        "lib/sync/problems.ts"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/sync/client.ts openContents and readContents throw record_rejected before the plan they read is merged, shown or sent; tests/sync/cleared.test.ts (a record that can't be opened).",
+      "scope": "Sharing screen, when the household's plan arrives but can't be opened or read in this browser. Shown only once sharing is open, which needs every row in the notice group approved.",
+      "owner": "KW-352/sharing-details",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-3861",
+      "wording": "This browser didn’t use the household’s key, because the numbers didn’t match or the key has changed. Ask the adult who approved you to check again.",
+      "sources": [
+        "lib/sync/problems.ts"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/sync/client.ts openContents and readContents throw record_rejected before the plan they read is merged, shown or sent; tests/sync/cleared.test.ts (a record that can't be opened).",
+      "scope": "Sharing screen, when the household's plan arrives but can't be opened or read in this browser. Shown only once sharing is open, which needs every row in the notice group approved.",
+      "owner": "KW-352/sharing-details",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-3862",
+      "wording": "Your household plan is now too large to share, so the shared plan didn’t take this browser’s changes. They are kept in this browser.",
+      "sources": [
+        "lib/sync/problems.ts"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/sync/client.ts openContents and readContents throw record_rejected before the plan they read is merged, shown or sent; tests/sync/cleared.test.ts (a record that can't be opened).",
+      "scope": "Sharing screen, when the household's plan arrives but can't be opened or read in this browser. Shown only once sharing is open, which needs every row in the notice group approved.",
+      "owner": "KW-352/sharing-details",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-3863",
+      "wording": "This browser isn’t in the household on our server, so this didn’t go ahead. Check below whether this browser still shares.",
+      "sources": [
+        "lib/sync/problems.ts"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/sync/client.ts openContents and readContents throw record_rejected before the plan they read is merged, shown or sent; tests/sync/cleared.test.ts (a record that can't be opened).",
+      "scope": "Sharing screen, when the household's plan arrives but can't be opened or read in this browser. Shown only once sharing is open, which needs every row in the notice group approved.",
+      "owner": "KW-352/sharing-details",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-3864",
+      "wording": "Some child details on this browser can’t be shared yet, so this browser holds them back. Your changes are kept in this browser.",
+      "sources": [
+        "lib/sync/problems.ts"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/sync/client.ts openContents and readContents throw record_rejected before the plan they read is merged, shown or sent; tests/sync/cleared.test.ts (a record that can't be opened).",
+      "scope": "Sharing screen, when the household's plan arrives but can't be opened or read in this browser. Shown only once sharing is open, which needs every row in the notice group approved.",
+      "owner": "KW-352/sharing-details",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-3865",
+      "wording": "This browser isn’t in the household on our server, so its changes weren’t taken. Check the Sharing page.",
+      "sources": [
+        "lib/sync/problems.ts"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/sync/client.ts openContents and readContents throw record_rejected before the plan they read is merged, shown or sent; tests/sync/cleared.test.ts (a record that can't be opened).",
+      "scope": "Sharing screen, when the household's plan arrives but can't be opened or read in this browser. Shown only once sharing is open, which needs every row in the notice group approved.",
+      "owner": "KW-352/sharing-details",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-3866",
+      "wording": "The plan was cleared in this browser while this ran, so this browser kept no sharing keys.",
+      "sources": [
+        "lib/sync/problems.ts"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/sync/client.ts openContents and readContents throw record_rejected before the plan they read is merged, shown or sent; tests/sync/cleared.test.ts (a record that can't be opened).",
+      "scope": "Sharing screen, when the household's plan arrives but can't be opened or read in this browser. Shown only once sharing is open, which needs every row in the notice group approved.",
+      "owner": "KW-352/sharing-details",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-3867",
+      "wording": "That worked, but we couldn’t check sharing again just now. Use Check again.",
+      "sources": [
+        "lib/sync/problems.ts"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/sync/client.ts openContents and readContents throw record_rejected before the plan they read is merged, shown or sent; tests/sync/cleared.test.ts (a record that can't be opened).",
+      "scope": "Sharing screen, when the household's plan arrives but can't be opened or read in this browser. Shown only once sharing is open, which needs every row in the notice group approved.",
+      "owner": "KW-352/sharing-details",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-3868",
+      "wording": "Another window on this browser is busy with sharing, or the household kept changing, so this didn’t finish. Try again in a moment.",
+      "sources": [
+        "lib/sync/problems.ts"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/sync/client.ts openContents and readContents throw record_rejected before the plan they read is merged, shown or sent; tests/sync/cleared.test.ts (a record that can't be opened).",
+      "scope": "Sharing screen, when the household's plan arrives but can't be opened or read in this browser. Shown only once sharing is open, which needs every row in the notice group approved.",
+      "owner": "KW-352/sharing-details",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-3869",
+      "wording": "The household changed while this browser was being added, so it wasn’t added. Try again.",
+      "sources": [
+        "lib/sync/problems.ts"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/sync/client.ts openContents and readContents throw record_rejected before the plan they read is merged, shown or sent; tests/sync/cleared.test.ts (a record that can't be opened).",
+      "scope": "Sharing screen, when the household's plan arrives but can't be opened or read in this browser. Shown only once sharing is open, which needs every row in the notice group approved.",
+      "owner": "KW-352/sharing-details",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-3870",
+      "wording": "The household took a change from this browser, but sharing was stopped on this browser at the same moment. Check the Sharing page.",
+      "sources": [
+        "lib/sync/problems.ts"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/sync/client.ts openContents and readContents throw record_rejected before the plan they read is merged, shown or sent; tests/sync/cleared.test.ts (a record that can't be opened).",
+      "scope": "Sharing screen, when the household's plan arrives but can't be opened or read in this browser. Shown only once sharing is open, which needs every row in the notice group approved.",
+      "owner": "KW-352/sharing-details",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-3871",
+      "wording": "We couldn’t confirm the last sync, so your changes may or may not have reached the other adults. They are kept in this browser, and if it’s still sharing it will check again next time.",
+      "sources": [
+        "lib/sync/problems.ts"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/sync/client.ts openContents and readContents throw record_rejected before the plan they read is merged, shown or sent; tests/sync/cleared.test.ts (a record that can't be opened).",
+      "scope": "Sharing screen, when the household's plan arrives but can't be opened or read in this browser. Shown only once sharing is open, which needs every row in the notice group approved.",
+      "owner": "KW-352/sharing-details",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-3872",
+      "wording": "You can still stop sharing on this browser below.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/sync/client.ts openContents and readContents throw record_rejected before the plan they read is merged, shown or sent; tests/sync/cleared.test.ts (a record that can't be opened).",
+      "scope": "Sharing screen, when the household's plan arrives but can't be opened or read in this browser. Shown only once sharing is open, which needs every row in the notice group approved.",
+      "owner": "KW-352/sharing-details",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-3873",
+      "wording": "Every adult and browser that has access or is waiting to join, with a partly hidden email, each browser’s short code, and the date they joined or asked to join.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/sync/client.ts openContents and readContents throw record_rejected before the plan they read is merged, shown or sent; tests/sync/cleared.test.ts (a record that can't be opened).",
+      "scope": "Sharing screen, when the household's plan arrives but can't be opened or read in this browser. Shown only once sharing is open, which needs every row in the notice group approved.",
+      "owner": "KW-352/sharing-details",
+      "status": "withdrawn",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-3874",
+      "wording": "If an adult’s member library access comes from the household, they see the date it runs until, but not whose membership it is.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/sync/client.ts openContents and readContents throw record_rejected before the plan they read is merged, shown or sent; tests/sync/cleared.test.ts (a record that can't be opened).",
+      "scope": "Sharing screen, when the household's plan arrives but can't be opened or read in this browser. Shown only once sharing is open, which needs every row in the notice group approved.",
+      "owner": "KW-352/sharing-details",
+      "status": "withdrawn",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-3875",
+      "wording": "Adults approved later, by you or by anyone else in the household, will see all of this too.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/sync/client.ts openContents and readContents throw record_rejected before the plan they read is merged, shown or sent; tests/sync/cleared.test.ts (a record that can't be opened).",
+      "scope": "Sharing screen, when the household's plan arrives but can't be opened or read in this browser. Shown only once sharing is open, which needs every row in the notice group approved.",
+      "owner": "KW-352/sharing-details",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
       "id": "CLM-3635",
       "wording": "Use a different phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to the scammer.",
       "sources": [
@@ -42076,6 +42604,266 @@
       "status": "pending-ben",
       "withdrawWhen": "WebKit changes the seven-day rule, the cookie changes, or the wording or behaviour changes.",
       "fixedParts": []
+    },
+    {
+      "id": "CLM-3636",
+      "wording": "A simple page for an older relative: what to do if something feels wrong, and who they check with. Show it on their tablet or print it for the fridge.",
+      "sources": [
+        "components/household/MapHome.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/RelativeView.tsx (and MapHome.tsx for the entry section); the view opens only when every row in the relative group is approved (lib/household/approval.mjs). Emergency lines reuse Ben's approved /first-hour and /emergency wording where it exists.",
+      "scope": "Relative's large-type view and printout on the household map. Adult-held.",
+      "owner": "KW-352/relative",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Large-type view",
+        "Open your large-type view",
+        "Open the view for"
+      ]
+    },
+    {
+      "id": "CLM-3637",
+      "wording": "Your large-type view. Keep it on your tablet or print it for the fridge.",
+      "sources": [
+        "components/household/RelativeView.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/RelativeView.tsx (and MapHome.tsx for the entry section); the view opens only when every row in the relative group is approved (lib/household/approval.mjs). Emergency lines reuse Ben's approved /first-hour and /emergency wording where it exists.",
+      "scope": "Relative's large-type view and printout on the household map. Adult-held.",
+      "owner": "KW-352/relative",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Back to the map",
+        "Print it"
+      ]
+    },
+    {
+      "id": "CLM-3638",
+      "wording": "Show it on their tablet or print it for the fridge.",
+      "sources": [
+        "components/household/RelativeView.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/RelativeView.tsx (and MapHome.tsx for the entry section); the view opens only when every row in the relative group is approved (lib/household/approval.mjs). Emergency lines reuse Ben's approved /first-hour and /emergency wording where it exists.",
+      "scope": "Relative's large-type view and printout on the household map. Adult-held.",
+      "owner": "KW-352/relative",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Large-type view for",
+        "On the map, you check with",
+        "On your map, they check with"
+      ]
+    },
+    {
+      "id": "CLM-3639",
+      "wording": "Write names and numbers on the printout by hand. We only record the day you practise.",
+      "sources": [
+        "components/household/RelativeView.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/RelativeView.tsx (and MapHome.tsx for the entry section); the view opens only when every row in the relative group is approved (lib/household/approval.mjs). Emergency lines reuse Ben's approved /first-hour and /emergency wording where it exists.",
+      "scope": "Relative's large-type view and printout on the household map. Adult-held.",
+      "owner": "KW-352/relative",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-3640",
+      "wording": "If a call, text or message feels wrong",
+      "sources": [
+        "components/household/RelativeView.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/RelativeView.tsx (and MapHome.tsx for the entry section); the view opens only when every row in the relative group is approved (lib/household/approval.mjs). Emergency lines reuse Ben's approved /first-hour and /emergency wording where it exists.",
+      "scope": "Relative's large-type view and printout on the household map. Adult-held.",
+      "owner": "KW-352/relative",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": []
+    },
+    {
+      "id": "CLM-3641",
+      "wording": "Anyone real will wait while you check.",
+      "sources": [
+        "components/household/RelativeView.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/RelativeView.tsx (and MapHome.tsx for the entry section); the view opens only when every row in the relative group is approved (lib/household/approval.mjs). Emergency lines reuse Ben's approved /first-hour and /emergency wording where it exists.",
+      "scope": "Relative's large-type view and printout on the household map. Adult-held.",
+      "owner": "KW-352/relative",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Stop."
+      ]
+    },
+    {
+      "id": "CLM-3642",
+      "wording": "Never share a code or a password, and never move money because someone asks.",
+      "sources": [
+        "components/household/RelativeView.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/RelativeView.tsx (and MapHome.tsx for the entry section); the view opens only when every row in the relative group is approved (lib/household/approval.mjs). Emergency lines reuse Ben's approved /first-hour and /emergency wording where it exists.",
+      "scope": "Relative's large-type view and printout on the household map. Adult-held.",
+      "owner": "KW-352/relative",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Hang up, or don’t reply."
+      ]
+    },
+    {
+      "id": "CLM-3643",
+      "wording": "Ignore any number they give you, even if they sound right or know our word.",
+      "sources": [
+        "components/household/RelativeView.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/RelativeView.tsx (and MapHome.tsx for the entry section); the view opens only when every row in the relative group is approved (lib/household/approval.mjs). Emergency lines reuse Ben's approved /first-hour and /emergency wording where it exists.",
+      "scope": "Relative's large-type view and printout on the household map. Adult-held.",
+      "owner": "KW-352/relative",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Call back on a number you already know."
+      ]
+    },
+    {
+      "id": "CLM-3644",
+      "wording": "Call the person below before you do anything. Nobody minds being asked.",
+      "sources": [
+        "components/household/RelativeView.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/RelativeView.tsx (and MapHome.tsx for the entry section); the view opens only when every row in the relative group is approved (lib/household/approval.mjs). Emergency lines reuse Ben's approved /first-hour and /emergency wording where it exists.",
+      "scope": "Relative's large-type view and printout on the household map. Adult-held.",
+      "owner": "KW-352/relative",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Not sure? Ask first."
+      ]
+    },
+    {
+      "id": "CLM-3645",
+      "wording": "Callback practice",
+      "sources": [
+        "components/household/RelativeView.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/RelativeView.tsx (and MapHome.tsx for the entry section); the view opens only when every row in the relative group is approved (lib/household/approval.mjs). Emergency lines reuse Ben's approved /first-hour and /emergency wording where it exists.",
+      "scope": "Relative's large-type view and printout on the household map. Adult-held.",
+      "owner": "KW-352/relative",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Practised together on"
+      ]
+    },
+    {
+      "id": "CLM-3646",
+      "wording": "Numbers to write in by hand",
+      "sources": [
+        "components/household/RelativeView.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/RelativeView.tsx (and MapHome.tsx for the entry section); the view opens only when every row in the relative group is approved (lib/household/approval.mjs). Emergency lines reuse Ben's approved /first-hour and /emergency wording where it exists.",
+      "scope": "Relative's large-type view and printout on the household map. Adult-held.",
+      "owner": "KW-352/relative",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "I check with",
+        "Someone outside the household",
+        "Write a name and number here"
+      ]
+    },
+    {
+      "id": "CLM-3647",
+      "wording": "Our family word: ask them for it. Never say it first.",
+      "sources": [
+        "components/household/RelativeView.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/RelativeView.tsx (and MapHome.tsx for the entry section); the view opens only when every row in the relative group is approved (lib/household/approval.mjs). Emergency lines reuse Ben's approved /first-hour and /emergency wording where it exists.",
+      "scope": "Relative's large-type view and printout on the household map. Adult-held.",
+      "owner": "KW-352/relative",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": []
+    },
+    {
+      "id": "CLM-3648",
+      "wording": "Worried about your bank? Use a different phone if you can. Call your bank on the number on your card or statement, or dial 159 yourself.",
+      "sources": [
+        "components/household/RelativeView.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/RelativeView.tsx (and MapHome.tsx for the entry section); the view opens only when every row in the relative group is approved (lib/household/approval.mjs). Emergency lines reuse Ben's approved /first-hour and /emergency wording where it exists.",
+      "scope": "Relative's large-type view and printout on the household map. Adult-held.",
+      "owner": "KW-352/relative",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-3649",
+      "wording": "Report a scam to Report Fraud (formerly Action Fraud) on 0300 123 2040 (England, Wales, NI). In Scotland, report to Police Scotland on 101.",
+      "sources": [
+        "components/household/RelativeView.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/RelativeView.tsx (and MapHome.tsx for the entry section); the view opens only when every row in the relative group is approved (lib/household/approval.mjs). Emergency lines reuse Ben's approved /first-hour and /emergency wording where it exists.",
+      "scope": "Relative's large-type view and printout on the household map. Adult-held.",
+      "owner": "KW-352/relative",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
       "id": "CLM-7600",
