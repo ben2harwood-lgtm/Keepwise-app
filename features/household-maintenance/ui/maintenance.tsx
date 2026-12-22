@@ -110,6 +110,6 @@ export function Maintenance({ baseSchema, notices, consultations }: {
     </section>
     <p>Goal and quiet preferences are saved in this browser. Session marks last for this page visit.</p>
     <p><Link prefetch={false} href="/library/x/household-home">Open the household action record</Link> ·{" "}
-      <Link prefetch={false} href="/library/x/household-data">Manage saved household choices</Link></p>
+      <Link prefetch={false} href="/library/household#backup">Manage saved household choices</Link></p>
   </>;
 }
