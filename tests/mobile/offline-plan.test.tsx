@@ -261,7 +261,7 @@ it("offline, the Plan tab opens the saved household plan instead of the family d
   expect(readFileSync("components/StoreTabs.tsx", "utf8")).toMatch(/label === "Plan" && !disabled \? openPlan/);
 });
 
-it("app rollback: with the app flag off, the app drops the worker and its copies and tells the home no plan is saved", async () => {
+it("app rollback: with both flags off, the app drops the worker and its copies and tells the home no plan is saved", async () => {
   const { OfflineReading } = await import("@/components/OfflineReading");
   const unregister = vi.fn(async () => true);
   const { register, serviceWorker } = serviceWorkers();
@@ -273,11 +273,30 @@ it("app rollback: with the app flag off, the app drops the worker and its copies
   vi.stubGlobal("caches", { match, keys: async () => [...names], delete: vi.fn(async (name: string) => names.splice(names.indexOf(name), 1).length > 0) });
   const setPlanSaved = vi.fn(async () => {});
   appWindow({ setPlanSaved });
-  // Even while the web flag is still on.
-  renderToStaticMarkup(<OfflineReading web={true} app={[]} />);
+  renderToStaticMarkup(<OfflineReading web={false} app={[]} />);
   await vi.waitFor(() => expect(names).toEqual(["someone-else"]));
   expect(unregister).toHaveBeenCalled();
   expect(register).not.toHaveBeenCalled();
+  await vi.waitFor(() => expect(setPlanSaved).toHaveBeenCalledWith({ saved: false }));
+  expect(setPlanSaved).not.toHaveBeenCalledWith({ saved: true });
+});
+
+
+it("app rollback with the web flag still on: the app drops only its member copies, keeps the worker and the public course copies, and tells the home no plan is saved", async () => {
+  const { OfflineReading } = await import("@/components/OfflineReading");
+  const unregister = vi.fn(async () => true);
+  const { register, serviceWorker } = serviceWorkers();
+  const registrations = [{ active: { scriptURL: origin + "/kw-offline.js" }, unregister }];
+  vi.stubGlobal("navigator", { userAgent: APP, serviceWorker: Object.assign(serviceWorker, { getRegistrations: async () => registrations }) });
+  vi.stubGlobal("location", new URL(origin + "/library/household"));
+  const names = ["kw-offline-app-v1", "kw-offline-v1", "someone-else"];
+  const match = vi.fn(async () => null);
+  vi.stubGlobal("caches", { match, keys: async () => [...names], delete: vi.fn(async (name: string) => names.splice(names.indexOf(name), 1).length > 0) });
+  const setPlanSaved = vi.fn(async () => {});
+  appWindow({ setPlanSaved });
+  renderToStaticMarkup(<OfflineReading web={true} app={[]} />);
+  await vi.waitFor(() => expect(names).toEqual(["kw-offline-v1", "someone-else"]));
+  expect(unregister).not.toHaveBeenCalled();
   await vi.waitFor(() => expect(setPlanSaved).toHaveBeenCalledWith({ saved: false }));
   expect(setPlanSaved).not.toHaveBeenCalledWith({ saved: true });
 });

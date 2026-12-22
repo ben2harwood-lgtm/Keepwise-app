@@ -49,6 +49,12 @@ export function OfflineReading({ web = true, app = [] }: { web?: boolean; app?: 
     // Web rollback (KW161): with the web flag off, a browser that installed the worker earlier drops it,
     // even while the app flag keeps the worker script live for the apps.
     // Likewise inside the app with the app flag off (KEEPWISE_APP_OFFLINE rollback), even while the web flag is on.
+    // In the app with the web flag still on, the worker also keeps A6's public course sessions (CourseOffline
+    // registers it there), so an app-flag rollback drops only the app's member copies and leaves the worker.
+    if (inApp && !app.length && web) {
+      if (typeof caches !== "undefined") void caches.delete(APP_CACHE).catch(() => {});
+      return;
+    }
     if (inApp ? !app.length : !web) {
       void retireWorker();
       return;
