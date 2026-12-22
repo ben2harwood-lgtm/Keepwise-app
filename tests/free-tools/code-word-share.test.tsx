@@ -15,7 +15,7 @@ afterEach(() => {
 it.each([undefined, "0", "true", "1"])("gates sharing and the exact join route together (%s)", async flag => {
   vi.stubEnv("NEXT_PUBLIC_CODE_WORD_SHARE", flag);
   const enabled = flag === "1";
-  const { middleware } = await import("../../middleware");
+  const { serve: middleware } = await import("../../middleware");
   const { default: Builder } = await import("../../app/code-word/page");
   const { LAUNCH_PATHS, EXACT_ONLY } = await import("../../lib/launch");
   const { sitemapPaths } = await import("../../app/sitemap");

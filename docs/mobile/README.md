@@ -123,6 +123,9 @@ fails closed:
    first paint even when Android injects the guard after load. Keep `data-kw-commitment` on the member's
    own renewal or receipt sentence only. Never wrap a paid receipt link in a buy marker.
 
+On Account, the server leaves the amounts of past payments out for the apps. Their dates and status, the renewal price and
+terms, cancelling, refunds and the receipt links stay.
+
 Before the first submission, walk the app signed out and signed in: no sales offers or buy buttons. Check existing renewals and receipts.
 
 ## Sign-in that stays and course resume (A6)

@@ -54,7 +54,7 @@ function accountFixture(start: string) {
     cancellation_details: { comment: null as string | null },
     items: { object: "list", has_more: false, data: [{ current_period_end: Date.parse(end) / 1000, quantity: 1, price: recurringPrice("price_test", amount, "year") }] } };
   const user = { id: "adult", email, hasPaidPurchase: true, isCurrent: true, isAdmin: false };
-  vi.mocked(getAdultSession).mockResolvedValue({ status: "authenticated", expiresAt: Date.now() / 1000 + 3600, user });
+  vi.mocked(getAdultSession).mockResolvedValue({ status: "authenticated", signedInAt: Math.floor(Date.now() / 1000), expiresAt: Date.now() / 1000 + 3600, user });
   const from = (table: string) => ({ select: () => ({ eq: () => {
     if (table === "users") return { single: () => ({ data: { id: user.id, auth_subject: sub.auth_subject }, error: null }) };
     if (table === "billing_intents") return { data: [{

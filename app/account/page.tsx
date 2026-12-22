@@ -78,7 +78,7 @@ function Membership({ sub, state, progress, canUpgrade, queued, storeApp }: {
       <input type="hidden" name="action" value="end-now" />
       <button className="button button-primary" type="submit">Finish cancelling payment</button>
     </form>}
-    {sub.payments.some(payment => !payment.renewal) && <p><Link href={`/account/receipt?purchase=${sub.intentId}`}>View and print your first receipt</Link></p>}
+    {sub.payments.some(payment => !payment.renewal) && <p><Link prefetch={false} href={`/account/receipt?purchase=${sub.intentId}`}>View and print your first receipt</Link></p>}
     {sub.payments.length > 0 && <h3>Payments</h3>}
     <ul>{sub.payments.map((payment) => {
       const refund = paymentRefund(payment, now);
@@ -88,7 +88,7 @@ function Membership({ sub, state, progress, canUpgrade, queued, storeApp }: {
       const unfinished = !payment.refunded && !refund.right && (state.kind === "ended" || state.kind === "refunded") && Number.isFinite(ended) &&
         ended >= Date.parse(payment.paidAt) && paymentRefund(payment, new Date(ended)).right !== null;
       return <li key={payment.invoice}>
-        <p>{gbpPence(payment.amountPence)} on {ukDay(payment.paidAt)}{payment.invoice === sub.upgradeInvoice ? ", Family Plus upgrade" : payment.renewal ? ", renewal" : `, first ${plans[sub.checkoutPlan ?? sub.plan].interval}`}. {payment.refunded ? "Refunded." : ""}</p>
+        <p>{storeApp ? "Paid" : gbpPence(payment.amountPence)} on {ukDay(payment.paidAt)}{payment.invoice === sub.upgradeInvoice ? ", Family Plus upgrade" : payment.renewal ? ", renewal" : `, first ${plans[sub.checkoutPlan ?? sub.plan].interval}`}. {payment.refunded ? "Refunded." : ""}</p>
         {!payment.refunded && refund.statutory && <p>Legal cancellation deadline – {refundDeadline(refund.statutory)}.</p>}
         {!payment.refunded && (!refund.right || !payment.cancelInfoAt) && <p>{refundMessage(payment)}</p>}
         {refund.right && refund.until && <form action="/api/account/membership" method="post">
@@ -108,7 +108,7 @@ function Membership({ sub, state, progress, canUpgrade, queued, storeApp }: {
 export default async function AccountPage(props: { searchParams?: Promise<{ result?: string }> }) {
   const searchParams = await props.searchParams;
   const session = await getAdultSession();
-  if (session.status !== "authenticated") redirect("/sign-in");
+  if (session.status !== "authenticated") redirect(searchParams?.result === "still-signed-in" ? "/sign-in?reason=still-signed-in&next=/account" : "/sign-in");
   let purchases: AccountPurchase[] = []; let unavailable = false; let membership: MemberSubscription | null = null;
   const deletion = servedPath("/account/delete");
   const accountDb = deletion && getDb();
@@ -137,7 +137,8 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
   const local = Boolean(localBillingUrl());
   const purchase = purchases.find(p => membership ? p.id === membership.intentId : p.tier === "system");
   const state = membershipState(session.user, membership, { purchase, endedNow: !!progress });
-  const storeApp = membership !== null && isStoreApp((await headers()).get("user-agent"));
+  // The store apps leave past payment amounts out. The renewal price and receipts stay (docs/mobile/README.md).
+  const storeApp = (membership !== null || purchases.length > 0) && isStoreApp((await headers()).get("user-agent"));
   // A covered adult can still manage their own previous subscription. Never borrow the payer's controls.
   const own = membership && state.source === "covered"
     ? membershipState(session.user, membership, { purchase, own: true, endedNow: !!progress }) : state;
@@ -175,9 +176,9 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
     {result && Object.prototype.hasOwnProperty.call(progressNotes, result) && <p role="status">{progressNotes[result]}</p>}
     {(unavailable || result === "held" || unconfirmed || (result === "ended" && !progress)) && <p role="status">We could not confirm this request. No success is recorded here. Reload your account before trying again.</p>}
     <div className={styles.actions}>
-      <p><Link href="/library">{state.kind === "waiting" && state.source !== "covered" ? "Check your confirmation" : "Open your membership"}</Link></p>
-      {SUBSCRIPTION_BILLING_READY && salesShown() && <p data-kw-buy><Link href="/gift">Give a membership or use a gift code</Link></p>}
-      <p><Link href="/library/emails">Choose your emails</Link></p>
+      <p><Link prefetch={false} href="/library">{state.kind === "waiting" && state.source !== "covered" ? "Check your confirmation" : "Open your membership"}</Link></p>
+      {SUBSCRIPTION_BILLING_READY && salesShown() && <p data-kw-buy><Link prefetch={false} href="/gift">Give a membership or use a gift code</Link></p>}
+      <p><Link prefetch={false} href="/library/emails">Choose your emails</Link></p>
     </div>
     {membership && <Membership sub={membership} state={own} progress={progress} storeApp={storeApp}
       queued={!!queue?.due} canUpgrade={!queue?.due && !unavailable && !session.user.viaHousehold && session.user.isCurrent && session.user.hasPaidPurchase && searchParams?.result !== "upgrading"} />}
@@ -185,13 +186,13 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
     {session.user.viaGift && session.user.accessEndsAt && giftCoversAccess(session.user.accessEndsAt, founding) &&
       <p>Your gift covers library access until {ukDay(session.user.accessEndsAt)}. It does not renew.</p>}
     {!unavailable && state.kind === "unpaid" && !membership && !purchases.some(p => p.tier === "gift" && p.paid_at) && <p>{unpaidMessage()}
-      {purchases.length === 0 && salesShown() && <span data-kw-buy> <Link href="/checkout/system">See the membership</Link>.</span>}</p>}
+      {purchases.length === 0 && salesShown() && <span data-kw-buy> <Link prefetch={false} href="/checkout/system">See the membership</Link>.</span>}</p>}
     {await Promise.all(purchases.map(async purchase => {
       if (purchase.tier === "gift") return <article className="card" key={purchase.id} data-kw-buy={purchase.paid_at ? undefined : true}>
         <h2>Gift membership</h2>
-        <p>{gbp(purchase.amount_pence / 100)} · {purchase.refunded ? "Refunded" : purchase.paid_at ? "Paid" : "Payment not confirmed"}</p>
-        {purchase.paid_at && <p><Link href={`/account/receipt?purchase=${purchase.id}`}>View and print receipt</Link></p>}
-        {SUBSCRIPTION_BILLING_READY && salesShown() && !purchase.refunded && <Link data-kw-buy href="/gift">Manage your gifts</Link>}
+        <p>{!storeApp && <>{gbp(purchase.amount_pence / 100)} · </>}{purchase.refunded ? "Refunded" : purchase.paid_at ? "Paid" : "Payment not confirmed"}</p>
+        {purchase.paid_at && <p><Link prefetch={false} href={`/account/receipt?purchase=${purchase.id}`}>View and print receipt</Link></p>}
+        {SUBSCRIPTION_BILLING_READY && salesShown() && !purchase.refunded && <Link prefetch={false} data-kw-buy href="/gift">Manage your gifts</Link>}
       </article>;
       let status = purchase.refunded ? "confirmed" : "none";
       let refundUnavailable = false;
@@ -201,9 +202,9 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
       }
       return <article className="card" key={purchase.id}>
         <h2>{purchase.tier === "system" ? "Household membership" : "Renewal"}</h2>
-        <p data-kw-buy={purchase.paid_at ? undefined : true}>{gbp(purchase.amount_pence / 100)} {purchase.currency}</p>
+        {!storeApp && <p data-kw-buy={purchase.paid_at ? undefined : true}>{gbp(purchase.amount_pence / 100)} {purchase.currency}</p>}
         <p>Purchase reference: {purchase.id}</p>
-        {purchase.paid_at ? <><p><Link href={`/account/receipt?purchase=${purchase.id}`}>View and print receipt</Link></p><p>Paid: {ukDay(purchase.paid_at)}. Stored paid-through date: {ukDay(purchase.period_end)}.</p>
+        {purchase.paid_at ? <><p><Link prefetch={false} href={`/account/receipt?purchase=${purchase.id}`}>View and print receipt</Link></p><p>Paid: {ukDay(purchase.paid_at)}. Stored paid-through date: {ukDay(purchase.period_end)}.</p>
           {!purchase.refunded && !membership && <p>{refundMessage(purchase.paid_at)}</p>}
           {purchase.refunded && <p>Refund confirmed. This purchase no longer grants membership access.</p>}
           {status === "pending" && <p role="status">Your refund request has been submitted and is pending. Membership closes when the refund is confirmed.</p>}
@@ -234,18 +235,22 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
       <h2>Privacy controls</h2>
       <h3>Account download</h3>
       <p><a href="/api/account/export">Download account and purchase details</a> (JSON). The file includes your email, purchases, subscriptions, invoice payments and refunds. Amounts are in pence. If you have used a Founding Families invitation, it also includes your free-year record.</p>
-      <h3>First Phone on this browser</h3>
-      <p>Signing out leaves saved plans and progress in this browser. Anyone using the same browser profile may see them. Remove downloaded copies separately.</p>
-      <p>Your household answers and plan stay in your browser. <Link href="/plan">Open your plan</Link> to download or clear your answers. Keep a copy before clearing browser data. On a shared browser, check whose answers are saved before downloading or clearing them.</p>
+      <h3>Saved plans and progress on this browser</h3>
+      <p>While you’re signed in, anyone using this browser can see your saved plans and progress. Signing out clears them from this browser, so download a copy first if you want to keep them. Remove downloaded copies separately.</p>
+      <p>Your household answers and plan stay in your browser. <Link prefetch={false} href="/plan">Open your plan</Link> to download or clear your answers.{session.user.isCurrent && <> Download your household map from <Link prefetch={false} href="/library/household">Household</Link>.</>} Keep a copy before clearing browser data. On a shared browser, check whose answers are saved before downloading or clearing them.</p>
       <BrowserPrivacy />
       <h3>Account correction or deletion</h3>
       {queue?.due && <ScheduledDeletion due={queue.due} />}
       {deletion && !queue && <p>We could not check for scheduled deletion. Please reload this page.</p>}
-      {deletion && <p><Link href="/account/delete">Delete my account</Link></p>}
+      {deletion && <p><Link prefetch={false} href="/account/delete">Delete my account</Link></p>}
       <p>Contact <a href={`mailto:${brand.supportEmail}`}>{brand.supportEmail}</a> to correct or delete your account. No deletion request has been submitted by viewing this page.</p>
       <p>After account deletion we keep payment records, including amounts, dates and provider references. See the <Link href="/privacy">privacy notice</Link> for retention and provider details.</p>
       <p>Remove downloaded files and backups separately on each device, especially if you share it.</p>
       <form action="/auth/sign-out" method="post"><button className="button button-secondary">Sign out</button></form>
+      <h3>Lost a phone, or signed in on a shared one?</h3>
+      {searchParams?.result === "still-signed-in" && <p role="status">We could not sign you out everywhere, so your other devices may still be signed in. Please try again.</p>}
+      <p>This signs you out on every phone, tablet and computer, including this one. It can’t remove plans saved on your other devices.</p>
+      <form action="/auth/sign-out-everywhere" method="post"><button className="button button-secondary">Sign out everywhere</button></form>
     </section>
   </div></main><SiteFooter /></>;
 }

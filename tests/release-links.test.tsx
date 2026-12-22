@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { NextRequest } from "next/server";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { getAdultSession } from "../lib/auth/session";
-import { middleware } from "../middleware";
+import { serve as middleware } from "../middleware";
 import { isLaunchPath, LAUNCH_PATHS, RENEWAL_PATH } from "../lib/launch";
 import { FREE_SITE_PATHS, FREE_SITE_PREFIXES, isFreeSitePath, servedPath } from "../lib/release";
 import { checkoutPath, SUBSCRIPTION_BILLING_READY } from "../lib/checkout";
@@ -41,7 +41,7 @@ vi.mock("next/navigation", async original => ({
   useRouter: () => ({ push: () => { throw new Error("Unexpected navigation while rendering"); } }),
 }));
 // Static R1 rendering includes the deletion page. This adult has no erasure receipt.
-vi.mock("next/headers", () => ({ cookies: async () => new Map() }));
+vi.mock("next/headers", () => ({ headers: async () => new Headers(), cookies: async () => new Map() }));
 vi.mock("../lib/auth/session", () => ({
   authConfigured: () => false,
   getAdultSession: vi.fn(async () => ({ status: "authenticated", user: { id: "adult", email: "adult@example.invalid", hasPaidPurchase: true } })),

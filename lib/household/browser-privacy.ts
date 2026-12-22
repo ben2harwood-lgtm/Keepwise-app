@@ -15,6 +15,10 @@ export const OWNER_KEY = "keepwise:member-owner:v1";
  */
 export const OFFLINE_KEY = "keepwise:member-offline:v1";
 const CLEARING = "clearing";
+/** When "Sign out everywhere" was pressed here. Unlike a plain sign-out it can fail, so nothing is cleared until the session has gone. */
+export const PENDING_KEY = "keepwise:sign-out-pending:v1";
+/** Longer than the server can take to answer. */
+export const PENDING_MS = 30_000;
 const owner = () => window.localStorage.getItem(OWNER_KEY);
 const inApp = () => typeof navigator !== "undefined" && isStoreApp(navigator.userAgent);
 type OfflinePass = { owner: string; expires: number; issued: number; seen: number };
@@ -103,6 +107,17 @@ export function beginSignOut() {
     if (owner()) window.localStorage.setItem(OWNER_KEY, CLEARING);
   } catch { /* Signing out at the server must still work. */ }
 }
+/** Lock this page now. If the answer never arrives, the next check clears this browser once the session has gone. */
+export function beginSignOutEverywhere() {
+  lockBrowser();
+  try {
+    if (owner()) window.localStorage.setItem(PENDING_KEY, String(Date.now()));
+  } catch { /* Signing out at the server must still work. */ }
+}
+/** The server said it could not sign out everywhere, so this browser keeps its plans. */
+export function signOutFailed() {
+  window.localStorage.removeItem(PENDING_KEY);
+}
 
 function checkBrowser() {
   if (locked || owner() !== (active?.owner ?? null) || (active && active.expires <= Date.now())) {
@@ -186,7 +201,8 @@ export async function openBrowser(check: CheckSession, choose: () => Promise<Cho
   // A server that says signed out, expired or no membership ends offline opening at once, whatever happens next.
   if (checked && account?.member !== true) rememberOffline(null);
   // An expired session is not a request to erase a returning adult's work.
-  if (!next && previous && previous !== CLEARING && !signedOut) return "expired" as const;
+  if (!next && previous && previous !== CLEARING && !signedOut &&
+      window.localStorage.getItem(PENDING_KEY) === null) return "expired" as const;
 
   let discard = previous !== null;
   if (!previous && next && await hasAnonymousChoices()) {
@@ -202,6 +218,9 @@ export async function openBrowser(check: CheckSession, choose: () => Promise<Cho
       if (next) window.localStorage.setItem(OWNER_KEY, next);
       else window.localStorage.removeItem(OWNER_KEY);
     }
+    // Still signed in: the sign-out may be on its way, or it failed and must not clear anything later.
+    const pressed = window.localStorage.getItem(PENDING_KEY);
+    if (pressed !== null && (previous !== next || !next || !(Date.now() - Number(pressed) < PENDING_MS))) signOutFailed();
     if (checked) rememberOffline(account);
     active = account;
     verify = check;

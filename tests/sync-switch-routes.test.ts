@@ -70,7 +70,7 @@ it("household library access is looked up only while sharing is live (same switc
 
 it("middleware lets /api/sync through while paused (leave only), and not when off, on the preview site or R0", async () => {
   const { NextRequest } = await import("next/server");
-  const { middleware } = await import("../middleware");
+  const { serve: middleware } = await import("../middleware");
   const status = (env: Record<string, string>) => {
     vi.unstubAllEnvs(); for (const [k, v] of Object.entries(env)) vi.stubEnv(k, v);
     const response = middleware(new NextRequest(`${ORIGIN}/api/sync`, { method: "POST" }));

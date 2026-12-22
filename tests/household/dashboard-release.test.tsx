@@ -2,7 +2,7 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
-import { middleware } from "../../middleware";
+import { serve as middleware } from "../../middleware";
 import { salesShown, servedPath } from "../../lib/release";
 import { releaseWalk } from "../../scripts/gate/release";
 import { checkRegister } from "../../scripts/claims-check.mjs";

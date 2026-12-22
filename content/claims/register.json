@@ -2219,7 +2219,7 @@
     },
     {
       "id": "CLM-180",
-      "wording": "Signing out leaves saved plans and progress in this browser. Anyone using the same browser profile may see them. Remove downloaded copies separately.",
+      "wording": "While you’re signed in, anyone using this browser can see your saved plans and progress. Signing out clears them from this browser, so download a copy first if you want to keep them. Remove downloaded copies separately.",
       "sources": [
         "app/account/page.tsx"
       ],
@@ -2227,13 +2227,13 @@
         "/account"
       ],
       "kind": "privacy",
-      "evidence": "app/auth/sign-out/route.ts clears session cookies. lib/member/browser.ts reads saved work from browser storage. tests/account-view.test.ts checks the warning.",
+      "evidence": "components/household/BrowserBoundary.tsx and lib/household/browser-privacy.ts clear the saved choices once sign-out finishes. Checked in a browser on 21 December 2026. tests/account-view.test.ts checks the line.",
       "scope": "Saved work in the same browser profile and copies downloaded by the adult. Shared-browser isolation still needs a two-adult walk.",
       "owner": "Team 2 Money, account and legal",
       "status": "approved",
       "approvedBy": "Ben",
-      "approvedOn": "2026-12-16",
-      "withdrawWhen": "Sign-out clears saved work or the browser stores it separately for each adult."
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "Sign-out stops clearing saved work, or the browser stores it separately for each adult."
     },
     {
       "id": "CLM-161",
@@ -14837,20 +14837,30 @@
       "evidence": "supabase/migrations/kws_erasure.sql retains financial rows. docs/launch/PROVIDER_RECORD.md requires evidence of removal after six years.",
       "scope": "KeepWise tax retention policy after account deletion. No claim that an automatic payment purge is running.",
       "owner": "Team 2",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The retained fields, period or tax purpose change."
     },
     {
       "id": "CLM-1041",
-      "wording": "Copies saved on your devices stay there.",
-      "sources": ["mobile/www/account-deletion.html", "app/account/delete/page.tsx"],
-      "surfaces": ["/account/delete", "account-deletion.html"],
+      "wording": "Deleting your account also clears the plans and progress saved in the browser or app you delete it in. Copies on your other devices and files you downloaded stay there, so remove those yourself. If you schedule deletion, or ask us to delete your account by email, nothing on your devices is cleared. Signing out on each one clears its saved plans.",
+      "sources": [
+        "lib/deletion-copies.ts",
+        "mobile/www/account-deletion.html"
+      ],
+      "surfaces": [
+        "/account/delete",
+        "account-deletion.html"
+      ],
       "kind": "privacy",
-      "evidence": "lib/account-erasure.ts removes server records. The offline page does not clear device storage.",
-      "scope": "Local copies on the user’s own devices after account deletion.",
+      "evidence": "tests/account-erasure.test.tsx and tests/household/browser-privacy.test.ts. A real deletion was walked in a browser against the local test stack on 22 December 2026.",
+      "scope": "Copies on devices after deleting an account at once, on a schedule or by email.",
       "owner": "Team 2",
-      "status": "pending-ben",
-      "withdrawWhen": "Account deletion starts removing local copies."
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "Deletion, or what signing out clears, changes, or Ben withdraws sign-off."
     },
     {
       "id": "CLM-1042",
@@ -14858,7 +14868,7 @@
       "sources": ["mobile/www/account-deletion.html"],
       "surfaces": ["account-deletion.html"],
       "kind": "access",
-      "evidence": "lib/brand.ts defaults to the chosen public address. tests/mobile/account-deletion.test.tsx compares Trust, Account, Delete and the bundled page.",
+      "evidence": "Ben approved these words on 22 December 2026. They stay pending here until the real-device check is done, because the register holds claims that wait for one. lib/brand.ts defaults to the chosen public address. tests/mobile/account-deletion.test.tsx compares Trust, Account, Delete and the bundled page.",
       "scope": "Support and account deletion requests. Inbox delivery and device checks are pending.",
       "owner": "Team 2",
       "status": "pending-ben",
@@ -14885,7 +14895,9 @@
       "evidence": "lib/brand.ts defaults to the chosen public address. tests/mobile/account-deletion.test.tsx compares Trust, Account, Delete and the bundled page.",
       "scope": "Support contact for corrections, deletion and reports on this page. Inbox delivery is pending.",
       "owner": "Team 2",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The contact address or deletion process changes."
     },
     {
@@ -19463,6 +19475,134 @@
       "withdrawWhen": "The page, terms, records kept or reminder windows change, or Ben withdraws sign-off."
     },
     {
+      "id": "CLM-5523",
+      "wording": "Keep me signed in on this device for up to 30 days. Leave this unticked on a device a child uses.",
+      "sources": [
+        "app/sign-in/page.tsx"
+      ],
+      "surfaces": [
+        "/sign-in"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/auth/renewal.ts. tests/session-renewal.test.ts and tests/auth-routes.test.ts; walked in a browser on 21 December 2026.",
+      "scope": "The box on the sign-in form. It starts unticked.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "How long a sign-in lasts, how it renews or what signing out does changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5524",
+      "wording": "Without the 30-day tick, you are signed out after an hour.",
+      "sources": [
+        "app/sign-in/page.tsx"
+      ],
+      "surfaces": [
+        "/sign-in"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/auth/renewal.ts. tests/session-renewal.test.ts and tests/auth-routes.test.ts; walked in a browser on 21 December 2026.",
+      "scope": "The small print under the sign-in form.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "How long a sign-in lasts, how it renews or what signing out does changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5525",
+      "wording": "To carry on, use a new sign-in email to confirm it’s you.",
+      "sources": [
+        "app/sign-in/page.tsx"
+      ],
+      "surfaces": [
+        "/sign-in"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/auth/renewal.ts. tests/session-renewal.test.ts and tests/auth-routes.test.ts; walked in a browser on 21 December 2026.",
+      "scope": "Shown when a member starts to pay more than an hour after their last emailed link or code.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "How long a sign-in lasts, how it renews or what signing out does changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5526",
+      "wording": "You are signed out on every device.",
+      "sources": [
+        "app/sign-in/page.tsx"
+      ],
+      "surfaces": [
+        "/sign-in"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/auth/renewal.ts. tests/session-renewal.test.ts and tests/auth-routes.test.ts; walked in a browser on 21 December 2026.",
+      "scope": "Shown after Sign out everywhere succeeds.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "How long a sign-in lasts, how it renews or what signing out does changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5527",
+      "wording": "This signs you out on every phone, tablet and computer, including this one. It can’t remove plans saved on your other devices.",
+      "sources": [
+        "app/account/page.tsx"
+      ],
+      "surfaces": [
+        "/account"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/auth/renewal.ts. tests/session-renewal.test.ts and tests/auth-routes.test.ts; walked in a browser on 21 December 2026.",
+      "scope": "Beside the Sign out everywhere button.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "How long a sign-in lasts, how it renews or what signing out does changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5528",
+      "wording": "We could not sign you out everywhere, so your other devices may still be signed in. Please try again.",
+      "sources": [
+        "app/account/page.tsx",
+        "app/sign-in/page.tsx"
+      ],
+      "surfaces": [
+        "/account",
+        "/sign-in"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/auth/renewal.ts. tests/session-renewal.test.ts and tests/auth-routes.test.ts; walked in a browser on 21 December 2026.",
+      "scope": "Shown when Sign out everywhere fails.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "How long a sign-in lasts, how it renews or what signing out does changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5529",
+      "wording": "Up to three more last ten minutes while you sign in. One checks that the sign-in finishes in the browser that asked for it, and one holds the email address you typed, so the code from the email works. These two are needed for signing in, so we do not ask before setting them. If you tick “Keep me signed in”, a third remembers that until you use the link or code, and then two more last for up to 30 days from your last emailed link or code. One renews your sign-in, and one stops an old sign-in coming back after you sign out. We set those three only if you tick the box. Signing out removes them, and “Sign out everywhere” in your account ends your sign-in on all your devices.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/auth/renewal.ts. tests/session-renewal.test.ts and tests/auth-routes.test.ts; walked in a browser on 21 December 2026.",
+      "scope": "The cookies section, for everyone with an account.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "How long a sign-in lasts, how it renews or what signing out does changes, or Ben withdraws sign-off."
+    },
+    {
       "id": "CLM-5530",
       "wording": "If you join as a Founding Family, we also email you for feedback and to tell you before your free year ends.",
       "sources": [
@@ -19479,6 +19619,243 @@
       "approvedBy": "Ben",
       "approvedOn": "2026-12-22",
       "withdrawWhen": "The page, terms, records kept or reminder windows change, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5531",
+      "wording": "Delete your KeepWise account",
+      "sources": [
+        "app/account/delete/page.tsx"
+      ],
+      "surfaces": [
+        "/account/delete"
+      ],
+      "kind": "access",
+      "evidence": "tests/account-erasure.test.tsx.",
+      "scope": "Heading and tab title, signed in or out.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The page, or what other adults can see, changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5532",
+      "wording": "This deletes your account for the KeepWise app on iPhone and Android and for keepwise.uk.",
+      "sources": [
+        "app/account/delete/page.tsx"
+      ],
+      "surfaces": [
+        "/account/delete"
+      ],
+      "kind": "privacy",
+      "evidence": "The website and store apps use one sign-in account. tests/account-erasure.test.tsx.",
+      "scope": "First line, before deletion is finished.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The page, or what other adults can see, changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5533",
+      "wording": "Every adult and browser that has access or has asked to join: a partly hidden email, a short code for the browser, whether it is approved or still waiting, and the date they joined or asked.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "kwsync_state in supabase/migrations/kwsync_household.sql returns these to every approved browser. tests/sync/what-is-shared.test.tsx.",
+      "scope": "Shown before starting, joining and approving.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The page, or what other adults can see, changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5534",
+      "wording": "If another adult gets into KeepWise through your membership, they can see the date it covers them until.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "membershipState in lib/billing/membership-state.ts tells a covered adult the date. tests/sync/what-is-shared.test.tsx.",
+      "scope": "Shown before starting, joining and approving.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The page, or what other adults can see, changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5535",
+      "wording": "Adults approved later will see all of this too, including about you, even if someone else approves them.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "kwsync_state in supabase/migrations/kwsync_household.sql returns these to every approved browser. tests/sync/what-is-shared.test.tsx.",
+      "scope": "Shown before starting, joining and approving.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The page, or what other adults can see, changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5536",
+      "wording": "When you ask, the adults already in the household will see your email (partly hidden), a short code for this browser and the date you asked.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "kwsync_state in supabase/migrations/kwsync_household.sql shows every approved browser each request's partly hidden email, date and public key, from which the short code is made.",
+      "scope": "Shown before asking to join.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The page, or what other adults can see, changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5537",
+      "wording": "They can already see your partly hidden email, a short code for this browser and when you asked.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "kwsync_state in supabase/migrations/kwsync_household.sql shows every approved browser each request's partly hidden email, date and public key, from which the short code is made.",
+      "scope": "Shown while waiting for approval.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The page, or what other adults can see, changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5538",
+      "wording": "Saved plans and progress on this browser",
+      "sources": [
+        "app/account/page.tsx"
+      ],
+      "surfaces": [
+        "/account"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/household/browser-privacy.ts clears both on sign-out. tests/household/browser-privacy.test.ts.",
+      "scope": "Heading. The next lines tell members where to download each plan.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The page, or what other adults can see, changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5539",
+      "wording": "This also cleared the plans and progress saved in this browser or app. Copies on your other devices and files you downloaded stay there, so remove those yourself. No email is sent.",
+      "sources": [
+        "lib/deletion-copies.ts"
+      ],
+      "surfaces": [
+        "/account/delete"
+      ],
+      "kind": "privacy",
+      "evidence": "tests/account-erasure.test.tsx and tests/household/browser-privacy.test.ts. A real deletion was walked in a browser against the local test stack on 22 December 2026.",
+      "scope": "Shown only once deletion has finished, on the address that clears this browser.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "Deletion, or what signing out clears, changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5540",
+      "wording": "If you share a household plan, your browsers are taken off our list, but the shared plan stays for any other approved adults. On your other browsers, and on all of them if you schedule deletion or ask us to delete your account by email, the plan and its keys stay until you sign out there, stop sharing there with “Also remove the household plan from this browser” ticked, or clear this site’s data there.",
+      "sources": [
+        "lib/deletion-copies.ts"
+      ],
+      "surfaces": [
+        "/account/delete"
+      ],
+      "kind": "privacy",
+      "evidence": "tests/account-erasure.test.tsx and tests/household/browser-privacy.test.ts. A real deletion was walked in a browser against the local test stack on 22 December 2026.",
+      "scope": "Shown before deletion while household sharing is on.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "Deletion, or what signing out clears, changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5541",
+      "wording": "Deleting your account removes your browsers from our server’s list and signs you out. It also clears the plan and its keys from the browser you delete it in. On your other browsers, and on all of them if you schedule deletion or ask us to delete your account by email, they stay until you sign out there, stop sharing there with “Also remove the household plan from this browser” ticked, or clear this site’s data there.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "tests/account-erasure.test.tsx and tests/household/browser-privacy.test.ts. A real deletion was walked in a browser against the local test stack on 22 December 2026.",
+      "scope": "Your rights, while household sharing is on.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "Deletion, or what signing out clears, changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5542",
+      "wording": "If you’ve deleted your account, or someone else uses this browser, you can clear them instead. This can’t be undone.",
+      "sources": [
+        "components/household/ClearSavedChoices.tsx"
+      ],
+      "surfaces": [
+        "/library",
+        "/plan",
+        "/start",
+        "/sign-in"
+      ],
+      "kind": "privacy",
+      "evidence": "tests/account-erasure.test.tsx and tests/household/browser-privacy.test.ts. A real deletion was walked in a browser against the local test stack on 22 December 2026.",
+      "scope": "Shown when saved plans are hidden because the session ended. The button beneath signs out, which clears them.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "Deletion, or what signing out clears, changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-2113",
+      "wording": "Deleting your account clears the plan and its keys only from the browser you delete it in. Leaving from your account page or another device, scheduling deletion or asking us to delete your account by email clears nothing on this one, so sign out here or clear this site’s data, above all on a shared computer.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "components/household/BrowserBoundary.tsx clears the browser on /account/delete?state=done and after a sign-out; lib/household/browser-privacy.ts clearSavedChoices also removes the sharing keys. Nothing reaches another device.",
+      "scope": "Household sharing section, only while sharing is on or paused.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "What sign-out or deletion clears changes, or Ben withdraws sign-off."
     },
     {
       "id": "CLM-3421",
@@ -23845,10 +24222,16 @@
     {
       "id": "CLM-820",
       "wording": "Deletion permanently removes your sign-in account, account email address and any households, questionnaires and plans we hold for you alone. Support emails you sent us and records held by our payment provider are handled separately under our privacy notice.",
-      "sources": ["mobile/www/account-deletion.html"],
-      "surfaces": ["account-deletion.html"],
+      "sources": [
+        "mobile/www/account-deletion.html",
+        "app/account/delete/page.tsx"
+      ],
+      "surfaces": [
+        "account-deletion.html",
+        "/account/delete"
+      ],
       "kind": "privacy",
-      "evidence": "lib/account-erasure.ts, supabase/migrations/kws_erasure.sql and the existing website confirmation describe the scope of erasure.",
+      "evidence": "Ben approved these words on 22 December 2026. They stay pending here until the real-device check is done, because the register holds claims that wait for one. lib/account-erasure.ts, supabase/migrations/kws_erasure.sql and the existing website confirmation describe the scope of erasure.",
       "scope": "Account deletion in the store apps and on the R1 website. Real-device checks pending.",
       "owner": "Team 2",
       "status": "pending-ben",

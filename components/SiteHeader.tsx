@@ -17,9 +17,9 @@ function NavigationLinks() {
       <Link href="/">Home</Link>
       <Link href="/what-you-get">What you get</Link>
       {sales && <Link href="/pricing" data-kw-buy="">Pricing</Link>}
-      {library && <Link href={library}>Library</Link>}
+      {library && <Link prefetch={false} href={library}>Library</Link>}
       <Link href="/checklist">Free checklist</Link>
-      {account && <Link href={account}>Your account</Link>}
+      {account && <Link prefetch={false} href={account}>Your account</Link>}
       {about && <Link href={about}>About</Link>}
       <Link href="/emergency">Emergency</Link>
       <Link className="button button-primary" href="/start">

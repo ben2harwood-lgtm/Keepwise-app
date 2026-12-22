@@ -3,15 +3,20 @@
 import { createHash } from "node:crypto";
 import { cookies } from "next/headers";
 import { SESSION_COOKIE } from "../auth/policy";
+import { RENEW_COOKIE, signedOutSince } from "../auth/renewal";
 import { getAdultSession } from "../auth/session";
 import { hasLibraryAccess } from "../access";
 import { OFFLINE_WINDOW_MS } from "./offline-window";
 
 /** No browser choices, email or account id cross this boundary. Never treat a failed check as sign-out. */
 export async function browserSession() {
-  if (!(await cookies()).has(SESSION_COOKIE)) return null;
+  const jar = await cookies();
+  // middleware.ts renews before this runs. A renewal cookie with no working session means the provider was down.
+  if (signedOutSince(jar)) return null;
+  const waiting = jar.has(RENEW_COOKIE);
+  if (!jar.has(SESSION_COOKIE) && !waiting) return null;
   const session = await getAdultSession();
-  if (session.status === "unavailable") throw new Error("Account check unavailable");
+  if (session.status === "unavailable" || (waiting && ["absent", "expired"].includes(session.status))) throw new Error("Account check unavailable");
   if (session.status !== "authenticated") return null;
   const tag = (purpose: string) => createHash("sha256").update(`keepwise:${purpose}:v1:${session.user.id}`).digest("base64");
   const expires = session.expiresAt * 1000;

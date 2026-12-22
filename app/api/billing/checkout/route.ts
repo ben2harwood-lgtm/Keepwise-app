@@ -1,4 +1,5 @@
 import { sameOriginPost, readAuthForm, AUTH_HEADERS, appOrigin } from "../../../../lib/auth/policy";
+import { PAY_FRESH_SECONDS, recentlyProved } from "../../../../lib/auth/renewal";
 import { getAdultSession } from "../../../../lib/auth/session";
 import { isOfferedPlan, plans } from "../../../../lib/pricing";
 import { checkoutPath, isCheckoutTier, prepareCheckout, databaseCheckoutIo, liveCheckoutAllowed, START_NOW_FIELD, START_NOW_VERSIONS, startNowWording, checkoutOpenNow } from "../../../../lib/checkout";
@@ -42,6 +43,7 @@ export async function POST(request: Request): Promise<Response> {
     const now = new Date();
     if (!Object.prototype.hasOwnProperty.call(START_NOW_VERSIONS, ticked)) return refused(refusal + "start");
     if (ticked !== startNowWording(now, plan).version || !checkoutOpenNow(now)) return refused(refusal + "changed");
+    if (!recentlyProved(session.signedInAt, PAY_FRESH_SECONDS)) return refused(`/sign-in?reason=pay&next=${encodeURIComponent(path)}`);
     let destination: string;
     try {
       destination = await prepareCheckout(tier, databaseCheckoutIo(db, session.user,
