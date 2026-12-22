@@ -981,3 +981,9 @@ export const findActivity = (track: string, activity: string) => {
 export function activityRoute(track: Track, activity: Activity): Route {
   return { id: track.route, name: track.name, ages: track.ages, how: track.how, steps: activity.practice };
 }
+
+/** The names a browser component needs to show progress, without the lesson text. */
+export interface TrackSummary { id: TrackId; name: string; band: Track["band"]; activities: { id: string; title: string; mission: string }[] }
+export const trackSummary = (t: Track): TrackSummary => ({
+  id: t.id, name: t.name, band: t.band, activities: t.activities.map((a) => ({ id: a.id, title: a.title, mission: a.mission.title })),
+});

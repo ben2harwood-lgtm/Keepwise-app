@@ -2,7 +2,7 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- plain links keep router code out of this client bundle (TBT budget, Team 8's finding). */
 /**
  * Academy progress on this device (Team 11). Reads the household map (Team 3) only to suggest tracks by age band,
- * and never changes it. Writes only the academy-progress slice, and only when "Mark this activity done" is pressed.
+ * and never changes it. Pages pass in track names and titles, so this bundle never carries the lesson text. Writes only the academy-progress slice, and only when "Mark this activity done" is pressed.
  */
 import React, { useMemo } from "react";
 import { sliceReaders } from "../../features/_shell/generated-state";
@@ -11,7 +11,7 @@ import { useMember } from "../../lib/member/browser";
 import type { MemberSchema } from "../../lib/member/types";
 import { SLICE, readHouseholdMap } from "../../lib/household/state";
 import { ACADEMY_SLICE, EMPTY_ACADEMY, doneIn, markActivity, readAcademyProgress, type AcademyProgress } from "../../lib/academy/progress";
-import { TRACKS } from "../../lib/academy/tracks";
+import type { TrackSummary } from "../../lib/academy/tracks";
 import styles from "./academy.module.css";
 
 function useAcademy(baseSchema: MemberSchema) {
@@ -32,13 +32,13 @@ function useAcademy(baseSchema: MemberSchema) {
 }
 
 /** Hub: which tracks fit the household, and how far each has got. */
-export function AcademyStatus({ baseSchema }: { baseSchema: MemberSchema }) {
+export function AcademyStatus({ baseSchema, tracks }: { baseSchema: MemberSchema; tracks: TrackSummary[] }) {
   const { ready, progress, map, save, message } = useAcademy(baseSchema);
   const [confirm, setConfirm] = React.useState(false);
   if (!ready) return <p className={styles.small} aria-busy="true">Checking this browser for your progress…</p>;
   const bands = new Set(map?.people.filter((p) => p.role === "child").map((p) => p.ageBand) ?? []);
-  const suggested = TRACKS.filter((t) => t.band && bands.has(t.band));
-  const started = TRACKS.filter((t) => doneIn(progress, t.id) > 0);
+  const suggested = tracks.filter((t) => t.band && bands.has(t.band));
+  const started = tracks.filter((t) => doneIn(progress, t.id) > 0);
   return <div className={styles.small} aria-live="polite">
     {suggested.length > 0
       ? <p style={{ margin: 0 }}>From your household map: {suggested.map((t, i) => <React.Fragment key={t.id}>{i ? ", " : ""}<a href={`/library/academy/${t.id}`}>{t.name}</a></React.Fragment>)}, and <a href="/library/academy/adults">For adults</a>.</p>
@@ -56,17 +56,16 @@ export function AcademyStatus({ baseSchema }: { baseSchema: MemberSchema }) {
 }
 
 /** One mission for the chosen track. Replaying never clears a completion mark. */
-export function TrackStatus({ baseSchema, track }: { baseSchema: MemberSchema; track: string }) {
+export function TrackStatus({ baseSchema, track: t }: { baseSchema: MemberSchema; track: TrackSummary }) {
   const { ready, progress } = useAcademy(baseSchema);
-  const t = TRACKS.find((x) => x.id === track);
-  if (!t) return null;
+  const track = t.id;
   const completed = t.activities.filter((a) => progress.done[`${track}/${a.id}`]);
   const next = t.activities.find((a) => !progress.done[`${track}/${a.id}`]);
   const suggested = next ?? t.activities[0];
   return <section className={styles.glass} aria-labelledby="suggested-mission" aria-live="polite">
     <h2 id="suggested-mission" className={styles.h2}>Your mission</h2>
     <a className={`button button-primary ${styles.button}`} href={`/library/academy/${track}/${suggested.id}#mission`}>
-      {next ? "Start" : "Try again"} · {suggested.mission.title}
+      {next ? "Start" : "Try again"} · {suggested.mission}
     </a>
     {ready && <p className={styles.small} style={{ marginBottom: 0 }}>
       {!next ? "Every activity in this track is done." : completed.length === 0 ? "Nothing marked done yet in this track."
