@@ -1,0 +1,63 @@
+{
+  "topic": "ai-literacy",
+  "appliesTo": "Young children in lab studies and small classes, school pupils, and adults, mainly in the United States, Hong Kong and the UK. Many children's studies are about voice assistants from before today's chatbots, and we read abstracts only.",
+  "answers": [
+    {
+      "heading": "Do children understand what AI is?",
+      "certainty": "limited",
+      "why": "Small studies and lab experiments, mostly about voice assistants before today's chatbots. A review pooling experiments found older children trusted technology more, but results varied a lot between studies.",
+      "text": "Often not. Most primary-age children in a Scottish study overestimated how clever voice assistants are and didn't understand what happens to their data, and younger children often saw them as partly alive. As children get older they trust technology more for facts, while still preferring people for personal things.",
+      "claims": [
+        "andries-2023-children-understanding-ai-1",
+        "xu-2020-children-perceptions-conversational-agents-1",
+        "druga-2017-children-perceive-voice-assistants-1",
+        "cao-2026-children-trust-technology-meta-1",
+        "cao-2026-children-trust-technology-meta-2",
+        "girouard-hallam-2022-voice-assistant-trust-1"
+      ]
+    },
+    {
+      "heading": "Do people trust AI more than they should?",
+      "certainty": "limited",
+      "why": "Several separate experiments agree, but they were with adults and with AI models that have since changed. One was co-written by researchers at an AI company.",
+      "text": "Often, in adult studies. Chatbots made up facts and tended to agree with users over the truth, yet people overestimated how accurate AI answers were, trusted longer explanations more, and followed AI advice even against the facts in front of them. People who knew less about AI were keener to use it. In one experiment, though, explanations that were easy to check reduced blind reliance.",
+      "claims": [
+        "dahl-2024-ai-legal-hallucinations-1",
+        "dahl-2024-ai-legal-hallucinations-2",
+        "mrinank-2024-ai-sycophancy-1",
+        "mrinank-2024-ai-sycophancy-2",
+        "steyvers-2025-ai-calibration-gap-1",
+        "steyvers-2025-ai-calibration-gap-2",
+        "klingbeil-2024-overreliance-ai-advice-1",
+        "vasconcelos-2023-explanations-reduce-overreliance-1",
+        "jakesch-2023-opinionated-ai-writing-assistant-1",
+        "tully-2025-lower-ai-literacy-receptivity-1"
+      ]
+    },
+    {
+      "heading": "Does teaching children about AI work?",
+      "certainty": "limited",
+      "why": "The AI lessons studied were small and mostly had no comparison group. The source-checking trial was in one US district, and the digital skills review relied on snapshot surveys.",
+      "text": "Too early to say for AI lessons. Small classroom projects suggest children can learn what AI is and question it, but reviews found hardly any programmes checked whether pupils really understood. Wider information skills have better support: teenagers taught to check sources judged online content better in a US trial, and teenagers with stronger digital skills reported more benefits online, along with more exposure to risks but not clearly more harm.",
+      "claims": [
+        "casal-otero-2023-ai-literacy-k12-1",
+        "su-2023-ai-literacy-early-years-1",
+        "su-2023-ai-literacy-early-years-2",
+        "williams-2023-ai-ethics-middle-school-1",
+        "ng-2022-ai-literacy-story-writing-1",
+        "ali-2021-middle-school-generative-ai-literacy-1",
+        "wineburg-2022-lateral-reading-1",
+        "livingstone-2023-digital-skills-outcomes-review-1",
+        "livingstone-2023-digital-skills-outcomes-review-2"
+      ]
+    }
+  ],
+  "uncertainty": "Nobody has tested whether teaching children about AI changes how they actually use chatbots or how far they trust them. Researchers don't yet agree on what AI literacy should cover.",
+  "forYou": {
+    "text": "Next time your child uses a chatbot or voice assistant, check one of its answers together against another source, and talk about how it can sound sure and still be wrong.",
+    "why": "In adult studies, AI tools made things up and agreed with users over the truth, while people trusted them more than they should. Checking sources helped teenagers judge online content in a US trial."
+  },
+  "changeMind": "Trials in schools that compare AI lessons with ordinary teaching and measure what children do with chatbots afterwards, and fresh tests of how often current AI tools get things wrong.",
+  "checkedOn": "2026-12-21",
+  "register": "CLM-6421"
+}

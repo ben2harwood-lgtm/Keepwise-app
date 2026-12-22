@@ -154,7 +154,7 @@ describe("rendered native controls and evidence limits", () => {
   it("keeps queries out of transport, storage and URLs and preserves guarded library navigation", () => {
     const source = readFileSync("components/PlatformExplorer.tsx", "utf8");
     expect(source).not.toMatch(/\b(?:fetch|track|localStorage|sessionStorage|URLSearchParams|useSearchParams|useRouter|console)\b|window\.|document\.|onSubmit|<form\b/);
-    expect(source).toContain('import type { PlatformCatalogueEntry }');
+    expect(source).toMatch(/import type \{ PlatformCatalogueEntry\b/);
     const page = readFileSync("app/library/page.tsx", "utf8");
     const lockedReturn = 'if (!(await canAccessLibrary())) return <LibraryLocked returned={searchParams?.checkout === "returned"} />;';
     expect(page).toContain(lockedReturn);
@@ -164,7 +164,7 @@ describe("rendered native controls and evidence limits", () => {
     expect(page).toContain("AGE_BANDS.map");
     const index = readFileSync("app/library/platforms/page.tsx", "utf8");
     expect(index).toContain("await requireLibraryAccess();");
-    expect(index.indexOf("await requireLibraryAccess();")).toBeLessThan(index.indexOf("catalogue={getPlatformCatalogue()}"));
-    expect(index).toContain("<PlatformExplorer catalogue={getPlatformCatalogue()} indexPage />");
+    expect(index.indexOf("await requireLibraryAccess();")).toBeLessThan(index.indexOf("catalogue={catalogue()}"));
+    expect(index).toContain("<PlatformExplorer catalogue={catalogue()} indexPage />");
   });
 });

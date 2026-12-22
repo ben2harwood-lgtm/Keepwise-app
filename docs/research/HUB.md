@@ -25,3 +25,9 @@ big-question digests and their rules stay as in `DESIGN.md`.
 - Semantic tokens only (`Hub.module.css`); serif display uses the system serif stack, no web font.
 
 Mockup: https://claude.ai/artifact/9qRUafnER8mWmStCNr222K
+
+## Topic briefs (21 Dec 2026)
+
+Topics without an older digest get a written brief in `content/research/briefs/<topic>.json` (type `TopicBrief`, `lib/research/briefs.ts`). A brief is the short answer, where findings differ, what it means for your family, what nobody can say yet and what would change the summary. It cites only library claims filed under its topic and holds no figures (figures stay in the study cards).
+
+Every line a brief shows sits in one register entry (`register`, CLM-6400 to CLM-6430). The topic page shows a brief only when that entry is approved for `/research` and holds every line, the same rule as the study cards. `checkBriefs()` (tests/research/briefs.test.ts) enforces claims, certainty-or-kind, no figures, held terms and register lines. Held topics never get a brief.

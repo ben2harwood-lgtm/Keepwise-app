@@ -18,9 +18,31 @@ The sharing rows describe the enabled flow. The checker stays off in store build
 | Family check-in reminder (off, monthly, every 3 months) as a local notification, no server | yes | yes | `www/app.js`, `www/logic.js` |
 | Emergency contacts that work with no connection, with tap-to-call | yes | yes | `www/emergency.html` |
 | Home screen that opens instantly and offline | yes | yes | `www/index.html` |
+| Household plan opens with no connection (A4, off until the site sets `KEEPWISE_APP_OFFLINE=1`; see `docs/KW161.md`) | yes | yes | `lib/pwa/worker.js`, `components/household/SavedOnPhone.tsx`; native `openEmergency`, `setPlanSaved`, `planSaved`; and A3's `householdUnlocked` (true only while the lock is on and passed) |
 | Share a screenshot or photo into the checker | `CheckThis` accepts one image | `SEND image/*` | `SharedImageInbox`, `ShareImage.java` |
 
-Planned next: Face ID / fingerprint lock for the household plan, widgets.
+## Household lock (A3, Tier 2, held for review)
+
+The existing in-repo Capacitor plugin `StoreRules` checks buying restrictions first, then checks
+`/library`, `/library/household*` and the online `/code-word` tool. The bundle also routes Next client
+transitions through document navigation. Only a native-held destination on the configured site can resume.
+Emergency contacts and home work without authentication. The home padlock opens the setting.
+Turning the setting off or back on requires device authentication.
+
+- iOS uses LocalAuthentication with device-owner policy. Android 11+ uses the platform BiometricPrompt
+  with strong biometrics or device credential. Android 8–10 use the system credential confirmation
+  because the platform cannot enforce that combination. No new SDK or external plugin.
+- With a device credential the plan lock defaults on. Without one the setting is off and the card is
+  unavailable. The app stores only the preference in UserDefaults (CA92.1) or private SharedPreferences.
+  The OS verifies the user. A session ends on cold start or after five minutes in the background.
+- The bundled family card requires a fresh unlock, even with the plan lock off. It shows the callback
+  rule from `components/free-tools/CallbackCard.tsx` and links online to the existing tool. The family
+  chooses its word aloud. There is no saved word in the household record or the website tool.
+- Before release check both platforms with synthetic data. Try denied, cancelled and successful prompts,
+  credential fallback, no credential, setting changes, cold start, direct and in-site navigation, Back,
+  switching away for 299 and 300 seconds on the dashboard and household page, and the app switcher image.
+  Verify that the card hides on leaving, and reach offline contacts from home and from the lock screen.
+  Hold CLM-8800 through CLM-8815 for Ben and require independent Tier 2 review.
 
 ## The share-a-screenshot contract (agreed with Team 5, PR 41)
 
@@ -103,6 +125,28 @@ fails closed:
 
 Before the first submission, walk the app signed out and signed in: no sales offers or buy buttons. Check existing renewals and receipts.
 
+## Sign-in that stays and course resume (A6)
+
+- **Sign-in survives a restart, for its own length only.** The website's sign-in cookie (`kw_adult_session`) is
+  persistent: `lib/auth/complete.ts` sets it to expire when the sign-in token does, and never after one hour
+  (`SESSION_MAX_AGE` in `lib/auth/policy.ts`). It is not renewed. iOS keeps the web view on the persistent
+  `WKWebsiteDataStore.default()` (`KeepWiseBridgeViewController.webViewConfiguration`); Android writes cookies to
+  disk with `CookieManager.flush()` whenever the app leaves the screen (`MainActivity.onPause`). Neither app sets,
+  reads or extends a cookie. Sign-out still clears it on the website.
+- **"Continue where you left off".** Course progress stays in the website's own storage (`COURSE_PROGRESS_KEY`).
+  When the website's Home tab opens the bundled home, it passes only the number of the session to resume
+  (`openHome({ course })`, 0 for none). Both apps accept only 0 to 10 and keep that one number natively
+  (`CourseResume` in `KeepWiseBridge.swift`; `StoreRulesPlugin.java`, app-private preferences, never backed up).
+  `www/course.js` asks for it (`courseResume`) and shows the card. "Forget progress on this device" also calls
+  `forgetCourse`, which clears it at once. The wording is pending Ben's approval (CLM-9611, CLM-9612), so store
+  builds hide the card until `APPROVED` is set in `www/course.js`.
+- **Help works offline from website pages.** In the app, the web tab bar's Help opens the bundled
+  `www/emergency.html` (`openEmergency`, a fixed page), so contacts show even on a lesson read offline. Older app
+  builds without that method fall back to `/emergency`.
+- **Offline lessons.** Inside the app, course pages and the Learn hub ask the website's offline worker
+  (`app/kw-offline.js`) to keep the session to resume and the next one, each with its paper version. Only published
+  sessions, fetched without cookies, and only while the offline worker is switched on (`KEEPWISE_PWA=1`).
+
 ## Privacy
 
 - No analytics, no tracking SDKs, no ads. Plugins: `@capacitor/app`, `@capacitor/local-notifications` only.
@@ -122,6 +166,7 @@ npm ci
 npm test                         # store rules, share link, reminders, offline page vs app/emergency
 node scripts/configure.mjs       # store builds: https://keepwise.uk (default)
 node scripts/configure.mjs https://keepwise-preview.ben2harwood.workers.dev   # test builds only; don't commit
+node scripts/configure.mjs --plan-offline   # A4: only once the site sets KEEPWISE_APP_OFFLINE=1; don't commit
 npx cap sync
 node scripts/icons.mjs           # redraw icons and splash from the KeepWise mark (needs Playwright)
 ```

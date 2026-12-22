@@ -113,8 +113,8 @@
             }
           ],
           "ben": null,
-          "certainty": "mixed",
-          "certaintyWhy": "All the studies were snapshots, and results differed by activity."
+          "certainty": "limited",
+          "certaintyWhy": "All the studies were snapshots. Results differed by screen activity, not because studies disagreed."
         }
       ],
       "lastSearch": "Through September 2018",
@@ -139,8 +139,7 @@
       "ages": [
         "8-10",
         "11-13",
-        "14-17",
-        "parents"
+        "14-17"
       ],
       "year": 2019,
       "design": "meta-analysis",
@@ -150,7 +149,7 @@
       "venue": "Journal of Research in Reading",
       "caveats": [
         "Small effects.",
-        "Mixed ages."
+        "The studies included both children and adults."
       ],
       "verified": {
         "exists": "crossref",
@@ -176,8 +175,8 @@
             }
           ],
           "ben": null,
-          "certainty": "mixed",
-          "certaintyWhy": "Results differed between information texts and stories."
+          "certainty": "limited",
+          "certaintyWhy": "We read only the abstract. The paper advantage was small and held for information texts, not stories."
         },
         {
           "id": "clinton-2019-paper-versus-screen-reading-review-2",
@@ -304,8 +303,7 @@
       "ages": [
         "8-10",
         "11-13",
-        "14-17",
-        "parents"
+        "14-17"
       ],
       "year": 2018,
       "design": "meta-analysis",
@@ -315,7 +313,7 @@
       "venue": "Educational Research Review",
       "caveats": [
         "Small average effect.",
-        "Mixed ages."
+        "The studies included both children and adults."
       ],
       "verified": {
         "exists": "crossref",
@@ -341,8 +339,8 @@
             }
           ],
           "ben": null,
-          "certainty": "strong",
-          "certaintyWhy": "A large meta-analysis with consistent results across designs."
+          "certainty": "limited",
+          "certaintyWhy": "We read only the abstract. The paper advantage was consistent but small, and we could not check how the studies were done."
         },
         {
           "id": "delgado-2018-paper-versus-screen-reading-meta-2",
@@ -362,8 +360,8 @@
             }
           ],
           "ben": null,
-          "certainty": "mixed",
-          "certaintyWhy": "Moderator analyses."
+          "certainty": "limited",
+          "certaintyWhy": "We read only the abstract. These differences come from comparing groups of studies, which is less certain than the overall result."
         }
       ],
       "lastSearch": "Studies from 2000 to 2017",
@@ -453,7 +451,7 @@
         "phones-in-schools"
       ],
       "ages": [
-        "parents"
+        "adults"
       ],
       "year": 2017,
       "design": "experiment",
@@ -462,7 +460,8 @@
       "authors": "Ward AF, Duke K, Gneezy A, Bos MW",
       "venue": "Journal of the Association for Consumer Research",
       "caveats": [
-        "A later synthesis of 33 studies found no reliable overall effect."
+        "A later synthesis of 33 studies found no reliable overall effect.",
+        "The experiments involved university students, not children."
       ],
       "verified": {
         "exists": "crossref",
@@ -509,7 +508,7 @@
         "parents-own-use"
       ],
       "ages": [
-        "parents"
+        "adults"
       ],
       "year": 2016,
       "design": "rct",
@@ -589,7 +588,7 @@
         "phones-in-schools"
       ],
       "ages": [
-        "parents"
+        "adults"
       ],
       "year": 2014,
       "design": "experiment",
@@ -598,7 +597,8 @@
       "authors": "Mueller PA, Oppenheimer DM",
       "venue": "Psychological Science",
       "caveats": [
-        "The authors corrected data and analysis errors in 2018. These experiments used university lectures."
+        "The authors corrected data and analysis errors in 2018. These experiments used university lectures.",
+        "The experiments involved university students, not children."
       ],
       "verified": {
         "exists": "crossref",
@@ -723,7 +723,7 @@
         "attention-and-learning"
       ],
       "ages": [
-        "parents"
+        "adults"
       ],
       "year": 2009,
       "design": "experiment",
@@ -733,7 +733,8 @@
       "venue": "Proceedings of the National Academy of Sciences",
       "caveats": [
         "The researchers compared small groups of US university students selected from a questionnaire. Other studies have had mixed results.",
-        "The comparison cannot show cause."
+        "The comparison cannot show cause.",
+        "The study involved university students, not children."
       ],
       "verified": {
         "exists": "crossref",
@@ -778,7 +779,7 @@
         "attention-and-learning"
       ],
       "ages": [
-        "parents"
+        "adults"
       ],
       "year": 2008,
       "design": "experiment",
@@ -787,8 +788,8 @@
       "authors": "Mark G, Gudith D, Klocke U",
       "venue": "Proceedings of the SIGCHI Conference on Human Factors in Computing Systems",
       "caveats": [
-        "Adults.",
-        "Lab task."
+        "Lab task.",
+        "The experiment involved adults, not children."
       ],
       "verified": {
         "exists": "crossref",
@@ -1510,7 +1511,7 @@
       "venue": "JAMA Network Open",
       "caveats": [
         "The combined sample was 2,217 children. The test of stopping a response involved 1,807 children and the memory test involved 2,078.",
-        "Neither difference proves cause. The journal retracted and replaced the original article in April 2023. These results come from the replacement."
+        "Neither difference proves cause. The journal retracted the original article and replaced it under the same DOI in April 2023 (notice 10.1001/jamanetworkopen.2023.6895). These results come from the replacement."
       ],
       "verified": {
         "exists": "crossref",
@@ -1729,7 +1730,7 @@
         "gaming"
       ],
       "ages": [
-        "parents"
+        "adults"
       ],
       "year": 2022,
       "design": "longitudinal",
@@ -1738,7 +1739,8 @@
       "authors": "Vuorre M, Johannes N, Magnusson K, Przybylski AK",
       "venue": "Royal Society Open Science",
       "caveats": [
-        "Seven publishers supplied play records. The study relied on volunteers and their own reports of wellbeing."
+        "Seven publishers supplied play records. The study relied on volunteers and their own reports of wellbeing.",
+        "The study involved adult players, not children."
       ],
       "verified": {
         "exists": "crossref",
@@ -1787,7 +1789,7 @@
         "gaming"
       ],
       "ages": [
-        "parents"
+        "adults"
       ],
       "year": 2021,
       "design": "cross-sectional",
@@ -1797,7 +1799,8 @@
       "venue": "Royal Society Open Science",
       "caveats": [
         "Electronic Arts and Nintendo of America provided technical help and play data. Adult players in two games reported their own wellbeing.",
-        "This was support in kind. A single snapshot cannot show cause."
+        "This was support in kind. A single snapshot cannot show cause.",
+        "The study involved adult players, not children."
       ],
       "verified": {
         "exists": "crossref",
@@ -1844,8 +1847,7 @@
       ],
       "ages": [
         "11-13",
-        "14-17",
-        "parents"
+        "14-17"
       ],
       "year": 2021,
       "design": "meta-analysis",
@@ -1855,7 +1857,8 @@
       "venue": "Australian & New Zealand Journal of Psychiatry",
       "caveats": [
         "The corrected analysis excluded two ineligible studies.",
-        "Different questionnaires and cut-offs gave different estimates."
+        "Different questionnaires and cut-offs gave different estimates.",
+        "The studies included adults as well as teenagers, so the estimates are not specific to children."
       ],
       "verified": {
         "exists": "crossref",
@@ -2048,7 +2051,7 @@
       ],
       "ages": [
         "14-17",
-        "parents"
+        "adults"
       ],
       "year": 2018,
       "design": "meta-analysis",
@@ -2168,8 +2171,7 @@
       ],
       "ages": [
         "11-13",
-        "14-17",
-        "parents"
+        "14-17"
       ],
       "year": 2017,
       "design": "systematic-review",
@@ -2179,7 +2181,8 @@
       "venue": "Psychiatry and Clinical Neurosciences",
       "caveats": [
         "Measures differed widely.",
-        "Before the WHO diagnosis."
+        "Before the WHO diagnosis.",
+        "The studies included adults as well as teenagers, so the estimates are not specific to children."
       ],
       "verified": {
         "exists": "crossref",
@@ -2251,7 +2254,7 @@
         "gaming"
       ],
       "ages": [
-        "parents"
+        "adults"
       ],
       "year": 2017,
       "design": "survey",
@@ -2260,7 +2263,8 @@
       "authors": "Przybylski AK, Weinstein N, Murayama K",
       "venue": "American Journal of Psychiatry",
       "caveats": [
-        "Questionnaires did not establish clinical diagnoses. Links to health outcomes were mixed."
+        "Questionnaires did not establish clinical diagnoses. Links to health outcomes were mixed.",
+        "The surveys involved adults, not children."
       ],
       "verified": {
         "exists": "crossref",
@@ -2285,9 +2289,7 @@
               "note": "Checked against the published abstract; full text not read."
             }
           ],
-          "ben": null,
-          "certainty": "limited",
-          "certaintyWhy": "These surveys involved adults and cannot tell us how common symptoms are in children."
+          "ben": null
         },
         {
           "id": "przybylski-2017-gaming-disorder-clinical-relevance-2",
@@ -2307,9 +2309,7 @@
             }
           ],
           "ben": null,
-          "denominator": "Adults across four surveys",
-          "certainty": "limited",
-          "certaintyWhy": "The questionnaires did not establish clinical diagnoses or assess children."
+          "denominator": "Adults across four surveys"
         }
       ],
       "sample": {
@@ -2452,7 +2452,7 @@
         "gaming"
       ],
       "ages": [
-        "parents"
+        "adults"
       ],
       "year": 2014,
       "design": "experiment",
@@ -2462,7 +2462,8 @@
       "venue": "Molecular Psychiatry",
       "caveats": [
         "Small sample of adults.",
-        "Brain changes, not real-world outcomes."
+        "Brain changes, not real-world outcomes.",
+        "The experiment involved adults, not children."
       ],
       "verified": {
         "exists": "crossref",
@@ -2663,8 +2664,8 @@
             }
           ],
           "ben": null,
-          "certainty": "mixed",
-          "certaintyWhy": "Results varied by programme and publication bias may have made the reductions look larger."
+          "certainty": "limited",
+          "certaintyWhy": "Study quality varied and publication bias may have made the reductions look larger."
         },
         {
           "id": "mavc-2025-school-programmes-screen-time-meta-2",
@@ -2736,12 +2737,12 @@
       "claims": [
         {
           "id": "ofcom-2025-children-media-literacy-1",
-          "statement": "40% of UK children aged three to twelve had a social media profile. 50% of UK children aged eight to seventeen said they had used AI. 33% of UK children aged eight to seventeen said they had seen something worrying or nasty online in the past 12 months. Ask your child what they saw and whether they would like help reporting it.",
+          "statement": "40% of UK children aged three to twelve had a social media profile.",
           "question": "What does screen time do to primary-age children?",
-          "population": "UK children aged 3–12 for profiles and UK children aged 8–17 for AI and worrying content",
+          "population": "UK children aged 3–12",
           "geography": "United Kingdom",
           "period": "2024 survey",
-          "locator": "Social media profiles, ages 3–12. Use of artificial intelligence, ages 8–17. Seeing worrying or nasty content in the previous 12 months, ages 8–17",
+          "locator": "Social media profiles, ages 3–12",
           "sourceVersion": "Ofcom, Children’s Media Literacy Report 2025, 2024 survey (PDF)",
           "checks": [
             {
@@ -2752,7 +2753,7 @@
             }
           ],
           "ben": null,
-          "denominator": "UK children aged 3–12 for profiles and UK children aged 8–17 for AI and worrying content",
+          "denominator": "UK children aged 3–12",
           "figure": {
             "value": 40,
             "unit": "%",
@@ -2786,7 +2787,7 @@
         },
         {
           "id": "ofcom-2025-children-media-literacy-3",
-          "statement": "33% of UK children aged eight to seventeen said they had seen something worrying or nasty online in the past 12 months. Ask your child what they saw and whether they would like help reporting it.",
+          "statement": "33% of UK children aged eight to seventeen said they had seen something worrying or nasty online in the past 12 months.",
           "question": "What does screen time do to primary-age children?",
           "population": "UK children aged 8 to 17",
           "geography": "United Kingdom",
@@ -2947,8 +2948,8 @@
             }
           ],
           "ben": null,
-          "certainty": "strong",
-          "certaintyWhy": "The evidence supports a small average link across 87 studies. Individual results varied widely."
+          "certainty": "limited",
+          "certaintyWhy": "We read only the abstract. The average links were small, results varied widely between studies and the studies cannot show cause."
         }
       ],
       "lastSearch": "Studies published 1960 to May 2021",
@@ -3169,8 +3170,7 @@
       ],
       "ages": [
         "8-10",
-        "11-13",
-        "parents"
+        "11-13"
       ],
       "year": 2020,
       "design": "longitudinal",
@@ -3406,7 +3406,7 @@
           ],
           "ben": null,
           "certainty": "limited",
-          "certaintyWhy": "This one-time survey cannot show cause or predict future illness. Ask how your teenager has been feeling and listen before making changes."
+          "certaintyWhy": "This one-time survey cannot show cause or predict future illness."
         }
       ],
       "sample": {
@@ -3526,9 +3526,7 @@
             "value": 36,
             "unit": "%",
             "of": "of US teens aged 13–17 reported using a platform almost constantly"
-          },
-          "certainty": "limited",
-          "certaintyWhy": "These figures rely on US teenagers describing their own habits."
+          }
         },
         {
           "id": "pew-2025-teens-social-media-ai-chatbots-2",
@@ -3553,9 +3551,7 @@
             "value": 64,
             "unit": "%",
             "of": "of US teens aged 13–17 reported using an AI chatbot"
-          },
-          "certainty": "limited",
-          "certaintyWhy": "Teenagers reported their own chatbot use."
+          }
         }
       ],
       "sample": {
@@ -3624,8 +3620,8 @@
             "unit": "minutes",
             "of": "more screen time per day during the pandemic"
           },
-          "certainty": "strong",
-          "certaintyWhy": "The evidence supports a rise. The size varied with how families recorded their screen time."
+          "certainty": "limited",
+          "certaintyWhy": "We read only the abstract. Studies agreed that screen time rose, but the size of the rise depended on how families recorded their use."
         }
       ],
       "lastSearch": "Studies to March 2022",
@@ -3689,8 +3685,8 @@
           ],
           "ben": null,
           "denominator": "Variation in adolescent wellbeing across three datasets",
-          "certainty": "strong",
-          "certaintyWhy": "Digital technology use explained at most 0.4% of the variation in adolescent wellbeing. The small average link held across these three datasets."
+          "certainty": "limited",
+          "certaintyWhy": "We read only the abstract. The link was very small in every dataset, but the surveys measured use at one point in time and cannot show cause."
         }
       ],
       "sample": {
@@ -4526,8 +4522,8 @@
             }
           ],
           "ben": null,
-          "certainty": "strong",
-          "certaintyWhy": "Consistent across many experiments, though the authors warn publication bias may overstate the gap."
+          "certainty": "limited",
+          "certaintyWhy": "We read only the abstract. The gap appeared across many experiments, but the authors warn that publication bias may make it look larger."
         }
       ],
       "lastSearch": "Not stated in the abstract",
@@ -4768,7 +4764,7 @@
       "authors": "Madigan S, McArthur BA, Anhorn C, Eirich R, Christakis DA",
       "venue": "JAMA Pediatrics",
       "caveats": [
-        "Most studies measured screen use and language at the same time, so we cannot tell which drives which.",
+        "Most studies measured screen use and language at the same time, so we cannot tell which came first.",
         "Families who limit screens may differ in other ways that help language.",
         "A correction reversed figure labels. The directions reported in the text stand."
       ],
@@ -4796,8 +4792,8 @@
             }
           ],
           "ben": null,
-          "certainty": "strong",
-          "certaintyWhy": "The 38 studies of screen time support a weak average link. They cannot show cause."
+          "certainty": "limited",
+          "certaintyWhy": "We read only the abstract. The weak link held across many studies, but most measured screen use and language at the same time and cannot show cause."
         },
         {
           "id": "madigan-2020-screen-use-language-2",
@@ -5155,12 +5151,12 @@
       "claims": [
         {
           "id": "who-2019-under-5-activity-sleep-screens-1",
-          "statement": "WHO advises against seated screen time for babies and one-year-olds. For ages two to four, WHO advises at most one hour a day of seated screen time, and less if possible. You could read a story together instead.",
+          "statement": "WHO advises against seated screen time for babies and one-year-olds.",
           "question": "How much screen time is right for babies and toddlers?",
-          "population": "Babies and one-year-olds, and children aged two to four",
+          "population": "Babies and one-year-olds",
           "geography": "International",
           "period": "Guidelines published April 2019",
-          "locator": "Recommendations for infants and children aged 1–2 and 3–4 years",
+          "locator": "Recommendations for infants and children aged 1–2 years",
           "sourceVersion": "Published page, World Health Organization, 2019-04-24",
           "checks": [
             {
@@ -5317,7 +5313,7 @@
       "publisher": "Psychological Science in the Public Interest",
       "published": "2015-05",
       "url": "https://doi.org/10.1177/1529100615569721",
-      "kind": "policy",
+      "kind": "research-review",
       "where": "Not stated in the abstract",
       "method": "The authors drew on research into learning to propose a framework for educational apps.",
       "topics": [
@@ -5328,8 +5324,7 @@
       "ages": [
         "0-4",
         "5-7",
-        "8-10",
-        "parents"
+        "8-10"
       ],
       "year": 2015,
       "design": "report",
@@ -5368,7 +5363,8 @@
           "certaintyWhy": "A framework built on learning science, not a test of specific apps."
         }
       ],
-      "doi": "10.1177/1529100615569721"
+      "doi": "10.1177/1529100615569721",
+      "lastSearch": "not stated"
     },
     {
       "id": "hinkley-2014-idefics-media-wellbeing",
@@ -5857,7 +5853,7 @@
       "year": 2005,
       "design": "longitudinal",
       "country": "Not stated in the abstract",
-      "headline": "What toddlers watched mattered: some programmes that talk directly to children went with bigger vocabularies, others with smaller ones.",
+      "headline": "The type of programme toddlers watched was linked with vocabulary in different ways: some programmes that talk directly to children went with bigger vocabularies, others with smaller ones.",
       "authors": "Linebarger DL, Walker D",
       "venue": "American Behavioral Scientist",
       "caveats": [
@@ -6232,8 +6228,8 @@
             }
           ],
           "ben": null,
-          "certainty": "mixed",
-          "certaintyWhy": "The link varied by age and the findings for other sleep outcomes were less clear."
+          "certainty": "limited",
+          "certaintyWhy": "Most studies were observational. The link varied by age, and findings for sleep outcomes other than length were inconclusive."
         }
       ],
       "lastSearch": "January 2009 to August 2019",
@@ -6301,8 +6297,8 @@
             "unit": "minutes",
             "of": "more sleep a night"
           },
-          "certainty": "mixed",
-          "certaintyWhy": "Real trials, but few of them, with mixed quality and other changes bundled in."
+          "certainty": "limited",
+          "certaintyWhy": "Only a few trials, of mixed quality, and programmes often changed several things at once. The trials did not disagree with each other."
         }
       ],
       "lastSearch": "Searches to February 2019",
@@ -6326,7 +6322,7 @@
         "sleep-and-screens"
       ],
       "ages": [
-        "parents"
+        "adults"
       ],
       "year": 2020,
       "design": "longitudinal",
@@ -6588,7 +6584,7 @@
         "parents-own-use"
       ],
       "ages": [
-        "parents"
+        "adults"
       ],
       "year": 2016,
       "design": "cross-sectional",
@@ -6597,8 +6593,8 @@
       "authors": "Exelmans L, Van den Bulck J",
       "venue": "Social Science & Medicine",
       "caveats": [
-        "Adults.",
-        "Cannot show cause."
+        "Cannot show cause.",
+        "The survey involved adults aged eighteen and over, not children."
       ],
       "verified": {
         "exists": "crossref",
@@ -6691,7 +6687,7 @@
       "claims": [
         {
           "id": "woods-2016-sleepyteens-social-media-1",
-          "statement": "Night-time social media use predicted poorer sleep quality even after allowing for anxiety, depression and self-esteem.",
+          "statement": "Night-time social media use was linked with poorer sleep quality even after allowing for anxiety, depression and self-esteem.",
           "question": "Do phones and screens at night harm children's sleep?",
           "population": "Secondary school pupils in Scotland",
           "geography": "United Kingdom",
@@ -6730,7 +6726,7 @@
         "sleep-and-screens"
       ],
       "ages": [
-        "parents"
+        "adults"
       ],
       "year": 2015,
       "design": "experiment",
@@ -6830,8 +6826,8 @@
             "unit": "%",
             "of": "of studies"
           },
-          "certainty": "strong",
-          "certaintyWhy": "A very consistent link, though the review notes cause was not confirmed."
+          "certainty": "limited",
+          "certaintyWhy": "We read only the abstract. The link was very consistent, but most studies were observational and cannot show cause."
         }
       ],
       "lastSearch": "Studies 1999 to early 2014",
@@ -6999,8 +6995,8 @@
         "sleep-and-screens"
       ],
       "ages": [
-        "14-17",
-        "parents"
+        "11-13",
+        "14-17"
       ],
       "year": 2013,
       "design": "survey",
@@ -7010,7 +7006,8 @@
       "venue": "Journal of Clinical Sleep Medicine",
       "caveats": [
         "Data from 2011.",
-        "Self-reported sleep."
+        "Self-reported sleep.",
+        "The poll covered people aged thirteen to sixty-four, so most findings include adults."
       ],
       "verified": {
         "exists": "crossref",
@@ -7041,9 +7038,7 @@
             "value": 72,
             "unit": "%",
             "of": "of adolescents used a phone in the hour before bed"
-          },
-          "certainty": "limited",
-          "certaintyWhy": "A national poll from 2011."
+          }
         },
         {
           "id": "gradisar-2013-bedtime-technology-poll-2",
@@ -7062,9 +7057,7 @@
               "note": "Checked against the published abstract; full text not read."
             }
           ],
-          "ben": null,
-          "certainty": "limited",
-          "certaintyWhy": "A snapshot poll."
+          "ben": null
         }
       ],
       "sample": {

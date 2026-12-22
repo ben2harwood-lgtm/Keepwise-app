@@ -14,7 +14,7 @@
       <div class="brand">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4v7l6.5-7H20l-7 7.6L20.5 21h-5L10 13.5l-1 1V21H5z"/></svg>
         KeepWise
-        <button type="button" disabled aria-label="App lock unavailable">
+        <button type="button" id="lock-settings" disabled aria-label="App lock unavailable" aria-controls="lock-options" aria-expanded="false">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V7a4 4 0 0 1 8 0"/></svg>
         </button>
       </div>
@@ -32,6 +32,18 @@
         </div>
       </section>
     </header>
+
+    <section id="lock-options" class="card" hidden>
+      <label class="lock-choice">
+        Lock my household plan
+        <input type="checkbox" id="lock-choice" disabled>
+      </label>
+      <p class="note" id="lock-note" role="status"></p>
+    </section>
+    <a id="family-card" class="card" href="lock.html#card" hidden>
+      <span><strong id="family-label"></strong><span aria-hidden="true">••••••</span></span>
+      <span class="back">Show</span>
+    </a>
 
     <section class="card reminder" aria-labelledby="remind-title">
       <div class="next">
@@ -74,6 +86,13 @@
     </template>
 
     <nav class="tiles" aria-label="KeepWise">
+      <template id="course-template">
+        <a class="tile" data-site="/app/learn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>
+          Continue where you left off
+          <small></small>
+        </a>
+      </template>
       <a class="tile" data-site="/first-hour">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
         The first hour after a scam
@@ -95,13 +114,13 @@
     <a href="index.html" aria-current="page">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4Z"/></svg>Home
     </a>
-    <a data-account hidden data-site="/library/household">
+    <a data-account hidden data-site="/library/household" data-offline-plan>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6m-6 4h6m-6 4h3"/></svg>Plan
     </a>
     <a class="local-tab" href="check-in.html">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v15H5zM8 3v4m8-4v4M9 14l2 2 4-5"/></svg>Check-in
     </a>
-    <a data-site="/guides">
+    <a data-site="/app/learn">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Z"/></svg>Learn
     </a>
     <a href="emergency.html">
@@ -111,7 +130,9 @@
 
   <script src="site.js"></script>
   <script src="logic.js"></script>
+  <script src="course.js"></script>
   <script src="app.js"></script>
+  <script src="lock-settings.js"></script>
   <script src="reminder-tap.js"></script>
 </body>
 </html>

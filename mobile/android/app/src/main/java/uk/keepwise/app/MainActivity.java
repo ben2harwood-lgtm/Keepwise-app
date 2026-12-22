@@ -9,12 +9,14 @@ import android.content.res.AssetFileDescriptor;
 import android.os.Bundle;
 import android.os.CancellationSignal;
 import android.os.SystemClock;
+import android.webkit.CookieManager;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import androidx.activity.EdgeToEdge;
 import androidx.webkit.WebViewCompat;
 import androidx.webkit.WebViewFeature;
 import com.getcapacitor.BridgeActivity;
+import com.getcapacitor.BridgeWebViewClient;
 import com.getcapacitor.WebViewListener;
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
@@ -32,6 +34,7 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 
 public class MainActivity extends BridgeActivity {
+    StoreRulesPlugin rules;
     private String storeGuard = "";
     /** A shared screenshot waiting for the checker page, in memory only (PendingShare.java). */
     private final PendingShare pending = new PendingShare();
@@ -56,17 +59,36 @@ public class MainActivity extends BridgeActivity {
         // No prices or buy buttons inside the app: www/store-guard.js, before the page draws.
         String guard = readAsset("public/store-guard.js");
         storeGuard = guard != null ? guard : STORE_GUARD_FALLBACK;
+        String lockNavigation = readAsset("public/lock-navigation.js");
         String reminderTap = readAsset("public/reminder-tap.js");
         handOverTemplate = readAsset("public/share-handover.js");
         if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
             Set<String> origins = new HashSet<>();
             for (String host : StoreRules.KEEPWISE_HOSTS) origins.add("https://" + host);
             WebViewCompat.addDocumentStartJavaScript(webView, storeGuard, origins);
+            if (lockNavigation != null) WebViewCompat.addDocumentStartJavaScript(webView, lockNavigation, origins);
         }
+        // Keep Capacitor's navigation handling. Programmatic loads, POST redirects
+        // and same-document history changes can skip shouldOverrideUrlLoading.
+        webView.setWebViewClient(new BridgeWebViewClient(bridge) {
+            @Override
+            public void onPageStarted(WebView view, String url, android.graphics.Bitmap icon) {
+                super.onPageStarted(view, url, icon);
+                rules.pageStarted(url);
+            }
+
+            @Override
+            public void doUpdateVisitedHistory(WebView view, String url, boolean reload) {
+                super.doUpdateVisitedHistory(view, url, reload);
+                rules.checkHistory(url);
+            }
+        });
         // Older WebViews: as soon as the page has loaded (the guard runs once per page either way).
         bridge.addWebViewListener(new WebViewListener() {
             @Override
             public void onPageLoaded(WebView view) {
+                rules.pageLoaded(view);
+                if (lockNavigation != null) view.evaluateJavascript(lockNavigation, null);
                 view.evaluateJavascript(storeGuard, null);
                 if (reminderTap != null) view.evaluateJavascript(reminderTap, null);
                 // Whatever page finished, the waiting picture is used once or dropped: only the checker on our own
@@ -87,14 +109,32 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onResume() {
         super.onResume();
+        if (rules != null) rules.resume();
         // Back from the background: a picture that missed its deadline is dropped, never delivered late.
         if (pending.resumed(SystemClock.elapsedRealtime()) == PendingShare.Outcome.FAILED && bridge != null) {
             showHomeNote("share-failed");
         }
     }
 
+    // A6: sign-in that stays. Write the site's sign-in cookie to disk when the app leaves the screen, so closing the
+    // app doesn't lose it. Its length is the site's own (at most one hour, never renewed); the app does not extend it.
+    // The household lock (PR 370) covers the page first, so the app switcher's snapshot never shows it.
+    @Override
+    public void onPause() {
+        if (rules != null) rules.cover();
+        super.onPause();
+        CookieManager.getInstance().flush();
+    }
+
+    @Override
+    public void onStop() {
+        if (rules != null) rules.leave();
+        super.onStop();
+    }
+
     @Override
     public void onDestroy() {
+        if (rules != null) rules.cancelPrompt();
         reads.close();
         super.onDestroy();
     }
@@ -133,6 +173,7 @@ public class MainActivity extends BridgeActivity {
         // Offline: don't load the checker (its error page would show the text in the address). Show the home
         // screen's offline note instead; the shared text is dropped.
         final String target = isOnline() ? url : bridge.getLocalUrl() + "/index.html#offline-share";
+        if (rules != null) rules.openingShare();
         bridge.getWebView().post(() -> bridge.getWebView().loadUrl(target));
     }
 
@@ -260,6 +301,7 @@ public class MainActivity extends BridgeActivity {
             return;
         }
         pending.await(script, expires);
+        if (rules != null) rules.openingShare();
         webView.loadUrl(ShareImage.checkUrl(site));
     }
 
@@ -267,6 +309,7 @@ public class MainActivity extends BridgeActivity {
     private void showHomeNote(String note) {
         if (bridge == null || isFinishing()) return;
         int generation = reads.shareGeneration;
+        if (rules != null) rules.openingShare();
         bridge.getWebView().post(() -> {
             if (generation == reads.shareGeneration && bridge != null && !isFinishing()) {
                 bridge.getWebView().loadUrl(bridge.getLocalUrl() + "/index.html#" + note);

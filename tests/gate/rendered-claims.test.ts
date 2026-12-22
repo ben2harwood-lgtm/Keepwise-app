@@ -38,6 +38,13 @@ describe("rendered claims gate", () => {
     expect(checkRenderedClaims("/guides/x", copy, [{ ...claim, wording }])).toEqual([]);
   });
 
+  it.each(["lines", "fixedParts", "scenes", "copy"])("finds the other wording a pending claim holds in %s, unless an approved claim has it too", (field) => {
+    const held = { ...claim, id: "CLM-124", wording: "Something else entirely.", status: "pending-ben", [field]: ["Open the app", "Ask them to open the app."] };
+    const copy = "First, open the app. Ask them to open the app.";
+    expect(checkRenderedClaims("/guides/x", copy, [held])).toEqual(['/guides/x: CLM-124 is pending-ben: "ask them to open the app."']);
+    expect(checkRenderedClaims("/guides/x", copy, [held, { ...claim, wording: "First, open the app. Ask them to open the app." }])).toEqual([]);
+  });
+
   it("checks the actual first-hour figure, even when the number stays the same but the claim changes", () => {
     const copy = renderToStaticMarkup(FirstHour()).replace(/<[^>]+>/g, " ");
     expect(copy).toContain("£576.4 million");

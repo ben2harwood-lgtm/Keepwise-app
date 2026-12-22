@@ -1,0 +1,66 @@
+{
+  "topic": "ai-and-future-skills",
+  "appliesTo": "Almost entirely adults at work or at university, mainly in the United States and Denmark. No study here looks at children's future jobs, several key papers were not yet peer reviewed, and we read abstracts only.",
+  "answers": [
+    {
+      "heading": "Does AI make people better at their work?",
+      "certainty": "limited",
+      "why": "Several studies agree on the gains, but each covered one company, task or short experiment. Some are working papers, and the coding study was co-written by staff of the company behind the tool.",
+      "text": "On many tasks, yes. AI helped people finish writing, coding and customer support work faster and often better, with the biggest gains for less experienced workers. But on a task beyond the AI's abilities, consultants using it got the right answer less often, and stories written with AI ideas were more alike.",
+      "claims": [
+        "brynjolfsson-2025-genai-at-work-1",
+        "noy-2023-chatgpt-productivity-1",
+        "peng-2023-ai-pair-programmer-trial-1",
+        "dell-acqua-2023-jagged-frontier-ai-work-1",
+        "dell-acqua-2023-jagged-frontier-ai-work-2",
+        "doshi-2024-ai-creativity-sameness-1",
+        "doshi-2024-ai-creativity-sameness-2"
+      ]
+    },
+    {
+      "heading": "Is AI changing jobs and pay yet?",
+      "certainty": "mixed",
+      "why": "Good studies disagree, probably because they looked at different kinds of work. All covered only the first couple of years, and two are working papers.",
+      "text": "The evidence points different ways. In Denmark, chatbots spread fast at work but had not changed pay or hours two years on, though they were adding tasks such as checking AI output. On one online freelancing platform, freelancers in the most exposed jobs lost work and earnings, including some of the best performers. In the US, AI was used across many jobs, but by fewer than half of workers in most.",
+      "claims": [
+        "humlum-2025-ai-chatbots-denmark-labour-market-1",
+        "humlum-2025-ai-chatbots-denmark-labour-market-2",
+        "hui-2024-genai-freelancer-employment-1",
+        "hui-2024-genai-freelancer-employment-2",
+        "bick-2026-what-work-genai-does-1"
+      ]
+    },
+    {
+      "heading": "Does leaning on AI weaken thinking skills?",
+      "certainty": "limited",
+      "why": "Mostly adults and university students. The surveys only show links, the brain study was a small study not yet peer reviewed, and the trials were short.",
+      "text": "It might. People who trusted AI more reported applying less critical thinking, and students who leaned on AI tended not to learn from it or reasoned less well. But when AI was built into structured lessons, it supported critical and creative thinking.",
+      "claims": [
+        "lee-2025-genai-critical-thinking-1",
+        "gerlich-2025-cognitive-offloading-1",
+        "kosmyna-2025-your-brain-on-chatgpt-1",
+        "darvishi-2024-ai-assistance-student-agency-1",
+        "stadler-2024-llm-vs-search-inquiry-1",
+        "zhai-2024-over-reliance-ai-dialogue-1",
+        "li-2026-chatgpt-critical-creative-thinking-1",
+        "li-2026-chatgpt-critical-creative-thinking-2"
+      ]
+    }
+  ],
+  "differ": {
+    "text": "A Danish study of salaried jobs found no change in pay or hours, while a study of an online freelancing platform found lost work and earnings in the most exposed jobs. Freelance work may feel changes sooner, and both studies looked only at the first couple of years.",
+    "claims": [
+      "humlum-2025-ai-chatbots-denmark-labour-market-1",
+      "hui-2024-genai-freelancer-employment-1",
+      "hui-2024-genai-freelancer-employment-2"
+    ]
+  },
+  "uncertainty": "Nobody can yet say which jobs today's children will do or which skills will matter most, because these studies cover adults over a few years at most.",
+  "forYou": {
+    "text": "This research gives no reason to change your child's plans. For teenagers, a useful habit is to try a task themselves first, then use AI to check or speed it up, and to notice when it gets things wrong.",
+    "why": "Workers gained most on tasks the AI handled well and did worse when it was out of its depth, and people who trusted themselves more than the AI applied more critical thinking."
+  },
+  "changeMind": "Studies that follow young people from school into work, and longer-term data on pay and jobs as AI use spreads.",
+  "checkedOn": "2026-12-21",
+  "register": "CLM-6422"
+}

@@ -113,6 +113,15 @@ Reviewers still verify the actual wording, scope, model identities and Ben’s p
   matches the page (`visible-text.mjs`).
 - A page that crashes fails, even though its error text has no pending wording. Member pages are not checked for pending
   wording yet.
+- Each approval is tied to the exact words Ben approved (`content/claims/approved-wording.json`). If the words change and
+  the approval stays, or a merge joins new words to an old approval, the claims check fails. Set the claim back to
+  `pending-ben`. After Ben approves the new words, run `node scripts/approved-wording.mjs CLM-1234`, naming each claim.
+- An approved course or Academy claim needs a review for each age group that sees it (`audienceReviews`), then Ben's own
+  approval on the same day or later. The format is at the top of `scripts/age-group-review.mjs`. The check can't tell which
+  course route shows a line, so the reviewer must name every age group that sees it.
+- A new claim's id carries its pull request's number: CLM-384-001, then CLM-384-002. Open a draft first to get the number.
+  Two branches can then never pick the same id (`new-claim-ids.mjs`). Ids already on `ultimate` keep their plain numbers,
+  as do those that open branches used or had set aside on 22 December 2026 (`content/claims/plain-claim-ids.json`).
 - A change to the gate itself (`gateSelfCheck` in `config.json`) touches no page, so it checks the front page and a few
   member pages instead, no worse than base. That proves the gate, member sign-in included, still runs.
 - Dynamic routes need a sample URL in `config.json` (`dynamicSamples`); the gate fails until one is added.

@@ -70,3 +70,13 @@ test("only the isolated ON fixture advertises shares, OFF restores every committ
     }
   }
 });
+
+test("A4: --plan-offline only changes the home's Plan link flag, and only to a boolean", async (t) => {
+  const { configure, read, saved } = await isolatedConfig(t);
+  assert.equal(configure("https://keepwise.uk", { planOffline: true }).planOffline, true);
+  assert.match(read("www/site.js"), /^window\.KW_PLAN_OFFLINE = true;$/m);
+  for (const f of files.filter((f) => f !== "www/site.js")) assert.equal(read(f), saved[f], f);
+  assert.throws(() => configure("https://keepwise.uk", { planOffline: "true" }), /boolean/);
+  configure("https://keepwise.uk");
+  assert.equal(read("www/site.js"), saved["www/site.js"]);
+});

@@ -38,6 +38,11 @@ jobs:
           if [ -n "$BASE_REF" ]; then node scripts/gate/claims-lint.mjs --base "$BASE_REF"; else node scripts/gate/claims-lint.mjs || true; fi
       - name: Claims register
         run: node scripts/claims-check.mjs
+      - name: New claim ids carry this pull request's number
+        if: github.event_name == 'pull_request'
+        env:
+          PR: ${{ github.event.pull_request.number }}
+        run: node scripts/gate/new-claim-ids.mjs --base origin/ultimate --pr "$PR"
       - name: Privacy guard (network calls, storage keys, analytics events)
         run: node scripts/gate/privacy-guard.mjs
       - name: Glossary lint

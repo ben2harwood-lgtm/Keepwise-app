@@ -1,0 +1,74 @@
+{
+  "topic": "healthy-habits",
+  "appliesTo": "Mostly teenagers and young adults, with several trials only in adults, from reviews that pool studies from many countries and single studies in Australia, Canada, Denmark and the United States. We read only the published summaries.",
+  "answers": [
+    {
+      "heading": "Does a break from social media help?",
+      "certainty": "mixed",
+      "why": "Short trials found small gains, but a review of many studies found results varied, and almost all the trials were with adults or university students.",
+      "text": "In short trials, adults and distressed university students asked to cut back or take a break for one to three weeks reported feeling a little better. A review of many studies found that some breaks helped and others did not.",
+      "claims": [
+        "lambert-2022-one-week-social-media-break-1",
+        "tromholt-2016-facebook-break-experiment-1",
+        "thai-2024-reducing-use-body-esteem-1",
+        "radtke-2022-digital-detox-review-1"
+      ]
+    },
+    {
+      "heading": "Do school programmes change children's screen habits?",
+      "certainty": "mixed",
+      "why": "A large, well-run Australian trial found no change, while pooled reviews found reductions that may be inflated because studies with no effect often go unpublished.",
+      "text": "A large school trial in Australia made no difference to screen time, activity or sleep after two years. Reviews found programmes reduced problem use more than total screen time, and those involving parents or outside leaders tended to do better.",
+      "claims": [
+        "champion-2023-health4life-trial-1",
+        "mavc-2025-school-programmes-screen-time-meta-1",
+        "mavc-2025-school-programmes-screen-time-meta-2",
+        "malinauskas-2019-internet-addiction-interventions-1"
+      ]
+    },
+    {
+      "heading": "Is problem phone use linked with mood and sleep?",
+      "certainty": "limited",
+      "why": "Reviews agree on the link, but nearly all the studies measured everything at once, so they cannot show which comes first.",
+      "text": "Problem phone use, such as overuse or feeling pressure to reply, was linked with low mood, anxiety and poorer sleep. Poor sleep may help explain the link with mental health. Researchers disagree about whether heavy phone use should be called an addiction.",
+      "claims": [
+        "sohn-2019-problematic-smartphone-use-2",
+        "elhai-2017-problematic-smartphone-use-review-1",
+        "dibben-2023-device-use-sleep-mental-health-1",
+        "dibben-2023-device-use-sleep-mental-health-2",
+        "liu-2016-screen-time-depression-dose-response-1",
+        "panova-2018-smartphone-addiction-question-1"
+      ]
+    },
+    {
+      "heading": "Do alerts, limits and wellbeing apps make a difference?",
+      "certainty": "limited",
+      "why": "The trials were with adults or university students, and the studies of apps looked at designs and opinions rather than testing whether they work.",
+      "text": "University students felt more restless and distracted in a week with alerts on and phones nearby. Adults who set their own limits used social media less. Wellbeing apps helped in some situations but did not build new habits.",
+      "claims": [
+        "kushlev-2016-phone-notifications-inattention-1",
+        "allcott-2022-digital-addiction-experiment-1",
+        "monge-2019-digital-wellbeing-apps-study-1",
+        "lyngs-2019-digital-self-control-tools-1"
+      ]
+    }
+  ],
+  "differ": {
+    "text": "Short trials of social media breaks found small benefits, while a wider review found mixed results. A large school trial found no change in habits, while reviews of school programmes found reductions. Short trials, adult volunteers and unpublished null results may explain the gap.",
+    "claims": [
+      "lambert-2022-one-week-social-media-break-1",
+      "tromholt-2016-facebook-break-experiment-1",
+      "radtke-2022-digital-detox-review-1",
+      "champion-2023-health4life-trial-1",
+      "mavc-2025-school-programmes-screen-time-meta-1"
+    ]
+  },
+  "uncertainty": "Few trials tested breaks, limits or alerts with children, and most lasted weeks rather than months. Nobody can yet say whether problem phone use comes before low mood and poor sleep, or the other way round.",
+  "forYou": {
+    "text": "With a teenager, look at the phone's own screen time figures together rather than guessing, then let them choose one limit to try for a few weeks.",
+    "why": "Adults' guesses about their phone time often differed from the phone's own figures, and adults who set their own limits used social media less. These studies were with adults, so this is a sensible step rather than a tested one for teenagers."
+  },
+  "changeMind": "Trials with children and teenagers that test breaks, limits or turning off alerts for several months, and studies that follow children over time to see whether problem use comes before or after low mood and poor sleep.",
+  "checkedOn": "2026-12-21",
+  "register": "CLM-6425"
+}

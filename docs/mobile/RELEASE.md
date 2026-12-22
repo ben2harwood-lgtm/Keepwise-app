@@ -60,8 +60,9 @@ The listing text, privacy answers and reviewer notes for version 1 are in `SUBMI
 - Category: Lifestyle (primary), Utilities (secondary). Age rating: 4+ / Everyone (the app itself has no
   user-generated content; the emergency page names services for sexual abuse, so answer the rating questionnaire
   honestly: "infrequent/mild mature themes" if asked).
-- Privacy labels (iOS) and Data safety (Play): the website collects an email address and purchase history for
-  members (Team 2 to confirm). The app itself collects nothing, no tracking, no third-party SDKs.
+- Privacy labels (iOS) and Data safety (Play): use the recommended answers in
+  [STORE-PACK-V1.md section 4](STORE-PACK-V1.md#4-privacy-answers-pre-filled-provisional), which cover the
+  website inside the app, including household sharing. No tracking, no third-party SDKs.
 - Support URL `https://keepwise.uk/trust` or a contact page; privacy policy `https://keepwise.uk/privacy`.
 - Account deletion is built and awaiting device checks and Ben’s Apple/Play answers. In R1 the bundled
   page links to `https://keepwise.uk/account/delete` in the sign-in view. Only the website submits the form.
@@ -81,6 +82,28 @@ Keep the checker off. Use no real account data, calls or messages.
    Account, the running membership block, the cancellation or refund route and, after the membership ends,
    confirmation, deletion and sign-out. Check for prices or buying links on each deletion screen.
    Keep submission blocked until both devices pass and Team 2 and Ben verify the route and store answers.
+4. Household plan offline (A4, only on an app configured with `--plan-offline` whose site has
+   `KEEPWISE_APP_OFFLINE=1`; the plan opens offline only when A3's `householdUnlocked` answers true). Signed in with the test account,
+   household lock on, and online, open **Plan**, then **Household**. Answer the first questions with made-up choices
+   and wait ten seconds. Turn on airplane mode, force-quit the app and open it again. The home's Plan link must be
+   live. Open it, pass Face ID or the fingerprint prompt: the plan must open with the same choices, the tab bar must
+   work and, on preview builds, "Saved on this phone" and the offline note show. Tap **Help**, then go back and tap
+   the emergency signpost at the top of the page: both must open the bundled contacts. Tap the **Plan** tab: it must
+   show the household plan, not an error. Tick one action, then open the printable pack. Turn airplane mode off, reopen the household page and
+   check the tick is still there.
+   Then check it stays closed: cancel the lock prompt (no plan); switch the lock off in Settings (the plan must not
+   open offline); set the phone's clock back an hour with automatic time off (the plan must not open offline); leave
+   the phone offline past the hour (no plan); with airplane mode off, set the clock back a day, open the plan online,
+   then go offline and set the clock right (no plan). Sign out, turn airplane mode on: the home's Plan link must be inactive.
+   On Android also check that the plan opens offline after the app has been swiped away, since the app's own
+   request handling sits in front of the website's offline worker there. Record any page that fails offline.
+
+4. A6, on a test build: sign in with a disposable test account, close the app fully and reopen it within the
+   hour. Check you are still signed in. After the hour, check the app asks you to sign in again. On a preview
+   build (the only one that shows the card until its wording is approved), start the course, tap Home, and check
+   "Continue where you left off" opens the right session; forget progress, close the app, and check the card is
+   gone. Offline lessons need a non-preview build with `KEEPWISE_PWA=1` and the course published: open a session
+   once online, switch to airplane mode, and check it and the next session read, and that Help shows the contacts.
 
 ## Notes for Apple's reviewer (paste in App Review Information)
 
