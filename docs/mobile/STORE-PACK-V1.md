@@ -26,7 +26,7 @@ no purchase offers or links to buy). Checker off.
 | Rule | Risk | What we do |
 | --- | --- | --- |
 | Apple 4.2 minimum functionality | Low to medium with the full offering. A web view of a website is the classic rejection. | Ship the native features first (Face ID lock, widgets, offline pages, local reminders). Reviewer note lists them. Never submit the bare shell. |
-| Apple 3.1.1 in-app purchase | **Medium to high.** The app shows member courses and the member library that are paid for on the website. Apple rejects apps that unlock paid digital content without offering it as an in-app purchase. Apple's exceptions: reader apps (books, video, audio, news), and free companion apps to a paid web tool (3.1.3(f)), with no purchase prompts. | Plan A: submit as a free companion with no purchase offers, no links to buy and no "subscribe on our website" text (all four guard layers already do this). A paying member's Account page in the app still shows past payment amounts: not a call to action, but a reviewer may read them as pricing, so hide the past-payment amount lines in app mode before submission. The renewal terms line and receipts stay readable, because they describe an existing commitment (STORE-HANDOFF.md, purchase audit exceptions). Reviewer note frames the household plan as the paid tool. Plan B, Ben's choice: add an Apple in-app purchase of the Family membership (Apple's Small Business Program takes 15%), or hide member-only content in the iPhone app. Decide before submission so a rejection costs days, not weeks. |
+| Apple 3.1.1 in-app purchase | **High.** The app opens member courses and the member library, which are paid for on the website. 3.1.1 says unlocking "access to premium content" must use in-app purchase. The free-companion exception, 3.1.3(f), names only paid web tools "for VoIP, Cloud Storage, Email Services, or Web Hosting", with no "such as", so KeepWise does not fit it. No other part of 3.1.3 fits (section 2a). | Plan A (Ben's choice, 21 Dec): submit early on 6 Jan as a free companion with no purchase offers, links to buy or "subscribe on our website" text, to learn the verdict by about 8 Jan. Expect a refusal. Plan B is written up in section 2a, ready to build from 8 Jan. |
 | Apple 5.1.1(v) account deletion | Required because the app lets people sign in to an account. | In-app route to `/account/delete` (built). Verify on devices with a test account. |
 | Apple 2.1 reviewer access | Reviewers can't read an inbox for sign-in codes. | PR 321 (merged) gives one synthetic reviewer account with a fixed, expiring code. Create it a day before submission and paste it in App Review Information. |
 | Apple 2.3 accurate metadata | Listing must match the build. | LISTING.md drops any section whose feature isn't live. |
@@ -34,6 +34,86 @@ no purchase offers or links to buy). Checker off.
 | Age rating | Emergency and guide pages name sextortion, grooming and self-harm services. | Answer honestly: mature or suggestive themes and medical or treatment information, infrequent. Expect Apple 13+, Play PEGI 12 or Teen. |
 | Play policy: billing | Google allows apps that only use content bought elsewhere, with no purchase links. | Same guards as Apple. |
 | Play: new organisation account | Organisation accounts skip the 12-tester, 14-day closed test, but the console may still ask for testing evidence. | Check the console's Dashboard after verification; run internal testing either way. |
+
+## 2a. Apple 3.1.1: what the rules say, and Plan B
+
+Read word for word on developer.apple.com/app-store/review/guidelines on 22 Dec 2026:
+
+- 3.1.1: "If you want to unlock features or functionality within your app, (by way of example: subscriptions,
+  in-game currencies, game levels, access to premium content, or unlocking a full version), you must use in-app
+  purchase."
+- 3.1.3(f): "Free apps acting as a stand-alone companion to a paid web-based tool for VoIP, Cloud Storage, Email
+  Services, or Web Hosting do not need to use in-app purchase, provided there is no purchasing inside the app, or
+  calls to action for purchase outside of the app." Four named kinds of tool, and no "for example". KeepWise is
+  none of them.
+- 3.1.3(a) reader apps: "magazines, newspapers, books, audio, music, and video". Courses, guides and a family plan
+  are not on that list, and a reader app may not unlock tools.
+- 3.1.3(b) multiplatform: web purchases may unlock content "provided those items are also available as in-app
+  purchases within the app". That is Plan B1.
+- 3.1.3(c) enterprise and (d) person-to-person services don't fit a consumer family membership.
+- The United States storefront exceptions don't apply to a UK app.
+
+Other evidence: Apple's developer forums show the same pattern. A B2B SaaS app with existing accounts only and
+no purchases in the app was refused under 3.1.1 (thread 811018). A courses app that wanted web-only buying got no
+answer from Apple (thread 759766). None of this is an Apple ruling on KeepWise, but nothing found supports Plan A.
+
+**Google Play is different.** Play lets "consumption-only" apps open content bought elsewhere, as long as there
+are no purchase links. Android stays as it is under every plan.
+
+**Plan B1: offer the membership as an Apple in-app subscription on iPhone and iPad.**
+
+- What it is: the same Family memberships as auto-renewing subscriptions in one subscription group, bought
+  through StoreKit in the app. Web members still sign in as now (allowed under 3.1.3(b) once the same thing is on
+  sale in the app).
+- Build: a native StoreKit 2 bridge in the Capacitor shell, or a maintained plugin. A paywall screen in app mode
+  on iOS only. A server route for App Store Server Notifications v2 that grants and ends membership. Restore
+  purchases. Merge Apple and Stripe entitlements, and stop a person paying twice. UK subscription wording, and
+  cancel and refund paths that point to Apple's own settings. Sandbox and TestFlight tests. Tier 2 (payments), so
+  it needs the outside check.
+- Effort: about 2 to 3 weeks of build and test, which fits 8 to 25 Jan only if it starts on 8 Jan.
+- Ben's part: the Paid Applications Agreement, bank and tax forms in App Store Connect, enrolment in the Small
+  Business Program, prices for each subscription, and sign-off on the paywall wording (price wording is
+  sensitive).
+- Cost: Apple keeps 15% of each in-app payment under the Small Business Program. Apple collects and pays the UK
+  VAT on those sales. No upfront spend.
+- Effect: iPhone users get the full offering Ben asked for. The highest chance of approval. Adds a second billing
+  system to run, and refunds for Apple purchases go through Apple, not KeepWise.
+
+**Plan B2: hide member-only content in the iPhone and iPad app.**
+
+- What it is: in app mode on iOS only, the member library, member courses and member tools are not reachable.
+  Signed-in members see the free parts: home, Who to contact, check-in, code word, guides, free course
+  sessions, research, emergency help. Nothing in the app may say where to get the rest. That would be a call to
+  action, and it is forbidden.
+- Build: add the member routes to the store-app block list for iOS user agents only (lib/store-app.ts and
+  middleware), make the Plan tab and Learn tab show only free items on iOS, and add tests. Tier 2 (it touches
+  access rules).
+- Effort: about 3 to 5 days.
+- Ben's part: approve the reduced iPhone offering, and decide whether the household plan counts as member-only.
+- Cost: nothing.
+- Effect: fast and cheap, but paying members get less on iPhone than on Android and the web, which goes against
+  Ben's "full offering" decision. A thinner app also raises the 4.2 minimum-functionality risk.
+
+**Recommendation if Apple refuses:** B1. It is the only route to the full offering on iPhone. B2 is the fallback
+if B1 can't be tested in time for 18 Jan. The two can ship in sequence: B2 first, then B1 in an update.
+
+## 2b. Quiet opening (holding page on keepwise.uk from about 2 Jan)
+
+keepwise.uk may show visitors one "opening soon" page from about 2 Jan, with the real sign-in, support, privacy,
+terms and deletion pages working behind it. Apple's 2.1(a) refuses "placeholder text, empty websites, and other
+temporary content", so:
+
+- Listing URLs must be the real pages, never the home page. Apple Support URL: the real support page
+  (https://keepwise.uk/trust today; use the path the quiet-opening PR keeps open). Apple Privacy Policy URL and
+  Play privacy policy: https://keepwise.uk/privacy. Play account deletion URL: https://keepwise.uk/account/delete.
+  Leave Apple's optional Marketing URL and Play's website field empty while the holding page is up.
+- Before submission, open each of those URLs signed out, on a phone, and check that each shows the real page and
+  not the holding page.
+- The app itself loads keepwise.uk in app mode. Check that the app (user agent "KeepWiseApp/") and the reviewer
+  sign-in get the real site, not the holding page. Otherwise the review sees an empty app.
+- Add this line to the reviewer notes while the holding page is up: "keepwise.uk shows a short holding page to
+  visitors until our public opening. The app, the reviewer sign-in, and the support, privacy, terms and
+  account-deletion pages are the full, live service."
 
 ## 3. Notes for the reviewers
 
@@ -191,8 +271,10 @@ days. TestFlight external review is no substitute: Apple describes it only as a 
 testers, and developers report it is lighter than App Store review, so a pass there doesn't tell us how
 App Review will apply 3.1.1.
 
-Early submission **Wed 6 Jan** (manual release), verdict by about **Fri 8 Jan**. If 3.1.1 is refused, build
-Plan B 8 to 15 Jan and resubmit by **Fri 15 Jan**. Final build submission **Mon 18 Jan** either way,
+Early submission **Wed 6 Jan** (manual release), verdict by about **Fri 8 Jan**. If 3.1.1 is refused (expected,
+section 2a): Plan B2 (hide member content on iPhone) fits 8 to 15 Jan and keeps the dates below. Plan B1
+(in-app subscription) takes 2 to 3 weeks, so with B1 the iPhone app would follow in early February unless B1
+work starts before the verdict. Android is not affected. Final build submission **Mon 18 Jan**,
 approval by about **Fri 22 Jan**, release and public launch **week of 25 Jan**.
 
 | Date | Must be done | Threat |
@@ -203,7 +285,7 @@ approval by about **Fri 22 Jan**, release and public launch **week of 25 Jan**.
 | Fri 1 Jan | Signing set up (step 3) and first TestFlight/Play builds | Needs steps 1 and 2 done |
 | Tue 5 Jan | Sign-in live on keepwise.uk for the reviewer account; privacy record filled; deletion verified | Without sign-in the plan, course and deletion can't be reviewed, so the early verdict slips |
 | Wed 6 Jan | Early App Store submission, manual release; Play internal testing | Needs App Privacy answers and the reviewer account |
-| Fri 8 Jan | Apple's verdict on 3.1.1; Ben picks Plan B only if refused | Plan B (in-app purchase or hiding paid content) needs about a week |
+| Fri 8 Jan | Apple's verdict on 3.1.1; Ben picks Plan B only if refused | B2 (hide paid content) needs about a week; B1 (in-app subscription) 2 to 3 weeks |
 | Mon 11 Jan | Device test passed on iPhone, iPad, Android; A5 widgets merged | Needs Ben's devices |
 | Wed 13 Jan | Final screenshots, listing claims approved | |
 | Mon 18 Jan | Final builds submitted on both stores | A 4.2 or other rejection costs 3 to 10 days |
