@@ -36,7 +36,8 @@ try {
     await page.locator("header nav").waitFor();
     const firstHour = route === "/first-hour";
     // Seven steps, other incidents and easy-read, or eight emergency contacts.
-    const sections = page.locator(firstHour ? "main section[id], section[aria-labelledby=other]" : "main article");
+    // The abuse at home card (held in lib/safety/home-abuse-help.ts) is for the screen only.
+    const sections = page.locator(firstHour ? "main section[id], section[aria-labelledby=other]" : "main article:not(.no-print)");
     // The bullying card (held in lib/safety/picture-help.ts) adds a ninth contact and, only while it shows, a third sheet.
     // Two sheets is possible at 11pt with every step kept, but only with almost no space between lines and paragraphs,
     // and repeated web addresses removed. A small edit could then push it over. We chose a third sheet that is easy to
