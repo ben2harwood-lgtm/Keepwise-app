@@ -27,3 +27,10 @@ it("says when signing out everywhere failed and the session has gone", async () 
   session.mockResolvedValue({ status: "absent", user: null });
   expect(await page({ reason: "still-signed-in", next: "/account" })).toContain("We could not sign you out everywhere");
 });
+it("asks an adult whose sign-in ran out to sign in, without blaming a link they never used", async () => {
+  session.mockResolvedValue({ status: "expired", user: null });
+  expect(await page({ next: "/account" })).not.toContain("That link has expired");
+  // The answer to asking for a new email must show too.
+  expect(await page({ sent: "1" })).toContain("Your sign-in request was accepted.");
+  expect(await page({ reason: "expired" })).toContain("That link has expired");
+});

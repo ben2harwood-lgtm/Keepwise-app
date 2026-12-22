@@ -42,6 +42,14 @@ it("offers an unchecked, shared-browser warning before keeping a plan", () => {
   expect(html).not.toContain('checked=""');
 });
 
+it("puts the leaving note beside the tick box, and drops it once answers are kept", () => {
+  const view = (extra: object) => renderToStaticMarkup(<FirstPhonePlanView sales plan={assemblePlan(publicFacts, { ...choices, apps: [] })}
+    isMember={false} onKeep={vi.fn()} keepNote={<p>Leaving note</p>} {...extra} />);
+  expect(view({})).toContain("</label><p>Leaving note</p>");
+  expect(view({ kept: true })).not.toContain("Leaving note");
+  expect(view({ isMember: true })).not.toContain("Leaving note");
+});
+
 const calendarClaim = claims.find(c => c.id === "CLM-033")!;
 const originalStatus = calendarClaim.status;
 afterEach(() => { calendarClaim.status = originalStatus; });

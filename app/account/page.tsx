@@ -111,7 +111,7 @@ function Membership({ sub, state, progress, canUpgrade, queued, storeApp, sales 
 export default async function AccountPage(props: { searchParams?: Promise<{ result?: string }> }) {
   const searchParams = await props.searchParams;
   const session = await getAdultSession();
-  if (session.status !== "authenticated") redirect(searchParams?.result === "still-signed-in" ? "/sign-in?reason=still-signed-in&next=/account" : "/sign-in");
+  if (session.status !== "authenticated") redirect(searchParams?.result === "still-signed-in" ? "/sign-in?reason=still-signed-in&next=/account" : "/sign-in?next=/account");
   let purchases: AccountPurchase[] = []; let unavailable = false; let membership: MemberSubscription | null = null;
   const deletion = servedPath("/account/delete");
   const accountDb = deletion && getDb();

@@ -30,7 +30,7 @@ export default async function SignInPage(props: {
       ? "That code did not work. Check it and type it again, or request a new email."
       : reason === "code-no-request"
         ? "Type the code in the same browser where you asked for the email, within ten minutes. If that time has passed, or to sign in here instead, request a new email below."
-        : reason === "invalid" || reason === "expired" || session.status === "expired"
+        : reason === "invalid" || reason === "expired"
           ? "That link has expired, or it was opened in a different browser from the one that asked. Go back to the browser where you asked and type the code from the email there, or request a new email here."
           : reason === "link-required"
             ? "This sign-in could not be linked to an existing account. Please contact support using the details on your receipt."
