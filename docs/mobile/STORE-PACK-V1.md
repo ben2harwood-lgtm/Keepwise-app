@@ -48,6 +48,9 @@ Google Play (App access): the same sign-in details, under "All or some functiona
 
 ## 4. Privacy answers (pre-filled, provisional)
 
+**Not yet attested.** Ben has not approved or attested these answers. They go to him only after his seven
+provider checks below and the sharing-screen update (see the Shares gate) are done.
+
 Source: the privacy notice (`app/privacy/page.tsx`), README Privacy, the reminder code. **Two things must be
 true before Ben attests:** the provider record in `lib/privacy-verification.ts` is filled (PR 304; Ben checks
 Cloudflare logs are off and the retention terms), and a test account confirms what sign-in sends.
