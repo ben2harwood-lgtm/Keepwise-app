@@ -13893,9 +13893,9 @@
       "evidence": "Checker B2 wording only. See tests/check-anything/results.test.tsx and features/check-anything/logic/check.ts.",
       "scope": "Private image requests or threats.",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker inputs, limits or recommended action change."
     },
     {
@@ -13907,9 +13907,9 @@
       "evidence": "Checker B2 wording only. See tests/check-anything/results.test.tsx and features/check-anything/logic/check.ts.",
       "scope": "Family member claiming a new number.",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker inputs, limits or recommended action change."
     },
     {
@@ -13921,9 +13921,9 @@
       "evidence": "Checker B2 wording only. See tests/check-anything/results.test.tsx and features/check-anything/logic/check.ts. Aligned 22 Dec 2026 to the approved 21 Dec emergency wording (PR 374). Sentences taken word for word from approved CLM-8309 and CLM-8310; no 'different phone' line, because this is a message, not a call.",
       "scope": "Payment alerts and requests to move money to another account.",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker inputs, limits or recommended action change."
     },
     {
@@ -13935,9 +13935,9 @@
       "evidence": "Checker B2 wording only. See tests/check-anything/results.test.tsx and features/check-anything/logic/check.ts.",
       "scope": "Independent check for a link.",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker inputs, limits or recommended action change."
     },
     {
@@ -13949,9 +13949,9 @@
       "evidence": "Checker B2 wording only. See tests/check-anything/results.test.tsx and features/check-anything/logic/check.ts.",
       "scope": "Default independent check for a message.",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker inputs, limits or recommended action change."
     },
     {
@@ -13991,9 +13991,9 @@
       "evidence": "Checker B2 wording only. See tests/check-anything/results.test.tsx and features/check-anything/logic/call.ts.",
       "scope": "First step before the existing callback advice.",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker inputs, limits or recommended action change."
     },
     {
@@ -14145,9 +14145,9 @@
       "evidence": "Checker B6 call flow. See tests/check-anything/results.test.tsx and features/check-anything/logic/call.ts.",
       "scope": "First precaution in the call result.",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The call questions, verdicts or callback guidance change."
     },
     {
@@ -14187,9 +14187,9 @@
       "evidence": "Checker B6 call flow. See tests/check-anything/results.test.tsx and features/check-anything/logic/call.ts.",
       "scope": "Existing checker explanation reused for calls and voice notes.",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The call questions, verdicts or callback guidance change."
     },
     {
@@ -14201,23 +14201,23 @@
       "evidence": "Checker B6 call flow. See tests/check-anything/results.test.tsx and features/check-anything/logic/call.ts.",
       "scope": "Existing checker explanation reused for calls and voice notes.",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The call questions, verdicts or callback guidance change."
     },
     {
       "id": "CLM-2046",
-      "wording": "This looks like the way adults who want to harm young people start: secrecy, pictures, meeting up or gifts. You have done nothing wrong.",
+      "wording": "This looks like the way someone who wants to harm young people starts: secrecy, pictures, meeting up or gifts. It could be a stranger, someone you know or someone your own age. You have done nothing wrong.",
       "sources": ["components/check-anything/CheckAnything.tsx"],
       "surfaces": ["/library/check"],
       "kind": "boundary",
-      "evidence": "Checker red-team round (18 Dec): grooming-style messages need a route to a trusted adult. Childline (0800 1111) and the CEOP Safety Centre are UK child-protection services; recheck monthly. See tests/check-anything/check.test.ts.",
+      "evidence": "Checker red-team round (18 Dec): grooming-style messages need a route to a trusted adult. Childline (0800 1111) and the CEOP Safety Centre are UK child-protection services; recheck monthly. See tests/check-anything/check.test.ts. Reworded 22 Dec 2026 after the Gemini review of the emergency lines (finding 4); still waiting for Ben. No longer says only adults: the middle sentence follows the approved grooming line on /emergency (CLM-8302), with 'they' changed to 'you'.",
       "scope": "Signal line for the grooming-style warning.",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "Childline or CEOP details change, or the grooming wording changes."
     },
     {
@@ -14229,9 +14229,9 @@
       "evidence": "Checker red-team round (18 Dec): grooming-style messages need a route to a trusted adult. Childline (0800 1111) and the CEOP Safety Centre are UK child-protection services; recheck monthly. See tests/check-anything/check.test.ts.",
       "scope": "Do-this-now line for the grooming-style warning.",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "Childline or CEOP details change, or the grooming wording changes."
     },
     {
@@ -14243,23 +14243,23 @@
       "evidence": "Checker red-team round (18 Dec): grooming-style messages need a route to a trusted adult. Childline (0800 1111) and the CEOP Safety Centre are UK child-protection services; recheck monthly. See tests/check-anything/check.test.ts.",
       "scope": "Route to Childline (0800 1111) and CEOP in the trusted-adult block.",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "Childline or CEOP details change, or the grooming wording changes."
     },
     {
       "id": "CLM-2049",
-      "wording": "159 will never call you. For anyone else, call them back on a number you already have, not one they gave you.",
+      "wording": "159 will never call you. It connects you to participating UK banks only. If it doesn't work for your bank or from your phone network, use the number on your card or statement. For anyone else, call them back from a different phone if you can, on a number you already have, not one they gave you.",
       "sources": ["features/check-anything/ui/next-step.ts"],
       "surfaces": ["/library/check"],
       "kind": "boundary",
-      "evidence": "Emergency wording sign-off (21 Dec 2026), PR 312 items 21 and 25: the calling-back ruling puts the wait or different-phone step before any callback or bank call. The first sentence is copied word for word from /first-hour (app/first-hour/page.tsx on ultimate). See tests/check-anything/results.test.tsx. Aligned 22 Dec 2026 to the approved 21 Dec emergency wording (PR 374). The sentences around it are word for word approved CLM-8309 (different phone, card or statement, dial 159) and CLM-8322 (landline wait); '159 will never call you' is from CLM-8310.",
+      "evidence": "Emergency wording sign-off (21 Dec 2026), PR 312 items 21 and 25: the calling-back ruling puts the wait or different-phone step before any callback or bank call. The first sentence is copied word for word from /first-hour (app/first-hour/page.tsx on ultimate). See tests/check-anything/results.test.tsx. Aligned 22 Dec 2026 to the approved 21 Dec emergency wording (PR 374). The sentences around it are word for word approved CLM-8309 (different phone, card or statement, dial 159) and CLM-8322 (landline wait); '159 will never call you' is from CLM-8310. Reworded 22 Dec 2026 after the Gemini review of the emergency lines (finding 5); still waiting for Ben. Adds the 159 fallback from the approved CLM-8310 word for word, and the different phone for anyone else. The approved landline line CLM-8322 follows.",
       "scope": "Do-this-now line in the call or voice note result, after \"Hang up, or don't reply to the voice note.\" (CLM-2030).",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The calling-back ruling, the wait length or the 159 wording changes."
     },
     {
@@ -14278,14 +14278,16 @@
     },
     {
       "id": "CLM-9617",
-      "wording": "Contact the organisation on a number you find yourself.",
+      "wording": "Then, using a different phone if you can, contact the organisation on a number from a card, bill or statement, or its own website that you type in yourself. Don't use a number from a search advert. If they said they were the police, call 101.",
       "sources": ["components/check-anything/CheckAnything.tsx"],
       "surfaces": ["/library/check"],
       "kind": "boundary",
-      "evidence": "Replaces 'Then contact them on a number you find yourself.' at the end of the authority-story signal, so 'them' cannot be read as the caller after the approved CLM-8321 call lines. Aligned 22 Dec 2026 to PR 374.",
+      "evidence": "Replaces 'Then contact them on a number you find yourself.' at the end of the authority-story signal, so 'them' cannot be read as the caller after the approved CLM-8321 call lines. Aligned 22 Dec 2026 to PR 374. Reworded 22 Dec 2026 after the Gemini review of the emergency lines (finding 6); still waiting for Ben. Says where to find the number, warns off search adverts, and gives 101 for a caller who says they are the police.",
       "scope": "Signal line when a message or call claims to be the police, a fraud team or tech support.",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The calling-back ruling, the wait length or the authority-story signal changes."
     },
     {
@@ -14297,9 +14299,9 @@
       "evidence": "Check anything wording that was not yet in the register, found during the 22 Dec 2026 emergency-wording alignment and registered for Ben's review. Source: the \"Check this before you act\" verdict line in components/check-anything/CheckAnything.tsx. No independent source check yet. See tests/check-anything/results.test.tsx.",
       "scope": "Check anything, the \"Check this before you act\" verdict line.",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker's signals, verdicts, recommended actions, privacy handling or the routes it names change."
     },
     {
@@ -14311,9 +14313,9 @@
       "evidence": "Check anything wording that was not yet in the register, found during the 22 Dec 2026 emergency-wording alignment and registered for Ben's review. Source: message note \"disguised-text\" in components/check-anything/CheckAnything.tsx. No independent source check yet. See tests/check-anything/results.test.tsx.",
       "scope": "Check anything, message note \"disguised-text\".",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker's signals, verdicts, recommended actions, privacy handling or the routes it names change."
     },
     {
@@ -14325,23 +14327,23 @@
       "evidence": "Check anything wording that was not yet in the register, found during the 22 Dec 2026 emergency-wording alignment and registered for Ben's review. Source: link finding \"official\" in components/check-anything/CheckAnything.tsx. The brand name is filled in at run time, so the wording is quoted in its source form. No independent source check yet. See tests/check-anything/claims-coverage.test.tsx.",
       "scope": "Check anything, link finding \"official\".",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker's signals, verdicts, recommended actions, privacy handling or the routes it names change."
     },
     {
       "id": "CLM-9621",
-      "wording": "Mentions gift cards or crypto. Genuine organisations don't ask to be paid this way.",
+      "wording": "Mentions gift cards or crypto. Scammers often ask to be paid this way.",
       "sources": ["components/check-anything/CheckAnything.tsx"],
       "surfaces": ["/library/check"],
       "kind": "boundary",
       "evidence": "Check anything wording that was not yet in the register, found during the 22 Dec 2026 emergency-wording alignment and registered for Ben's review. Source: warning-sign line \"gift-card-or-crypto\" in components/check-anything/CheckAnything.tsx. No independent source check yet. See tests/check-anything/results.test.tsx.",
       "scope": "Check anything, warning-sign line \"gift-card-or-crypto\".",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker's signals, verdicts, recommended actions, privacy handling or the routes it names change."
     },
     {
@@ -14353,9 +14355,9 @@
       "evidence": "Check anything wording that was not yet in the register, found during the 22 Dec 2026 emergency-wording alignment and registered for Ben's review. Source: warning-sign line \"family-new-number\" in components/check-anything/CheckAnything.tsx. No independent source check yet. See tests/check-anything/results.test.tsx.",
       "scope": "Check anything, warning-sign line \"family-new-number\".",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker's signals, verdicts, recommended actions, privacy handling or the routes it names change."
     },
     {
@@ -14367,9 +14369,9 @@
       "evidence": "Check anything wording that was not yet in the register, found during the 22 Dec 2026 emergency-wording alignment and registered for Ben's review. Source: warning-sign line \"pressure\" in components/check-anything/CheckAnything.tsx. No independent source check yet. See tests/check-anything/results.test.tsx.",
       "scope": "Check anything, warning-sign line \"pressure\".",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker's signals, verdicts, recommended actions, privacy handling or the routes it names change."
     },
     {
@@ -14381,9 +14383,9 @@
       "evidence": "Check anything wording that was not yet in the register, found during the 22 Dec 2026 emergency-wording alignment and registered for Ben's review. Source: warning-sign line \"secrecy\" in components/check-anything/CheckAnything.tsx. No independent source check yet. See tests/check-anything/results.test.tsx.",
       "scope": "Check anything, warning-sign line \"secrecy\".",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker's signals, verdicts, recommended actions, privacy handling or the routes it names change."
     },
     {
@@ -14395,9 +14397,9 @@
       "evidence": "Check anything wording that was not yet in the register, found during the 22 Dec 2026 emergency-wording alignment and registered for Ben's review. Source: warning-sign line \"asks-for-code\" in components/check-anything/CheckAnything.tsx. No independent source check yet. See tests/check-anything/results.test.tsx.",
       "scope": "Check anything, warning-sign line \"asks-for-code\".",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker's signals, verdicts, recommended actions, privacy handling or the routes it names change."
     },
     {
@@ -14409,9 +14411,9 @@
       "evidence": "Check anything wording that was not yet in the register, found during the 22 Dec 2026 emergency-wording alignment and registered for Ben's review. Source: warning-sign line \"safe-account\" in components/check-anything/CheckAnything.tsx. No independent source check yet. See tests/check-anything/results.test.tsx.",
       "scope": "Check anything, warning-sign line \"safe-account\".",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker's signals, verdicts, recommended actions, privacy handling or the routes it names change."
     },
     {
@@ -14423,9 +14425,9 @@
       "evidence": "Check anything wording that was not yet in the register, found during the 22 Dec 2026 emergency-wording alignment and registered for Ben's review. Source: warning-sign line \"call-a-mobile\" in components/check-anything/CheckAnything.tsx. No independent source check yet. See tests/check-anything/results.test.tsx.",
       "scope": "Check anything, warning-sign line \"call-a-mobile\".",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker's signals, verdicts, recommended actions, privacy handling or the routes it names change."
     },
     {
@@ -14437,37 +14439,37 @@
       "evidence": "Check anything wording that was not yet in the register, found during the 22 Dec 2026 emergency-wording alignment and registered for Ben's review. Source: warning-sign line \"asks-to-click\" in components/check-anything/CheckAnything.tsx. No independent source check yet. See tests/check-anything/results.test.tsx.",
       "scope": "Check anything, warning-sign line \"asks-to-click\".",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker's signals, verdicts, recommended actions, privacy handling or the routes it names change."
     },
     {
       "id": "CLM-9629",
-      "wording": "Asks about a payment or charge you may not know about. Check it in your banking app or on the back of your card, not through this message.",
+      "wording": "Asks about a payment or charge you may not know about. Check it in your banking app, or call the number on the back of your card, not through this message.",
       "sources": ["components/check-anything/CheckAnything.tsx"],
       "surfaces": ["/library/check"],
       "kind": "boundary",
       "evidence": "Check anything wording that was not yet in the register, found during the 22 Dec 2026 emergency-wording alignment and registered for Ben's review. Source: warning-sign line \"payment-alert\" in components/check-anything/CheckAnything.tsx. No independent source check yet. See tests/check-anything/results.test.tsx.",
       "scope": "Check anything, warning-sign line \"payment-alert\".",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker's signals, verdicts, recommended actions, privacy handling or the routes it names change."
     },
     {
       "id": "CLM-9630",
-      "wording": "Uses a famous name or a \"mentor\" to sell an investment. Famous people don't endorse these.",
+      "wording": "Uses a famous name or a \"mentor\" to sell an investment. Scammers often fake these.",
       "sources": ["components/check-anything/CheckAnything.tsx"],
       "surfaces": ["/library/check"],
       "kind": "boundary",
       "evidence": "Check anything wording that was not yet in the register, found during the 22 Dec 2026 emergency-wording alignment and registered for Ben's review. Source: warning-sign line \"famous-name\" in components/check-anything/CheckAnything.tsx. No independent source check yet. See tests/check-anything/results.test.tsx.",
       "scope": "Check anything, warning-sign line \"famous-name\".",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker's signals, verdicts, recommended actions, privacy handling or the routes it names change."
     },
     {
@@ -14479,9 +14481,9 @@
       "evidence": "Check anything wording that was not yet in the register, found during the 22 Dec 2026 emergency-wording alignment and registered for Ben's review. Source: warning-sign line \"asks-for-images\" in components/check-anything/CheckAnything.tsx. No independent source check yet. See tests/check-anything/results.test.tsx.",
       "scope": "Check anything, warning-sign line \"asks-for-images\".",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker's signals, verdicts, recommended actions, privacy handling or the routes it names change."
     },
     {
@@ -14493,9 +14495,9 @@
       "evidence": "Check anything wording that was not yet in the register, found during the 22 Dec 2026 emergency-wording alignment and registered for Ben's review. Source: warning-sign line \"image-threat\" in components/check-anything/CheckAnything.tsx. No independent source check yet. See tests/check-anything/results.test.tsx.",
       "scope": "Check anything, warning-sign line \"image-threat\".",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker's signals, verdicts, recommended actions, privacy handling or the routes it names change."
     },
     {
@@ -14507,9 +14509,9 @@
       "evidence": "Check anything wording that was not yet in the register, found during the 22 Dec 2026 emergency-wording alignment and registered for Ben's review. Source: warning-sign line \"reads-like-scam\" in components/check-anything/CheckAnything.tsx. No independent source check yet. See tests/check-anything/results.test.tsx.",
       "scope": "Check anything, warning-sign line \"reads-like-scam\".",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker's signals, verdicts, recommended actions, privacy handling or the routes it names change."
     },
     {
@@ -14521,9 +14523,9 @@
       "evidence": "Check anything wording that was not yet in the register, found during the 22 Dec 2026 emergency-wording alignment and registered for Ben's review. Source: warning-sign line \"asks-to-act\" in components/check-anything/CheckAnything.tsx. No independent source check yet. See tests/check-anything/results.test.tsx.",
       "scope": "Check anything, warning-sign line \"asks-to-act\".",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker's signals, verdicts, recommended actions, privacy handling or the routes it names change."
     },
     {
@@ -14535,9 +14537,9 @@
       "evidence": "Check anything wording that was not yet in the register, found during the 22 Dec 2026 emergency-wording alignment and registered for Ben's review. Source: warning-sign line \"asks-for-a-favour\" in components/check-anything/CheckAnything.tsx. No independent source check yet. See tests/check-anything/results.test.tsx.",
       "scope": "Check anything, warning-sign line \"asks-for-a-favour\".",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker's signals, verdicts, recommended actions, privacy handling or the routes it names change."
     },
     {
@@ -14549,9 +14551,9 @@
       "evidence": "Check anything wording that was not yet in the register, found during the 22 Dec 2026 emergency-wording alignment and registered for Ben's review. Source: warning-sign line \"dismisses-warning\" in components/check-anything/CheckAnything.tsx. No independent source check yet. See tests/check-anything/results.test.tsx.",
       "scope": "Check anything, warning-sign line \"dismisses-warning\".",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker's signals, verdicts, recommended actions, privacy handling or the routes it names change."
     },
     {
@@ -14563,9 +14565,9 @@
       "evidence": "Check anything wording that was not yet in the register, found during the 22 Dec 2026 emergency-wording alignment and registered for Ben's review. Source: warning-sign line \"avoids-a-call\" in components/check-anything/CheckAnything.tsx. No independent source check yet. See tests/check-anything/results.test.tsx.",
       "scope": "Check anything, warning-sign line \"avoids-a-call\".",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker's signals, verdicts, recommended actions, privacy handling or the routes it names change."
     },
     {
@@ -14577,9 +14579,9 @@
       "evidence": "Check anything wording that was not yet in the register, found during the 22 Dec 2026 emergency-wording alignment and registered for Ben's review. Source: top of the checker in components/check-anything/CheckAnything.tsx. No independent source check yet. See tests/check-anything/results.test.tsx.",
       "scope": "Check anything, top of the checker.",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker's signals, verdicts, recommended actions, privacy handling or the routes it names change."
     },
     {
@@ -14591,9 +14593,9 @@
       "evidence": "Check anything wording that was not yet in the register, found during the 22 Dec 2026 emergency-wording alignment and registered for Ben's review. Source: top of the checker in components/check-anything/CheckAnything.tsx. No independent source check yet. See tests/check-anything/results.test.tsx.",
       "scope": "Check anything, top of the checker.",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker's signals, verdicts, recommended actions, privacy handling or the routes it names change."
     },
     {
@@ -14605,9 +14607,9 @@
       "evidence": "Check anything wording that was not yet in the register, found during the 22 Dec 2026 emergency-wording alignment and registered for Ben's review. Source: top of the checker in components/check-anything/CheckAnything.tsx. No independent source check yet. See tests/check-anything/results.test.tsx.",
       "scope": "Check anything, top of the checker.",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker's signals, verdicts, recommended actions, privacy handling or the routes it names change."
     },
     {
@@ -14619,9 +14621,9 @@
       "evidence": "Check anything wording that was not yet in the register, found during the 22 Dec 2026 emergency-wording alignment and registered for Ben's review. Source: top of the checker in components/check-anything/CheckAnything.tsx. No independent source check yet. See tests/check-anything/results.test.tsx.",
       "scope": "Check anything, top of the checker.",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker's signals, verdicts, recommended actions, privacy handling or the routes it names change."
     },
     {
@@ -14633,9 +14635,9 @@
       "evidence": "Check anything wording that was not yet in the register, found during the 22 Dec 2026 emergency-wording alignment and registered for Ben's review. Source: what to do now (message) in components/check-anything/CheckAnything.tsx. No independent source check yet. See tests/check-anything/results.test.tsx.",
       "scope": "Check anything, what to do now (message).",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker's signals, verdicts, recommended actions, privacy handling or the routes it names change."
     },
     {
@@ -14647,9 +14649,9 @@
       "evidence": "Check anything wording that was not yet in the register, found during the 22 Dec 2026 emergency-wording alignment and registered for Ben's review. Source: what to do now (message) in components/check-anything/CheckAnything.tsx. No independent source check yet. See tests/check-anything/results.test.tsx.",
       "scope": "Check anything, what to do now (message).",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker's signals, verdicts, recommended actions, privacy handling or the routes it names change."
     },
     {
@@ -14661,9 +14663,9 @@
       "evidence": "Check anything wording that was not yet in the register, found during the 22 Dec 2026 emergency-wording alignment and registered for Ben's review. Source: call result in components/check-anything/CheckAnything.tsx. No independent source check yet. See tests/check-anything/results.test.tsx.",
       "scope": "Check anything, call result.",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker's signals, verdicts, recommended actions, privacy handling or the routes it names change."
     },
     {
@@ -14675,9 +14677,9 @@
       "evidence": "Check anything wording that was not yet in the register, found during the 22 Dec 2026 emergency-wording alignment and registered for Ben's review. Source: call result in components/check-anything/CheckAnything.tsx. No independent source check yet. See tests/check-anything/results.test.tsx.",
       "scope": "Check anything, call result.",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker's signals, verdicts, recommended actions, privacy handling or the routes it names change."
     },
     {
@@ -14703,9 +14705,9 @@
       "evidence": "Check anything wording that was not yet in the register, found during the 22 Dec 2026 emergency-wording alignment and registered for Ben's review. Source: call result in components/check-anything/CheckAnything.tsx. No independent source check yet. See tests/check-anything/results.test.tsx.",
       "scope": "Check anything, call result.",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker's signals, verdicts, recommended actions, privacy handling or the routes it names change."
     },
     {
@@ -14717,9 +14719,9 @@
       "evidence": "Check anything wording that was not yet in the register, found during the 22 Dec 2026 emergency-wording alignment and registered for Ben's review. Source: call result in components/check-anything/CheckAnything.tsx. No independent source check yet. See tests/check-anything/results.test.tsx.",
       "scope": "Check anything, call result.",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker's signals, verdicts, recommended actions, privacy handling or the routes it names change."
     },
     {
@@ -14731,9 +14733,9 @@
       "evidence": "Check anything wording that was not yet in the register, found during the 22 Dec 2026 emergency-wording alignment and registered for Ben's review. Source: call result in components/check-anything/CheckAnything.tsx. No independent source check yet. See tests/check-anything/results.test.tsx.",
       "scope": "Check anything, call result.",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker's signals, verdicts, recommended actions, privacy handling or the routes it names change."
     },
     {
@@ -14745,9 +14747,9 @@
       "evidence": "Check anything wording that was not yet in the register, found during the 22 Dec 2026 emergency-wording alignment and registered for Ben's review. Source: ask someone before you act in components/check-anything/CheckAnything.tsx. No independent source check yet. See tests/check-anything/results.test.tsx.",
       "scope": "Check anything, ask someone before you act.",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker's signals, verdicts, recommended actions, privacy handling or the routes it names change."
     },
     {
@@ -14759,9 +14761,9 @@
       "evidence": "Check anything wording that was not yet in the register, found during the 22 Dec 2026 emergency-wording alignment and registered for Ben's review. Source: ask someone before you act in components/check-anything/CheckAnything.tsx. No independent source check yet. See tests/check-anything/results.test.tsx.",
       "scope": "Check anything, ask someone before you act.",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker's signals, verdicts, recommended actions, privacy handling or the routes it names change."
     },
     {
@@ -14770,12 +14772,12 @@
       "sources": ["components/check-anything/CheckAnything.tsx"],
       "surfaces": ["/library/check"],
       "kind": "boundary",
-      "evidence": "Check anything wording that was not yet in the register, found during the 22 Dec 2026 emergency-wording alignment and registered for Ben's review. Source: trusted-adult block (young person) in components/check-anything/CheckAnything.tsx. No independent source check yet. See tests/check-anything/results.test.tsx.",
-      "scope": "Check anything, trusted-adult block (young person).",
+      "evidence": "Check anything wording that was not yet in the register, found during the 22 Dec 2026 emergency-wording alignment and registered for Ben's review. Source: trusted-adult block (young person) in components/check-anything/CheckAnything.tsx. No independent source check yet. See tests/check-anything/results.test.tsx. Also the first step of the call result (22 Dec 2026), so 999 comes first as on /first-hour and /emergency (PR 374).",
+      "scope": "Check anything, trusted-adult block (young person), and the first step of the call or voice note result.",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker's signals, verdicts, recommended actions, privacy handling or the routes it names change."
     },
     {
@@ -14787,9 +14789,9 @@
       "evidence": "Check anything wording that was not yet in the register, found during the 22 Dec 2026 emergency-wording alignment and registered for Ben's review. Source: trusted-adult block (young person) in components/check-anything/CheckAnything.tsx. No independent source check yet. See tests/check-anything/results.test.tsx.",
       "scope": "Check anything, trusted-adult block (young person).",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker's signals, verdicts, recommended actions, privacy handling or the routes it names change."
     },
     {
@@ -14801,23 +14803,23 @@
       "evidence": "Check anything wording that was not yet in the register, found during the 22 Dec 2026 emergency-wording alignment and registered for Ben's review. Source: trusted-adult block (young person) in components/check-anything/CheckAnything.tsx. No independent source check yet. See tests/check-anything/results.test.tsx.",
       "scope": "Check anything, trusted-adult block (young person).",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker's signals, verdicts, recommended actions, privacy handling or the routes it names change."
     },
     {
       "id": "CLM-9655",
-      "wording": "Report it to the police&apos;s child protection team at <a href=\"https://www.ceop.police.uk/safety-centre/\">CEOP</a>.",
+      "wording": "Report online child sexual abuse or grooming to <a href=\"https://www.ceop.police.uk/ceop-reporting/\">CEOP</a> (part of the National Crime Agency).",
       "sources": ["components/check-anything/CheckAnything.tsx"],
       "surfaces": ["/library/check"],
       "kind": "boundary",
       "evidence": "Check anything wording that was not yet in the register, found during the 22 Dec 2026 emergency-wording alignment and registered for Ben's review. Source: trusted-adult block (young person) in components/check-anything/CheckAnything.tsx. No independent source check yet. See tests/check-anything/results.test.tsx.",
       "scope": "Check anything, trusted-adult block (young person).",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker's signals, verdicts, recommended actions, privacy handling or the routes it names change."
     },
     {
@@ -14829,9 +14831,9 @@
       "evidence": "Check anything wording that was not yet in the register, found during the 22 Dec 2026 emergency-wording alignment and registered for Ben's review. Source: report it block in components/check-anything/CheckAnything.tsx. No independent source check yet. See tests/check-anything/results.test.tsx.",
       "scope": "Check anything, report it block.",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker's signals, verdicts, recommended actions, privacy handling or the routes it names change."
     },
     {
@@ -14843,9 +14845,9 @@
       "evidence": "Check anything wording that was not yet in the register, found during the 22 Dec 2026 emergency-wording alignment and registered for Ben's review. Source: report it block in components/check-anything/CheckAnything.tsx. No independent source check yet. See tests/check-anything/results.test.tsx.",
       "scope": "Check anything, report it block.",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker's signals, verdicts, recommended actions, privacy handling or the routes it names change."
     },
     {
@@ -14857,9 +14859,9 @@
       "evidence": "Check anything wording that was not yet in the register, found during the 22 Dec 2026 emergency-wording alignment and registered for Ben's review. Source: message result in components/check-anything/CheckAnything.tsx. No independent source check yet. See tests/check-anything/results.test.tsx.",
       "scope": "Check anything, message result.",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker's signals, verdicts, recommended actions, privacy handling or the routes it names change."
     },
     {
@@ -15137,9 +15139,9 @@
       "evidence": "Check anything result wording that was not yet in the register, found by tests/check-anything/claims-coverage.test.tsx on 22 Dec 2026 and registered for Ben's review. Source: link finding \"user-info\" in components/check-anything/CheckAnything.tsx.",
       "scope": "Check anything, link finding \"user-info\".",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker's signals, verdicts, recommended actions, privacy handling or the routes it names change."
     },
     {
@@ -15151,9 +15153,9 @@
       "evidence": "Check anything result wording that was not yet in the register, found by tests/check-anything/claims-coverage.test.tsx on 22 Dec 2026 and registered for Ben's review. Source: link finding \"lookalike-characters\" in components/check-anything/CheckAnything.tsx.",
       "scope": "Check anything, link finding \"lookalike-characters\".",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker's signals, verdicts, recommended actions, privacy handling or the routes it names change."
     },
     {
@@ -15165,9 +15167,9 @@
       "evidence": "Check anything result wording that was not yet in the register, found by tests/check-anything/claims-coverage.test.tsx on 22 Dec 2026 and registered for Ben's review. Source: link finding \"ip-address\" in components/check-anything/CheckAnything.tsx.",
       "scope": "Check anything, link finding \"ip-address\".",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker's signals, verdicts, recommended actions, privacy handling or the routes it names change."
     },
     {
@@ -15249,9 +15251,9 @@
       "evidence": "Check anything result wording that was not yet in the register, found by tests/check-anything/claims-coverage.test.tsx on 22 Dec 2026 and registered for Ben's review. Source: link finding \"risky-host-words\" in components/check-anything/CheckAnything.tsx.",
       "scope": "Check anything, link finding \"risky-host-words\".",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker's signals, verdicts, recommended actions, privacy handling or the routes it names change."
     },
     {
@@ -15263,9 +15265,9 @@
       "evidence": "Check anything result wording that was not yet in the register, found by tests/check-anything/claims-coverage.test.tsx on 22 Dec 2026 and registered for Ben's review. Source: link finding \"cheap-domain-ending\" in components/check-anything/CheckAnything.tsx.",
       "scope": "Check anything, link finding \"cheap-domain-ending\".",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker's signals, verdicts, recommended actions, privacy handling or the routes it names change."
     },
     {
@@ -15291,9 +15293,9 @@
       "evidence": "Check anything result wording that was not yet in the register, found by tests/check-anything/claims-coverage.test.tsx on 22 Dec 2026 and registered for Ben's review. Source: link finding \"hidden-characters\" in components/check-anything/CheckAnything.tsx.",
       "scope": "Check anything, link finding \"hidden-characters\".",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker's signals, verdicts, recommended actions, privacy handling or the routes it names change."
     },
     {
@@ -15305,9 +15307,9 @@
       "evidence": "Check anything result wording that was not yet in the register, found by tests/check-anything/claims-coverage.test.tsx on 22 Dec 2026 and registered for Ben's review. Source: link finding \"unreadable-address\" in components/check-anything/CheckAnything.tsx.",
       "scope": "Check anything, link finding \"unreadable-address\".",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker's signals, verdicts, recommended actions, privacy handling or the routes it names change."
     },
     {
@@ -15319,9 +15321,9 @@
       "evidence": "Check anything result wording that was not yet in the register, found by tests/check-anything/claims-coverage.test.tsx on 22 Dec 2026 and registered for Ben's review. Source: warning-sign line \"parcel-fee\" in components/check-anything/CheckAnything.tsx.",
       "scope": "Check anything, warning-sign line \"parcel-fee\".",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker's signals, verdicts, recommended actions, privacy handling or the routes it names change."
     },
     {
@@ -15333,9 +15335,9 @@
       "evidence": "Check anything result wording that was not yet in the register, found by tests/check-anything/claims-coverage.test.tsx on 22 Dec 2026 and registered for Ben's review. Source: warning-sign line \"prize-or-refund\" in components/check-anything/CheckAnything.tsx.",
       "scope": "Check anything, warning-sign line \"prize-or-refund\".",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker's signals, verdicts, recommended actions, privacy handling or the routes it names change."
     },
     {
@@ -15417,9 +15419,9 @@
       "evidence": "Check anything result wording that was not yet in the register, found by tests/check-anything/claims-coverage.test.tsx on 22 Dec 2026 and registered for Ben's review. Source: warning-sign line \"account-threat\" in components/check-anything/CheckAnything.tsx.",
       "scope": "Check anything, warning-sign line \"account-threat\".",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker's signals, verdicts, recommended actions, privacy handling or the routes it names change."
     },
     {
@@ -15445,9 +15447,9 @@
       "evidence": "Check anything result wording that was not yet in the register, found by tests/check-anything/claims-coverage.test.tsx on 22 Dec 2026 and registered for Ben's review. Source: warning-sign line \"moves-to-private-chat\" in components/check-anything/CheckAnything.tsx.",
       "scope": "Check anything, warning-sign line \"moves-to-private-chat\".",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker's signals, verdicts, recommended actions, privacy handling or the routes it names change."
     },
     {
@@ -15459,9 +15461,9 @@
       "evidence": "Check anything result wording that was not yet in the register, found by tests/check-anything/claims-coverage.test.tsx on 22 Dec 2026 and registered for Ben's review. Source: warning-sign line \"job-offer\" in components/check-anything/CheckAnything.tsx.",
       "scope": "Check anything, warning-sign line \"job-offer\".",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker's signals, verdicts, recommended actions, privacy handling or the routes it names change."
     },
     {
@@ -15473,9 +15475,9 @@
       "evidence": "Check anything result wording that was not yet in the register, found by tests/check-anything/claims-coverage.test.tsx on 22 Dec 2026 and registered for Ben's review. Source: warning-sign line \"romance\" in components/check-anything/CheckAnything.tsx.",
       "scope": "Check anything, warning-sign line \"romance\".",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker's signals, verdicts, recommended actions, privacy handling or the routes it names change."
     },
     {
@@ -15487,9 +15489,9 @@
       "evidence": "Check anything result wording that was not yet in the register, found by tests/check-anything/claims-coverage.test.tsx on 22 Dec 2026 and registered for Ben's review. Source: warning-sign line \"game-freebie\" in components/check-anything/CheckAnything.tsx.",
       "scope": "Check anything, warning-sign line \"game-freebie\".",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker's signals, verdicts, recommended actions, privacy handling or the routes it names change."
     },
     {
@@ -15501,9 +15503,9 @@
       "evidence": "Check anything result wording that was not yet in the register, found by tests/check-anything/claims-coverage.test.tsx on 22 Dec 2026 and registered for Ben's review. Source: warning-sign line \"sad-story\" in components/check-anything/CheckAnything.tsx.",
       "scope": "Check anything, warning-sign line \"sad-story\".",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The checker's signals, verdicts, recommended actions, privacy handling or the routes it names change."
     },
     {
@@ -15522,16 +15524,16 @@
     },
     {
       "id": "CLM-2051",
-      "wording": "Keep the messages.",
+      "wording": "Keep the messages, but don't save, screenshot or forward any picture or video in them.",
       "sources": ["components/check-anything/CheckAnything.tsx"],
       "surfaces": ["/library/check"],
       "kind": "boundary",
-      "evidence": "Emergency wording sign-off (21 Dec 2026), PR 312 note on the trusted-adult block: the old line said to keep screenshots, next to child sexual contact. It now keeps the messages only, followed by the /emergency line copied word for word: \"Do not save, screenshot, copy, download, forward, or ask a child to resend a nude or sexual image of an under-18.\"",
-      "scope": "Trusted-adult block shown for grooming-style messages. Full line: \"Keep the messages. Don't delete them.\"",
+      "evidence": "Emergency wording sign-off (21 Dec 2026), PR 312 note on the trusted-adult block: the old line said to keep screenshots, next to child sexual contact. It now keeps the messages only, followed by the /emergency line copied word for word: \"Do not save, screenshot, copy, download, forward, or ask a child to resend a nude or sexual image of an under-18.\" Reworded 22 Dec 2026 after the Gemini review of the emergency lines (finding 7); still waiting for Ben. Keeping the messages no longer reads as keeping images; the approved /emergency image line still follows.",
+      "scope": "Trusted-adult block shown for grooming-style messages. Full line: \"Keep the messages, but don't save, screenshot or forward any picture or video in them. Don't delete them.\"",
       "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "/emergency changes its rule on saving or screenshotting images of under-18s, or the trusted-adult wording changes."
     },
     {
@@ -23590,10 +23592,12 @@
       "id": "CLM-8505",
       "wording": "Do not save, screenshot, copy, download, forward, or ask a child to resend a nude or sexual image or video of an under-18.",
       "sources": [
-        "app/emergency/page.tsx"
+        "app/emergency/page.tsx",
+        "components/check-anything/CheckAnything.tsx"
       ],
       "surfaces": [
-        "/emergency"
+        "/emergency",
+        "/library/check"
       ],
       "kind": "boundary",
       "evidence": "England and Wales: Protection of Children Act 1978 s.7(2), (4), (5) (https://www.legislation.gov.uk/ukpga/1978/37); Scotland: Civic Government (Scotland) Act 1982 s.52(8)(a), (c), (d) (https://www.legislation.gov.uk/ukpga/1982/45/section/52); Northern Ireland: Protection of Children (Northern Ireland) Order 1978 art. 2(2) (https://www.legislation.gov.uk/nisi/1978/1047/article/2) — an indecent photograph includes an indecent film/video-recording, a copy, a photograph comprised in a film, and electronic data capable of conversion into a photograph. Checked 21 Dec 2026.",
@@ -23698,10 +23702,12 @@
       "id": "CLM-8511",
       "wording": "You can report the threat even if you have never seen the image or video.",
       "sources": [
-        "app/emergency/page.tsx"
+        "app/emergency/page.tsx",
+        "components/check-anything/CheckAnything.tsx"
       ],
       "surfaces": [
-        "/emergency"
+        "/emergency",
+        "/library/check"
       ],
       "kind": "boundary",
       "evidence": "England and Wales: Protection of Children Act 1978 s.7(2), (4), (5) (https://www.legislation.gov.uk/ukpga/1978/37); Scotland: Civic Government (Scotland) Act 1982 s.52(8)(a), (c), (d) (https://www.legislation.gov.uk/ukpga/1982/45/section/52); Northern Ireland: Protection of Children (Northern Ireland) Order 1978 art. 2(2) (https://www.legislation.gov.uk/nisi/1978/1047/article/2) — an indecent photograph includes an indecent film/video-recording, a copy, a photograph comprised in a film, and electronic data capable of conversion into a photograph. Checked 21 Dec 2026.",
@@ -44029,6 +44035,300 @@
       "owner": "Team 13 Store apps",
       "status": "pending-ben",
       "withdrawWhen": "The course no longer has 10 sessions, or the resume card is removed."
+    },
+    {
+      "id": "CLM-390-001",
+      "wording": "If someone is in danger, or a crime is happening right now, call <span className={styles.number}>999</span>.",
+      "sources": ["app/first-hour/page.tsx"],
+      "surfaces": ["/first-hour"],
+      "kind": "boundary",
+      "evidence": "The top line of /first-hour, word for word as PR 374 merged it (d4797f5a) and unchanged on ultimate since. Ben signed off that page's wording in PR 374 on 21 Dec 2026. Registered in its source form (the span only styles the number; the visible text is \"If someone is in danger, or a crime is happening right now, call 999.\") so other pages can reuse it exactly.",
+      "scope": "Urgent band at the top of /first-hour. Signposting only.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The page, official guidance or service availability changes."
+    },
+    {
+      "id": "CLM-390-002",
+      "wording": "If the person pictured is under 18",
+      "sources": ["components/check-anything/CheckAnything.tsx"],
+      "surfaces": ["/library/check"],
+      "kind": "boundary",
+      "evidence": "Layout heading in the checker's sextortion result, so the child-only steps (trusted adult, CEOP, Report Remove, Take It Down) show only under it and 999 and 101 stay first for everyone. Asked for after Gemini's checker-lines review (22 Dec 2026, SX-3 and SX-6). Withdrawn 22 Dec 2026: the checker's sextortion result now shows the final blackmail block (v3) that Ben signed off as human editor on 22 Dec 2026, which no longer has this line (see CLM-390-009 to CLM-390-021).",
+      "scope": "Heading only. Says nothing beyond who the steps under it are for.",
+      "owner": "Team 6 Free tools",
+      "status": "withdrawn",
+      "approvedBy": null,
+      "approvedOn": null,
+      "withdrawWhen": "The sextortion result's layout or routes change."
+    },
+    {
+      "id": "CLM-390-003",
+      "wording": "If you're 18 or over",
+      "sources": ["components/check-anything/CheckAnything.tsx"],
+      "surfaces": ["/library/check"],
+      "kind": "boundary",
+      "evidence": "Adult blackmail route drafted by the emergency thread for /emergency (22 Dec 2026), Gemini-checked CLEAN (lines 1, 3, 4, 5 in the first review; 2a and 2b in the recheck). The checker copies it word for word; /emergency must carry the same words.",
+      "scope": "Checker sextortion result, adults (18 or over). Signposting only.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The /emergency adult route, a service's hours or eligibility, or official guidance changes."
+    },
+    {
+      "id": "CLM-390-004",
+      "wording": "It is not your fault. Report it to the police: 999 if you're in immediate danger or threatened with violence, or 101 if not. Don't delete anything until you've told them. Screenshot the threats and any details they gave you, because blocking can hide the chat. Don't screenshot the sexual image or video. Then block them.",
+      "sources": ["components/check-anything/CheckAnything.tsx"],
+      "surfaces": ["/library/check"],
+      "kind": "boundary",
+      "evidence": "Adult blackmail route drafted by the emergency thread for /emergency (22 Dec 2026), Gemini-checked CLEAN (lines 1, 3, 4, 5 in the first review; 2a and 2b in the recheck). The checker copies it word for word; /emergency must carry the same words. Withdrawn 22 Dec 2026: the checker's sextortion result now shows the final blackmail block (v3) that Ben signed off as human editor on 22 Dec 2026, which no longer has this line (see CLM-390-009 to CLM-390-021).",
+      "scope": "Checker sextortion result, adults (18 or over). Signposting only.",
+      "owner": "Team 6 Free tools",
+      "status": "withdrawn",
+      "approvedBy": null,
+      "approvedOn": null,
+      "withdrawWhen": "The /emergency adult route, a service's hours or eligibility, or official guidance changes."
+    },
+    {
+      "id": "CLM-390-005",
+      "wording": "Was anyone in the image or video under 18 when it was taken, or might they have been, even you? Never screenshot, save or forward it. If you already have it, in a message or on your device, ask the police straight away what to do with it, and don't keep it longer than they tell you to.",
+      "sources": ["components/check-anything/CheckAnything.tsx"],
+      "surfaces": ["/library/check"],
+      "kind": "boundary",
+      "evidence": "Adult blackmail route drafted by the emergency thread for /emergency (22 Dec 2026), Gemini-checked CLEAN (lines 1, 3, 4, 5 in the first review; 2a and 2b in the recheck). The checker copies it word for word; /emergency must carry the same words. Withdrawn 22 Dec 2026: the checker's sextortion result now shows the final blackmail block (v3) that Ben signed off as human editor on 22 Dec 2026, which no longer has this line (see CLM-390-009 to CLM-390-021).",
+      "scope": "Checker sextortion result, adults (18 or over). Signposting only.",
+      "owner": "Team 6 Free tools",
+      "status": "withdrawn",
+      "approvedBy": null,
+      "approvedOn": null,
+      "withdrawWhen": "The /emergency adult route, a service's hours or eligibility, or official guidance changes."
+    },
+    {
+      "id": "CLM-390-006",
+      "wording": "If you have harmed yourself or might, call 999 now. If you're struggling to cope, call Samaritans free, any time, on 116 123.",
+      "sources": ["components/check-anything/CheckAnything.tsx"],
+      "surfaces": ["/library/check"],
+      "kind": "boundary",
+      "evidence": "Adult blackmail route drafted by the emergency thread for /emergency (22 Dec 2026), Gemini-checked CLEAN (lines 1, 3, 4, 5 in the first review; 2a and 2b in the recheck). The checker copies it word for word; /emergency must carry the same words. Withdrawn 22 Dec 2026: the checker's sextortion result now shows the final blackmail block (v3) that Ben signed off as human editor on 22 Dec 2026, which no longer has this line (see CLM-390-009 to CLM-390-021).",
+      "scope": "Checker sextortion result, adults (18 or over). Signposting only.",
+      "owner": "Team 6 Free tools",
+      "status": "withdrawn",
+      "approvedBy": null,
+      "approvedOn": null,
+      "withdrawWhen": "The /emergency adult route, a service's hours or eligibility, or official guidance changes."
+    },
+    {
+      "id": "CLM-390-007",
+      "wording": "The Revenge Porn Helpline supports adults anywhere in the UK: 0345 6000 459, 10am to 4pm, Monday to Friday. It closes on bank holidays and for longer at Christmas, so check its website for holiday hours. Don't wait for it to open before you call the police.",
+      "sources": ["components/check-anything/CheckAnything.tsx"],
+      "surfaces": ["/library/check"],
+      "kind": "boundary",
+      "evidence": "Adult blackmail route drafted by the emergency thread for /emergency (22 Dec 2026), Gemini-checked CLEAN (lines 1, 3, 4, 5 in the first review; 2a and 2b in the recheck). The checker copies it word for word; /emergency must carry the same words.",
+      "scope": "Checker sextortion result, adults (18 or over). Signposting only.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The /emergency adult route, a service's hours or eligibility, or official guidance changes."
+    },
+    {
+      "id": "CLM-390-008",
+      "wording": "StopNCII can help stop an intimate image or video of you being shared on platforms that take part, even if it is only a threat so far. You need to already have a copy (don't ask the blackmailer for one), and to have been 18 or over when it was taken. If you were under 18 when it was taken, use Take It Down instead.",
+      "sources": ["components/check-anything/CheckAnything.tsx"],
+      "surfaces": ["/library/check"],
+      "kind": "boundary",
+      "evidence": "Adult blackmail route drafted by the emergency thread for /emergency (22 Dec 2026), Gemini-checked CLEAN (lines 1, 3, 4, 5 in the first review; 2a and 2b in the recheck). The checker copies it word for word; /emergency must carry the same words.",
+      "scope": "Checker sextortion result, adults (18 or over). Signposting only.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The /emergency adult route, a service's hours or eligibility, or official guidance changes."
+    },
+    {
+      "id": "CLM-390-009",
+      "wording": "Sextortion or blackmail in progress",
+      "sources": ["components/check-anything/CheckAnything.tsx"],
+      "surfaces": ["/library/check"],
+      "kind": "boundary",
+      "evidence": "Final blackmail block (v3, after the Gemini recheck), section 1, word for word: the same words for /emergency, the offline page and the scam checker. Ben signed it off as human editor on 22 Dec 2026 at 15:45 UTC, choosing \"Yes, sign off all of it\" on the decision card \"Sign off the final blackmail and shared-image help, as human editor?\", which covers this checker's wording. Sources for the choices in the block: the Met on reporting sextortion (write details down, never screenshot if anyone might be under 18, evidence not needed before reporting) https://www.met.police.uk/advice/advice-and-information/online-safety/online-safety/sextortion/sextortion-reporting-it-to-us/ ; the National Crime Agency's order (999, stop and don't pay, keep details and block, then report) https://nationalcrimeagency.gov.uk/what-we-do/crime-threats/kidnap-and-extortion/sextortion ; the Internet Watch Foundation's advice to under-18s (don't send any more images or videos) https://iwf.org.uk/resources/sextortion/under-18s/ . The age headings go by age when the picture was taken. To reconcile with the /emergency claims for the same words.",
+      "scope": "Checker sextortion result. Signposting only.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The blackmail block on /emergency, a service's hours or eligibility, or official guidance changes."
+    },
+    {
+      "id": "CLM-390-010",
+      "wording": "Someone threatening to share a nude or intimate image or video unless you pay or do what they want.",
+      "sources": ["components/check-anything/CheckAnything.tsx"],
+      "surfaces": ["/library/check"],
+      "kind": "boundary",
+      "evidence": "Final blackmail block (v3, after the Gemini recheck), section 1, word for word: the same words for /emergency, the offline page and the scam checker. Ben signed it off as human editor on 22 Dec 2026 at 15:45 UTC, choosing \"Yes, sign off all of it\" on the decision card \"Sign off the final blackmail and shared-image help, as human editor?\", which covers this checker's wording. Sources for the choices in the block: the Met on reporting sextortion (write details down, never screenshot if anyone might be under 18, evidence not needed before reporting) https://www.met.police.uk/advice/advice-and-information/online-safety/online-safety/sextortion/sextortion-reporting-it-to-us/ ; the National Crime Agency's order (999, stop and don't pay, keep details and block, then report) https://nationalcrimeagency.gov.uk/what-we-do/crime-threats/kidnap-and-extortion/sextortion ; the Internet Watch Foundation's advice to under-18s (don't send any more images or videos) https://iwf.org.uk/resources/sextortion/under-18s/ . The age headings go by age when the picture was taken. To reconcile with the /emergency claims for the same words.",
+      "scope": "Checker sextortion result. Signposting only.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The blackmail block on /emergency, a service's hours or eligibility, or official guidance changes."
+    },
+    {
+      "id": "CLM-390-011",
+      "wording": "<strong>If anyone is in immediate danger, call <a href=\"tel:999\">999</a> now. If someone is threatening violence, call <a href=\"tel:999\">999</a> now.</strong>",
+      "sources": ["components/check-anything/CheckAnything.tsx"],
+      "surfaces": ["/library/check"],
+      "kind": "boundary",
+      "evidence": "Final blackmail block (v3, after the Gemini recheck), section 1, word for word: the same words for /emergency, the offline page and the scam checker. Ben signed it off as human editor on 22 Dec 2026 at 15:45 UTC, choosing \"Yes, sign off all of it\" on the decision card \"Sign off the final blackmail and shared-image help, as human editor?\", which covers this checker's wording. Sources for the choices in the block: the Met on reporting sextortion (write details down, never screenshot if anyone might be under 18, evidence not needed before reporting) https://www.met.police.uk/advice/advice-and-information/online-safety/online-safety/sextortion/sextortion-reporting-it-to-us/ ; the National Crime Agency's order (999, stop and don't pay, keep details and block, then report) https://nationalcrimeagency.gov.uk/what-we-do/crime-threats/kidnap-and-extortion/sextortion ; the Internet Watch Foundation's advice to under-18s (don't send any more images or videos) https://iwf.org.uk/resources/sextortion/under-18s/ . The age headings go by age when the picture was taken. To reconcile with the /emergency claims for the same words.",
+      "scope": "Checker sextortion result. Signposting only.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The blackmail block on /emergency, a service's hours or eligibility, or official guidance changes."
+    },
+    {
+      "id": "CLM-390-012",
+      "wording": "If anyone has harmed themselves or might, call 999 now. If you or your child are struggling to cope, call Samaritans free, any time, on 116 123. It is not your fault, or your child's.",
+      "sources": ["components/check-anything/CheckAnything.tsx"],
+      "surfaces": ["/library/check"],
+      "kind": "boundary",
+      "evidence": "Final blackmail block (v3, after the Gemini recheck), section 1, word for word: the same words for /emergency, the offline page and the scam checker. Ben signed it off as human editor on 22 Dec 2026 at 15:45 UTC, choosing \"Yes, sign off all of it\" on the decision card \"Sign off the final blackmail and shared-image help, as human editor?\", which covers this checker's wording. Sources for the choices in the block: the Met on reporting sextortion (write details down, never screenshot if anyone might be under 18, evidence not needed before reporting) https://www.met.police.uk/advice/advice-and-information/online-safety/online-safety/sextortion/sextortion-reporting-it-to-us/ ; the National Crime Agency's order (999, stop and don't pay, keep details and block, then report) https://nationalcrimeagency.gov.uk/what-we-do/crime-threats/kidnap-and-extortion/sextortion ; the Internet Watch Foundation's advice to under-18s (don't send any more images or videos) https://iwf.org.uk/resources/sextortion/under-18s/ . The age headings go by age when the picture was taken. To reconcile with the /emergency claims for the same words.",
+      "scope": "Checker sextortion result. Signposting only.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The blackmail block on /emergency, a service's hours or eligibility, or official guidance changes."
+    },
+    {
+      "id": "CLM-390-013",
+      "wording": "<strong>Stop replying. Don&apos;t pay, and don&apos;t send any more images or videos.</strong> Paying tends to invite more demands.",
+      "sources": ["components/check-anything/CheckAnything.tsx"],
+      "surfaces": ["/library/check"],
+      "kind": "boundary",
+      "evidence": "Final blackmail block (v3, after the Gemini recheck), section 1, word for word: the same words for /emergency, the offline page and the scam checker. Ben signed it off as human editor on 22 Dec 2026 at 15:45 UTC, choosing \"Yes, sign off all of it\" on the decision card \"Sign off the final blackmail and shared-image help, as human editor?\", which covers this checker's wording. Sources for the choices in the block: the Met on reporting sextortion (write details down, never screenshot if anyone might be under 18, evidence not needed before reporting) https://www.met.police.uk/advice/advice-and-information/online-safety/online-safety/sextortion/sextortion-reporting-it-to-us/ ; the National Crime Agency's order (999, stop and don't pay, keep details and block, then report) https://nationalcrimeagency.gov.uk/what-we-do/crime-threats/kidnap-and-extortion/sextortion ; the Internet Watch Foundation's advice to under-18s (don't send any more images or videos) https://iwf.org.uk/resources/sextortion/under-18s/ . The age headings go by age when the picture was taken. To reconcile with the /emergency claims for the same words.",
+      "scope": "Checker sextortion result. Signposting only.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The blackmail block on /emergency, a service's hours or eligibility, or official guidance changes."
+    },
+    {
+      "id": "CLM-390-014",
+      "wording": "Before you block them, write down their usernames, what they said and any payment details, because blocking can hide the chat. Don't delete the chat, and never screenshot a nude or sexual image or video. Then block them.",
+      "sources": ["components/check-anything/CheckAnything.tsx"],
+      "surfaces": ["/library/check"],
+      "kind": "boundary",
+      "evidence": "Final blackmail block (v3, after the Gemini recheck), section 1, word for word: the same words for /emergency, the offline page and the scam checker. Ben signed it off as human editor on 22 Dec 2026 at 15:45 UTC, choosing \"Yes, sign off all of it\" on the decision card \"Sign off the final blackmail and shared-image help, as human editor?\", which covers this checker's wording. Sources for the choices in the block: the Met on reporting sextortion (write details down, never screenshot if anyone might be under 18, evidence not needed before reporting) https://www.met.police.uk/advice/advice-and-information/online-safety/online-safety/sextortion/sextortion-reporting-it-to-us/ ; the National Crime Agency's order (999, stop and don't pay, keep details and block, then report) https://nationalcrimeagency.gov.uk/what-we-do/crime-threats/kidnap-and-extortion/sextortion ; the Internet Watch Foundation's advice to under-18s (don't send any more images or videos) https://iwf.org.uk/resources/sextortion/under-18s/ . The age headings go by age when the picture was taken. To reconcile with the /emergency claims for the same words.",
+      "scope": "Checker sextortion result. Signposting only.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The blackmail block on /emergency, a service's hours or eligibility, or official guidance changes."
+    },
+    {
+      "id": "CLM-390-015",
+      "wording": "If there is no immediate danger, report the blackmail to police on <a href=\"tel:101\">101</a> now. You can report the threat even if you have never seen the image or video. If you&apos;ve already blocked them or deleted the chat, still report it.",
+      "sources": ["components/check-anything/CheckAnything.tsx"],
+      "surfaces": ["/library/check"],
+      "kind": "boundary",
+      "evidence": "Final blackmail block (v3, after the Gemini recheck), section 1, word for word: the same words for /emergency, the offline page and the scam checker. Ben signed it off as human editor on 22 Dec 2026 at 15:45 UTC, choosing \"Yes, sign off all of it\" on the decision card \"Sign off the final blackmail and shared-image help, as human editor?\", which covers this checker's wording. Sources for the choices in the block: the Met on reporting sextortion (write details down, never screenshot if anyone might be under 18, evidence not needed before reporting) https://www.met.police.uk/advice/advice-and-information/online-safety/online-safety/sextortion/sextortion-reporting-it-to-us/ ; the National Crime Agency's order (999, stop and don't pay, keep details and block, then report) https://nationalcrimeagency.gov.uk/what-we-do/crime-threats/kidnap-and-extortion/sextortion ; the Internet Watch Foundation's advice to under-18s (don't send any more images or videos) https://iwf.org.uk/resources/sextortion/under-18s/ . The age headings go by age when the picture was taken. To reconcile with the /emergency claims for the same words.",
+      "scope": "Checker sextortion result. Signposting only.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The blackmail block on /emergency, a service's hours or eligibility, or official guidance changes."
+    },
+    {
+      "id": "CLM-390-016",
+      "wording": "If you're under 18, or anyone pictured was under 18 when it was taken",
+      "sources": ["components/check-anything/CheckAnything.tsx"],
+      "surfaces": ["/library/check"],
+      "kind": "boundary",
+      "evidence": "Final blackmail block (v3, after the Gemini recheck), section 1, word for word: the same words for /emergency, the offline page and the scam checker. Ben signed it off as human editor on 22 Dec 2026 at 15:45 UTC, choosing \"Yes, sign off all of it\" on the decision card \"Sign off the final blackmail and shared-image help, as human editor?\", which covers this checker's wording. Sources for the choices in the block: the Met on reporting sextortion (write details down, never screenshot if anyone might be under 18, evidence not needed before reporting) https://www.met.police.uk/advice/advice-and-information/online-safety/online-safety/sextortion/sextortion-reporting-it-to-us/ ; the National Crime Agency's order (999, stop and don't pay, keep details and block, then report) https://nationalcrimeagency.gov.uk/what-we-do/crime-threats/kidnap-and-extortion/sextortion ; the Internet Watch Foundation's advice to under-18s (don't send any more images or videos) https://iwf.org.uk/resources/sextortion/under-18s/ . The age headings go by age when the picture was taken. To reconcile with the /emergency claims for the same words.",
+      "scope": "Checker sextortion result. Signposting only.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The blackmail block on /emergency, a service's hours or eligibility, or official guidance changes."
+    },
+    {
+      "id": "CLM-390-017",
+      "wording": "Do not save, screenshot, copy, download, forward, or ask a child to resend a nude or sexual image or video of an under-18. If you already have it, in a message or on your device, ask the police straight away what to do with it, and don't keep it longer than they tell you to.",
+      "sources": ["components/check-anything/CheckAnything.tsx"],
+      "surfaces": ["/library/check"],
+      "kind": "boundary",
+      "evidence": "Final blackmail block (v3, after the Gemini recheck), section 1, word for word: the same words for /emergency, the offline page and the scam checker. Ben signed it off as human editor on 22 Dec 2026 at 15:45 UTC, choosing \"Yes, sign off all of it\" on the decision card \"Sign off the final blackmail and shared-image help, as human editor?\", which covers this checker's wording. Sources for the choices in the block: the Met on reporting sextortion (write details down, never screenshot if anyone might be under 18, evidence not needed before reporting) https://www.met.police.uk/advice/advice-and-information/online-safety/online-safety/sextortion/sextortion-reporting-it-to-us/ ; the National Crime Agency's order (999, stop and don't pay, keep details and block, then report) https://nationalcrimeagency.gov.uk/what-we-do/crime-threats/kidnap-and-extortion/sextortion ; the Internet Watch Foundation's advice to under-18s (don't send any more images or videos) https://iwf.org.uk/resources/sextortion/under-18s/ . The age headings go by age when the picture was taken. To reconcile with the /emergency claims for the same words.",
+      "scope": "Checker sextortion result. Signposting only.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The blackmail block on /emergency, a service's hours or eligibility, or official guidance changes."
+    },
+    {
+      "id": "CLM-390-018",
+      "wording": "If you're under 18, tell a trusted adult. Childline (under-19s): 0800 1111.",
+      "sources": ["components/check-anything/CheckAnything.tsx"],
+      "surfaces": ["/library/check"],
+      "kind": "boundary",
+      "evidence": "Final blackmail block (v3, after the Gemini recheck), section 1, word for word: the same words for /emergency, the offline page and the scam checker. Ben signed it off as human editor on 22 Dec 2026 at 15:45 UTC, choosing \"Yes, sign off all of it\" on the decision card \"Sign off the final blackmail and shared-image help, as human editor?\", which covers this checker's wording. Sources for the choices in the block: the Met on reporting sextortion (write details down, never screenshot if anyone might be under 18, evidence not needed before reporting) https://www.met.police.uk/advice/advice-and-information/online-safety/online-safety/sextortion/sextortion-reporting-it-to-us/ ; the National Crime Agency's order (999, stop and don't pay, keep details and block, then report) https://nationalcrimeagency.gov.uk/what-we-do/crime-threats/kidnap-and-extortion/sextortion ; the Internet Watch Foundation's advice to under-18s (don't send any more images or videos) https://iwf.org.uk/resources/sextortion/under-18s/ . The age headings go by age when the picture was taken. To reconcile with the /emergency claims for the same words.",
+      "scope": "Checker sextortion result. Signposting only.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The blackmail block on /emergency, a service's hours or eligibility, or official guidance changes."
+    },
+    {
+      "id": "CLM-390-019",
+      "wording": "For suspected online child sexual abuse or grooming, you can also report to <a href=\"https://www.ceop.police.uk/ceop-reporting/\">CEOP</a>.",
+      "sources": ["components/check-anything/CheckAnything.tsx"],
+      "surfaces": ["/library/check"],
+      "kind": "boundary",
+      "evidence": "Final blackmail block (v3, after the Gemini recheck), section 1, word for word: the same words for /emergency, the offline page and the scam checker. Ben signed it off as human editor on 22 Dec 2026 at 15:45 UTC, choosing \"Yes, sign off all of it\" on the decision card \"Sign off the final blackmail and shared-image help, as human editor?\", which covers this checker's wording. Sources for the choices in the block: the Met on reporting sextortion (write details down, never screenshot if anyone might be under 18, evidence not needed before reporting) https://www.met.police.uk/advice/advice-and-information/online-safety/online-safety/sextortion/sextortion-reporting-it-to-us/ ; the National Crime Agency's order (999, stop and don't pay, keep details and block, then report) https://nationalcrimeagency.gov.uk/what-we-do/crime-threats/kidnap-and-extortion/sextortion ; the Internet Watch Foundation's advice to under-18s (don't send any more images or videos) https://iwf.org.uk/resources/sextortion/under-18s/ . The age headings go by age when the picture was taken. To reconcile with the /emergency claims for the same words.",
+      "scope": "Checker sextortion result. Signposting only.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The blackmail block on /emergency, a service's hours or eligibility, or official guidance changes."
+    },
+    {
+      "id": "CLM-390-020",
+      "wording": "<a href=\"https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/\">Report Remove</a> (Childline + Internet Watch Foundation) can help under-18s remove a sexual image or video of themselves that is online. <a href=\"https://takeitdown.ncmec.org/\">Take It Down</a> can help the person pictured stop a sexual image or video spreading on platforms that take part, if they were under 18 when it was taken. That includes one they&apos;re worried will be shared.",
+      "sources": ["components/check-anything/CheckAnything.tsx"],
+      "surfaces": ["/library/check"],
+      "kind": "boundary",
+      "evidence": "Final blackmail block (v3, after the Gemini recheck), section 1, word for word: the same words for /emergency, the offline page and the scam checker. Ben signed it off as human editor on 22 Dec 2026 at 15:45 UTC, choosing \"Yes, sign off all of it\" on the decision card \"Sign off the final blackmail and shared-image help, as human editor?\", which covers this checker's wording. Sources for the choices in the block: the Met on reporting sextortion (write details down, never screenshot if anyone might be under 18, evidence not needed before reporting) https://www.met.police.uk/advice/advice-and-information/online-safety/online-safety/sextortion/sextortion-reporting-it-to-us/ ; the National Crime Agency's order (999, stop and don't pay, keep details and block, then report) https://nationalcrimeagency.gov.uk/what-we-do/crime-threats/kidnap-and-extortion/sextortion ; the Internet Watch Foundation's advice to under-18s (don't send any more images or videos) https://iwf.org.uk/resources/sextortion/under-18s/ . The age headings go by age when the picture was taken. To reconcile with the /emergency claims for the same words.",
+      "scope": "Checker sextortion result. Signposting only.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The blackmail block on /emergency, a service's hours or eligibility, or official guidance changes."
+    },
+    {
+      "id": "CLM-390-021",
+      "wording": "If you're 18 or over, and everyone pictured was 18 or over when it was taken",
+      "sources": ["components/check-anything/CheckAnything.tsx"],
+      "surfaces": ["/library/check"],
+      "kind": "boundary",
+      "evidence": "Final blackmail block (v3, after the Gemini recheck), section 1, word for word: the same words for /emergency, the offline page and the scam checker. Ben signed it off as human editor on 22 Dec 2026 at 15:45 UTC, choosing \"Yes, sign off all of it\" on the decision card \"Sign off the final blackmail and shared-image help, as human editor?\", which covers this checker's wording. Sources for the choices in the block: the Met on reporting sextortion (write details down, never screenshot if anyone might be under 18, evidence not needed before reporting) https://www.met.police.uk/advice/advice-and-information/online-safety/online-safety/sextortion/sextortion-reporting-it-to-us/ ; the National Crime Agency's order (999, stop and don't pay, keep details and block, then report) https://nationalcrimeagency.gov.uk/what-we-do/crime-threats/kidnap-and-extortion/sextortion ; the Internet Watch Foundation's advice to under-18s (don't send any more images or videos) https://iwf.org.uk/resources/sextortion/under-18s/ . The age headings go by age when the picture was taken. To reconcile with the /emergency claims for the same words.",
+      "scope": "Checker sextortion result. Signposting only.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The blackmail block on /emergency, a service's hours or eligibility, or official guidance changes."
     }
   ]
 }
