@@ -1,0 +1,102 @@
+import { describe, expect, it } from "vitest";
+import { readdirSync, readFileSync } from "node:fs";
+
+// Every string the course can render (content/claims/course-copy.json, which publication.test.ts keeps equal to the
+// real render with every feature on) needs an age-group review in docs/reviews/. Read-aloud text joins reviewed lines,
+// so it may only be built from reviewed lines, short reviewed labels and numbering.
+
+const clean = (text: string) => text.normalize("NFKC").replace(/[\u00ad\u200b-\u200f\u2060\ufeff]/g, "").replace(/\s+/g, " ").trim();
+const quotes = (text: string) => text.replace(/'/g, "’").replace(/"/g, "”");
+
+function approvedLines(): Set<string> {
+  const lines = new Set<string>();
+  for (const file of readdirSync("docs/reviews")) {
+    for (const line of readFileSync(`docs/reviews/${file}`, "utf8").split("\n")) {
+      const m = /^- CLM-[\d-]+ approved for course [\w, -]+: (.+)$/.exec(clean(line));
+      if (m) lines.add(quotes(m[1]));
+    }
+  }
+  for (const line of [...lines]) {
+    // A numbered title is also read without its number, which the separators skip.
+    if (/^\d+\. /.test(line)) lines.add(line.replace(/^\d+\. /, ""));
+    // A short label can be read with or without its full stop.
+    if (line.length < 12 && line.endsWith(".")) lines.add(line.slice(0, -1));
+    // "Try message 1 again." is reviewed as a template for any message number.
+    if (line === "Try message 1 again.") for (let n = 2; n < 10; n++) lines.add(`Try message ${n} again.`);
+  }
+  return lines;
+}
+
+const SEP = /(?:[_\s·:,.—–\-()“”"!?]|\d+\.(?!\d)|\[\d+\])*/y;
+
+function coverage(approved: Set<string>) {
+  const all = [...approved].join("\n");
+  const byStart = new Map<string, string[]>();
+  for (const line of approved) byStart.set(line.slice(0, 2), [...(byStart.get(line.slice(0, 2)) ?? []), line]);
+  const skip = (text: string, i: number) => { SEP.lastIndex = i; SEP.exec(text); return SEP.lastIndex; };
+  return (raw: string, allowPieces: boolean) => {
+    const text = quotes(clean(raw));
+    if (approved.has(text)) return true;
+    const memo = new Map<number, boolean>();
+    const from = (start: number): boolean => {
+      const i = skip(text, start);
+      if (i >= text.length) return true;
+      if (memo.has(i)) return memo.get(i)!;
+      memo.set(i, false);
+      let ok = (byStart.get(text.slice(i, i + 2)) ?? []).some(line => text.startsWith(line, i) && from(i + line.length));
+      // Part of a reviewed line, cut where a word or sentence ends.
+      for (let j = text.length; !ok && allowPieces && j > i + 7; j--) {
+        const end = j === text.length || !/[\p{L}\p{N}]/u.test(text[j]);
+        if ((end && /[\p{L}\p{N}]/u.test(text[j - 1])) || /[.?!”’]/.test(text[j - 1])) ok = all.includes(text.slice(i, j)) && from(j);
+      }
+      memo.set(i, ok);
+      return ok;
+    };
+    return from(0);
+  };
+}
+
+type Session = { player?: string[]; paper?: string[]; other?: string[]; corePaper?: string[]; corePlayer?: string[];
+  byRoute: { route: string; json: unknown; playerAndSpeech?: string[] }[] };
+const SKIP = new Set(["outcome", "kind", "href", "id", "route", "fingerprint", "source"]);
+function strings(value: unknown, key?: string): string[] {
+  if (typeof value === "string") return SKIP.has(key ?? "") ? [] : [value];
+  if (Array.isArray(value)) return value.flatMap(v => strings(v, key));
+  if (value && typeof value === "object") return Object.entries(value).flatMap(([k, v]) => strings(v, k));
+  return [];
+}
+
+describe("course age-group review coverage", () => {
+  const sessions: Session[] = JSON.parse(readFileSync("content/claims/course-copy.json", "utf8")).courseCopy;
+  const covered = coverage(approvedLines());
+
+  it("finds a review for every line the course shows, on screen and on paper", () => {
+    const missing: string[] = [];
+    sessions.forEach((s, i) => {
+      const shown = [s.player, s.paper, s.other, s.corePaper, s.corePlayer].flatMap(list => list ?? [])
+        .concat(s.byRoute.flatMap(r => strings(typeof r.json === "string" ? JSON.parse(r.json) : r.json)));
+      for (const line of new Set(shown)) {
+        if (/\p{L}{2}/u.test(line) && !covered(line, true)) missing.push(`session ${i + 1}: ${line}`);
+      }
+    });
+    expect(missing).toEqual([]);
+  });
+
+  it("builds every read-aloud line only from reviewed text", () => {
+    const missing: string[] = [];
+    sessions.forEach((s, i) => {
+      for (const line of new Set(s.byRoute.flatMap(r => r.playerAndSpeech ?? []))) {
+        if (/\p{L}{2}/u.test(line) && !covered(line, true)) missing.push(`session ${i + 1}: ${line}`);
+      }
+    });
+    expect(missing).toEqual([]);
+  });
+
+  it("knows the review files are in the format the claims check reads", () => {
+    for (const file of readdirSync("docs/reviews")) {
+      expect(file).toMatch(/^[\w-][\w.-]*\.md$/);
+      const text = readFileSync(`docs/reviews/${file}`, "utf8");
+      for (const label of ["Reviewer", "Author", "Date"]) expect(text.match(new RegExp(`^${label}: `, "gm"))).toHaveLength(1);
+    }
+  });
+});

@@ -9,7 +9,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-711 approved for course 8-11: We had that number before the message arrived. We can ask about the walk and keep the code private. Shared a key photo or gate code? Tell a grown-up you trust straight away so they can check who can get in.
 - CLM-6245 approved for course 8-11: Tell a grown-up you trust now. Show them which service it was. On a device you trust, change the password if you can still sign in, or start account recovery if you can’t. For a school login, tell school now.
 - CLM-6302 approved for course 8-11: Money, a bank code or card details? Tell a grown-up you trust now. They call the bank.
-- CLM-6303 approved for course 8-11: A game, school or app login? Tell a grown-up you trust now. Get the account back on another device you trust.
 - CLM-6304 approved for course 8-11: Tapped a link? Close the page and tell a grown-up you trust.
 - CLM-6321 approved for course 8-11: Already sent it? Tell a grown-up you trust now. They contact the bank on the number on the card or in the banking app.
 - CLM-6323 approved for course 15-18: Already sent it on? Tell your bank now on the number on your card or in your banking app, and tell them everything, including any pressure. Don’t send anything else, even “back”.

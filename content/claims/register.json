@@ -37830,7 +37830,19 @@
       "scope": "Shared recovery wording (KEY_SHARED) in components/course/recovery.ts, used on the session endings and cases that need it, paper and speech.",
       "owner": "Team 8 Content",
       "status": "pending-ben",
-      "withdrawWhen": "The wording, the source page or its advice changes."
+      "withdrawWhen": "The wording, the source page or its advice changes.",
+      "audienceReviews": [
+        {
+          "area": "course",
+          "audience": [
+            "8-11"
+          ],
+          "review": "docs/reviews/course-fix-v-2026-12-22.md",
+          "reviewer": "Claude reviewer V",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CLM-3013",
@@ -49123,6 +49135,7 @@
         "if a child tells you something worrying, stop the activity and say, “Thank you for telling me. I’m listening. You did the right thing.”",
         "Read together",
         "on screen.",
+        "Listen",
         "as you take turns, or ask someone to read to you.",
         "Print the session on paper",
         "No account needed. This exercise doesn’t save or send your answers.",
@@ -55864,6 +55877,16 @@
         {
           "area": "course",
           "audience": [
+            "8-11"
+          ],
+          "review": "docs/reviews/course-fix-v-2026-12-22.md",
+          "reviewer": "Claude reviewer V",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-22"
+        },
+        {
+          "area": "course",
+          "audience": [
             "8-11",
             "12-14",
             "15-18",
@@ -57351,6 +57374,81 @@
           "replaces": [
             "docs/reviews/course-screens-2026-12-22.md"
           ]
+        }
+      ]
+    },
+    {
+      "id": "CLM-349-030",
+      "sources": [
+        "components/course/tells.ts"
+      ],
+      "surfaces": [
+        "/course/the-voice-and-the-ask",
+        "/course/the-voice-and-the-ask/paper",
+        "/course/[session]",
+        "/course/[session]/paper"
+      ],
+      "kind": "boundary",
+      "evidence": "Course labels, read-aloud wording and lines the course builds from shorter pieces: reviewed text the course shows or reads aloud that no other claim holds (22 Dec 2026). Exact wording as reviewed.",
+      "scope": "Course player, paper, speech or Help now wording (Astra advice review round 7 fixes). Compare with the active screen, accessible tree and speech before approval.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes.",
+      "wording": "A deadline",
+      "lines": [
+        "A secret",
+        "Adult, listen for what changed, why it matters and what they would do next.",
+        "An ask",
+        "Check my choices",
+        "Check my choices.",
+        "Check my order",
+        "Check my order.",
+        "Choices",
+        "Contacts",
+        "Down",
+        "If your child tells you something worrying (about a person, a message, an image, or how they feel), stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing.” If someone is in danger now, call 999 first. Otherwise, let them speak at their own pace, and ask only what you need to know to check whether anyone is in danger. Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures or videos. Tell them who you’ll tell and what happens next. If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on 101. For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm. Children can call Childline free on 0800 1111. See what to do now (link to keepwise.uk/emergency).",
+        "If your child tells you something worrying (about a person, a message, an image, or how they feel), stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing.” Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. If someone is in danger now, call 999. Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures. Tell them who you’ll tell and what happens next. If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on 101. For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm. Children can call Childline free on 0800 1111. See what to do now (link to keepwise.uk/emergency).",
+        "Made-up message",
+        "Stop",
+        "Trouble",
+        "Try message 1 again.",
+        "Up",
+        "Use Up and Down to put the steps in order.",
+        "What happens next in this story?"
+      ],
+      "audienceReviews": [
+        {
+          "area": "course",
+          "audience": [
+            "8-11",
+            "12-14",
+            "15-18",
+            "adults"
+          ],
+          "review": "docs/reviews/course-chrome-m-2026-12-22.md",
+          "reviewer": "Claude reviewer M",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-22"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "adults"
+          ],
+          "review": "docs/reviews/course-disclosure-adults.md",
+          "reviewer": "Age-group reviewer D",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-21"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "adults"
+          ],
+          "review": "docs/reviews/course-disclosure-final.md",
+          "reviewer": "Age-group reviewer E",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-21"
         }
       ]
     },
@@ -60582,8 +60680,8 @@
           "audience": [
             "8-11"
           ],
-          "review": "docs/reviews/course-fix-s-2026-12-22.md",
-          "reviewer": "Claude reviewer T",
+          "review": "docs/reviews/course-fix-v-2026-12-22.md",
+          "reviewer": "Claude reviewer V",
           "author": "Claude writer (course thread)",
           "on": "2026-12-22"
         }

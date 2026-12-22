@@ -93,7 +93,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-010 approved for course 8-11: The coins can wait.
 - CLM-349-010 approved for course 8-11: That works. Ignoring keeps the password private. Who could help check the account?
 - CLM-349-010 approved for course 8-11: The offer might pop up again.
-- CLM-349-010 approved for course 8-11: Show a grown-up what you saw.
 - CLM-349-010 approved for course 8-11: Let’s try that choice again. A password is a key to your game. Someone else could use it.
 - CLM-349-010 approved for course 8-11: Someone else could use your game.
 - CLM-349-010 approved for course 8-11: Leave it alone and get help.
@@ -104,7 +103,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-010 approved for course 8-11: Tap to claim
 - CLM-349-010 approved for course 8-11: Let’s try that choice again. Prizes you didn't enter for are the trick.
 - CLM-349-010 approved for course 8-11: A new page might open.
-- CLM-349-010 approved for course 8-11: Step away and tell a grown-up.
 - CLM-349-010 approved for course 8-11: Ignore it, or ask
 - CLM-349-010 approved for course 8-11: Yes. Don't tap it.
 - CLM-349-010 approved for course 8-11: The pop-up gets no reply.
