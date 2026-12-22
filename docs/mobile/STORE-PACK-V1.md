@@ -136,8 +136,10 @@ joined on keepwise.uk can sign in to use what they already have (Apple 3.1.3(b))
 screen; it goes to Ben with the prices and the purchase-screen wording, and replaces CLM-5413 for Apple. The
 Apple submission needs **two demo accounts**, both listed in App Review Information: one with no membership, so
 the purchase screen shows and can be used in the sandbox, and one with a membership, so the reviewer can open
-member content (a member never sees the purchase screen). Name in the note which account does what. Each can be
-deleted in the app; check both are recreated before every submission.
+member content (a member never sees the purchase screen). Name in the note which account does what. Today there is one
+reviewer sign-in (`lib/auth/reviewer.ts`), with no membership: A7 must add the second one, re-grant its
+membership whenever it is recreated after a deletion, and allow sandbox purchases only for reviewer accounts.
+Check both before every submission.
 
 ## 4. Privacy answers (pre-filled, provisional)
 
@@ -239,7 +241,8 @@ Google Play Data safety:
 - Encrypted in transit: yes.
 - Deletion: yes, in the app and at https://keepwise.uk/account/delete. That page already says a running
   membership must end first (deletion can be scheduled for the end of the paid period) and that minimal payment
-  records are kept six years. Before submitting the URL, the page must show the name "KeepWise" in its visible text
+  records are kept six years. With A7, that page's "must end first" wording has to change for Apple payers, who also
+  get "delete now" (new wording goes to Ben). Before submitting the URL, the page must show the name "KeepWise" in its visible text
   (Google requires the app or developer name); the membership thread owns that page.
 - Not collected: location and diagnostics (both unless the provider record says otherwise), contacts, photos,
   messages, web browsing, health, advertising ID. The course-resume number (A6) stays on the phone, so it isn't collected.
@@ -291,9 +294,10 @@ then re-attest, and ship a new iOS build with a matching manifest, before sharin
 9. Widgets (A5): add all three; Who to contact buttons open the confirm-and-call sheet; the code word widget never
    shows the word; check-in shows the right days.
 10. Delete my account: offline note when offline; online, the deletion flow completes and signs out. With a
-    running membership (web or, on iPhone, Apple), the page offers both "delete now" and deletion at the end of the
-    paid period (Apple requires the "delete now" choice); for an Apple subscriber, the warning that Apple billing
-    must be cancelled in Apple's settings shows first. Test both choices.
+    Apple subscription (A7), the page offers both "delete now" and deletion at the end of the paid period (Apple
+    requires the "delete now" choice), with the warning that Apple billing must be cancelled in Apple's settings
+    shown first. Test both. A web member today gets scheduled deletion only; a "delete now" choice for them is a
+    pending follow-up in the membership thread. Test it once it lands.
 11. Light and dark mode, largest text size, VoiceOver or TalkBack on home and Who to contact: everything reads
     and nothing overlaps.
 12. iPhone and iPad only (A7, sandbox Apple account): buy each subscription from the purchase screen; access opens;
