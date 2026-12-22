@@ -19,6 +19,7 @@ import { useSharingHere } from "../../lib/sync/viewer";
 import { householdDisplay, useLocalDay } from "./display";
 import { SPENDING_TOOL } from "./SchoolLink";
 import { FindRow } from "./FindRow";
+import { DESIGN_CHANGES, type DesignChanges } from "../../lib/household/design-changes";
 import type { SearchEntry } from "../../features/library-search/search";
 import styles from "./glance.module.css";
 
@@ -107,9 +108,11 @@ export function shownTiles(open: (tile: Tile) => boolean = (t) => !!servedPath(t
   return TILES.filter((t) => chosen.includes(t));
 }
 
-export function Glance({ map, viewer, today, childCard = false, academy = EMPTY_ACADEMY, lessons, problem, updates, search }: {
+export function Glance({ map, viewer, today, childCard = false, academy = EMPTY_ACADEMY, lessons, problem, updates, search, design = DESIGN_CHANGES }: {
   map: HouseholdMap; viewer: PersonId | null; today: string; childCard?: boolean; academy?: AcademyProgress;
   lessons?: Readonly<Record<string, string>>;
+  /** Design changes waiting for Ben (lib/household/design-changes.ts). Tests and Ben's pictures pass their own. */
+  design?: DesignChanges;
 } & TodaySlots) {
   if (!approved("dashboard") || !servedPath(home)) return null;
   const plan = buildPlan(map, today, allActions(map, viewer));
@@ -128,9 +131,14 @@ export function Glance({ map, viewer, today, childCard = false, academy = EMPTY_
   const toCheck = map.people.reduce((n, p) => n + uncoveredDevices(plan, p).length +
     deviceStatuses(plan, p).filter(d => d.state === "due" || d.state === "not-checked").length, 0);
   const tiles = shownTiles();
+  // The singular summary words (CLM-3977) wait for their own group: until then the line reads as before.
+  const plural = approved("plurals");
   // The first step matches the picture: in a home with children and no time agreed tonight, agree it first.
-  const steps = todaySteps(map, plan, today, approved("times"));
-  const problemHref = problem && servedPath(PROBLEM_HREF);
+  // "Agree tonight's phone time" leads only once its wording (CLM-3897) is approved; until then This week lists the
+  // plan's own steps, as before.
+  const steps = todaySteps(map, plan, today, approved("times") && approved("times-step"));
+  // The Something's happened line (CLM-3896) waits for its own group as well as for its feature.
+  const problemHref = approved("problem-line") && problem && servedPath(PROBLEM_HREF);
   // Wave 3 school link: each child's spending rule on their tile, and the way into the school and spending cards.
   const rules = approved("w3-school");
   const kids = map.people.some(p => p.role === "child");
@@ -205,7 +213,7 @@ export function Glance({ map, viewer, today, childCard = false, academy = EMPTY_
     <section className={`kw-glass ${styles.household}`} aria-labelledby="household-heading">
       <header>
         <h2 id="household-heading">Your household</h2>
-        <p className={styles.summary}>{map.people.length} {map.people.length === 1 ? "person" : "people"} · {devices}{devices === 1 ? " device · " : " devices · "}{toCheck} to check</p>
+        <p className={styles.summary}>{map.people.length} {plural && map.people.length === 1 ? "person · " : "people · "}{devices}{plural && devices === 1 ? " device · " : " devices · "}{toCheck} to check</p>
       </header>
       <ul className={styles.tiles} aria-label="Everyone in your household">
         {map.people.map(person => {
@@ -238,10 +246,10 @@ export function Glance({ map, viewer, today, childCard = false, academy = EMPTY_
       </div>
     </section>
 
-    <AgeUpCards map={map} today={today} label={(person) => personLabel(map, person, viewer)} dueOnly />
+    <AgeUpCards map={map} today={today} label={(person) => personLabel(map, person, viewer)} dueOnly={design.ageUpDueOnly} />
 
     <div className={styles.bottom}>
-      {approved("times") && kids && (school || weekend) && <section className={styles.agreement} aria-labelledby="agreement-heading">
+      {approved("times") && (kids || !design.phoneTimesNeedChildren) && (school || weekend) && <section className={styles.agreement} aria-labelledby="agreement-heading">
         <h2 id="agreement-heading" className={styles.eyebrow}>Our phone times</h2>
         <p className={styles.paper}>Phones away by {[
           school && `${spokenTime(school)} on school nights`,

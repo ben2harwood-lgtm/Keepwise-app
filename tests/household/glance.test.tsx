@@ -38,7 +38,11 @@ describe("family dashboard", () => {
     expect(page).not.toMatch(/\b(safe|safer|protected|guarantee)\b/i);
   });
 
-  it("counts people and devices in the singular when there is one", () => {
+  it("counts people and devices in the singular when there is one, once Ben approves those words (CLM-3977)", () => {
+    const closed = text(renderToStaticMarkup(<Glance map={startMap({ adults: [], children: [], older: [] }, day)} viewer={null} today={day} />));
+    expect(closed).toContain("1 people · 0 devices · 0 to check");
+    expect(closed).not.toMatch(/1 person|1 device /);
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,plurals");
     const summary = (map: HouseholdMap) => text(renderToStaticMarkup(<Glance map={map} viewer={null} today={day} />)).match(/\d+ (people|person) · \d+ devices? · \d+ to check/)?.[0];
     expect(summary(family())).toBe("4 people · 1 device · 1 to check");
     expect(summary(updatePerson(family(), "p3", { devices: ["iphone", "switch"] }))).toMatch(/^4 people · 2 devices · /);
@@ -99,7 +103,8 @@ describe("family dashboard", () => {
 describe("Today's first step, step links and slots (22 Dec)", () => {
   beforeEach(() => {
     vi.stubEnv("KEEPWISE_RELEASE", "r1");
-    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times");
+    // The step and the problem line each wait for their own group (CLM-3897, CLM-3896): open here, closed in the test below.
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,times-step,problem-line");
   });
   afterEach(() => { vi.unstubAllEnvs(); rememberConcern(null); });
   const html = (map: HouseholdMap, extra: Partial<React.ComponentProps<typeof Glance>> = {}) =>
@@ -107,6 +112,20 @@ describe("Today's first step, step links and slots (22 Dec)", () => {
   const steps = (page: string) => [...page.matchAll(/<li><a href="([^"]+)">.*?<b>([^<]+)<\/b>/g)].map((m) => [m[1], text(m[2]).trim()]);
   const home = (map: HouseholdMap, justMade = false) => text(renderToStaticMarkup(
     <ViewerProvider viewer={null}><MapHome map={map} today={day} justMade={justMade} save={() => true} clear={() => {}} /></ViewerProvider>));
+
+  it("lists the plan's own steps, as before, while the step and the problem line wait for Ben", () => {
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,child");
+    const map = family();
+    const list = steps(html(map));
+    const plan = buildPlan(map, day, allActions(map));
+    expect(list.map(([, t]) => t)).not.toContain("Agree tonight's phone time");
+    for (const [, title] of list) expect(plan.thisWeek.map((a) => a.title.replace(/’/g, "'"))).toContain(title);
+    expect(home(map, true)).not.toContain("Agree tonight's phone time");
+    vi.stubEnv("LAUNCH_ALL", "1");
+    expect(text(html(map, { problem: { on: "2026-12-12" } }))).not.toContain("Carry on where you left off");
+    // The picture keeps its approved heading (CLM-5301).
+    expect(text(html(map))).toContain("Agree tonight's phone time.");
+  });
 
   it("puts agreeing tonight's phone time first in a home with children, as the picture asks, in both places", () => {
     const map = family();
@@ -183,10 +202,14 @@ describe("Today's first step, step links and slots (22 Dec)", () => {
     const adults = setFamilyTime(setFamilyTime(startMap({ adults: ["partner"], children: [], older: [] }, day), "school", "21:00"), "weekend", "22:00");
     const page = text(html(adults, {}));
     expect(steps(html(adults)).map(([, t]) => t)).not.toContain("Agree tonight's phone time");
-    expect(page).not.toMatch(/school night/i);
-    expect(page).not.toContain("Our phone times");
-    const monday = text(renderToStaticMarkup(<Glance map={adults} viewer={null} today="2026-12-14" />));
-    // The picture's kicker still names the night (its words wait for Ben); nothing else does.
+    // "Our phone times" is on Ben's approved design (20 Dec), so it stays until he says otherwise; hiding it in a home
+    // without children waits behind its own closed switch (lib/household/design-changes.ts).
+    expect(page).toContain("Phones away by 9 pm on school nights and 10 pm at weekends.");
+    const hidden = text(renderToStaticMarkup(<Glance map={adults} viewer={null} today={day} design={{ ageUpDueOnly: false, phoneTimesNeedChildren: true }} />));
+    expect(hidden).not.toMatch(/school night/i);
+    expect(hidden).not.toContain("Our phone times");
+    const monday = text(renderToStaticMarkup(<Glance map={adults} viewer={null} today="2026-12-14" design={{ ageUpDueOnly: false, phoneTimesNeedChildren: true }} />));
+    // The picture's kicker still names the night (its words wait for Ben); with the switch on, nothing else does.
     expect(monday.match(/school night/gi)).toEqual(["School night"]);
   });
 

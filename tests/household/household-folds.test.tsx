@@ -31,9 +31,23 @@ const closedFold = (html: string, id: string) => new RegExp(`<details id="${id}"
 
 beforeEach(() => {
   vi.stubEnv("KEEPWISE_RELEASE", "r1");
-  vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,child");
+  // The folds and their labels wait for Ben (group household-page); closed, the page is as before
+  // (tests/household/member-pending-wording.test.tsx).
+  vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,child,household-page");
 });
 afterEach(() => { vi.unstubAllEnvs(); });
+
+describe("with household-page closed", () => {
+  it("keeps the unfolded sections and the old labels", () => {
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,child");
+    const html = page();
+    expect(html).not.toContain("<details id=");
+    expect(html).toMatch(/<section[^>]*aria-labelledby="routines"><h2 id="routines" tabindex="-1"[^>]*>Routines<\/h2>/);
+    const saved = renderToStaticMarkup(<MemberHousehold schema={{ ...getMemberSchema(), sliceReaders }} facts={{ apps, pairings, steps }} courses={[]} tools={[]} />);
+    expect(saved).toContain(">Download household JSON</button>");
+    expect(saved).not.toMatch(/Keep a copy of your saved plan|Your account and membership stay/);
+  });
+});
 
 describe("a fold", () => {
   it("is closed, with a real heading in its summary and its contents still on the page for links", () => {

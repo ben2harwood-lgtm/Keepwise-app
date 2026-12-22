@@ -7,6 +7,7 @@
 import React, { type ComponentProps } from "react";
 import { HouseholdApp } from "./HouseholdApp";
 import { SoloProvider } from "./Fold";
+import { approved } from "../../lib/household/copy";
 import { HouseholdWithSlices } from "../../features/household-data/ui/household-with-slices";
 import { YearlyRecheckCard } from "../recheck/YearlyRecheckCard";
 import type { ChangedPage } from "../../lib/recheck/bundle";
@@ -24,7 +25,7 @@ export function HouseholdPageBody({ baseSchema, syncOn, syncPaused, corrections,
   return <SoloProvider>{(solo) => <>
     <HouseholdApp baseSchema={baseSchema} syncOn={syncOn} syncPaused={syncPaused} corrections={corrections} childCard={childCard} />
     <div className={styles.soloHidden} hidden={solo}>
-      {recheck && <YearlyRecheckCard baseSchema={baseSchema} changed={recheck.changed} email={recheck.email} folded />}
+      {recheck && <YearlyRecheckCard baseSchema={baseSchema} changed={recheck.changed} email={recheck.email} folded={approved("household-page")} />}
       <h2 style={{ marginTop: "var(--kw-space-8)" }}>Everything else saved in this browser</h2>
       <HouseholdWithSlices {...saved} schema={baseSchema} />
     </div>

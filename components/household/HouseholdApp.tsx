@@ -11,6 +11,7 @@ import { useMember } from "../../lib/member/browser";
 import type { MemberSchema } from "../../lib/member/types";
 import { OUTSIDE_VIEWER, SLICE, isPersonId, type HouseholdMap, type Person, type PersonId } from "../../lib/household/state";
 import { RELATIONS } from "../../lib/household/catalogue";
+import { approved } from "../../lib/household/copy";
 import { storeHousehold } from "../../lib/household/store";
 import { markClearedHere, recheckSharing, retryLeave, setViewer, sharingHint, stopSharing, type StopResult } from "../../lib/sync/client";
 import { useSharingHere } from "../../lib/sync/viewer";
@@ -183,7 +184,7 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, 
       </section>
       : null}
     {/* A new phone: the restore control sits in "Keep a copy of your saved plan" below. The link opens that fold. */}
-    {firstRunView && display.view === "empty" && <p className={`${styles.bring} ${styles.noPrint}`}>
+    {approved("household-page") && firstRunView && display.view === "empty" && <p className={`${styles.bring} ${styles.noPrint}`}>
       Moving from another phone? <a href="#keep-a-copy">Bring your plan</a>
     </p>}
     {(firstRunView || (drafting && rechecking)) && <div hidden={!firstRunView} className={styles.firstRun} aria-busy={!member.ready || !loaded}>

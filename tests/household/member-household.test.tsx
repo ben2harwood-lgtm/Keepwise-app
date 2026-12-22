@@ -158,7 +158,7 @@ describe("first-phone answers kept for this visit only", () => {
     expect(renderToStaticMarkup(view.tree)).toContain("Your set-up and conversation steps");
     vi.stubGlobal("document", { createElement: () => ({ click: vi.fn() }) });
     const url = vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:fixture");
-    view.click("Download your saved plan");
+    view.click("Download household JSON");
     const blob = url.mock.calls[0][0];
     if (!(blob instanceof Blob)) throw new Error("Expected a JSON download");
     expect(JSON.parse(await blob.text()).choices).toEqual(answers);
@@ -410,7 +410,7 @@ describe("household clear controls", () => {
     hooks.slots = [];
     screen();
     const corrupt = screen();
-    expect(corrupt.button("Download your saved plan")?.props.disabled).toBe(true);
+    expect(corrupt.button("Download household JSON")?.props.disabled).toBe(true);
     expect(corrupt.button(mapOnly)?.props.disabled).toBe(true);
     expect(corrupt.button(all)?.props.disabled).toBeFalsy();
 
@@ -419,7 +419,7 @@ describe("household clear controls", () => {
     expect(dialogView.button("Download first")?.props.disabled).toBe(true);
     await dialogView.click("Confirm clear everything");
     expect(readBackup(schema)).toEqual(emptyBackup(schema));
-    expect(screen().button("Download your saved plan")?.props.disabled).toBe(false);
+    expect(screen().button("Download household JSON")?.props.disabled).toBe(false);
     expect(screen().button(mapOnly)?.props.disabled).toBe(false);
   });
 

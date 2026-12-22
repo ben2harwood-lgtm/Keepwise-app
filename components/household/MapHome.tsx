@@ -25,7 +25,7 @@ import { twoHomeChildren } from "../../lib/household/carer";
 import { usePageFlags, useViewer } from "./viewer";
 import { Chips, formatDay } from "./parts";
 import { HouseholdRecord, WhoDoesWhat } from "./WhoDoesWhat";
-import { Fold, useSolo } from "./Fold";
+import { Fold, revealFolds, useSolo } from "./Fold";
 import styles from "./household.module.css";
 
 type Save = (next: HouseholdMap | null) => boolean;
@@ -69,13 +69,19 @@ export function MapHome({ map, today, justMade, save, clear, onOpen, sheet = [] 
   const ai = map.people.reduce((n, p) => n + p.ai.length, 0);
   // The same first step as Today's "This week" (lib/household/today.ts): agreeing tonight's phone time in a home with
   // children and no time agreed yet, otherwise the leading plan step.
-  const step = todaySteps(map, plan, today, approved("times"))[0];
+  const step = todaySteps(map, plan, today, approved("times") && approved("times-step"))[0];
   const first = step?.kind === "action" ? step.action : undefined;
   const timesNow = step?.kind === "times";
-  const [startedWithTimes] = useState(() => timesFirst(map, today, approved("times")));
+  const [startedWithTimes] = useState(() => timesFirst(map, today, approved("times") && approved("times-step")));
   if (justMade && startedWithTimes && !timesNow && !firstDone) setFirstDone(true);
   const showFirst = justMade && !!step && !firstDone;
   const week = orderedWeek(plan);
+  // The folded sections (accounts, the record) wait for Ben (group household-page); closed, they show as before.
+  const folded = approved("household-page");
+  const accounts = <ul className={styles.list}>{map.people.map((person) => <li key={person.id}>
+    <span>{label(person)}: {ACCOUNTS[person.account]}</span>
+    <span className={styles.muted}>{person.account === "none" ? "" : recoveryWords(map, person.recovery, label)}</span>
+  </li>)}</ul>;
   // A link from Today's "This week" opens that step: scroll to it and focus its heading, once per arrival.
   useEffect(() => {
     const id = window.location.hash.slice(1);
@@ -143,6 +149,8 @@ export function MapHome({ map, today, justMade, save, clear, onOpen, sheet = [] 
           const target = document.getElementById("routines");
           if (!target) return;
           e.preventDefault();
+          // The hash doesn't change, so the Routines fold (when the page is folded) must be opened here.
+          revealFolds(target);
           target.focus({ preventScroll: true });
           target.scrollIntoView({ block: "start" });
         }}>{TIMES_STEP.title}</a></p>
@@ -208,13 +216,14 @@ export function MapHome({ map, today, justMade, save, clear, onOpen, sheet = [] 
       </div>
     </section>
 
-    <Fold id="accounts" headingId="unlocks" title="Which account unlocks which" hint="Who can get each person back into their main account.">
+    {folded ? <Fold id="accounts" headingId="unlocks" title="Which account unlocks which" hint="Who can get each person back into their main account.">
       <p className={styles.muted} style={{ margin: 0 }}>Each person’s main account opens their email, photos and backups. This is who can get them back in.</p>
-      <ul className={styles.list}>{map.people.map((person) => <li key={person.id}>
-        <span>{label(person)}: {ACCOUNTS[person.account]}</span>
-        <span className={styles.muted}>{person.account === "none" ? "" : recoveryWords(map, person.recovery, label)}</span>
-      </li>)}</ul>
-    </Fold>
+      {accounts}
+    </Fold> : <section className={styles.glass} aria-labelledby="unlocks">
+      <h2 id="unlocks" className={styles.h2}>Which account unlocks which</h2>
+      <p className={styles.muted}>Each person’s main account opens their email, photos and backups. This is who can get them back in.</p>
+      {accounts}
+    </section>}
 
     {approved("child") && childCard && children.length > 0 && <section className={`${styles.glass} ${styles.noPrint}`} aria-labelledby="child-cards">
       <h2 tabIndex={-1} id="child-cards" className={styles.h2}>Your child’s card</h2>
@@ -249,7 +258,7 @@ export function MapHome({ map, today, justMade, save, clear, onOpen, sheet = [] 
       <PlanList title="Done" map={map} today={today} save={save} items={plan.actions.filter((a) => a.status === "done")} />
     </section>
 
-    <HouseholdRecord map={map} plan={plan} folded />
+    <HouseholdRecord map={map} plan={plan} folded={folded} />
 
     <section className={styles.noPrint} aria-labelledby="clear-map">
       <h2 id="clear-map" className={styles.h3}>Start again</h2>

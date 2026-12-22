@@ -20,8 +20,9 @@ export function Routines({ map, today, save }: { map: HouseholdMap; today: strin
     const guide = downtimeGuide(person);
     if (guide && !withdrawnGuide(guide.href, today)) guides.set(guide.href, guide.label);
   }
-  // Folded (household page, 22 Dec): opened by a link to #routines.
-  return <Fold id="routines-fold" headingId="routines" title="Routines" hint="Phone times and phone-free places for everyone.">
+  // Folded (household page, 22 Dec, group household-page): opened by a link to #routines. Closed: the section as before.
+  const folded = approved("household-page");
+  const body = <>
     <p>These are the times you agreed. KeepWise doesn’t change your phone. Check the schedule and any exceptions on each device.</p>
     <fieldset className={styles.fieldset}>
       <legend>Which times apply now</legend>
@@ -52,5 +53,10 @@ export function Routines({ map, today, save }: { map: HouseholdMap; today: strin
       onToggle={place => save(toggleFree(map, place))} />
     <div className={styles.row}>{Array.from(guides, ([href, label]) =>
       <a className={styles.tapLink} key={href} href={href}>{label}</a>)}</div>
-  </Fold>;
+  </>;
+  return folded ? <Fold id="routines-fold" headingId="routines" title="Routines" hint="Phone times and phone-free places for everyone.">{body}</Fold>
+    : <section className={styles.glass} aria-labelledby="routines">
+      <h2 id="routines" tabIndex={-1} className={styles.h2}>Routines</h2>
+      {body}
+    </section>;
 }
