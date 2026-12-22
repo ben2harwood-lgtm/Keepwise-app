@@ -57468,6 +57468,16 @@
         {
           "area": "course",
           "audience": [
+            "adults"
+          ],
+          "review": "docs/reviews/course-front-page-adults.md",
+          "reviewer": "Adults reviewer A11",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-21"
+        },
+        {
+          "area": "course",
+          "audience": [
             "12-14"
           ],
           "review": "docs/reviews/course-s03-12-14.md",

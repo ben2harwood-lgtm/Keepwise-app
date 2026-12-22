@@ -7,6 +7,7 @@ import { parseArgs } from "node:util";
 import { chromium } from "playwright-core";
 import { serialiseChoices, STORAGE_KEY } from "../../lib/first-phone/choices.ts";
 import { isLaunchPath } from "../../lib/launch.ts";
+import { claimText } from "../approved-wording.mjs";
 import { checkRegister } from "../claims-check.mjs";
 import { isMemberRoute } from "./browser.mjs";
 import { FIGURES, NEGATION, NEVER } from "./claims-lint.mjs";
@@ -29,6 +30,13 @@ export function publicRoutes(prerendered) {
 const normalise = (text) => text.replace(/&(?:apos|#39|#x27|rsquo);|[‘’]/gi, "'").replace(/&nbsp;/gi, " ")
   .replace(/&amp;/gi, "&").replace(/&quot;|[“”]/gi, '"').replace(/\s+/g, " ").trim().toLowerCase();
 
+// Remembered by the words alone, never by claim or register, so a changed line or status can't get an old answer.
+const cleaned = new Map();
+const registered = (line) => {
+  if (!cleaned.has(line)) cleaned.set(line, normalise(visibleText(line)));
+  return cleaned.get(line);
+};
+
 // Rendered guides include third-party descriptions and instructions such as "check they are safe".
 // Apply the source gate's outcome rules to product promises, including those assembled across tags.
 const outcomes = [...NEVER, { re: /\b(?:expert[ -]reviewed|scam[ -]detect(?:ion|or))\b/gi }];
@@ -47,39 +55,23 @@ function productClaims(route, copy) {
   return problems;
 }
 
-// The register's extra lines, normalised once per register: the course alone holds thousands.
-const preparedCache = new WeakMap();
-function prepared(claims) {
-  let found = preparedCache.get(claims);
-  if (found) return found;
-  const lines = new WeakMap();
-  // A claim can hold more wording than its own line. Shorter parts are pieces of a sentence that turn up in other copy.
-  const more = (claim) => {
-    if (!lines.has(claim)) lines.set(claim, [claim.lines, claim.fixedParts, claim.scenes].flatMap((list) => list ?? [])
-      .map((line) => normalise(visibleText(line))).filter((line) => line.split(" ").length >= 5));
-    return lines.get(claim);
-  };
-  const approved = claims.filter((claim) => claim.status === "approved")
-    .flatMap((claim) => [normalise(visibleText(claim.wording)), ...more(claim)]).join("\n");
-  found = { more, approved };
-  preparedCache.set(claims, found);
-  return found;
-}
-
 export function checkRenderedClaims(route, copy, claims) {
   const text = normalise(copy);
   if (!text) return [`${route}: empty rendered page`];
   const problems = productClaims(route, copy);
   const spans = [];
   const { pathname } = new URL(route, "http://localhost");
-  const { more, approved } = prepared(claims);
+  // A claim can hold more wording than its own line. Shorter parts are pieces of a sentence that turn up in other copy.
+  const more = (claim) => claimText(claim).slice(1).map(registered).filter((line) => line.split(" ").length >= 5);
+  const approved = claims.filter((claim) => claim.status === "approved")
+    .flatMap((claim) => [registered(claim.wording), ...more(claim)]).join("\n");
   for (const claim of claims) {
     if (claim.status !== "approved") {
       for (const line of more(claim)) {
         if (text.includes(line) && !approved.includes(line)) problems.push(`${route}: ${claim.id} is ${claim.status}: "${line}"`);
       }
     }
-    const wording = normalise(visibleText(claim.wording));
+    const wording = registered(claim.wording);
     if (!wording || !text.includes(wording)) continue;
     if (claim.status !== "approved") {
       problems.push(`${route}: ${claim.id} is ${claim.status}: "${claim.wording}"`);

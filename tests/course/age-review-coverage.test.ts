@@ -1,5 +1,8 @@
-import { describe, expect, it } from "vitest";
-import { readdirSync, readFileSync } from "node:fs";
+import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it, vi } from "vitest";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 
 // Every string the course can render (content/claims/course-copy.json, which publication.test.ts keeps equal to the
 // real render with every feature on) needs an age-group review in docs/reviews/. Read-aloud text joins reviewed lines,
@@ -89,6 +92,31 @@ describe("course age-group review coverage", () => {
         if (/\p{L}{2}/u.test(line) && !covered(line, true)) missing.push(`session ${i + 1}: ${line}`);
       }
     });
+    expect(missing).toEqual([]);
+  });
+
+  it("covers every course route: held drafts through the course copy, every other page by rendering it", async () => {
+    // Every route under app/course, found by Vite at test time. A new page is checked without anyone adding it here.
+    const modules = import.meta.glob("../../app/course/**/page.tsx");
+    const pages = Object.keys(modules).map(key => key.replace("../../", "").replace(/\/page\.tsx$/, ""));
+    // Held drafts render from draft.tsx; content/claims/course-copy.json holds their every line (tests above).
+    const drafts = ["app/course/[session]", "app/course/[session]/paper", "app/course/the-voice-and-the-ask", "app/course/the-voice-and-the-ask/paper"];
+    const others = pages.filter(dir => !existsSync(join(dir, "draft.tsx")));
+    expect(pages.filter(dir => existsSync(join(dir, "draft.tsx"))).sort()).toEqual([...drafts].sort());
+    expect(others.sort()).toContain("app/course");
+    vi.stubEnv("KEEPWISE_PREVIEW", "1");
+    const missing: string[] = [];
+    for (const dir of others) {
+      expect(dir, "a dynamic route needs its own coverage").not.toMatch(/\[/);
+      const { default: Page } = (await modules[`../../${dir}/page.tsx`]()) as { default: () => React.ReactElement };
+      const html = renderToStaticMarkup(React.createElement(Page));
+      // Only the page's own content: the site header and footer are not course wording.
+      const main = /<main[\s\S]*<\/main>/.exec(html)?.[0] ?? html;
+      const lines = main.replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/g, "").split(/<[^>]+>/)
+        .map(text => clean(text.replace(/&amp;/g, "&").replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">")));
+      for (const line of new Set(lines)) if (/\p{L}{2}/u.test(line) && !covered(line, true)) missing.push(`${dir}: ${line}`);
+    }
+    vi.unstubAllEnvs();
     expect(missing).toEqual([]);
   });
 

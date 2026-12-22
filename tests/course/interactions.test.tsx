@@ -38,8 +38,8 @@ for (const { number, id, title } of COURSE_SESSIONS.filter(s => [2, 3, 4, 5, 6, 
       expect(response.status).toBe(404);
       const html = await response.text();
       // The private paper already carries the pending practice notice. No additional claims may appear.
-      // Sessions 5, 8 and 9 carry their own pending claims (CLM-2700 to 2702, CLM-8417, CLM-2750, CLM-2800) and the PR 349 repair wording (CLM-2913 to 3146, CLM-6000 to 6399 and CLM-8417 to 8485); everything else must match the practice notice.
-      const own = (list: string[]) => list.filter((line) => !/CLM-(232|2628|270[0-2]|2750|2800|291[3-9]|29[2-4]\d|296[1-9]|29[7-9]\d|30[0-4]\d|3050|3059|30[6-9]\d|312[1-9]|31[3-4]\d|6[0-3]\d\d|84[0-8]\d|349-\d{3})\b/.test(line));
+      // Sessions 5, 8 and 9 carry their own pending claims (CLM-2700 to 2702, CLM-8417, CLM-2750, CLM-2800) and the PR 349 repair wording (CLM-2913 to 3146, CLM-6000 to 6399 and CLM-8417 to 8485); Only pending-ben lines are let through, so a withdrawn or rejected one still fails. CLM-232 (the full course copy) and CLM-2628 show up because the check also reads each claim's scenes. Everything else must match the practice notice.
+      const own = (list: string[]) => list.filter((line) => !/CLM-(232|2628|270[0-2]|2750|2800|291[3-9]|29[2-4]\d|296[1-9]|29[7-9]\d|30[0-4]\d|3050|3059|30[6-9]\d|312[1-9]|31[3-4]\d|6[0-3]\d\d|84[0-8]\d|349-\d{3}) is pending-ben\b/.test(line));
       expect(own(checkRenderedClaims(path, text(draft), claims))).toEqual(checkRenderedClaims(path, PRACTICE, claims));
       for (const step of extras(withInteractions(number, routes, true)[0].steps)) {
         expect(JSON.stringify(routes)).not.toContain(step.title);
