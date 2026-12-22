@@ -13702,7 +13702,7 @@
     },
     {
       "id": "CLM-9629",
-      "wording": "Asks about a payment or charge you may not know about. Check it in your banking app, or call the number on the back of your card.",
+      "wording": "Asks about a payment or charge you may not know about. Check it in your banking app, or call the number on the back of your card, not through this message.",
       "sources": ["components/check-anything/CheckAnything.tsx"],
       "surfaces": ["/library/check"],
       "kind": "boundary",
