@@ -58,6 +58,11 @@ describe("/code-word", () => {
   });
 });
 
+it("adds no share tags to the home page, which stays as it is", async () => {
+  const { metadata } = await import("../app/page");
+  expect(metadata).toMatchObject({ openGraph: null, twitter: null });
+});
+
 describe("footer", () => {
   it("links to how we check our advice, except on the home page, whose wording is on hold", () => {
     vi.stubEnv("KEEPWISE_RELEASE", "r1");
