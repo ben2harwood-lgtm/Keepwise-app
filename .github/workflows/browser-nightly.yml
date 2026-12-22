@@ -1,0 +1,26 @@
+name: Browser checks, every page
+
+# Every public and member page at the full bar, once a night, so the backlog stays visible. Reports without failing.
+# Its job names must never match a required check: this run would then count as a pass on that commit.
+on:
+  schedule:
+    - cron: "23 2 * * *"
+  workflow_dispatch:
+    inputs:
+      routes:
+        description: "Comma-separated routes to check (empty = every page)"
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: browser-nightly
+  cancel-in-progress: true
+
+jobs:
+  pages:
+    uses: ./.github/workflows/browser-pages.yml
+    with:
+      routes: ${{ github.event.inputs.routes }}
+      report_only: true

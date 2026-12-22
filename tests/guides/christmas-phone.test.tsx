@@ -5,7 +5,7 @@ import { connection } from "next/server";
 import GuideRoute, { generateMetadata, generateStaticParams } from "../../app/guides/[slug]/page";
 import { sitemapPaths } from "../../app/sitemap";
 import robots from "../../app/robots";
-import { claims } from "../../content/claims/register.json";
+import { claims } from "../../lib/trust/claims-slim.generated.json";
 import { publicFacts } from "../../lib/first-phone/plan";
 import { formatDay } from "../../lib/first-phone/assemble";
 import { parsePage } from "../../scripts/content/free-launch-link-audit.mjs";

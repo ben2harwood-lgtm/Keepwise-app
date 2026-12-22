@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { claims } from "../../content/claims/register.json";
+import { claims } from "../trust/claims-slim.generated.json";
 import sourcesData from "../../content/research/sources.json";
 import changesData from "../../content/research/changes.json";
 import { LABELS } from "../trust/evidence";
@@ -115,6 +115,8 @@ export interface Source {
   country?: string;
   /** One plain sentence, no figures: what this source found or says. */
   headline?: string;
+  /** Editorial advice for families, separate from the study's findings. */
+  keepwiseSuggestion?: string;
   /** Claim id for the card's big number. */
   keyClaim?: string;
   /** "Orben A, Przybylski AK" style; organisations by name. */

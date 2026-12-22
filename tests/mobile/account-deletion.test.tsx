@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, expect, it, vi } from "vitest";
 import { safeReturnPath } from "../../lib/auth/policy";
@@ -53,5 +54,45 @@ it("links from Account only when deletion is served and explains how to end a ru
     vi.stubEnv("KEEPWISE_RELEASE", release);
     expect(servedPath("/account/delete")).toBe(release === "r1" ? "/account/delete" : undefined);
     expect(renderToStaticMarkup(await Account({})).includes('href="/account/delete">Delete my account</a>')).toBe(release === "r1");
+  }
+});
+
+it("shows one support address on Account, Delete and the offline deletion page, and on Trust once approved", async () => {
+  vi.stubEnv("KEEPWISE_RELEASE", "r1");
+  vi.stubEnv("NEXT_PUBLIC_SUPPORT_EMAIL", undefined);
+  const { default: Trust } = await import("../../app/trust/page");
+  const { default: Account } = await import("../../app/account/page");
+  const { default: Delete } = await import("../../app/account/delete/page");
+  session.mockResolvedValue({ status: "authenticated", user: { id: "fixture" } });
+  const account = renderToStaticMarkup(await Account({}));
+  expect(account).not.toContain("The support address for account requests is still to be confirmed");
+  for (const html of [account, renderToStaticMarkup(await Delete({}))]) {
+    expect(html).toContain('href="mailto:hello@keepwise.uk">hello@keepwise.uk</a>');
+  }
+  // Trust is a signed-out public page: the address shows there only once Ben approves CLM-860 and CLM-1043.
+  const { claims } = await import("../../content/claims/register.json");
+  const trustApproved = ["CLM-860", "CLM-1043"].every(id => claims.some(c => c.id === id && c.status === "approved"));
+  const trust = renderToStaticMarkup(Trust());
+  if (trustApproved) expect(trust).toContain('href="mailto:hello@keepwise.uk">hello@keepwise.uk</a>');
+  else expect(trust).not.toContain("hello@keepwise.uk");
+  expect(readFileSync("mobile/www/account-deletion.html", "utf8")).toContain("hello@keepwise.uk");
+});
+
+it("explains the tax policy on both deletion views and in the draft notice for a buyer", async () => {
+  vi.stubEnv("KEEPWISE_RELEASE", "r1");
+  vi.stubEnv("BILLING_MODE", "off");
+  vi.stubEnv("NEXT_PUBLIC_HOSTING_PROVIDER", "Cloudflare");
+  const { default: Privacy } = await import("../../app/privacy/page");
+  const { default: Delete } = await import("../../app/account/delete/page");
+  const { PAYMENT_RETENTION } = await import("../../lib/payment-retention");
+  expect(PAYMENT_RETENTION).toMatch(/payment records for six years from the end of the financial year.*UK tax and accounting law.*then delete or anonymise them.*amounts, currency, dates, status, payment provider references and minimal billing event records.*payment provider also keeps its own payment records/);
+  session.mockResolvedValue({ status: "absent" });
+  const signedOut = renderToStaticMarkup(await Delete({}));
+  session.mockResolvedValue({ status: "authenticated", user: { id: "fixture", hasPaidPurchase: true } });
+  const privacy = renderToStaticMarkup(await Privacy());
+  expect(privacy).toContain("Draft. These terms are not yet in force.");
+  expect(privacy).not.toContain("checking how long payment records are kept");
+  for (const html of [signedOut, renderToStaticMarkup(await Delete({})), privacy]) {
+    expect(html).toContain(PAYMENT_RETENTION);
   }
 });

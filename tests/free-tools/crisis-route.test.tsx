@@ -108,6 +108,14 @@ describe("/emergency: the child threatened or blackmailed steps", () => {
     expect(steps[0]).toMatch(/^If anyone is in immediate danger/);
   });
 
+  it("uses the approved 21 Dec image and removal wording (pictures or videos)", () => {
+    const steps: string[] = box.querySelectorAll("ol > li").map(text);
+    const removal = steps.find((s) => /Report Remove/.test(s))!;
+    expect(removal).toContain("(Childline + Internet Watch Foundation) can help under-18s remove a sexual image or video of themselves that is online.");
+    expect(removal).toContain("can help the person pictured stop a sexual image or video spreading on platforms that take part, if they were under 18 when it was taken. That includes one they're worried will be shared.");
+    expect(removal).not.toMatch(/pre-emptively/);
+  });
+
   it("gives tap-to-call links that dial the number shown", () => {
     const tel = box.querySelectorAll('a[href^="tel:"]');
     expect(tel.map((a: Node) => a.getAttribute("href"))).toEqual(
@@ -159,8 +167,10 @@ describe("/first-hour step 4 (F2)", () => {
     const advice = items.find((li: string) => /screenshot the messages/i.test(li))!;
     expect(advice).toMatch(/^Only if no image is visible, and never an image of anyone under 18:/);
   });
-  it("keeps the 159 wording untouched", () => {
-    expect(text(page.querySelector("#bank"))).toContain("Call the number on the back of your card, or call 159.");
+  it("keeps the approved 159 wording untouched", () => {
+    const bank = text(page.querySelector("#bank"));
+    expect(bank).toContain("Use a different phone if you can. Call your bank on the number on your card or statement, or dial 159 yourself.");
+    expect(bank).toContain("159 will never call you.");
   });
 });
 
