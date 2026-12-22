@@ -111,7 +111,8 @@ function School(part: PicturePart) {
   return <>
     <Choice legend="Is anyone from your child’s school involved?" options={SCHOOL} words={PICTURE_SCHOOL_WORDS} value={record.school}
       onChange={(school) => change({ school })} />
-    {(record.school === "yes" || record.school === "later") && <><p><strong>{PICTURE.schoolToday}</strong></p><p>{PICTURE.agree}</p></>}
+    {record.school === "yes" && <p>{PICTURE.schoolYes}</p>}
+    {record.school === "later" && <p>{PICTURE.schoolLater}</p>}
     {record.school === "yes" && <>
       <p>Call the school and {COPIED.schoolWho}</p>
       <p>{COPIED.schoolAsk}</p>

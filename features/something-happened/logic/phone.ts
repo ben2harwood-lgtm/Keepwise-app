@@ -43,7 +43,7 @@ export function parsePhone(value: unknown): PhoneRecord | null {
 export const PHONE_STEPS = ["lock", "money", "accounts", "report", "after"] as const;
 export type PhoneStep = (typeof PHONE_STEPS)[number];
 export type PhoneNextId =
-  | "lock" | "network" | "open" | "bank" | "accounts" | "kind" | "police" | "insured" | "insurer" | "check-in" | "finished";
+  | "lock" | "network" | "open" | "bank" | "accounts" | "police" | "insured" | "insurer" | "check-in" | "finished";
 export type PhoneNext = Next<PhoneNextId, PhoneStep>;
 
 /** Someone may be able to get in, or it was stolen. Police advice is to call the bank after any theft, locked or not. */
@@ -55,13 +55,12 @@ export function nextPhone(record: PhoneRecord, today: string): PhoneNext {
   if (record.found && !bankFirst(record)) return at("finished", "after");
   // Locking is quick and also stops the phone being used to pay. If someone may be inside it, the bank comes before the network's queue.
   if (!record.locked && !record.found) return at("lock", "lock");
-  if (record.open === null && !record.found) return at("open", "money");
   if (bankFirst(record) && !contacts.bank) return at("bank", "money");
+  if ((record.kind === null || record.open === null) && !record.found) return at("open", "money");
   if (!contacts.network && !record.found) return at("network", "lock");
   if (record.accounts.length < ACCOUNTS.length) return at("accounts", "accounts");
   // It may have been used while it was gone, so a phone that comes back still needs the two steps above.
   if (record.found) return at("finished", "after");
-  if (record.kind === null) return at("kind", "report");
   if (record.kind === "stolen" && !contacts.police) return at("police", "report");
   if (record.insured === null) return at("insured", "report");
   if (record.insured === "yes" && !contacts.insurer) return at("insurer", "report");
@@ -73,7 +72,7 @@ export function phoneDone(record: PhoneRecord, step: PhoneStep): boolean {
   const { contacts } = record;
   switch (step) {
     case "lock": return record.locked && contacts.network !== undefined;
-    case "money": return contacts.bank !== undefined || (record.open === "no" && !bankFirst(record));
+    case "money": return contacts.bank !== undefined || (record.open === "no" && record.kind === "lost");
     case "accounts": return record.accounts.length === ACCOUNTS.length;
     case "report": return (record.kind === "lost" || (record.kind === "stolen" && contacts.police !== undefined))
       && (record.insured === "no" || (record.insured === "yes" && contacts.insurer !== undefined));

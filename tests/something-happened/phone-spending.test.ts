@@ -16,16 +16,19 @@ describe("a lost or stolen phone", () => {
   it("locks it, asks if anyone could get in, then calls the network", () => {
     expect(id(emptyPhone)).toBe("lock");
     expect(id({ ...emptyPhone, locked: true })).toBe("open");
-    expect(id({ ...emptyPhone, locked: true, open: "no" })).toBe("network");
+    expect(id({ ...emptyPhone, locked: true, open: "no" })).toBe("open");
+    expect(id({ ...emptyPhone, locked: true, open: "no", kind: "lost" })).toBe("network");
   });
   it("puts the bank first as soon as someone could be inside the phone", () => {
     expect(id({ ...emptyPhone, open: "yes" })).toBe("lock");
     expect(id({ ...emptyPhone, locked: true, open: "yes" })).toBe("bank");
     expect(phoneDone({ ...safe, open: "yes" }, "money")).toBe(false);
+    // A theft is a call to the bank before the network, locked or not.
+    expect(id({ ...emptyPhone, locked: true, open: "no", kind: "stolen" })).toBe("bank");
+    expect(id({ ...emptyPhone, locked: true, kind: "stolen" })).toBe("bank");
   });
   it("goes on to accounts, the police only if stolen, and the insurer", () => {
     expect(id({ ...safe, accounts: [] })).toBe("accounts");
-    expect(id({ ...safe, kind: null })).toBe("kind");
     expect(id({ ...safe, kind: "stolen" })).toBe("bank");
     expect(id({ ...safe, kind: "stolen", contacts: { ...safe.contacts, bank: on(today) } })).toBe("police");
     expect(id({ ...safe, insured: null })).toBe("insured");

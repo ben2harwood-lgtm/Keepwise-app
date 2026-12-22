@@ -121,7 +121,7 @@ export const BULLYING_NEXT: Record<BullyingNextId, { title: string; text: string
   listen: { title: "Listen first", text: "Ten calm minutes now makes everything after this easier." },
   keep: { title: "Keep what you'll need", text: "Do this before anything is blocked or deleted." },
   crime: { title: "Check whether to tell the police", text: "One question. Most bullying doesn't need the police, but some does." },
-  police: { title: "Tell the police", text: "Do this today." },
+  police: { title: "Tell the police", text: "Do this now. Don't wait for the school." },
   app: { title: "Stop it reaching them", text: "Report it in the app, then block." },
   "school-who": { title: "Is anyone from school involved?", text: "Your answer sets the next steps." },
   school: { title: "Tell the school", text: "Ask which day you'll look at it again together." },

@@ -47,6 +47,7 @@ const callBank = <>
 function Money(part: PhonePart) {
   const { record, change } = part;
   return <>
+    <Choice legend="Was it lost or stolen?" options={KINDS} words={KIND_WORDS} value={record.kind} onChange={(kind) => change({ kind })} />
     <Choice legend="Was it taken unlocked, or could someone know the passcode?" options={YES_NO} words={OPEN_WORDS} value={record.open}
       onChange={(open) => change({ open })} />
     <p>{PHONE.bankToo}</p>
@@ -75,7 +76,7 @@ const callPolice = <><p className={styles.lead}>{PHONE.police}</p><Call number="
 function Report(part: PhonePart) {
   const { record, change } = part;
   return <>
-    <Choice legend="Was it lost or stolen?" options={KINDS} words={KIND_WORDS} value={record.kind} onChange={(kind) => change({ kind })} />
+    {record.kind === null && <p>Say in step 2 whether it was lost or stolen, to see whether to tell the police.</p>}
     {record.kind === "stolen" && <>
       {callPolice}
       <ContactForm id="police" words={CONTACT_WORDS.police} part={part} />

@@ -288,6 +288,23 @@ await Promise.all([
     ok('picture: nothing sent, no errors', !w.sent.length && !w.errs.length, w.errs.join('|').slice(0, 300));
     await w.c.close();
   }),
+  run('coming back', async () => {
+    const w = await world();
+    const p = await w.open(P, '2027-01-11T10:00:00Z', 'spent money without asking');
+    ok('no privacy note above step 1', await p.locator('#next-spending').evaluate((h) => h.closest('section').nextElementSibling.tagName === 'OL'));
+    ok('the note is in the open step', (await p.locator('#spending-stop').innerText()).includes('Nothing you type here is sent'));
+    await p.locator('#spending-stop input').first().check();
+    await p.locator('#keep-spending').getByRole('button', { name: 'Keep this on this device' }).click();
+    await p.reload();
+    const first = p.locator('section button').first();
+    await first.waitFor();
+    await p.waitForFunction(() => document.querySelector('section button').textContent.startsWith('Carry on'));
+    ok('a kept problem comes first', (await first.innerText()).startsWith('Carry on: a child has spent money'));
+    if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/back.png` });
+    await first.click();
+    ok('and opens what was kept', await p.locator('#spending-stop input').first().isChecked());
+    await w.c.close();
+  }),
   run('phone and spending', async () => {
     const w = await world();
     const p = await w.open(P, '2027-01-11T10:00:00Z', 'phone is lost');
@@ -297,13 +314,12 @@ await Promise.all([
     const wide = () => p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     await pick('#phone-lock', /mark the phone as lost/);
     await shot('phone-1');
-    ok('phone: asks if anyone could get in', await p.locator('#next-phone').innerText() === 'Could someone get into it?');
+    ok('phone: asks if anyone could get in', await p.locator('#next-phone').innerText() === 'Could someone use it?');
     await step(/Protect your money/);
-    await pick('#phone-money', /Yes, or I'm not sure/);
+    await pick('#phone-money', 'Stolen');
     ok('phone: the bank comes next', await p.locator('#next-phone').innerText() === 'Call the bank');
     await shot('phone-2');
     await step(/^Step 4: Report it/);
-    await pick('#phone-report', 'Stolen');
     await pick('#phone-report', /Yes, or I'll check/);
     await shot('phone-4');
     ok('phone: no sideways scroll', await wide() <= 0);

@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { todayLocal } from "../../../lib/first-phone/progress";
 import { longDay } from "../logic/days";
-import { NEW } from "../words";
+import { NEW, START } from "../words";
 import { KeepPanel, useCanPrint, useKept } from "./keep";
 import type { Part } from "./parts";
 import type { Plan } from "./plan";
@@ -87,9 +87,9 @@ export function Path<R extends object, Step extends string, Id extends string>({
       </button>}
     </section>
 
-    <p className={styles.privacy}>
-      {kept.behind ? <strong>{NEW.notKept}</strong> : kept.state === "on" ? NEW.keptNow : kept.state === "unavailable" ? NEW.notSaved : NEW.notKeptYet} {!offer && toKeep(undefined, keepTitle)}
-    </p>
+    {kept.state === "on" && <p className={styles.privacy}>
+      {kept.behind ? <strong>{NEW.notKept}</strong> : START.kept + "."} {toKeep(undefined, keepTitle)}
+    </p>}
     {/* Offered as soon as there is something to lose. The panel says who could see it before anything is kept. */}
     {offer && <p>{NEW.keepSoon} {toKeep("button button-secondary", keepTitle)}</p>}
 
@@ -109,6 +109,8 @@ export function Path<R extends object, Step extends string, Id extends string>({
           {/* Every step stays mounted, so a half-typed reference is still there after looking at another step. */}
           <div id={`${problem}-${id}`} className={styles.body} hidden={!isOpen}>
             <Body key={clears} record={record} change={change} today={today} typing={typing} copy={copy} />
+            {/* Beside whatever is being typed, so it never pushes the first step down. */}
+            {isOpen && kept.state !== "on" && <p className={styles.privacy}>{kept.state === "unavailable" ? NEW.notSaved : NEW.notKeptYet}</p>}
           </div>
         </li>;
       })}

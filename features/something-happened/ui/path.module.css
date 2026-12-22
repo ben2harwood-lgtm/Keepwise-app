@@ -91,6 +91,7 @@
 
 .problem strong { color: var(--kw-color-text-strong); font-size: var(--kw-text-title-3); line-height: 1.3; }
 .problem small { color: var(--kw-color-accent); font-size: var(--kw-text-small); font-weight: 650; }
+.problem[data-kept] { border: 2px solid var(--kw-color-accent); }
 .problem:hover { border-color: var(--kw-color-accent); }
 .back { margin-block-start: var(--kw-space-5); }
 .list { display: grid; gap: var(--kw-space-2); margin: 0; padding-inline-start: 1.25em; }

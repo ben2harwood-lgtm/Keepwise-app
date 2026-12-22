@@ -70,8 +70,9 @@ export function SomethingHappened({ start = null, day }: { start?: Problem | nul
       <p className={styles.urgent}>{APPROVED.danger}</p>
       <section className={styles.start}>
         <h2 ref={question} tabIndex={-1}>{START.question}</h2>
-        {PROBLEMS.map((id) => <button key={id} type="button" className={styles.problem} onClick={() => choose(id)}>
-          <strong>{START[id].title}</strong>
+        {/* Whatever was kept comes first, so coming back is one tap. */}
+        {[...PROBLEMS].sort((a, b) => Number(kept.includes(b)) - Number(kept.includes(a))).map((id) => <button key={id} type="button" className={styles.problem} data-kept={kept.includes(id) || undefined} onClick={() => choose(id)}>
+          <strong>{kept.includes(id) ? `${START.carryOn} ${START[id].title.replace(/^./, (first) => first.toLowerCase())}` : START[id].title}</strong>
           <span>{START[id].text}</span>
           {kept.includes(id) && <small>{START.kept}</small>}
         </button>)}
