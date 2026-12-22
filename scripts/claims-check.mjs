@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /**
  * FIN-CLAIMS check (KW148). Validates content/claims/register.json: every claim has wording, evidence, scope,
- * owner, permission and a withdrawal trigger; approved claims name Ben and a date; the wording still appears
- * in each listed source file (so the register can't drift from the copy); expired claims fail.
+ * owner, permission and a withdrawal trigger; approved claims name Ben and a date, or a routine review
+ * (claims-approval.mjs); the wording still appears in each listed source file (so the register can't drift from the
+ * copy); expired claims fail.
  * Exit 1 on any problem. Separate from scripts/content-lint.mjs (FIN-CONTENT's file).
  */
 import { readFileSync, existsSync } from "node:fs";
@@ -10,6 +11,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { heldClaims } from "../lib/held-claims.ts";
 import { approvedWording, approvedWordingProblems } from "./approved-wording.mjs";
+import { approvalProblems, audienceReviewProblems } from "./claims-approval.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const STATUSES = new Set(["pending-ben", "approved", "withdrawn"]);
@@ -31,16 +33,15 @@ export function checkRegister(register, { root = ROOT, today = new Date().toISOS
     if (!KINDS.has(c.kind)) problems.push(`${at}: kind must be one of ${[...KINDS].join(", ")}`);
     if (!STATUSES.has(c.status)) problems.push(`${at}: status must be one of ${[...STATUSES].join(", ")}`);
     if (c.status === "approved") {
-      const fields = [c.wording, c.scope, c.owner, c.sources, c.surfaces].flat();
+      const fields = [c.wording, c.lines, c.fixedParts, c.scope, c.owner, c.sources, c.surfaces].flat();
       if (c.kind === "testing" || c.kind === "outcome") fields.push(c.evidence, ...Object.values(c.testing ?? {}));
       for (const area of heldClaims("register", ...fields)) {
-        problems.push(`${at}: ${area} claims are held pending audience-specific checks and Ben's decision`);
+        const why = audienceReviewProblems(area, c, { root, today });
+        if (why.length) problems.push(`${at}: ${area} claims are held pending audience-specific checks and Ben's decision (${why.join("; ")})`);
       }
     }
-    if (c.status === "approved" && (c.approvedBy !== "Ben" || !/^\d{4}-\d{2}-\d{2}$/.test(c.approvedOn ?? ""))) {
-      problems.push(`${at}: an approved claim needs approvedBy "Ben" and approvedOn YYYY-MM-DD`);
-    }
-    if (c.status !== "approved" && (c.approvedBy || c.approvedOn)) problems.push(`${at}: only an approved claim records an approval`);
+    if (c.status === "approved") problems.push(...approvalProblems(c, { root, today }).map((problem) => `${at}: ${problem}`));
+    if (c.status !== "approved" && (c.approvedBy || c.approvedOn || c.routineApproval)) problems.push(`${at}: only an approved claim records an approval`);
     if (c.kind === "testing" && !(c.testing && ["build", "participants", "task", "result"].every((k) => c.testing[k]))) {
       problems.push(`${at}: a testing claim records build, participants, task and result`);
     }
@@ -65,6 +66,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     process.exitCode = 1;
   } else {
     const pending = register.claims.filter((c) => c.status === "pending-ben").length;
-    console.log(`✓ Claims register passed: ${register.claims.length} claims, ${pending} awaiting Ben's approval.`);
+    const routine = register.claims.filter((c) => c.routineApproval).length;
+    console.log(`✓ Claims register passed: ${register.claims.length} claims, ${pending} awaiting approval, ${routine} approved as routine without Ben reading them.`);
   }
 }

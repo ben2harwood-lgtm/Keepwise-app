@@ -20,8 +20,9 @@ describe("FIN-CLAIMS register (KW148)", () => {
     }
   });
 
-  it("nothing is approved without Ben", () => {
-    for (const claim of register.claims) if (claim.status === "approved") expect(claim.approvedBy).toBe("Ben");
+  it("nothing is approved without Ben or a recorded routine review", () => {
+    // checkRegister, above, holds what a routine review must contain (claims-approval.mjs).
+    for (const claim of register.claims) if (claim.status === "approved" && !claim.routineApproval) expect(claim.approvedBy).toBe("Ben");
     expect(checkRegister({ claims: [{ ...base, status: "approved", approvedBy: "Codex", approvedOn: "2026-12-05" }] })).not.toEqual([]);
     expect(checkRegister({ claims: [{ ...base, status: "approved", approvedBy: "Ben", approvedOn: "2026-12-05" }] })).toEqual([]);
   });

@@ -49,6 +49,21 @@ GitHub counts a skipped job as passed. So no required check may have an `if:` or
 
 Thresholds live in `config.json`. Raising one is Tier 1. Lowering one, or adding a route to `notYetGated`, needs Ben.
 
+## Approving wording
+
+Ben reads sensitive wording: emergency, safeguarding, legal, privacy, price, health, and anything about Ben. Those
+claims need `approvedBy: "Ben"`. Routine wording can be approved by a named reviewer who didn't write it, under
+the project rule of 21 December 2026, once Ben has confirmed it. That is a separate record, `routineApproval`, and it never says Ben approved the line.
+If you are unsure, the line is sensitive. The five claims Ben held by name (CLM-853, 854, 863, 864 and 869) stay with Ben,
+and so does everything on `/research`. Mark a claim `sensitivity: "routine"` only if you are sure. A list of words, pages and claim kinds in
+[`claims-approval.mjs`](../claims-approval.mjs) also sends wrongly labelled lines back to Ben, but it can't judge
+meaning, so the reviewer must. The review goes in `docs/reviews/`, in the format at the top of that file,
+with a verdict on every line the claim publishes. The names are self-declared, so state them truthfully.
+
+The dashboard, trust, Plus and freshness wording is shown only with Ben's own approval, whatever its label.
+Academy and course claims are never approved by a reviewer alone. They need a review for that age group (`audienceReviews`),
+then Ben's own approval on the same day or later. Either one without the other leaves the line held.
+
 ## Exact free and paid builds
 
 The [CI workflow](../../.github/workflows/ci.yml) also builds `KEEPWISE_RELEASE=r0` and `r1` in separate
