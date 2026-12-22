@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, afterEach, describe, expect, it, vi } from "vitest";
-import { Glance, spokenTime } from "../../components/household/HouseholdGlance";
+import { Glance, spokenTime, updatesShown } from "../../components/household/HouseholdGlance";
 import { MEMBER_AREAS } from "../../lib/member/areas";
 import { isLaunchPath } from "../../lib/launch";
 import { OUTSIDE_VIEWER, markDone, setLater, setFamilyTime, startMap, updatePerson } from "../../lib/household/state";
@@ -225,9 +225,22 @@ describe("Today's first step, step links and slots (22 Dec)", () => {
     expect(words).not.toMatch(/money|phone stolen|hacked|bullying|picture shared|spending/i);
     expect(words).not.toContain("Family updates line");
     expect(text(html(map, { problem: { on: null } }))).toContain("Carry on where you left off · 11 Dec");
-    const quiet = text(html(map, { problem: null, updates: <p>Family updates line</p> }));
+    // The day after the map was made (the updates line never shows on day one: see below).
+    const quiet = text(html(map, { problem: null, updates: <p>Family updates line</p>, today: "2026-12-12" }));
     expect(quiet).not.toContain("Carry on where you left off");
     expect(quiet.indexOf("Family updates line")).toBeGreaterThan(quiet.indexOf("This week"));
+  });
+
+  it("keeps the family updates slot empty on day one, and before it", () => {
+    const map = family();
+    expect(map.madeOn).toBe(day);
+    const line = <p>Family updates line</p>;
+    expect(text(html(map, { updates: line }))).not.toContain("Family updates line");
+    expect(text(html(map, { updates: line, today: "2026-12-10" }))).not.toContain("Family updates line");
+    expect(text(html(map, { updates: line, today: "2026-12-12" }))).toContain("Family updates line");
+    expect(updatesShown(map, day, false)).toBe(false);
+    expect(updatesShown(map, "2026-12-12", false)).toBe(true);
+    expect(updatesShown(map, "2026-12-12", true)).toBe(false);
   });
 
   it("keeps the pale tiles' text dark in every theme", () => {

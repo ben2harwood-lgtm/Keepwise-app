@@ -31,7 +31,8 @@ const shortDay = (day: string) => new Date(day + "T12:00:00Z").toLocaleDateStrin
  * Slots for features that open separately (each passes its part only once its own feature is open):
  * - `problem`: Something's happened (features/something-happened/open.ts, openProblem(today)): a kept problem that
  *   isn't finished, and the day of its next step (null: now). Today never names the problem or the step.
- * - `updates`: the family updates line, after "This week". Hidden whenever the problem line shows.
+ * - `updates`: the family updates line, after "This week". Hidden whenever the problem line shows, and always on day one
+ *   (the day the household map was made): placement plan rule 3, "never on day one". See updatesShown.
  */
 export interface TodaySlots {
   problem?: { on: string | null } | null;
@@ -40,6 +41,9 @@ export interface TodaySlots {
   search?: readonly SearchEntry[];
 }
 export const PROBLEM_HREF = "/library/x/something-happened";
+
+/** The family updates slot stays empty on day one (the map's madeOn day, or earlier) and while the problem line shows. */
+export const updatesShown = (map: Pick<HouseholdMap, "madeOn">, today: string, problemShown: boolean) => !problemShown && today > map.madeOn;
 
 export function HouseholdGlance({ baseSchema, childCard = false, problem, updates, search }: { baseSchema: MemberSchema; childCard?: boolean } & TodaySlots) {
   if (!servedPath(home)) return null;
@@ -196,7 +200,7 @@ export function Glance({ map, viewer, today, childCard = false, academy = EMPTY_
       </section>
     </div>
 
-    {!problemHref && updates}
+    {updatesShown(map, today, !!problemHref) && updates}
 
     {tiles.length > 0 && <nav className={styles.tools} aria-label="Family tools">
       {tiles.map(t => <NextLink key={t.href} href={t.href} className={styles.tool} data-picture={t.picture}>
