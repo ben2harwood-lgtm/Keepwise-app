@@ -106,12 +106,14 @@ public class StoreRulesPlugin extends Plugin {
         });
     }
 
-    /** A5: a widget tap opens a fixed bundled page (WidgetData.page). Like Home, it replaces a queued lock screen. */
+    /**
+     * A5: a widget tap opens a fixed bundled page (WidgetData.page), none of them protected. Called on the main thread
+     * from onNewIntent, before onResume. Like a share, the page about to load decides the lock, not the protected page
+     * still on screen: openingShare() keeps resume() from queuing a lock screen over Who to contact (CLM-8810).
+     */
     void openFromWidget(String page) {
-        getActivity().runOnUiThread(() -> {
-            supersedeQueuedLock();
-            view().loadUrl(local(page));
-        });
+        openingShare();
+        view().post(() -> view().loadUrl(local(page)));
     }
 
     // A4: whether the website has a saved household plan for offline use. Only a yes or no, never a URL or data.
@@ -237,7 +239,7 @@ public class StoreRulesPlugin extends Plugin {
         // (re-locking here would queue a lock screen over the share). Only for a share that has just started: a
         // flag left over from an earlier share never keeps the view hidden. Any other page (Home, the checker)
         // shows now: a share that only changes its #fragment never fires onPageLoaded.
-        if (shareNavigation && lockedHere() && SystemClock.elapsedRealtime() - shareAt < 2_000) {
+        if (HouseholdLock.awaitingNewPage(shareNavigation, lockedHere(), SystemClock.elapsedRealtime() - shareAt)) {
             long at = shareAt;
             // If the share never replaces the page, fall back to the normal check (the lock screen) in time.
             view().postDelayed(() -> {

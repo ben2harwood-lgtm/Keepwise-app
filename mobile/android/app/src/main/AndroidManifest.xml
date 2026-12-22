@@ -40,6 +40,14 @@
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
+            <!-- Redraw the day count when the clock moves. System broadcasts only; no permission needed. TIME_SET and
+                 TIMEZONE_CHANGED still reach manifest receivers on Android 8+; DATE_CHANGED may not, and the hourly
+                 update covers it there. -->
+            <intent-filter>
+                <action android:name="android.intent.action.DATE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_check_in" />
         </receiver>
         <receiver android:name=".CodeWordWidget" android:label="@string/widget_code_word" android:exported="true">

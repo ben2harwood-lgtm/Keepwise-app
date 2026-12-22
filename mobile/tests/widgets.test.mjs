@@ -82,7 +82,20 @@ test("taps are explicit, immutable and go to fixed bundled pages", () => {
   assert.match(java("WidgetData"), /"emergency\.html"[\s\S]*"check-in\.html"[\s\S]*"lock\.html#card"/);
   assert.match(widgets, /WidgetData\.page\(intent\.getStringExtra\(WidgetData\.EXTRA\)\)/);
   assert.match(java("MainActivity"), /setIntent\(intent\);\s*openShared\(intent\);\s*openWidget\(intent\);/);
-  assert.match(java("StoreRulesPlugin"), /void openFromWidget\(String page\) \{[\s\S]*?supersedeQueuedLock\(\);\s*view\(\)\.loadUrl\(local\(page\)\);/);
+  // Like a share: the page about to load decides the lock (CLM-8810), and it loads on the next turn, as openShared does.
+  assert.match(java("StoreRulesPlugin"), /void openFromWidget\(String page\) \{\s*openingShare\(\);\s*view\(\)\.post\(\(\) -> view\(\)\.loadUrl\(local\(page\)\)\);\s*\}/);
+  assert.match(java("StoreRulesPlugin"), /void openingShare\(\) \{\s*shareNavigation = true;\s*shareAt = SystemClock\.elapsedRealtime\(\);\s*supersedeQueuedLock\(\);/);
+});
+
+test("the check-in widget redraws when the date, time or time zone changes, with no new permission", () => {
+  const manifest = read("android/app/src/main/AndroidManifest.xml");
+  const receiver = manifest.split('android:name=".CheckInWidget"')[1].split("</receiver>")[0];
+  // Intent.ACTION_TIME_CHANGED is the "android.intent.action.TIME_SET" broadcast.
+  for (const [action, constant] of [["DATE_CHANGED", "DATE_CHANGED"], ["TIME_SET", "TIME_CHANGED"], ["TIMEZONE_CHANGED", "TIMEZONE_CHANGED"]]) {
+    assert.match(receiver, new RegExp(`android\\.intent\\.action\\.${action}"`));
+    assert.match(java("CheckInWidget"), new RegExp(`Intent\\.ACTION_${constant}\\b`));
+  }
+  assert.match(java("CheckInWidget"), /Widgets\.refresh\(context\);/);
 });
 
 test("widgets stay on the Home Screen, read no network and add no permissions", () => {
