@@ -6,15 +6,20 @@ import { execFileSync } from "node:child_process";
 import { build } from "esbuild";
 import { generateCapabilityIndex } from "../../features/_shell/generate-index.mjs";
 import { chromium } from "playwright-core";
+import { dashboardApprovals } from "../../lib/household/approval.mjs";
 
 const origin = "https://fictional-household.test";
+// Today's open groups, as an ordinary build has them; WALK_OPEN adds groups still waiting for Ben (household-page).
+const groups = [dashboardApprovals(), process.env.WALK_OPEN ?? ""].filter(Boolean).join(",");
+const folded = groups.split(",").includes("household-page");
+console.log(`Groups: ${groups}`);
 await generateCapabilityIndex(); // Not committed, so a fresh checkout has none.
 const { outputFiles } = await build({
   bundle: true, outdir: "out", write: false, loader: { ".module.css": "local-css" },
   // The design pictures are served files, not modules (public/images).
   external: ["/images/*", "/fonts/*"],
   define: { "process.env.NODE_ENV": '"production"', "process.env.KEEPWISE_RELEASE": '"r1"',
-    "process.env.KEEPWISE_DASHBOARD_COPY": '"dashboard,times,child"' },
+    "process.env.KEEPWISE_DASHBOARD_COPY": JSON.stringify(groups) },
   banner: { js: "var process = { env: {} };" },
   stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `
     import React from "react";
@@ -138,13 +143,15 @@ try {
   await focus("open-p3");
   await page.getByRole("button",{name:"Edit Your child"}).click();
   assert.ok(await page.evaluate(() => document.activeElement.matches("select")));
-  // The adult's download sits in a closed fold. Open it, so the card below has a showing, readable control to shut out.
-  const download = page.getByRole("button",{name:"Download your saved plan"});
+  // Folded (household-page), the adult's download sits in a closed fold. Open it, so the card below has a showing,
+  // readable control to shut out.
+  const downloadName = folded ? "Download your saved plan" : "Download household JSON";
+  const download = page.getByRole("button",{name:downloadName});
   const cdp = await page.context().newCDPSession(page);
   const readable = async () => (await cdp.send("Accessibility.getFullAXTree")).nodes.filter(n => !n.ignored).map(n => n.name?.value);
-  await page.locator("#keep-a-copy > summary").click();
+  if (folded) await page.locator("#keep-a-copy > summary").click();
   await download.waitFor();
-  assert.ok((await readable()).includes("Download your saved plan"));
+  assert.ok((await readable()).includes(downloadName));
   await opener.click();
   await page.getByText("Someone is being mean to me").click();
   await seed(3);
@@ -152,7 +159,7 @@ try {
   assert.equal(await page.locator("dialog [aria-pressed]").count(),0);
   // The adult's controls stay on the page behind the closed card. Nothing there can be tapped, focused or
   // read by a screen reader (getByRole doesn't leave out content behind a modal, so ask the browser itself).
-  assert.equal(await page.locator("#keep-a-copy").evaluate(fold => fold.open),true);
+  if (folded) assert.equal(await page.locator("#keep-a-copy").evaluate(fold => fold.open),true);
   assert.equal(await download.count(),1);
   assert.equal(await page.locator("dialog:modal").count(),1);
   assert.equal(await download.evaluate(button => {
@@ -164,7 +171,7 @@ try {
   }),false);
   const read = await readable();
   assert.ok(read.includes("Open your household"));
-  assert.ok(!read.includes("Download your saved plan"));
+  assert.ok(!read.includes(downloadName));
   await page.goto(home);
   await page.evaluate(() => {
     localStorage.setItem("member:slices:v2","bad");

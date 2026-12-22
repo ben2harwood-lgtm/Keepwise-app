@@ -13,6 +13,11 @@ const require = createRequire(import.meta.url);
 const { chromium } = (() => { try { return require("playwright-core"); } catch { return require("playwright"); } })();
 const root = fileURLToPath(new URL("../..", import.meta.url));
 const shots = process.argv[2];
+// Today's open groups, as an ordinary build has them. WALK_OPEN=household-page,times-step adds groups still waiting for
+// Ben, to walk the folded page and the phone-time first step as they will be once he approves them.
+const groups = [dashboardApprovals(), process.env.WALK_OPEN ?? ""].filter(Boolean).join(",");
+const open = (group) => groups.split(",").includes(group);
+console.log(`Groups: ${groups}`);
 if (shots) mkdirSync(shots, { recursive: true });
 const origin = "https://fictional-household.test";
 await generateCapabilityIndex(); // Not committed, so a fresh checkout has none.
@@ -23,7 +28,7 @@ const { outputFiles } = await build({
   external: ["/images/*", "/fonts/*"],
   define: { "process.env.NODE_ENV": '"production"' },
   // The sections Ben has approved, exactly as an ordinary build shows them (next.config.mjs).
-  banner: { js: `var process = { env: { KEEPWISE_DASHBOARD_COPY: ${JSON.stringify(dashboardApprovals())} } };` },
+  banner: { js: `var process = { env: { KEEPWISE_DASHBOARD_COPY: ${JSON.stringify(groups)} } };` },
   plugins: [{ name: "household-navigation", setup(builder) {
     builder.onResolve({ filter: /^next\/navigation$/ }, () => ({ path: "router", namespace: "household" }));
     builder.onLoad({ filter: /.*/, namespace: "household" }, () => ({
@@ -197,12 +202,30 @@ try {
     // Day one with children at home: tonight's phone time comes first, the family code word second (This week).
     const week = page.getByRole("region", { name: "This week" });
     const secondStep = () => week.getByRole("listitem").first().getByRole("heading").textContent();
+    // The page's sections are closed folds only with group household-page; otherwise they are open sections, as before.
     const openFold = async (id) => {
+      if (!open("household-page")) return;
       const fold = page.locator(`#${id}`);
       if (!await fold.evaluate((node) => node.open)) await fold.locator(":scope > summary").click();
     };
     const done = page.getByText("Done. That’s the first thing in your household plan");
-    assert.equal(await secondStep(), "Agree a family code word and the callback rule");
+    const codewordTitle = "Agree a family code word and the callback rule";
+    if (!open("times-step")) {
+      // Until Ben approves the phone-time step (CLM-3897): the code word is the one thing to do now, and This week
+      // lists the plan's next step.
+      assert.equal(await now.getByRole("link", { name: "Agree tonight’s phone time" }).count(), 0);
+      await now.getByRole("heading", { name: codewordTitle }).waitFor();
+      assert.equal(await secondStep(), "Choose who you would check with");
+      const first = now.getByRole("article");
+      await first.getByLabel("Who’s doing this").selectOption({ label: "Partner" });
+      assert.equal(await done.count(), 0);
+      await page.getByRole("region", { name: "Who does what" }).getByText(`Partner: ${codewordTitle}`).waitFor();
+      await page.getByRole("region", { name: "Who does what" }).getByRole("link", { name: "Share the plan with another adult" }).waitFor();
+      await first.getByRole("button", { name: "Mark done" }).click();
+      await done.waitFor();
+      assert.equal(await now.count(), 0);
+    } else {
+    assert.equal(await secondStep(), codewordTitle);
     // The step's link must land on the times, ready to choose: the Routines fold opens.
     await now.getByRole("link", { name: "Agree tonight’s phone time" }).click();
     const tonight = await page.evaluate(() => [5, 6].includes(new Date().getDay()) ? "Weekend nights" : "School nights");
@@ -225,11 +248,13 @@ try {
     await page.getByRole("region", { name: "Who does what" }).getByText("Partner: Agree a family code word and the callback rule").waitFor();
     await page.getByRole("region", { name: "Who does what" }).getByRole("link", { name: "Share the plan with another adult" }).waitFor();
     await codeword.getByRole("button", { name: "Mark done" }).click();
+    }
     await page.getByRole("region", { name: "Your whole plan" }).getByText("Done", { exact: true }).waitFor();
     // The household record lists what was marked and decided, and says it isn't something KeepWise checked.
-    // It is a closed fold on the household page (22 Dec): open it by its heading.
-    const recordRegion = page.locator("#household-record");
-    await recordRegion.getByRole("heading", { name: "Your household record" }).click();
+    // Folded (household-page): a closed fold, opened by its heading. Otherwise its entries sit under "Recent entries".
+    const recordRegion = open("household-page") ? page.locator("#household-record") : page.getByRole("region", { name: "Your household record" });
+    if (open("household-page")) await recordRegion.getByRole("heading", { name: "Your household record" }).click();
+    else await recordRegion.getByText("Recent entries").click();
     await recordRegion.getByText("Partner took on: Agree a family code word and the callback rule").waitFor();
     await recordRegion.getByText("Marked done: Agree a family code word and the callback rule").waitFor();
 
@@ -386,7 +411,7 @@ try {
     const download = async () => {
       await openFolds();
       const event = page.waitForEvent("download");
-      await page.getByRole("button", { name: "Download your saved plan" }).click();
+      await page.getByRole("button", { name: open("household-page") ? "Download your saved plan" : "Download household JSON" }).click();
       const file = await event;
       return readFileSync(await file.path());
     };
@@ -454,7 +479,7 @@ try {
     await page.reload();
     await who.waitFor();
     await openFolds();
-    await page.getByLabel("Your saved plan file, to preview").setInputFiles(backup);
+    await page.getByLabel(open("household-page") ? "Your saved plan file, to preview" : "Household JSON file to preview").setInputFiles(backup);
     await page.getByRole("button", { name: "Replace saved choices" }).click();
     await page.getByRole("heading", { name: "This week" }).waitFor();
     assert.deepEqual(JSON.parse(await page.evaluate(() => localStorage.getItem("member:slices:v2"))), JSON.parse(beforeClear["member:slices:v2"]));

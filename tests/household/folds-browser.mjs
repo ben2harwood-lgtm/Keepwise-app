@@ -89,8 +89,10 @@ const seedMap = (kind: string) => {
 <footer style="height:387px">Footer</footer><script>${outputFiles.find((f) => f.path.endsWith(".js")).text}</script></body></html>`;
 }
 
-const FIRST = "dashboard,times,child";
-const ALL = "dashboard,times,child,provider,directory,w3-birthday,w3-school,w3-homes,w3-learn,notice,sharing-details";
+// The folded page as it will be once Ben approves it (group household-page, closed in this build; the closed page is
+// walked by browser.mjs and dashboard-browser.mjs).
+const FIRST = "dashboard,times,child,household-page";
+const ALL = "dashboard,times,child,provider,directory,w3-birthday,w3-school,w3-carer,w3-two-homes,w3-due,w3-lesson,w3-look-closer,notice,sharing-details,household-page";
 const pages = { [FIRST]: await bundle(FIRST), [ALL]: await bundle(ALL) };
 const browser = await chromium.launch(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE } : {});
 
