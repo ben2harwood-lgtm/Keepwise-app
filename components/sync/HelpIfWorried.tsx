@@ -13,8 +13,9 @@ export function QuickExit() {
 
 /**
  * Support, behind one discreet control so the headings aren't on screen for someone looking over a shoulder.
- * Numbers checked against GOV.UK "Domestic abuse: how to get help" on 7 Dec 2026 (Astra re-checked them). Wales corrected
- * 22 Dec 2026 to 0808 80 10 800, as on gov.wales/live-fear-free/contact-live-fear-free and Welsh Women's Aid.
+ * Numbers checked on 22 Dec 2026 against each service's own page, with a second official source (GOV.UK's
+ * "Domestic abuse: how to get help" gives a wrong Wales number, so it is not the source): nationaldahelpline.org.uk,
+ * mensadviceline.org.uk, sdafmh.org.uk, gov.wales/live-fear-free/contact-live-fear-free, dsahelpline.org.
  * Safeguarding review (G2) to confirm wording before sharing is switched on for families.
  */
 export function HelpIfWorried() {

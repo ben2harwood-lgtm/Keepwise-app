@@ -9999,6 +9999,23 @@
       "withdrawWhen": "A non-annual Plus plan is offered."
     },
     {
+      "id": "CLM-3876",
+      "wording": "In Wales: Live Fear Free helpline",
+      "sources": [
+        "features/recovery-map/ui/editors.tsx"
+      ],
+      "surfaces": [
+        "/library/x/recovery-map"
+      ],
+      "kind": "boundary",
+      "evidence": "gov.wales/live-fear-free/contact-live-fear-free (\"Call: 0808 80 10 800\", 24 hours) and Welsh Women's Aid, read 22 Dec 2026. Added because GOV.UK's domestic abuse page lists a wrong Wales number. Independent check of all five sharing-page numbers in the same review.",
+      "scope": "Recovery map tool (dark), support panel for a sensitive access change. Adult-held.",
+      "owner": "KW-tools/recovery-map",
+      "status": "pending-ben",
+      "withdrawWhen": "The helpline's name or page changes, or GOV.UK corrects its Wales number and the link is no longer needed.",
+      "fixedParts": []
+    },
+    {
       "id": "CLM-1441",
       "wording": "Listeners correctly identified speech deepfakes only 73% of the time, with no difference between English and Mandarin.",
       "sources": [

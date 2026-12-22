@@ -138,6 +138,8 @@ export function AccessMap({ map, change, locationSources }: EditorProps & { loca
       <p><a href="https://www.gov.uk/guidance/domestic-abuse-how-to-get-help#get-help-and-support" rel="noreferrer">
         UK specialist support for pressure or controlling behaviour
       </a> · Source checked 27 November 2026.</p>
+      {/* GOV.UK's page still lists the wrong Wales number (22 Dec 2026), so readers in Wales also get their own helpline's page. */}
+      <p><a href="https://www.gov.wales/live-fear-free/contact-live-fear-free" rel="noreferrer">In Wales: Live Fear Free helpline</a> · Source checked 22 December 2026.</p>
       <p><a href="/emergency">Get urgent help</a></p>
       <button type="button" onClick={() => setSupport(false)}>Return to access map</button>
     </div> : <>
