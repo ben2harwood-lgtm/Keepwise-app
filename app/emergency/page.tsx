@@ -37,7 +37,7 @@ const COPY = {
   UNDER_18: "If you're under 18, or anyone pictured was under 18 when it was taken",
   ALREADY_HAVE: "If you already have it, in a message or on your device, ask the police straight away what to do with it, and don't keep it longer than they tell you to.",
   TELL_ADULT: "If you're under 18, tell a trusted adult.",
-  ADULT: "If you and everyone pictured were 18 or over when it was taken",
+  ADULT: "If you're 18 or over, and everyone pictured was 18 or over when it was taken",
   ADULT_HELPLINE: "The Revenge Porn Helpline supports adults anywhere in the UK: 0345 6000 459, 10am to 4pm, Monday to Friday. It closes on bank holidays and for longer at Christmas, so check its website for holiday hours. Don't wait for it to open before you call the police.",
   ADULT_STOPNCII: "StopNCII can help stop an intimate image or video of you being shared on platforms that take part, even if it is only a threat so far. You need to already have a copy (don't ask the blackmailer for one), and to have been 18 or over when it was taken. If you were under 18 when it was taken, use Take It Down instead.",
   HACKED: "Hacked account? Use the service's own account recovery, from a device you trust. Report Harmful Content does not review hacked accounts.",

@@ -814,9 +814,14 @@ label:where(:has(> input[type="checkbox"], > input[type="radio"])) {
   text-underline-offset: 5px;
 }
 
-.kw-b-choose .kw-home-urgent {
+.kw-b-urgent {
+  max-width: var(--kw-measure);
+  padding-top: var(--kw-space-4);
+}
+
+.kw-b-urgent .kw-home-urgent {
   align-items: center;
-  margin: 0 0 var(--kw-space-5);
+  margin: 0;
   padding: 18px 24px;
   border: 1px solid var(--kw-glass-border);
   border-left: 4px solid var(--kw-color-urgent);
@@ -825,18 +830,18 @@ label:where(:has(> input[type="checkbox"], > input[type="radio"])) {
   box-shadow: var(--kw-glass-highlight), var(--kw-glass-shadow);
 }
 
-.kw-b-choose .kw-home-urgent__label {
+.kw-b-urgent .kw-home-urgent__label {
   font-size: var(--kw-text-label);
   font-weight: 800;
   letter-spacing: var(--kw-tracking-label);
 }
 
-.kw-b-choose .kw-home-urgent__text {
+.kw-b-urgent .kw-home-urgent__text {
   color: var(--kw-color-text);
   font-weight: 600;
 }
 
-.kw-b-choose .kw-home-urgent__cta {
+.kw-b-urgent .kw-home-urgent__cta {
   color: var(--kw-color-text-strong);
   font-weight: 800;
 }

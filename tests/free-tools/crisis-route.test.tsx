@@ -48,9 +48,11 @@ describe("home: 'Something has happened' offers a clear choice", () => {
   });
 
   it("puts the urgent choice before the everyday choices", () => {
-    const hero = parsePage(renderToStaticMarkup(HomePage())).querySelector(".kw-home-hero section").toString();
+    const hero = parsePage(renderToStaticMarkup(HomePage())).querySelector(".kw-home-hero").toString();
     expect(hero.indexOf(CHILD_ROUTE)).toBeGreaterThan(-1);
     expect(hero.indexOf(CHILD_ROUTE)).toBeLessThan(hero.indexOf("kw-home-doors"));
+    // First on the page, before the title and the example, so nobody in trouble has to scroll on a phone.
+    expect(hero.indexOf(CHILD_ROUTE)).toBeLessThan(hero.indexOf('id="kw-home-title"'));
   });
 });
 
@@ -125,7 +127,7 @@ describe("/emergency: the blackmail card's child and adult routes", () => {
 
   it("gives everyone 999, crisis support, 'don't pay', the details to keep and 101 before either age heading", () => {
     const words = text(card());
-    const order = ["call 999 now", "116 123", "Stop replying. Don't pay, and don't send any more images or videos.", "Before you block them", "Then block them.", "police on 101 now", "If you're under 18, or anyone pictured was under 18 when it was taken", "Report Remove", "If you and everyone pictured were 18 or over when it was taken"].map((s) => words.indexOf(s));
+    const order = ["call 999 now", "116 123", "Stop replying. Don't pay, and don't send any more images or videos.", "Before you block them", "Then block them.", "police on 101 now", "If you're under 18, or anyone pictured was under 18 when it was taken", "Report Remove", "If you're 18 or over, and everyone pictured was 18 or over when it was taken"].map((s) => words.indexOf(s));
     expect(order.every((i) => i >= 0)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
   });
@@ -134,7 +136,7 @@ describe("/emergency: the blackmail card's child and adult routes", () => {
     const words = text(card());
     const held = words.indexOf("If you already have it, in a message or on your device, ask the police straight away what to do with it, and don't keep it longer than they tell you to.");
     expect(held).toBeGreaterThan(words.indexOf("If you're under 18, or anyone pictured was under 18 when it was taken"));
-    expect(held).toBeLessThan(words.indexOf("If you and everyone pictured were 18 or over when it was taken"));
+    expect(held).toBeLessThan(words.indexOf("If you're 18 or over, and everyone pictured was 18 or over when it was taken"));
   });
 
   it("links the adult services to their own sites", () => {

@@ -229,8 +229,12 @@ export default function FirstHourPage() {
                 From another device you trust, try to lock the phone. Open Find My for an iPhone or Find Hub for Android and mark the phone as lost. Call your mobile network to block the SIM even if you couldn&apos;t lock the phone. If it was stolen, report it to the police on <span className={styles.number}>101</span>. Then change your email and banking passwords.
               </p>
               <h3 className={styles.legend}>A private or intimate image or video has been shared</h3>
+              <p>{"Don't pay, and don't save, screenshot or forward it."}</p>
               <p>
-                Don&apos;t pay, and don&apos;t forward it. If the person in it was under 18 when it was taken, or someone is making threats, use the routes on the <Link href="/emergency">emergency signpost</Link>. If they were 18 or over when it was taken, <a href="https://stopncii.org/">StopNCII</a> can help stop an image or video being shared on many platforms.
+                {"If you're under 18, anyone in it was under 18 when it was taken, or someone is making threats, use the routes on the"} <Link href="/emergency">emergency signpost</Link>.
+              </p>
+              <p>
+                {"If you're 18 or over and everyone in it was 18 or over when it was taken, report it to police on"} <span className={styles.number}>101</span> and contact the <a href="https://revengepornhelpline.org.uk/">Revenge Porn Helpline</a> (<span className={styles.number}>0345 6000 459</span>); if the person pictured already has a copy, they can also use <a href="https://stopncii.org/">StopNCII</a> to help stop it spreading on platforms that take part.
               </p>
             </div>
           </section>

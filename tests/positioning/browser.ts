@@ -1,10 +1,12 @@
 /// <reference types="vite/client" />
-// npx vite-node tests/positioning/browser.ts (installed Chromium or CHROME_PATH).
+// npx vite-node -c vitest.config.ts tests/positioning/browser.ts (installed Chromium or CHROME_PATH).
 // No server or hydration. Exercise the rendered links without following any URL.
 import assert from "node:assert/strict";
 import { chromium, type Locator } from "playwright-core";
 import { renderToStaticMarkup } from "react-dom/server";
-import css from "../../app/globals.css?inline";
+import globals from "../../app/globals.css?inline";
+import storeApp from "../../app/store-app.css?inline";
+import glass from "../../app/glass.css?inline";
 import HomePage from "../../app/page";
 import { layoutProblems } from "../../scripts/gate/browser.mjs";
 import { firstClicks, limits, purpose } from "./home";
@@ -15,6 +17,8 @@ async function visible(locator: Locator) {
   assert(await locator.evaluate(el => el.checkVisibility({ opacityProperty: true })), locator.toString());
 }
 
+// The same style sheets, in the same order, as app/layout.tsx.
+const css = [globals, storeApp, glass].join("\n");
 Object.assign(process.env, { KEEPWISE_PREVIEW: "", KEEPWISE_STUDY: "", LAUNCH_ALL: "", BILLING_MODE: "off" });
 assert(css.includes(".kw-home-urgent") && css.includes("prefers-color-scheme") && css.includes("@media print"));
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH });
