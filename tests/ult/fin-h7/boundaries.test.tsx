@@ -83,7 +83,7 @@ describe("FIN-H7 school authority and inert practice boundaries", () => {
     expect(learning.choices[0].action).toContain("help used on paper");
     expect(learning.choices[1].action).toContain("teacher-approved book or person");
     expect(learning.review).toContain("does not establish understanding");
-    expect(permission.capability?.slug).toBe("ai-at-home");
+    expect(permission.capability).toBeUndefined(); // ai-at-home withdrawn in the focused release
     expect(learning.choices[0].href).toBe("/library/tools/ai-homework-agreement");
   });
 });

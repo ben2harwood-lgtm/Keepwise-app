@@ -80,7 +80,7 @@ function Worksheet() {
         <dd>{result.disputes.map(({ label, date }) => `${label} (${date})`).join(", ") || "None selected"}</dd>
       </dl>
     </div>
-    <button type="button" onClick={() => setInspected([])}>Clear selected sources</button>
+    <button type="button" className="button button-secondary" onClick={() => setInspected([])}>Clear selected sources</button>
   </section>;
 }
 
@@ -125,7 +125,7 @@ function AnswerPractice() {
         <p aria-live="polite">{choice === undefined ? "" : options[choice].feedback}</p>
       </fieldset>;
     })}
-    <button type="button" onClick={() => setSelected({})}>Clear practice choices</button>
+    <button type="button" className="button button-secondary" onClick={() => setSelected({})}>Clear practice choices</button>
   </section>;
 }
 

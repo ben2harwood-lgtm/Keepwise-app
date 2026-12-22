@@ -39,7 +39,7 @@ describe("released local library index", () => {
       { id: "withdrawn-tool", title: "Withdrawn tool", summary: "", status: "withdrawn" }];
     const result = buildSearchIndex({ manifest: records, guides, courses, tools }, (path) => !path.endsWith("/closed"));
     expect(result.map(({ title }) => title)).toEqual(["Visible guide", "Live lesson", "Legacy tool", "Public tool"]);
-    expect(result[1]).toMatchObject({ kind: "lesson", context: "Public course", href: "/library/courses/public-course" });
+    expect(result[1]).toMatchObject({ kind: "lesson", context: "Public course", href: "/library/courses/public-course#lesson-1" });
     expect(JSON.stringify(result)).not.toMatch(/full body|withdrawn|held|draft|closed/i);
   });
 
@@ -47,7 +47,10 @@ describe("released local library index", () => {
     const result = loadSearchIndex([manifest, release]);
     expect(result.length).toBeGreaterThan(0);
     expect(new Set(result.map(({ kind }) => kind))).toEqual(new Set(["guide", "lesson", "tool"]));
-    expect(result.every(({ href }) => isLaunchPath(href))).toBe(true);
+    expect(result.every(({ href }) => isLaunchPath(href.replace(/#lesson-\d+$/, "")))).toBe(true);
+    // A lesson result opens that lesson, not the start of its course.
+    const lessons = result.filter(({ kind }) => kind === "lesson");
+    expect(lessons.every(({ href }) => /^\/library\/courses\/[a-z\d-]+#lesson-[1-9]\d*$/.test(href))).toBe(true);
     expect(JSON.stringify(result)).not.toMatch(/recognising-pressure-and-manipulation|Name the behaviour|\/library\/x\//i);
     expect(searchLibrary(result, "Apple Screen Time", "guide")[0]?.href).toBe("/library/platforms/apple-screen-time");
   });
@@ -74,7 +77,8 @@ describe("browser-local matching", () => {
       onQuery={() => {}} onKind={() => {}} />);
     expect(markup).toContain('<label for="library-search-input">Search guides, lessons and tools</label>');
     expect(markup).toContain('href="/library/platforms/time"');
-    expect(markup).toContain('role="status">3 shown');
+    expect(markup).toMatch(/role="status"[^>]*>3 shown/);
+    expect(markup).toContain('role="search"');
     expect(markup).not.toMatch(/<form|action=|href="[^"]*\?/);
   });
 });

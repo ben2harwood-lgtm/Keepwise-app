@@ -1,6 +1,5 @@
 import fs from "node:fs";
 import path from "node:path";
-import { MDXRemote } from "next-mdx-remote/rsc";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -34,8 +33,7 @@ describe("free guides", () => {
   it("renders the warning before any text-only screenshot step in both cyberbullying articles", async () => {
     vi.stubGlobal("React", React);
     for (const doc of [getGuide("cyberbullying")!, getPlaybookOrModule("cyberbullying")!]) {
-      const remote = Mdx({ source: doc.body }).props.children;
-      const html = renderToStaticMarkup(await MDXRemote(remote.props));
+      const html = renderToStaticMarkup(Mdx({ source: doc.body }).props.children);
       const warning = "<strong>If a nude or sexual image of anyone under 18 is involved, do not save, screenshot, copy, download or forward it.</strong>";
       expect(html).toContain(warning);
       const [before, after] = html.split(warning);
@@ -50,8 +48,7 @@ describe("free guides", () => {
     ["hacked-account-or-lost-phone", ["Find My", "Find Hub", "mark it as lost", "block the SIM"]],
   ] as const)("opens %s with urgent help and device-specific first steps", async (slug, actions) => {
     vi.stubGlobal("React", React);
-    const remote = Mdx({ source: getGuide(slug)!.body }).props.children;
-    const html = renderToStaticMarkup(await MDXRemote(remote.props));
+    const html = renderToStaticMarkup(Mdx({ source: getGuide(slug)!.body }).props.children);
     expect(html).toMatch(/^<h2>First steps<\/h2>/);
     const first = html.split("<h2>")[1];
     const [help, steps] = first.split("<ol>");

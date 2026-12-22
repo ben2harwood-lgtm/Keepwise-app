@@ -3,7 +3,9 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
 import type { SupabaseClient } from "@supabase/supabase-js";
-const mocks = vi.hoisted(() => ({ session: vi.fn(), client: vi.fn(), verify: vi.fn(), db: vi.fn(), cookie: undefined as string | undefined }));
+const mocks = vi.hoisted(() => ({ session: vi.fn(), client: vi.fn(), verify: vi.fn(), db: vi.fn(), cookie: undefined as string | undefined, held: true }));
+// Sharing is held off in this build (lib/sync/held.ts); one test lifts the hold to describe the release that opens it.
+vi.mock("../lib/sync/held", () => ({ sharingHeld: () => mocks.held }));
 vi.mock("../lib/auth/session", () => ({ getAdultSession: mocks.session, getAuthClient: mocks.client, verifyProviderIdentity: mocks.verify }));
 vi.mock("../lib/db", () => ({ getDb: mocks.db }));
 vi.mock("next/headers", () => ({ cookies: () => ({ get: () => mocks.cookie ? { value: mocks.cookie } : undefined }) }));
@@ -265,5 +267,8 @@ it("tells an adult who shares a plan which browsers keep it", async () => {
   rpc.mockResolvedValue({ data: { pending: false, due: null }, error: null });
   expect(renderToStaticMarkup(await Page({}))).not.toContain(SHARED_COPIES);
   vi.stubEnv("KEEPWISE_RELEASE", "r1"); vi.stubEnv("LAUNCH_ALL", "1");
-  expect(renderToStaticMarkup(await Page({}))).toContain(SHARED_COPIES);
+  // Held off: no browser can share, so the page says nothing about shared copies.
+  expect(renderToStaticMarkup(await Page({}))).not.toContain(SHARED_COPIES);
+  mocks.held = false;
+  try { expect(renderToStaticMarkup(await Page({}))).toContain(SHARED_COPIES); } finally { mocks.held = true; }
 });

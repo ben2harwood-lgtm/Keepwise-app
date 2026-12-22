@@ -1,10 +1,10 @@
 import fs from "node:fs";
 import path from "node:path";
-import matter from "gray-matter";
+import { parseFrontmatter } from "./frontmatter";
 
 /**
  * MDX content library loader (spec §7.6). Reads the MDX files under `content/`,
- * parses frontmatter with gray-matter, and exposes typed lookups for the gated
+ * parses frontmatter (lib/frontmatter.ts), and exposes typed lookups for the gated
  * `/library/**` routes. Slugs are the canonical set from `07` (the plan's
  * deep-links resolve against these — a mismatch 404s the plan).
  *
@@ -81,7 +81,7 @@ export function allContent(): ContentDoc[] {
   if (cache) return cache;
   const docs = walk(CONTENT_DIR).map((file) => {
     const raw = fs.readFileSync(file, "utf8");
-    const { data, content } = matter(raw);
+    const { data, content } = parseFrontmatter(raw);
     const fallbackSlug = path.basename(file, ".mdx");
     return { ...coerce(data, fallbackSlug), body: content };
   });

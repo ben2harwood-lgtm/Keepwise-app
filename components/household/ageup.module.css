@@ -1,0 +1,60 @@
+/* Age-up moments and the yearly band review (wave 3). Matches the Today dashboard's picture-led cards. Tokens only. */
+.ageUp, .review { display: grid; gap: var(--kw-space-4); padding: clamp(var(--kw-space-4), 3vw, var(--kw-space-6)); min-width: 0; }
+.ageUp h2, .review h2 {
+  margin: var(--kw-space-1) 0 0;
+  font-family: var(--kw-font-display);
+  font-weight: 400;
+  font-size: var(--kw-text-title-2);
+  line-height: var(--kw-leading-title);
+  color: var(--kw-color-text-strong);
+  overflow-wrap: anywhere;
+}
+.eyebrow {
+  margin: 0;
+  color: var(--kw-color-text-muted);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: var(--kw-text-caption);
+}
+.muted { margin: 0; color: var(--kw-color-text-muted); font-size: var(--kw-text-small); }
+
+.cards { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--kw-space-4); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .cards { grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); } }
+.card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--kw-space-4);
+  align-items: start;
+  height: 100%;
+  padding: var(--kw-space-4) var(--kw-space-5);
+  border-radius: var(--kw-radius-lg);
+  background: var(--kw-sage-100);
+}
+.card[data-threshold="16"] { background: var(--kw-mist-100); }
+.card[data-threshold="18"] { background: var(--kw-art-cream); }
+.card h3 { margin: 0; font-family: var(--kw-font-display); font-weight: 400; font-size: var(--kw-text-title-3); line-height: 1.15; color: var(--kw-color-text-strong); }
+.number {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: var(--kw-radius-pill);
+  background: var(--kw-art-night);
+  color: var(--kw-art-lamp);
+  font-family: var(--kw-font-display);
+  font-size: var(--kw-text-title-2);
+  line-height: 1;
+}
+.who { margin: 0 0 var(--kw-space-1); color: var(--kw-color-text-muted); font-size: var(--kw-text-small); font-weight: 700; }
+.lines { margin: var(--kw-space-2) 0 0; padding-left: 1.1em; display: grid; gap: var(--kw-space-1); font-size: var(--kw-text-small); line-height: 1.45; }
+.due { margin: var(--kw-space-3) 0 0; font-size: var(--kw-text-small); font-weight: 700; }
+.links { display: flex; flex-wrap: wrap; gap: var(--kw-space-2) var(--kw-space-4); margin: var(--kw-space-3) 0 0; font-weight: 700; font-size: var(--kw-text-small); }
+
+.reviewSteps { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--kw-space-3); }
+.reviewSteps > li { display: grid; gap: var(--kw-space-1); justify-items: start; padding: var(--kw-space-3) var(--kw-space-4); border-radius: var(--kw-radius-lg); background: var(--kw-color-surface-sunken); }
+.reviewSteps h3 { margin: 0; font-size: var(--kw-text-body); font-weight: 700; color: var(--kw-color-text-strong); }
+.reviewSteps p { margin: 0; }
+.plain { margin: 0; padding-left: 1.1em; }
+.actions { display: flex; flex-wrap: wrap; gap: var(--kw-space-3); }
+@media print { .actions, .review button { display: none; } }

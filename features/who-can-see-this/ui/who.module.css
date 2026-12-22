@@ -1,0 +1,17 @@
+.option {
+  min-block-size: 44px;
+  align-items: center;
+}
+
+.results {
+  display: grid;
+  gap: var(--kw-space-2);
+  padding: 0;
+  list-style: none;
+}
+
+.results li {
+  padding: var(--kw-space-3) var(--kw-space-4);
+  border: 1px solid var(--kw-glass-border);
+  border-radius: var(--kw-radius-md);
+}

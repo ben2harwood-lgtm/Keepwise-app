@@ -47,12 +47,14 @@ describe("draft simulation player", () => {
     expect(prepareSimulation({ ...base, nodes: [{ ...start, choices }, ...rest] })).toBeNull();
   });
 
-  it("registers with the crosswalk IDs and stays outside the launch list", () => {
+  it("keeps the crosswalk IDs withdrawn from every catalogue and outside the launch list", () => {
     const catalogue = createCatalogue([
       { directory: lesson.slug, manifest: lesson },
       { directory: simulation.slug, manifest: simulation, Screen: SimulationPlayerScreen },
     ]);
-    expect(listCapabilities(catalogue, true).map(({ id }) => id)).toEqual(["KW049", "KW058"]);
+    expect([lesson.id, simulation.id]).toEqual(["KW049", "KW058"]);
+    // Both are withdrawn (folded into the Academy), so even preview lists neither.
+    expect(listCapabilities(catalogue, true)).toEqual([]);
     expect(listCapabilities(catalogue, false)).toEqual([]);
     for (const { slug } of [lesson, simulation]) {
       expect(shouldServe(`/library/x/${slug}`, undefined)).toBe(false);
