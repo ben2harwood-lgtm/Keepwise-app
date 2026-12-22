@@ -27649,13 +27649,13 @@
       "id": "CLM-3943",
       "wording": "Due now.",
       "sources": [
-        "components/recheck/YearlyRecheckCard.tsx"
+        "lib/household/fold-words.ts"
       ],
       "surfaces": [
         "/library/household"
       ],
       "kind": "boundary",
-      "evidence": "components/household/Fold.tsx; tests/household/household-folds.test.tsx; household page browser walk 22 Dec (folds, restore link, carer brief print)",
+      "evidence": "lib/household/fold-words.ts (DUE_NOW, shown by the folded yearly re-check card and kept when PR 416 removes that card); components/household/Fold.tsx; tests/household/household-folds.test.tsx; household page browser walk 22 Dec (folds, restore link, carer brief print)",
       "scope": "Member household page (/library/household). Adult-held. Folded sections and saved-plan labels, 22 Dec.",
       "owner": "KW-352/household-page",
       "status": "pending-ben",

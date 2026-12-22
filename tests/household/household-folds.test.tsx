@@ -108,3 +108,15 @@ describe("the carer brief on paper", () => {
     expect(css).toMatch(/\.brief \{ position: static;/);
   });
 });
+
+describe("the fold hint \"Due now.\" (CLM-3943)", () => {
+  it("lives in its own file, so the register row keeps its source and evidence when a card that shows it goes", async () => {
+    const { DUE_NOW } = await import("../../lib/household/fold-words");
+    const { claims } = await import("../../content/claims/register.json");
+    const row = claims.find((c) => c.id === "CLM-3943")!;
+    expect(row).toMatchObject({ wording: DUE_NOW, sources: ["lib/household/fold-words.ts"], owner: "KW-352/household-page", status: "pending-ben" });
+    // No source names a card: removing the yearly re-check card (PR 416) leaves the row whole.
+    expect(row.sources.join(" ")).not.toMatch(/Recheck/);
+    expect(row.evidence).toContain("tests/household/household-folds.test.tsx");
+  });
+});

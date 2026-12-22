@@ -18,6 +18,7 @@ import { formatDay } from "../household/parts";
 import { Fold } from "../household/Fold";
 import styles from "./recheck.module.css";
 import type { RecheckEmail } from "../../lib/recheck/load";
+import { DUE_NOW } from "../../lib/household/fold-words";
 
 
 export function YearlyRecheckCard({ baseSchema, changed, email, folded = false }: { baseSchema: MemberSchema; changed: ChangedPage[]; email: RecheckEmail | null;
@@ -100,7 +101,7 @@ export function RecheckView({ map, record, today, changed, email, emailOn, pendi
   // A plain function, not a component, so the card's controls keep their state between renders.
   // The same card, or the same contents in a fold whose heading says whether it is due.
   const shell = (children: React.ReactNode) => folded
-    ? <Fold id="yearly-recheck-fold" headingId="yearly-recheck" title={C.heading} hint={record?.stopped ? undefined : due.due ? "Due now." : next}>{children}</Fold>
+    ? <Fold id="yearly-recheck-fold" headingId="yearly-recheck" title={C.heading} hint={record?.stopped ? undefined : due.due ? DUE_NOW : next}>{children}</Fold>
     : <section className="card" aria-labelledby="yearly-recheck"><h2 id="yearly-recheck">{C.heading}</h2>{children}</section>;
   // Shown only once the adult is signed in; turning it on needs a working sender, turning it off never does.
   const emailForm = email && (email.available || email.on) && <p>
