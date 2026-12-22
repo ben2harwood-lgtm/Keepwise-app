@@ -102,6 +102,15 @@ describe("on the household page", () => {
     expect(page).toContain(YEARLY.minutes);
     expect(page.match(/check-in/gi)!.length).toBeLessThanOrEqual(3);
   });
+  it("agrees with the household page when only an age group is due, outside the yearly weeks", () => {
+    // A child added in October: their age group comes round before the yearly check-in does.
+    const late = { ...onTime(family(), "2028-10-01").map };
+    const added = { ...late, people: late.people.map(p => p.role === "child" ? { ...p, bandOn: "2027-10-10" } : p) };
+    const page = text(renderToStaticMarkup(<Glance map={added} viewer={null} today="2028-10-09" />));
+    expect(page).toContain("Family check-in About 15 min");
+    expect(page).toContain(words(YEARLY.next)); // The next one, on its own date.
+    expect(text(show(added, "2028-10-09"))).toContain("Four steps.");
+  });
   it("changes nothing at all until its wording is approved", () => {
     vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times");
     const html = show(map, due);

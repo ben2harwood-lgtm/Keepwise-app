@@ -43,7 +43,7 @@ export function CheckIn({ map, plan, today, save, onEdit, onConfirmed }: {
   const begun = `${map.madeOn} ${state.last ?? ""}`;
   useEffect(() => {
     if (!fuller) return;
-    const load = () => { const saved = loadTicks(map, today); setTicks(saved); if (saved?.open) setOpen(true); };
+    const load = () => { const saved = loadTicks(map, today); setTicks(saved); setOpen(!!saved?.open); };
     load();
     const onStorage = (event: StorageEvent) => { if (event.key === TICKS_KEY || event.key === null) load(); };
     window.addEventListener("storage", onStorage);

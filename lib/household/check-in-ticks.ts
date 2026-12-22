@@ -1,7 +1,7 @@
 "use client";
 /**
  * The steps ticked in the family check-in that's under way, so opening a link and coming back keeps your place.
- * Kept in this browser only: step names, whether the steps are open, the day of the first tick and the last check-in's
+ * Kept in this browser only: step names, whether the steps are open, the day it was started and the last check-in's
  * day. Never sent, and not part of the shared plan. Finishing the check-in removes it. The "member:" start matters:
  * sign-out and a change of adult clear those keys (lib/household/browser-privacy.ts).
  */

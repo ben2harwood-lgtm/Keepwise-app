@@ -10,5 +10,5 @@ export const YEARLY = {
   minutes: "About 30 min · Everyone",
   plan: { title: "Look over your whole plan", text: "Is anything missing, or no longer needed?", link: "Go to your whole plan" },
   phones: { title: "Check each child’s phone again", text: "Phones and apps change in a year. Go through the phone steps again on each one.", link: "Open the phone steps" },
-  agreement: { title: "Read your family agreement again", text: "Change anything that no longer fits.", link: "Open the family agreement" },
+  agreement: { title: "Talk about your family agreement again", text: "Does it still fit? If not, make a new one together.", link: "Open the agreement maker" },
 } as const;

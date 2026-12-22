@@ -52,7 +52,7 @@ try {
       return route.request().isNavigationRequest() ? route.fulfill({ contentType: "text/html", body: html })
         : /^public\/images\/[\w/-]+\.\w+$/.test(file) && existsSync(file) ? route.fulfill({ path: file }) : route.abort();
     });
-    const picture = async name => { if (shots) await page.screenshot({ path: `${shots}/${name}-${width}-${colorScheme}.png`, fullPage: true }); };
+    const picture = async (name, part = page) => { if (shots) await part.screenshot({ path: `${shots}/${name}-${width}-${colorScheme}.png`, timeout: 20000 }); };
     const fits = async () => assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `overflow at ${width}`);
     const card = page.locator("section", { has: page.locator("#check-in") });
 
@@ -73,7 +73,7 @@ try {
     await card.getByRole("checkbox", { name: "Done: What’s changed?" }).focus();
     await page.keyboard.press("Space");
     await card.getByRole("checkbox", { name: "Done: Check each child’s phone again" }).check();
-    await picture("yearly");
+    await picture("yearly", card);
     // Follow a link and come back: the place is kept.
     await card.getByRole("link", { name: "Open the phone steps" }).click();
     await page.waitForURL("**/library/first-phone");
@@ -103,10 +103,25 @@ try {
     await page.reload();
     await page.waitForFunction(() => document.querySelectorAll("section[aria-labelledby=check-in] input:checked").length === 1);
     assert.equal(await card.getByRole("checkbox").count(), 4);
-    await picture("usual");
+    await picture("usual", card);
     await card.getByRole("button", { name: "Not now" }).click();
     await page.reload();
     await card.getByRole("button", { name: "Start one now" }).waitFor();
+    // Clearing the map takes the ticks with it, from this page's button or anywhere else that removes the map.
+    const tickAgain = async () => {
+      await page.evaluate(() => window.seed());
+      await card.getByRole("checkbox").first().check();
+      assert.ok(await page.evaluate(k => localStorage.getItem(k), TICKS));
+    };
+    const ticksGone = () => page.waitForFunction(k => localStorage.getItem(k) === null, TICKS);
+    await tickAgain();
+    await page.getByRole("button", { name: "Clear the map from this browser" }).click();
+    await page.getByRole("button", { name: "Clear the map", exact: true }).click();
+    await ticksGone();
+    await tickAgain();
+    await page.evaluate(() => { localStorage.removeItem("member:slices:v2"); window.dispatchEvent(new StorageEvent("storage", { key: "member:slices:v2" })); });
+    await ticksGone();
+    await tickAgain();
     // Another adult signing in on this browser finds no ticks.
     adult = "b";
     await page.reload();

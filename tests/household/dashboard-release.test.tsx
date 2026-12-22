@@ -50,12 +50,12 @@ it("requires a complete register, Ben and a dated editor for every section", () 
   expect(rows.every(c => c.status === "approved" || c.status === "pending-ben")).toBe(true);
   expect(dashboardApprovals(undefined,"2026-12-21")).toBe("dashboard,times,child");
   const signed = rows.map(c => ({...c,status:"approved",approvedBy:"Ben",approvedOn:"2026-12-11",editor:"fixture",editedOn:"2026-12-10"}));
-  expect(dashboardApprovals(signed,"2026-12-11")).toBe("dashboard,times,child,provider,directory,w3-birthday,w3-school,w3-homes,w3-learn,notice,sharing-details");
+  expect(dashboardApprovals(signed,"2026-12-11")).toBe("dashboard,times,child,provider,directory,w3-birthday,w3-school,w3-homes,w3-learn,notice,sharing-details,yearly-check-in");
   // The wave 3 features open only with the privacy notice lines that describe them, never before (one group, one build).
   const noNotice = signed.map(c => c.owner === "KW-352/notice" && c.id === "CLM-7824" ? {...c,status:"pending-ben"} : c);
-  expect(dashboardApprovals(noNotice,"2026-12-11")).toBe("dashboard,times,child,provider,directory,sharing-details");
+  expect(dashboardApprovals(noNotice,"2026-12-11")).toBe("dashboard,times,child,provider,directory,sharing-details,yearly-check-in");
   const noSchool = signed.map(c => c.id === "CLM-7200" ? {...c,status:"pending-ben"} : c);
-  expect(dashboardApprovals(noSchool,"2026-12-11")).toBe("dashboard,times,child,provider,directory,sharing-details");
+  expect(dashboardApprovals(noSchool,"2026-12-11")).toBe("dashboard,times,child,provider,directory,sharing-details,yearly-check-in");
   expect(dashboardApprovals(signed.slice(1))).not.toContain("dashboard");
   expect(dashboardApprovals(signed.map(c => ({...c,editor:""})))).toBe("");
   expect(dashboardApprovals(signed.map(c => ({...c,approvedOn:"2026-02-30"})))).toBe("");

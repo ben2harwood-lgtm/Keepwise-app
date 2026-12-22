@@ -94,7 +94,9 @@ export function Glance({ map, viewer, today, childCard = false, academy = EMPTY_
   const school = agreed(map.times?.school);
   const weekend = agreed(map.times?.weekend);
   const checkIn = checkInState(map, today);
-  const yearly = approved("yearly-check-in") && yearlyCheckIn(map, checkIn.due ? today : checkIn.dueOn);
+  // Today's step can be here for a child's age group alone, so it asks about today. The card below is about the next date.
+  const yearlyNow = approved("yearly-check-in") && yearlyCheckIn(map, today);
+  const yearlyNext = approved("yearly-check-in") && yearlyCheckIn(map, checkIn.dueOn);
   const name = (id: PersonId) => {
     const person = map.people.find(p => p.id === id);
     return person ? personLabel(map, person, viewer) : null;
@@ -134,7 +136,7 @@ export function Glance({ map, viewer, today, childCard = false, academy = EMPTY_
         <progress className={styles.bar} max={Math.max(plan.total, 1)} value={plan.done} aria-hidden="true" />
         {reviewDue ? <ol className={styles.steps}><li>
           <NextLink href={home + "#check-in"}><StepIcon pillar="grow" />
-            <span><b>{yearly ? YEARLY.heading : "Family check-in"}</b><small>{yearly ? YEARLY.minutes : "About 15 min · Everyone"}</small></span><span aria-hidden="true">→</span></NextLink>
+            <span><b>{yearlyNow ? YEARLY.heading : "Family check-in"}</b><small>{yearlyNow ? YEARLY.minutes : "About 15 min · Everyone"}</small></span><span aria-hidden="true">→</span></NextLink>
         </li></ol> : plan.thisWeek.length > 0 ? <ol className={styles.steps}>
           {plan.thisWeek.map(a => {
             const owner = a.owner ? name(a.owner) : null;
@@ -209,7 +211,7 @@ export function Glance({ map, viewer, today, childCard = false, academy = EMPTY_
       <section className={`kw-glass ${styles.review}`} aria-labelledby="review-heading">
         <h2 id="review-heading" className={styles.eyebrow}>Next family check-in</h2>
         <p className={styles.reviewDate}>{longDay(checkIn.dueOn)}</p>
-        <p>{yearly ? YEARLY.next : "Fifteen minutes together to keep the plan current."}</p>
+        <p>{yearlyNext ? YEARLY.next : "Fifteen minutes together to keep the plan current."}</p>
         <NextLink href={home + "#check-in"}>Open the check-in</NextLink>
       </section>
     </div>

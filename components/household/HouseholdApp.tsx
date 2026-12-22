@@ -63,6 +63,9 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, 
     try { await setViewer(value === "maker" ? null : value === "outside" ? OUTSIDE_VIEWER : value); setChoosing(null); }
     catch { setChoosing("That couldn’t be saved. Reload and try again, or choose on the Sharing page."); }
   }
+  // Check-in ticks go with the map, however it was removed (here, "Clear everything" below, or the Sharing page).
+  const noMap = member.ready && !member.readError && !(member.state.version === 2 && member.state.slices[SLICE] !== undefined);
+  useEffect(() => { if (noMap) saveTicks(null); }, [noMap]);
   const [cleared, setCleared] = useState<string | null>(null);
   // A browser that stopped sharing but couldn't tell the household (offline): its id, to try again.
   const [unlisted, setUnlisted] = useState<string | null>(null);
@@ -103,9 +106,8 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, 
         setCleared("Couldn’t check whether this browser shares the plan, so nothing was cleared. Try again, or open the Sharing page.");
         return;
       }
-      saveTicks(null); save(null); return;
+      save(null); return;
     }
-    if (clearPlan) saveTicks(null);
     const result = await stopSharing(schema, false, clearPlan);
     setUnlisted(result.local !== "failed" && result.server === "failed" ? result.device ?? null : null);
     setCleared(stopReport(result, clearPlan));

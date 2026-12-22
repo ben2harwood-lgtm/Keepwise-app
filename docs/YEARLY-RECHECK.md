@@ -14,15 +14,15 @@ new is stored about the household. A missed year gives one fuller check-in, not 
 ## What it adds
 
 The four usual steps, then: look over the whole plan; check each child's phone again (only with a child's phone on the
-map); read the family agreement again (only with a child). Links show only for pages this release serves. A child's change of
+map); talk about the family agreement again (only with a child). Links show only for pages this release serves. A child's change of
 age group or a new phone needs nothing here: step 1 already asks, and the plan follows the map.
 
 ## Ticks
 
 Every check-in then has a tick on each step, so a parent can open a link and come back. Kept in this browser only
 (`lib/household/check-in-ticks.ts`, key `member:check-in:v1`): which steps are ticked, whether the steps are open, the day of
-the first tick and the day of the check-in before. Removed when the check-in is finished, the map is cleared or the adult
-signs out. Ticks more than 30 days old are ignored. They are not part of the shared plan.
+the check-in was started and the day of the check-in before. Removed when the check-in is finished or the adult signs out, and
+once there is no map in this browser. Ticks more than 30 days old are ignored. They are not part of the shared plan.
 
 ## Email
 
@@ -31,4 +31,4 @@ give the family two dates. The quarterly check-in email, if an adult asked for i
 
 The older yearly email (`lib/recheck/**`, `kwn_yearly_recheck.sql`) is still in the code, dark: it needs
 `KEEPWISE_YEARLY_RECHECK=1` in a development process, has no screen to turn it on, and its database file isn't in the hosted
-install list. Its card was removed on 22 December 2026.
+install list. Its link points at the old card, so change that before using it. Its card was removed on 22 December 2026.

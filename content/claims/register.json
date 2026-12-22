@@ -10316,7 +10316,7 @@
       "sources": ["lib/recheck/copy.ts"],
       "surfaces": ["email: yearly re-check reminder"],
       "kind": "boundary",
-      "evidence": "KW-RECHECK, 18 December 2026. RECHECK_EMAIL.subject in lib/recheck/copy.ts; behaviour in lib/recheck/schedule.ts, lib/recheck/bundle.ts and lib/notices/job.ts. Tests: tests/recheck-yearly/*.test.ts, tests-db/yearly-recheck.test.ts.",
+      "evidence": "KW-RECHECK, 18 December 2026. RECHECK_EMAIL.subject in lib/recheck/copy.ts; behaviour in lib/recheck/schedule.ts and lib/notices/job.ts. Tests: tests/recheck-yearly/*.test.ts, tests-db/yearly-recheck.test.ts.",
       "scope": "Yearly re-check bundle, dark behind KEEPWISE_YEARLY_RECHECK (development and test processes only). Not shown to real families, not for sale, no price.",
       "owner": "KW-RECHECK",
       "status": "pending-ben",
@@ -10328,7 +10328,7 @@
       "sources": ["lib/recheck/copy.ts"],
       "surfaces": ["email: yearly re-check reminder"],
       "kind": "boundary",
-      "evidence": "KW-RECHECK, 18 December 2026. RECHECK_EMAIL.heading in lib/recheck/copy.ts; behaviour in lib/recheck/schedule.ts, lib/recheck/bundle.ts and lib/notices/job.ts. Tests: tests/recheck-yearly/*.test.ts, tests-db/yearly-recheck.test.ts.",
+      "evidence": "KW-RECHECK, 18 December 2026. RECHECK_EMAIL.heading in lib/recheck/copy.ts; behaviour in lib/recheck/schedule.ts and lib/notices/job.ts. Tests: tests/recheck-yearly/*.test.ts, tests-db/yearly-recheck.test.ts.",
       "scope": "Yearly re-check bundle, dark behind KEEPWISE_YEARLY_RECHECK (development and test processes only). Not shown to real families, not for sale, no price.",
       "owner": "KW-RECHECK",
       "status": "pending-ben",
@@ -10340,7 +10340,7 @@
       "sources": ["lib/recheck/copy.ts"],
       "surfaces": ["email: yearly re-check reminder"],
       "kind": "boundary",
-      "evidence": "KW-RECHECK, 18 December 2026. RECHECK_EMAIL.body in lib/recheck/copy.ts; behaviour in lib/recheck/schedule.ts, lib/recheck/bundle.ts and lib/notices/job.ts. Tests: tests/recheck-yearly/*.test.ts, tests-db/yearly-recheck.test.ts.",
+      "evidence": "KW-RECHECK, 18 December 2026. RECHECK_EMAIL.body in lib/recheck/copy.ts; behaviour in lib/recheck/schedule.ts and lib/notices/job.ts. Tests: tests/recheck-yearly/*.test.ts, tests-db/yearly-recheck.test.ts.",
       "scope": "Yearly re-check bundle, dark behind KEEPWISE_YEARLY_RECHECK (development and test processes only). Not shown to real families, not for sale, no price.",
       "owner": "KW-RECHECK",
       "status": "pending-ben",
@@ -10352,7 +10352,7 @@
       "sources": ["lib/recheck/copy.ts"],
       "surfaces": ["email: yearly re-check reminder"],
       "kind": "privacy",
-      "evidence": "KW-RECHECK, 18 December 2026. RECHECK_EMAIL.privacy in lib/recheck/copy.ts; behaviour in lib/recheck/schedule.ts, lib/recheck/bundle.ts and lib/notices/job.ts. Tests: tests/recheck-yearly/*.test.ts, tests-db/yearly-recheck.test.ts.",
+      "evidence": "KW-RECHECK, 18 December 2026. RECHECK_EMAIL.privacy in lib/recheck/copy.ts; behaviour in lib/recheck/schedule.ts and lib/notices/job.ts. Tests: tests/recheck-yearly/*.test.ts, tests-db/yearly-recheck.test.ts.",
       "scope": "Yearly re-check bundle, dark behind KEEPWISE_YEARLY_RECHECK (development and test processes only). Not shown to real families, not for sale, no price.",
       "owner": "KW-RECHECK",
       "status": "pending-ben",
@@ -10364,7 +10364,7 @@
       "sources": ["lib/recheck/copy.ts"],
       "surfaces": ["email: yearly re-check reminder"],
       "kind": "boundary",
-      "evidence": "KW-RECHECK, 18 December 2026. RECHECK_EMAIL.reason in lib/recheck/copy.ts; behaviour in lib/recheck/schedule.ts, lib/recheck/bundle.ts and lib/notices/job.ts. Tests: tests/recheck-yearly/*.test.ts, tests-db/yearly-recheck.test.ts.",
+      "evidence": "KW-RECHECK, 18 December 2026. RECHECK_EMAIL.reason in lib/recheck/copy.ts; behaviour in lib/recheck/schedule.ts and lib/notices/job.ts. Tests: tests/recheck-yearly/*.test.ts, tests-db/yearly-recheck.test.ts.",
       "scope": "Yearly re-check bundle, dark behind KEEPWISE_YEARLY_RECHECK (development and test processes only). Not shown to real families, not for sale, no price.",
       "owner": "KW-RECHECK",
       "status": "pending-ben",
@@ -43909,6 +43909,163 @@
       "owner": "Team 13 Store apps",
       "status": "pending-ben",
       "withdrawWhen": "The course no longer has 10 sessions, or the resume card is removed."
+    },
+    {
+      "id": "CLM-416-001",
+      "wording": "Yearly family check-in",
+      "sources": [
+        "lib/household/yearly-copy.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/plan.ts yearlyCheckIn, lib/household/check-in-ticks.ts and tests/household/yearly-check-in.test.tsx.",
+      "scope": "Member dashboard and household page. Fixed words and local plan dates only.",
+      "owner": "KW-352/yearly-check-in",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "About 30 min · Everyone",
+        "Time for your yearly family check-in",
+        "Done"
+      ]
+    },
+    {
+      "id": "CLM-416-002",
+      "wording": "It’s the yearly one, so allow about half an hour.",
+      "sources": [
+        "lib/household/yearly-copy.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/plan.ts yearlyCheckIn, lib/household/check-in-ticks.ts and tests/household/yearly-check-in.test.tsx.",
+      "scope": "Member dashboard and household page. Fixed words and local plan dates only.",
+      "owner": "KW-352/yearly-check-in",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": []
+    },
+    {
+      "id": "CLM-416-003",
+      "wording": "Once a year your check-in is a fuller one. Allow about half an hour, ideally together.",
+      "sources": [
+        "lib/household/yearly-copy.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/plan.ts yearlyCheckIn, lib/household/check-in-ticks.ts and tests/household/yearly-check-in.test.tsx.",
+      "scope": "Member dashboard and household page. Fixed words and local plan dates only.",
+      "owner": "KW-352/yearly-check-in",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": []
+    },
+    {
+      "id": "CLM-416-004",
+      "wording": "Tick each step as you go. Your ticks stay in this browser, so you can stop and come back.",
+      "sources": [
+        "lib/household/yearly-copy.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/household/plan.ts yearlyCheckIn, lib/household/check-in-ticks.ts and tests/household/yearly-check-in.test.tsx.",
+      "scope": "Member dashboard and household page. Fixed words and local plan dates only.",
+      "owner": "KW-352/yearly-check-in",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": []
+    },
+    {
+      "id": "CLM-416-005",
+      "wording": "This browser couldn’t save your ticks, so they may be gone when you come back.",
+      "sources": [
+        "lib/household/yearly-copy.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/household/plan.ts yearlyCheckIn, lib/household/check-in-ticks.ts and tests/household/yearly-check-in.test.tsx.",
+      "scope": "Member dashboard and household page. Fixed words and local plan dates only.",
+      "owner": "KW-352/yearly-check-in",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": []
+    },
+    {
+      "id": "CLM-416-006",
+      "wording": "Is anything missing, or no longer needed?",
+      "sources": [
+        "lib/household/yearly-copy.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/plan.ts yearlyCheckIn, lib/household/check-in-ticks.ts and tests/household/yearly-check-in.test.tsx.",
+      "scope": "Member dashboard and household page. Fixed words and local plan dates only.",
+      "owner": "KW-352/yearly-check-in",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Look over your whole plan",
+        "Go to your whole plan"
+      ]
+    },
+    {
+      "id": "CLM-416-007",
+      "wording": "Phones and apps change in a year. Go through the phone steps again on each one.",
+      "sources": [
+        "lib/household/yearly-copy.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/plan.ts yearlyCheckIn, lib/household/check-in-ticks.ts and tests/household/yearly-check-in.test.tsx.",
+      "scope": "Member dashboard and household page. Fixed words and local plan dates only.",
+      "owner": "KW-352/yearly-check-in",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Check each child’s phone again",
+        "Open the phone steps"
+      ]
+    },
+    {
+      "id": "CLM-416-008",
+      "wording": "Does it still fit? If not, make a new one together.",
+      "sources": [
+        "lib/household/yearly-copy.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/plan.ts yearlyCheckIn, lib/household/check-in-ticks.ts and tests/household/yearly-check-in.test.tsx.",
+      "scope": "Member dashboard and household page. Fixed words and local plan dates only.",
+      "owner": "KW-352/yearly-check-in",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Talk about your family agreement again",
+        "Open the agreement maker"
+      ]
     }
   ]
 }
