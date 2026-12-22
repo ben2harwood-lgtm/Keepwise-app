@@ -970,19 +970,13 @@
       "fingerprint": "49a4953efc5edd2a",
       "figures": "fbc77d6320bd0703",
       "documents": "e3b0c44298fc1c14",
-      "recordedOn": "2026-12-21",
-      "pendingFingerprint": "141cfc9842c4b0e3",
-      "pendingFigures": "e3b0c44298fc1c14",
-      "pendingDocuments": "e3b0c44298fc1c14"
+      "recordedOn": "2026-12-21"
     },
     "https://www.gov.scot/publications/scottish-crime-and-justice-survey-2024-25-main-findings/pages/fraud-and-computer-misuse/": {
       "fingerprint": "c62a8f3b46f5c7ab",
       "figures": "e86ddd8813d911f8",
       "documents": "e3b0c44298fc1c14",
-      "recordedOn": "2026-12-21",
-      "pendingFingerprint": "141cfc9842c4b0e3",
-      "pendingFigures": "e3b0c44298fc1c14",
-      "pendingDocuments": "e3b0c44298fc1c14"
+      "recordedOn": "2026-12-21"
     },
     "https://www.gov.uk/government/consultations/growing-up-in-the-online-world-a-national-consultation/outcome/growing-up-in-the-online-world-government-response-july-2026": {
       "fingerprint": "0255980d8985ab8e",
@@ -1485,10 +1479,10 @@
   },
   "lastRun": {
     "on": "2026-12-22",
-    "at": "2026-12-22T18:06:36.307Z",
+    "at": "2026-12-22T18:30:16.257Z",
     "total": 308,
-    "firstRecorded": 2,
-    "compared": 241,
+    "firstRecorded": 0,
+    "compared": 239,
     "failures": [
       {
         "url": "https://acamh.onlinelibrary.wiley.com/doi/10.1111/camh.70118",
@@ -1604,6 +1598,13 @@
         ]
       },
       {
+        "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+        "status": 0,
+        "pages": [
+          "source:SRC-02-NIST"
+        ]
+      },
+      {
         "url": "https://pure.psu.edu/en/publications/a-matter-of-control-or-safety-examining-parental-use-of-technical/",
         "status": 403,
         "pages": [
@@ -1646,10 +1647,40 @@
         ]
       },
       {
+        "url": "https://www.childline.org.uk/get-support/contacting-childline/",
+        "status": 403,
+        "pages": [
+          "source:SRC-01-CHILDLINE-CONTACT"
+        ]
+      },
+      {
         "url": "https://www.childline.org.uk/info-advice/bullying-abuse-safety/getting-help/asking-adult-help/",
         "status": 403,
         "pages": [
           "source:SRC-01-CHILDLINE-ASK"
+        ]
+      },
+      {
+        "url": "https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/",
+        "status": 403,
+        "pages": [
+          "/guides/deepfake-of-your-child"
+        ]
+      },
+      {
+        "url": "https://www.childline.org.uk/info-advice/bullying-abuse-safety/types-bullying/bullying-cyberbullying/",
+        "status": 403,
+        "pages": [
+          "/guides/cyberbullying",
+          "source:SRC-05-CHILDLINE-SUPPORT",
+          "source:SRC-10-CHILDLINE-BULLYING"
+        ]
+      },
+      {
+        "url": "https://www.childline.org.uk/info-advice/friends-relationships-sex/friends/helping-friend/",
+        "status": 403,
+        "pages": [
+          "source:SRC-01-CHILDLINE-FRIEND"
         ]
       },
       {
@@ -1950,13 +1981,6 @@
         "status": 403,
         "pages": [
           "/research#src-livingstone-stoilova-controls-2023"
-        ]
-      },
-      {
-        "url": "https://www.who.int/europe/news-room/25-09-2024-teens--screens-and-mental-health",
-        "status": 400,
-        "pages": [
-          "/research#src-who-hbsc-social-media-2024"
         ]
       }
     ],
