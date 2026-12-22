@@ -34298,6 +34298,25 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
+      "id": "CLM-3635",
+      "wording": "If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to the scammer.",
+      "sources": [
+        "components/household/RelativeView.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Same words Ben approved on 21 Dec for /first-hour (LANDLINE in app/first-hour/page.tsx, PR 374), now in the relative's large-type view. tests/household.",
+      "scope": "Relative's large-type view and printout on the household map. Adult-held.",
+      "owner": "KW-352/relative",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Use a different phone if you can."
+      ]
+    },
+    {
       "id": "CLM-7600",
       "wording": "Rechecks and set-aside steps that come back in the next seven days, from the dates in your plan.",
       "sources": [
