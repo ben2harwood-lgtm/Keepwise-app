@@ -72,7 +72,7 @@ We are firmly against overwhelm here, so I'm not going to drown you in toggles. 
 
 Before any individual app, set up the layer that governs *every* app, install and website at once. On an iPad that's **Apple Screen Time** through Family Sharing. On an Android tablet or a Chromebook it's **Google Family Link**.
 
-Why first? Because it's the backstop that sits under everything else. At this age the things that matter most inside it are: **Content & Privacy Restrictions**, set to a young age, to keep age-inappropriate apps and websites off the device; **Ask to Buy** (Apple) or purchase approvals (Family Link), so nothing gets bought or downloaded without your say-so; and **Downtime** or a bedtime schedule, so the tablet simply stops working past a certain hour.
+Why first? Because it's the backstop that sits under everything else. At this age the things that matter most inside it are: **Apps & Websites** (on Apple's older software, **Content & Privacy Restrictions**), set to a young age, to keep age-inappropriate apps and websites off the device; **Ask to Buy** (Apple) or purchase approvals (Family Link), so nothing gets bought or downloaded without your say-so; and **Screen Time Schedule** (Apple's older name is **Downtime**) or a bedtime schedule, so the tablet simply stops working past a certain hour.
 
 And the one people forget: on Apple, *lock Screen Time with a passcode your child doesn't know* — and pick one that isn't the same as the tablet's unlock code. Do that first, because otherwise a curious eight-year-old can switch the whole lot back off. Family Link is managed from *your* phone, which keeps it out of their reach by design.
 
@@ -325,7 +325,7 @@ We are against overwhelm here, so I'm not going to drown you in toggles. At this
 
 Before any individual app, set up the layer that governs *every* app, install and website at once. On an iPhone that's **Apple Screen Time** through Family Sharing. On Android or a Chromebook it's **Google Family Link**.
 
-Why first? Because it's the backstop that still works even when a clever child finds a way around an app's own controls. Inside it, the things that matter at this age are: **Downtime** — hours when only allowed apps work, like overnight and homework; **App Limits**; **Content & Privacy Restrictions** to block age-inappropriate sites and apps; and **Ask to Buy**, so your approval is needed before anything is bought or downloaded.
+Why first? Because it's the backstop that still works even when a clever child finds a way around an app's own controls. Inside it, the things that matter at this age are: **Screen Time Schedule** (called **Downtime** on older Apple software) — hours when only allowed apps work, like overnight and homework; **Time Allowances** (called **App Limits** on older Apple software); **Apps & Websites** (in **Content & Privacy Restrictions** on older Apple software) to block age-inappropriate sites and apps; and **Ask to Buy**, so your approval is needed before anything is bought or downloaded.
 
 And the one people forget: on Apple, *lock Screen Time with a passcode your child doesn't know.* Do that first — otherwise everything else can simply be switched back off.
 
@@ -622,7 +622,7 @@ Last one. Underneath all the individual apps sits the device itself — Apple Sc
 
 [B-ROLL: A parent's phone showing a Screen Time summary; calm, not alarmed.]
 
-You likely set this up at the eleven-to-twelve stage. This year, just keep it running and check two things. On Apple: that Screen Time is locked with a passcode your child doesn't know — because if it isn't, everything else can be switched off — and that Downtime covers the overnight hours. On Android, the equivalent lives in Family Link under Screen Time and Controls. You don't need to tighten it dramatically. You need it to still be on.
+You likely set this up at the eleven-to-twelve stage. This year, just keep it running and check two things. On Apple: that Screen Time is locked with a passcode your child doesn't know — because if it isn't, everything else can be switched off — and that the Screen Time Schedule (Downtime on older software) covers the overnight hours. On Android, the equivalent lives in Family Link under Screen Time and Controls. You don't need to tighten it dramatically. You need it to still be on.
 
 [ON SCREEN: Recap card — "Real birthday · Snapchat (Ghost Mode + Contact-Me) · Instagram Teen defaults · Device layer running."]
 

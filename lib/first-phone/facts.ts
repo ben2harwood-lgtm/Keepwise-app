@@ -119,7 +119,7 @@ const IPHONE_ON_CHILD_PHONE = {
     // A3 (path, on the child's iPhone, iOS 27)
     "On the child's iPhone: Settings > Screen Time, then Screen Time Schedule, Time Allowances, or Manage Screen Time > Turn On App & Website Activity.",
     // A3
-    "Content: Settings > Screen Time > Content & Privacy Restrictions.",
+    "Content: Settings > Screen Time > Apps & Websites for web and app content, and Content & Privacy Restrictions for films, music and books.",
     // A3
     "Lock: Settings > Screen Time > Passcode & Management > Lock Screen Time Settings, then enter a four-digit passcode twice.",
     // A3 (the path is the iOS 27 one), B4-iPhone limit (earlier names)
@@ -222,7 +222,7 @@ export const pairings: Pairing[] = [
     ],
     cannot: [
       // Read-first 1, A1 limit
-      "Apple's newest controls only appear once every device the family has used in the last 90 days is on version 27. Until then you see the earlier Screen Time, with its old names (Downtime, App Limits).",
+      "Apple says every device in your Family Sharing group needs version 27 before its newest controls appear. Until then you see the earlier Screen Time, with its old names (Downtime, App Limits), and you may need to change settings on your child's own device using the Screen Time passcode.",
       // A1 limit
       "Not every control exists on every Apple device.",
       // A1 limit
