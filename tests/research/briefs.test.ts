@@ -1,5 +1,7 @@
+import fs from "node:fs";
 import { describe, expect, it } from "vitest";
-import { approvedBrief, briefLines, checkBriefs, getBriefsForChecks, isApprovedBrief, type TopicBrief } from "../../lib/research/briefs";
+import { approvedBrief, briefLines, getBriefsForChecks, isApprovedBrief, type TopicBrief } from "../../lib/research/briefs";
+import { checkBriefs, checkDigestRegister } from "../../lib/research/briefs-checks";
 import { DIGEST_TOPIC, publicTopics } from "../../lib/research/hub";
 import { HELD_TOPICS } from "../../lib/research/topics";
 
@@ -48,7 +50,6 @@ describe("research topic briefs", () => {
 
 describe("older research summaries (digests)", () => {
   it("every digest has a register entry holding every line its page shows", async () => {
-    const { checkDigestRegister } = await import("../../lib/research/briefs");
     expect(checkDigestRegister()).toEqual([]);
   });
 
@@ -62,5 +63,13 @@ describe("older research summaries (digests)", () => {
     expect(isApprovedDigest(d, entry("pending-ben"))).toBe(false);
     expect(isApprovedDigest(d, entry("approved", lines.slice(0, -1)))).toBe(false);
     expect(isApprovedDigest(d, entry("approved"))).toBe(true);
+  });
+});
+
+describe("bundle size", () => {
+  it("pages read the slim register, never the full one", () => {
+    const src = (f: string) => fs.readFileSync(f, "utf8");
+    expect(src("lib/research/briefs.ts")).not.toMatch(/from "[^"]*claims\/register\.json"/);
+    expect(src("lib/research/hub.ts")).not.toMatch(/from "[^"]*claims\/register\.json"/);
   });
 });
