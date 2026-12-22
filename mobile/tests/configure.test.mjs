@@ -35,6 +35,18 @@ test("configure switches the checker on and off in all three places, and leaves 
   for (const f of files) assert.equal(read(f), saved[f], f + " should match what is committed");
 });
 
+test("the StoreKit plugin switch (KWAppleIAP) is false by default and only --apple-iap turns it on", async (t) => {
+  const { configure, read, saved } = await isolatedConfig(t);
+  assert.match(saved["ios/App/App/Info.plist"], /<key>KWAppleIAP<\/key>\s*<false\/>/);
+  assert.throws(() => configure("https://keepwise.uk", { appleIap: "true" }), /boolean/);
+  configure("https://keepwise.uk", { checkerLive: true });
+  assert.match(read("ios/App/App/Info.plist"), /<key>KWAppleIAP<\/key>\s*<false\/>/);
+  configure("https://keepwise.uk", { appleIap: true });
+  assert.match(read("ios/App/App/Info.plist"), /<key>KWAppleIAP<\/key>\s*<true\/>/);
+  configure("https://keepwise.uk");
+  for (const f of files) assert.equal(read(f), saved[f], f + " should match what is committed");
+});
+
 test("only the isolated ON fixture advertises shares, OFF restores every committed byte", async (t) => {
   const { configure, read, saved } = await isolatedConfig(t);
   assert.throws(() => configure("https://www.keepwise.uk"), /Unknown KeepWise site/);

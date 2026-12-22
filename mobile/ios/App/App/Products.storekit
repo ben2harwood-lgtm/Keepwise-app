@@ -1,0 +1,92 @@
+{
+  "identifier": "A7000000",
+  "nonRenewingSubscriptions": [],
+  "products": [],
+  "settings": {
+    "_applicationInternalID": "",
+    "_developerTeamID": "",
+    "_failTransactionsEnabled": false,
+    "_locale": "en_GB",
+    "_storefront": "GBR",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [
+    {
+      "id": "A7000001",
+      "localizations": [],
+      "name": "KeepWise (TEST ONLY)",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "19.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "A7000002",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "TEST ONLY: simulator placeholder, not a real product or price (TODO-BEN).",
+              "displayName": "KeepWise Family Plus",
+              "locale": "en_GB"
+            }
+          ],
+          "productID": "uk.keepwise.familyplus.yearly",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "TEST-ONLY KeepWise Family Plus (P1Y), placeholder price",
+          "subscriptionGroupID": "A7000001",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "9.99",
+          "familyShareable": false,
+          "groupNumber": 2,
+          "internalID": "A7000003",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "TEST ONLY: simulator placeholder, not a real product or price (TODO-BEN).",
+              "displayName": "KeepWise Family",
+              "locale": "en_GB"
+            }
+          ],
+          "productID": "uk.keepwise.family.yearly",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "TEST-ONLY KeepWise Family (P1Y), placeholder price",
+          "subscriptionGroupID": "A7000001",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "0.99",
+          "familyShareable": false,
+          "groupNumber": 3,
+          "internalID": "A7000004",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "TEST ONLY: simulator placeholder, not a real product or price (TODO-BEN).",
+              "displayName": "KeepWise Family",
+              "locale": "en_GB"
+            }
+          ],
+          "productID": "uk.keepwise.family.monthly",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "TEST-ONLY KeepWise Family (P1M), placeholder price",
+          "subscriptionGroupID": "A7000001",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        }
+      ]
+    }
+  ],
+  "version": {
+    "major": 4,
+    "minor": 0
+  }
+}

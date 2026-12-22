@@ -39,8 +39,9 @@ function configureExtension(enabled) {
   writeFileSync(path, project);
 }
 
-export function configure(site = PRODUCTION, { checkerLive = false, planOffline = false } = {}) {
+export function configure(site = PRODUCTION, { checkerLive = false, planOffline = false, appleIap = false } = {}) {
   if (typeof checkerLive !== "boolean") throw new TypeError("checkerLive must be a boolean");
+  if (typeof appleIap !== "boolean") throw new TypeError("appleIap must be a boolean");
   if (typeof planOffline !== "boolean") throw new TypeError("planOffline must be a boolean");
   const accounts = accountPathAllowed("/sign-in", undefined);
   const url = new URL(site);
@@ -61,7 +62,9 @@ export function configure(site = PRODUCTION, { checkerLive = false, planOffline 
   const next = pattern.test(plist) ? plist.replace(pattern, bound) : plist.replace(/<dict>\n/, `<dict>\n\t${bound}\n`);
   const withSite = next.replace(/(<key>KWSite<\/key>\s*<string>)[^<]*(<\/string>)/, `$1${origin}$2`);
   const live = (text) => text.replace(/(<key>KWCheckerLive<\/key>\s*)<(true|false)\/>/, `$1<${checkerLive}/>`);
-  writeFileSync(plistPath, shareEntry(live(withSite), "wake-scheme", checkerLive));
+  // A7-1: the StoreKit plugin is registered only in builds made with --apple-iap (off by default).
+  const iap = (text) => text.replace(/(<key>KWAppleIAP<\/key>\s*)<(true|false)\/>/, `$1<${appleIap}/>`);
+  writeFileSync(plistPath, shareEntry(iap(live(withSite)), "wake-scheme", checkerLive));
   // The share extension checks it too, before it reads or saves anything.
   const extPlistPath = join(root, "ios/App/CheckThis/Info.plist");
   writeFileSync(extPlistPath, live(readFileSync(extPlistPath, "utf8")));
@@ -73,12 +76,12 @@ export function configure(site = PRODUCTION, { checkerLive = false, planOffline 
   writeFileSync(stringsPath, strings
     .replace(/(<string name="keepwise_site">)[^<]*(<\/string>)/, `$1${origin}$2`)
     .replace(/(<string name="keepwise_checker_live"[^>]*>)[^<]*(<\/string>)/, `$1${checkerLive}$2`));
-  return { origin, hosts, checkerLive, planOffline };
+  return { origin, hosts, checkerLive, planOffline, appleIap };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2);
   const result = configure(args.find((a) => !a.startsWith("--")),
-    { checkerLive: args.includes("--checker-live"), planOffline: args.includes("--plan-offline") });
+    { checkerLive: args.includes("--checker-live"), planOffline: args.includes("--plan-offline"), appleIap: args.includes("--apple-iap") });
   console.log(`KeepWise app now points at ${result.origin}; checker ${result.checkerLive ? "live" : "not live yet"}`);
 }
