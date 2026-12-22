@@ -1,4 +1,4 @@
-import { claims } from "../../content/claims/register.json";
+import { claims } from "../trust/claims-slim.generated.json";
 import { validDay } from "../../contracts/primitives";
 import { isPreviewSite } from "../preview";
 
