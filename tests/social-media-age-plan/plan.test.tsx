@@ -1,0 +1,176 @@
+import { readFileSync } from "node:fs";
+import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it } from "vitest";
+import { parseCapabilityManifest } from "../../contracts/capability";
+import { capabilityVisible } from "../../features/_shell/catalogue";
+import { planCalendar } from "../../features/social-media-age-plan/calendar";
+import { manifest } from "../../features/social-media-age-plan/manifest";
+import { AGES, buildPlan, noticesFor, sourceOrder, STEP_IDS, type Age } from "../../features/social-media-age-plan/plan";
+import { APP_IDS, EXPECTED_APPS, OTHER_APPS, expectedApps, rules, sources, type AppId, type Rules } from "../../features/social-media-age-plan/rules";
+import {
+  MAX_CHILDREN, addChild, emptyPlan, readSlice, removeChild, setAge, toggleApp, toggleStep, type PlanState,
+} from "../../features/social-media-age-plan/state";
+import { PlannerView } from "../../features/social-media-age-plan/ui/planner";
+import { emptyBackup, parseBackupFile } from "../../lib/member/state";
+import { getMemberSchema } from "../../lib/member/content";
+
+const today = "2026-12-22";
+const ids = (age: Age, apps: AppId[], day = today, r: Rules = rules) => buildPlan(age, apps, day, r).steps.map(({ id }) => id);
+const allText = (age: Age, apps: AppId[], day = today, r: Rules = rules) => JSON.stringify(buildPlan(age, apps, day, r));
+const view = (state: PlanState, day = today, r: Rules = rules) =>
+  renderToStaticMarkup(<PlannerView state={state} ready message="" today={day} rules={r} change={() => {}} />);
+
+describe("registration", () => {
+  it("is one strict entry that ordinary builds leave out", () => {
+    expect(parseCapabilityManifest(manifest)).toEqual(manifest);
+    expect(capabilityVisible(parseCapabilityManifest(manifest)!, false)).toBe(false);
+    expect([...manifest.sourceIds].sort()).toEqual(Object.keys(sources).sort());
+    expect([...sourceOrder].sort()).toEqual(Object.keys(sources).sort());
+  });
+});
+
+describe("agreement with the research hub", () => {
+  const digest = JSON.parse(readFileSync("content/research/digests/children-and-the-law-online.json", "utf8"));
+  const register = readFileSync("content/research/sources.json", "utf8");
+  it("uses the same dates and stage", () => {
+    const days = digest.events.map(({ date }: { date: string }) => date);
+    for (const day of [rules.consultationEnds, rules.listDue, rules.starts]) expect(days).toContain(day);
+    const row = digest.legal.find(({ sourceId }: { sourceId: string }) => sourceId === "draft-under-16-regulations-2027");
+    expect(row.date).toBe(rules.starts);
+    expect(rules.stage === "draft").toBe(row.status === "laid");
+  });
+  it("names the same expected apps", () => {
+    const statement = JSON.parse(register).sources.flatMap(({ claims }: { claims: { id: string; statement: string }[] }) => claims)
+      .find(({ id }: { id: string }) => id === "u16-expected-services").statement as string;
+    const named = statement.match(/services such as (.+?) to be covered/)![1].split(/, | and /).sort();
+    expect(EXPECTED_APPS.map((id) => expectedApps[id].name).sort()).toEqual(named);
+  });
+});
+
+describe("the dated plan", () => {
+  it("orders steps by day, once each, for every age and app", () => {
+    for (const age of AGES) for (const app of [[], ...APP_IDS.map((id) => [id])] as AppId[][]) {
+      const { steps } = buildPlan(age, app, today, rules);
+      const days = steps.map(({ day }) => day);
+      expect(days).toEqual([...days].sort());
+      expect(new Set(steps.map(({ id }) => id)).size).toBe(steps.length);
+    }
+  });
+  it("gives each situation its own steps", () => {
+    expect(ids("13-15", ["tiktok"])).toEqual(["talk", "touch", "copies", "list", "accounts", "start", "review"]);
+    expect(ids("under-13", [])).toEqual(["talk", "list", "review"]);
+    expect(ids("13-15", ["messaging", "games"])).toEqual(["talk", "list", "review"]);
+    expect(ids("16-17", ["instagram"])).toEqual(["checks", "copies", "list", "start"]);
+    expect(ids("13-15", ["other"])).not.toContain("copies");
+  });
+  it("asks for copies more than 30 days ahead, the longest wait an app gives", () => {
+    const { day } = buildPlan("13-15", ["discord"], today, rules).steps.find(({ id }) => id === "copies")!;
+    expect((Date.parse(rules.starts) - Date.parse(day)) / 86_400_000).toBeGreaterThan(30);
+  });
+  it("gives a copy link for each chosen app only, with the image warning", () => {
+    const step = buildPlan("13-15", ["snapchat", "reddit", "games"], today, rules).steps.find(({ id }) => id === "copies")!;
+    expect(step.links!.map(({ app }) => app).sort()).toEqual(["reddit", "snapchat"]);
+    expect(step.warning).toMatch(/don’t download, copy or share/);
+  });
+});
+
+describe("what isn't settled", () => {
+  it("never states the draft as law", () => {
+    for (const age of AGES) {
+      const plan = buildPlan(age, [...EXPECTED_APPS], today, rules);
+      expect(plan.notices[0].title).toBe("This isn’t law yet");
+      expect(plan.unsettled[0]).toMatch(/Whether Parliament will approve/);
+      expect(JSON.stringify(plan)).not.toMatch(/now law|rules started|will not normally/);
+    }
+  });
+  it("says existing accounts are covered but each app decides what happens to them", () => {
+    const text = allText("13-15", ["youtube"]);
+    expect(text).toMatch(/cover accounts children already have\. Apps don’t have to delete them/);
+    expect(text).toMatch(/What each app will do with accounts/);
+  });
+  it("warns when nobody has rechecked, or the start day passes while still a draft", () => {
+    const titles = (r: Rules, day: string) => noticesFor(r, day).map(({ title }) => title);
+    expect(titles(rules, "2027-01-22")).toEqual(["This isn’t law yet"]);
+    expect(titles(rules, "2027-01-23")).toEqual(["This page may be out of date", "This isn’t law yet"]);
+    expect(titles({ ...rules, checkedOn: "2027-05-20" }, "2027-05-26")).toEqual(["This page may be out of date"]);
+  });
+  it("changes with one edit when it becomes law, moves or stops", () => {
+    const law: Rules = { ...rules, stage: "law", checkedOn: "2027-03-01" };
+    expect(noticesFor(law, "2027-03-02")[0].title).toBe("This is now law, and starts on 26 May 2027");
+    expect(noticesFor({ ...law, checkedOn: "2027-05-26" }, "2027-05-27")[0].title).toBe("The rules started on 26 May 2027");
+    expect(allText("13-15", ["x"], "2027-03-02", law)).not.toMatch(/\bwould have\b|Whether Parliament|draft/);
+    expect(buildPlan("13-15", ["x"], today, { ...rules, starts: "2027-09-01" }).steps.find(({ id }) => id === "start")!.day).toBe("2027-09-01");
+    const stopped = buildPlan("13-15", ["x"], today, { ...rules, stage: "stopped" });
+    expect(stopped.steps).toEqual([]);
+    expect(view(setAge(toggleApp(emptyPlan(), 0, "x"), 0, "13-15"), today, { ...rules, stage: "stopped" })).not.toMatch(/Expected to be covered/);
+  });
+});
+
+describe("words", () => {
+  it("avoids the phrases the voice guide rules out", () => {
+    const texts = AGES.flatMap((age) => [allText(age, [...APP_IDS]), allText(age, [])]).join(" ") + JSON.stringify([rules, sources, manifest]);
+    expect(texts).not.toMatch(/\bban(?:ned|s)?\b|\bprotected\b|guarantee|\bdays left\b|countdown/i);
+    expect(texts.replace(/Kids Online Safety/g, "")).not.toMatch(/keeps? .{0,20}safe\b/i);
+  });
+});
+
+describe("saved choices", () => {
+  const state = toggleStep(setAge(toggleApp(emptyPlan(), 0, "tiktok"), 0, "13-15"), 0, "talk", today);
+  it("round-trips through the household backup", () => {
+    const schema = { ...getMemberSchema(), sliceReaders: { "social-media-age-plan": readSlice } };
+    const backup = emptyBackup(schema);
+    if (backup.version !== 2) throw new Error("Expected a sliced backup");
+    backup.member.slices["social-media-age-plan"] = state;
+    expect(parseBackupFile(JSON.stringify(backup), schema)).toEqual(backup);
+  });
+  it("fits the slice limit when full", () => {
+    let full = emptyPlan();
+    for (let i = 0; i < MAX_CHILDREN; i += 1) {
+      if (i) full = addChild(full);
+      for (const app of APP_IDS) full = toggleApp(full, i, app);
+      for (const step of STEP_IDS) full = toggleStep(setAge(full, i, "13-15"), i, step, today);
+    }
+    expect(addChild(full)).toBe(full);
+    expect(readSlice(full)).toEqual(full);
+    expect(JSON.stringify(full).length).toBeLessThan(8000);
+  });
+  it("rejects names, birthdays, unknown apps and repeated marks", () => {
+    const [child] = state.children;
+    for (const bad of [
+      { ...child, name: "Sam" }, { ...child, age: "2012-05-01" }, { ...child, apps: ["bebo"] },
+      { ...child, apps: ["x", "x"] }, { ...child, done: [...child.done, ...child.done] }, { ...child, done: [{ step: "talk", day: "soon" }] },
+    ]) expect(readSlice({ version: 1, children: [bad] })).toBeNull();
+    expect(readSlice({ version: 1, children: [] })).toBeNull();
+  });
+  it("toggles off, and clearing the last child leaves a blank plan", () => {
+    expect(toggleStep(state, 0, "talk", today).children[0].done).toEqual([]);
+    expect(toggleApp(state, 0, "tiktok").children[0].apps).toEqual([]);
+    expect(removeChild(state, 0)).toEqual(emptyPlan());
+  });
+});
+
+describe("calendar file", () => {
+  it("holds steps still ahead and nothing about the child", () => {
+    const { steps } = buildPlan("13-15", ["tiktok"], "2027-05-01", rules);
+    let n = 0;
+    const file = planCalendar(steps, "2027-05-01", new Date("2027-05-01T09:00:00Z"), () => `id-${n++}`)!;
+    expect(file.match(/BEGIN:VEVENT/g)).toHaveLength(4);
+    expect(file).toContain("DTSTART;VALUE=DATE:20270526");
+    expect(file).not.toMatch(/TikTok|13|16 or/);
+    expect(planCalendar(steps, "2027-12-01", new Date(), () => "id")).toBeNull();
+  });
+});
+
+describe("screen", () => {
+  it("shows no plan until an age is picked, then dates, marks and sources", () => {
+    expect(view(emptyPlan())).not.toMatch(/What to do, and when/);
+    const html = view(toggleStep(setAge(toggleApp(emptyPlan(), 0, "tiktok"), 0, "13-15"), 0, "talk", today));
+    expect(html).toContain("Marked complete by you on 22 December 2026");
+    expect(html).toContain("26 May 2027");
+    for (const { href } of Object.values(sources)) expect(html).toContain(href);
+  });
+  it("marks a step still open after its day as still worth doing", () => {
+    expect(view(setAge(emptyPlan(), 0, "13-15"), "2027-02-20")).toContain("Still worth doing");
+  });
+});

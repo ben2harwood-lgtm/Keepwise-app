@@ -2,25 +2,25 @@
 
 Source inventory for [Liquid Glass](DESIGN-SYSTEM.md). Regenerate with `node scripts/design-coverage.mjs`.
 
-Scanned **84 pages** and **120 feature UI files**. **0** rows have raw colour matches. **6** pages have a regression guard.
+Scanned **107 pages** and **128 feature UI files**. **1** rows have raw colour matches. **6** pages have a regression guard.
 
-**Pages.** 58 use shared classes or tokens directly. 11 reference glass explicitly and 22 more import UI that does.
+**Pages.** 69 use shared classes or tokens directly. 26 reference glass explicitly and 30 more import UI that does.
 
-**Feature components.** 36 of 94 JSX or TSX files have no shared class or kw token match, even through imports. Start visual review there. The area totals below also include stylesheets and helpers.
+**Feature components.** 36 of 96 JSX or TSX files have no shared class or kw token match, even through imports. Start visual review there. The area totals below also include stylesheets and helpers.
 
 A single shared button qualifies as shared styling. Check the main task, dark mode, contrast and small screens before calling a screen finished.
 
 | Area | Files | Shared here or imported | Glass here | Glass via imports only | Raw | Done |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Account | 10 | 6 | 0 | 0 | 0 | 1 |
-| Household map and plan | 26 | 18 | 0 | 2 | 0 | 0 |
-| Checker | 20 | 6 | 0 | 0 | 0 | 0 |
-| Programmes | 22 | 19 | 0 | 5 | 0 | 0 |
-| Library | 83 | 56 | 0 | 0 | 0 | 0 |
-| Pricing | 1 | 1 | 0 | 0 | 0 | 1 |
-| Checkout | 1 | 1 | 0 | 0 | 0 | 1 |
-| Gift | 1 | 1 | 0 | 0 | 0 | 1 |
-| Other pages | 40 | 40 | 11 | 15 | 0 | 2 |
+| Account | 10 | 6 | 3 | 0 | 0 | 1 |
+| Household map and plan | 27 | 20 | 4 | 5 | 0 | 0 |
+| Checker | 21 | 7 | 1 | 1 | 1 | 0 |
+| Programmes | 22 | 19 | 1 | 5 | 0 | 0 |
+| Library | 94 | 63 | 5 | 5 | 0 | 0 |
+| Pricing | 1 | 1 | 1 | 0 | 0 | 1 |
+| Checkout | 1 | 1 | 1 | 0 | 0 | 1 |
+| Gift | 1 | 1 | 1 | 0 | 0 | 1 |
+| Other pages | 58 | 58 | 13 | 18 | 0 | 2 |
 
 - **Glass here** counts explicit glass classes and variables. **Brand (glass)** means a shared class such as `button-secondary` uses glass in its CSS. **Brand** shows another shared class or a kw utility. **Token** shows a defined `--kw-*` variable, including spacing. **Alias** shows only legacy variables in that file.
 - **Local** means CSS, class or inline styling without a recognised shared reference. A dash means no evidence, which is common in wrappers and helper files. Neither implies a raw colour.
@@ -33,11 +33,11 @@ A single shared button qualifies as shared styling. Check the main task, dark mo
 
 | Source | Here | Via UI imports | Raw colours | Guard |
 | --- | --- | --- | --- | --- |
-| `app/account/delete/page.tsx` | Brand `section` | — | — | — |
-| `app/account/page.tsx` | Brand (glass) `button-secondary` | Brand (glass) `button-secondary` in `app/account/BrowserPrivacy.tsx` | — | done · `card` |
-| `app/account/receipt/page.tsx` | Brand `section` | Brand (glass) `button-secondary` in `app/checklist/PrintButton.tsx` | — | — |
+| `app/account/delete/page.tsx` | Glass `kw-glass` | Token `--kw-space-5` in `app/member.module.css` | — | — |
+| `app/account/page.tsx` | Glass `kw-glass` | Token `--kw-space-5` in `app/member.module.css` | — | done · `card` |
+| `app/account/receipt/page.tsx` | Glass `kw-glass` | Token `--kw-space-5` in `app/member.module.css` | — | — |
 | `app/emails/unsubscribe/page.tsx` | Brand `section` | — | — | — |
-| `app/sign-in/page.tsx` | Brand (glass) `button-secondary` | — | — | — |
+| `app/sign-in/page.tsx` | Brand (glass) `button-secondary` | Brand (glass) `button-secondary` in `components/household/ClearSavedChoices.tsx` | — | — |
 | `features/account-guidance/ui/account-guidance-with-slices.tsx` | — | — | — | — |
 | `features/account-guidance/ui/account-guidance.tsx` | Local | — | — | — |
 | `features/account-guidance/ui/index.tsx` | — | — | — | — |
@@ -52,22 +52,23 @@ A single shared button qualifies as shared styling. Check the main task, dark mo
 | `app/library/first-phone/page.tsx` | Brand (glass) `chip` | Brand (glass) `chip` in `components/FirstPhoneWalkthrough.tsx` | — | — |
 | `app/library/household/page.tsx` | Token `--kw-space-8` | Glass `--kw-glass-bg` in `components/household/household.module.css` | — | — |
 | `app/library/household/sharing/page.tsx` | — | Glass `--kw-glass-bg` in `components/sync/sharing.module.css` | — | — |
-| `app/library/start/page.tsx` | Brand `page-hero` | — | — | — |
-| `app/plan/page.tsx` | Brand `page-hero` | Brand (glass) `button-secondary` in `components/FirstPhonePlan.tsx` | — | — |
+| `app/library/start/page.tsx` | Glass `kw-glass` | Token `--kw-color-urgent-soft` in `app/library/dashboard.module.css` | — | — |
+| `app/plan/page.tsx` | Glass `kw-glass` | Token `--kw-space-5` in `app/member.module.css` | — | — |
 | `app/start/page.tsx` | Brand `page-hero` | Brand (glass) `button-secondary` in `components/FirstPhoneQuestions.tsx` | — | — |
 | `features/first-session/ui/index.tsx` | — | Brand (glass) `button-secondary` in `features/first-session/ui/session.tsx` | — | — |
 | `features/first-session/ui/session.tsx` | Brand (glass) `button-secondary` | — | — | — |
 | `features/household-briefing/ui/index.tsx` | — | — | — | — |
 | `features/household-changes/ui/index.tsx` | — | — | — | — |
 | `features/household-changes/ui/panel.tsx` | — | — | — | — |
-| `features/household-coordination/ui/coordination.module.css` | Alias `--line` | — | — | — |
-| `features/household-coordination/ui/coordination.tsx` | Local | Brand (glass) `button-secondary` in `components/FirstPhonePack.tsx`<br>Alias `--line` in `features/household-coordination/ui/coordination.module.css` | — | — |
-| `features/household-coordination/ui/index.tsx` | — | Brand (glass) `button-secondary` in `components/FirstPhonePack.tsx`<br>Alias `--line` in `features/household-coordination/ui/coordination.module.css` | — | — |
+| `features/household-coordination/ui/coordination.module.css` | Token `--kw-space-3` | — | — | — |
+| `features/household-coordination/ui/coordination.tsx` | Glass `kw-glass` | Token `--kw-space-3` in `features/household-coordination/ui/coordination.module.css` | — | — |
+| `features/household-coordination/ui/index.tsx` | — | Glass `kw-glass` in `features/household-coordination/ui/coordination.tsx` | — | — |
 | `features/household-data/ui/household-with-slices.tsx` | — | Brand (glass) `button-secondary` in `components/MemberHousehold.tsx` | — | — |
 | `features/household-data/ui/index.tsx` | — | Brand (glass) `button-secondary` in `components/MemberHousehold.tsx` | — | — |
-| `features/household-home/ui/home-view.tsx` | Brand (glass) `button-secondary` | — | — | — |
-| `features/household-home/ui/home.tsx` | — | Brand (glass) `button-secondary` in `features/household-home/ui/home-view.tsx` | — | — |
-| `features/household-home/ui/index.tsx` | — | Brand (glass) `button-secondary` in `features/household-home/ui/home-view.tsx` | — | — |
+| `features/household-home/ui/home-view.tsx` | Glass `kw-glass` | Token `--kw-space-6` in `features/household-home/ui/home.module.css` | — | — |
+| `features/household-home/ui/home.module.css` | Token `--kw-space-6` | — | — | — |
+| `features/household-home/ui/home.tsx` | — | Glass `kw-glass` in `features/household-home/ui/home-view.tsx` | — | — |
+| `features/household-home/ui/index.tsx` | — | Glass `kw-glass` in `features/household-home/ui/home-view.tsx` | — | — |
 | `features/household-maintenance/ui/index.tsx` | — | Brand (glass) `button-secondary` in `features/household-maintenance/ui/maintenance.tsx` | — | — |
 | `features/household-maintenance/ui/maintenance.tsx` | Brand (glass) `button-secondary` | — | — | — |
 | `features/offline-household-pack/ui/index.tsx` | — | — | — | — |
@@ -79,6 +80,7 @@ A single shared button qualifies as shared styling. Check the main task, dark mo
 
 | Source | Here | Via UI imports | Raw colours | Guard |
 | --- | --- | --- | --- | --- |
+| `app/library/check/page.tsx` | — | Glass `--kw-glass-bg` in `components/check-anything/check-anything.module.css` | — | — |
 | `features/browser-check/ui/check.module.css` | Alias `--ink` | — | — | — |
 | `features/browser-check/ui/copy.ts` | — | — | — | — |
 | `features/browser-check/ui/index.tsx` | Local | Alias `--ink` in `features/browser-check/ui/check.module.css` | — | — |
@@ -89,12 +91,12 @@ A single shared button qualifies as shared styling. Check the main task, dark mo
 | `features/dns-check/ui/result.ts` | — | — | — | — |
 | `features/link-and-qr/ui/index.tsx` | Local | Alias `--line` in `features/_kit/result.module.css` | — | — |
 | `features/link-and-qr/ui/preview.module.css` | Local | — | — | — |
-| `features/request-check/ui/RequestCheck.tsx` | Local | Token `--kw-color-text` in `features/request-check/ui/request-check.module.css`<br>Alias `--line` in `features/_kit/result.module.css` | — | — |
-| `features/request-check/ui/RequestResult.tsx` | Local | Token `--kw-color-text` in `features/request-check/ui/request-check.module.css`<br>Alias `--line` in `features/_kit/result.module.css` | — | — |
+| `features/request-check/ui/RequestCheck.tsx` | Glass `kw-glass` | Glass `--kw-glass-bg` in `app/tokens.css`<br>Alias `--line` in `features/_kit/result.module.css` | app/tokens.css: #051d18, #082d28, #0d3128, #0b392f, #255646, #1f5a47, #2e7a5f, #3a9a78, #16463b, #8fc0a8, #c6e2d3, #dcebe2, #e9f1eb, #edf2ec, #f6f7f1, #ffffff, #fbfbf3, #113d33, #2d5246, #4a635a, #56695f, #c9d6ce, #dbe4dd, #eed9b0, #f7eedb, #f4d49e, #d9b978, #efd6a7, #8a6a33, #73572a, #4b3f58, #f0edf5, #7d5a1c, #f7efdc, #9e3a30, #f6e7e4, rgba(24, 63, 56, 0.14), rgba(24, 63, 56, 0.26), #43715d, #f6e1b6, #172940, #fff4d7, #f1bd5f, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.85), rgba(10, 50, 40, 0.45), rgba(30, 130, 100, 0.6), rgba(60, 175, 135, 0.35), rgba(11, 46, 38, 0.86), rgba(120, 196, 160, 0.42), rgba(238, 205, 140, 0.4), rgba(110, 190, 200, 0.26), #eef3ee, rgba(110, 190, 160, 0.42), rgba(238, 205, 140, 0.5), #e7eee6, rgba(238, 205, 140, 0.42), rgba(110, 190, 160, 0.38), #e9f0ea, rgba(70, 190, 150, 0.34), rgba(238, 205, 140, 0.46), rgba(110, 190, 200, 0.28), #e9efe7, rgba(58, 170, 132, 0.26), rgba(217, 185, 120, 0.16), #d5e2da, #f4d6a5, #0e372e, rgba(255, 255, 255, 0.2), #f4b3a8, rgba(11, 46, 38, 0.72), rgba(8, 38, 31, 0.84), rgba(8, 38, 31, 0.86), rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.28), rgba(0, 0, 0, 0.65), rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.47), rgba(4, 25, 22, 0.1), rgba(58, 170, 132, 0.36), rgba(110, 190, 200, 0.3), rgba(60, 175, 135, 0.3), rgba(217, 185, 120, 0.2), rgba(40, 150, 160, 0.24), #07241e, #0a1d18, #f7f8f3, #e6ebe4, rgba(8, 44, 40, 0.47), rgba(4, 25, 21, 0.93), #000, #0f3b31, #fffefa, rgba(255, 255, 255, 0.12), rgba(0, 0, 0, 0.8), rgba(10, 50, 40, 0.05), rgba(10, 50, 40, 0.55), rgba(11, 57, 47, 0.55), #113a30, #dbe6df, #b3c4bb, #9cb0a6, rgba(143, 192, 168, 0.12), rgba(143, 192, 168, 0.2), #a9dcc3, rgba(239, 214, 167, 0.12), #cfc4e0, rgba(207, 196, 224, 0.1), #e6c27f, rgba(230, 194, 127, 0.1), #f0a99f, rgba(240, 169, 159, 0.1), rgba(239, 214, 167, 0.3), rgba(58, 170, 132, 0.22), rgba(58, 170, 132, 0.3), rgba(217, 185, 120, 0.14), #000000, #0f2a23, #1d3c33, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.5) | — |
+| `features/request-check/ui/RequestResult.tsx` | Brand (glass) `button-secondary` | Token `--kw-space-5` in `features/request-check/ui/request-check.module.css`<br>Alias `--line` in `features/_kit/result.module.css` | — | — |
 | `features/request-check/ui/analysis.worker.ts` | — | — | — | — |
 | `features/request-check/ui/present-result.ts` | — | — | — | — |
 | `features/request-check/ui/release.ts` | — | — | — | — |
-| `features/request-check/ui/request-check.module.css` | Token `--kw-color-text` | — | — | — |
+| `features/request-check/ui/request-check.module.css` | Token `--kw-space-5` | — | — | — |
 | `features/request-check/ui/selection.ts` | — | — | — | — |
 | `features/request-check/ui/use-analysis.ts` | — | — | — | — |
 | `features/request-workflows/ui/index.tsx` | Local | Token `--kw-color-text-strong` in `features/request-workflows/ui/workflows.module.css` | — | — |
@@ -115,8 +117,8 @@ A single shared button qualifies as shared styling. Check the main task, dark mo
 | `app/library/academy/page.tsx` | Local | Glass `--kw-glass-bg` in `components/academy/academy.module.css` | — | — |
 | `app/library/courses/[slug]/page.tsx` | — | Brand `section` in `lib/member/ui.tsx` | — | — |
 | `app/library/courses/page.tsx` | Brand `card-grid` | Brand `section` in `lib/member/ui.tsx` | — | — |
-| `app/library/practice/[slug]/page.tsx` | — | Brand `section` in `lib/member/ui.tsx` | — | — |
-| `app/library/practice/page.tsx` | Brand `card-grid` | Brand `section` in `lib/member/ui.tsx` | — | — |
+| `app/library/practice/[slug]/page.tsx` | Glass `kw-glass` | Token `--kw-measure-text` in `app/library/activities.module.css` | — | — |
+| `app/library/practice/page.tsx` | Brand `card-grid` | Token `--kw-measure-text` in `app/library/activities.module.css` | — | — |
 | `app/library/programmes/page.tsx` | — | Glass `--kw-glass-bg` in `components/programmes/programmes.module.css` | — | — |
 | `features/academy-missions/ui/index.tsx` | — | Brand (glass) `button-secondary` in `features/academy/mission/view.tsx` | — | — |
 | `features/academy-roles/ui/index.tsx` | — | Brand (glass) `button-secondary` in `features/academy/roles/view.tsx` | — | — |
@@ -131,18 +133,22 @@ A single shared button qualifies as shared styling. Check the main task, dark mo
 
 | Source | Here | Via UI imports | Raw colours | Guard |
 | --- | --- | --- | --- | --- |
+| `app/library/advanced/[track]/[session]/page.tsx` | Token `--kw-space-3` | Glass `--kw-glass-bg` in `components/academy/academy.module.css` | — | — |
+| `app/library/advanced/[track]/page.tsx` | Local | Glass `--kw-glass-bg` in `components/academy/academy.module.css` | — | — |
+| `app/library/advanced/page.tsx` | Local | Glass `--kw-glass-bg` in `components/academy/academy.module.css` | — | — |
 | `app/library/age/[band]/page.tsx` | Brand (glass) `chip` | — | — | — |
+| `app/library/app-cards/page.tsx` | — | Glass `kw-glass` in `app/library/app-cards/AppCardsView.tsx` | — | — |
 | `app/library/conversations/page.tsx` | Brand `page-hero` | Brand (glass) `chip` in `components/ContentArticle.tsx` | — | — |
 | `app/library/downloads/page.tsx` | Brand `page-hero` | — | — | — |
 | `app/library/emails/page.tsx` | Brand `card` | Brand `section` in `lib/member/ui.tsx` | — | — |
 | `app/library/family-agreement/page.tsx` | — | Brand (glass) `button-secondary` in `components/FamilyAgreementBuilder.tsx` | — | — |
-| `app/library/page.tsx` | Brand `page-hero` | Brand `container` in `components/LibraryLocked.tsx`<br>Alias `--ink` in `app/library/dashboard.module.css` | — | — |
+| `app/library/page.tsx` | Glass `kw-glass` | Glass `kw-glass` in `components/household/HouseholdGlance.tsx` | — | — |
 | `app/library/platforms/[slug]/page.tsx` | Brand `container` | Brand (glass) `chip` in `components/ContentArticle.tsx` | — | — |
 | `app/library/platforms/page.tsx` | — | Brand `section` in `components/PlatformExplorer.tsx` | — | — |
 | `app/library/playbooks/[slug]/page.tsx` | — | Brand (glass) `chip` in `components/ContentArticle.tsx` | — | — |
-| `app/library/tools/[slug]/page.tsx` | — | Brand `section` in `lib/member/ui.tsx` | — | — |
-| `app/library/tools/family-worries/page.tsx` | Brand `card` | Brand `section` in `lib/member/ui.tsx` | — | — |
-| `app/library/tools/page.tsx` | Brand `card` | Brand `section` in `lib/member/ui.tsx` | — | — |
+| `app/library/tools/[slug]/page.tsx` | Glass `kw-glass` | Token `--kw-measure-text` in `app/library/activities.module.css` | — | — |
+| `app/library/tools/family-worries/page.tsx` | Glass `kw-glass` | Token `--kw-measure-text` in `app/library/activities.module.css` | — | — |
+| `app/library/tools/page.tsx` | Glass `kw-glass` | Token `--kw-measure-text` in `app/library/activities.module.css` | — | — |
 | `app/library/whats-changed/page.tsx` | — | Brand `text-kw-muted` in `components/guides/MemberGuideChanges.tsx` | — | — |
 | `app/library/whats-changing/page.tsx` | — | Brand `section` in `lib/member/ui.tsx` | — | — |
 | `app/library/x/[feature]/page.tsx` | — | Brand `section` in `lib/member/ui.tsx` | — | — |
@@ -158,6 +164,10 @@ A single shared button qualifies as shared styling. Check the main task, dark mo
 | `features/backup-restore-drill/ui/index.tsx` | Local | Alias `--line` in `features/_kit/result.module.css` | — | — |
 | `features/calendar-reminders/ui/button.tsx` | Local | — | — | — |
 | `features/calendar-reminders/ui/index.tsx` | Brand (glass) `button-secondary` | — | — | — |
+| `features/check-anything/ui/next-step.ts` | — | — | — | — |
+| `features/check-anything/ui/no-ocr-on-server.js` | — | — | — | — |
+| `features/check-anything/ui/read-screenshot.ts` | — | — | — | — |
+| `features/check-anything/ui/share-image.ts` | — | — | — | — |
 | `features/compatibility-planner/ui/index.tsx` | — | Token `--kw-color-border-strong` in `features/compatibility-planner/ui/planner.module.css` | — | — |
 | `features/compatibility-planner/ui/planner.module.css` | Token `--kw-color-border-strong` | — | — | — |
 | `features/compatibility-planner/ui/planner.tsx` | Local | Token `--kw-color-border-strong` in `features/compatibility-planner/ui/planner.module.css` | — | — |
@@ -209,6 +219,9 @@ A single shared button qualifies as shared styling. Check the main task, dark mo
 | `features/shared-device-hand-back/ui/index.tsx` | Local | — | — | — |
 | `features/simple-adult-view/ui/index.tsx` | — | — | — | — |
 | `features/situation-help/ui/index.tsx` | Local | — | — | — |
+| `features/social-media-age-plan/ui/index.tsx` | — | Glass `kw-glass` in `features/social-media-age-plan/ui/planner.tsx` | — | — |
+| `features/social-media-age-plan/ui/plan.module.css` | Token `--kw-space-5` | — | — | — |
+| `features/social-media-age-plan/ui/planner.tsx` | Glass `kw-glass` | Token `--kw-space-5` in `features/social-media-age-plan/ui/plan.module.css` | — | — |
 | `features/supportive-conversation/ui/conversation-builder.tsx` | Local | — | — | — |
 | `features/supportive-conversation/ui/index.tsx` | — | — | — | — |
 | `features/ultimate-demo/ui/demo.tsx` | Brand (glass) `button-secondary` | — | — | — |
@@ -219,44 +232,62 @@ A single shared button qualifies as shared styling. Check the main task, dark mo
 
 | Source | Here | Via UI imports | Raw colours | Guard |
 | --- | --- | --- | --- | --- |
-| `app/pricing/page.tsx` | Brand (glass) `button-secondary` | Brand (glass) `button-secondary` in `components/BuyBox.tsx` | — | done · `price-card` |
+| `app/pricing/page.tsx` | Glass `kw-glass` | Token `--kw-space-5` in `app/member.module.css` | — | done · `price-card` |
 
 ## Checkout
 
 | Source | Here | Via UI imports | Raw colours | Guard |
 | --- | --- | --- | --- | --- |
-| `app/checkout/[tier]/page.tsx` | Brand (glass) `chip` | Brand `button` in `components/StandingNote.tsx` | — | done · `chip` |
+| `app/checkout/[tier]/page.tsx` | Glass `kw-glass` | Token `--kw-space-5` in `app/member.module.css` | — | done · `chip` |
 
 ## Gift
 
 | Source | Here | Via UI imports | Raw colours | Guard |
 | --- | --- | --- | --- | --- |
-| `app/gift/page.tsx` | Brand (glass) `button-secondary` | — | — | done · `card` |
+| `app/gift/page.tsx` | Glass `kw-glass` | Token `--kw-space-5` in `app/member.module.css` | — | done · `card` |
 
 ## Other pages
 
 | Source | Here | Via UI imports | Raw colours | Guard |
 | --- | --- | --- | --- | --- |
+| `app/about/page.tsx` | — | Glass `kw-glass` in `components/trust/People.tsx` | — | — |
 | `app/admin/blocks/page.tsx` | Token `--kw-color-text-strong` | — | — | — |
+| `app/admin/funnel/page.tsx` | Brand `narrow` | — | — | — |
+| `app/app/learn/page.tsx` | Brand `app-learn` | Token `--kw-app-accent` in `app/app/learn/learn.css` | — | — |
 | `app/apps/[slug]/page.tsx` | — | Glass `kw-glass` in `components/topics/PlatformEntryPage.tsx` | — | — |
-| `app/checklist/page.tsx` | Brand `section` | Brand (glass) `button-secondary` in `app/checklist/PrintButton.tsx` | — | — |
+| `app/ask/page.tsx` | Glass `kw-glass` | Brand `emergency-band` in `app/ask/Ask.tsx` | — | — |
+| `app/checklist/page.tsx` | Brand `section` | Token `--kw-space-8` in `components/free-tools/FreeTools.module.css` | — | — |
+| `app/circle/page.tsx` | Glass `kw-glass` | Brand `container` in `app/circle/Circle.tsx` | — | — |
+| `app/code-word/join/page.tsx` | Brand `kw-backdrop` | Token `--kw-space-8` in `components/free-tools/FreeTools.module.css` | — | — |
 | `app/code-word/page.tsx` | Glass `kw-glass` | Glass `kw-glass` in `components/free-tools/CodeWordBuilder.tsx` | — | — |
 | `app/concierge/page.tsx` | Brand `page-hero` | — | — | — |
-| `app/emergency/page.tsx` | Brand (glass) `site-header` | — | — | — |
+| `app/emergency/page.tsx` | Brand (glass) `site-header` | Token `--kw-space-8` in `components/free-tools/FreeTools.module.css` | — | — |
 | `app/everything-we-cover/page.tsx` | Brand `kw-backdrop` | Token `--kw-space-8` in `components/topics/AZIndex.module.css` | — | — |
 | `app/family-pact/page.tsx` | Brand `kw-backdrop` | Glass `kw-glass` in `components/free-tools/FamilyPact.tsx` | — | — |
 | `app/first-hour/page.tsx` | Brand (glass) `site-header` | Token `--kw-space-8` in `components/free-tools/FreeTools.module.css` | — | — |
+| `app/first-phone/page.tsx` | Brand (glass) `kw-home-door` | — | — | — |
 | `app/for-schools/family-challenge/page.tsx` | Brand (glass) `site-header` | Token `--kw-space-8` in `components/free-tools/FreeTools.module.css` | — | — |
+| `app/for-schools/kit/first-phone/page.tsx` | — | Token `--kw-space-6` in `app/for-schools/kit/kit.module.css` | — | — |
+| `app/for-schools/kit/january/page.tsx` | — | Token `--kw-space-6` in `app/for-schools/kit/kit.module.css` | — | — |
+| `app/for-schools/kit/local-parents/page.tsx` | — | Token `--kw-space-6` in `app/for-schools/kit/kit.module.css` | — | — |
+| `app/for-schools/kit/page.tsx` | — | Token `--kw-space-6` in `app/for-schools/kit/kit.module.css` | — | — |
+| `app/for-schools/kit/secondary-transition/page.tsx` | — | Token `--kw-space-6` in `app/for-schools/kit/kit.module.css` | — | — |
+| `app/for-schools/kit/two-phones/page.tsx` | Local | Token `--kw-space-6` in `app/for-schools/kit/kit.module.css` | — | — |
+| `app/for-schools/kit/upper-primary/page.tsx` | — | Token `--kw-space-6` in `app/for-schools/kit/kit.module.css` | — | — |
 | `app/for-schools/page.tsx` | Brand `page-hero` | Brand `card` in `components/SchoolEnquiryForm.tsx` | — | — |
+| `app/founding/page.tsx` | Glass `kw-glass` | Token `--kw-space-5` in `app/member.module.css` | — | — |
 | `app/guides/[slug]/page.tsx` | — | Glass `kw-glass` in `components/guides/GuidePage.tsx` | — | — |
 | `app/guides/page.tsx` | Glass `kw-glass` | Token `--kw-space-8` in `components/guides/GuidePage.module.css` | — | — |
 | `app/how-it-works/page.tsx` | Brand `kw-home` | Glass `kw-glass` in `components/marketing/Sections.tsx` | — | — |
+| `app/member-example/page.tsx` | Brand `section` | Brand `container` in `components/MemberExample.tsx` | — | — |
 | `app/page.tsx` | Glass `kw-glass` | Glass `kw-glass` in `components/marketing/Sections.tsx` | — | done · `kw-glass` |
-| `app/privacy/page.tsx` | Brand `section` | — | — | — |
+| `app/practice/page.tsx` | — | Token `--kw-space-8` in `components/free-tools/FreeTools.module.css` | — | — |
+| `app/privacy/page.tsx` | Brand `section` | Brand `fine` in `components/TrustNotes.tsx` | — | — |
 | `app/quiz/page.tsx` | Brand (glass) `chip` | Brand `card` in `components/Quiz.tsx` | — | — |
 | `app/research/[slug]/page.tsx` | — | Glass `kw-glass` in `components/research/DigestView.tsx` | — | — |
-| `app/research/page.tsx` | Glass `kw-glass` | Glass `kw-glass` in `components/research/DigestView.tsx` | — | — |
-| `app/sample/page.tsx` | Brand `section` | Brand (glass) `button-secondary` in `app/checklist/PrintButton.tsx` | — | — |
+| `app/research/page.tsx` | Glass `kw-glass` | Glass `--kw-glass-border` in `components/research/Hub.module.css` | — | — |
+| `app/research/topics/[topic]/page.tsx` | Brand `container` | Glass `--kw-glass-border` in `components/research/Hub.module.css` | — | — |
+| `app/sample/page.tsx` | Brand `section` | Token `--kw-space-8` in `components/free-tools/FreeTools.module.css` | — | — |
 | `app/skins/page.tsx` | Brand `page-hero` | — | — | — |
 | `app/terms/page.tsx` | Brand `section` | — | — | — |
 | `app/topics/ai/page.tsx` | — | Glass `kw-glass` in `components/topics/TopicAreaPage.tsx` | — | — |
@@ -274,6 +305,6 @@ A single shared button qualifies as shared styling. Check the main task, dark mo
 | `app/trust/evidence/page.tsx` | Glass `kw-glass` | Glass `kw-glass` in `components/trust/EvidenceCardView.tsx` | — | — |
 | `app/trust/freshness/page.tsx` | Glass `kw-glass` | Token `--kw-space-8` in `components/trust/Trust.module.css` | — | — |
 | `app/trust/page.tsx` | Glass `kw-glass` | Token `--kw-space-8` in `components/trust/Trust.module.css` | — | done · `kw-glass` |
-| `app/trust/people/page.tsx` | Glass `kw-glass` | Token `--kw-space-8` in `components/trust/Trust.module.css` | — | — |
+| `app/trust/people/page.tsx` | — | Glass `kw-glass` in `components/trust/People.tsx` | — | — |
 | `app/trust/report/page.tsx` | Glass `kw-glass` | Token `--kw-space-8` in `components/trust/Trust.module.css` | — | — |
 | `app/what-you-get/page.tsx` | Glass `kw-glass` | Glass `kw-glass` in `components/marketing/Sections.tsx` | — | — |
