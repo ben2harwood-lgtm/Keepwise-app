@@ -214,12 +214,13 @@ Google Play Data safety:
   None is marked processed ephemerally: Device or other IDs holds stored household IDs.
 - Shares: none. Service providers acting for KeepWise don't count. Inside a household, the other adults see the
   partly hidden email, each browser's device ID, public key (and the short code worked out from it), status and
-  join date, the locked plan, and when the household's membership runs until. "Shares: none" relies on Google's
+  join date, the locked plan, and, for an adult whose library access comes from the household, the date that
+  access runs until (worked out from the member's membership, without saying whose it is). "Shares: none" relies on Google's
   user-initiated transfer exception: the adult reads what is shared, then presses Start sharing, Ask to join or
   Approve. With sharing off, nothing reaches other adults, so "Shares: none" holds without the exception.
   **Gate before sharing is switched on for app users:** the list shown before those buttons (`WhatIsShared` in
   `components/sync/SharingApp.tsx`) does not yet name each browser's short code and waiting or approved status,
-  the household membership end date, or that adults approved later by someone else also see these details.
+  the access end date a covered adult sees, or that adults approved later by someone else also see these details.
   Three lines are drafted and go to Ben with the other sharing lines; they must be live first. The sharing PR's
   checklist must carry this gate, so it can't be missed when the switch happens away from the stores.
 - Encrypted in transit: yes.
