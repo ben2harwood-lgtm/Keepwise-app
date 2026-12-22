@@ -165,8 +165,8 @@ async function MemberHome() {
         {notice}
         <RefundRequest purchase={refund} />
 
-        <HouseholdGlance baseSchema={getMemberSchema()} childCard={childCardShown()} />
-        {changes && changes.length > 0 && <FamilyChangesGlance changes={changes} baseSchema={getMemberSchema()} sharingEnabled />}
+        <HouseholdGlance baseSchema={getMemberSchema()} childCard={childCardShown()}
+          updates={changes && changes.length > 0 && <FamilyChangesGlance changes={changes} baseSchema={getMemberSchema()} sharingEnabled />} />
 
         <EveningJourneys />
 

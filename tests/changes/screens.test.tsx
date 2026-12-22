@@ -45,7 +45,7 @@ it("shows every change when there is no map or it can't be read", () => {
   for (const html of [render(FamilyChanges, null), render(FamilyChanges, family(), { readError: true })]) {
     expect(html).toContain("Title CHG-901");
     expect(html).toContain("Title CHG-902");
-    expect(html).not.toContain(COPY.affects + ":");
+    expect(html).not.toContain(COPY.why);
   }
   expect(render(FamilyChanges, family(), { readError: true })).not.toContain(COPY.markRead);
 });

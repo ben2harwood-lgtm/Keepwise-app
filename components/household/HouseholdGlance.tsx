@@ -19,22 +19,22 @@ const home = "/library/household";
 const longDay = (day: string) => new Date(day + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const shortDay = (day: string) => new Date(day + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
 
-export function HouseholdGlance({ baseSchema, childCard = false }: { baseSchema: MemberSchema; childCard?: boolean }) {
+export function HouseholdGlance({ baseSchema, childCard = false, updates }: { baseSchema: MemberSchema; childCard?: boolean; updates?: ReactNode }) {
   if (!servedPath(home)) return null;
   // Keep the original, non-personalised route available during editorial review.
   if (!approved("dashboard")) return <section data-household-entry className={`kw-glass ${styles.glance}`}>
     <NextLink className="button button-primary" href={home}>Open your household</NextLink>
   </section>;
-  return <SavedGlance baseSchema={baseSchema} childCard={childCard} />;
+  return <SavedGlance baseSchema={baseSchema} childCard={childCard} updates={updates} />;
 }
 
-function SavedGlance({ baseSchema, childCard }: { baseSchema: MemberSchema; childCard: boolean }) {
+function SavedGlance({ baseSchema, childCard, updates }: { baseSchema: MemberSchema; childCard: boolean; updates?: ReactNode }) {
   const schema = useMemo(() => ({ ...baseSchema, sliceReaders }), [baseSchema]);
   const member = useMember(schema);
   const here = useSharingHere(true);
   const display = householdDisplay(member, here);
   const today = useLocalDay();
-  if (display.view === "map") return <Glance map={display.map} viewer={display.viewer} childCard={childCard} today={today} />;
+  if (display.view === "map") return <Glance map={display.map} viewer={display.viewer} childCard={childCard} today={today} updates={updates} />;
   return <section className={`kw-glass ${styles.glance}`} data-household-entry aria-busy={!here.loaded || !member.ready}>
     <h2>Your household</h2>
     {display.view === "empty" ? <>
@@ -73,8 +73,8 @@ const TILES = [
   { href: "/library/platforms", picture: "research", title: "Guides", text: "Apps, devices and consoles" },
 ] as const;
 
-export function Glance({ map, viewer, today, childCard = false }: {
-  map: HouseholdMap; viewer: PersonId | null; today: string; childCard?: boolean;
+export function Glance({ map, viewer, today, childCard = false, updates }: {
+  map: HouseholdMap; viewer: PersonId | null; today: string; childCard?: boolean; updates?: ReactNode;
 }) {
   if (!approved("dashboard") || !servedPath(home)) return null;
   const plan = buildPlan(map, today, allActions(map, viewer));
@@ -133,6 +133,8 @@ export function Glance({ map, viewer, today, childCard = false }: {
         {!reviewDue && plan.thisWeek.length > 0 && <NextLink className={styles.more} href={home + "#this-week"}>See this week’s steps</NextLink>}
       </section>
     </div>
+
+    {updates}
 
     {tiles.length > 0 && <nav className={styles.tools} aria-label="Family tools">
       {tiles.map(t => <NextLink key={t.href} href={t.href} className={styles.tool} data-picture={t.picture}>

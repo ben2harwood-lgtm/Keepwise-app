@@ -1,5 +1,5 @@
 "use client";
-import React, { useMemo, type ReactNode } from "react";
+import React, { useEffect, useMemo, useState, type ReactNode } from "react";
 import NextLink from "next/link";
 import { sliceReaders } from "../../features/_shell/generated-state";
 import { COPY, dateLine } from "../../lib/changes/copy";
@@ -45,7 +45,7 @@ function Change({ change, why, read, onRead }: { change: FamilyChange; why?: str
     <p className={styles.meta}><span className={styles.kind}>{COPY[change.kind]}</span> <time dateTime={change.date}>{dateLine(change)}</time>
       {read && <span className={styles.readMark}>{COPY.read}</span>}</p>
     <h3 id={`${id}-title`}>{change.title}</h3>
-    {why && <p className={styles.why}><b>{COPY.affects}:</b> {why}</p>}
+    {why && <p className={styles.why}><b>{COPY.why}:</b> {why}</p>}
     {change.rechecking && <p className={styles.recheck} role="note">{COPY.rechecking}</p>}
     <dl>
       <dt>{change.state === "planned" ? COPY.planned : COPY.changed}</dt><dd>{change.changed}</dd>
@@ -73,6 +73,17 @@ export function FamilyChanges(props: Props) {
   const { changes } = props;
   const { member, display, stored, read } = useFamilyChanges(props);
   const ids = changes.map(({ id }) => id);
+  const settled = display.view !== "checking";
+  // The order is set once, when the page opens, so marking one as read doesn't move it from under a finger or the focus.
+  const [readFirst, setReadFirst] = useState<ReadonlySet<string> | null>(null);
+  useEffect(() => { if (settled) setReadFirst((before) => before ?? new Set(stored?.read ?? [])); }, [settled, stored]);
+  // The list arrives after the browser has looked for the address's #chg-001, so go to it now.
+  useEffect(() => {
+    const target = settled && /^#chg-\d{3}$/.test(window.location.hash) ? document.getElementById(window.location.hash.slice(1)) : null;
+    if (!target) return;
+    target.closest("details")?.setAttribute("open", "");
+    target.scrollIntoView();
+  }, [settled]);
   const mark = (id: string) => () => {
     member.update((current) => current.version !== 2 ? current
       : { ...current, slices: { ...current.slices, [UPDATES_SLICE]: toggleRead(readFamilyUpdates(current.slices[UPDATES_SLICE]) ?? stored, id, ids) } });
@@ -88,7 +99,8 @@ export function FamilyChanges(props: Props) {
     const { map, viewer } = display;
     const { yours, others } = sortForHousehold(changes, map);
     // Unread first. The order inside each half stays as published.
-    const ordered = [...yours.filter(({ change }) => !read.has(change.id)), ...yours.filter(({ change }) => read.has(change.id))];
+    const order = readFirst ?? read;
+    const ordered = [...yours.filter(({ change }) => !order.has(change.id)), ...yours.filter(({ change }) => order.has(change.id))];
     body = <>
       {ordered.length ? <List>{ordered.map(({ change, why }) => card(change, whyText(why, map, viewer)))}</List> : <p>{COPY.none}</p>}
       {others.length > 0 && <details className={styles.others} open={!ordered.length}>

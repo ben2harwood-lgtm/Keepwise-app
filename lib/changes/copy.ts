@@ -11,7 +11,7 @@ export const COPY = {
   unmatched: "We can’t match these to your household just now, so this is the full list.",
   checking: "Checking your household map…",
   others: "Changes that don’t match your map",
-  affects: "Affects",
+  why: "Why you’re seeing this",
   changed: "What changed",
   planned: "What’s planned",
   means: "What it means for you",
