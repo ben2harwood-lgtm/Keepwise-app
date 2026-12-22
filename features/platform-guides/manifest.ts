@@ -12,7 +12,8 @@ export const manifest = {
   evidenceMethod: "Dated provider guidance and household choices made on this page.",
   limitations: ["Menu and account coverage varies. The preview has no new device test results.", "Choices and check marks last until the page closes or reloads."],
   sourceIds: ["roblox-uk-age", "roblox-parent-controls", "roblox-chat", "roblox-account", "epic-parent-controls", "epic-cabined", "epic-account", "ncsc-device-updates", "ncsc-device-basics", "ncsc-travel-connections"],
-  reviewStatus: "draft",
+  // Withdrawn 21 Dec 2026 (focused release): replaced by /library/platforms, which renders the same PlatformExplorer.
+  reviewStatus: "withdrawn",
   release: "dark",
   dependencies: [],
   supportOwner: "KeepWise",

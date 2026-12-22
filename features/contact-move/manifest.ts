@@ -15,7 +15,8 @@ export const manifest = {
     "Your rehearsal choices stay in this browser. Accounts, messages and settings are outside the preview.",
   ],
   sourceIds: ["h13-google-recovery-phone"],
-  reviewStatus: "draft",
+  // Withdrawn 21 Dec 2026 (focused release): replaced by recovery-map (held), as its what-if-this-moves scenario.
+  reviewStatus: "withdrawn",
   release: "dark",
   dependencies: ["KW107"],
   supportOwner: "Household programme",

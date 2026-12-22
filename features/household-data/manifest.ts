@@ -12,7 +12,8 @@ export const manifest = {
   evidenceMethod: "Reads the browser’s own saved choices through registered readers.",
   limitations: ["Your account, payments and copies elsewhere are outside this browser’s data controls."],
   sourceIds: [],
-  reviewStatus: "draft",
+  // Withdrawn 21 Dec 2026 (focused release): replaced by /library/household, which renders the same HouseholdWithSlices.
+  reviewStatus: "withdrawn",
   release: "dark",
   dependencies: [],
   supportOwner: "KeepWise",

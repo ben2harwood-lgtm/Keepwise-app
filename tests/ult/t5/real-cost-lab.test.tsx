@@ -112,3 +112,12 @@ it("exposes labelled controls and the initial calculations in rendered HTML", ()
   expect(rendered).toContain("£6.98");
   expect(rendered).toContain("£14.97");
 });
+
+it("is held by an adult and says so before the first control", async () => {
+  expect(manifest.audience).toEqual(["adult"]);
+  const { default: RealCostLabScreen } = await import("../../../features/real-cost-lab/ui");
+  const html = renderToStaticMarkup(<RealCostLabScreen />);
+  const line = html.indexOf("An adult runs this with a young person.");
+  expect(line).toBeGreaterThanOrEqual(0);
+  expect(line).toBeLessThan(html.indexOf("<select"));
+});

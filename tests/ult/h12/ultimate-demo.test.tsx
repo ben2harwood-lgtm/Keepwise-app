@@ -14,11 +14,13 @@ afterEach(() => { vi.unstubAllGlobals(); });
 const released = { ...manifest, id: "KW027", slug: "released-example", title: "Released example",
   reviewStatus: "published", release: "enabled", sourceIds: ["example-source"] } as const;
 const capability = parseCapabilityManifest(released)!;
+// The demo manifest is withdrawn (folded into household-home); a draft copy exercises the availability rules.
+const draft = { ...manifest, reviewStatus: "draft" as const };
 
 describe("fictional household and availability", () => {
-  it("declares one dark draft registration tied to the family programme", () => {
+  it("stays a dark, withdrawn registration tied to the family programme", () => {
     expect(parseCapabilityManifest(manifest)).toEqual(manifest);
-    expect(manifest).toMatchObject({ id: "KW002", dependencies: ["KW001"], reviewStatus: "draft", release: "dark" });
+    expect(manifest).toMatchObject({ id: "KW002", dependencies: ["KW001"], reviewStatus: "withdrawn", release: "dark" });
   });
 
   it("advances and resets fictional next actions without accessing a user browser", () => {
@@ -39,7 +41,7 @@ describe("fictional household and availability", () => {
 
   it("treats public flags as configuration and keeps held or withdrawn information out", () => {
     const current = getAvailability([
-      manifest, capability, { ...capability, id: "KW028", title: "Held title", reviewStatus: "held" },
+      draft, capability, { ...capability, id: "KW028", title: "Held title", reviewStatus: "held" },
       { ...capability, id: "KW029", title: "Withdrawn title", reviewStatus: "withdrawn" },
     ]);
     expect(current.capabilities).toEqual([
@@ -54,10 +56,10 @@ describe("fictional household and availability", () => {
 
   it("links an enabled, published manifest only when its actual route is configured", () => {
     const open = (path: string) => path === "/library/x/released-example";
-    expect(getAvailability([capability, manifest], { launchPath: open }).capabilities[0]).toMatchObject({
+    expect(getAvailability([capability, draft], { launchPath: open }).capabilities[0]).toMatchObject({
       state: "Included in launch configuration", href: "/library/x/released-example",
     });
-    expect(getAvailability([capability, manifest], { launchPath: open }).capabilities[1].href).toBeUndefined();
+    expect(getAvailability([capability, draft], { launchPath: open }).capabilities[1].href).toBeUndefined();
   });
 
   it("keeps approved-but-switched-off content apart from drafts, and never calls it available", () => {
@@ -71,7 +73,7 @@ describe("fictional household and availability", () => {
 
   it("links browsable preview routes while still excluding held and withdrawn capabilities", () => {
     const preview = getAvailability([
-      manifest, { ...capability, reviewStatus: "held" }, { ...capability, reviewStatus: "withdrawn" },
+      draft, { ...capability, reviewStatus: "held" }, { ...capability, reviewStatus: "withdrawn" },
     ], { preview: true });
     expect(preview.capabilities).toEqual([
       { id: "KW002", title: manifest.title, state: "Preview", href: "/library/x/ultimate-demo" },
