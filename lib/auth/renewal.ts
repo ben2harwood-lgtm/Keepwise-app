@@ -87,8 +87,10 @@ export async function renewSession(renew: string, env = process.env, now = Date.
     const target = new URL("/auth/v1/token?grant_type=refresh_token", url);
     const local = env.NODE_ENV !== "production" && ["localhost", "127.0.0.1", "[::1]"].includes(target.hostname);
     if (target.protocol !== "https:" && !local) return { status: "unavailable" };
+    // Never follow a redirect with a token. Cloudflare refuses the "error" setting, so a redirect comes back as a 3xx,
+    // which is not ok (tests/worker/outbound.test.ts).
     const response = await fetch(target, {
-      method: "POST", cache: "no-store", redirect: "error", signal: AbortSignal.timeout(RENEW_TIMEOUT_MS),
+      method: "POST", cache: "no-store", redirect: "manual", signal: AbortSignal.timeout(RENEW_TIMEOUT_MS),
       headers: { apikey: key, "Content-Type": "application/json" }, body: JSON.stringify({ refresh_token: renew }),
     });
     if (!response.ok) return { status: [400, 401, 403, 404, 422].includes(response.status) ? "ended" : "unavailable" };
@@ -102,7 +104,7 @@ export async function renewSession(renew: string, env = process.env, now = Date.
     if (sessionSeconds <= 0 || keepSeconds <= 0) {
       // The provider has just renewed a sign-in that is over here, so end it there too.
       await fetch(new URL("/auth/v1/logout?scope=local", url), {
-        method: "POST", cache: "no-store", redirect: "error", signal: AbortSignal.timeout(RENEW_TIMEOUT_MS),
+        method: "POST", cache: "no-store", redirect: "manual", signal: AbortSignal.timeout(RENEW_TIMEOUT_MS),
         headers: { apikey: key, Authorization: `Bearer ${body.access_token}` },
       }).catch(() => null);
       return { status: "ended" };
