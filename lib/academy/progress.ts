@@ -6,7 +6,7 @@
  * Written only when someone presses "Mark this activity done".
  */
 import { readRecord, oneOf, validDay } from "../../contracts/primitives";
-import { TRACKS } from "./tracks";
+import { ACTIVITY_IDS } from "./activity-ids";
 
 export const ACADEMY_SLICE = "academy-progress";
 export const MAX_ACADEMY_CHARS = 7800;
@@ -14,7 +14,7 @@ export type AcademyProgress = { version: 1; done: Record<string, string> };
 export const EMPTY_ACADEMY: AcademyProgress = { version: 1, done: {} };
 
 /** "<track>/<activity>" for every activity that exists. */
-export const ACTIVITY_KEYS: readonly string[] = TRACKS.flatMap((t) => t.activities.map((a) => `${t.id}/${a.id}`));
+export const ACTIVITY_KEYS: readonly string[] = Object.entries(ACTIVITY_IDS).flatMap(([track, ids]) => ids.map((id) => `${track}/${id}`));
 
 export function readAcademyProgress(value: unknown): AcademyProgress | null {
   const stored = readRecord<AcademyProgress>(value, {

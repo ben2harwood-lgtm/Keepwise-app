@@ -4,13 +4,27 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 vi.mock("../lib/access", () => ({ getCurrentUser: vi.fn(async () => null) }));
 import { LibraryLockedView } from "../components/LibraryLocked";
+import { salesShown } from "../lib/release";
 import { offer } from "../lib/offer";
 
 const text = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/&#x27;|&apos;/g, "'").replace(/\s+/g, " ");
 
 describe("KW-A8 locked library view", () => {
-  const signedOut = renderToStaticMarkup(<LibraryLockedView email={null} />);
-  const signedIn = renderToStaticMarkup(<LibraryLockedView email="adult@example.test" />);
+  const signedOut = renderToStaticMarkup(<LibraryLockedView sales={salesShown()} email={null} />);
+  const signedIn = renderToStaticMarkup(<LibraryLockedView sales={salesShown()} email="adult@example.test" />);
+
+  it("r0m keeps sign-in, account and safety links without selling or renewing", () => {
+    vi.stubEnv("KEEPWISE_RELEASE", "r0m");
+    try {
+      const guest = renderToStaticMarkup(<LibraryLockedView sales={salesShown()} email={null} />);
+      const adult = renderToStaticMarkup(<LibraryLockedView sales={salesShown()} email="adult@example.test" />);
+      const expired = renderToStaticMarkup(<LibraryLockedView sales={salesShown()} email="adult@example.test" standing="ended" />);
+      expect(guest).toContain('href="/sign-in?next=/library"');
+      expect(adult).toContain('href="/account"');
+      for (const html of [guest, adult]) expect(html).toContain(offer.boundary);
+      expect(guest + adult + expired).not.toMatch(/href="\/checkout\/|£/);
+    } finally { vi.unstubAllEnvs(); }
+  });
 
   it("signed out: a sign-in link and the buy box", () => {
     expect(signedOut).toContain('href="/sign-in?next=/library"');
@@ -24,10 +38,10 @@ describe("KW-A8 locked library view", () => {
     expect(signedIn).not.toContain('href="/sign-in');
   });
   it("only a signed-in adult with the explicit return marker sees payment confirmation, with no content", () => {
-    const confirming = renderToStaticMarkup(<LibraryLockedView email="adult@example.test" returned />);
+    const confirming = renderToStaticMarkup(<LibraryLockedView sales={salesShown()} email="adult@example.test" returned />);
     expect(text(confirming)).toContain("We are confirming your payment. This page opens as soon as it is confirmed; reload in a moment.");
     expect(confirming).not.toMatch(/href="\/library\//);
-    expect(text(renderToStaticMarkup(<LibraryLockedView email={null} returned />))).not.toContain("We are confirming");
+    expect(text(renderToStaticMarkup(<LibraryLockedView sales={salesShown()} email={null} returned />))).not.toContain("We are confirming");
     expect(text(signedIn)).not.toContain("We are confirming");
   });
   it("uses the membership wording, keeps the boundary line, and shows no member content", () => {

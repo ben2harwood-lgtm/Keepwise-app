@@ -67,7 +67,7 @@ describe("off-launch content safety wording", () => {
 
   it("keeps the offline emergency card free of any request to copy the image", () => {
     const offline = read("mobile/www/emergency.html");
-    const warning = "Do not save, screenshot, copy, download, forward, or ask a child to resend a nude or sexual image of an under-18.";
+    const warning = "Do not save, screenshot, copy, download, forward, or ask a child to resend a nude or sexual image or video of an under-18.";
     expect(offline).toContain(warning);
     expect(offline.split(warning).join("")).not.toMatch(/screenshot|save the image|forward the image/i);
   });

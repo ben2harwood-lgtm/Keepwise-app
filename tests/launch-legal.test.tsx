@@ -6,11 +6,15 @@ import { parseEnv } from "node:util";
 import { SiteHeader } from "../components/SiteHeader";
 import { companyDisclosure } from "./helpers/company";
 import { configureTestSales } from "./setup/legal-sales";
+// Describes the legal pages as they will be once the sharing pull request lifts the hold (lib/sync/held.ts).
+vi.mock("../lib/sync/held", () => ({ sharingHeld: () => false }));
 
 const verified = vi.hoisted(() => ({ value: true }));
-const account = vi.hoisted(() => ({ session: vi.fn(), purchases: vi.fn() }));
+const account = vi.hoisted(() => ({ session: vi.fn(), purchases: vi.fn(), subscriptions: vi.fn() }));
 vi.mock("../lib/auth/session", () => ({ getAdultSession: account.session }));
-vi.mock("../lib/db", () => ({ getDb: () => ({}) }));
+vi.mock("../lib/db", () => ({ getDb: () => ({ from: (table: string) => ({ select: () => ({ eq: async (column: string, id: string) => {
+  return table === "billing_subscriptions" ? account.subscriptions(column, id) : { data: null, error: { message: "unavailable" } };
+} }) }) }) }));
 vi.mock("../lib/billing/account", () => ({ accountPurchases: account.purchases }));
 vi.mock("../lib/privacy-verification", async (original) => {
   const actual = await original<typeof import("../lib/privacy-verification")>();
@@ -18,7 +22,7 @@ vi.mock("../lib/privacy-verification", async (original) => {
     ...actual.PRIVACY_VERIFICATION, checkedOn: "2026-12-12", checkedBy: "fixture",
     cloudflareLogsOff: "dashboard", cloudflareRetentionTerms: "private evidence", cloudflareRetentionDays: 14,
     transfers: { cloudflare: "United States under the UK Extension to the EU-US Data Privacy Framework",
-      stripe: "UK Addendum", databaseAndSignIn: "UK Addendum", emailSender: "UK Addendum" },
+      stripe: "UK Addendum", databaseAndSignIn: "UK Addendum", emailSender: "UK Addendum for the mail provider" },
     accountRetention: "monthly job", paymentRecordRetention: "yearly purge",
   };
   return { ...actual, get PRIVACY_VERIFICATION() { return verified.value ? full : actual.PRIVACY_VERIFICATION; } };
@@ -34,6 +38,7 @@ const text = (html: string) => html.replace(/<[^>]*>/g, " ")
 beforeEach(() => {
   account.session.mockReset().mockResolvedValue({ status: "absent", user: null });
   account.purchases.mockReset().mockResolvedValue([]);
+  account.subscriptions.mockReset().mockReturnValue({ data: [], error: null });
 });
 const fixture = () => {
   for (const key of ["KEEPWISE_RELEASE", "KEEPWISE_PREVIEW", "KEEPWISE_STUDY", "LAUNCH_ALL", "SYNC_PAUSED",
@@ -119,7 +124,7 @@ describe("legal notices by release", () => {
     vi.stubEnv("NEXT_PUBLIC_HOSTING_PROVIDER", "Other Host");
     const { privacy } = await notices();
     expect((await import("../lib/legal")).privacyNoticeReady()).toBe(false);
-    expect(privacy).not.toMatch(/Other Host|Cloudflare|request logs|log exports|UK Extension/i);
+    expect(privacy).not.toMatch(/Other Host|Cloudflare|request logs|log exports|UK Extension|UK Addendum for the mail provider/i);
     expect(privacy).toContain("Draft");
     expect(privacy).toContain("not yet confirmed");
   });
@@ -141,6 +146,7 @@ describe("legal notices by release", () => {
   it.each([
     ["paying member", { hasPaidPurchase: true }, []],
     ["household member", { viaHousehold: true, isCurrent: true }, []],
+    ["buyer awaiting access", { hasPaidPurchase: false }, [{ paid_at: "2026-11-01", refunded: false }]],
     ["former buyer", { hasPaidPurchase: false }, [{ paid_at: "2026-11-01", refunded: true }]],
   ] as const)("keeps the terms and payment disclosures for a %s with checkout closed", async (_, access, purchases) => {
     fixture();
@@ -154,6 +160,48 @@ describe("legal notices by release", () => {
     expect(privacy).toContain("Your purchase and membership");
     expect(privacy).toContain("Payment records:");
     expect(privacy).toContain("Stripe");
+  });
+
+  // completeSubscriptionCheckout() verifies the payment and binds the subscription. The first invoice fills in paid_at later.
+  const binding = { id: "row", user_id: "adult", intent_id: "p1", provider_subscription: "sub_1", plan: "family-year",
+    checkout_plan: "family-year", upgrade_invoice: null, status: "active", cancel_at_period_end: false, access_starts: "2026-12-01T12:00:00Z",
+    current_period_end: "2027-12-01T12:00:00Z", ended_at: null, created_at: "2026-12-01T12:00:00Z" };
+  it.each(["incomplete", "active"])("keeps the terms and payment disclosures for a paid buyer awaiting the first invoice (%s)", async status => {
+    fixture();
+    vi.stubEnv("BILLING_MODE", "off");
+    account.session.mockResolvedValue({ status: "authenticated", user: { id: "adult", hasPaidPurchase: false } });
+    account.purchases.mockResolvedValue([{ id: "p1", session_id: "cs_test_first", paid_at: null, refunded: false }]);
+    account.subscriptions.mockReturnValue({ data: [{ ...binding, status }], error: null });
+    const { terms, privacy } = await notices();
+    expect(account.subscriptions).toHaveBeenCalledWith("user_id", "adult");
+    expect(terms).toContain('id="cancellation-form"');
+    expect(terms).toContain("Cancelling and refunds");
+    expect(privacy).toContain("Your purchase and membership");
+    expect(privacy).toContain("Payment records:");
+  });
+
+  it.each([
+    ["another adult's binding", { data: [{ ...binding, user_id: "someone-else" }], error: null }],
+    ["a failed read", { data: null, error: { message: "offline" } }],
+  ])("does not treat %s as this adult's membership", async (_, result) => {
+    fixture();
+    vi.stubEnv("BILLING_MODE", "off");
+    account.session.mockResolvedValue({ status: "authenticated", user: { id: "adult", hasPaidPurchase: false } });
+    account.purchases.mockResolvedValue([{ id: "p1", session_id: "cs_test_first", paid_at: null, refunded: false }]);
+    account.subscriptions.mockReturnValue(result);
+    const { terms, privacy } = await notices();
+    expect(terms).toContain("Checkout is closed");
+    expect(terms + privacy).not.toMatch(/cancellation-form|Your purchase and membership|Stripe/);
+  });
+
+  it.each([null, "cs_test_unpaid"])("keeps an unfinished checkout (%s) out of closed-sale notices", async session_id => {
+    fixture();
+    vi.stubEnv("BILLING_MODE", "off");
+    account.session.mockResolvedValue({ status: "authenticated", user: { id: "adult", hasPaidPurchase: false } });
+    account.purchases.mockResolvedValue([{ session_id, paid_at: null, refunded: false }]);
+    const { terms, privacy } = await notices();
+    expect(terms).toContain("Checkout is closed");
+    expect(terms + privacy).not.toMatch(/renews automatically|cancellation-form|Your purchase and membership|Stripe/);
   });
 
   it("keeps closed sales wording for an account without a purchase record", async () => {
@@ -190,7 +238,7 @@ describe("legal notices by release", () => {
     fixture();
     vi.stubEnv("SYNC_PAUSED", "1");
     expect((await notices()).terms).toContain("only the adult who holds the membership can use it to sign in to the library");
-    vi.stubEnv("LAUNCH_ALL", "1");
+    vi.stubEnv("LAUNCH_ALL", "1"); vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "notice");
     const { terms } = await notices();
     expect(terms).toContain("approved adults in your household");
     expect(terms).not.toContain("only the adult who holds the membership can use it to sign in to the library");
@@ -288,6 +336,18 @@ describe("launch legal settings and copy", () => {
     expect(html).not.toContain("Gift refunds.");
   });
 
+  it("tells a Founding Family what is kept once invitations have opened, and after they stop", async () => {
+    fixture();
+    const { default: PrivacyPage } = await import("../app/privacy/page");
+    expect(renderToStaticMarkup(await PrivacyPage())).not.toContain("Founding Family");
+    for (const state of ["1", "closed"]) {
+    vi.stubEnv("FOUNDING_FAMILIES", state);
+    const open = text(renderToStaticMarkup(await PrivacyPage()));
+    for (const line of ["we also email you for feedback", "any purchase details and any free-year record", "If you join as a Founding Family.", "we record that your account used one", "Replying is optional",
+      "We only quote you with your consent", "We delete your feedback 24 months after your free year ends"]) expect(open).toContain(line);
+    }
+  });
+
   it("renders the drafted sections with fixture settings and price substituted", async ({ onTestFinished }) => {
     fixture();
     // Render the entire draft, including both gated gift paragraphs.
@@ -321,7 +381,7 @@ describe("launch legal settings and copy", () => {
         "[COMPANY NUMBER]": "TEST0001", "[REGISTERED IN]": "Scotland", "[REGISTERED OFFICE]": "2 Example Lane, Test City",
         "[EMAIL]": "support@fixture.example", "[ICO NUMBER]": "FIXTURE-ICO", "[VAT LINE]": "Fixture VAT wording",
         "[HOSTING PROVIDER]": "Cloudflare", "[DATABASE AND SIGN-IN PROVIDER]": "Fixture Data",
-        "[ACCOUNT TRANSFER]": "UK Addendum", "[EMAIL TRANSFER]": "UK Addendum", "[PAYMENT TRANSFER]": "UK Addendum",
+        "[ACCOUNT TRANSFER]": "UK Addendum", "[EMAIL TRANSFER]": "UK Addendum for the mail provider", "[PAYMENT TRANSFER]": "UK Addendum",
         "[EMAIL SENDER]": "Fixture Mail", "£99": gbpPence(expectedPence("family-year")), "£11": gbpPence(expectedPence("family-month")), "£199": gbpPence(expectedPence("plus-year")),
       })) expected = expected.split(key).join(value);
       expect(text(html)).toContain(expected.replace(/\s+/g, " ").trim());

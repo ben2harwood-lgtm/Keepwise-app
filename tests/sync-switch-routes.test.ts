@@ -58,8 +58,9 @@ it("the account page can leave every household, live or paused, same origin and 
   expect(leaveAllHouseholds).toHaveBeenLastCalledWith({}, "adult");
   vi.mocked(leaveAllHouseholds).mockRejectedValueOnce(new Error("sync_unavailable"));
   expect((await leaveCall()).headers.get("location")).toBe("/account?result=held");
+  // Sharing is held off in this build (lib/sync/held.ts), so LAUNCH_ALL alone no longer opens it.
   vi.unstubAllEnvs(); vi.stubEnv("APP_URL", ORIGIN); vi.stubEnv("LAUNCH_ALL", "1");
-  expect((await leaveCall()).headers.get("location")).toBe("/account?result=left");
+  expect((await leaveCall()).status).toBe(404);
 });
 
 it("household library access is looked up only while sharing is live (same switch as the API and legal pages)", () => {
@@ -70,7 +71,7 @@ it("household library access is looked up only while sharing is live (same switc
 
 it("middleware lets /api/sync through while paused (leave only), and not when off, on the preview site or R0", async () => {
   const { NextRequest } = await import("next/server");
-  const { middleware } = await import("../middleware");
+  const { serve: middleware } = await import("../middleware");
   const status = (env: Record<string, string>) => {
     vi.unstubAllEnvs(); for (const [k, v] of Object.entries(env)) vi.stubEnv(k, v);
     const response = middleware(new NextRequest(`${ORIGIN}/api/sync`, { method: "POST" }));

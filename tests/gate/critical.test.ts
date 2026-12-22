@@ -53,12 +53,13 @@ it("keeps the signed-out R1 privacy notice free of the member stack's seller set
   expect(env).toEqual({ ...keys, BILLING_MODE: "off", SUPABASE_URL: "https://127.0.0.1:3102", NODE_EXTRA_CA_CERTS: "fixture.pem" });
 });
 
-it.each(["r0", "r1"])("walks the %s sitemap and checks the right exclusions", release => {
+it.each(["r0", "r0m", "r1"])("walks the %s sitemap and checks the right exclusions", release => {
   const { open, closed } = releaseWalk(release, { ...flags, KEEPWISE_RELEASE: release }, manifest);
   expect(open).toEqual(expect.arrayContaining([...sitemapPaths(release === "r1"), "/plan"]));
   expect(closed).toEqual(expect.arrayContaining(["/course", "/library/academy", "/family-pact"]));
   expect(open.filter(path => closed.includes(path))).toEqual([]);
-  expect(release === "r0" ? closed : open).toEqual(expect.arrayContaining(["/pricing", "/checkout/system", "/sign-in"]));
+  expect(release === "r1" ? open : closed).toEqual(expect.arrayContaining(["/pricing", "/checkout/system", "/gift"]));
+  expect(release === "r0" ? closed : open).toEqual(expect.arrayContaining(["/sign-in"]));
   expect(open).not.toContain("/request-check");
 });
 

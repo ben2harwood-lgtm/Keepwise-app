@@ -75,7 +75,7 @@ describe("calendar reminders", () => {
 
   it("declares a dark draft and renders labelled controls", () => {
     expect(parseCapabilityManifest(manifest)).toMatchObject({
-      id: "KW134", slug: "calendar-reminders", reviewStatus: "draft", release: "dark", dependencies: ["KW001"],
+      id: "KW134", slug: "calendar-reminders", reviewStatus: "withdrawn", release: "dark", dependencies: ["KW001"],
     });
     const markup = renderToStaticMarkup(createElement(CalendarReminderPreview));
     expect(markup).toContain("<label>Date <input type=\"date\"");

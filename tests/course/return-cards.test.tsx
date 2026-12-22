@@ -1,6 +1,6 @@
 import React from "react";
 import { NextRequest } from "next/server";
-import { middleware } from "../../middleware";
+import { serve as middleware } from "../../middleware";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, expect, it, vi } from "vitest";
 import SessionPage from "../../app/course/[session]/draft";
@@ -38,8 +38,8 @@ it("ships no return messages or paper extras by default", async () => {
       // Direct component rendering bypasses middleware and includes the held practice disclosure.
       const held = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "").replace(/<[^>]*>/g, " ");
       expect(checkRenderedClaims(path, held, claims)).toContainEqual(expect.stringContaining("CLM-171 is pending-ben"));
-      // Sessions 5, 8 and 9 carry their own pending claims (CLM-2700 to 2702, CLM-8417, CLM-2750, and the 20 Dec audit and Astra review lines CLM-2933 to 3003), and education-rigour wording (owners KW-EDU-*) is registered pending-ben; both stay held by the same middleware. CLM-232 (the full course copy) and CLM-2628 show up because the check also reads each claim's scenes. CLM-2014 is the scam checker's pending heading "Do this now" (PR 312), inside the course's "Already happened? Do this now." Remove 2014 from this list once CLM-2014 is approved.
-      const pendingEdu = (problem: string) => claims.some((c) => (/^KW-EDU/.test(c.owner) || c.sources.includes("components/course/two-part.ts") || /^CLM-(232|2628|270[0-2]|2750|2627|293[3-9]|294[0-9]|296[1-9]|29[7-9][0-9]|30[0-4][0-9]|3050|3059|30[6-9][0-9]|312[1-9]|31[3-4][0-9]|6[0-3][0-9][0-9]|84[0-8][0-9]|349-[0-9]{3}|2014)$/.test(c.id)) && problem.includes(`${c.id} is pending-ben`));
+      // Sessions 5, 8 and 9 carry their own pending claims (CLM-2700 to 2702, CLM-8417, CLM-2750, and the 20 Dec audit and Astra review lines CLM-2933 to 3003), and education-rigour wording (owners KW-EDU-*) is registered pending-ben; both stay held by the same middleware. CLM-232 (the full course copy) and CLM-2628 show up because the check also reads each claim's scenes. CLM-2014 is the scam checker's pending heading "Do this now" (PR 312), inside the course's "Already happened? Do this now." CLM-3484 "Requested" and CLM-6439 "Pretend only." are member tools' own pending labels (PR 384) that the course text also contains. Remove each from this list once it is approved.
+      const pendingEdu = (problem: string) => claims.some((c) => (/^KW-EDU/.test(c.owner) || c.sources.includes("components/course/two-part.ts") || /^CLM-(232|2628|270[0-2]|2750|2627|293[3-9]|294[0-9]|296[1-9]|29[7-9][0-9]|30[0-4][0-9]|3050|3059|30[6-9][0-9]|312[1-9]|31[3-4][0-9]|6[0-3][0-9][0-9]|84[0-8][0-9]|349-[0-9]{3}|2014|3484|6439)$/.test(c.id)) && problem.includes(`${c.id} is pending-ben`));
       expect(checkRenderedClaims(path, held, claims).filter((p) => !pendingEdu(p))).toEqual(checkRenderedClaims(path, PRACTICE, claims));
       const response = middleware(new NextRequest("https://example.test" + path));
       expect(response.status).toBe(404);
@@ -64,7 +64,8 @@ it("serves three distinct choices per habit, with the same cards and separate fe
     expect(playerIn(await SessionPage({ params }))?.props.returnCards).toEqual(cards);
     const paper = renderToStaticMarkup(await PaperPage({ params })).split('id="return-cards"')[1];
     // Each card's own wording is registered pending-ben (Astra round 2, item 22) and stays held with the switch.
-    const ownCard = (problem: string) => claims.some(c => (c.sources.includes("components/course/return-cards.ts") || (c.id !== "CLM-175" && (c.sources.includes("app/course/[session]/paper/draft.tsx") || c.sources.includes("components/course/recovery.ts")))) && problem.includes(`${c.id} is pending-ben`));
+    // CLM-6439 "Pretend only." is a member tool's pending label (PR 384) that the course's own TOOL_CHECK line contains. Remove it once approved.
+    const ownCard = (problem: string) => claims.some(c => (c.id === "CLM-6439" || c.sources.includes("components/course/return-cards.ts") || (c.id !== "CLM-175" && (c.sources.includes("app/course/[session]/paper/draft.tsx") || c.sources.includes("components/course/recovery.ts")))) && problem.includes(`${c.id} is pending-ben`));
     expect(checkRenderedClaims("/course/" + id + "/paper", paper.replace(/<[^>]*>/g, " "), claims).filter(p => !ownCard(p)))
       .toEqual([expect.stringContaining("CLM-175 is pending-ben")]);
     const [questions, answers] = paper.split("Answers for the adult · Another message");

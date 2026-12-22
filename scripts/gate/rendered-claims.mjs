@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { chromium } from "playwright-core";
-import { serialiseChoices, STORAGE_KEY } from "../../lib/first-phone/choices.ts";
+import { serialiseKeptChoices, STORAGE_KEY } from "../../lib/first-phone/choices.ts";
 import { isLaunchPath } from "../../lib/launch.ts";
 import { claimText } from "../approved-wording.mjs";
 import { checkRegister } from "../claims-check.mjs";
@@ -102,7 +102,7 @@ export async function checkPage(page, base, route, claims) {
   const url = new URL(route, base);
   // Without saved answers /plan sends visitors back to /start. Use the fictional /sample pairing.
   if (route === "/plan") {
-    const answers = serialiseChoices({ ageBand: "11-12", childPhone: "android", parentPhone: "iphone", apps: [] });
+    const answers = serialiseKeptChoices({ ageBand: "11-12", childPhone: "android", parentPhone: "iphone", apps: [] });
     await page.addInitScript(({ key, answers }) => localStorage.setItem(key, answers), { key: STORAGE_KEY, answers });
   }
   const response = await page.goto(url.href, { waitUntil: "networkidle" });

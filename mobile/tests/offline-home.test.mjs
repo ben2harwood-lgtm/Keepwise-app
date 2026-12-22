@@ -107,6 +107,8 @@ test("web links disappear offline or when connectivity is unknown and recover on
 test("the offline deletion page uses the website payment retention policy", async () => {
   const { PAYMENT_RETENTION } = await import("../../lib/payment-retention.ts");
   assert.ok(read("account-deletion.html").includes(PAYMENT_RETENTION));
+  const { DELETION_COPIES } = await import("../../lib/deletion-copies.ts");
+  assert.ok(read("account-deletion.html").includes(DELETION_COPIES));
 });
 
 test("submission blocker 1 requires the privacy notice to be out of draft", () => {

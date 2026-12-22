@@ -3,7 +3,8 @@
 import React, { useEffect, useRef, useState, type PointerEvent } from "react";
 import { ResultCard } from "../../_kit/result";
 import { PhotoError, type PhotoInfo } from "../logic/image-file";
-import { contains, drawRaster, exportRaster, MAX_REDACTIONS, type Rect } from "../logic/raster";
+import { contains, drawRaster, MAX_REDACTIONS, type Rect } from "../logic/raster";
+import { clipCovers, compilePhoto } from "../logic/verify";
 import styles from "./photo.module.css";
 
 const fields = [
@@ -33,6 +34,7 @@ export function PhotoEditor({ image, info }: { image: ImageBitmap; info: PhotoIn
   const [error, setError] = useState("");
   const [previewError, setPreviewError] = useState(false);
   const [output, setOutput] = useState("");
+  const [reviewed, setReviewed] = useState(false);
   const lease = useRef("");
   const revision = useRef(0);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -54,6 +56,7 @@ export function PhotoEditor({ image, info }: { image: ImageBitmap; info: PhotoIn
     releaseOutput();
     setOutput("");
     setError("");
+    setReviewed(false);
     setSelection(next);
   }
 
@@ -105,21 +108,22 @@ export function PhotoEditor({ image, info }: { image: ImageBitmap; info: PhotoIn
   }
 
   async function prepareCopy() {
-    if (!canvas.current || hasSelection || previewError) return;
+    if (!reviewed || hasSelection || previewError) return;
     releaseOutput();
     setOutput("");
     setError("");
     setEncoding(true);
     const request = revision.current;
     try {
-      const copy = await exportRaster(canvas.current);
+      // Render a fresh copy, reopen it and compare its pixels, covered areas and chunks before offering it.
+      const copy = await compilePhoto(image, crop, redactions);
       if (request === revision.current) {
         lease.current = URL.createObjectURL(copy);
         setOutput(lease.current);
       }
     } catch (failure) {
       if (request === revision.current) {
-        setError(failure instanceof PhotoError ? failure.message : "This browser could not prepare a PNG copy.");
+        setError(failure instanceof PhotoError ? failure.message : "The new copy could not be checked. Try a smaller image or different edits.");
       }
     } finally {
       if (request === revision.current) setEncoding(false);
@@ -178,19 +182,20 @@ export function PhotoEditor({ image, info }: { image: ImageBitmap; info: PhotoIn
           </label>)}
         </div>
         <div className={styles.actions}>
-          <button type="button" disabled={!validSelection} onClick={() => {
+          <button type="button" className="button button-secondary" disabled={!validSelection} onClick={() => {
             setCrop(selected);
+            setRedactions(clipCovers(selected, redactions));
             changeSelection(emptySelection);
           }}>Crop to selection</button>
-          <button type="button" disabled={!validSelection || redactions.length === MAX_REDACTIONS}
+          <button type="button" className="button button-secondary" disabled={!validSelection || redactions.length === MAX_REDACTIONS}
             onClick={() => {
               setRedactions([...redactions, selected]);
               changeSelection(emptySelection);
             }}>Cover selected area</button>
-          <button type="button" disabled={!hasSelection} onClick={() => changeSelection(emptySelection)}>
+          <button type="button" className="button button-secondary" disabled={!hasSelection} onClick={() => changeSelection(emptySelection)}>
             Clear selection
           </button>
-          <button type="button" disabled={!redactions.length && crop.width === image.width && crop.height === image.height}
+          <button type="button" className="button button-secondary" disabled={!redactions.length && crop.width === image.width && crop.height === image.height}
             onClick={() => {
               setCrop(fullImage);
               setRedactions([]);
@@ -198,6 +203,15 @@ export function PhotoEditor({ image, info }: { image: ImageBitmap; info: PhotoIn
             }}>Reset edits</button>
         </div>
       </fieldset>
+      {redactions.length > 0 && <ul className={styles.covers}>
+        {redactions.map((rect, index) => <li key={index}>
+          <span>Cover {index + 1} at {rect.x - crop.x}, {rect.y - crop.y} ({rect.width} × {rect.height} pixels)</span>
+          <button type="button" className="button button-secondary" disabled={encoding} onClick={() => {
+            setRedactions(redactions.filter((_, i) => i !== index));
+            changeSelection(emptySelection);
+          }}>Remove cover {index + 1}</button>
+        </li>)}
+      </ul>}
       {redactions.length === MAX_REDACTIONS && <p>20 areas are covered. You can still crop the picture or reset the edits.</p>}
       {hasSelection && <p>{validSelection
         ? "Crop to the selection, cover it, or clear the selection before preparing a copy."
@@ -211,18 +225,31 @@ export function PhotoEditor({ image, info }: { image: ImageBitmap; info: PhotoIn
         <li>Check who can see or forward the post and what the caption, location tag or other photos reveal.</li>
       </ul>
       <p>These are checks for you to make. Identifying clues can remain in the picture or be added when you share it.</p>
-      <button type="button" disabled={encoding || hasSelection || previewError || Boolean(output)}
-        onClick={() => void prepareCopy()}>{encoding ? "Preparing PNG copy…" : "Prepare PNG copy"}</button>
+      <label className={styles.option}>
+        <input type="checkbox" checked={reviewed} disabled={encoding || hasSelection || previewError} onChange={(event) => {
+          const checked = event.currentTarget.checked;
+          releaseOutput();
+          setOutput("");
+          setError("");
+          setReviewed(checked);
+        }} />
+        I have looked at the edited picture
+      </label>
+      <button type="button" className="button button-primary" disabled={!reviewed || encoding || hasSelection || previewError || Boolean(output)}
+        onClick={() => void prepareCopy()}>{encoding ? "Checking the new PNG copy…" : "Prepare and check PNG copy"}</button>
       {error && <p role="alert">{error}</p>}
       {output && <>
-        <p role="status">PNG copy ready to download.</p>
+        <p role="status">PNG copy checked and ready to download.</p>
         <ResultCard
           headingLevel={3}
-          title="PNG copy ready"
-          examined="The dimensions and image-data chunks of the new PNG."
-          observations={[{ id: "png-copy", text: "Only image-data chunks and their required headers were kept.", mode: "observed-test", name: "this tab" }]}
+          title="PNG copy checked"
+          examined="The new PNG, reopened in this tab: its size, pixels, covered areas and file chunks."
+          observations={[
+            { id: "png-pixels", text: "The reopened copy matched the edited preview, and every covered area was solid black.", mode: "observed-test", name: "this tab" },
+            { id: "png-chunks", text: "Only image-data chunks and their required headers were kept.", mode: "observed-test", name: "this tab" },
+          ]}
           unknown="The remaining pixels may still reveal identifying details."
-          next={<a href={output} download="photo-copy.png">Download PNG copy</a>}
+          next={<><a className="button button-primary" href={output} download="photo-copy.png">Download PNG copy</a> The original file stays as it was.</>}
         />
       </>}
     </section>

@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import matter from "gray-matter";
 import type { CapabilityManifest } from "../../contracts/capability";
+import { parseFrontmatter } from "../../lib/frontmatter";
 import { isLaunchPath } from "../../lib/launch";
 import { getPlatformCatalogue } from "../../lib/catalogue";
 import { getAddedGuides, getCourses, getTools } from "../../lib/member/content";
@@ -42,8 +42,8 @@ export function buildSearchIndex({ manifest, guides, courses, tools }: Sources, 
     if (!launchPath(href)) continue;
     for (const [index, lesson] of course.lessons.entries()) {
       if (!legacyVisible(lesson)) continue;
-      // The existing course player has no individual lesson URL; its visible tabs use these titles.
-      entries.push({ id: `lesson:${course.id}:${index}`, kind: "lesson", title: lesson.title, href,
+      // The course player opens the lesson named in the fragment (components/MemberCourse.tsx, lessonFromHash).
+      entries.push({ id: `lesson:${course.id}:${index}`, kind: "lesson", title: lesson.title, href: `${href}#lesson-${index + 1}`,
         context: course.title, terms: [course.summary] });
     }
   }
@@ -73,7 +73,7 @@ function visibleGuides(): LegacyGuide[] {
     } else {
       try {
         const file = path.join(process.cwd(), "content", "platforms", `${guide.slug}.mdx`);
-        const { data } = matter(readFileSync(file, "utf8"));
+        const { data } = parseFrontmatter(readFileSync(file, "utf8"));
         if (data.slug !== guide.slug || data.type !== "platform" || !legacyVisible(data)) return [];
       } catch {
         return [];

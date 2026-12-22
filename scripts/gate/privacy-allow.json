@@ -1,6 +1,8 @@
 {
   "$comment": "Privacy guard approved list (scripts/gate/privacy-guard.mjs). Every network call, browser storage key, cookie and analytics event the app code makes must be listed with a reason. Adding or changing an entry is Tier 2 (security and privacy): a second model reviews it before merge. Entries present on 6 Dec 2026 were recorded as the starting list in the gate PR.",
   "network": {
+    "<dynamic new URL(\"/auth/v1/logout?scope=local\", url)> in lib/auth/renewal.ts": "Server only: the same Supabase sign-in service, to end a sign-in whose 30 days are over.",
+    "<dynamic target> in lib/auth/renewal.ts": "Server only: our own Supabase sign-in service (SUPABASE_URL, https), to renew a kept sign-in. Sends the renewal token and nothing else.",
     "${…}/local-billing/pay": "Local test billing stub (scripts/local-stack); never a live payment.",
     "${…}/local-billing/refund": "Local test billing stub (scripts/local-stack); never a live payment.",
     "${…}/local-billing/refund-confirm": "Local test billing stub (scripts/local-stack); never a live payment.",
@@ -9,6 +11,7 @@
     "/api/account/membership": "Account page membership forms (cancel or resume renewal, refund and end) post to our own route, which calls Stripe server-side.",
     "/api/account/refund": "Account page refund request form (our own route).",
     "/api/billing/checkout": "Checkout form posts to our own billing route, which hands over to Stripe.",
+    "/api/billing/founding": "Founding Families invitation page (/founding, off unless FOUNDING_FAMILIES=1) posts the invitation code to our own route, which stores only its hash and opens a free 12-month window. No payment, no third party.",
     "/api/billing/gift": "Gift forms post to our own billing route for checkout, code issue, replacement, redemption and refunds. Stripe calls for checkout and refunds run server-side.",
     "/api/billing/local": "Local test billing stub form (scripts/local-stack); never a live payment.",
     "/api/concierge": "Concierge enquiry form posts to our own API.",
@@ -23,6 +26,7 @@
     "/auth/delete-account": "Account deletion form (our own route).",
     "/auth/request": "Sign-in email request form (our own route).",
     "/auth/sign-out": "Sign-out form (our own route).",
+    "/auth/sign-out-everywhere": "Account page form (our own route): ends every sign-in this adult has, at the sign-in provider.",
     "<dynamic <media src> (DOM) media.audioUrl> in components/GuidanceAudio.tsx": "Guidance audio Retry button reloads the same audio. media.audioUrl is a data: URI built in lib/media-manifest.ts, and the button only sets it when it starts with data:audio/ (runtime check), so nothing leaves the site.",
     "<dynamic input> in lib/auth/session.ts": "Supabase auth client fetch wrapper (adds no-store and a timeout); server side.",
     "https://api.resend.com/emails": "Server-side email sending (lib/notices/provider.ts), only when NOTICES_SENDER=resend: sends renewal reminders, the renewal cooling-off notice and opt-in emails. Sends the recipient address and the email; no tracking.",
@@ -38,14 +42,19 @@
   },
   "cookie": {
     "kw_adult_session": "Signed-in adult session (httpOnly).",
+    "kw_adult_renew": "Renews the signed-in session for up to 30 days (httpOnly). Set only when the adult ticks \"Keep me signed in\".",
+    "kw_adult_kept": "A random mark (httpOnly, 30 days at most) set only by a sign-in with \"Keep me signed in\" ticked and removed by signing out. A renewal that crossed the sign-out lacks it, so its cookies are refused. No id or personal data. Notice wording: CLM-5529.",
+    "<dynamic name> in lib/auth/policy.ts": "clearFlow: removal only, of the fixed sign-in step cookies kw_auth_flow, kw_auth_email and kw_auth_keep.",
     "kw_auth_email": "Email held during the sign-in code step only.",
     "kw_auth_flow": "Sign-in flow state during the code step only.",
+    "kw_auth_keep": "Remembers the \"Keep me signed in\" tick during the sign-in step only (ten minutes).",
     "kw_erasure_retry": "Lets a person retry account deletion after a failure."
   },
   "localStorage": {
     "keepwise:member-owner:v1": "One account digest or a pending-clear marker. Used to block reads across account changes and warn other tabs. Removed after sign-out clearing.",
-    "keepwise:member-offline:v1": "Store app only (A4): the same account digest, the end of the offline window the server measured (at most OFFLINE_WINDOW_MS), the time it was checked and the latest time the app has seen, so the household plan reopens offline for the same member after the device lock, and never on a wound-back clock. No download key, email or account id. Written only for a member; removed at sign-out, clearing, or any check that says signed out, expired or no membership.",
-    "<dynamic key> in lib/household/browser-privacy.ts (could be: first-phone:choices:v1, keepwise:course:v1, keepwise:first-phone:v1, keepwise:member-offline:v1, keepwise:member-owner:v1)": "Removal only, restricted to member:* and the three first-phone and course keys after checking sharing.",
+    "keepwise:sign-out-pending:v1": "The time \"Sign out everywhere\" was pressed in this browser, so plans are cleared on the next visit if the answer never arrived. Removed after clearing, or once the sign-out must have failed. No personal data.",
+    "keepwise:member-offline:v1": "Store app only (A4): the same account digest, the end of the offline window the server measured (an hour at most, or 7 days with the \"Keep me signed in\" tick), the time it was checked and the latest time the app has seen, so the household plan reopens offline for the same member after the device lock, and never on a wound-back clock. No download key, email or account id. Written only for a member; removed at sign-out, when \"Sign out everywhere\" is pressed, at clearing, or any check that says signed out, expired or no membership.",
+    "<dynamic key> in lib/household/browser-privacy.ts (could be: first-phone:choices:v1, keepwise:course:v1, keepwise:first-phone:v1, keepwise:member-offline:v1, keepwise:member-owner:v1, keepwise:sign-out-pending:v1)": "Removal only, restricted to member:* and the three first-phone and course keys after checking sharing.",
     "<dynamic key> in lib/member/browser.ts (could be: first-phone:choices:v1, keepwise:first-phone:v1, member:choices:v1, member:slices:v2)": "replaceEntries writes the member keys built in memberEntries; every storage key constant in this file is listed, so a new one changes this entry and needs approval.",
     "first-phone:choices:v1": "First-phone answers kept on the device only (CLM-001).",
     "keepwise:sync-stop": "lib/sync/client.ts: a time and random number changed when sharing is stopped or the household plan is cleared in any tab, so a join, start or recovery still in flight keeps no keys afterwards. No personal data.",

@@ -1,17 +1,19 @@
 import { NextResponse } from "next/server";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { ensureAdultIdentity, identityStore, verifyProviderIdentity } from "./session";
-import { AUTH_HEADERS, cookieOptions, EMAIL_COOKIE, FLOW_COOKIE, SESSION_COOKIE, SESSION_MAX_AGE, tokenExpiry } from "./policy";
+import { AUTH_HEADERS, clearFlow, clearSession, cookieOptions, SESSION_COOKIE, SESSION_MAX_AGE, tokenExpiry } from "./policy";
+import { keepSecondsLeft, KEPT_COOKIE, newKeptMark, RENEW_COOKIE, renewCookieValue } from "./renewal";
 import { ERASURE_COOKIE, erasureReceipt, receiptHash } from "../account-erasure";
 
 export type SignInFailure = "invalid" | "unavailable" | "link-required";
 
 /**
  * Shared end of the emailed link and the emailed code: confirm the requested address, link the adult,
- * and set this browser's session. Returns a failure reason instead of a response when anything is wrong.
+ * and set this browser's session. `renewToken` is passed only when the adult ticked "Keep me signed in". Returns a failure reason instead of a response when anything is wrong.
  */
 export async function completeSignIn(
   client: SupabaseClient, db: SupabaseClient, token: string | undefined, requestedEmail: string, destination: URL,
+  renewToken?: string,
 ): Promise<NextResponse | SignInFailure> {
   if (!token) return "invalid";
   const expiresAt = tokenExpiry(token);
@@ -33,15 +35,18 @@ export async function completeSignIn(
     if (rebound.error) throw error;
     const retry = NextResponse.redirect(new URL("/account/delete?state=retry", destination.origin), { status: 303, headers: AUTH_HEADERS });
     retry.cookies.set(ERASURE_COOKIE, receipt, cookieOptions(3600));
-    retry.cookies.set(SESSION_COOKIE, "", cookieOptions(0));
-    retry.cookies.set(FLOW_COOKIE, "", cookieOptions(0, "/auth"));
-    retry.cookies.set(EMAIL_COOKIE, "", cookieOptions(0, "/auth"));
+    clearSession(retry);
+    clearFlow(retry);
     return retry;
   }
   const response = NextResponse.redirect(destination, { status: 303, headers: AUTH_HEADERS });
   response.cookies.set(SESSION_COOKIE, token, cookieOptions(Math.min(remaining, SESSION_MAX_AGE)));
+  // Always replace the renewal cookie: an earlier tick, or another adult's, must not outlive this sign-in.
+  const keep = renewToken ? keepSecondsLeft(token) : 0;
+  const mark = keep ? newKeptMark() : "";
+  response.cookies.set(RENEW_COOKIE, keep ? renewCookieValue(mark, renewToken!) : "", cookieOptions(keep));
+  response.cookies.set(KEPT_COOKIE, mark, cookieOptions(keep));
   response.cookies.set(ERASURE_COOKIE, "", cookieOptions(0));
-  response.cookies.set(FLOW_COOKIE, "", cookieOptions(0, "/auth"));
-  response.cookies.set(EMAIL_COOKIE, "", cookieOptions(0, "/auth"));
+  clearFlow(response);
   return response;
 }

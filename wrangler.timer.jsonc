@@ -1,0 +1,16 @@
+{
+  // The membership timer (workers/timer/worker.mjs, docs/notices/NOTICES.md "The timer"). Deploy only when paid
+  // membership opens: npx wrangler deploy --config wrangler.timer.jsonc
+  // Secrets (wrangler secret put, same values as the site): NOTICES_JOB_SECRET, RESEND_API_KEY, NOTICES_FROM, and
+  // RETENTION_JOB_SECRET once automatic deletion is switched on. No public address and no logs.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "keepwise-timer",
+  "main": "workers/timer/worker.mjs",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "services": [{ "binding": "APP", "service": "keepwise" }],
+  "vars": { "APP_URL": "https://keepwise.uk" },
+  "triggers": { "crons": ["*/5 * * * *"] }
+}

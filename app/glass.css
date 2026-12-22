@@ -408,6 +408,21 @@ a:hover > .kw-arrow {
   backdrop-filter: var(--kw-glass-blur);
 }
 
+/* Repeated from tokens.css: this file loads later, so .kw-glass above would otherwise put the light
+   surface behind the tinted card's light text. */
+.kw-glass--tinted {
+  background: var(--kw-glass-tinted-bg);
+  color: var(--kw-glass-tinted-text);
+}
+
+/* A tick box label is a sentence to read and agree to, not a field name. */
+label:where(:has(> input[type="checkbox"], > input[type="radio"])) {
+  font-size: var(--kw-text-body);
+  letter-spacing: normal;
+  line-height: 1.5;
+  text-transform: none;
+}
+
 .kw-glass--lift {
   transition: transform var(--kw-duration-slow) var(--kw-ease-spring), box-shadow var(--kw-duration-slow) var(--kw-ease), background var(--kw-duration) var(--kw-ease);
 }

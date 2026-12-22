@@ -5,6 +5,7 @@ import { assemblePlan, type AssembledPlan } from "../lib/blocks/assemble";
 import { renderPlan } from "../lib/blocks/render";
 import { SIGNPOST, signpostHash } from "../lib/signpost";
 import { Mdx } from "../components/Mdx";
+import { precompileMdx } from "./helpers/mdx";
 
 const mocks = vi.hoisted(() => ({ requireLibraryAccess: vi.fn(), examplePlanDocument: vi.fn() }));
 vi.mock("@/lib/guard", () => ({ requireLibraryAccess: mocks.requireLibraryAccess }));
@@ -71,9 +72,8 @@ describe("receipt-only proof in existing rendered sections", () => {
     const source = document.sections.map((s) => `## ${s.title}\n\n${s.markdown}`).join("\n\n");
     expect(source).toContain("### Content receipt");
     expect(source).not.toContain("# Your Household Plan"); // this path omits the top-level header
-    const wrapper = Mdx({ source });
-    const remote = wrapper.props.children as ReactElement;
-    const compiled = await (remote.type as (props: unknown) => Promise<ReactElement>)(remote.props);
+    await precompileMdx(source);
+    const compiled = Mdx({ source }).props.children as ReactElement;
     const html = renderToStaticMarkup(compiled);
     expect(html).toContain("Content receipt");
     expect(html).toContain("action.historical.all");
@@ -88,9 +88,8 @@ describe("receipt-only proof in existing rendered sections", () => {
     const plan = capturedPlan();
     plan.log.blocks[0].sourceFile = '<script>{dangerous()}</script>\n[link](javascript:alert(1))';
     const source = renderPlan(plan).sections.find((s) => s.slot === "footer")!.markdown;
-    const wrapper = Mdx({ source });
-    const remote = wrapper.props.children as ReactElement;
-    const compiled = await (remote.type as (props: unknown) => Promise<ReactElement>)(remote.props);
+    await precompileMdx(source);
+    const compiled = Mdx({ source }).props.children as ReactElement;
     const html = renderToStaticMarkup(compiled);
     expect(html).not.toContain("<script>");
     expect(html).not.toContain('href="javascript:');

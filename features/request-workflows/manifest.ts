@@ -25,7 +25,8 @@ export const manifest = {
     "h3-report-fraud-rental",
     "h3-fca-firm-checker",
   ],
-  reviewStatus: "draft",
+  // Withdrawn 21 Dec 2026 (focused release): replaced by request-check (held), as its how-to-check-it step.
+  reviewStatus: "withdrawn",
   release: "dark",
   dependencies: [],
   supportOwner: "Editorial",

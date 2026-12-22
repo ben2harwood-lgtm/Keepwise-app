@@ -5,7 +5,7 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { GET as manifest } from "../../app/keepwise.webmanifest/route";
 import { GET as script } from "../../app/kw-offline.js/route";
 import { brand } from "../../lib/brand";
-import { middleware } from "../../middleware";
+import { serve as middleware } from "../../middleware";
 
 const origin = "https://family.test";
 const guide = "/guides/first-iphone";

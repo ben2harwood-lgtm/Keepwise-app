@@ -7,7 +7,7 @@ import { POST } from "../app/api/billing/checkout/route";
 vi.mock("../lib/db", () => ({ getDb: vi.fn() }));
 import { getDb } from "../lib/db";
 import { nativeCheckoutSession, nativeTerminalUnpaid, checkoutContext, stripeConfig, renewalSummary } from "../lib/billing/fulfilment";
-vi.mock("../lib/auth/session", () => ({ getAdultSession: vi.fn(async () => ({ status: "authenticated", user: { id: "adult" } })) }));
+vi.mock("../lib/auth/session", () => ({ getAdultSession: vi.fn(async () => ({ status: "authenticated", signedInAt: Math.floor(Date.now() / 1000), user: { id: "adult" } })) }));
 import { getAdultSession } from "../lib/auth/session";
 // Seller details are read once at import; these route tests open the sale gate unless a test closes it.
 const sale = vi.hoisted(() => ({ open: true }));
@@ -262,13 +262,19 @@ describe("native test-mode checkout route and REST adapter (no network)", () => 
     f.price.id = "price_renewal"; f.price.unit_amount = 9900;
     f.session.amount_total = 9900; f.session.amount_subtotal = 9900;
     f.item.amount_total = 9900; f.item.amount_subtotal = 9900;
-    vi.mocked(getAdultSession).mockResolvedValueOnce({ status: "authenticated", expiresAt: Date.now() / 1000 + 600,
+    vi.mocked(getAdultSession).mockResolvedValueOnce({ status: "authenticated", signedInAt: Math.floor(Date.now() / 1000), expiresAt: Date.now() / 1000 + 600,
       user: { ...adult, id: "adult", hasPaidPurchase: true } });
     vi.mocked(getDb).mockReturnValue(f.db); vi.stubGlobal("fetch", f.fetcher);
     expect((await POST(nativePost("stay-current"))).status).toBe(303);
     expect(f.rpc).toHaveBeenCalledWith("kwa8b_create_intent", { context_digest: f.intent.providerContext, subject: "subject", package: "stay-current", provider_price: "price_renewal", amount: 9900 });
     const body = new URLSearchParams(String(f.fetcher.mock.calls.find(([, init]) => init?.method === "POST")![1]?.body));
     expect(body.get("line_items[0][price]")).toBe("price_renewal"); expect(body.get("mode")).toBe("payment");
+  });
+  it.each([Math.floor(Date.now() / 1000) - 3601, undefined])("asks for a new code before paying when the last one was %s", async signedInAt => {
+    nativeEnv(); const f = nativeFixture(); vi.mocked(getDb).mockReturnValue(f.db); vi.stubGlobal("fetch", f.fetcher);
+    vi.mocked(getAdultSession).mockResolvedValueOnce({ status: "authenticated", signedInAt, expiresAt: Date.now() / 1000 + 600, user: { ...adult, id: "adult" } });
+    expect((await POST(nativePost())).headers.get("location")).toBe("/sign-in?reason=pay&next=%2Fcheckout%2Fsystem");
+    expect(f.rpc).not.toHaveBeenCalled(); expect(f.fetcher).not.toHaveBeenCalled();
   });
   it("retries create/bind failure with same provider idempotency key and never redirects before bind", async () => {
     nativeEnv(); const f = nativeFixture(); vi.mocked(getDb).mockReturnValue(f.db); vi.stubGlobal("fetch", f.fetcher);
@@ -680,7 +686,7 @@ describe("KW-A9 rehearsal repairs at the checkout route", () => {
     } finally { vi.useRealTimers(); }
   });
   it("Astra round 4: Stripe's page states the renewal rule, never a date that can go stale after midnight", () => {
-    expect(renewalSummary()).toBe("Your membership starts as soon as you pay. It renews automatically at £99 a year, 365 days after the day you pay (UK time), unless you cancel. We email you about 30 days and again about 7 days before. Cancel any time from your account page; cancel within 14 days of paying for a full refund.");
+    expect(renewalSummary()).toBe("Your membership starts as soon as you pay. It renews automatically at £99 a year, 365 days after the day you pay (UK time), unless you cancel. We email you between 30 and 8 days before each renewal, and again in the 7 days before it. Cancel any time from your account page; cancel within 14 days of paying for a full refund.");
   });
   function delayed(paymentStatus: string, extra: Record<string, unknown> = {}) {
     nativeEnv(); const f = nativeFixture();

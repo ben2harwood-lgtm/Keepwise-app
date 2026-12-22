@@ -1,12 +1,10 @@
-import { MDXRemote } from "next-mdx-remote/rsc";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, it } from "vitest";
 import { Mdx } from "../../components/Mdx";
 import { getGuide, type Guide } from "../../lib/guides";
 
 async function renderBody(body: string) {
-  const remote = Mdx({ source: body }).props.children;
-  return renderToStaticMarkup(await MDXRemote(remote.props));
+  return renderToStaticMarkup(Mdx({ source: body }).props.children);
 }
 
 function text(html: string) {

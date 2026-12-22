@@ -39,12 +39,14 @@ export interface RunOptions {
   dryRun: boolean;
   windows?: NoticeWindows;
   cap?: number;
+  /** At most this many provider calls in this run, so one run fits the host's request limit. The rest wait for the next. */
+  batch?: number;
   env?: Record<string, string | undefined>;
   radarIssues?: readonly RadarIssue[];
   /** Quick runs after a payment or one successful membership action. Default: everything. */
   only?: "confirmations" | { acknowledgement: string | null };
 }
-type ExceptionReason = "capped" | "claimed" | "nearMidnight" | "expired" | "failed" | "providerStopped" | "senderOff" | "overdue" | "sentLate";
+type ExceptionReason = "batched" | "capped" | "claimed" | "nearMidnight" | "expired" | "failed" | "providerStopped" | "senderOff" | "overdue" | "sentLate";
 export interface RunReport {
   dryRun: boolean;
   due: Record<NoticeKind, number>;
@@ -55,7 +57,7 @@ export interface RunReport {
   failed: Record<NoticeKind, number>;
   /** Undelivered reminders needing support, including previous runs. Omitted on confirmation-only runs. */
   renewalSupport?: { kind: NoticeKind; unresolved: number }[];
-  skipped: { capped: number; claimed: number; noUnsubscribeLink: number; noRadarIssue: boolean; nearMidnight: number; expired: number };
+  skipped: { capped: number; batched: number; claimed: number; noUnsubscribeLink: number; noRadarIssue: boolean; nearMidnight: number; expired: number };
 }
 
 export interface NoticeDates {
@@ -100,7 +102,7 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
   const env = options.env ?? process.env;
   const at = now.toISOString();
   const report: RunReport = { dryRun, due: zero(), sent: zero(), failed: zero(), backlog: zero(), exceptions: [],
-    skipped: { capped: 0, claimed: 0, noUnsubscribeLink: 0, noRadarIssue: false, nearMidnight: 0, expired: 0 } };
+    skipped: { capped: 0, batched: 0, claimed: 0, noUnsubscribeLink: 0, noRadarIssue: false, nearMidnight: 0, expired: 0 } };
   const due: Due[] = [];
 
   // 0. Purchase confirmations (CCR reg 16; not a choice), first: they are due at once.
@@ -124,7 +126,7 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
   // 1. Renewal reminders (statutory for contracts from 1 Jan 2027, our promise before; not a choice).
   const renewals = await rpc<{ user_id: string; email: string; plan: string; renews_at: string; kind: NoticeKind; key: string; contract_made: string;
     last_paid_pence: number | null; last_paid_at: string | null; last_refunded: boolean | null; anchor_at: string | null }>(db,
-    "kwn_due_renewals", { at, early_days: w.earlyDays, late_days: w.lateDays, monthly_gap_days: w.monthlyGapDays });
+    "kwn_due_renewals", { at, early_days: w.earlyDays, late_days: w.lateDays });
   for (const r of renewals) {
     const p = plan(r.plan);
     const stage = r.kind === "renewal_early" ? "early" : r.kind === "renewal_late" ? "late" : "monthly";
@@ -275,12 +277,14 @@ async function send(db: SupabaseClient, sender: EmailSender | null, due: Due[], 
 
   let budget = await remainingBudget(db, sender, options);
   let stopped = false;
+  let calls = 0;
   let nextSend = 0;
   for (const d of due.sort(byDeadline)) {
     if (skipExpiredReminder(d)) continue;
     report.due[d.kind] += 1;
     if (stopped) { pending(d, "providerStopped"); continue; }
     if (budget <= 0) { report.skipped.capped += 1; pending(d, "capped"); continue; }
+    if (!dryRun && options.batch !== undefined && calls >= options.batch) { report.skipped.batched += 1; pending(d, "batched"); continue; }
     if (dryRun) { budget -= 1; reportLate(d); continue; }
     if (!sender) { pending(d, "senderOff"); continue; }
     if (d.optIn && !d.render(new Date())) {
@@ -300,6 +304,7 @@ async function send(db: SupabaseClient, sender: EmailSender | null, due: Due[], 
     const claim = claimed?.id;
     if (!claim) { report.skipped.claimed += 1; pending(d, "claimed"); continue; }
     budget -= 1;
+    calls += 1;
     // Pacing or the claim itself may have crossed UK midnight. No provider call was made.
     if (skipExpiredReminder(d)) {
       await rpcValue(db, "kwn_finish", { send: claim, outcome: "failed", provider: null, at: new Date().toISOString() });

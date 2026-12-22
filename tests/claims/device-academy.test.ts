@@ -7,7 +7,7 @@ import { displayItems } from "../../components/marketing/served";
 import { claims } from "../../content/claims/register.json";
 import { manifest as browser } from "../../features/browser-check/manifest";
 import { manifest as mac } from "../../features/dns-check/manifest";
-import { middleware } from "../../middleware";
+import { serve as middleware } from "../../middleware";
 import { checkRegister } from "../../scripts/claims-check.mjs";
 
 // Reuse a valid record so an unrelated approval or source error cannot pass the test.

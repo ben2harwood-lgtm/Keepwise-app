@@ -13,7 +13,8 @@ export const manifest = {
   evidenceMethod: "Presents an authored example and written feedback.",
   limitations: ["This preview contains a sample lesson in UK English."],
   sourceIds: [],
-  reviewStatus: "draft",
+  // Withdrawn 21 Dec 2026 (focused release): replaced by the Academy (/library/academy), using features/academy/lesson/player.tsx.
+  reviewStatus: "withdrawn",
   release: "dark",
   dependencies: [],
   supportOwner: brand.name,

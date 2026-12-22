@@ -124,14 +124,14 @@ describe("bounded local state and evidence language", () => {
     expect(parseBackupFile(file, getMemberSchema())).toBeNull();
   });
 
-  it("renders a dated adult mark, separates the fictional example and keeps help paths open", () => {
+  it("renders a dated adult mark, keeps fixture text off the real record and keeps help paths open", () => {
     const home = toggleConfirmation(forEvent("travel"), "screen-routine", day);
     const markup = renderToStaticMarkup(<HouseholdHomeView
       home={home} programme={buildProgramme(home, phone)} ready message=""
       onEvent={() => {}} onFocus={() => {}} onToggle={() => {}}
     />);
     expect(markup).toMatch(/Marked complete by you on <time dateTime="2026-11-27">27 November 2026<\/time>/);
-    expect(markup).toMatch(/Fictional test fixture · 27 November 2026/);
+    expect(markup).not.toMatch(/Fictional test fixture|fictional observation/i);
     expect(markup).toContain('href="/library/tools"');
     expect(markup).toContain('href="/library/tools/caregiver-sheet"');
     expect(markup).not.toMatch(/verified|certified|family safe/i);

@@ -4,9 +4,10 @@ import { getAuthClient } from "../../../lib/auth/session";
 import { completeSignIn } from "../../../lib/auth/complete";
 import { isReviewerCode, isReviewerEmail, reserveReviewerAttempt, reviewerAccessToken, reviewerRightCode } from "../../../lib/auth/reviewer";
 import {
-  appOrigin, AUTH_HEADERS, cookieOptions, EMAIL_COOKIE, FLOW_COOKIE, isTemporaryAuthFailure, readAuthForm,
+  appOrigin, AUTH_HEADERS, clearFlow, EMAIL_COOKIE, FLOW_COOKIE, isTemporaryAuthFailure, readAuthForm,
   readSignInCode, safeReturnPath, sameOriginPost, validEmail,
 } from "../../../lib/auth/policy";
+import { KEEP_COOKIE } from "../../../lib/auth/renewal";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -29,10 +30,7 @@ export async function POST(request: NextRequest) {
     url.searchParams.set("reason", reason);
     url.searchParams.set("next", next);
     const response = NextResponse.redirect(url, { status: 303, headers: AUTH_HEADERS });
-    if (clear) {
-      response.cookies.set(FLOW_COOKIE, "", cookieOptions(0, "/auth"));
-      response.cookies.set(EMAIL_COOKIE, "", cookieOptions(0, "/auth"));
-    }
+    if (clear) clearFlow(response);
     return response;
   };
   const email = request.cookies.get(EMAIL_COOKIE)?.value;
@@ -47,6 +45,8 @@ export async function POST(request: NextRequest) {
     const db = getDb();
     if (!client || !db) return back("unavailable");
     let token: string | undefined;
+    // The store-review account is never kept signed in: its access must end with the review window.
+    let renewToken: string | undefined;
     if (isReviewerEmail(email)) {
       // The store-review account (lib/auth/reviewer.ts): a fixed code from server settings, a real provider session,
       // and a lockout after five wrong codes. Locked, wrong and unknown all look the same from outside.
@@ -60,9 +60,10 @@ export async function POST(request: NextRequest) {
       // A wrong or expired code keeps this browser's request, so a typo can be fixed within the ten minutes.
       if (error) return back(isTemporaryAuthFailure(error) ? "unavailable" : "code-invalid");
       token = data.session?.access_token;
+      if (request.cookies.get(KEEP_COOKIE)?.value === "1") renewToken = data.session?.refresh_token;
     }
     providerAcceptedOtp = true;
-    const result = await completeSignIn(client, db, token, email, new URL(next, origin));
+    const result = await completeSignIn(client, db, token, email, new URL(next, origin), renewToken);
     return typeof result === "string" ? back(result, true) : result;
   } catch { return back("unavailable", providerAcceptedOtp); }
 }

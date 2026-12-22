@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { SLICE, portableMap, readHouseholdMap } from "../household/state";
 import { checkMember, currentAccount } from "../household/browser-privacy";
 import { belongsToAccount, sealBackup } from "../household/backup";
-import { forgetTemporaryAnswers, readAnswers } from "../first-phone/browser";
+import { readAnswers, restoreTemporaryAnswers } from "../first-phone/browser";
 import { STORAGE_KEY } from "../first-phone/choices";
 import { PROGRESS_KEY } from "../first-phone/progress";
 import type { MemberSchema } from "./types";
@@ -87,10 +87,10 @@ export function restoreBackup(backup: MemberBackup, schema: MemberSchema): void 
   }
   replaceEntries([
     ...memberEntries(parsed.member),
-    [STORAGE_KEY, parsed.choices ? JSON.stringify(parsed.choices) : null],
+    [STORAGE_KEY, null],
     [PROGRESS_KEY, JSON.stringify(parsed.progress)],
   ]);
-  forgetTemporaryAnswers();
+  restoreTemporaryAnswers(parsed.choices);
   announce();
 }
 export function updateMember(schema: MemberSchema, change: (current: MemberState) => MemberState): MemberState {
