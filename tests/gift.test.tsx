@@ -126,6 +126,16 @@ describe("gift page and server actions", () => {
     expect(giftDeadlines(paid, new Date("2028-01-06T14:00Z")).statutory).toEqual(new Date("2028-01-20T00:00Z"));
   });
 
+  it("works out a release that is always a UK midnight, so the time shown is never early", () => {
+    // Saved at odd seconds, across bank holidays, clock changes and late saves: every one is a UK midnight. (The database can only keep a later moment that has already passed, and an unlocked gift shows no time.)
+    for (let day = 0; day < 800; day += 1) {
+      const paid = new Date(Date.UTC(2026, 11, 20 + (day % 370), 15, 4, 50, 123));
+      const { promised } = giftDeadlines(paid, new Date(paid.getTime() + day * 86_400_000 + 4_321));
+      expect(promised.toLocaleTimeString("en-GB", { timeZone: "Europe/London" })).toBe("00:00:00");
+      expect(promised.getTime() % 60_000).toBe(0);
+    }
+  });
+
   it("supplies the buyer a private, durable copy with both deadlines and no payment or code", async () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date("2027-01-23T14:00Z"));
