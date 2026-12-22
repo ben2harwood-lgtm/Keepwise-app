@@ -21,7 +21,7 @@ export const PICTURE_HELP = {
   ADVICE: "Also call 101 for advice if a child in the picture is under 13, or if it was passed on without their agreement. You don't need to see it first.",
   YOU: { lead: "Are you the child in the picture?", rest: "If someone shared it without your permission, that isn't your fault, even if you took it or sent it to one person. You can ask the police for help. They're there to protect you." },
   SCHOOL: { lead: "If other children are sharing it,", rest: "talk to your child about telling the school's safeguarding or child-protection lead today. Explain that the school may tell the police. In Northern Ireland, expect it to. If your child agrees, tell the lead together. Don't send anyone the picture or video." },
-  SAYS_NO: "If your child says no and nobody is at risk, ask what worries them, remind them about Childline and ask again soon. You can still call 101 for advice. If any child may be unsafe, tell the school or the police now, even if your child says no. If you can't speak to the school straight away, call the police on 101. Explain who you're telling and why.",
+  SAYS_NO: "If your child says no and nobody is at risk, you can still call 101 for advice. Ask what worries them, remind them about Childline and ask again soon. If any child may be unsafe, tell the school or the police now, even if your child says no. If you can't speak to the school straight away, call the police on 101. Explain who you're telling and why.",
   LIMIT: "Report Remove can't delete copies on other people's phones or in encrypted chats such as WhatsApp.",
   CHILD: "It is not your child's fault. If you're under 18, tell a trusted adult. Childline (under-19s): 0800 1111.",
   /** On the school card, in place of its line about pupils. */
