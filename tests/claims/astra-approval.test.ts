@@ -150,6 +150,15 @@ describe("wording Astra has checked", () => {
     expect(check({ surfaces: ["Renewal email"] })).toBe("");
   });
 
+  it("reads page patterns, an age's folder, link addresses and remarks that change nothing", () => {
+    const pages = [["/guides/[slug]", "/guides/example", ""], ["/guides/example", "/guides/other; /guides/example", ""], ["/guides/[slug]", "/guides/example/paper", "not one of the pages sent"], ["/guides", "/guides/example", "not one of the pages sent"]];
+    for (const [surface, page, problem] of pages) {
+      record("one", { sent: `### Page D1: ${page}\n[D1.1] Open Settings <https://example.com/a>, then choose Family.\n`, answer: "PASSED: D1.1\nFAILED: none (every page opened)\n\nLater: D1.1 could be shorter", claims: [{ id: "CLM-1234", surfaces: [surface], scope: base.scope, lines: [line(wording, "D1.1")] }] });
+      if (problem) expect(check({ surfaces: [surface] })).toContain(problem);
+      else expect(check({ surfaces: [surface] })).toBe("");
+    }
+  });
+
   it("matches words written with codes and tags to what a page shows", () => {
     const coded = "Don&apos;t <strong>wait</strong> 3 days.";
     put("guide.mdx", coded);
@@ -166,9 +175,9 @@ describe("wording Astra has checked", () => {
     ["both passes and fails", "PASSED: D1.1\nFAILED: D1.1"],
     ["is only praised", "D1.1 looks fine. VERDICT: PASS"],
     ["fails in a numbered list", "PASSED: D1.1-D1.4\nFAILED:\n1. D1.1 (J01-2)"],
-    ["fails in a list with words", "PASSED: D1.1-D1.4\nFAILED:\n- Line D1.1 (J01-2)"],
+    ["fails in a list with words", "PASSED: D1.1-D1.4\nFAILED:\n- Line D1.1 (J01-2)\nMISSING: nothing"],
     ["fails on a second line", "PASSED: D1.1-D1.4\nFAILED: D1.3 (J01-1,\nwrong number), D1.4\nand D1.1 (J01-2)"],
-    ["fails in a remark", "PASSED: D1.1-D1.4\nFAILED: none (but D1.1 is wrong)"],
+    ["fails in a remark", "PASSED: D1.1-D1.4\nFAILED: D1.3 (J01-1, and D1.1 too)"],
     ["fails in a file from Windows", "PASSED: D1.1-D1.4\r\nFAILED: D1.1\r\nNOT CHECKED: none\r\n"],
     ["fails with a finding", "PASSED (3): D1.1 to D1.3.\n**FAILED** (1)\n- D1.1 (J01-2, wrong menu), and D1.4"],
   ])("fails when a line %s in the answer", (_name, answer) => {
@@ -182,7 +191,10 @@ describe("wording Astra has checked", () => {
     ["a failure that names no line", { answer: "PASSED: D1.1\nFAILED: the menu line" }, "can't be read"],
     ...["PASSED: D1.1 to D1.4 (except D1.1, see J01-2)", "PASSED (only once J01-2 is fixed): D1.1 to D1.4", "PASSED: D1.1 to D1.4,\nexcept D1.1",
       "PASSED: D1.1-D1.4\nFAILED: D1.3 and .1, 1", "PASSED: D1.1-D1.4\nFAILED:", "PASSED: D1.1-D1.4\nFAILED: D1.3\n\nAlso D1.1",
-      "PASSED: D1.1-D1.4\nFAILED: none\nFAILED: D1.1"].map((answer): [string, Extra, string] => [`the answer ${JSON.stringify(answer)}`, { answer }, "can't be read"]),
+      "PASSED: D1.1-D1.4\nFAILED: none\nFAILED: D1.1", "PASSED: D1.1-D1.4\nEXCEPT D1.1", "PASSED: D1.1-D1.4\nFAILED: D1.3\nALSO D1.1",
+      "PASSED: D1.1-D1.4\nFAILED LINES: D1.1\nFAILED: none", "PASSED: D1.1-D1.4\nFAILED: D1.1 through D1.3", "PASSED: D1.1-D1.4\nFAILED: D1.1—D1.3",
+      "PASSED: D1.1-D1.4\nFAILED: D1.1 (J01-1) to D1.3 (J01-2)", "PASSED: D1.1-D1.4\nFAILED: D1.3 and everything else on the page",
+      "PASSED: D1.1-D1.4\nFAILED: none (but D1.1 is wrong)"].map((answer): [string, Extra, string] => [`the answer ${JSON.stringify(answer)}`, { answer }, "can't be read"]),
     ["a range over two pages", { answer: "PASSED: D1.1-D2.1" }, "can't be read"],
     ["a verdict on a line that wasn't sent", { answer: "PASSED: D1.1, D9.9" }, "which wasn't sent"],
     ["an answer changed after it was saved", { answer: "PASSED: D1.1", sha: 1 }, "different fingerprint"],
@@ -214,7 +226,7 @@ describe("wording Astra has checked", () => {
     record("one", { sent, answer, job: 3, ...lines(line(wording, "E1")) });
     expect(check()).toContain('must name one job');
     record("one", { sent, answer, ...lines(line(wording, "E1")) });
-    expect(check()).toContain("must name one job");
+    expect(check()).toContain("it has no lists");
   });
 
   it("fails on a file it can't read, even one the claim doesn't name", () => {
@@ -250,6 +262,9 @@ describe("a line Astra failed", () => {
     expect(check({ ...byBen, benOverrules: ["docs/astra/two.json"] })).toBe("");
     expect(check({ ...byBen, astraReview: undefined, benOverrules: ["docs/astra/two.json"] })).toBe("");
     expect(check({ ...byBen, astraReview: undefined, lines: [price], benOverrules: ["docs/astra/two.json"] })).toContain("astraReview must name");
+    const extra = { ...byBen, astraReview: undefined, benOverrules: ["docs/astra/two.json"] };
+    expect(check({ ...extra, wording: `${urgent} Then hang up.` })).toContain("astraReview must name");
+    expect(check({ ...extra, surfaces: ["/guides/never-sent"] })).toContain("astraReview must name");
     expect(check({ benOverrules: ["docs/astra/two.json"] })).toContain("only a claim Ben approved");
   });
 });
