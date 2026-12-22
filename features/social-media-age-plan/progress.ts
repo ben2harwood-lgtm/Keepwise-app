@@ -5,12 +5,12 @@ import type { Child, PlanState } from "./state";
 
 export const isDone = (child: Child, step: StepId) => child.done.some((mark) => mark.step === step);
 
-/** The earliest step not yet marked, across every child with an age chosen. */
-export function nextForFamily(state: PlanState, today: string, rules: Rules, wanted: (step: PlanStep) => boolean = () => true): { step: PlanStep; index: number } | undefined {
+/** Every step not yet marked, across the children with an age chosen, earliest first. */
+export function openSteps(state: PlanState, today: string, rules: Rules): { step: PlanStep; index: number }[] {
   return state.children
     .flatMap((child, index) => child.age
-      ? buildPlan(child.age, child.apps, today, rules).steps.filter((step) => !isDone(child, step.id) && wanted(step)).map((step) => ({ step, index })) : [])
-    .sort((a, b) => a.step.day.localeCompare(b.step.day))[0];
+      ? buildPlan(child.age, child.apps, today, rules).steps.filter(({ id }) => !isDone(child, id)).map((step) => ({ step, index })) : [])
+    .sort((a, b) => a.step.day.localeCompare(b.step.day));
 }
 
 /**

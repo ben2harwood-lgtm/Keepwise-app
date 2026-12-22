@@ -12,7 +12,7 @@ import {
   MAX_CHILDREN, addChild, emptyPlan, markStep, readSlice, removeChild, setAge, toggleApp, toggleStep, type PlanState,
 } from "../../features/social-media-age-plan/state";
 import { MAP_APPS, NOT_ON_MAP, PLAN_SLICE, ageFromBand, bandLabels, currentPlan, planFromMap } from "../../features/social-media-age-plan/from-map";
-import { nextForFamily, sameStepFor } from "../../features/social-media-age-plan/progress";
+import { openSteps, sameStepFor } from "../../features/social-media-age-plan/progress";
 import { fitFor } from "../../features/social-media-age-plan/household";
 import { PlannerView } from "../../features/social-media-age-plan/ui/planner";
 import { APPS } from "../../lib/household/catalogue";
@@ -216,7 +216,7 @@ describe("starting from the household map", () => {
   const slices = { [MAP_SLICE]: splitHousehold(made)[0] };
 
   it("brings in each child, their apps, and their age only where the map settles it", () => {
-    const plan = planFromMap(slices)!;
+    const plan = planFromMap(slices, today)!;
     expect(plan.children.map(({ apps }) => apps)).toEqual([["instagram", "tiktok", "snapchat", "messaging", "games", "chatbot"], []]);
     expect(plan.children.map(({ age, done }) => [age, done.length])).toEqual([["13-15", 0], ["under-13", 0]]);
     const age = (ageBand: NonNullable<Parameters<typeof ageFromBand>[0]["ageBand"]>, bandOn = today) => ageFromBand({ ageBand, bandOn }, rules.starts);
@@ -229,16 +229,16 @@ describe("starting from the household map", () => {
   it("covers every map app and names the expected apps the map doesn't ask about", () => {
     expect(Object.keys(MAP_APPS).sort()).toEqual(Object.keys(APPS).sort());
     expect(NOT_ON_MAP).toEqual(["x", "threads", "pinterest"]);
-    expect(view(planFromMap(slices)!)).toContain("The map doesn’t ask about X, Threads and Pinterest");
+    expect(view(planFromMap(slices, today)!)).toContain("The map doesn’t ask about X, Threads and Pinterest");
   });
   it("never overwrites a saved plan, even a cleared or unreadable one", () => {
-    expect(currentPlan({ ...slices, [PLAN_SLICE]: emptyPlan() })).toEqual(emptyPlan());
-    expect(currentPlan({ ...slices, [PLAN_SLICE]: { version: 9 } })).toEqual(emptyPlan());
-    expect(currentPlan({})).toEqual(emptyPlan());
-    expect(currentPlan({ [MAP_SLICE]: "broken" })).toEqual(emptyPlan());
+    expect(currentPlan({ ...slices, [PLAN_SLICE]: emptyPlan() }, today)).toEqual(emptyPlan());
+    expect(currentPlan({ ...slices, [PLAN_SLICE]: { version: 9 } }, today)).toEqual(emptyPlan());
+    expect(currentPlan({}, today)).toEqual(emptyPlan());
+    expect(currentPlan({ [MAP_SLICE]: "broken" }, today)).toEqual(emptyPlan());
   });
   it("doesn't mistake a new child who was given a removed child's number", () => {
-    const plan = planFromMap(slices)!;
+    const plan = planFromMap(slices, today)!;
     const later = { ...made, people: made.people.map((person) => person === second ? { ...person, k: "abcd1234" } : person) };
     expect(bandLabels(plan, { [MAP_SLICE]: splitHousehold(later)[0] })).toEqual(["13 to 14", undefined]);
     const remade = { ...made, madeOn: "2027-01-10" };
@@ -273,11 +273,11 @@ describe("what to do next", () => {
     const marked = markStep(toggleStep(two, 1, "talk", "2026-12-01"), [0, 1], "talk", today);
     expect(marked.children.map(({ done }) => done[0].day)).toEqual([today, "2026-12-01"]);
   });
-  it("gives the dashboard the family's earliest open step, or nothing", () => {
-    expect(nextForFamily(emptyPlan(), today, rules)).toBeUndefined();
-    expect(nextForFamily(toggleStep(two, 0, "talk", today), today, rules)).toMatchObject({ step: { id: "talk" }, index: 1 });
-    expect(nextForFamily(markStep(two, [0, 1], "talk", today), today, rules)).toMatchObject({ step: { id: "touch" }, index: 0 });
-    expect(nextForFamily(two, today, { ...rules, stage: "stopped" })).toBeUndefined();
+  it("lists the family's open steps, earliest first", () => {
+    expect(openSteps(emptyPlan(), today, rules)).toEqual([]);
+    expect(openSteps(toggleStep(two, 0, "talk", today), today, rules)[0]).toMatchObject({ step: { id: "talk" }, index: 1 });
+    expect(openSteps(markStep(two, [0, 1], "talk", today), today, rules)[0]).toMatchObject({ step: { id: "touch" }, index: 0 });
+    expect(openSteps(two, today, { ...rules, stage: "stopped" })).toEqual([]);
   });
 });
 
@@ -294,16 +294,22 @@ describe("on the family dashboard", () => {
     expect(fit(map(["13-14"], ["whatsapp"])).week).toMatchObject({ kind: "offer", from: "2027-02-16" });
     expect(fit(map(["5-10"], ["tiktok"])).week).toMatchObject({ kind: "offer" });
     for (const slices of [{}, map([]), map(["17-18"], ["tiktok"]), map(["5-10"])]) expect(fit(slices)).toEqual({ week: null, cards: [] });
+    // A map made in spring isn't left waiting past the start.
+    const spring = map(["13-14"], ["whatsapp"]);
+    const late = { [MAP_SLICE]: { ...spring[MAP_SLICE], madeOn: "2027-04-20" } };
+    expect(fit(late, "2027-04-20").week!.from).toBe("2027-04-27");
     expect(fit(map(["13-14"], ["tiktok"]), rules.starts).week).toBeNull();
     expect(fit(map(["13-14"], ["tiktok"]), today, { ...rules, stage: "stopped" })).toEqual({ week: null, cards: [] });
   });
   it("brings back the next dated job near its day, then stops asking", () => {
     const slices = map(["17-18", "13-14"], ["tiktok"]);
-    const started = { ...slices, [PLAN_SLICE]: planFromMap(slices)! };
+    const started = { ...slices, [PLAN_SLICE]: planFromMap(slices, today)! };
     expect(fit(started).week).toBeNull();
-    expect(fit(started, "2027-01-17").week).toMatchObject({ kind: "due", key: `${PLAN_SLICE}:checks`, href: "/library/x/social-media-age-plan#child-1" });
+    expect(fit(started, "2027-01-17").week).toMatchObject({ kind: "due", key: `${PLAN_SLICE}:checks:child-1`, href: "/library/x/social-media-age-plan#child-1" });
     const marked = { ...started, [PLAN_SLICE]: toggleStep(started[PLAN_SLICE], 0, "checks", today) };
-    expect(fit(marked, "2027-01-17").week).toMatchObject({ key: `${PLAN_SLICE}:talk`, href: "/library/x/social-media-age-plan#child-2" });
+    expect(fit(marked, "2027-01-17").week).toMatchObject({ key: `${PLAN_SLICE}:talk:child-2`, href: "/library/x/social-media-age-plan#child-2" });
+    // Copying stays up to the start day, ahead of anything else that has slipped.
+    for (const day of ["2027-03-20", "2027-04-30", rules.starts]) expect(fit(started, day).week!.key).toBe(`${PLAN_SLICE}:copies:child-1`);
     expect(fit(started, "2027-07-22").week).toBeNull();
     const only = { ...started, [PLAN_SLICE]: { version: 1, children: [{ ...started[PLAN_SLICE].children[1], done: STEP_IDS.filter((id) => id !== "start").map((step) => ({ step, day: today })) }] } };
     expect(fit(only, rules.starts).week!.title).toBe("Planned start of the rules (check the date)");
@@ -311,7 +317,7 @@ describe("on the family dashboard", () => {
   it("links each child's card to their own part of the plan", () => {
     const slices = map(["17-18", "13-14"], ["tiktok"]);
     expect(fit(slices).cards).toEqual([{ person: "p3", label: "Under-16 social media plan", href: "/library/x/social-media-age-plan#child-2" }]);
-    const without = { ...slices, [PLAN_SLICE]: removeChild(planFromMap(slices)!, 0) };
+    const without = { ...slices, [PLAN_SLICE]: removeChild(planFromMap(slices, today)!, 0) };
     expect(fit(without).cards).toEqual([{ person: "p3", label: "Under-16 social media plan", href: "/library/x/social-media-age-plan#child-1" }]);
   });
 });

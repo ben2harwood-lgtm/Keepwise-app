@@ -100,8 +100,13 @@ export function PlannerView({ state, ready, message, today, rules = currentRules
   useOpenForPrint(area);
   // The dashboard's link says which child its step is for.
   useEffect(() => {
-    const linked = /^#child-([1-9])$/.exec(window.location.hash);
-    if (linked) setPicked(Number(linked[1]) - 1);
+    const follow = () => {
+      const linked = /^#child-([1-9])$/.exec(window.location.hash);
+      if (linked) setPicked(Number(linked[1]) - 1);
+    };
+    follow();
+    window.addEventListener("hashchange", follow);
+    return () => window.removeEventListener("hashchange", follow);
   }, []);
 
   const index = Math.min(picked, state.children.length - 1);
@@ -134,7 +139,7 @@ export function PlannerView({ state, ready, message, today, rules = currentRules
   };
   const names = plan ? [...plan.covered, ...plan.others.map(({ name }) => name)] : [];
 
-  const fromMap = child.from && child.apps.length > 0 && <p className={styles.fromMap}>We’ve filled in the apps from your household map. Check them and change anything that’s wrong. The map doesn’t ask about {listOf(NOT_ON_MAP.map((id) => expectedApps[id].name))}, so add those if your child uses them.</p>;
+  const fromMap = child.from && <p className={styles.fromMap}>We’ve filled in what we could from your household map. Check the age and apps, and change anything that’s wrong. The map doesn’t ask about {listOf(NOT_ON_MAP.map((id) => expectedApps[id].name))}, so add those if your child uses them.</p>;
 
   return <div ref={area} className={styles.planner}>
     {(state.children.length > 1 || child.age) && <div role="group" aria-label="Which child" className={`${styles.children} no-print`}>
@@ -240,14 +245,15 @@ export function PlannerView({ state, ready, message, today, rules = currentRules
 export default function SocialMediaAgePlan({ baseSchema }: { baseSchema: MemberSchema }) {
   const schema = useMemo(() => ({ ...baseSchema, sliceReaders }), [baseSchema]);
   const { state, ready, message, update } = useMember(schema);
+  const today = todayLocal();
   const slices = state.version === 2 ? state.slices : {};
-  const plan = state.version === 2 ? currentPlan(slices) : emptyPlan();
+  const plan = state.version === 2 ? currentPlan(slices, today) : emptyPlan();
   const change: Change = (updater) => {
     update((member) => member.version === 2 ? {
       ...member,
-      slices: { ...member.slices, [PLAN_SLICE]: updater(currentPlan(member.slices)) },
+      slices: { ...member.slices, [PLAN_SLICE]: updater(currentPlan(member.slices, today)) },
     } : member);
   };
-  return <PlannerView state={plan} ready={ready} message={message} today={todayLocal()} change={change}
+  return <PlannerView state={plan} ready={ready} message={message} today={today} change={change}
     bands={bandLabels(plan, slices)} saved={slices[PLAN_SLICE] !== undefined || !plan.children.some(({ from }) => from)} />;
 }

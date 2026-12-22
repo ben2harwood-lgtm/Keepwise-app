@@ -33,28 +33,28 @@ export function childrenOnMap(slices: Slices): { madeOn?: string; children: { pe
 }
 
 /**
- * The age on the start day, only where the map's band leaves one answer. A band is right on the day the parent last
+ * The age on a day (the start day, or today once that has passed), only where the map's band leaves one answer. A band is right on the day the parent last
  * confirmed it, so it counts for a year. 11 to 12 may have turned 13, and 15 to 16 straddles the limit: ask.
  */
-export function ageFromBand({ ageBand, bandOn }: Pick<Person, "ageBand" | "bandOn">, starts: string): Age | null {
+export function ageFromBand({ ageBand, bandOn }: Pick<Person, "ageBand" | "bandOn">, on: string): Age | null {
   if (ageBand === "17-18") return "16-17";
-  if (!bandOn || addDays(bandOn, 365) <= starts) return null;
+  if (!bandOn || addDays(bandOn, 365) <= on) return null;
   return ageBand === "5-10" ? "under-13" : ageBand === "13-14" ? "13-15" : null;
 }
 
 /** Each child on the map, with their apps, and their age on the start day where the map settles it. */
-export function planFromMap(slices: Slices): PlanState | null {
+export function planFromMap(slices: Slices, today: string): PlanState | null {
   const children = childrenOnMap(slices).children.map(({ person, ref }) => {
     const used = new Set([...person.apps.map((app) => MAP_APPS[app]), ...(person.ai.some(isChatbot) ? ["chatbot" as const] : [])]);
-    return { ...emptyChild(), age: ageFromBand(person, rules.starts), apps: APP_IDS.filter((id) => used.has(id)), from: ref };
+    return { ...emptyChild(), age: ageFromBand(person, today > rules.starts ? today : rules.starts), apps: APP_IDS.filter((id) => used.has(id)), from: ref };
   });
   return children.length ? { version: 1, children } : null;
 }
 
 /** The saved plan if there is one. Otherwise a start from the map, saved only when the parent changes something. */
-export function currentPlan(slices: Slices): PlanState {
+export function currentPlan(slices: Slices, today: string): PlanState {
   if (slices[PLAN_SLICE] !== undefined) return readSlice(slices[PLAN_SLICE]) ?? emptyPlan();
-  return planFromMap(slices) ?? emptyPlan();
+  return planFromMap(slices, today) ?? emptyPlan();
 }
 
 /** "11 to 12", so a parent can tell which child is which. Nothing once the child has left the map. */

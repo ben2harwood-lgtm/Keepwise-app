@@ -4,7 +4,7 @@
  * `householdFits` only in builds that include the feature, so nothing about a closed feature reaches a parent.
  */
 export interface WeekStep {
-  /** Unique across features, such as "social-media-age-plan:copies". */
+  /** Unique across features and children, such as "social-media-age-plan:copies:child-2". */
   key: string;
   title: string;
   minutes: number;
