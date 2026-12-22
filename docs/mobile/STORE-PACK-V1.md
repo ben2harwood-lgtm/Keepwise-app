@@ -9,7 +9,8 @@ pays, attests or submits.
 
 A Capacitor 9 app (`uk.keepwise.app`) with its own glass home, offline "Who to contact", check-in reminders
 and native features, and the keepwise.uk website inside it in app mode (no site header or footer, glass tab bar,
-no purchase offers or links to buy). Checker off.
+no purchase offers or links to buy; on iPhone and iPad the A7 in-app subscription is the one way to buy).
+Checker off.
 
 | Work | State on 21 Dec | Owner |
 | --- | --- | --- |
@@ -32,7 +33,7 @@ no purchase offers or links to buy). Checker off.
 | Apple 2.3 accurate metadata | Listing must match the build. | LISTING.md drops any section whose feature isn't live. |
 | Apple Kids category, Play Families policy | Content is about children but the app is for adults. Choosing Kids or a child audience brings strict ads, data and parental-gate rules. | Apple: not Kids category, no "Made for Kids". Play target audience: 18 and over only; "not designed for children"; accounts are adult-only (privacy notice says so). |
 | Age rating | Emergency and guide pages name sextortion, grooming and self-harm services. | Answer honestly: mature or suggestive themes and medical or treatment information, infrequent. Expect Apple 13+, Play PEGI 12 or Teen. |
-| Play policy: billing | Low. Google's Payments policy help page (answer 10281818, read 22 Dec): "Google Play allows any app to be consumption-only, even if it is part of a paid service." Nothing may be bought in the app, and no links or wording may lead to buying elsewhere. | Same four guard layers as iPhone. Play's reviewer gets the reviewer sign-in. |
+| Play policy: billing | Low. Google's Payments policy help page (answer 10281818, read 22 Dec): "Google Play allows any app to be consumption-only, even if it is part of a paid service." Nothing may be bought in the app, and no links or wording may lead to buying elsewhere. | Android keeps the no-purchase guards (middleware, native URL blocks, store-guard.js, data-kw-buy tags). Play's reviewer gets the reviewer sign-in. |
 | Play: new organisation account | Organisation accounts skip the 12-tester, 14-day closed test, but the console may still ask for testing evidence. | Check the console's Dashboard after verification; run internal testing either way. |
 
 ## 2a. Apple 3.1.1: what the rules say, and Plan B
@@ -74,7 +75,8 @@ is.
   purchases. Merge Apple and Stripe entitlements, and stop a person paying twice. UK subscription wording, and
   cancel and refund paths that point to Apple's own settings. Sandbox and TestFlight tests. Tier 2 (payments), so
   it needs the outside check.
-- Effort: about 2 to 3 weeks of build and test, which fits 8 to 25 Jan only if it starts on 8 Jan.
+- Effort: about 2 to 3 weeks of build and test. Started 26 to 31 Dec, it is ready for an App Store submission
+  around 25 Jan (section 7).
 - Ben's part: the Paid Applications Agreement, bank and tax forms in App Store Connect, enrolment in the Small
   Business Program, prices for each subscription, and sign-off on the paywall wording (price wording is
   sensitive).
@@ -124,7 +126,7 @@ temporary content", so:
 Google Play (App access, "All or some functionality is restricted"), and the base for Apple's notes:
 
 > KeepWise is a free companion to the KeepWise household plan. Families set up and pay for their plan on keepwise.uk; the app has no purchase offers or purchase links.
-> Native features: Face ID or passcode lock on the household plan and family code word; Home Screen widgets; offline "Who to contact" page with tap-to-call; local check-in reminders; offline reading of the plan and course lessons.
+> Native features: Face ID, fingerprint or passcode lock on the household plan and family code word; Home Screen widgets; offline "Who to contact" page with tap-to-call; local check-in reminders; offline reading of the plan and course lessons.
 > "Who to contact" never needs unlocking and works without a connection. Calls, texts and websites need service.
 > Demo sign-in: [reviewer email] and code [ten digits], valid until [date]. The account can be deleted in the app under Account, Delete my account; it is recreated on the next sign-in.
 
@@ -164,7 +166,7 @@ compliance".
 | Account ID and the sign-in session (one hour today; 30 days once that change lands) | Identifiers: User ID | Personal info: User IDs (App functionality; Account management; Fraud prevention, security, and compliance) | Used on every signed-in request: membership, household sharing, receipts, email choices. Session length changes how long a device stays signed in, not what is collected. |
 | Per-browser device ID (a random ID made on the device when starting or recovering, or by the server when joining; not a hardware or advertising ID) and public key, for household sharing | Identifiers: Device ID | Device or other IDs (App functionality; Account management; Fraud prevention, security, and compliance) | Apple: "other device-level ID". Google: identifiers that relate to a device, browser or app. The four-character short code is worked out on each device from the public key and is not sent. |
 | IP address (Cloudflare serves every page; KeepWise code never reads or stores it) | Depends on the provider record (blank today; see the checks below). If nothing keeps the visitor IP beyond the request: not collected. If anything keeps it: Identifiers: Device ID, plus Diagnostics if it sits in logs, plus Coarse location if location is worked out from it | Depends on the provider record. If kept: Device or other IDs, marked required, plus Approximate location if location is worked out from it, and Diagnostics if kept in logs | Apple and Google both map a kept IP by how it is used. Google's "processed ephemerally" and "optional" answers cover the whole Device or other IDs type, so that type can never be marked ephemeral while the household device IDs sit under it. If the IP is kept, the type must be marked required, because Cloudflare serves pages to everyone, with or without an account. |
-| Payments, renewal, receipts and the Founding free-year record | Purchases: Purchase history | Financial info: Purchase history (App functionality; Account management; Fraud prevention, security, and compliance) | Paid on the web, but the Account and Delete pages inside the app show this history and send cancel, refund and scheduled-deletion requests. Minimal payment records are kept six years for tax. |
+| Payments, renewal, receipts and the Founding free-year record | Purchases: Purchase history | Financial info: Purchase history (App functionality; Account management; Fraud prevention, security, and compliance) | Paid on the web, or on iPhone by Apple in-app purchase once A7 ships (recheck these labels and the privacy notice in A7), but the Account and Delete pages inside the app show this history and send cancel, refund and scheduled-deletion requests. Minimal payment records are kept six years for tax. |
 | The locked household plan, and the locked recovery copy of the household key | User content: Other user content | App activity: Other user-generated content (App functionality; Fraud prevention, security, and compliance) | Google exempts end-to-end encrypted data KeepWise can't read; Apple's page has no such exemption. Declared on both to be safe. |
 | Recovery check value and the key fingerprint | Other data: Other data types | App activity: Other user-generated content (as above) | Derived from codes and keys the user makes; they stop a stolen session swapping keys. Neither lets KeepWise unlock anything. Google's closest type is Other user-generated content. |
 | Sharing details: who shares a household, browsers per adult, dates added, waiting or approved, plan made and changed dates, invitations (scrambled code, maker, expiry, use) | Usage data: Other usage data | App activity: App interactions (App functionality; Account management; Fraud prevention, security, and compliance) | Records of what the user did in the sharing feature. |
@@ -203,7 +205,7 @@ Apple App Privacy, "Data linked to you", none used for tracking:
 | Contact info: Email address | Yes | App functionality | Includes the partly hidden email other adults see |
 | Identifiers: User ID | Yes | App functionality | Account ID and sign-in session |
 | Identifiers: Device ID | Yes | App functionality | Per-browser device ID and public key for household sharing, and IP address if the provider record shows it is kept (not the advertising ID) |
-| Purchases: Purchase history | Yes | App functionality | Paid on the web; viewed, cancelled and refunded in the app |
+| Purchases: Purchase history | Yes | App functionality | Paid on the web or, once A7 ships, by Apple in-app purchase; viewed, cancelled and refunded in the app |
 | User content: Other user content | Yes | App functionality | Locked household plan and recovery copy; KeepWise can't read them |
 | Usage data: Other usage data | Yes | App functionality | Sharing details, request count, account dates, email choices (Apple's App functionality includes "prevent fraud, implement security measures") |
 | Other data: Other data types | Yes | App functionality | Recovery check value, key fingerprint, notice delivery records |
@@ -261,21 +263,25 @@ then re-attest, and ship a new iOS build with a matching manifest, before sharin
 4. **Claude/bridge:** run Mobile apps CI on the release commit, then dispatch "Mobile release (signed)" with
    version 1.0 and upload on. **Ben** approves the `store-release` environment. TestFlight and Play internal
    testing builds appear within about a day (Play's first bundle may need a manual upload in the console).
-5. **Ben:** device test (section 6) on iPhone, iPad and an Android phone.
+5. **Ben:** device test (section 6) on an Android phone by 11 Jan, then on iPhone and iPad with the A7 build
+   (including the subscription steps) around 25 Jan.
 6. **Ben:** take the final screenshots from the signed builds (SUBMISSION.md retake procedure).
 7. **Ben:** do the provider checks in section 4, approve listing claims CLM-5402 to CLM-5413, fill App Privacy and Data safety, age rating,
-   reviewer sign-in, then Submit for Review on both stores.
+   reviewer sign-in, then Submit for Review: Play on 18 Jan. For the App Store (around 25 Jan) also create the
+   subscription group and subscriptions with their review screenshot, attach them to the version (Apple's first
+   subscription is reviewed with an app version), and use the Apple reviewer note from section 3.
 
 ## 6. Real-device test script (both platforms; record build, device, OS, date, result)
 
-1. Install from TestFlight or Play internal testing. Cold start: glass home appears, no purchase offers or links to buy anywhere.
+1. Install from TestFlight or Play internal testing. Cold start: glass home appears. Android: no purchase offers or
+   links to buy anywhere. iPhone and iPad: the only way to buy is the A7 purchase screen.
 2. Airplane mode: home opens; Who to contact opens and reads fully; website tabs show the offline note.
 3. Back online: Who to contact numbers tap to the dialer (cancel the call). Help tab opens it from any screen.
 4. Reminders: allow notifications, choose Every month, set the phone clock forward, the reminder fires and
    opens the check-in. Switch to Off: nothing more fires.
 5. Learn tab: Courses, Guides and Research switch; open a guide; open a course session; back works.
 6. Sign in with the reviewer account: Plan tab opens the dashboard; Account shows no purchase offers, upgrade or buy buttons, and (once hidden in app mode) no past-payment amounts; the renewal terms line and receipts still read;
-   pricing, gift and checkout addresses are refused.
+   pricing, gift and checkout addresses are refused (both platforms).
 7. Face ID or fingerprint (A3): the plan and code word ask to unlock; cancel keeps them locked; Who to contact
    still opens; background the app for 5 minutes, it locks again.
 8. Offline plan (A4): open the plan, go offline, reopen the app: the plan reads with the "Saved on this phone" note.
@@ -284,6 +290,10 @@ then re-attest, and ship a new iOS build with a matching manifest, before sharin
 10. Delete my account: offline note when offline; online, the deletion flow completes and signs out.
 11. Light and dark mode, largest text size, VoiceOver or TalkBack on home and Who to contact: everything reads
     and nothing overlaps.
+12. iPhone and iPad only (A7, sandbox Apple account): buy each subscription from the purchase screen; access opens;
+   Restore purchases on a second device opens it there; cancel in Apple's subscription settings, and access stays
+   to the end of the period; let a sandbox subscription expire, and access ends; a member who paid on the web sees
+   no purchase screen; a refund (sandbox) ends access.
 
 ## 7. Critical path: Android and web late January, iPhone early February
 
