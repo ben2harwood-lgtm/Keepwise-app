@@ -127,10 +127,20 @@ describe("library layout", () => {
     const html = renderToStaticMarkup(await MenuShell({ children: page }));
     expect(html).toContain('aria-label="Family dashboard"');
     expect(html).toContain("Dashboard menu");
+    // The rail and the phone panel are two landmarks with two names.
+    expect(html.match(/<nav[^>]*aria-label="([^"]+)"/g)).toEqual(['<nav class="' + html.match(/<nav class="([^"]+)" aria-label="Family dashboard"/)![1] + '" aria-label="Family dashboard"', '<nav aria-label="Dashboard menu"']);
     expect(html).toContain('aria-current="page"'); // /library/courses, from the mocked pathname
     expect(html).toContain("<h1>Page</h1>");
     expect(html).not.toContain("Something’s happened");
     access.mockResolvedValueOnce(false);
     expect(renderToStaticMarkup(await MenuShell({ children: page }))).toBe('<main class="section"><h1>Page</h1></main>');
+  });
+});
+
+describe("reading the household for the menu", () => {
+  it("looks again a few times, each wait longer, then stops until the saved choices change", async () => {
+    const { retryDelay, RETRIES } = await import("../../components/member/MemberMenu");
+    const waits = Array.from({ length: RETRIES + 3 }, (_, tries) => retryDelay(tries));
+    expect(waits).toEqual([500, 1000, 2000, 4000, 8000, null, null, null]);
   });
 });

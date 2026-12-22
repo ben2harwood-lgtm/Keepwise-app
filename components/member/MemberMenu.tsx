@@ -22,6 +22,10 @@ const ICONS: Record<MenuSectionId | "today" | "account", ReactNode> = {
 const Icon = ({ name }: { name: keyof typeof ICONS }) => <svg className={styles.icon} viewBox="0 0 24 24" aria-hidden="true" focusable="false">{ICONS[name]}</svg>;
 
 const UNKNOWN: MenuHousehold = { known: false, map: false, child: false };
+/** How many times the menu looks again for the page's browser check before it waits for a change instead. */
+export const RETRIES = 5;
+/** The wait before the next look, in milliseconds, or null once it has looked RETRIES times. */
+export const retryDelay = (tries: number): number | null => tries < RETRIES ? 500 * 2 ** tries : null;
 
 /**
  * Reads this browser's household map only to hide what doesn't fit the family. Nothing is stored or sent.
@@ -33,9 +37,19 @@ function useHousehold(baseSchema: MemberSchema): MenuHousehold {
   const [home, setHome] = useState<MenuHousehold>(UNKNOWN);
   useEffect(() => {
     let timer: number | undefined;
-    const load = () => {
+    // Until the page's browser check binds this page, look again after 0.5, 1, 2, 4 and 8 seconds, then stop. A change
+    // of saved choices (storage, MEMBER_CHANGE_EVENT) still reads it, and starts the count again.
+    let tries = 0;
+    const load = (event?: Event) => {
       window.clearTimeout(timer);
-      try { currentAccount(); } catch { setHome(UNKNOWN); timer = window.setTimeout(load, 500); return; }
+      if (event) tries = 0;
+      try { currentAccount(); } catch {
+        setHome(UNKNOWN);
+        const wait = retryDelay(tries++);
+        if (wait !== null) timer = window.setTimeout(load, wait);
+        return;
+      }
+      tries = 0;
       try {
         const state = readMember(schema);
         const stored = state.version !== 2 || state.slices[SLICE] === undefined ? null : readHouseholdMap(state.slices[SLICE]);
@@ -114,7 +128,8 @@ export function MemberMenu({ menu, baseSchema }: { menu: Menu; baseSchema: Membe
       onClose={() => opener.current?.focus()}>
       <div className={styles.panelInner}>
         <button type="button" className={styles.close} onClick={close} aria-label={MENU_WORDS.close}><span aria-hidden="true">×</span></button>
-        <nav aria-label={MENU_WORDS.label}>
+        {/* Its own landmark name, so it isn't a second "Family dashboard" beside the rail. */}
+        <nav aria-label={MENU_WORDS.button}>
           <Links menu={shown} pathname={pathname} idPrefix="menu-panel" onPick={close} />
         </nav>
       </div>
