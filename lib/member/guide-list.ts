@@ -61,7 +61,7 @@ export const GUIDE_LIST: Record<string, Listing> = {
   "apple-tv": { name: "Apple TV", group: VIDEO },
   spotify: { name: "Spotify", group: VIDEO, words: "music podcasts" },
 
-  "ai-chatbots": { name: "AI chatbots", group: AI, words: `chat gpt my ai artificial intelligence ${CHATBOTS.map((id) => AI_TOOLS[id]).join(" ")}` },
+  "ai-chatbots": { name: "AI chatbots", group: AI, words: `chat gpt my ai artificial intelligence ${CHATBOTS.map((id) => AI_TOOLS[id].replace(/ \(.*\)/, "")).join(" ")}` },
   "ai-companions": { name: "AI companions", group: AI, words: "character ai replika talkie virtual friend girlfriend boyfriend" },
   "other-ai-apps": { name: "Other AI apps", group: AI, words: "copilot meta ai claude" },
   chatgpt: { name: "ChatGPT", group: AI, words: "chat gpt openai" },
