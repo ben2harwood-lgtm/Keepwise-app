@@ -64,7 +64,7 @@ describe("the safety line", () => {
 
   it("is registered pending Ben, so the checker can't open with it", () => {
     const claim = (register as { claims: { id: string; wording: string; status: string; approvedBy: unknown; surfaces: string[] }[] })
-      .claims.find((c) => c.id === "CLM-PT-001")!;
+      .claims.find((c) => c.id === "CLM-99999-001")!;
     expect(claim.wording).toBe(SAFETY_LINE);
     expect(claim.status).toBe("pending-ben");
     expect(claim.approvedBy).toBeNull();
