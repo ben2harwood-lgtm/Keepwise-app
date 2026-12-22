@@ -13092,7 +13092,7 @@
     },
     {
       "id": "CLM-3053",
-      "wording": "Did you let them control your phone or computer? Did you install an app they asked you to use? If either happened, turn off Wi-Fi and mobile data on that device now.",
+      "wording": "Did you let them control your phone or computer? Did you install an app they asked you to use? If either happened, disconnect that device from the internet now: turn off its Wi-Fi and mobile data, or unplug its network cable.",
       "sources": ["app/first-hour/pending-precautions.tsx"],
       "surfaces": ["/first-hour"],
       "kind": "boundary",

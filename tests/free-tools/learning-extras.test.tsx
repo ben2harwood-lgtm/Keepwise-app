@@ -44,6 +44,8 @@ describe.each(Object.entries(pages))("%s learning extras", (_route, html) => {
     const t = text(html);
     expect(t).toContain("Thank you for telling me. We can stop. Let's find someone who can help.");
     expect(t).toContain("0800 1111");
+    expect(t).toContain("If a child is in immediate danger, call 999 now.");
+    expect(t).not.toContain("see what to do now");
   });
 });
 
@@ -83,6 +85,7 @@ describe("first hour keeps its order in the easy-read version", () => {
   });
   it("keeps the under-18 image warning before the evidence lines and never promises money back", () => {
     const easy = text(pages["/first-hour"].split('id="easy-read"')[1]);
+    expect(easy.indexOf("Never screenshot, save or send a nude or sexual picture or video of anyone under 18.")).toBeGreaterThan(-1);
     expect(easy.indexOf("sexual picture or video of anyone under 18")).toBeLessThan(easy.indexOf("Write down the time"));
     expect(easy).toContain("We can't say if you will get money back.");
     expect(easy).toContain("Police Scotland on 101");
@@ -98,7 +101,7 @@ describe("first-hour easy-read draft awaiting Ben", () => {
     expect(steps[1]).toMatch(/Use a different phone if you can\. Call your bank on the number on your card or statement, or dial 159 yourself\..*If the landline they rang is your only phone.*159 will never call you/);
   });
   it("disconnects a compromised device and protects replacement passwords", () => {
-    expect(steps[0]).toMatch(/control your phone or computer.*install.*app.*turn off Wi-Fi and mobile data.*now/);
+    expect(steps[0]).toMatch(/control your phone or computer.*install.*app.*disconnect that device from the internet now: turn off its Wi-Fi and mobile data, or unplug its network cable\./);
     expect(steps[2]).toMatch(/installed an app.*remove it.*Do not use online banking on that device until it has been checked.*another device you trust.*Change your email password first.*Then your bank password/);
   });
   it("still flags all five draft instructions if rendered", () => {
@@ -118,5 +121,17 @@ describe("the new components store and send nothing", () => {
   it("starts the code word and pact pages with a recall prompt before the tool", () => {
     expect(pages["/code-word"].indexOf("Before you start")).toBeLessThan(pages["/code-word"].indexOf("Try it once, together"));
     expect(pages["/family-pact"].indexOf("Before you start")).toBeLessThan(pages["/family-pact"].indexOf("Start here"));
+  });
+});
+
+describe("/code-word call-back lines", () => {
+  const bank = "Use a different phone if you can. Call your bank on the number on your card or statement, or dial 159 yourself.";
+  const landline = "If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to the scammer.";
+  it("uses the approved emergency-page lines, word for word, after hanging up", () => {
+    const t = text(pages["/code-word"]);
+    expect(t).toContain(`Hang up. ${bank} ${landline}`);
+    const easy = text(pages["/code-word"].split('id="easy-read"')[1]);
+    expect(easy.indexOf("Hang up.")).toBeLessThan(easy.indexOf(bank));
+    expect(easy.indexOf(bank)).toBeLessThan(easy.indexOf(landline));
   });
 });

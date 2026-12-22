@@ -4,7 +4,7 @@ import React from "react";
 // The bank lines are the approved 21 Dec lines from the page (CLM-8309, CLM-8322, CLM-8310), word for word;
 // the draft's own landline line (CLM-3054) was dropped on 22 Dec 2026 in favour of them.
 export const pendingPrecautions = {
-  disconnect: "Did you let them control your phone or computer? Did you install an app they asked you to use? If either happened, turn off Wi-Fi and mobile data on that device now.",
+  disconnect: "Did you let them control your phone or computer? Did you install an app they asked you to use? If either happened, disconnect that device from the internet now: turn off its Wi-Fi and mobile data, or unplug its network cable.",
   bank: (
     <>
       <li>Use a different phone if you can. Call your bank on the number on your card or statement, or dial 159 yourself.</li>

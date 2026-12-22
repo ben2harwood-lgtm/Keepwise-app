@@ -265,7 +265,7 @@ export default function FirstHourPage() {
             />
             <h3>4. Write down what happened</h3>
             <ul>
-              <li>Never save or send a sexual picture or video of anyone under 18. Not even as proof.</li>
+              <li>Never screenshot, save or send a nude or sexual picture or video of anyone under 18. Not even as proof.</li>
               <li>Write down the time and the phone number.</li>
               <li>Keep your emails and receipts.</li>
             </ul>

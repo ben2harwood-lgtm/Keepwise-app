@@ -1,5 +1,4 @@
 import React from "react";
-import Link from "next/link";
 import styles from "./FreeTools.module.css";
 
 /**
@@ -41,11 +40,11 @@ export function RecallPrompt({ id = "recall", title, question, answer }: { id?: 
   );
 }
 
-/** The adult disclosure wording used in the course, repeated word for word. */
+/** The adult disclosure wording used in the course; the last sentence is the approved 999 line from /emergency. */
 export function DisclosureLine() {
   return (
     <p>
-      If a child tells you about something real, say: &ldquo;Thank you for telling me. We can stop. Let&apos;s find someone who can help.&rdquo; Children can call Childline free on <span className={styles.number}>0800 1111</span>. If someone is in danger now, <Link href="/emergency">see what to do now</Link>.
+      If a child tells you about something real, say: &ldquo;Thank you for telling me. We can stop. Let&apos;s find someone who can help.&rdquo; Children can call Childline free on <span className={styles.number}>0800 1111</span>. If a child is in immediate danger, call 999 now.
     </p>
   );
 }
