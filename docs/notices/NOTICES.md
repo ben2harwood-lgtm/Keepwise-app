@@ -150,6 +150,7 @@ The site only answers requests, so a second small Worker, `keepwise-timer` (`wor
 | --- | --- |
 | Every 5 minutes | Cancellation follow-up, then purchase confirmations still to send |
 | Every 15 minutes, 8am to 8pm | Reminders, renewal notices and opt-in emails |
+| Every 5 minutes, 8pm to midnight | Renewal notices only, so a late renewal still gets its notice that day. A notice waits until the payment is taken or has failed, two hours have passed, or it is the last half hour of the renewal day |
 | 5pm | The same run also emails support about failed, late or missed reminders |
 | 3am, only with `RETENTION_JOB_SECRET` | Automatic deletion (does nothing until `RETENTION_ERASE=1`) |
 

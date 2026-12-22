@@ -54,7 +54,7 @@ export async function readOwnMembership(db: SupabaseClient, adult: AccessUser) {
   return { sub, state: membershipState(adult, sub, { own: true, purchase }) };
 }
 
-async function purchaseDetails(adult: AccessUser | null, db: SupabaseClient | null, fetcher: typeof fetch): Promise<StandingDetails> {
+export async function purchaseDetails(adult: AccessUser | null, db: SupabaseClient | null = getDb(), fetcher: typeof fetch = fetch): Promise<StandingDetails> {
   if (!adult) return { standing: "none" };
   const own = membershipState(adult, null, { own: true });
   if (!db || (own.kind === "active" && !adult.accessStartsAt)) return details(own);
@@ -110,6 +110,12 @@ export async function lockedStanding(adult: AccessUser | null): Promise<Standing
   return (await lockedMembership(adult)).standing;
 }
 
+/** The words for a standing. A renewal that is still being taken has not ended the membership. */
+export function standingWords({ standing, state }: StandingDetails): string | null {
+  if (standing === "none") return null;
+  return state?.kind === "expired" && state.source === "automatic" ? state.message : STANDING_WORDS[standing];
+}
+
 /** Plain words for each standing, shared by the locked library and the checkout page. */
 export const STANDING_WORDS: Record<Exclude<Standing, "none">, string> = {
   closed: membershipMessages.ended,
@@ -118,6 +124,6 @@ export const STANDING_WORDS: Record<Exclude<Standing, "none">, string> = {
   member: "This account already has the membership. There is nothing more to pay.",
   ended: "This account's membership has ended. You can start it again with one payment.",
   refunded: "This account's membership was refunded, so the members' pages are closed. It cannot be bought again here.",
-  confirming: "We are confirming your payment. This page opens as soon as it is confirmed; reload in a moment. There is no need to pay again.",
-  pending: "Your payment is still being processed. Some payment types take a few working days. The members' pages open as soon as it clears. There is no need to pay again.",
+  confirming: "We are confirming your payment. Reload in a moment to see your confirmation. There is no need to pay again.",
+  pending: "Your payment is still being processed. The library opens once the payment has gone through and your confirmation has reached you. There is no need to pay again.",
 };

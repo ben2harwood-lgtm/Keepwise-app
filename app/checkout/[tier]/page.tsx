@@ -16,7 +16,7 @@ import { getAdultSession } from "../../../lib/auth/session";
 import { ownEndsAt } from "../../../lib/access";
 import { offer, concernLinks, paymentTerms } from "../../../lib/offer";
 import { stripeConfig, stripePriceId } from "../../../lib/billing/fulfilment";
-import { purchaseStanding, STANDING_WORDS, type Standing } from "../../../lib/billing/standing";
+import { purchaseDetails, standingWords, type StandingDetails } from "../../../lib/billing/standing";
 import { RefundedHelp } from "../../../components/StandingNote";
 import { accessOpen, endDateWords, renewalOpen, RENEWAL_WINDOW_DAYS } from "../../../lib/membership";
 import { RENEWAL_PATH } from "../../../lib/launch";
@@ -51,7 +51,7 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
   const billing = stripeConfig();
   const local = Boolean(localBillingUrl()) && params.tier === "system" && plan === "family-year";
   const ready = canSell() && (Boolean(billing) || local) && (local || stripePriceId(params.tier, plan) !== null) && (local || liveCheckoutAllowed(billing?.mode));
-  let standing: Standing = "none";
+  let found: StandingDetails = { standing: "none" };
   // KW-A8D renewal: why it is not offered (null when it is), and when access ends (only while the setting is on).
   let renewalNote: string | null = null;
   let endsAt: string | null = null;
@@ -60,22 +60,23 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
     if (session.status !== "authenticated") redirect(`/sign-in?next=${encodeURIComponent(checkoutPath(params.tier, plan))}`);
     // Already a member, refunded or a payment under way: no second checkout is offered (KW-A9).
     const user = session.user;
-    if (params.tier === "system") standing = await purchaseStanding(user);
+    if (params.tier === "system") found = await purchaseDetails(user);
     // A saved renewal link or a lapsed purchase must not send subscribers or covered adults to one-off payment.
-    if ((params.tier === "stay-current" || standing === "ended") && (user.hasSubscriptionWindow || user.viaHousehold)) {
+    if ((params.tier === "stay-current" || found.standing === "ended") && (user.hasSubscriptionWindow || user.viaHousehold)) {
       redirect("/account");
     }
     if (params.tier === "stay-current") {
       endsAt = ownEndsAt(user);
       if (!user.hasPaidPurchase) {
-        standing = await purchaseStanding(user);
-        if (standing === "none") renewalNote = "Renewal is for an account that already has the membership.";
+        found = await purchaseDetails(user);
+        if (found.standing === "none") renewalNote = "Renewal is for an account that already has the membership.";
       } else if (!endsAt) renewalNote = "This membership does not end, so there is nothing to renew.";
       else if (!renewalOpen(endsAt)) {
         renewalNote = `Your membership runs until ${endDateWords(endsAt)}. Renewal opens ${RENEWAL_WINDOW_DAYS} days before that date.`;
       }
     }
   }
+  const standing = found.standing;
   const recurring = !local && params.tier === "system";
   const available = ready && standing === "none" && !renewalNote;
   const refused = searchParams?.refused === "1";
@@ -87,13 +88,13 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
   const renewalStart = endsAt && available ? (accessOpen(endsAt)
     ? `Your membership runs until ${endDateWords(endsAt)}. The new period starts on that date.`
     : `Your membership ended on ${endDateWords(endsAt)}. The new period starts when you pay.`) : null;
-  const lede = standing !== "none" ? STANDING_WORDS[standing]
+  const lede = standing !== "none" ? standingWords(found)
     : renewalNote ? renewalNote
     // A refusal while the sale is closed is not a passing fault, so it does not say to try again (KW-STAGE-END N3).
     : startMissing && ready ? "Nothing was charged. To continue, tick the box to say you want your membership to start straight away."
     : wordingChanged && ready ? (checkoutOpenNow(now)
       ? "Nothing was charged. The words below changed since this page opened. Please read them and tick the box again."
-      : "Nothing was charged. Checkout pauses for the last few minutes of 31 December while the new year’s terms start. Please come back after midnight.")
+      : "Nothing was charged. Checkout pauses from 11.15pm on 31 December while the new year’s terms start. Please come back after midnight.")
     : refused && ready ? "We could not start checkout just now. Nothing was charged. Please try again in a few minutes."
     : refused ? "Checkout is not open yet, so nothing was charged. It opens when the details below are ready."
     : available ? ((local || billing?.mode === "test") ? "Test mode. No real money is taken." : "Continue to payment for your household membership.")
@@ -170,7 +171,7 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
                 <p>Read the full terms on <Link href="/terms#cancelling">cancelling and refunds</Link> and{" "}
                   <Link href="/terms#consumer-rights">your consumer rights</Link>.</p>
               </section>}
-              {available && !checkoutOpenNow(now) && <p data-checkout-paused>Checkout pauses for the last few minutes of 31 December while the new year’s terms start. Please come back after midnight. Nothing has been charged.</p>}
+              {available && !checkoutOpenNow(now) && <p data-checkout-paused>Checkout pauses from 11.15pm on 31 December while the new year’s terms start. Please come back after midnight. Nothing has been charged.</p>}
               {available && checkoutOpenNow(now) && <form action={local ? "/api/billing/local" : "/api/billing/checkout"} method="post" data-kw-buy>
                 <input type="hidden" name={local ? "action" : "tier"} value={local ? "start" : params.tier} />
                 {recurring && <input type="hidden" name="plan" value={plan} />}

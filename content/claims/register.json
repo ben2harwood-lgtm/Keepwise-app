@@ -24112,12 +24112,24 @@
       "sources": ["lib/offer.ts"],
       "surfaces": ["/pricing"],
       "kind": "access",
-      "evidence": "docs/launch/SUBSCRIPTIONS.md and keyInfo in lib/checkout.ts specify access starting at payment.",
+      "evidence": "docs/launch/SUBSCRIPTIONS.md and keyInfo in lib/checkout.ts specify access starting at payment. Withdrawn 22 Dec 2026: access opens when the confirmation email is delivered or the on-screen copy is saved (supabase/migrations/kwn_confirmation.sql), so the line was not true. Ben had approved it on 2026-12-17. Never shown on a live page. The replacement needs Ben's approval.",
       "scope": "Family and Family Plus subscriptions.",
       "owner": "Team 2 Money, account and legal",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-17",
+      "status": "withdrawn",
+      "approvedBy": null,
+      "approvedOn": null,
+      "withdrawWhen": "The start of subscription access changes."
+    },
+    {
+      "id": "CLM-400-001",
+      "wording": "The library opens when your confirmation email arrives, or as soon as you save the copy on screen.",
+      "sources": ["lib/offer.ts"],
+      "surfaces": ["/pricing"],
+      "kind": "access",
+      "evidence": "kwn_confirmation_given (supabase/migrations/kwn_confirmation.sql) opens access once the confirmation email is recorded as delivered or the on-screen copy is saved. Replaces CLM-813.",
+      "scope": "Family and Family Plus subscriptions.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
       "withdrawWhen": "The start of subscription access changes."
     },
     {

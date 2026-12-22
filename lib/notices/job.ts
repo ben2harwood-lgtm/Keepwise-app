@@ -44,7 +44,7 @@ export interface RunOptions {
   env?: Record<string, string | undefined>;
   radarIssues?: readonly RadarIssue[];
   /** Quick runs after a payment or one successful membership action. Default: everything. */
-  only?: "confirmations" | { acknowledgement: string | null };
+  only?: "confirmations" | "renewals" | { acknowledgement: string | null };
 }
 type ExceptionReason = "batched" | "capped" | "claimed" | "nearMidnight" | "expired" | "failed" | "providerStopped" | "senderOff" | "overdue" | "sentLate";
 export interface RunReport {
@@ -115,6 +115,11 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
     if (options.only === "confirmations") return send(db, sender, due, report, options);
   }
 
+  if (options.only === "renewals") {
+    await renewalNotes(db, due, report, options);
+    return send(db, sender, due, report, options);
+  }
+
   // Cancellation acknowledgements (CCR reg 32(4), DMCC s261) go at once, even after access has ended.
   const acks = await rpc<{ user_id: string; email: string; key: string; action: "cancel" | "end-now" | "refund";
     ends_at: string; past_due: boolean; amount_pence: number | null }>(db, "kwn_due_acks",
@@ -140,28 +145,7 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
         // Monthly checkout verifies the cycle anchor against subscription creation. Capture may be later.
         anchor: p === "family-month" ? new Date(r.contract_made) : r.anchor_at ? new Date(r.anchor_at) : null }) });
   }
-  // 2. Renewal cooling-off notices, from the renewal date (statutory for yearly contracts from 1 Jan 2027).
-  const renewed = await rpc<NoticeDates & { user_id: string; email: string; plan: string; renewed_at: string; period_end: string; amount_pence: number | null;
-    paid_at: string | null; key: string }>(db, "kwn_due_cooling_off",
-    { at, within_days: w.coolingOffWithinDays });
-  for (const r of renewed) {
-    const p = plan(r.plan);
-    // Past every deadline (a correction more than 12 months late): nothing left to cancel, so no notice.
-    const renewedAt = new Date(r.renewed_at);
-    const paidAt = r.paid_at ? new Date(r.paid_at) : null;
-    const timing = noticeTiming(r, now);
-    const ends = cancelDeadlines({ ...timing, plan: p, renewedAt, paidAt: paidAt ?? renewedAt,
-      cancelInfoAt: timing.deliveredAt, renewal: true });
-    const lastSafeDay = ukDate(renewedAt);
-    if (ends.promised.getTime() <= now.getTime()) {
-      report.skipped.expired += 1;
-      report.exceptions.push({ kind: "cooling_off", key: r.key, lastSafeDay, reason: "expired" });
-      continue;
-    }
-    due.push({ kind: "cooling_off", lastSafeDay, userId: r.user_id, email: r.email, key: r.key,
-      render: (basis) => coolingOffNotice({ origin, plan: p, renewedAt, paidAt, pence: r.amount_pence ?? expectedPence(p),
-        periodEnd: new Date(r.period_end), ...noticeTiming(r, basis) }) });
-  }
+  await renewalNotes(db, due, report, options);
   // 3. Opt-in: quarterly check-in reminder.
   const quarter = ukQuarter(now);
   const checkins = await rpc<{ user_id: string; email: string; key: string }>(db, "kwn_due_optin",
@@ -202,6 +186,37 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
   // Check the ledger after sending, including bounces and expired windows that are no longer due.
   done.renewalSupport = await rpc(db, "kwn_renewal_support", { at, lease_minutes: LEASE_MINUTES });
   return done;
+}
+
+/**
+ * Renewal cooling-off notices, from the renewal date (statutory for yearly contracts from 1 Jan 2027). The timer also
+ * runs these alone until midnight, so an evening renewal still gets its note on the day it renews.
+ */
+async function renewalNotes(db: SupabaseClient, due: Due[], report: RunReport, options: RunOptions): Promise<void> {
+  const { origin, now } = options;
+  const w = options.windows ?? DEFAULT_WINDOWS;
+  const at = now.toISOString();
+  const renewed = await rpc<NoticeDates & { user_id: string; email: string; plan: string; renewed_at: string; period_end: string; amount_pence: number | null;
+    paid_at: string | null; key: string }>(db, "kwn_due_cooling_off",
+    { at, within_days: w.coolingOffWithinDays });
+  for (const r of renewed) {
+    const p = plan(r.plan);
+    // Past every deadline (a correction more than 12 months late): nothing left to cancel, so no notice.
+    const renewedAt = new Date(r.renewed_at);
+    const paidAt = r.paid_at ? new Date(r.paid_at) : null;
+    const timing = noticeTiming(r, now);
+    const ends = cancelDeadlines({ ...timing, plan: p, renewedAt, paidAt: paidAt ?? renewedAt,
+      cancelInfoAt: timing.deliveredAt, renewal: true });
+    const lastSafeDay = ukDate(renewedAt);
+    if (ends.promised.getTime() <= now.getTime()) {
+      report.skipped.expired += 1;
+      report.exceptions.push({ kind: "cooling_off", key: r.key, lastSafeDay, reason: "expired" });
+      continue;
+    }
+    due.push({ kind: "cooling_off", lastSafeDay, userId: r.user_id, email: r.email, key: r.key,
+      render: (basis) => coolingOffNotice({ origin, plan: p, renewedAt, paidAt, pence: r.amount_pence ?? expectedPence(p),
+        periodEnd: new Date(r.period_end), ...noticeTiming(r, basis) }) });
+  }
 }
 
 const membershipState = (v: string | null | undefined) =>

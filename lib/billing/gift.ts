@@ -9,7 +9,7 @@ export const GIFT_REFUNDS = "While your account stays open, an unused gift stays
 /** The intent tier and the UK start-now version together identify the words shown.
  * Only the recipient asks for immediate access. */
 export function giftWording(action: "buy" | "redeem", digitalAcknowledgement: boolean): string {
-  if (action === "buy") return "I understand that the gift stays locked until my refund window closes.";
+  if (action === "buy") return "I understand that the gift stays locked until I save my confirmation and my refund window closes.";
   return "Please start my membership straight away." + (digitalAcknowledgement
     ? " I understand that once the library and downloads open, the legal right to cancel does not apply to that digital content."
     : " This does not affect legal cancellation rights.");

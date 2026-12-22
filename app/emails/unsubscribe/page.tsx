@@ -26,7 +26,7 @@ export default async function UnsubscribePage(props: { searchParams?: Promise<Re
     {!state && target && <form action="/api/notices/unsubscribe" method="post">
       <input type="hidden" name="from" value="page" /><input type="hidden" name="u" value={target.userId} />
       <input type="hidden" name="k" value={target.kind} /><input type="hidden" name="t" value={params.t} />
-      <p>Stop {NAMES[target.kind]}? Emails about your membership renewing still come, because the law requires them.</p>
+      <p>Stop {NAMES[target.kind]}? Emails about your membership renewing still come while it renews.</p>
       <button className="button" type="submit">Stop {NAMES[target.kind]}</button>
     </form>}
     {!state && !target && <p>{STATES.invalid}</p>}

@@ -848,3 +848,6 @@ h1, h2, h3, h4 {
 [data-kw-store-only] { display: none; }
 .kw-store-app [data-kw-store-only] { display: block; }
 .kw-store-app [data-kw-buy] { display: none !important; }
+/* The store apps can't save the .html confirmation, so they get their own line (components/notices/ConfirmationGate.tsx). */
+html[data-app="1"] [data-kw-web-only],
+html:not([data-app="1"]) [data-kw-app-only] { display: none !important; }

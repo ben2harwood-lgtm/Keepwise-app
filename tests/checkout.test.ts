@@ -686,7 +686,7 @@ describe("KW-A9 rehearsal repairs at the checkout route", () => {
     } finally { vi.useRealTimers(); }
   });
   it("Astra round 4: Stripe's page states the renewal rule, never a date that can go stale after midnight", () => {
-    expect(renewalSummary()).toBe("Your membership starts as soon as you pay. It renews automatically at £99 a year, 365 days after the day you pay (UK time), unless you cancel. We email you between 30 and 8 days before each renewal, and again in the 7 days before it. Cancel any time from your account page; cancel within 14 days of paying for a full refund.");
+    expect(renewalSummary()).toBe("Your membership starts on the day you pay. It opens when your confirmation email arrives, or as soon as you save the copy on screen. It renews automatically at £99 a year, 365 days after the day you pay (UK time), unless you cancel. We email you between 30 and 8 days before each renewal, and again in the 7 days before it. Cancel any time from your account page; cancel within 14 days of paying for a full refund.");
   });
   function delayed(paymentStatus: string, extra: Record<string, unknown> = {}) {
     nativeEnv(); const f = nativeFixture();

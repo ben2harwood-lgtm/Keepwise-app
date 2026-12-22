@@ -4,7 +4,7 @@ import { companyDisclosure, stubCompany } from "../helpers/company";
 import { senderSettings, resendSender, SendFailed, optInEmailsReady, type EmailMessage, type EmailSender } from "../../lib/notices/provider";
 import { readUnsubscribe, unsubscribeQuery, unsubscribeToken } from "../../lib/notices/tokens";
 import { ukQuarter, ukWeek, startOfUkDay } from "../../lib/notices/periods";
-import { coolingOffNotice, checkInReminder, purchaseConfirmation, radarEmail, renewalReminder, followingRenewal, MEMBERSHIP_INCLUDES, START_NOW_WORDINGS } from "../../lib/notices/templates";
+import { acknowledgement, coolingOffNotice, checkInReminder, purchaseConfirmation, radarEmail, renewalReminder, followingRenewal, MEMBERSHIP_INCLUDES, START_NOW_WORDINGS } from "../../lib/notices/templates";
 import { START_NOW_DECEMBER, START_NOW_JANUARY, START_NOW_VERSIONS } from "../../lib/checkout";
 const START_NOW_LABEL = START_NOW_DECEMBER.label; const START_NOW_WORDING_VERSION = START_NOW_DECEMBER.version;
 import { readFileSync } from "node:fs";
@@ -221,13 +221,14 @@ describe("email words", () => {
     expect(r.text).toContain("Our refund promise runs for 14 days after we take payment");
     expect(r.subject).not.toContain("you can cancel until");
     for (const body of [r.text, r.html.replace(/&#34;/g, '"')]) {
-      expect(body).toContain('To cancel this unpaid renewal, open your account page and choose "End now".');
-      expect(body).toContain("This ends your membership straight away and stops future renewals. You no longer owe this payment.");
+      expect(body).toContain('To cancel this renewal, open your account page. If the payment has failed, choose "End now".');
+      expect(body).toContain('This ends your membership straight away and stops future renewals, and you no longer owe this payment. If the payment has gone through, choose "Refund this payment" instead.');
       expect(body).toContain('"Cancel renewal" only stops future renewals. This payment is still due');
       expect(body).not.toContain('choose "Cancel renewal"');
       expect(body).toContain("If the payment goes through while we end your membership, we automatically refund the full £99 to your card.");
       expect(body).toContain("If you have already paid by the time you open your account");
     }
+    expect(r.text).toMatch(/If you see neither button, email .+ and tell us you want to cancel\./);
     expect(r.text).not.toContain("nothing more is taken");
     expect(r.text).toContain('choose "Refund this payment" next to it on your account page within 14 days of the day it is taken');
     expect(r.text).not.toContain("choose \"Refund this payment\" next to this renewal");
@@ -642,7 +643,7 @@ describe("notices job", () => {
     expect(calls[0].args.only_key).toBe(ack.key);
   });
   it.each([
-    ["cancel", false, "will not renew", "no further payment"],
+    ["cancel", false, "will not renew", "does not refund the period you have paid for"],
     ["cancel", true, "will not renew", "may still take the payment already due"],
     ["end-now", false, "ended", "unpaid renewal has been cancelled"],
     ["refund", false, "ended", `refund of ${gbpPence(expectedPence("family-month"))}`],
@@ -664,7 +665,8 @@ describe("notices job", () => {
       expect(body.toLowerCase()).toContain(payment);
       if (action === "refund") {
         expect(body).toContain("5 to 10 working days");
-        expect(body).toContain("You have asked for a full refund");
+        expect(body).not.toContain("Family Plus");
+        expect(body).toContain("you asked us to cancel with a full refund");
       }
       if (action === "end-now") {
         expect(body).toContain("you are entitled to a full refund to your original payment method");
@@ -677,6 +679,11 @@ describe("notices job", () => {
     expect(calls).toContainEqual({ name: "kwn_claim", args: expect.objectContaining({
       adult: USER, what: "acknowledgement", send_key: row.key,
     }) });
+  });
+  it("mentions Family Plus only when the refund could be for an upgrade", () => {
+    const text = (pence: number) => acknowledgement({ action: "refund", endsAt: new Date("2027-06-30T12:00:00Z"), pastDue: false, amountPence: pence }).text;
+    expect(text(13607)).toContain("The one exception is a refund for a Family Plus upgrade");
+    for (const plan of ["family-year", "family-month", "plus-year"] as const) expect(text(expectedPence(plan))).not.toContain("Family Plus upgrade");
   });
   it("a dry run counts and sends nothing", async () => {
     const { db, calls } = fakeDb({ renewals: [renewalRow(1)] });
