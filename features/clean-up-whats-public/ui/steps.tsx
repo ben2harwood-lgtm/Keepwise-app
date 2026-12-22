@@ -46,8 +46,8 @@ export default function CleanUp({ today, initialFound = [], initialSent = "" }: 
     <p className={styles.note}>There’s nowhere here to type a name or anything you find. Your ticks and date aren’t sent or saved, and they clear when you leave this page.</p>
     <p className={styles.urgent}>Is it a nude or sexual picture or video, or is someone threatening you or your child? Don’t search for it. <a href="/emergency">See who can help now</a>. Never screenshot, save or forward a nude or sexual image or video of anyone under 18, even as evidence.</p>
     <div className={styles.urgent}>
-      <p><strong>Are you keeping your address or whereabouts from someone who has hurt or frightened you?</strong> Get advice before you ask anyone to remove anything. A request can show them you’ve been looking, and a reply could give away your details. If they may be able to see this device or your accounts, use a different one.</p>
-      <p><a href={sources["pub-domestic-abuse"].href} rel="noreferrer">Domestic abuse: how to get help</a> lists helplines for England, Scotland and Northern Ireland. In Wales, use the <a href={sources["pub-live-fear-free"].href} rel="noreferrer">Live Fear Free helpline’s own page</a>. In immediate danger, call 999.</p>
+      <p><strong>Are you keeping your address or whereabouts from someone who has hurt or frightened you?</strong> In immediate danger, call 999. Otherwise, get advice before you ask anyone to remove anything. A request can show them you’ve been looking, and a reply could give away your details. If they may be able to see this device or your accounts, use a different one.</p>
+      <p><a href={sources["pub-domestic-abuse"].href} rel="noreferrer">Domestic abuse: how to get help</a> lists helplines for England, Scotland and Northern Ireland. In Wales, use the <a href={sources["pub-live-fear-free"].href} rel="noreferrer">Live Fear Free helpline’s own page</a> instead.</p>
     </div>
     <CheckedOn checkedOn={checkedOn} today={today} />
 
