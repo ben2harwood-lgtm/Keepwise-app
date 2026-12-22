@@ -50,6 +50,7 @@ const PROBLEMS: Record<string, string> = {
   clear_incomplete: "The plan was cleared in this browser, but a copy that had just arrived couldn’t be removed, so it may still be here. Nothing more is sent or brought back. Use “Clear only the household map” or “Clear everything saved in this browser” on the Household page again, then stop sharing below.",
   wrong_household: "This browser’s sharing record doesn’t match the household, so nothing was sent. Stop sharing below, then join again.",
   not_sharing: "Sharing was stopped on this browser, so nothing was sent.",
+  agree_unconfirmed: "We couldn’t confirm whether the new details reached the shared plan, so they may already be there.",
 };
 /** Said only once the "notice" wording is approved; before that the general line stands in. */
 const NEW_DETAILS = "This browser has new child details that weren’t on the list when sharing started, so nothing was sent. Read what’s new on this page first.";

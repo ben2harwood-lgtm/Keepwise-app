@@ -36528,6 +36528,22 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
+      "id": "CLM-3852",
+      "wording": "We couldn’t confirm whether the new details reached the shared plan, so they may already be there.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/sync/client.ts agreeToNewDetails (agree_unconfirmed once the plan has gone out and the reply was lost or sharing stopped meanwhile); tests/sync/details-states.test.ts S12b.",
+      "scope": "Sharing screen, after pressing Share these details. Shown only once sharing is open, which needs every row in the notice group approved.",
+      "owner": "KW-352/notice",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
       "id": "CLM-3635",
       "wording": "Use a different phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to the scammer.",
       "sources": [

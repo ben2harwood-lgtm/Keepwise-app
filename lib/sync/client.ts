@@ -605,7 +605,11 @@ export async function agreeToNewDetails(schema: MemberSchema): Promise<SyncStatu
   if (!detailsListed()) throw new SyncProblem("new_details");
   if (!await loadDevice()) throw new SyncProblem("not_sharing");
   return oneTabAtATime(async () => {
-    const status = await syncOnce(schema, true);
+    // Once the plan has gone out, a lost reply or a stop in another tab can't be read as "nothing was sent".
+    let went = false;
+    const status = await syncOnce(schema, true, () => { went = true; }).catch((error: unknown) => {
+      throw went ? new SyncProblem("agree_unconfirmed") : error;
+    });
     const me = await loadDevice();
     if (status.kind === "synced" && me && me.device === status.device) await updateDevice(me.device, { details: DETAILS_VERSION });
     return status;
@@ -904,7 +908,7 @@ function oneTabAtATime<T>(work: () => Promise<T>): Promise<T> {
   return locks ? (locks.request("keepwise-sync", work) as Promise<T>) : work();
 }
 
-async function syncOnce(schema: MemberSchema, agreeing = false): Promise<SyncStatus> {
+async function syncOnce(schema: MemberSchema, agreeing = false, sending: () => void = () => undefined): Promise<SyncStatus> {
   const gen = started();
   for (let attempt = 0; attempt < 4; attempt += 1) {
     const stored = await loadDevice();
@@ -1005,7 +1009,7 @@ async function syncOnce(schema: MemberSchema, agreeing = false): Promise<SyncSta
     if (state.rotate || rogue.length) {
       await stillSharing();
       if (!await remember()) continue;
-      if (!await rotate(me, state, key, value, remote.roster, rogue, [], stillSharing, { from: local, to: value, replace, id })) continue;
+      if (!await rotate(me, state, key, value, remote.roster, rogue, [], async () => { await stillSharing(); sending(); }, { from: local, to: value, replace, id })) continue;
       await finishPending(schema, me.device, gen);
       return { kind: "synced", household: me.household, members: state.devices.filter(({ id }) => !rogue.includes(id)),
         hasRecovery: false, notices, ...viewerStatus(me, value.map), map: value.map, device: me.device, checkedAt: new Date().toISOString() };
@@ -1017,6 +1021,7 @@ async function syncOnce(schema: MemberSchema, agreeing = false): Promise<SyncSta
       // last check, with nothing awaited between it and the request.
       if (!await remember()) continue;
       await stillSharing();
+      sending();
       const put = await api<{ ok: boolean; version?: number }>({ action: "put", device: me.device, epoch: state.epoch, base: version, ...sealed });
       if (!put.ok) continue;
       version = put.version!;

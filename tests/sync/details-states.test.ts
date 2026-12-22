@@ -174,6 +174,19 @@ describe("states of the child-details flow", () => {
     await expect(syncNow(schema)).rejects.toThrow("new_details");
   });
 
+  it("S12b the plan went out but the reply was lost: says it may already be shared, saves nothing", async () => {
+    const { agreeToNewDetails, loadDevice } = await import("../../lib/sync/client");
+    await enrolled(withSpend, plain, { details: 0 });
+    const working = fetchSpy.getMockImplementation()!;
+    fetchSpy.mockImplementation(async (url: unknown, init?: { body?: string }) => {
+      if (JSON.parse(init?.body ?? "{}").action === "put") throw new TypeError("reply lost");
+      return working(url, init);
+    });
+    await expect(agreeToNewDetails(schema)).rejects.toThrow("agree_unconfirmed");
+    expect((await loadDevice())?.details).toBe(0);
+    expect(readFileSync("components/sync/SharingApp.tsx", "utf8")).toContain('agree_unconfirmed: "We couldn’t confirm whether the new details reached the shared plan, so they may already be there."');
+  });
+
   it("S13 plan cleared here while still sharing: agreeing sends nothing and saves nothing", async () => {
     const { agreeToNewDetails, loadDevice } = await import("../../lib/sync/client");
     await enrolled(withSpend, plain, { details: 0, cleared: true });
