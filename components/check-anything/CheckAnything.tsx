@@ -603,32 +603,33 @@ function AskSomeone({ verdict }: { verdict: Verdict }) {
 }
 
 /**
- * Shown when a message threatens to share someone's pictures or videos. The /emergency sextortion card and its
- * Report Remove and Take It Down routes, word for word and 999 first, then the no-pay line for every age, then the
- * age split. Picture lines say "image or video" (CLM-8505, CLM-8511; tests/check-anything/sextortion-routes.test.tsx).
+ * Shown when a message threatens to share someone's pictures or videos. The final blackmail block (v3), word for word,
+ * as Ben signed it off on 22 Dec 2026 for /emergency, the offline page and this checker: 999 first, then stop and don't
+ * pay, then details and block, then 101, then the routes by age when the picture was taken (CLM-390-009 to CLM-390-021,
+ * CLM-390-007, CLM-390-008; tests/check-anything/sextortion-routes.test.tsx).
  * Display only: which messages get it is decided by the "image-threat" signal, unchanged.
  */
 export function SextortionRoutes() {
   return (
     <>
       <h3 className={styles.h3}>Sextortion or blackmail in progress</h3>
+      <p>{"Someone threatening to share a nude or intimate image or video unless you pay or do what they want."}</p>
       <ul className={styles.report} data-sextortion-routes>
         <li><strong>If anyone is in immediate danger or someone is threatening violence, call <a href="tel:999">999</a> now.</strong></li>
-        <li>If there is no immediate danger, report the blackmail to police on <a href="tel:101">101</a> now. You can report the threat even if you have never seen the image or video.</li>
-        <li><strong>Stop all contact. Don&apos;t pay.</strong> Paying tends to invite more demands.</li>
+        <li>{"If anyone has harmed themselves or might, call 999 now. If you or your child are struggling to cope, call Samaritans free, any time, on 116 123. It is not your fault, or your child's."}</li>
+        <li><strong>Stop replying. Don&apos;t pay, and don&apos;t send any more images or videos.</strong> Paying tends to invite more demands.</li>
+        <li>{"Before you block them, write down their usernames, what they said and any payment details, because blocking can hide the chat. Don't delete the chat, and never screenshot a nude or sexual image or video. Then block them."}</li>
+        <li>If there is no immediate danger, report the blackmail to police on <a href="tel:101">101</a> now. You can report the threat even if you have never seen the image or video. If you&apos;ve already blocked them or deleted the chat, still report it.</li>
       </ul>
-      <h4 className={styles.h3} data-sextortion-under-18>If the person pictured is under 18</h4>
+      <h4 className={styles.h3} data-sextortion-under-18>{"If you're under 18, or anyone pictured was under 18 when it was taken"}</h4>
       <ul className={styles.report}>
-        <li>Do not save, screenshot, copy, download, forward, or ask a child to resend a nude or sexual image or video of an under-18. Tell a trusted adult and use the routes below.</li>
-        <li>For suspected online child sexual abuse or grooming, you can also report to <a href="https://www.ceop.police.uk/ceop-reporting/">CEOP</a>. It is not the child&apos;s fault.</li>
-        <li><a href="https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/">Report Remove</a> (Childline + Internet Watch Foundation) can help under-18s remove a sexual image or video of themselves that is online.</li>
-        <li><a href="https://takeitdown.ncmec.org/">Take It Down</a> can help the person pictured stop a sexual image or video spreading on platforms that take part, if they were under 18 when it was taken. That includes one they&apos;re worried will be shared.</li>
+        <li>{"Do not save, screenshot, copy, download, forward, or ask a child to resend a nude or sexual image or video of an under-18. If you already have it, in a message or on your device, ask the police straight away what to do with it, and don't keep it longer than they tell you to."}</li>
+        <li>{"If you're under 18, tell a trusted adult. Childline (under-19s): 0800 1111."}</li>
+        <li>For suspected online child sexual abuse or grooming, you can also report to <a href="https://www.ceop.police.uk/ceop-reporting/">CEOP</a>.</li>
+        <li><a href="https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/">Report Remove</a> (Childline + Internet Watch Foundation) can help under-18s remove a sexual image or video of themselves that is online. <a href="https://takeitdown.ncmec.org/">Take It Down</a> can help the person pictured stop a sexual image or video spreading on platforms that take part, if they were under 18 when it was taken. That includes one they&apos;re worried will be shared.</li>
       </ul>
-      <h4 className={styles.h3} data-sextortion-adult>{"If you're 18 or over"}</h4>
+      <h4 className={styles.h3} data-sextortion-adult>{"If you're 18 or over, and everyone pictured was 18 or over when it was taken"}</h4>
       <ul className={styles.report}>
-        <li>{"It is not your fault. Report it to the police: 999 if you're in immediate danger or threatened with violence, or 101 if not. Don't delete anything until you've told them. Screenshot the threats and any details they gave you, because blocking can hide the chat. Don't screenshot the sexual image or video. Then block them."}</li>
-        <li>{"Was anyone in the image or video under 18 when it was taken, or might they have been, even you? Never screenshot, save or forward it. If you already have it, in a message or on your device, ask the police straight away what to do with it, and don't keep it longer than they tell you to."}</li>
-        <li>{"If you have harmed yourself or might, call 999 now. If you're struggling to cope, call Samaritans free, any time, on 116 123."}</li>
         <li>{"The Revenge Porn Helpline supports adults anywhere in the UK: 0345 6000 459, 10am to 4pm, Monday to Friday. It closes on bank holidays and for longer at Christmas, so check its website for holiday hours. Don't wait for it to open before you call the police."}</li>
         <li>{"StopNCII can help stop an intimate image or video of you being shared on platforms that take part, even if it is only a threat so far. You need to already have a copy (don't ask the blackmailer for one), and to have been 18 or over when it was taken. If you were under 18 when it was taken, use Take It Down instead."}</li>
       </ul>
