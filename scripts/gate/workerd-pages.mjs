@@ -46,7 +46,7 @@ const decode = (text) => text.replace(/<[^>]+>/g, "").replace(/&#x27;|&#39;/g, "
 
 /** Markdown source line to the text a reader sees: no list, quote or heading marks, emphasis, code or link targets. */
 function plainLine(line) {
-  return decode(line.trim().replace(/^(?:[-*+]|\d+\.|>|#+)\s+/, "").replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/\*\*|__|`/g, ""));
+  return decode(line.trim().replace(/^(?:[-*+]|\d+\.|>|#+)\s+/, "").replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/\*\*|__|`|\*/g, ""));
 }
 
 /**

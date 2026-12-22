@@ -11,7 +11,7 @@ describe("workerd gate", () => {
       const docs = contentDocs.filter((doc) => doc.data.type === type);
       expect(docs.length, type).toBeGreaterThan(0);
       for (const doc of docs) {
-        const plain = doc.body.replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/\*\*|__|`/g, "");
+        const plain = doc.body.replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/\*\*|__|`|\*/g, "");
         expect(text.some((line: string) => plain.includes(line.slice(0, 30))), doc.file).toBe(true);
       }
     }
