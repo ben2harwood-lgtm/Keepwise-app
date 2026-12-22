@@ -106,6 +106,7 @@ describe("academy and course hold", () => {
     ["is rejected with no reason", `- CLM-1250 rejected: ${wording}`, "unclear verdict"],
     ["has its reason written differently", `- CLM-1250 rejected: ${wording} (reason: too hard)`, "unclear verdict"],
     ["has a rejection in another shape", `* CLM-1250 Rejected - ${wording}`, "unclear verdict"],
+    ["has a rejection with a mistyped id", `- CLM\u20131250 rejected: ${wording} Reason: too hard.`, "unclear verdict"],
     ["has a rejection with an age", `- CLM-1250 rejected for course 8-11: ${wording}`, "unclear verdict"],
   ])("stays held when the line %s", (_name, line, reason) => {
     file("first.md", `- CLM-1250 approved for course 8-11: ${wording}\n- CLM-12501 rejected: ${wording}\n`);
@@ -130,6 +131,12 @@ describe("academy and course hold", () => {
     const rejection = `- CLM-1260 rejected: ${wording} Reason: wrong.`;
     expect(replacing(`${HEAD.replace("12-22", "12-23")}${rejection}`)).toContain("no.md rejects"); // the rejection is newer
     expect(replacing(`${HEAD}${rejection}\n- CLM-1260 approved for course 15-18: Another line.`)).toContain("no.md rejects"); // for other ages
+    file("first.md", `- CLM-1260 approved for course 15-18: ${wording}`);
+    file("no.md", rejection);
+    const other = { ...audienceReview("course"), audience: ["15-18"], review: "docs/reviews/first.md" };
+    const later = { ...record, replaces: ["docs/reviews/no.md"] };
+    expect(check({ ...claim, audienceReviews: [other, later] }).join()).toContain("no.md rejects"); // 15-18 wasn't looked at again
+    expect(check({ ...claim, audienceReviews: [{ ...other, replaces: later.replaces }, later] })).toEqual([]);
     file("yes.md", `- CLM-1260 approved for course 8-11: ${wording}\n${rejection}`);
     file("no.md", "");
     expect(check({ ...claim, audienceReviews: [{ ...record, replaces: ["docs/reviews/yes.md"] }] }).join()).toContain("yes.md rejects");
