@@ -31,8 +31,8 @@ export const PICTURE = {
   keepNote: "This includes your answer about whether the picture is nude or sexual. Don't keep it on a device your child, or the person who shared it, can use.",
   look: "You don't need to see the picture to answer. Your child can tell you.",
   trouble: "Worried your child will be in trouble for taking or sending a picture of themselves? The law is there to protect children, and the NSPCC says they're very unlikely to be prosecuted. The police decide each case.",
-  notTheirFault: "If someone shared your child's picture without permission, that isn't your child's fault, even if they took it or sent it to one person. Your child can ask the police for help too. The police's first concern is keeping them safe.",
-  advice: "If nobody is making threats or putting pressure on a child, and no adult or stranger is involved, you can still call 101 and ask for advice.",
+  notTheirFault: "If someone shared your child's picture without permission, that isn't your child's fault, even if they took it or sent it to one person. Your child can ask the police for help too. Tell the police if your child is worried about getting into trouble.",
+  advice: "If the picture was passed on without your child's agreement, or a child in it is under 13, call 101 and ask for advice, even if nobody is making threats.",
   passedOn: "Has your child passed on someone else's picture? Tell them to stop sharing it. Leave the picture where it is and call the police on 101 for advice. This is more serious, but they still need your support.",
   dontOpen: "Don't open or search for the picture to do this. If you'd have to open it, report the account instead, or leave this part. You don't need to check for yourself whether it's down.",
   dontContact: "Don't contact the person who shared it. Tell the police who they are.",
@@ -49,7 +49,7 @@ export const PICTURE = {
   again: "It can be reported again at any time. Report the new post in the app too. When you've done that, change the date above and choose “We don't know yet”.",
   /** schoolYes is the emergency page's own line, word for word (child-picture draft v3). Change them together. */
   schoolYes: "If other children are sharing it, talk to your child first. If they agree, tell the school's safeguarding or child-protection lead today. If they aren't safe, you may need to tell the school even if they say no. Don't send anyone the picture or video.",
-  schoolLater: "If any child may be unsafe, get help now, even if your child says no. Call the school's safeguarding or child-protection lead, your local children's social services (the Gateway team in Northern Ireland) or the police on 101. Explain who you need to tell and why. If nobody is at risk, you can wait. Ask what worries them, remind them about Childline, and ask again in a few days. You can call the NSPCC for advice first.",
+  schoolLater: "If someone is in danger now, or there are threats of violence, call 999. If any child may be unsafe, get help now, even if your child says no. Call the school's safeguarding or child-protection lead, your local children's social services (the Gateway team in Northern Ireland) or the police on 101. Explain who you need to tell and why. If nobody is at risk, you can wait before telling the school. Ask what worries them, remind them about Childline, and ask again in a week. You can call the NSPCC for advice first.",
   bullying: "Is the school not doing enough? Go back and choose “A child is being bullied online” to see how to complain.",
   staff: "If someone who works at the school is involved, don't speak to that person about it. If there are threats of violence, or someone is in danger now, call 999. If the picture is sexual, or there are other threats, call the police on 101 first. Otherwise tell the head teacher. If it's the head teacher, tell the chair of governors, the council or the police.",
   childline: "Your child can talk to Childline free, any time, on 0800 1111.",
@@ -69,7 +69,7 @@ export const PRESSURES = [
   "A nude or sexual picture passed on without your child's agreement",
   "Pressure to send it, or to meet",
   "A nude or sexual picture of a child under 13",
-  "An adult asked for, made or shared a nude or sexual picture of a child",
+  "An adult asked for, was sent, made or shared a nude or sexual picture of a child",
   "Someone your child only knows online is involved",
 ] as const;
 export const DOWN_WORDS = { none: "We don't know yet", yes: "Yes, it's down", no: "No, or it's come back" } as const;
