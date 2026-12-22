@@ -104,6 +104,8 @@
 .task a { color: var(--kw-color-link); }
 .taskHead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--kw-space-2); }
 .steps { margin: 0; padding-left: 1.25rem; }
+.tick { display: flex; align-items: center; gap: var(--kw-space-3); width: fit-content; min-height: 44px; margin: 0; font-size: inherit; font-weight: 700; letter-spacing: normal; text-transform: none; cursor: pointer; }
+.tick input { flex: none; width: 24px; height: 24px; margin: 0; padding: 0; }
 .list { display: grid; gap: var(--kw-space-2); margin: 0; padding: 0; list-style: none; }
 .list li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--kw-space-2); padding: var(--kw-space-3) 0; border-bottom: 1px solid var(--kw-color-border); }
 .celebrate { margin: 0; font-weight: 700; color: var(--kw-color-accent); }

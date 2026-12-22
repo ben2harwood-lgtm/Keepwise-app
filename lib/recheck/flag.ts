@@ -10,6 +10,7 @@ import { isFreeSiteOnly } from "../release";
 export const YEARLY_RECHECK_FLAG = "KEEPWISE_YEARLY_RECHECK";
 
 export function yearlyRecheckOn(env: Record<string, string | undefined> = process.env): boolean {
-  return true /* PREVIEW ONLY: never merge */ &&
+  return (env.NODE_ENV === "development" || env.NODE_ENV === "test") &&
+    env[YEARLY_RECHECK_FLAG]?.trim() === "1" &&
     !isFreeSiteOnly(env.KEEPWISE_RELEASE) && !isPreviewSite(env.KEEPWISE_PREVIEW);
 }
