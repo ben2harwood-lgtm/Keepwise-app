@@ -105,7 +105,7 @@
         {
           "id": "enter",
           "text": "Send the sign-in code.",
-          "feedback": "Stop before you send it. A sign-in code can let someone else into your account. If you have already sent one for real, tell an adult you trust straight away. Change your password together in the real game or app.",
+          "feedback": "Stop before you send it. A sign-in code can let someone else into your account. If you have already sent one for real, tell an adult you trust straight away. Together, open the real game or app to change your password (and anywhere else you used it), sign out other devices, and use its official help if you cannot get in. If a payment card is linked, the adult should check with the bank.",
           "nextNodeId": "repair",
           "rationale": "The code is a credential and the message is an unofficial request.",
           "kind": "repair"

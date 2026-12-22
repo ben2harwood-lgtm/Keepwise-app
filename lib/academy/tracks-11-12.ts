@@ -64,7 +64,7 @@ export const AGES_11_12: Activity[] = [{
     ] },
     { kind: "read", title: "What you just did", body: [
       "You left the offer and went to the game. That’s the check.",
-      "Some sites make up a prize to get your sign-in. With it, they could take your account. If you’ve already signed in on one, tell a grown-up and change your password together.",
+      "Some sites make up a prize to get your sign-in. With it, they could take your account. If you’ve already signed in on one, tell a grown-up straight away. Together, open the real game to change your password, and anywhere else you used it. Then sign out other devices.",
       "The rule: don’t sign in from an offer. Open the game yourself and look for the offer there.",
     ] },
     { kind: "choice", title: "The code maker", lead: "A video shows an app that makes free gift card codes. It says: “Just type your account name and do a quick survey.” What do you do?", options: [
@@ -93,7 +93,7 @@ export const AGES_11_12: Activity[] = [{
     "Check the email on the account is one that a grown-up can get into.",
     "Agree one if-then: “If an offer asks me to sign in, then I close it and look in the game.”",
   ], link: { href: "/guides/roblox-chat-and-spending", label: "Open the Roblox guide" } },
-  talk: ["What free things have you got in a game that were real?", "Who would you tell first if you lost your account?", "Grown-up: if they pick a wrong option, say “That one looks real. Where could we check?” If they’ve signed in to a site like this before, say “Thanks for telling me. Let’s change the password together.” Stop if it starts to feel like a telling-off."],
+  talk: ["What free things have you got in a game that were real?", "Who would you tell first if you lost your account?", "Grown-up: if they pick a wrong option, say “That one looks real. Where could we check?” If they’ve signed in to a site like this before, say “Thanks for telling me. Let’s change the password together.” Change it anywhere else they used it too, and sign out other devices. Stop if it starts to feel like a telling-off."],
 }, {
   id: "who-sees-where", title: "Who sees where you are", pillar: "setup", minutes: 9,
   summary: "After this, you can ask three things before you share where you are: who sees it, for how long, and how to turn it off.",

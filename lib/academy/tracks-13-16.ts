@@ -54,7 +54,7 @@ export const AGES_13_14: Activity[] = [{
       hmm("Ring your number from your friend’s phone", "Worth a try, but lock it first. Someone could open it before they answer. Then ring."),
       no("Sign in to your accounts on the first computer you can find, to check for messages", "Another person’s device can keep your sign-in. Use another device of your own, or one you trust, to find and lock the phone."),
       hmm("Wait a day to see if someone hands it in, since buses often send things to lost property", "It might turn up. In the meantime it can still open your accounts, so lock it."),
-      ok("Use a device you trust to lock or find it with Find My or Find Hub, then tell your adult", "Yes. Lock first, then look for it. Your adult can help you ring the bus company and your mobile provider."),
+      ok("Use a device you trust to lock or find it with Find My or Find Hub, then tell your adult", "Yes. Lock first, then look for it. Then your adult can help you ring your mobile provider to block the SIM, the bank if a banking app or card is on it, and the bus company."),
     ] },
     { kind: "read", title: "What you just did", body: [
       "Your phone often holds the codes that let you into your accounts. If it’s lost, you need another way in.",
@@ -210,7 +210,7 @@ export const AGES_15_16: Activity[] = [{
   practice: [
     { kind: "choice", title: "A job post", lead: "You want some weekend money. You see this in a local jobs group. What do you do?", cards: [{ from: "Post in a local jobs group (made up)", text: "Earn from home packing orders! Flexible hours. Just £30 for your starter kit, refunded after your first week." }], options: [
       hmm("Scroll past it", "That’s a fair choice, and you’ve kept your money. Add one step: report the post to the group admin so others don’t pay."),
-      no("Pay the £30, you get it back in a week", "Not quite. A promise to refund it doesn’t mean you’ll get it. Look at who is paying who before any work starts. If you’ve already paid, tell an adult and your bank straight away."),
+      no("Pay the £30, you get it back in a week", "Not quite. A promise to refund it doesn’t mean you’ll get it. Look at who is paying who before any work starts. If you’ve already paid, tell an adult and call your bank straight away on the number on your card. Then report it to Report Fraud on 0300 123 2040, or call 101 in Scotland."),
       ok("Don’t pay. A fee before you start is the stop sign", "Yes. You can stop there, however good the rest looks. Looking up the company is an extra check, not a reason to pay."),
       no("Look the company up on Companies House, and pay if it’s listed there", "Checking is a good habit, but being listed doesn’t prove a business is honest. They still want your money before you start. Look at that first."),
     ] },
@@ -339,7 +339,7 @@ export const AGES_15_16: Activity[] = [{
     { kind: "choice", title: "A bargain", lead: "A console is half the usual price. The seller wants payment first, by bank transfer. What do you do?", options: [
       ok("Walk away, or pay through the app checkout", "Yes. A low price plus “pay first by transfer” is a pattern."),
       hmm("Ask for more photos of the console from the seller", "Fine to ask. Photos can be copied from elsewhere, so look at the payment method too."),
-      no("Pay a small deposit by bank transfer to hold it for you", "Not quite. A deposit is still money sent outside the app, and it can be hard to get back. Look at what the app’s checkout would offer. If you’ve already sent money this way, tell an adult and your bank straight away."),
+      no("Pay a small deposit by bank transfer to hold it for you", "Not quite. A deposit is still money sent outside the app, and it can be hard to get back. Look at what the app’s checkout would offer. If you’ve already sent money this way and think it was a scam, tell an adult and call your bank straight away on the number on your card. Then report it to Report Fraud on 0300 123 2040, or call 101 in Scotland."),
     ] },
     { kind: "choice", title: "A buyer in a hurry", lead: "Someone buys your old headphones through the app, at the price you asked. You open the app yourself, and the order shows as paid. Then they send this.", message: { from: "Buyer, in the app’s chat (made up)", text: "Hi! Could you post them tomorrow please? It’s for my brother’s birthday on Friday 🎂" }, options: [
       no("Cancel the sale, because anyone who rushes you is up to something", "A hurry can be a clue. Look at what they want you to do. Has anything moved off the app?"),

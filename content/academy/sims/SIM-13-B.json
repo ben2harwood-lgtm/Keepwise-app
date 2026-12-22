@@ -109,7 +109,7 @@
         "url": "https://www.reportfraud.police.uk/recruitment-scams/",
         "locale": "en-GB",
         "checkedDate": "2026-11-27",
-        "conditions": "Official UK police recruitment-fraud guidance. If money has already moved, contact the bank promptly through an independently known number.",
+        "conditions": "Official UK police recruitment-fraud guidance. If you have shared your bank details, or money has already come in or gone out, contact your bank straight away on the number on your card. Don't send any of the money on. Then report it to Report Fraud on 0300 123 2040. In Scotland, call Police Scotland on 101.",
         "free": true
       }
     ]
@@ -164,7 +164,7 @@
         {
           "id": "ask",
           "text": "Decline and ask a trusted person for help",
-          "feedback": "You can stop the exchange and ask for support. If money has moved in a real case, promptly contact your bank through an independently known route.",
+          "feedback": "You can stop the exchange and ask for support. Never forward money for someone else. If you have shared your bank details for real, or money has already come in or gone out, contact your bank straight away on the number on your card. Then report it to Report Fraud on 0300 123 2040. In Scotland, call Police Scotland on 101.",
           "nextNodeId": "help-exit",
           "rationale": "Getting help is useful even when you are unsure what to call the offer.",
           "kind": "alternative"

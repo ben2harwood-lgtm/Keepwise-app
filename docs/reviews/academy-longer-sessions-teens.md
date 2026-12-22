@@ -181,7 +181,7 @@ Date: 2026-12-22
 - CLM-9225 approved for Academy 13-14, 15-16, 17-18, adults: Say you play, but not for which club
 - CLM-9225 approved for Academy 13-14, 15-16, 17-18, adults: Less is good. Small clues can still add up over time. Is there a line that closes the question in a friendly way?
 - CLM-9225 approved for Academy 13-14, 15-16, 17-18, adults: “I keep that stuff private. Shall we finish the bridge?”
-- CLM-9225 approved for Academy 13-14, 15-16, 17-18, adults: Yes. It’s friendly, it’s clear, and the game goes on.
+- CLM-9225 approved for Academy 13-14, 15-16, 17-18, adults: Yes. It's friendly, it's clear, and the game goes on.
 - CLM-9225 approved for Academy 13-14, 15-16, 17-18, adults: Tell Fen. After all these weeks it would be rude not to
 - CLM-9225 approved for Academy 13-14, 15-16, 17-18, adults: It can feel rude. A club and a time say where you’ll be, though. What’s a friendly way to say you keep that private?
 - CLM-9225 approved for Academy 13-14, 15-16, 17-18, adults: You kept the friend and kept back the detail. You can do both.
@@ -190,11 +190,11 @@ Date: 2026-12-22
 - CLM-9225 approved for Academy 13-14, 15-16, 17-18, adults: Another app
 - CLM-9225 approved for Academy 13-14, 15-16, 17-18, adults: Next week Fen writes: “Chat here is so slow. Add me on this other app, you just need your phone number.” What do you do?
 - CLM-9225 approved for Academy 13-14, 15-16, 17-18, adults: Add Fen, as you can always block them later if it gets weird
-- CLM-9225 approved for Academy 13-14, 15-16, 17-18, adults: Blocking later sounds like a way out. It doesn’t take your number back. What could you offer instead?
+- CLM-9225 approved for Academy 13-14, 15-16, 17-18, adults: Blocking later sounds like a way out. It doesn't take your number back. What could you offer instead?
 - CLM-9225 approved for Academy 13-14, 15-16, 17-18, adults: Leave the message, carry on playing and hope Fen forgets about it
-- CLM-9225 approved for Academy 13-14, 15-16, 17-18, adults: You don’t owe an answer. If Fen asks again, it helps to have a line ready. Who could you talk it over with?
-- CLM-9225 approved for Academy 13-14, 15-16, 17-18, adults: Say you’re happy chatting in the game, and tell an adult
-- CLM-9225 approved for Academy 13-14, 15-16, 17-18, adults: Yes. You’ve kept your number, and someone else knows you were asked.
+- CLM-9225 approved for Academy 13-14, 15-16, 17-18, adults: You don't owe an answer. If Fen asks again, it helps to have a line ready. Who could you talk it over with?
+- CLM-9225 approved for Academy 13-14, 15-16, 17-18, adults: Say you're happy chatting in the game, and tell an adult
+- CLM-9225 approved for Academy 13-14, 15-16, 17-18, adults: Yes. You've kept your number, and someone else knows you were asked.
 - CLM-9225 approved for Academy 13-14, 15-16, 17-18, adults: Is it Jaya?
 - CLM-9225 approved for Academy 13-14, 15-16, 17-18, adults: A friend request comes from “MangoToast”: “It’s Jaya from orchestra! New account.” You see Jaya at rehearsal on Thursday. What do you do?
 - CLM-9225 approved for Academy 13-14, 15-16, 17-18, adults: Ask Jaya on Thursday, and accept if it’s hers
@@ -205,7 +205,7 @@ Date: 2026-12-22
 - CLM-9225 approved for Academy 13-14, 15-16, 17-18, adults: Nothing goes wrong if you wait. If it is Jaya, she might feel left out. How could you find out this week?
 - CLM-9225 approved for Academy 13-14, 15-16, 17-18, adults: Say it in your own words
 - CLM-9225 approved for Academy 13-14, 15-16, 17-18, adults: Teenager, tell your parent why you’d say yes to Jaya but keep your club from Fen. Then finish: “If an online friend asks where I’ll be, then I ...” Parent: just listen, then ask “what would you say, word for word?”
-- CLM-9225 approved for Academy 13-14, 15-16, 17-18, adults: Example: “If an online friend asks where I’ll be, then I say I keep that private, and I carry on with the game.”
+- CLM-9225 approved for Academy 13-14, 15-16, 17-18, adults: Example: "If an online friend asks where I'll be, then I say I keep that private, and I carry on with the game."
 - CLM-9225 approved for Academy 13-14, 15-16, 17-18, adults: Agree what stays private
 - CLM-9225 approved for Academy 13-14, 15-16, 17-18, adults: Without scrolling up, name three details that show someone where to find you.
 - CLM-9225 approved for Academy 13-14, 15-16, 17-18, adults: Come back in a week and try your “I keep that private” line again, in your own words. Nothing is stored.
@@ -213,7 +213,7 @@ Date: 2026-12-22
 - CLM-9225 approved for Academy 13-14, 15-16, 17-18, adults: Pick a day this week. Together, list the details you keep back from people you only know online: school, address, where you’ll be.
 - CLM-9225 approved for Academy 13-14, 15-16, 17-18, adults: Teenager: say who you’d tell if something online felt off.
 - CLM-9225 approved for Academy 13-14, 15-16, 17-18, adults: Parent: say how you’ll react calmly if they do tell you.
-- CLM-9225 approved for Academy 13-14, 15-16, 17-18, adults: Say it as an if-then: “If someone asks for one of these, then I say I keep that private.”
+- CLM-9225 approved for Academy 13-14, 15-16, 17-18, adults: Say it as an if-then: "If someone asks for one of these, then I say I keep that private."
 - CLM-9225 approved for Academy 13-14, 15-16, 17-18, adults: How can you tell when an online friend is who they say they are?
 - CLM-9225 approved for Academy 13-14, 15-16, 17-18, adults: What would make it easier to tell a parent?
 - CLM-9226 approved for Academy 13-14, 15-16, 17-18, adults: Spending in apps and games

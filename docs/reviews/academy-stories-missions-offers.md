@@ -213,7 +213,7 @@ Date: 2026-12-22
 - CLM-9175 approved for Academy adults: Pay the release fee
 - CLM-9175 approved for Academy adults: An upfront recovery charge calls for a pause. Contact the original provider using details you obtain separately.
 - CLM-9175 approved for Academy adults: Give the caller a password to confirm who I am
-- CLM-9175 approved for Academy adults: Keep credentials private. If information was already shared in real life, use the provider’s and the government’s official guidance.
+- CLM-9175 approved for Academy adults: Keep credentials private. If information was already shared in real life, use the provider's and the government's official guidance.
 - CLM-9175 approved for Academy adults: Use the original provider or official reporting route
 - CLM-9175 approved for Academy adults: You can leave the pitch unanswered and reach the relevant organisation independently.
 - CLM-9175 approved for Academy adults: Assume all support is fraudulent and give up
@@ -371,7 +371,7 @@ Date: 2026-12-22
 - CLM-9206 approved for Academy adults: Make a real plan. Pick one person: a friend or a trusted adult by role. Say their name aloud; do not write it down. Pick one time: the next time you get an offer or an advert. Tell them your plan: “If an offer asks me for money or my account, then I stop and check the organisation myself.” Then ask them to say it back to you.
 - CLM-9206 approved for Academy adults: Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked.
 - CLM-9206 approved for Academy adults: A fictional first-opportunity plan with a separate source, two questions, a stop condition and an unresolved status if evidence is missing. One if-then plan told to a named person at a set time.
-- CLM-9206 approved for Academy adults: Stop before entering real banking or application details, replying, paying or forwarding money. In a real case where money has moved, use your bank’s own contact route promptly.
+- CLM-9206 approved for Academy adults: Stop before entering real banking or application details, replying, paying or forwarding money. In a real case where money has moved, use your bank's own contact route promptly.
 - CLM-9206 approved for Academy adults: Keep only choices from the supplied example or a locally held paper card. The mission collects no messages, screenshots, account details or identities.
 - CLM-9206 approved for Academy adults: What changed between the first ask and the second?
 - CLM-9206 approved for Academy adults: Who will you tell?

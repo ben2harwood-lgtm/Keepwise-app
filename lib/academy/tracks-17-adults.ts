@@ -99,7 +99,7 @@ export const AGES_17_18: Activity[] = [{
     "Show the page to one friend by Friday, so you both know where to go.",
     "Agree one if-then: “If a ticket offer says bank transfer only, then I walk away and use official resale.”",
   ] },
-  talk: ["Where would you look first for a ticket to a sold-out gig?", "What would make you walk away from an offer?", "Adult: if your young person says they’ve been caught out, say “thanks for telling me, let’s sort the next step”. If any money has gone, or they shared card or bank details, they should call their bank straight away on the number on their card, or 159 if their bank takes part. Don’t press for details. Stop if it gets heated."],
+  talk: ["Where would you look first for a ticket to a sold-out gig?", "What would make you walk away from an offer?", "Adult: if your young person says they’ve been caught out, say “thanks for telling me, let’s sort the next step”. If any money has gone, or they shared card or bank details, they should call their bank straight away on the number on their card, or 159 if their bank takes part. Then report it to Report Fraud on 0300 123 2040, or call 101 in Scotland. Don’t press for details. Stop if it gets heated."],
 }, {
   id: "moving-out-accounts", title: "Accounts when you leave home", pillar: "setup", minutes: 6,
   summary: "After this, you can move your accounts to your own recovery details, and sort out shared logins when someone moves in or out.",

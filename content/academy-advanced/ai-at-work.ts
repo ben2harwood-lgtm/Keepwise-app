@@ -100,7 +100,7 @@ export const AI_AT_WORK: AdvancedTrack = {
     rule: [
       "You didn’t try to judge the voice. You changed the route, and used a number you already had.",
       "Look at the ask, not the sound: money, a code or something private means you call back. If a landline is your only phone, first ring someone whose voice you know, or wait at least 10 to 15 minutes.",
-      "If you’ve already paid or shared a work code, tell your manager at once. If it was your own money or a bank code, ring your bank on the number on your card. If the code was for another account, open the real app or site yourself, change your password and use its official help.",
+      "If you’ve already paid or shared a work code, tell your manager at once. If it was your own money or a bank code, ring your bank straight away on the number on your card. If money has gone, also report it to Report Fraud on 0300 123 2040 (in Scotland, call Police Scotland on 101). If the code was for another account, open the real app or site yourself, change your password (and anywhere else you used it), sign out other devices, and use its official help.",
     ],
     cases: [{ kind: "changed", title: "Three faces on a screen", lead: "It’s a video call this time. You can see the finance director and two people you know. “Set up this new payee now. Don’t bring Sam in, it’s confidential.” Sam always signs off new payees. What do you do?", options: [
       no("Go ahead. You can see all three of them, so it must be real", "Faces feel like proof. Pictures can be faked as well as voices. What usually happens when there’s a new payee?"),

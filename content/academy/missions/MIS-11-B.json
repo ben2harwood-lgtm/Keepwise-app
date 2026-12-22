@@ -166,7 +166,7 @@
     },
     {
       "id": "map-jurisdiction",
-      "instruction": "For official reporting, pair Northern Ireland, England and Wales with Report Fraud. Pair Scotland with Police Scotland on 101 for a non-emergency. If the fictional location is unclear, use the official routing guidance.",
+      "instruction": "For official reporting, pair Northern Ireland, England and Wales with Report Fraud. Pair Scotland with Police Scotland on 101 for a non-emergency. If a crime is happening now or anyone is in danger, the call is 999. If the fictional location is unclear, use the official routing guidance.",
       "alternative": "Read both pairings aloud or point to them on this page."
     },
     {
@@ -186,7 +186,7 @@
     }
   ],
   "expectedOutput": "A short private or spoken list of official route categories and preparation tasks. One if-then plan told to a named person at a set time.",
-  "safeStop": "If a loss is real, end this rehearsal and reach the bank or payment provider promptly through a known route.",
+  "safeStop": "If anyone is in danger now, call 999. If a loss is real, end this rehearsal and contact your bank or payment provider straight away on a number you trust. Then report it to Report Fraud on 0300 123 2040. In Scotland, call Police Scotland on 101.",
   "evidence": "adult-confirmed",
   "checkId": null,
   "privacyBoundary": "Use paper or spoken practice only. Leave out financial credentials, codes, transactions, personal details and screenshots."

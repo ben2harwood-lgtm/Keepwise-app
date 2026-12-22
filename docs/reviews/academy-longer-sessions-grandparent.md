@@ -67,7 +67,7 @@ Date: 2026-12-22
 - CLM-9236 approved for Academy adults: Put the phone down and talk to someone in the family
 - CLM-9236 approved for Academy adults: Never wrong. Talking it over takes the hurry away. The bank can look at your account too. Where is its number?
 - CLM-9236 approved for Academy adults: Hang up and call the number on the back of your bank card
-- CLM-9236 approved for Academy adults: Yes. He can’t change the number on your card, and a bank won’t ask you to move money to keep it. If he rang your landline, use a different phone. If it’s your only one, first ring someone whose voice you know, or wait at least 10 to 15 minutes.
+- CLM-9236 approved for Academy adults: Yes. He can't change the number on your card, and a bank won't ask you to move money to keep it. If he rang your landline, use a different phone. If it's your only one, first ring someone whose voice you know, or wait at least 10 to 15 minutes.
 - CLM-9236 approved for Academy adults: Stay on the line, since he knows what you paid for
 - CLM-9236 approved for Academy adults: Knowing about you makes him sound real. It doesn’t prove who he is. What number do you have that he didn’t give you?
 - CLM-9236 approved for Academy adults: The flu jab
@@ -93,7 +93,7 @@ Date: 2026-12-22
 - CLM-9236 approved for Academy adults: Who could you ring to talk one through?
 - CLM-9237 approved for Academy adults: Ask, don’t fix
 - CLM-9237 approved for Academy adults: After this, you can answer something on a grandchild’s phone with a question, and say when their parents need to know.
-- CLM-9237 approved for Academy adults: Facilitator: if someone would take the phone, say “you’d want to help, what could you ask first?” Keep it to made-up children. Stop if a real worry about a grandchild comes up, and talk about who can help with that.
+- CLM-9237 approved for Academy adults: Facilitator: if someone would take the phone, say "you'd want to help, what could you ask first?" Keep it to made-up children. Stop if a real worry about a grandchild comes up, and talk about who can help with that.
 - CLM-9237 approved for Academy adults: The quiz app
 - CLM-9237 approved for Academy adults: Your grandson Noah is 11. He’s giggling at a quiz: “Which biscuit are you?” It wants his full name and birthday before it tells him. He holds the phone out to show you. What do you do?
 - CLM-9237 approved for Academy adults: Take the phone and delete the app for him
