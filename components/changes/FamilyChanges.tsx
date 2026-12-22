@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useMemo, useState, type ReactNode } from "react";
+import React, { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import NextLink from "next/link";
 import { sliceReaders } from "../../features/_shell/generated-state";
 import { COPY, dateLine } from "../../lib/changes/copy";
@@ -25,7 +25,12 @@ function useFamilyChanges({ baseSchema, sharingEnabled }: Omit<Props, "changes">
   const schema = useMemo(() => ({ ...baseSchema, sliceReaders }), [baseSchema]);
   const member = useMember(schema);
   const here = useSharingHere(sharingEnabled);
-  const display = householdDisplay(member, here);
+  // A sharing record that can't be read never settles, so show the full list instead of waiting for it.
+  const now = member.ready && here.unknown ? { view: "error" } as const : householdDisplay(member, here);
+  // Coming back to the tab checks sharing again. Keep the list on screen meanwhile: it is only read, never edited.
+  const last = useRef(now);
+  if (now.view !== "checking") last.current = now;
+  const display = last.current;
   const stored = member.state.version === 2 ? readFamilyUpdates(member.state.slices[UPDATES_SLICE]) : null;
   return { member, display, stored, read: new Set(stored?.read ?? []) };
 }

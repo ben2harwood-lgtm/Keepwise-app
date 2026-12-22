@@ -28295,10 +28295,20 @@
       "id": "CLM-450-002",
       "wording": "Social media accounts for under-16s: the planned rules",
       "lines": [
+        "Law",
         "Planned for 26 May 2027",
         "The government wants to raise the minimum age for social media accounts to 16. It sent the rules to Parliament on 8 December 2026. When we checked on 22 December 2026, Parliament hadn’t approved them. The government expects them to cover YouTube, Instagram, TikTok, Snapchat, Facebook, X, Reddit, Discord, Twitch, Pinterest and Threads. Services that are mainly for messaging or gaming are exempt.",
-        "If the rules are approved, a child who is under 16 won’t be able to open or keep an account on a covered service. The government says children and parents won’t be penalised. Ofcom plans to list the large services covered by 7 May 2027.",
-        "You don’t need to change anything today. Talk about which accounts matter to your child, and help them save any photos they’d want to keep."
+        "If the rules are approved, a child who is under 16 won’t be able to open or keep an account on a covered service. The government says children and parents won’t be penalised. Ofcom plans to list the large services covered by 7 May 2027, and smaller ones can be covered too. It isn’t clear yet what will happen to photos and posts on existing accounts.",
+        "You don’t need to change anything today. Talk about which accounts matter to your child, and help them save any photos they’d want to keep.",
+        "Shown first to homes with a child aged 10 or under or 11 to 12 or 13 to 14 or 15 to 16",
+        "GOV.UK: government raises social media age to 16",
+        "https://www.gov.uk/government/news/childhood-first-government-raises-social-media-age-to-16-from-may-2027",
+        "GOV.UK: social media and under-16s, what schools and colleges should know",
+        "https://www.gov.uk/guidance/social-media-and-under-16s-what-schools-and-colleges-should-know",
+        "Legislation.gov.uk: the draft regulations",
+        "https://www.legislation.gov.uk/ukdsi/2027/9780348289893",
+        "UK Parliament: progress of the draft regulations",
+        "https://api.parliament.uk/procedure-browser/work-packages/k4HP9bwQ"
       ],
       "sources": [
         "content/changes/log.json"
@@ -28308,7 +28318,7 @@
         "/library"
       ],
       "kind": "sources",
-      "evidence": "Official pages: https://www.gov.uk/government/news/childhood-first-government-raises-social-media-age-to-16-from-may-2027 https://www.gov.uk/guidance/social-media-and-under-16s-what-schools-and-colleges-should-know https://www.legislation.gov.uk/ukdsi/2027/9780348289893/contents https://api.parliament.uk/procedure-browser/work-packages/k4HP9bwQ",
+      "evidence": "Official pages: https://www.gov.uk/government/news/childhood-first-government-raises-social-media-age-to-16-from-may-2027 https://www.gov.uk/guidance/social-media-and-under-16s-what-schools-and-colleges-should-know https://www.legislation.gov.uk/ukdsi/2027/9780348289893 https://api.parliament.uk/procedure-browser/work-packages/k4HP9bwQ",
       "scope": "Family update CHG-001, shown to signed-in members until 2027-01-31, then hidden unless it has been checked again. Legal wording.",
       "owner": "KW-CHANGES/CHG-001",
       "status": "pending-ben",
@@ -28318,11 +28328,16 @@
       "id": "CLM-450-003",
       "wording": "Instagram is looking for teenagers who signed up with an adult birthday",
       "lines": [
+        "App",
         "Announced on 9 November 2026",
         "Meta says it now uses AI around the world to find people it thinks are teenagers, even if they gave an adult’s date of birth. It puts them in a Teen Account, which has stricter settings.",
         "If your child’s account has the wrong date of birth, its settings could change. Meta’s announcement doesn’t mention the UK by name. An estimate can also miss someone, so it’s still worth checking yourself.",
         "Check the date of birth on the account together, then check the Teen Account settings.",
-        "Open the Instagram guide"
+        "Open the Instagram guide",
+        "/guides/instagram-teen-accounts",
+        "Shown first to homes with a child who uses Instagram",
+        "Meta: expanding Teen Account protections to teens around the world",
+        "https://about.fb.com/news/2026/11/expanding-teen-account-protections-to-teens-around-the-world/"
       ],
       "sources": [
         "content/changes/log.json"
@@ -28342,11 +28357,18 @@
       "id": "CLM-450-004",
       "wording": "New parental controls for iPhone, iPad and Mac",
       "lines": [
+        "Device",
         "Changed on 14 September 2026",
         "Apple’s version 27 software adds new controls for children’s accounts. You can choose to approve each new website before your child opens it in Safari. Communication Safety now covers gore and violent content as well as nudity.",
         "You’ll only get these once your devices are updated. For the new Screen Time, Apple says every device in your Family Sharing group needs the update. Some features may not be available in every region or on every model.",
         "Update your devices and your child’s, then go through Screen Time together.",
-        "Open the iPhone set-up guide"
+        "Open the iPhone set-up guide",
+        "/guides/first-iphone",
+        "Shown first to homes with a child who uses iPhone or iPad or Mac",
+        "Apple: new child safety features now available",
+        "https://www.apple.com/newsroom/2026/09/apples-new-child-safety-features-now-available/",
+        "Apple Support: about iOS 27 updates",
+        "https://support.apple.com/en-gb/149076"
       ],
       "sources": [
         "content/changes/log.json"
@@ -28366,11 +28388,18 @@
       "id": "CLM-450-005",
       "wording": "Roblox has new account types for under-16s",
       "lines": [
+        "App",
         "Changed on 16 June 2026",
         "Roblox Kids is for ages 5 to 8, and Roblox Select is for ages 9 to 15. Each has its own range of games and chat settings. Nobody can chat until they’ve done an age check.",
         "Chat starts switched off in Roblox Kids. In Roblox Select, it depends on your child’s age and where you live. If the age check gets their age wrong, a parent with a linked account can correct it once.",
         "Link your account to your child’s, then check which account type they have.",
-        "Open the Roblox guide"
+        "Open the Roblox guide",
+        "/guides/roblox-chat-and-spending",
+        "Shown first to homes with a child aged 10 or under or 11 to 12 or 13 to 14 or 15 to 16 who uses Roblox",
+        "Roblox: Kids and Select accounts now available worldwide",
+        "https://ir.roblox.com/news/news-details/2026/Roblox-Kids-and-Roblox-Select-Accounts-Now-Available-Worldwide/default.aspx",
+        "Roblox: what families should know about Kids and Select",
+        "https://about.roblox.com/newsroom/2026/05/what-families-should-know-roblox-kids-select"
       ],
       "sources": [
         "content/changes/log.json"

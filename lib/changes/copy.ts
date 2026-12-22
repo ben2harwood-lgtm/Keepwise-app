@@ -1,3 +1,4 @@
+import { audienceLine } from "./match";
 import type { ChangeEntry } from "./types";
 
 /** Every fixed line on the family updates screens. Approved as one claim (owner KW-CHANGES/screen), so a change to any line closes them all. */
@@ -39,7 +40,12 @@ export function dateLine({ state, date }: Pick<ChangeEntry, "state" | "date">): 
   return `${DATE_LABEL[state]} ${day}`;
 }
 
-/** The words Ben approves for one change: its title is the claim's wording and these are its lines. */
-export function changeLines(entry: Pick<ChangeEntry, "state" | "date" | "changed" | "means" | "todo" | "link">): string[] {
-  return [dateLine(entry), entry.changed, entry.means, entry.todo, ...(entry.link ? [entry.link.label] : [])];
+/**
+ * What Ben approves for one change: its title is the claim's wording and these are its lines. They cover everything a
+ * member reads, who is shown it and which pages it cites. The days its sources were checked and are next due are left
+ * out, so a recheck that finds nothing new doesn't need a new approval.
+ */
+export function changeLines(entry: Pick<ChangeEntry, "kind" | "state" | "date" | "changed" | "means" | "todo" | "link" | "affects" | "sources">): string[] {
+  return [COPY[entry.kind], dateLine(entry), entry.changed, entry.means, entry.todo, ...(entry.link ? [entry.link.label, entry.link.href] : []),
+    audienceLine(entry.affects), ...entry.sources.flatMap((s) => [s.title, s.url])];
 }

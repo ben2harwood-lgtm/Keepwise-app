@@ -21,9 +21,17 @@ It shows on `/library/whats-changing`, and unread ones show on the family dashbo
 3. A second reader who didn't write it opens every source, then puts their name in `reviewedBy`.
 4. Register the words: one claim, owner `KW-CHANGES/<id>`, `wording` is the title and `lines` are `changeLines(entry)`.
    `tests/changes` fails until they match word for word.
-5. Ben approves it. Follow "Recording Ben's approval" for the register and `approved-wording.json`.
+5. Ben approves it. Set the claim to approved with the date, then run `node scripts/approved-wording.mjs <claim id>` and
+   commit both files.
 
-It then shows on the next deploy. If any word or date changes later, it closes until he approves it again.
+It then shows on the next deploy. If a word, its date, who it is shown to or a source changes later,
+it closes until he approves it again. Updating only `checkedOn` and `reviewBy` keeps it open.
+
+## First release
+
+Release this with the screens' claim (`KW-CHANGES/screen`) still pending, and approve it in a later release. A version
+from before this one can't read saved data once someone has marked a notice as read: their household shows as
+unreadable until the site moves forward again. So never roll back past the first release that has it.
 
 ## Keeping it right
 

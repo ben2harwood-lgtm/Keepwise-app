@@ -36,7 +36,10 @@ export function status(entry, { claims, rechecks, today, watched = () => true })
   if (entry.withdrawnOn) return { state: "withdrawn", needs: "" };
   if (days < 0) return { state: "hidden", needs: `its review day was ${entry.reviewBy}: check the sources again` };
   if (!entry.reviewedBy || entry.reviewedBy === entry.checkedBy) return { state: "waiting", needs: "a second reader of the sources" };
-  if (claim?.status !== "approved") return { state: "waiting", needs: "Ben's approval of the wording" };
+  const covers = claim?.wording === entry.title && [entry.changed, entry.means, entry.todo].every((line) => claim.lines?.includes(line));
+  if (!covers) return { state: "waiting", needs: "its claim updated to match its words" };
+  if (claim.status !== "approved") return { state: "waiting", needs: "Ben's approval of the wording" };
+  if (claims.find((c) => c.owner === "KW-CHANGES/screen")?.status !== "approved") return { state: "waiting", needs: "Ben's approval of the screens (KW-CHANGES/screen)" };
   if (entry.publishedOn > today) return { state: "waiting", needs: `nothing until ${entry.publishedOn}` };
   if (entry.sources.some((s) => rechecks.some((r) => r.url === s.url))) return { state: "live", needs: "an official page has changed: check it now" };
   if (days <= SOON) return { state: "live", needs: `a check by ${entry.reviewBy}` };

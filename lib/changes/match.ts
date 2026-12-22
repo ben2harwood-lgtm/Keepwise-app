@@ -15,6 +15,11 @@ function personUses(person: Person, use: Use): boolean {
   return has?.includes(id) ?? false;
 }
 
+/** Who a change is shown to, in words, for the person approving it. Not shown to members. */
+export function audienceLine({ who, ages, uses }: Affects): string {
+  return `Shown first to homes with ${who === "children" ? "a child" : "anyone"}${ages ? ` aged ${ages.map((a) => AGE_BAND_LABELS[a]).join(" or ")}` : ""}${uses ? ` who uses ${uses.map(useLabel).join(" or ")}` : ""}`;
+}
+
 /** One person it affects and why, or the home itself (person null) for something everyone shares. */
 export interface Reason { person: PersonId | null; because: string[] }
 

@@ -19,6 +19,7 @@ export function entryProblems(raw: unknown): string[] {
   for (const field of ["title", "changed", "means", "todo", "checkedBy"] as const) {
     if (typeof e[field] !== "string" || e[field]!.trim().length < 3) problems.push(`${field} is required`);
   }
+  if (typeof e.reviewedBy !== "string") problems.push("reviewedBy is required, blank until a second reader has checked the sources");
   for (const field of ["date", "publishedOn", "reviewBy"] as const) if (!validDay(e[field])) problems.push(`${field} must be a real YYYY-MM-DD day`);
   if (e.withdrawnOn !== undefined && !validDay(e.withdrawnOn)) problems.push("withdrawnOn must be a real YYYY-MM-DD day");
   if (e.link && (!/^\/[a-z0-9/-]+(#[a-z0-9-]+)?$/.test(e.link.href ?? "") || !e.link.label?.trim())) problems.push("link needs a KeepWise path and a label");

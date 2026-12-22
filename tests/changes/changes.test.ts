@@ -59,6 +59,7 @@ describe("the change log", () => {
     ["a review date too far away", { reviewBy: "2027-06-01" }],
     ["a future change that isn't marked as planned", { date: "2027-01-10" }],
     ["a plan still showing on its own day", { state: "planned", date: "2027-01-10", reviewBy: "2027-01-10" }],
+    ["no place for a second reader's name", { reviewedBy: undefined }],
     ["an outside link as the action", { link: { href: "https://example.org", label: "Go" } }],
   ])("refuses %s", (_, change) => {
     expect(entryProblems({ ...entry, ...change })).not.toEqual([]);
@@ -149,7 +150,7 @@ describe("read marks", () => {
 });
 
 describe("the notices report", () => {
-  const claims = [{ owner: "KW-CHANGES/CHG-900", status: "approved" }];
+  const claims = [{ owner: "KW-CHANGES/screen", status: "approved" }, { owner: "KW-CHANGES/CHG-900", status: "approved", wording: entry.title, lines: changeLines(entry) }];
   it("says where each change stands", async () => {
     const { status } = await import("../../scripts/changes/notices.mjs");
     const at = (change: Partial<ChangeEntry>, today = day, more = {}) => status({ ...entry, ...change }, { claims, rechecks: [], today, ...more }).state;
@@ -157,6 +158,8 @@ describe("the notices report", () => {
     expect(at({}, "2027-02-02")).toBe("hidden");
     expect(at({ reviewedBy: "" })).toBe("waiting");
     expect(at({}, day, { claims: [] })).toBe("waiting");
+    expect(at({}, day, { claims: claims.slice(1) })).toBe("waiting");
+    expect(at({ means: "Something new." })).toBe("waiting");
     expect(at({ withdrawnOn: day })).toBe("withdrawn");
   });
   it("only guesses things that are on the household map", async () => {

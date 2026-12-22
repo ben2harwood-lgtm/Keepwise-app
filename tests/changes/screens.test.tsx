@@ -24,12 +24,12 @@ function family() {
   map.people[1].apps = ["roblox"];
   return map;
 }
-function render(Screen: typeof FamilyChanges | typeof FamilyChangesGlance, map: HouseholdMap | null, { read = [] as string[], ready = true, readError = false, changes = [roblox, twitch] } = {}) {
+function render(Screen: typeof FamilyChanges | typeof FamilyChangesGlance, map: HouseholdMap | null, { read = [] as string[], ready = true, readError = false, unknown = false, changes = [roblox, twitch] } = {}) {
   const slices = { ...storeHousehold({}, map), ...(read.length ? { "family-updates": { version: 1, read } } : {}) };
   vi.spyOn(member, "useMember").mockReturnValue({
     state: { ...emptyMember(), version: 2, slices } as never, ready, readError, message: "", update: vi.fn(),
   });
-  vi.spyOn(sharing, "useSharingHere").mockReturnValue({ shared: false, viewer: null, loaded: true });
+  vi.spyOn(sharing, "useSharingHere").mockReturnValue({ shared: false, viewer: null, loaded: true, unknown });
   return renderToStaticMarkup(createElement(Screen as typeof FamilyChanges, { changes, baseSchema: getMemberSchema(), sharingEnabled: false }));
 }
 afterEach(() => vi.restoreAllMocks());
@@ -48,6 +48,12 @@ it("shows every change when there is no map or it can't be read", () => {
     expect(html).not.toContain(COPY.why);
   }
   expect(render(FamilyChanges, family(), { readError: true })).not.toContain(COPY.markRead);
+});
+
+it("shows the full list when the sharing record can't be read", () => {
+  const html = render(FamilyChanges, family(), { unknown: true });
+  expect(html).toContain("Title CHG-902");
+  expect(html).toContain(COPY.unmatched);
 });
 
 it("shows no household detail before the browser has been read", () => {
