@@ -61,7 +61,7 @@ describe("a claim missing from the slim register", () => {
     const { slimClaims } = await import("../../scripts/generate-claims-slim.mjs");
     const slim = new Set(slimClaims(register).map((c: { id: string }) => c.id));
     for (const file of READERS) {
-      for (const [id] of readFileSync(join(ROOT, file), "utf8").matchAll(/CLM-\d+/g)) {
+      for (const [id] of readFileSync(join(ROOT, file), "utf8").matchAll(/CLM-\d+(?:-\d+)*/g)) {
         // A real register id, not a typo that would hide a line forever.
         expect(registered.has(id), `${file}: ${id}`).toBe(true);
         // In the slim file exactly when approved. Anything else is missing, and READERS hides its line (tests below).
