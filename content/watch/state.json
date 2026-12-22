@@ -66,6 +66,12 @@
       "documents": "e3b0c44298fc1c14",
       "recordedOn": "2026-12-21"
     },
+    "https://blog.whatsapp.com/one-billion-people-are-now-protected-with-passkeys-on-whatsapp-plus-more-account-security-features": {
+      "fingerprint": "05d87679c6403e5e",
+      "figures": "e3b0c44298fc1c14",
+      "documents": "e3b0c44298fc1c14",
+      "recordedOn": "2026-12-22"
+    },
     "https://competitionandmarkets.blog.gov.uk/2023/03/31/urgency-and-price-reduction-claims-are-your-online-tactics-legal/": {
       "fingerprint": "d7d0c5d49b04fbd1",
       "figures": "f9302b30f14aa563",
@@ -940,13 +946,19 @@
       "fingerprint": "49a4953efc5edd2a",
       "figures": "fbc77d6320bd0703",
       "documents": "e3b0c44298fc1c14",
-      "recordedOn": "2026-12-21"
+      "recordedOn": "2026-12-21",
+      "pendingFingerprint": "141cfc9842c4b0e3",
+      "pendingFigures": "e3b0c44298fc1c14",
+      "pendingDocuments": "e3b0c44298fc1c14"
     },
     "https://www.gov.scot/publications/scottish-crime-and-justice-survey-2024-25-main-findings/pages/fraud-and-computer-misuse/": {
       "fingerprint": "c62a8f3b46f5c7ab",
       "figures": "e86ddd8813d911f8",
       "documents": "e3b0c44298fc1c14",
-      "recordedOn": "2026-12-21"
+      "recordedOn": "2026-12-21",
+      "pendingFingerprint": "141cfc9842c4b0e3",
+      "pendingFigures": "e3b0c44298fc1c14",
+      "pendingDocuments": "e3b0c44298fc1c14"
     },
     "https://www.gov.uk/government/consultations/growing-up-in-the-online-world-a-national-consultation/outcome/growing-up-in-the-online-world-government-response-july-2026": {
       "fingerprint": "0255980d8985ab8e",
@@ -1448,10 +1460,11 @@
     }
   },
   "lastRun": {
-    "on": "2026-12-21",
-    "total": 307,
-    "firstRecorded": 241,
-    "compared": 0,
+    "on": "2026-12-22",
+    "at": "2026-12-22T17:58:23.084Z",
+    "total": 308,
+    "firstRecorded": 1,
+    "compared": 239,
     "failures": [
       {
         "url": "https://acamh.onlinelibrary.wiley.com/doi/10.1111/camh.70118",
@@ -1567,6 +1580,13 @@
         ]
       },
       {
+        "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+        "status": 0,
+        "pages": [
+          "source:SRC-02-NIST"
+        ]
+      },
+      {
         "url": "https://pure.psu.edu/en/publications/a-matter-of-control-or-safety-examining-parental-use-of-technical/",
         "status": 403,
         "pages": [
@@ -1627,6 +1647,15 @@
         "status": 403,
         "pages": [
           "/guides/deepfake-of-your-child"
+        ]
+      },
+      {
+        "url": "https://www.childline.org.uk/info-advice/bullying-abuse-safety/types-bullying/bullying-cyberbullying/",
+        "status": 403,
+        "pages": [
+          "/guides/cyberbullying",
+          "source:SRC-05-CHILDLINE-SUPPORT",
+          "source:SRC-10-CHILDLINE-BULLYING"
         ]
       },
       {
