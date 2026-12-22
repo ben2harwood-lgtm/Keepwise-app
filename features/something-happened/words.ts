@@ -21,7 +21,7 @@ export const APPROVED = {
   card: "If you gave card details, call the bank or card provider and ask them to block the card. Don't use a banking app on a device the scammer may have reached.",
   image: "Never screenshot, save or forward a nude or sexual image or video of anyone under 18, even as evidence.",
   keepFirst: "Don't delete other evidence yet. Write down what happened while it's fresh.",
-  keepMessages: "Only if no image or video is visible: Screenshot the messages, the profile and any website address.",
+  keepMessages: "Only if no image or video is visible, and never an image or video of anyone under 18: screenshot the messages, the profile and any website address.",
   keepNumbers: "Note the number that called you, the time, and the account details you paid.",
   keepPayment: "Keep emails, receipts and bank statements together.",
   reportWhy: "Reporting helps police link cases, and your bank may ask for the reference.",
