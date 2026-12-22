@@ -268,25 +268,37 @@
       "fingerprint": "e3cd62ac3ef65385",
       "figures": "e3b0c44298fc1c14",
       "documents": "e3b0c44298fc1c14",
-      "recordedOn": "2026-12-21"
+      "recordedOn": "2026-12-21",
+      "pendingFingerprint": "f9857f8d0635da06",
+      "pendingFigures": "8cd882a71fa53570",
+      "pendingDocuments": "5813680f17a107cf"
     },
     "https://pmc.ncbi.nlm.nih.gov/articles/PMC6599795": {
       "fingerprint": "e3cd62ac3ef65385",
       "figures": "e3b0c44298fc1c14",
       "documents": "e3b0c44298fc1c14",
-      "recordedOn": "2026-12-21"
+      "recordedOn": "2026-12-21",
+      "pendingFingerprint": "bfdaf98463c76b84",
+      "pendingFigures": "3493831d54d11d58",
+      "pendingDocuments": "2bda572d67bf1655"
     },
     "https://pmc.ncbi.nlm.nih.gov/articles/PMC8602050": {
       "fingerprint": "e3cd62ac3ef65385",
       "figures": "e3b0c44298fc1c14",
       "documents": "e3b0c44298fc1c14",
-      "recordedOn": "2026-12-21"
+      "recordedOn": "2026-12-21",
+      "pendingFingerprint": "9f7cbd4e768515d1",
+      "pendingFigures": "e9e70c0eeae6b985",
+      "pendingDocuments": "e16c60b833bab992"
     },
     "https://pmc.ncbi.nlm.nih.gov/articles/PMC8872790": {
       "fingerprint": "e3cd62ac3ef65385",
       "figures": "e3b0c44298fc1c14",
       "documents": "e3b0c44298fc1c14",
-      "recordedOn": "2026-12-21"
+      "recordedOn": "2026-12-21",
+      "pendingFingerprint": "4b1bd588085b2eba",
+      "pendingFigures": "e6fe8f9fadacc9f4",
+      "pendingDocuments": "b09c35584a893a3d"
     },
     "https://pubmed.ncbi.nlm.nih.gov/34973345/": {
       "fingerprint": "8b9f77076617227b",
@@ -888,6 +900,18 @@
       "documents": "e3b0c44298fc1c14",
       "recordedOn": "2026-12-21"
     },
+    "https://www.childline.org.uk/get-support/contacting-childline/": {
+      "fingerprint": "698663c2b1b07eb7",
+      "figures": "e3b0c44298fc1c14",
+      "documents": "e3b0c44298fc1c14",
+      "recordedOn": "2026-12-22"
+    },
+    "https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/": {
+      "fingerprint": "64e52f8e69bfb85b",
+      "figures": "61485d5ec88a2615",
+      "documents": "e3b0c44298fc1c14",
+      "recordedOn": "2026-12-22"
+    },
     "https://www.childline.org.uk/info-advice/bullying-abuse-safety/types-bullying/bullying-cyberbullying/": {
       "fingerprint": "785571deafa82454",
       "figures": "e3b0c44298fc1c14",
@@ -1461,10 +1485,10 @@
   },
   "lastRun": {
     "on": "2026-12-22",
-    "at": "2026-12-22T17:58:23.084Z",
+    "at": "2026-12-22T18:06:36.307Z",
     "total": 308,
-    "firstRecorded": 1,
-    "compared": 239,
+    "firstRecorded": 2,
+    "compared": 241,
     "failures": [
       {
         "url": "https://acamh.onlinelibrary.wiley.com/doi/10.1111/camh.70118",
@@ -1580,13 +1604,6 @@
         ]
       },
       {
-        "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
-        "status": 0,
-        "pages": [
-          "source:SRC-02-NIST"
-        ]
-      },
-      {
         "url": "https://pure.psu.edu/en/publications/a-matter-of-control-or-safety-examining-parental-use-of-technical/",
         "status": 403,
         "pages": [
@@ -1629,33 +1646,10 @@
         ]
       },
       {
-        "url": "https://www.childline.org.uk/get-support/contacting-childline/",
-        "status": 403,
-        "pages": [
-          "source:SRC-01-CHILDLINE-CONTACT"
-        ]
-      },
-      {
         "url": "https://www.childline.org.uk/info-advice/bullying-abuse-safety/getting-help/asking-adult-help/",
         "status": 403,
         "pages": [
           "source:SRC-01-CHILDLINE-ASK"
-        ]
-      },
-      {
-        "url": "https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/",
-        "status": 403,
-        "pages": [
-          "/guides/deepfake-of-your-child"
-        ]
-      },
-      {
-        "url": "https://www.childline.org.uk/info-advice/bullying-abuse-safety/types-bullying/bullying-cyberbullying/",
-        "status": 403,
-        "pages": [
-          "/guides/cyberbullying",
-          "source:SRC-05-CHILDLINE-SUPPORT",
-          "source:SRC-10-CHILDLINE-BULLYING"
         ]
       },
       {
@@ -1956,6 +1950,13 @@
         "status": 403,
         "pages": [
           "/research#src-livingstone-stoilova-controls-2023"
+        ]
+      },
+      {
+        "url": "https://www.who.int/europe/news-room/25-09-2024-teens--screens-and-mental-health",
+        "status": 400,
+        "pages": [
+          "/research#src-who-hbsc-social-media-2024"
         ]
       }
     ],
