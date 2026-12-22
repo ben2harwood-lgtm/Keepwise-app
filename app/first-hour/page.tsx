@@ -7,6 +7,7 @@ import { PrintButton } from "../../components/free-tools/PrintButton";
 import { WhatNext } from "../../components/free-tools/WhatNext";
 import { EasyRead, EasyReadLink } from "../../components/free-tools/LearningExtras";
 import { ImmediateSteps } from "./ImmediateSteps";
+import { Line, Tel } from "./numbers";
 import { precautions } from "./precautions";
 import styles from "../../components/free-tools/FreeTools.module.css";
 
@@ -87,7 +88,7 @@ export default function FirstHourPage() {
 
       <aside className={styles.urgentBand} aria-label="Urgent help">
         <div className="narrow">
-          If someone is in danger, or a crime is happening right now, call <span className={styles.number}>999</span>.
+          If someone is in danger, or a crime is happening right now, call <Tel n="999" />.
         </div>
       </aside>
 
@@ -128,7 +129,7 @@ export default function FirstHourPage() {
           </Step>
 
           <Step n={2} id="bank" title="Call your bank">
-            <p className={styles.doFirst}>{COPY.CALL_BANK}</p>
+            <p className={styles.doFirst}><Line text={COPY.CALL_BANK} /></p>
             <p>{COPY.LANDLINE}</p>
             <p>{COPY.ABOUT_159}</p>
             <ul>
@@ -170,10 +171,10 @@ export default function FirstHourPage() {
             <p className={styles.doFirst}>Reporting helps police link cases, and your bank may ask for the reference.</p>
             <ul>
               <li>
-                <strong>England, Wales and Northern Ireland:</strong> <a href="https://www.reportfraud.police.uk/">Report Fraud</a> online, or call <span className={styles.number}>0300 123 2040</span>.
+                <strong>England, Wales and Northern Ireland:</strong> <a href="https://www.reportfraud.police.uk/">Report Fraud</a> online, or call <Tel n="0300 123 2040" />.
               </li>
               <li>
-                <strong>Scotland:</strong> call Police Scotland on <span className={styles.number}>101</span>.
+                <strong>Scotland:</strong> call Police Scotland on <Tel n="101" />.
               </li>
               <li><strong>{IMAGE_WARNING}</strong> Only forward messages that contain text alone.</li>
               <li>Forward a scam text to <span className={styles.number}>7726</span>. It&apos;s free.</li>
@@ -214,7 +215,7 @@ export default function FirstHourPage() {
               <li>Warn family and friends if the scammer used your name, number or accounts.</li>
               <li>When you&apos;re ready, agree a <Link href="/code-word">family code word and callback rule</Link> together, so the next call is easier to check.</li>
               <li>
-                If this has left you very low, talk to someone now: Samaritans, any time, on <span className={styles.number}>116 123</span>.
+                If this has left you very low, talk to someone now: Samaritans, any time, on <Tel n="116 123" />.
               </li>
             </ul>
           </Step>
@@ -228,7 +229,7 @@ export default function FirstHourPage() {
               </p>
               <h3 className={styles.legend}>A phone is lost or stolen</h3>
               <p>
-                From another device you trust, try to lock the phone. Open Find My for an iPhone or Find Hub for Android and mark the phone as lost. Call your mobile network to block the SIM even if you couldn&apos;t lock the phone. If it was stolen, report it to the police on <span className={styles.number}>101</span>. Then change your email and banking passwords.
+                From another device you trust, try to lock the phone. Open Find My for an iPhone or Find Hub for Android and mark the phone as lost. Call your mobile network to block the SIM even if you couldn&apos;t lock the phone. If it was stolen, report it to the police on <Tel n="101" />. Then change your email and banking passwords.
               </p>
               <h3 className={styles.legend}>A private or intimate image or video has been shared</h3>
               <p>{"Don't pay, and don't save, screenshot or forward it."}</p>
@@ -236,18 +237,18 @@ export default function FirstHourPage() {
                 {"If you're under 18, anyone in it was under 18 when it was taken, or someone is making threats, use the routes on the"} <Link href="/emergency">emergency signpost</Link>.
               </p>
               <p>
-                {"If you're 18 or over and everyone in it was 18 or over when it was taken, report it to police on"} <span className={styles.number}>101</span> and contact the <a href="https://revengepornhelpline.org.uk/">Revenge Porn Helpline</a> (<span className={styles.number}>0345 6000 459</span>); if the person pictured already has a copy, they can also use <a href="https://stopncii.org/">StopNCII</a> to help stop it spreading on platforms that take part.
+                {"If you're 18 or over and everyone in it was 18 or over when it was taken, report it to police on"} <Tel n="101" /> and contact the <a href="https://revengepornhelpline.org.uk/">Revenge Porn Helpline</a> (<Tel n="0345 6000 459" />); if the person pictured already has a copy, they can also use <a href="https://stopncii.org/">StopNCII</a> to help stop it spreading on platforms that take part.
               </p>
             </div>
           </section>
 
           <EasyRead printable intro={EASY_READ}>
             {/* 999 comes first, in the urgent band's own words. Steps 1 and 2 reuse the approved 21 Dec lines word for word. */}
-            <p><strong>If someone is in danger, or a crime is happening right now, call 999.</strong></p>
+            <p><strong><Line text="If someone is in danger, or a crime is happening right now, call 999." /></strong></p>
             <ImmediateSteps
               titles={[STEPS[0].title, STEPS[1].title, STEPS[2].title]}
               disconnect={precautions.disconnect}
-              bank={<><li>{COPY.CALL_BANK}</li><li>{COPY.LANDLINE}</li><li>{COPY.ABOUT_159}</li></>}
+              bank={<><li><Line text={COPY.CALL_BANK} /></li><li>{COPY.LANDLINE}</li><li>{COPY.ABOUT_159}</li></>}
               beforePasswords={precautions.beforePasswords}
             />
             <h3>4. {STEPS[3].title}</h3>
@@ -258,8 +259,8 @@ export default function FirstHourPage() {
             </ul>
             <h3>5. {STEPS[4].title}</h3>
             <ul>
-              <li>England, Wales and Northern Ireland: Report Fraud. Phone 0300 123 2040.</li>
-              <li>Scotland: phone Police Scotland on 101.</li>
+              <li><Line text="England, Wales and Northern Ireland: Report Fraud. Phone 0300 123 2040." /></li>
+              <li><Line text="Scotland: phone Police Scotland on 101." /></li>
               <li>Forward scam texts to 7726. It is free.</li>
             </ul>
             <ul className={styles.easyReadAfter}>
@@ -267,7 +268,7 @@ export default function FirstHourPage() {
               <li>Your bank decides.</li>
               <li>You can ask them to look again.</li>
               <li>{"Tell one person you trust. If you're under 18, tell a trusted adult."}</li>
-              <li>Feeling very low? Samaritans, any time: 116 123.</li>
+              <li><Line text="Feeling very low? Samaritans, any time: 116 123." /></li>
             </ul>
           </EasyRead>
 

@@ -12,7 +12,7 @@ import { parsePage } from "../../scripts/content/free-launch-link-audit.mjs";
 const pages = {
   "/first-hour": renderToStaticMarkup(<FirstHourPage />),
 };
-const text = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/&#x27;|&apos;/g, "'").replace(/\s+/g, " ");
+const text = (html: string) => html.replace(/<\/?(?:a|span)\b[^>]*>/g, "").replace(/<[^>]+>/g, " ").replace(/&#x27;|&apos;/g, "'").replace(/\s+/g, " ");
 
 describe.each(Object.entries(pages))("%s easy-read version", (_route, html) => {
   it("applies the larger type and line spacing to the body containing the instructions", () => {
