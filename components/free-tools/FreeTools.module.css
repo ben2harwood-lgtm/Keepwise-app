@@ -596,7 +596,7 @@ textarea.input {
   }
 }
 
-/* ---------- Return hook, recall prompt, facilitator note and easy-read (education-rigour F1) ---------- */
+/* ---------- Easy-read version (education-rigour F1) ---------- */
 
 .easyRead .panelBody {
   font-size: 1.375rem;
@@ -624,13 +624,10 @@ textarea.input {
   margin: 0 0 var(--kw-space-3);
 }
 
-.noteList {
-  margin: var(--kw-space-2) 0 var(--kw-space-3);
-}
-
-.reveal summary {
-  cursor: pointer;
-  font-weight: 600;
+.easyRead .easyReadAfter {
+  margin-top: var(--kw-space-5);
+  padding-top: var(--kw-space-4);
+  border-top: 1px solid var(--kw-color-border);
 }
 
 @media print {

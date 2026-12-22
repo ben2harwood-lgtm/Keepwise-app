@@ -43,7 +43,7 @@ try {
     if (firstHour) {
       const ids = await sections.evaluateAll(nodes => nodes.map(node => node.id || node.getAttribute("aria-labelledby")));
       assert.deepEqual(ids, ["stop", "bank", "secure", "evidence", "report", "rules", "family", "other", "easy-read"]);
-      assert.match(screenText.at(-1), /^Easy-read version.*1\. Stop.*5\. Report it/s);
+      assert.match(screenText.at(-1), /^Short steps, in this order\..*1\. Stop all contact.*5\. Report it/s);
     } else {
       assert.equal(screenText.length, 8, route);
     }
