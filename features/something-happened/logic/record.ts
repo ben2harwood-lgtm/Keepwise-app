@@ -1,11 +1,12 @@
-import { validDay } from "../../../contracts/primitives";
+import { boolean, nullable, oneOf, readRecord, uniqueTextList, validDay } from "../../../contracts/primitives";
 
 /**
  * What one path remembers. Dates, fixed choices and reference numbers only: never a name, a bank, an amount, an
  * account number, a message, a picture or a description of what happened.
  *
- * This lives in the open page and nowhere else. It is deliberately not called state.ts and exports no readSlice,
- * because the shell would then add it to the member's saved choices and to their backup file.
+ * This lives in the open page, and on the adult's own device if they choose to keep it (../browser.ts). It is
+ * deliberately not called state.ts and exports no readSlice, because the shell would then add it to the member's
+ * saved choices and to their backup file.
  */
 export const PEOPLE = ["me", "adult", "child"] as const;
 export const NATIONS = ["england-wales", "scotland", "ni"] as const;
@@ -76,4 +77,25 @@ export function changed(record: PathRecord, next: Partial<PathRecord>): PathReco
 
 export function toggled<T>(list: readonly T[], item: T): T[] {
   return list.includes(item) ? list.filter((entry) => entry !== item) : [...list, item];
+}
+
+function parseContact(value: unknown): boolean {
+  const contact = readRecord<Contact>(value, {
+    on: validDay, ref: (ref) => typeof ref === "string" && ref === ref.trim() && refProblem(ref) === null,
+  });
+  return contact !== null;
+}
+
+/** Everything or nothing: one value that couldn't have come from this page refuses the whole record. */
+export function parseRecord(value: unknown): PathRecord | null {
+  const record = readRecord<PathRecord>(value, {
+    who: nullable(oneOf(PEOPLE)), nation: nullable(oneOf(NATIONS)), payment: nullable(oneOf(PAYMENTS)),
+    contacts: (contacts) => readRecord<PathRecord["contacts"]>(contacts, {
+      bank: parseContact, report: parseContact, complaint: parseContact, ombudsman: parseContact,
+    }, CONTACTS) !== null,
+    promisedOn: nullable(validDay), outcome: nullable(oneOf(OUTCOMES)), finalOn: nullable(validDay), settled: boolean,
+    secure: uniqueTextList(oneOf(SECURE), SECURE.length), keep: uniqueTextList(oneOf(KEEP), KEEP.length),
+    checkIns: uniqueTextList(oneOf(CHECK_INS), CHECK_INS.length),
+  });
+  return record && changed(emptyRecord, record);
 }

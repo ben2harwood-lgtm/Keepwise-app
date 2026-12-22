@@ -16,6 +16,7 @@ import {
   APPROVED, CONTACT_WORDS, NATION_WORDS, NEW, NEXT_WORDS, OUTCOME_WORDS, PAYMENT_WORDS, PEOPLE_WORDS, REF_WORDS, SOURCES,
   STEP_WORDS, SUPPORT,
 } from "../words";
+import { KeepPanel, PrintedCopy, useKept } from "./keep";
 import styles from "./path.module.css";
 
 type Change = (next: Partial<PathRecord>) => void;
@@ -291,6 +292,7 @@ export function SomethingHappened({ initial = emptyRecord, day }: { initial?: Pa
     return () => document.removeEventListener("visibilitychange", read);
   }, [day]);
 
+  const kept = useKept(record, today, (next) => { change(next); setClears((count) => count + 1); });
   const started = record !== emptyRecord;
   const next = nextAction(record, today);
   const words = NEXT_WORDS[next.id];
@@ -319,7 +321,9 @@ export function SomethingHappened({ initial = emptyRecord, day }: { initial?: Pa
       </button>}
     </section>
 
-    <p className={styles.privacy}>{NEW.notSaved}</p>
+    <p className={styles.privacy}>
+      {kept.state === "on" ? NEW.keptNow : kept.state === "unavailable" ? NEW.notSaved : NEW.notKeptYet} <a href="#keep-this">Keep, print or clear this</a>
+    </p>
 
     <ol className={styles.steps}>
       {STEPS.map((id, index) => {
@@ -342,12 +346,13 @@ export function SomethingHappened({ initial = emptyRecord, day }: { initial?: Pa
       })}
     </ol>
 
-    {started && <button type="button" className="button button-secondary" onClick={() => {
+    <KeepPanel kept={kept} started={started} onClear={() => {
       change(null);
-      setClears(clears + 1);
+      setClears((count) => count + 1);
       setOpen("bank");
       heading.current?.focus();
-    }}>Clear everything on this page</button>}
+    }} />
+    {started && <PrintedCopy record={record} today={today} />}
 
     <details className={styles.sources}>
       <summary>Where this comes from</summary>

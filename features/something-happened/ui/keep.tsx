@@ -1,0 +1,175 @@
+"use client";
+
+import React, { useEffect, useRef, useState } from "react";
+import { isStoreApp } from "../../../lib/store-app";
+import { deleteRecord, keepRecord, openRecord } from "../browser";
+import { INCIDENT_KEY } from "../key";
+import { longDay } from "../logic/days";
+import { bankDate, checkInDate, complaintDate, lastBankDate, nextAction, ombudsmanDate, stepDone, STEPS } from "../logic/path";
+import { CHECK_INS, CONTACTS, type PathRecord } from "../logic/record";
+import { CONTACT_WORDS, KEEP_NOTES, NEW, NEXT_WORDS, OUTCOME_WORDS, PAYMENT_WORDS, PEOPLE_WORDS, STEP_WORDS } from "../words";
+import styles from "./path.module.css";
+
+export type KeepState = "unavailable" | "off" | "on" | "elsewhere" | "unreadable";
+type Note = keyof typeof KEEP_NOTES | null;
+
+/** Joins the open page to the one kept record. `adopt` replaces what the page shows, or clears it when given null. */
+export function useKept(record: PathRecord, today: string, adopt: (record: PathRecord | null) => void) {
+  const [state, setState] = useState<KeepState>("unavailable");
+  const [endsOn, setEndsOn] = useState("");
+  const [note, setNote] = useState<Note>(null);
+  const seen = useRef<string | null>(null);
+  const opened = useRef(false);
+
+  function open(): KeepState {
+    const found = openRecord(today);
+    seen.current = found.state === "kept" ? found.raw : null;
+    if (found.state === "kept") { adopt(found.record); setEndsOn(found.endsOn); }
+    const next = found.state === "kept" ? "on" : found.state === "none" ? "off" : found.state;
+    setState(next);
+    return next;
+  }
+
+  /** Another tab changed or deleted the record. Its copy wins, so a deleted record is never written back. */
+  function follow() {
+    const next = open();
+    if (next === "off") adopt(null);
+    setNote(next === "on" ? "changed" : next === "off" ? "deletedElsewhere" : null);
+  }
+
+  function write(from: string | null): boolean {
+    const written = keepRecord(record, from, nextAction(record, today).id === "finished", today);
+    if (written.state === "kept") { seen.current = written.raw; setEndsOn(written.endsOn); }
+    else if (written.state === "conflict" && from !== null) follow();
+    else if (written.state === "conflict") setState("elsewhere");
+    else setNote("failed");
+    return written.state === "kept";
+  }
+
+  useEffect(() => {
+    if (!today || opened.current) return;
+    opened.current = true;
+    open();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, as soon as the adult's own date is known
+  }, [today]);
+
+  useEffect(() => {
+    if (state === "on" && write(seen.current)) setNote((last) => last === "failed" ? null : last);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- a change to the record is the only thing to write
+  }, [record]);
+
+  useEffect(() => {
+    const listen = (event: StorageEvent) => {
+      if (!today || (event.key !== INCIDENT_KEY && event.key !== null)) return;
+      if (state === "on") follow();
+      else if (state === "off" && event.newValue !== null) setState("elsewhere");
+      else if (state === "elsewhere" || state === "unreadable") { if (event.newValue === null) setState("off"); }
+    };
+    window.addEventListener("storage", listen);
+    return () => window.removeEventListener("storage", listen);
+  });
+
+  return {
+    state, endsOn, note,
+    keep() { setNote(null); if (write(null)) { setState("on"); setNote("kept"); } },
+    openOther() { setNote(null); if (open() === "off") setNote("deletedElsewhere"); },
+    remove() {
+      if (!deleteRecord()) { setNote("notDeleted"); return false; }
+      seen.current = null;
+      setState("off");
+      setNote("deleted");
+      adopt(null);
+      return true;
+    },
+  };
+}
+
+export function KeepPanel({ kept, started, onClear }: { kept: ReturnType<typeof useKept>; started: boolean; onClear: () => void }) {
+  const { state, note } = kept;
+  const [asking, setAsking] = useState(false);
+  // Printing doesn't work inside the phone apps yet, so the button only shows in a browser.
+  const [prints, setPrints] = useState(false);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const askButton = useRef<HTMLButtonElement>(null);
+  const cancelButton = useRef<HTMLButtonElement>(null);
+  useEffect(() => setPrints(!isStoreApp(navigator.userAgent)), []);
+  useEffect(() => { if (asking) cancelButton.current?.focus(); }, [asking]);
+  const stored = state === "on" || state === "unreadable";
+
+  return <section id="keep-this" className={`card ${styles.keep}`} aria-labelledby="keep-heading">
+    <h2 id="keep-heading" ref={heading} tabIndex={-1}>{state === "on" ? "Kept on this device" : "Keep, print or clear this"}</h2>
+    <p role="status" className={styles.note} data-problem={note === "failed" || note === "notDeleted" || undefined}>{note && KEEP_NOTES[note]}</p>
+
+    {state === "unavailable" && <p>{NEW.notSaved}</p>}
+    {state === "unreadable" && <p>{NEW.unreadable}</p>}
+    {state === "elsewhere" && <>
+      <p>{NEW.elsewhere}</p>
+      <button type="button" className="button button-primary" onClick={() => { kept.openOther(); heading.current?.focus(); }}>Open the kept record</button>
+    </>}
+    {state === "off" && !started && <p>{NEW.keepLater}</p>}
+    {state === "off" && started && <>
+      <p>{NEW.keepWhat}</p>
+      <p className={styles.warning}>{NEW.keepWho}</p>
+      <p>{NEW.keepLose}</p>
+      <p>{NEW.keepEnds}</p>
+      <button type="button" className="button button-primary" onClick={() => { kept.keep(); heading.current?.focus(); }}>Keep this on this device</button>
+    </>}
+    {state === "on" && <>
+      <p>{NEW.keptNow}</p>
+      <p>Unless you change something, we’ll delete it on or after <strong><time dateTime={kept.endsOn}>{longDay(kept.endsOn)}</time></strong>, the next time you open your library or account on this device.</p>
+      <p>{NEW.keepLose}</p>
+    </>}
+
+    {started && prints && <>
+      <button type="button" className="button button-secondary" onClick={() => window.print()}>Print a copy</button>
+      <p>{NEW.printed}</p>
+    </>}
+    {stored && !asking && <button ref={askButton} type="button" className="button button-secondary" onClick={() => setAsking(true)}>Delete this record</button>}
+    {stored && asking && <div className={styles.ask} role="group" aria-label="Delete this record">
+      <p><strong>{NEW.askDelete}</strong></p>
+      <button type="button" className="button button-primary" onClick={() => {
+        setAsking(false);
+        kept.remove();
+        heading.current?.focus();
+      }}>Delete it now</button>
+      <button ref={cancelButton} type="button" className="button button-secondary" onClick={() => {
+        setAsking(false);
+        requestAnimationFrame(() => askButton.current?.focus());
+      }}>Don’t delete it</button>
+    </div>}
+    {started && !stored && <button type="button" className="button button-secondary" onClick={onClear}>Clear everything on this page</button>}
+  </section>;
+}
+
+/** Only on paper: the facts to have ready when ringing the bank. The steps themselves stay on the screen. */
+export function PrintedCopy({ record, today }: { record: PathRecord; today: string }) {
+  const { contacts, payment, outcome, who } = record;
+  const next = nextAction(record, today);
+  const bank = bankDate(record);
+  const rows: [string, string | null | undefined][] = [
+    ["Do this next", NEXT_WORDS[next.id].title + (next.on ? `, ${longDay(next.on)}` : "")],
+    ["Who it happened to", who && PEOPLE_WORDS[who]],
+    ["How the money was paid", payment && PAYMENT_WORDS[payment]],
+    ...CONTACTS.map((id): [string, string | undefined] => {
+      const contact = contacts[id];
+      return [CONTACT_WORDS[id].saved, contact && `${longDay(contact.on)}. ${contact.ref ? `Reference: ${contact.ref}` : "No reference yet"}`];
+    }),
+    [bank?.from === "bank" ? "The bank said you’d hear by" : "You should hear by", bank && longDay(bank.on)],
+    ["A decision is due no later than", payment === "transfer" && !outcome ? dated(lastBankDate(record)) : null],
+    ["What the bank said", outcome && OUTCOME_WORDS[outcome]],
+    ["The bank should reply to your complaint by", dated(complaintDate(record))],
+    ["Date on the bank’s final answer", dated(record.finalOn)],
+    ["Ask the ombudsman before", dated(ombudsmanDate(record))],
+    ["Steps done", STEPS.filter((id) => stepDone(record, id)).map((id) => STEP_WORDS[id].title).join("; ")],
+    ["Check in on", CHECK_INS.filter((id) => !record.checkIns.includes(id)).map((id) => dated(checkInDate(record, id))).filter(Boolean).join("; ")],
+  ];
+  return <section className={styles.copy}>
+    <h2>Dates and references</h2>
+    <p>Printed {today && longDay(today)}. {NEW.printKeep}</p>
+    <dl>{rows.map(([label, value]) => value ? <div key={label}><dt>{label}</dt><dd>{value}</dd></div> : null)}</dl>
+  </section>;
+}
+
+function dated(day: string | null): string | null {
+  return day && longDay(day);
+}

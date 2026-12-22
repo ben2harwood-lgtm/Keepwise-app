@@ -120,20 +120,23 @@ describe("what can be typed", () => {
   });
 });
 
-describe("closed, and saving nothing", () => {
+describe("closed, and sending nothing", () => {
   const read = (path: string) => readFileSync(new URL(`../../${path}`, import.meta.url), "utf8");
-  const files = ["ui/path.tsx", "ui/index.tsx", "logic/record.ts", "logic/path.ts", "logic/days.ts", "words.ts"];
+  const files = ["ui/path.tsx", "ui/keep.tsx", "ui/index.tsx", "key.ts", "logic/record.ts", "logic/path.ts", "logic/days.ts", "words.ts"];
 
   it("is hidden from members", () => {
     expect(capabilityVisible(manifest, false)).toBe(false);
   });
-  it("has no way to store or send what is typed", () => {
+  it("stores what is typed in one file only, and has no way to send it", () => {
     // state.ts would join the member's saved choices and backup file.
     expect(existsSync(new URL("../../features/something-happened/state.ts", import.meta.url))).toBe(false);
     for (const file of files) {
       expect(read(`features/something-happened/${file}`), file)
         .not.toMatch(/localStorage|sessionStorage|indexedDB|document\.cookie|\bfetch\(|sendBeacon|XMLHttpRequest|useMember|updateMember|recordEvent/);
     }
+    // Only this file may use the device's storage, and it may do nothing else. What it keeps is tested in kept.test.ts.
+    expect(read("features/something-happened/browser.ts"))
+      .not.toMatch(/sessionStorage|indexedDB|document\.cookie|\bfetch\(|sendBeacon|XMLHttpRequest|useMember|updateMember|recordEvent|postMessage/);
   });
 });
 

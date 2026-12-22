@@ -262,7 +262,29 @@
 .path > :global(.button) { justify-self: start; }
 .sources summary { min-height: var(--kw-tap); cursor: pointer; }
 
+.keep {
+  display: grid;
+  gap: var(--kw-space-4);
+  justify-items: start;
+  scroll-margin-top: var(--kw-space-8);
+  padding: clamp(var(--kw-space-4), 5vw, var(--kw-space-6));
+}
+
+.keep h2 { margin: 0; font-size: var(--kw-text-title-2); line-height: var(--kw-leading-title); }
+.path .note { color: var(--kw-color-text-strong); font-weight: 650; }
+.path .note[data-problem] { color: var(--kw-color-urgent); }
+/* Stays in the page, so screen readers hear it when it fills. */
+.note:empty { margin-block-end: calc(-1 * var(--kw-space-4)); }
+
+.ask { display: flex; flex-wrap: wrap; gap: var(--kw-space-3); }
+.ask p { flex-basis: 100%; }
+
+.copy { display: none; }
+
 @media print {
-  .body[hidden] { display: none; }
-  .path :global(button.button) { display: none; }
+  .path > :not(.copy) { display: none; }
+  .copy { display: block; }
+  .copy div { padding-block: 2mm; border-block-end: 1px solid; break-inside: avoid; }
+  .copy dt { font-weight: 700; }
+  .copy dd { margin: 0; }
 }

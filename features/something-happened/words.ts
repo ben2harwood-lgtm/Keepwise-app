@@ -35,7 +35,19 @@ export const APPROVED = {
 /** New wording, not yet read by Ben. It stays behind the closed switch until he has approved it. */
 export const NEW = {
   notThis: "Is it blackmail, threats, or an intimate image or video? Use the emergency signpost instead.",
-  notSaved: `${brand.name} doesn't save or send anything you type here. If you add a date to your calendar, that date is saved on your device. This page clears if you close, reload or leave it, so write dates and reference numbers down too.`,
+  notSaved: `Nothing you type here is kept or sent to ${brand.name}. If you add a date to your calendar, that date is saved on your device. This page clears if you close, reload or leave it, so write dates and reference numbers down too.`,
+  notKeptYet: `Nothing you type here is sent to ${brand.name}. It clears when you close, reload or leave this page, unless you choose to keep it on this device.`,
+  keptNow: `Your dates, ticks, choices and reference numbers are kept on this device only. They aren't sent to ${brand.name}. Changes you make are kept too.`,
+  keepLater: "Once you've put something in, you can keep it on this device, print a copy or clear it here.",
+  keepWhat: `You can keep your dates, ticks, choices and reference numbers on this device, ready for when you come back. They aren't sent to ${brand.name}, shared with your household or put in your ${brand.name} download. Your device's own backup may include them.`,
+  keepWho: "Anyone who can use this device may be able to see them. Don't keep them here if one of those people shouldn't know, or if a scammer may have been able to see or control this device.",
+  keepLose: "You'd lose them if this device is lost or its browser data is cleared. Some browsers clear it on their own if you don't visit for a while. So write dates and reference numbers down too.",
+  keepEnds: "They're deleted when you press delete, when you sign out, or when someone else signs in here. We also delete them 30 days after you finish every step, or 12 months after your last change. That happens the next time you open your library or account on this device.",
+  unreadable: "Something is kept on this device but it can't be opened. You can delete it and start again.",
+  elsewhere: "A record is already kept on this device. Opening it replaces what's on this page now.",
+  askDelete: "Delete everything kept here? You can't get it back.",
+  printed: "Paper copies and saved files stay until you get rid of them.",
+  printKeep: "Keep this somewhere private.",
   giftCard: "Paid with a gift card? Contact the gift card company now too, and ask it to block the card. Find its number on the card or its own website.",
   dontWrite: "Leave out names, account numbers, card numbers and passwords.",
   childStart: "Tell them it isn't their fault, and that you're glad they told you.",
@@ -58,6 +70,15 @@ export const NEW = {
   cardTime: "Ask about a chargeback now, because there's a time limit, often 120 days. Ask when you'll hear back, and put that date here.",
   complaint: "Tell the bank you want to make a complaint, and why you disagree. For a complaint about a scam it has 15 working days to reply. In unusual cases it can take up to 35, but it has to tell you why.",
   ombudsman: "The Financial Ombudsman Service is free. You have 6 months from the date on the bank's final answer to ask it to look at your case.",
+} as const;
+
+export const KEEP_NOTES = {
+  kept: "Kept on this device.",
+  changed: "This was changed in another tab, so the page now shows that copy.",
+  deleted: "Deleted from this device.",
+  deletedElsewhere: "This was deleted in another tab, so the page is clear.",
+  failed: "Your latest changes couldn't be kept on this device. Write your dates and reference numbers down before you leave this page.",
+  notDeleted: "This couldn't be deleted. Sign out to clear it, or clear this site's data in your browser settings.",
 } as const;
 
 export const STEP_WORDS: Record<StepId, { title: string; done: string }> = {

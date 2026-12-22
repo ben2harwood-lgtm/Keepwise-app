@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { HiddenChoices } from "./ClearSavedChoices";
 import { beginSignOut, beginSignOutEverywhere, lockBrowser, openBrowser, OWNER_KEY, PENDING_KEY, PENDING_MS, signOutFailed, type CheckSession, type Choice } from "../../lib/household/browser-privacy";
 import { watchSession } from "../../lib/household/session-watch";
+import { INCIDENT_KEY } from "../../features/something-happened/key";
 
 // A failed connection must still leave the retry and sign-out controls available.
 const BrowserPrompt = lazy(() => import("./BrowserPrompt").catch(() => ({ default: Blocked })));
@@ -12,6 +13,13 @@ const BrowserPrompt = lazy(() => import("./BrowserPrompt").catch(() => ({ defaul
 const checking = <div role="status" style={{ minHeight: "100vh" }}>Checking saved choices…</div>;
 
 type Props = { children: React.ReactNode; checkAction: CheckSession };
+
+/** A kept record of what happened is deleted on time even if its own page is never opened again. */
+async function dropOldRecord() {
+  try {
+    if (window.localStorage.getItem(INCIDENT_KEY) !== null) (await import("../../features/something-happened/browser")).sweepRecord();
+  } catch { /* The next visit tries again. */ }
+}
 
 /** Recheck on deeper navigations that keep the same route template mounted. */
 export function BrowserBoundary(props: Props) {
@@ -92,6 +100,7 @@ export function BrowserGate({ children, checkAction }: Props) {
     window.addEventListener("pagehide", hide);
     window.addEventListener("pageshow", back);
     window.addEventListener("storage", changed);
+    void dropOldRecord();
     enter().catch(() => { if (!gone) setState("blocked"); });
     return () => {
       gone = true;
