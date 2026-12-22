@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import matter from "gray-matter";
+import { parseFrontmatter } from "../frontmatter";
 import {
   type Block,
   type BlockMeta,
@@ -93,7 +93,7 @@ export function allBlocks(): Block[] {
 
   for (const file of walk(BLOCKS_DIR)) {
     const raw = fs.readFileSync(file, "utf8");
-    const { data, content } = matter(raw);
+    const { data, content } = parseFrontmatter(raw);
     const meta = coerce(data);
     const body = content.trim();
     const rel = path.relative(process.cwd(), file);
@@ -136,7 +136,7 @@ export function loadBlock(
   const file = path.join(BLOCKS_DIR, id.split(".")[0], `${id}.mdx`);
   if (!fs.existsSync(file)) return null;
   const raw = fs.readFileSync(file, "utf8");
-  const { data, content } = matter(raw);
+  const { data, content } = parseFrontmatter(raw);
   return { block: { ...coerce(data), body: content.trim() }, raw, file };
 }
 
