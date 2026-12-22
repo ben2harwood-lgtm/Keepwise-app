@@ -1,0 +1,324 @@
+"use client";
+
+import React, { useEffect, useId, useReducer, useRef, useState, type ReactNode } from "react";
+import { todayLocal } from "../../../lib/first-phone/progress";
+import { CalendarReminderButton } from "../../calendar-reminders/ui/button";
+import { longDay } from "../logic/days";
+import {
+  bankDate, checkInDate, complaintDate, lastBankDate, nextAction, ombudsmanDate, stepDone, STEPS, type StepId,
+} from "../logic/path";
+import {
+  CHECK_INS, emptyRecord, KEEP, makeContact, MAX_REF, NATIONS, OUTCOMES, PAYMENTS, PEOPLE, refProblem, SECURE, toggled,
+  type ContactId, type PathRecord,
+} from "../logic/record";
+import {
+  APPROVED, CONTACT_WORDS, NATION_WORDS, NEW, NEXT_WORDS, OUTCOME_WORDS, PAYMENT_WORDS, PEOPLE_WORDS, REF_WORDS, SOURCES,
+  STEP_WORDS, SUPPORT,
+} from "../words";
+import styles from "./path.module.css";
+
+type Change = (next: Partial<PathRecord>) => void;
+type Part = { record: PathRecord; change: Change; today: string };
+
+function Choice<T extends string>({ legend, options, words, value, onChange }: {
+  legend: string; options: readonly T[]; words: Record<T, string>; value: T | null; onChange: (value: T) => void;
+}) {
+  const name = useId();
+  return <fieldset className={styles.choice}>
+    <legend>{legend}</legend>
+    {options.map((option) => <label key={option} className={styles.option}>
+      <input type="radio" name={name} checked={value === option} onChange={() => onChange(option)} />
+      <span>{words[option]}</span>
+    </label>)}
+  </fieldset>;
+}
+
+function Tick({ checked, onChange, children }: { checked: boolean; onChange: () => void; children: ReactNode }) {
+  return <label className={styles.option}>
+    <input type="checkbox" checked={checked} onChange={onChange} />
+    <span>{children}</span>
+  </label>;
+}
+
+/** A date and an optional reference. Saved values can be changed, so a mistyped one never sticks. */
+function ContactForm({ id, record, change, today }: Part & { id: ContactId }) {
+  const saved = record.contacts[id];
+  const [editing, setEditing] = useState(false);
+  // Today is only known in the browser, so the field follows it until the adult picks a date.
+  const [picked, setOn] = useState<string | null>(saved?.on ?? null);
+  const on = picked ?? today;
+  const [ref, setRef] = useState(saved?.ref ?? "");
+  const [error, setError] = useState("");
+  const errorId = useId();
+  const editButton = useRef<HTMLButtonElement>(null);
+  const moveFocus = useRef(false);
+  const words = CONTACT_WORDS[id];
+  useEffect(() => {
+    if (moveFocus.current) { moveFocus.current = false; editButton.current?.focus(); }
+  }, [saved]);
+
+  if (saved && !editing) return <div className={styles.saved}>
+    <p><strong>{words.saved}</strong> {longDay(saved.on)}<br />
+      {saved.ref ? <>Reference: <span className={styles.ref}>{saved.ref}</span></> : "No reference yet"}</p>
+    <button ref={editButton} type="button" className="button button-secondary" onClick={() => { setOn(saved.on); setRef(saved.ref); setEditing(true); }}>
+      Change<span className="visually-hidden"> · {words.saved}</span>
+    </button>
+  </div>;
+
+  return <form className={styles.contact} noValidate onSubmit={(event) => {
+    event.preventDefault();
+    const problem = refProblem(ref);
+    const contact = makeContact(on, ref, today);
+    if (!contact) {
+      setError(problem ? REF_WORDS[problem] : "Choose today or an earlier date.");
+      return;
+    }
+    setError("");
+    setEditing(false);
+    moveFocus.current = true;
+    change({ contacts: { ...record.contacts, [id]: contact } });
+  }}>
+    <label>Date
+      <input type="date" value={on} max={today} onChange={(event) => setOn(event.target.value)}
+        aria-describedby={error ? errorId : undefined} />
+    </label>
+    <label>Reference number, if you have one
+      <input type="text" value={ref} maxLength={MAX_REF} autoComplete="off" autoCapitalize="characters" spellCheck={false}
+        onChange={(event) => setRef(event.target.value)} aria-describedby={error ? errorId : undefined} />
+    </label>
+    <button className="button button-primary">{saved ? "Save the change" : words.save}</button>
+    <p id={errorId} role="alert" className={styles.error}>{error}</p>
+  </form>;
+}
+
+function DateField({ label, value, max, min, onChange }: {
+  label: string; value: string | null; max?: string; min?: string; onChange: (value: string | null) => void;
+}) {
+  return <label className={styles.date}>{label}
+    <input type="date" value={value ?? ""} max={max} min={min} onChange={(event) => {
+      const day = event.target.value;
+      if (day === "" || ((!max || day <= max) && (!min || day >= min))) onChange(day || null);
+    }} />
+  </label>;
+}
+
+function Due({ label, on, context }: { label: string; on: string | null; context: string }) {
+  if (!on) return null;
+  return <div className={styles.due}>
+    <p>{label}<br /><strong><time dateTime={on}>{longDay(on)}</time></strong></p>
+    <CalendarReminderButton date={on} context={context} />
+  </div>;
+}
+
+function Bank(part: Part) {
+  return <>
+    <p>{APPROVED.screen}</p>
+    <p className={styles.lead}>{APPROVED.stop}</p>
+    <p className={styles.lead}>{APPROVED.callBank}</p>
+    <p><a className="button button-primary" href="tel:159">Call 159</a></p>
+    <p>{APPROVED.landline}</p>
+    <p>{APPROVED.about159}</p>
+    <p>{APPROVED.askBank}</p>
+    <h4>When you’ve called</h4>
+    <p>{NEW.dontWrite}</p>
+    <ContactForm id="bank" {...part} />
+  </>;
+}
+
+function Secure({ record, change }: Part) {
+  return <>
+    <p>Tick each one when it’s done, or if it doesn’t apply.</p>
+    {SECURE.map((id) => <Tick key={id} checked={record.secure.includes(id)}
+      onChange={() => change({ secure: toggled(record.secure, id) })}>{APPROVED[id]}</Tick>)}
+  </>;
+}
+
+const KEEP_WORDS = { messages: APPROVED.keepMessages, numbers: APPROVED.keepNumbers, payment: APPROVED.keepPayment };
+
+function Keep({ record, change }: Part) {
+  return <>
+    <p className={styles.warning}><strong>{APPROVED.image}</strong> Go to the <a href="/emergency">emergency signpost</a> instead.</p>
+    <p>{APPROVED.keepFirst}</p>
+    <p>Keep these yourself, not on this page. Tick each one when it’s done, or if it doesn’t apply.</p>
+    {KEEP.map((id) => <Tick key={id} checked={record.keep.includes(id)}
+      onChange={() => change({ keep: toggled(record.keep, id) })}>{KEEP_WORDS[id]}</Tick>)}
+  </>;
+}
+
+function Report(part: Part) {
+  const { record, change } = part;
+  return <>
+    <p>{APPROVED.reportWhy}</p>
+    <Choice legend="Where do you live?" options={NATIONS} words={NATION_WORDS} value={record.nation}
+      onChange={(nation) => change({ nation })} />
+    {record.nation === "scotland" && <p className={styles.lead}>Call Police Scotland on <a href="tel:101">101</a>.</p>}
+    {record.nation && record.nation !== "scotland" && <p className={styles.lead}>
+      <a href="https://www.reportfraud.police.uk/" rel="noreferrer">Report Fraud</a> online, or call <a href="tel:03001232040">0300 123 2040</a>.
+    </p>}
+    {record.nation && <ContactForm id="report" {...part} />}
+  </>;
+}
+
+function Chase(part: Part) {
+  const { record, change, today } = part;
+  const { contacts, payment, outcome } = record;
+  const claim = contacts.bank;
+  const due = bankDate(record);
+  const refused = outcome === "part" || outcome === "refused";
+  const complaintDue = complaintDate(record);
+  return <>
+    <p>{APPROVED.refund}</p>
+    <p className={styles.warning}>{APPROVED.second}</p>
+    <Choice legend="How was the money paid?" options={PAYMENTS} words={PAYMENT_WORDS} value={payment}
+      onChange={(next) => change({ payment: next })} />
+    {payment === "transfer" && <>
+      <p>{NEW.transfer} {NEW.pause}</p>
+      <p>{NEW.covers}</p>
+      <p>{NEW.thirteen}</p>
+    </>}
+    {payment === "not-agreed" && <p>{NEW.notAgreed}</p>}
+    {(payment === "card" || payment === "other") && <p>{NEW.noFixed}</p>}
+    {payment && !claim && <p>Add the date you called the bank in step 1 to see your dates.</p>}
+    {payment && claim && <>
+      <DateField label="If the bank gave you a date, put it here" value={record.promisedOn} min={claim.on}
+        onChange={(promisedOn) => change({ promisedOn })} />
+      <Due label={due?.from === "bank" ? "The bank said you’d hear by" : "You should hear by"} on={due?.on ?? null} context="Bank’s answer" />
+      {payment === "transfer" && !outcome && <Due label="A decision is due no later than" on={lastBankDate(record)} context="Bank’s last date" />}
+      <Choice legend="What did the bank say?" options={OUTCOMES} words={OUTCOME_WORDS} value={outcome}
+        onChange={(next) => change({ outcome: next })} />
+    </>}
+    {refused && <>
+      <h4>If you disagree with the bank</h4>
+      <p>{NEW.complaint}</p>
+      <ContactForm id="complaint" {...part} />
+      {contacts.complaint && <>
+        <Due label="The bank should reply by" on={complaintDue} context="Answer to your complaint" />
+        <DateField label="Date on the bank’s final answer, once you have it" value={record.finalOn} min={contacts.complaint.on} max={today}
+          onChange={(finalOn) => change({ finalOn })} />
+        <p>{NEW.ombudsman} <a href="https://www.financial-ombudsman.org.uk/" rel="noreferrer">Financial Ombudsman Service</a></p>
+        <Due label="Ask the ombudsman before" on={ombudsmanDate(record)} context="Ombudsman" />
+        <ContactForm id="ombudsman" {...part} />
+      </>}
+      <Tick checked={record.settled} onChange={() => change({ settled: !record.settled })}>
+        The money part is finished, or I don’t want to take it further.
+      </Tick>
+    </>}
+  </>;
+}
+
+const CHECK_IN_TITLES = { today: "Today", week: "In a week", month: "In a month" };
+const CHECK_IN_WORDS = {
+  me: { today: NEW.meStart, week: NEW.meWeek, month: NEW.meMonth },
+  adult: { today: NEW.adultStart, week: NEW.adultWeek, month: NEW.adultMonth },
+  child: { today: NEW.childStart, week: NEW.childWeek, month: NEW.childMonth },
+};
+
+function After({ record, change }: Part) {
+  const { who, nation } = record;
+  return <>
+    <p>{APPROVED.tell}</p>
+    <Choice legend="Who did it happen to?" options={PEOPLE} words={PEOPLE_WORDS} value={who} onChange={(next) => change({ who: next })} />
+    {who === "child" && <p className={styles.warning}><strong>{APPROVED.lifeAtRisk}</strong></p>}
+    {who && who !== "child" && <p>{APPROVED.low}</p>}
+    {who && <p>{APPROVED.crisis}</p>}
+    {who && CHECK_INS.map((id) => {
+      const on = checkInDate(record, id);
+      return <div key={id} className={styles.checkIn}>
+        <Tick checked={record.checkIns.includes(id)} onChange={() => change({ checkIns: toggled(record.checkIns, id) })}>
+          <strong>{CHECK_IN_TITLES[id]}{on && id !== "today" && <> · {longDay(on)}</>}</strong><br />{CHECK_IN_WORDS[who][id]}
+        </Tick>
+        {id !== "today" && !record.checkIns.includes(id) && <CalendarReminderButton date={on} context={CHECK_IN_TITLES[id]} />}
+      </div>;
+    })}
+    {who === "child" && <p>{NEW.childTalk}</p>}
+    {nation && <p>{SUPPORT[nation]}</p>}
+  </>;
+}
+
+const BODIES: Record<StepId, (part: Part) => ReactNode> = { bank: Bank, secure: Secure, keep: Keep, report: Report, chase: Chase, after: After };
+
+function reduce(record: PathRecord, next: Partial<PathRecord> | null): PathRecord {
+  return next ? { ...record, ...next } : emptyRecord;
+}
+
+export function SomethingHappened({ initial = emptyRecord, day }: { initial?: PathRecord; day?: string }) {
+  const [record, change] = useReducer(reduce, initial);
+  const [today, setToday] = useState(day ?? "");
+  const [open, setOpen] = useState<StepId | null>("bank");
+  const [clears, setClears] = useState(0);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const steps = useRef<Partial<Record<StepId, HTMLElement | null>>>({});
+
+  // The adult's own date, never the server's. Checked again when a page left open overnight is looked at.
+  useEffect(() => {
+    if (day) return;
+    const read = () => setToday(todayLocal());
+    read();
+    document.addEventListener("visibilitychange", read);
+    return () => document.removeEventListener("visibilitychange", read);
+  }, [day]);
+
+  const started = record !== emptyRecord;
+  const next = nextAction(record, today);
+  const words = NEXT_WORDS[next.id];
+
+  function go(step: StepId) {
+    setOpen(step);
+    requestAnimationFrame(() => {
+      const section = steps.current[step];
+      section?.scrollIntoView?.({ block: "start" });
+      section?.querySelector<HTMLButtonElement>("button")?.focus({ preventScroll: true });
+    });
+  }
+
+  return <div className={styles.path}>
+    <p className={styles.urgent}>{APPROVED.danger}</p>
+    <p>{NEW.notThis} <a href="/emergency">Emergency signpost</a></p>
+
+    <section className={`card ${styles.next}`} aria-labelledby="next-heading">
+      <p className={styles.kicker}>Do this next</p>
+      <h2 id="next-heading" ref={heading} tabIndex={-1}>{words.title}</h2>
+      <p>{words.text}</p>
+      {next.on && <p className={styles.nextDate}><time dateTime={next.on}>{longDay(next.on)}</time></p>}
+      {open !== next.step && next.id !== "finished" && <button type="button" className="button button-primary" onClick={() => go(next.step)}>
+        Open step {STEPS.indexOf(next.step) + 1}
+      </button>}
+    </section>
+
+    <p className={styles.privacy}>{NEW.notSaved}</p>
+
+    <ol className={styles.steps}>
+      {STEPS.map((id, index) => {
+        const Body = BODIES[id];
+        const done = stepDone(record, id);
+        const isOpen = open === id;
+        return <li key={id} ref={(node) => { steps.current[id] = node; }} className={styles.step} data-done={done || undefined}>
+          <h3>
+            <button type="button" aria-expanded={isOpen} aria-controls={`step-${id}`} onClick={() => setOpen(isOpen ? null : id)}>
+              <span className={styles.number} aria-hidden="true">{index + 1}</span>
+              <span><span className="visually-hidden">Step {index + 1}: </span>{STEP_WORDS[id].title}
+                {done && <small>{STEP_WORDS[id].done}</small>}</span>
+            </button>
+          </h3>
+          {/* Every step stays mounted, so a half-typed reference is still there after looking at another step. */}
+          <div id={`step-${id}`} className={styles.body} hidden={!isOpen}>
+            <Body key={clears} record={record} change={change} today={today} />
+          </div>
+        </li>;
+      })}
+    </ol>
+
+    {started && <button type="button" className="button button-secondary" onClick={() => {
+      change(null);
+      setClears(clears + 1);
+      setOpen("bank");
+      heading.current?.focus();
+    }}>Clear everything on this page</button>}
+
+    <details className={styles.sources}>
+      <summary>Where this comes from</summary>
+      <p>Last checked 22 December 2026. The steps come from our <a href="/first-hour">first hour guide</a>. The dates come from:</p>
+      <ul>{SOURCES.map(([label, url]) => <li key={url}><a href={url} rel="noreferrer">{label}</a></li>)}</ul>
+    </details>
+  </div>;
+}

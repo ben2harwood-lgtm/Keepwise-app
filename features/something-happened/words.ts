@@ -1,0 +1,120 @@
+import type { NextId, StepId } from "./logic/path";
+import type { ContactId, PathRecord, RefProblem } from "./logic/record";
+
+/**
+ * Wording that is already on /first-hour or /emergency, copied word for word. The tests compare every line with
+ * those pages, so a change there fails here until this copy is brought into line. Never reword one here.
+ */
+export const APPROVED = {
+  danger: "If someone is in danger, or a crime is happening right now, call 999.",
+  screen: "Can someone see or control your screen? Disconnect that device from the internet now: turn off its Wi-Fi and mobile data, or unplug its network cable. Then use a different phone if you can.",
+  stop: "Hang up, stop replying, and don't send any more money.",
+  callBank: "Use a different phone if you can. Call your bank on the number on your card or statement, or dial 159 yourself.",
+  landline: "If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to the scammer.",
+  about159: "159 connects you to your own bank and covers most UK current accounts. If it doesn't work for your bank or phone, use the number on your card or statement. Your phone provider sets the call charge. 159 will never call you. Don't use a number a caller gives you. The sooner the bank knows, the more it may be able to do.",
+  askBank: "Ask the bank to try to stop or recall the payment, block your cards, and check for any other payments or new payees.",
+  password: "If you gave away a password, change it now, starting with your email. Use a different device from the one the scammer reached.",
+  code: "Gave away a sign-in code? If you can still get in, change the password and sign out all other devices. If you can't, start the service's own account recovery now. Type its address yourself.",
+  card: "If you gave card details, call the bank or card provider and ask them to block the card. Don't use a banking app on a device the scammer may have reached.",
+  image: "Never screenshot, save or forward a nude or sexual image or video of anyone under 18, even as evidence.",
+  keepFirst: "Don't delete other evidence yet. Write down what happened while it's fresh.",
+  keepMessages: "Only if no image or video is visible: Screenshot the messages, the profile and any website address.",
+  keepNumbers: "Note the number that called you, the time, and the account details you paid.",
+  keepPayment: "Keep emails, receipts and bank statements together.",
+  reportWhy: "Reporting helps police link cases, and your bank may ask for the reference.",
+  refund: "We can't tell you whether you'll get money back. Your bank decides, and you can challenge its answer.",
+  second: "Watch for a second scam. Anyone who contacts you offering to get your money back for a fee is very likely another scammer.",
+  tell: "Tell one person you trust today. No blame: these scams are built to fool careful people.",
+  low: "If this has left you very low, talk to someone now: Samaritans, any time, on 116 123.",
+  lifeAtRisk: "Call 999 if their life is at risk: a possible overdose, serious self-injury, or you feel unable to keep them from harm.",
+  crisis: "For urgent mental health help in England, Scotland or Wales, call 111 and choose the mental health option. In Northern Ireland, call Lifeline on 0808 808 8000.",
+} as const;
+
+/** New wording, not yet read by Ben. It stays behind the closed switch until he has approved it. */
+export const NEW = {
+  notThis: "Is it blackmail, threats, or an intimate image or video? Use the emergency signpost instead.",
+  notSaved: "Nothing on this page is saved or sent. It clears when you close or reload the page, so write reference numbers down too.",
+  dontWrite: "Leave out names, account numbers, card numbers and passwords.",
+  childStart: "Tell them it isn't their fault, and that you're glad they told you.",
+  childWeek: "Ask how they feel about it now, even if the money part is finished.",
+  childMonth: "Ask how being online feels. Some children feel embarrassed, guilty or angry afterwards, or worry about going back online.",
+  childTalk: "If they'd rather talk to someone else, Childline is free for under-19s on 0800 1111.",
+  adultStart: "Listen first. Say it isn't their fault, and offer to do the next step with them.",
+  adultWeek: "Ask how they feel about it now, and whether anyone new has been in touch about the money.",
+  adultMonth: "Check in once more, and look through recent bank payments together if they'd like that.",
+  meStart: "Tell one person you trust, if you haven't yet.",
+  meWeek: "Notice how you're feeling now. It's normal for this to stay with you for a while.",
+  meMonth: "Look through your recent bank payments once more for anything you don't recognise.",
+  transfer: "For most bank transfer scams, the bank should give you an answer within 5 working days of your claim.",
+  notAgreed: "The bank should normally refund a payment you didn't agree to by the end of the next working day. It can refuse in some cases.",
+  covers: "These dates are for bank transfers made in the UK by Faster Payments or CHAPS. They don't cover transfers sent abroad or to an account you control.",
+  pause: "The bank can pause the clock while it asks you for more information, but it must reach a decision within 35 working days.",
+  thirteen: "If more than one payment was made, tell the bank about all of them. The refund rules only cover claims made within 13 months of the last payment.",
+  noFixed: "There's no fixed date for this kind of payment. Ask the bank when you'll hear back, and put that date here.",
+  complaint: "Tell the bank you want to make a complaint, and why you disagree. For a complaint about a scam it has 15 working days to reply. In unusual cases it can take up to 35, but it has to tell you why.",
+  ombudsman: "The Financial Ombudsman Service is free. You have 6 months from the date on the bank's final answer to ask it to look at your case.",
+} as const;
+
+export const STEP_WORDS: Record<StepId, { title: string; done: string }> = {
+  bank: { title: "Stop contact and call the bank", done: "You called the bank" },
+  secure: { title: "Secure your accounts", done: "Marked complete by you" },
+  keep: { title: "Keep what you'll need", done: "Marked complete by you" },
+  report: { title: "Report it", done: "You reported it" },
+  chase: { title: "Follow up the money", done: "The money part is finished" },
+  after: { title: "Look after the person it happened to", done: "Marked complete by you" },
+};
+
+export const NEXT_WORDS: Record<NextId, { title: string; text: string }> = {
+  bank: { title: "Call the bank", text: "Do this before anything else on the page." },
+  secure: { title: "Secure your accounts", text: "Three quick checks. Tick one if it's done or doesn't apply." },
+  keep: { title: "Keep what you'll need", text: "The bank and the police may ask for it." },
+  report: { title: "Report it", text: "Choose where you live to see who to tell." },
+  payment: { title: "Say how the money was paid", text: "Different payments have different rules, so this sets your dates." },
+  "ask-date": { title: "Ask the bank when you'll hear back", text: "Put the date in step 5 and it will show here." },
+  "wait-bank": { title: "Wait for the bank", text: "You should have an answer by the date below, unless the bank has asked you for more information." },
+  "chase-bank": { title: "Call the bank again", text: "The date below has passed. Have your reference ready and ask what's happening with your claim." },
+  complain: { title: "Decide whether to challenge the answer", text: "If you disagree with the bank, you can make a complaint for free." },
+  "wait-complaint": { title: "Wait for the bank's answer to your complaint", text: "The bank should reply by the date below, or tell you why it needs longer." },
+  "chase-complaint": { title: "Chase your complaint", text: "The date below has passed. If the bank hasn't told you why it needs longer, you can go to the Financial Ombudsman Service now." },
+  ombudsman: { title: "Decide whether to go to the ombudsman", text: "It's free. Ask before the date below." },
+  "ombudsman-late": { title: "Ask the ombudsman if it can still help", text: "The six months have passed. It can sometimes look at a late case, so ask." },
+  "wait-ombudsman": { title: "Wait for the ombudsman", text: "It will contact you about your case." },
+  "check-in": { title: "Check in", text: "See step 6 for what to say." },
+  finished: { title: "Nothing left to do", text: "Every step is marked complete by you." },
+};
+
+export const PEOPLE_WORDS: Record<NonNullable<PathRecord["who"]>, string> = { me: "Me", adult: "Another adult", child: "A child" };
+export const NATION_WORDS: Record<NonNullable<PathRecord["nation"]>, string> = {
+  "england-wales": "England or Wales", scotland: "Scotland", ni: "Northern Ireland",
+};
+export const PAYMENT_WORDS: Record<NonNullable<PathRecord["payment"]>, string> = {
+  transfer: "A bank transfer someone was tricked into making",
+  "not-agreed": "A payment nobody here made or agreed to",
+  card: "A card payment someone was tricked into making",
+  other: "Cash, gift cards, cryptocurrency or something else",
+};
+export const OUTCOME_WORDS: Record<NonNullable<PathRecord["outcome"]>, string> = {
+  refunded: "All of it is coming back", part: "Some of it is coming back", refused: "The bank said no",
+};
+export const CONTACT_WORDS: Record<ContactId, { save: string; saved: string }> = {
+  bank: { save: "I've called the bank", saved: "Called the bank" },
+  report: { save: "I've reported it", saved: "Reported" },
+  complaint: { save: "I've complained to the bank", saved: "Complained to the bank" },
+  ombudsman: { save: "I've asked the ombudsman", saved: "Asked the ombudsman" },
+};
+export const REF_WORDS: Record<RefProblem, string> = {
+  characters: "Use up to 40 letters, numbers, spaces, dots, dashes or slashes.",
+  card: "That looks like a card number. Put the reference the bank or police gave you instead.",
+};
+export const SUPPORT: Record<NonNullable<PathRecord["nation"]>, string> = {
+  "england-wales": "Victim Support is free, day or night, on 0808 168 9111.",
+  scotland: "Victim Support Scotland is on 0800 160 1985, Monday to Friday, 8am to 8pm.",
+  ni: "Victim Support NI is on 028 9024 3133 (Belfast) or 028 7137 0086 (Foyle).",
+};
+export const SOURCES = [
+  ["Payment Systems Regulator: bank transfer scam refunds", "https://www.psr.org.uk/information-for-consumers/app-fraud-reimbursement-protections"],
+  ["Financial Conduct Authority: payments you didn't agree to", "https://www.fca.org.uk/consumers/unauthorised-payments-account"],
+  ["Financial Ombudsman Service: how to complain", "https://www.financial-ombudsman.org.uk/consumers/how-to-complain"],
+  ["Stop! Think Fraud: support after fraud", "https://stopthinkfraud.campaign.gov.uk/recovery-from-fraud/get-support-after-fraud/"],
+  ["Internet Matters: when a child has been scammed", "https://www.internetmatters.org/issues/online-scams/deal-with-online-scams/"],
+] as const;
