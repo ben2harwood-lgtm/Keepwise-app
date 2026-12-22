@@ -192,6 +192,11 @@ try {
     assert.ok(!(await text()).includes("#join="), "no link from a reply that isn't the server's");
     await page.getByRole("button", { name: "Check again" }).first().waitFor({ timeout: 5000 });
   });
+  await state("F8 before starting, the list of what others see names short codes, the cover date and adults approved later", { noRecord: true, plain: true }, async (page) => {
+    await wait(page, "Every adult and browser that has access or is waiting to join, with a partly hidden email, each browser’s short code, and the date they joined or asked to join.");
+    await wait(page, "If an adult’s member library access comes from the household, they see the date it runs until, but not whose membership it is.");
+    await wait(page, "Adults approved later, by you or by anyone else in the household, will see all of this too.");
+  });
 } finally { await browser.close(); }
 if (failures) { console.log(`${failures} state(s) failed`); process.exit(1); }
 console.log("All Sharing page states passed.");

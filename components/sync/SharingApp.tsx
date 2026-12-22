@@ -62,6 +62,8 @@ export function WhatIsShared() {
       <li>If another adult gets into KeepWise through your membership, they can see the date it covers them until.</li>
       <li>Adults approved later will see all of this too, including about you, even if someone else approves them.</li>
     </ul>
+    {/* CLM-3875 */}
+    <p className={styles.small}>Adults approved later, by you or by anyone else in the household, will see all of this too.</p>
     <h3 className={styles.h3}>What every adult can do</h3>
     <ul className={styles.points}>
       <li>Change anything on the plan, including other people’s entries. A tick shows a step was marked done, not who did it.</li>
