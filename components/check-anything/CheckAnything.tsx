@@ -7,7 +7,7 @@ import { CALL_QUESTIONS, callVerdict, type Answer, type CallQuestionId } from "@
 import type { LinkResult } from "@/features/check-anything/logic/links";
 import type { SignalId } from "@/features/check-anything/logic/signals";
 import { checkMode, checkModel, checkReader, checkRelease } from "@/features/check-anything/release";
-import { CALL_NEXT_STEP, MESSAGE_NEXT_STEP } from "@/features/check-anything/ui/next-step";
+import { CALL_NEXT_STEP, MESSAGE_NEXT_STEP, showsSextortionRoutes } from "@/features/check-anything/ui/next-step";
 import { readScreenshot, type ScreenshotRead } from "@/features/check-anything/ui/read-screenshot";
 import { clearShareMarker, SHARE_IMAGE_EVENT, shareImageKey, sharedImage } from "@/features/check-anything/ui/share-image";
 import styles from "./check-anything.module.css";
@@ -505,7 +505,7 @@ export function MessageResult({ outcome, text, headingRef }: {
         </>
       )}
 
-      {outcome.signals.some((s) => s.id === "image-threat") && <SextortionRoutes />}
+      {showsSextortionRoutes(outcome) && <SextortionRoutes />}
       <NextSteps actions={outcome.actions} family={outcome.signals.some((s) => s.id === "family-new-number")} />
       {outcome.signals.some((s) => s.id === "adult-approach") && <TrustedAdult />}
       <AskSomeone verdict={outcome.verdict} />
