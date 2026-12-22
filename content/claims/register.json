@@ -42295,7 +42295,7 @@
     },
     {
       "id": "CLM-3870",
-      "wording": "This browser’s changes reached the household, but sharing was stopped on this browser at the same moment. Check the Sharing page.",
+      "wording": "The household took a change from this browser, but sharing was stopped on this browser at the same moment. Check the Sharing page.",
       "sources": [
         "lib/sync/problems.ts"
       ],
@@ -42314,6 +42314,22 @@
       "wording": "We couldn’t confirm the last sync, so your changes may or may not have reached the other adults. They are kept in this browser, and if it’s still sharing it will check again next time.",
       "sources": [
         "lib/sync/problems.ts"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/sync/client.ts openContents and readContents throw record_rejected before the plan they read is merged, shown or sent; tests/sync/cleared.test.ts (a record that can't be opened).",
+      "scope": "Sharing screen, when the household's plan arrives but can't be opened or read in this browser. Shown only once sharing is open, which needs every row in the notice group approved.",
+      "owner": "KW-352/sharing-details",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-3872",
+      "wording": "You can still stop sharing on this browser below.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
       ],
       "surfaces": [
         "/library/household/sharing"

@@ -44,7 +44,7 @@ export const PROBLEMS = {
   no_plan: { means: "There is no household plan here to start sharing.", sharing: "Make your household plan first, then come back to share it." },
   start_interrupted: { means: "Starting was interrupted in this tab (it lost its claim to start) before the keys were saved.",
     sharing: "Starting sharing was interrupted. Please try again. If your account still shows a shared plan, stop sharing there first." },
-  busy: { means: "Another window on this browser is starting to share, or the household kept changing while this was tried four times. Nothing from this attempt was stored.",
+  busy: { means: "Another window on this browser is starting to share, or the household kept changing while this was tried four times. Nothing from this attempt was stored (a sync that had a write accepted ends on sync_unavailable instead).",
     // CLM-3868
     sharing: "Another window on this browser is busy with sharing, or the household kept changing, so this didn’t finish. Try again in a moment.", household: TRY_LATER },
   recover_changed: { means: "The server refused the recovery (ok false): the household changed while this browser was being added.",
@@ -68,7 +68,7 @@ export const PROBLEMS = {
     // CLM-3858
     sharing: "The household took the change, but sharing was stopped on this browser at the same moment. Check from a browser that still shares.",
     // CLM-3870
-    household: "This browser’s changes reached the household, but sharing was stopped on this browser at the same moment. Check the Sharing page. " },
+    household: "The household took a change from this browser, but sharing was stopped on this browser at the same moment. Check the Sharing page. " },
   not_ready: { means: "The household's own plan hasn't arrived on this browser yet, so no person can be chosen.", sharing: REFUSED },
   invalid: { means: "A choice or request this browser or the server can't use (a person who isn't an adult, a malformed body).", sharing: REFUSED, household: NOT_TAKEN },
   use_leave: { means: "Remove was pressed for this browser or this adult's own account.", sharing: "To take this browser or your own account out, use Stop sharing below." },

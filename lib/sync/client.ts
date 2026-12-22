@@ -985,6 +985,8 @@ function answered(reply: { ok?: unknown }): boolean {
 
 async function syncOnce(schema: MemberSchema, agreeing = false): Promise<SyncStatus> {
   const gen = started();
+  // Whether the server took a write from this sync: then it never ends on "busy" (which says it didn't finish).
+  let wrote = false;
   for (let attempt = 0; attempt < 4; attempt += 1) {
     const stored = await loadDevice();
     if (!stored) return { kind: "off" };
@@ -1098,6 +1100,7 @@ async function syncOnce(schema: MemberSchema, agreeing = false): Promise<SyncSta
       await stillSharing();
       const put = await api<{ ok: boolean; version?: number }>({ action: "put", device: me.device, epoch: state.epoch, base: version, ...sealed });
       if (!answered(put)) continue;
+      wrote = true;
       version = put.version!;
       // The server holds this browser's changes now: a stop found from here on is said as that.
       if (!await afterSent(() => accept({ version, epoch: me.epoch }))) continue;
@@ -1105,7 +1108,7 @@ async function syncOnce(schema: MemberSchema, agreeing = false): Promise<SyncSta
     return { kind: "synced", household: me.household, members: state.devices, hasRecovery: state.hasRecovery, notices, ...viewerStatus(me, value.map),
       map: value.map, device: me.device, checkedAt: new Date().toISOString() };
   }
-  throw new SyncProblem("busy");
+  throw new SyncProblem(wrote ? "sync_unavailable" : "busy");
 }
 
 /**

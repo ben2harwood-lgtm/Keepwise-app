@@ -34,7 +34,7 @@ const NEW_DETAILS = "This browser has new child details that weren’t on the li
 /** Problems the adult must act on, said after the "couldn't confirm" line when agreeing ends on one of them. */
 const ALSO_SAY = ["cleared_here", "clear_incomplete", "not_on_roster", "key_unverified", "wrong_household", "sign_in_required", "record_rejected"];
 /** One line per problem code, from the one table (lib/sync/problems.ts). Unknown codes: the couldn't-confirm line. */
-/** Said after the sign-in line only while the Stop sharing control is on screen (this browser holds sharing keys). */
+/** CLM-3872. Said after the sign-in line only while the Stop sharing control is on screen (this browser holds sharing keys). */
 const STOP_STILL = " You can still stop sharing on this browser below.";
 const say = (error: unknown, stopShown = false) => {
   const code = error instanceof SyncProblem ? error.message : "";
