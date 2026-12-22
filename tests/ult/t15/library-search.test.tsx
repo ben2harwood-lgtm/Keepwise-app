@@ -404,6 +404,27 @@ describe("the design review's search phrases (22 Dec)", () => {
   it.each(["my account", "account", "cancel my membership", "membership"])("finds Your account for %s", (query) =>
     expect(findIt(query, launch())[0]).toMatchObject({ href: "/account", title: "Your account" }));
 
+  // Launch review, 22 Dec: the menu's features by the words parents type.
+  it.each([["phone times", "/library/household#routines"], ["check-in", "/library/household#check-in"],
+    ["keep a copy", "/library/household#keep-a-copy"], ["backup", "/library/household#keep-a-copy"], ["updates", "/library/whats-changing"]])(
+    "finds %s first", (query, href) => expect(hrefs(query)[0]).toBe(href));
+
+  it("finds AI apps compared and Clean up what's public by their everyday words, only while each is open", () => {
+    const capability = (id: string, slug: string, title: string) => parseCapabilityManifest({ ...manifest, id, slug, title,
+      mode: "self-reported", reviewStatus: "published", release: "enabled", sourceIds: ["source-1"] })!;
+    const opened = [...launch(), ...buildSearchIndex({ manifest: [capability("KW070", "ai-apps-compared", "AI apps compared"),
+      capability("KW071", "clean-up-whats-public", "Clean up what’s public"), capability("KW072", "monitoring-apps", "Honest guide to monitoring apps")],
+    guides: [], courses: [], tools: [] }, () => true)];
+    const first = (query: string, entries: readonly SearchEntry[]) => searchLibrary(entries, query)[0]?.href;
+    expect(first("which ai", opened)).toBe("/library/x/ai-apps-compared");
+    expect(first("google myself", opened)).toBe("/library/x/clean-up-whats-public");
+    expect(first("delete old accounts", opened)).toBe("/library/x/clean-up-whats-public");
+    expect(first("monitoring app", opened)).toBe("/library/x/monitoring-apps");
+    // Closed (as on this branch): none of them is listed, and the words still lead somewhere useful.
+    for (const query of ["which ai", "google myself", "delete old accounts"]) expect(hrefs(query).join(" ")).not.toContain("/library/x/");
+    expect(hrefs("which ai")[0]).toBe("/guides/ai-chatbots");
+  });
+
   it("finds the programmes by search, though they left the menu", () => expect(hrefs("step by step programmes")[0]).toBe("/library/programmes"));
 
   it("lists only pages this release serves", async () => {

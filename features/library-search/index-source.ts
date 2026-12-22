@@ -66,6 +66,11 @@ const EVERYDAY: Record<string, string> = {
   "/library/courses": "next lesson lesson lessons course courses learn",
   "/library/programmes": "programme programmes step by step",
   "/library/platforms": "app guides app guide apps device guides devices consoles console guides",
+  // Capabilities other bundles bring (ai-monitoring-clean-up/guides.bundle). Listed only once each manifest is released
+  // and its page is open, so these words find nothing before then.
+  "/library/x/ai-apps-compared": "which ai ai apps best ai compare ai chatgpt gemini copilot claude meta ai chatbot chatbots",
+  "/library/x/monitoring-apps": "monitoring monitor monitoring app spy app spyware parental control app parental controls bark qustodio",
+  "/library/x/clean-up-whats-public": "google myself google my name search my name delete old accounts old accounts close account digital footprint public profile",
 };
 
 /**
