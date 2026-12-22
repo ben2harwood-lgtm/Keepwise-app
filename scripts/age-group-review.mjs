@@ -7,12 +7,15 @@
  * several reviews, but every string the claim publishes needs a verdict, word for word. Changed wording needs a new one.
  * The check knows which ages see an Academy page. It can't tell which course route shows a line, so there the reviewer
  * must name every age group that sees it.
+ *
+ * A rejection in any file in docs/reviews/ blocks those words. If a later review passes the same words, because something
+ * around them changed, its record lists the earlier file: "replaces": ["docs/reviews/<earlier file>.md"].
  *     Reviewer: Claude reviewer B
  *     Author: Claude writer A
  *     Date: 2026-12-22
  *     - CLM-1234 approved for course 12-14, 15-18: Open Settings, then choose Family.
  */
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { claimText } from "./approved-wording.mjs";
 
@@ -26,18 +29,40 @@ export const AUDIENCES = {
   course: ["8-11", "12-14", "15-18", "adults"],
 };
 
+// Shown to these ages (lib/academy/advanced.ts): a parent with a teenager, then two tracks for adults.
+const ADVANCED_TRACKS = { teens: ["13-14", "15-16", "17-18", "adults"], "ai-at-work": ["adults"], grandparent: ["adults"] };
+const REVIEW_FILE = /^docs\/reviews\/[\w-][\w.-]*\.md$/;
+
 /** Without invisible characters and odd spaces, which would make two identical lines look different. */
 const clean = (text) => String(text).normalize("NFKC").replace(/[\u00ad\u200b-\u200f\u2060\ufeff]/g, "").replace(/\s+/g, " ").trim();
 
 const PERSON = /^[A-Za-z0-9][A-Za-z0-9 .,()'-]{2,}$/; // Plain letters, so a look-alike can't pass as a second person.
 const name = (value) => String(value ?? "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-const realDay = (day) => /^\d{4}-\d{2}-\d{2}$/.test(day ?? "") && !Number.isNaN(Date.parse(day)) && new Date(day).toISOString().startsWith(day);
+export const realDay = (day) => /^\d{4}-\d{2}-\d{2}$/.test(day ?? "") && !Number.isNaN(Date.parse(day)) && new Date(day).toISOString().startsWith(day);
 
-/** Reads one review: problems with the record or its file, and its verdict on each string of this claim. */
-function readReview(record, area, claim, root, today) {
+/** Every line of a review file that names this claim, with invisible characters gone. */
+function linesOf(path, files) {
+  if (!files.has(path)) files.set(path, readFileSync(path, "utf8").split("\n").map(clean));
+  return files.get(path);
+}
+
+/** This claim's verdicts in one review file. A line that names the claim in any other shape is a problem, not ignored. */
+function verdictsIn(path, claim, files) {
+  const found = { passed: [], rejected: [], unclear: [] };
+  for (const line of linesOf(path, files)) {
+    if (!new RegExp(`${claim.id}(?![\\w-])`, "i").test(line)) continue;
+    const verdict = line.startsWith(`- ${claim.id} `) ? line.slice(claim.id.length + 3) : "";
+    const pass = /^approved for (Academy|course) ([\w, -]+): (.+)$/.exec(verdict);
+    if (pass) found.passed.push({ area: pass[1], ages: pass[2].split(", "), text: pass[3] });
+    else if (verdict.startsWith("rejected: ")) found.rejected.push(verdict.slice("rejected: ".length));
+    else found.unclear.push(line);
+  }
+  return found;
+}
+
+/** Problems with the record itself, and with the head of its file. */
+function recordProblems(record, area, claim, { root, today, files }) {
   const problems = [];
-  const passed = new Map(); // string -> ages
-  const rejected = new Set();
   const audience = Array.isArray(record.audience) ? record.audience : [];
   if (!audience.length || audience.some((group) => !AUDIENCES[area].includes(group))) {
     problems.push(`audience must list one or more of ${AUDIENCES[area].join(", ")}`);
@@ -49,47 +74,55 @@ function readReview(record, area, claim, root, today) {
   if (!realDay(record.on) || record.on > today || record.on < RULE_DAY) problems.push(`"on" must be a real day from ${RULE_DAY} to today`);
   if (claim.approvedBy === "Ben" && !(claim.approvedOn >= record.on)) problems.push("Ben's approval must come after the review");
   const file = String(record.review ?? "");
-  if (!/^docs\/reviews\/[\w-][\w.-]*\.md$/.test(file)) problems.push("the review must be a file in docs/reviews/");
-  else if (!existsSync(join(root, file))) problems.push(`the review file ${file} does not exist`);
-  else {
-    const lines = readFileSync(join(root, file), "utf8").replace(/<!--[\s\S]*?(?:-->|$)/g, "").split("\n").map(clean);
-    for (const [label, value] of [["Reviewer", record.reviewer], ["Author", record.author], ["Date", record.on]]) {
-      const found = lines.filter((line) => line.startsWith(`${label}: `));
-      if (found.length !== 1 || found[0] !== `${label}: ${value}`) problems.push(`${file} must say "${label}: ${value}" once`);
-    }
-    const mine = `- ${claim.id} `;
-    for (const line of lines) {
-      if (!line.startsWith(mine)) continue;
-      const verdict = line.slice(mine.length);
-      if (verdict.startsWith("rejected: ")) rejected.add(verdict.slice("rejected: ".length).split(" Reason: ")[0]);
-      const pass = /^approved for (\S+) ([\w, -]+): (.+)$/.exec(verdict);
-      if (pass?.[1] === area) passed.set(pass[3], [...passed.get(pass[3]) ?? [], ...pass[2].split(", ").filter((group) => audience.includes(group))]);
-    }
+  if (!REVIEW_FILE.test(file)) return [...problems, "the review must be a file in docs/reviews/"];
+  if (!existsSync(join(root, file))) return [...problems, `the review file ${file} does not exist`];
+  const lines = linesOf(join(root, file), files);
+  for (const [label, value] of [["Reviewer", record.reviewer], ["Author", record.author], ["Date", record.on]]) {
+    const found = lines.filter((line) => line.startsWith(`${label}: `));
+    if (found.length !== 1 || found[0] !== `${label}: ${value}`) problems.push(`${file} must say "${label}: ${value}" once`);
   }
-  return { problems, passed, rejected };
+  if (lines.some((line) => line.includes("<!--") || line.startsWith("```"))) problems.push(`${file} must not hold comments or code blocks`);
+  return problems;
 }
 
-/** The ages that must have a verdict on every string: a track page's own group, or all of them on a shared page. */
+/** The ages that must have a verdict on every string: a track page's own group, or all of them on any shared page. */
 function agesNeeded(area, claim) {
   if (area !== "Academy") return [];
-  return [...new Set((claim.surfaces ?? []).filter((surface) => /\/academy(?:\/|$)/.test(surface)).flatMap((surface) => {
-    const track = /\/academy\/([^/]+)/.exec(surface)?.[1];
-    return AUDIENCES.Academy.includes(track) ? [track] : AUDIENCES.Academy;
+  const surfaces = claim.surfaces?.length ? claim.surfaces : [""];
+  return [...new Set(surfaces.flatMap((surface) => {
+    const [, section, track] = /^\/library\/(academy|advanced)\/([^/]+)/.exec(surface) ?? [];
+    if (section === "academy" && AUDIENCES.Academy.includes(track)) return [track];
+    return (section === "advanced" && Object.hasOwn(ADVANCED_TRACKS, track)) ? ADVANCED_TRACKS[track] : AUDIENCES.Academy;
   }))];
 }
 
-/** Why a held area stays held, or an empty list when named audience reviews clear it. */
-export function audienceReviewProblems(area, claim, { root, today }) {
-  const records = Array.isArray(claim.audienceReviews) ? claim.audienceReviews.filter((record) => record?.area === area) : [];
+/** Why a held area stays held, or an empty list when named audience reviews clear it. `files` caches the review files. */
+export function audienceReviewProblems(area, claim, { root, today, files = new Map() }) {
+  const all = Array.isArray(claim.audienceReviews) ? claim.audienceReviews : [];
+  const records = all.filter((record) => record?.area === area);
   if (!Object.hasOwn(AUDIENCES, area) || !records.length) return ["no audience review"];
   if (claim.courseCopyFile) return [`its wording is in ${claim.courseCopyFile}, which this check can't match to a review`];
-  const reviews = records.map((record) => readReview(record, area, claim, root, today));
-  const problems = reviews.flatMap((review) => review.problems);
-  if (claim.approvedBy !== "Ben") problems.unshift("Ben must give the approval, after the review");
+  const problems = [];
+  if (all.some((record) => !Object.hasOwn(AUDIENCES, record?.area))) problems.push('the area must be "course" or "Academy"');
+  if (claim.approvedBy !== "Ben") problems.push("Ben must give the approval, after the review");
+  for (const record of records) problems.push(...recordProblems(record, area, claim, { root, today, files }));
+  if (problems.length) return [...new Set(problems)];
+
+  // Every review file counts, listed or not, so a rejection can't be left out.
+  const verdicts = new Map(readdirSync(join(root, "docs/reviews")).filter((file) => REVIEW_FILE.test(`docs/reviews/${file}`))
+    .map((file) => [`docs/reviews/${file}`, verdictsIn(join(root, "docs/reviews", file), claim, files)]));
+  for (const [file, { unclear }] of verdicts) for (const line of unclear) problems.push(`${file} has an unclear verdict: "${line}"`);
   const needed = agesNeeded(area, claim);
   for (const text of claimText(claim).map(clean)) {
-    if (reviews.some(({ rejected }) => rejected.has(text))) problems.push(`a listed review rejects "${text}"`);
-    const ages = new Set(reviews.flatMap(({ passed }) => passed.get(text) ?? []));
+    const passing = records.map((record) => ({ record, ages: verdicts.get(record.review).passed
+      .filter((pass) => pass.area === area && pass.text === text).flatMap((pass) => pass.ages).filter((group) => record.audience.includes(group)) }))
+      .filter(({ ages }) => ages.length);
+    for (const [file, { rejected }] of verdicts) {
+      if (!rejected.some((other) => other === text || other.startsWith(`${text} Reason:`))) continue;
+      // The words can be right once something around them has changed. The later review must say so.
+      if (!passing.some(({ record }) => record.replaces?.includes(file))) problems.push(`${file} rejects "${text}"`);
+    }
+    const ages = new Set(passing.flatMap((pass) => pass.ages));
     const missing = needed.filter((group) => !ages.has(group));
     if (!ages.size) problems.push(`no listed review passes this exact line: "${text}"`);
     else if (missing.length) problems.push(`no listed review passes "${text}" for ages ${missing.join(", ")}`);

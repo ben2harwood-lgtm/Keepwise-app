@@ -9,7 +9,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { heldClaims } from "../lib/held-claims.ts";
-import { audienceReviewProblems } from "./age-group-review.mjs";
+import { audienceReviewProblems, realDay } from "./age-group-review.mjs";
 import { approvedWording, approvedWordingProblems, claimText } from "./approved-wording.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -20,6 +20,7 @@ const KINDS = new Set(["privacy", "boundary", "sources", "access", "testing", "c
 export function checkRegister(register, { root = ROOT, today = new Date().toISOString().slice(0, 10) } = {}) {
   const problems = [];
   const ids = new Set();
+  const files = new Map();
   if (!Array.isArray(register?.claims)) return ["register.claims must be an array"];
   for (const c of register.claims) {
     const at = c?.id ?? "(no id)";
@@ -35,11 +36,11 @@ export function checkRegister(register, { root = ROOT, today = new Date().toISOS
       const fields = [...claimText(c), c.scope, c.owner, c.sources, c.surfaces].flat();
       if (c.kind === "testing" || c.kind === "outcome") fields.push(c.evidence, ...Object.values(c.testing ?? {}));
       for (const area of heldClaims("register", ...fields)) {
-        const why = audienceReviewProblems(area, c, { root, today });
+        const why = audienceReviewProblems(area, c, { root, today, files });
         if (why.length) problems.push(`${at}: ${area} claims are held pending audience-specific checks and Ben's decision (${why.join("; ")})`);
       }
     }
-    if (c.status === "approved" && (c.approvedBy !== "Ben" || !/^\d{4}-\d{2}-\d{2}$/.test(c.approvedOn ?? ""))) {
+    if (c.status === "approved" && (c.approvedBy !== "Ben" || !realDay(c.approvedOn) || c.approvedOn > today)) {
       problems.push(`${at}: an approved claim needs approvedBy "Ben" and approvedOn YYYY-MM-DD`);
     }
     if (c.status !== "approved" && (c.approvedBy || c.approvedOn)) problems.push(`${at}: only an approved claim records an approval`);
