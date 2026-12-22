@@ -10,16 +10,17 @@ import { canEndNow, memberSubscription, paymentRefund, ukDay } from "../../../li
 import { membershipState } from "../../../lib/billing/membership-state";
 import { deletionRollback } from "../../../lib/release";
 import { brand } from "../../../lib/brand";
+import { PAYMENT_RETENTION } from "../../../lib/payment-retention";
 import { ScheduledDeletion } from "../ScheduledDeletion";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Delete my account" };
 
 const support = <a href={`mailto:${brand.supportEmail}`}>{brand.supportEmail}</a>;
-const removed = <p>Deletion permanently removes your sign-in account, email address and any households, questionnaires and plans we hold for you alone.</p>;
+const removed = <p>Deletion permanently removes your sign-in account, account email address and any households, questionnaires and plans we hold for you alone. Support emails you sent us and records held by our payment provider are handled separately under our privacy notice.</p>;
 const explanation = <>
   {removed}
-  <p>We keep minimal payment records for six years. Copies saved on your devices stay there.</p>
+  <p>{PAYMENT_RETENTION} Copies saved on your devices stay there.</p>
 </>;
 const finishing = <p role="status">We are finishing your cancellation. Try again in a few minutes. <Link href="/account/delete">Check again</Link></p>;
 const confirm = <form action="/auth/delete-account" method="post">
@@ -88,13 +89,14 @@ export default async function DeleteAccountPage({ searchParams }: { searchParams
         {removed}
         <p>This cannot be undone. Remove any copies on your devices separately.</p>
         {syncLive() && <p>If you share a household plan, your browsers are taken off our list, but the shared plan stays for any other approved adults. Deleting your account does not wipe your devices: the plan and keys stay on each browser until you stop sharing there with “Also remove the household plan from this browser” ticked, or clear this site's data there.</p>}
-        <p>We keep minimal payment records for six years, as tax rules require: amounts, currency, dates, status, payment provider references and billing events.</p>
+        <p>{PAYMENT_RETENTION}</p>
         <p>Deleting your account does not give you a refund. Request any refund first.</p>
         {state === "payment" && <p role="status">We cannot yet confirm that an unfinished checkout has ended without payment. Nothing has changed. If a payment is in progress, wait for its result, then try again. If you left checkout or it failed, retry here so we can check its status again. If this continues, <a href={`mailto:${brand.supportEmail}`}>contact support</a> for help resolving the checkout before deleting your account.</p>}
         {state === "membership" && <p role="status">Nothing has been deleted. Check your options below. You can also <Link href="/account">cancel your renewal or ask for a refund</Link> if eligible.</p>}
         {state === "held" && <p role="status">We could not confirm the change. Check the details below or contact {support}.</p>}
         {state === "retry" && <p role="status">Deletion has not finished. Your access may already have ended. Please retry here to finish deleting your sign-in account.</p>}
         {await membershipOptions(session, state).catch(() => <p role="alert">We could not check your membership. Please reload or contact {support}.</p>)}
+        <p>Need help? Email {support}.</p>
         <p><Link href="/library">Return to member area</Link></p>
       </>}
   </div></div></main>;
