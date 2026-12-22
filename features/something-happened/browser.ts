@@ -12,6 +12,8 @@ import { parseRecord, type PathRecord } from "./logic/record";
  */
 const FINISHED_DAYS = 30;
 const UNCHANGED_MONTHS = 12;
+/** How far ahead a kept date may be before the clock that wrote it must have been wrong. */
+const CLOCK_DAYS = 60;
 const MAX_CHARS = 4_000;
 
 type Kept = { version: 1; changedOn: string; finishedOn: string | null; record: PathRecord };
@@ -44,8 +46,10 @@ export function sweepRecord(today = todayLocal()): void {
   const kept = raw === null ? null : parse(raw);
   if (!kept) return;
   if (endsOn(kept) <= today) { window.localStorage.removeItem(INCIDENT_KEY); return; }
-  // A device clock that was once wrong must not put the deletion off.
-  if (kept.changedOn > today || (kept.finishedOn && kept.finishedOn > today)) {
+  // A clock that once ran far ahead must not put the deletion off. A small gap is left alone, because it may be
+  // today's clock that is slow, and pulling the dates back would delete the record early.
+  const ahead = addDays(today, CLOCK_DAYS);
+  if (kept.changedOn > ahead || (kept.finishedOn && kept.finishedOn > ahead)) {
     const earlier = (day: string) => day > today ? today : day;
     window.localStorage.setItem(INCIDENT_KEY, JSON.stringify({
       ...kept, changedOn: earlier(kept.changedOn), finishedOn: kept.finishedOn && earlier(kept.finishedOn),

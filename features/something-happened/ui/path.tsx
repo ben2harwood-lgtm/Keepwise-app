@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useId, useReducer, useRef, useState, type ReactNode } from "react";
+import React, { useCallback, useEffect, useId, useReducer, useRef, useState, type ReactNode } from "react";
 import { validDay } from "../../../contracts/primitives";
 import { todayLocal } from "../../../lib/first-phone/progress";
 import { CalendarReminderButton } from "../../calendar-reminders/ui/button";
@@ -16,11 +16,11 @@ import {
   APPROVED, CONTACT_WORDS, NATION_WORDS, NEW, NEXT_WORDS, OUTCOME_WORDS, PAYMENT_WORDS, PEOPLE_WORDS, REF_WORDS, SOURCES,
   STEP_WORDS, SUPPORT,
 } from "../words";
-import { KeepPanel, PrintedCopy, useKept } from "./keep";
+import { KeepPanel, PrintedCopy, useCanPrint, useKept } from "./keep";
 import styles from "./path.module.css";
 
 type Change = (next: Partial<PathRecord>) => void;
-type Part = { record: PathRecord; change: Change; today: string };
+type Part = { record: PathRecord; change: Change; today: string; typing: (id: ContactId, unsaved: boolean) => void };
 
 function Choice<T extends string>({ legend, options, words, value, onChange }: {
   legend: string; options: readonly T[]; words: Record<T, string>; value: T | null; onChange: (value: T) => void;
@@ -45,7 +45,7 @@ function Tick({ checked, disabled, onChange, children }: {
 }
 
 /** A date and an optional reference. Saved values can be changed, so a mistyped one never sticks. */
-function ContactForm({ id, record, change, today }: Part & { id: ContactId }) {
+function ContactForm({ id, record, change, today, typing }: Part & { id: ContactId }) {
   const saved = record.contacts[id];
   const [editing, setEditing] = useState(false);
   // Today is only known in the browser, so the field follows it until the adult picks a date.
@@ -62,6 +62,11 @@ function ContactForm({ id, record, change, today }: Part & { id: ContactId }) {
   useEffect(() => {
     if (moveFocus.current) { moveFocus.current = false; editButton.current?.focus(); }
   }, [saved]);
+  const unsaved = (editing || !saved) && (ref.trim() !== (saved?.ref ?? "") || (picked ?? saved?.on) !== saved?.on);
+  useEffect(() => {
+    typing(id, unsaved);
+    return () => typing(id, false);
+  }, [id, unsaved, typing]);
 
   if (saved && !editing) return <div className={styles.saved}>
     <p><strong>{words.saved}</strong> {longDay(saved.on)}<br />
@@ -94,6 +99,7 @@ function ContactForm({ id, record, change, today }: Part & { id: ContactId }) {
         onChange={(event) => setRef(event.target.value)} aria-invalid={error ? true : undefined} aria-describedby={error ? errorId : undefined} />
     </label>
     <button className="button button-primary">{saved ? "Save the change" : words.save}</button>
+    <p className={styles.hint}>{NEW.dontWrite}{unsaved && <> <strong>{NEW.notYet}</strong></>}</p>
     <p id={errorId} role="alert" className={styles.error}>{error}</p>
   </form>;
 }
@@ -151,7 +157,6 @@ function Bank(part: Part) {
     <p>{APPROVED.askBank}</p>
     <p>{NEW.giftCard}</p>
     <h4>When you’ve called</h4>
-    <p>{NEW.dontWrite}</p>
     <ContactForm id="bank" {...part} />
   </>;
 }
@@ -292,7 +297,16 @@ export function SomethingHappened({ initial = emptyRecord, day }: { initial?: Pa
     return () => document.removeEventListener("visibilitychange", read);
   }, [day]);
 
-  const kept = useKept(record, today, (next) => { change(next); setClears((count) => count + 1); });
+  const kept = useKept(record, today, (next) => {
+    change(next);
+    // Forms keep what is half-typed when another tab's copy arrives. Only a cleared page blanks them.
+    if (!next) setClears((count) => count + 1);
+  });
+  const prints = useCanPrint();
+  const [unsaved, setUnsaved] = useState<readonly ContactId[]>([]);
+  const typing = useCallback((id: ContactId, now: boolean) => setUnsaved((ids) =>
+    ids.includes(id) === now ? ids : now ? [...ids, id] : ids.filter((other) => other !== id)), []);
+  const keepTitle = prints ? "Keep, print or clear this" : "Keep or clear this";
   const started = record !== emptyRecord;
   const next = nextAction(record, today);
   const words = NEXT_WORDS[next.id];
@@ -322,7 +336,7 @@ export function SomethingHappened({ initial = emptyRecord, day }: { initial?: Pa
     </section>
 
     <p className={styles.privacy}>
-      {kept.state === "on" ? NEW.keptNow : kept.state === "unavailable" ? NEW.notSaved : NEW.notKeptYet} <a href="#keep-this">Keep, print or clear this</a>
+      {kept.behind ? <strong>{NEW.notKept}</strong> : kept.state === "on" ? NEW.keptNow : kept.state === "unavailable" ? NEW.notSaved : NEW.notKeptYet} <a href="#keep-this">{keepTitle}</a>
     </p>
 
     <ol className={styles.steps}>
@@ -340,13 +354,13 @@ export function SomethingHappened({ initial = emptyRecord, day }: { initial?: Pa
           </h3>
           {/* Every step stays mounted, so a half-typed reference is still there after looking at another step. */}
           <div id={`step-${id}`} className={styles.body} hidden={!isOpen}>
-            <Body key={clears} record={record} change={change} today={today} />
+            <Body key={clears} record={record} change={change} today={today} typing={typing} />
           </div>
         </li>;
       })}
     </ol>
 
-    <KeepPanel kept={kept} started={started} onClear={() => {
+    <KeepPanel kept={kept} started={started} finished={next.id === "finished"} prints={prints} title={keepTitle} unsaved={unsaved} onOpen={go} onClear={() => {
       change(null);
       setClears((count) => count + 1);
       setOpen("bank");

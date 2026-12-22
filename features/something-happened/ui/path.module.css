@@ -214,7 +214,7 @@
 }
 
 .contact > :global(.button) { justify-self: start; }
-.contact > .error { grid-column: 1 / -1; }
+.contact > :is(.error, .hint) { grid-column: 1 / -1; }
 
 .path :is(.contact, .date) label {
   display: grid;

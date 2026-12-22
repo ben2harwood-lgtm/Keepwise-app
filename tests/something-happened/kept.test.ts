@@ -118,6 +118,10 @@ describe("deleting it", () => {
   it("isn't put off by a clock that was once wrong", () => {
     keep(record, "2031-01-01");
     expect(openRecord("2027-01-11")).toMatchObject({ state: "kept", endsOn: "2028-01-11" });
+    // A clock that is briefly slow must not bring the deletion forward either.
+    const { raw } = keep({ ...record, nation: "ni" }, "2027-03-01", true);
+    expect(openRecord("2027-01-20")).toMatchObject({ endsOn: "2027-03-31" });
+    expect(stored()).toBe(raw);
   });
   it("is swept when any signed-in part of the site opens, and by Household's clear everything", () => {
     const read = (path: string) => readFileSync(new URL(`../../${path}`, import.meta.url), "utf8");
