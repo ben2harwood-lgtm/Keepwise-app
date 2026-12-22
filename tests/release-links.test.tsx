@@ -166,7 +166,7 @@ const slugs: Record<string, string[]> = {
   "/library/platforms": getPlatformCatalogue().map((p) => p.slug),
   "/library/courses": getCourses().map((c) => c.id),
   "/library/practice": getConversations().map((c) => c.id),
-  "/library/tools": getTools().map((t) => t.id),
+  "/library/tools": getTools().filter((t) => t.fields).map((t) => t.id),
 };
 
 async function renderScreen(screen: string, release: string, guest = false) {

@@ -24,7 +24,6 @@ export const MEMBER_AREAS = [
       { href: "/library/platforms", label: "App, device and console guides" },
       { href: "/library/tools/new-app-decision", label: "Decide on a new app or game" },
       { href: "/library/tools/first-device-decision", label: "Choose a first device" },
-      { href: "/library/tools/setup-navigator", label: "Setup navigator" },
     ],
   },
   {
@@ -60,9 +59,8 @@ export const MEMBER_AREAS = [
     links: [
       { href: "/library/tools", label: "Browse all household tools" },
       { href: "/library/tools/family-worries", label: "What is worrying your family?" },
-      { href: "/library/tools/family-agreement", label: "Family agreement maker" },
+      { href: "/library/first-phone/pack", label: "Family agreement maker" },
       { href: "/library/tools/caregiver-sheet", label: "Carer and two-home sheet" },
-      { href: "/library/tools/household-plan", label: "Household plan builder" },
       { href: "/library/whats-changing", label: "What’s changed" },
     ],
   },

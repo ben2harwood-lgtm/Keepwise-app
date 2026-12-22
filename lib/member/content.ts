@@ -36,3 +36,9 @@ export function existingToolRoutes(tool: Tool): string[] {
   if (tool.id === "family-agreement") return ["/library/first-phone/pack"];
   return [...(tool.existingRoutes ?? [])];
 }
+
+/** Where a tool lives: its own page, or for the three that only hold links, the page they lead to. */
+export function toolHref(id: string): string {
+  const tool = getTools().find((item) => item.id === id);
+  return tool && !tool.fields ? existingToolRoutes(tool).at(-1)! : `/library/tools/${id}`;
+}
