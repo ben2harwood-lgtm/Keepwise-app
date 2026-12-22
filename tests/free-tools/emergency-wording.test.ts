@@ -56,7 +56,7 @@ function compareOffline(compare: Compare) {
   compare("Offline • Blackmail order", actions(web), actions(offline));
 
   // The original parity target gives each blackmail condition its own tap-to-call link.
-  const target = ["999", "999", "101", "999", "101", "101", "999", "999", "999", "101", "0808 800 5000"];
+  const target = ["999", "999", "101", "999", "101", "101", "999", "999", "0808 808 8000", "999", "101", "0808 800 5000"];
   const linked = offline.querySelectorAll('a[href^="tel:"]').map(text).filter((n: string) => /^(999|101|0808)/.test(n));
   compare("Offline • Call links", target.join(" → "), linked.join(" → "));
 }

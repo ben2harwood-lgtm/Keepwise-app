@@ -33,7 +33,7 @@ const STEPS = [
   { id: "family", title: "Tell your family" },
 ] as const;
 
-const IMAGE_WARNING = "Never screenshot, save or forward a nude or sexual image of anyone under 18, even as evidence.";
+const IMAGE_WARNING = "Never screenshot, save or forward a nude or sexual image or video of anyone under 18, even as evidence.";
 
 /** Changed 21 December 2026. Each line is registered word for word in content/claims/register.json. */
 const COPY = {
@@ -150,7 +150,7 @@ export default function FirstHourPage() {
             </div>
             <p className={styles.doFirst}>Don&apos;t delete other evidence yet. Write down what happened while it&apos;s fresh.</p>
             <ul>
-              <li><strong>Only if no image is visible:</strong> Screenshot the messages, the profile and any website address.</li>
+              <li><strong>Only if no image or video is visible:</strong> Screenshot the messages, the profile and any website address.</li>
               <li>Note the number that called you, the time, and the account details you paid.</li>
               <li>Keep emails, receipts and bank statements together.</li>
             </ul>
@@ -220,9 +220,9 @@ export default function FirstHourPage() {
               <p>
                 From another device you trust, try to lock the phone. Open Find My for an iPhone or Find Hub for Android and mark the phone as lost. Call your mobile network to block the SIM even if you couldn&apos;t lock the phone. If it was stolen, report it to the police on <span className={styles.number}>101</span>. Then change your email and banking passwords.
               </p>
-              <h3 className={styles.legend}>A private or intimate image has been shared</h3>
+              <h3 className={styles.legend}>A private or intimate image or video has been shared</h3>
               <p>
-                Don&apos;t pay, and don&apos;t forward it. If the person in the image is under 18, use the routes on the <Link href="/emergency">emergency signpost</Link>. For adults, <a href="https://stopncii.org/">StopNCII</a> can help stop an image being shared on many platforms.
+                Don&apos;t pay, and don&apos;t forward it. If the person in it is under 18, use the routes on the <Link href="/emergency">emergency signpost</Link>. For adults, <a href="https://stopncii.org/">StopNCII</a> can help stop an image or video being shared on many platforms.
               </p>
             </div>
           </section>
