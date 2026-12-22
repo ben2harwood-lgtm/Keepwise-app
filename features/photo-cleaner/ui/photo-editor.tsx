@@ -6,6 +6,7 @@ import { PhotoError, type PhotoInfo } from "../logic/image-file";
 import { contains, drawRaster, MAX_REDACTIONS, type Rect } from "../logic/raster";
 import { clipCovers, compilePhoto } from "../logic/verify";
 import styles from "./photo.module.css";
+import { appSaveClick } from "../../../lib/files/output";
 
 const fields = [
   ["x", "From left"],
@@ -249,7 +250,8 @@ export function PhotoEditor({ image, info }: { image: ImageBitmap; info: PhotoIn
             { id: "png-chunks", text: "Only image-data chunks and their required headers were kept.", mode: "observed-test", name: "this tab" },
           ]}
           unknown="The remaining pixels may still reveal identifying details."
-          next={<><a className="button button-primary" href={output} download="photo-copy.png">Download PNG copy</a> The original file stays as it was.</>}
+          next={<><a className="button button-primary" href={output} download="photo-copy.png" data-kw-save
+            onClick={(event) => void appSaveClick(event, "photo-copy.png", "image/png")}>Download PNG copy</a> The original file stays as it was.</>}
         />
       </>}
     </section>

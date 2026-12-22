@@ -851,3 +851,6 @@ h1, h2, h3, h4 {
 /* The store apps can't save the .html confirmation, so they get their own line (components/notices/ConfirmationGate.tsx). */
 html[data-app="1"] [data-kw-web-only],
 html:not([data-app="1"]) [data-kw-app-only] { display: none !important; }
+/* Saving and printing in the apps (brief A8): hidden unless the native bridge says it can (components/FileSupport). */
+html[data-app="1"]:not([data-files-save="1"]) [data-kw-save],
+html[data-app="1"]:not([data-files-print="1"]) [data-kw-print] { display: none !important; }

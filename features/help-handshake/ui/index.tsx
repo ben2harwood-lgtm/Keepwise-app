@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { memberButton, memberInput } from "../../../lib/member/ui";
+import { appSaveClick } from "../../../lib/files/output";
 
 const phrases = ["Can we talk somewhere quieter?", "I need a hand with something.", "Can you sit with me for a minute?"];
 
@@ -21,7 +22,8 @@ export default function HelpHandshake() {
           <p><strong>Exact card contents</strong></p>
           <blockquote>{phrase}</blockquote>
           <p><a className="button button-primary" style={memberButton}
-            download="help-handshake-card.txt" href={`data:text/plain;charset=utf-8,${encodeURIComponent(phrase)}`}>Download this card to print</a></p>
+            download="help-handshake-card.txt" data-kw-save
+            onClick={(event) => void appSaveClick(event, "help-handshake-card.txt", "text/plain")} href={`data:text/plain;charset=utf-8,${encodeURIComponent(phrase)}`}>Download this card to print</a></p>
         </>}
       </div>
     </section>

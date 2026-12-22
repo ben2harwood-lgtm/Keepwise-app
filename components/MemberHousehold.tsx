@@ -11,6 +11,7 @@ import type { Course, MemberSchema, Tool } from "../lib/member/types";
 import { checkMember, verifyAccount } from "../lib/household/browser-privacy";
 import { MAX_DOWNLOAD_BYTES, openBackup } from "../lib/household/backup";
 import { emptyBackup, parseBackupFile, type MemberBackup } from "../lib/member/state";
+import { fileDone } from "../lib/files/output";
 import { MEMBER_CHANGE_EVENT, downloadBackup, readBackup, restoreBackup, updateMember } from "../lib/member/browser";
 import { recordBackup } from "../lib/household/storage-keep";
 import { approved } from "../lib/household/copy";
@@ -95,7 +96,9 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
   async function download() {
     try {
       const current = readBackup(schema);
-      await downloadBackup(current, schema);
+      const outcome = await downloadBackup(current, schema);
+      if (outcome === "cancelled" || outcome === "busy") return;
+      if (!fileDone(outcome)) { setMessage("Could not download valid saved choices. Nothing was changed."); return; }
       recordBackup(todayLocal());
       setBackup(current);
       setMessage("Download prepared from your saved choices.");
@@ -190,7 +193,7 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
         ? `The download also includes saved choices for ${slices.map((slug) => slug.replace(/-/g, " ")).join(", ")}.`
         : "There are no saved choices from additional tools in this browser."}</p>}
       <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem" }}>
-        <button type="button" style={memberButton} className="button button-primary" disabled={!ready} onClick={download}>Download household JSON</button>
+        <button type="button" style={memberButton} className="button button-primary" disabled={!ready} data-kw-save onClick={download}>Download household JSON</button>
         <button type="button" style={memberButton} className="button button-secondary" onClick={() => file.current?.click()}>Restore household JSON</button>
         <button type="button" style={memberButton} className="button button-secondary" aria-haspopup="dialog" onClick={() => askToClear("all")}>Clear everything saved in this browser</button>
         {schema.sliceReaders && <button type="button" style={{ ...memberButton, fontSize: "0.875rem", padding: "0.5rem 0.75rem" }}
@@ -218,7 +221,7 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
           <p>If this browser shares the plan, sharing here must pause before we can clear it. Other adults keep their copy.</p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem" }}>
             <button type="button" style={memberButton} className="button button-secondary" disabled={clearing} onClick={() => setScope(null)}>Cancel</button>
-            <button type="button" style={memberButton} className="button button-secondary" disabled={!ready || clearing} onClick={download}>Download first</button>
+            <button type="button" style={memberButton} className="button button-secondary" disabled={!ready || clearing} data-kw-save onClick={download}>Download first</button>
             <button type="button" style={memberButton} className="button button-primary" disabled={clearing} onClick={clear}>{scope === "all" ? "Confirm clear everything" : "Confirm clear map"}</button>
           </div>
           <p role="status">{clearing ? "Clearing…" : message}</p>

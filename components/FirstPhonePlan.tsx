@@ -21,6 +21,7 @@ import {
 import type { NotSaid, Pairing } from "../lib/first-phone/facts";
 import { todayLocal } from "../lib/first-phone/progress";
 import { OfflineNote } from "./OfflineNote";
+import { saveFile } from "../lib/files/output";
 
 /**
  * The free first-phone plan (KW-A2). It is put together in the browser from the answers kept on this
@@ -244,7 +245,7 @@ export function FirstPhonePlanView({
           {DEVICE_ONLY_LINE} The file holds your four answers and nothing else.
         </p>
         <div className="fp-small-actions">
-          <button type="button" className="button button-secondary" onClick={onDownload}>
+          <button type="button" className="button button-secondary" data-kw-save onClick={onDownload}>
             Download my answers
           </button>
           <button type="button" className="button button-secondary" onClick={onLoad}>
@@ -290,15 +291,7 @@ export function FirstPhonePlan({ children, facts, isMember, notice = null, sales
 
   function download() {
     if (!plan) return;
-    const blob = new Blob([serialiseChoices(plan.choices)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = ANSWERS_FILE_NAME;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    URL.revokeObjectURL(url);
+    void saveFile({ name: ANSWERS_FILE_NAME, type: "application/json", data: serialiseChoices(plan.choices) });
   }
 
   async function load(file: File | undefined) {

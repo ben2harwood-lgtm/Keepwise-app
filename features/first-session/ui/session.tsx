@@ -10,6 +10,7 @@ import { memberButton, memberInput } from "../../../lib/member/ui";
 import { downloadCalendarReminder } from "../../calendar-reminders/download";
 import { EVENTS } from "../../household-home/journeys";
 import { keepCardInHome, planActionCard } from "../action-card";
+import { printPage, fileMessage } from "../../../lib/files/output";
 
 const HOME = "household-home";
 
@@ -70,11 +71,11 @@ export function FirstSession({ baseSchema }: { baseSchema: MemberSchema }) {
       </dl>
       <p className="no-print"><a href={card.href}>Open the next action</a></p>
       <p className="no-print">
-        <button type="button" className="button button-secondary" style={memberButton} onClick={() => window.print()}>Print action card</button>{" "}
-        <button type="button" className="button button-secondary" style={memberButton} onClick={() => {
+        <button type="button" className="button button-secondary" style={memberButton} data-kw-print onClick={() => void printPage()}>Print action card</button>{" "}
+        <button type="button" className="button button-secondary" style={memberButton} data-kw-save onClick={async () => {
           try {
-            downloadCalendarReminder(card.date, "review");
-            setMessage("Calendar file prepared.");
+            setMessage(fileMessage(await downloadCalendarReminder(card.date, "review"),
+              "Calendar file prepared.", "Could not prepare a calendar file in this browser."));
           } catch {
             setMessage("Could not prepare a calendar file in this browser.");
           }

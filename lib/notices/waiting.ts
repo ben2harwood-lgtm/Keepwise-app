@@ -1,7 +1,7 @@
 /**
  * Team 12: the purchase confirmation must reach the buyer before the membership starts (Consumer Contracts
  * Regulations 2013 reg 16(4)(b)). kws_access_window opens a membership only once its first payment's
- * confirmation has been given: the email was delivered, or the buyer saved the copy the library shows while
+ * confirmation has been given: the email was delivered (kwn_confirmation_given), or the buyer saved the copy the library shows while
  * it waits. This reads the waiting confirmation and records a saved copy.
  */
 import type { SupabaseClient } from "@supabase/supabase-js";

@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { memberButton, memberInput } from "../../../lib/member/ui";
+import { appSaveClick } from "../../../lib/files/output";
 
 const requests = [
   { label: "Practise asking for help", text: "Could we rehearse a short phrase for asking for help? Please listen first and help me decide what to do next." },
@@ -31,7 +32,8 @@ export default function AskTrustedPerson() {
         <p>{preview}</p>
         <p>The file goes to this device. You decide what to do with the copy.</p>
         <a className="button button-primary" style={memberButton}
-          download="ask-a-trusted-person.txt" href={`data:text/plain;charset=utf-8,${encodeURIComponent(preview)}`}>Download this request</a>
+          download="ask-a-trusted-person.txt" data-kw-save
+          onClick={(event) => void appSaveClick(event, "ask-a-trusted-person.txt", "text/plain")} href={`data:text/plain;charset=utf-8,${encodeURIComponent(preview)}`}>Download this request</a>
       </section>}
     </div>
     <p><a href="/library/x/help-without-taking-over">Practise how a helper can support you</a></p>

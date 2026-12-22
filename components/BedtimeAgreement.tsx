@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import styles from "./BedtimeAgreement.module.css";
+import { printPage } from "../lib/files/output";
 
 const SETUPS = {
   unknown: "Not sure yet",
@@ -122,7 +123,7 @@ export function BedtimeAgreement({ journey, preview = true }: { journey: "shorts
       </fieldset>
       <p><a href="/library/tools/screen-routine">Use the Screen-Routine Builder</a> to explore a bedtime cue and an exception together. Copy the choice onto this seven-day plan; this worksheet does not save it.</p>
       <p><a href="/library/platforms/youtube">YouTube guide</a> · {preview && <><a href="/library/playbooks/screen-time-sleep">Sleep guide</a> · </>}<a href={preview ? "/library/conversations" : "/library/practice"}>Conversation starters</a></p>
-      <button type="button" className="button button-primary" onClick={() => window.print()}>Print / save seven-day plan as PDF</button>
+      <button type="button" className="button button-primary" data-kw-print onClick={() => void printPage()}>Print / save seven-day plan as PDF</button>
     </div>
     <article className="agreement-sheet card" style={{ minWidth: 0, overflowWrap: "anywhere" }} aria-labelledby="bed-sheet-title">
       <h2 id="bed-sheet-title">Our seven-day evening agreement</h2>

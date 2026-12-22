@@ -28,6 +28,7 @@ import type { SharingSite } from "../../lib/sync/switch";
 import { noticeText } from "./notices";
 import { PROBLEMS, WORKED_UNCHECKED, asksToCheck, sharingLine } from "../../lib/sync/problems";
 import styles from "./sharing.module.css";
+import { printPage } from "../../lib/files/output";
 
 /** Said only once the "sharing-details" wording is approved; before that the table's general line stands in. */
 const NEW_DETAILS = "This browser has new child details that weren’t on the list when sharing started, so it holds them back until you agree. Read what’s new on this page first.";
@@ -328,7 +329,7 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
         <p className={styles.code}>{recoveryCode}</p>
         <p>Print it or write it down now. It won’t be shown again. It stops working when the household’s key changes, which happens whenever an adult or browser leaves or is removed.</p>
         <div className={`${styles.actions} ${styles.noPrint}`}>
-          <button type="button" className={button(true)} onClick={() => window.print()}>Print</button>
+          <button type="button" className={button(true)} data-kw-print onClick={() => void printPage()}>Print</button>
           <button type="button" className={button()} onClick={() => setRecoveryCode(null)}>I’ve kept it</button>
         </div>
       </section>}

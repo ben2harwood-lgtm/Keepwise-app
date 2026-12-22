@@ -7,6 +7,7 @@ import { getAdultSession } from "../../../../lib/auth/session";
 import { AUTH_HEADERS, appOrigin, readAuthForm, sameOriginPost } from "../../../../lib/auth/policy";
 import { getDb } from "../../../../lib/db";
 import { confirmationSaved, purchaseCopy, waitingConfirmation } from "../../../../lib/notices/waiting";
+import { isStoreApp } from "../../../../lib/store-app";
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 const back = (result: string) => new Response(null, { status: 303, headers: { ...AUTH_HEADERS, Location: `/library?confirmation=${result}` } });
@@ -26,6 +27,9 @@ export async function POST(request: Request): Promise<Response> {
     const waiting = await waitingConfirmation(db, session.user.id, origin);
     let copy = waiting && waiting.invoice === invoice ? waiting : null;
     if (copy) {
+      // The apps can't save this attachment (brief A8), so an app request must not record the copy as given.
+      // There the membership opens once the email is delivered, or from a browser (the form is hidden in the apps).
+      if (isStoreApp(request.headers.get("user-agent"))) return back("held");
       // Saving the copy gives the confirmation and opens the membership; the file is the copy itself.
       if (!(await confirmationSaved(db, session.user.id, invoice))) return back("held");
     } else {
