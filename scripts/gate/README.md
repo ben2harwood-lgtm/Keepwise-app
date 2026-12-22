@@ -29,7 +29,8 @@ If the check stays missing after you mark it ready:
 - GitHub runs nothing while there is a merge conflict. Resolve it, then convert and mark ready again.
 - A pull request stacked on another branch can't pass. Change its base to `ultimate`, then convert and mark ready again.
 - A pull request opened by a workflow starts no checks. So the source watcher only saves a branch and updates an issue.
-  Open its pull request yourself, as a draft.
+  Open its pull request yourself, as a draft. If the watcher adds to that branch later, close and reopen the pull
+  request by hand for the quick checks, then convert it and mark it ready.
 
 GitHub counts a skipped job as passed. So no required check may have an `if:` or a path filter that could skip it.
 `tests/gate/browser-workflow.test.ts` holds that rule.

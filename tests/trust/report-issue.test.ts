@@ -7,7 +7,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { reportToIssue, TITLE } from "../../scripts/sources/report-issue.mjs";
 
 const workflow = matter(`---\n${readFileSync(".github/workflows/source-watch.yml", "utf8")}\n---`).data;
-type Step = { name?: string; run?: string; if?: string; env?: object };
+type Step = { name?: string; run?: string; if?: string; env?: object; with?: object };
 const steps = workflow.jobs.watch.steps as Step[];
 
 /** One issue the workflow opened, one that a stranger gave the same title. */
@@ -53,6 +53,9 @@ describe("source watcher workflow", () => {
   it("can write its branch and the issue, and nothing else", () => {
     expect(workflow.permissions).toEqual({});
     expect(workflow.jobs.watch.permissions).toEqual({ contents: "write", issues: "write" });
+    expect(workflow.jobs.watch.env).toBeUndefined();
+    expect(steps[0]).toMatchObject({ with: { ref: "ultimate", "persist-credentials": false } });
+    expect(steps.map(({ run }) => run).join("\n")).not.toMatch(/push[^\n]*(?:--force|-f\b|\+HEAD)/);
     // The step that reads outside pages never holds the token.
     expect(steps.find(({ run }) => run?.includes("watch.mjs"))?.env).toBeUndefined();
     expect(steps.at(-1)).toMatchObject({ if: "failure()", run: expect.stringContaining("--failed") });
@@ -65,7 +68,7 @@ describe("source watcher workflow", () => {
       GIT_CONFIG_COUNT: "1", GIT_CONFIG_KEY_0: `url.${remote}.insteadOf`, GIT_CONFIG_VALUE_0: "https://x-access-token:t@github.com/o/r.git" };
     const git = (...args: string[]) => execFileSync("git", ["-c", "user.name=t", "-c", "user.email=t@example.org", ...args], { cwd: work, stdio: "pipe" }).toString();
     const step = (name: string) => spawnSync("bash", ["-e", "-c", steps.find((one) => one.name?.startsWith(name))!.run!], { cwd: work, env }).status;
-    const write = (on?: string) => writeFileSync(join(work, "content/watch/state.json"), JSON.stringify({ sources: {}, ...(on && { lastRun: { on } }) }));
+    const write = (on?: string, at?: string) => writeFileSync(join(work, "content/watch/state.json"), JSON.stringify({ sources: {}, ...(on && { lastRun: { on, at } }) }));
     const commit = (name: string) => { git("add", "."); git("commit", "-qm", name); };
     const day = () => JSON.parse(readFileSync(join(work, "content/watch/state.json"), "utf8")).lastRun?.on;
     const save = () => { const status = step("Save"); git("worktree", "remove", "--force", join(root, "results")); return status; };
@@ -87,7 +90,7 @@ describe("source watcher workflow", () => {
     writeFileSync(join(work, "newer.mjs"), "");
     commit("newer");
     expect([step("Start from"), day()]).toEqual([0, "2026-12-21"]);
-    write("2026-12-28");
+    write("2026-12-28", "2026-12-28T06:20:00.000Z");
     expect(save()).toBe(0);
     expect(existsSync(join(work, "newer.mjs"))).toBe(true);
     expect(day()).toBe("2026-12-28");
@@ -101,6 +104,15 @@ describe("source watcher workflow", () => {
     // Merged but not deleted, then unreachable: stop, because old results could undo a cleared recheck.
     commit("merged");
     expect(step("Start from")).toBe(1);
+
+    // Merged, deleted and run again the same day: these results are newer, so the next run keeps them.
+    git("-C", remote, "branch", "-D", "watch/source-rechecks");
+    git("checkout", "-q", "--", ".");
+    write("2026-12-28", "2026-12-28T15:00:00.000Z");
+    expect(save()).toBe(0);
+    git("checkout", "-q", "--", ".");
+    expect(step("Start from")).toBe(0);
+    expect(readFileSync(join(work, "content/watch/state.json"), "utf8")).toContain("T15:00");
     git("remote", "set-url", "origin", join(root, "missing"));
     expect(step("Start from")).toBe(1);
   });

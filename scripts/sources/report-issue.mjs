@@ -20,7 +20,7 @@ export async function reportToIssue({ api, repo, runUrl, report, on, rechecks = 
   // Anyone can open an issue with this title here, so only the workflow's own issue counts.
   const issues = await api("GET", `/issues?state=open&creator=${encodeURIComponent(BOT)}&per_page=100`);
   let issue = issues.find((one) => one.title === TITLE && one.user?.login === BOT && !one.pull_request);
-  const body = failed ? "The source watcher failed before it recorded any results. See the comments." : [
+  const body = failed ? "The source watcher run failed. See the comments." : [
     `Results of the ${on} run. This text is replaced each week.`,
     "```\n" + report.trim() + "\n```",
     `The results are on the [watch/source-rechecks branch](https://github.com/${repo}/compare/ultimate...watch/source-rechecks). ` +

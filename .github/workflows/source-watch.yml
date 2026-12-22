@@ -42,13 +42,13 @@ jobs:
           git ls-remote --exit-code --heads origin watch/source-rechecks > /dev/null || found=$?
           if [ "$found" = 2 ]; then echo "No results branch."; exit 0; fi
           if [ "$found" != 0 ]; then echo "Could not look for the results branch."; exit 1; fi
-          day() { node -p 'JSON.parse(require("fs").readFileSync("content/watch/state.json", "utf8")).lastRun?.on ?? ""'; }
-          merged="$(day)"
+          ran() { node -p 'const { lastRun } = JSON.parse(require("fs").readFileSync("content/watch/state.json", "utf8")); lastRun?.at ?? lastRun?.on ?? ""'; }
+          merged="$(ran)"
           git fetch --depth=1 origin watch/source-rechecks
           git checkout FETCH_HEAD -- content/watch/state.json content/watch/rechecks.json
           git reset -q
           # An already merged branch would bring back rechecks that someone has since cleared.
-          if [ -n "$merged" ] && [ ! "$(day)" \> "$merged" ]; then
+          if [ -n "$merged" ] && [ ! "$(ran)" \> "$merged" ]; then
             echo "The results on watch/source-rechecks are already merged. Delete the branch, then run this again."
             exit 1
           fi
@@ -74,7 +74,7 @@ jobs:
           branch=watch/source-rechecks
           remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           # Commit in a second folder, so this one keeps today's scripts even when the results branch is older.
-          # An open results branch is added to: commits a person pushed there are never overwritten.
+          # Without a force push, a commit that a person pushed to an open results branch stays in its history.
           from=HEAD
           found=0
           git ls-remote --exit-code --heads "$remote" "$branch" > /dev/null || found=$?
