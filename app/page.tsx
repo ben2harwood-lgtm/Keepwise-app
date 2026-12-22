@@ -263,7 +263,8 @@ export default function HomePage() {
           </section>
         )}
       </main>
-      <SiteFooter />
+      {/* Ben asked for no changes to this page's wording (22 Dec 2026), so the link added elsewhere waits. */}
+      <SiteFooter trustLink={false} />
     </>
   );
 }

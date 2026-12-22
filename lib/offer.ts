@@ -48,7 +48,7 @@ export const comparison = {
 export const offer = {
   headline: "Giving a phone this Christmas? Know what to set, check and say before they unwrap it.",
   whatItIs:
-    "One household membership. Answer four questions and get your first-phone plan straight away: what to set up, what to check and what to agree, in order, before you hand the phone over.",
+    "One household membership. Answer a few questions and get your first-phone plan straight away: what to set up, what to check and what to agree, in order, before you hand the phone over.",
   price,
   startLine: "Your membership starts the day you pay, and your first year runs for 365 days from then.",
   get youGet() {
@@ -72,7 +72,7 @@ export const offer = {
   buyHref: "/checkout/system",
   freeHref: "/start",
   steps: [
-    { title: "Answer the questions", body: "Four questions about age band, phones and apps." },
+    { title: "Answer the questions", body: "A few questions about age band, devices and apps." },
     { title: "Get your plan", body: "Your first-phone plan appears on screen at once." },
     { title: "Set up and print", body: "Follow the set-up steps, then print your pack." },
   ],

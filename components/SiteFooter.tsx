@@ -9,9 +9,10 @@ import { servedPath } from "../lib/release";
  * here on every page, alongside privacy + terms. `note` lets a page override the
  * left-hand line; the default carries the "not a substitute for…" disclaimer.
  */
-export function SiteFooter({ note, companySurface }: {
+export function SiteFooter({ note, companySurface, trustLink = true }: {
   note?: React.ReactNode;
   companySurface?: CompanySurface;
+  trustLink?: boolean;
 }) {
   return (
     <footer className="footer">
@@ -31,7 +32,7 @@ export function SiteFooter({ note, companySurface }: {
           {" / "}
           <Link href="/topics">Topics</Link>
           {" / "}
-          {servedPath("/trust") && <><Link href="/trust">How we check our advice</Link>{" / "}</>}
+          {trustLink && servedPath("/trust") && <><Link href="/trust">How we check our advice</Link>{" / "}</>}
           <Link href="/emergency">Emergency signpost</Link>
           {" / "}
           <Link href="/privacy">Privacy</Link>

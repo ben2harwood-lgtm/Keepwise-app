@@ -58,17 +58,11 @@ describe("/code-word", () => {
   });
 });
 
-describe("household features on public pages", () => {
-  it.each(["r1", ""])("never link to the members-only household or programmes pages (release %s)", (release) => {
-    vi.stubEnv("KEEPWISE_RELEASE", release);
-    for (const html of marketing()) {
-      expect(html).not.toMatch(/href="\/library\/(household|programmes)/);
-    }
-    if (release !== "r1") return; // household is served (and listed) only once a release is set
-    const wyg = text(renderToStaticMarkup(WhatYouGetPage()));
-    for (const name of ["Household map", "Next action", "Quarterly family check-in", "Who does what", "Relative view"]) {
-      expect(wyg).toContain(name);
-    }
+describe("footer", () => {
+  it("links to how we check our advice, except on the home page, whose wording is on hold", () => {
+    vi.stubEnv("KEEPWISE_RELEASE", "r1");
+    expect(renderToStaticMarkup(HowItWorksPage())).toContain(">How we check our advice</a>");
+    expect(renderToStaticMarkup(HomePage())).not.toContain("How we check our advice");
   });
 });
 

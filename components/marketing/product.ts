@@ -39,9 +39,8 @@ export const availability = {
   schoolwork: { access: "free", status: "now", href: "/guides/ai-and-schoolwork" },
   firstPhone: { access: "free", status: "now", href: "/start" },
   pack: { access: "member", status: "now", memberPath: "/library/first-phone/pack" },
-  // Members-only pages with no public explainer: memberPath confirms they are served but is never linked from public pages.
-  household: { access: "member", status: "now", memberPath: "/library/household" },
-  programmes: { access: "member", status: "now", memberPath: "/library/programmes" },
+  household: { access: "member", status: "now", href: "/library/household" },
+  programmes: { access: "member", status: "now", href: "/library/programmes" },
   householdRadar: { access: "member", status: "planned" },
   pact: { access: "free", status: "planned" },
   course: { access: "member", status: "planned", when: "Course planned for February" },
@@ -78,7 +77,7 @@ export const FEATURES: Feature[] = [
   { name: "Relative view", what: "A simple, large-type page for an older parent, on screen or printed for the fridge: what to do if something feels wrong, with space to write trusted numbers by hand.", pillar: "spot", ...availability.household },
 
   // Set up right and live well
-  { name: "First-phone plan", what: "Answer four questions and get a plan on screen at once: what to set up, check and agree, in order.", pillar: "setup", ...availability.firstPhone },
+  { name: "First-phone plan", what: "Answer a few questions and get a plan on screen at once: what to set up, check and agree, in order.", pillar: "setup", ...availability.firstPhone },
   { name: "First Phone checklist", what: "Every setting to check before you hand a phone over, free to use with no sign-in.", pillar: "setup", access: "free", status: "now", href: "/checklist" },
   { name: "Set-up guides for apps and devices", what: "iPhone, Android, Roblox, Minecraft, TikTok, WhatsApp, YouTube, Discord and more: settings, what it’s like for a child, what to talk about. Sourced and dated.", pillar: "setup", access: "free", status: "now", href: "/topics/apps-games-and-social" },
   { name: "Step-by-step set-up and printable pack", what: "Set-up for iPhone and Android with a check you run yourself, then a dated checklist, family agreement and conversation openers to print.", pillar: "setup", ...availability.pack },

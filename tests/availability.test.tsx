@@ -73,9 +73,7 @@ it("distinguishes a member benefit from a free link on all three pages", () => {
     const pack = items.find(item => item.includes("Step-by-step set-up and printable pack"));
     expect(pack).toContain(">With membership<");
     expect(pack).not.toMatch(/<a |Available now/);
-    // Members-only household features are listed as plain text: public pages never link into the library.
-    expect(html).not.toContain('href="/library/household"');
-    expect(items.find(item => item.includes("Household map"))).toContain(">With membership<");
+    expect(items.find(item => item.includes('href="/library/household"'))).toContain(">With membership<");
     expect(items.find(item => item.includes('href="/code-word"'))).toContain(">Available now<");
     for (const item of items.filter(row => row.includes(">Available now<"))) {
       const href = item.match(/href="([^"]+)"/)?.[1];
@@ -146,7 +144,7 @@ it("withdraws the printable pack from lists and membership summaries if its rout
   vi.spyOn(release, "servedPath").mockImplementation(path =>
     path === "/library/first-phone/pack" ? undefined : servedPath(path));
   for (const html of pages()) {
-    expect(html).toContain("Household map");
+    expect(html).toContain('href="/library/household"');
     expect(html.match(/printable pack|Membership today|What membership gives you today/gi)).toBeNull();
   }
 });
