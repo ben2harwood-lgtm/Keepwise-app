@@ -9681,7 +9681,9 @@
       "evidence": "G7. tests/family-pricing.test.ts and tests/billing-subscription-webhook.test.ts cover UTC cycles and UK display. Hosted clock rehearsal remains open.",
       "scope": "Family monthly subscriptions only.",
       "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
       "withdrawWhen": "The billing anchor, calendar or display timezone changes."
     },
     {
@@ -11668,6 +11670,198 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "o-malley-2022-incel-subculture-posts | O’Malley RL, Holt K, Holt TJ (2022). An Exploration of the Involuntary Celibate (Incel) Subculture Online. Journal of Interpersonal Violence. https://doi.org/10.1177/0886260520959625 Abstract More than 8,000 posts in two online incel forums, writers’ ages unknown / Published 2022 Astra social audit 2026-12-20. Parent tip is editorial advice requiring separate approval. Ben has not checked this wording."
+    },
+    {
+      "id": "CLM-5402",
+      "wording": "Who to call works with no signal. A family code word, check-in reminders, step-by-step guides and a family course, together in one calm place.",
+      "sources": [
+        "docs/mobile/LISTING.md"
+      ],
+      "surfaces": [
+        "Apple promotional text"
+      ],
+      "kind": "access",
+      "evidence": "docs/mobile/LISTING.md listing draft v2. Features: mobile/www (A1, PR 362), app mode and Learn (PR 363), Face ID (PR 370), offline plan (A4), widgets (A5). Real-device checks outstanding.",
+      "scope": "Store listings and reviewer notes for app version 1, checker off. Drop any section whose feature is not live at submission (LISTING.md table).",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The submitted build no longer has the feature described, or device testing contradicts the wording."
+    },
+    {
+      "id": "CLM-5403",
+      "wording": "Who to call offline, a family code word, reminders, guides and a family course.",
+      "sources": [
+        "docs/mobile/LISTING.md"
+      ],
+      "surfaces": [
+        "Google Play short description"
+      ],
+      "kind": "access",
+      "evidence": "docs/mobile/LISTING.md listing draft v2. Features: mobile/www (A1, PR 362), app mode and Learn (PR 363), Face ID (PR 370), offline plan (A4), widgets (A5). Real-device checks outstanding.",
+      "scope": "Store listings and reviewer notes for app version 1, checker off. Drop any section whose feature is not live at submission (LISTING.md table).",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The submitted build no longer has the feature described, or device testing contradicts the wording."
+    },
+    {
+      "id": "CLM-5404",
+      "wording": "Voices, faces and texts can now be faked with AI. KeepWise gives your family one plan for it: what to check, who to call and what to agree together, from a child's first phone to a grandparent's landline.",
+      "sources": [
+        "docs/mobile/LISTING.md"
+      ],
+      "surfaces": [
+        "Store description: opening"
+      ],
+      "kind": "access",
+      "evidence": "docs/mobile/LISTING.md listing draft v2. Features: mobile/www (A1, PR 362), app mode and Learn (PR 363), Face ID (PR 370), offline plan (A4), widgets (A5). Real-device checks outstanding.",
+      "scope": "Store listings and reviewer notes for app version 1, checker off. Drop any section whose feature is not live at submission (LISTING.md table).",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The submitted build no longer has the feature described, or device testing contradicts the wording."
+    },
+    {
+      "id": "CLM-5405",
+      "wording": "Scams, blackmail, images shared without consent, a child in distress: the right UK service for each, with tap-to-call. It opens with no signal and never sits behind a lock.",
+      "sources": [
+        "docs/mobile/LISTING.md"
+      ],
+      "surfaces": [
+        "Store description: who to contact"
+      ],
+      "kind": "access",
+      "evidence": "docs/mobile/LISTING.md listing draft v2. Features: mobile/www (A1, PR 362), app mode and Learn (PR 363), Face ID (PR 370), offline plan (A4), widgets (A5). Real-device checks outstanding.",
+      "scope": "Store listings and reviewer notes for app version 1, checker off. Drop any section whose feature is not live at submission (LISTING.md table).",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The submitted build no longer has the feature described, or device testing contradicts the wording."
+    },
+    {
+      "id": "CLM-5406",
+      "wording": "Agree a word only your family knows, for any call or message that asks for money. Keep it behind Face ID or your fingerprint.",
+      "sources": [
+        "docs/mobile/LISTING.md"
+      ],
+      "surfaces": [
+        "Store description: code word"
+      ],
+      "kind": "access",
+      "evidence": "docs/mobile/LISTING.md listing draft v2. Features: mobile/www (A1, PR 362), app mode and Learn (PR 363), Face ID (PR 370), offline plan (A4), widgets (A5). Real-device checks outstanding.",
+      "scope": "Store listings and reviewer notes for app version 1, checker off. Drop any section whose feature is not live at submission (LISTING.md table).",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The submitted build no longer has the feature described, or device testing contradicts the wording."
+    },
+    {
+      "id": "CLM-5407",
+      "wording": "What to do, in order, if money has moved or an account has been taken over.",
+      "sources": [
+        "docs/mobile/LISTING.md"
+      ],
+      "surfaces": [
+        "Store description: first hour"
+      ],
+      "kind": "access",
+      "evidence": "docs/mobile/LISTING.md listing draft v2. Features: mobile/www (A1, PR 362), app mode and Learn (PR 363), Face ID (PR 370), offline plan (A4), widgets (A5). Real-device checks outstanding.",
+      "scope": "Store listings and reviewer notes for app version 1, checker off. Drop any section whose feature is not live at submission (LISTING.md table).",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The submitted build no longer has the feature described, or device testing contradicts the wording."
+    },
+    {
+      "id": "CLM-5408",
+      "wording": "Step-by-step guides for phones, apps, games and AI, and a ten-session course to work through together, with lessons you can read offline.",
+      "sources": [
+        "docs/mobile/LISTING.md"
+      ],
+      "surfaces": [
+        "Store description: guides and course"
+      ],
+      "kind": "access",
+      "evidence": "docs/mobile/LISTING.md listing draft v2. Features: mobile/www (A1, PR 362), app mode and Learn (PR 363), Face ID (PR 370), offline plan (A4), widgets (A5). Real-device checks outstanding.",
+      "scope": "Store listings and reviewer notes for app version 1, checker off. Drop any section whose feature is not live at submission (LISTING.md table).",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The submitted build no longer has the feature described, or device testing contradicts the wording."
+    },
+    {
+      "id": "CLM-5409",
+      "wording": "Sign in to see your family's plan, this week's actions and check-ins. The plan stays readable with no signal and opens with Face ID or your fingerprint.",
+      "sources": [
+        "docs/mobile/LISTING.md"
+      ],
+      "surfaces": [
+        "Store description: household plan"
+      ],
+      "kind": "access",
+      "evidence": "docs/mobile/LISTING.md listing draft v2. Features: mobile/www (A1, PR 362), app mode and Learn (PR 363), Face ID (PR 370), offline plan (A4), widgets (A5). Real-device checks outstanding.",
+      "scope": "Store listings and reviewer notes for app version 1, checker off. Drop any section whose feature is not live at submission (LISTING.md table).",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The submitted build no longer has the feature described, or device testing contradicts the wording."
+    },
+    {
+      "id": "CLM-5410",
+      "wording": "Choose a reminder for a ten-minute family check-in every month or every three months. It's set on your phone.",
+      "sources": [
+        "docs/mobile/LISTING.md"
+      ],
+      "surfaces": [
+        "Store description: reminders"
+      ],
+      "kind": "access",
+      "evidence": "docs/mobile/LISTING.md listing draft v2. Features: mobile/www (A1, PR 362), app mode and Learn (PR 363), Face ID (PR 370), offline plan (A4), widgets (A5). Real-device checks outstanding.",
+      "scope": "Store listings and reviewer notes for app version 1, checker off. Drop any section whose feature is not live at submission (LISTING.md table).",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The submitted build no longer has the feature described, or device testing contradicts the wording."
+    },
+    {
+      "id": "CLM-5411",
+      "wording": "Who to contact, your next check-in and your code word, one tap from your Home Screen.",
+      "sources": [
+        "docs/mobile/LISTING.md"
+      ],
+      "surfaces": [
+        "Store description: widgets"
+      ],
+      "kind": "access",
+      "evidence": "docs/mobile/LISTING.md listing draft v2. Features: mobile/www (A1, PR 362), app mode and Learn (PR 363), Face ID (PR 370), offline plan (A4), widgets (A5). Real-device checks outstanding.",
+      "scope": "Store listings and reviewer notes for app version 1, checker off. Drop any section whose feature is not live at submission (LISTING.md table).",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The submitted build no longer has the feature described, or device testing contradicts the wording."
+    },
+    {
+      "id": "CLM-5412",
+      "wording": "No ads, no tracking, no third-party analytics.",
+      "sources": [
+        "docs/mobile/LISTING.md"
+      ],
+      "surfaces": [
+        "Store description: privacy and emergency line"
+      ],
+      "kind": "access",
+      "evidence": "docs/mobile/LISTING.md listing draft v2. Features: mobile/www (A1, PR 362), app mode and Learn (PR 363), Face ID (PR 370), offline plan (A4), widgets (A5). Real-device checks outstanding.",
+      "scope": "Store listings and reviewer notes for app version 1, checker off. Drop any section whose feature is not live at submission (LISTING.md table).",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The submitted build no longer has the feature described, or device testing contradicts the wording."
+    },
+    {
+      "id": "CLM-5413",
+      "wording": "KeepWise is a free companion to the KeepWise household plan. Families set up and pay for their plan on keepwise.uk; the app has no purchase offers or purchase links.",
+      "sources": [
+        "docs/mobile/STORE-PACK-V1.md"
+      ],
+      "surfaces": [
+        "Apple and Google reviewer notes (docs/mobile/STORE-PACK-V1.md section 3)"
+      ],
+      "kind": "access",
+      "evidence": "docs/mobile/LISTING.md listing draft v2. Features: mobile/www (A1, PR 362), app mode and Learn (PR 363), Face ID (PR 370), offline plan (A4), widgets (A5). Real-device checks outstanding.",
+      "scope": "Store listings and reviewer notes for app version 1, checker off. Drop any section whose feature is not live at submission (LISTING.md table).",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The submitted build no longer has the feature described, or device testing contradicts the wording."
     },
     {
       "id": "CLM-5313",
@@ -18372,12 +18566,10 @@
         "iOS and Android offline emergency page"
       ],
       "kind": "boundary",
-      "evidence": "app/emergency/page.tsx, A nude or sexual image of an under-18 — shared or threatened. tests/mobile/emergency-parity.test.ts compares the rendered instructions and service links. Independent source check pending.",
+      "evidence": "app/emergency/page.tsx, A nude or sexual image of an under-18 — shared or threatened. tests/mobile/emergency-parity.test.ts compares the rendered instructions and service links. Independent source check pending. Replaced 21 Dec 2026 by CLM-8315.",
       "scope": "Bundled UK emergency signposting only.",
       "owner": "Team 13 Store apps",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-19",
+      "status": "withdrawn",
       "withdrawWhen": "The guidance, service coverage, contact details or availability change."
     },
     {
@@ -18390,12 +18582,10 @@
         "iOS and Android offline emergency page"
       ],
       "kind": "boundary",
-      "evidence": "app/emergency/page.tsx, Suspected grooming. tests/mobile/emergency-parity.test.ts compares the rendered instructions and service links. Independent source check pending.",
+      "evidence": "app/emergency/page.tsx, Suspected grooming. tests/mobile/emergency-parity.test.ts compares the rendered instructions and service links. Independent source check pending. Replaced 21 Dec 2026 by CLM-8316.",
       "scope": "Bundled UK emergency signposting only.",
       "owner": "Team 13 Store apps",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-19",
+      "status": "withdrawn",
       "withdrawWhen": "The guidance, service coverage, contact details or availability change."
     },
     {
@@ -18408,12 +18598,10 @@
         "iOS and Android offline emergency page"
       ],
       "kind": "boundary",
-      "evidence": "app/emergency/page.tsx, A scam, fraud, or money lost. tests/mobile/emergency-parity.test.ts compares the rendered instructions and service links. Independent source check pending.",
+      "evidence": "app/emergency/page.tsx, A scam, fraud, or money lost. tests/mobile/emergency-parity.test.ts compares the rendered instructions and service links. Independent source check pending. Replaced 21 Dec 2026 by CLM-8317.",
       "scope": "Bundled UK emergency signposting only.",
       "owner": "Team 13 Store apps",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-19",
+      "status": "withdrawn",
       "withdrawWhen": "The guidance, service coverage, contact details or availability change."
     },
     {
@@ -18426,12 +18614,10 @@
         "iOS and Android offline emergency page"
       ],
       "kind": "boundary",
-      "evidence": "app/emergency/page.tsx, Harmful content or abuse on a platform. tests/mobile/emergency-parity.test.ts compares the rendered instructions and service links. Independent source check pending.",
+      "evidence": "app/emergency/page.tsx, Harmful content or abuse on a platform. tests/mobile/emergency-parity.test.ts compares the rendered instructions and service links. Independent source check pending. Replaced 21 Dec 2026 by CLM-8318.",
       "scope": "Bundled UK emergency signposting only.",
       "owner": "Team 13 Store apps",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-19",
+      "status": "withdrawn",
       "withdrawWhen": "The guidance, service coverage, contact details or availability change."
     },
     {
@@ -18487,6 +18673,422 @@
       "approvedBy": "Ben",
       "approvedOn": "2026-12-19",
       "withdrawWhen": "The guidance, service coverage, contact details or availability change."
+    },
+    {
+      "id": "CLM-8300",
+      "wording": "(Childline + Internet Watch Foundation) can help under-18s remove a sexual image or video of themselves that is online.",
+      "sources": [
+        "app/emergency/page.tsx"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Childline Report Remove page: for under-18s to report sexual images and videos of themselves and remove them from the internet. NCMEC Take It Down: images taken under 18 that have been or will be shared, on participating public or unencrypted platforms. https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/ https://takeitdown.ncmec.org/ Checked 21 Dec 2026.",
+      "scope": "UK signposting on the emergency page only.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The official guidance, service coverage, contact details or availability change."
+    },
+    {
+      "id": "CLM-8301",
+      "wording": "can help the person pictured stop a sexual image or video spreading on platforms that take part, if they were under 18 when it was taken. That includes one they're worried will be shared.",
+      "sources": [
+        "app/emergency/page.tsx"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Childline Report Remove page: for under-18s to report sexual images and videos of themselves and remove them from the internet. NCMEC Take It Down: images taken under 18 that have been or will be shared, on participating public or unencrypted platforms. https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/ https://takeitdown.ncmec.org/ Checked 21 Dec 2026.",
+      "scope": "UK signposting on the emergency page only.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The official guidance, service coverage, contact details or availability change."
+    },
+    {
+      "id": "CLM-8302",
+      "wording": "Someone contacting a child sexually, or pressuring them to move to a private or secret app. It could be a stranger, someone they know or someone their own age.",
+      "sources": [
+        "app/emergency/page.tsx"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "NSPCC: anybody can be a groomer, no matter their age, gender or race; a stranger or someone they know. https://www.nspcc.org.uk/what-is-child-abuse/types-of-abuse/grooming/ Checked 21 Dec 2026.",
+      "scope": "UK signposting on the emergency page only.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The official guidance, service coverage, contact details or availability change."
+    },
+    {
+      "id": "CLM-8303",
+      "wording": "CEOP is for online child sexual abuse and grooming, not bullying, fake accounts or hacking. For those, use the harmful content card below.",
+      "sources": [
+        "app/emergency/page.tsx"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "CEOP does not respond to reports about online bullying, fake accounts or account hacking. https://www.ceop.police.uk/ceop-reporting/ Checked 21 Dec 2026.",
+      "scope": "UK signposting on the emergency page only.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The official guidance, service coverage, contact details or availability change."
+    },
+    {
+      "id": "CLM-8304",
+      "wording": "Can someone see or control your screen? Disconnect that device from the internet now.",
+      "sources": [
+        "app/emergency/page.tsx"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Met Police Little Book of Fraud ('Disconnect your device from the internet to stop any further intrusion'); Report Fraud remote-access advice (contact your bank immediately on a different device from the one the scammer contacted you on). https://www.met.police.uk/SysSiteAssets/media/downloads/central/advice/fraud/met/the-little-book-of-fraud.pdf https://www.reportfraud.police.uk/news/more-than-50-million-lost-to-remote-access-tool-scams-last-year/ Checked 21 Dec 2026.",
+      "scope": "UK signposting on the emergency page only.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The official guidance, service coverage, contact details or availability change."
+    },
+    {
+      "id": "CLM-8305",
+      "wording": "Sent money, approved a payment, or shared a bank login, bank code or card details? Call your bank or card provider now on the number on your card or statement, even if nothing has left your account.",
+      "sources": [
+        "app/emergency/page.tsx"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Stop! Think Fraud: contact your bank immediately on a trusted number if you have lost money or shared bank details. https://stopthinkfraud.campaign.gov.uk/if-youve-been-scammed/what-to-do-if-youve-lost-money https://stopthinkfraud.campaign.gov.uk/recovery-from-fraud/recovering-losses/what-to-do-if-youve-shared-personal-information/ Checked 21 Dec 2026.",
+      "scope": "UK signposting on the emergency page only.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The official guidance, service coverage, contact details or availability change."
+    },
+    {
+      "id": "CLM-8306",
+      "wording": "Bullying, fake accounts, or harmful material.",
+      "sources": [
+        "app/emergency/page.tsx"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Report Harmful Content: hacked accounts fall outside its project; most platforms have an account recovery process. https://reportharmfulcontent.com/harms/hacked-accounts/ Checked 21 Dec 2026.",
+      "scope": "UK signposting on the emergency page only.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The official guidance, service coverage, contact details or availability change."
+    },
+    {
+      "id": "CLM-8307",
+      "wording": "Hacked account? Use the service's own account recovery, from a device you trust. Report Harmful Content does not review hacked accounts.",
+      "sources": [
+        "app/emergency/page.tsx"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Report Harmful Content: hacked accounts fall outside its project; most platforms have an account recovery process. https://reportharmfulcontent.com/harms/hacked-accounts/ Checked 21 Dec 2026.",
+      "scope": "UK signposting on the emergency page only.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The official guidance, service coverage, contact details or availability change."
+    },
+    {
+      "id": "CLM-8308",
+      "wording": "Can someone see or control your screen? Disconnect that device from the internet now: turn off its Wi-Fi and mobile data, or unplug its network cable. Then use a different phone if you can.",
+      "sources": [
+        "app/first-hour/page.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Met Police Little Book of Fraud ('Disconnect your device from the internet to stop any further intrusion'); Report Fraud remote-access advice (contact your bank immediately on a different device from the one the scammer contacted you on). https://www.met.police.uk/SysSiteAssets/media/downloads/central/advice/fraud/met/the-little-book-of-fraud.pdf https://www.reportfraud.police.uk/news/more-than-50-million-lost-to-remote-access-tool-scams-last-year/ Checked 21 Dec 2026.",
+      "scope": "UK general guidance on the first-hour page only.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The official guidance, service coverage, contact details or availability change."
+    },
+    {
+      "id": "CLM-8309",
+      "wording": "Use a different phone if you can. Call your bank on the number on your card or statement, or dial 159 yourself.",
+      "sources": [
+        "app/first-hour/page.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Stop! Think Fraud: contact your bank immediately on a trusted number if you have lost money or shared bank details. https://stopthinkfraud.campaign.gov.uk/if-youve-been-scammed/what-to-do-if-youve-lost-money https://stopthinkfraud.campaign.gov.uk/recovery-from-fraud/recovering-losses/what-to-do-if-youve-shared-personal-information/ Checked 21 Dec 2026.",
+      "scope": "UK general guidance on the first-hour page only.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The official guidance, service coverage, contact details or availability change."
+    },
+    {
+      "id": "CLM-8310",
+      "wording": "159 connects you to your own bank and covers most UK current accounts. If it doesn't work for your bank or phone, use the number on your card or statement. Your phone provider sets the call charge. 159 will never call you. Don't use a number a caller gives you. The sooner the bank knows, the more it may be able to do.",
+      "sources": [
+        "app/first-hour/page.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Stop Scams UK: 159 will never call you; call cost varies by phone provider; lists the banks and phone companies taking part; more than 99% of UK retail bank current accounts. https://stopscamsuk.org.uk/campaign/get-help-now/ https://stopscamsuk.org.uk/our-programmes/159-phone-number/ Checked 21 Dec 2026.",
+      "scope": "UK general guidance on the first-hour page only.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The official guidance, service coverage, contact details or availability change."
+    },
+    {
+      "id": "CLM-8311",
+      "wording": "Approved a payment, or shared a bank login, bank code or card details? Call even if nothing has left your account.",
+      "sources": [
+        "app/first-hour/page.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Stop! Think Fraud: contact your bank immediately on a trusted number if you have lost money or shared bank details. https://stopthinkfraud.campaign.gov.uk/if-youve-been-scammed/what-to-do-if-youve-lost-money https://stopthinkfraud.campaign.gov.uk/recovery-from-fraud/recovering-losses/what-to-do-if-youve-shared-personal-information/ Checked 21 Dec 2026.",
+      "scope": "UK general guidance on the first-hour page only.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The official guidance, service coverage, contact details or availability change."
+    },
+    {
+      "id": "CLM-8312",
+      "wording": "If you gave away a password, change it now, starting with your email. Use a different device from the one the scammer reached.",
+      "sources": [
+        "app/first-hour/page.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "NCSC: contact the account provider's recovery process, check email first, change reused passwords. https://www.ncsc.gov.uk/guidance/recovering-a-hacked-account . Different device: Report Fraud remote-access advice and Which? screen-sharing advice. Checked 21 Dec 2026.",
+      "scope": "UK general guidance on the first-hour page only.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The official guidance, service coverage, contact details or availability change."
+    },
+    {
+      "id": "CLM-8313",
+      "wording": "Gave away a sign-in code? If you can still get in, change the password and sign out all other devices. If you can't, start the service's own account recovery now. Type its address yourself.",
+      "sources": [
+        "app/first-hour/page.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "NCSC: contact the account provider's recovery process, check email first, change reused passwords. https://www.ncsc.gov.uk/guidance/recovering-a-hacked-account . Different device: Report Fraud remote-access advice and Which? screen-sharing advice. Checked 21 Dec 2026.",
+      "scope": "UK general guidance on the first-hour page only.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The official guidance, service coverage, contact details or availability change."
+    },
+    {
+      "id": "CLM-8314",
+      "wording": "If you gave card details, call the bank or card provider and ask them to block the card. Don't use a banking app on a device the scammer may have reached.",
+      "sources": [
+        "app/first-hour/page.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Stop! Think Fraud: contact your bank immediately on a trusted number if you have lost money or shared bank details. https://stopthinkfraud.campaign.gov.uk/if-youve-been-scammed/what-to-do-if-youve-lost-money https://stopthinkfraud.campaign.gov.uk/recovery-from-fraud/recovering-losses/what-to-do-if-youve-shared-personal-information/ Checked 21 Dec 2026.",
+      "scope": "UK general guidance on the first-hour page only.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The official guidance, service coverage, contact details or availability change."
+    },
+    {
+      "id": "CLM-8315",
+      "wording": "<h2>A nude or sexual image of an under-18 — shared or threatened</h2>\n      <p>Including fake or AI-generated \"nudify\" images.</p>\n      <p><strong>Do not save, screenshot, copy, download, forward, or ask a child to resend a nude or sexual image of an under-18.</strong></p>\n      <p><a href=\"https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/\">Report Remove</a> (Childline + Internet Watch Foundation) can help under-18s remove a sexual image or video of themselves that is online. <a href=\"https://takeitdown.ncmec.org/\">Take It Down</a> can help the person pictured stop a sexual image or video spreading on platforms that take part, if they were under 18 when it was taken. That includes one they're worried will be shared.</p>",
+      "sources": [
+        "mobile/www/emergency.html"
+      ],
+      "surfaces": [
+        "iOS and Android offline emergency page"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces CLM-901. Childline Report Remove page: for under-18s to report sexual images and videos of themselves and remove them from the internet. NCMEC Take It Down: images taken under 18 that have been or will be shared, on participating public or unencrypted platforms. https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/ https://takeitdown.ncmec.org/ Existing approved instruction on the blackmail card (CLM-900), repeated on the image card. GOV.UK sharing nudes guidance: do not view, copy, share, store or save. Checked 21 Dec 2026.",
+      "scope": "Bundled UK emergency signposting only.",
+      "owner": "Team 13 Store apps",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The official guidance, service coverage, contact details or availability change."
+    },
+    {
+      "id": "CLM-8316",
+      "wording": "<h2>Suspected grooming</h2>\n      <p>Someone contacting a child sexually, or pressuring them to move to a private or secret app. It could be a stranger, someone they know or someone their own age.</p>\n      <p><strong>If a child is in immediate danger, call <a href=\"tel:999\" aria-label=\"999 emergency services\">999</a> now.</strong> To report suspected abuse to the police when there is no immediate danger, call <a href=\"tel:101\" aria-label=\"101 police\">101</a>.</p>\n      <p>You can also report to <a href=\"https://www.ceop.police.uk/ceop-reporting/\">CEOP</a>. CEOP is for online child sexual abuse and grooming, not bullying, fake accounts or hacking. For those, use the harmful content card below.</p>",
+      "sources": [
+        "mobile/www/emergency.html"
+      ],
+      "surfaces": [
+        "iOS and Android offline emergency page"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces CLM-902. NSPCC: anybody can be a groomer, no matter their age, gender or race; a stranger or someone they know. https://www.nspcc.org.uk/what-is-child-abuse/types-of-abuse/grooming/ CEOP does not respond to reports about online bullying, fake accounts or account hacking. https://www.ceop.police.uk/ceop-reporting/ Checked 21 Dec 2026.",
+      "scope": "Bundled UK emergency signposting only.",
+      "owner": "Team 13 Store apps",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The official guidance, service coverage, contact details or availability change."
+    },
+    {
+      "id": "CLM-8317",
+      "wording": "<h2>A scam, fraud, or money lost</h2>\n      <p>Can someone see or control your screen? Disconnect that device from the internet now.</p>\n      <p>On a call with them? Hang up, and use a different phone for your bank if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.</p>\n      <p><strong>Sent money, approved a payment, or shared a bank login, bank code or card details? Call your bank or card provider now on the number on your card or statement, even if nothing has left your account.</strong></p>\n      <p>Money arrived that you weren't expecting, and someone wants it passed on? Don't send it. Tell your bank now.</p>\n      <p>Then report it: <a href=\"https://www.reportfraud.police.uk/\">Report Fraud (formerly Action Fraud)</a> · <a href=\"tel:03001232040\" aria-label=\"0300 123 2040 Report Fraud\">0300 123 2040</a> (England, Wales, Northern Ireland). In Scotland, report to Police Scotland on <a href=\"tel:101\" aria-label=\"101 Police Scotland\">101</a>.</p>",
+      "sources": [
+        "mobile/www/emergency.html"
+      ],
+      "surfaces": [
+        "iOS and Android offline emergency page"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces CLM-903. Met Police Little Book of Fraud ('Disconnect your device from the internet to stop any further intrusion'); Report Fraud remote-access advice (contact your bank immediately on a different device from the one the scammer contacted you on). https://www.met.police.uk/SysSiteAssets/media/downloads/central/advice/fraud/met/the-little-book-of-fraud.pdf https://www.reportfraud.police.uk/news/more-than-50-million-lost-to-remote-access-tool-scams-last-year/ Stop! Think Fraud: contact your bank immediately on a trusted number if you have lost money or shared bank details. https://stopthinkfraud.campaign.gov.uk/if-youve-been-scammed/what-to-do-if-youve-lost-money https://stopthinkfraud.campaign.gov.uk/recovery-from-fraud/recovering-losses/what-to-do-if-youve-shared-personal-information/ Checked 21 Dec 2026.",
+      "scope": "Bundled UK emergency signposting only.",
+      "owner": "Team 13 Store apps",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The official guidance, service coverage, contact details or availability change."
+    },
+    {
+      "id": "CLM-8318",
+      "wording": "<h2>Harmful content or abuse on a platform</h2>\n      <p>Bullying, fake accounts, or harmful material.</p>\n      <p>Report it to the platform first. If that doesn't resolve it, use <a href=\"https://reportharmfulcontent.com/\">Report Harmful Content</a> for platform-reporting guidance. It is not the route for sexual images of under-18s; use the image route above for that.</p>\n      <p>Hacked account? Use the service's own account recovery, from a device you trust. Report Harmful Content does not review hacked accounts.</p>",
+      "sources": [
+        "mobile/www/emergency.html"
+      ],
+      "surfaces": [
+        "iOS and Android offline emergency page"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces CLM-904. Report Harmful Content: hacked accounts fall outside its project; most platforms have an account recovery process. https://reportharmfulcontent.com/harms/hacked-accounts/ Checked 21 Dec 2026.",
+      "scope": "Bundled UK emergency signposting only.",
+      "owner": "Team 13 Store apps",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The official guidance, service coverage, contact details or availability change."
+    },
+    {
+      "id": "CLM-8319",
+      "wording": "Money arrived that you weren't expecting, and someone wants it passed on? Don't send it. Tell your bank now.",
+      "sources": [
+        "app/emergency/page.tsx",
+        "app/first-hour/page.tsx"
+      ],
+      "surfaces": [
+        "/emergency",
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "FCA money transfer scams: tell your bank immediately using the contact details on your card or statements. Lloyds Bank money mule advice: criminals send money to your account and ask you to move it on; say no and tell your bank. https://lloydsbank.com/help-guidance/protecting-yourself-from-fraud/money-mules.html https://www.fca.org.uk/consumers/money-transfer-scams Checked 21 Dec 2026.",
+      "scope": "UK general guidance.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The page, official guidance or service availability changes."
+    },
+    {
+      "id": "CLM-8320",
+      "wording": "This page is free to read.",
+      "sources": [
+        "app/emergency/page.tsx"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "access",
+      "evidence": "The page needs no account or payment (tests/guardrails-structure.test.ts). Checked 21 Dec 2026.",
+      "scope": "This page only, no promise about the future.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The page, official guidance or service availability changes."
+    },
+    {
+      "id": "CLM-8321",
+      "wording": "On a call with them? Hang up, and use a different phone for your bank if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
+      "sources": [
+        "app/emergency/page.tsx"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Age UK and Which?: use a different phone, or wait at least 10 to 15 minutes, because scammers can keep the line open. Report Fraud and the Met Police say five minutes; nidirect says 20. https://www.ageuk.org.uk/information-advice/money-legal/scams-fraud/phone-scams/ https://www.which.co.uk/consumer-rights/advice/phone-scams-aL1Yy5L9Utl4 https://www.reportfraud.police.uk/courier-fraud/ https://nidirect.gov.uk/node/12750 Checked 21 Dec 2026.",
+      "scope": "UK general guidance.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The official guidance changes."
+    },
+    {
+      "id": "CLM-8322",
+      "wording": "If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to the scammer.",
+      "sources": [
+        "app/first-hour/page.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Age UK and Which?: use a different phone, or wait at least 10 to 15 minutes, because scammers can keep the line open. Report Fraud and the Met Police say five minutes; nidirect says 20. https://www.ageuk.org.uk/information-advice/money-legal/scams-fraud/phone-scams/ https://www.which.co.uk/consumer-rights/advice/phone-scams-aL1Yy5L9Utl4 https://www.reportfraud.police.uk/courier-fraud/ https://nidirect.gov.uk/node/12750 Checked 21 Dec 2026.",
+      "scope": "UK general guidance.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The official guidance changes."
     },
     {
       "id": "CLM-877",
@@ -19746,9 +20348,11 @@
       ],
       "kind": "access",
       "evidence": "mobile/tests/offline-home.test.mjs and tests/mobile/account-deletion.test.tsx check the bundled link and R1 account controls.",
-      "scope": "Account deletion in the store apps and on the R1 website. Real-device checks pending.",
+      "scope": "Account deletion in the store apps and on the R1 website. Still to be walked on a real iPhone and Android phone.",
       "owner": "Team 2",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
       "withdrawWhen": "The release gate, in-app navigation or confirmation flow changes."
     },
     {
@@ -19852,9 +20456,11 @@
       ],
       "kind": "access",
       "evidence": "app/sign-in/page.tsx accepts the email code. lib/auth/policy.ts allows return to the deletion confirmation.",
-      "scope": "Account deletion in the store apps and on the R1 website. Real-device checks pending.",
+      "scope": "Account deletion in the store apps and on the R1 website. Still to be walked on a real iPhone and Android phone.",
       "owner": "Team 2",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
       "withdrawWhen": "The release gate, in-app navigation or confirmation flow changes."
     },
     {
@@ -19868,9 +20474,11 @@
       ],
       "kind": "privacy",
       "evidence": "The Account privacy controls offer deletion requests by email. docs/launch/HOSTED_SETUP_NOTES.md records the build-time inbox.",
-      "scope": "Account deletion in the store apps and on the R1 website. Real-device checks pending.",
+      "scope": "Account deletion in the store apps and on the R1 website. Still to be walked on a real iPhone and Android phone.",
       "owner": "Team 2",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
       "withdrawWhen": "The support inbox or deletion request process changes."
     },
     {
