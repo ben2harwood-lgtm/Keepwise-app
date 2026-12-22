@@ -18,7 +18,7 @@ const rpc = vi.fn();
 let subs: Record<string, unknown>[];
 let payments: Record<string, unknown>[];
 beforeEach(() => {
-  vi.stubEnv("KEEPWISE_RELEASE", "r2");
+  vi.stubEnv("KEEPWISE_RELEASE", "r1");
   vi.stubEnv("APP_URL", origin);
   vi.stubEnv("ERASURE_RECEIPT_SECRET", "r".repeat(32));
   mocks.session.mockResolvedValue({ status: "authenticated", issuedAt: Math.floor(Date.now()/1000), user });

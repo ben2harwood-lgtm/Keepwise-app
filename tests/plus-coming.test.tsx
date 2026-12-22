@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import PricingPage from "../app/pricing/page";
 import { POST } from "../app/api/billing/checkout/route";
-import { claims } from "../content/claims/register.json";
+import { claims } from "../lib/trust/claims-slim.generated.json";
 import { offer } from "../lib/offer";
 import { startNowWording } from "../lib/checkout";
 import { checkRenderedClaims } from "../scripts/gate/rendered-claims.mjs";

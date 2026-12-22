@@ -1,5 +1,5 @@
 import React from "react";
-import register from "../../content/claims/register.json";
+import register from "../../lib/trust/claims-slim.generated.json";
 import { RecheckReminderForm } from "./RecheckReminderForm";
 
 const warning = "Anyone who can see a shared calendar could see the guide title and link. Choose a private calendar if you want to keep the topic private.";

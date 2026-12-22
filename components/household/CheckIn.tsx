@@ -20,7 +20,7 @@ export function CheckIn({ map, plan, today, save, onEdit }: {
   const [note, setNote] = useState("");
   const bands = bandsToConfirm(map, today);
   const again = rechecks(plan);
-  const showSteps = state.due || open;
+  const showSteps = state.due || bands.length > 0 || open;
 
   function calendar(day: string) {
     try { downloadCalendarReminder(day, "review"); setNote("Calendar file ready. It says only “Household review”, and nothing was sent anywhere."); }
@@ -28,7 +28,7 @@ export function CheckIn({ map, plan, today, save, onEdit }: {
   }
 
   return <section className={`${styles.glass} ${state.due ? styles.tinted : ""}`} aria-labelledby="check-in">
-    <h2 id="check-in" className={styles.h2}>{state.due ? "Time for your family check-in" : "Family check-in"}</h2>
+    <h2 tabIndex={-1} id="check-in" className={styles.h2}>{state.due ? "Time for your family check-in" : "Family check-in"}</h2>
     {!showSteps ? <>
       <p style={{ marginTop: 0 }}>
         {state.last ? `Last done ${formatDay(state.last)}. ` : ""}Next one on {formatDay(state.dueOn)}: fifteen minutes together to keep the plan current.

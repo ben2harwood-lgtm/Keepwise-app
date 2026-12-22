@@ -2,26 +2,25 @@ import React from "react";
 
 type Precautions = {
   disconnect: string;
-  landline: string;
+  /** The bank lines. On the page these are the approved 21 Dec lines, passed in word for word. */
+  bank: React.ReactNode;
   beforePasswords: React.ReactNode;
 };
 
-export function ImmediateSteps({ disconnect, landline, beforePasswords }: Precautions) {
+export function ImmediateSteps({ disconnect, bank, beforePasswords }: Precautions) {
   return (
     <>
       <h3>1. Stop</h3>
       <ul>
+        <li>{disconnect}</li>
         <li>Stop talking to them.</li>
         <li>Do not send more money.</li>
         <li>Do not argue.</li>
         <li>If they ring back, hang up.</li>
-        <li>{disconnect}</li>
       </ul>
       <h3>2. Call your bank</h3>
       <ul>
-        <li>{landline}</li>
-        <li>Call the number on the back of your card.</li>
-        <li>Or call 159.</li>
+        {bank}
         <li>Say what happened.</li>
         <li>Ask them to try to stop the payment.</li>
         <li>Write down who you spoke to.</li>

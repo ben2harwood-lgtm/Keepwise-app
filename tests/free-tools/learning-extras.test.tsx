@@ -52,13 +52,23 @@ describe("first hour keeps its order in the easy-read version", () => {
   const lists = page.querySelectorAll("#easy-read h3 + ul").map(
     (list: typeof page) => list.querySelectorAll("li").map((item: typeof page) => item.text.trim()),
   );
-  it("puts the full landline warning before both ways to call the bank", () => {
-    const warning = "On a landline, wait five minutes or use a different phone, because the line can stay connected to the scammer.";
-    expect(page.querySelector("#bank").text).toContain(warning);
-    expect(lists[1].slice(0, 3)).toEqual([warning, "Call the number on the back of your card.", "Or call 159."]);
+  it("starts with 999, before any step", () => {
+    const easy = text(pages["/first-hour"].split('id="easy-read"')[1]);
+    expect(easy.indexOf("If someone is in danger, or a crime is happening right now, call 999.")).toBeGreaterThanOrEqual(0);
+    expect(easy.indexOf("call 999")).toBeLessThan(easy.indexOf("1. Stop"));
+  });
+  it("repeats the approved 21 Dec bank lines word for word, in the page's order", () => {
+    const approved = [
+      "Use a different phone if you can. Call your bank on the number on your card or statement, or dial 159 yourself.",
+      "If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to the scammer.",
+      "159 connects you to your own bank and covers most UK current accounts. If it doesn't work for your bank or phone, use the number on your card or statement. Your phone provider sets the call charge. 159 will never call you. Don't use a number a caller gives you. The sooner the bank knows, the more it may be able to do.",
+    ];
+    for (const line of approved) expect(page.querySelector("#bank").text).toContain(line);
+    expect(lists[1].slice(0, 3)).toEqual(approved);
+    expect(text(pages["/first-hour"])).not.toMatch(/wait five minutes|back of your card/);
   });
   it("repeats the full device precautions before changing email and bank passwords", () => {
-    const disconnect = "If you let someone control your computer or phone, turn off its Wi-Fi or mobile data now.";
+    const disconnect = "Can someone see or control your screen? Disconnect that device from the internet now: turn off its Wi-Fi and mobile data, or unplug its network cable. Then use a different phone if you can.";
     const removeApp = "If you installed an app because someone asked you to, remove it. Don't use online banking on that device until it has been checked.";
     expect(page.querySelector("#stop").text).toContain(disconnect);
     expect(page.querySelector("#secure").text).toContain(removeApp);
@@ -73,7 +83,7 @@ describe("first hour keeps its order in the easy-read version", () => {
   });
   it("keeps the under-18 image warning before the evidence lines and never promises money back", () => {
     const easy = text(pages["/first-hour"].split('id="easy-read"')[1]);
-    expect(easy.indexOf("sexual picture of anyone under 18")).toBeLessThan(easy.indexOf("Write down the time"));
+    expect(easy.indexOf("sexual picture or video of anyone under 18")).toBeLessThan(easy.indexOf("Write down the time"));
     expect(easy).toContain("We can't say if you will get money back.");
     expect(easy).toContain("Police Scotland on 101");
   });
@@ -84,17 +94,17 @@ describe("first-hour easy-read draft awaiting Ben", () => {
   const steps = parsePage(draft).querySelectorAll("h3 + ul").map(
     (list: { text: string }) => list.text.replace(/\s+/g, " "),
   );
-  it("warns landline callers before either bank number", () => {
-    expect(steps[1]).toMatch(/landline.*use a different phone or wait five minutes.*scammer may still be on the line.*Call the number on the back of your card.*Or call 159/);
+  it("uses the approved bank lines, with the landline wait only for the phone the scammer rang", () => {
+    expect(steps[1]).toMatch(/Use a different phone if you can\. Call your bank on the number on your card or statement, or dial 159 yourself\..*If the landline they rang is your only phone.*159 will never call you/);
   });
   it("disconnects a compromised device and protects replacement passwords", () => {
     expect(steps[0]).toMatch(/control your phone or computer.*install.*app.*turn off Wi-Fi and mobile data.*now/);
     expect(steps[2]).toMatch(/installed an app.*remove it.*Do not use online banking on that device until it has been checked.*another device you trust.*Change your email password first.*Then your bank password/);
   });
-  it("still flags all six draft instructions if rendered", () => {
+  it("still flags all five draft instructions if rendered", () => {
     const problems = checkRenderedClaims("/first-hour", text(draft), claims);
-    expect(problems).toHaveLength(6);
-    for (const id of ["CLM-3053", "CLM-3054", "CLM-3055", "CLM-3056", "CLM-3057", "CLM-3058"]) {
+    expect(problems).toHaveLength(5);
+    for (const id of ["CLM-3053", "CLM-3055", "CLM-3056", "CLM-3057", "CLM-3058"]) {
       expect(problems.join("\n")).toContain(id + " is pending-ben");
     }
   });

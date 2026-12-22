@@ -5,8 +5,9 @@
  */
 import { createHmac, timingSafeEqual } from "node:crypto";
 
-export type OptInKind = "checkin" | "radar";
-export const OPT_IN_KINDS: readonly OptInKind[] = ["checkin", "radar"];
+/** "recheck" is the yearly re-check reminder (KW-RECHECK, dark): only sent while lib/recheck/flag.ts is on. */
+export type OptInKind = "checkin" | "radar" | "recheck";
+export const OPT_IN_KINDS: readonly OptInKind[] = ["checkin", "radar", "recheck"];
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
 function secret(env: Record<string, string | undefined>): string | null {
