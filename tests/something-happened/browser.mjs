@@ -143,6 +143,29 @@ await Promise.all([
   run('full', async () => { const w = await world(); const p = await w.open(); await bank(p); await p.evaluate(() => { Storage.prototype.setItem = () => { throw new Error('full'); }; }); await keep(p); ok('full storage explained', (await txt(p)).includes("couldn't be kept") && await raw(p) === null); await w.c.close(); }),
   run('app', async () => { const w = await world({ userAgent: 'Mozilla KeepWiseApp/1' }); const p = await w.open(); await bank(p); ok('no print button in the apps', await p.getByRole('button', { name: 'Print a copy' }).count() === 0 && !/print/i.test((await p.locator('#root').innerText()).replace('or printed', ''))); await w.c.close(); }),
   run('behind', async () => { const w = await world(); const p = await w.open(); await bank(p); await keep(p); await p.evaluate(() => { const real = Storage.prototype.setItem; window.mend = () => { Storage.prototype.setItem = real; }; Storage.prototype.setItem = () => { throw new Error('full'); }; }); await p.getByRole('button', { name: /Secure your accounts/ }).first().click(); await p.locator('#step-secure input').first().check(); const all = await p.locator('body').innerText(); ok('a change that is not kept is never called kept', !all.includes('Changes you make are kept') && !all.includes('Kept on this device') && all.split("latest changes aren't kept").length === 2); await p.evaluate(() => window.mend()); await p.getByRole('button', { name: 'Try again' }).click(); ok('try again keeps it', (await raw(p)).includes('"password"') && (await txt(p)).includes('Kept on this device')); await w.c.close(); }),
+  run('replaced date', async () => {
+    const w = await world();
+    const kept = await w.open();
+    await kept.locator('#step-bank input[type=date]').fill('2027-01-08');
+    await bank(kept, 'OLD 1');
+    const p = await w.open();
+    await bank(p, 'NEW 1');
+    const chase = async (page) => {
+      await page.getByRole('button', { name: /Follow up the money/ }).first().click();
+      await page.getByLabel(/A card payment someone/).check();
+    };
+    await chase(p);
+    await p.getByLabel(/bank gave you a date/).fill('2027-02-26');
+    await chase(kept);
+    await keep(kept);
+    await p.getByRole('button', { name: 'Open the kept record' }).click();
+    await p.waitForTimeout(200);
+    ok('a replaced date is gone', await p.getByLabel(/bank gave you a date/).inputValue() === '' && (await raw(p)).includes('"promisedOn":null'));
+    await p.getByLabel(/bank gave you a date/).fill('2027-02-25');
+    await kept.waitForTimeout(200);
+    ok('the other tab gets the next date', await kept.getByLabel(/bank gave you a date/).inputValue() === '2027-02-25');
+    await w.c.close();
+  }),
   run('half typed', async () => { const w = await world(); const p = await w.open(), q = await w.open(); await bank(p); await p.getByRole('button', { name: /Report it/ }).first().click(); await p.getByLabel('Scotland').check(); const ref = p.locator('#step-report input[type=text]'); await ref.fill('CR 999'); ok('beside the form', (await p.locator('#step-report').innerText()).includes('Not added yet')); await keep(p); ok('says it is not kept', (await txt(p)).includes("isn't kept or printed yet")); await q.waitForTimeout(200); await q.getByRole('button', { name: 'Open the kept record' }).click(); await q.getByRole('button', { name: /Secure your accounts/ }).first().click(); await q.locator('#step-secure input').first().check(); await p.waitForTimeout(200); ok('another tab leaves it there', await ref.inputValue() === 'CR 999'); await p.getByRole('button', { name: 'Go to step 4' }).click(); await p.getByRole('button', { name: /I've reported it/ }).click(); await p.waitForFunction(() => !document.querySelector('#keep-this').innerText.includes("isn't kept or printed yet")); ok('then kept', (await raw(p)).includes('CR 999') && !(await txt(p)).includes("isn't kept or printed yet")); await w.c.close(); }),
 ]);
 console.log(out.join('\n'));

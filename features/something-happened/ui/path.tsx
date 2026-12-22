@@ -20,7 +20,7 @@ import { KeepPanel, PrintedCopy, useCanPrint, useKept } from "./keep";
 import styles from "./path.module.css";
 
 type Change = (next: Partial<PathRecord>) => void;
-type Part = { record: PathRecord; change: Change; today: string; typing: (id: ContactId, unsaved: boolean) => void };
+type Part = { record: PathRecord; change: Change; today: string; typing: (id: ContactId, unsaved: boolean) => void; copy: number };
 
 function Choice<T extends string>({ legend, options, words, value, onChange }: {
   legend: string; options: readonly T[]; words: Record<T, string>; value: T | null; onChange: (value: T) => void;
@@ -196,7 +196,7 @@ function Report(part: Part) {
 }
 
 function Chase(part: Part) {
-  const { record, change, today } = part;
+  const { record, change, today, copy } = part;
   const { contacts, payment, outcome } = record;
   const claim = contacts.bank;
   const due = bankDate(record);
@@ -218,7 +218,7 @@ function Chase(part: Part) {
     {(payment === "other" || payment === "transfer-outside") && <p>{NEW.noFixed}</p>}
     {payment && !claim && <p>Add the date you called the bank in step 1 to see your dates.</p>}
     {payment && claim && <>
-      <DateField label="If the bank gave you a date, put it here" value={record.promisedOn} min={claim.on}
+      <DateField key={`promised-${copy}`} label="If the bank gave you a date, put it here" value={record.promisedOn} min={claim.on}
         onChange={(promisedOn) => change({ promisedOn })} />
       <Due label={due?.from === "bank" ? "The bank said you’d hear by" : "You should hear by"} on={due?.on ?? null} context="Bank’s answer" />
       {payment === "transfer" && !outcome && <Due label="A decision is due no later than" on={lastBankDate(record)} context="Bank’s last date" />}
@@ -231,7 +231,7 @@ function Chase(part: Part) {
       <ContactForm id="complaint" {...part} />
       {contacts.complaint && <>
         <Due label="The bank should reply by" on={complaintDue} context="Answer to your complaint" />
-        <DateField label="Date on the bank’s final answer, once you have it" value={record.finalOn} min={contacts.complaint.on} max={today}
+        <DateField key={`final-${copy}`} label="Date on the bank’s final answer, once you have it" value={record.finalOn} min={contacts.complaint.on} max={today}
           onChange={(finalOn) => change({ finalOn })} />
         <p>{NEW.ombudsman} <a href="https://www.financial-ombudsman.org.uk/" target="_blank" rel="noopener noreferrer">Financial Ombudsman Service</a></p>
         <Due label="Ask the ombudsman before" on={ombudsmanDate(record)} context="Ombudsman" />
@@ -285,6 +285,7 @@ export function SomethingHappened({ initial = emptyRecord, day }: { initial?: Pa
   const [today, setToday] = useState(day ?? "");
   const [open, setOpen] = useState<StepId | null>("bank");
   const [clears, setClears] = useState(0);
+  const [copy, setCopy] = useState(0);
   const heading = useRef<HTMLHeadingElement>(null);
   const steps = useRef<Partial<Record<StepId, HTMLElement | null>>>({});
 
@@ -299,8 +300,10 @@ export function SomethingHappened({ initial = emptyRecord, day }: { initial?: Pa
 
   const kept = useKept(record, today, (next) => {
     change(next);
-    // Forms keep what is half-typed when another tab's copy arrives. Only a cleared page blanks them.
-    if (!next) setClears((count) => count + 1);
+    // The date fields start again from the new copy, or a replaced date would be written back into it. The other
+    // forms keep what is half-typed, and only a cleared page blanks them.
+    if (next) setCopy((count) => count + 1);
+    else setClears((count) => count + 1);
   });
   const prints = useCanPrint();
   const [unsaved, setUnsaved] = useState<readonly ContactId[]>([]);
@@ -354,7 +357,7 @@ export function SomethingHappened({ initial = emptyRecord, day }: { initial?: Pa
           </h3>
           {/* Every step stays mounted, so a half-typed reference is still there after looking at another step. */}
           <div id={`step-${id}`} className={styles.body} hidden={!isOpen}>
-            <Body key={clears} record={record} change={change} today={today} typing={typing} />
+            <Body key={clears} record={record} change={change} today={today} typing={typing} copy={copy} />
           </div>
         </li>;
       })}

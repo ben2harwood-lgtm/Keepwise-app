@@ -28,6 +28,8 @@ export function useKept(record: PathRecord, today: string, adopt: (record: PathR
   const [state, setState] = useState<KeepState>("unavailable");
   const [endsOn, setEndsOn] = useState("");
   const [note, setNote] = useState<Note>(null);
+  /** A record is kept, but it is missing the latest changes. */
+  const [behind, setBehind] = useState(false);
   const seen = useRef<string | null>(null);
   const opened = useRef(false);
 
@@ -37,6 +39,7 @@ export function useKept(record: PathRecord, today: string, adopt: (record: PathR
     if (found.state === "kept") { adopt(found.record); setEndsOn(found.endsOn); }
     const next = found.state === "kept" ? "on" : found.state === "none" ? "off" : found.state;
     setState(next);
+    setBehind(false);
     return next;
   }
 
@@ -49,10 +52,10 @@ export function useKept(record: PathRecord, today: string, adopt: (record: PathR
 
   function write(from: string | null): boolean {
     const written = keepRecord(record, from, nextAction(record, today).id === "finished", today);
-    if (written.state === "kept") { seen.current = written.raw; setEndsOn(written.endsOn); }
+    if (written.state === "kept") { seen.current = written.raw; setEndsOn(written.endsOn); setBehind(false); }
     else if (written.state === "conflict" && from !== null) follow();
     else if (written.state === "conflict") setState("elsewhere");
-    else setNote("failed");
+    else { setNote("failed"); setBehind(state === "on"); }
     return written.state === "kept";
   }
 
@@ -80,9 +83,7 @@ export function useKept(record: PathRecord, today: string, adopt: (record: PathR
   });
 
   return {
-    state, endsOn, note,
-    /** A record is kept, but it is missing the latest changes. */
-    behind: state === "on" && note === "failed",
+    state, endsOn, note, behind,
     retry() { if (write(seen.current)) setNote("kept"); },
     keep() { setNote(null); if (write(null)) { setState("on"); setNote("kept"); } },
     openOther() { setNote(null); if (open() === "off") setNote("gone"); },
@@ -90,6 +91,7 @@ export function useKept(record: PathRecord, today: string, adopt: (record: PathR
       if (!deleteRecord()) { setNote("notDeleted"); return false; }
       seen.current = null;
       setState("off");
+      setBehind(false);
       setNote("deleted");
       adopt(null);
       return true;
