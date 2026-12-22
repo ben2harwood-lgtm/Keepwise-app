@@ -79,7 +79,7 @@ export function FirstPhoneStart({ schema, today, onDone }: {
       </div>
       <div>
         <h3 className={styles.h3}>Fictional member example</h3>
-        <p>Partner checked Downtime on 1 December. The phone charges in the kitchen from 20:30 on school nights.</p>
+        <p>Partner checked the bedtime schedule on 1 December. The phone charges in the kitchen from 20:30 on school nights.</p>
       </div>
     </div>
     <button type="button" className={`button button-primary ${styles.button}`} onClick={() => onDone(mapFromPhone(start, today))}>
