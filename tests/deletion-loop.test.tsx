@@ -10,7 +10,7 @@ const mocks = vi.hoisted(() => ({ db: vi.fn(), cancel: vi.fn(), session: vi.fn()
 vi.mock("../lib/auth/session", () => ({ authConfigured: () => true, getAdultSession: mocks.session }));
 vi.mock("../lib/db", () => ({ getDb: mocks.db }));
 vi.mock("../lib/notices/acknowledgement", () => ({ requestCancellation: mocks.cancel }));
-vi.mock("next/headers", () => ({ cookies: () => ({ get: () => undefined }) }));
+vi.mock("next/headers", () => ({ headers: async () => new Headers(), cookies: () => ({ get: () => undefined }) }));
 const origin = "https://fixture.example";
 const period = "2030-06-01T23:30:00Z";
 const user = { id: "adult", hasPaidPurchase: true };

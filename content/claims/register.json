@@ -14901,6 +14901,60 @@
       "withdrawWhen": "The contact address or deletion process changes."
     },
     {
+      "id": "CLM-5545",
+      "wording": "KeepWise is opening soon",
+      "sources": [
+        "lib/holding.ts"
+      ],
+      "surfaces": [
+        "/"
+      ],
+      "kind": "access",
+      "evidence": "No date is given. The launch plan is late January 2027, and the page comes down when KEEPWISE_HOLDING is set to off.",
+      "scope": "Holding page shown to signed-out visitors on keepwise.uk until KEEPWISE_HOLDING is set to off.",
+      "owner": "Membership",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The site opens, what the page links to changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5546",
+      "wording": "Online safety help for UK families. You can’t buy anything here yet.",
+      "sources": [
+        "lib/holding.ts"
+      ],
+      "surfaces": [
+        "/"
+      ],
+      "kind": "access",
+      "evidence": "middleware.ts closes every buying route (isSalesPath) to everyone while the page is up, and the membership route refuses upgrades and restarted renewals; tests/holding.test.ts and tests/membership-actions.test.ts.",
+      "scope": "Holding page shown to signed-out visitors on keepwise.uk until KEEPWISE_HOLDING is set to off.",
+      "owner": "Membership",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The site opens, what the page links to changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5547",
+      "wording": "Sign in · Contact us · Privacy notice · If you’ve been scammed",
+      "sources": [
+        "lib/holding.ts"
+      ],
+      "surfaces": [
+        "/"
+      ],
+      "kind": "access",
+      "evidence": "Links to /sign-in, hello@keepwise.uk, /privacy and /emergency, all open while the page is up; tests/holding.test.ts.",
+      "scope": "Holding page shown to signed-out visitors on keepwise.uk until KEEPWISE_HOLDING is set to off.",
+      "owner": "Membership",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The site opens, what the page links to changes, or Ben withdraws sign-off."
+    },
+    {
       "id": "CLM-4178",
       "wording": "I can’t check your devices, links or messages.",
       "sources": ["lib/ask/copy.ts"],
@@ -19087,8 +19141,8 @@
         "/library"
       ],
       "kind": "boundary",
-      "evidence": "Approved with its lead-in: Been invited? Use your Founding Families code. lib/release.ts salesShown() is false in the members release; tests/r0m-no-purchase-offers.test.tsx.",
-      "scope": "Members release (r0m) only.",
+      "evidence": "Approved with its lead-in: Been invited? Use your Founding Families code. Shown without the lead-in to someone whose membership or free year has ended. lib/sales-open.ts salesOpen() is false in the members release and while the holding page is up; tests/r0m-no-purchase-offers.test.tsx and tests/sales-open.test.tsx.",
+      "scope": "Members release (r0m), and the sales release (r1) while the holding page is up.",
       "owner": "KW-R0M",
       "status": "approved",
       "approvedBy": "Ben",
@@ -19105,12 +19159,10 @@
         "/library"
       ],
       "kind": "access",
-      "evidence": "components/LibraryLocked.tsx shows it only when an adult's access has ended in the members release.",
+      "evidence": "Withdrawn 22 Dec 2026: only someone who once paid reached this line, so its first sentence was untrue. The page now shows CLM-5501's words, which Ben approved.",
       "scope": "Members release (r0m) only.",
       "owner": "KW-R0M",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-21",
+      "status": "withdrawn",
       "withdrawWhen": "The page, terms or how the free year works changes, or Ben withdraws sign-off."
     },
     {

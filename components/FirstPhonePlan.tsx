@@ -91,7 +91,7 @@ export function FirstPhonePlanView({
   plan,
   isMember,
   notice = null,
-  sales = true,
+  sales,
   message,
   onDownload,
   onLoad,
@@ -105,7 +105,7 @@ export function FirstPhonePlanView({
   /** Server-made words for a refunded, pending or confirming purchase; shown instead of the buy box. */
   notice?: React.ReactNode;
   /** False on the free-only R0 site (lib/release.ts): no buy link. */
-  sales?: boolean;
+  sales: boolean;
   message?: string | null;
   onDownload?: () => void;
   onLoad?: () => void;
@@ -258,12 +258,12 @@ export function FirstPhonePlanView({
   );
 }
 
-export function FirstPhonePlan({ children, facts, isMember, notice = null, sales = true }: {
+export function FirstPhonePlan({ children, facts, isMember, notice = null, sales }: {
   children?: React.ReactNode;
   facts: FactSet<PublicStep>;
   isMember: boolean;
   notice?: React.ReactNode;
-  sales?: boolean;
+  sales: boolean;
 }) {
   const [plan, setPlan] = useState<Plan<PublicStep> | null>(null);
   const [message, setMessage] = useState<string | null>(null);

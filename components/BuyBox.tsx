@@ -3,10 +3,10 @@ import Link from "next/link";
 import { concernLinks, offer } from "../lib/offer";
 
 /** The buy button(s), always with the boundary line directly beside them. With sales off (R0, lib/release.ts) there is no buy link. */
-export function BuyBox({ children, withFree = true, sales = true, choices = [{ href: offer.buyHref, label: offer.buyButton }] }: {
+export function BuyBox({ children, withFree = true, sales, choices = [{ href: offer.buyHref, label: offer.buyButton }] }: {
   children?: React.ReactNode;
   withFree?: boolean;
-  sales?: boolean;
+  sales: boolean;
   choices?: { href: string; label: string }[];
 }) {
   return (
