@@ -85,7 +85,7 @@ describe("finding a guide by name", () => {
   it("shows a related guide beside the maker's own help, never instead of it", () => {
     expect(findGuides(slugs, "kindle")).toEqual(["kindle-e-reader", "amazon-kids"]);
     expect(findGuides(slugs, "epic games")).toEqual(["epic-account", "fortnite"]);
-    expect(guideHref("kindle-e-reader")).toMatch(/^https:/);
+    expect(guideHref("kindle-e-reader")).toMatch(/^https:\/\/www\.amazon\.co\.uk\//);
   });
 
   it("finds nothing for something we don't cover, or for no words", () => {

@@ -80,7 +80,7 @@ export const GUIDE_LIST: Record<string, Listing> = {
 
 /** A maker's own help, for things we have no guide for that a related guide could be mistaken for. Shown in answers only. */
 export const MAKER_HELP: Record<string, { name: string; href: string; words: string }> = {
-  "kindle-e-reader": { name: "Kindle e-reader (Amazon’s help)", href: "https://digprjsurvey.amazon.co.uk/csad/help/node/G27XUUGLQ5TG84XC", words: "kindle ereader paperwhite scribe" },
+  "kindle-e-reader": { name: "Kindle e-reader (Amazon’s help)", href: "https://www.amazon.co.uk/gp/help/customer/display.html?nodeId=G27XUUGLQ5TG84XC", words: "kindle ereader paperwhite scribe" },
   "epic-account": { name: "Epic Games account (Epic’s help)", href: "https://safety.epicgames.com/parental-controls", words: "epic games account store rocket league fall guys" },
 };
 
