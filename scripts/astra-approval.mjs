@@ -13,8 +13,8 @@
  *     NOT CHECKED: D1.6
  * Only a line under PASSED, and under neither of the others, has passed. PASSED holds numbers only, a list ends at an empty
  * line, and an empty list says "none". The text sent has "### Page D1: /guides", or several pages with "; " between them, then
- * "[D1.1] the exact words". Every original
- * file, and every job in it with verdicts, needs a record. A Claude review never counts as Astra's.
+ * "[D1.1] the exact words". Every original file, and every job in it with verdicts, needs a record. A Claude review never
+ * counts as Astra's.
  *
  * docs/astra/<name>.json ties those line numbers to claims. Each entry fixes the claim's id, pages, scope and exact words in
  * order, so a pass can't be used for another plan, page or age. Any change to them needs a new check.
@@ -98,15 +98,15 @@ function run(text) {
 }
 
 /** The other parts of an answer, which end a list. */
-const NEXT_PART = /^(?:JOB|VERSION|MODEL|VERDICT|FINDINGS|ANSWERS|LINE RECORD|MISSING|LATER|SOURCES|DISAGREEMENTS|END OF)\b[^:]{0,40}(?::|$)/i;
+const NEXT_PART = /^(?:JOB|VERSION|MODEL|VERDICT|FINDINGS|ANSWERS|LINE RECORD|MISSING|LATER|SOURCES|DISAGREEMENTS|END OF)\b[^:\d]{0,40}(?::|$)/i;
 /**
  * Line numbers under each verdict in one job of Astra's answer, or null when it has no lists. A list ends at an empty line.
- * PASSED may hold only numbers. The other two may add remarks in brackets, and a number in a remark counts too. What can't be read for certain is
+ * PASSED may hold only numbers. The other two may add remarks in brackets, and a line number in a remark counts too. What can't be read for certain is
  * a problem, because a failure lost here would look like a pass.
  */
 function verdicts(answer) {
   const lists = {};
-  const found = { passed: new Set(), failed: new Set(), "not checked": new Set(), unclear: [] };
+  const found = { passed: new Set(), failed: new Set(), "not checked": new Set(), unclear: [], remarked: [] };
   const anyRun = () => new RegExp(`\\b${ID}(?:\\s*(?:-|\u2013|to)\\s*(?:${ID}|\\d+))?(?![\\w-])`, "g");
   let label = null;
   let ended = false;
@@ -126,12 +126,15 @@ function verdicts(answer) {
   if (!Object.keys(lists).length) return null;
   for (const name of ["passed", "failed", "not checked"]) {
     if (!(name in lists)) { found.unclear.push(`it has no ${name.toUpperCase()} list`); continue; }
-    const list = lists[name].replace(/\bJ\d+-\d+\b/g, " ").trim().replace(/[.,;]$/, ""); // Finding numbers aren't lines.
+    const list = lists[name].replace(/\bJ\d+[-\u2010-\u2015]\d+\b/g, " ").trim().replace(/[.,;]$/, ""); // Finding numbers aren't lines.
     if (/^none(?:\s*\([^()\d]*\))?$/i.test(list)) continue;
-    const runs = name === "passed" ? list.split(/\s*[,;]\s*/) : list.match(anyRun()) ?? [];
-    let left = name === "passed" ? "" : list.replace(anyRun(), " ");
-    for (let before = ""; before !== left;) [before, left] = [left, left.replace(/\([^()]*\)/g, " ")];
+    let outside = list;
+    if (name !== "passed") for (let before = ""; before !== outside;) [before, outside] = [outside, outside.replace(/\([^()]*\)/g, " ")];
+    const runs = name === "passed" ? list.split(/\s*[,;]\s*/) : outside.match(anyRun()) ?? [];
+    const left = name === "passed" ? "" : outside.replace(anyRun(), " ");
     if (!runs.length || !/^(?:[\s,;]|\b(?:and|lines?)\b)*$/i.test(left)) found.unclear.push(`${name.toUpperCase()}: ${list}`);
+    // A remark can name another line, or something like PS5, so it only counts if a line with that number was sent.
+    if (name !== "passed") for (const one of list.match(anyRun()) ?? []) for (const item of run(one) ?? []) found.remarked.push([name, item]);
     for (const one of runs) {
       const items = run(one.trim());
       if (items) for (const item of items) found[name].add(item);
@@ -172,7 +175,7 @@ function read(root, path) {
     need(parts.length === 1, `must name one job in ${file}, or none if it has no jobs`);
     return parts.length === 1 ? parts[0].text : "";
   };
-  const [sent, answer] = [original("sent"), verdicts(original("answer")) ?? { passed: new Set(), failed: new Set(), "not checked": new Set(), unclear: ["it has no lists"] }];
+  const [sent, answer] = [original("sent"), verdicts(original("answer")) ?? { passed: new Set(), failed: new Set(), "not checked": new Set(), unclear: ["it has no lists"], remarked: [] }];
   for (const part of answer.unclear) need(false, `has an answer that can't be read: "${part}"`);
   const items = new Map();
   let pages = [];
@@ -182,6 +185,7 @@ function read(root, path) {
     if (!item) continue;
     const text = words.replace(/ ?<(?:[/#]|https?:|tel:|sms:|mailto:)[^>]*>/g, ""); // Link addresses noted beside the words.
     need(!items.has(item), `sent two lines numbered ${item}`);
+    for (const [verdict, other] of answer.remarked) if (other === item) answer[verdict].add(item);
     const failed = answer.failed.has(item);
     items.set(item, { text: spaced(text), pages, failed, passed: answer.passed.has(item) && !failed && !answer["not checked"].has(item) });
   }
