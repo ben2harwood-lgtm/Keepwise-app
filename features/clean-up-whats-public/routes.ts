@@ -128,7 +128,7 @@ export const routes: Route[] = [
     steps: [
       { text: "On 192.com, fill in the removal form for yourself or your immediate family. Use a separate form for each address, and click the link it emails you.", source: "pub-192" },
       { text: "Opt out of the open register, which anyone can buy. You’ll stay on the full register, and it won’t affect your right to vote.", source: "pub-open-register" },
-      { text: "If being on the register could put you at risk, you may be able to register anonymously instead. Your name and address then stay off both versions.", source: "pub-anonymous-registration" },
+      { text: "If being on the register could put you at risk, you may be able to register anonymously instead. Your name and address then stay off both versions. You’ll need to send evidence, and Northern Ireland has its own process.", source: "pub-anonymous-registration" },
       { text: "For any other site, look for its own removal page. If there isn’t one, send the request below." },
       { text: "Ask Google to remove results that show your address, phone number or email.", source: "pub-google-personal-info" },
     ],

@@ -87,7 +87,7 @@ export const tools: Tool[] = [
       apps: { status: "part", text: "On supervised devices. App controls don’t apply on an iPhone." },
       web: { status: "part", text: "Filters for Chrome, Google Search and Google Play. Chrome limits don’t apply on an iPhone." },
       location: { status: "part", text: "For their Android device only." },
-      messages: { status: "no", text: "Google says you can’t read emails or messages, or listen to calls. You can manage their contacts." },
+      messages: { status: "no", text: "Google says you can’t read emails or messages, or listen to calls. You can manage who they call and text in some apps." },
     },
     misses: [
       "If you add it to an account your child already has, you can’t see their screen, past searches, Chrome history or YouTube watch history.",

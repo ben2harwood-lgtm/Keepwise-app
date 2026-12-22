@@ -144,7 +144,7 @@ export const apps: AiApp[] = [
     id: "grok", name: "Grok", maker: "SpaceXSI", minAge: 13,
     age: "13 and over. Ages 13 to 17 need a parent’s permission.",
     link: { status: "none", text: "The terms and questions we read don’t describe a linked parent account." },
-    limit: { status: "part", text: "Internet Matters describes a Kids Mode in Grok’s settings that you can lock with a PIN. The company pages we read don’t mention it, so check it’s there. When Common Sense Media tested it, harmful answers still got through with it on." },
+    limit: { status: "part", text: "Internet Matters describes a Kids Mode in Grok’s settings that you can lock with a PIN. The company pages we read don’t mention it, so check it’s there. When Common Sense Media tested it for its January 2026 review, harmful answers still got through with it on." },
     alert: { status: "none", text: "The pages we read don’t mention alerts." },
     know: ["The company’s terms say that if someone picks certain features or types suggestive or coarse language, Grok’s replies may include coarse language, crude humour, sexual situations or violence."],
     start: { text: "Internet Matters’ steps for Kids Mode", source: "ai-grok-kids-mode" },

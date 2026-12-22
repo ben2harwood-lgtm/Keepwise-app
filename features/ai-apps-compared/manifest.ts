@@ -9,7 +9,7 @@ export const manifest = {
   applicability: [{ platform: "web", versions: [], locales: ["en-GB"], region: "GB" }],
   mode: "guide",
   requiredPermissions: [],
-  evidenceMethod: "Each company’s own terms, help pages and announcements, read on the date shown. We didn’t test the apps.",
+  evidenceMethod: "Each company’s own terms, help pages and announcements, plus Internet Matters and Common Sense Media where we name them, read on the date shown. We didn’t test the apps.",
   limitations: [
     "We read what each company says. We haven’t tested the apps ourselves.",
     "“None found” means we didn’t find it on the pages we read. The app may still have it.",

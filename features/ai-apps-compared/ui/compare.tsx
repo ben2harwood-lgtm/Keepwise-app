@@ -70,7 +70,7 @@ export default function AiAppsCompared({ today, initialAge = null }: { today: st
     </details>)}
 
     <h2>About the ratings</h2>
-    <p>The risk ratings are Common Sense Media’s, not ours. They come from its own tests in the US, and an app may have changed since. We show the date so you can judge how current each one is.</p>
+    <p>The risk ratings are Common Sense Media’s, not ours. They come from its own tests. It’s a US organisation, so what it tested may differ from the UK version, and an app may have changed since. We show the date so you can judge how current each one is.</p>
     <SourceLinks ids={["ai-common-sense"]} sources={sources} label="Where the ratings come from" />
 
     <h2>Not in this list</h2>
