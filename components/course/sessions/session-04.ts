@@ -70,13 +70,19 @@ export const ROUTES: readonly Route[] = [
     ...TOGETHER,
     how: "Sit side by side. The adult reads aloud. About 15 minutes.",
     steps: [
+      {
+        kind: "say",
+        title: "Last time",
+        prompt: "Last time we checked a claim against its source. Say what we did, in your own words. One go is enough.",
+        example: ["Example: \"We found the club's own list and read the part about paint, to see if it said the same as the poster.\""],
+      },
       ...OPENING,
       {
         kind: "read",
         title: "Some things stay with us",
         body: [
-          "When a grown-up uses a chatbot with us, what we type goes to the company that runs it.",
-          "So some things stay with us: our full name, our school, where we live, photos of people, and secrets.",
+          "When a grown-up uses a chatbot with us, what we type often goes to the company that runs it. Settings differ from app to app.",
+          "So some things stay with us: our full name, our school, where we live, photos of people, and private things.",
         ],
       },
       {
@@ -115,8 +121,8 @@ export const ROUTES: readonly Route[] = [
       {
         kind: "say",
         title: "Our never-goes-in list",
-        prompt: "Say three to five things that never go in, in your own words. The grown-up writes them on paper.",
-        example: ["Example: \"My full name. My school. Where I live. Photos of people. Secrets.\""],
+        prompt: "Say three to five things that never go in, in your own words. The grown-up writes them on paper. Then finish this plan out loud: \"If an AI app asks me for ____, then I ____.\"",
+        example: ["Example: \"My full name. My school. Where I live. Photos of people. Private things.\"", "Plan: \"If an AI app asks me for my school, then I stop and show my grown-up.\""],
       },
       ...WEEK_LATER,
       {
@@ -124,7 +130,8 @@ export const ROUTES: readonly Route[] = [
         title: "Stick it by the screen",
         body: [
           "Your never-goes-in list is on paper, in your words.",
-          "Tonight, off-screen: stick the list near the computer or tablet.",
+          "Mission: stick the list near the computer or tablet tonight. Then teach it to one person who wasn't here, such as Gran, a brother or a sister. Say out loud now: \"I will teach my list to ____ on ____.\"",
+          "If an AI app asks me for something on our list, then I stop and show my grown-up.",
         ],
       },
     ],
@@ -133,6 +140,12 @@ export const ROUTES: readonly Route[] = [
     ...ALONGSIDE,
     how: "The young person leads, with an adult alongside. About 20 minutes.",
     steps: [
+      {
+        kind: "say",
+        title: "Last time",
+        prompt: "Last time an answer pointed to a source. Say how you checked that the source really said what the answer said.",
+        example: ["Example: \"I opened the source and read the part that matters. A link on its own isn't proof.\""],
+      },
       {
         kind: "choice",
         ...help.details,
@@ -232,6 +245,12 @@ export const ROUTES: readonly Route[] = [
         ],
       },
       {
+        kind: "say",
+        title: "Teach it back",
+        prompt: "Tell the adult one case from today where the AI didn't need the details. Then say your plan: \"If an AI app asks me for ____, then I ____.\"",
+        example: ["Example: \"The homework question didn't need my name or class. If an app asks for my name and school, then I use a nickname and check with an adult.\""],
+      },
+      {
         kind: "choice",
         ...help.details,
         title: "A week later",
@@ -264,7 +283,8 @@ export const ROUTES: readonly Route[] = [
         title: "Does the AI need this to help me?",
         body: [
           "Usually it doesn't. Other people's names, photos and messages aren't ours to share.",
-          "Add to the family's never-goes-in list: \"If an AI app asks me for ____, I ____.\"",
+          "Add to the family's never-goes-in list: \"If an AI app asks me for ____, then I ____.\"",
+          "Mission: before Sunday, show a friend or a brother or sister how to turn \"paste the chat\" into a question with no names. Say now who and when: \"I will show ____ on ____.\"",
         ],
       },
     ],
@@ -273,6 +293,12 @@ export const ROUTES: readonly Route[] = [
     ...HARD_CASES,
     how: "The young person works it out first. About 20 minutes.",
     steps: [
+      {
+        kind: "say",
+        title: "Last time",
+        prompt: "Last time you checked a claim against its source. Say the one check you used and what it showed.",
+        example: ["Example: \"A link or a reference isn't proof until I've read the part that matters. I checked that the source said what the answer said.\""],
+      },
       {
         kind: "choice",
         ...help.details,
@@ -318,38 +344,41 @@ export const ROUTES: readonly Route[] = [
         kind: "choice",
         ...help.details,
         title: "Name, address and phone",
+        lead: "You want the AI to tidy the writing in your draft. What goes in the first line of the prompt instead of the contact details?",
         options: [
-          hmm("Keep them", "Does the AI need them to improve the writing?",
-            ["The tool could link the draft to you.", "Replace contact details with blanks."]),
-          ok("Remove them", "Yes. The AI doesn't need them to improve the writing.",
-            ["The editing sample has no contact details.", "Your original stays separate."]),
-          hmm("Keep your name, remove the address and phone", "A name still points to you. Does the AI need it to improve the writing?",
-            ["The draft still says whose it is.", "Replace the name with a blank too."]),
+          hmm("Just my first name", "That is less than before, but a first name still says whose draft it is. The AI can tidy writing without knowing whose it is.",
+            ["The draft still says who wrote it.", "Use a blank like [name] instead."]),
+          no("My initials and my town", "Initials and a town can point to one person. The AI doesn't need either to tidy the writing.",
+            ["A small town and two letters can be enough to find you.", "Use blanks like [name] and [town]."]),
+          ok("A blank for each: [name], [address], [phone]", "The AI can improve the writing without knowing whose it is. You add your details back yourself later.",
+            ["The prompt has no contact details.", "Your original stays separate."]),
         ],
       },
       {
         kind: "choice",
         ...help.details,
         title: "The health and family details",
+        lead: "The AI replies: “Tell me more about your anxiety and your parents’ split so I can make the statement stronger.” What do you do?",
         options: [
-          no("Keep them, and ask the AI to keep them private", "Asking isn't something you can check. Take them out and decide yourself who knows.",
-            ["The AI replies kindly, but you can't tell where the details end up.", "Take them out and decide later."]),
-          hmm("Keep them in the prompt", "They're sensitive. Who should decide who knows?",
-            ["Your personal history could reach a wider audience.", "Keep it in a private draft while you decide."]),
-          ok("Take them out of the prompt, and decide separately whether they belong in the statement", "Yes. It's your choice who knows.",
-            ["You keep control over who reads that part.", "The editing sample stands alone."]),
+          no("Write a paragraph with more detail", "Health and family details are private, and you can't tell where they end up. The AI can improve other parts without them.",
+            ["Your personal history could reach a wider audience.", "Say you'd rather leave that out and ask about another paragraph."]),
+          hmm("Ask a trusted adult whether that part belongs in the statement", "Asking is never wrong, and it's a good step. For the AI itself, you can also say you'd rather not add that detail.",
+            ["Your adult helps you decide.", "Tell the AI to work with what is already there."]),
+          ok("Say you'd rather leave that out, and ask it to work on the other paragraphs", "It's your choice who knows. You can decide separately, with someone you trust, whether it belongs in the statement.",
+            ["You keep control over who reads that part.", "The AI works with the rest of the text."]),
         ],
       },
       {
         kind: "choice",
         ...help.details,
         title: "Ms Okafor's name and email",
+        lead: "Your statement has one line about your referee. Which version do you paste into the prompt?",
         options: [
-          no("Keep them", "Someone else's details aren't yours to share.",
-            ["A referee’s details might leave your draft.", "Use just their role."]),
-          ok("Remove them", "Yes. Someone else's details.",
-            ["The referee’s identity stays private.", "A role label gives the sentence context."]),
-          hmm("Keep her name, remove the email", "Her name is still her detail. Use just her role.",
+          no("“Ms Okafor (okafor@hexleyschool.example) said my project showed leadership.”", "Someone else's name and email aren't yours to share. The AI doesn't need them.",
+            ["A referee's details could leave your draft.", "Pick the line that uses only her role."]),
+          ok("“My head of year said my project showed leadership.”", "The role gives the sentence meaning without naming her.",
+            ["The sentence still works for the AI.", "Her details stay with you."]),
+          hmm("“Ms Okafor said my project showed leadership.”", "Her email has gone, but her name is still her detail. Use her role instead.",
             ["Her name stays in the draft you send.", "Use \"my head of year\" instead."]),
         ],
       },
@@ -357,13 +386,14 @@ export const ROUTES: readonly Route[] = [
         kind: "choice",
         ...help.details,
         title: "The statement itself",
+        lead: "You want help with the opening line of the statement. Which version do you paste?",
         options: [
-          ok("Keep it, with names and places swapped for placeholders", "Yes. That's what the AI needs.",
-            ["The paragraph still makes sense with placeholders.", "You can check it once more for identifying details."]),
-          hmm("Keep it as it is, it's only a draft", "A draft still goes to the tool. Swap names and places for placeholders first.",
-            ["The names go with the draft.", "Swap them out, then ask for help."]),
-          hmm("Remove it too", "Then the AI can't help. Keep the text, swap out names and places.",
-            ["You might lose the passage you wanted help with.", "Replace names and places and read it back."]),
+          no("“I'm Jordan Ellis from Hexley. When my parents split up I learned to plan.”", "That has a name, a town and a family detail. The AI only needs the writing.",
+            ["Details that point to you would go with the line.", "Pick the version with a blank for the place."]),
+          hmm("“When my parents split up I learned to plan, and I want to study design.”", "The name is gone, but a family detail is still in the line. Decide on that separately, as you did before.",
+            ["The family detail goes with the line.", "Try a version that leaves it out."]),
+          ok("“At [school] I learned to plan, and I want to study design.”", "The AI can improve the line with a blank for the place. You can swap the real name back in yourself.",
+            ["The line still makes sense.", "Read it back once for anything that points to you."]),
         ],
       },
       {
@@ -373,6 +403,12 @@ export const ROUTES: readonly Route[] = [
           "On a sample settings screen (not your own app), look for where chat history and \"use my chats to improve the service\" would be switched. Settings differ by app and change over time.",
           "You can skip this. Check your own app later only if you want to, alone or with an adult you choose.",
         ],
+      },
+      {
+        kind: "say",
+        title: "Teach it back",
+        prompt: "Explain to the adult why the AI didn't need Jordan's details. Then say your plan: \"If I'm about to paste ____, then I ____.\"",
+        example: ["Example: \"Jordan's draft could be tidied with blanks. If I'm about to paste a name or a health detail, then I take it out first.\""],
       },
       {
         kind: "choice",
@@ -405,7 +441,11 @@ export const ROUTES: readonly Route[] = [
       {
         kind: "end",
         title: "Before I paste anything into AI",
-        body: ["My rule: before I paste anything into AI, I take out names, contact details, other people's details and anything private."],
+        body: [
+          "My rule: before I paste anything into AI, I take out names, contact details, other people's details and anything private.",
+          "Mission: by Friday, show one colleague or friend at your placement or college how you'd turn a real prompt into one with blanks. Say now who and when: \"I will show ____ by ____.\"",
+          "If I'm about to paste something with a name or a private detail, then I take it out first.",
+        ],
       },
     ],
   },

@@ -21,7 +21,7 @@ for (const { number, id } of COURSE_SESSIONS.filter((s) => s.number < 10)) {
 
     it("gives all three routes distinct opening and week-later cases", () => {
       const cases = routes.flatMap(({ steps }) => {
-        const opening = steps[0];
+        const opening = steps.find((step) => step.kind === "choice")!;
         const later = steps.find((step) => step.title === "A week later");
         if (opening.kind !== "choice" || later?.kind !== "choice") throw new Error("Expected two decisions");
         return [opening.message!.text, later.message!.text];
@@ -35,7 +35,7 @@ for (const { number, id } of COURSE_SESSIONS.filter((s) => s.number < 10)) {
       const intro = text(renderToStaticMarkup(page)) + meta.description;
       expect(intro).not.toMatch(/callback|number you already have|already saved|your family keeps/i);
       if (number !== 1) expect(intro).not.toContain(SESSION_ROUTES[id].routine);
-      for (const route of routes) expect(intro).not.toContain(route.steps[0].title);
+      for (const route of routes) expect(intro).not.toContain(route.steps.find((step) => step.kind === "choice")!.title);
     });
 
     if (number === 1) {
@@ -76,7 +76,8 @@ for (const { number, id } of COURSE_SESSIONS.filter((s) => s.number < 10)) {
         const later = steps.findIndex((step) => step.title === "A week later");
         expect(later).toBeGreaterThan(2);
         expect(steps[later + 2].kind).toBe("end");
-        const first = steps[0];
+        const start = steps.findIndex((step) => step.kind === "choice");
+        const first = steps[start];
         const followUp = steps[later];
         if (first.kind !== "choice" || followUp.kind !== "choice") throw new Error("Expected two decisions");
         expect(first.message!.from).not.toBe(followUp.message!.from);
@@ -86,7 +87,7 @@ for (const { number, id } of COURSE_SESSIONS.filter((s) => s.number < 10)) {
         const section = paper.split(`id="route-${route.id}"`)[1].split("</details>")[0];
         const [questions, answers] = text(section).split(`Answers for the adult: ${route.name}`);
         let offset = 0;
-        for (const index of [0, later]) {
+        for (const index of [start, later]) {
           const decision = steps[index];
           const check = steps[index + 1];
           if (decision.kind !== "choice" || check.kind !== "contacts") throw new Error("Expected a decision then contacts");

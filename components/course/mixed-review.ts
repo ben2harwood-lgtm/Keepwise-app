@@ -42,7 +42,7 @@ const rounds: Record<number, Case[]> = {
       retry("Read out only the first three digits, then stop", "Part of a code can still help someone sign in. How could Mum reach Grandma another way?")),
   ],
   6: [
-    // 4B.7
+    // 4B.8
     scene("A new character", "A game you’ve just opened", "Tell us your full name, birthday and school to make your character.",
       retry("Fill in every box so the character saves", "That would give away where you go to school. What could you leave out?"),
       hmm("Ask the game why it wants those details", "A game can’t answer that for you. You can leave those boxes out and try a nickname."),
@@ -57,12 +57,12 @@ const rounds: Record<number, Case[]> = {
       retry("Lend Nell my login until lunch", "That would let someone use your account. How else could you help with the music?"),
       ok("Keep my login private and ring Nell", "You can ring Nell on her saved number and help her find the music without giving anyone your login."),
       hmm("Tell Nell to ask the teacher for a new login", "That could help later. Right now you can ring Nell on her saved number and help her find the music.")),
-    // 5A.8
+    // 5A.9
     scene("Music practice", "Your practice partner", "Our teacher said we can quiz each other. Can you ask me to name an instrument?",
       hmm("Say no to any help with schoolwork", "Who would be doing the remembering if you asked the question?"),
       hmm("Look up the instruments on my phone first", "That could help later, but this is practice. Try answering from memory first."),
       ok("Ask a question and let them answer", "Your partner gets to remember the name. That’s the practice your teacher agreed to.")),
-    // 6A.1
+    // 6A.2
     scene("The pond picture", "Club chat", "Three white foxes by the pond! Put this photo by Noor on the wildlife wall.",
       hmm("Put it up as a photo of three foxes", "The same fox could appear more than once. Who made the picture?"),
       ok("Wait and call Noor", "Noor says she copied one fox to make a puzzle. Ask if you can show it with a puzzle label."),

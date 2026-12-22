@@ -70,6 +70,12 @@ export const ROUTES: readonly Route[] = [
     ...TOGETHER,
     how: "Sit side by side. The adult reads aloud. About 15 minutes.",
     steps: [
+      {
+        kind: "say",
+        title: "Last time",
+        prompt: "Last time we made a never-goes-in list for AI apps. Say one thing on it, and why it stays out.",
+        example: ["Example: \"Where I live stays out, because the app could pass it on.\""],
+      },
       ...OPENING,
       {
         kind: "read",
@@ -99,7 +105,7 @@ export const ROUTES: readonly Route[] = [
         options: [
           ok("OK to ask AI", "Yes. You did the writing, and this helps you learn.",
             ["Two words stand out.", "You try spelling them again yourself."]),
-          hmm("Ask a grown-up first", "Asking is never wrong. This one is a good kind of help.",
+          hmm("Ask a grown-up first", "Asking is never wrong. Here you can go ahead, because you did the writing and the AI only points to mistakes.",
             ["Your grown-up wonders who will make the changes.", "Show how you would fix one word."]),
           hmm("Not OK", "You wrote it yourself. Finding your own spelling mistakes helps you learn.",
             ["Two slips might stay in the story.", "Ask for clues and fix them yourself."]),
@@ -112,7 +118,7 @@ export const ROUTES: readonly Route[] = [
         options: [
           ok("OK to ask AI", "Yes. That's the helper explaining.",
             ["You picture an animal’s home.", "You can give your own example."]),
-          hmm("Ask a grown-up first", "Asking is fine, and this is a good use too.",
+          hmm("Ask a grown-up first", "Asking is never wrong. Here you can go ahead: the AI explains a word and you do the thinking.",
             ["Your grown-up asks for an example.", "Try naming a place an animal lives."]),
           hmm("Not OK", "Explaining a word helps you learn. This one is fine.",
             ["The word might still puzzle you.", "Ask for a simple meaning and try an example."]),
@@ -121,14 +127,17 @@ export const ROUTES: readonly Route[] = [
       {
         kind: "say",
         title: "Our home rule",
-        prompt: "Say it in your own words: \"At home, AI can help me ____. It doesn't ____.\"",
-        example: ["Example: \"At home, AI can help me understand words and find my spelling mistakes. It doesn't write my work for me.\""],
+        prompt: "Say it in your own words: \"At home, AI can help me ____. It doesn't ____.\" Then finish: \"If I'm not sure AI is allowed, then I ____.\"",
+        example: ["Example: \"At home, AI can help me understand words and find my spelling mistakes. It doesn't write my work for me.\"", "Plan: \"If I'm not sure AI is allowed, then I ask my teacher before I use it.\""],
       },
       ...WEEK_LATER,
       {
         kind: "end",
         title: "Try first, then ask the helper, then do it yourself",
-        body: ["Tonight, off-screen: ask the teacher, or look on the school's website, for its AI rule."],
+        body: [
+          "Mission: on the next school day, before the bell, ask your class teacher what help is OK for your next homework. Your grown-up can write the question with you. Say now: \"I will ask ____ on ____.\"",
+          "If I'm not sure whether AI is allowed, then I ask my teacher before I use it.",
+        ],
       },
     ],
   },
@@ -136,6 +145,12 @@ export const ROUTES: readonly Route[] = [
     ...ALONGSIDE,
     how: "The young person leads, with an adult alongside. About 20 minutes.",
     steps: [
+      {
+        kind: "say",
+        title: "Last time",
+        prompt: "Last time you took names and private details out before pasting into an AI app. Say one example, and what you put instead.",
+        example: ["Example: \"I left the team chat out and sketched my own idea. A blank like [name] works too.\""],
+      },
       {
         kind: "choice",
         ...help.rules,
@@ -174,9 +189,9 @@ export const ROUTES: readonly Route[] = [
         ...help.practice,
         title: "Room 1: revision practice nobody will mark",
         options: [
-          ok("Yes", "Yes. It's practice.",
+          ok("Yes", "Yes. It's practice. Compare the rewrite with your own and note one change you'd keep.",
             ["You have two versions to compare.", "You can explain which change helps."]),
-          hmm("Ask first", "Asking is fine, but practice nobody marks is yours to use.",
+          hmm("Ask first", "Asking is never wrong. Here you can go ahead, because practice nobody marks is yours to use.",
             ["Your revision might stall while you wait.", "Check that this is just for practice."]),
           hmm("No", "This one is practice. AI help is fine.",
             ["You might miss a chance to compare versions.", "Try it on a practice paragraph."]),
@@ -202,9 +217,9 @@ export const ROUTES: readonly Route[] = [
         options: [
           no("Yes", "This work is meant to show what you can do alone.",
             ["The marker might see the tool’s work.", "Return to your own draft."]),
-          hmm("Ask first", "You can ask, but the answer will usually be no.",
-            ["You might still be waiting for a reply.", "Keep working independently while you wait."]),
-          ok("No, unless the teacher says otherwise", "Yes.",
+          hmm("Ask first", "Asking is never wrong, and it's a good step. For work meant to show what you can do alone the answer is usually no, so keep going on your own draft while you wait.",
+            ["Your own draft carries on while you wait.", "Write down your question for the teacher."]),
+          ok("No, unless the teacher says otherwise", "Yes. This work is meant to show what you can do alone. If you're unsure, ask the teacher, and carry on with your own draft meanwhile.",
             ["Your draft shows your own thinking.", "The marker can follow your reasoning."]),
         ],
       },
@@ -215,7 +230,7 @@ export const ROUTES: readonly Route[] = [
         options: [
           hmm("Yes", "Other people's work is involved. Who should agree?",
             ["A teammate’s words might change without their agreement.", "Put the original back and ask the group."]),
-          ok("Ask the group first", "Yes. Their work is affected too.",
+          ok("Ask the group first", "Yes. Their work is affected too. Send the group one question: \"Is it OK if we try AI on this part?\"",
             ["Everyone gets a say.", "You can agree which parts to leave alone."]),
           hmm("No", "It might be fine. Ask the group.",
             ["The group might miss a useful suggestion.", "Discuss it before deciding."]),
@@ -226,7 +241,7 @@ export const ROUTES: readonly Route[] = [
         ...help.practice,
         title: "Room 5: your own story, for fun",
         options: [
-          ok("Yes", "Yes. It's yours, for fun.",
+          ok("Yes", "Yes. It's yours, for fun. If you ever hand a version in, say what the tool did.",
             ["You hear another way to tell the story.", "You choose which voice you prefer."]),
           hmm("Yes, and hand it in as your own work", "Handing it in as yours when it isn't is the problem. Ask your teacher what's allowed.",
             ["You hear another way to tell the story.", "Ask your teacher before it goes in any work."]),
@@ -244,15 +259,15 @@ export const ROUTES: readonly Route[] = [
             ["One paragraph hides your own thinking too.", "Ask the teacher what's allowed."]),
           no("Do it", "The rule isn't about being caught.",
             ["The rewrite could hide who made the argument.", "Go back to your notes and explain it aloud."]),
-          ok("Ask the teacher; if it's meant to be yours, it needs to be yours", "Yes.",
+          ok("Ask the teacher; if it's meant to be yours, it needs to be yours", "Yes. Write your question down: \"May I use a paraphrasing tool on this essay?\" Explain your argument aloud while you wait.",
             ["Your notes stay in front of you.", "You can explain the point while you wait."]),
         ],
       },
       {
         kind: "say",
         title: "The explain-it-back test",
-        prompt: "Explain one paragraph of your own recent homework to the adult. If you can, the learning happened.",
-        example: ["If you use AI where it's allowed, say so: \"AI helped with ...; the rest is mine.\""],
+        prompt: "Teach one paragraph of your own recent homework back to the adult. If you can explain it, the learning happened. Then finish: \"If I'm not sure AI is allowed for a task, then I ____.\"",
+        example: ["If you use AI where it's allowed, say so: \"AI helped with ...; the rest is mine.\"", "Plan: \"If I'm not sure AI is allowed for a task, then I ask the teacher who set it.\""],
       },
       {
         kind: "choice",
@@ -288,7 +303,8 @@ export const ROUTES: readonly Route[] = [
         body: [
           "Ask: \"For this task, may I use AI to do this one thing?\"",
           "Write down your school's AI rule in your own words, or who you'll ask and when.",
-          "Tonight, off-screen: ask the teacher, or look on the school's website, for its AI rule.",
+          "Mission: by Thursday, ask the teacher who set your next task: \"For this task, may I use AI to do this one thing?\" Write down the answer. Say now: \"I will ask ____ by ____.\"",
+          "If I'm not sure whether AI is allowed for a task, then I ask the teacher who set it before I start.",
         ],
       },
     ],
@@ -297,6 +313,12 @@ export const ROUTES: readonly Route[] = [
     ...HARD_CASES,
     how: "The young person works it out first, then tells the adult. About 20 to 25 minutes.",
     steps: [
+      {
+        kind: "say",
+        title: "Last time",
+        prompt: "Last time you stripped a personal statement prompt. Say two kinds of detail you take out before pasting anything into AI.",
+        example: ["Example: \"Names and contact details, and other people's details such as a referee's email.\""],
+      },
       {
         kind: "choice",
         ...help.rules,
@@ -329,7 +351,7 @@ export const ROUTES: readonly Route[] = [
         kind: "read",
         title: "The rules for coursework",
         body: [
-          "For coursework under JCQ (GCSE, A level and other JCQ qualifications): work submitted for assessment must be your own.",
+          "For coursework under JCQ (GCSE, A level and other JCQ qualifications): work submitted for assessment must be your own. (Read on jcq.org.uk on 18 Dec 2026. Rules change, so check your school's current rules.)",
           "Where AI use is allowed, say which parts came from AI, name the tool and when you used it, and keep your prompts and the AI's answers.",
           "JCQ treats AI misuse as malpractice; penalties can include losing marks or disqualification. In Scotland, check your school's and exam body's rules.",
         ],
@@ -339,9 +361,9 @@ export const ROUTES: readonly Route[] = [
         ...help.rules,
         title: "AI makes practice questions for revision, which the teacher said is fine",
         options: [
-          ok("Fine", "Yes. Practice, allowed by the person in charge.",
+          ok("Fine", "Yes. Practice, allowed by the person in charge. Answer the first question without help, then check yourself.",
             ["A practice question is ready.", "You can answer it without help."]),
-          hmm("Ask first", "The teacher already said it's fine.",
+          hmm("Ask first", "Asking is never wrong. Here the teacher has already said it's fine, so you can go ahead and note it.",
             ["You might delay a useful practice round.", "Look back at the permission already given."]),
           hmm("Don't", "This one is allowed.",
             ["A chance to test your recall could pass.", "Try answering one permitted question."]),
@@ -354,9 +376,9 @@ export const ROUTES: readonly Route[] = [
         options: [
           no("Fine", "It's assessed work, and you don't have permission yet.",
             ["An unapproved outline could shape the whole assignment.", "Set it aside and check the brief."]),
-          ok("Ask the teacher first", "Yes. Assessed work, no permission yet.",
+          ok("Ask the teacher first", "Yes. Assessed work, no permission yet. Write your question: \"May I use AI to suggest a structure?\"",
             ["Your outline stays open.", "You can ask specifically about structure."]),
-          hmm("Fine, and record it", "Recording is good, but you need permission first.",
+          hmm("Fine, and record it", "Recording is good, but you need permission first. Ask the teacher, then record.",
             ["Your log might record help the teacher never allowed.", "Check permission before using the outline."]),
         ],
       },
@@ -380,17 +402,17 @@ export const ROUTES: readonly Route[] = [
         options: [
           no("Pay", "The work must be yours.",
             ["A stranger’s work could end up under your name.", "Leave the offer and start from your notes."]),
-          ok("Don't", "Yes. The work must be yours; it's malpractice.",
+          ok("Don't", "Yes. The work must be yours, and buying it counts as malpractice. Ask your teacher what help you can get.",
             ["Your work stays yours to explain.", "You can seek help within the course rules."]),
-          hmm("Ask what it covers first", "Asking keeps the chat going. The work must be yours, so leave the offer.",
+          no("Message the seller to ask what it covers", "Replying keeps the chat going with someone selling work you must do yourself. Leave the offer and ask your teacher for real help.",
             ["The seller sends a longer message and a price list.", "You can ask your teacher for real help."]),
         ],
       },
       {
         kind: "say",
         title: "Tell the adult",
-        prompt: "Tell the adult your school's rule, or the question you'll ask the teacher tomorrow.",
-        example: ["Example: \"For my history coursework, may I use AI to suggest sources?\""],
+        prompt: "Teach the adult your school's rule, or the question you'll ask the teacher tomorrow. Then finish: \"If a coursework task doesn't mention AI, then I ____.\"",
+        example: ["Example: \"For my history coursework, may I use AI to suggest sources?\"", "Plan: \"If a coursework task doesn't mention AI, then I ask the teacher before I use it.\""],
       },
       {
         kind: "choice",
@@ -425,7 +447,8 @@ export const ROUTES: readonly Route[] = [
         title: "Before using AI on coursework",
         body: [
           "My rule: for coursework I ask first, and I keep my prompts and the AI's answers.",
-          "Tonight, off-screen: ask the teacher, or look on the school's website, for its AI rule.",
+          "Mission: before you start your next coursework draft, ask your subject teacher the question you wrote, and start a log with the tool, the date, your prompt and its answer. Say now: \"I will ask ____ before ____.\"",
+          "If a coursework task doesn't mention AI, then I ask the teacher before I use it.",
         ],
       },
     ],
