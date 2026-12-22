@@ -100,15 +100,22 @@ describe("KW-A9 locked library: pending and confirming are told apart, with no b
     expect(text(html)).not.toContain("reload in a moment");
     expect(html).not.toContain("data-buy-box"); expect(html).not.toContain('href="/checkout/');
   });
-  it("confirming (server or return marker) says reload in a moment and offers no checkout", () => {
-    for (const html of [renderToStaticMarkup(<LibraryLockedView sales={salesShown()} email="adult@example.test" standing="confirming" />),
-      renderToStaticMarkup(<LibraryLockedView sales={salesShown()} email="adult@example.test" returned />)]) {
+  it("confirming says reload in a moment and offers no checkout", () => {
+    for (const returned of [true, false]) {
+      const html = renderToStaticMarkup(<LibraryLockedView sales={salesShown()} email="adult@example.test" standing="confirming" returned={returned} />);
       expect(text(html)).toContain(STANDING_WORDS.confirming);
       expect(html).toContain("We are confirming your payment.</h1>");
       expect(html).not.toContain("Members only");
       expect(html).not.toContain("data-buy-box");
     }
     expect(STANDING_WORDS.pending).not.toBe(STANDING_WORDS.confirming);
+  });
+  it("a return link alone claims no payment, warns against paying twice and shows no buy box", () => {
+    const html = renderToStaticMarkup(<LibraryLockedView sales={salesShown()} email="adult@example.test" returned />);
+    expect(html).toContain("We haven’t confirmed a payment for this account.</h1>");
+    expect(text(html)).toContain("If you have just paid, wait a moment and reload this page. Please don’t pay again.");
+    expect(text(html)).not.toContain("We are confirming");
+    expect(html).not.toContain("data-buy-box"); expect(html).not.toContain('href="/checkout/');
   });
   it("refunded offers no checkout; a signed-out visitor never sees a standing", () => {
     expect(renderToStaticMarkup(<LibraryLockedView sales={salesShown()} email="adult@example.test" standing="refunded" />)).not.toContain("data-buy-box");

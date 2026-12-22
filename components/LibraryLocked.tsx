@@ -55,18 +55,26 @@ export async function LibraryLocked({ returned = false }: { returned?: boolean }
  */
 export function LibraryLockedView({ email, sales, returned = false, standing = "none", state, payment, endsAt = null, record = null }:
   Partial<StandingDetails> & { email: string | null; sales: boolean; returned?: boolean; endsAt?: string | null; record?: string | null }) {
-  const shown: Standing = !email ? "none" : standing === "none" && returned ? "confirming" : standing;
+  const shown: Standing = !email ? "none" : standing;
+  // Back from the payment page, but nothing shows a payment on this account: say so, and don't offer a second one straight away.
+  const unproved = Boolean(email) && shown === "none" && returned;
   const paying = shown === "confirming" || shown === "pending" || shown === "waiting";
   // r0m (members, no checkout) and the quiet opening: nothing here may offer a purchase. Invitees are pointed to their Founding Families code instead.
   return (
-    <main data-membership-state={email && shown === "none" ? "unpaid" : undefined}>
+    <main data-membership-state={email && shown === "none" && !unproved ? "unpaid" : undefined}>
       <section className="page-hero">
         <div className="container narrow">
-          <p className="eyebrow">{paying ? "Your membership" : "Members only"}</p>
-          <h1 className="page-title">{shown === "waiting" ? "We are confirming your membership." : paying ? "We are confirming your payment." : "This is part of the household membership."}</h1>
-          {shown === "none" && sales && <p className="page-lede">{offer.whatItIs}</p>}
+          <p className="eyebrow">{paying || unproved ? "Your membership" : "Members only"}</p>
+          <h1 className="page-title">{shown === "waiting" ? "We are confirming your membership." : paying ? "We are confirming your payment." : unproved ? "We haven’t confirmed a payment for this account." : "This is part of the household membership."}</h1>
+          {shown === "none" && !unproved && sales && <p className="page-lede">{offer.whatItIs}</p>}
           {!email ? (
             <p>Already a member? <Link prefetch={false} href="/sign-in?next=/library">Sign in with your email</Link>.</p>
+          ) : unproved ? (
+            <div data-standing="unproved">
+              <p role="status">If you have just paid, wait a moment and reload this page. Please don’t pay again.</p>
+              <Link prefetch={false} className="button button-primary" href="/account">Go to your account</Link>
+              {sales && <p data-kw-buy>If you left without paying, you can <Link prefetch={false} href="/pricing">go back to the prices</Link>.</p>}
+            </div>
           ) : shown === "none" ? (
             <p role="status">Signed in as {email}. This account has no membership yet. {sales ? unpaidMessage() : "Nothing is being charged."}</p>
           ) : (
@@ -77,16 +85,16 @@ export function LibraryLockedView({ email, sales, returned = false, standing = "
             <p data-kw-store-only><Link prefetch={false} className="button button-primary" href="/sign-in?next=/library">Sign in to your membership</Link></p>
           )}
           {shown === "refunded" && record && <ConfirmationDownload invoice={record} label="Download your record of purchase" />}
-          {shown === "none" && !sales && (
+          {shown === "none" && !unproved && !sales && (
             <div data-members-only>
               <p>Been invited? <Link prefetch={false} className="button button-primary" href="/founding">Use your Founding Families code</Link></p>
               <p className="fine">Membership can’t be bought here at the moment.</p>
             </div>
           )}
-          {shown === "none" && <BuyBox sales={sales}><PurchaseNotes surface="/library" /></BuyBox>}
+          {shown === "none" && !unproved && <BuyBox sales={sales}><PurchaseNotes surface="/library" /></BuyBox>}
           {shown === "ended" && sales && <p data-kw-buy><Link className="button button-primary" href={RENEWAL_PATH}>Renew the membership</Link></p>}
           {shown === "ended" && !sales && <p>Membership can’t be bought here at the moment.</p>}
-          {email && shown === "none" && <p><Link prefetch={false} href="/account">{sales ? "Purchase details and account controls" : "Account controls"}</Link></p>}
+          {email && shown === "none" && !unproved && <p><Link prefetch={false} href="/account">{sales ? "Purchase details and account controls" : "Account controls"}</Link></p>}
         </div>
       </section>
     </main>
