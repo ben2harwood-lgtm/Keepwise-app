@@ -182,26 +182,34 @@ export default function EmergencyPage() {
           <nav className={`container narrow ${styles.jump}`} aria-labelledby="situations-title">
             <h2 id="situations-title" className={styles.jumpTitle}>Something else? Find your situation</h2>
             <ul>
-              {!pictureHelpHeld() && <>
-                <li><a href="#bullying">{BULLYING_HELP.TITLE}</a></li>
-                <li><a href="#image-shared">{BULLYING_HELP.PICTURE_ENTRY}</a></li>
-              </>}
+              {!pictureHelpHeld() && <li><a href="#bullying">{BULLYING_HELP.TITLE}</a></li>}
               {SITUATIONS.map((s) => (
-                <li key={s.id}><a href={`#${s.id}`}>{s.label}</a></li>
+                <li key={s.id}><a href={`#${s.id}`}>{s.id === "image-shared" && !pictureHelpHeld() ? PICTURE_HELP.TITLE : s.label}</a></li>
               ))}
             </ul>
           </nav>
 
           <div className="container two-card-grid">
             <article id="image-shared" className="emergency-card">
-              <h3>A nude or sexual image or video of an under-18 — shared or threatened</h3>
-              <p>{COPY.NUDIFY}</p>
+              <h3>{pictureHelpHeld() ? "A nude or sexual image or video of an under-18 — shared or threatened" : PICTURE_HELP.TITLE}</h3>
+              {pictureHelpHeld() ? <p>{COPY.NUDIFY}</p> : <>
+                <p><strong><Tappable line={PICTURE_HELP.DANGER} /></strong></p>
+                <p>{PICTURE_HELP.BLACKMAIL.ask} <a href="#child-threatened">{PICTURE_HELP.BLACKMAIL.link}</a></p>
+                <p>
+                  <strong>{PICTURE_HELP.ORDINARY.lead}</strong> {PICTURE_HELP.ORDINARY.rest}{" "}
+                  <a href="#bullying">{PICTURE_HELP.ORDINARY.link}</a>.
+                </p>
+                <p><strong>{PICTURE_HELP.UNSURE.lead}</strong> {PICTURE_HELP.UNSURE.rest}</p>
+              </>}
               <p>
                 <strong>{COPY.IMG_WARNING}</strong>
               </p>
               {!pictureHelpHeld() && <>
-                <p><strong><Tappable line={PICTURE_HELP.POLICE.lead} /></strong> <Tappable line={PICTURE_HELP.POLICE.rest} /></p>
+                <p><strong><Tappable line={PICTURE_HELP.POLICE.lead} /></strong> {PICTURE_HELP.POLICE.rest}</p>
+                <p><Tappable line={PICTURE_HELP.ADVICE} /></p>
+                <p><strong>{PICTURE_HELP.YOU.lead}</strong> {PICTURE_HELP.YOU.rest}</p>
                 <p><strong>{PICTURE_HELP.SCHOOL.lead}</strong> {PICTURE_HELP.SCHOOL.rest}</p>
+                <p>{PICTURE_HELP.SAYS_NO}</p>
               </>}
               <p>
                 <a href="https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/">
@@ -214,10 +222,6 @@ export default function EmergencyPage() {
               {!pictureHelpHeld() && <>
                 <p>{PICTURE_HELP.LIMIT}</p>
                 <p><Tappable line={PICTURE_HELP.CHILD} /></p>
-                <p>
-                  <strong>{PICTURE_HELP.ORDINARY.lead}</strong> {PICTURE_HELP.ORDINARY.rest}{" "}
-                  <Link href="/guides/cyberbullying">{PICTURE_HELP.ORDINARY.link}</Link>.
-                </p>
               </>}
             </article>
 
@@ -324,8 +328,10 @@ export default function EmergencyPage() {
                 there&apos;s no immediate danger) without waiting for school.
               </p>
               <p>
-                If pupils are involved, tell the school&apos;s safeguarding or
-                child-protection lead today. If you need to report a
+                {pictureHelpHeld()
+                  ? "If pupils are involved, tell the school's safeguarding or child-protection lead today."
+                  : <>{PICTURE_HELP.SCHOOL_CARD.ask} <a href="#image-shared">{PICTURE_HELP.SCHOOL_CARD.link}</a>. {PICTURE_HELP.SCHOOL_CARD.rest}</>}{" "}
+                If you need to report a
                 child-protection concern, contact local children&apos;s social
                 services. In Northern Ireland, contact the Gateway team at your
                 local Health and Social Care Trust. Use CEOP for online sexual

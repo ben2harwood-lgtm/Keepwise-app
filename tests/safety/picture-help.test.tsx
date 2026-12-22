@@ -32,13 +32,20 @@ describe("help for a shared picture, and for bullying", () => {
     const { PICTURE_HELP_LINES, BULLYING_HELP_LINES } = await import("../../lib/safety/picture-help");
     expect([...PICTURE_HELP_LINES, ...BULLYING_HELP_LINES]).toMatchInlineSnapshot(`
       [
-        "If other children are sharing it, talk to your child first. If they agree, tell the school's safeguarding or child-protection lead today. If they aren't safe, you may need to tell the school even if they say no. Don't send anyone the picture or video.",
-        "Call the police on 101 now if there are threats or pressure, or an adult is involved. Call them too if the picture is nude or sexual, or you're not sure, and your child is under 13 or it was passed on without their agreement. You don't need to look at the picture to find out. Don't wait for the school. If anyone is in immediate danger or someone is threatening violence, call 999 now.",
+        "A child's picture is being shared or threatened",
+        "If anyone is in immediate danger or someone is threatening violence, call 999 now.",
+        "Is someone threatening to share it, or asking for money or more pictures? Don't pay or send anything. Go to the blackmail help at the top of this page now.",
+        "Know it isn't a nude or sexual picture? Write down what happened, then report it in the app. Talk to your child before you tell the school. If there are threats or bullying, go to the bullying help below.",
+        "Not sure what it shows? Ask what happened, but don't ask to see it. Then follow the advice below. It's for nude or sexual pictures and videos, including fake, AI-generated or "nudify" ones.",
+        "Call the police on 101 now if there are threats, pressure or suspected abuse, or if an adult asked for, made or shared a nude or sexual picture of a child. Don't wait for the school.",
+        "Also call 101 for advice if a child in the picture is under 13, or if it was passed on without their agreement. You don't need to see it first.",
+        "Are you the child in the picture? If someone shared it without your permission, that isn't your fault, even if you took it or sent it to one person. You can ask the police for help. Their first concern is keeping you safe.",
+        "If other children are sharing it, talk to your child about telling the school's safeguarding or child-protection lead today. Explain that the school may tell the police. In Northern Ireland, expect it to. If your child agrees, tell the lead together. Don't send anyone the picture or video.",
+        "If your child says no and nobody is at risk, ask what worries them, remind them about Childline and ask again soon. If any child may be unsafe, tell the school or the police now, even if your child says no. Explain who you're telling and why.",
         "Report Remove can't delete copies on other people's phones or in encrypted chats such as WhatsApp.",
         "It is not your child's fault. If you're under 18, tell a trusted adult. Childline (under-19s): 0800 1111.",
-        "Not a nude or sexual picture? Write down what happened, then report it in the app. Talk to your child before you tell the school. See what to do first about cyberbullying.",
+        "If pupils are sharing a picture of a child, go to the picture help above. For other concerns involving pupils, talk to your child about telling the school's safeguarding or child-protection lead today. If any child may be unsafe, tell the lead or the police now, even if your child doesn't agree.",
         "Your child is being bullied online",
-        "Someone is sharing a picture of your child",
         "If there are threats of violence, or someone is in danger now, call 999.",
         "Is your child talking about hurting themselves, or are you worried they might? Go to the help for a child at risk of self-harm first.",
         "Call the police on 101 if your child has been hurt, if there are other threats, if frightening messages keep coming, or if your child is targeted because of their race, religion, disability, sexuality or being transgender.",
@@ -47,7 +54,7 @@ describe("help for a shared picture, and for bullying", () => {
         "Tell your child you're glad they told you, and that it isn't their fault. Ask what they'd like to happen. Don't promise to keep it secret. If they aren't safe, you may need to tell someone even if they don't want you to.",
         "Is there a nude or sexual picture or video of anyone under 18? Don't save, screenshot, copy, download or forward it, or ask your child to resend it. Go to the help for that instead.",
         "For anything else, write down what happened, when, on which app and the usernames involved before you block anyone. Don't reply, and don't delete the messages. Then report it in the app and block them.",
-        "If other pupils are involved, talk to the class teacher, form tutor or head of year. If you think your child isn't safe, ask for the school's safeguarding or child-protection lead today.",
+        "If other pupils are involved, talk to your child about telling the class teacher, form tutor or head of year. If any child may be unsafe, tell the school's safeguarding or child-protection lead or the police now, even if your child says no.",
         "Your child can talk to Childline free, any time, on 0800 1111. Adults can call the NSPCC on 0808 800 5000, 10am to 4pm, Monday to Friday.",
         "Cyberbullying: what to do first",
         "CEOP is for online child sexual abuse and grooming, not bullying, fake accounts or hacking. For bullying, use the bullying card above. For the others, use the harmful content card below.",
@@ -62,23 +69,35 @@ describe("help for a shared picture, and for bullying", () => {
     const held = await load(true);
     const page = text(held);
     expect(held.querySelector("#bullying")).toBeFalsy();
-    for (const line of [...PICTURE_HELP_LINES, ...BULLYING_HELP_LINES]) expect(page).not.toContain(line);
+    // The 999 line is signed and already on the blackmail block, so for that one only the picture card is checked.
+    const { DANGER } = (await import("../../lib/safety/picture-help")).PICTURE_HELP;
+    expect(text(held.querySelector("#image-shared"))).not.toContain(DANGER);
+    for (const line of [...PICTURE_HELP_LINES, ...BULLYING_HELP_LINES].filter((l) => l !== DANGER)) expect(page).not.toContain(line);
   });
 
-  it("says who to tell, on the image card, once it is on", async () => {
-    const card = (await load(false)).querySelector("#image-shared");
-    const { PICTURE_HELP_LINES } = await import("../../lib/safety/picture-help");
+  it("sorts out danger and ordinary pictures before the advice on sexual ones", async () => {
+    const page = await load(false);
+    const card = page.querySelector("#image-shared");
+    const { PICTURE_HELP: P, PICTURE_HELP_LINES } = await import("../../lib/safety/picture-help");
+    const all = text(page);
+    for (const line of PICTURE_HELP_LINES) expect(all).toContain(line);
+
     const words = text(card);
-    for (const line of PICTURE_HELP_LINES) expect(words).toContain(line);
-    // Threats, an adult or an under-13 mean the police now, so that comes before the school.
-    expect(words.indexOf("Call the police on 101 now")).toBeLessThan(words.indexOf("If other children are sharing it"));
-    // The warning stays ahead of everything new, and Report Remove is introduced before its limits.
-    expect(words.indexOf("Do not save, screenshot")).toBeLessThan(words.indexOf("Call the police on 101 now"));
-    expect(words.indexOf("can help under-18s remove")).toBeLessThan(words.indexOf("Report Remove can't delete"));
+    const order = [P.TITLE, P.DANGER, P.BLACKMAIL.ask, P.ORDINARY.lead, P.UNSURE.lead, "Do not save, screenshot", P.POLICE.lead, P.ADVICE, P.YOU.lead, P.SCHOOL.lead, P.SAYS_NO, "can help under-18s remove", P.LIMIT, P.CHILD]
+      .map((line) => words.indexOf(line));
+    expect(order).not.toContain(-1);
+    expect(order).toEqual([...order].sort((a, b) => a - b));
     expect(card.querySelectorAll('a[href^="tel:"]').map((a: { getAttribute(name: string): string }) => a.getAttribute("href")))
-      .toEqual(["tel:101", "tel:999", "tel:08001111"]);
-    expect(card.querySelector('a[href="/guides/cyberbullying"]')).toBeTruthy();
-    expect(getGuide("cyberbullying")).toBeTruthy();
+      .toEqual(["tel:999", "tel:101", "tel:101", "tel:08001111"]);
+    for (const href of ["#child-threatened", "#bullying"]) expect(card.querySelector(`a[href="${href}"]`)).toBeTruthy();
+    expect(page.querySelector("#bullying")).toBeTruthy();
+
+    // The list names the card as its heading does, and the school card no longer says to tell the school regardless.
+    expect(text(page.querySelector('nav a[href="#image-shared"]'))).toBe(P.TITLE);
+    const school = page.querySelector("#school");
+    expect(text(school)).toContain(PICTURE_HELP_LINES.at(-1)!);
+    expect(school.querySelector('a[href="#image-shared"]')).toBeTruthy();
+    expect(all).not.toContain("If pupils are involved, tell the school");
   });
 
   it("gives bullying its own card, with danger and the police before anything else", async () => {
@@ -100,9 +119,8 @@ describe("help for a shared picture, and for bullying", () => {
       expect(text(page.querySelector(`#${id}`))).toContain(line);
     }
 
-    // The list opens both cards, and no other card still sends bullying to the wrong place.
+    // The list opens the card, and no other card still sends bullying to the wrong place.
     expect(page.querySelector('nav a[href="#bullying"]')).toBeTruthy();
-    expect(text(page.querySelector('nav a[href="#image-shared"]'))).toBe(B.PICTURE_ENTRY);
     expect(all).not.toContain("Bullying, fake accounts, or harmful material.");
     expect(all).not.toContain("For those, use the harmful content card below.");
     expect(all).not.toContain("image-sharing among classmates, bullying.");
