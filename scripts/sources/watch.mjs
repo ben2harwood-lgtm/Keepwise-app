@@ -193,18 +193,23 @@ const STAND_IN_WORDS = 200;
 /**
  * Some sites answer an automated visit with a holding or "are you human" page that looks like a success. It gives
  * itself away when one site sends the same short page, with no figures or documents, for two different addresses.
- * Returns each such address with that page's fingerprint. A holding page seen at only one address isn't caught.
+ * A page with no readable words, such as a script-only check, is never the source, even at one address.
+ * Returns each such address with that page's fingerprint. A holding page with words seen at only one address isn't caught.
  */
 function standIns(pagesFetched) {
   const seen = new Map();
+  const empty = [];
   for (const [url, page] of pagesFetched) {
-    const text = fetched(page) ? pageText(page.html) : "";
+    if (!fetched(page)) continue;
+    const text = pageText(page.html);
+    if (!text) empty.push([url, simhash(text)]);
     if (!text || text.split(" ").length > STAND_IN_WORDS || pageFigures(page.html).length || pageDocuments(page.html, url).length) continue;
     const { hostname, pathname } = new URL(url);
     const key = `${hostname} ${text}`;
     seen.set(key, [...(seen.get(key) ?? []), { url, pathname, fp: simhash(text) }]);
   }
-  return new Map([...seen.values()].filter((same) => new Set(same.map(({ pathname }) => pathname)).size > 1).flat().map(({ url, fp }) => [url, fp]));
+  const repeated = [...seen.values()].filter((same) => new Set(same.map(({ pathname }) => pathname)).size > 1).flat();
+  return new Map([...empty, ...repeated.map(({ url, fp }) => [url, fp])]);
 }
 
 const fetched = (page) => page?.status >= 200 && page.status < 300 && Boolean(page.html?.trim());
