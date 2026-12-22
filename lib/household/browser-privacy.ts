@@ -202,7 +202,8 @@ async function clearSavedChoices() {
   if (marked === "marked") await records.forgetDevice();
   if (owner() !== CLEARING) throw new Error("Account changed");
   for (const key of savedKeys(records)) window.localStorage.removeItem(key);
-  // The last adult's backup date (lib/household/storage-keep.ts) goes with their choices.
+  // The last adult's backup date (lib/household/storage-keep.ts) goes with their choices. The plan-here mark stays:
+  // this clear was on purpose, so no adult is later told their plan has gone.
   window.localStorage.removeItem("keepwise:backup-at:v1");
   // Answers never saved to this browser live in this tab's memory. They belong to the last adult too.
   records.restoreTemporaryAnswers(null);

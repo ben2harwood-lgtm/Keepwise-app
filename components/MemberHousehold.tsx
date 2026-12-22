@@ -87,7 +87,7 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
     try {
       const current = readBackup(schema);
       await downloadBackup(current, schema);
-      recordBackup(new Date().toISOString().slice(0, 10));
+      recordBackup(todayLocal());
       setBackup(current);
       setMessage("Download prepared from your saved choices.");
     } catch { setMessage("Could not download valid saved choices. Nothing was changed."); }

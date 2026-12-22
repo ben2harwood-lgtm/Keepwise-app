@@ -5,6 +5,7 @@
  * - the plan has gone from a browser the server remembers it in: say so, and point to the backup restore;
  * - in a Safari tab with a saved plan: say what Safari does, and when this adult last downloaded a backup here.
  * Nothing is restored from here. Restoring stays on the household page, where it asks first.
+ * Neither note shows in the KeepWise app or a Home Screen web app (safariTab is false there).
  */
 import React, { useEffect, useState } from "react";
 import NextLink from "next/link";
@@ -13,7 +14,7 @@ import { emptyBackup } from "../../lib/member/state";
 import type { MemberSchema } from "../../lib/member/types";
 import { checkMember } from "../../lib/household/browser-privacy";
 import { approved } from "../../lib/household/copy";
-import { keepStorage, lastBackup, safariTab, serverRemembersPlan } from "../../lib/household/storage-keep";
+import { keepStorage, lastBackup, notePlanHere, planHereNoted, safariTab, serverRemembersPlan } from "../../lib/household/storage-keep";
 
 type View = { kind: "none" } | { kind: "gone" } | { kind: "safari"; on: string | null };
 
@@ -23,8 +24,13 @@ function planSaved(schema: MemberSchema): boolean | null {
   catch { return null; }
 }
 
-export function storageView(saved: boolean | null, remembered: boolean, safari: boolean, on: string | null): View {
-  if (saved === false && remembered) return { kind: "gone" };
+/**
+ * "Gone" needs all four: nothing saved here, the server remembers a plan in this browser for this adult, the plan-here
+ * mark has gone too (a wipe, not a deliberate clear), and a Safari tab (where the rule applies; clearing site data
+ * elsewhere also removes the cookie).
+ */
+export function storageView(saved: boolean | null, remembered: boolean, safari: boolean, on: string | null, noted = true): View {
+  if (saved === false && remembered && !noted && safari) return { kind: "gone" };
   if (saved === true && safari) return { kind: "safari", on };
   return { kind: "none" };
 }
@@ -33,7 +39,8 @@ let marking = false;
 async function markKept(mark: () => Promise<boolean>) {
   if (marking || serverRemembersPlan()) return;
   marking = true;
-  try { await mark(); } catch { /* A missed mark only means no restore note later. */ }
+  // A failed mark is tried again on the next change; a missed one only means no note later.
+  try { await mark(); } catch { /* Not marked. */ } finally { marking = false; }
 }
 
 function dayText(on: string) {
@@ -48,24 +55,29 @@ export function StorageNotice({ baseSchema, markKept: mark, restoreHref = "/libr
   useEffect(() => {
     const update = () => {
       try { checkMember(); } catch { setView({ kind: "none" }); return; }
+      if (!approved("storage")) { setView({ kind: "none" }); return; }
       const saved = planSaved(baseSchema);
-      if (saved) { keepStorage(); if (approved("storage")) void markKept(mark); }
-      setView(storageView(saved, serverRemembersPlan(), safariTab(), lastBackup()));
+      const noted = planHereNoted();
+      if (saved) { notePlanHere(); keepStorage(); void markKept(mark); }
+      setView(storageView(saved, serverRemembersPlan(), safariTab(), lastBackup(), noted));
     };
     update();
+    // Another tab may save or restore a plan while this one shows a note: never leave a stale "gone" up.
+    const other = (event: StorageEvent) => { if (event.key === null || event.key.startsWith("member:") || event.key.includes("keepwise")) update(); };
     window.addEventListener(MEMBER_CHANGE_EVENT, update);
-    return () => window.removeEventListener(MEMBER_CHANGE_EVENT, update);
+    window.addEventListener("storage", other);
+    return () => { window.removeEventListener(MEMBER_CHANGE_EVENT, update); window.removeEventListener("storage", other); };
   }, [baseSchema, mark]);
   if (!approved("storage") || view.kind === "none") return null;
   if (view.kind === "gone") return <div className="kw-glass no-print" role="status" data-storage-notice="gone">
     <p><strong>Your saved household plan is no longer in this browser.</strong></p>
-    <p>Safari deletes what a website keeps in the browser after seven days of using Safari without visiting that site. Clearing website data does the same.</p>
+    <p>Safari can delete what a website keeps in the browser after seven days of using Safari without using that site.</p>
     <p>If you downloaded a backup, you can restore it under Download and restore. <NextLink prefetch={false} href={restoreHref}>Go to Download and restore</NextLink></p>
   </div>;
   return <div className="no-print" data-storage-notice="safari">
-    <p>In Safari, your saved plan can be deleted if you don’t open KeepWise for a week of using Safari. A downloaded backup keeps a copy.{" "}
+    <p>In Safari, your saved plan can be deleted if you don’t open KeepWise for a week of using Safari. A downloaded backup keeps a copy of your household choices.{" "}
       {view.on ? <>Your last backup download here was on {dayText(view.on)}.</> : <>No backup has been downloaded in this browser yet.</>}{" "}
       <NextLink prefetch={false} href={restoreHref}>Go to Download and restore</NextLink></p>
-    <p>A KeepWise icon on your Home Screen keeps its own count of days, so opening KeepWise from there should avoid this.</p>
+    <p>KeepWise added to your Home Screen keeps its own saved copy, which this rule isn’t expected to clear. It starts empty, so restore a backup there first.</p>
   </div>;
 }

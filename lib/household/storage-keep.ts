@@ -9,10 +9,25 @@ import { isStoreApp } from "../store-app";
 /** When this adult last downloaded a backup in this browser. Owner-bound, so another adult never sees it. */
 export const BACKUP_AT_KEY = "keepwise:backup-at:v1";
 
-/** Ask the browser to keep this site's storage. Safari grants it mainly to Home Screen web apps; elsewhere harmless. */
+/**
+ * Set beside the saved plan. A Safari wipe removes it with the plan; a deliberate clear (Clear everything, clearing
+ * only the map, unticking, another adult signing in) leaves it. So "the plan has gone" is said only when it is missing.
+ */
+export const PLAN_HERE_KEY = "keepwise:plan-here:v1";
+export function notePlanHere(): void {
+  try { window.localStorage.setItem(PLAN_HERE_KEY, "1"); } catch { /* Storage blocked. */ }
+}
+export function planHereNoted(): boolean {
+  try { return window.localStorage.getItem(PLAN_HERE_KEY) !== null; } catch { return true; }
+}
+
+/**
+ * Ask the browser to keep this site's storage. Only where Safari's rule applies (a Safari tab) or a Home Screen web
+ * app: other browsers may show a permission prompt for it.
+ */
 let asked = false;
-export function keepStorage(): void {
-  if (asked) return;
+export function keepStorage(userAgent = navigator.userAgent, standalone = isStandalone()): void {
+  if (asked || !(standalone || safariTab(userAgent, standalone))) return;
   asked = true;
   try { void navigator.storage?.persist?.().catch(() => false); } catch { /* Not offered: nothing to ask. */ }
 }
@@ -24,12 +39,13 @@ export function keepStorage(): void {
 export function safariTab(userAgent = navigator.userAgent, standalone = isStandalone()): boolean {
   if (standalone || isStoreApp(userAgent)) return false;
   if (!/Safari\//.test(userAgent) || !/AppleWebKit\//.test(userAgent)) return false;
-  return !/(Chrome|Chromium|CriOS|FxiOS|EdgiOS|Edg|OPR|OPiOS|SamsungBrowser|Android)\b/.test(userAgent);
+  // The Google app and DuckDuckGo show the same user agent shape as Safari but keep their own storage counts.
+  return !/(Chrome|Chromium|CriOS|FxiOS|EdgiOS|Edg|OPR|OPiOS|SamsungBrowser|Android|GSA|DuckDuckGo|Ddg)\b/.test(userAgent);
 }
 function isStandalone(): boolean {
   try {
     return (navigator as Navigator & { standalone?: boolean }).standalone === true ||
-      window.matchMedia?.("(display-mode: standalone)").matches === true;
+      ["standalone", "fullscreen", "minimal-ui"].some((mode) => window.matchMedia?.(`(display-mode: ${mode})`).matches === true);
   } catch { return false; }
 }
 

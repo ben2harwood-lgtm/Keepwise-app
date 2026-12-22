@@ -40478,7 +40478,7 @@
     },
     {
       "id": "CLM-3878",
-      "wording": "Safari deletes what a website keeps in the browser after seven days of using Safari without visiting that site. Clearing website data does the same.",
+      "wording": "Safari can delete what a website keeps in the browser after seven days of using Safari without using that site.",
       "sources": [
         "components/household/StorageNotice.tsx"
       ],
@@ -40532,7 +40532,7 @@
     },
     {
       "id": "CLM-3881",
-      "wording": "In Safari, your saved plan can be deleted if you don’t open KeepWise for a week of using Safari. A downloaded backup keeps a copy.",
+      "wording": "In Safari, your saved plan can be deleted if you don’t open KeepWise for a week of using Safari. A downloaded backup keeps a copy of your household choices.",
       "sources": [
         "components/household/StorageNotice.tsx"
       ],
@@ -40586,7 +40586,7 @@
     },
     {
       "id": "CLM-3884",
-      "wording": "A KeepWise icon on your Home Screen keeps its own count of days, so opening KeepWise from there should avoid this.",
+      "wording": "KeepWise added to your Home Screen keeps its own saved copy, which this rule isn’t expected to clear. It starts empty, so restore a backup there first.",
       "sources": [
         "components/household/StorageNotice.tsx"
       ],
@@ -40604,7 +40604,7 @@
     },
     {
       "id": "CLM-3885",
-      "wording": "Safari deletes what a website keeps in the browser after seven days of using Safari without visiting that site, so a plan saved in Safari can disappear if you don’t open KeepWise for a while. If you download a backup, you can restore it.",
+      "wording": "Safari can delete what a website keeps in the browser after seven days of using Safari without using that site, so a plan saved in Safari can disappear if you don’t open KeepWise for a while. If you download a backup, you can restore it.",
       "sources": [
         "app/privacy/page.tsx"
       ],
@@ -40621,7 +40621,7 @@
     },
     {
       "id": "CLM-3886",
-      "wording": "Once you save a plan, one more cookie remembers for up to a year that this browser holds a saved plan for your account, so we can tell you if it disappears. It holds no part of the plan. Signing out or clearing everything saved removes it.",
+      "wording": "Once you save a plan, one more cookie remembers for up to a year that this browser holds a saved plan for your account, so we can tell you if it disappears. It holds no part of the plan. Signing out removes it, and so does clearing everything saved while you are online.",
       "sources": [
         "app/privacy/page.tsx"
       ],

@@ -27,7 +27,7 @@ import { PLAN_KEPT_COOKIE, planKeptTag } from "../../lib/household/plan-kept-coo
 import { forgetPlanKept, markPlanKept } from "../../lib/household/plan-kept";
 import { browserSession } from "../../lib/household/browser-session";
 import { clearSession } from "../../lib/auth/policy";
-import { BACKUP_AT_KEY, lastBackup, recordBackup, safariTab, serverRemembersPlan } from "../../lib/household/storage-keep";
+import { BACKUP_AT_KEY, keepStorage, lastBackup, notePlanHere, PLAN_HERE_KEY, planHereNoted, recordBackup, safariTab, serverRemembersPlan } from "../../lib/household/storage-keep";
 import { StorageNotice, storageView } from "../../components/household/StorageNotice";
 import { SESSION_COOKIE } from "../../lib/auth/renewal";
 
@@ -48,23 +48,50 @@ afterEach(() => { vi.unstubAllEnvs(); });
 
 describe("which browsers get the Safari note", () => {
   it.each([[IPHONE_SAFARI, true], [MAC_SAFARI, true], [IPHONE_CHROME, false], [IPHONE_FIREFOX, false],
-    [DESKTOP_CHROME, false], [ANDROID_CHROME, false], [MAC_EDGE, false], [IPHONE_SAFARI + " KeepWiseApp/1 (ios)", false]])(
+    [DESKTOP_CHROME, false], [ANDROID_CHROME, false], [MAC_EDGE, false], [IPHONE_SAFARI + " KeepWiseApp/1 (ios)", false],
+    [IPHONE_SAFARI.replace("Mobile/15E148", "GSA/350.0.0 Mobile/15E148"), false], [IPHONE_SAFARI + " Ddg/18.2", false]])(
     "%s", (ua, safari) => expect(safariTab(ua, false)).toBe(safari));
   it("never in a Home Screen web app", () => expect(safariTab(IPHONE_SAFARI, true)).toBe(false));
 });
 
 describe("what the notice shows", () => {
-  it("says the plan has gone only when the browser is empty and the server remembers a plan here", () => {
-    expect(storageView(false, true, false, null)).toEqual({ kind: "gone" });
-    expect(storageView(false, false, true, null)).toEqual({ kind: "none" });
+  it("says the plan has gone only after a wipe in a Safari tab, never after a deliberate clear", () => {
+    // Wiped: nothing saved, the server remembers a plan here, and the plan-here mark went with it.
+    expect(storageView(false, true, true, null, false)).toEqual({ kind: "gone" });
+    // A deliberate clear (Clear everything, the map only, unticking, another adult) leaves the mark.
+    expect(storageView(false, true, true, null, true)).toEqual({ kind: "none" });
+    // Not a Safari tab (another browser, the app, a Home Screen app): the seven-day rule isn't the reason.
+    expect(storageView(false, true, false, null, false)).toEqual({ kind: "none" });
+    expect(storageView(false, false, true, null, false)).toEqual({ kind: "none" });
     // Unreadable choices are not an empty browser: never invite a restore over them.
-    expect(storageView(null, true, true, null)).toEqual({ kind: "none" });
+    expect(storageView(null, true, true, null, false)).toEqual({ kind: "none" });
     expect(storageView(true, true, false, null)).toEqual({ kind: "none" });
     expect(storageView(true, true, true, "2026-12-20")).toEqual({ kind: "safari", on: "2026-12-20" });
   });
   it("renders nothing before the storage wording is approved", () => {
     vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,child");
     expect(renderToStaticMarkup(<StorageNotice baseSchema={{} as never} markKept={markPlanKept} />)).toBe("");
+  });
+});
+
+describe("asking the browser to keep storage", () => {
+  it("asks only in a Safari tab or Home Screen app, once", () => {
+    const persist = vi.fn(async () => true);
+    vi.stubGlobal("navigator", { storage: { persist }, userAgent: DESKTOP_CHROME });
+    keepStorage(DESKTOP_CHROME, false);
+    expect(persist).not.toHaveBeenCalled();
+    keepStorage(IPHONE_SAFARI, false);
+    keepStorage(IPHONE_SAFARI, false);
+    expect(persist).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("plan-here mark", () => {
+  it("is a bare yes, set beside a saved plan", () => {
+    expect(planHereNoted()).toBe(false);
+    notePlanHere();
+    expect(planHereNoted()).toBe(true);
+    expect(window.localStorage.getItem(PLAN_HERE_KEY)).toBe("1");
   });
 });
 
