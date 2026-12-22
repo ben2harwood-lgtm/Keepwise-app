@@ -13210,10 +13210,10 @@
       "sources": ["29_Masterclass_Scripts.md"],
       "surfaces": ["Parent masterclass scripts (recorded, not yet published)"],
       "kind": "boundary",
-      "evidence": "Kept from the earlier line after the bank step; follows the approved bank line CLM-8305 word for word. /emergency: 'Then report it: Report Fraud (formerly Action Fraud)'. Aligned 22 Dec 2026 to PR 374.",
+      "evidence": "Withdrawn 22 Dec 2026 after review: the scripts now name the routes by nation, using the reporting line on /emergency (PR 374) word for word: Then report it: Report Fraud (formerly Action Fraud) · 0300 123 2040 (England, Wales, Northern Ireland). In Scotland, report to Police Scotland on 101. That line renders on /emergency, so it is not held again here as a pending claim.",
       "scope": "Masterclass ages 15 to 16, Part 3 scams section, and ages 17 to 18, 'If you have paid or shared your details'.",
       "owner": "KW-EDU-M1",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, the /emergency routing or the ruled callback order changes."
     },
     {
@@ -13242,11 +13242,11 @@
     },
     {
       "id": "CLM-9446",
-      "wording": "Hanging up, then ringing a number you already have, breaks the scammer's hold.",
+      "wording": "Hanging up, then ringing a number you already have from a different phone if you can, breaks the scammer's hold.",
       "sources": ["29_Masterclass_Scripts.md"],
       "surfaces": ["Parent masterclass scripts (recorded, not yet published)"],
       "kind": "boundary",
-      "evidence": "Aligned 22 Dec 2026 to the approved 21 Dec emergency wording (PR 374). The bank lines that follow are word for word approved claims CLM-8309, CLM-8322 and CLM-8310 (and CLM-8305 for money sent or details shared); the landline wait appears only where a scammer phoned. The old 'wait five minutes' line is gone.",
+      "evidence": "Aligned 22 Dec 2026 to the approved 21 Dec emergency wording (PR 374). Reworded 22 Dec 2026 after review so the call back is from a different phone if you can. The bank lines that follow are word for word approved claims CLM-8309, CLM-8322 and CLM-8310 (and CLM-8305 for money sent or details shared); the landline wait appears only where a scammer phoned. The old 'wait five minutes' line is gone.",
       "scope": "Masterclass ages 15 to 16, Recall 3.1 answer explanation.",
       "owner": "KW-EDU-M1",
       "status": "pending-ben",
