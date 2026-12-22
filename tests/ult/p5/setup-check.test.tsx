@@ -14,7 +14,7 @@ import {
 describe("ULT-P5 Set-up check", () => {
   it("registers a dark adult capability and keeps the file chooser behind consent", () => {
     expect(parseCapabilityManifest(manifest)).toMatchObject({
-      id: "KW027", slug: "dns-check", reviewStatus: "draft", release: "dark", audience: ["adult"],
+      id: "KW027", slug: "dns-check", reviewStatus: "withdrawn", release: "dark", audience: ["adult"],
     });
     const html = renderToStaticMarkup(<DnsCheckScreen />);
     expect(html).toContain("I agree to continue locally");

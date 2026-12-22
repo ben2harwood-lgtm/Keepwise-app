@@ -5,7 +5,7 @@ const consultedOn = "2026-11-27";
 type Guide = { id: string; label: string; href: string; consultedOn: string };
 
 const appleTransfer: Guide = {
-  id: "handover-apple-transfer",
+  id: "src-apple-transfer-recovery-order",
   label: "Apple guidance for transferring or recycling an iPhone or iPad",
   href: "https://support.apple.com/en-gb/109511",
   consultedOn,

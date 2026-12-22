@@ -12,7 +12,8 @@ export const manifest = {
   evidenceMethod: "The downloaded file uses the adult's selected date.",
   limitations: ["Open the file in your own calendar app to add the event and choose any alert."],
   sourceIds: [],
-  reviewStatus: "draft",
+  // Withdrawn 21 Dec 2026 (focused release): replaced by CalendarReminderButton (ui/button.tsx) inside household-home, household-coordination and the household check-in.
+  reviewStatus: "withdrawn",
   release: "dark",
   dependencies: ["KW001"],
   supportOwner: "Household programme",

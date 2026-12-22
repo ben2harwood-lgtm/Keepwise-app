@@ -6,6 +6,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 // Digests render only once Ben approves their register entry (lib/research/briefs.ts). Page tests switch approval on.
 const approval = vi.hoisted(() => ({ all: false }));
+// The watcher raises real rechecks in this file. Tests that need one pass their own.
+vi.mock("../../content/watch/rechecks.json", () => ({ default: { rechecks: [] } }));
 vi.mock("../../lib/research/briefs", async (orig) => {
   const m = await orig<typeof import("../../lib/research/briefs")>();
   const lib = await import("../../lib/research/library");

@@ -1,4 +1,4 @@
-import matter from "gray-matter";
+import { parseFrontmatter } from "./frontmatter";
 import { contentHash } from "./blocks/publish";
 import { assetCurrentness, type DerivedAsset, type VersionEvidence } from "./derived-assets";
 
@@ -15,7 +15,7 @@ export interface LocaleInput {
 export function resolveLocale({ source, candidate }: LocaleInput, requested: string) {
   const fallback = {
     lang: SOURCE_LOCALE,
-    text: source ? matter(source.raw).content : "",
+    text: source ? parseFrontmatter(source.raw).content : "",
     notice: "",
   };
   if (!fallback.text.trim()) return { ...fallback, text: "", notice: "Source content is unavailable." };

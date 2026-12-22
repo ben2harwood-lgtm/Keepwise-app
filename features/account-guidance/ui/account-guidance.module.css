@@ -1,0 +1,9 @@
+.field {
+  display: grid;
+  gap: var(--kw-space-2);
+  margin-block: var(--kw-space-3);
+}
+
+.select {
+  max-inline-size: 26rem;
+}

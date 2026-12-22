@@ -11,7 +11,7 @@ export const manifest = {
   requiredPermissions: [],
   evidenceMethod: "Displays choices and local dates recorded by the adult using this browser.",
   limitations: ["Roles organise responsibilities in this browser. They grant no account or device access."],
-  sourceIds: [],
+  sourceIds: ["SRC-01-NSPCC-TALK", "SRC-01-NCSC"],
   reviewStatus: "draft",
   release: "dark",
   dependencies: ["KW001", "KW006"],

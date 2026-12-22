@@ -1,6 +1,7 @@
 import { integer, list, nullable, oneOf, readRecord, validDay } from "../../contracts/primitives";
 import type { TaskAction } from "../../contracts/task";
 import { ACTIONS, EVENTS, FOCUSES, type ActionId, type Focus, type LifeEvent } from "./journeys";
+import { RECHECK_GOAL_IDS, type RecheckGoal } from "./recheck";
 
 /** Who marked it complete, as the adult reports it. Never a name: a fixed role only. */
 export const CONFIRMED_BY = { you: "you", "another-adult": "another adult in your household" } as const;
@@ -30,6 +31,8 @@ export type HouseholdHomeState = {
   assignments?: Assignment[];
   /** Review dates. A confirmed action whose review date has arrived needs a recheck. */
   reviews?: Review[];
+  /** What the adult chose to look at in the recheck session. */
+  recheckGoals?: RecheckGoal[];
 };
 
 const lifeEvents = Object.keys(EVENTS) as LifeEvent[];
@@ -68,10 +71,12 @@ export function readSlice(value: unknown): HouseholdHomeState | null {
     order: actionList,
     assignments: list(isAssignment, taskIds.length),
     reviews: list(isReview, taskIds.length),
-  }, ["skipped", "order", "assignments", "reviews"]);
+    recheckGoals: list(oneOf(RECHECK_GOAL_IDS), RECHECK_GOAL_IDS.length),
+  }, ["skipped", "order", "assignments", "reviews", "recheckGoals"]);
   if (!home) return null;
   return unique(home.confirmations.map(({ id }) => id)) && unique(home.skipped ?? []) && unique(home.order ?? [])
     && unique((home.assignments ?? []).map(({ id }) => id)) && unique((home.reviews ?? []).map(({ id }) => id))
+    && unique(home.recheckGoals ?? [])
     ? home : null;
 }
 

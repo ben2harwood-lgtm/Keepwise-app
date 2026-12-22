@@ -12,7 +12,8 @@ export const manifest = {
   evidenceMethod: "A fictional next-action example and the current route configuration.",
   limitations: ["The example runs with fictional choices and device details. Hosted availability and testing require separate evidence."],
   sourceIds: [],
-  reviewStatus: "draft",
+  // Withdrawn 21 Dec 2026 (focused release): replaced by household-home (KW001), as its sample-household mode.
+  reviewStatus: "withdrawn",
   release: "dark",
   dependencies: ["KW001"],
   supportOwner: "KeepWise",
