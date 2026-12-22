@@ -4,7 +4,7 @@ import { companyDisclosure, stubCompany } from "../helpers/company";
 import { senderSettings, resendSender, SendFailed, optInEmailsReady, type EmailMessage, type EmailSender } from "../../lib/notices/provider";
 import { readUnsubscribe, unsubscribeQuery, unsubscribeToken } from "../../lib/notices/tokens";
 import { ukQuarter, ukWeek, startOfUkDay } from "../../lib/notices/periods";
-import { coolingOffNotice, checkInReminder, purchaseConfirmation, radarEmail, renewalReminder, followingRenewal, MEMBERSHIP_INCLUDES, START_NOW_WORDINGS } from "../../lib/notices/templates";
+import { acknowledgement, coolingOffNotice, checkInReminder, purchaseConfirmation, radarEmail, renewalReminder, followingRenewal, MEMBERSHIP_INCLUDES, START_NOW_WORDINGS } from "../../lib/notices/templates";
 import { START_NOW_DECEMBER, START_NOW_JANUARY, START_NOW_VERSIONS } from "../../lib/checkout";
 const START_NOW_LABEL = START_NOW_DECEMBER.label; const START_NOW_WORDING_VERSION = START_NOW_DECEMBER.version;
 import { readFileSync } from "node:fs";
@@ -228,6 +228,7 @@ describe("email words", () => {
       expect(body).toContain("If the payment goes through while we end your membership, we automatically refund the full £99 to your card.");
       expect(body).toContain("If you have already paid by the time you open your account");
     }
+    expect(r.text).toMatch(/If you see neither button, email .+ and tell us you want to cancel\./);
     expect(r.text).not.toContain("nothing more is taken");
     expect(r.text).toContain('choose "Refund this payment" next to it on your account page within 14 days of the day it is taken');
     expect(r.text).not.toContain("choose \"Refund this payment\" next to this renewal");
@@ -664,6 +665,7 @@ describe("notices job", () => {
       expect(body.toLowerCase()).toContain(payment);
       if (action === "refund") {
         expect(body).toContain("5 to 10 working days");
+        expect(body).not.toContain("Family Plus");
         expect(body).toContain("you asked us to cancel with a full refund");
       }
       if (action === "end-now") {
@@ -677,6 +679,11 @@ describe("notices job", () => {
     expect(calls).toContainEqual({ name: "kwn_claim", args: expect.objectContaining({
       adult: USER, what: "acknowledgement", send_key: row.key,
     }) });
+  });
+  it("mentions Family Plus only when the refund could be for an upgrade", () => {
+    const text = (pence: number) => acknowledgement({ action: "refund", endsAt: new Date("2027-06-30T12:00:00Z"), pastDue: false, amountPence: pence }).text;
+    expect(text(13607)).toContain("The one exception is a refund for a Family Plus upgrade");
+    for (const plan of ["family-year", "family-month", "plus-year"] as const) expect(text(expectedPence(plan))).not.toContain("Family Plus upgrade");
   });
   it("a dry run counts and sends nothing", async () => {
     const { db, calls } = fakeDb({ renewals: [renewalRow(1)] });

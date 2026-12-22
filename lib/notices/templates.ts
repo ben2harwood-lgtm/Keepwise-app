@@ -6,7 +6,7 @@
  * how to cancel) come first and stand out; no household content, ever (the household plan stays on
  * the family's own device); no tracking pixels or tracked links.
  */
-import { gbpPence, plans, type Plan } from "../pricing";
+import { expectedPence, gbpPence, plans, type Plan } from "../pricing";
 import { legal, libraryRequirements, paymentMethod, sellerDisclosure, supplyLimits, syncLive } from "../legal";
 import { followingRenewal, cancelDeadlines, underDmcc, startOfUkDay, DMCC_SUBSCRIPTIONS_START } from "../billing/subscription";
 import { ukDate } from "../billing/uk-days.mjs";
@@ -165,7 +165,7 @@ export function coolingOffNotice(f: CoolingOffFacts): Rendered {
   body.push(
     { p: f.paidAt
       ? 'To cancel, open your account page and choose "Refund this payment" next to this renewal. It takes one step.'
-      : 'To cancel this renewal, open your account page. If the payment has failed, choose "End now". This ends your membership straight away and stops future renewals, and you no longer owe this payment. If the payment has gone through, choose "Refund this payment" instead.' },
+      : `To cancel this renewal, open your account page. If the payment has failed, choose "End now". This ends your membership straight away and stops future renewals, and you no longer owe this payment. If the payment has gone through, choose "Refund this payment" instead. If you see neither button, email ${legal.supportEmail} and tell us you want to cancel.` },
     { link: `${f.origin}/account`, label: "Open your account" },
   );
   if (f.paidAt) {
@@ -348,8 +348,10 @@ export function acknowledgement(f: {
   }
   if (f.action === "refund") {
     if (f.amountPence === null) throw new Error("notices_refund_amount");
+    // An upgrade payment is the Plus price less a credit, so a whole plan price can't be one.
+    const maybeUpgrade = !(Object.keys(plans) as Plan[]).some(plan => expectedPence(plan) === f.amountPence);
     return render("KeepWise: your cancellation and refund", "We received your cancellation", [
-      { p: `On ${day} you asked us to cancel with a full refund of ${gbpPence(f.amountPence)} to the card you paid with. Your membership contract ended on that day and will not renew. The one exception is a refund for a Family Plus upgrade: your account page shows whether your Family membership carries on.`, strong: true },
+      { p: `On ${day} you asked us to cancel with a full refund of ${gbpPence(f.amountPence)} to the card you paid with. Your membership contract ended on that day and will not renew.${maybeUpgrade ? " The one exception is a refund for a Family Plus upgrade: your account page shows whether your Family membership carries on." : ""}`, strong: true },
       { p: `This confirms your request. Once issued, refunds usually take 5 to 10 working days to arrive. No future renewal payments are due.` },
     ], foot);
   }
