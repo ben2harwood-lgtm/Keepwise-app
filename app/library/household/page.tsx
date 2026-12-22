@@ -27,7 +27,7 @@ export default async function HouseholdPage() {
     <HouseholdApp baseSchema={schema} syncOn={syncOn} syncPaused={syncPaused()} corrections={shouldServe("/trust/corrections", process.env.LAUNCH_ALL)}
       childCard={childCardShown()} />
     {recheck && <YearlyRecheckCard baseSchema={schema} changed={recheck.changed} email={recheck.email} />}
-    <h2 style={{ marginTop: "var(--kw-space-8)" }}>Everything else saved in this browser</h2>
+    <h2 id="backup" style={{ marginTop: "var(--kw-space-8)" }}>Everything else saved in this browser</h2>
     <HouseholdWithSlices schema={schema} facts={{ apps, pairings, steps }} courses={courses} tools={tools} />
   </MemberFrame>;
 }

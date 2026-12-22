@@ -1,0 +1,122 @@
+import React from "react";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { renderToStaticMarkup } from "react-dom/server";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { ALL_MENU_ITEMS, MENU_SECTIONS, forHousehold, memberMenu, currentItem, type MenuSwitches } from "../../lib/member/menu";
+import { dashboardApprovals } from "../../lib/household/approval.mjs";
+import { servedPath } from "../../lib/release";
+import { getCapability } from "../../features/_shell";
+import { claims } from "../../content/claims/register.json";
+
+const access = vi.hoisted(() => vi.fn(async () => true));
+vi.mock("../../lib/guard", () => ({ canAccessLibrary: access }));
+vi.mock("next/navigation", () => ({ usePathname: () => "/library/courses" }));
+
+afterEach(() => { vi.unstubAllEnvs(); access.mockClear(); });
+
+const everything: MenuSwitches = { served: () => true, approved: () => true, featureOpen: () => true };
+const ids = (menu: ReturnType<typeof memberMenu>) => menu.sections.map(s => [s.id, s.items.map(i => i.id)]);
+const anyHome = { known: true, map: true, child: true };
+
+/** Release values from every capability manifest on this branch. */
+const manifests = readdirSync("features").filter(slug => existsSync(`features/${slug}/manifest.ts`))
+  .map(slug => ({ slug, release: readFileSync(`features/${slug}/manifest.ts`, "utf8").match(/release:\s*"(\w+)"/)?.[1] }));
+
+describe("member side menu", () => {
+  it("hides a heading with nothing under it for this family", () => {
+    const learnOff = memberMenu({ ...everything, served: href => !href.startsWith("/library/courses") && !href.startsWith("/library/programmes") && !href.startsWith("/library/practice") && !href.startsWith("/library/platforms") });
+    expect(learnOff.sections.map(s => s.id)).toEqual(["family", "check", "reviews"]);
+    // Before the household is read, family-specific items wait; a section left empty by that is hidden too.
+    const onlyNeeds = { top: [], today: null, sections: [{ id: "reviews" as const, title: "Reviews", items: [MENU_SECTIONS[3].items[0]] }] };
+    expect(forHousehold(onlyNeeds, { known: false, map: false, child: false }).sections).toEqual([]);
+    expect(forHousehold(onlyNeeds, anyHome).sections).toHaveLength(1);
+    // A home with no children: no phone times or carer brief, but the code word and the copy stay.
+    const noKids = forHousehold(memberMenu(everything), { known: true, map: true, child: false });
+    expect(ids(noKids)[0]).toEqual(["family", ["code", "copy"]]);
+    // No map yet: no check-in to open.
+    expect(ids(forHousehold(memberMenu(everything), { known: true, map: false, child: false }))[3]).toEqual(["reviews", ["changed"]]);
+    const all = forHousehold(memberMenu(everything), anyHome);
+    expect(all.sections.every(s => s.items.length > 0)).toBe(true);
+    expect(JSON.stringify(all)).not.toMatch(/coming soon/i);
+  });
+
+  it("puts Something's happened at the top and first in Check only while it is open", () => {
+    const shut = memberMenu({ ...everything, featureOpen: () => false });
+    expect(shut.top.map(i => i.id)).toEqual(["account"]);
+    expect(shut.sections.find(s => s.id === "check")!.items.map(i => i.id)).toEqual(["official"]);
+    const open = memberMenu(everything);
+    expect(open.top.map(i => i.id)).toEqual(["happened", "account"]);
+    expect(open.sections.find(s => s.id === "check")!.items[0].id).toBe("happened");
+  });
+
+  it("marks only the page itself as current, never a part of a page", () => {
+    expect(currentItem("/library", "/library/")).toBe(true);
+    expect(currentItem("/library", "/library/courses")).toBe(false);
+    expect(currentItem("/library/household#routines", "/library/household")).toBe(false);
+  });
+
+  it("never links to a switched-off feature, a closed group or a page that isn't served (release r1, as built)", () => {
+    vi.stubEnv("KEEPWISE_RELEASE", "r1");
+    const open = dashboardApprovals().split(",").filter(Boolean);
+    const menu = forHousehold(memberMenu({
+      served: href => !!servedPath(href), approved: group => open.includes(group), featureOpen: slug => !!getCapability(slug, false),
+    }), anyHome);
+    const shown = [...menu.top, ...(menu.today ? [menu.today] : []), ...menu.sections.flatMap(s => s.items)];
+    expect(shown.length).toBeGreaterThan(0);
+    for (const item of shown) {
+      expect(servedPath(item.href), item.href).toBeDefined();
+      if (item.group) expect(open, item.id).toContain(item.group);
+      if (item.feature) expect(manifests.find(m => m.slug === item.feature)?.release, item.id).toBe("enabled");
+      // The page exists on this branch.
+      const path = item.href.split(/[?#]/, 1)[0];
+      expect(existsSync(`app${path}/page.tsx`) || /^\/library\/x\//.test(path), item.href).toBe(true);
+    }
+    for (const { slug, release } of manifests) if (release !== "enabled")
+      expect(shown.map(i => i.href)).not.toContain(`/library/x/${slug}`);
+    // Today: the carer brief (w3-homes) and the capabilities are closed, so none of them shows.
+    expect(shown.map(i => i.id)).not.toEqual(expect.arrayContaining(["rules"]));
+    expect(shown.map(i => i.id)).not.toContain("happened");
+    expect(shown.map(i => i.id)).not.toContain("clean");
+  });
+
+  it("has every visible word in the register, in the menu group", () => {
+    const rows = claims.filter(c => c.owner === "KW-352/menu");
+    const words = rows.flatMap(c => [c.wording, ...(c.fixedParts ?? [])]);
+    for (const text of [...ALL_MENU_ITEMS.map(i => i.label), ...MENU_SECTIONS.map(s => s.title), "Dashboard menu", "Family dashboard", "Close the menu"])
+      expect(words, text).toContain(text);
+    expect(rows.every(c => c.status === "pending-ben")).toBe(true);
+    expect(dashboardApprovals()).not.toContain("menu");
+  });
+});
+
+describe("library layout", () => {
+  const page = <main className="section"><h1>Page</h1></main>;
+  const layout = async () => (await import("../../app/library/layout")).default({ children: page });
+  const shell = async () => (await import("../../components/member/MenuShell")).MenuShell;
+
+  it("with the menu group closed, members see exactly what they saw before", async () => {
+    vi.stubEnv("KEEPWISE_RELEASE", "r1");
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,child");
+    const html = renderToStaticMarkup(await layout());
+    expect(html).not.toMatch(/Dashboard menu|aria-label="Family dashboard"/);
+    // The page follows the emergency band directly, with no wrapper.
+    expect(html).toContain('</aside><main class="section"><h1>Page</h1></main>');
+    expect(access).not.toHaveBeenCalled();
+  });
+
+  it("with the group open, shows the menu only to someone who can open the library", async () => {
+    vi.stubEnv("KEEPWISE_RELEASE", "r1");
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,child,menu");
+    const MenuShell = await shell();
+    const parts = React.Children.toArray((await layout()).props.children) as React.ReactElement[];
+    expect(parts.some(part => part.type === MenuShell)).toBe(true);
+    const html = renderToStaticMarkup(await MenuShell({ children: page }));
+    expect(html).toContain('aria-label="Family dashboard"');
+    expect(html).toContain("Dashboard menu");
+    expect(html).toContain('aria-current="page"'); // /library/courses, from the mocked pathname
+    expect(html).toContain("<h1>Page</h1>");
+    expect(html).not.toContain("Something’s happened");
+    access.mockResolvedValueOnce(false);
+    expect(renderToStaticMarkup(await MenuShell({ children: page }))).toBe('<main class="section"><h1>Page</h1></main>');
+  });
+});

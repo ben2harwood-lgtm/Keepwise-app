@@ -43518,6 +43518,100 @@
       ]
     },
     {
+      "id": "CLM-3956",
+      "wording": "Close the menu",
+      "sources": [
+        "lib/member/menu.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/*"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/member/menu.ts (memberMenu, forHousehold), app/library/layout.tsx, lib/release.ts servedPath and features/_shell getCapability; tests/member/menu.test.tsx.",
+      "scope": "Member side menu. Served, open destinations only. The phone button that opens the member side menu, the menu's landmark label, its close button, and the links at its top.",
+      "owner": "KW-352/menu",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Dashboard menu",
+        "Family dashboard",
+        "Today",
+        "Your account"
+      ]
+    },
+    {
+      "id": "CLM-3957",
+      "wording": "Keep a copy of your plan",
+      "sources": [
+        "lib/member/menu.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/*"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/member/menu.ts (memberMenu, forHousehold), app/library/layout.tsx, lib/release.ts servedPath and features/_shell getCapability; tests/member/menu.test.tsx.",
+      "scope": "Member side menu. Served, open destinations only. Phone times and Our rules on paper show only for a household with a child on the map, and Our rules on paper only while the w3-homes group is open (the carer brief).",
+      "owner": "KW-352/menu",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "My family",
+        "Phone times",
+        "Family code word",
+        "Our rules on paper"
+      ]
+    },
+    {
+      "id": "CLM-3958",
+      "wording": "Step-by-step programmes",
+      "sources": [
+        "lib/member/menu.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/*"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/member/menu.ts (memberMenu, forHousehold), app/library/layout.tsx, lib/release.ts servedPath and features/_shell getCapability; tests/member/menu.test.tsx.",
+      "scope": "Member side menu. Served, open destinations only. Existing member pages that are on the launch list.",
+      "owner": "KW-352/menu",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Learn",
+        "Parent courses",
+        "Practise a conversation",
+        "App, device and console guides"
+      ]
+    },
+    {
+      "id": "CLM-3959",
+      "wording": "Clean up what’s public",
+      "sources": [
+        "lib/member/menu.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/*"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/member/menu.ts (memberMenu, forHousehold), app/library/layout.tsx, lib/release.ts servedPath and features/_shell getCapability; tests/member/menu.test.tsx.",
+      "scope": "Member side menu. Served, open destinations only. Find official help opens the existing /emergency page. Something’s happened (at the top of the menu and first in Check) and Clean up what’s public show only while their capability is open. Neither gives advice of its own. Reviews: Family check-in shows only once there is a household map; What’s changed opens the existing updates page.",
+      "owner": "KW-352/menu",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Check",
+        "Something’s happened",
+        "Find official help",
+        "Reviews",
+        "Family check-in",
+        "What’s changed"
+      ]
+    },
+    {
       "id": "CLM-2400",
       "wording": "Creators are meant to make clear when a post is an ad, with words like “ad” or “paid partnership”. Many do. Some don’t.",
       "sources": [

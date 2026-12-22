@@ -3,6 +3,8 @@ import styles from "./dashboard.module.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ClearSharedFragment } from "@/components/check-anything/ClearSharedFragment";
+import { approved } from "@/lib/household/copy";
+import { MenuShell } from "@/components/member/MenuShell";
 
 /**
  * Chrome for all /library/** routes. force-dynamic makes the subtree render per
@@ -31,7 +33,8 @@ export default function LibraryLayout({
           <Link href="/emergency">emergency signpost</Link>.
         </div>
       </aside>
-      {children}
+      {/* Closed, members see exactly what they saw before (the ten links above each page title stay). */}
+      {approved("menu") ? <MenuShell>{children}</MenuShell> : children}
       <SiteFooter />
     </>
   );
