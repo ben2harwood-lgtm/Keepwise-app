@@ -20,7 +20,28 @@ The sharing rows describe the enabled flow. The checker stays off in store build
 | Home screen that opens instantly and offline | yes | yes | `www/index.html` |
 | Share a screenshot or photo into the checker | `CheckThis` accepts one image | `SEND image/*` | `SharedImageInbox`, `ShareImage.java` |
 
-Planned next: Face ID / fingerprint lock for the household plan, widgets.
+## Household lock (A3, Tier 2, held for review)
+
+The existing in-repo Capacitor plugin `StoreRules` checks buying restrictions first, then checks
+`/library`, `/library/household*` and the online `/code-word` tool. The bundle also routes Next client
+transitions through document navigation. Only a native-held destination on the configured site can resume.
+Emergency contacts and home work without authentication. The home padlock opens the setting.
+Turning the setting off or back on requires device authentication.
+
+- iOS uses LocalAuthentication with device-owner policy. Android 11+ uses the platform BiometricPrompt
+  with strong biometrics or device credential. Android 8–10 use the system credential confirmation
+  because the platform cannot enforce that combination. No new SDK or external plugin.
+- With a device credential the plan lock defaults on. Without one the setting is off and the card is
+  unavailable. The app stores only the preference in UserDefaults (CA92.1) or private SharedPreferences.
+  The OS verifies the user. A session ends on cold start or after five minutes in the background.
+- The bundled family card requires a fresh unlock, even with the plan lock off. It shows the callback
+  rule from `components/free-tools/CallbackCard.tsx` and links online to the existing tool. The family
+  chooses its word aloud. There is no saved word in the household record or the website tool.
+- Before release check both platforms with synthetic data. Try denied, cancelled and successful prompts,
+  credential fallback, no credential, setting changes, cold start, direct and in-site navigation, Back,
+  switching away for 299 and 300 seconds on the dashboard and household page, and the app switcher image.
+  Verify that the card hides on leaving, and reach offline contacts from home and from the lock screen.
+  Hold CLM-8800 through CLM-8815 for Ben and require independent Tier 2 review.
 
 ## The share-a-screenshot contract (agreed with Team 5, PR 41)
 

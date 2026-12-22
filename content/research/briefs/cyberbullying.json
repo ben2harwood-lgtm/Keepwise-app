@@ -1,0 +1,63 @@
+{
+  "topic": "cyberbullying",
+  "appliesTo": "Children and teenagers aged about eight to seventeen, mostly in pooled studies from many countries, with single studies from England, the US and Spain, and experiments with adults. Some reviews are over a decade old, and we read only the abstracts.",
+  "answers": [
+    {
+      "heading": "How common is cyberbullying compared with bullying in person?",
+      "certainty": "limited",
+      "why": "One large pooled study, read as an abstract only and now over a decade old. How often bullying is found depends a lot on how studies asked about it.",
+      "text": "In one large pooled study, bullying in person was about twice as common as cyberbullying, and the two often went together.",
+      "claims": [
+        "modecki-2014-bullying-prevalence-contexts-1"
+      ]
+    },
+    {
+      "heading": "Is being cyberbullied linked with low mood and anxiety?",
+      "certainty": "limited",
+      "why": "One large review of studies that followed children over time, and one English study. They observed children rather than testing anything, measured bullying in different ways and cannot show cause.",
+      "text": "Yes. In studies that followed children over time, being cyberbullied came before later depression and anxiety, but depression and anxiety also came before being targeted, so each may feed the other. In England, cyberbullying, too little sleep and too little exercise together accounted for most of the link between very frequent social media use and later distress in girls.",
+      "claims": [
+        "marciano-2020-cyberbullying-longitudinal-meta-1",
+        "viner-2019-our-futures-social-media-2"
+      ]
+    },
+    {
+      "heading": "Do school anti-bullying programmes help?",
+      "certainty": "limited",
+      "why": "Two large pooled analyses point the same way, one of cyberbullying programmes that included unpublished studies and one of randomised trials of anti-bullying programmes in general. We read only their abstracts, they may share some studies, the effects per child were small, and one US trial found no overall change.",
+      "text": "Yes, modestly. School programmes reduced both cyberbullying and being cyberbullied, and wider anti-bullying programmes reduced bullying and improved mental health, with small effects that did not fade. A US whole-school restorative programme made no clear difference overall.",
+      "claims": [
+        "polanin-2022-cyberbullying-programmes-meta-1",
+        "fraguas-2021-anti-bullying-rcts-1",
+        "acosta-2019-restorative-practices-rct-1",
+        "ferrer-cascales-2019-peer-tutoring-bullying-programme-1"
+      ]
+    },
+    {
+      "heading": "Does it help when someone steps in?",
+      "certainty": "limited",
+      "why": "Short online experiments with adults, not children, that measured attitudes rather than behaviour.",
+      "text": "In experiments with adults, seeing someone step in made online harassment seem less justified. People also saw harassment as more deserved when the target had done something wrong.",
+      "claims": [
+        "blackwell-2018-harassment-perceived-justified-1",
+        "blackwell-2018-harassment-perceived-justified-2"
+      ]
+    }
+  ],
+  "differ": {
+    "text": "Pooled studies find school programmes reduce cyberbullying a little, but a US whole-school restorative trial found no change overall. Pupils who reported more experience of its practices also reported less cyberbullying, which suggests how well a programme is delivered may matter.",
+    "claims": [
+      "polanin-2022-cyberbullying-programmes-meta-1",
+      "acosta-2019-restorative-practices-rct-1",
+      "acosta-2019-restorative-practices-rct-2"
+    ]
+  },
+  "uncertainty": "Nobody can say yet whether cyberbullying causes later depression or whether children who are already struggling are more often targeted, as both seem to happen. It is also unclear which kind of school programme works best.",
+  "forYou": {
+    "text": "From about age eight, tell your child that if someone is unkind to them online they can come to you and you will decide together what to do, and ask their school what anti-bullying programme it runs.",
+    "why": "School programmes reduced cyberbullying a little, and in experiments seeing someone step in made harassment seem less justified. The step of telling your child is our suggestion, and no study here tested it."
+  },
+  "changeMind": "Newer studies that follow UK children over time with the same measure of cyberbullying, or trials showing which parts of school programmes make the difference.",
+  "checkedOn": "2026-12-21",
+  "register": "CLM-6410"
+}

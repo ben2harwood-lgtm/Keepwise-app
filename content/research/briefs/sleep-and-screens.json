@@ -1,0 +1,81 @@
+{
+  "topic": "sleep-and-screens",
+  "appliesTo": "Children and teenagers from babyhood to about eighteen, with a few studies of adults. The research is international, with several UK studies, and we read the abstracts only.",
+  "answers": [
+    {
+      "heading": "Are screens linked with worse sleep?",
+      "certainty": "limited",
+      "why": "Many studies and several reviews agree on the link, but almost all were snapshots, and review authors rated the quality of evidence low.",
+      "text": "Yes, in most studies children who used screens more slept less and went to sleep later. The link was clearer for children of school age than for preschoolers in one review, and for babies and toddlers than preschoolers in another. A small study of university students found no link between bedtime social media and sleep that night, so screens are not the whole story.",
+      "claims": [
+        "hale-2015-screen-sleep-review-1",
+        "carter-2016-bedtime-devices-1",
+        "lund-2021-media-sleep-western-1",
+        "janssen-2020-under-5-sleep-1",
+        "scott-2019-social-media-sleep-mcs-1",
+        "hysing-2015-devices-sleep-norway-1",
+        "jiang-2024-short-video-sleep-1",
+        "das-friebel-2020-bedtime-social-media-young-adults-1"
+      ]
+    },
+    {
+      "heading": "Does having devices in the bedroom at night matter?",
+      "certainty": "limited",
+      "why": "Several surveys point the same way, but each measured use and sleep at one time, so poor sleepers may simply use devices more.",
+      "text": "Having a TV or internet device in the bedroom, and leaving a phone ringer on overnight, went with more trouble sleeping. Interactive devices before bed were linked with more difficulty falling asleep than TV. Even having access to a device at bedtime without reported use went with poorer sleep. Reading on a light-emitting e-reader before bed delayed sleep in a small lab study of adults.",
+      "claims": [
+        "nagata-2023-bedtime-screens-sleep-abcd-1",
+        "nagata-2023-bedtime-screens-sleep-abcd-2",
+        "carter-2016-bedtime-devices-2",
+        "gradisar-2013-bedtime-technology-poll-2",
+        "woods-2016-sleepyteens-social-media-1",
+        "lemola-2015-teen-night-media-sleep-mood-1",
+        "chang-2015-ereaders-sleep-lab-1",
+        "exelmans-2016-bedtime-phone-adults-sleep-2",
+        "dibben-2023-device-use-sleep-mental-health-1"
+      ]
+    },
+    {
+      "heading": "Does cutting screen time help children sleep?",
+      "certainty": "limited",
+      "why": "There are real trials, but only a few, of mixed quality, and most changed several things at once.",
+      "text": "Programmes that cut screen time added a little sleep on average. In a Swiss study, teenagers who cut screens after nine in the evening fell asleep earlier and slept longer, but there was no comparison group.",
+      "claims": [
+        "martin-2021-screen-sleep-interventions-1",
+        "perrault-2019-screens-off-9pm-1"
+      ]
+    },
+    {
+      "heading": "Does sleep help explain links between social media and mood?",
+      "certainty": "limited",
+      "why": "A few UK studies that followed pupils over time and a small review point the same way, but they measured sleep and social media together.",
+      "text": "Poor sleep accounted for part of the link between heavy social media use and later low mood in two UK studies that followed pupils over time. For girls in one study, too little sleep, too little activity and being bullied online explained most of the link. One of these studies was partly funded through a partnership that included the mobile phone industry.",
+      "claims": [
+        "dibben-2023-device-use-sleep-mental-health-2",
+        "shen-2026-scamp-social-media-depression-anxiety-1",
+        "shen-2026-scamp-social-media-depression-anxiety-2",
+        "viner-2019-our-futures-social-media-1",
+        "viner-2019-our-futures-social-media-2",
+        "kelly-2018-millennium-cohort-social-media-2",
+        "lemola-2015-teen-night-media-sleep-mood-2"
+      ]
+    }
+  ],
+  "differ": {
+    "text": "Most studies link screens with shorter, later sleep, but a study of university students found no link between bedtime social media and sleep that night, and time diaries showed little link between screen use and wellbeing even before bed. The student study involved young adults and measured sleep with wrist trackers as well as questionnaires, unlike most surveys of children.",
+    "claims": [
+      "das-friebel-2020-bedtime-social-media-young-adults-1",
+      "orben-2019-time-use-diaries-1",
+      "hale-2015-screen-sleep-review-1",
+      "carter-2016-bedtime-devices-1"
+    ]
+  },
+  "uncertainty": "Nobody can yet say how much screens themselves cut sleep, as opposed to children who sleep badly reaching for a device. The trials so far are few and changed several things at once.",
+  "forYou": {
+    "text": "Agree a time when screens go off before bed, and keep phones out of the bedroom or switched off overnight.",
+    "why": "Devices in the bedroom and phones left on overnight were linked with more sleep trouble, and programmes that cut screen time added a little sleep."
+  },
+  "changeMind": "Larger, well-run trials that take devices out of bedrooms and measure children's sleep with trackers, not just questionnaires.",
+  "checkedOn": "2026-12-21",
+  "register": "CLM-6403"
+}
