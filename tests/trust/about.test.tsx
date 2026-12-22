@@ -17,7 +17,7 @@ import { getDigest } from "../../lib/research/library";
 import { People } from "../../components/trust/People";
 import { Testimonials } from "../../components/trust/Testimonials";
 import people from "../../content/trust/people.json";
-import { claims } from "../../content/claims/register.json";
+import { claims } from "../../lib/trust/claims-slim.generated.json";
 import { getGuides } from "../../lib/guides";
 import { freshnessSummary } from "../../lib/trust/freshness";
 import * as release from "../../lib/release";
