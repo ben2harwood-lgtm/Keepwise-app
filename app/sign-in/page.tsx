@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import Link from "next/link";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
@@ -7,6 +8,7 @@ import { ClearHiddenChoices } from "../../components/household/ClearSavedChoices
 import { brand } from "../../lib/brand";
 import { authConfigured, getAdultSession } from "../../lib/auth/session";
 import { safeReturnPath } from "../../lib/auth/policy";
+import { keptSignIn } from "../../lib/auth/renewal";
 import { justSignedOutEverywhere } from "../../lib/auth/signed-out";
 
 export const dynamic = "force-dynamic";
@@ -23,7 +25,8 @@ export default async function SignInPage(props: {
   const available = authConfigured();
   const session = await getAdultSession();
   const codeAsked = searchParams?.sent === "1" || reason === "code-invalid";
-  const signedOut = session.status !== "authenticated";
+  // A kept sign-in that could not be renewed just now is not a sign-out: it can open this browser again.
+  const signedOut = !!searchParams?.signed_out && session.status !== "authenticated" && !keptSignIn(await cookies());
   // An adult who is already signed in may be here to confirm it's them, so each later step must keep the form and code box.
   const reconfirm = deleting || paying || codeAsked || ["code-no-request", "invalid", "expired", "unavailable"].includes(reason);
   const notice = !available || reason === "unavailable" || session.status === "unavailable"

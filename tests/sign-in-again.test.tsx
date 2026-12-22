@@ -2,10 +2,13 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 const session = vi.hoisted(() => vi.fn());
+const jar = vi.hoisted(() => new Map<string, { value: string }>());
+vi.mock("next/headers", () => ({ cookies: async () => jar }));
 vi.mock("../lib/auth/session", () => ({ authConfigured: () => true, getAdultSession: session }));
 import SignInPage from "../app/sign-in/page";
+import { KEPT_COOKIE, RENEW_COOKIE } from "../lib/auth/renewal";
 import { justSignedOutEverywhere, signedOutEverywherePath } from "../lib/auth/signed-out";
-afterEach(() => { vi.unstubAllEnvs(); vi.useRealTimers(); });
+afterEach(() => { vi.unstubAllEnvs(); vi.useRealTimers(); jar.clear(); });
 
 const page = async (query: Record<string, string>) => renderToStaticMarkup(await SignInPage({ searchParams: Promise.resolve(query) }));
 beforeEach(() => { session.mockResolvedValue({ status: "authenticated", user: { email: "adult@example.test" } }); });
@@ -56,4 +59,12 @@ it("says every device is signed out only just after the server confirmed it", as
   expect(back).not.toContain(every); expect(back).not.toContain(here);
   vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "");
   expect(signedOutEverywherePath()).toBe("/sign-in?signed_out=everywhere"); expect(justSignedOutEverywhere(landed.at)).toBe(false);
+});
+it("never says signed out while a kept sign-in could still open this browser again", async () => {
+  session.mockResolvedValue({ status: "absent", user: null });
+  const mark = "0123456789abcdef".repeat(2);
+  jar.set(RENEW_COOKIE, { value: `${mark}.renew-token` }); jar.set(KEPT_COOKIE, { value: mark });
+  for (const signed_out of ["1", "everywhere"]) expect(await page({ signed_out })).not.toContain("You are signed out");
+  jar.delete(KEPT_COOKIE); // Signed out here since: the old renewal cookie can do nothing.
+  expect(await page({ signed_out: "1" })).toContain("You are signed out on this browser.");
 });
