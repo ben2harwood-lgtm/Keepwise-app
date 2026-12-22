@@ -68,11 +68,33 @@ function useHousehold(baseSchema: MemberSchema): MenuHousehold {
   return home;
 }
 
-function Links({ menu, pathname, idPrefix, onPick }: { menu: Menu; pathname: string; idPrefix: string; onPick?: () => void }) {
+/** True when a menu link opens the page already showing (a part of it, or the page itself). */
+export function samePage(href: string, location: { pathname: string; href: string }): boolean {
+  return new URL(href, location.href).pathname.replace(/\/+$/, "") === location.pathname.replace(/\/+$/, "");
+}
+
+/**
+ * Focus what a menu link on this page opens: the section its #fragment names (a fold's summary, for a fold), or the
+ * page's title. Focus never stays behind on the menu or its button.
+ */
+export function focusTarget(href: string) {
+  const id = decodeURIComponent(new URL(href, window.location.href).hash.slice(1));
+  let target = (id ? document.getElementById(id) : null) ?? document.querySelector<HTMLElement>("main h1");
+  if (target instanceof HTMLDetailsElement) {
+    target.open = true;
+    target = target.querySelector<HTMLElement>(":scope > summary") ?? target;
+  }
+  if (!target) return;
+  if (!target.matches("a[href], button, input, select, textarea, summary, [tabindex]")) target.setAttribute("tabindex", "-1");
+  target.focus({ preventScroll: !!id });
+  if (id) target.scrollIntoView({ block: "start" });
+}
+
+function Links({ menu, pathname, idPrefix, onPick }: { menu: Menu; pathname: string; idPrefix: string; onPick?: (href: string) => void }) {
   const link = (item: MenuItem, className: string, icon?: keyof typeof ICONS) => {
     const current = currentItem(item.href, pathname);
     return <NextLink prefetch={false} href={item.href} className={className} aria-current={current ? "page" : undefined}
-      data-item={item.id} onClick={onPick}>{icon && <Icon name={icon} />}<span>{item.label}</span></NextLink>;
+      data-item={item.id} onClick={() => onPick?.(item.href)}>{icon && <Icon name={icon} />}<span>{item.label}</span></NextLink>;
   };
   return <>
     {menu.top.length > 0 && <ul className={styles.top}>
@@ -99,13 +121,18 @@ export function MemberMenu({ menu, baseSchema }: { menu: Menu; baseSchema: Membe
   const panel = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
   const close = () => panel.current?.close();
+  // A link picked in the panel for the page already showing: once the panel closes, focus goes to that section.
+  const picked = useRef<string | null>(null);
+  const pick = (href: string) => { picked.current = samePage(href, window.location) ? href : null; close(); };
+  // On the rail, the same: a link to this page moves focus to its section (after the router has scrolled there).
+  const railPick = (href: string) => { if (samePage(href, window.location)) window.setTimeout(() => focusTarget(href), 50); };
   // A link opened from the panel changes the page under a layout that stays mounted, so close the panel.
   useEffect(() => { close(); }, [pathname]);
   const happened = shown.top.find((item) => item.id === "happened");
 
   return <>
     <nav className={`kw-glass no-print ${styles.rail}`} aria-label={MENU_WORDS.label}>
-      <Links menu={shown} pathname={pathname} idPrefix="menu-rail" />
+      <Links menu={shown} pathname={pathname} idPrefix="menu-rail" onPick={railPick} />
     </nav>
     <div className={`container no-print ${styles.bar}`}>
       <button ref={opener} type="button" className={styles.open} aria-haspopup="dialog" aria-controls="member-menu-panel"
@@ -125,12 +152,16 @@ export function MemberMenu({ menu, baseSchema }: { menu: Menu; baseSchema: Membe
         if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
         else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
       }}
-      onClose={() => opener.current?.focus()}>
+      onClose={() => {
+        const href = picked.current;
+        picked.current = null;
+        if (href) window.setTimeout(() => focusTarget(href), 50); else opener.current?.focus();
+      }}>
       <div className={styles.panelInner}>
         <button type="button" className={styles.close} onClick={close} aria-label={MENU_WORDS.close}><span aria-hidden="true">×</span></button>
         {/* Its own landmark name, so it isn't a second "Family dashboard" beside the rail. */}
         <nav aria-label={MENU_WORDS.button}>
-          <Links menu={shown} pathname={pathname} idPrefix="menu-panel" onPick={close} />
+          <Links menu={shown} pathname={pathname} idPrefix="menu-panel" onPick={pick} />
         </nav>
       </div>
     </dialog>

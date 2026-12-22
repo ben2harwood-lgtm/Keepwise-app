@@ -8,6 +8,7 @@ import { servedPath } from "../../lib/release";
 import { getCapability } from "../../features/_shell";
 import { claims } from "../../content/claims/register.json";
 import { PROGRAMMES_LINK } from "../../lib/member/menu";
+import { samePage } from "../../components/member/MemberMenu";
 
 const access = vi.hoisted(() => vi.fn(async () => true));
 vi.mock("../../lib/guard", () => ({ canAccessLibrary: access }));
@@ -60,6 +61,17 @@ describe("member side menu", () => {
         expect(forHousehold(menu, home).sections.find(s => s.id === "check")!.items.map(i => i.href)).toContain("/emergency");
     // Help by situation stays off on 3 January: no item could ever open it.
     expect(JSON.stringify(ALL_MENU_ITEMS)).not.toContain("situation-help");
+  });
+
+  it("knows a pick for the page already showing, so focus moves to its section, not back to the menu button", () => {
+    const at = (path: string) => ({ pathname: path, href: "https://fictional-household.test" + path });
+    expect(samePage("/library/household#keep-a-copy", at("/library/household"))).toBe(true);
+    expect(samePage("/library", at("/library/"))).toBe(true);
+    expect(samePage("/library#find-a-guide", at("/library"))).toBe(true);
+    expect(samePage("/library/courses", at("/library/household"))).toBe(false);
+    const source = readFileSync("components/member/MemberMenu.tsx", "utf8");
+    // The panel's close hands focus to the picked section when it is on this page, and to the button only otherwise.
+    expect(source).toMatch(/if \(href\) window\.setTimeout\(\(\) => focusTarget\(href\), 50\); else opener\.current\?\.focus\(\);/);
   });
 
   it("marks only the page itself as current, never a part of a page", () => {
