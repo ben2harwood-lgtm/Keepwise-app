@@ -69,7 +69,8 @@ Worker can do neither, so the [Cloudflare bundle workflow](../../.github/workflo
 made-up paid member, an adult with no membership and a signed-out visitor, with a stand-in for the sign-in and data
 provider. It fails on any page that errors or misses its own heading and text, on member text shown to anyone else or
 in a public file, and on a held course in the Worker. Locally, after the bundle steps in that workflow:
-`npx wrangler deploy --dry-run --outdir .wrangler/dry-run && node scripts/gate/workerd-pages.mjs`.
+`npx wrangler deploy --dry-run --outdir .wrangler/dry-run && node scripts/gate/workerd-pages.mjs`. It also checks the family dashboard's approved wording, and every member tool (`/library/x`) the build registers; an r1
+build registers none, so run it with `LAUNCH_ALL=1` on an all-routes build to cover them.
 
 Record the commit and both Next build IDs from the job logs. Before sign-off, a named independent reviewer
 must match the actual candidates, walk links (including fragments and external destinations), labels, dates,

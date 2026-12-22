@@ -7,9 +7,11 @@
  *
  *   npx wrangler deploy --dry-run --outdir .wrangler/dry-run
  *   node scripts/gate/workerd-pages.mjs [--worker .wrangler/dry-run/worker.js] [--report gate-out/workerd-pages.json]
+ *   LAUNCH_ALL=1 node scripts/gate/workerd-pages.mjs   (on an all-routes build: every member page and tool)
  *
  * Three visitors open the member pages on the launch list (scripts/gate/config.json `member.routes`, the same pages the
- * gate's made-up member checks), every course, tool, practice and app guide page, and the member pages those link to:
+ * gate's made-up member checks), every course, tool, practice and app guide page, every member tool (/library/x) the
+ * build registered, and the member pages those link to:
  *  - a paid member: every page answers 200 with its own heading and, on a detail page, its own text;
  *  - a signed-in adult with no membership, and a signed-out visitor: whatever each page does (a redirect, the locked
  *    library, its own public copy), it shows no member text and nobody's dashboard.
@@ -33,8 +35,9 @@ const USER = "22222222-2222-4222-8222-222222222222";
 const EMAIL = "workerd-member@example.test";
 
 export const isMemberRoute = (path) => CONFIG.member.routes.some((p) => path === p || path.startsWith(`${p}/`));
-// Account deletion is served without being on the launch list.
-const isServed = (path) => isLaunchPath(path) || path === "/account/delete";
+// Account deletion is served without being on the launch list. An all-routes build (LAUNCH_ALL=1) serves every page.
+const launchAll = process.env.LAUNCH_ALL === "1";
+const isServed = (path) => launchAll || isLaunchPath(path) || path === "/account/delete";
 const isMemberPage = (path) => isServed(path) && isMemberRoute(path) && !path.startsWith("/api/") && !path.includes(".");
 
 const json = (file) => JSON.parse(readFileSync(resolve(root, file), "utf8"));
@@ -67,12 +70,41 @@ export async function memberPages() {
   for (const tool of json("lib/member/data/tools.json")) add(`/library/tools/${tool.id}`, tool.title, tool.fields?.[0].label ?? tool.output);
   for (const talk of json("lib/member/data/conversations.json")) add(`/library/practice/${talk.id}`, talk.title, talk.choices[0].reply);
   for (const guide of json("lib/member/data/app-guides.json")) add(`/library/platforms/${guide.id}`, guide.title, guide.whatParentsCanChoose);
+  // Member tools (/library/x/<slug>) this build registered: features/_shell/generated-index.ts, written by the build
+  // for its release. An r1 build registers none (every tool is dark), so they are checked only on builds that serve them.
+  for (const { slug, title, jobToBeDone } of registeredTools()) add(`/library/x/${slug}`, title, jobToBeDone);
   for (const doc of await legacyPlatforms()) {
     const line = doc.body.split("\n").filter((text) => !/^\s*(?:\||<|import |export )/.test(text)).map(plainLine)
       .find((text) => text.length >= 40);
     add(`/library/platforms/${doc.data.slug}`, doc.data.title, line);
   }
   return pages;
+}
+
+/** The member tools in this build's capability index, with the literal title and job each manifest declares. */
+export function registeredTools() {
+  const index = readFileSync(resolve(root, "features/_shell/generated-index.ts"), "utf8");
+  return [...index.matchAll(/directory: "([a-z\d-]+)"/g)].map(([, slug]) => {
+    const manifest = readFileSync(resolve(root, `features/${slug}/manifest.ts`), "utf8");
+    const literal = (name) => {
+      const found = manifest.match(new RegExp(`\\b${name}:\\s*"((?:[^"\\\\]|\\\\.)*)"`));
+      return found ? JSON.parse(`"${found[1]}"`) : undefined;
+    };
+    return { slug, title: literal("title"), jobToBeDone: literal("jobToBeDone") };
+  });
+}
+
+/**
+ * The family dashboard's approved wording (claims owned by KW-352, the dashboard and household screens, including PR
+ * 384's tools). Approved lines are the ones the build shows. `surface` picks those for one page; without it, the lines
+ * whose pages only a member sees (not the sharing page, which renders for everyone). Short fragments are left out.
+ */
+export function dashboardText(surface) {
+  const { claims } = json("content/claims/register.json");
+  return claims.filter((claim) => claim.owner?.startsWith("KW-352/") && claim.status === "approved")
+    .filter((claim) => surface ? claim.surfaces.includes(surface)
+      : claim.surfaces.every((path) => isMemberRoute(path) && path !== "/library/household/sharing"))
+    .map((claim) => claim.wording.trim()).filter((text) => text.length >= 20);
 }
 
 async function legacyPlatforms() {
@@ -113,7 +145,8 @@ async function startWorker({ worker, assets, logs }) {
     serviceBindings: { WORKER_SELF_REFERENCE: "keepwise" }, name: "keepwise",
     assets: { directory: assets, binding: "ASSETS", routerConfig: { has_user_worker: true, invoke_user_worker_ahead_of_assets: false } },
     bindings: {
-      KEEPWISE_RELEASE: process.env.KEEPWISE_RELEASE ?? "r1", KEEPWISE_HOLDING: "off", APP_URL: SITE,
+      ...(launchAll ? { LAUNCH_ALL: "1" } : { KEEPWISE_RELEASE: process.env.KEEPWISE_RELEASE ?? "r1" }),
+      KEEPWISE_HOLDING: "off", APP_URL: SITE,
       SUPABASE_URL: "https://provider.example", SUPABASE_ANON_KEY: "made-up", SUPABASE_SERVICE_ROLE_KEY: "made-up",
     },
     outboundService: (request) => {
@@ -170,6 +203,10 @@ export const VISITORS = ["member", "adult without membership", "signed out"];
 export async function checkWorkerPages({ worker, assets }) {
   const pages = await memberPages();
   const markers = await memberText();
+  // Screen wording ships in client code, so it is looked for in pages, not in the public files.
+  const screens = [...dashboardText(), ...registeredTools().map(({ jobToBeDone }) => jobToBeDone).filter(Boolean)];
+  // An all-routes build shows the older library hub at /library instead of the family dashboard.
+  const dashboards = { ...(launchAll ? {} : { "/library": dashboardText("/library") }), "/library/household": dashboardText("/library/household") };
   const titles = new Set([...pages.entries()].filter(([path]) => /^\/library\/[^/]+\/[^/]+$/.test(path)).map(([, page]) => page.title));
   const logs = [];
   const { mf, setMembership } = await startWorker({ worker, assets, logs });
@@ -194,13 +231,14 @@ export async function checkWorkerPages({ worker, assets }) {
           else if (!page.h1 && !(path in MEMBER_NOT_FOUND)) fail("no heading");
           if (expected.title && page.h1 !== decode(expected.title)) fail(`heading "${page.h1}", expected "${decode(expected.title)}"`);
           if (expected.marker && !holds(page.html, expected.marker)) fail(`its own text is missing: "${expected.marker.slice(0, 60)}"`);
+          if (dashboards[path] && !dashboards[path].some((line) => holds(page.html, line))) fail("shows none of the dashboard's wording");
           // Follow links to member pages this list does not name (a household screen, a sharing page).
           for (const [, href] of page.html.matchAll(/href="(\/[^"#?]*)/g)) {
             const next = href.length > 1 ? href.replace(/\/+$/, "") : href;
             if (!seen.has(next) && isMemberPage(next) && seen.size < 400) { seen.add(next); queue.push(next); pages.set(next, {}); }
           }
         } else if (page.outcome === "200") {
-          const shown = markers.find((marker) => holds(page.html, marker));
+          const shown = [...markers, ...screens].find((marker) => holds(page.html, marker));
           if (shown) fail(`shows member text: "${shown.slice(0, 60)}"`);
           if (titles.has(page.h1)) fail(`shows a member page: "${page.h1}"`);
           if (page.h1 === "Your family dashboard") fail("shows the member dashboard");
