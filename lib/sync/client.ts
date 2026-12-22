@@ -605,21 +605,26 @@ export async function agreeToNewDetails(schema: MemberSchema): Promise<SyncStatu
   if (!detailsListed()) throw new SyncProblem("new_details");
   if (!await loadDevice()) throw new SyncProblem("not_sharing");
   return oneTabAtATime(async () => {
-    // Whether this browser's plan may be on the server: "out" while a write's answer is unknown (a lost reply),
-    // "stored" once the server took it. A write the server answered with a refusal (ok: false, rate limit, any
-    // error it sent) wrote nothing, so it goes back to "none" and a later failure says what it says.
-    let written: "none" | "out" | "stored" = "none";
-    const track: SendTrack = { out: () => { written = "out"; }, answer: (stored) => { if (written !== "stored") written = stored ? "stored" : "none"; } };
+    // "Nothing was sent" is said only when it is proven: no write was started, or every write started got a clear,
+    // well-formed refusal from the server. Anything else (a stored write, a lost or unreadable reply, any failure
+    // after a write) may have put the details on the shared plan, so the screen says it couldn't confirm.
+    let started = 0, refusals = 0, stored = false;
+    const proven = () => !stored && refusals === started;
+    const track: SendTrack = { out: () => { started += 1; }, answer: (result) => {
+      if (result === "stored") stored = true; else if (result === "refused") refusals += 1;
+    } };
     const status = await syncOnce(schema, true, track).catch((error: unknown) => {
-      // A clear that couldn't finish keeps its own message: it says what to do next.
-      if (written === "none" || (error instanceof SyncProblem && error.message === "clear_incomplete")) throw error;
+      // A clear that couldn't finish keeps its own message (it doesn't say nothing was sent, and says what to do).
+      if (proven() || (error instanceof SyncProblem && error.message === "clear_incomplete")) throw error;
       throw new SyncProblem("agree_unconfirmed");
     });
-    const me = await loadDevice();
-    if (status.kind === "synced" && me && me.device === status.device) {
-      // Stopped in another tab just after the sync: the details did go, so say so, and record nothing.
-      try { await updateDevice(me.device, { details: DETAILS_VERSION }); }
-      catch (error) { if (!(error instanceof SyncProblem && error.message === "not_sharing")) throw error; }
+    if (status.kind !== "synced") return status;
+    try {
+      const me = await loadDevice();
+      // Stopped in another tab just after the sync: the details did go, so the screen says so, and nothing is recorded.
+      if (me && me.device === status.device) await updateDevice(me.device, { details: DETAILS_VERSION });
+    } catch (error) {
+      if (!(error instanceof SyncProblem && error.message === "not_sharing")) throw new SyncProblem("agree_unconfirmed");
     }
     return status;
   });
@@ -918,10 +923,16 @@ function oneTabAtATime<T>(work: () => Promise<T>): Promise<T> {
 }
 
 /** Lets the agreement step tell an unknown write from a refused one (agreeToNewDetails). */
-interface SendTrack { out: () => void; answer: (stored: boolean) => void }
+interface SendTrack { out: () => void; answer: (result: "stored" | "refused") => void }
 const NO_TRACK: SendTrack = { out: () => undefined, answer: () => undefined };
-/** A server that answered with an error wrote nothing. A lost reply (network) or an empty 5xx may have. */
+/** A server that answered with an error it named wrote nothing. A lost reply (network) or an unreadable answer may have. */
 const refused = (error: unknown) => error instanceof SyncProblem && error.message !== "sync_unavailable";
+/** A write's answer: ok must be true or false, or the write may or may not have happened. */
+function answered(reply: { ok?: unknown }, track: SendTrack): boolean {
+  if (typeof reply.ok !== "boolean") throw new SyncProblem("sync_unavailable");
+  track.answer(reply.ok ? "stored" : "refused");
+  return reply.ok;
+}
 
 async function syncOnce(schema: MemberSchema, agreeing = false, track: SendTrack = NO_TRACK): Promise<SyncStatus> {
   const gen = started();
@@ -1038,9 +1049,8 @@ async function syncOnce(schema: MemberSchema, agreeing = false, track: SendTrack
       await stillSharing();
       track.out();
       const put = await api<{ ok: boolean; version?: number }>({ action: "put", device: me.device, epoch: state.epoch, base: version, ...sealed })
-        .catch((error: unknown) => { if (refused(error)) track.answer(false); throw error; });
-      track.answer(put.ok);
-      if (!put.ok) continue;
+        .catch((error: unknown) => { if (refused(error)) track.answer("refused"); throw error; });
+      if (!answered(put, track)) continue;
       version = put.version!;
     }
     if (!await accept({ version, epoch: me.epoch })) continue;
@@ -1074,9 +1084,8 @@ async function rotate(me: DeviceRecord, state: ActiveState, key: CryptoKey, valu
     track.out();
     const result = await api<{ ok: boolean; version?: number }>({ action: "rotate", device: me.device, remove: removeIds, removeAdults,
       epoch, base: state.version, ...sealed, wraps, recovery: null, link })
-      .catch((error: unknown) => { if (refused(error)) track.answer(false); throw error; });
-    track.answer(result.ok);
-    if (!result.ok) return false;
+      .catch((error: unknown) => { if (refused(error)) track.answer("refused"); throw error; });
+    if (!answered(result, track)) return false;
     const keyed = { key: next, fp: await keyFingerprint(raw, me.household, epoch), epoch, version: result.version! };
     // A revocation re-seals the shared plan as-is. Preserve any unconfirmed send and pending local
     // changes, upgrading their tags too, without uploading them or advancing the merge base.

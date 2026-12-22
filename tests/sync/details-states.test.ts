@@ -8,7 +8,7 @@ import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { sliceReaders } from "../../features/_shell/generated-state";
 import { getMemberSchema } from "../../lib/member/content";
-import { SLICE, setChildRule, splitHousehold, startMap as untaggedStart, tagEveryone, type PersonId } from "../../lib/household/state";
+import { SLICE, addPerson, setChildRule, splitHousehold, startMap as untaggedStart, tagEveryone, type PersonId } from "../../lib/household/state";
 import { addsNewDetails } from "../../lib/sync/details";
 import { importHouseholdKey, makeDeviceKeys, makeHouseholdKey, sealRecord } from "../../lib/sync/crypto";
 
@@ -33,6 +33,15 @@ function putRecord(value: unknown): Promise<void> {
     open.onsuccess = () => {
       const tx = open.result.transaction("device", "readwrite"); tx.objectStore("device").put(value, "me");
       tx.oncomplete = () => { open.result.close(); resolve(); }; tx.onerror = () => reject(tx.error);
+    };
+  });
+}
+function getRecord(): Promise<unknown> {
+  return new Promise((resolve, reject) => {
+    const open = indexedDB.open("keepwise-sync", 1);
+    open.onsuccess = () => {
+      const read = open.result.transaction("device", "readonly").objectStore("device").get("me");
+      read.onsuccess = () => { open.result.close(); resolve(read.result); }; read.onerror = () => reject(read.error);
     };
   });
 }
@@ -97,8 +106,23 @@ describe("states of the child-details flow", () => {
     const form = app.slice(app.indexOf("function RestoreForm"), app.indexOf("export function SharingOff"));
     expect(form).toContain("The household’s plan then replaces any household plan in this browser.");
     expect(form).toContain('<a href="/library/household">Download a copy first</a> if you want to keep yours.');
-    // A restore while the list is shown records the agreement, as starting and joining do.
-    expect(readFileSync("lib/sync/client.ts", "utf8")).toMatch(/viewerChosen: false,\s*\/\/ The restore form[^\n]*\n\s*\.\.\.\(detailsListed\(\) && \{ details: DETAILS_VERSION \}\)/);
+  });
+
+  it("S3b restoring while the list is shown records the agreement, as starting and joining do", async () => {
+    const { contents, loadDevice, restoreWithCode } = await import("../../lib/sync/client");
+    const { wrapForRecovery, makeRecoveryCode } = await import("../../lib/sync/crypto");
+    const raw = makeHouseholdKey(); const key = await importHouseholdKey(raw);
+    const code = makeRecoveryCode();
+    const recovery = await wrapForRecovery(raw, code, "h1", 1);
+    const sealed = await sealRecord(key, contents({ map: plain, marks: empty }, [{ d: crypto.randomUUID(), k: (await makeDeviceKeys()).publicKey }]), { household: "h1", epoch: 1, version: 2 });
+    fetchSpy.mockImplementation(async (_url: unknown, init?: { body?: string }) => {
+      const body = JSON.parse(init?.body ?? "{}");
+      if (body.action === "recovery") return new Response(JSON.stringify({ household: "h1", epoch: 1, recovery, version: 2, iv: sealed.iv, ciphertext: sealed.ct, active: [] }), { status: 200 });
+      if (body.action === "recover") return new Response(JSON.stringify({ ok: true, version: 3 }), { status: 200 });
+      throw new TypeError("offline");
+    });
+    await restoreWithCode(code);
+    expect((await loadDevice())?.details).toBe(1);
   });
 
   it("S4 joined, first download still pending: no prompt", async () => {
@@ -213,14 +237,6 @@ describe("states of the child-details flow", () => {
     expect((await loadDevice())?.details).toBe(0);
   });
 
-  it("S12f a write was stored, then a later attempt was refused and failed: still “may already be there”", async () => {
-    const { agreeToNewDetails } = await import("../../lib/sync/client");
-    const client = readFileSync("lib/sync/client.ts", "utf8");
-    // Once stored, a later refusal never moves it back to "nothing was sent".
-    expect(client).toContain('answer: (stored) => { if (written !== "stored") written = stored ? "stored" : "none"; } };');
-    void agreeToNewDetails;
-  });
-
   it("S12d the server refused with an error (rate limit): that error, not “may already be there”", async () => {
     const { agreeToNewDetails } = await import("../../lib/sync/client");
     await enrolled(withSpend, plain, { details: 0 });
@@ -230,9 +246,84 @@ describe("states of the child-details flow", () => {
     await expect(agreeToNewDetails(schema)).rejects.toThrow("sync_slow_down");
   });
 
-  it("S12e stopped in another tab just after the sync went through: reports the sync, records nothing", () => {
-    const client = readFileSync("lib/sync/client.ts", "utf8");
-    expect(client).toMatch(/try \{ await updateDevice\(me\.device, \{ details: DETAILS_VERSION \}\); \}\s*catch \(error\) \{ if \(!\(error instanceof SyncProblem && error\.message === "not_sharing"\)\) throw error; \}/);
+  it("S12e stopped in another tab just after the sync went through: reports the sync, records nothing", async () => {
+    const { agreeToNewDetails, loadDevice } = await import("../../lib/sync/client");
+    await enrolled(withSpend, plain, { details: 0 });
+    // The record goes (another tab stopped) at the moment the agreement would be written.
+    const put = IDBObjectStore.prototype.put;
+    const spy = vi.spyOn(IDBObjectStore.prototype, "put").mockImplementation(function (this: IDBObjectStore, value: unknown, key?: IDBValidKey) {
+      if ((value as { details?: number }).details === 1) return this.delete(key ?? "me") as unknown as IDBRequest<IDBValidKey>;
+      return put.call(this, value, key);
+    });
+    try {
+      await expect(agreeToNewDetails(schema)).resolves.toMatchObject({ kind: "synced" });
+      expect(sent()).toContain("put");
+      expect(await loadDevice()).toBeUndefined();
+    } finally { spy.mockRestore(); }
+  });
+
+  it("S12f a write was stored, the next attempt was refused, then it failed: “couldn’t confirm”, never “nothing was sent”", async () => {
+    const { agreeToNewDetails } = await import("../../lib/sync/client");
+    await enrolled(withSpend, plain, { details: 0 });
+    const working = fetchSpy.getMockImplementation()!;
+    let puts = 0;
+    fetchSpy.mockImplementation(async (url: unknown, init?: { body?: string }) => {
+      if (JSON.parse(init?.body ?? "{}").action !== "put") return working(url, init);
+      puts += 1;
+      if (puts === 1) {
+        // Stored, but another tab moves this browser's record on meanwhile, so this attempt can't be accepted here.
+        const record = await getRecord() as { base: unknown; version: number };
+        // (Its base now has a person neither copy has, so the next attempt still has this browser's change to send.)
+        await putRecord({ ...record, base: { map: splitHousehold(addPerson(map, "older", "2026-12-09"))[0], marks: empty } });
+        return new Response(JSON.stringify({ ok: true, version: 3 }), { status: 200 });
+      }
+      return new Response(JSON.stringify({ error: "sync_slow_down" }), { status: 429 });
+    });
+    await expect(agreeToNewDetails(schema)).rejects.toThrow("agree_unconfirmed");
+    expect(puts).toBe(2);
+  });
+
+  it("S12g a write answered 200 with an unreadable body: “couldn’t confirm”", async () => {
+    const { agreeToNewDetails, loadDevice } = await import("../../lib/sync/client");
+    await enrolled(withSpend, plain, { details: 0 });
+    const working = fetchSpy.getMockImplementation()!;
+    fetchSpy.mockImplementation(async (url: unknown, init?: { body?: string }) =>
+      JSON.parse(init?.body ?? "{}").action === "put" ? new Response("<html>cut off", { status: 200 }) : working(url, init));
+    await expect(agreeToNewDetails(schema)).rejects.toThrow("agree_unconfirmed");
+    expect((await loadDevice())?.details).toBe(0);
+  });
+
+  it("S12h browser storage fails after a good sync: “couldn’t confirm”, never “nothing was sent”", async () => {
+    const { agreeToNewDetails } = await import("../../lib/sync/client");
+    await enrolled(withSpend, plain, { details: 0 });
+    const put = IDBObjectStore.prototype.put;
+    const spy = vi.spyOn(IDBObjectStore.prototype, "put").mockImplementation(function (this: IDBObjectStore, value: unknown, key?: IDBValidKey) {
+      if ((value as { details?: number }).details === 1) throw new DOMException("full", "QuotaExceededError");
+      return put.call(this, value, key);
+    });
+    try {
+      await expect(agreeToNewDetails(schema)).rejects.toThrow("agree_unconfirmed");
+      expect(sent()).toContain("put");
+    } finally { spy.mockRestore(); }
+  });
+
+  it("S12i the rotation path: a clear refusal and nothing else says the refusal; an unreadable answer says “couldn’t confirm”", async () => {
+    const { agreeToNewDetails } = await import("../../lib/sync/client");
+    const rotating = ((device: string, publicKey: string) => ({ rotate: true,
+      devices: [{ id: device, adultId: "a1", status: "active", publicKey, label: "This browser", addedAt: "2026-12-01" }] })) as never;
+    await enrolled(withSpend, plain, { details: 0 }, rotating);
+    let working = fetchSpy.getMockImplementation()!;
+    fetchSpy.mockImplementation(async (url: unknown, init?: { body?: string }) =>
+      JSON.parse(init?.body ?? "{}").action === "rotate" ? new Response(JSON.stringify({ error: "sync_slow_down" }), { status: 429 }) : working(url, init));
+    await expect(agreeToNewDetails(schema)).rejects.toThrow("sync_slow_down");
+    await new Promise((r) => { const d = indexedDB.deleteDatabase("keepwise-sync"); d.onsuccess = r; d.onerror = r; });
+    await enrolled(withSpend, plain, { details: 0 }, rotating);
+    working = fetchSpy.getMockImplementation()!;
+    fetchSpy.mockImplementation(async (url: unknown, init?: { body?: string }) => {
+      if (JSON.parse(init?.body ?? "{}").action === "rotate") throw new TypeError("reply lost");
+      return working(url, init);
+    });
+    await expect(agreeToNewDetails(schema)).rejects.toThrow("agree_unconfirmed");
   });
 
   it("S17 agreeing when the key also has to change: the rotation carries the plan, and the agreement is recorded", async () => {
