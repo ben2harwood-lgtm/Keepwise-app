@@ -41,30 +41,65 @@ const json = (file) => JSON.parse(readFileSync(resolve(root, file), "utf8"));
 const decode = (text) => text.replace(/<[^>]+>/g, "").replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"')
   .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
 
+/** Markdown source line to the text a reader sees: no list, quote or heading marks, emphasis, code or link targets. */
+function plainLine(line) {
+  return decode(line.trim().replace(/^(?:[-*+]|\d+\.|>|#+)\s+/, "").replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/\*\*|__|`/g, ""));
+}
+
 /**
- * The member pages, each with the heading a member must see and, on detail pages, a line of member text that only a
- * member may see. The data comes from the same files the Worker imports.
+ * The member pages, each with the heading a member must see and, on every course, tool, practice and app guide page,
+ * a line of member text that only a member may see. The data comes from the same files the Worker imports. Throws
+ * when a detail page has no such line, so a page is never checked without one.
  */
 export async function memberPages() {
   const pages = new Map();
   for (const path of LAUNCH_PATHS) if (isMemberPage(path)) pages.set(path, {});
   // Served off the list (lib/launch.ts shouldServe), and linked only once a household is saved.
   for (const path of ["/account/delete", "/library/household/sharing"]) pages.set(path, {});
-  const add = (path, title, marker) => pages.set(path, { title, marker });
+  const add = (path, title, marker) => {
+    if (typeof marker !== "string" || marker.length < 20) throw new Error(`No member text to look for on ${path}`);
+    pages.set(path, { title, marker });
+  };
   for (const course of json("lib/member/data/courses.generated.json")) {
     add(`/library/courses/${course.id}`, course.title, course.lessons[0].understand[0]);
   }
-  for (const tool of json("lib/member/data/tools.json")) add(`/library/tools/${tool.id}`, tool.title);
+  // A tool with fields shows its first question. One without shows what it gives (its output).
+  for (const tool of json("lib/member/data/tools.json")) add(`/library/tools/${tool.id}`, tool.title, tool.fields?.[0].label ?? tool.output);
   for (const talk of json("lib/member/data/conversations.json")) add(`/library/practice/${talk.id}`, talk.title, talk.choices[0].reply);
   for (const guide of json("lib/member/data/app-guides.json")) add(`/library/platforms/${guide.id}`, guide.title, guide.whatParentsCanChoose);
-  const { default: content } = await import(pathToFileURL(resolve(root, "lib/content.generated.mjs")).href);
-  for (const doc of content) {
-    if (doc.data.type !== "platform") continue;
-    const line = doc.body.split("\n").map((text) => text.trim()).find((text) => /^[A-Z][^|#>*-]{60,}$/.test(text));
-    add(`/library/platforms/${doc.data.slug}`, doc.data.title, line && decode(line.replace(/\*\*|`|\[([^\]]*)\]\([^)]*\)/g, "$1")));
+  for (const doc of await legacyPlatforms()) {
+    const line = doc.body.split("\n").filter((text) => !/^\s*(?:\||<|import |export )/.test(text)).map(plainLine)
+      .find((text) => text.length >= 40);
+    add(`/library/platforms/${doc.data.slug}`, doc.data.title, line);
   }
   return pages;
 }
+
+async function legacyPlatforms() {
+  const { default: content } = await import(pathToFileURL(resolve(root, "lib/content.generated.mjs")).href);
+  return content.filter((doc) => doc.data.type === "platform");
+}
+
+/**
+ * Every line of member text a non-member must never see: each detail page's line, every tool question and answer
+ * label (short generic answers such as "This week" are left out), and every practice reply and "why" line.
+ */
+export async function memberText() {
+  const text = new Set([...(await memberPages()).values()].map(({ marker }) => marker).filter(Boolean));
+  for (const tool of json("lib/member/data/tools.json")) {
+    for (const field of tool.fields ?? []) {
+      for (const label of [field.label, ...(field.choices ?? []).map(([, choice]) => choice)]) if (label.length >= 16) text.add(label);
+    }
+  }
+  for (const talk of json("lib/member/data/conversations.json")) {
+    for (const choice of talk.choices) for (const line of [choice.reply, choice.why]) text.add(line);
+  }
+  return [...text];
+}
+
+/** Whether a page's HTML (or the RSC payload inside it) holds the text, as text, JSON or escaped HTML. */
+const forms = (text) => [text, JSON.stringify(text).slice(1, -1), text.replace(/&/g, "&amp;").replace(/'/g, "&#x27;").replace(/"/g, "&quot;")];
+const holds = (html, text) => forms(text).some((form) => html.includes(form)) || decode(html).includes(text);
 
 /** A Worker in Miniflare whose only way out is the stand-in. `membership` decides what kws_access_window answers. */
 async function startWorker({ worker, assets, logs }) {
@@ -134,7 +169,7 @@ export const VISITORS = ["member", "adult without membership", "signed out"];
 /** Opens every page as each visitor and returns { rows, problems }. */
 export async function checkWorkerPages({ worker, assets }) {
   const pages = await memberPages();
-  const markers = [...pages.values()].map(({ marker }) => marker).filter(Boolean);
+  const markers = await memberText();
   const titles = new Set([...pages.entries()].filter(([path]) => /^\/library\/[^/]+\/[^/]+$/.test(path)).map(([, page]) => page.title));
   const logs = [];
   const { mf, setMembership } = await startWorker({ worker, assets, logs });
@@ -158,15 +193,14 @@ export async function checkWorkerPages({ worker, assets }) {
           if (page.outcome !== "200" && !(path in MEMBER_NOT_FOUND)) fail(page.outcome);
           else if (!page.h1 && !(path in MEMBER_NOT_FOUND)) fail("no heading");
           if (expected.title && page.h1 !== decode(expected.title)) fail(`heading "${page.h1}", expected "${decode(expected.title)}"`);
-          if (expected.marker && !decode(page.html).includes(expected.marker)) fail(`its own text is missing: "${expected.marker.slice(0, 60)}"`);
+          if (expected.marker && !holds(page.html, expected.marker)) fail(`its own text is missing: "${expected.marker.slice(0, 60)}"`);
           // Follow links to member pages this list does not name (a household screen, a sharing page).
           for (const [, href] of page.html.matchAll(/href="(\/[^"#?]*)/g)) {
             const next = href.length > 1 ? href.replace(/\/+$/, "") : href;
             if (!seen.has(next) && isMemberPage(next) && seen.size < 400) { seen.add(next); queue.push(next); pages.set(next, {}); }
           }
         } else if (page.outcome === "200") {
-          const text = decode(page.html);
-          const shown = markers.find((marker) => text.includes(marker));
+          const shown = markers.find((marker) => holds(page.html, marker));
           if (shown) fail(`shows member text: "${shown.slice(0, 60)}"`);
           if (titles.has(page.h1)) fail(`shows a member page: "${page.h1}"`);
           if (page.h1 === "Your family dashboard") fail("shows the member dashboard");
@@ -191,8 +225,7 @@ function* filesUnder(dir) {
 
 /** Member text in a public file (`publicDirs`), or a held course in the Worker. Returns the problems. */
 export async function checkPrivacy({ worker, publicDirs }) {
-  const markers = [...(await memberPages()).values()].map(({ marker }) => marker).filter(Boolean);
-  const forms = (text) => [text, JSON.stringify(text).slice(1, -1), text.replace(/&/g, "&amp;").replace(/'/g, "&#x27;").replace(/"/g, "&quot;")];
+  const markers = await memberText();
   const problems = [];
   for (const dir of publicDirs) {
     for (const file of filesUnder(dir)) {

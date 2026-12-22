@@ -34,6 +34,26 @@ export function getMemberSchema(): MemberSchema {
   };
 }
 
+/**
+ * The member schema with no member text in it, for client components that non-members can render (the sharing page
+ * renders for everyone so any browser can stop sharing). parseMember and validField read only the field keys,
+ * choice ids, type and number limits, so labels are blanked. The lesson keys (course id and lesson number), tool ids
+ * and practice ids stay: parseMember rejects saved progress that names one it does not know. They are route slugs,
+ * not lesson text.
+ */
+export function getMemberValidationSchema(): MemberSchema {
+  const schema = getMemberSchema();
+  return {
+    ...schema,
+    tools: schema.tools.map((tool) => ({
+      id: tool.id,
+      fields: tool.fields.map((field) => ({
+        ...field, label: "", ...(field.choices ? { choices: field.choices.map(([id]) => [id, ""]) } : {}),
+      })),
+    })),
+  };
+}
+
 /** The two obsolete source routes are replaced by the integrated plan and pack routes. */
 export function existingToolRoutes(tool: Tool): string[] {
   if (tool.id === "family-agreement") return ["/library/first-phone/pack"];

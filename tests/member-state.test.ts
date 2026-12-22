@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { getCourses, getTools, getConversations, getMemberSchema } from "../lib/member/content";
+import { getCourses, getTools, getConversations, getMemberSchema, getMemberValidationSchema } from "../lib/member/content";
 import { MEMBER_KEY, emptyBackup, parseMember, parseBackupFile, parseBackup, parsePhoneProgress, toolDefaults, validField } from "../lib/member/state";
 import { answersKept, readAnswers, setAnswers } from "../lib/first-phone/browser";
 import { STORAGE_KEY } from "../lib/first-phone/choices";
@@ -142,5 +142,41 @@ describe("actual existing storage contracts", () => {
     store.set(STORAGE_KEY, '{"childName":"Fictional"}'); expect(() => readBackup(schema)).toThrow();
     store.clear(); store.set(PROGRESS_KEY, '{"version":2,"activeStage":"today","completed":{"name":"2026-11-14"}}');
     expect(() => readBackup(schema)).toThrow();
+  });
+});
+
+describe("validation schema for pages that anyone can open", () => {
+  const stripped = getMemberValidationSchema();
+  it("carries no tool field or choice label", () => {
+    const text = JSON.stringify(stripped);
+    for (const tool of getTools()) for (const field of tool.fields ?? []) {
+      expect(text).not.toContain(JSON.stringify(field.label));
+      for (const [, label] of field.choices ?? []) expect(text).not.toContain(JSON.stringify(label));
+    }
+    expect(stripped.tools.flatMap((tool) => tool.fields).every((field) => field.label === "")).toBe(true);
+  });
+  it("parses saved progress exactly as the full schema does", () => {
+    const states: unknown[] = [filled().member, emptyBackup().member];
+    for (const tool of getTools().filter((item) => item.fields)) {
+      for (const field of tool.fields!) {
+        const values = [...(field.choices ?? []).map(([id]) => id), "0.00", "12.34", "10000.01", "A fictional school", "", null];
+        for (const value of values) {
+          const member = filled().member;
+          member.tools[tool.id] = { ...toolDefaults(tool), [field.key]: value as string };
+          states.push(member);
+        }
+      }
+    }
+    const held = filled().member; held.lessons["recognising-pressure-and-manipulation:0"] = "2026-11-14"; states.push(held);
+    const branch = filled().member; branch.practice["phone-before-box"] = "9"; states.push(branch);
+    expect(states.length).toBeGreaterThan(100);
+    for (const state of states) {
+      for (const readers of [undefined, {}]) {
+        const value = readers ? { ...(state as object), version: 2, slices: {} } : state;
+        expect(parseMember(value, { ...stripped, sliceReaders: readers })).toEqual(parseMember(value, { ...schema, sliceReaders: readers }));
+      }
+    }
+    expect(states.some((state) => parseMember(state, stripped) !== null)).toBe(true);
+    expect(states.some((state) => parseMember(state, stripped) === null)).toBe(true);
   });
 });
