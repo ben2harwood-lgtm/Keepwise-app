@@ -13,6 +13,8 @@ import { refundablePurchase } from "@/lib/billing/refund";
 import styles from "./dashboard.module.css";
 import { FamilyAgreementScreen } from "@/components/FamilyAgreementBuilder";
 import { HouseholdGlance } from "@/components/household/HouseholdGlance";
+import { StorageNotice } from "@/components/household/StorageNotice";
+import { markPlanKept } from "@/lib/household/plan-kept";
 import { getMemberSchema } from "@/lib/member/content";
 import { approved } from "@/lib/household/copy";
 import { servedPath } from "@/lib/release";
@@ -161,6 +163,7 @@ async function MemberHome() {
         {notice}
         <RefundRequest purchase={refund} />
 
+        <StorageNotice baseSchema={getMemberSchema()} markKept={markPlanKept} />
         <HouseholdGlance baseSchema={getMemberSchema()} childCard={childCardShown()} />
 
         <EveningJourneys />

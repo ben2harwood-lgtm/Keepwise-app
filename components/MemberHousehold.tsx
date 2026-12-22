@@ -12,6 +12,8 @@ import { checkMember, verifyAccount } from "../lib/household/browser-privacy";
 import { MAX_DOWNLOAD_BYTES, openBackup } from "../lib/household/backup";
 import { emptyBackup, parseBackupFile, type MemberBackup } from "../lib/member/state";
 import { MEMBER_CHANGE_EVENT, downloadBackup, readBackup, restoreBackup, updateMember } from "../lib/member/browser";
+import { recordBackup } from "../lib/household/storage-keep";
+import { approved } from "../lib/household/copy";
 import { PairingNote } from "./FirstPhonePlan";
 import { CONVERSATION_STAGES, isTicked, keysFor, recheckFor, tickLine } from "./FirstPhoneWalkthrough";
 
@@ -29,12 +31,22 @@ function stepCount(progress: MemberBackup["progress"]) {
   return plans.reduce((count, plan) => count + Object.keys(plan.completed).length, 0);
 }
 
-export function MemberHousehold({ schema, facts, courses, tools }: {
+/** True only when every saved choice reads as empty. Unreadable storage is not empty. */
+function savedNothing(schema: MemberSchema): boolean {
+  try { return JSON.stringify(readBackup(schema)) === JSON.stringify(emptyBackup(schema)); } catch { return false; }
+}
+
+export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
   schema: MemberSchema; facts: FactSet;
   courses: (Pick<Course, "id" | "title"> & { lessons: { title: string }[] })[]; tools: Pick<Tool, "id" | "title">[];
+  /** The server action forgetPlanKept (lib/household/plan-kept.ts): after "Clear everything", no note that the plan has gone. */
+  forgetKept?: () => Promise<void>;
 }) {
   const [backup, setBackup] = useState<MemberBackup>(() => emptyBackup(schema));
   const [pendingBackup, setPendingBackup] = useState<MemberBackup | null>(null);
+  // Whether this browser had no saved choices when the preview opened, and whether we have asked again since.
+  const [emptyAtPreview, setEmptyAtPreview] = useState(false);
+  const [overwriteAsked, setOverwriteAsked] = useState(false);
   const [ready, setReady] = useState(false);
   const [message, setMessage] = useState("");
   const [scope, setScope] = useState<ClearScope | null>(null);
@@ -84,6 +96,7 @@ export function MemberHousehold({ schema, facts, courses, tools }: {
     try {
       const current = readBackup(schema);
       await downloadBackup(current, schema);
+      recordBackup(todayLocal());
       setBackup(current);
       setMessage("Download prepared from your saved choices.");
     } catch { setMessage("Could not download valid saved choices. Nothing was changed."); }
@@ -115,6 +128,8 @@ export function MemberHousehold({ schema, facts, courses, tools }: {
         });
       } else {
         restoreBackup(emptyBackup(schema), schema);
+        // Cleared on purpose: no note later saying the plan has gone.
+        void forgetKept?.().catch(() => undefined);
       }
       setPendingBackup(null);
       if (scope === "all" && !forgetCourseProgress()) {
@@ -169,7 +184,7 @@ export function MemberHousehold({ schema, facts, courses, tools }: {
       <p>{Object.keys(backup.member.practice).length ? "Fictional openings are saved for your next visit." : "No fictional openings chosen yet."} <Link href="/library/practice" prefetch={false}>Open practice</Link></p>
       <p><Link prefetch={false} href="/library/whats-changing">Match source consultations to your saved first-phone choices</Link></p>
     </section>
-    <section className="no-print"><h2>Download and restore</h2>
+    <section className="no-print" id="backup"><h2>Download and restore</h2>
       <p>A download includes first-phone answers, dated set-up ticks, completed lessons, tool choices and fictional branch choices. Restoring replaces those saved choices in this browser. Keep your download somewhere private. Signing out hides saved choices and tries to clear them from this browser. Files you have downloaded stay on your device. Only this account can restore a new household download here.</p>
       {schema.sliceReaders && <p>{slices.length > 0
         ? `The download also includes saved choices for ${slices.map((slug) => slug.replace(/-/g, " ")).join(", ")}.`
@@ -224,6 +239,8 @@ export function MemberHousehold({ schema, facts, courses, tools }: {
             if (!parsed) { setMessage("Choose a household download made with this account. Older files without an account link cannot be restored here."); return; }
             if (schema.sliceReaders) {
               setPendingBackup(parsed);
+              setEmptyAtPreview(savedNothing(schema));
+              setOverwriteAsked(false);
               setMessage("Download ready to preview.");
             } else if (!await refusedWhileSharing() && sequence === selection.current) applyBackup(parsed);
           } catch { if (sequence === selection.current) setMessage("Could not restore the file. Check that browser storage is available."); }
@@ -238,6 +255,15 @@ export function MemberHousehold({ schema, facts, courses, tools }: {
         <button type="button" style={memberButton} className="button button-primary" onClick={async () => {
           const sequence = selection.current;
           if (await refusedWhileSharing() || sequence !== selection.current) return;
+          // A note may have said the plan had gone (Safari's seven-day rule). If choices are back, from another tab or
+          // window, ask once more before replacing them.
+          if (approved("storage") && emptyAtPreview && !overwriteAsked) {
+            if (!savedNothing(schema)) {
+              setOverwriteAsked(true);
+              setMessage("This browser has saved choices again since this preview opened. Restoring replaces them. Press Replace saved choices again to go ahead.");
+              return;
+            }
+          }
           try { applyBackup(pendingBackup); }
           catch { setMessage("Could not restore the file. Check that browser storage is available."); }
         }}>Replace saved choices</button>{" "}
