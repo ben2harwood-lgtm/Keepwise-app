@@ -22,7 +22,7 @@ const TABLES = ["users", "purchases", "subscriptions", "billing_intents", "kwe_e
 /** Read only: the auto-renewing membership the account page shows (KW-S2). They change only through kws_apply_event. */
 const READ_TABLES = [...TABLES, "billing_subscriptions", "billing_payments", "kwn_payment_dates", "notice_choices"];
 const FUNCTIONS = [
-  ...(process.env.CIRCLE_TEST_ADULTS?.trim() ? ["kw_circle"] : []),
+  ...(process.env.CIRCLE_TEST_ADULTS?.trim() ? ["kw_circle", "kw_circle2", "kw_circle2_due_reminders", "kw_circle2_reminder_claim", "kw_circle2_reminder_done"] : []),
   // KW-RECHECK (dark): only while supabase/migrations/kwn_yearly_recheck.sql is applied.
   ...(process.env.KEEPWISE_YEARLY_RECHECK?.trim() === "1" ? ["kwn_set_recheck", "kwn_due_recheck"] : []),
   ...(process.env.ASK_TEST_ADULTS?.trim() ? ["kw_ask_take", "kw_ask_outcome", "kw_ask_prune"] : []),
@@ -342,6 +342,11 @@ export function createStandIn({ sql, asRole, appUrl, outboxDir, now, otpTtlSecon
       : fn.types[i].endsWith("[]") && Array.isArray(args[arg]) ? args[arg].map(String) : String(args[arg]));
     const call = `public."${name}"(${fn.names.map((arg, i) => `"${arg}" := $${i + 1}::${fn.types[i]}`).join(", ")})`;
     if (fn.returns === "void") { await asRole(role, `select ${call}`, values); return { status: 204 }; }
+    // The Circle reminder claim is a nullable scalar UUID, not a record.
+    if (!fn.many && fn.returns === "uuid") {
+      const scalar = await asRole(role, `select ${call} as body`, values);
+      return { status: 200, body: scalar.rows[0].body };
+    }
     // Like PostgREST: return JSON, boolean and whole-number scalars directly. row_to_json requires a record.
     if (!fn.many && ["jsonb", "json", "boolean", "integer", "bigint"].includes(fn.returns)) {
       const scalar = await asRole(role, `select (${call})::text as body`, values);

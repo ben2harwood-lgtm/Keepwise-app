@@ -1,8 +1,10 @@
 import { notFound } from "next/navigation";
 import { getAdultSession } from "../../lib/auth/session";
-import { circleEnabled, circlePayer, circleTester } from "../../lib/circle/entitlement";
+import { circle2Enabled, circleEnabled, circlePayer, circleTester } from "../../lib/circle/entitlement";
 import { Circle } from "./Circle";
+import { Circle2 } from "./Circle2";
 import { circleAction } from "./action";
+import { circle2Action } from "./action2";
 
 export const dynamic = "force-dynamic";
 export const metadata = {
@@ -32,5 +34,7 @@ export default async function Page() {
   }
   const { user } = session;
   if (!circleTester(user.email)) return preview ? <Unavailable /> : notFound();
+  // KW-CIRCLE2 replaces the phase 1 page only while its own default-off switch is set.
+  if (circle2Enabled()) return <Circle2 callAction={circle2Action} payer={circlePayer(user)} />;
   return <Circle callAction={circleAction} payer={circlePayer(user)} />;
 }
