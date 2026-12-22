@@ -132,6 +132,9 @@ describe("cleaning up", () => {
     expect(warning).toBeLessThan(html.indexOf("1. Search for your family"));
     expect(html).toContain(clean.sources["pub-domestic-abuse"].href);
   });
+  it("sends people in Wales to their own helpline page, because GOV.UK's number was wrong", () => {
+    expect(html).toContain(`In Wales, use the <a href="${clean.sources["pub-live-fear-free"].href}"`);
+  });
   it("gives the age rule for Scotland and for the other nations", () => {
     expect(html).toContain("In Scotland, a child aged 12 or over");
     expect(html).toContain("In England, Wales and Northern Ireland, there’s no set age.");
