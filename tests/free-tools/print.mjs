@@ -17,7 +17,7 @@ try {
   const page = await browser.newPage();
   for (const route of ["/first-hour", "/emergency"]) {
     const { outputFiles } = await build({
-      bundle: true, write: false, outdir: "out",
+      bundle: true, write: false, external: ["/fonts/*", "/images/*"], outdir: "out",
       define: { "process.env.NODE_ENV": '"production"' },
       banner: { js: "var process = { env: {} };" },
       stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `

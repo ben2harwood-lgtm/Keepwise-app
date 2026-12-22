@@ -58,9 +58,9 @@
 }
 
 @media print {
-  div.urgent,
-  .sheet,
-  footer.sources {
+  div.urgent:has(~ .sheet .shortLinks),
+  .sheet:has(.shortLinks),
+  .sheet:has(.shortLinks) ~ footer.sources {
     page: signpost;
   }
 
@@ -142,7 +142,7 @@
   }
 
   /* The blackmail block above already prints these two addresses, so the sheet stays within two pages. */
-  .sheet :global(#image-shared) a[href^="https://"]::after {
+  .sheet .shortLinks a[href^="https://"]::after {
     content: none;
   }
 

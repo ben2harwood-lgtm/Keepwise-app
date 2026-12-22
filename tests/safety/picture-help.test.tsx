@@ -38,8 +38,10 @@ describe("help for a shared picture, and for bullying", () => {
     const { PICTURE_HELP_LINES } = await import("../../lib/safety/picture-help");
     const words = text(card);
     for (const line of PICTURE_HELP_LINES) expect(words).toContain(line);
+    // Threats, an adult or an under-13 mean the police now, so that comes before the school.
+    expect(words.indexOf("Call the police on 101 now")).toBeLessThan(words.indexOf("If other children are sharing it"));
     // The warning stays ahead of everything new, and Report Remove is introduced before its limits.
-    expect(words.indexOf("Do not save, screenshot")).toBeLessThan(words.indexOf("If other children are sharing it"));
+    expect(words.indexOf("Do not save, screenshot")).toBeLessThan(words.indexOf("Call the police on 101 now"));
     expect(words.indexOf("can help under-18s remove")).toBeLessThan(words.indexOf("Report Remove can't delete"));
     expect(card.querySelectorAll('a[href^="tel:"]').map((a: { getAttribute(name: string): string }) => a.getAttribute("href")))
       .toEqual(["tel:101", "tel:999", "tel:08001111"]);
@@ -52,7 +54,7 @@ describe("help for a shared picture, and for bullying", () => {
     expect(HELP_ROWS.map((row) => row.href)).toEqual(["/emergency#image-shared", "/guides/cyberbullying"]);
     expect(getGuide("cyberbullying")!.title).toBe(HELP_ROWS[1].title);
     for (const { claimId, words } of [...HELP_ROWS.map((row) => ({ claimId: row.claimId, words: row.title })), { claimId: OFFICIAL_HELP_LINE.claimId, words: OFFICIAL_HELP_LINE.text }]) {
-      if (claimId) expect(claims.find((c) => c.id === claimId)?.wording).toBe(words);
+      if (claimId) expect(claims.find((c) => c.id === claimId)).toMatchObject({ wording: words, status: "approved", approvedBy: "Ben" });
     }
   });
 });

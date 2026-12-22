@@ -189,15 +189,15 @@ export default function EmergencyPage() {
           </nav>
 
           <div className="container two-card-grid">
-            <article id="image-shared" className="emergency-card">
+            <article id="image-shared" className={pictureHelpHeld() ? "emergency-card" : `emergency-card ${styles.shortLinks}`}>
               <h3>A nude or sexual image or video of an under-18 — shared or threatened</h3>
               <p>{COPY.NUDIFY}</p>
               <p>
                 <strong>{COPY.IMG_WARNING}</strong>
               </p>
               {!pictureHelpHeld() && <>
-                <p><strong>{PICTURE_HELP.SCHOOL.lead}</strong> {PICTURE_HELP.SCHOOL.rest}</p>
                 <p><strong><Tappable line={PICTURE_HELP.POLICE.lead} /></strong> <Tappable line={PICTURE_HELP.POLICE.rest} /></p>
+                <p><strong>{PICTURE_HELP.SCHOOL.lead}</strong> {PICTURE_HELP.SCHOOL.rest}</p>
               </>}
               <p>
                 <a href="https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/">
