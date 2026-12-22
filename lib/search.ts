@@ -66,9 +66,22 @@ export function searchOrigin(approvedOrigin: string | null): string | null {
   return approvedOrigin;
 }
 
+/**
+ * Social-share tags (red-team 18 Dec 2026, D08): one site-level card, so a shared link shows the name and tagline
+ * instead of a bare URL. No image until one is approved. The canonical link stays with search approval below.
+ */
+export const SHARE_METADATA = {
+  openGraph: { siteName: brand.name, type: "website", locale: "en_GB", title: brand.name, description: brand.tagline },
+  twitter: { card: "summary", title: brand.name, description: brand.tagline },
+} satisfies Metadata;
+
 /** An explicit origin is for the offline release rehearsal. Pages use the flag. */
 export function searchMetadata(path: string, approvedOrigin: string | null = liveSearchOrigin()): Metadata {
   const origin = searchOrigin(approvedOrigin);
   if (!origin || !isSearchPage(path)) return { robots: { index: false, follow: false } };
-  return { alternates: { canonical: origin + path }, robots: { index: true, follow: true } };
+  return {
+    alternates: { canonical: origin + path },
+    openGraph: { ...SHARE_METADATA.openGraph, url: origin + path },
+    robots: { index: true, follow: true },
+  };
 }

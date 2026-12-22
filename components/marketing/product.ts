@@ -39,11 +39,11 @@ export const availability = {
   schoolwork: { access: "free", status: "now", href: "/guides/ai-and-schoolwork" },
   firstPhone: { access: "free", status: "now", href: "/start" },
   pack: { access: "member", status: "now", memberPath: "/library/first-phone/pack" },
-  household: { access: "member", status: "now", href: "/library/household" },
-  programmes: { access: "member", status: "now", href: "/library/programmes" },
+  // Members-only pages with no public explainer: memberPath confirms they are served but is never linked from public pages.
+  household: { access: "member", status: "now", memberPath: "/library/household" },
+  programmes: { access: "member", status: "now", memberPath: "/library/programmes" },
   householdRadar: { access: "member", status: "planned" },
   pact: { access: "free", status: "planned" },
-  checkMessage: { access: "free", status: "planned" },
   course: { access: "member", status: "planned", when: "Course planned for February" },
 } as const satisfies Record<string, Availability>;
 
@@ -71,7 +71,6 @@ export const FEATURES: Feature[] = [
   { name: "The first hour after a scam", what: "Official numbers first, then what to lock down, what evidence to keep and where to report, for each UK nation. No account, no sales prompt.", pillar: "spot", ...availability.firstHour },
   { name: "“Hi Mum” and parcel text guides", what: "What these texts look like, the tells, and what the family does next.", pillar: "spot", ...availability.guides },
   { name: "Emergency signpost", what: "Who to contact right now, from the police to Childline, on one calm page.", pillar: "spot", ...availability.emergency },
-  { name: "Check a message", what: "Paste a text, add a screenshot read on your own device, or drop a link. See the exact request, the tells, what it can’t tell, and what to do next. Never a yes-or-no verdict.", pillar: "spot", ...availability.checkMessage },
   { name: "Scam radar", what: "A weekly list of scams going round the UK, from official alerts, with a fictional example of each.", pillar: "spot", access: "free", status: "planned" },
   { name: "Spot the fakes practice", what: "Short rounds of fictional messages, images and call transcripts. You decide, then see each tell explained.", pillar: "spot", access: "free", status: "planned" },
   { name: "Callback routine, kept current", what: "Code word, trusted numbers and callback rules for each person, updated as people and numbers change.", pillar: "spot", access: "member", status: "planned" },
@@ -79,7 +78,7 @@ export const FEATURES: Feature[] = [
   { name: "Relative view", what: "A simple, large-type page for an older parent, on screen or printed for the fridge: what to do if something feels wrong, with space to write trusted numbers by hand.", pillar: "spot", ...availability.household },
 
   // Set up right and live well
-  { name: "First-phone plan", what: "Answer a few questions and get a plan on screen at once: what to set up, check and agree, in order.", pillar: "setup", ...availability.firstPhone },
+  { name: "First-phone plan", what: "Answer four questions and get a plan on screen at once: what to set up, check and agree, in order.", pillar: "setup", ...availability.firstPhone },
   { name: "First Phone checklist", what: "Every setting to check before you hand a phone over, free to use with no sign-in.", pillar: "setup", access: "free", status: "now", href: "/checklist" },
   { name: "Set-up guides for apps and devices", what: "iPhone, Android, Roblox, Minecraft, TikTok, WhatsApp, YouTube, Discord and more: settings, what it’s like for a child, what to talk about. Sourced and dated.", pillar: "setup", access: "free", status: "now", href: "/topics/apps-games-and-social" },
   { name: "Step-by-step set-up and printable pack", what: "Set-up for iPhone and Android with a check you run yourself, then a dated checklist, family agreement and conversation openers to print.", pillar: "setup", ...availability.pack },
@@ -101,12 +100,11 @@ export const FEATURES: Feature[] = [
   { name: "Age tracks and co-play sessions", what: "Practice rounds, missions and conversations matched to each child’s age, from 8 to 18, plus a track for adults.", pillar: "grow", access: "member", status: "planned" },
 ];
 
-/** The seven journeys that define KeepWise. */
+/** The six journeys that define KeepWise ("Check a message" is held until the tool exists). */
 export const MOMENTS: (Availability & { title: string; line: string })[] = [
   { title: "The family code word", line: "Answer the scariest AI trick, a cloned voice, with a rule the whole family can hold: hang up and call back.", ...availability.codeWord },
   { title: "The Family AI and Trust Pact", line: "Turn the AI worry into family rules in five minutes, with your child’s voice in them.", ...availability.pact },
   { title: "The first hour", line: "The calmest, clearest page for the worst hour of someone’s year. Free, with no account.", ...availability.firstHour },
-  { title: "Check a message", line: "Share a text or screenshot and see the request, the tells and the family’s own routine, in seconds.", ...availability.checkMessage },
   { title: "Your household, whole", line: "Three questions and the map draws itself: every person, device and AI tool, with the one thing to do first.", ...availability.household },
   { title: "The quarterly check-in", line: "Fifteen minutes that turn a one-off scare into a family habit.", ...availability.household },
   { title: "AI, Fakes and What to Trust", line: "The course parents wish school taught, in sessions children want to finish.", ...availability.course },
