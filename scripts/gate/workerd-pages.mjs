@@ -18,7 +18,8 @@
  *    library, its own public copy, not found or an error), the whole response body, the RSC payload included, is
  *    searched, and it shows no member text and nobody's dashboard.
  * Member text means course, tool, practice and app guide wording plus the opening lines of every legacy library
- * article the Worker holds (age-band packs, playbooks, modules, conversations and the what's-changing note).
+ * article the Worker holds (age-band packs, playbooks, modules, conversations and the what's-changing note), both as
+ * written and as the compiled body stores them (text runs split at markup).
  * Any page that errors fails, for every visitor: a 5xx, Next's error boundary, or an error in the Worker's log (a file
  * read, or code built from a string).
  * It also checks that no file anyone can fetch (the static assets and the prerendered page cache) holds any of that
@@ -117,10 +118,15 @@ export function dashboardText(surface) {
     .map((claim) => claim.wording.trim()).filter((text) => text.length >= 20);
 }
 
-/** The legacy library MDX the Worker serves (lib/content.generated.mjs), without the public guides. */
-async function legacyDocs() {
+/** The library MDX the Worker serves (lib/content.generated.mjs): the legacy library and the public guides. */
+async function contentDocs() {
   const { default: content } = await import(pathToFileURL(resolve(root, "lib/content.generated.mjs")).href);
-  return content.filter((doc) => !doc.file.startsWith("content/guides/"));
+  return content;
+}
+
+/** The legacy library MDX the Worker serves, without the public guides. */
+async function legacyDocs() {
+  return (await contentDocs()).filter((doc) => !doc.file.startsWith("content/guides/"));
 }
 
 /** The prose lines of an MDX body, as a reader sees them (no tables, HTML or MDX imports), 40 characters or longer. */
@@ -130,17 +136,38 @@ function proseLines(doc) {
 }
 
 /**
+ * The text runs of an article's compiled body (lib/content.generated.mjs `mdx`, the element tree lib/mdx.ts renders),
+ * 40 characters or longer. The tree splits a line wherever bold, a link or other markup starts, so a copy of the tree
+ * alone holds few whole prose lines: these runs are how it is recognised.
+ */
+export function treeRuns(doc) {
+  const runs = [];
+  const visit = (node) => {
+    if (typeof node === "string") { if (node.trim().length >= 40) runs.push(node.trim()); return; }
+    for (const child of node.slice(1)) if (typeof child === "string" || Array.isArray(child)) visit(child);
+  };
+  visit(doc.mdx);
+  return runs;
+}
+
+/**
  * Every line of member text a non-member must never see: each detail page's line, every tool question and answer
  * label (short generic answers such as "This week" are left out), every practice reply and "why" line, and the first
- * three prose lines of every legacy library article: app guides, age-band packs, playbooks, modules, the conversation
- * library and the what's-changing note (content/currency, which no page renders today, but the Worker holds it).
+ * three prose lines and first three compiled text runs (treeRuns) that no public guide shares, of every legacy library article: app guides,
+ * age-band packs, playbooks, modules, the conversation library and the what's-changing note (content/currency, which
+ * no page renders today, but the Worker holds it).
  */
 export async function memberText() {
   const text = new Set([...(await memberPages()).values()].map(({ marker }) => marker).filter(Boolean));
+  // A run a public guide also has (a shared "Coming in May 2027" note) is public wording, not member text.
+  const guides = (await contentDocs()).filter((doc) => doc.file.startsWith("content/guides/"));
+  const guideRuns = new Set(guides.flatMap(treeRuns));
+  const isPublic = (run) => guideRuns.has(run) || guides.some((doc) => doc.body.includes(run));
   for (const doc of await legacyDocs()) {
     const lines = proseLines(doc);
-    if (!lines.length) throw new Error(`No member text to look for in ${doc.file}`);
-    for (const line of lines.slice(0, 3)) text.add(line);
+    const runs = treeRuns(doc).filter((run) => !isPublic(run));
+    if (!lines.length || !runs.length) throw new Error(`No member text to look for in ${doc.file}`);
+    for (const line of [...lines.slice(0, 3), ...runs.slice(0, 3)]) text.add(line);
   }
   for (const tool of json("lib/member/data/tools.json")) {
     for (const field of tool.fields ?? []) {

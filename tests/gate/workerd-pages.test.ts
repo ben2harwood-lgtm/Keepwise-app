@@ -1,8 +1,10 @@
 // The workerd gate (scripts/gate/workerd-pages.mjs) runs on the Worker bundle in the Cloudflare bundle workflow.
 // These check its page list, its member text and its leak check without a build.
-import { readFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { leaks, memberPages, memberText } from "../../scripts/gate/workerd-pages.mjs";
+import { checkPrivacy, leaks, memberPages, memberText, treeRuns } from "../../scripts/gate/workerd-pages.mjs";
 import contentDocs from "../../lib/content.generated.mjs";
 
 describe("workerd gate", () => {
@@ -43,4 +45,34 @@ describe("workerd gate", () => {
     expect(branch).toMatch(/^\} else \{/);
     expect(branch).not.toMatch(/outcome/);
   });
+
+  it("has member text from every legacy article's compiled body, as the tree stores it", async () => {
+    const text = new Set(await memberText());
+    const legacy = contentDocs.filter((doc) => !doc.file.startsWith("content/guides/"));
+    expect(legacy.length).toBeGreaterThan(0);
+    for (const doc of legacy) expect(treeRuns(doc).filter((run: string) => text.has(run)), doc.file).not.toEqual([]);
+  });
+
+  // The compiled bodies are stored as JSON element trees beside their source (lib/content.generated.mjs). A copy of
+  // either, in any public file, fails the gate, even with no whole prose line in it.
+  it("finds a member article's compiled body or source in a public file", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "workerd-gate-"));
+    try {
+      const worker = join(dir, "worker.js");
+      writeFileSync(worker, "export default {};\n");
+      const publicDir = join(dir, "public");
+      mkdirSync(publicDir);
+      writeFileSync(join(publicDir, "clean.js"), "self.__chunk = 1;\n");
+      expect((await checkPrivacy({ worker, publicDirs: [publicDir] })).problems).toEqual([]);
+      for (const doc of contentDocs.filter((item) => !item.file.startsWith("content/guides/"))) {
+        for (const [name, leaked] of [["tree", JSON.stringify(doc.mdx)], ["source", JSON.stringify(doc.body)]]) {
+          writeFileSync(join(publicDir, "chunk.js"), `self.__chunk = ${leaked};\n`);
+          const { problems } = await checkPrivacy({ worker, publicDirs: [publicDir] });
+          expect(problems, `${doc.file} ${name}`).toEqual([expect.stringContaining("holds member text")]);
+        }
+      }
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  }, 60_000);
 });
