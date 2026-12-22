@@ -11,6 +11,7 @@ import { useMember } from "../../lib/member/browser";
 import type { MemberSchema } from "../../lib/member/types";
 import { OUTSIDE_VIEWER, SLICE, isPersonId, type HouseholdMap, type Person, type PersonId } from "../../lib/household/state";
 import { RELATIONS } from "../../lib/household/catalogue";
+import { saveTicks } from "../../lib/household/check-in-ticks";
 import { storeHousehold } from "../../lib/household/store";
 import { markClearedHere, recheckSharing, retryLeave, setViewer, sharingHint, stopSharing, type StopResult } from "../../lib/sync/client";
 import { useSharingHere } from "../../lib/sync/viewer";
@@ -102,8 +103,9 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, 
         setCleared("Couldn’t check whether this browser shares the plan, so nothing was cleared. Try again, or open the Sharing page.");
         return;
       }
-      save(null); return;
+      saveTicks(null); save(null); return;
     }
+    if (clearPlan) saveTicks(null);
     const result = await stopSharing(schema, false, clearPlan);
     setUnlisted(result.local !== "failed" && result.server === "failed" ? result.device ?? null : null);
     setCleared(stopReport(result, clearPlan));

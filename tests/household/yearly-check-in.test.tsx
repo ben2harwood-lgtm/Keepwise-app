@@ -1,0 +1,138 @@
+/** The fuller, yearly family check-in (docs/YEARLY-RECHECK.md): which one it is, what it shows, its ticks and its gate. */
+import React from "react";
+import { readFileSync } from "node:fs";
+import { renderToStaticMarkup } from "react-dom/server";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { CheckIn } from "../../components/household/CheckIn";
+import { Glance } from "../../components/household/HouseholdGlance";
+import { readTicks, startTicks, STEPS } from "../../lib/household/check-in-ticks";
+import { anniversary, buildPlan, checkInState, yearlyCheckIn } from "../../lib/household/plan";
+import { addDays, confirmBand, finishCheckIn, startMap, updatePerson, type HouseholdMap } from "../../lib/household/state";
+import { YEARLY } from "../../lib/household/yearly-copy";
+
+const made = "2027-01-03";
+const family = () => updatePerson(startMap({ adults: [], children: ["11-12"], older: [] }, made), "p2", { devices: ["iphone"] });
+const alone = () => startMap({ adults: [], children: [], older: [] }, made);
+const text = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/&#x27;|’/g, "'").replace(/\s+/g, " ");
+const words = (line: string) => line.replace(/’/g, "'");
+const show = (map: HouseholdMap, today: string) => renderToStaticMarkup(<CheckIn map={map} plan={buildPlan(map, today)} today={today} save={() => true} onEdit={() => {}} />);
+/** Check-ins done on the day each is due, up to `day`. */
+function onTime(map: HouseholdMap, day: string) {
+  const yearly: string[] = [];
+  let due = checkInState(map, day).dueOn;
+  while (due <= day) {
+    if (yearlyCheckIn(map, due)) yearly.push(due);
+    map = finishCheckIn(map, due);
+    due = checkInState(map, day).dueOn;
+  }
+  return { map, yearly };
+}
+
+beforeEach(() => { vi.stubEnv("KEEPWISE_RELEASE", "r1"); vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,yearly-check-in"); });
+afterEach(() => { vi.unstubAllEnvs(); });
+
+describe("which check-in is the yearly one", () => {
+  it("is exactly one a year for a family that always checks in on time", () => {
+    const { yearly } = onTime(family(), "2031-12-31");
+    expect(yearly).toHaveLength(5);
+    expect(yearly[0]).toBe(addDays(made, 364));
+    yearly.forEach((day, i) => {
+      expect(day >= addDays(anniversary(made, i + 1), -45) && day < addDays(anniversary(made, i + 1), 91), day).toBe(true);
+    });
+  });
+  it("never comes in the first ten months, and waits for whoever is late", () => {
+    const map = family();
+    expect(yearlyCheckIn(map, made)).toBe(false);
+    expect(yearlyCheckIn(map, addDays(made, 319))).toBe(false);
+    expect(yearlyCheckIn(map, addDays(made, 320))).toBe(true);
+    expect(yearlyCheckIn(map, "2028-06-01")).toBe(true);
+    // Years missed: one, not several.
+    const after = finishCheckIn(map, "2030-06-01");
+    expect(yearlyCheckIn(after, "2030-08-31")).toBe(false);
+    expect(yearlyCheckIn(after, "2030-12-15")).toBe(true);
+  });
+  it("isn't asked for again once done, even early", () => {
+    const early = finishCheckIn(family(), addDays(made, 330));
+    expect(yearlyCheckIn(early, checkInState(early, made).dueOn)).toBe(false);
+  });
+  it("handles a plan made on 29 February", () => {
+    expect([anniversary("2028-02-29", 1), anniversary("2028-02-29", 4)]).toEqual(["2029-02-28", "2032-02-29"]);
+    expect(onTime({ ...family(), madeOn: "2028-02-29" }, "2032-12-31").yearly).toHaveLength(4);
+  });
+});
+
+describe("on the household page", () => {
+  const due = addDays(made, 364);
+  const { map } = onTime(family(), addDays(due, -1));
+  it("shows the fuller one in place of that quarter's, with one date", () => {
+    const html = show(map, due);
+    for (const line of [YEARLY.due, YEARLY.intro, YEARLY.ticks, YEARLY.plan.title, YEARLY.phones.title, YEARLY.agreement.title]) expect(text(html)).toContain(words(line));
+    expect(html.match(/type="checkbox"/g)).toHaveLength(7);
+    for (const href of ["#whole-plan", "/library/first-phone", "/library/tools/family-agreement"]) expect(html).toContain(`href="${href}"`);
+    expect(html).not.toContain("Four steps");
+  });
+  it("says beforehand that the next one is longer, and then goes back to the usual one", () => {
+    const before = text(show(map, addDays(due, -20)));
+    expect(before).toContain(YEARLY.heading);
+    expect(before).toContain(words(YEARLY.next));
+    const after = text(show(confirmBand(finishCheckIn(map, due), "p2", due), addDays(due, 1)));
+    expect(after).not.toContain(YEARLY.heading);
+    expect(after).toContain("fifteen minutes together");
+  });
+  it("asks about a child's age group in the same visit, not the day after", () => {
+    expect(text(show(map, due))).toContain("Yes, still right");
+    expect(show(confirmBand(map, "p2", due), due)).not.toContain("Yes, still right");
+    // Only in the yearly one, and it never opens the check-in early.
+    expect(text(show(map, addDays(due, -20)))).not.toContain("Yes, still right");
+  });
+  it("leaves out the child's steps in a home without children, and the phone step without a phone", () => {
+    const adults = show(onTime(alone(), addDays(due, -1)).map, due);
+    expect(adults).toContain(YEARLY.plan.title);
+    expect(adults).not.toContain("/library/first-phone");
+    expect(adults).not.toContain("family-agreement");
+    const tablet = show(updatePerson(map, "p2", { devices: ["ipad"] }), due);
+    expect(tablet).not.toContain("/library/first-phone");
+  });
+  it("links to nothing that is off at launch", () => {
+    expect(show(map, due)).not.toMatch(/href="[^"]*(?:\/library\/x\/|recovery|spending|\/library\/school|leak|device|\/ask|\/circle|age-up|band-review)/);
+  });
+  it("shows on the dashboard as the same single step", () => {
+    const page = text(renderToStaticMarkup(<Glance map={map} viewer={null} today={due} />));
+    expect(page).toContain(YEARLY.heading);
+    expect(page).toContain(YEARLY.minutes);
+    expect(page.match(/check-in/gi)!.length).toBeLessThanOrEqual(3);
+  });
+  it("changes nothing at all until its wording is approved", () => {
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times");
+    const html = show(map, due);
+    expect(html).toContain("Time for your family check-in");
+    expect(html).toContain("Four steps.");
+    expect(html).not.toContain("checkbox");
+    const page = renderToStaticMarkup(<Glance map={map} viewer={null} today={due} />);
+    expect(text(page)).toContain("About 15 min");
+    for (const line of [YEARLY.heading, YEARLY.next, YEARLY.minutes]) expect(html + page).not.toContain(line);
+  });
+});
+
+describe("ticks", () => {
+  const map = family();
+  const ticks = { ...startTicks(map, "2027-04-04"), done: ["changed" as const] };
+  it("come back for the same check-in, for 30 days", () => {
+    expect(readTicks(ticks, map, "2027-04-04")).toEqual(ticks);
+    expect(readTicks(ticks, map, "2027-05-03")).toEqual(ticks);
+    expect(readTicks(ticks, map, "2027-05-04")).toBeNull();
+    expect(readTicks(ticks, map, "2027-04-03")).toBeNull();
+  });
+  it("are dropped once any adult finishes the check-in", () => {
+    expect(readTicks(ticks, finishCheckIn(map, "2027-04-05"), "2027-04-05")).toBeNull();
+  });
+  it.each([null, 3, "x", {}, { ...ticks, name: "Ellie" }, { ...ticks, done: ["other"] }, { ...ticks, done: ["ai", "ai"] }, { ...ticks, v: 2 }, { ...ticks, day: "soon" }])("ignore a damaged record: %j", (bad) => {
+    expect(readTicks(bad, map, "2027-04-04")).toBeNull();
+  });
+  it("are listed for the privacy check and cleared at sign-out", () => {
+    const source = readFileSync("lib/household/check-in-ticks.ts", "utf8");
+    expect(source).toContain('"member:check-in:v1"');
+    expect(readFileSync("scripts/gate/privacy-allow.json", "utf8")).toContain("member:check-in:v1");
+    expect(STEPS).toHaveLength(7);
+  });
+});

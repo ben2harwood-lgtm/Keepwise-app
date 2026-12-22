@@ -5,11 +5,12 @@ import { sliceReaders } from "../../features/_shell/generated-state";
 import { useMember } from "../../lib/member/browser";
 import type { MemberSchema } from "../../lib/member/types";
 import { AGE_BAND_LABELS, DEVICES, SPEND_RULES } from "../../lib/household/catalogue";
-import { allActions, buildPlan, checkInState, nextReview, type Pillar } from "../../lib/household/plan";
+import { allActions, buildPlan, checkInState, nextReview, yearlyCheckIn, type Pillar } from "../../lib/household/plan";
 import { modeLabel, modeOf, nightOf } from "../../lib/household/routine";
 import { DEVICE_STATE_WORDS, deviceStatuses, uncoveredDevices } from "../../lib/household/device-status";
 import { personLabel, type HouseholdMap, type PersonId } from "../../lib/household/state";
 import { approved } from "../../lib/household/copy";
+import { YEARLY } from "../../lib/household/yearly-copy";
 import { AgeUpCards } from "./AgeUp";
 import { ACADEMY_SLICE, EMPTY_ACADEMY, readAcademyProgress, type AcademyProgress } from "../../lib/academy/progress";
 import { LearnRow } from "./LearnRow";
@@ -93,6 +94,7 @@ export function Glance({ map, viewer, today, childCard = false, academy = EMPTY_
   const school = agreed(map.times?.school);
   const weekend = agreed(map.times?.weekend);
   const checkIn = checkInState(map, today);
+  const yearly = approved("yearly-check-in") && yearlyCheckIn(map, checkIn.due ? today : checkIn.dueOn);
   const name = (id: PersonId) => {
     const person = map.people.find(p => p.id === id);
     return person ? personLabel(map, person, viewer) : null;
@@ -132,7 +134,7 @@ export function Glance({ map, viewer, today, childCard = false, academy = EMPTY_
         <progress className={styles.bar} max={Math.max(plan.total, 1)} value={plan.done} aria-hidden="true" />
         {reviewDue ? <ol className={styles.steps}><li>
           <NextLink href={home + "#check-in"}><StepIcon pillar="grow" />
-            <span><b>Family check-in</b><small>About 15 min · Everyone</small></span><span aria-hidden="true">→</span></NextLink>
+            <span><b>{yearly ? YEARLY.heading : "Family check-in"}</b><small>{yearly ? YEARLY.minutes : "About 15 min · Everyone"}</small></span><span aria-hidden="true">→</span></NextLink>
         </li></ol> : plan.thisWeek.length > 0 ? <ol className={styles.steps}>
           {plan.thisWeek.map(a => {
             const owner = a.owner ? name(a.owner) : null;
@@ -207,7 +209,7 @@ export function Glance({ map, viewer, today, childCard = false, academy = EMPTY_
       <section className={`kw-glass ${styles.review}`} aria-labelledby="review-heading">
         <h2 id="review-heading" className={styles.eyebrow}>Next family check-in</h2>
         <p className={styles.reviewDate}>{longDay(checkIn.dueOn)}</p>
-        <p>Fifteen minutes together to keep the plan current.</p>
+        <p>{yearly ? YEARLY.next : "Fifteen minutes together to keep the plan current."}</p>
         <NextLink href={home + "#check-in"}>Open the check-in</NextLink>
       </section>
     </div>
