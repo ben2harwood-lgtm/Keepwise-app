@@ -102,7 +102,9 @@ describe("academy and course hold", () => {
 
   it.each([
     ["is rejected in a file the claim doesn't list", `- CLM-1250 rejected: ${wording} Reason: too hard.`, "docs/reviews/later.md rejects"],
-    ["is rejected with no reason", `- CLM-1250 rejected: ${wording}`, "docs/reviews/later.md rejects"],
+    ["is rejected in quote marks", `- CLM-1250 rejected: "${wording}" Reason: too hard.`, "docs/reviews/later.md rejects"],
+    ["is rejected with no reason", `- CLM-1250 rejected: ${wording}`, "unclear verdict"],
+    ["has its reason written differently", `- CLM-1250 rejected: ${wording} (reason: too hard)`, "unclear verdict"],
     ["has a rejection in another shape", `* CLM-1250 Rejected - ${wording}`, "unclear verdict"],
     ["has a rejection with an age", `- CLM-1250 rejected for course 8-11: ${wording}`, "unclear verdict"],
   ])("stays held when the line %s", (_name, line, reason) => {
@@ -121,6 +123,22 @@ describe("academy and course hold", () => {
     const claim = { ...base, ...approval, id: "CLM-1260", surfaces: ["/course/one"] };
     expect(check({ ...claim, audienceReviews: [record] }).join()).toContain("docs/reviews/no.md rejects");
     expect(check({ ...claim, audienceReviews: [{ ...record, replaces: ["docs/reviews/no.md"] }] })).toEqual([]);
+    const replacing = (no: string) => {
+      writeFileSync(join(root, "docs/reviews/no.md"), no);
+      return check({ ...claim, audienceReviews: [{ ...record, replaces: ["docs/reviews/no.md"] }] }).join();
+    };
+    const rejection = `- CLM-1260 rejected: ${wording} Reason: wrong.`;
+    expect(replacing(`${HEAD.replace("12-22", "12-23")}${rejection}`)).toContain("no.md rejects"); // the rejection is newer
+    expect(replacing(`${HEAD}${rejection}\n- CLM-1260 approved for course 15-18: Another line.`)).toContain("no.md rejects"); // for other ages
+    file("yes.md", `- CLM-1260 approved for course 8-11: ${wording}\n${rejection}`);
+    file("no.md", "");
+    expect(check({ ...claim, audienceReviews: [{ ...record, replaces: ["docs/reviews/yes.md"] }] }).join()).toContain("yes.md rejects");
+  });
+
+  it("refuses a file in docs/reviews that it would not read", () => {
+    file("round 1.md", "");
+    expect(check({ ...base, ...approval, surfaces: ["/course/one"], audienceReviews: [audienceReview("course")] }).join()).toContain("not round 1.md");
+    rmSync(join(root, "docs/reviews/round 1.md"));
   });
 
   it("refuses a file with hidden parts, and a record for an unknown area", () => {
@@ -135,7 +153,7 @@ describe("academy and course hold", () => {
     [["/library/advanced"], "11-12, 13-14, 15-16, 17-18, adults"], [["/library/academy/8-10", "/library/advanced/grandparent"], "adults"],
     [[], "11-12, 13-14, 15-16, 17-18, adults"],
   ])("needs the right ages for %s", (surfaces, ages) => {
-    const claim = { ...base, ...approval, scope: "Academy step.", surfaces, audienceReviews: [audienceReview("Academy")] };
+    const claim = { ...base, ...approval, scope: surfaces.length ? base.scope : "Academy step.", surfaces, audienceReviews: [audienceReview("Academy")] };
     expect(check(claim).join()).toContain(`for ages ${ages}`);
   });
 

@@ -9,7 +9,8 @@
  * must name every age group that sees it.
  *
  * A rejection in any file in docs/reviews/ blocks those words. If a later review passes the same words, because something
- * around them changed, its record lists the earlier file: "replaces": ["docs/reviews/<earlier file>.md"].
+ * around them changed, its record lists the earlier file: "replaces": ["docs/reviews/<earlier file>.md"]. It must be for
+ * the same ages and not older. Write a rejection as: - CLM-1234 rejected: <the words> Reason: <why>
  *     Reviewer: Claude reviewer B
  *     Author: Claude writer A
  *     Date: 2026-12-22
@@ -36,6 +37,8 @@ const REVIEW_FILE = /^docs\/reviews\/[\w-][\w.-]*\.md$/;
 /** Without invisible characters and odd spaces, which would make two identical lines look different. */
 const clean = (text) => String(text).normalize("NFKC").replace(/[\u00ad\u200b-\u200f\u2060\ufeff]/g, "").replace(/\s+/g, " ").trim();
 
+/** Letters and digits only, so quote marks or dashes can't hide a rejection. */
+const letters = (text) => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
 const PERSON = /^[A-Za-z0-9][A-Za-z0-9 .,()'-]{2,}$/; // Plain letters, so a look-alike can't pass as a second person.
 const name = (value) => String(value ?? "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 export const realDay = (day) => /^\d{4}-\d{2}-\d{2}$/.test(day ?? "") && !Number.isNaN(Date.parse(day)) && new Date(day).toISOString().startsWith(day);
@@ -46,6 +49,9 @@ function linesOf(path, files) {
   return files.get(path);
 }
 
+/** The day a review file gives. No day counts as later than every review. */
+const dateOf = (path, files) => linesOf(path, files).find((line) => line.startsWith("Date: "))?.slice(6) ?? "9999";
+
 /** This claim's verdicts in one review file. A line that names the claim in any other shape is a problem, not ignored. */
 function verdictsIn(path, claim, files) {
   const found = { passed: [], rejected: [], unclear: [] };
@@ -54,7 +60,7 @@ function verdictsIn(path, claim, files) {
     const verdict = line.startsWith(`- ${claim.id} `) ? line.slice(claim.id.length + 3) : "";
     const pass = /^approved for (Academy|course) ([\w, -]+): (.+)$/.exec(verdict);
     if (pass) found.passed.push({ area: pass[1], ages: pass[2].split(", "), text: pass[3] });
-    else if (verdict.startsWith("rejected: ")) found.rejected.push(verdict.slice("rejected: ".length));
+    else if (/^rejected: .+ Reason: ./.test(verdict)) found.rejected.push(verdict.slice("rejected: ".length));
     else found.unclear.push(line);
   }
   return found;
@@ -81,7 +87,7 @@ function recordProblems(record, area, claim, { root, today, files }) {
     const found = lines.filter((line) => line.startsWith(`${label}: `));
     if (found.length !== 1 || found[0] !== `${label}: ${value}`) problems.push(`${file} must say "${label}: ${value}" once`);
   }
-  if (lines.some((line) => line.includes("<!--") || line.startsWith("```"))) problems.push(`${file} must not hold comments or code blocks`);
+  if (lines.some((line) => line.includes("<!--") || /^(?:```|~~~)/.test(line))) problems.push(`${file} must not hold comments or code blocks`);
   return problems;
 }
 
@@ -109,8 +115,10 @@ export function audienceReviewProblems(area, claim, { root, today, files = new M
   if (problems.length) return [...new Set(problems)];
 
   // Every review file counts, listed or not, so a rejection can't be left out.
-  const verdicts = new Map(readdirSync(join(root, "docs/reviews")).filter((file) => REVIEW_FILE.test(`docs/reviews/${file}`))
-    .map((file) => [`docs/reviews/${file}`, verdictsIn(join(root, "docs/reviews", file), claim, files)]));
+  const names = readdirSync(join(root, "docs/reviews"));
+  const odd = names.filter((file) => !REVIEW_FILE.test(`docs/reviews/${file}`));
+  if (odd.length) return [`docs/reviews/ must hold only review files named like course-session-01.md, not ${odd.join(", ")}`];
+  const verdicts = new Map(names.map((file) => [`docs/reviews/${file}`, verdictsIn(join(root, "docs/reviews", file), claim, files)]));
   for (const [file, { unclear }] of verdicts) for (const line of unclear) problems.push(`${file} has an unclear verdict: "${line}"`);
   const needed = agesNeeded(area, claim);
   for (const text of claimText(claim).map(clean)) {
@@ -118,9 +126,12 @@ export function audienceReviewProblems(area, claim, { root, today, files = new M
       .filter((pass) => pass.area === area && pass.text === text).flatMap((pass) => pass.ages).filter((group) => record.audience.includes(group)) }))
       .filter(({ ages }) => ages.length);
     for (const [file, { rejected }] of verdicts) {
-      if (!rejected.some((other) => other === text || other.startsWith(`${text} Reason:`))) continue;
-      // The words can be right once something around them has changed. The later review must say so.
-      if (!passing.some(({ record }) => record.replaces?.includes(file))) problems.push(`${file} rejects "${text}"`);
+      if (!rejected.some((other) => other.split(" Reason: ").some((_part, i, parts) => letters(parts.slice(0, i).join(" Reason: ")) === letters(text)))) continue;
+      // The words can be right once something around them has changed. A later review for the same ages must say so.
+      const rejectedFor = verdicts.get(file).passed.filter((pass) => pass.area === area).flatMap((pass) => pass.ages);
+      const replaced = passing.some(({ record, ages }) => record.review !== file && Array.isArray(record.replaces) && record.replaces.includes(file) &&
+        record.on >= dateOf(join(root, file), files) && (rejectedFor.length ? rejectedFor : needed).every((group) => ages.includes(group)));
+      if (!replaced) problems.push(`${file} rejects "${text}"`);
     }
     const ages = new Set(passing.flatMap((pass) => pass.ages));
     const missing = needed.filter((group) => !ages.has(group));
