@@ -1,0 +1,95 @@
+{
+  "topic": "deepfakes-and-misinformation",
+  "appliesTo": "Mostly adults in the United States and Europe, with a few studies of secondary school students in the US, England and Finland. Many studies used older AI tools, and we read abstracts only.",
+  "answers": [
+    {
+      "heading": "Can people tell AI-made faces, voices and writing from real ones?",
+      "certainty": "limited",
+      "why": "Many separate experiments agree that people often struggle, but most used online volunteers, hand-picked or now-dated AI examples and tasks without real-life context. We could read only some of the studies in full, and nearly all were with adults.",
+      "text": "Often not. Adults were at or barely above guessing for AI-made faces and writing, and often rated them as more human or trustworthy than real ones. People did better with videos and synthetic voices, but still missed many fakes and felt confident when wrong. Simple tips and rewards made little difference.",
+      "claims": [
+        "nightingale-2022-ai-faces-1",
+        "frank-2024-detecting-ai-media-three-countries-1",
+        "frank-2024-detecting-ai-media-three-countries-2",
+        "bray-2023-spotting-deepfake-faces-1",
+        "bray-2023-spotting-deepfake-faces-2",
+        "miller-2023-ai-hyperrealism-1",
+        "jakesch-2023-ai-language-heuristics-1",
+        "jakesch-2023-ai-language-heuristics-2",
+        "spitale-2023-ai-disinformation-tweets-1",
+        "kreps-2022-ai-generated-news-1",
+        "k-bis-2021-fooled-twice-1",
+        "mai-2023-speech-deepfakes-1",
+        "groh-2022-people-vs-machines-fake-videos-1",
+        "groh-2022-people-vs-machines-fake-videos-2",
+        "k-bis-2021-ai-poetry-indistinguishable-1"
+      ]
+    },
+    {
+      "heading": "Does teaching people to spot misinformation work?",
+      "certainty": "limited",
+      "why": "Well-run trials in adults agree that learning manipulation tricks helps, and one trial in US high schools found source-checking lessons helped. But effects were measured soon after, tips failed in one rural Indian sample, and few studies involved children.",
+      "text": "Some approaches do. Short videos and games that explain common manipulation tricks helped adults recognise those tricks soon afterwards, a nudge to think about accuracy improved what people shared, and US teenagers taught to check sources like fact-checkers judged online content better. Trying to spot fakes by eye did not improve with tips.",
+      "claims": [
+        "roozenbeek-2022-prebunking-videos-1",
+        "basol-2020-fake-news-game-controlled-1",
+        "roozenbeek-2019-fake-news-game-large-1",
+        "guess-2020-media-literacy-tips-1",
+        "pennycook-2021-accuracy-prompts-misinformation-1",
+        "pennycook-2021-accuracy-prompts-misinformation-2",
+        "pennycook-2020-accuracy-nudge-health-misinformation-2",
+        "wineburg-2022-lateral-reading-1",
+        "appel-2022-detecting-political-deepfakes-1",
+        "pennycook-2019-lazy-not-biased-fake-news-1",
+        "bray-2023-spotting-deepfake-faces-1"
+      ]
+    },
+    {
+      "heading": "Do children come across misinformation, and can they judge it?",
+      "certainty": "limited",
+      "why": "Snapshot surveys in single countries. The US tasks were done before AI tools, and the English study was one school comparing year groups.",
+      "text": "They meet it often. In a Finnish national survey, misinformation was the threat young people met most on social media, and frequent exposure to online threats went with poorer mood. US studies found most high school students struggled to judge whether online information was reliable, though in one English school belief in science misinformation fell as students moved up the years.",
+      "claims": [
+        "lahti-2024-social-media-threats-finland-1",
+        "lahti-2024-social-media-threats-finland-2",
+        "breakstone-2021-civic-online-reasoning-1",
+        "breakstone-2021-civic-online-reasoning-2",
+        "mcgrew-2018-civic-online-reasoning-1",
+        "siani-2024-secondary-students-science-misinformation-1",
+        "siani-2024-secondary-students-science-misinformation-2"
+      ]
+    },
+    {
+      "heading": "Does AI make false information more convincing?",
+      "certainty": "limited",
+      "why": "Single experiments with adults, mostly using older AI models, and their results do not all agree.",
+      "text": "It can. AI-written false tweets were more convincing than human-written ones, AI propaganda was nearly as persuasive as the real thing, and an AI given a few personal details often out-argued people. The same power cut the other way when short conversations with an AI reduced belief in conspiracy theories for at least two months in adults.",
+      "claims": [
+        "spitale-2023-ai-disinformation-tweets-2",
+        "goldstein-2024-ai-propaganda-persuasion-1",
+        "salvi-2025-gpt4-persuasion-debates-1",
+        "costello-2024-ai-dialogue-conspiracy-beliefs-1",
+        "kreps-2022-ai-generated-news-2",
+        "vaccari-2020-deepfakes-uncertainty-trust-1"
+      ]
+    }
+  ],
+  "differ": {
+    "text": "Studies disagree on how much AI-made content changes minds. Some found AI writing as persuasive as people's or more so, while another found AI news stories did little to shift views, and a fake video mainly left people unsure rather than misled. The topic, how long people saw the content and whether it was tailored to them may explain the difference.",
+    "claims": [
+      "spitale-2023-ai-disinformation-tweets-2",
+      "goldstein-2024-ai-propaganda-persuasion-1",
+      "salvi-2025-gpt4-persuasion-debates-1",
+      "kreps-2022-ai-generated-news-2",
+      "vaccari-2020-deepfakes-uncertainty-trust-1"
+    ]
+  },
+  "uncertainty": "Almost no studies have tested whether children can spot today's AI fakes, or whether lessons for teenagers last beyond a few weeks. The tools improve faster than research can keep up.",
+  "forYou": {
+    "text": "With children from about eleven, swap \"can you spot the fake?\" for \"who is behind this, and what do other sources say?\", and try a short game or video together that shows common manipulation tricks.",
+    "why": "People mostly couldn't spot AI fakes by eye and tips didn't help, while checking sources and learning manipulation tricks improved judgements in trials, including one in US high schools."
+  },
+  "changeMind": "Trials with children using current AI fakes, and studies that check whether source-checking lessons still work months later.",
+  "checkedOn": "2026-12-21",
+  "register": "CLM-6420"
+}
