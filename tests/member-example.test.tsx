@@ -12,6 +12,7 @@ import { isLaunchPath } from "../lib/launch";
 import { planPrices } from "../lib/offer";
 import { isFreeSitePath } from "../lib/release";
 import { middleware } from "../middleware";
+import { registerClaims } from "./setup/pending-claims";
 
 const path = "/member-example";
 afterEach(() => vi.unstubAllEnvs());
@@ -53,7 +54,7 @@ it("pairs the free checklist task with a visibly fictional completed household a
   expect(html).toContain("made-up Willow household");
   expect(html).toContain("kitchen shelf");
   expect(html).not.toMatch(/<(a|button|form|input)\b/);
-  const pending = claims.filter(c => c.surfaces.includes(path));
+  const pending = registerClaims().filter(c => c.surfaces.includes(path));
   expect(pending.length).toBeGreaterThan(0);
   for (const claim of pending) {
     expect(claim.status).toBe("pending-ben");
