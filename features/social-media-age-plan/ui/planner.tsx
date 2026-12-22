@@ -96,6 +96,11 @@ export function PlannerView({ state, ready, message, today, rules = currentRules
     focusNext.current = null;
   });
   useOpenForPrint(area);
+  // The dashboard's link says which child its step is for.
+  useEffect(() => {
+    const linked = /^#child-([1-9])$/.exec(window.location.hash);
+    if (linked) setPicked(Number(linked[1]) - 1);
+  }, []);
 
   const index = Math.min(picked, state.children.length - 1);
   const child = state.children[index];
@@ -161,10 +166,12 @@ export function PlannerView({ state, ready, message, today, rules = currentRules
             <span>{otherApps[app].name}</span>
           </label>)}</div>
         </fieldset>
-        <div>
+        <div className={styles.actions}>
           {!child.age && <p className={styles.hint}>Choose an age to see the plan.</p>}
           <button type="button" className="button button-primary" style={memberButton} disabled={!ready || !child.age}
             onClick={() => { focusNext.current = planHeading; setEditing(false); }}>Show the plan</button>
+          {!child.age && state.children.length > 1 && <button type="button" className="button button-secondary" style={memberButton} disabled={!ready}
+            onClick={() => { change((s) => removeChild(s, index)); show(0); choices.current?.focus(); }}>Remove child {index + 1}</button>}
         </div>
       </>}
     </div>

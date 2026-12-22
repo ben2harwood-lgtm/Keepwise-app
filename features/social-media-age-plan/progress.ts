@@ -6,10 +6,11 @@ import type { Child, PlanState } from "./state";
 export const isDone = (child: Child, step: StepId) => child.done.some((mark) => mark.step === step);
 
 /** The earliest step not yet marked, across every child with an age chosen. */
-export function nextForFamily(state: PlanState, today: string, rules: Rules): PlanStep | undefined {
+export function nextForFamily(state: PlanState, today: string, rules: Rules): { step: PlanStep; index: number } | undefined {
   return state.children
-    .flatMap((child) => child.age ? buildPlan(child.age, child.apps, today, rules).steps.filter(({ id }) => !isDone(child, id)) : [])
-    .sort((a, b) => a.day.localeCompare(b.day))[0];
+    .flatMap((child, index) => child.age
+      ? buildPlan(child.age, child.apps, today, rules).steps.filter(({ id }) => !isDone(child, id)).map((step) => ({ step, index })) : [])
+    .sort((a, b) => a.step.day.localeCompare(b.step.day))[0];
 }
 
 /**

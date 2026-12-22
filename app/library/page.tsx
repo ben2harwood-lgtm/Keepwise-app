@@ -14,7 +14,6 @@ import styles from "./dashboard.module.css";
 import { FamilyAgreementScreen } from "@/components/FamilyAgreementBuilder";
 import { HouseholdGlance } from "@/components/household/HouseholdGlance";
 import { getCapability } from "@/features/_shell";
-import PlanNextLine from "@/features/social-media-age-plan/ui/next-line";
 import { getMemberSchema } from "@/lib/member/content";
 import { approved } from "@/lib/household/copy";
 import { servedPath } from "@/lib/release";
@@ -152,8 +151,8 @@ const AREA_ICONS: Record<string, ReactNode> = {
 /** A started age-16 plan's next step, only where that plan itself is open. */
 function AgePlanLine() {
   const plan = getCapability("social-media-age-plan", process.env.LAUNCH_ALL === "1");
-  if (!plan || !servedPath(`/library/x/${plan.manifest.slug}`)) return null;
-  return <PlanNextLine baseSchema={getMemberSchema()} />;
+  if (!plan?.Dashboard || !servedPath(`/library/x/${plan.manifest.slug}`)) return null;
+  return <plan.Dashboard />;
 }
 
 async function MemberHome() {

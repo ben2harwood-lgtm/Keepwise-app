@@ -2,11 +2,11 @@
 
 Source inventory for [Liquid Glass](DESIGN-SYSTEM.md). Regenerate with `node scripts/design-coverage.mjs`.
 
-Scanned **108 pages** and **138 feature UI files**. **1** rows have raw colour matches. **6** pages have a regression guard.
+Scanned **108 pages** and **139 feature UI files**. **1** rows have raw colour matches. **6** pages have a regression guard.
 
 **Pages.** 70 use shared classes or tokens directly. 27 reference glass explicitly and 32 more import UI that does.
 
-**Feature components.** 26 of 95 JSX or TSX files have no shared class or kw token match, even through imports. Start visual review there. The area totals below also include stylesheets and helpers.
+**Feature components.** 26 of 96 JSX or TSX files have no shared class or kw token match, even through imports. Start visual review there. The area totals below also include stylesheets and helpers.
 
 A single shared button qualifies as shared styling. Check the main task, dark mode, contrast and small screens before calling a screen finished.
 
@@ -16,7 +16,7 @@ A single shared button qualifies as shared styling. Check the main task, dark mo
 | Household map and plan | 27 | 20 | 4 | 5 | 0 | 0 |
 | Checker | 21 | 9 | 1 | 1 | 1 | 0 |
 | Programmes | 23 | 20 | 1 | 6 | 0 | 0 |
-| Library | 103 | 79 | 14 | 10 | 0 | 0 |
+| Library | 104 | 80 | 14 | 11 | 0 | 0 |
 | Pricing | 1 | 1 | 1 | 0 | 0 | 1 |
 | Checkout | 1 | 1 | 1 | 0 | 0 | 1 |
 | Gift | 1 | 1 | 1 | 0 | 0 | 1 |
@@ -227,6 +227,7 @@ A single shared button qualifies as shared styling. Check the main task, dark mo
 | `features/settings-practice/ui/practice.module.css` | Token `--kw-space-2` | — | — | — |
 | `features/setup-coverage/ui/index.tsx` | — | — | — | — |
 | `features/situation-help/ui/index.tsx` | Local | — | — | — |
+| `features/social-media-age-plan/ui/dashboard.tsx` | — | Glass `kw-glass` in `features/social-media-age-plan/ui/next-line.tsx` | — | — |
 | `features/social-media-age-plan/ui/index.tsx` | — | Glass `kw-glass` in `features/social-media-age-plan/ui/planner.tsx` | — | — |
 | `features/social-media-age-plan/ui/next-line.module.css` | Token `--kw-space-5` | — | — | — |
 | `features/social-media-age-plan/ui/next-line.tsx` | Glass `kw-glass` | Token `--kw-space-5` in `features/social-media-age-plan/ui/next-line.module.css` | — | — |

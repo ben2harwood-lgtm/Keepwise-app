@@ -85,7 +85,9 @@ export async function generateCapabilityIndex(features = root, preview = false) 
     imports.push(`import { manifest as manifest${index} } from "../${directory}/manifest";`);
     const screen = await readIfPresent(new URL(`${directory}/ui/index.tsx`, features)) !== null;
     if (screen) imports.push(`import Screen${index} from "../${directory}/ui";`);
-    entries.push(`  { directory: "${directory}", manifest: manifest${index}${screen ? `, Screen: Screen${index}` : ""} },`);
+    const dashboard = await readIfPresent(new URL(`${directory}/ui/dashboard.tsx`, features)) !== null;
+    if (dashboard) imports.push(`import Dashboard${index} from "../${directory}/ui/dashboard";`);
+    entries.push(`  { directory: "${directory}", manifest: manifest${index}${screen ? `, Screen: Screen${index}` : ""}${dashboard ? `, Dashboard: Dashboard${index}` : ""} },`);
     if (await readIfPresent(new URL(`${directory}/state.ts`, features)) !== null) {
       stateImports.push(`import { readSlice as readSlice${index} } from "../${directory}/state";`);
       readers.push(`  "${directory}": readSlice${index},`);

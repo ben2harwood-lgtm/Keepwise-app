@@ -55,6 +55,7 @@
 .step details[open] > summary { margin-block-end: var(--kw-space-3); }
 .both { margin: var(--kw-space-3) 0 0; }
 .more { margin-block: var(--kw-space-5); }
+.actions .hint { flex-basis: 100%; margin: 0; }
 .chosen p { margin: 0 0 var(--kw-space-2); }
 .fromMap { margin: 0; }
 .planner > .children { margin-block-end: var(--kw-space-4); }

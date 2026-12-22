@@ -18,19 +18,20 @@ const isChatbot = (tool: AiToolId) => tool !== "voice-assistant";
 /** Expected apps the map has no choice for. The parent is told to add these by hand. */
 export const NOT_ON_MAP = EXPECTED_APPS.filter((id) => !Object.values(MAP_APPS).includes(id));
 
-const mapChildren = (slices: Slices): Person[] =>
-  readHouseholdMap(slices[MAP_SLICE])?.people.filter(({ role }) => role === "child") ?? [];
 /**
- * Which child on the map this is. The random tag, where there is one, because the map can give a removed child's
- * number to someone added later.
+ * Each child on the map, with a tag for which one they are. The map can give a removed child's number to someone added
+ * later, or start again from p1, so a number only counts together with the day that map was made.
  */
-const refOf = ({ k, id }: Person) => k ?? id;
+function mapChildren(slices: Slices): { person: Person; ref: string }[] {
+  const map = readHouseholdMap(slices[MAP_SLICE]);
+  return map?.people.filter(({ role }) => role === "child").map((person) => ({ person, ref: person.k ?? `${person.id}@${map.madeOn}` })) ?? [];
+}
 
 /** Everything but the age on the start day, which the map's age bands don't settle. */
 export function planFromMap(slices: Slices): PlanState | null {
-  const children = mapChildren(slices).map((person) => {
+  const children = mapChildren(slices).map(({ person, ref }) => {
     const used = new Set([...person.apps.map((app) => MAP_APPS[app]), ...(person.ai.some(isChatbot) ? ["chatbot" as const] : [])]);
-    return { ...emptyChild(), apps: APP_IDS.filter((id) => used.has(id)), from: refOf(person) };
+    return { ...emptyChild(), apps: APP_IDS.filter((id) => used.has(id)), from: ref };
   });
   return children.length ? { version: 1, children } : null;
 }
@@ -45,7 +46,7 @@ export function currentPlan(slices: Slices): PlanState {
 export function bandLabels(state: PlanState, slices: Slices): (string | undefined)[] {
   const people = mapChildren(slices);
   return state.children.map(({ from }) => {
-    const band = from && people.find((person) => refOf(person) === from)?.ageBand;
+    const band = from && people.find(({ ref }) => ref === from)?.person.ageBand;
     return band ? AGE_BAND_LABELS[band] : undefined;
   });
 }

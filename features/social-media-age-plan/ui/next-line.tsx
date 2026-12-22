@@ -13,11 +13,13 @@ import { nextForFamily } from "../progress";
 import { rules } from "../rules";
 import styles from "./next-line.module.css";
 
-export function NextLineView({ step, today }: { step: PlanStep; today: string }) {
+export function NextLineView({ step, index, today }: { step: PlanStep; index: number; today: string }) {
   const late = step.when === "by" && step.day < today;
+  // Away from the plan's own notice, a draft start date has to say it isn't certain.
+  const title = step.id === "start" ? step.calendarTitle ?? step.title : step.title;
   return <section className={`kw-glass ${styles.line}`} aria-labelledby="age-plan-next">
     <h2 id="age-plan-next">Social media at 16</h2>
-    <p>Next: <NextLink href={`/library/x/${PLAN_SLICE}`}>{step.title}</NextLink>
+    <p>Next: <NextLink href={`/library/x/${PLAN_SLICE}#child-${index + 1}`}>{title}</NextLink>
       {late ? ". Still worth doing." : `, ${step.when} ${formatDay(step.day)}`}</p>
   </section>;
 }
@@ -28,6 +30,6 @@ export default function PlanNextLine({ baseSchema }: { baseSchema: MemberSchema 
   const { state, ready, readError } = useMember(schema);
   if (!ready || readError || state.version !== 2) return null;
   const today = todayLocal();
-  const step = nextForFamily(currentPlan(state.slices), today, rules);
-  return step ? <NextLineView step={step} today={today} /> : null;
+  const next = nextForFamily(currentPlan(state.slices), today, rules);
+  return next ? <NextLineView {...next} today={today} /> : null;
 }

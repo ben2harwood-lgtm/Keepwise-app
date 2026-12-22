@@ -163,6 +163,17 @@ describe("saved choices", () => {
   });
 });
 
+describe("adding an app later", () => {
+  it("opens the app-by-app steps again, so an unsaved account never looks finished", () => {
+    const base = toggleApp(setAge(emptyPlan(), 0, "13-15"), 0, "tiktok");
+    const ticked = (["talk", "touch", "copies", "accounts"] as const).reduce((s, step) => toggleStep(s, 0, step, today), base);
+    const steps = (s: PlanState) => s.children[0].done.map(({ step }) => step);
+    expect(steps(toggleApp(ticked, 0, "discord"))).toEqual(["talk"]);
+    expect(steps(toggleApp(ticked, 0, "messaging"))).toEqual(steps(ticked));
+    expect(steps(toggleApp(ticked, 0, "tiktok"))).toEqual(steps(ticked));
+  });
+});
+
 describe("calendar file", () => {
   it("holds steps still ahead and nothing about the child", () => {
     const { steps } = buildPlan("13-15", ["tiktok"], "2027-05-01", rules);
@@ -223,6 +234,8 @@ describe("starting from the household map", () => {
     const plan = planFromMap(slices)!;
     const later = { ...made, people: made.people.map((person) => person === second ? { ...person, k: "abcd1234" } : person) };
     expect(bandLabels(plan, { [MAP_SLICE]: splitHousehold(later)[0] })).toEqual(["13 to 14", undefined]);
+    const remade = { ...made, madeOn: "2027-01-10" };
+    expect(bandLabels(plan, { [MAP_SLICE]: splitHousehold(remade)[0] })).toEqual([undefined, undefined]);
   });
 });
 
@@ -255,10 +268,11 @@ describe("what to do next", () => {
   });
   it("gives the dashboard the family's earliest open step, or nothing", () => {
     expect(nextForFamily(emptyPlan(), today, rules)).toBeUndefined();
-    expect(nextForFamily(toggleStep(two, 0, "talk", today), today, rules)!.id).toBe("talk");
-    expect(nextForFamily(markStep(two, [0, 1], "talk", today), today, rules)!.id).toBe("touch");
+    expect(nextForFamily(toggleStep(two, 0, "talk", today), today, rules)).toMatchObject({ step: { id: "talk" }, index: 1 });
+    expect(nextForFamily(markStep(two, [0, 1], "talk", today), today, rules)).toMatchObject({ step: { id: "touch" }, index: 0 });
     expect(nextForFamily(two, today, { ...rules, stage: "stopped" })).toBeUndefined();
-    expect(renderToStaticMarkup(<NextLineView step={step("copies")} today={today} />)).toContain("by 31 March 2027");
-    expect(renderToStaticMarkup(<NextLineView step={step("copies")} today="2027-04-02" />)).toContain("Still worth doing");
+    expect(renderToStaticMarkup(<NextLineView step={step("copies")} index={1} today={today} />)).toContain("by 31 March 2027");
+    expect(renderToStaticMarkup(<NextLineView step={step("copies")} index={0} today="2027-04-02" />)).toContain("Still worth doing");
+    expect(renderToStaticMarkup(<NextLineView step={step("start")} index={0} today={today} />)).toContain("Planned start of the rules (check the date)");
   });
 });

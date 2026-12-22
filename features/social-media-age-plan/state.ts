@@ -1,7 +1,7 @@
 import { list, nullable, oneOf, readRecord, uniqueTextList, validDay } from "../../contracts/primitives";
 import { MAX_PEOPLE } from "../../lib/household/state";
 import { AGES, STEP_IDS, type Age, type StepId } from "./plan";
-import { APP_IDS, type AppId } from "./rules";
+import { APP_IDS, isExpected, type AppId } from "./rules";
 
 /** As many children as the household map can hold, by number only. No names, birthdays or free text. */
 export const MAX_CHILDREN = MAX_PEOPLE - 1;
@@ -18,7 +18,7 @@ function readChild(value: unknown): Child | null {
     age: nullable(oneOf(AGES)),
     apps: uniqueTextList(oneOf(APP_IDS), APP_IDS.length),
     done: list((entry) => readMark(entry) !== null, STEP_IDS.length),
-    from: (tag: unknown) => typeof tag === "string" && /^(?:p[1-9]\d?|[a-z0-9]{8})$/.test(tag),
+    from: (tag: unknown) => typeof tag === "string" && /^(?:p[1-9]\d?@\d{4}-\d{2}-\d{2}|[a-z0-9]{8})$/.test(tag),
   }, ["from"]);
   return child && new Set(child.done.map(({ step }) => step)).size === child.done.length ? child : null;
 }
@@ -34,10 +34,16 @@ function change(state: PlanState, index: number, edit: (child: Child) => Child):
   return { ...state, children: state.children.map((child, i) => i === index ? edit(child) : child) };
 }
 export const setAge = (state: PlanState, index: number, age: Age) => change(state, index, (child) => ({ ...child, age }));
-export const toggleApp = (state: PlanState, index: number, app: AppId) => change(state, index, (child) => ({
-  ...child,
-  apps: child.apps.includes(app) ? child.apps.filter((id) => id !== app) : APP_IDS.filter((id) => id === app || child.apps.includes(id)),
-}));
+/** Steps worked through app by app. A mark made before an app was added doesn't cover that app. */
+const PER_APP: readonly StepId[] = ["touch", "copies", "accounts"];
+const mayBeCovered = (app: AppId) => isExpected(app) || app === "other" || app === "youtube-kids";
+export const toggleApp = (state: PlanState, index: number, app: AppId) => change(state, index, (child) => child.apps.includes(app)
+  ? { ...child, apps: child.apps.filter((id) => id !== app) }
+  : {
+      ...child,
+      apps: APP_IDS.filter((id) => id === app || child.apps.includes(id)),
+      done: mayBeCovered(app) ? child.done.filter(({ step }) => !PER_APP.includes(step)) : child.done,
+    });
 export const toggleStep = (state: PlanState, index: number, step: StepId, day: string) => change(state, index, (child) => ({
   ...child,
   done: child.done.some((mark) => mark.step === step) ? child.done.filter((mark) => mark.step !== step) : [...child.done, { step, day }],
