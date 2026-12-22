@@ -325,7 +325,7 @@ We are against overwhelm here, so I'm not going to drown you in toggles. At this
 
 Before any individual app, set up the layer that governs *every* app, install and website at once. On an iPhone that's **Apple Screen Time** through Family Sharing. On Android or a Chromebook it's **Google Family Link**.
 
-Why first? Because it's the backstop that still works even when a clever child finds a way around an app's own controls. Inside it, the things that matter at this age are: **Screen Time Schedule** (called **Downtime** on older Apple software) — hours when only allowed apps work, like overnight and homework; **Time Allowances** (formerly **App Limits**); **Apps & Websites** (formerly in **Content & Privacy Restrictions**) to block age-inappropriate sites and apps; and **Ask to Buy**, so your approval is needed before anything is bought or downloaded.
+Why first? Because it's the backstop that still works even when a clever child finds a way around an app's own controls. Inside it, the things that matter at this age are: **Screen Time Schedule** (called **Downtime** on older Apple software) — hours when only allowed apps work, like overnight and homework; **Time Allowances** (called **App Limits** on older Apple software); **Apps & Websites** (in **Content & Privacy Restrictions** on older Apple software) to block age-inappropriate sites and apps; and **Ask to Buy**, so your approval is needed before anything is bought or downloaded.
 
 And the one people forget: on Apple, *lock Screen Time with a passcode your child doesn't know.* Do that first — otherwise everything else can simply be switched back off.
 

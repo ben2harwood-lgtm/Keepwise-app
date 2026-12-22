@@ -222,7 +222,7 @@ export const pairings: Pairing[] = [
     ],
     cannot: [
       // Read-first 1, A1 limit
-      "Apple's newest controls only appear once every device the family has used in the last 90 days is on version 27. Until then you see the earlier Screen Time, with its old names (Downtime, App Limits).",
+      "Apple says every device in your Family Sharing group needs version 27 before its newest controls appear. Until then you see the earlier Screen Time, with its old names (Downtime, App Limits), and you may need to change settings on your child's own device using the Screen Time passcode.",
       // A1 limit
       "Not every control exists on every Apple device.",
       // A1 limit

@@ -21,7 +21,7 @@
 
 **The settings that matter most** *(Settings → Family → your child's name → Screen Time; on version 26 and earlier, Settings → Screen Time → your child's name; paths may have moved — search the setting name or use the official help link):*
 
-- **Lock Screen Time with a passcode** your child doesn't know — *Settings → Screen Time*. Do this first, or every other setting can simply be switched off.
+- **Lock Screen Time with a passcode** your child doesn't know — *Screen Time → Passcode & Management → Lock Screen Time Settings* (on version 26 and earlier, *Settings → Screen Time*). Do this first, or every other setting can simply be switched off.
 - **Screen Time Schedule** (called Downtime on version 26 and earlier) — *Screen Time → Screen Time Schedule*. Hours when only allowed apps and calls work (overnight, homework).
 - **Time Allowances** (called App Limits on version 26 and earlier) — *Screen Time → Time Allowances*. Daily limits by category (e.g. Social) or a single app.
 - **Apps & Websites** — *Screen Time → Apps & Websites → Restrictions*. Block age-inappropriate web and apps (on version 26 and earlier, this is in Content & Privacy Restrictions). **Content & Privacy Restrictions** — music, films and books ratings, and **lock "Share My Location"** so it can't be changed.
