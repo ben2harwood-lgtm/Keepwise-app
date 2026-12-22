@@ -482,11 +482,13 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
     /// Help from any website page opens the bundled contacts, which work with no connection.
     @objc func openEmergency(_ call: CAPPluginCall) {
         DispatchQueue.main.async { [weak self] in
-            guard let bridge = self?.bridge, let webView = bridge.webView else {
+            guard let self, let bridge = self.bridge, let webView = bridge.webView else {
                 call.reject("Web view unavailable")
                 return
             }
             call.resolve()
+            // Help replaces the page: a queued lock screen must not overwrite emergency help or keep it hidden.
+            self.supersedeQueuedLock()
             webView.load(URLRequest(url: bridge.config.appStartServerURL.appendingPathComponent("emergency.html")))
         }
     }
