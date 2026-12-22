@@ -1,9 +1,9 @@
 /** Starts the plan from what the household map already holds, so a parent isn't asked for the same apps twice. */
 import { AGE_BAND_LABELS, type AiToolId, type AppKey } from "../../lib/household/catalogue";
-import { SLICE as MAP_SLICE, addDays, readHouseholdMap, type Person } from "../../lib/household/state";
+import { SLICE as MAP_SLICE, addDays, readHouseholdMap, tagEveryone, type Person, type StoredMap } from "../../lib/household/state";
 import type { Age } from "./plan";
 import { APP_IDS, EXPECTED_APPS, rules, type AppId } from "./rules";
-import { MAX_CHILDREN, emptyChild, emptyPlan, readSlice, type Child, type PlanState } from "./state";
+import { MAX_CHILDREN, emptyChild, isBlank, emptyPlan, readSlice, type Child, type PlanState } from "./state";
 
 export const PLAN_SLICE = "social-media-age-plan";
 type Slices = Readonly<Record<string, unknown>>;
@@ -67,7 +67,8 @@ export function currentPlan(slices: Slices, today: string): PlanState {
 export type MapNews = { apps: { index: number; apps: AppId[] }[]; children: { child: Child; band: string }[] };
 /**
  * What the map has gained since the plan was saved. A new child is offered only while a child in the plan is still on
- * the map: with none, the plan was made by hand or the map was started again, and everyone would look new.
+ * the map, or once the plan has been cleared: otherwise the plan was made by hand or the map was started again, and
+ * everyone would look new.
  */
 export function newOnMap(state: PlanState, slices: Slices, today: string): MapNews {
   const { children } = childrenOnMap(slices);
@@ -77,10 +78,20 @@ export function newOnMap(state: PlanState, slices: Slices, today: string): MapNe
     return fresh.length ? [{ index, apps: fresh }] : [];
   });
   const inPlan = new Set(state.children.map(({ from }) => from));
-  if (!children.some(({ ref }) => inPlan.has(ref))) return { apps, children: [] };
+  if (!isBlank(state) && !children.some(({ ref }) => inPlan.has(ref))) return { apps, children: [] };
   return { apps, children: children
-    .filter(({ ref }) => !inPlan.has(ref) && !state.leftOut?.includes(ref)).slice(0, MAX_CHILDREN - state.children.length)
+    .filter(({ ref }) => !inPlan.has(ref) && !state.leftOut?.includes(ref)).slice(0, MAX_CHILDREN - (isBlank(state) ? 0 : state.children.length))
     .map((child) => ({ child: startChild(child, today), band: AGE_BAND_LABELS[child.person.ageBand!] })) };
+}
+
+/**
+ * Every change to the plan goes through here. The first save gives everyone on the map their lasting tag in the same
+ * write, as sharing would do later: a number can be reused, so a plan that remembered numbers would lose its children.
+ */
+export function savePlan<T>(slices: Readonly<Record<string, T>>, today: string, updater: (plan: PlanState) => PlanState): Record<string, T | StoredMap | PlanState> {
+  const map = slices[PLAN_SLICE] === undefined ? readHouseholdMap(slices[MAP_SLICE]) : null;
+  const next = map ? { ...slices, [MAP_SLICE]: tagEveryone(map) } : slices;
+  return { ...next, [PLAN_SLICE]: updater(currentPlan(next, today)) };
 }
 
 /** "11 to 12", so a parent can tell which child is which. Nothing once the child has left the map. */

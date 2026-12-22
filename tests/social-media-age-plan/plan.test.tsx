@@ -11,12 +11,12 @@ import { APP_IDS, EXPECTED_APPS, OTHER_APPS, expectedApps, rules, sources, type 
 import {
   MAX_CHILDREN, addChild, addMapChild, answerApps, emptyPlan, leaveOutChild, markStep, readSlice, removeChild, setAge, toggleApp, toggleStep, type PlanState,
 } from "../../features/social-media-age-plan/state";
-import { MAP_APPS, NOT_ON_MAP, PLAN_SLICE, ageFromBand, bandLabels, currentPlan, newOnMap, planFromMap } from "../../features/social-media-age-plan/from-map";
+import { MAP_APPS, NOT_ON_MAP, PLAN_SLICE, ageFromBand, bandLabels, currentPlan, newOnMap, planFromMap, savePlan } from "../../features/social-media-age-plan/from-map";
 import { openSteps, sameStepFor } from "../../features/social-media-age-plan/progress";
 import { fitFor } from "../../features/social-media-age-plan/household";
 import { PlannerView } from "../../features/social-media-age-plan/ui/planner";
 import { APPS } from "../../lib/household/catalogue";
-import { SLICE as MAP_SLICE, splitHousehold, startMap } from "../../lib/household/state";
+import { SLICE as MAP_SLICE, splitHousehold, startMap, tagEveryone } from "../../lib/household/state";
 import { emptyBackup, parseBackupFile } from "../../lib/member/state";
 import { getMemberSchema } from "../../lib/member/content";
 
@@ -284,12 +284,35 @@ describe("when the household map changes after the plan is saved", () => {
     expect(newOnMap(setAge(emptyPlan(), 0, "13-15"), on(grown), today).children).toEqual([]);
     expect(newOnMap(plan, on({ ...grown, madeOn: "2027-01-10" }), today)).toEqual({ apps: [], children: [] });
   });
+  it("keeps each child's link to the map when sharing tags everyone later", () => {
+    const first = savePlan(on(grown), today, (current) => current) as Record<string, never>;
+    const saved = readSlice(first[PLAN_SLICE])!;
+    expect(saved.children.map(({ from }) => from)).toEqual([expect.stringMatching(/^[a-z0-9]{8}$/), expect.stringMatching(/^[a-z0-9]{8}$/)]);
+    expect(tagEveryone(first[MAP_SLICE])).toBe(first[MAP_SLICE]);
+    expect(newOnMap(saved, first, today)).toEqual({ apps: [], children: [] });
+    expect(savePlan(first, today, (current) => current)[MAP_SLICE]).toBe(first[MAP_SLICE]);
+    expect(savePlan({}, today, (current) => current)).toEqual({ [PLAN_SLICE]: emptyPlan() });
+  });
+  it("still offers a child added after the only one was cleared", () => {
+    const slices = on(grown);
+    const both = planFromMap(slices, today)!;
+    const cleared = removeChild({ version: 1, children: [both.children[0]] }, 0);
+    const [found, ...more] = newOnMap(cleared, slices, today).children;
+    expect(more).toEqual([]);
+    expect(addMapChild(cleared, found.child).children).toEqual([both.children[1]]);
+  });
+  it("doesn't ask in This week about a young child with no apps", () => {
+    const young = startMap({ adults: [], children: ["13-14", "5-10"], older: [] }, today);
+    young.people.find(({ role }) => role === "child")!.apps = ["tiktok"];
+    expect(newOnMap(plan, on(young), today).children).toHaveLength(1);
+    expect(fitFor({ ...on(young), [PLAN_SLICE]: plan }, today, rules).week).toBeNull();
+  });
   it("says so above the plan, and in This week when nothing else is due", () => {
     const later = withApps(["tiktok", "snapchat", "roblox"]);
     const html = renderToStaticMarkup(<PlannerView state={plan} ready message="" today={today} news={newOnMap(plan, later, today)} change={() => {}} />);
     expect(html).toContain("New on your household map");
     expect(html).toContain("Child\u00a01: Snapchat and Online games.");
-    expect(fitFor({ ...later, [PLAN_SLICE]: plan }, today, rules).week).toMatchObject({ key: `${PLAN_SLICE}:new:child-1-snapchat-games`, kind: "due" });
+    expect(fitFor({ ...later, [PLAN_SLICE]: plan }, today, rules).week).toMatchObject({ key: `${PLAN_SLICE}:new:${plan.children[0].from}-snapchat-games`, kind: "due" });
     expect(fitFor({ ...later, [PLAN_SLICE]: plan }, rules.starts, rules).week?.key).not.toContain(":new:");
   });
 });
@@ -357,12 +380,13 @@ describe("on the family dashboard", () => {
   it("brings back the next dated job near its day, then stops asking", () => {
     const slices = map(["17-18", "13-14"], ["tiktok"]);
     const started = { ...slices, [PLAN_SLICE]: planFromMap(slices, today)! };
+    const [teen, younger] = started[PLAN_SLICE].children.map(({ from }) => from);
     expect(fit(started).week).toBeNull();
-    expect(fit(started, "2027-01-17").week).toMatchObject({ kind: "due", key: `${PLAN_SLICE}:checks:child-1`, href: "/library/x/social-media-age-plan#child-1" });
+    expect(fit(started, "2027-01-17").week).toMatchObject({ kind: "due", key: `${PLAN_SLICE}:checks:${teen}`, href: "/library/x/social-media-age-plan#child-1" });
     const marked = { ...started, [PLAN_SLICE]: toggleStep(started[PLAN_SLICE], 0, "checks", today) };
-    expect(fit(marked, "2027-01-17").week).toMatchObject({ key: `${PLAN_SLICE}:talk:child-2`, href: "/library/x/social-media-age-plan#child-2" });
+    expect(fit(marked, "2027-01-17").week).toMatchObject({ key: `${PLAN_SLICE}:talk:${younger}`, href: "/library/x/social-media-age-plan#child-2" });
     // Copying stays up to the start day, ahead of anything else that has slipped.
-    for (const day of ["2027-03-20", "2027-04-30", rules.starts]) expect(fit(started, day).week!.key).toBe(`${PLAN_SLICE}:copies:child-1`);
+    for (const day of ["2027-03-20", "2027-04-30", rules.starts]) expect(fit(started, day).week!.key).toBe(`${PLAN_SLICE}:copies:${teen}`);
     expect(fit(started, "2027-07-22").week).toBeNull();
     const only = { ...started, [PLAN_SLICE]: { version: 1, children: [{ ...started[PLAN_SLICE].children[1], done: STEP_IDS.filter((id) => id !== "start").map((step) => ({ step, day: today })) }] } };
     expect(fit(only, rules.starts).week!.title).toBe("Planned start of the rules (check the date)");

@@ -10,6 +10,8 @@ export type Child = { age: Age | null; apps: AppId[]; done: Mark[]; /** Which ch
 export type PlanState = { version: 1; children: Child[]; /** Children on the map the parent chose to leave out, by the same tag as `from`. */ leftOut?: string[] };
 
 export const emptyChild = (): Child => ({ age: null, apps: [], done: [] });
+/** What clearing the only child leaves behind. */
+export const isBlank = ({ children: [child, ...others] }: PlanState) => !others.length && !child.age && !child.apps.length && !child.done.length && !child.from;
 export const emptyPlan = (): PlanState => ({ version: 1, children: [emptyChild()] });
 
 const isTag = (tag: unknown) => typeof tag === "string" && /^(?:p[1-9]\d?@\d{4}-\d{2}-\d{2}|[a-z0-9]{8})$/.test(tag);
@@ -70,7 +72,7 @@ export const answerApps = (state: PlanState, index: number, apps: readonly AppId
   return change(next, index, (child) => ({ ...child, seen: withApps(child.seen, apps) }));
 };
 export const addMapChild = (state: PlanState, child: Child): PlanState =>
-  state.children.length < MAX_CHILDREN && !state.children.some(({ from }) => from === child.from) ? { ...state, children: [...state.children, child] } : state;
+  isBlank(state) ? { ...state, children: [child] } : state.children.length < MAX_CHILDREN && !state.children.some(({ from }) => from === child.from) ? { ...state, children: [...state.children, child] } : state;
 /** Keeps the latest few, so children who have long left the map can't fill the list. */
 export const leaveOutChild = (state: PlanState, ref: string): PlanState =>
   ({ ...state, leftOut: [...(state.leftOut ?? []).filter((tag) => tag !== ref), ref].slice(-MAX_CHILDREN) });

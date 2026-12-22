@@ -5,7 +5,7 @@ import { MAP_APPS, PLAN_SLICE, childrenOnMap, newOnMap } from "./from-map";
 import type { PlanStep, StepId } from "./plan";
 import { openSteps } from "./progress";
 import { isExpected, rules as currentRules, type Rules } from "./rules";
-import { readSlice } from "./state";
+import { readSlice, type PlanState } from "./state";
 
 const HREF = `/library/x/${PLAN_SLICE}`;
 /** Days after the household map was made. Families whose child already uses these apps hear sooner. */
@@ -16,6 +16,9 @@ const LATE = { daysLeft: 84, wait: 7 };
 const SHOW = { before: 14, after: 28 };
 /** Our own estimates, for the "About 10 min" line. */
 const MINUTES: Record<StepId, number> = { talk: 10, touch: 15, copies: 20, checks: 10, list: 5, accounts: 10, start: 5, review: 10 };
+
+/** A child's place in the plan moves when another is removed, so keys use their tag where there is one. */
+const who = ({ children }: PlanState, index: number) => children[index].from ?? `child-${index + 1}`;
 
 export function fitFor(slices: Parameters<HouseholdFitter>[0], today: string, rules: Rules): ReturnType<HouseholdFitter> {
   if (rules.stage === "stopped") return { week: null, cards: [] };
@@ -46,15 +49,17 @@ export function fitFor(slices: Parameters<HouseholdFitter>[0], today: string, ru
   const next = due.find(({ step }) => step.id === "copies") ?? due[0];
   if (!next && today < rules.starts) {
     // Every step can be marked before a child gets another app, so the plan has to ask to be opened again.
-    const news = newOnMap(plan, slices, today);
+    const { apps, children: added } = newOnMap(plan, slices, today);
+    // As with the first offer, a young child who uses none of these apps isn't a reason to ask.
+    const news = { apps, children: added.filter(({ child }) => under16.some(({ ref }) => ref === child.from)) };
     if (news.apps.length + news.children.length) return { cards, week: {
       // Named for what's new, so answering or skipping one doesn't silence the next.
-      key: `${PLAN_SLICE}:new:${[...news.apps.map(({ index, apps }) => `child-${index + 1}-${apps.join("-")}`), ...news.children.map(({ child }) => child.from)].join(":")}`,
+      key: `${PLAN_SLICE}:new:${[...news.apps.map(({ index, apps }) => `${who(plan, index)}-${apps.join("-")}`), ...news.children.map(({ child }) => child.from)].join(":")}`,
       kind: "due", from: today, minutes: 5, href: HREF, title: "Check what’s new for your under-16 social media plan",
     } };
   }
   return { cards, week: next ? {
-    key: `${PLAN_SLICE}:${next.step.id}:child-${next.index + 1}`, kind: "due", from: addDays(next.step.day, -SHOW.before), minutes: MINUTES[next.step.id],
+    key: `${PLAN_SLICE}:${next.step.id}:${who(plan, next.index)}`, kind: "due", from: addDays(next.step.day, -SHOW.before), minutes: MINUTES[next.step.id],
     // Away from the plan's own notice, a draft start date has to say it isn't certain.
     title: next.step.id === "start" ? next.step.calendarTitle ?? next.step.title : next.step.title,
     href: `${HREF}#child-${next.index + 1}`,

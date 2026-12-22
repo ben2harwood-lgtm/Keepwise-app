@@ -8,12 +8,12 @@ import type { MemberSchema } from "../../../lib/member/types";
 import { memberButton } from "../../../lib/member/ui";
 import { sliceReaders } from "../../_shell/generated-state";
 import { downloadPlanCalendar, planCalendar } from "../calendar";
-import { NOT_ON_MAP, PLAN_SLICE, bandLabels, currentPlan, newOnMap, type MapNews } from "../from-map";
+import { NOT_ON_MAP, PLAN_SLICE, bandLabels, currentPlan, newOnMap, savePlan, type MapNews } from "../from-map";
 import { AGES, AGE_LABELS, buildPlan, sourceOrder, type PlanStep } from "../plan";
 import { sameStepFor } from "../progress";
 import { EXPECTED_APPS, OTHER_APPS, expectedApps, isExpected, otherApps, rules as currentRules, sources, type AppId, type Rules } from "../rules";
 import {
-  MAX_CHILDREN, addChild, addMapChild, answerApps, emptyPlan, leaveOutChild, markStep, removeChild, setAge, toggleApp, toggleStep, type PlanState,
+  MAX_CHILDREN, addChild, addMapChild, answerApps, emptyPlan, isBlank, leaveOutChild, markStep, removeChild, setAge, toggleApp, toggleStep, type PlanState,
 } from "../state";
 import styles from "./plan.module.css";
 
@@ -126,7 +126,7 @@ export function PlannerView({ state, ready, message, today, rules = currentRules
   useEffect(() => {
     const follow = () => {
       const linked = /^#child-([1-9])$/.exec(window.location.hash);
-      if (linked) setPicked(Number(linked[1]) - 1);
+      if (linked) { setPicked(Number(linked[1]) - 1); setEditing(false); setClearing(false); }
     };
     follow();
     window.addEventListener("hashchange", follow);
@@ -176,7 +176,7 @@ export function PlannerView({ state, ready, message, today, rules = currentRules
       {state.children.length < MAX_CHILDREN && <button type="button" className="button button-secondary" style={memberButton} disabled={!ready}
         onClick={() => { change(addChild); show(state.children.length); }}>Add another child</button>}
     </div>}
-    {saved && news && news.apps.length + news.children.length > 0 && <NewOnMap news={news} ready={ready} count={state.children.length} change={change}
+    {saved && news && news.apps.length + news.children.length > 0 && <NewOnMap news={news} ready={ready} count={isBlank(state) ? 0 : state.children.length} change={change}
       onAnswer={(added) => { if (added !== undefined) show(added); choices.current?.focus(); }} />}
     <div ref={choices} tabIndex={-1} role="group" aria-label="Your choices" className={`kw-glass ${styles.choices} no-print`}>
       {!formOpen && child.age ? <div className={styles.chosen}>
@@ -282,7 +282,7 @@ export default function SocialMediaAgePlan({ baseSchema }: { baseSchema: MemberS
   const change: Change = (updater) => {
     update((member) => member.version === 2 ? {
       ...member,
-      slices: { ...member.slices, [PLAN_SLICE]: updater(currentPlan(member.slices, today)) },
+      slices: savePlan(member.slices, today, updater),
     } : member);
   };
   return <PlannerView state={plan} ready={ready} message={message} today={today} change={change}
