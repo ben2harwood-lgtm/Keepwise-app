@@ -5,6 +5,7 @@ import React, { useState } from "react";
 import { todayLocal } from "../../../lib/first-phone/progress";
 import { memberButton, memberInput } from "../../../lib/member/ui";
 import { authorityGap, canRehearse, CARDS, packText, SCENARIOS, type Card, type Scenario } from "../pack";
+import { appSaveClick } from "../../../lib/files/output";
 
 const cardIds = Object.keys(CARDS) as Card[];
 const scenarioIds = Object.keys(SCENARIOS) as Scenario[];
@@ -87,7 +88,8 @@ export default function ContinuityPackScreen() {
         setOutput({ day, text: packText(day, scenario, selected, consenting, drill, answer === "correct") });
       }}>Prepare dated handover pack</button></p>}
     {output && <p role="status">Pack prepared on <time>{output.day}</time>.{" "}
-      <a download={`continuity-pack-${output.day}.txt`} href={`data:text/plain;charset=utf-8,${encodeURIComponent(output.text)}`}>
+      <a download={`continuity-pack-${output.day}.txt`} data-kw-save
+        onClick={(event) => void appSaveClick(event, `continuity-pack-${output.day}.txt`, "text/plain")} href={`data:text/plain;charset=utf-8,${encodeURIComponent(output.text)}`}>
         Download handover pack
       </a>
     </p>}

@@ -13,6 +13,7 @@ import {
   taskIds, taskStates, type BoardTask, type Coordination, type CoordinationAction, type RuleId,
 } from "../state";
 import styles from "./coordination.module.css";
+import { printPage } from "../../../lib/files/output";
 
 const ruleLabels: Record<RuleId, string> = {
   "ask-for-help": CHILD_LINES[0],
@@ -197,7 +198,7 @@ function PrintableSheets({ twoHomeLines }: { twoHomeLines: string[][] }) {
             {Object.entries(sheetTitles).map(([id, title]) => <option key={id} value={id}>{title}</option>)}
           </select>
         </label>
-        <button type="button" className={button} onClick={() => window.print()}>Print selected sheet</button>
+        <button type="button" className={button} data-kw-print onClick={() => void printPage()}>Print selected sheet</button>
         {sheet === "two-home" && <p><a href="/library/tools/caregiver-sheet">Choose different wording in the Caregiver and Two-Home tool</a></p>}
       </div>
       <article className={`card ${styles.sheet}`}>

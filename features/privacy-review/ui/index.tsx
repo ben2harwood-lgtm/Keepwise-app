@@ -6,6 +6,7 @@ import { ResultCard } from "../../_kit/result";
 import { reviewGroups, reviews, reviewSources, sourcesConsulted } from "../guidance";
 import { addReview, findReview, markReviewTask, planItems, taskStatuses, type PrivacyPlan } from "../plan";
 import styles from "./privacy.module.css";
+import { printPage } from "../../../lib/files/output";
 
 export default function PrivacyReviewScreen() {
   const inputId = useId();
@@ -77,7 +78,7 @@ export default function PrivacyReviewScreen() {
       </ul> : "Keep your review plan if you want a reminder."}
       repeat="Review again after changing a device, account or app version."
       actions={<div className={styles.actions + " no-print"}>
-        <button type="button" className="button button-primary" style={memberButton} onClick={() => window.print()}>
+        <button type="button" className="button button-primary" style={memberButton} data-kw-print onClick={() => void printPage()}>
           Print or save as PDF
         </button>
         <button type="button" className="button button-secondary" style={memberButton} onClick={() => {

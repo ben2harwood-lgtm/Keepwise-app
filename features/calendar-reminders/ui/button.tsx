@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { validDay } from "../../../contracts/primitives";
 import { downloadCalendarReminder } from "../download";
 import type { CalendarReminderKind } from "../logic";
+import { fileMessage } from "../../../lib/files/output";
 
 /**
  * KW134: any saved review or recheck date can become a calendar file. Shown only for a saved, valid date.
@@ -20,10 +21,11 @@ export function CalendarReminderButton({ date, kind = "review", context, classNa
   const [message, setMessage] = useState("");
   if (!date || !validDay(date)) return null;
   return <>
-    <button type="button" className={className} style={style} onClick={() => {
+    <button type="button" className={className} style={style} data-kw-save onClick={async () => {
       try {
-        downloadCalendarReminder(date, kind);
-        setMessage("Calendar file prepared. Open it in your calendar app to add the date. Nothing was sent anywhere.");
+        setMessage(fileMessage(await downloadCalendarReminder(date, kind),
+          "Calendar file prepared. Open it in your calendar app to add the date. Nothing was sent anywhere.",
+          "Could not prepare the calendar file in this browser."));
       } catch {
         setMessage("Could not prepare the calendar file in this browser.");
       }

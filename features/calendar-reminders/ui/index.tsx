@@ -4,13 +4,14 @@ import { useState, type FormEvent } from "react";
 import { validDay } from "../../../contracts/primitives";
 import { downloadCalendarReminder } from "../download";
 import type { CalendarReminderKind } from "../logic";
+import { fileMessage } from "../../../lib/files/output";
 
 export default function CalendarReminderPreview() {
   const [date, setDate] = useState("2027-01-14");
   const [kind, setKind] = useState<CalendarReminderKind>("review");
   const [message, setMessage] = useState("");
 
-  function download(event: FormEvent<HTMLFormElement>) {
+  async function download(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!validDay(date)) {
       setMessage("Choose a valid review or recheck date.");
@@ -18,8 +19,9 @@ export default function CalendarReminderPreview() {
     }
 
     try {
-      downloadCalendarReminder(date, kind);
-      setMessage("Calendar file prepared. Open it in your calendar app to add the event.");
+      setMessage(fileMessage(await downloadCalendarReminder(date, kind),
+        "Calendar file prepared. Open it in your calendar app to add the event.",
+        "Could not prepare the calendar file in this browser."));
     } catch {
       setMessage("Could not prepare the calendar file in this browser.");
     }
@@ -56,7 +58,7 @@ export default function CalendarReminderPreview() {
           </select>
         </label>
       </p>
-      <button className="button button-secondary" type="submit">Download calendar file</button>
+      <button className="button button-secondary" type="submit" data-kw-save>Download calendar file</button>
       <p role="status">{message}</p>
     </form>
   );

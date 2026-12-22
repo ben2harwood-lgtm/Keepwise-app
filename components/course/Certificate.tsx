@@ -4,6 +4,7 @@ import React, { useId, useState } from "react";
 import { COURSE_TITLE } from "../../lib/course/sessions";
 import { dayLabel } from "../../lib/course/progress";
 import styles from "./CoursePath.module.css";
+import { printPage } from "../../lib/files/output";
 
 /**
  * Wording (Astra round 3): ticks on a device can only show that the family marked the sessions finished, so that is
@@ -49,7 +50,7 @@ export function Certificate({ day }: { day: string }) {
         {family && <p className={styles.certNames}>{family}</p>}
       </div>
       <div className={styles.screenOnly}>
-        <button type="button" className="button button-primary" onClick={() => window.print()}>
+        <button type="button" className="button button-primary" data-kw-print onClick={() => void printPage()}>
           Print the certificate
         </button>
       </div>

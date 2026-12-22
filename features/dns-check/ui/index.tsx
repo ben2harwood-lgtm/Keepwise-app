@@ -10,6 +10,7 @@ import {
   syntheticDecision, untested, type LocalReceipt, type ReceiptSource,
 } from "./result";
 import styles from "./check.module.css";
+import { appSaveClick } from "../../../lib/files/output";
 
 type Screen =
   | { step: "explain" | "choose" }
@@ -173,6 +174,8 @@ function ReceiptDownload({ receipt, label, children }: {
   return <a
     href={`data:text/plain;charset=utf-8,${encodeURIComponent(receiptText(receipt))}`}
     download="set-up-check-receipt.txt"
+    data-kw-save
+    onClick={(event) => void appSaveClick(event, "set-up-check-receipt.txt", "text/plain")}
     aria-label={label}
   >{children}</a>;
 }

@@ -6,6 +6,7 @@ import {
   checkRestoreSample, createRestoreSample, readRestoreReference, restoreLocations,
   type RestoreLocation, type RestoreOutcome, type RestoreReceipt,
 } from "../logic";
+import { saveFile, fileDone } from "../../../lib/files/output";
 
 const outcomeCopy: Record<RestoreOutcome, { title: string; next: string }> = {
   match: { title: "Sample matched", next: "Save the receipt if you want a record of this check." },
@@ -16,19 +17,6 @@ const outcomeCopy: Record<RestoreOutcome, { title: string; next: string }> = {
   unreadable: { title: "Could not compare this file", next: "Try selecting the restored sample again in a browser that supports the check." },
 };
 
-function download(text: string, filename: string, type: string) {
-  const link = document.createElement("a");
-  const url = URL.createObjectURL(new Blob([text], { type }));
-  link.download = filename;
-  link.href = url;
-  try {
-    document.body.append(link);
-    link.click();
-  } finally {
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  }
-}
 
 function chosenFile(event: ChangeEvent<HTMLInputElement>) {
   const input = event.currentTarget;
@@ -100,12 +88,9 @@ export default function BackupRestoreDrill() {
     }
   }
 
-  function save(text: string, filename: string, type: string) {
-    try {
-      download(text, filename, type);
-    } catch {
-      setMessage("Could not prepare this download in your browser.");
-    }
+  async function save(text: string, filename: string, type: string) {
+    const outcome = await saveFile({ name: filename, type, data: text });
+    if (!fileDone(outcome) && outcome !== "cancelled") setMessage("Could not prepare this download in your browser.");
   }
 
   function clearDrill() {
@@ -131,8 +116,8 @@ export default function BackupRestoreDrill() {
         <button type="button" className={button} style={buttonStyle} ref={prepareButton} onClick={prepare}>Prepare a sample</button>
         {sample && (
           <p>
-            <button type="button" className={button} style={buttonStyle} onClick={() => save(sample.text, sample.sampleFilename, "text/plain;charset=utf-8")}>Download sample</button>{" "}
-            <button type="button" className={button} style={buttonStyle} onClick={() => save(JSON.stringify(sample.reference), sample.referenceFilename, "application/json")}>Download reference</button>
+            <button type="button" className={button} style={buttonStyle} data-kw-save onClick={() => void save(sample.text, sample.sampleFilename, "text/plain")}>Download sample</button>{" "}
+            <button type="button" className={button} style={buttonStyle} data-kw-save onClick={() => void save(JSON.stringify(sample.reference), sample.referenceFilename, "application/json")}>Download reference</button>
           </p>
         )}
       </fieldset>
@@ -194,7 +179,7 @@ export default function BackupRestoreDrill() {
           next={outcomeCopy[result.outcome].next}
           repeat="Select another restored copy to compare again. Use the saved reference to resume this drill later."
           actions={<button type="button" className={button} style={buttonStyle}
-            onClick={() => save(JSON.stringify(result, null, 2), "household-restore-receipt.json", "application/json")}>Download receipt</button>}
+            data-kw-save onClick={() => void save(JSON.stringify(result, null, 2), "household-restore-receipt.json", "application/json")}>Download receipt</button>}
         />
       )}
     </>

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useId, useReducer, useRef, type Ref } from "react";
+import { printPage } from "../lib/files/output";
 
 /** Generic mechanism only. Supplied content must have its own release clearance. */
 export interface TrainerChoice {
@@ -209,7 +210,7 @@ export function ScenarioTrainerView({
             </button>
           ) : null}
           {scenario && onPrint ? (
-            <button className="button button-secondary" type="button" onClick={onPrint}>
+            <button className="button button-secondary" type="button" data-kw-print onClick={onPrint}>
               Print exercise and feedback
             </button>
           ) : null}
@@ -258,6 +259,6 @@ export function ScenarioTrainer(props: ScenarioTrainerProps) {
     onAction={dispatch}
     headingId={headingId}
     headingRef={headingRef}
-    onPrint={() => window.print()}
+    onPrint={() => void printPage()}
   />;
 }

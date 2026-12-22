@@ -831,3 +831,6 @@ h1, h2, h3, h4 {
 [data-kw-store-only] { display: none; }
 .kw-store-app [data-kw-store-only] { display: block; }
 .kw-store-app [data-kw-buy] { display: none !important; }
+/* Saving and printing in the apps (brief A8): hidden unless the native bridge says it can (components/FileSupport). */
+html[data-app="1"]:not([data-files-save="1"]) [data-kw-save],
+html[data-app="1"]:not([data-files-print="1"]) [data-kw-print] { display: none !important; }

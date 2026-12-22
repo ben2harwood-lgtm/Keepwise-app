@@ -345,7 +345,7 @@ describe("KW-A4 printable pack", () => {
   it("writes nothing: the pack only reads what is saved", () => {
     const src = read("components/FirstPhonePack.tsx");
     expect(src).not.toMatch(/setItem|removeItem/);
-    expect(src).toContain("window.print()");
+    expect(src).toContain("printPage()");
   });
 });
 

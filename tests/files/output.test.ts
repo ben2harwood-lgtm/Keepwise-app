@@ -1,0 +1,152 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  MAX_APP_FILE_BYTES, appSaveClick, applyFileSupport, fileDone, fileMessage, fileSupport, inStoreApp, printPage,
+  resetFileSupportForTests, saveFile, saveFromUrl,
+} from "../../lib/files/output";
+
+type Bridge = { fileSupport?: unknown; saveFile?: unknown; print?: unknown };
+
+function setup({ app, bridge }: { app: boolean; bridge?: Bridge }) {
+  const attrs = new Map<string, string>(app ? [["data-app", "1"]] : []);
+  const documentElement = {
+    getAttribute: (name: string) => attrs.get(name) ?? null,
+    setAttribute: (name: string, value: string) => { attrs.set(name, value); },
+    removeAttribute: (name: string) => { attrs.delete(name); },
+  };
+  const link = { href: "", download: "", rel: "", click: vi.fn(), remove: vi.fn() };
+  const append = vi.fn();
+  vi.stubGlobal("document", { documentElement, createElement: vi.fn(() => link), body: { append } });
+  const print = vi.fn();
+  vi.stubGlobal("window", {
+    print,
+    location: { href: "https://keepwise.uk/plan", origin: "https://keepwise.uk" },
+    Capacitor: bridge ? { Plugins: { StoreRules: bridge } } : undefined,
+  });
+  const createObjectURL = vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:file");
+  vi.spyOn(URL, "revokeObjectURL").mockImplementation(() => undefined);
+  return { attrs, link, append, print, createObjectURL };
+}
+
+beforeEach(() => { resetFileSupportForTests(); vi.useFakeTimers(); });
+afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
+
+describe("in a browser", () => {
+  it("downloads as before, in the same tap, and says started", async () => {
+    const { link, createObjectURL } = setup({ app: false });
+    const pending = saveFile({ name: "plan.json", type: "application/json", data: "{}" });
+    expect(link.click).toHaveBeenCalledOnce(); // before any await, so the browser keeps the tap
+    expect(link.download).toBe("plan.json");
+    await expect(pending).resolves.toBe("started");
+    expect((createObjectURL.mock.calls[0][0] as Blob).type).toBe("application/json");
+    expect(inStoreApp()).toBe(false);
+    await expect(fileSupport()).resolves.toEqual({ save: true, print: true });
+  });
+
+  it("reports a failed download instead of throwing", async () => {
+    const { link } = setup({ app: false });
+    link.click.mockImplementationOnce(() => { throw new Error("blocked"); });
+    await expect(saveFile({ name: "a.txt", type: "text/plain", data: "x" })).resolves.toBe("failed");
+    expect(link.remove).toHaveBeenCalledOnce();
+  });
+
+  it("prints with the browser and leaves links alone", async () => {
+    const { print } = setup({ app: false });
+    await expect(printPage()).resolves.toBe("started");
+    expect(print).toHaveBeenCalledOnce();
+    const event = { preventDefault: vi.fn(), currentTarget: { getAttribute: () => "data:text/plain,x" } };
+    expect(appSaveClick(event, "a.txt", "text/plain")).toBeUndefined();
+    expect(event.preventDefault).not.toHaveBeenCalled();
+  });
+});
+
+describe("in the apps", () => {
+  it("hides both controls when the app has no file support", async () => {
+    const { attrs, link, print } = setup({ app: true, bridge: {} });
+    await applyFileSupport();
+    expect(attrs.has("data-files-save")).toBe(false);
+    expect(attrs.has("data-files-print")).toBe(false);
+    await expect(saveFile({ name: "a.txt", type: "text/plain", data: "x" })).resolves.toBe("unavailable");
+    await expect(printPage()).resolves.toBe("unavailable");
+    expect(link.click).not.toHaveBeenCalled();
+    expect(print).not.toHaveBeenCalled();
+  });
+
+  it("hides the controls when the bridge is slow or fails", async () => {
+    setup({ app: true, bridge: { fileSupport: () => new Promise(() => undefined) } });
+    const slow = fileSupport();
+    await vi.advanceTimersByTimeAsync(1500);
+    await expect(slow).resolves.toEqual({ save: false, print: false });
+    resetFileSupportForTests();
+    setup({ app: true, bridge: { fileSupport: () => Promise.reject(new Error("no")) } });
+    await expect(fileSupport()).resolves.toEqual({ save: false, print: false });
+    resetFileSupportForTests();
+    setup({ app: true, bridge: { fileSupport: async () => ({ save: "yes", print: 1 }) } });
+    await expect(fileSupport()).resolves.toEqual({ save: false, print: false });
+  });
+
+  it("shows only what the bridge says it can do, and asks once", async () => {
+    const ask = vi.fn(async () => ({ save: true, print: false }));
+    const { attrs } = setup({ app: true, bridge: { fileSupport: ask } });
+    await applyFileSupport();
+    await fileSupport();
+    expect(attrs.get("data-files-save")).toBe("1");
+    expect(attrs.has("data-files-print")).toBe(false);
+    expect(ask).toHaveBeenCalledOnce();
+  });
+
+  it("sends the file to the native sheet as base64 and maps its answer", async () => {
+    const native = vi.fn(async (_file: { name: string; type: string; base64: string }) => ({ outcome: "shared" }));
+    const { link } = setup({ app: true, bridge: { fileSupport: async () => ({ save: true, print: true }), saveFile: native } });
+    await expect(saveFile({ name: "card.txt", type: "text/plain", data: "Hello £" })).resolves.toBe("shared");
+    expect(native).toHaveBeenCalledWith({ name: "card.txt", type: "text/plain", base64: Buffer.from("Hello £").toString("base64") });
+    expect(link.click).not.toHaveBeenCalled();
+    for (const [reply, outcome] of [[{ outcome: "saved" }, "saved"], [{ outcome: "cancelled" }, "cancelled"],
+      [{ outcome: "done" }, "failed"], [undefined, "failed"]] as const) {
+      native.mockResolvedValueOnce(reply as never);
+      await expect(saveFile({ name: "a.txt", type: "text/plain", data: "x" })).resolves.toBe(outcome);
+    }
+    native.mockRejectedValueOnce(new Error("disk full"));
+    await expect(saveFile({ name: "a.txt", type: "text/plain", data: "x" })).resolves.toBe("failed");
+  });
+
+  it("refuses files over the native size cap without calling the bridge", async () => {
+    const native = vi.fn();
+    setup({ app: true, bridge: { fileSupport: async () => ({ save: true, print: true }), saveFile: native } });
+    const big = new Blob([new Uint8Array(MAX_APP_FILE_BYTES + 1)], { type: "image/png" });
+    await expect(saveFile({ name: "a.png", type: "image/png", data: big })).resolves.toBe("failed");
+    expect(native).not.toHaveBeenCalled();
+  });
+
+  it("prints through the native sheet and maps its answer", async () => {
+    const native = vi.fn(async () => ({ outcome: "opened" }));
+    const { print } = setup({ app: true, bridge: { fileSupport: async () => ({ save: false, print: true }), print: native } });
+    await expect(printPage()).resolves.toBe("opened");
+    native.mockResolvedValueOnce({ outcome: "cancelled" });
+    await expect(printPage()).resolves.toBe("cancelled");
+    native.mockRejectedValueOnce(new Error("no printer"));
+    await expect(printPage()).resolves.toBe("failed");
+    expect(print).not.toHaveBeenCalled();
+  });
+
+  it("turns a download link into a native save, for this page's own data only", async () => {
+    const native = vi.fn(async () => ({ outcome: "saved" }));
+    setup({ app: true, bridge: { fileSupport: async () => ({ save: true, print: true }), saveFile: native } });
+    vi.stubGlobal("fetch", vi.fn(async (url: string) => ({ blob: async () => new Blob([decodeURIComponent(url.split(",")[1])]) })));
+    const event = (href: string) => ({ preventDefault: vi.fn(), currentTarget: { getAttribute: () => href } });
+    const local = event("data:text/plain;charset=utf-8,hi");
+    await expect(appSaveClick(local, "a.txt", "text/plain")).resolves.toBe("saved");
+    expect(local.preventDefault).toHaveBeenCalledOnce();
+    await expect(saveFromUrl({ name: "a.txt", type: "text/plain", url: "https://elsewhere.example/a.txt" })).resolves.toBe("failed");
+    expect(native).toHaveBeenCalledOnce();
+  });
+});
+
+describe("honest messages", () => {
+  it("says done only for a real download, save, share or print sheet", () => {
+    expect(["started", "saved", "shared", "opened"].every((o) => fileDone(o as never))).toBe(true);
+    expect(["cancelled", "failed", "unavailable"].some((o) => fileDone(o as never))).toBe(false);
+    expect(fileMessage("saved", "Saved.", "Could not save.")).toBe("Saved.");
+    expect(fileMessage("cancelled", "Saved.", "Could not save.")).toBe("");
+    expect(fileMessage("unavailable", "Saved.", "Could not save.")).toBe("Could not save.");
+  });
+});

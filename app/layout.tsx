@@ -9,6 +9,7 @@ import { brand } from "@/lib/brand";
 import { Analytics } from "@/components/Analytics";
 import { PreviewBanner } from "@/components/PreviewBanner";
 import { OfflineReading } from "@/components/OfflineReading";
+import FileSupport from "@/components/FileSupport";
 import { APP_OFFLINE_PAGES, appOfflineEnabled, manifestPath, pwaEnabled } from "@/lib/pwa/config";
 
 export const metadata: Metadata = {
@@ -48,6 +49,7 @@ export default function RootLayout({
         {children}
         <StoreTabs planAvailable={!!servedPath("/library")} />
         <Analytics />
+        <FileSupport />
         {/* Always present, so a build with either flag off retires an earlier worker (KW161, A4). */}
         <OfflineReading web={pwaEnabled()} app={appOffline()} />
       </body>

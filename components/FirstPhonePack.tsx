@@ -17,6 +17,7 @@ import { formatDay, type FactSet, type FirstPhonePlan as Plan, type PlanAppLine 
 import type { AgeBand } from "../lib/first-phone/choices";
 import type { Step } from "../lib/first-phone/facts";
 import { progressFor, taskKey, todayLocal, type ChildNumber, type PhonePlans, type Progress } from "../lib/first-phone/progress";
+import { printPage } from "../lib/files/output";
 
 /**
  * The printable pack (KW-A4). Built in this browser from the saved answers and ticks. It reads them and
@@ -117,7 +118,7 @@ export function FirstPhonePackView({
   return (
     <div className="pack" data-pack>
       <div className="pack-actions no-print">
-        <button type="button" className="button button-primary" onClick={onPrint}>
+        <button type="button" className="button button-primary" data-kw-print onClick={onPrint}>
           Print or save as PDF
         </button>
         <Link className="button button-secondary" href="/library/first-phone">
@@ -228,7 +229,7 @@ export function FirstPhonePack({ facts, signpost }: { facts: FactSet<Step>; sign
       agreementTicks={agreementTicks}
       onAgreementTick={(line, checked) =>
         setAgreementTicks((current) => ({ ...current, [line]: checked }))}
-      onPrint={() => window.print()}
+      onPrint={() => void printPage()}
     />
   );
 }

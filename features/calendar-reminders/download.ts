@@ -1,23 +1,13 @@
+import { saveFile, type SaveOutcome } from "../../lib/files/output";
 import { createCalendarReminder, type CalendarReminderKind } from "./logic";
 
-/** Call from a browser gesture after the adult has chosen a date. */
-export function downloadCalendarReminder(date: string, kind?: CalendarReminderKind): void {
+/** Call from a tap or click after the adult has chosen a date. Resolves how the save went (lib/files/output). */
+export function downloadCalendarReminder(date: string, kind?: CalendarReminderKind): Promise<SaveOutcome> {
   const content = createCalendarReminder({
     date,
     kind,
     eventId: crypto.randomUUID(),
     createdAt: new Date(),
   });
-
-  const link = document.createElement("a");
-  const url = URL.createObjectURL(new Blob([content], { type: "text/calendar;charset=utf-8" }));
-  link.href = url;
-  link.download = "household-reminder.ics";
-  try {
-    document.body.append(link);
-    link.click();
-  } finally {
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  }
+  return saveFile({ name: "household-reminder.ics", type: "text/calendar", data: content });
 }

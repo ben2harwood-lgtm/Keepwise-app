@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import type { PhotoInfo } from "../../photo-cleaner/logic/image-file";
 import { contains, drawRaster, MAX_REDACTIONS, type Rect } from "../../photo-cleaner/logic/raster";
 import { compilePhoto } from "../compiler";
+import { appSaveClick } from "../../../lib/files/output";
 
 const fields = { x: "From left", y: "From top", width: "Width", height: "Height" };
 const fieldIds = Object.keys(fields) as (keyof Rect)[];
@@ -141,6 +142,7 @@ export function PhotoReview({ image, info }: { image: ImageBitmap; info: PhotoIn
     <button type="button" className={button} onClick={() => void prepare()}
       disabled={!reviewed || !previewAvailable || hasSelection || busy || Boolean(output)}>Prepare checked PNG</button>
     <p role="status">{busy ? "Checking the new PNG…" : message}</p>
-    {output && <p><a href={output} download="edited-photo.png">Download PNG copy</a>. The original file stays intact.</p>}
+    {output && <p><a href={output} download="edited-photo.png" data-kw-save
+      onClick={(event) => void appSaveClick(event, "edited-photo.png", "image/png")}>Download PNG copy</a>. The original file stays intact.</p>}
   </>;
 }

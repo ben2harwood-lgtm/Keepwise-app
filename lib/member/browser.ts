@@ -8,6 +8,7 @@ import { STORAGE_KEY } from "../first-phone/choices";
 import { PROGRESS_KEY } from "../first-phone/progress";
 import type { MemberSchema } from "./types";
 import { MEMBER_CHANGE_EVENT } from "./change-event";
+import { saveFile as saveOutput, type SaveOutcome } from "../files/output";
 import {
   MAX_MEMBER_FILE_CHARS, MAX_SLICES_CHARS, MEMBER_KEY, MEMBER_SLICES_KEY,
   emptyBackup, emptyMember, parseBackup, parseMember, type MemberState, type MemberBackup,
@@ -104,23 +105,21 @@ export function updateMember(schema: MemberSchema, change: (current: MemberState
   announce();
   return next;
 }
-export function downloadBackup(backup: MemberBackup, schema: MemberSchema) {
+export function downloadBackup(backup: MemberBackup, schema: MemberSchema): Promise<SaveOutcome> {
   const parsed = parseBackup(backup, schema);
   if (!parsed) throw new Error("Invalid backup");
   const account = checkMember();
   if (JSON.stringify(readBackup(schema)) !== JSON.stringify(parsed)) throw new Error("Saved choices changed");
   // Existing standalone tools use the plain file contract. A signed-in page always seals its download.
-  if (!account) return saveFile(JSON.stringify(parsed, null, 2));
+  if (!account) return saveBackupFile(JSON.stringify(parsed, null, 2));
   return sealBackup(parsed).then((file) => {
     if (currentAccount() !== account) throw new Error("Account changed");
-    saveFile(file);
+    return saveBackupFile(file);
   });
 }
-function saveFile(file: string) {
-  const url = URL.createObjectURL(new Blob([file], { type: "application/json" }));
-  const anchor = document.createElement("a");
-  anchor.href = url; anchor.download = "household-choices.json"; anchor.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+/** Resolves how the save went (lib/files/output); callers say "prepared" only when fileDone. */
+function saveBackupFile(file: string): Promise<SaveOutcome> {
+  return saveOutput({ name: "household-choices.json", type: "application/json", data: file });
 }
 export function useMember(schema: MemberSchema) {
   const [state, setState] = useState<MemberState>(() => emptyMember(schema));

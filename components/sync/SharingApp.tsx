@@ -25,6 +25,7 @@ import { HelpIfWorried, QuickExit } from "./HelpIfWorried";
 import { approved } from "../../lib/household/copy";
 import { noticeText } from "./notices";
 import styles from "./sharing.module.css";
+import { printPage } from "../../lib/files/output";
 
 const PROBLEMS: Record<string, string> = {
   no_plan: "Make your household plan first, then come back to share it.",
@@ -265,7 +266,7 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
         <p className={styles.code}>{recoveryCode}</p>
         <p>Print it or write it down now. It won’t be shown again. It stops working when the household’s key changes, which happens whenever an adult or browser leaves or is removed.</p>
         <div className={`${styles.actions} ${styles.noPrint}`}>
-          <button type="button" className={button(true)} onClick={() => window.print()}>Print</button>
+          <button type="button" className={button(true)} data-kw-print onClick={() => void printPage()}>Print</button>
           <button type="button" className={button()} onClick={() => setRecoveryCode(null)}>I’ve kept it</button>
         </div>
       </section>}

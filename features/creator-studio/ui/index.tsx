@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { memberButton, memberInput } from "../../../lib/member/ui";
 import { exportRaster } from "../../photo-cleaner/logic/raster";
 import { audiences, canSeeProject, comments, details, impersonationChoices, makeArtwork, projects, sponsorChoices, viewers } from "../project";
+import { saveFile, fileMessage, appSaveClick } from "../../../lib/files/output";
 
 const advertising = { url: "https://www.asa.org.uk/static/17cf70a4-f904-4684-a68c8310ba7700e1/Influencers-guide-to-making-clear-that-ads-are-ads.pdf", consulted: "2026-11-27" };
 const impersonation = { url: "https://www.reportfraud.police.uk/should-i-report-to-report-fraud/", consulted: "2026-11-27" };
@@ -54,18 +55,11 @@ export default function CreatorStudio() {
     try {
       const copy = await exportRaster(makeArtwork(project, visibleDetails, ad));
       if (!mounted.current) return;
-      const url = URL.createObjectURL(copy);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = `${project.id}-fictional.png`;
-      try {
-        document.body.append(link);
-        link.click();
-        setNotice("PNG copy prepared from the visible details you selected. Check the saved picture before sharing.");
-      } finally {
-        link.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-      }
+      const outcome = await saveFile({ name: `${project.id}-fictional.png`, type: "image/png", data: copy });
+      if (!mounted.current) return;
+      setNotice(fileMessage(outcome,
+        "PNG copy prepared from the visible details you selected. Check the saved picture before sharing.",
+        "The browser could not prepare this PNG copy."));
     } catch {
       if (mounted.current) setNotice("The browser could not prepare this PNG copy.");
     } finally {
@@ -132,10 +126,11 @@ export default function CreatorStudio() {
         </figure>}
       </div>
       <p>The PNG is a fresh local copy with the selected visible details. The plan is a separate file. The rehearsal sends nothing and changes no sharing settings.</p>
-      <button type="button" className="button" style={memberButton} disabled={exporting} onClick={() => void downloadArt()}>
+      <button type="button" className="button" style={memberButton} disabled={exporting} data-kw-save onClick={() => void downloadArt()}>
         {exporting ? "Preparing PNG…" : "Download fictional PNG"}
       </button>{" "}
-      <a className="button button-secondary" style={memberButton} download="fictional-creator-plan.json"
+      <a className="button button-secondary" style={memberButton} download="fictional-creator-plan.json" data-kw-save
+        onClick={(event) => void appSaveClick(event, "fictional-creator-plan.json", "application/json")}
         href={`data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify(card, null, 2))}`}>Download rehearsal plan</a>
       <p role="status">{notice}</p>
     </section>

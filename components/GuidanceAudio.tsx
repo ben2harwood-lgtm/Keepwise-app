@@ -2,6 +2,7 @@
 
 import React, { useRef, useState } from "react";
 import type { GuidanceMedia } from "../lib/media-manifest";
+import { appSaveClick } from "../lib/files/output";
 
 export function GuidanceAudio({ media }: { media: GuidanceMedia }) {
   const audio = useRef<HTMLAudioElement>(null);
@@ -57,8 +58,10 @@ export function GuidanceAudio({ media }: { media: GuidanceMedia }) {
       <h3>Transcript</h3>
       <p className="whitespace-pre-wrap" style={{ whiteSpace: "pre-wrap" }}>{media.transcript}</p>
       <ul>
-        <li><a className="underline" href={media.audioUrl} download={`${media.filename}.wav`}>Save audio (WAV)</a></li>
-        <li><a className="underline" href={media.transcriptUrl} download={`${media.filename}.txt`}>Save transcript (text)</a></li>
+        <li><a className="underline" href={media.audioUrl} download={`${media.filename}.wav`} data-kw-save
+          onClick={(event) => void appSaveClick(event, `${media.filename}.wav`, "audio/wav")}>Save audio (WAV)</a></li>
+        <li><a className="underline" href={media.transcriptUrl} download={`${media.filename}.txt`} data-kw-save
+          onClick={(event) => void appSaveClick(event, `${media.filename}.txt`, "text/plain")}>Save transcript (text)</a></li>
       </ul>
       <p>Saved copies work offline. Check here for updates before relying on an older copy.</p>
     </section>

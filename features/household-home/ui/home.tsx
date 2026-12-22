@@ -11,6 +11,7 @@ import { buildProgramme, type PhoneContext } from "../programme";
 import { downloadCalendarReminder } from "../../calendar-reminders/download";
 import { assignOwner, emptyHome, moveAction, readSlice, setConfirmedBy, setReview, toggleConfirmation, toggleSkipped, type HouseholdHomeState } from "../state";
 import { HouseholdHomeView } from "./home-view";
+import { fileMessage } from "../../../lib/files/output";
 
 const SLICE = "household-home";
 const emptyPhone = { choices: null, progress: EMPTY_PROGRESS };
@@ -64,10 +65,10 @@ export function HouseholdHome({ baseSchema, facts, consultations }: Pick<PhoneCo
     onOwner={(id, owner) => change((current) => assignOwner(current, id, owner))}
     onReview={(id, day) => change((current) => setReview(current, id, day))}
     onConfirmedBy={(id, by) => change((current) => setConfirmedBy(current, id, by))}
-    onCalendar={(day) => {
+    onCalendar={async (day) => {
       try {
-        downloadCalendarReminder(day, "review");
-        setNote("Calendar file prepared. Nothing was sent anywhere.");
+        setNote(fileMessage(await downloadCalendarReminder(day, "review"),
+          "Calendar file prepared. Nothing was sent anywhere.", "Could not prepare a calendar file in this browser."));
       } catch {
         setNote("Could not prepare a calendar file in this browser.");
       }
