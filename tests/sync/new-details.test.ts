@@ -1,7 +1,8 @@
 /**
- * Newer child details (school rules, spending rules, two homes) are listed on the sharing screens only once the
- * "notice" wording is approved. A browser that started or joined before then sends none of them until its adult
- * has read the line and agreed (lib/sync/details.ts). Received details are never held back.
+ * Child details (age-band dates, charging places, phone replacement dates, school rules, spending rules, two homes)
+ * are listed on the sharing screens only once the "notice" wording is approved. A browser whose adult hasn't agreed
+ * to the current list, or whose list isn't shown, sends none it would add or change (lib/sync/details.ts). Received
+ * details are never held back. Gemini's check of 22 Dec 2026 (/mnt/project-files/gemini-384-child-details-2026-12-22.md).
  */
 import "fake-indexeddb/auto";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -49,7 +50,8 @@ afterEach(async () => {
 
 describe("which changes count as new child details", () => {
   it("only a detail this browser adds or changes, never one the household copy already has", () => {
-    expect(addsNewDetails(plain, null)).toBe(false);
+    // Every child gets an age-band date when added, so a new household always has details to agree to.
+    expect(addsNewDetails(plain, null)).toBe(true);
     expect(addsNewDetails(withSpend, null)).toBe(true);
     expect(addsNewDetails(withSpend, plain)).toBe(true);
     expect(addsNewDetails(withSpend, withSpend)).toBe(false);
@@ -57,6 +59,13 @@ describe("which changes count as new child details", () => {
     expect(addsNewDetails(changed, withSpend)).toBe(true);
     // Removing a detail sends nothing new.
     expect(addsNewDetails(plain, withSpend)).toBe(false);
+  });
+
+  it("includes age-band dates, charging places and phone replacement dates (Gemini P2)", () => {
+    const edit = (patch: Record<string, unknown>) => splitHousehold({ ...map, people: map.people.map((p) => p.id === child ? { ...p, ...patch } : p) })[0];
+    expect(addsNewDetails(edit({ charge: "kitchen" }), plain)).toBe(true);
+    expect(addsNewDetails(edit({ swapped: "2026-12-10" }), plain)).toBe(true);
+    expect(addsNewDetails(edit({ bandOn: "2026-12-11" }), plain)).toBe(true);
   });
 });
 
@@ -88,12 +97,32 @@ describe("a browser that shares before the details were listed", () => {
     const member = readMember(schema);
     expect(member.version === 2 && member.slices[SLICE]).toEqual(withSpend);
     // The line isn't approved yet, so there is nothing to agree to.
-    await expect(agreeToNewDetails()).rejects.toThrow("new_details");
+    await expect(agreeToNewDetails(schema)).rejects.toThrow("new_details");
     vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "notice");
-    await agreeToNewDetails();
-    expect((await loadDevice())?.details).toBe(1);
-    await expect(syncNow(schema)).resolves.toMatchObject({ kind: "synced" });
+    await expect(agreeToNewDetails(schema)).resolves.toMatchObject({ kind: "synced" });
     expect(puts()).toBe(1);
+    expect((await loadDevice())?.details).toBe(1);
+  });
+
+  it("saves the agreement only once that sync has gone through (Gemini P2)", async () => {
+    const { agreeToNewDetails, loadDevice, syncNow } = await import("../../lib/sync/client");
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "notice");
+    await setup(withSpend, plain);
+    const working = fetchSpy.getMockImplementation()!;
+    fetchSpy.mockImplementation(async () => { throw new TypeError("offline"); });
+    await expect(agreeToNewDetails(schema)).rejects.toThrow();
+    expect((await loadDevice())?.details).toBeUndefined();
+    // Back online: the automatic sync still holds the details, as the screen said nothing was sent.
+    fetchSpy.mockImplementation(working);
+    await expect(syncNow(schema)).rejects.toThrow("new_details");
+    expect(puts()).toBe(0);
+  });
+
+  it("holds them again for an adult who agreed, while the list isn't shown (Gemini P1)", async () => {
+    const { syncNow } = await import("../../lib/sync/client");
+    await setup(withSpend, plain, { details: 1 });
+    await expect(syncNow(schema)).rejects.toThrow("new_details");
+    expect(puts()).toBe(0);
   });
 
   it("still takes in details another adult shared", async () => {
@@ -108,6 +137,7 @@ describe("a browser that shares before the details were listed", () => {
 
   it("a browser that has seen the line sends as usual", async () => {
     const { syncNow } = await import("../../lib/sync/client");
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "notice");
     await setup(withSpend, plain, { details: 1 });
     await expect(syncNow(schema)).resolves.toMatchObject({ kind: "synced" });
     expect(puts()).toBe(1);
@@ -125,5 +155,15 @@ describe("starting to share", () => {
     fetchSpy.mockImplementation(async () => new Response("{}", { status: 200, headers: { "content-type": "application/json" } }));
     await startHousehold(schema, false);
     expect((await loadDevice())?.details).toBe(1);
+  });
+});
+
+describe("sharing itself", () => {
+  it("can't open before the notice wording is approved, whatever the launch list says (Gemini P2)", async () => {
+    const { syncLive } = await import("../../lib/sync/switch");
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times");
+    expect(syncLive("1", "r1", undefined)).toBe(false);
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,notice");
+    expect(syncLive("1", "r1", undefined)).toBe(true);
   });
 });

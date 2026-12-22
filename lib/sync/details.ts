@@ -1,26 +1,28 @@
 /**
- * Child details added to the household map after sharing was first described (wave 3, 21 Dec 2026): school rules
- * on AI and devices, spending rules and two homes. The sharing screens list them only once the "notice" wording
- * is approved, and an adult who started or joined sharing before then must see that line before this browser
- * sends any of them. Received values are never held back: only details this browser would add or change.
- *
- * Only fields that no released version could share are listed here, so holding them back never reads as a deletion
- * to the other adults (their copies never had them from this browser).
+ * Child details on the household map that the sharing screens list only once the "notice" wording is approved:
+ * age-band confirmation dates, phone charging places and phone replacement dates, school rules on AI and devices,
+ * spending rules and two homes. Sharing itself can't open before that wording is approved (lib/sync/switch.ts), and
+ * a browser whose adult agreed to an older list sends none of them it would add or change until the adult has seen
+ * the current line and agreed. Received values are never held back, and holding back stops the whole send (it never
+ * strips a field), so it can't read as a deletion to the other adults.
  */
 import type { Person, StoredMap } from "../household/state";
 
-export const NEW_CHILD_DETAILS = ["schoolAi", "schoolHome", "spend", "homes"] as const satisfies readonly (keyof Person)[];
-/** Raised when the list of shared details grows again. */
+export const NEW_CHILD_DETAILS = ["bandOn", "charge", "swapped", "schoolAi", "schoolHome", "spend", "homes"] as const satisfies readonly (keyof Person)[];
+/**
+ * Raised whenever the list above or its wording on the sharing screens changes, so every adult is asked again.
+ * tests/sync/details-version.test.ts pins each version to that wording (CLM-7825, the line every adult reads before
+ * agreeing, and CLM-7829, the prompt) and this list: it fails if either changes without a new version.
+ */
 export const DETAILS_VERSION = 1;
 
-const pick = (person: Person) => JSON.stringify(NEW_CHILD_DETAILS.map((field) => person[field] ?? null));
 const same = (a: Person, b: Person) => (a.k && b.k ? a.k === b.k : a.id === b.id && a.role === b.role);
+const value = (person: Person | undefined, field: (typeof NEW_CHILD_DETAILS)[number]) => JSON.stringify(person?.[field] ?? null);
 
-/** True when `next` holds a new child detail that `shared` (the household's copy, or nothing) doesn't. */
+/** True when `next` adds or changes a child detail that `shared` (the household's copy, or nothing) doesn't hold. Removing one isn't. */
 export function addsNewDetails(next: StoredMap, shared: StoredMap | null): boolean {
   return next.people.some((person) => {
-    if (NEW_CHILD_DETAILS.every((field) => person[field] === undefined)) return false;
     const before = shared?.people.find((other) => same(person, other));
-    return !before || pick(before) !== pick(person);
+    return NEW_CHILD_DETAILS.some((field) => person[field] !== undefined && value(person, field) !== value(before, field));
   });
 }

@@ -22,7 +22,7 @@ const map = startMap({ adults: ["partner"], children: [], older: [] }, "2026-12-
 const [stored] = splitHousehold(map);
 const record = (extra: Record<string, unknown> = {}) => ({
   household: "h1", device: "d1", privateKey: null, publicKey: "pk", epoch: 1, version: 1,
-  base: { map: stored, marks: { version: 1, marks: {} } }, key: null, fp: "fp", viewer: null, ...extra,
+  base: { map: stored, marks: { version: 1, marks: {} } }, key: null, fp: "fp", viewer: null, details: 1, ...extra,
 });
 function putRecord(value: unknown): Promise<void> {
   return new Promise((resolve, reject) => {
@@ -42,9 +42,12 @@ beforeEach(() => {
   vi.stubGlobal("fetch", fetchSpy);
   fetchSpy.mockReset();
   fetchSpy.mockImplementation(async () => { throw new Error("no network in this test"); });
+  // Sharing opens only with the notice wording approved (lib/sync/switch.ts), so every browser here has seen the list.
+  vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "notice");
 });
 afterEach(async () => {
   vi.unstubAllGlobals();
+  vi.unstubAllEnvs();
   await new Promise((r) => { const d = indexedDB.deleteDatabase("keepwise-sync"); d.onsuccess = r; d.onerror = r; });
 });
 

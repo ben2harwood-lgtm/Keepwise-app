@@ -190,7 +190,7 @@ describe("legal notices by release", () => {
     fixture();
     vi.stubEnv("SYNC_PAUSED", "1");
     expect((await notices()).terms).toContain("only the adult who holds the membership can use it to sign in to the library");
-    vi.stubEnv("LAUNCH_ALL", "1");
+    vi.stubEnv("LAUNCH_ALL", "1"); vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "notice");
     const { terms } = await notices();
     expect(terms).toContain("approved adults in your household");
     expect(terms).not.toContain("only the adult who holds the membership can use it to sign in to the library");

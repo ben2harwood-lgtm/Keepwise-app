@@ -34235,7 +34235,7 @@
     },
     {
       "id": "CLM-7829",
-      "wording": "The list of what other adults see now names more child details. Age-band confirmation dates, phone charging places and phone replacement dates were already shared; this browser hasn’t sent your school rules, spending rules or two-homes choices yet. If you agree, every approved adult will see all of these:",
+      "wording": "The list of what other adults see has changed since this browser started sharing. This browser won’t send new or changed child details until you agree. If you agree, every approved adult will see all of these:",
       "sources": [
         "components/sync/SharingApp.tsx"
       ],

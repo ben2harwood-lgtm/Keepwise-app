@@ -592,12 +592,21 @@ export async function detailsWaiting(schema: MemberSchema): Promise<boolean> {
   return !!local && addsNewDetails(local.map, me.base?.map ?? null);
 }
 
-/** The adult has read the line on the newer child details and chose to share them from this browser. */
-export async function agreeToNewDetails(): Promise<void> {
+/**
+ * The adult has read the line on the newer child details and chose to share them from this browser. The agreement
+ * is saved only once a sync has gone through with it, in the same turn (no other tab syncs in between): if the
+ * sync fails, nothing was sent and nothing is saved, so the screen's "nothing was sent" stays true and the next
+ * automatic sync still holds the details back.
+ */
+export async function agreeToNewDetails(schema: MemberSchema): Promise<SyncStatus> {
   if (!detailsListed()) throw new SyncProblem("new_details");
-  const me = await loadDevice();
-  if (!me) throw new SyncProblem("not_sharing");
-  await updateDevice(me.device, { details: DETAILS_VERSION });
+  if (!await loadDevice()) throw new SyncProblem("not_sharing");
+  return oneTabAtATime(async () => {
+    const status = await syncOnce(schema, true);
+    const me = await loadDevice();
+    if (status.kind === "synced" && me && me.device === status.device) await updateDevice(me.device, { details: DETAILS_VERSION });
+    return status;
+  });
 }
 
 /** Use an invite link's token. Returns the join code to read out to the adult who approves. */
@@ -892,7 +901,7 @@ function oneTabAtATime<T>(work: () => Promise<T>): Promise<T> {
   return locks ? (locks.request("keepwise-sync", work) as Promise<T>) : work();
 }
 
-async function syncOnce(schema: MemberSchema): Promise<SyncStatus> {
+async function syncOnce(schema: MemberSchema, agreeing = false): Promise<SyncStatus> {
   const gen = started();
   for (let attempt = 0; attempt < 4; attempt += 1) {
     const stored = await loadDevice();
@@ -978,9 +987,11 @@ async function syncOnce(schema: MemberSchema): Promise<SyncStatus> {
       return true;
     };
 
-    // Newer child details this browser would add or change wait until this adult has seen them listed (and agreed).
-    // Nothing is written or sent: the plan here keeps them, and the next sync after agreeing sends them.
-    if ((me.details ?? 0) < DETAILS_VERSION && addsNewDetails(value.map, remote.household.map)) throw new SyncProblem("new_details");
+    // Newer child details this browser would add or change wait until this adult has seen them listed (and agreed),
+    // and stop again whenever the list isn't shown (its wording withdrawn, expired or being reworded), even for an
+    // adult who agreed before. Nothing is written or sent: the plan here keeps them.
+    const agreed = detailsListed() && (agreeing || (me.details ?? 0) >= DETAILS_VERSION);
+    if (!agreed && addsNewDetails(value.map, remote.household.map)) throw new SyncProblem("new_details");
 
     const rogue = rogueDevices(state, remote.roster);
     if (state.rotate || rogue.length) {

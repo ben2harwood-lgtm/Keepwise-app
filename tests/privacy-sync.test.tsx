@@ -10,6 +10,9 @@ describe("privacy notice: household sharing", () => {
     const { default: Page } = await import("../app/privacy/page");
     const { syncLive, syncPaused } = await import("../lib/sync/switch");
     expect(syncLive(undefined, undefined, undefined)).toBe(false);
+    // Never before the notice wording (what other adults see about each child) is approved.
+    expect(syncLive("1", undefined, undefined)).toBe(false);
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "notice");
     expect(syncLive("1", undefined, undefined)).toBe(true);
     expect(syncLive("1", "r0", undefined)).toBe(false);
     expect(syncLive("1", undefined, "1")).toBe(false);
@@ -18,6 +21,7 @@ describe("privacy notice: household sharing", () => {
     expect(syncPaused("1", undefined, "r0", undefined)).toBe(false);
     expect(syncPaused("1", undefined, undefined, "1")).toBe(false);
     expect(syncPaused(undefined, undefined, undefined, undefined)).toBe(false);
+    vi.unstubAllEnvs();
     const html = renderToStaticMarkup(await Page());
     expect(html).not.toContain("household-sharing");
     expect(html).not.toContain("The one exception is the household plan");
@@ -26,7 +30,7 @@ describe("privacy notice: household sharing", () => {
     expect(readFileSync("app/privacy/page.tsx", "utf8")).toContain('export const dynamic = "force-dynamic";');
   });
   it("says what is stored and seen, who can do what, what leaving does, and why", async () => {
-    vi.stubEnv("LAUNCH_ALL", "1");
+    vi.stubEnv("LAUNCH_ALL", "1"); vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "notice");
     const { default: Page } = await import("../app/privacy/page");
     const html = renderToStaticMarkup(await Page());
     expect(html).toContain('id="household-sharing"');
@@ -52,11 +56,13 @@ describe("privacy notice: household sharing", () => {
       [{ LAUNCH_ALL: "1", KEEPWISE_RELEASE: "r0" }, false, false],
       [{ SYNC_PAUSED: "1", KEEPWISE_RELEASE: "r0" }, false, false],
       [{ KEEPWISE_STUDY: "1" }, false, false],
-      [{ KEEPWISE_STUDY: "1", LAUNCH_ALL: "1" }, true, false],
+      [{ KEEPWISE_STUDY: "1", LAUNCH_ALL: "1", KEEPWISE_DASHBOARD_COPY: "notice" }, true, false],
       [{ SYNC_PAUSED: "1" }, true, true],
-      [{ LAUNCH_ALL: "1" }, true, false],
+      [{ LAUNCH_ALL: "1", KEEPWISE_DASHBOARD_COPY: "notice" }, true, false],
+      // Sharing can't open before the notice wording is approved: the pages don't describe it either.
+      [{ LAUNCH_ALL: "1" }, false, false],
     ];
-    const SWITCHES = ["LAUNCH_ALL", "KEEPWISE_PREVIEW", "KEEPWISE_RELEASE", "KEEPWISE_STUDY", "SYNC_PAUSED"];
+    const SWITCHES = ["LAUNCH_ALL", "KEEPWISE_PREVIEW", "KEEPWISE_RELEASE", "KEEPWISE_STUDY", "SYNC_PAUSED", "KEEPWISE_DASHBOARD_COPY"];
     for (const [env, shown, paused] of cases) {
       vi.resetModules(); vi.unstubAllEnvs();
       // Every switch is set explicitly, so nothing in the runner's environment leaks in.

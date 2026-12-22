@@ -58,7 +58,7 @@ it("the account page can leave every household, live or paused, same origin and 
   expect(leaveAllHouseholds).toHaveBeenLastCalledWith({}, "adult");
   vi.mocked(leaveAllHouseholds).mockRejectedValueOnce(new Error("sync_unavailable"));
   expect((await leaveCall()).headers.get("location")).toBe("/account?result=held");
-  vi.unstubAllEnvs(); vi.stubEnv("APP_URL", ORIGIN); vi.stubEnv("LAUNCH_ALL", "1");
+  vi.unstubAllEnvs(); vi.stubEnv("APP_URL", ORIGIN); vi.stubEnv("LAUNCH_ALL", "1"); vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "notice");
   expect((await leaveCall()).headers.get("location")).toBe("/account?result=left");
 });
 
