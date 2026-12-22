@@ -15,11 +15,14 @@ import { buildBundle, type ChangedPage } from "../../lib/recheck/bundle";
 import { RECHECK_COPY as C } from "../../lib/recheck/copy";
 import { finishRecheck, recheckState, setStopped, type RecheckRecord } from "../../lib/recheck/schedule";
 import { formatDay } from "../household/parts";
+import { Fold } from "../household/Fold";
 import styles from "./recheck.module.css";
 import type { RecheckEmail } from "../../lib/recheck/load";
 
 
-export function YearlyRecheckCard({ baseSchema, changed, email }: { baseSchema: MemberSchema; changed: ChangedPage[]; email: RecheckEmail | null }) {
+export function YearlyRecheckCard({ baseSchema, changed, email, folded = false }: { baseSchema: MemberSchema; changed: ChangedPage[]; email: RecheckEmail | null;
+  /** On the household page the re-check is its own closed section (22 Dec). */
+  folded?: boolean }) {
   const schema = useMemo(() => ({ ...baseSchema, sliceReaders }), [baseSchema]);
   const { state, ready } = useMember(schema);
   const [record, setRecord] = useState<RecheckRecord | null>(null);
@@ -59,7 +62,7 @@ export function YearlyRecheckCard({ baseSchema, changed, email }: { baseSchema: 
       setEmailNote(result === "held" ? "We couldn’t save that just now. Nothing has changed." : "Saved.");
     });
   }
-  return <RecheckView map={map} record={record} today={today} changed={changed} email={email} emailOn={emailOn} pending={pending}
+  return <RecheckView folded={folded} map={map} record={record} today={today} changed={changed} email={email} emailOn={emailOn} pending={pending}
     note={note} emailNote={emailNote} actions={{
       // Another tab may have written the record before its storage event reaches us.
       done: () => {
@@ -82,6 +85,7 @@ export interface RecheckViewProps {
   map: HouseholdMap; record: RecheckRecord | null; today: string; changed: readonly ChangedPage[];
   email: RecheckEmail | null; emailOn: boolean; pending: boolean; note: string; emailNote: string;
   actions: { done: () => void; stop: () => void; resume: () => void; toggleEmail: (on: boolean) => void; saveEmail: () => void };
+  folded?: boolean;
 }
 
 // Browser walk (18 Dec): the site-wide form rules (brand.css) make every label small uppercase and every input full width,
@@ -90,8 +94,14 @@ const EMAIL_LABEL: React.CSSProperties = { display: "flex", alignItems: "center"
 const TAP: React.CSSProperties = { display: "inline-block", verticalAlign: "top", minHeight: 44 };
 
 /** The card itself, from its inputs only (tested without a browser). */
-export function RecheckView({ map, record, today, changed, email, emailOn, pending, note, emailNote, actions }: RecheckViewProps) {
+export function RecheckView({ map, record, today, changed, email, emailOn, pending, note, emailNote, actions, folded = false }: RecheckViewProps) {
   const due = recheckState(map, record, today);
+  const next = due.due ? "" : `Next one: ${formatDay(due.waitUntil && due.reasons.length && due.waitUntil < due.nextYearlyOn ? due.waitUntil : due.nextYearlyOn)}.`;
+  // A plain function, not a component, so the card's controls keep their state between renders.
+  // The same card, or the same contents in a fold whose heading says whether it is due.
+  const shell = (children: React.ReactNode) => folded
+    ? <Fold id="yearly-recheck-fold" headingId="yearly-recheck" title={C.heading} hint={record?.stopped ? undefined : due.due ? "Due now." : next}>{children}</Fold>
+    : <section className="card" aria-labelledby="yearly-recheck"><h2 id="yearly-recheck">{C.heading}</h2>{children}</section>;
   // Shown only once the adult is signed in; turning it on needs a working sender, turning it off never does.
   const emailForm = email && (email.available || email.on) && <p>
     <label className={styles.choice} style={EMAIL_LABEL}><input type="checkbox" checked={emailOn} disabled={!email.available && !emailOn} onChange={(e) => actions.toggleEmail(e.target.checked)} /> {C.email}</label>{" "}
@@ -100,22 +110,19 @@ export function RecheckView({ map, record, today, changed, email, emailOn, pendi
   </p>;
   const status = <p role="status" aria-live="polite">{note}</p>;
 
-  if (record?.stopped) return <section className="card" aria-labelledby="yearly-recheck">
-    <h2 id="yearly-recheck">{C.heading}</h2>
+  if (record?.stopped) return shell(<>
     <p>{C.stopped}</p>
     <button type="button" className="button button-secondary" onClick={actions.resume}>Turn them back on</button>
     {emailForm}{status}
-  </section>;
+  </>);
 
-  if (!due.due) return <section className="card" aria-labelledby="yearly-recheck">
-    <h2 id="yearly-recheck">{C.heading}</h2>
-    <p>Next one: {formatDay(due.waitUntil && due.reasons.length && due.waitUntil < due.nextYearlyOn ? due.waitUntil : due.nextYearlyOn)}.</p>
+  if (!due.due) return shell(<>
+    <p>{next}</p>
     {emailForm}{status}
-  </section>;
+  </>);
 
   const bundle = buildBundle(map, today, changed);
-  return <section className="card" aria-labelledby="yearly-recheck">
-    <h2 id="yearly-recheck">{C.heading}</h2>
+  return shell(<>
     <p>{C.intro}</p>
     <ol>
       <li><a href={bundle.phoneCheck} style={TAP}>{C.phoneCheck}</a></li>
@@ -132,5 +139,5 @@ export function RecheckView({ map, record, today, changed, email, emailOn, pendi
       <button type="button" className="button button-secondary" onClick={actions.stop}>Stop these reminders</button>
     </p>
     {emailForm}{status}
-  </section>;
+  </>);
 }

@@ -182,6 +182,10 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, 
         </div>
       </section>
       : null}
+    {/* A new phone: the restore control sits in "Keep a copy of your saved plan" below. The link opens that fold. */}
+    {firstRunView && display.view === "empty" && <p className={`${styles.bring} ${styles.noPrint}`}>
+      Moving from another phone? <a href="#keep-a-copy">Bring your plan</a>
+    </p>}
     {(firstRunView || (drafting && rechecking)) && <div hidden={!firstRunView} className={styles.firstRun} aria-busy={!member.ready || !loaded}>
       {firstRunView && display.view === "empty" && <FirstPhoneStart schema={schema} today={today} onDone={start} />}
       <FirstRun today={today} onDone={start} />

@@ -200,8 +200,9 @@ try {
     await codeword.getByRole("button", { name: "Mark done" }).click();
     await page.getByRole("region", { name: "Your whole plan" }).getByText("Done", { exact: true }).waitFor();
     // The household record lists what was marked and decided, and says it isn't something KeepWise checked.
-    const recordRegion = page.getByRole("region", { name: "Your household record" });
-    await recordRegion.getByText("Recent entries").click();
+    // It is a closed fold on the household page (22 Dec): open it by its heading.
+    const recordRegion = page.locator("#household-record");
+    await recordRegion.getByRole("heading", { name: "Your household record" }).click();
     await recordRegion.getByText("Partner took on: Agree a family code word and the callback rule").waitFor();
     await recordRegion.getByText("Marked done: Agree a family code word and the callback rule").waitFor();
 
@@ -351,13 +352,21 @@ try {
     assert.equal(after.people[2].bandOn, after.checkIns[0]);
     assert.deepEqual(found2, [], `axe on the check-in at ${name}`);
 
+    // "Keep a copy of your saved plan" and "Clear everything" are closed folds (22 Dec): open them as a parent would.
+    const openFolds = async () => {
+      for (const id of ["keep-a-copy", "clear-everything"]) {
+        const fold = page.locator(`#${id}`);
+        if (!await fold.evaluate((node) => node.open)) await fold.locator(":scope > summary").click();
+      }
+    };
     const download = async () => {
+      await openFolds();
       const event = page.waitForEvent("download");
-      await page.getByRole("button", { name: "Download household JSON" }).click();
+      await page.getByRole("button", { name: "Download your saved plan" }).click();
       const file = await event;
       return readFileSync(await file.path());
     };
-    const restore = (buffer) => page.locator('input[type="file"]').setInputFiles({
+    const restore = async (buffer) => (await openFolds(), page.locator('input[type="file"]')).setInputFiles({
       name: "household-choices.json", mimeType: "application/json", buffer,
     });
     const retained = await download();
@@ -394,6 +403,7 @@ try {
     const clearAll = page.getByRole("button", { name: "Clear everything saved in this browser" });
     const dialog = page.getByRole("dialog", { name: "Clear everything saved in this browser?" });
     const beforeClear = await page.evaluate(() => ({ ...localStorage }));
+    await openFolds();
     await clearAll.click();
     const cancel = dialog.getByRole("button", { name: "Cancel" });
     for (const fraction of [0.5, 0.1]) {
@@ -416,7 +426,8 @@ try {
     assert.equal(await page.evaluate(() => localStorage.getItem("member:slices:v2")), null);
     await page.reload();
     await who.waitFor();
-    await page.getByLabel("Household JSON file to preview").setInputFiles(backup);
+    await openFolds();
+    await page.getByLabel("Your saved plan file, to preview").setInputFiles(backup);
     await page.getByRole("button", { name: "Replace saved choices" }).click();
     await page.getByRole("heading", { name: "This week" }).waitFor();
     assert.deepEqual(JSON.parse(await page.evaluate(() => localStorage.getItem("member:slices:v2"))), JSON.parse(beforeClear["member:slices:v2"]));
@@ -517,6 +528,7 @@ try {
     assert.equal((await readSlices())["household-marks"], undefined);
     await whole.getByText("Still to do").click();
     await whole.getByText("Run the phone settings check with your child").waitFor();
+    await openFolds();
     await button("Clear only the household map").click();
     await page.getByRole("dialog").getByRole("button", { name: "Confirm clear map" }).click();
     await preview.getByRole("link", { name: "Finish the walkthrough" }).click();

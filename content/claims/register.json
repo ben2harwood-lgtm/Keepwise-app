@@ -27393,6 +27393,223 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
+      "id": "CLM-3931",
+      "wording": "Phone times and phone-free places for everyone.",
+      "sources": [
+        "components/household/Routines.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/Fold.tsx; tests/household/household-folds.test.tsx; household page browser walk 22 Dec (folds, restore link, carer brief print)",
+      "scope": "Member household page (/library/household). Adult-held. Folded sections and saved-plan labels, 22 Dec.",
+      "owner": "KW-tools/household",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-3932",
+      "wording": "Who can get each person back into their main account.",
+      "sources": [
+        "components/household/MapHome.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/Fold.tsx; tests/household/household-folds.test.tsx; household page browser walk 22 Dec (folds, restore link, carer brief print)",
+      "scope": "Member household page (/library/household). Adult-held. Folded sections and saved-plan labels, 22 Dec.",
+      "owner": "KW-tools/household",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-3933",
+      "wording": "Moving from another phone?",
+      "sources": [
+        "components/household/HouseholdApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/Fold.tsx; tests/household/household-folds.test.tsx; household page browser walk 22 Dec (folds, restore link, carer brief print)",
+      "scope": "Member household page (/library/household). Adult-held. Folded sections and saved-plan labels, 22 Dec.",
+      "owner": "KW-tools/household",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes.",
+      "fixedParts": [
+        "Bring your plan"
+      ]
+    },
+    {
+      "id": "CLM-3934",
+      "wording": "Keep a copy of your saved plan",
+      "sources": [
+        "components/MemberHousehold.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/Fold.tsx; tests/household/household-folds.test.tsx; household page browser walk 22 Dec (folds, restore link, carer brief print)",
+      "scope": "Member household page (/library/household). Adult-held. Folded sections and saved-plan labels, 22 Dec.",
+      "owner": "KW-tools/household",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-3935",
+      "wording": "Download it, or bring it to a new phone or browser.",
+      "sources": [
+        "components/MemberHousehold.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/Fold.tsx; tests/household/household-folds.test.tsx; household page browser walk 22 Dec (folds, restore link, carer brief print)",
+      "scope": "Member household page (/library/household). Adult-held. Folded sections and saved-plan labels, 22 Dec.",
+      "owner": "KW-tools/household",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-3936",
+      "wording": "Download your saved plan",
+      "sources": [
+        "components/MemberHousehold.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/Fold.tsx; tests/household/household-folds.test.tsx; household page browser walk 22 Dec (folds, restore link, carer brief print)",
+      "scope": "Member household page (/library/household). Adult-held. Folded sections and saved-plan labels, 22 Dec.",
+      "owner": "KW-tools/household",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-3937",
+      "wording": "Restore your saved plan",
+      "sources": [
+        "components/MemberHousehold.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/Fold.tsx; tests/household/household-folds.test.tsx; household page browser walk 22 Dec (folds, restore link, carer brief print)",
+      "scope": "Member household page (/library/household). Adult-held. Folded sections and saved-plan labels, 22 Dec.",
+      "owner": "KW-tools/household",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-3938",
+      "wording": "Your saved plan file, to preview",
+      "sources": [
+        "components/MemberHousehold.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/Fold.tsx; tests/household/household-folds.test.tsx; household page browser walk 22 Dec (folds, restore link, carer brief print)",
+      "scope": "Member household page (/library/household). Adult-held. Folded sections and saved-plan labels, 22 Dec.",
+      "owner": "KW-tools/household",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-3939",
+      "wording": "Your saved plan file (replaces saved choices)",
+      "sources": [
+        "components/MemberHousehold.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/Fold.tsx; tests/household/household-folds.test.tsx; household page browser walk 22 Dec (folds, restore link, carer brief print)",
+      "scope": "Member household page (/library/household). Adult-held. Folded sections and saved-plan labels, 22 Dec.",
+      "owner": "KW-tools/household",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-3940",
+      "wording": "They are not saved or included in the download of your saved plan.",
+      "sources": [
+        "components/MemberHousehold.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/Fold.tsx; tests/household/household-folds.test.tsx; household page browser walk 22 Dec (folds, restore link, carer brief print)",
+      "scope": "Member household page (/library/household). Adult-held. Folded sections and saved-plan labels, 22 Dec.",
+      "owner": "KW-tools/household",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-3941",
+      "wording": "Your account and membership stay.",
+      "sources": [
+        "components/MemberHousehold.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/Fold.tsx; tests/household/household-folds.test.tsx; household page browser walk 22 Dec (folds, restore link, carer brief print)",
+      "scope": "Member household page (/library/household). Adult-held. Folded sections and saved-plan labels, 22 Dec.",
+      "owner": "KW-tools/household",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes.",
+      "fixedParts": [
+        "Clear everything saved in this browser"
+      ]
+    },
+    {
+      "id": "CLM-3942",
+      "wording": "How your phones work together",
+      "sources": [
+        "components/MemberHousehold.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/Fold.tsx; tests/household/household-folds.test.tsx; household page browser walk 22 Dec (folds, restore link, carer brief print)",
+      "scope": "Member household page (/library/household). Adult-held. Folded sections and saved-plan labels, 22 Dec.",
+      "owner": "KW-tools/household",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes.",
+      "fixedParts": [
+        " done"
+      ]
+    },
+    {
+      "id": "CLM-3943",
+      "wording": "Due now.",
+      "sources": [
+        "components/recheck/YearlyRecheckCard.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/Fold.tsx; tests/household/household-folds.test.tsx; household page browser walk 22 Dec (folds, restore link, carer brief print)",
+      "scope": "Member household page (/library/household). Adult-held. Folded sections and saved-plan labels, 22 Dec.",
+      "owner": "KW-tools/household",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
       "id": "CLM-3465",
       "wording": "Find a guide, lesson or tool by searching the available library on this device.",
       "sources": [

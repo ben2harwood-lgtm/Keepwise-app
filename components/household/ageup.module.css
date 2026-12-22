@@ -30,6 +30,13 @@
   padding: var(--kw-space-4) var(--kw-space-5);
   border-radius: var(--kw-radius-lg);
   background: var(--kw-sage-100);
+  /* The tiles stay pale in dark mode, so their text keeps the light theme's ink (axe, 22 Dec: 4.5:1 or better). */
+  --kw-color-text-strong: var(--kw-ink-900);
+  --kw-color-text: var(--kw-ink-700);
+  --kw-color-text-muted: var(--kw-ink-500);
+  --kw-color-link: var(--kw-forest-800);
+  --kw-color-accent: var(--kw-forest-800);
+  color: var(--kw-ink-700);
 }
 .card[data-threshold="16"] { background: var(--kw-mist-100); }
 .card[data-threshold="18"] { background: var(--kw-art-cream); }

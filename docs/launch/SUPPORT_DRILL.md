@@ -84,9 +84,9 @@ A member opens a new browser. Their membership works but the saved household cho
 **Hand over once the member has checked for a backup.**
 
 1. In the original test browser, open [`/library/household`](../../app/library/household/page.tsx).
-   Under [Download and restore](../../components/MemberHousehold.tsx), choose **Download household JSON**
+   Open **Keep a copy of your saved plan** ([Download and restore](../../components/MemberHousehold.tsx)) and choose **Download your saved plan**
    if the choices still exist. Otherwise use a private download made before the loss.
-2. In a disposable empty browser with the same test account, choose **Restore household JSON**.
+2. In a disposable empty browser with the same test account, choose **Restore your saved plan**.
    Check the preview. **Cancel restore** if it is wrong. **Replace saved choices** overwrites
    local choices and progress. Confirm only for the intended test file, then reload and compare.
 3. With no usable copy, demonstrate starting again. **Download account and purchase details**

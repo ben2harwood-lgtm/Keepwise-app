@@ -5,6 +5,7 @@ import { actionName, type Plan } from "../../lib/household/plan";
 import { MAX_LOG, logEntries, owners, type HouseholdMap, type LogEntry, type Person } from "../../lib/household/state";
 import { formatDay } from "./parts";
 import { usePageFlags, useViewer } from "./viewer";
+import { Fold } from "./Fold";
 import styles from "./household.module.css";
 
 const notDone = (status: string) => status !== "done";
@@ -43,7 +44,9 @@ export function WhoDoesWhat({ map, plan }: { map: HouseholdMap; plan: Plan }) {
  * The household record: what the adult marked done and decided, newest first. It is what was marked here,
  * never something KeepWise observed or checked, and it says so.
  */
-export function HouseholdRecord({ map, plan }: { map: HouseholdMap; plan: Plan }) {
+export function HouseholdRecord({ map, plan, folded = false }: { map: HouseholdMap; plan: Plan;
+  /** On the household page the record is one closed section (22 Dec): the list then shows without its own fold. */
+  folded?: boolean }) {
   const { label, viewer } = useViewer(map);
   const { shared } = usePageFlags();
   const titles = new Map(plan.actions.map((a) => [a.key, a.title]));
@@ -58,17 +61,24 @@ export function HouseholdRecord({ map, plan }: { map: HouseholdMap; plan: Plan }
   // Newest first, by day only: the order within a day isn't known across decisions and check-ins, so it isn't
   // claimed (rows keep a stable order). The record shows at most 20 entries in all, the same cap as stored.
   const ordered = rows.map((row, i) => ({ ...row, i })).sort((a, b) => b.day.localeCompare(a.day) || a.i - b.i).slice(0, MAX_LOG);
+  const about = <p className={styles.muted} style={folded ? { margin: 0 } : undefined}>{shared
+      ? "What was marked done and decided on the shared plan, newest day first (the order within a day isn’t kept). It doesn’t say which adult marked it. It records what was marked, not anything KeepWise has checked on your devices."
+      : "What you’ve marked done and decided here, newest day first (the order within a day isn’t kept). It records what you marked, not anything KeepWise has checked on your devices."}</p>;
+  const none = <p>Nothing marked yet. When you mark an action done or agree who’s doing it, it shows here.</p>;
+  const list = <ul className={styles.list}>{ordered.map((row) => <li key={`${row.i}`}>
+    <span>{row.text}</span><span className={styles.muted}>{formatDay(row.day)}</span>
+  </li>)}</ul>;
+  if (folded) return <Fold id="household-record" title="Your household record" hint={<><strong>Recent entries</strong> ({ordered.length})</>}>
+    {about}
+    {ordered.length === 0 ? none : list}
+  </Fold>;
   return <section aria-labelledby="household-record">
     <h2 id="household-record" className={styles.h2}>Your household record</h2>
-    <p className={styles.muted}>{shared
-      ? "What was marked done and decided on the shared plan, newest day first (the order within a day isn’t kept). It doesn’t say which adult marked it. It records what was marked, not anything KeepWise has checked on your devices."
-      : "What you’ve marked done and decided here, newest day first (the order within a day isn’t kept). It records what you marked, not anything KeepWise has checked on your devices."}</p>
-    {ordered.length === 0 ? <p>Nothing marked yet. When you mark an action done or agree who’s doing it, it shows here.</p>
+    {about}
+    {ordered.length === 0 ? none
       : <details className={styles.glass}>
         <summary><strong>Recent entries</strong> ({ordered.length})</summary>
-        <ul className={styles.list}>{ordered.map((row) => <li key={`${row.i}`}>
-          <span>{row.text}</span><span className={styles.muted}>{formatDay(row.day)}</span>
-        </li>)}</ul>
+        {list}
       </details>}
   </section>;
 }
