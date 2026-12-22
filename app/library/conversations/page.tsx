@@ -4,7 +4,7 @@ import { ContentArticle } from "@/components/ContentArticle";
 import { requireLibraryAccess } from "@/lib/guard";
 import { getConversations } from "@/lib/member/content";
 import { ConversationOpeningPicker } from "@/components/ConversationOpeningPicker";
-import { claims } from "@/content/claims/register.json";
+import { claims } from "@/lib/trust/claims-slim.generated.json";
 
 /** The opening picker's wording (CLM-7800 to CLM-7802) shows to members only once Ben approves it; LAUNCH_ALL=1 previews it. */
 const PICKER_CLAIMS = ["CLM-7800", "CLM-7801", "CLM-7802"];
