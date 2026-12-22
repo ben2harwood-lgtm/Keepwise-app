@@ -4,7 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { LOOK_BACK } from "../logic/account";
 import {
-  ACCOUNTS, changedPhone, CONTACTS, emptyPhone, KINDS, nextPhone, parsePhone, phoneDone, PHONE_STEPS,
+  ACCOUNTS, bankFirst, changedPhone, CONTACTS, emptyPhone, KINDS, nextPhone, parsePhone, phoneDone, PHONE_STEPS,
   type PhoneNextId, type PhoneRecord, type PhoneStep,
 } from "../logic/phone";
 import { checkInOn, PEOPLE, toggled, YES_NO } from "../logic/shared";
@@ -30,6 +30,7 @@ function Lock(part: PhonePart) {
     <p>{PHONE.keepListed}</p>
     <p className={styles.warning}>{COPIED.map}</p>
     <h4>Then call the network</h4>
+    <p>{PHONE.bankFirst}</p>
     <p className={styles.lead}>{COPIED.network}</p>
     <p>{PHONE.within}</p>
     <p>{PHONE.imei}</p>
@@ -48,7 +49,8 @@ function Money(part: PhonePart) {
   return <>
     <Choice legend="Was it taken unlocked, or could someone know the passcode?" options={YES_NO} words={OPEN_WORDS} value={record.open}
       onChange={(open) => change({ open })} />
-    {record.open === "yes" && <>
+    <p>{PHONE.bankToo}</p>
+    {bankFirst(record) && <>
       {callBank}
       <p>{PHONE.bank}</p>
       <p>{APPROVED.about159}</p>
@@ -61,6 +63,7 @@ function Money(part: PhonePart) {
 function Accounts({ record, change }: PhonePart) {
   return <>
     <p>{COPIED.passwords}</p>
+    <p>{PHONE.codes}</p>
     <p>Tick each one when it’s done, or if it doesn’t apply.</p>
     {ACCOUNTS.map((id) => <Tick key={id} checked={record.accounts.includes(id)}
       onChange={() => change({ accounts: toggled(record.accounts, id) })}>{ACCOUNT_TICKS[id]}</Tick>)}

@@ -15,13 +15,16 @@ export const PHONE = {
   other: "Use another phone or a computer you trust. Someone you trust can help from theirs.",
   android: "On Android, if you set up Remote Lock, you can also lock it from any web browser.",
   keepListed: "On an iPhone, don't remove it from Find My. That turns off the lock that stops someone else using it.",
-  within: "Do it now if you can. With the big networks, calls someone else makes are usually capped at £100 if you report it within 24 hours.",
+  within: "Do it now if you can. On a monthly contract with a big network, calls someone else makes are usually capped at £100 if you report it within 24 hours. On pay as you go, you may not get back credit that has been used.",
   imei: "Ask the network to block the phone itself too, and to tell you its IMEI number. The police may ask for it.",
   sim: "Ask for a replacement SIM, so your number and your codes come to you again.",
+  bankFirst: "Was it unlocked, or could someone know the passcode? Do step 2 first, then come back.",
+  bankToo: "If it was stolen, or a bank card was with it, call the bank even if the phone was locked.",
+  codes: "If a site sends a code to the lost phone, choose another way to sign in, or wait for the new SIM.",
   bank: "Ask the bank to freeze the cards on the phone, and to check for payments you don't recognise.",
   found: "Apple never contacts you to say your phone has been found. A message or call that says so, or asks for your passcode, is a scam.",
   child: "Is it a child's phone? Tell them it isn't their fault. If someone took it, ask whether they were hurt or threatened, and tell the police that too.",
-  backAgain: "Tell the network, the police if you reported it, and your insurer if you made a claim. Keep the new passwords.",
+  backAgain: "If someone else had it, still call the bank and change your passwords. Tell the network, the police if you reported it, and your insurer if you made a claim. Keep the new passwords.",
   police: "Call the police on 101, or report it on your police force's website. If you were threatened or hurt, or it's happening now, call 999.",
   insurer: "Look at home insurance, bank accounts and the phone contract too. Many have a time limit, so call soon.",
 } as const;
@@ -30,6 +33,7 @@ export const OPEN_WORDS = { yes: "Yes, or I'm not sure", no: "No, it was locked 
 export const KIND_WORDS = { lost: "Lost, as far as I know", stolen: "Stolen" } as const;
 export const ACCOUNT_TICKS: Record<PhoneRecord["accounts"][number], string> = {
   email: "Change the email password first, because email can reset everything else.",
+  device: "Change the Apple or Google account password on the phone. On an iPhone, still don't remove it from Find My.",
   banking: "Change the banking passwords, and remove the phone from the bank's list of devices.",
   messages: "Put the new SIM in another phone and sign back in to WhatsApp and other messaging apps. Tell people not to trust messages from the number until then.",
 };
@@ -45,10 +49,10 @@ export const PHONE_STEP_WORDS: Record<PhoneStep, { title: string; done: string }
   after: { title: "Look again later", done },
 };
 export const PHONE_NEXT: Record<PhoneNextId, { title: string; text: string }> = {
-  lock: { title: "Lock the phone", text: "Do it from another device. If it doesn't work, tick it and carry on." },
+  lock: { title: "Lock the phone", text: "Do it from another device. If it doesn't work after a few minutes, tick it and carry on." },
   network: { title: "Call the mobile network", text: "Find the number on its website or a bill." },
   open: { title: "Could someone get into it?", text: "One question, so we know whether the bank comes next." },
-  bank: { title: "Call the bank", text: "Do this before anything else on the page." },
+  bank: { title: "Call the bank", text: "Do this now, before any other call." },
   accounts: { title: "Protect your accounts", text: "Start with email." },
   kind: { title: "Was it lost or stolen?", text: "Your answer sets who to tell." },
   police: { title: "Tell the police", text: "You may need the crime reference number for insurance." },

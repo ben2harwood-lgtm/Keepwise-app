@@ -297,7 +297,7 @@ await Promise.all([
     const wide = () => p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     await pick('#phone-lock', /mark the phone as lost/);
     await shot('phone-1');
-    await p.locator('#phone-lock').getByRole('button', { name: "I've called the network" }).click();
+    ok('phone: asks if anyone could get in', await p.locator('#next-phone').innerText() === 'Could someone get into it?');
     await step(/Protect your money/);
     await pick('#phone-money', /Yes, or I'm not sure/);
     ok('phone: the bank comes next', await p.locator('#next-phone').innerText() === 'Call the bank');

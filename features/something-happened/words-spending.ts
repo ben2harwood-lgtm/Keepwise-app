@@ -9,10 +9,11 @@ export const SPENDING = {
   noPromise: "We can't tell you whether you'll get the money back. The shop decides. Ask soon, because some have time limits.",
   say: "Say that a child made the payments without your permission, how old they are, and that you've now turned on limits.",
   list: "Ask about each payment. Have the dates and amounts from the order history or your bank app.",
-  notBank: "Ask the shop before you ask your bank to take the money back. A bank dispute can stop the shop giving a refund, and can get the game account closed.",
+  notBank: "Ask the shop before you ask your bank to take the money back. A bank dispute can stop the shop giving a refund, and can get the game account closed. Banks have time limits too, so don't wait weeks for the shop.",
   authorised: "Banks can treat these payments as ones you agreed to, for example if you gave your child the device with your card saved on it. You can still ask the bank to look at it.",
   again: "Reply to the answer, or contact the shop's support team. Say why you disagree, and ask for a person to look at it. You can contact the company that makes the game too.",
   advice: "For free advice on your rights:",
+  subscription: "Cancel any subscription your child started. Taking your card off may not stop it.",
   settings: "Settings for each device are in our guides.",
   suggested: "The shop hasn't given a day, so we've suggested a week. Change it if they tell you one.",
   published: "That's the longest this shop says it normally takes.",
@@ -37,11 +38,11 @@ export const SHOP_HELP: Record<NonNullable<SpendingRecord["shop"]>, { text: stri
     link: "Apple: Report a Problem", url: "https://reportaproblem.apple.com/",
   },
   google: {
-    text: "Ask within 48 hours if you can. After that, Google says to contact the company that makes the game. Google says you'll usually hear within one day, but it can take up to four.",
-    link: "Google Play: request a refund", url: "https://support.google.com/googleplay/answer/15574897?hl=en-GB",
+    text: "Ask Google as soon as you can, and choose the reason that fits best. If Google says no, contact the company that makes the game too. Google says you'll usually hear within one day, but it can take up to four.",
+    link: "Google Play: request a refund", url: "https://support.google.com/googleplay/answer/15575720?hl=en-GB",
   },
   playstation: {
-    text: "PlayStation's rules say game money and items can't usually be refunded once they've been delivered, and money added to a wallet can't be cancelled. Ask anyway, and explain that a child bought them.",
+    text: "Don't open the game until you've asked. PlayStation says you can cancel game money or items within 14 days if the game hasn't been opened since they were bought. Things bought while playing can't usually be refunded, and money added to a wallet can't be cancelled. Ask anyway, and explain that a child bought them.",
     link: "PlayStation: refund request", url: "https://www.playstation.com/en-gb/support/store/ps-store-refund-request/",
   },
   xbox: {
@@ -83,7 +84,8 @@ export const SPENDING_NEXT: Record<SpendingNextId, { title: string; text: string
   child: { title: "Talk with your child", text: "A calm talk works better than a long ban." },
   "wait-answer": { title: "Wait for an answer", text: "You should hear by the day below." },
   "chase-answer": { title: "Ask what's happening", text: "The day below has passed. Check your email, then ask. Put the answer, or a new day, in step 3." },
-  again: { title: "Ask them to look again", text: "You don't have to accept the first answer. Step 3 shows how." },
+  again: { title: "Ask them to look again", text: "You don't have to accept the first answer. Step 3 shows how. If you're happy with the answer, tick the last box there." },
+  decide: { title: "Decide what to do next", text: "They've answered twice. You can call the free advice line in step 3, or ask your bank to look at it. If you want to stop, tick the last box in step 3." },
   "check-in": { title: "Look again", text: "See step 5 for what to check." },
   finished: { title: "Nothing left to do", text: "Every step is marked complete by you." },
 };
@@ -97,7 +99,7 @@ export const SPENDING_CHECK_INS = {
 } as const;
 export const SPENDING_SOURCES = [
   ["Apple: request a refund", "https://support.apple.com/118223"],
-  ["Google Play: request a refund", "https://support.google.com/googleplay/answer/15574897?hl=en-GB"],
+  ["Google Play: request a refund", "https://support.google.com/googleplay/answer/15575720?hl=en-GB"],
   ["PlayStation Store: cancellation policy", "https://playstation.com/en-gb/legal/playstation-store-cancellation-policy"],
   ["Nintendo: refunds", "https://www.nintendo.com/en-gb/Support/Purchases-Subscriptions/Refund-Request-for-Downloaded-Game-or-DLC-Wrong-Game-Didn-t-Like-Game-Accidental-Purchase--1379023.html"],
   ["Roblox: unauthorised charges", "https://en.help.roblox.com/hc/en-us/articles/203312650"],

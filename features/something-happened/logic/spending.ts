@@ -52,7 +52,7 @@ export function parseSpending(value: unknown): SpendingRecord | null {
 export const SPENDING_STEPS = ["stop", "refund", "answer", "child", "after"] as const;
 export type SpendingStep = (typeof SPENDING_STEPS)[number];
 export type SpendingNextId =
-  | "stop" | "shop" | "refund" | "child" | "wait-answer" | "chase-answer" | "again" | "check-in" | "finished";
+  | "stop" | "shop" | "refund" | "child" | "wait-answer" | "chase-answer" | "again" | "decide" | "check-in" | "finished";
 export type SpendingNext = Next<SpendingNextId, SpendingStep>;
 
 /** Apple says 24 to 48 hours for an update, and Google up to four days. The others publish nothing we could check. */
@@ -72,7 +72,7 @@ export function nextSpending(record: SpendingRecord, today: string): SpendingNex
   if (!record.contacts.refund && !record.settled) return at(record.shop ? "refund" : "shop", "refund");
   const answer = answerDate(record);
   if (answer && today > answer.on) return at("chase-answer", "answer", answer.on);
-  if ((record.outcome === "part" || record.outcome === "refused") && !record.settled) return at("again", "answer");
+  if ((record.outcome === "part" || record.outcome === "refused") && !record.settled) return at(record.contacts.again ? "decide" : "again", "answer");
   if (record.talk.length < TALK.length) return at("child", "child");
   const checkIn = LOOK_BACK.find((id) => !record.checkIns.includes(id));
   const on = checkIn ? checkInOn(record.startedOn, checkIn) : null;

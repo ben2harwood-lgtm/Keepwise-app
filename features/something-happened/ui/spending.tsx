@@ -25,6 +25,7 @@ function Stop({ record, change }: SpendingPart) {
     <p>{SPENDING.ask}</p>
     {STOP.map((id) => <Tick key={id} checked={record.stop.includes(id)}
       onChange={() => change({ stop: toggled(record.stop, id) })}>{STOP_WORDS[id]}</Tick>)}
+    <p>{SPENDING.subscription}</p>
     <p>{SPENDING.settings} <Link href="/guides/game-consoles">Consoles</Link>, <Link href="/guides/first-iphone">iPhone</Link>, <Link href="/guides/first-android">Android</Link>, <Link href="/guides/roblox-chat-and-spending">Roblox</Link>, <Link href="/guides/fortnite-settings">Fortnite</Link>.</p>
     <p>{SPENDING.notChild}</p>
   </>;

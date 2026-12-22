@@ -10,22 +10,24 @@ const today = "2027-01-11";
 describe("a lost or stolen phone", () => {
   const id = (record: PhoneRecord, day = today) => nextPhone(record, day).id;
   const safe: PhoneRecord = {
-    ...emptyPhone, startedOn: today, locked: true, open: "no", kind: "lost", contacts: { network: on(today) }, accounts: ["email", "banking", "messages"],
+    ...emptyPhone, startedOn: today, locked: true, open: "no", kind: "lost", contacts: { network: on(today) }, accounts: ["email", "device", "banking", "messages"],
     insured: "no",
   };
-  it("locks it, calls the network, then asks about money", () => {
+  it("locks it, asks if anyone could get in, then calls the network", () => {
     expect(id(emptyPhone)).toBe("lock");
-    expect(id({ ...emptyPhone, locked: true })).toBe("network");
-    expect(id({ ...safe, open: null })).toBe("open");
+    expect(id({ ...emptyPhone, locked: true })).toBe("open");
+    expect(id({ ...emptyPhone, locked: true, open: "no" })).toBe("network");
   });
   it("puts the bank first as soon as someone could be inside the phone", () => {
-    expect(id({ ...emptyPhone, open: "yes" })).toBe("bank");
+    expect(id({ ...emptyPhone, open: "yes" })).toBe("lock");
+    expect(id({ ...emptyPhone, locked: true, open: "yes" })).toBe("bank");
     expect(phoneDone({ ...safe, open: "yes" }, "money")).toBe(false);
   });
   it("goes on to accounts, the police only if stolen, and the insurer", () => {
     expect(id({ ...safe, accounts: [] })).toBe("accounts");
     expect(id({ ...safe, kind: null })).toBe("kind");
-    expect(id({ ...safe, kind: "stolen" })).toBe("police");
+    expect(id({ ...safe, kind: "stolen" })).toBe("bank");
+    expect(id({ ...safe, kind: "stolen", contacts: { ...safe.contacts, bank: on(today) } })).toBe("police");
     expect(id({ ...safe, insured: null })).toBe("insured");
     expect(id({ ...safe, insured: "yes" })).toBe("insurer");
   });
@@ -33,6 +35,13 @@ describe("a lost or stolen phone", () => {
     expect(nextPhone(safe, today)).toEqual({ id: "check-in", step: "after", on: "2027-01-18" });
     expect(id({ ...safe, checkIns: ["week", "month"] })).toBe("finished");
     expect(id({ ...emptyPhone, found: true })).toBe("finished");
+  });
+  it("still asks for the bank and accounts when a stolen or open phone comes back", () => {
+    const back: PhoneRecord = { ...emptyPhone, open: "yes", kind: "stolen", found: true };
+    expect(id(back)).toBe("bank");
+    expect(phoneDone(back, "after")).toBe(false);
+    expect(id({ ...back, contacts: { bank: on(today) } })).toBe("accounts");
+    expect(id({ ...back, contacts: { bank: on(today) }, accounts: safe.accounts })).toBe("finished");
   });
   it("refuses a record with a phone number in it", () => {
     expect(parsePhone(safe)).toEqual(safe);
@@ -65,6 +74,7 @@ describe("a child has spent money without asking", () => {
     expect(again).toMatchObject({ outcome: null, answerOn: null });
     expect(answerDate(again)).toEqual({ on: "2027-01-21", from: "us" });
     expect(id({ ...again, checkIns: ["week"] }, "2027-01-20")).toBe("wait-answer");
+    expect(id({ ...again, outcome: "refused" })).toBe("decide");
     // A second no doesn't trap them: they can end it.
     expect(id({ ...again, outcome: "refused", settled: true })).toBe("check-in");
   });

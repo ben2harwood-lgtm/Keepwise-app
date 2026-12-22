@@ -56,7 +56,7 @@ export const NEW = {
   printed: "Paper copies and saved files stay until you get rid of them.",
   printKeep: "Keep this somewhere private.",
   giftCard: "Paid with a gift card? Contact the gift card company now too, and ask it to block the card. Find its number on the card or its own website.",
-  dontWrite: "Leave out names, account numbers, card numbers and passwords.",
+  dontWrite: "Leave out names, phone numbers, account numbers, card numbers and passwords.",
   childStart: "Tell them it isn't their fault, and that you're glad they told you.",
   childWeek: "Ask how they feel about it now, even if the money part is finished.",
   childMonth: "Ask how being online feels. Some children feel embarrassed, guilty or angry afterwards, or worry about going back online.",
