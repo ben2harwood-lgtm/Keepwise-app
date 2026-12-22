@@ -20,7 +20,7 @@ const roblox = change("CHG-901", { who: "children", uses: ["app:roblox"] }, { li
 const twitch = change("CHG-902", { who: "children", uses: ["app:twitch"] });
 
 function family() {
-  const map = startMap({ adults: [], children: ["11-12"], older: [] }, day);
+  const map = startMap({ adults: [], children: ["11-12"], older: [] }, "2026-12-01");
   map.people[1].apps = ["roblox"];
   return map;
 }
@@ -75,6 +75,12 @@ it("shows which answer was given", () => {
   const html = render(FamilyChanges, family(), { done: ["CHG-901"] });
   expect(html).toMatch(new RegExp(`aria-pressed="true"[^>]*>${COPY.done}<`));
   expect(html).not.toMatch(new RegExp(`aria-pressed="true"[^>]*>${COPY.notForUs}<`));
+});
+
+it("stays off the dashboard on the day the household is set up", () => {
+  const now = new Date();
+  const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, "0")).join("-");
+  expect(render(FamilyChangesGlance, { ...family(), madeOn: today })).toBe("");
 });
 
 it("names one unanswered match on the dashboard, and nothing when there are none", () => {

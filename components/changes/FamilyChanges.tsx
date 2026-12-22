@@ -10,7 +10,7 @@ import { personLabel, type HouseholdMap, type PersonId } from "../../lib/househo
 import { useMember } from "../../lib/member/browser";
 import type { MemberSchema } from "../../lib/member/types";
 import { useSharingHere } from "../../lib/sync/viewer";
-import { householdDisplay } from "../household/display";
+import { householdDisplay, useLocalDay } from "../household/display";
 import { formatDay } from "../household/parts";
 import styles from "./changes.module.css";
 
@@ -132,10 +132,15 @@ export function FamilyChanges({ children, guidesOpen = false, ...props }: Props 
   </>;
 }
 
-/** On the dashboard: the newest unanswered change that matches this household, or nothing at all. */
+/**
+ * The one line on the dashboard: the newest unanswered change that matches this household, or nothing at all. Never on
+ * the day the household was set up. Leaving it out for something more urgent is fine: only the parent's own answer on
+ * the page marks a change, so it comes back.
+ */
 export function FamilyChangesGlance(props: Props) {
   const { display, stored } = useFamilyChanges(props);
-  if (display.view !== "map") return null;
+  const today = useLocalDay();
+  if (display.view !== "map" || display.map.madeOn === today) return null;
   const { map, viewer } = display;
   const fresh = sortForHousehold(props.changes, map).yours.filter(({ change }) => !answerTo(stored, change.id) && !change.rechecking);
   if (!fresh.length) return null;

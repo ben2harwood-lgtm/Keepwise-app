@@ -1,7 +1,9 @@
 # Family updates: from a checked change to a notice
 
 Members see a dated notice when a law, app or device changes in a way that affects someone on their household map.
-It shows on `/library/whats-changing`. The family dashboard names the newest one that matches and isn't answered.
+It shows on `/library/whats-changing`. The family dashboard names the newest one that matches and isn't answered,
+except on the day the household is set up. The dashboard may leave that line out for something more urgent, such as an
+open problem. Nothing is marked as answered until the parent presses Done or Not for us.
 
 ## Who sees it, and what stays private
 
