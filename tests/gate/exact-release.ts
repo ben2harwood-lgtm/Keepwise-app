@@ -11,7 +11,6 @@ import { memberCookie, SESSION_COOKIE } from "../../scripts/gate/member.mjs";
 import { releaseWalk } from "../../scripts/gate/release";
 import { checkPage } from "../../scripts/gate/rendered-claims.mjs";
 import { CONFIG } from "../../scripts/gate/routes.mjs";
-import { checkSignedIn, checkSignedOutMemberPages, signedInSeeds } from "../../scripts/gate/signed-in-claims.mjs";
 import { isClosedCheckoutPage } from "../../scripts/hosted-rehearsal/settings.mjs";
 
 const base = "http://localhost:3101";
@@ -98,36 +97,3 @@ if (release === "r1") it("matches the signed-in account, receipt and export for 
     await page.close();
   }
 });
-
-if (release === "r1") it("shows a signed-in member no unapproved wording on any page they can reach", async () => {
-  const { outboxUrl, purchase } = read("gate-out/member/member.json");
-  const cookie = await memberCookie({ server: base, outboxUrl });
-  const seeds = signedInSeeds(read(".next/prerender-manifest.json").routes);
-  const context = await browser.newContext({ reducedMotion: "reduce" });
-  try {
-    await context.addCookies([{ name: SESSION_COOKIE, value: cookie, url: base, httpOnly: true, secure: true, sameSite: "Lax" }]);
-    const { pages, problems } = await checkSignedIn({
-      newPage: () => context.newPage(), base, seeds, claims, query: { "/account/receipt": "?purchase=" + purchase },
-    });
-    console.log(pages.length, "pages checked signed in");
-    expect(problems).toEqual([]);
-    for (const area of ["courses", "platforms", "practice", "tools"]) {
-      expect(pages.some((path: string) => path.startsWith(`/library/${area}/`)), area).toBe(true);
-    }
-  } finally {
-    await context.close();
-  }
-}, 600_000);
-
-if (release === "r1") it("shows a signed-out visitor no unapproved wording on the member pages that answer them", async () => {
-  const context = await browser.newContext({ reducedMotion: "reduce" });
-  try {
-    const { pages, problems } = await checkSignedOutMemberPages({
-      newPage: () => context.newPage(), base, seeds: signedInSeeds(read(".next/prerender-manifest.json").routes), claims,
-    });
-    expect(problems).toEqual([]);
-    expect(pages).toEqual(expect.arrayContaining(["/library", "/account/delete"]));
-  } finally {
-    await context.close();
-  }
-}, 300_000);

@@ -111,11 +111,8 @@ Reviewers still verify the actual wording, scope, model identities and Ben’s p
   script also checks common forbidden product promises. Reviewers still need to judge new wording and paraphrases.
 - Rendered claims compares the text a reader sees, so a claim registered with Markdown, MDX or HTML around it still
   matches the page (`visible-text.mjs`).
-- The exact r1 build job in `ci.yml` runs the same check signed in as the made-up paid member (`signed-in-claims.mjs`),
-  on every PR. It covers every member page on the launch list, following links from the gate's samples, and public
-  pages built on each request, such as `/terms`. It also checks member pages that answer a signed-out
-  visitor, such as `/account/delete`. A page that crashes fails. The made-up member has no saved household, so filled-in
-  household screens, closed sections and content behind a click are not checked.
+- A page that crashes fails, even though its error text has no pending wording. Member pages are not checked for pending
+  wording yet.
 - A change to the gate itself (`gateSelfCheck` in `config.json`) touches no page, so it checks the front page and a few
   member pages instead, no worse than base. That proves the gate, member sign-in included, still runs.
 - Dynamic routes need a sample URL in `config.json` (`dynamicSamples`); the gate fails until one is added.
