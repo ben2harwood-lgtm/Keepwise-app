@@ -74,3 +74,9 @@
 .file { width: 100%; max-width: 100%; padding: 0.75rem; min-height: 44px; }
 .shareOffer { border: 1px solid var(--kw-color-border); border-radius: var(--kw-radius-md); padding: var(--kw-space-3); margin: var(--kw-space-3) 0; }
 .shareOffer p { margin: 0 0 var(--kw-space-2); }
+
+/* The safety line: one link to the blackmail help. It prints, with where it goes. */
+.safetyLine a { font-weight: 600; }
+@media print {
+  .safetyLine a::after { content: " (" attr(href) ")"; }
+}
