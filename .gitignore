@@ -31,3 +31,6 @@ coverage/
 .dev.vars
 gate-out/
 .study-dry-run/
+
+# Slim claims for the server bundle, made from content/claims/register.json by scripts/generate-claims-slim.mjs
+/lib/trust/claims-slim.generated.json

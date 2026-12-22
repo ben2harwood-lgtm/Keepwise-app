@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { claims } from "../content/claims/register.json";
+import { claims } from "../lib/trust/claims-slim.generated.json";
 import { validDay } from "../contracts/primitives";
 import { stripeConfig } from "../lib/billing/fulfilment";
 import { liveCheckoutAllowed } from "../lib/checkout";
