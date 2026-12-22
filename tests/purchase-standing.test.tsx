@@ -12,6 +12,7 @@ vi.mock("../lib/billing/standing", async importOriginal => {
 });
 import { purchaseStanding, STANDING_WORDS } from "../lib/billing/standing";
 import { LibraryLockedView } from "../components/LibraryLocked";
+import { salesShown } from "../lib/release";
 import CheckoutPage from "../app/checkout/[tier]/page";
 import { planNotice, RefundedHelp } from "../components/StandingNote";
 import { FirstPhonePlanView } from "../components/FirstPhonePlan";
@@ -94,22 +95,22 @@ describe("KW-A9 purchase standing (server side, read-only)", () => {
 
 describe("KW-A9 locked library: pending and confirming are told apart, with no buy button", () => {
   it("pending says it can take a few working days and offers no checkout", () => {
-    const html = renderToStaticMarkup(<LibraryLockedView email="adult@example.test" standing="pending" />);
+    const html = renderToStaticMarkup(<LibraryLockedView sales={salesShown()} email="adult@example.test" standing="pending" />);
     expect(text(html)).toContain("Some payment types take a few working days.");
     expect(text(html)).not.toContain("reload in a moment");
     expect(html).not.toContain("data-buy-box"); expect(html).not.toContain('href="/checkout/');
   });
   it("confirming (server or return marker) says reload in a moment and offers no checkout", () => {
-    for (const html of [renderToStaticMarkup(<LibraryLockedView email="adult@example.test" standing="confirming" />),
-      renderToStaticMarkup(<LibraryLockedView email="adult@example.test" returned />)]) {
+    for (const html of [renderToStaticMarkup(<LibraryLockedView sales={salesShown()} email="adult@example.test" standing="confirming" />),
+      renderToStaticMarkup(<LibraryLockedView sales={salesShown()} email="adult@example.test" returned />)]) {
       expect(text(html)).toContain(STANDING_WORDS.confirming);
       expect(html).not.toContain("data-buy-box");
     }
     expect(STANDING_WORDS.pending).not.toBe(STANDING_WORDS.confirming);
   });
   it("refunded offers no checkout; a signed-out visitor never sees a standing", () => {
-    expect(renderToStaticMarkup(<LibraryLockedView email="adult@example.test" standing="refunded" />)).not.toContain("data-buy-box");
-    const visitor = renderToStaticMarkup(<LibraryLockedView email={null} standing="pending" />);
+    expect(renderToStaticMarkup(<LibraryLockedView sales={salesShown()} email="adult@example.test" standing="refunded" />)).not.toContain("data-buy-box");
+    const visitor = renderToStaticMarkup(<LibraryLockedView sales={salesShown()} email={null} standing="pending" />);
     expect(visitor).toContain("data-buy-box"); expect(text(visitor)).not.toContain(STANDING_WORDS.pending);
   });
 });
@@ -135,7 +136,7 @@ describe("KW-STAGE-END: /plan, refunded next step and closed-sale wording", () =
   const visitorPlan = assemblePlan(publicFacts, { ageBand: "11-12", childPhone: "iphone", parentPhone: "iphone", apps: [] }, "2026-11-15");
   it.each(["refunded", "pending", "confirming"] as const)("N1: /plan for a %s adult shows the checkout page's words and no buy link", async standing => {
     const notice = await planNotice(adult, async () => standing);
-    const html = renderToStaticMarkup(<FirstPhonePlanView plan={visitorPlan} isMember={false} notice={notice} />);
+    const html = renderToStaticMarkup(<FirstPhonePlanView sales plan={visitorPlan} isMember={false} notice={notice} />);
     expect(text(html)).toContain(STANDING_WORDS[standing]);
     expect(html).not.toContain("data-buy-box"); expect(html).not.toContain('href="/checkout/');
     const accountLink = html.match(/<a[^>]+href="([^"]+)"[^>]*>Go to your account<\/a>/);
@@ -146,7 +147,7 @@ describe("KW-STAGE-END: /plan, refunded next step and closed-sale wording", () =
     expect(await planNotice(null, lookup)).toBeNull();
     expect(await planNotice(adult, lookup)).toBeNull();
     expect(await planNotice({ ...adult, hasPaidPurchase: true }, lookup)).toBeNull();
-    expect(renderToStaticMarkup(<FirstPhonePlanView plan={visitorPlan} isMember={false} notice={null} />)).toContain("data-buy-box");
+    expect(renderToStaticMarkup(<FirstPhonePlanView sales plan={visitorPlan} isMember={false} notice={null} />)).toContain("data-buy-box");
   });
   it("N2: a refunded adult is given the support contact when it is set, and a plain line when it is not", () => {
     const set = renderToStaticMarkup(<RefundedHelp email="help@example.test" />);
@@ -156,8 +157,8 @@ describe("KW-STAGE-END: /plan, refunded next step and closed-sale wording", () =
     expect(text(unset)).toContain("To ask about it, use the contact details in our terms");
   });
   it("N2: the locked library and the checkout page give a refunded adult that next step; other standings do not get it", async () => {
-    expect(renderToStaticMarkup(<LibraryLockedView email="adult@example.test" standing="refunded" />)).toContain("data-refund-help");
-    expect(renderToStaticMarkup(<LibraryLockedView email="adult@example.test" standing="pending" />)).not.toContain("data-refund-help");
+    expect(renderToStaticMarkup(<LibraryLockedView sales={salesShown()} email="adult@example.test" standing="refunded" />)).toContain("data-refund-help");
+    expect(renderToStaticMarkup(<LibraryLockedView sales={salesShown()} email="adult@example.test" standing="pending" />)).not.toContain("data-refund-help");
     configure(); vi.mocked(purchaseStanding).mockResolvedValueOnce("refunded");
     expect(renderToStaticMarkup(await CheckoutPage({ params: Promise.resolve({ tier: "system" }) }))).toContain("data-refund-help");
     expect(renderToStaticMarkup(await planNotice(adult, async () => "refunded") as React.ReactElement)).toContain("data-refund-help");

@@ -578,9 +578,9 @@ describe("KW-A2 /start: four questions, one screen each", () => {
 
 describe("KW-A2 /plan", () => {
   const visitor = (choices: FirstPhoneChoices) =>
-    renderToStaticMarkup(<FirstPhonePlanView plan={assemblePlan(publicFacts, choices, "2026-11-11")} isMember={false} />);
+    renderToStaticMarkup(<FirstPhonePlanView sales plan={assemblePlan(publicFacts, choices, "2026-11-11")} isMember={false} />);
   const member = (choices: FirstPhoneChoices) =>
-    renderToStaticMarkup(<FirstPhonePlanView plan={assemblePlan(publicFacts, choices, "2026-11-11")} isMember />);
+    renderToStaticMarkup(<FirstPhonePlanView sales plan={assemblePlan(publicFacts, choices, "2026-11-11")} isMember />);
 
   it("is on the launch list", () => {
     expect(LAUNCH_PATHS).toContain("/plan");
@@ -704,7 +704,7 @@ describe("KW-A2 /plan", () => {
 
   it("has the three small buttons, the device line, and a plain line when no apps were chosen", () => {
     const calls: string[] = [];
-    const tree = FirstPhonePlanView({
+    const tree = FirstPhonePlanView({ sales: true,
       plan: assemblePlan(publicFacts, { ...good, apps: [] }), isMember: false, message: BAD_FILE_MESSAGE,
       onDownload: () => calls.push("download"), onLoad: () => calls.push("load"), onClear: () => calls.push("clear"),
     });

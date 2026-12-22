@@ -1,3 +1,5 @@
+import { OFFLINE_NOTICE } from "../../lib/household/offline-copy";
+import { appOfflineEnabled } from "../../lib/pwa/app-offline";
 import { claims } from "../../lib/trust/claims-slim.generated.json";
 import { searchMetadata } from "@/lib/search";
 import React from "react";
@@ -145,6 +147,7 @@ function AccountPrivacy({ checked, membership, course, email }: { checked: boole
           <p>Some tools only work on something while the tab is open: a photo or QR image you choose, a web address or text you paste, or files you pick for a backup check. Your browser does the work. Nothing is saved or sent to us, and it is gone when you clear the tool or close the tab.</p>
           <p>Downloads and printouts are yours to keep private: calendar reminders, text and JSON files, image exports, household backups and receipts, carer briefs and printed sheets. Clearing the browser does not remove those copies. If you add a calendar reminder to a shared calendar, other people may see it.</p>
         </>}
+        {appOfflineEnabled() && <p>{OFFLINE_NOTICE.privacy.wording}</p>}
       </section>
       {syncLive() && <section id="household-sharing">
         <h2>If you share your household plan.</h2>
