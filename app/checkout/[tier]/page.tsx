@@ -161,8 +161,7 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
                 cannot enable payment or grant access.
               </p>}
               <p className="fine">
-                Please don’t add your child’s name, school, messages or accounts when you pay.
-                We don’t need them.
+                Please don’t add your child’s name, school, messages or accounts when you pay. We don’t need them.
               </p>
               {available && params.tier === "system" && <section className="card" data-key-info data-kw-buy aria-labelledby="key-info-heading"
                 style={{ marginBlock: 24, padding: 20 }}>

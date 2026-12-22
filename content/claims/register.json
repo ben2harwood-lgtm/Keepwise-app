@@ -44041,6 +44041,42 @@
       "owner": "Team 13 Store apps",
       "status": "pending-ben",
       "withdrawWhen": "The course no longer has 10 sessions, or the resume card is removed."
+    },
+    {
+      "id": "CLM-400-003",
+      "wording": "We are confirming your payment.",
+      "sources": ["components/LibraryLocked.tsx"],
+      "surfaces": ["/library"],
+      "kind": "access",
+      "evidence": "Heading while Stripe reports the payment as paid or processing and we have not recorded it. See lib/billing/standing.ts and tests/purchase-standing.test.tsx.",
+      "scope": "Household membership checkout. Renumber to the real pull request.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The purchase standings change."
+    },
+    {
+      "id": "CLM-400-004",
+      "wording": "We are confirming your membership.",
+      "sources": ["components/LibraryLocked.tsx"],
+      "surfaces": ["/library"],
+      "kind": "access",
+      "evidence": "Heading once payment is recorded and the purchase confirmation is not ready. See tests/library-confirming.test.tsx.",
+      "scope": "Household membership checkout. Renumber to the real pull request.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The purchase standings change."
+    },
+    {
+      "id": "CLM-400-005",
+      "wording": "Please don’t add your child’s name, school, messages or accounts when you pay. We don’t need them.",
+      "sources": ["app/checkout/[tier]/page.tsx"],
+      "surfaces": ["/checkout/system"],
+      "kind": "privacy",
+      "evidence": "Replaces a working note on the payment page. Checkout asks for none of these: see lib/checkout.ts and the checkout session fields in lib/billing.",
+      "scope": "Household membership checkout. Renumber to the real pull request.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "Checkout asks for any of these details."
     }
   ]
 }
