@@ -83,7 +83,7 @@ Keep the checker off. Use no real account data, calls or messages.
    confirmation, deletion and sign-out. Check for prices or buying links on each deletion screen.
    Keep submission blocked until both devices pass and Team 2 and Ben verify the route and store answers.
 4. Household plan offline (A4, only on an app configured with `--plan-offline` whose site has
-   `KEEPWISE_APP_OFFLINE=1`, and only once A3's lock answers `householdUnlocked`). Signed in with the test account,
+   `KEEPWISE_APP_OFFLINE=1`; the plan opens offline only when A3's `householdUnlocked` answers true). Signed in with the test account,
    household lock on, and online, open **Plan**, then **Household**. Answer the first questions with made-up choices
    and wait ten seconds. Turn on airplane mode, force-quit the app and open it again. The home's Plan link must be
    live. Open it, pass Face ID or the fingerprint prompt: the plan must open with the same choices, the tab bar must

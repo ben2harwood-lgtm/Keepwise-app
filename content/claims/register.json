@@ -10789,7 +10789,9 @@
       "evidence": "Stop Scams UK, 159 page (http://stopscamsuk.org.uk/159), read 18 Dec 2026: connects callers directly with their bank; lists participating banks. Also /first-hour step 2, last checked 6 Dec 2026.",
       "scope": "Ages 17-18 activities; UK only. No statistic.",
       "owner": "KW-EDU-L1",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The source page changes, a route or number changes, or the wording changes.",
       "audienceReviews": [
         {
@@ -10818,7 +10820,9 @@
       "evidence": "Report Fraud (https://www.reportfraud.police.uk/reporting-a-fraud/) and mygov.scot, Report online crime to police (https://www.mygov.scot/online-safety/report-online-crime-to-police, source updated 26 Mar 2026); source records content/sources/11/SRC-11-REPORT.json and SRC-11-SCOTLAND.json consulted 27 Nov 2026. Same routes as approved CLM-233. Builder could not re-read reportfraud.police.uk on 18 Dec 2026 (403).",
       "scope": "Ages 17-18 and adult recovery activities; UK only. No statistic.",
       "owner": "KW-EDU-L1",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The source page changes, a route or number changes, or the wording changes.",
       "audienceReviews": [
         {
@@ -10848,7 +10852,9 @@
       "evidence": "FCA, Recovery room scams (https://www.fca.org.uk/consumers/recovery-room-scams), page updated 19 Jan 2026, read 18 Dec 2026: fraudsters approach people who have already lost money, typically by cold call, with upfront charges. Report Fraud recovery fraud page (SRC-04-RECOVERY, consulted 27 Nov 2026). 'Often' is a hedge, not a figure.",
       "scope": "Recovery scam activities, ages 17-18 and adults. No statistic.",
       "owner": "KW-EDU-L1",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The source page changes, a route or number changes, or the wording changes.",
       "audienceReviews": [
         {
@@ -10894,7 +10900,9 @@
       "evidence": "/first-hour step 6 (app/first-hour/page.tsx), last checked 6 Dec 2026 against the Payment Systems Regulator and Financial Ombudsman Service. Builder has not re-read those pages on 18 Dec 2026.",
       "scope": "Recovery activities; UK only. No amounts or refund promises. No statistic.",
       "owner": "KW-EDU-L1",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The source page changes, a route or number changes, or the wording changes.",
       "audienceReviews": [
         {
@@ -10924,7 +10932,9 @@
       "evidence": "/first-hour step 7 (app/first-hour/page.tsx), last checked 6 Dec 2026 against Samaritans. Builder has not re-read the Samaritans site on 18 Dec 2026.",
       "scope": "Recovery activities; UK only. No statistic.",
       "owner": "KW-EDU-L1",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The source page changes, a route or number changes, or the wording changes.",
       "audienceReviews": [
         {
@@ -26663,7 +26673,9 @@
       "evidence": "Read 2026-12-18. Stop Scams UK, 159 Phone number (stopscamsuk.org.uk/159): 159 is a route back when you get an unexpected phone call about a financial matter and connects customers of many UK banks to their bank. No coverage figure is used in the wording. Reworded 2026-12-21 after the outside check: Stop Scams UK (stopscamsuk.org.uk/159) says you dial 159 yourself, it never calls you, and most but not all banks take part.",
       "scope": "Ages 15 to 16 academy mission “Bank app check”. Not every bank takes part.",
       "owner": "KW-EDU-K2",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The wording, the source page or its advice changes.",
       "audienceReviews": [
         {
@@ -26773,7 +26785,9 @@
       "evidence": "Report Fraud, courier fraud (reportfraud.police.uk/courier-fraud), read 2026-12-21: use a different phone line or wait before calling back. The 10 to 15 minute wait is the wording Ben signed off for /emergency on 2026-12-21 (PR 374, CLM-8300 to 8322), from Which? and Age UK advice. A dial tone is not offered as a test: a recorded one can be played down an open line.",
       "scope": "Academy 17-18 be-the-helper practice feedback. Advice only, hedged with \"some\" and \"can\".",
       "owner": "KW-EDU-K3",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "CLM-209 or its source guidance changes, or the wording changes.",
       "audienceReviews": [
         {
@@ -26817,7 +26831,9 @@
       "evidence": "https://www.fca.org.uk/consumers/recurring-card-payments read 2026-12-21: the card issuer must stop the payments if asked by the end of the business day before, and cannot insist on contacting the business first. The second sentence is KeepWise’s own caution.",
       "scope": "Ages 17 to 18 activity cancel-it-properly. UK recurring card payments only, not Direct Debits.",
       "owner": "KW-EDU-L3",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The source page or its advice changes, or the wording changes.",
       "audienceReviews": [
         {
@@ -26893,7 +26909,9 @@
       "evidence": "https://www.gov.uk/copyright (read 2026-12-21): copyright is automatic, with no application or fee; covers artistic work and music (read as a page summary by the builder).",
       "scope": "Academy 11-12 whose-work-is-it, UK, general information",
       "owner": "KW-EDU-ACADEMY",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The source page or its advice changes, or the wording changes.",
       "audienceReviews": [
         {
@@ -26921,7 +26939,9 @@
       "evidence": "https://www.gov.uk/copyright (stops others using work without permission) and https://www.gov.uk/guidance/exceptions-to-copyright (exceptions include teaching), both read 2026-12-21 (read as a page summary by the builder).",
       "scope": "Academy 11-12 whose-work-is-it, UK, general information",
       "owner": "KW-EDU-ACADEMY",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The source page or its advice changes, or the wording changes.",
       "audienceReviews": [
         {
@@ -26997,7 +27017,9 @@
       "evidence": "Read 2026-12-21. Police Scotland doxxing page: report to the platform, save or screenshot the posts, block the sender. Report Harmful Content child page, https://reportharmfulcontent.com/child/?lang=en-gb: talk to an adult you trust, keep evidence, report, block. UK Government Security, https://www.security.gov.uk/services-resources/gsecs/security-education-and-awareness-centre-seac/campaigns/doxing: screenshots with URLs and timestamps. Order (save before report and block) is our editorial choice. (read as a page summary by the builder).",
       "scope": "Ages 15 to 16, someone-posted-your-details",
       "owner": "KW-EDU-ACADEMY",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The source page or its advice changes, or the wording changes.",
       "audienceReviews": [
         {
@@ -27073,7 +27095,9 @@
       "evidence": "https://www.financial-ombudsman.org.uk/consumers/log-ombudsman-connect/how-to-complain read 2026-12-21 (read as a page summary by the builder).",
       "scope": "Adults, money-back-and-routes. UK.",
       "owner": "KW-EDU-ACADEMY",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The source page or its advice changes, or the wording changes.",
       "audienceReviews": [
         {
@@ -27101,7 +27125,9 @@
       "evidence": "https://www.financial-ombudsman.org.uk/consumers/log-ombudsman-connect/how-to-complain read 2026-12-21 (read as a page summary by the builder).",
       "scope": "Adults, money-back-and-routes. Other time limits can also apply; the letter gives the limit.",
       "owner": "KW-EDU-ACADEMY",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The source page or its advice changes, or the wording changes.",
       "audienceReviews": [
         {
@@ -27225,7 +27251,9 @@
       "evidence": "GOV.UK council rules for child employment permits, read 2026-12-21. In Northern Ireland the Education Authority issues it (nibusinessinfo.co.uk), so the wording names no council. Scotland’s detail was not checked, so it says may.",
       "scope": "Ages 15 to 16, easy-money.",
       "owner": "KW-EDU-ACADEMY",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The rule or the wording changes.",
       "audienceReviews": [
         {
@@ -27254,7 +27282,9 @@
       "evidence": "Same words as the course disclosure in PR 349 (components/course/help.tsx, sources read there 20 Dec 2026). NSPCC guidance on responding to a disclosure; NSPCC Helpline hours and Childline number checked 2026-12-21.",
       "scope": "Adult guidance on every academy practice page. Safeguarding wording: needs an outside check and Ben's sign-off.",
       "owner": "KW-EDU-ACADEMY",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The course wording, a number or opening hours change.",
       "audienceReviews": [
         {
@@ -27288,7 +27318,9 @@
       "evidence": "Same words as the course disclosure in PR 349 (components/course/help.tsx, sources read there 20 Dec 2026). NSPCC guidance on responding to a disclosure; NSPCC Helpline hours and Childline number checked 2026-12-21. Copied word for word from the final course script of 2026-12-21 (PR 349), which uses Gemini’s own corrections.",
       "scope": "Adult guidance on every academy practice page. Safeguarding wording: needs an outside check and Ben's sign-off.",
       "owner": "KW-EDU-ACADEMY",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The course wording, a number or opening hours change.",
       "audienceReviews": [
         {
@@ -27322,7 +27354,9 @@
       "evidence": "Same words as the course disclosure in PR 349 (components/course/help.tsx, sources read there 20 Dec 2026). NSPCC guidance on responding to a disclosure; NSPCC Helpline hours and Childline number checked 2026-12-21. Copied word for word from the final course script of 2026-12-21 (PR 349), which uses Gemini’s own corrections.",
       "scope": "Adult guidance on every academy practice page. Safeguarding wording: needs an outside check and Ben's sign-off.",
       "owner": "KW-EDU-ACADEMY",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The course wording, a number or opening hours change.",
       "audienceReviews": [
         {
@@ -27355,7 +27389,9 @@
       "evidence": "999 for serious injury: North West Ambulance Service, “When to call 999”, found by the reviewer 2026-12-21. Moving back, not filming and getting an adult is KeepWise’s own judgement, with no official source.",
       "scope": "Ages 11 to 12, the-dare-everyone-is-doing. A friend, Kai, is about to do a risky dare and no grown-up is near. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
       "owner": "KW-EDU-ACADEMY",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The guidance, a number or the wording changes.",
       "audienceReviews": [
         {
@@ -27383,7 +27419,9 @@
       "evidence": "The signed-off KeepWise /emergency page: call 999 if a child is in immediate danger.",
       "scope": "Ages 15 to 16, someone-posted-your-details. Your home address has been posted online after a row. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
       "owner": "KW-EDU-ACADEMY",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The guidance, a number or the wording changes.",
       "audienceReviews": [
         {
@@ -27411,7 +27449,9 @@
       "evidence": "NSPCC Learning, bullying page, read 2026-12-21, on informing parents and on 999. No official page the reviewer opened uses the words “do not promise”; judgement on that part.",
       "scope": "Longer session for grandparents, ask-dont-fix. A grandchild says “Don’t tell Mum”. This is the best answer. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
       "owner": "KW-EDU-ACADEMY",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The guidance, a number or the wording changes.",
       "audienceReviews": [
         {
@@ -27439,7 +27479,9 @@
       "evidence": "NSPCC Learning, https://learning.nspcc.org.uk/child-abuse-and-neglect/bullying-cyberbullying, read 2026-12-21: inform parents unless that puts the child at further risk; 999 for immediate danger. Number: https://www.nspcc.org.uk/about-us/contact-us/ (10am to 4pm, Monday to Friday). Reworded 2026-12-21 after the outside check: 999 first, and parents are not told first when that could put the child at risk.",
       "scope": "Same session, the plan at the end. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
       "owner": "KW-EDU-ACADEMY",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The guidance, a number or the wording changes.",
       "audienceReviews": [
         {
@@ -27467,7 +27509,9 @@
       "evidence": "NSPCC Learning, same page, read 2026-12-21. Not passing it round is KeepWise’s own judgement.",
       "scope": "Longer session for teens, group-chat-screenshots. A friend, Kit, has sent a worrying message. This is the best answer. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
       "owner": "KW-EDU-ACADEMY",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The guidance, a number or the wording changes.",
       "audienceReviews": [
         {
@@ -27498,7 +27542,9 @@
       "evidence": "Childline, bullying and cyberbullying, read 2026-12-21: don’t reply, tell someone. Childline also suggests screenshots of unkind messages; the lesson takes that pressure off younger children on purpose.",
       "scope": "Ages 8 to 10, someone-is-unkind-in-a-game. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
       "owner": "KW-EDU-ACADEMY",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The guidance, a number or the wording changes.",
       "audienceReviews": [
         {
@@ -27526,7 +27572,9 @@
       "evidence": "KeepWise’s own judgement: not keeping or passing on a picture of a child. Childline’s screenshot advice is about messages. Sharing added 2026-12-21 after the outside check.",
       "scope": "Ages 11 to 12, first-group-chat. Someone shares a picture of J in the chat to laugh at them. The picture is not described. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
       "owner": "KW-EDU-ACADEMY",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The guidance, a number or the wording changes.",
       "audienceReviews": [
         {
@@ -27586,7 +27634,9 @@
       "evidence": "Read 2026-12-21. NSPCC Helpline (nspcc.org.uk/about-us/our-services/nspcc-helpline and /keeping-children-safe/reporting-abuse/report): 0808 800 5000, 10am to 4pm, Monday to Friday; if concerns increase, contact the police or local children’s services directly. GOV.UK report child abuse (gov.uk/report-child-abuse): local council children’s social care, police on 101 if not an emergency, 999 if at immediate risk. Northern Ireland: nidirect.gov.uk/articles/reporting-child-abuse-and-neglect, the Gateway teams at the Health and Social Care Trusts, and the same NSPCC hours. Scotland: council social work as named on the KeepWise emergency page.",
       "scope": "Longer session for grandparents, the plan at the end. Safeguarding wording: needs an outside check and Ben’s sign-off.",
       "owner": "KW-EDU-ACADEMY",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The number, hours, routes or wording change.",
       "audienceReviews": [
         {
@@ -27615,7 +27665,9 @@
       "evidence": "Stop Scams UK, 159 page (stopscamsuk.org.uk/159), read 2026-12-21: you dial 159 yourself and it never calls you. Same meaning as the line approved on /first-hour. Outside check: Gemini, 21 Dec 2026, clean.",
       "scope": "Activities new-bank-details and money-back-and-routes. Follows the line that says 159 works if your bank takes part.",
       "owner": "KW-EDU-ACADEMY",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The source page changes, a number or opening hours change, or the wording changes.",
       "audienceReviews": [
         {
@@ -27644,7 +27696,9 @@
       "evidence": "Order: bank first, then the report, as on /first-hour. 159: Stop Scams UK (stopscamsuk.org.uk/159), read 2026-12-21. Outside check: Gemini, 21 Dec 2026, clean.",
       "scope": "Best answer in the activity money-back-offer. UK only.",
       "owner": "KW-EDU-ACADEMY",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The source page changes, a number or opening hours change, or the wording changes.",
       "audienceReviews": [
         {
@@ -27672,7 +27726,9 @@
       "evidence": "KeepWise’s own suggestion for what an adult can say. CLM-372-004 always follows it on the page. Outside check: Gemini, 21 Dec 2026, clean.",
       "scope": "Adults activity talk-without-a-row. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
       "owner": "KW-EDU-ACADEMY",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The source page changes, a number or opening hours change, or the wording changes.",
       "audienceReviews": [
         {
@@ -27700,7 +27756,9 @@
       "evidence": "999 when a child is in danger now: as in the shared wording for when a child says something worrying (CLM-9032 to CLM-9034 in the next change). Outside check: Gemini, 21 Dec 2026, clean.",
       "scope": "Adults activity talk-without-a-row. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
       "owner": "KW-EDU-ACADEMY",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The source page changes, a number or opening hours change, or the wording changes.",
       "audienceReviews": [
         {
@@ -27728,7 +27786,9 @@
       "evidence": "NSPCC, Helpline page (nspcc.org.uk/keeping-children-safe/our-services/nspcc-helpline), number and hours read 2026-12-21. Outside check: Gemini, 21 Dec 2026, clean.",
       "scope": "Who an adult can talk to, in three adult activities. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
       "owner": "KW-EDU-ACADEMY",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The source page changes, a number or opening hours change, or the wording changes.",
       "audienceReviews": [
         {
@@ -27759,7 +27819,9 @@
       "evidence": "GOV.UK, Money Mule and Financial Exploitation Action Plan (see CLM-2450), opened again by a reviewer on 2026-12-21: money muling is money laundering, a criminal offence, and accounts can be closed. Outside check: Gemini, 21 Dec 2026, clean.",
       "scope": "Ages 15 to 16 activity easy-money. No legal advice; kept to “may”.",
       "owner": "KW-EDU-ACADEMY",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The source page changes, a number or opening hours change, or the wording changes.",
       "audienceReviews": [
         {
@@ -27818,7 +27880,9 @@
       "evidence": "Bank first, then the callback rule spelled out in the same activity (CLM-2501 has the landline step).",
       "scope": "Adults activity help-without-taking-over, who the adult can talk to. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
       "owner": "KW-EDU-ACADEMY",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The activity’s callback rule or the wording changes.",
       "audienceReviews": [
         {

@@ -445,6 +445,7 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "openHome", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "openCheckIn", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "lockStatus", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "householdUnlocked", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "changeLock", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "unlock", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "openEmergency", returnType: CAPPluginReturnPromise),
@@ -458,11 +459,13 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
         // A6: only a session number from 0 to 10 is kept, for the home's resume card. Never a URL.
         if let course = call.getInt("course"), (0...10).contains(course) { CourseResume.save(course) }
         DispatchQueue.main.async { [weak self] in
-            guard let bridge = self?.bridge, let webView = bridge.webView else {
+            guard let self, let bridge = self.bridge, let webView = bridge.webView else {
                 call.reject("Web view unavailable")
                 return
             }
             call.resolve()
+            // Home replaces the page: a queued lock screen must not overwrite Home or keep it hidden.
+            self.supersedeQueuedLock()
             webView.load(URLRequest(url: bridge.config.appStartServerURL.appendingPathComponent("index.html")))
         }
     }
@@ -635,6 +638,23 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
         DispatchQueue.main.async {
             guard self.bundled(self.bridge?.webView?.url, "index.html") else { return call.reject("Home only") }
             call.resolve(["available": self.available, "enabled": self.enabled])
+        }
+    }
+
+    /// A4: true only while the lock is in force and has been passed in this session. Off, unavailable or locked:
+    /// false, so a switched-off lock never opens the plan offline. Only the boolean, and only to the bundled pages
+    /// or the KeepWise site.
+    @objc func householdUnlocked(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            guard let page = self.bridge?.webView?.url, let home = self.bridge?.config.appStartServerURL else {
+                return call.reject("Not available here")
+            }
+            let site = Bundle.main.object(forInfoDictionaryKey: "KWSite") as? String
+            let bundledPage = page.scheme == home.scheme && page.host == home.host && page.port == home.port
+            guard bundledPage || (site.map { page.absoluteString.hasPrefix($0 + "/") } ?? false) else {
+                return call.reject("Not available here")
+            }
+            call.resolve(["unlocked": self.session.unlocked && self.enabled])
         }
     }
 
