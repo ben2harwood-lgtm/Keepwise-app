@@ -53,7 +53,7 @@ const TOGETHER_PLAN: Step = {
     { when: "If a post says more than its page says", example: "say only what the page says." },
     { when: "If a message wants money or a tap on its link", example: "leave it and ask a grown-up for help." },
     { when: "If it matches our plan and needs nothing private", example: "can reply. If who collects me changes, I show my teacher or group leader and stay with them. I only leave when staff confirm who can collect me. If nobody answers, I stay with staff." },
-    { when: "If a form wants where I live or my face", example: "stop, and ask what else could go in." },
+    { when: "If a form wants where I live or my face", example: "stop, and ask my grown-up what else could go in." },
     { when: "If a summary and the real page don't match", example: "check who wrote the page, when it was updated and what it actually says, and ask an adult if we’re unsure." },
     { when: "If I can't tell where a picture came from", example: "hold it and ask who posted it first." },
     { when: "If a message asks me to tap a link or give a code", example: "don’t reply or tap. I ask a grown-up to check separately. No answer, or someone else might have the phone? We ask another trusted person or check face to face." },

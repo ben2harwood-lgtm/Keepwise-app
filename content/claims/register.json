@@ -29754,7 +29754,7 @@
     },
     {
       "id": "CLM-6245",
-      "wording": "Tell a grown-up now. Show them which service it was. Get that account back on another device you trust.",
+      "wording": "Tell a grown-up now. Show them which service it was. On a device you trust, change the password if you can still sign in, or start account recovery if you can’t. For a school login, tell school now.",
       "sources": [
         "components/course/recovery.ts"
       ],

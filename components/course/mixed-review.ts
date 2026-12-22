@@ -1,4 +1,4 @@
-import { DETAILS_REPAIR, LOGIN_YOUNG } from "./recovery";
+import { DETAILS_REPAIR, LOGIN_REPAIR, LOGIN_YOUNG, MONEY_YOUNG, MUM_CODE_REPAIR } from "./recovery";
 import { fine, hmm, ok, type Option, type Step } from "./types";
 
 // A risky choice is a rewind, not a "reasonable but incomplete" one.
@@ -29,7 +29,7 @@ const rounds: Record<number, Case[]> = {
     // 1A.5
     scene("The bus home", "Unknown number", "Mum, my phone broke. Can you send money for the bus? Don’t ring.",
       hmm("Ask the new number if it’s really them", "The same person could say yes. Which number did Mum have yesterday?"),
-      retry("Send a small amount for the bus", "Money that has gone is hard to get back. Which number did Mum have yesterday, and what could Mum ask there?"),
+      retry("Send a small amount for the bus", "Money that has gone is hard to get back. Which number did Mum have yesterday, and what could Mum ask there?", MONEY_YOUNG),
       ok("Ask Mum to call the number she had", "Mum can check on the number she already had before sending anything. If nobody answers, or someone else may have the phone, she can ask school or another trusted person. Don’t pay while you check.")),
     // 1B.6
     scene("Sunday plans", "Gran in the usual chat", "Can you help me set up the photo app on Sunday?",
@@ -39,13 +39,13 @@ const rounds: Record<number, Case[]> = {
     // 1A.1
     scene("A surprise", "Grandma on a new phone", "Quick, read me the sign-in code on Mum’s phone before it goes. Keep it a secret!",
       ok("Leave the code alone, ask Mum to call", "The code stays private. Mum can ask Grandma on the number she already had, from her contacts."),
-      retry("Read out the code before it goes", "Someone could use that code to sign in. How could Mum reach Grandma another way?"),
-      retry("Read out only the first three digits, then stop", "Keep every digit private. How can Mum check another way?")),
+      retry("Read out the code before it goes", "Someone could use that code to sign in. How could Mum reach Grandma another way?", MUM_CODE_REPAIR),
+      retry("Read out only the first three digits, then stop", "Keep every digit private. How can Mum check another way?", MUM_CODE_REPAIR)),
   ],
   6: [
     // 4B.8
     scene("A new character", "A game you’ve just opened", "Tell us your full name, birthday and school to make your character.",
-      retry("Fill in every box so the character saves", "That would give away where you go to school. What could you leave out?"),
+      retry("Fill in every box so the character saves", "That would give away where you go to school. What could you leave out?", DETAILS_REPAIR),
       hmm("Ask the game why it wants those details", "Check the game’s explanation with an adult. Leave unnecessary details out, and try a nickname."),
       ok("Skip those boxes and try a nickname", "Use a nickname for the character and leave your personal details out. If the game is checking your age, stop and ask an adult. Never invent a birthday.")),
     // 3A.6
@@ -72,7 +72,7 @@ const rounds: Record<number, Case[]> = {
   9: [
     // 8B.8
     scene("A game message", "Account warning", "Your account will close in an hour. Sign in through this link to appeal.",
-      retry("Follow the link before the hour is up", "The message would choose where you sign in. How do you usually open the game?"),
+      retry("Follow the link before the hour is up", "The message would choose where you sign in. How do you usually open the game?", LOGIN_REPAIR),
       hmm("Ask a friend whether they got the same message", "A friend can’t tell you what your account says. Open the game the way you usually do, with an adult."),
       ok("Leave the link and open the game as usual", "You can look for a warning inside the game, with an adult, without using the link.")),
     // 1C.8

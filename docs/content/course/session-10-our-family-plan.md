@@ -153,7 +153,7 @@ Route Together's routines:
 3. If a post says more than its page says, then I say only what the page says.
 4. If a message wants money or a tap on its link, then I leave it and ask a grown-up for help.
 5. If it matches our plan and needs nothing private, then I can reply. If who collects me changes, I show my teacher or group leader and stay with them. I only leave when staff confirm who can collect me. If nobody answers, I stay with staff.
-6. If a form wants where I live or my face, then I stop, and ask what else could go in.
+6. If a form wants where I live or my face, then I stop, and ask my grown-up what else could go in.
 7. If a summary and the real page don't match, then I check who wrote the page, when it was updated and what it actually says, and ask an adult if we’re unsure.
 8. If I can't tell where a picture came from, then I hold it and ask who posted it first.
 9. If a message asks me to tap a link or give a code, then I don’t reply or tap. I ask a grown-up to check separately. No answer, or someone else might have the phone? We ask another trusted person or check face to face.
