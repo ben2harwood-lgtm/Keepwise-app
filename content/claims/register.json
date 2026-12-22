@@ -22080,12 +22080,10 @@
         "iOS and Android offline emergency page"
       ],
       "kind": "boundary",
-      "evidence": "app/emergency/page.tsx, Sextortion or blackmail in progress. tests/mobile/emergency-parity.test.ts compares the rendered instructions and service links. Independent source check pending.",
+      "evidence": "app/emergency/page.tsx, Sextortion or blackmail in progress. tests/mobile/emergency-parity.test.ts compares the rendered instructions and service links. Independent source check pending. Replaced by CLM-8503.",
       "scope": "Bundled UK emergency signposting only.",
       "owner": "Team 13 Store apps",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-19",
+      "status": "withdrawn",
       "withdrawWhen": "The guidance, service coverage, contact details or availability change."
     },
     {
@@ -22162,12 +22160,10 @@
         "iOS and Android offline emergency page"
       ],
       "kind": "boundary",
-      "evidence": "app/emergency/page.tsx, Your child is distressed, or at risk of self-harm. tests/mobile/emergency-parity.test.ts compares the rendered instructions and service links. Independent source check pending.",
+      "evidence": "app/emergency/page.tsx, Your child is distressed, or at risk of self-harm. tests/mobile/emergency-parity.test.ts compares the rendered instructions and service links. Independent source check pending. Replaced by CLM-8502.",
       "scope": "Bundled UK emergency signposting only.",
       "owner": "Team 13 Store apps",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-19",
+      "status": "withdrawn",
       "withdrawWhen": "The guidance, service coverage, contact details or availability change."
     },
     {
@@ -22486,12 +22482,10 @@
         "iOS and Android offline emergency page"
       ],
       "kind": "boundary",
-      "evidence": "Replaces CLM-901. Childline Report Remove page: for under-18s to report sexual images and videos of themselves and remove them from the internet. NCMEC Take It Down: images taken under 18 that have been or will be shared, on participating public or unencrypted platforms. https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/ https://takeitdown.ncmec.org/ Existing approved instruction on the blackmail card (CLM-900), repeated on the image card. GOV.UK sharing nudes guidance: do not view, copy, share, store or save. Checked 21 Dec 2026.",
+      "evidence": "Replaces CLM-901. Childline Report Remove page: for under-18s to report sexual images and videos of themselves and remove them from the internet. NCMEC Take It Down: images taken under 18 that have been or will be shared, on participating public or unencrypted platforms. https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/ https://takeitdown.ncmec.org/ Existing approved instruction on the blackmail card (CLM-900), repeated on the image card. GOV.UK sharing nudes guidance: do not view, copy, share, store or save. Checked 21 Dec 2026. Replaced by CLM-8504.",
       "scope": "Bundled UK emergency signposting only.",
       "owner": "Team 13 Store apps",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-21",
+      "status": "withdrawn",
       "withdrawWhen": "The official guidance, service coverage, contact details or availability change."
     },
     {
@@ -22621,6 +22615,258 @@
       "approvedBy": "Ben",
       "approvedOn": "2026-12-21",
       "withdrawWhen": "The official guidance changes."
+    },
+    {
+      "id": "CLM-8500",
+      "wording": "For urgent mental health help in England, Scotland or Wales, call 111 and choose the mental health option. In Northern Ireland, call Lifeline on 0808 808 8000.",
+      "sources": [
+        "app/emergency/page.tsx"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "nidirect and the Public Health Agency: Lifeline 0808 808 8000, everyone in Northern Ireland, every age, free, 24 hours. NHS England, GOV.WALES and NHS inform: call 111 and choose the mental health option, all ages. https://www.nidirect.gov.uk/articles/mental-health-emergency-if-youre-crisis-or-despair https://england.nhs.uk/2024/08/nhs-111-offering-crisis-mental-health-support-for-the-first-time/ https://www.gov.wales/nhs-111-press-2 https://nhsinform.scot/illnesses-and-conditions/mental-health/mental-health-support/get-urgent-mental-health-help Checked 21 Dec 2026.",
+      "scope": "UK crisis signposting by nation.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The official guidance, numbers or coverage change."
+    },
+    {
+      "id": "CLM-8501",
+      "wording": "urgent mental-health crisis in England, Scotland or Wales, call **111** and choose the mental health option; in Northern Ireland, call **Lifeline 0808 808 8000**; or go to A&E",
+      "sources": [
+        "content/playbooks/self-harm.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/self-harm"
+      ],
+      "kind": "boundary",
+      "evidence": "nidirect and the Public Health Agency: Lifeline 0808 808 8000, everyone in Northern Ireland, every age, free, 24 hours. NHS England, GOV.WALES and NHS inform: call 111 and choose the mental health option, all ages. https://www.nidirect.gov.uk/articles/mental-health-emergency-if-youre-crisis-or-despair https://england.nhs.uk/2024/08/nhs-111-offering-crisis-mental-health-support-for-the-first-time/ https://www.gov.wales/nhs-111-press-2 https://nhsinform.scot/illnesses-and-conditions/mental-health/mental-health-support/get-urgent-mental-health-help Checked 21 Dec 2026.",
+      "scope": "UK crisis signposting by nation.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The official guidance, numbers or coverage change."
+    },
+    {
+      "id": "CLM-8502",
+      "wording": "<h2>Your child is distressed, or at risk of self-harm</h2>\n      <p><strong>Call <a href=\"tel:999\" aria-label=\"999 emergency services\">999</a> if their life is at risk: a possible overdose, serious self-injury, or you feel unable to keep them from harm.</strong></p>\n      <p>If your child is thinking about hurting themselves or ending their life and you can keep them from harm for now, stay with them and seek urgent advice today from their GP, out-of-hours service or mental health team. If you become unsure you can keep them from harm, call <a href=\"tel:999\" aria-label=\"999 emergency services\">999</a>.</p>\n      <p>For urgent mental health help in England, Scotland or Wales, call <a href=\"tel:111\" aria-label=\"111 NHS\">111</a> and choose the mental health option. In Northern Ireland, call Lifeline on <a href=\"tel:08088088000\" aria-label=\"0808 808 8000 Lifeline\">0808 808 8000</a>.</p>\n      <p><a href=\"https://www.childline.org.uk/\">Childline</a> (under-19s): <a href=\"tel:08001111\" aria-label=\"0800 1111 Childline\">0800 1111</a></p>\n      <p>Shout (24/7 text): <strong>text SHOUT to <a href=\"sms:85258?body=SHOUT\" aria-label=\"85258 Shout\">85258</a></strong></p>\n      <p>Samaritans (anyone, 24/7): <a href=\"tel:116123\" aria-label=\"116 123 Samaritans\">116 123</a></p>",
+      "sources": [
+        "mobile/www/emergency.html"
+      ],
+      "surfaces": [
+        "iOS and Android offline emergency page"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces CLM-905. nidirect and the Public Health Agency: Lifeline 0808 808 8000, everyone in Northern Ireland, every age, free, 24 hours. NHS England, GOV.WALES and NHS inform: call 111 and choose the mental health option, all ages. https://www.nidirect.gov.uk/articles/mental-health-emergency-if-youre-crisis-or-despair https://england.nhs.uk/2024/08/nhs-111-offering-crisis-mental-health-support-for-the-first-time/ https://www.gov.wales/nhs-111-press-2 https://nhsinform.scot/illnesses-and-conditions/mental-health/mental-health-support/get-urgent-mental-health-help Checked 21 Dec 2026.",
+      "scope": "UK crisis signposting by nation.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The official guidance, numbers or coverage change."
+    },
+    {
+      "id": "CLM-8503",
+      "wording": "<h2>Sextortion or blackmail in progress</h2>\n      <p>Someone threatening to share a nude or intimate image or video unless paid.</p>\n      <p><strong>If anyone is in immediate danger, call <a href=\"tel:999\" aria-label=\"999 emergency services\">999</a> now. If someone is threatening violence, call <a href=\"tel:999\" aria-label=\"999 emergency services\">999</a> now.</strong> If there is no immediate danger, report the blackmail to police on <a href=\"tel:101\" aria-label=\"101 police\">101</a> now. You can report the threat even if you have never seen the image or video.</p>\n      <p><strong>Stop all contact. Don't pay.</strong> Do not save, screenshot, copy, download, forward, or ask a child to resend a nude or sexual image or video of an under-18. Tell a trusted adult and use the routes below.</p>\n      <p>For suspected online child sexual abuse or grooming, you can also report to <a href=\"https://www.ceop.police.uk/ceop-reporting/\">CEOP</a>. Paying tends to invite more demands. It is not the child's fault.</p>",
+      "sources": [
+        "mobile/www/emergency.html"
+      ],
+      "surfaces": [
+        "iOS and Android offline emergency page"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces CLM-900. England and Wales: Protection of Children Act 1978 s.7(2), (4), (5) (https://www.legislation.gov.uk/ukpga/1978/37); Scotland: Civic Government (Scotland) Act 1982 s.52(8)(a), (c), (d) (https://www.legislation.gov.uk/ukpga/1982/45/section/52); Northern Ireland: Protection of Children (Northern Ireland) Order 1978 art. 2(2) (https://www.legislation.gov.uk/nisi/1978/1047/article/2) — an indecent photograph includes an indecent film/video-recording, a copy, a photograph comprised in a film, and electronic data capable of conversion into a photograph. Checked 21 Dec 2026.",
+      "scope": "UK handling warning for under-18 sexual images and videos.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The law or official guidance changes."
+    },
+    {
+      "id": "CLM-8504",
+      "wording": "<h2>A nude or sexual image or video of an under-18 — shared or threatened</h2>\n      <p>Including fake or AI-generated \"nudify\" images or videos.</p>\n      <p><strong>Do not save, screenshot, copy, download, forward, or ask a child to resend a nude or sexual image or video of an under-18.</strong></p>\n      <p><a href=\"https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/\">Report Remove</a> (Childline + Internet Watch Foundation) can help under-18s remove a sexual image or video of themselves that is online. <a href=\"https://takeitdown.ncmec.org/\">Take It Down</a> can help the person pictured stop a sexual image or video spreading on platforms that take part, if they were under 18 when it was taken. That includes one they're worried will be shared.</p>",
+      "sources": [
+        "mobile/www/emergency.html"
+      ],
+      "surfaces": [
+        "iOS and Android offline emergency page"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces CLM-8315. England and Wales: Protection of Children Act 1978 s.7(2), (4), (5) (https://www.legislation.gov.uk/ukpga/1978/37); Scotland: Civic Government (Scotland) Act 1982 s.52(8)(a), (c), (d) (https://www.legislation.gov.uk/ukpga/1982/45/section/52); Northern Ireland: Protection of Children (Northern Ireland) Order 1978 art. 2(2) (https://www.legislation.gov.uk/nisi/1978/1047/article/2) — an indecent photograph includes an indecent film/video-recording, a copy, a photograph comprised in a film, and electronic data capable of conversion into a photograph. Childline Report Remove (https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/) and NCMEC Take It Down (https://takeitdown.ncmec.org/) both cover images and videos. Checked 21 Dec 2026.",
+      "scope": "UK handling warning for under-18 sexual images and videos.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The law or official guidance changes."
+    },
+    {
+      "id": "CLM-8505",
+      "wording": "Do not save, screenshot, copy, download, forward, or ask a child to resend a nude or sexual image or video of an under-18.",
+      "sources": [
+        "app/emergency/page.tsx"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "England and Wales: Protection of Children Act 1978 s.7(2), (4), (5) (https://www.legislation.gov.uk/ukpga/1978/37); Scotland: Civic Government (Scotland) Act 1982 s.52(8)(a), (c), (d) (https://www.legislation.gov.uk/ukpga/1982/45/section/52); Northern Ireland: Protection of Children (Northern Ireland) Order 1978 art. 2(2) (https://www.legislation.gov.uk/nisi/1978/1047/article/2) — an indecent photograph includes an indecent film/video-recording, a copy, a photograph comprised in a film, and electronic data capable of conversion into a photograph. Checked 21 Dec 2026.",
+      "scope": "UK handling warning for under-18 sexual images and videos.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The law or official guidance changes."
+    },
+    {
+      "id": "CLM-8506",
+      "wording": "Never screenshot, save or forward a nude or sexual image or video of anyone under 18, even as evidence.",
+      "sources": [
+        "app/first-hour/page.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "England and Wales: Protection of Children Act 1978 s.7(2), (4), (5) (https://www.legislation.gov.uk/ukpga/1978/37); Scotland: Civic Government (Scotland) Act 1982 s.52(8)(a), (c), (d) (https://www.legislation.gov.uk/ukpga/1982/45/section/52); Northern Ireland: Protection of Children (Northern Ireland) Order 1978 art. 2(2) (https://www.legislation.gov.uk/nisi/1978/1047/article/2) — an indecent photograph includes an indecent film/video-recording, a copy, a photograph comprised in a film, and electronic data capable of conversion into a photograph. Checked 21 Dec 2026.",
+      "scope": "UK handling warning for under-18 sexual images and videos.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The law or official guidance changes."
+    },
+    {
+      "id": "CLM-8507",
+      "wording": "Only if no image or video is visible:",
+      "sources": [
+        "app/first-hour/page.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "England and Wales: Protection of Children Act 1978 s.7(2), (4), (5) (https://www.legislation.gov.uk/ukpga/1978/37); Scotland: Civic Government (Scotland) Act 1982 s.52(8)(a), (c), (d) (https://www.legislation.gov.uk/ukpga/1982/45/section/52); Northern Ireland: Protection of Children (Northern Ireland) Order 1978 art. 2(2) (https://www.legislation.gov.uk/nisi/1978/1047/article/2) — an indecent photograph includes an indecent film/video-recording, a copy, a photograph comprised in a film, and electronic data capable of conversion into a photograph. Checked 21 Dec 2026.",
+      "scope": "UK handling warning for under-18 sexual images and videos.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The law or official guidance changes."
+    },
+    {
+      "id": "CLM-8508",
+      "wording": "A private or intimate image or video has been shared",
+      "sources": [
+        "app/first-hour/page.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Under-18s: Protection of Children Act 1978 s.7 (England and Wales), Civic Government (Scotland) Act 1982 s.52(8) (Scotland), Protection of Children (Northern Ireland) Order 1978 art. 2(2) (Northern Ireland). Adults: StopNCII covers intimate images and videos of adults aged 18+ (https://stopncii.org/). Checked 21 Dec 2026.",
+      "scope": "UK signposting heading for non-consensually shared intimate images or videos (under-18s and adults).",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The law or official guidance changes."
+    },
+    {
+      "id": "CLM-8509",
+      "wording": "can help stop an image or video being shared on many platforms.",
+      "sources": [
+        "app/first-hour/page.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "StopNCII: free hash-based tool for intimate images and videos of adults (18+ when taken and 18+ now) across participating platforms. https://stopncii.org/ Checked 21 Dec 2026.",
+      "scope": "Adult (18+) intimate image and video hashing route via StopNCII.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The law or official guidance changes."
+    },
+    {
+      "id": "CLM-8510",
+      "wording": "Someone threatening to share a nude or intimate image or video unless paid.",
+      "sources": [
+        "app/emergency/page.tsx"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "England and Wales: Protection of Children Act 1978 s.7(2), (4), (5) (https://www.legislation.gov.uk/ukpga/1978/37); Scotland: Civic Government (Scotland) Act 1982 s.52(8)(a), (c), (d) (https://www.legislation.gov.uk/ukpga/1982/45/section/52); Northern Ireland: Protection of Children (Northern Ireland) Order 1978 art. 2(2) (https://www.legislation.gov.uk/nisi/1978/1047/article/2) — an indecent photograph includes an indecent film/video-recording, a copy, a photograph comprised in a film, and electronic data capable of conversion into a photograph. Checked 21 Dec 2026.",
+      "scope": "UK sextortion card description, any age.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The law or official guidance changes."
+    },
+    {
+      "id": "CLM-8511",
+      "wording": "You can report the threat even if you have never seen the image or video.",
+      "sources": [
+        "app/emergency/page.tsx"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "England and Wales: Protection of Children Act 1978 s.7(2), (4), (5) (https://www.legislation.gov.uk/ukpga/1978/37); Scotland: Civic Government (Scotland) Act 1982 s.52(8)(a), (c), (d) (https://www.legislation.gov.uk/ukpga/1982/45/section/52); Northern Ireland: Protection of Children (Northern Ireland) Order 1978 art. 2(2) (https://www.legislation.gov.uk/nisi/1978/1047/article/2) — an indecent photograph includes an indecent film/video-recording, a copy, a photograph comprised in a film, and electronic data capable of conversion into a photograph. Checked 21 Dec 2026.",
+      "scope": "UK sextortion card, reporting a threat to police.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The law or official guidance changes."
+    },
+    {
+      "id": "CLM-8512",
+      "wording": "A nude or sexual image or video of an under-18 — shared or threatened",
+      "sources": [
+        "app/emergency/page.tsx"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "England and Wales: Protection of Children Act 1978 s.7(2), (4), (5) (https://www.legislation.gov.uk/ukpga/1978/37); Scotland: Civic Government (Scotland) Act 1982 s.52(8)(a), (c), (d) (https://www.legislation.gov.uk/ukpga/1982/45/section/52); Northern Ireland: Protection of Children (Northern Ireland) Order 1978 art. 2(2) (https://www.legislation.gov.uk/nisi/1978/1047/article/2) — an indecent photograph includes an indecent film/video-recording, a copy, a photograph comprised in a film, and electronic data capable of conversion into a photograph. Checked 21 Dec 2026.",
+      "scope": "UK heading for under-18 sexual images and videos.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The law or official guidance changes."
+    },
+    {
+      "id": "CLM-8513",
+      "wording": "Including fake or AI-generated \"nudify\" images or videos.",
+      "sources": [
+        "app/emergency/page.tsx"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "England and Wales: Protection of Children Act 1978 s.7(2), (4), (5) (https://www.legislation.gov.uk/ukpga/1978/37); Scotland: Civic Government (Scotland) Act 1982 s.52(8)(a), (c), (d) (https://www.legislation.gov.uk/ukpga/1982/45/section/52); Northern Ireland: Protection of Children (Northern Ireland) Order 1978 art. 2(2) (https://www.legislation.gov.uk/nisi/1978/1047/article/2) — an indecent photograph includes an indecent film/video-recording, a copy, a photograph comprised in a film, and electronic data capable of conversion into a photograph. Checked 21 Dec 2026.",
+      "scope": "UK under-18 image card, AI-made images and videos.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The law or official guidance changes."
     },
     {
       "id": "CLM-877",
