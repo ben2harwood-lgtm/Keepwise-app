@@ -9,7 +9,7 @@ export const PICTURE_COPIED = {
   secret: "Don't promise to keep it secret.",
   stop: "Stop contact. Don't pay, send more pictures, agree to meet or confront the person. If your child has already paid or replied, they can still get help.",
   neverSeen: "You can report the threat even if you have never seen the image or video.",
-  alone: "If the material is already on a device, leave it alone and ask the police how to handle the device or chat.",
+  alone: "If you already have it, in a message or on your device, ask the police straight away what to do with it, and don't keep it longer than they tell you to.",
   note: "Note the platform, username, time, any link already available and the words of any threat.",
   button: "Report the post or account using the app's report button, whether the image is sexual or otherwise abusive.",
   reportRemove: "(Childline + Internet Watch Foundation) can help under-18s remove a sexual image or video of themselves that is online.",
@@ -31,8 +31,8 @@ export const PICTURE = {
   keepNote: "This includes your answer about whether the picture is nude or sexual. Don't keep it on a device your child, or the person who shared it, can use.",
   look: "You don't need to see the picture to answer. Your child can tell you.",
   trouble: "Worried your child will be in trouble for taking or sending a picture of themselves? The law is there to protect children, and the NSPCC says they're very unlikely to be prosecuted. The police decide each case.",
-  notTheirFault: "If someone shared your child's picture without permission, that isn't your child's fault, even if they took it or sent it to one person. Your child can ask the police for help too. Tell the police if your child is worried about getting into trouble.",
-  advice: "If the picture was passed on without your child's agreement, or a child in it is under 13, call 101 and ask for advice, even if nobody is making threats.",
+  notTheirFault: "If someone shared your child's picture without permission, that isn't your child's fault, even if they took it or sent it to one person. Your child can ask the police for help too. The police are there to protect them.",
+  advice: "Also call 101 for advice if a child in the picture is under 13, or if it was passed on without their agreement. You don't need to see it first.",
   passedOn: "Has your child passed on someone else's picture? Tell them to stop sharing it. Leave the picture where it is and call the police on 101 for advice. This is more serious, but they still need your support.",
   dontOpen: "Don't open or search for the picture to do this. If you'd have to open it, report the account instead, or leave this part. You don't need to check for yourself whether it's down.",
   dontContact: "Don't contact the person who shared it. Tell the police who they are.",
@@ -47,9 +47,11 @@ export const PICTURE = {
 
   ourReview: "The school hasn't given a day, so we've suggested a week after you told them. Ask the school for its own day.",
   again: "It can be reported again at any time. Report the new post in the app too. When you've done that, change the date above and choose “We don't know yet”.",
-  /** schoolYes is the emergency page's own line, word for word (child-picture draft v3). Change them together. */
-  schoolYes: "If other children are sharing it, talk to your child first. If they agree, tell the school's safeguarding or child-protection lead today. If they aren't safe, you may need to tell the school even if they say no. Don't send anyone the picture or video.",
-  schoolLater: "If someone is in danger now, or there are threats of violence, call 999. If any child may be unsafe, get help now, even if your child says no. Call the school's safeguarding or child-protection lead, your local children's social services (the Gateway team in Northern Ireland) or the police on 101. Explain who you need to tell and why. If nobody is at risk, you can wait before telling the school. Ask what worries them, remind them about Childline, and ask again in a week. You can call the NSPCC for advice first.",
+  /** advice, schoolYes, schoolNo and now are the emergency page's own lines, word for word (child-picture draft v4). Change them together. */
+  schoolYes: "If other children are sharing it, talk to your child about telling the school's safeguarding or child-protection lead today. Explain that the school may tell the police. In Northern Ireland, expect it to. If your child agrees, tell the lead together. Don't send anyone the picture or video.",
+  schoolNo: "If your child says no and nobody is at risk, you can still call 101 for advice. Ask what worries them, remind them about Childline and ask again soon. If any child may be unsafe, tell the school or the police now, even if your child says no. If you can't speak to the school straight away, call the police on 101. Explain who you're telling and why.",
+  now: "If anyone is in immediate danger or someone is threatening violence, call 999 now.",
+  ordinaryNo: "If they say no and nobody is at risk, ask what worries them, remind them about Childline and ask again soon.",
   bullying: "Is the school not doing enough? Go back and choose “A child is being bullied online” to see how to complain.",
   staff: "If someone who works at the school is involved, don't speak to that person about it. If there are threats of violence, or someone is in danger now, call 999. If the picture is sexual, or there are other threats, call the police on 101 first. Otherwise tell the head teacher. If it's the head teacher, tell the chair of governors, the council or the police.",
   childline: "Your child can talk to Childline free, any time, on 0800 1111.",
@@ -69,7 +71,7 @@ export const PRESSURES = [
   "A nude or sexual picture passed on without your child's agreement",
   "Pressure to send it, or to meet",
   "A nude or sexual picture of a child under 13",
-  "An adult asked for, was sent, made or shared a nude or sexual picture of a child",
+  "An adult asked for, made or shared a nude or sexual picture of a child",
   "Someone your child only knows online is involved",
 ] as const;
 export const DOWN_WORDS = { none: "We don't know yet", yes: "Yes, it's down", no: "No, or it's come back" } as const;
@@ -92,7 +94,7 @@ export const PICTURE_NEXT: Record<PictureNextId, { title: string; text: string }
   "check-removal": { title: "Check whether it's down", text: "Ask your child to look for a reply. Don't search for the picture yourself. Then say what you know in step 3. If there's no way to tell, tick the last box there." },
   "still-up": { title: "Report it again", text: "Step 3 shows how. If you've done what you can, tick the last box there." },
   "school-who": { title: "Is anyone from school involved?", text: "Your answer sets the next steps." },
-  school: { title: "Tell the school", text: "Talk to your child first. Then ask for the safeguarding or child-protection lead." },
+  school: { title: "Tell the school", text: "Talk to your child first. Step 4 shows who to ask for." },
   "school-later": { title: "Ask again about telling the school", text: "See how your child feels about it now. Then change your answer in step 4, or tick that part as finished." },
   "wait-removal": { title: "Give it time to come down", text: "Look for a reply on the day below." },
   "wait-school": { title: "Give the school until this day", text: "If anything new happens, tell the school straight away. If there are threats or you're worried about abuse, don't wait. Go back to step 2." },

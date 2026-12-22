@@ -115,10 +115,14 @@ function School(part: PicturePart) {
   return <>
     <Choice legend="Is anyone from your child’s school involved?" options={SCHOOL} words={PICTURE_SCHOOL_WORDS} value={record.school}
       onChange={(school) => change({ school })} />
-    {record.school === "yes" && <p>{PICTURE.schoolYes}</p>}
-    {record.school === "later" && <p>{PICTURE.schoolLater}</p>}
+    {(record.school === "yes" || record.school === "later") && <>
+      <p>{PICTURE.now}</p>
+      {/* An ordinary picture is bullying, so it starts with the class teacher and isn't a police matter by itself. */}
+      {record.kind === "other" ? <><p>{BULLYING.who}</p><p>{PICTURE.ordinaryNo}</p></>
+        : <>{record.school === "yes" && <p>{PICTURE.schoolYes}</p>}<p>{PICTURE.schoolNo}</p></>}
+    </>}
     {record.school === "yes" && <>
-      <p>Call the school and {COPIED.schoolWho}</p>
+      {record.kind !== "other" && <p>Call the school and {COPIED.schoolWho}</p>}
       <p>{COPIED.schoolAsk}</p>
       <p>{PICTURE.staff}</p>
       <p>{BULLYING.holiday}</p>

@@ -27,8 +27,9 @@ export const BULLYING = {
   nspcc: "Not sure what to do? Adults can call the NSPCC on 0808 800 5000, Monday to Friday, 10am to 4pm.",
   app: "Do these with your child, in this order.",
   appHelp: "If the app says no or doesn't answer, Report Harmful Content has advice on what to do next. It may look at the app's decision, but it might not reply. If your child is under 13, fill in its form for them.",
-  who: "Start with the class teacher, form tutor or head of year. Take what you've written down.",
-  lead: "If you've told the police, or you think a child isn't safe, ask for the school's safeguarding or child-protection lead today instead.",
+  /** The emergency page's own bullying line, word for word (child-picture draft v4, N10). Change them together. */
+  who: "If other pupils are involved, talk to your child about telling the class teacher, form tutor or head of year. If any child may be unsafe, tell the school's safeguarding or child-protection lead or the police now, even if your child says no. If you can't speak to the school straight away, call the police on 101.",
+  lead: "If you've told the police, ask for the safeguarding or child-protection lead today instead of the class teacher. Take what you've written down.",
   staff: "If someone who works at the school is involved, don't go to that person. Tell the head teacher. If it's the head teacher, tell the chair of governors, the council or the police.",
   ask: "Ask what the school will do, who your child can go to during the day, and which day you'll look at it again together.",
   family: "Leave talking to the other child or their family to the school.",
