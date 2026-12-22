@@ -111,7 +111,7 @@ export const apps: AiApp[] = [
     age: "13 and over.",
     link: { status: "yes", text: "This works through supervision on Instagram, Facebook, Messenger or the Meta AI app. You can see the topics your teen asked Meta AI about in the past seven days, not the conversations." },
     limit: { status: "part", text: "Supervision lets you set time limits and breaks. On Instagram and in the Meta AI app, there’s also a stricter content setting that limits what Meta AI will talk about." },
-    alert: { status: "yes", text: "You’re told if a chat on Instagram suggests a risk of suicide or self-harm. In October 2026, Meta said it was rolling this out on Facebook and Messenger too, so you may not have it yet. Meta says a person checks each one first. The page doesn’t mention alerts for chats in the Meta AI app." },
+    alert: { status: "part", short: "Yes, on Instagram", text: "You’re told if a chat on Instagram suggests a risk of suicide or self-harm. In October 2026, Meta said it was rolling this out on Facebook and Messenger too, so you may not have it yet. Meta says a person checks each one first. The page doesn’t mention alerts for chats in the Meta AI app." },
     know: [
       "You need to have supervision set up with your teen first.",
       "These pages don’t mention Meta AI inside WhatsApp, so don’t assume the tools work there.",
