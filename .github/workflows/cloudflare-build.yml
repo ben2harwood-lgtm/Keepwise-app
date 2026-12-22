@@ -27,7 +27,8 @@ jobs:
       - run: node scripts/validate-content.mjs --write-bundle-fixture
       - run: npm run content-lint
       - run: npm run build:cloudflare
-      # Pages render MDX compiled by the build, never compiled at request time. Fail if that output is stale.
+      # The build regenerates the precompiled MDX (gitignored, so nothing exists to check before it). This only
+      # confirms the output the build used matches a fresh, read-only generation: it catches non-deterministic output.
       - run: node scripts/generate-mdx.mjs --check
       - name: Worker bundle stays within the project budget (3 MiB compressed)
         run: |
