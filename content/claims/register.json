@@ -36560,6 +36560,22 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
+      "id": "CLM-3854",
+      "wording": "The shared plan couldn’t be read here, so this browser didn’t use it.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/sync/client.ts openContents and readContents throw record_rejected before the plan they read is merged, shown or sent; tests/sync/cleared.test.ts (a record that can't be opened).",
+      "scope": "Sharing screen, when the household's plan arrives but can't be opened or read in this browser. Shown only once sharing is open, which needs every row in the notice group approved.",
+      "owner": "KW-352/notice",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
       "id": "CLM-3635",
       "wording": "Use a different phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to the scammer.",
       "sources": [

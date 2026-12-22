@@ -51,14 +51,21 @@ const PROBLEMS: Record<string, string> = {
   wrong_household: "This browser’s sharing record doesn’t match the household. Stop sharing below, then join again.",
   not_sharing: "Sharing was stopped on this browser, or was being stopped, while this ran, so it didn’t finish. Check below whether this browser still shares.",
   agree_unconfirmed: "We couldn’t confirm whether the new details reached the shared plan, so they may already be there.",
+  record_rejected: "The shared plan couldn’t be read here, so this browser didn’t use it.",
 };
+/** The line for any failure without its own: a request may have reached the server before its reply was lost. */
+const UNREACHED = "We couldn’t reach sharing just now, so we can’t confirm whether anything changed. Use Check again before you try a second time.";
+/** Problems the adult must act on, said after the "couldn't confirm" line when agreeing ends on one of them. */
+const ALSO_SAY = ["cleared_here", "clear_incomplete", "not_on_roster", "key_unverified", "wrong_household", "sign_in_required", "record_rejected"];
 /** Said only once the "notice" wording is approved; before that the general line stands in. */
 const NEW_DETAILS = "This browser has new child details that weren’t on the list when sharing started, so they weren’t sent. Read what’s new on this page first.";
 const say = (error: unknown) => {
   const code = error instanceof SyncProblem ? error.message : "";
   if (code === "new_details" && detailsListed()) return NEW_DETAILS;
+  const cause = error instanceof SyncProblem ? error.cause_ ?? "" : "";
+  if (code === "agree_unconfirmed" && ALSO_SAY.includes(cause)) return `${PROBLEMS.agree_unconfirmed} ${PROBLEMS[cause]}`;
   // A request may have reached the server before its reply was lost: never "nothing was sent" without proof.
-  return PROBLEMS[code] ?? "We couldn’t reach sharing just now, so we can’t confirm whether anything changed. Use Check again before you try a second time.";
+  return PROBLEMS[code] ?? UNREACHED;
 };
 /** The line on the newer child details (lib/sync/details.ts), in every list of what the other adults see. */
 const CHILD_DETAILS = "For each child: when their age band was last confirmed, where their phone charges and when it was last replaced, the school’s AI and device rules, spending rules, and whether they live across two homes.";
@@ -187,7 +194,8 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
     setBusy(true); setMessage("");
     let worked = false;
     try { const known = await work(); worked = true; if (done) setMessage(done); await look(known ?? undefined, true); }
-    catch (error) { if (!worked) setMessage(say(error)); }
+    // A failed action also looks again (keeping what it said), so the page shows the state it really ended in.
+    catch (error) { if (!worked) { setMessage(say(error)); await look(undefined, true); } }
     finally { setBusy(false); }
   }
   const button = (primary = false) => `button ${primary ? "button-primary" : "button-secondary"} ${styles.button}`;
@@ -376,7 +384,7 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
       <ViewerChoice status={status} busy={busy} onChoose={(viewer) => act(() => setViewer(viewer), "Saved on this browser.")} />
     </>}
 
-    {status === null && signedIn && !stopped && <div className={styles.actions}>
+    {(status === null || (message === UNREACHED && status.kind !== "pending" && status.kind !== "synced")) && signedIn && !stopped && <div className={styles.actions}>
       <button type="button" className={button()} disabled={busy} onClick={() => act(async () => undefined)}>Check again</button>
     </div>}
     {stopPanel}

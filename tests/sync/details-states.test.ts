@@ -238,7 +238,7 @@ describe("states of the child-details flow", () => {
     await expect(agreeToNewDetails(schema)).rejects.toThrow("agree_unconfirmed");
   });
 
-  it("S12e stopped in another tab just after the sync went through: sharing off, “couldn’t confirm”, nothing recorded", async () => {
+  it("S12e stopped in another tab just after the sync went through: “couldn’t confirm”, the page looks again, nothing recorded", async () => {
     const { agreeToNewDetails, loadDevice } = await import("../../lib/sync/client");
     await enrolled(withSpend, plain, { details: 0 });
     // Writes to this browser's record after the plan went out: the sync's own (accepting the result, which also
@@ -251,8 +251,8 @@ describe("states of the child-details flow", () => {
       return get.call(this, key);
     });
     try {
-      const result = await agreeToNewDetails(schema);
-      expect(result).toEqual({ confirmed: false, status: { kind: "off" } });
+      // No status: the page looks again, rather than assume this browser no longer shares.
+      await expect(agreeToNewDetails(schema)).resolves.toEqual({ confirmed: false });
       expect(sent()).toContain("put");
       // The second write was the last one: the sync had finished, and only the agreement's write was refused.
       expect([stoppedAt, writes]).toEqual([2, 2]);
@@ -368,7 +368,8 @@ describe("states of the child-details flow", () => {
   it("S13 plan cleared here while still sharing: agreeing sends nothing and saves nothing (and still only “couldn’t confirm”)", async () => {
     const { agreeToNewDetails, loadDevice } = await import("../../lib/sync/client");
     await enrolled(withSpend, plain, { details: 0, cleared: true });
-    await expect(agreeToNewDetails(schema)).rejects.toThrow("agree_unconfirmed");
+    // The problem the sync ended on travels with it, so the screen also says what to do about it.
+    await expect(agreeToNewDetails(schema)).rejects.toMatchObject({ message: "agree_unconfirmed", cause_: "cleared_here" });
     expect((await loadDevice())?.details).toBe(0);
     expect(sent()).not.toContain("put");
   });

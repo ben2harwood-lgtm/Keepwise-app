@@ -63,6 +63,8 @@ const { outputFiles } = await build({
           const after = put ? answers.stateAfterPut : ++looks > 1 ? answers.state : undefined;
           if (after === "none") return json({ status: "none" });
           if (after === "unavailable") return json({ error: "sync_unavailable" }, 503);
+          if (after === "unreadable") return json({ status: "active", household: "h1", epoch: 1, version, iv: sealed.iv, ciphertext: sealed.ct.slice(0, 8),
+            wrapped: null, keyEpoch: 1, hasRecovery: false, rotate: false, devices: [member], links: {} });
           return json({ status: "active", household: "h1", epoch: 1, version, iv: sealed.iv, ciphertext: sealed.ct, wrapped: null, keyEpoch: 1,
             hasRecovery: false, rotate: false, devices: [member], links: {} });
         }
@@ -156,6 +158,16 @@ try {
     await wait(page, "The household’s plan then replaces any household plan in this browser.");
     const link = page.getByRole("link", { name: "Download a copy first" });
     assert.equal(await link.getAttribute("href"), "/library/household");
+  });
+  await state("F4 the household's plan arrives but can't be opened: “couldn’t confirm” and that it wasn’t used", { state: "unreadable" }, async (page, text) => {
+    await press(page);
+    await wait(page, `${unconfirmed} The shared plan couldn’t be read here, so this browser didn’t use it.`);
+    assert.ok(!/Nothing was sent|couldn’t reach sharing/i.test(await text()));
+  });
+  await state("F3 Start sharing's reply is lost: the line names Check again, and the button is there", { noRecord: true, plain: true }, async (page) => {
+    await page.getByRole("button", { name: "Start sharing" }).click();
+    await wait(page, "We couldn’t reach sharing just now, so we can’t confirm whether anything changed. Use Check again");
+    await page.getByRole("button", { name: "Check again" }).waitFor({ timeout: 5000 });
   });
 } finally { await browser.close(); }
 if (failures) { console.log(`${failures} state(s) failed`); process.exit(1); }

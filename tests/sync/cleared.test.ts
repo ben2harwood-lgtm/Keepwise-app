@@ -416,6 +416,21 @@ describe("a plan cleared while this browser shares", () => {
     expect(await openRecord(key, put, { household: "h1", epoch: 1, version: 3 })).toEqual(contents(saved.base!, roster));
   });
 
+  it("a record that can't be opened is refused as record_rejected, and nothing here changes", async () => {
+    const { contents, loadDevice, syncNow } = await import("../../lib/sync/client");
+    const { key, base, roster } = await sharedPlan(legacy);
+    const before = store.get("member:slices:v2");
+    // Sealed with a key this browser doesn't hold, then a ciphertext cut short: both fail inside openRecord itself.
+    const wrongKey = await sealRecord(await importHouseholdKey(makeHouseholdKey()), contents(base, roster), { household: "h1", epoch: 1, version: 2 });
+    const good = await sealRecord(key, contents(base, roster), { household: "h1", epoch: 1, version: 2 });
+    for (const sealed of [wrongKey, { ...good, ct: good.ct.slice(0, 8) }]) {
+      fetchSpy.mockResolvedValueOnce(activeState(sealed));
+      await expect(syncNow(schema)).rejects.toThrow("record_rejected");
+      expect(store.get("member:slices:v2")).toBe(before);
+      expect((await loadDevice())?.base).toEqual(base);
+    }
+  });
+
   it.each(["remove", "rotate"])("%s tags legacy people without changing their checks or history", async (action) => {
     const { loadDevice, readContents, removeFromHousehold, syncNow, updateDevice } = await import("../../lib/sync/client");
     const plan = markDone(addPerson(legacy, "adult", "2026-12-09"), "checks:p2", 1, "2026-12-10");

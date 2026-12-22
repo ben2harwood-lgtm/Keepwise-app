@@ -259,7 +259,10 @@ export function forgetDevice(): Promise<void> {
 
 /* ---------- Server calls ---------- */
 
-export class SyncProblem extends Error {}
+export class SyncProblem extends Error {
+  /** For agree_unconfirmed: the problem the sync itself ended on, so the screen can also say what to do about it. */
+  constructor(message: string, readonly cause_?: string) { super(message); }
+}
 async function api<T = Record<string, unknown>>(body: Record<string, unknown>): Promise<T> {
   const response = await fetch("/api/sync", {
     method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), cache: "no-store", credentials: "same-origin",
@@ -477,7 +480,10 @@ async function verifiedRaw(me: DeviceRecord, state: ActiveState): Promise<Uint8A
 }
 
 async function openContents(key: CryptoKey, household: string, state: { epoch: number; version: number; iv: string; ciphertext: string }) {
-  const value = parseContents(await openRecord(key, { iv: state.iv, ct: state.ciphertext }, { household, epoch: state.epoch, version: state.version }));
+  // A record that can't be opened (tampered, wrong key, cut off, not JSON) is one problem with one message.
+  const opened = await openRecord(key, { iv: state.iv, ct: state.ciphertext }, { household, epoch: state.epoch, version: state.version })
+    .catch(() => { throw new SyncProblem("record_rejected"); });
+  const value = parseContents(opened);
   if (!value) throw new SyncProblem("record_rejected");
   const tagged = await tagLegacyPeople(value.household, household);
   return { household: tagged, roster: value.roster, upgraded: tagged !== value.household };
@@ -602,8 +608,11 @@ export async function detailsWaiting(schema: MemberSchema): Promise<boolean> {
  * is saved only once a sync has gone through with it, in the same turn (no other tab syncs in between): if the sync
  * fails nothing is saved, and the next automatic sync still holds the details back.
  */
-/** The adult's answer on the Sharing page: confirmed only when the sync finished and the agreement is recorded. */
-export interface AgreeResult { status: SyncStatus; confirmed: boolean }
+/**
+ * The adult's answer on the Sharing page: confirmed only when the sync finished and the agreement is recorded.
+ * `status` is where the sync ended, when known; without it the page looks again.
+ */
+export interface AgreeResult { status?: SyncStatus; confirmed: boolean }
 export async function agreeToNewDetails(schema: MemberSchema): Promise<AgreeResult> {
   // Once the adult has pressed "Share these details", the screen never says nothing was sent: any result other than
   // a confirmed success says it couldn't confirm whether the details reached the shared plan (CLM-3852).
@@ -620,8 +629,9 @@ export async function agreeToNewDetails(schema: MemberSchema): Promise<AgreeResu
       return { status, confirmed: true };
     });
   } catch (error) {
-    if (error instanceof SyncProblem && error.message === "not_sharing") return { status: { kind: "off" }, confirmed: false };
-    throw new SyncProblem("agree_unconfirmed");
+    // Stopped, or being stopped, meanwhile: the page looks again rather than assume this browser no longer shares.
+    if (error instanceof SyncProblem && error.message === "not_sharing") return { confirmed: false };
+    throw new SyncProblem("agree_unconfirmed", error instanceof SyncProblem ? error.message : undefined);
   }
 }
 
