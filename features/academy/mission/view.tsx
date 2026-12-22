@@ -79,7 +79,7 @@ export function MissionView({ link, practiceCase, baseSchema }: {
 
   return <section>
     <h2>{mission.content.title}</h2>
-    <p>From <a href="/library/x/lesson-player">{lesson.content.title}</a>.</p>
+    <p>From <a href="/library/academy">{lesson.content.title}</a>.</p>
     <ol>
       {mission.steps.map(({ id, instruction }) => <li key={id}>{instruction}</li>)}
     </ol>

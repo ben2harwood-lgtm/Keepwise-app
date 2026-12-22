@@ -16,7 +16,8 @@ export const manifest = {
     "A past result describes one run. The current set-up remains unknown.",
   ],
   sourceIds: [],
-  reviewStatus: "draft",
+  // Withdrawn 21 Dec 2026 (focused release): replaced by browser-check (held); the classifier and fixtures stay as a test harness.
+  reviewStatus: "withdrawn",
   release: "dark",
   dependencies: [],
   supportOwner: "KeepWise",

@@ -12,7 +12,8 @@ export const manifest = {
   evidenceMethod: "Shows the preparation, practice, adult decision and review stages.",
   limitations: ["Adults make the decision together with the young person. The ladder changes no permissions."],
   sourceIds: ["h11-nspcc-phones"],
-  reviewStatus: "draft",
+  // Withdrawn 21 Dec 2026 (focused release): replaced by the live /library/tools/independence-review planner.
+  reviewStatus: "withdrawn",
   release: "dark",
   dependencies: ["KW125"],
   supportOwner: "KeepWise",

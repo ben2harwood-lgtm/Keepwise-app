@@ -50,6 +50,10 @@
   padding: var(--kw-space-3);
   border: 1px solid var(--kw-color-border);
   border-radius: var(--kw-radius-sm);
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: normal;
+  text-transform: none;
   cursor: pointer;
 }
 
@@ -101,6 +105,10 @@
   line-height: var(--kw-leading-title);
   white-space: normal;
   overflow-wrap: anywhere;
+}
+
+.section :global(.button-secondary) {
+  border-color: var(--kw-color-text-muted);
 }
 
 .history li + li {

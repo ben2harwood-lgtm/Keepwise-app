@@ -12,7 +12,8 @@ export const manifest = {
   evidenceMethod: "Uses only supplied provider status, date and cost evidence.",
   limitations: ["The current preview has no live connector reports."],
   sourceIds: [],
-  reviewStatus: "draft",
+  // Withdrawn 21 Dec 2026 (focused release): replaced by household-changes (#household-provider).
+  reviewStatus: "withdrawn",
   release: "dark",
   dependencies: [],
   supportOwner: "KeepWise",

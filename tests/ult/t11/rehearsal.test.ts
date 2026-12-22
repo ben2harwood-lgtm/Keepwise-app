@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { remainingSurfaces, surfaceIds } from "../../../features/shared-device-hand-back/rehearsal";
+import { remainingSurfaces, surfaceIds } from "../../../features/device-handover/hand-back";
 
 describe("fictional device hand-back", () => {
   it("starts with all visible and keeps unrelated surfaces when switching profiles", () => {
