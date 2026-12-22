@@ -21,13 +21,14 @@ const OPENING: Step[] = [
   },
   {
     kind: "contacts",
+    known: "Already in the phone before today: Clay Shed desk.",
     ...help.contact,
     title: "Which number will you choose?",
     lead: "Where should your grown-up ask about the pottery class?",
     contacts: [
-      ok("Clay Shed desk (already saved)", "The desk says, “Your place is booked. We didn’t ask for a code.” Your grown-up leaves the text alone and keeps the code private.",
+      ok("Clay Shed desk", "The desk says, “Your place is booked. We didn’t ask for a code.” Your grown-up leaves the text alone and keeps the code private.",
         ["The desk looks down the class list.", "You wait to hear about your place."]),
-      no("Clay Shed bookings (number on the text)", "That reaches the sender. Is there another way to reach the desk?",
+      no("Clay Shed bookings", "That reaches the sender. Is there another way to reach the desk?",
         ["The same person asks for the code.", "End the call and find the desk in contacts."]),
     ],
   },
@@ -51,13 +52,14 @@ const WEEK_LATER: Step[] = [
   },
   {
     kind: "contacts",
+    known: "Already in the phone before today: Wardrobe hire shop.",
     ...help.contact,
     title: "How will you ask about the crown?",
     lead: "Choose who your grown-up rings about the hire fee.",
     contacts: [
-      no("Hire fees (number in the notice)", "That number came with the request for money. Where else could you ask?",
+      no("Hire fees", "That number came with the request for money. Where else could you ask?",
         ["The caller asks for a fee again.", "Hang up and find the shop in contacts."]),
-      ok("Wardrobe hire shop (already saved)", "The shop checks the returns book. “We got the crown back on Monday. There’s nothing to pay.” Your grown-up leaves the link alone.",
+      ok("Wardrobe hire shop", "The shop checks the returns book. “We got the crown back on Monday. There’s nothing to pay.” Your grown-up leaves the link alone.",
         ["The shop checks its returns book.", "You can ask when the crown came back."]),
     ],
   },
@@ -138,13 +140,14 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        known: "Already in the phone before today: School media club.",
         ...help.contact,
         title: "Who runs the broadcast?",
         lead: "Which number do you use to ask about the test?",
         contacts: [
-          ok("School media club (already saved)", "The club lead says, “We test the mics in the hall. You’re already on the list. We didn’t ask for a code.” Tell the lead about the message.",
+          ok("School media club", "The club lead says, “We test the mics in the hall. You’re already on the list. We didn’t ask for a code.” Tell the lead about the message.",
             ["The club lead listens.", "You can check the plan for the hall."]),
-          no("Setup number in the message", "The sender chose that number too.",
+          no("Setup line", "The sender chose that number too.",
             ["The caller asks for the code again.", "End the call and use your club contact."]),
         ],
       },
@@ -242,13 +245,14 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        known: "Already in the phone before today: Reading challenge desk.",
         ...help.contact,
         title: "What happens to the points?",
         lead: "Where do you ask about the change of card?",
         contacts: [
-          no("Card transfer line in the alert", "That number comes from the same alert as the link.",
+          no("Card transfer line", "That number comes from the same alert as the link.",
             ["The caller offers the same transfer.", "End the call and find the challenge desk."]),
-          ok("Reading challenge desk (already saved)", "The desk checks your record. “Your card is current and your points carry on until July. There’s no transfer today.” Leave the link unopened.",
+          ok("Reading challenge desk", "The desk checks your record. “Your card is current and your points carry on until July. There’s no transfer today.” Leave the link unopened.",
             ["The desk looks up the card.", "You can check what happens to your points."]),
         ],
       },
@@ -283,13 +287,14 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        known: "Already in the phone before today: Marketplace support.",
         ...help.contact,
         title: "Has the payment arrived?",
         lead: "Which number do you use to check the order?",
         contacts: [
-          no("Payout number supplied in the text", "That takes you back to the people asking for the code.",
+          no("Payout line", "That takes you back to the people asking for the code.",
             ["The same desk asks for the code again.", "End the call and contact the marketplace separately."]),
-          ok("Marketplace support (already saved)", "Support checks your order. “Payment is still pending. We didn’t send that text.” Keep the keyboard until your own seller account confirms payment.",
+          ok("Marketplace support", "Support checks your order. “Payment is still pending. We didn’t send that text.” Keep the keyboard until your own seller account confirms payment.",
             ["Support opens the order record.", "You can check the payment status together."]),
         ],
       },
@@ -355,13 +360,14 @@ export const ROUTES: readonly Route[] = [
         title: "If money has already moved",
         standalone: true, // 8C.7 is a separate case from the genuine payment above.
         lead: "Who do you call first?",
+        known: "The number for your bank is printed on the back of your card. The message came from a different number.",
         contacts: [
           {
-            label: "The number in the message", outcome: "retry", feedback: "That's their number. Use one you already have.",
+            label: "Sender of the message", outcome: "retry", feedback: "That's their number. Use one you already have.",
             consequence: ["The sender might answer while the bank is still unaware.", "End the call and use the number on your card."],
           },
           {
-            label: "Your bank, on the number on your card", outcome: "next", feedback: "Yes. Or 159, where your bank takes part.",
+            label: "Your bank", outcome: "next", feedback: "Yes. Or 159, where your bank takes part.",
             consequence: ["You reach the bank directly.", "You can explain what moved and when."],
           },
           {
@@ -387,13 +393,14 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        known: "Already in the phone before today: Café payroll office.",
         ...help.contact,
         title: "What’s happening with payroll?",
         lead: "Which contact do you choose?",
         contacts: [
-          ok("Café payroll office (already saved)", "Payroll confirms your details are on file and tomorrow’s pay is scheduled. They haven’t changed systems. Report the message to your manager.",
+          ok("Café payroll office", "Payroll confirms your details are on file and tomorrow’s pay is scheduled. They haven’t changed systems. Report the message to your manager.",
             ["Payroll checks the schedule.", "You can ask whether the system has changed."]),
-          no("New payroll line at the foot of the message", "That number came with the form you’re checking.",
+          no("New payroll line", "That number came with the form you’re checking.",
             ["The caller directs you back to the form.", "End the call and use your usual payroll contact."]),
         ],
       },

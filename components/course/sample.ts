@@ -31,10 +31,11 @@ export const SAMPLE: Pick<Route, "name" | "how" | "steps"> = {
       ...help.contact,
       title: "Which number would you try?",
       lead: "Point to one entry in the pretend phone.",
+      known: "Before today, your phone already had Pat at 07700 900501. The message came from 07700 900502.",
       contacts: [
-        ok("Pat (saved before today)", "Pat answers. “I’ve already paid for the shirts. I didn’t send that message.”"),
+        ok("Pat · 07700 900501", "Pat answers. “I’ve already paid for the shirts. I didn’t send that message.”"),
         {
-          label: "Pat (number in the message)",
+          label: "Pat · 07700 900502",
           outcome: "retry",
           feedback: "You reach whoever sent the message. Which number did you have before today?",
         },

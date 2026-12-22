@@ -1,10 +1,12 @@
 import React from "react";
 import { courseRoutes } from "../../../components/course/worked-examples";
+import { twoPartRoutes, FIRST_ROUTINE } from "../../../components/course/two-part";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { SiteHeader } from "../../../components/SiteHeader";
 import { SiteFooter } from "../../../components/SiteFooter";
 import { SessionPlayer } from "../../../components/course/SessionPlayer";
+import { Disclosure } from "../../../components/course/Disclosure";
 import player from "../../../components/course/SessionPlayer.module.css";
 import { ROUTES } from "../../../components/course/session-01";
 import { SessionData, summaries } from "../../../components/course/SessionData";
@@ -21,7 +23,7 @@ export const metadata: Metadata = {
  * Script of record: docs/content/course/session-01-the-voice-and-the-ask.md. Nothing is stored or sent.
  */
 export default function VoiceAndAskPage() {
-  const routes = courseRoutes(1, ROUTES);
+  const routes = twoPartRoutes(courseRoutes(1, ROUTES), FIRST_ROUTINE);
   return (
     <>
       <SiteHeader />
@@ -41,7 +43,7 @@ export default function VoiceAndAskPage() {
             <div className={styles.panelBody}>
               <p>Every message here is made up. Any of you can skip a case or stop at any time.</p>
               <p>
-                If a child tells you about something real, say: &ldquo;Thank you for telling me. We can stop. Let&apos;s find someone who can help.&rdquo; Children can also talk to Childline on <span className={styles.number}>0800 1111</span>. If someone is in danger now, see <Link href="/emergency">what to do now</Link>.
+                <Disclosure numberClass={styles.number} />
               </p>
               <p>
                 This is the first of ten short sessions in AI, Fakes &amp; What to Trust.

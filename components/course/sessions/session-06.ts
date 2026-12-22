@@ -24,11 +24,12 @@ const OPENING: Step[] = [
   },
   {
     kind: "contacts",
+    known: "Already in the phone before today: Noor, club photographer.",
     ...help.record,
     title: "Who could tell you about the picture?",
     lead: "Who should your grown-up ask how it was made?",
     contacts: [
-      ok("Noor, club photographer (already saved)", "Noor says, “I put three copies of one fox into a picture for a puzzle.” You can label it as a puzzle picture if Noor agrees.",
+      ok("Noor, club photographer", "Noor says, “I put three copies of one fox into a picture for a puzzle.” You can label it as a puzzle picture if Noor agrees.",
         ["Noor opens the first picture.", "You can compare the foxes together."]),
       hmm("The chat that passed it on", "Each person may have seen the same copy. Who made it?",
         ["The chat sends another copy.", "Find the person behind the camera."]),
@@ -54,13 +55,14 @@ const WEEK_LATER: Step[] = [
   },
   {
     kind: "contacts",
+    known: "Already in the phone before today: Rink manager.",
     ...help.record,
     title: "Where will you ask about the spin?",
     lead: "Choose who your grown-up calls about the routine.",
     contacts: [
-      hmm("Fan page (number below the clip)", "The page posted the claim. Who else saw the show?",
+      hmm("Fan page", "The page posted the claim. Who else saw the show?",
         ["The fans send the same clip back.", "Ask someone at the rink."]),
-      ok("Rink manager (already saved)", "The manager points to the team’s own film from yesterday. A spectator’s recording from the other side shows the same star. You can describe the spin as real.",
+      ok("Rink manager", "The manager points to the team’s own film from yesterday. A spectator’s recording from the other side shows the same star. You can describe the spin as real.",
         ["The manager finds another view.", "You can watch the spin from two sides."]),
     ],
   },
@@ -175,11 +177,12 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        known: "Already in the phone before today: Zali.",
         ...help.record,
         title: "How was the picture made?",
         lead: "Who do you ask about the roof?",
         contacts: [
-          ok("Zali (already saved)", "Zali says, “I drew the octopus over a photo to show my idea. We haven’t painted anything.” Call it a design sketch if Zali agrees to share it.",
+          ok("Zali", "Zali says, “I drew the octopus over a photo to show my idea. We haven’t painted anything.” Call it a design sketch if Zali agrees to share it.",
             ["Zali opens the original picture.", "You can ask about the octopus."]),
           hmm("Fan who reposted the picture", "They saw a copy. Who made the image?",
             ["The fan only has a copy.", "Go back to the person who made it."]),
@@ -289,13 +292,14 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        known: "Already in the phone before today: Pip.",
         ...help.record,
         title: "Can you see the full take?",
         lead: "Who could show you the recording from before the throw?",
         contacts: [
           hmm("Account running a trick shot poll", "A vote tells you what people think they saw.",
             ["The vote is split.", "Find the person who filmed it."]),
-          ok("Pip (already saved)", "Pip shows you the continuous original, from setting up the angled board to retrieving the ball. It was a single take. Ask before including it in the reel.",
+          ok("Pip", "Pip shows you the continuous original, from setting up the angled board to retrieving the ball. It was a single take. Ask before including it in the reel.",
             ["Pip finds the full recording.", "You can follow the ball from start to finish."]),
         ],
       },
@@ -330,13 +334,14 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        known: "Already in the phone before today: Bryn.",
         ...help.record,
         title: "What changed in the edit?",
         lead: "Who can walk you through the edits?",
         contacts: [
           hmm("Buyer who liked the preview", "They’ve only seen the preview.",
             ["The buyer can only describe the preview.", "Ask whoever edited it."]),
-          ok("Bryn (already saved)", "Bryn opens the edit history. “The clean-up tool filled in those loose threads.” Take a fresh close-up and describe the wear before listing.",
+          ok("Bryn", "Bryn opens the edit history. “The clean-up tool filled in those loose threads.” Take a fresh close-up and describe the wear before listing.",
             ["Bryn opens the earlier version.", "You can compare the cuff before and after."]),
         ],
       },
@@ -411,11 +416,12 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        known: "Already in the phone before today: Esme.",
         ...help.record,
         title: "How long was the take?",
         lead: "Who has the camera file to compare?",
         contacts: [
-          ok("Esme (already saved)", "Esme plays the camera original alongside your copy. The music and movement match at normal speed throughout. You can use the clip as recorded.",
+          ok("Esme", "Esme plays the camera original alongside your copy. The music and movement match at normal speed throughout. You can use the clip as recorded.",
             ["Esme lines up both takes.", "You can follow the movement against the music."]),
           hmm("Another applicant who watched the clip", "They can judge the jump by eye, but they don’t have the original.",
             ["Another opinion still leaves the timing uncertain.", "Ask whoever has the original."]),

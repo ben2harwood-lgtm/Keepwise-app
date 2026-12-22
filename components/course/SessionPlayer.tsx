@@ -1,5 +1,6 @@
 "use client";
 
+import { Disclosure } from "./Disclosure";
 import React, { useEffect, useRef, useState } from "react";
 import { useStoreApp } from "../useStoreApp";
 import { COURSE_SESSIONS } from "../../lib/course/sessions";
@@ -69,7 +70,7 @@ export function stepSpeech(step: Step, revealed: boolean, feedback?: string, con
     parts.push("What do you do?", ...step.options.map((o) => `${playerLabel(o)}.`));
   }
   if (step.kind === "phrase") parts.push(step.lead, ...step.options.map((o, i) => `Part ${i + 1}. ${o.label}`));
-  if (step.kind === "contacts") parts.push(step.lead, "Contacts:", ...step.contacts.map((o) => `${playerLabel(o)}.`));
+  if (step.kind === "contacts") parts.push(step.lead, ...(step.known ? [step.known] : []), "Contacts:", ...step.contacts.map((o) => `${playerLabel(o)}.`));
   if (step.kind === "say") parts.push(step.prompt, ...(revealed ? step.example : []));
   if (step.kind === "order" || step.kind === "sort") {
     parts.push(step.lead, ...arrangementSpeech(step, consequenceOrDraft ?? []));
@@ -180,7 +181,7 @@ function useReadAloud(step: Step | undefined, picked: Picked, revealed: boolean,
   };
 }
 
-export type RouteSummary = Pick<Route, "id" | "name" | "ages" | "how">;
+export type RouteSummary = Pick<Route, "id" | "name" | "ages" | "how" | "recapIndex">;
 
 /**
  * The session's steps arrive as JSON in the page (see SessionData), not as props: React then doesn't parse and hydrate
@@ -259,13 +260,13 @@ export function SessionPlayer({
     heading.current?.focus();
   }, [route, index, changing, reviewing]);
 
-  function chooseRoute(next: typeof route) {
+  function chooseRoute(next: typeof route, startIndex = 0) {
     started.current = true;
     setChanging(false);
     setPreferred(undefined);
     setRoute(next);
     setReviewing(false);
-    setIndex(0);
+    setIndex(startIndex);
     setMisses(0);
     setPicked(null);
     setRevealed(false);
@@ -400,6 +401,12 @@ export function SessionPlayer({
                 <span className={styles.routeAges}>{option.ages}</span>
                 <span className={styles.routeHow}>{option.how}</span>
               </button>
+              {!changing && option.recapIndex !== undefined && (
+                <button type="button" className={styles.textButton}
+                  onClick={() => chooseRoute(loadRoute(dataId, option.id), option.recapIndex)}>
+                  Start the second half of Together
+                </button>
+              )}
             </li>
           ))}
         </ul>
@@ -412,9 +419,7 @@ export function SessionPlayer({
             <strong>Before you start:</strong> any of you can skip a step or stop at any time. Every message is made up.
           </p>
           <p>
-            If something real comes up, stop and talk. Children can call Childline free on{" "}
-            <span className={styles.nowrap}>0800 1111</span>. If someone is in danger now,{" "}
-            <a href="/emergency">see what to do now</a>.
+            <Disclosure numberClass={styles.nowrap} />
           </p>
           <p>
             <strong>Read together</strong> on screen. <strong>Listen</strong> {reading.available
@@ -697,6 +702,7 @@ function StepBody({
   return (
     <>
       {step.lead && <p className={styles.text}>{step.lead}</p>}
+      {step.kind === "contacts" && step.known && <p className={styles.known}>{step.known}</p>}
       {phone ? (
         <PhoneSurface message={step.kind === "choice" ? step.message : phone.reminder} onStop={phone.onStop}>
           {choices}

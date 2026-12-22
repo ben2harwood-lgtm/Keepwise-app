@@ -21,13 +21,14 @@ const OPENING: Step[] = [
   },
   {
     kind: "contacts",
+    known: "Already in the phone before today: Class teacher.",
     ...help.teacher,
     title: "Who sets the rules for the map?",
     lead: "Where should your grown-up send the question about labels?",
     contacts: [
       hmm("The homework group chat", "Other families may be wondering too. Who set the task?",
         ["Two families give different answers.", "Ask whoever set the map task."]),
-      ok("Class teacher (already saved in the school app)", "The teacher says, “You can use AI to explain map symbols. Write your own labels.” Try explaining one symbol to your grown-up first.",
+      ok("Class teacher", "The teacher says, “You can use AI to explain map symbols. Write your own labels.” Try explaining one symbol to your grown-up first.",
         ["The teacher looks at the map task.", "You can ask which parts to do yourself."]),
     ],
   },
@@ -51,11 +52,12 @@ const WEEK_LATER: Step[] = [
   },
   {
     kind: "contacts",
+    known: "Already in the phone before today: Music teacher.",
     ...help.teacher,
     title: "Where will you ask about the quiz?",
     lead: "Pick a contact for your grown-up.",
     contacts: [
-      ok("Music teacher (already saved in the school app)", "The teacher says, “Practice questions are fine. Give your own answers.” Try naming an instrument and explaining how it makes a sound.",
+      ok("Music teacher", "The teacher says, “Practice questions are fine. Give your own answers.” Try naming an instrument and explaining how it makes a sound.",
         ["The teacher describes a practice round.", "You get to give the answers."]),
       hmm("The AI tool’s help chat", "The tool can explain how it works. Who decides what’s allowed for music?",
         ["The tool offers to start straight away.", "Check with the person who set the task."]),
@@ -151,13 +153,14 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        known: "Already in the phone before today: English department.",
         ...help.teacher,
         title: "What did the teacher set?",
         lead: "Where do you ask about the poetry task?",
         contacts: [
           hmm("Friend doing a different English project", "Their class may have a different brief.",
             ["Their answer fits a different task.", "Find the instructions for your poem."]),
-          ok("English department (already saved)", "Your teacher says, “You can use the class rhyme list. Write every line yourself, without AI.” Read your draft aloud and try your own ending.",
+          ok("English department", "Your teacher says, “You can use the class rhyme list. Write every line yourself, without AI.” Read your draft aloud and try your own ending.",
             ["The teacher finds the poetry brief.", "You can ask about help with rhymes."]),
         ],
       },
@@ -268,11 +271,12 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        known: "Already in the phone before today: Languages teacher.",
         ...help.teacher,
         title: "What counts as practice?",
         lead: "Who can explain the rules for this task?",
         contacts: [
-          ok("Languages teacher (already saved)", "The teacher says, “Yes to practice questions in the school tool. Make up your own answers.” Try replying aloud without a script.",
+          ok("Languages teacher", "The teacher says, “Yes to practice questions in the school tool. Make up your own answers.” Try replying aloud without a script.",
             ["The teacher describes a practice exchange.", "You can try it in your own words."]),
           hmm("Pupil who sat last term’s test", "They can describe their test. You need the instructions for yours.",
             ["Last term’s rules could be different.", "Check this term’s task with the teacher."]),
@@ -310,11 +314,12 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        known: "Already in the phone before today: Design course leader.",
         ...help.teacher,
         title: "Where’s the boundary?",
         lead: "Who can clarify the assessment conditions?",
         contacts: [
-          ok("Design course leader (already saved)", "The leader reads the brief. “AI may suggest a timetable only. All evaluation must be your own.” Use your test results to explain one change.",
+          ok("Design course leader", "The leader reads the brief. “AI may suggest a timetable only. All evaluation must be your own.” Use your test results to explain one change.",
             ["The leader opens the assessment brief.", "You can ask about planning and evaluation separately."]),
           hmm("Graduate who posted a sample evaluation", "A previous submission can’t tell you this year’s rules.",
             ["An old example might lead you outside this year’s rules.", "Check the current brief."]),
@@ -404,13 +409,14 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        known: "Already in the phone before today: Business tutor.",
         ...help.teacher,
         title: "What’s allowed in rehearsal?",
         lead: "Whose answer applies to your pitch?",
         contacts: [
           hmm("Tool provider’s training line", "The provider knows the features. Your course sets the assessment rules.",
             ["The trainer demonstrates a feature without knowing your brief.", "Ask the course tutor instead."]),
-          ok("Business tutor (already saved)", "Your tutor says, “Practice questions are allowed. Log the tool use and answer from your own calculations.” Rehearse explaining where your costs came from.",
+          ok("Business tutor", "Your tutor says, “Practice questions are allowed. Log the tool use and answer from your own calculations.” Rehearse explaining where your costs came from.",
             ["Your tutor checks the rehearsal rules.", "You can plan how to practise the pitch."]),
         ],
       },

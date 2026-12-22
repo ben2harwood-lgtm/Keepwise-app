@@ -21,13 +21,14 @@ const OPENING: Step[] = [
   },
   {
     kind: "contacts",
+    known: "Already in the phone before today: Parade leader.",
     ...help.organiser,
     title: "Who could help with the flag?",
     lead: "Who should your grown-up ask what the team needs on its flag?",
     contacts: [
-      ok("Parade leader (already saved)", "The leader says, “We only need green and gold stripes.” You can describe the stripes instead. Nobody’s details need to go in.",
+      ok("Parade leader", "The leader says, “We only need green and gold stripes.” You can describe the stripes instead. Nobody’s details need to go in.",
         ["The leader holds up the team colours.", "You can picture the stripes."]),
-      hmm("Design help (in the drawing tool)", "That takes you back to the tool asking for the list. Who knows your team?",
+      hmm("Design help", "That takes you back to the tool asking for the list. Who knows your team?",
         ["The tool asks for the file again.", "Close it and ask someone on your team."]),
     ],
   },
@@ -51,13 +52,14 @@ const WEEK_LATER: Step[] = [
   },
   {
     kind: "contacts",
+    known: "Already in the phone before today: Puppet theatre.",
     ...help.organiser,
     title: "Who could help with the roar?",
     lead: "Choose where your grown-up asks about sounds for the show.",
     contacts: [
-      hmm("Voice upload help (in the app)", "That’s the same app asking for a recording. Who else knows the show?",
+      hmm("Voice upload help", "That’s the same app asking for a recording. Who else knows the show?",
         ["The app asks for a clip again.", "Ask someone who makes sound effects instead."]),
-      ok("Puppet theatre (already saved)", "The theatre says, “We make our roar with a drum and a cardboard tube.” You can try that together without uploading a voice.",
+      ok("Puppet theatre", "The theatre says, “We make our roar with a drum and a cardboard tube.” You can try that together without uploading a voice.",
         ["The theatre team lets you hear a roar.", "You can try making one too."]),
     ],
   },
@@ -148,11 +150,12 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        known: "Already in the phone before today: Team captain I know from school.",
         ...help.organiser,
         title: "What’s the brief?",
         lead: "Who do you ask about the sticker design?",
         contacts: [
-          ok("Team captain I know from school (already saved)", "The captain says, “We just need our purple penguin doing a victory dance.” You can draw that without using the chat.",
+          ok("Team captain I know from school", "The captain says, “We just need our purple penguin doing a victory dance.” You can draw that without using the chat.",
             ["The captain has an idea for a mascot.", "You can sketch it without quoting anyone."]),
           hmm("Sticker studio help line", "The tool can explain what it accepts. Who knows what your team asked for?",
             ["The studio asks for messages again.", "Ask someone on the team instead."]),
@@ -245,13 +248,14 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        known: "Already in the phone before today: Auntie Rae.",
         ...help.organiser,
         title: "Where does the hunt end?",
         lead: "Which contact can tell you what the last clue needs to point to?",
         contacts: [
           hmm("Puzzle tips number on the generator", "That service doesn’t know the family plan.",
             ["The generator asks for a picture again.", "Ask someone outside the tool."]),
-          ok("Auntie Rae (already saved)", "Rae says, “I’m hiding the prize in a striped sock.” Write a riddle about a pair with one missing. No street details needed.",
+          ok("Auntie Rae", "Rae says, “I’m hiding the prize in a striped sock.” Write a riddle about a pair with one missing. No street details needed.",
             ["Rae starts a riddle with you.", "You can finish it without any photos."]),
         ],
       },
@@ -286,13 +290,14 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        known: "Already in the phone before today: Duty manager.",
         ...help.organiser,
         title: "How are swaps handled?",
         lead: "Who can confirm the process at your centre?",
         contacts: [
           hmm("Planner support number on the upload page", "They don’t set your workplace rules.",
             ["Support talks you through an upload.", "Stop there and ask your manager about cover."]),
-          ok("Duty manager (already saved)", "The manager says, “Put your shift on our internal cover board. I’ll handle the replies.” The rota stays at work.",
+          ok("Duty manager", "The manager says, “Put your shift on our internal cover board. I’ll handle the replies.” The rota stays at work.",
             ["Your manager checks the shift.", "You can discuss cover without sending the file."]),
         ],
       },
@@ -386,11 +391,12 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        known: "Already in the phone before today: Placement coordinator.",
         ...help.organiser,
         title: "What evidence do you need?",
         lead: "Who can tell you what the placement panel wants?",
         contacts: [
-          ok("Placement coordinator (already saved)", "The coordinator says, “We only want your own description of the design process. Leave client details out.” Use a general description of the project.",
+          ok("Placement coordinator", "The coordinator says, “We only want your own description of the design process. Leave client details out.” Use a general description of the project.",
             ["The coordinator listens to your idea.", "You can agree how to describe the work."]),
           hmm("Portfolio builder sales desk", "They can describe the tool. The panel decides what belongs in your application.",
             ["The sales desk asks to see the invoice.", "Keep it private and ask your placement contact."]),
