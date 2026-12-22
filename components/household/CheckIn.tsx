@@ -101,8 +101,8 @@ export function CheckIn({ map, plan, today, save, onEdit, onConfirmed }: {
   }
 
   return <section className={`${styles.glass} ${state.due ? styles.tinted : ""}`} aria-labelledby="check-in">
-    <h2 tabIndex={-1} id="check-in" className={styles.h2}>{state.due ? (yearly ? Y.due : "Time for your family check-in") : (showSteps ? yearly : yearlyNext) ? Y.heading : "Family check-in"}</h2>
-    {fuller && <p role="status" className={styles.small} style={{ marginTop: 0 }}>{finished}</p>}
+    <h2 tabIndex={-1} id="check-in" className={styles.h2}>{state.due ? (yearly ? Y.due : "Time for your family check-in") : (showSteps ? yearly : yearlyNext && !finished) ? Y.heading : "Family check-in"}</h2>
+    {fuller && <p role="status" className={styles.small} style={{ marginTop: 0 }}>{finished}{finished && yearlyNext && ` ${Y.next}`}</p>}
     {!showSteps ? <>
       {ageGroups}
       {!finished && <p style={{ marginTop: 0 }}>
