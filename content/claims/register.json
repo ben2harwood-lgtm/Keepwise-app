@@ -11075,7 +11075,7 @@
     },
     {
       "id": "CLM-5316",
-      "wording": "Your question",
+      "wording": "Type your question here",
       "sources": ["lib/ask/copy.ts"],
       "surfaces": ["/ask"],
       "kind": "boundary",
