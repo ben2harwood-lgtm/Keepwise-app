@@ -4,7 +4,6 @@
  * 22 Dec 2026: /mnt/project-files/gemini-384-fixes-2026-12-22.md.
  */
 import "fake-indexeddb/auto";
-import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { sliceReaders } from "../../features/_shell/generated-state";
 import { getMemberSchema } from "../../lib/member/content";
@@ -101,11 +100,8 @@ describe("states of the child-details flow", () => {
   it("S3 restored, before the first download: no prompt, and the restore form warns the plan here is replaced", async () => {
     const { detailsWaiting } = await import("../../lib/sync/client");
     await enrolled(withSpend, plain, { base: null });
+    // The restore form's warning is checked on the rendered page: tests/sync/sharing-agree-browser.mjs (S3).
     expect(await detailsWaiting(schema)).toBe(false);
-    const app = readFileSync("components/sync/SharingApp.tsx", "utf8");
-    const form = app.slice(app.indexOf("function RestoreForm"), app.indexOf("export function SharingOff"));
-    expect(form).toContain("The household’s plan then replaces any household plan in this browser.");
-    expect(form).toContain('<a href="/library/household">Download a copy first</a> if you want to keep yours.');
   });
 
   it("S3b restoring while the list is shown records the agreement, as starting and joining do", async () => {
@@ -159,7 +155,7 @@ describe("states of the child-details flow", () => {
     expect(await detailsWaiting(schema)).toBe(true);
     await expect(syncNow(schema)).rejects.toThrow("new_details");
     expect(sent()).not.toContain("put");
-    await expect(agreeToNewDetails(schema)).resolves.toMatchObject({ kind: "synced" });
+    await expect(agreeToNewDetails(schema)).resolves.toMatchObject({ confirmed: true, status: { kind: "synced" } });
     expect(sent()).toContain("put");
     expect((await loadDevice())?.details).toBe(1);
   });
@@ -177,22 +173,21 @@ describe("states of the child-details flow", () => {
     const { agreeToNewDetails, syncNow } = await import("../../lib/sync/client");
     await enrolled(withSpend, plain, { details: 1 });
     await expect(syncNow(schema)).rejects.toThrow("new_details");
-    await expect(agreeToNewDetails(schema)).rejects.toThrow("new_details");
+    await expect(agreeToNewDetails(schema)).resolves.toMatchObject({ confirmed: false });
     expect(sent()).not.toContain("put");
   });
 
   it("S10 removed from the household meanwhile: agreeing saves nothing and reports removed, not success", async () => {
     const { agreeToNewDetails, loadDevice } = await import("../../lib/sync/client");
     await enrolled(withSpend, plain, { details: 0 }, { status: "none" });
-    await expect(agreeToNewDetails(schema)).resolves.toMatchObject({ kind: "removed" });
+    // The screen shows the removed state, and the "couldn't confirm" line above it (tests/sync/sharing-agree-browser.mjs).
+    await expect(agreeToNewDetails(schema)).resolves.toEqual({ confirmed: false, status: { kind: "removed" } });
     expect((await loadDevice())?.details).toBe(0);
-    const app = readFileSync("components/sync/SharingApp.tsx", "utf8");
-    expect(app).toContain('if ((await agreeToNewDetails(schema)).kind === "synced") setMessage("The new details are now on the shared plan.");');
   });
 
-  it("S11 sharing stopped on this browser (no record): agreeing refuses", async () => {
+  it("S11 sharing stopped on this browser (no record): nothing is sent, the page shows sharing off, nothing confirmed", async () => {
     const { agreeToNewDetails } = await import("../../lib/sync/client");
-    await expect(agreeToNewDetails(schema)).rejects.toThrow("not_sharing");
+    await expect(agreeToNewDetails(schema)).resolves.toEqual({ confirmed: false, status: { kind: "off" } });
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 
@@ -201,7 +196,7 @@ describe("states of the child-details flow", () => {
     await enrolled(withSpend, plain, { details: 0 });
     const working = fetchSpy.getMockImplementation()!;
     fetchSpy.mockImplementation(async () => { throw new TypeError("offline"); });
-    await expect(agreeToNewDetails(schema)).rejects.toThrow();
+    await expect(agreeToNewDetails(schema)).rejects.toThrow("agree_unconfirmed");
     expect((await loadDevice())?.details).toBe(0);
     fetchSpy.mockImplementation(working);
     await expect(syncNow(schema)).rejects.toThrow("new_details");
@@ -217,10 +212,9 @@ describe("states of the child-details flow", () => {
     });
     await expect(agreeToNewDetails(schema)).rejects.toThrow("agree_unconfirmed");
     expect((await loadDevice())?.details).toBe(0);
-    expect(readFileSync("components/sync/SharingApp.tsx", "utf8")).toContain('agree_unconfirmed: "We couldn’t confirm whether the new details reached the shared plan, so they may already be there."');
   });
 
-  it("S12c the server refused the write (ok: false), then the retry failed before sending: says nothing was sent", async () => {
+  it("S12c the server refused the write (ok: false), then the retry failed: “couldn’t confirm”, never “nothing was sent”", async () => {
     const { agreeToNewDetails, loadDevice } = await import("../../lib/sync/client");
     await enrolled(withSpend, plain, { details: 0 });
     const working = fetchSpy.getMockImplementation()!;
@@ -231,35 +225,70 @@ describe("states of the child-details flow", () => {
       if (action === "state" && ++states > 1) throw new TypeError("offline");
       return working(url, init);
     });
-    const error = await agreeToNewDetails(schema).catch((e: Error) => e);
-    expect(error).toBeInstanceOf(Error);
-    expect((error as Error).message).not.toBe("agree_unconfirmed");
+    await expect(agreeToNewDetails(schema)).rejects.toThrow("agree_unconfirmed");
     expect((await loadDevice())?.details).toBe(0);
   });
 
-  it("S12d the server refused with an error (rate limit): that error, not “may already be there”", async () => {
+  it("S12d the server refused with an error (rate limit): still only “couldn’t confirm”", async () => {
     const { agreeToNewDetails } = await import("../../lib/sync/client");
     await enrolled(withSpend, plain, { details: 0 });
     const working = fetchSpy.getMockImplementation()!;
     fetchSpy.mockImplementation(async (url: unknown, init?: { body?: string }) =>
       JSON.parse(init?.body ?? "{}").action === "put" ? new Response(JSON.stringify({ error: "sync_slow_down" }), { status: 429 }) : working(url, init));
-    await expect(agreeToNewDetails(schema)).rejects.toThrow("sync_slow_down");
+    await expect(agreeToNewDetails(schema)).rejects.toThrow("agree_unconfirmed");
   });
 
-  it("S12e stopped in another tab just after the sync went through: reports the sync, records nothing", async () => {
+  it("S12e stopped in another tab just after the sync went through: sharing off, “couldn’t confirm”, nothing recorded", async () => {
     const { agreeToNewDetails, loadDevice } = await import("../../lib/sync/client");
     await enrolled(withSpend, plain, { details: 0 });
-    // The record goes (another tab stopped) at the moment the agreement would be written.
-    const put = IDBObjectStore.prototype.put;
-    const spy = vi.spyOn(IDBObjectStore.prototype, "put").mockImplementation(function (this: IDBObjectStore, value: unknown, key?: IDBValidKey) {
-      if ((value as { details?: number }).details === 1) return this.delete(key ?? "me") as unknown as IDBRequest<IDBValidKey>;
-      return put.call(this, value, key);
+    // Writes to this browser's record after the plan went out: the sync's own (accepting the result, which also
+    // finishes it here), then the agreement's. Another tab stops sharing just as the agreement's write reads the record,
+    // so updateDevice itself finds no record and refuses with not_sharing (its transaction aborts, keeping details 0).
+    const get = IDBObjectStore.prototype.get;
+    let writes = 0; let stoppedAt = 0;
+    const spy = vi.spyOn(IDBObjectStore.prototype, "get").mockImplementation(function (this: IDBObjectStore, key: IDBValidKey | IDBKeyRange) {
+      if (this.transaction.mode === "readwrite" && sent().includes("put") && ++writes === 2) { stoppedAt = writes; this.delete("me"); }
+      return get.call(this, key);
     });
     try {
-      await expect(agreeToNewDetails(schema)).resolves.toMatchObject({ kind: "synced" });
+      const result = await agreeToNewDetails(schema);
+      expect(result).toEqual({ confirmed: false, status: { kind: "off" } });
       expect(sent()).toContain("put");
-      expect(await loadDevice()).toBeUndefined();
+      // The second write was the last one: the sync had finished, and only the agreement's write was refused.
+      expect([stoppedAt, writes]).toEqual([2, 2]);
+      expect((await loadDevice())?.details).toBe(0);
     } finally { spy.mockRestore(); }
+  });
+
+  it("S12k a write was stored, then the browser turned out removed: the removed state and “couldn’t confirm”", async () => {
+    const { agreeToNewDetails, loadDevice } = await import("../../lib/sync/client");
+    await enrolled(withSpend, plain, { details: 0 });
+    const working = fetchSpy.getMockImplementation()!;
+    let puts = 0;
+    fetchSpy.mockImplementation(async (url: unknown, init?: { body?: string }) => {
+      const action = JSON.parse(init?.body ?? "{}").action;
+      if (action === "state" && puts > 0) return new Response(JSON.stringify({ status: "none" }), { status: 200 });
+      if (action !== "put") return working(url, init);
+      puts += 1;
+      // Stored, but another tab moves this browser's record on meanwhile, so the result can't be accepted here.
+      const record = await getRecord() as { base: unknown; version: number };
+      await putRecord({ ...record, base: { map: splitHousehold(addPerson(map, "older", "2026-12-09"))[0], marks: empty } });
+      return new Response(JSON.stringify({ ok: true, version: 3 }), { status: 200 });
+    });
+    await expect(agreeToNewDetails(schema)).resolves.toEqual({ confirmed: false, status: { kind: "removed" } });
+    expect(puts).toBe(1);
+    expect((await loadDevice())?.details).toBe(0);
+  });
+
+  it("S12l a server error (5xx, even with a code) or an unnamed error is “unavailable”, never a refusal", async () => {
+    const { syncNow } = await import("../../lib/sync/client");
+    await enrolled(plain, plain, { details: 1 });
+    for (const [status, body] of [[502, { error: "gateway_timeout" }], [500, { error: "sync_slow_down" }], [400, { error: "" }], [503, {}]] as const) {
+      fetchSpy.mockResolvedValueOnce(new Response(JSON.stringify(body), { status }));
+      await expect(syncNow(schema)).rejects.toThrow("sync_unavailable");
+    }
+    fetchSpy.mockResolvedValueOnce(new Response(JSON.stringify({ error: "sync_slow_down" }), { status: 429 }));
+    await expect(syncNow(schema)).rejects.toThrow("sync_slow_down");
   });
 
   it("S12f a write was stored, the next attempt was refused, then it failed: “couldn’t confirm”, never “nothing was sent”", async () => {
@@ -307,7 +336,7 @@ describe("states of the child-details flow", () => {
     } finally { spy.mockRestore(); }
   });
 
-  it("S12i the rotation path: a clear refusal and nothing else says the refusal; an unreadable answer says “couldn’t confirm”", async () => {
+  it("S12i the rotation path: a refusal and a lost answer both say “couldn’t confirm”", async () => {
     const { agreeToNewDetails } = await import("../../lib/sync/client");
     const rotating = ((device: string, publicKey: string) => ({ rotate: true,
       devices: [{ id: device, adultId: "a1", status: "active", publicKey, label: "This browser", addedAt: "2026-12-01" }] })) as never;
@@ -315,7 +344,7 @@ describe("states of the child-details flow", () => {
     let working = fetchSpy.getMockImplementation()!;
     fetchSpy.mockImplementation(async (url: unknown, init?: { body?: string }) =>
       JSON.parse(init?.body ?? "{}").action === "rotate" ? new Response(JSON.stringify({ error: "sync_slow_down" }), { status: 429 }) : working(url, init));
-    await expect(agreeToNewDetails(schema)).rejects.toThrow("sync_slow_down");
+    await expect(agreeToNewDetails(schema)).rejects.toThrow("agree_unconfirmed");
     await new Promise((r) => { const d = indexedDB.deleteDatabase("keepwise-sync"); d.onsuccess = r; d.onerror = r; });
     await enrolled(withSpend, plain, { details: 0 }, rotating);
     working = fetchSpy.getMockImplementation()!;
@@ -330,16 +359,16 @@ describe("states of the child-details flow", () => {
     const { agreeToNewDetails, loadDevice } = await import("../../lib/sync/client");
     await enrolled(withSpend, plain, { details: 0 }, ((device: string, publicKey: string) => ({ rotate: true,
       devices: [{ id: device, adultId: "a1", status: "active", publicKey, label: "This browser", addedAt: "2026-12-01" }] })) as never);
-    await expect(agreeToNewDetails(schema)).resolves.toMatchObject({ kind: "synced" });
+    await expect(agreeToNewDetails(schema)).resolves.toMatchObject({ confirmed: true, status: { kind: "synced" } });
     expect(sent()).toContain("rotate");
     expect(sent()).not.toContain("put");
     expect((await loadDevice())?.details).toBe(1);
   });
 
-  it("S13 plan cleared here while still sharing: agreeing sends nothing and saves nothing", async () => {
+  it("S13 plan cleared here while still sharing: agreeing sends nothing and saves nothing (and still only “couldn’t confirm”)", async () => {
     const { agreeToNewDetails, loadDevice } = await import("../../lib/sync/client");
     await enrolled(withSpend, plain, { details: 0, cleared: true });
-    await expect(agreeToNewDetails(schema)).rejects.toThrow("cleared_here");
+    await expect(agreeToNewDetails(schema)).rejects.toThrow("agree_unconfirmed");
     expect((await loadDevice())?.details).toBe(0);
     expect(sent()).not.toContain("put");
   });

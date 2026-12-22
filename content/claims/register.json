@@ -36401,7 +36401,7 @@
     },
     {
       "id": "CLM-7826",
-      "wording": "This browser has new child details that weren’t on the list when sharing started, so nothing was sent. Read what’s new on this page first.",
+      "wording": "This browser has new child details that weren’t on the list when sharing started, so they weren’t sent. Read what’s new on this page first.",
       "sources": [
         "components/sync/SharingApp.tsx"
       ],
@@ -36417,7 +36417,7 @@
     },
     {
       "id": "CLM-7827",
-      "wording": "This browser has new child details to share that weren’t on the list when sharing started, so nothing was sent. Open Sharing to read what’s new.",
+      "wording": "This browser has new child details to share that weren’t on the list when sharing started, so they weren’t sent. Open Sharing to read what’s new.",
       "sources": [
         "components/sync/HouseholdSync.tsx"
       ],
@@ -36539,6 +36539,22 @@
       "kind": "privacy",
       "evidence": "lib/sync/client.ts agreeToNewDetails (agree_unconfirmed once the plan has gone out and the reply was lost or sharing stopped meanwhile); tests/sync/details-states.test.ts S12b.",
       "scope": "Sharing screen, after pressing Share these details. Shown only once sharing is open, which needs every row in the notice group approved.",
+      "owner": "KW-352/notice",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-3853",
+      "wording": "We couldn’t reach sharing just now, so we can’t confirm whether anything changed. Use Check again before you try a second time.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "components/sync/SharingApp.tsx say(): the line for any failure without its own message. A request may have reached the server before its reply was lost, so the line doesn't say nothing was sent or changed.",
+      "scope": "Sharing screen, after an action or a check fails without a more specific message. Shown only once sharing is open, which needs every row in the notice group approved.",
       "owner": "KW-352/notice",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."

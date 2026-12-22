@@ -42,22 +42,23 @@ const PROBLEMS: Record<string, string> = {
   household_full: "This household is full (6 adults or 12 browsers).",
   request_changed: "That request changed. Nothing was approved. Check the code again.",
   sign_in_required: "Please sign in again. You can still stop sharing on this browser below.",
-  rollback: "The shared plan looked older than the copy here, so nothing was changed. Try again later.",
+  rollback: "The shared plan looked older than the copy here, so this browser didn’t use it. Try again later.",
   key_unverified: "This browser couldn’t check the household’s new key, so it didn’t use it. Ask an adult in the household to remove this browser, then join again.",
   not_on_roster: "This browser isn’t on the household’s own list of approved browsers. Ask an adult to remove it, then join again.",
   use_leave: "To take this browser or your own account out, use Stop sharing below.",
-  cleared_here: "The plan was cleared in this browser, so nothing is sent or brought back. Stop sharing below to finish, or join again later.",
+  cleared_here: "The plan was cleared in this browser, so nothing more is sent or brought back. Stop sharing below to finish, or join again later.",
   clear_incomplete: "The plan was cleared in this browser, but a copy that had just arrived couldn’t be removed, so it may still be here. Nothing more is sent or brought back. Use “Clear only the household map” or “Clear everything saved in this browser” on the Household page again, then stop sharing below.",
-  wrong_household: "This browser’s sharing record doesn’t match the household, so nothing was sent. Stop sharing below, then join again.",
-  not_sharing: "Sharing was stopped on this browser, so nothing was sent.",
+  wrong_household: "This browser’s sharing record doesn’t match the household. Stop sharing below, then join again.",
+  not_sharing: "Sharing was stopped on this browser, or was being stopped, while this ran, so it didn’t finish. Check below whether this browser still shares.",
   agree_unconfirmed: "We couldn’t confirm whether the new details reached the shared plan, so they may already be there.",
 };
 /** Said only once the "notice" wording is approved; before that the general line stands in. */
-const NEW_DETAILS = "This browser has new child details that weren’t on the list when sharing started, so nothing was sent. Read what’s new on this page first.";
+const NEW_DETAILS = "This browser has new child details that weren’t on the list when sharing started, so they weren’t sent. Read what’s new on this page first.";
 const say = (error: unknown) => {
   const code = error instanceof SyncProblem ? error.message : "";
   if (code === "new_details" && detailsListed()) return NEW_DETAILS;
-  return PROBLEMS[code] ?? "Sharing couldn’t be reached. Nothing was sent and nothing in this browser was changed.";
+  // A request may have reached the server before its reply was lost: never "nothing was sent" without proof.
+  return PROBLEMS[code] ?? "We couldn’t reach sharing just now, so we can’t confirm whether anything changed. Use Check again before you try a second time.";
 };
 /** The line on the newer child details (lib/sync/details.ts), in every list of what the other adults see. */
 const CHILD_DETAILS = "For each child: when their age band was last confirmed, where their phone charges and when it was last replaced, the school’s AI and device rules, spending rules, and whether they live across two homes.";
@@ -152,14 +153,19 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
   // Newer child details held back on this browser until its adult has read the line (lib/sync/details.ts).
   const [detailsHeld, setDetailsHeld] = useState(false);
 
-  /** Look only. Never sends this browser's edits. */
-  const look = useCallback(async () => {
+  /**
+   * Look only. Never sends this browser's edits. `known` is a status an action has just returned: it is used as it is,
+   * with no second request that could fail. After an action that worked (`kept`), a failed look never replaces what
+   * the action said: the screen empties and offers Check again instead.
+   */
+  const look = useCallback(async (known?: SyncStatus, kept = false) => {
     // A record that can't be read may still be a household's: keep Stop on screen rather than hide it.
     let unreadable = false;
     const me = await loadDevice().catch(() => { unreadable = true; return undefined; });
     setEnrolled(!!me || unreadable);
     if (!signedIn) { setStatus(me ? null : { kind: "off" }); return; }
-    try { setStatus(await peekNow()); } catch (error) { setMessage(say(error)); setStatus(null); }
+    if (known) setStatus(known);
+    else try { setStatus(await peekNow()); } catch (error) { setMessage((said) => kept && said ? said : say(error)); setStatus(null); }
     setDetailsHeld(detailsListed() && await detailsWaiting(schema).catch(() => false));
   }, [signedIn, schema]);
   useEffect(() => {
@@ -176,10 +182,12 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
       .then((pairs) => setCodes(Object.fromEntries(pairs)));
   }, [status]);
 
-  async function act(work: () => Promise<void>, done?: string) {
+  /** An action, then a look. The action may say what happened itself (setMessage) and return the status it ended on. */
+  async function act(work: () => Promise<SyncStatus | void>, done?: string) {
     setBusy(true); setMessage("");
-    try { await work(); if (done) setMessage(done); await look(); }
-    catch (error) { setMessage(say(error)); }
+    let worked = false;
+    try { const known = await work(); worked = true; if (done) setMessage(done); await look(known ?? undefined, true); }
+    catch (error) { if (!worked) setMessage(say(error)); }
     finally { setBusy(false); }
   }
   const button = (primary = false) => `button ${primary ? "button-primary" : "button-secondary"} ${styles.button}`;
@@ -278,8 +286,11 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
         <p className={styles.small}>If you’d rather not share the school rules, spending rules or two-homes choices, set them back to “Not answered yet” or “One home” on the Household page.</p>
         <div className={styles.actions}>
           <button type="button" className={button(true)} disabled={busy} onClick={() => act(async () => {
-            // Removed or stopped meanwhile: nothing was sent, and the page below shows what happened instead.
-            if ((await agreeToNewDetails(schema)).kind === "synced") setMessage("The new details are now on the shared plan.");
+            // Anything short of a confirmed success says it couldn't confirm, with whatever state the page ended in
+            // (removed, stopped) shown below it: a write may have gone out first.
+            const { status: ended, confirmed } = await agreeToNewDetails(schema);
+            setMessage(confirmed ? "The new details are now on the shared plan." : PROBLEMS.agree_unconfirmed);
+            return ended;
           })}>Share these details</button>
         </div>
       </section>}
@@ -349,7 +360,10 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
             const result = await syncNow(schema);
             const notes = result.kind === "synced" ? result.notices.map(noticeText) : [];
             setNotes(notes);
-          }, "This browser’s plan and the shared plan are now the same.")}>Send and get changes now</button>
+            // Said only if it ended synced; the page then shows the status this sync ended on, with no second request.
+            if (result.kind === "synced") setMessage("This browser’s plan and the shared plan are now the same.");
+            return result;
+          })}>Send and get changes now</button>
         </div>
         {invite && <div>
           <h3 className={styles.h3}>Send this link to one adult</h3>
@@ -362,6 +376,9 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
       <ViewerChoice status={status} busy={busy} onChoose={(viewer) => act(() => setViewer(viewer), "Saved on this browser.")} />
     </>}
 
+    {status === null && signedIn && !stopped && <div className={styles.actions}>
+      <button type="button" className={button()} disabled={busy} onClick={() => act(async () => undefined)}>Check again</button>
+    </div>}
     {stopPanel}
     <HelpIfWorried />
     <p role="status" aria-live="polite" className={styles.small}>{message}</p>

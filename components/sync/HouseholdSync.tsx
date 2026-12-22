@@ -17,13 +17,13 @@ import styles from "./sharing.module.css";
  * Anything else (offline, server busy) is temporary.
  */
 const LASTING: Record<string, string> = {
-  cleared_here: "You cleared the plan in this browser, but this browser still shares it, so nothing was sent or brought back. To keep it cleared here, stop sharing on this browser. ",
+  cleared_here: "You cleared the plan in this browser, but this browser still shares it, so nothing more is sent or brought back. To keep it cleared here, stop sharing on this browser. ",
   clear_incomplete: "You cleared the plan in this browser, but a copy that had just arrived couldn’t be removed, so it may still be here. Nothing more is sent or brought back. Clear it again, then stop sharing on this browser. ",
   sign_in_required: "Please sign in again to keep sharing. Changes stay in this browser until you do. ",
   key_unverified: "This browser couldn’t check the household’s new key, so it stopped sending changes. Ask an adult in the household to remove this browser, then join again. ",
   not_on_roster: "This browser isn’t on the household’s list of approved browsers, so it stopped sending changes. Ask an adult to remove it, then join again. ",
-  rollback: "The shared plan looked older than the copy here, so nothing was changed or sent. ",
-  wrong_household: "This browser’s sharing record doesn’t match the household, so nothing was sent. Stop sharing here, then join again. ",
+  rollback: "The shared plan looked older than the copy here, so this browser didn’t use it. Your changes are kept in this browser. ",
+  wrong_household: "This browser’s sharing record doesn’t match the household. Stop sharing here, then join again. ",
 };
 
 export function HouseholdSync({ baseSchema, enabled }: { baseSchema: MemberSchema; enabled: boolean }) {
@@ -88,7 +88,7 @@ export function HouseholdSync({ baseSchema, enabled }: { baseSchema: MemberSchem
     {notes.map((note) => <p key={note} className={styles.small}>{note}</p>)}
     <button type="button" className={styles.linkButton} onClick={() => setNotes([])}>OK, hide this</button>
   </div>}<p className={styles.small} role="status" aria-live="polite">
-    {failed === "new_details" && detailsListed() ? "This browser has new child details to share that weren’t on the list when sharing started, so nothing was sent. Open Sharing to read what’s new. "
+    {failed === "new_details" && detailsListed() ? "This browser has new child details to share that weren’t on the list when sharing started, so they weren’t sent. Open Sharing to read what’s new. "
       : failed !== null ? LASTING[failed] ?? "Couldn’t reach the shared plan just now. Sharing is still on: your changes are kept here and will be sent next time. "
       : synced ? adults <= 1 ? `Sharing is on (${browsers}). No other adults have joined yet. Changes here are sent automatically. `
       : `Shared with ${adults === 2 ? "1 other adult" : `${adults - 1} other adults`} (${browsers} in all). Changes here are sent automatically. `

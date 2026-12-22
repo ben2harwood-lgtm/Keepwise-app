@@ -97,10 +97,11 @@ describe("a browser that shares before the details were listed", () => {
     expect(puts()).toBe(0);
     const member = readMember(schema);
     expect(member.version === 2 && member.slices[SLICE]).toEqual(withSpend);
-    // The line isn't approved yet, so there is nothing to agree to.
-    await expect(agreeToNewDetails(schema)).rejects.toThrow("new_details");
+    // The line isn't approved yet, so there is nothing to agree to: nothing goes, and nothing is confirmed.
+    await expect(agreeToNewDetails(schema)).resolves.toMatchObject({ confirmed: false });
+    expect(puts()).toBe(0);
     vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "notice");
-    await expect(agreeToNewDetails(schema)).resolves.toMatchObject({ kind: "synced" });
+    await expect(agreeToNewDetails(schema)).resolves.toMatchObject({ confirmed: true, status: { kind: "synced" } });
     expect(puts()).toBe(1);
     expect((await loadDevice())?.details).toBe(1);
   });
