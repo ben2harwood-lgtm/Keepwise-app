@@ -125,13 +125,15 @@ describe("the new components store and send nothing", () => {
 });
 
 describe("/code-word call-back lines", () => {
-  const bank = "Use a different phone if you can. Call your bank on the number on your card or statement, or dial 159 yourself.";
+  const recall = "Hang up. Use a different phone if you can, and call that person back on a number you already have.";
+  const easyCall = "Use a different phone if you can, and call them back on a number you already have.";
   const landline = "If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to the scammer.";
-  it("uses the approved emergency-page lines, word for word, after hanging up", () => {
+  it("tells people to call the person back, not the bank, then gives the approved landline line word for word", () => {
     const t = text(pages["/code-word"]);
-    expect(t).toContain(`Hang up. ${bank} ${landline}`);
+    expect(t).toContain(`${recall} ${landline}`);
     const easy = text(pages["/code-word"].split('id="easy-read"')[1]);
-    expect(easy.indexOf("Hang up.")).toBeLessThan(easy.indexOf(bank));
-    expect(easy.indexOf(bank)).toBeLessThan(easy.indexOf(landline));
+    expect(easy.indexOf("Hang up.")).toBeLessThan(easy.indexOf(easyCall));
+    expect(easy.indexOf(easyCall)).toBeLessThan(easy.indexOf(landline));
+    expect(text(pages["/code-word"])).not.toMatch(/dial 159 yourself/);
   });
 });

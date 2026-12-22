@@ -48,7 +48,7 @@ export default function CodeWordPage() {
           <RecallPrompt
             title="Before you start"
             question="A voice you know rings in a panic and asks for money. What is your first move? Say it out loud, then check."
-            answer="Hang up. Use a different phone if you can. Call your bank on the number on your card or statement, or dial 159 yourself. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to the scammer. If you don't know what to do yet, that's fine. The next steps show you."
+            answer="Hang up. Use a different phone if you can, and call that person back on a number you already have. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to the scammer. If you don't know what to do yet, that's fine. The next steps show you."
           />
 
           <CodeWordBuilder />
@@ -124,7 +124,7 @@ export default function CodeWordPage() {
               <li>So we have one rule that matters more.</li>
               <li>If a call asks for money in a rush: stop.</li>
               <li>Hang up.</li>
-              <li>Use a different phone if you can. Call your bank on the number on your card or statement, or dial 159 yourself.</li>
+              <li>Use a different phone if you can, and call them back on a number you already have.</li>
               <li>If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to the scammer.</li>
               <li>Pick two odd words together, face to face.</li>
               <li>Do not write the words down. Do not text them.</li>
