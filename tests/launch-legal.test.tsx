@@ -439,10 +439,11 @@ it("holds the two deletion disclosures pending approval and renders the register
   const current = text((await notices()).privacy);
   for (const c of copy) expect(current.includes(c.wording)).toBe(c.status === "approved");
   vi.resetModules();
-  vi.doMock("../content/claims/register.json", () => ({
-    claims: claims.map(c => ids.includes(c.id) ? { ...c, status: "approved" } : c),
+  const slim = (await import("../lib/trust/claims-slim.generated.json")).claims;
+  vi.doMock("../lib/trust/claims-slim.generated.json", () => ({
+    claims: slim.map(c => ids.includes(c.id) ? { ...c, status: "approved" } : c),
   }));
-  onTestFinished(() => vi.doUnmock("../content/claims/register.json"));
+  onTestFinished(() => vi.doUnmock("../lib/trust/claims-slim.generated.json"));
   const approved = text((await notices()).privacy);
   for (const c of copy) expect(approved).toContain(c.wording);
 });
