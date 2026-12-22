@@ -6,6 +6,7 @@ import { useMember } from "../../lib/member/browser";
 import type { MemberSchema } from "../../lib/member/types";
 import { AGE_BAND_LABELS, DEVICES, SPEND_RULES } from "../../lib/household/catalogue";
 import { allActions, buildPlan, checkInState, nextReview, type Pillar } from "../../lib/household/plan";
+import { TIMES_STEP, stepId, todaySteps } from "../../lib/household/today";
 import { modeLabel, modeOf, nightOf } from "../../lib/household/routine";
 import { DEVICE_STATE_WORDS, deviceStatuses, uncoveredDevices } from "../../lib/household/device-status";
 import { personLabel, type HouseholdMap, type PersonId } from "../../lib/household/state";
@@ -23,16 +24,28 @@ const home = "/library/household";
 const longDay = (day: string) => new Date(day + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const shortDay = (day: string) => new Date(day + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
 
-export function HouseholdGlance({ baseSchema, childCard = false }: { baseSchema: MemberSchema; childCard?: boolean }) {
+/**
+ * Slots for features that open separately (each passes its part only once its own feature is open):
+ * - `problem`: Something's happened (features/something-happened/open.ts, openProblem(today)): a kept problem that
+ *   isn't finished, and the day of its next step (null: now). Today never names the problem or the step.
+ * - `updates`: the family updates line, after "This week". Hidden whenever the problem line shows.
+ */
+export interface TodaySlots {
+  problem?: { on: string | null } | null;
+  updates?: ReactNode;
+}
+export const PROBLEM_HREF = "/library/x/something-happened";
+
+export function HouseholdGlance({ baseSchema, childCard = false, problem, updates }: { baseSchema: MemberSchema; childCard?: boolean } & TodaySlots) {
   if (!servedPath(home)) return null;
   // Keep the original, non-personalised route available during editorial review.
   if (!approved("dashboard")) return <section data-household-entry className={`kw-glass ${styles.glance}`}>
     <NextLink className="button button-primary" href={home}>Open your household</NextLink>
   </section>;
-  return <SavedGlance baseSchema={baseSchema} childCard={childCard} />;
+  return <SavedGlance baseSchema={baseSchema} childCard={childCard} problem={problem} updates={updates} />;
 }
 
-function SavedGlance({ baseSchema, childCard }: { baseSchema: MemberSchema; childCard: boolean }) {
+function SavedGlance({ baseSchema, childCard, problem, updates }: { baseSchema: MemberSchema; childCard: boolean } & TodaySlots) {
   const schema = useMemo(() => ({ ...baseSchema, sliceReaders }), [baseSchema]);
   const member = useMember(schema);
   const here = useSharingHere(true);
@@ -40,9 +53,10 @@ function SavedGlance({ baseSchema, childCard }: { baseSchema: MemberSchema; chil
   const today = useLocalDay();
   const slices = member.state.version === 2 ? member.state.slices : {};
   const academy = (slices[ACADEMY_SLICE] === undefined ? null : readAcademyProgress(slices[ACADEMY_SLICE])) ?? EMPTY_ACADEMY;
-  if (display.view === "map") return <Glance map={display.map} viewer={display.viewer} childCard={childCard} today={today} academy={academy} />;
-  return <section className={`kw-glass ${styles.glance}`} data-household-entry aria-busy={!here.loaded || !member.ready}>
-    <h2>Your household</h2>
+  if (display.view === "map") return <Glance map={display.map} viewer={display.viewer} childCard={childCard} today={today} academy={academy}
+    lessons={member.state.lessons} problem={problem} updates={updates} />;
+  return <section className={`kw-glass ${styles.glance}`} data-household-entry aria-busy={!here.loaded || !member.ready} aria-labelledby="household-entry">
+    <h2 id="household-entry">Your household</h2>
     {display.view === "empty" ? <>
       <p>Start with one person, choose a concern and add their devices. You can add other people later.</p>
       <NextLink href={home}>{approved("times") ? "Create a map to set phone times" : "Open your household"}</NextLink>
@@ -71,19 +85,28 @@ function StepIcon({ pillar }: { pillar: Pillar }) {
   return <span className={styles.stepIcon} data-pillar={pillar} aria-hidden="true"><svg viewBox="0 0 24 24">{PILLAR_ICONS[pillar]}</svg></span>;
 }
 
-/** Picture tiles under the plan. Only pages switched on in this release appear. */
+/**
+ * Picture tiles under the plan, in the order they show. Only pages switched on in this release appear, and only three
+ * fit: `rank` decides which three, so Look closer takes a free place but never pushes the Guides tile off.
+ */
 const TILES = [
-  { href: "/code-word", picture: "scam", title: "Family code word", text: "For calls and messages that feel wrong" },
-  // Wave 3 (w3-learn): short "look closer" rounds from the academy's Spot the fakes cards.
-  { href: "/library/academy/look-closer", picture: "scam", title: "Look closer", text: "Practise pausing before you tap or pay", group: "w3-learn" },
-  { href: "/library/practice", picture: "book", title: "Learning", text: "Practise a conversation" },
-  { href: "/research", picture: "research", title: "Research", text: "Studies explained" },
-  { href: "/library/platforms", picture: "research", title: "Guides", text: "Apps, devices and consoles" },
+  { href: "/code-word", picture: "scam", title: "Family code word", text: "For calls and messages that feel wrong", rank: 1 },
+  // Wave 3 (w3-look-closer): short "look closer" rounds from the academy's Spot the fakes cards.
+  { href: "/library/academy/look-closer", picture: "scam", title: "Look closer", text: "Practise pausing before you tap or pay", group: "w3-look-closer", rank: 4 },
+  { href: "/library/practice", picture: "book", title: "Learning", text: "Practise a conversation", rank: 2 },
+  { href: "/research", picture: "research", title: "Research", text: "Studies explained", rank: 5 },
+  { href: "/library/platforms", picture: "research", title: "Guides", text: "Apps, devices and consoles", rank: 3 },
 ] as const;
+type Tile = (typeof TILES)[number];
+export function shownTiles(open: (tile: Tile) => boolean = (t) => !!servedPath(t.href) && (!("group" in t) || approved(t.group))) {
+  const chosen = TILES.filter(open).sort((a, b) => a.rank - b.rank).slice(0, 3);
+  return TILES.filter((t) => chosen.includes(t));
+}
 
-export function Glance({ map, viewer, today, childCard = false, academy = EMPTY_ACADEMY }: {
+export function Glance({ map, viewer, today, childCard = false, academy = EMPTY_ACADEMY, lessons, problem, updates }: {
   map: HouseholdMap; viewer: PersonId | null; today: string; childCard?: boolean; academy?: AcademyProgress;
-}) {
+  lessons?: Readonly<Record<string, string>>;
+} & TodaySlots) {
   if (!approved("dashboard") || !servedPath(home)) return null;
   const plan = buildPlan(map, today, allActions(map, viewer));
   const { reviewDue, deferred, next } = nextReview(map, plan, today);
@@ -100,12 +123,18 @@ export function Glance({ map, viewer, today, childCard = false, academy = EMPTY_
   const devices = map.people.reduce((n, p) => n + p.devices.length, 0);
   const toCheck = map.people.reduce((n, p) => n + uncoveredDevices(plan, p).length +
     deviceStatuses(plan, p).filter(d => d.state === "due" || d.state === "not-checked").length, 0);
-  const tiles = TILES.filter(t => servedPath(t.href) && (!("group" in t) || approved(t.group))).slice(0, 3);
+  const tiles = shownTiles();
+  // The first step matches the picture: in a home with children and no time agreed tonight, agree it first.
+  const steps = todaySteps(map, plan, today, approved("times"));
+  const problemHref = problem && servedPath(PROBLEM_HREF);
   // Wave 3 school link: each child's spending rule on their tile, and the way into the school and spending cards.
   const rules = approved("w3-school");
   const kids = map.people.some(p => p.role === "child");
   const spendingTool = servedPath(SPENDING_TOOL);
   return <div className={styles.stack} data-household-entry>
+    {problemHref && <p className={`kw-glass ${styles.problem}`}>
+      <NextLink href={problemHref}>Carry on where you left off</NextLink> · {shortDay(problem!.on ?? today)}
+    </p>}
     <div className={styles.top}>
       <section className={styles.hero} aria-labelledby="tonight-heading">
         <p className={styles.kicker}>Tonight <span aria-hidden="true">/</span> {TONIGHT[night]}</p>
@@ -117,7 +146,7 @@ export function Glance({ map, viewer, today, childCard = false, academy = EMPTY_
         </p>}
         {approved("times") && <NextLink className={styles.heroLink} href={home + "#routines"}>
           Change phone times<span aria-hidden="true"> →</span></NextLink>}
-        {approved("w3-homes") && map.people.some(p => p.role === "child") && <NextLink className={styles.heroAside} href={home + "#carer-brief"}>
+        {approved("w3-carer") && map.people.some(p => p.role === "child") && <NextLink className={styles.heroAside} href={home + "#carer-brief"}>
           Print a carer brief for tonight</NextLink>}
       </section>
 
@@ -133,20 +162,29 @@ export function Glance({ map, viewer, today, childCard = false, academy = EMPTY_
         {reviewDue ? <ol className={styles.steps}><li>
           <NextLink href={home + "#check-in"}><StepIcon pillar="grow" />
             <span><b>Family check-in</b><small>About 15 min · Everyone</small></span><span aria-hidden="true">→</span></NextLink>
-        </li></ol> : plan.thisWeek.length > 0 ? <ol className={styles.steps}>
-          {plan.thisWeek.map(a => {
+        </li></ol> : steps.length > 0 ? <ol className={styles.steps}>
+          {steps.map(step => {
+            if (step.kind === "times") return <li key="times">
+              <NextLink href={home + TIMES_STEP.href}><StepIcon pillar="setup" />
+                <span><b>{TIMES_STEP.title}</b><small>About {step.minutes} min</small></span>
+                <span aria-hidden="true">→</span></NextLink>
+            </li>;
+            const a = step.action;
             const owner = a.owner ? name(a.owner) : null;
+            // Opens this step on the household page, not just the top of it.
             return <li key={a.key}>
-              <NextLink href={home + "#this-week"}><StepIcon pillar={a.pillar} />
+              <NextLink href={home + "#" + stepId(a.key)}><StepIcon pillar={a.pillar} />
                 <span><b>{a.title}</b><small>About {a.minutes} min{owner ? " · " + owner : ""}</small></span>
                 <span aria-hidden="true">→</span></NextLink>
             </li>;
           })}
         </ol> : <p className={styles.quiet}>Nothing to do today. Your next step returns on {shortDay(next)}</p>}
         {deferred > 0 && <p className={styles.muted}>{deferred} set aside</p>}
-        {!reviewDue && plan.thisWeek.length > 0 && <NextLink className={styles.more} href={home + "#this-week"}>See this week’s steps</NextLink>}
+        {!reviewDue && steps.length > 0 && <NextLink className={styles.more} href={home + "#this-week"}>See this week’s steps</NextLink>}
       </section>
     </div>
+
+    {!problemHref && updates}
 
     {tiles.length > 0 && <nav className={styles.tools} aria-label="Family tools">
       {tiles.map(t => <NextLink key={t.href} href={t.href} className={styles.tool} data-picture={t.picture}>
@@ -156,7 +194,7 @@ export function Glance({ map, viewer, today, childCard = false, academy = EMPTY_
       </NextLink>)}
     </nav>}
 
-    <LearnRow map={map} plan={plan} today={today} academy={academy} />
+    <LearnRow map={map} plan={plan} today={today} academy={academy} lessons={lessons} />
 
     <section className={`kw-glass ${styles.household}`} aria-labelledby="household-heading">
       <header>
@@ -194,10 +232,10 @@ export function Glance({ map, viewer, today, childCard = false, academy = EMPTY_
       </div>
     </section>
 
-    <AgeUpCards map={map} today={today} label={(person) => personLabel(map, person, viewer)} />
+    <AgeUpCards map={map} today={today} label={(person) => personLabel(map, person, viewer)} dueOnly />
 
     <div className={styles.bottom}>
-      {approved("times") && (school || weekend) && <section className={styles.agreement} aria-labelledby="agreement-heading">
+      {approved("times") && kids && (school || weekend) && <section className={styles.agreement} aria-labelledby="agreement-heading">
         <h2 id="agreement-heading" className={styles.eyebrow}>Our phone times</h2>
         <p className={styles.paper}>Phones away by {[
           school && `${spokenTime(school)} on school nights`,

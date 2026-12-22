@@ -16,7 +16,7 @@ export const metadata = { title: "Look closer" };
  */
 export default async function LookCloserPage() {
   await requireLibraryAccess();
-  if (!approved("w3-learn")) notFound();
+  if (!approved("w3-look-closer")) notFound();
   return <MemberFrame title="Look closer">
     <div className={academy.stack}>
       <div className={styles.intro}>

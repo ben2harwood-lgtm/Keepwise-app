@@ -15,8 +15,9 @@ import { legal, legalReady, noticeDetails, privacyChecked, privacyNoticeReady, r
 
 // Publish each new notice line only after its own wording has been approved.
 const approved = (id: string) => claims.some(c => c.id === id && c.status === "approved");
-// The member tools' and newer child details' lines (CLM-7820..7824) show together with the tools themselves:
-// one approval group ("notice", lib/household/approval.mjs) opens both, so neither can appear first.
+// The member tools' and newer child details' lines (CLM-7820..7824) show together with the tools themselves: the
+// "notice" group (lib/household/approval.mjs) opens only with the first wave 3 group, and each of those only with it,
+// so neither can appear first.
 const toolsNotice = () => groupApproved("notice");
 // What approved adults see about each child (CLM-7823): its own group, opened with the sharing screens' lines.
 const sharingDetails = () => groupApproved("sharing-details");

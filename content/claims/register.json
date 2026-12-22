@@ -26468,6 +26468,39 @@
       ]
     },
     {
+      "id": "CLM-3896",
+      "wording": "Carry on where you left off",
+      "sources": [
+        "components/household/HouseholdGlance.tsx"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/HouseholdGlance.tsx: shown above the picture only when the Something's happened feature is open and passes openProblem(today) (a kept problem that isn't finished). Followed only by the date of the next step; never names the problem or the step. Links to /library/x/something-happened. tests/household/glance.test.tsx.",
+      "scope": "Member dashboard. Adult-held; local record only.",
+      "owner": "KW-tools/dashboard",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-3897",
+      "wording": "Agree tonight’s phone time",
+      "sources": [
+        "lib/household/today.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/today.ts: the first step in This week (and in Do one thing now) in a home with children while no phone time is agreed for tonight, so it matches the picture (CLM-5301). Opens Routines on the household page. tests/household/glance.test.tsx.",
+      "scope": "Member dashboard and household page. Adult-held; local plan only.",
+      "owner": "KW-tools/dashboard",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
       "id": "CLM-3439",
       "wording": "Choose what is changing for your household and find one useful thing to do next.",
       "sources": [
@@ -40476,7 +40509,6 @@
       "fixedParts": [
         "Coming up",
         "What’s due this week",
-        "Family check-in",
         "Due now",
         "Back on your list ",
         "Recheck due ",
@@ -40496,7 +40528,7 @@
       "evidence": "lib/household/due.ts and tests/household/learn.test.tsx. Dates come from the saved plan only; check empty, due-now and returning states.",
       "scope": "Member dashboard and academy practice. Adult-held; local plan dates and fixed choices only.",
       "owner": "KW-352/w3-learn",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {

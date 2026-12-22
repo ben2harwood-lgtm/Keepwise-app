@@ -4,7 +4,13 @@ import { Glance, spokenTime } from "../../components/household/HouseholdGlance";
 import { MEMBER_AREAS } from "../../lib/member/areas";
 import { isLaunchPath } from "../../lib/launch";
 import { OUTSIDE_VIEWER, markDone, setLater, setFamilyTime, startMap, updatePerson } from "../../lib/household/state";
-import { allActions } from "../../lib/household/plan";
+import { allActions, buildPlan } from "../../lib/household/plan";
+import React from "react";
+import { readFileSync } from "node:fs";
+import { MapHome } from "../../components/household/MapHome";
+import { ViewerProvider } from "../../components/household/viewer";
+import { rememberConcern } from "../../lib/household/today";
+import type { HouseholdMap } from "../../lib/household/state";
 
 const day = "2026-12-11"; // a Friday
 const text = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/&#x27;|’/g, "'").replace(/\s+/g, " ");
@@ -59,7 +65,7 @@ describe("family dashboard", () => {
   });
 
   it("says when nothing is due this week", () => {
-    let map = family();
+    let map = setFamilyTime(family(), "weekend", "21:30");
     for (const a of allActions(map)) map = markDone(map, a.key, a.v, day);
     const page = text(renderToStaticMarkup(<Glance map={map} viewer={null} today={day} />));
     expect(page).toContain("Nothing to do today. Your next step returns on 12 Mar");
@@ -67,7 +73,7 @@ describe("family dashboard", () => {
   });
 
   it("distinguishes a deferred plan and a due review from completion", () => {
-    let map = family();
+    let map = setFamilyTime(family(), "weekend", "21:30");
     for (const a of allActions(map)) map = setLater(map, a.key, "2026-12-18");
     const page = text(renderToStaticMarkup(<Glance map={map} viewer={null} today={day} />));
     expect(page).toContain("Your next step returns on 18 Dec");
@@ -80,5 +86,99 @@ describe("family dashboard", () => {
     const hrefs = MEMBER_AREAS.flatMap((area) => area.links.map((l) => l.href));
     expect(hrefs.length).toBeGreaterThanOrEqual(20);
     for (const href of hrefs) expect(isLaunchPath(href.replace(/[?#].*$/, "")), href).toBe(true);
+  });
+});
+
+describe("Today's first step, step links and slots (22 Dec)", () => {
+  beforeEach(() => {
+    vi.stubEnv("KEEPWISE_RELEASE", "r1");
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times");
+  });
+  afterEach(() => { vi.unstubAllEnvs(); rememberConcern(null); });
+  const html = (map: HouseholdMap, extra: Partial<React.ComponentProps<typeof Glance>> = {}) =>
+    renderToStaticMarkup(<Glance map={map} viewer={null} today={day} {...extra} />);
+  const steps = (page: string) => [...page.matchAll(/<li><a href="([^"]+)">.*?<b>([^<]+)<\/b>/g)].map((m) => [m[1], text(m[2]).trim()]);
+  const home = (map: HouseholdMap, justMade = false) => text(renderToStaticMarkup(
+    <ViewerProvider viewer={null}><MapHome map={map} today={day} justMade={justMade} save={() => true} clear={() => {}} /></ViewerProvider>));
+
+  it("puts agreeing tonight's phone time first in a home with children, as the picture asks, in both places", () => {
+    const map = family();
+    const list = steps(html(map));
+    expect(list[0]).toEqual(["/library/household#routines", "Agree tonight's phone time"]);
+    expect(list.length).toBe(3);
+    const plan = buildPlan(map, day, allActions(map));
+    // Only the order changes: the rest are the plan's own steps.
+    for (const [, title] of list.slice(1)) expect(plan.thisWeek.map((a) => a.title.replace(/’/g, "'"))).toContain(title);
+    const page = home(map, true);
+    expect(page.indexOf("Do one thing now")).toBeLessThan(page.indexOf("Agree tonight's phone time"));
+    expect(page).toMatch(/Do one thing now It takes about 5 minutes\. Everything else waits in your plan\. Agree tonight's phone time/);
+    // Once tonight's time is agreed, the plan's own first step leads again.
+    const agreed = steps(html(setFamilyTime(map, "weekend", "21:30")));
+    expect(agreed.map(([, t]) => t)).not.toContain("Agree tonight's phone time");
+  });
+
+  it("makes Do one thing now and Today's first step the same plan step", () => {
+    const map = setFamilyTime(family(), "weekend", "21:30");
+    const first = steps(html(map))[0];
+    expect(first[0]).toMatch(/^\/library\/household#step-/);
+    const page = home(map, true);
+    expect(page).toMatch(new RegExp("Do one thing now It takes about \\d+ minutes?\\. Everything else waits in your plan\\. " + first[1].replace(/[.?*+()]/g, "\\$&")));
+  });
+
+  it("lets the set-up concern choose the first step in this tab, without saving it", () => {
+    // As set-up leaves it: you and one child, with the suggested app confirmed.
+    const made = updatePerson(startMap({ adults: [], children: ["11-12"], older: [] }, day), "p2", { devices: ["iphone"], apps: ["roblox"] });
+    const map = setFamilyTime(made, "weekend", "21:30");
+    const before = steps(html(map))[0][1];
+    expect(before).toBe("Choose who you would check with");
+    rememberConcern("apps", "p2");
+    const after = steps(html(map))[0][1];
+    expect(after).not.toBe(before);
+    expect(after).toMatch(/your child|Roblox|phone/i);
+    expect(home(map, true)).toContain("Do one thing now It takes about");
+    expect(home(map, true).indexOf(after)).toBeLessThan(home(map, true).indexOf("This week"));
+    expect(JSON.stringify(map)).not.toMatch(/apps"?:"?concern|scams/);
+  });
+
+  it("opens the step itself on the household page", () => {
+    const map = setFamilyTime(family(), "weekend", "21:30");
+    const list = steps(html(map));
+    const page = renderToStaticMarkup(<ViewerProvider viewer={null}><MapHome map={map} today={day} justMade={false} save={() => true} clear={() => {}} /></ViewerProvider>);
+    for (const [href] of list) expect(page).toContain(`id="${href.split("#")[1]}"`);
+  });
+
+  it("says nothing about school nights beyond the picture in a home without children", () => {
+    const adults = setFamilyTime(setFamilyTime(startMap({ adults: ["partner"], children: [], older: [] }, day), "school", "21:00"), "weekend", "22:00");
+    const page = text(html(adults, {}));
+    expect(steps(html(adults)).map(([, t]) => t)).not.toContain("Agree tonight's phone time");
+    expect(page).not.toMatch(/school night/i);
+    expect(page).not.toContain("Our phone times");
+    const monday = text(renderToStaticMarkup(<Glance map={adults} viewer={null} today="2026-12-14" />));
+    // The picture's kicker still names the night (its words wait for Ben); nothing else does.
+    expect(monday.match(/school night/gi)).toEqual(["School night"]);
+  });
+
+  it("shows Something's happened as one line above the picture, never naming the problem, only when its page is open", () => {
+    const map = family();
+    expect(text(html(map, { problem: { on: "2026-12-12" } }))).not.toContain("Carry on where you left off");
+    vi.stubEnv("LAUNCH_ALL", "1");
+    const page = html(map, { problem: { on: "2026-12-12" }, updates: <p>Family updates line</p> });
+    const words = text(page);
+    expect(words).toContain("Carry on where you left off · 12 Dec");
+    expect(page).toContain('href="/library/x/something-happened"');
+    expect(words.indexOf("Carry on where you left off")).toBeLessThan(words.indexOf("Tonight"));
+    expect(words).not.toMatch(/money|phone stolen|hacked|bullying|picture shared|spending/i);
+    expect(words).not.toContain("Family updates line");
+    expect(text(html(map, { problem: { on: null } }))).toContain("Carry on where you left off · 11 Dec");
+    const quiet = text(html(map, { problem: null, updates: <p>Family updates line</p> }));
+    expect(quiet).not.toContain("Carry on where you left off");
+    expect(quiet.indexOf("Family updates line")).toBeGreaterThan(quiet.indexOf("This week"));
+  });
+
+  it("keeps the pale tiles' text dark in every theme", () => {
+    const css = readFileSync("components/household/glance.module.css", "utf8");
+    for (const rule of css.match(/\.(tool|paper|stepIcon|avatar)[^{]*\{[^}]*\}/g) ?? []) {
+      expect(rule, rule).not.toMatch(/color: var\(--kw-color-text/);
+    }
   });
 });

@@ -47,15 +47,30 @@ it("requires a complete register, Ben and a dated editor for every section", () 
   expect(rows.every(c => c.status === (signedOff.includes(c.owner) ? "approved" : c.status))).toBe(true);
   expect(rows.filter(c => !signedOff.includes(c.owner) && c.status === "approved")
     .every(c => page.has(c.id) && c.approvedBy === "Ben" && c.editor === "Ben" && c.approvedOn === "2026-12-22")).toBe(true);
-  expect(rows.every(c => c.status === "approved" || c.status === "pending-ben")).toBe(true);
+  // CLM-7601 was withdrawn on 22 Dec ("What's due this week" now hides when nothing is due): no group uses it.
+  expect(rows.every(c => c.status === "approved" || c.status === "pending-ben" || (c.status === "withdrawn" && c.id === "CLM-7601"))).toBe(true);
   expect(dashboardApprovals(undefined,"2026-12-21")).toBe("dashboard,times,child");
-  const signed = rows.map(c => ({...c,status:"approved",approvedBy:"Ben",approvedOn:"2026-12-11",editor:"fixture",editedOn:"2026-12-10"}));
-  expect(dashboardApprovals(signed,"2026-12-11")).toBe("dashboard,times,child,provider,directory,w3-birthday,w3-school,w3-homes,w3-learn,notice,sharing-details");
-  // The wave 3 features open only with the privacy notice lines that describe them, never before (one group, one build).
+  const signed = rows.map(c => c.status === "withdrawn" ? c : ({...c,status:"approved",approvedBy:"Ben",approvedOn:"2026-12-11",editor:"fixture",editedOn:"2026-12-10"}));
+  const W3 = "w3-birthday,w3-school,w3-carer,w3-two-homes,w3-due,w3-lesson,w3-look-closer";
+  expect(dashboardApprovals(signed,"2026-12-11")).toBe(`dashboard,times,child,provider,directory,${W3},notice,sharing-details`);
+  // The wave 3 features open only with the privacy notice lines that describe them, never before.
   const noNotice = signed.map(c => c.owner === "KW-352/notice" && c.id === "CLM-7824" ? {...c,status:"pending-ben"} : c);
   expect(dashboardApprovals(noNotice,"2026-12-11")).toBe("dashboard,times,child,provider,directory,sharing-details");
-  const noSchool = signed.map(c => c.id === "CLM-7200" ? {...c,status:"pending-ben"} : c);
-  expect(dashboardApprovals(noSchool,"2026-12-11")).toBe("dashboard,times,child,provider,directory,sharing-details");
+  // Each wave 3 group opens on its own (22 Dec split): one pending row closes only its own group.
+  const pend = (...ids: string[]) => signed.map(c => ids.includes(c.id) ? {...c,status:"pending-ben"} : c);
+  expect(dashboardApprovals(pend("CLM-7200"),"2026-12-11")).toBe(`dashboard,times,child,provider,directory,${W3.replace("w3-school,","")},notice,sharing-details`);
+  // The carer brief opens without the two-homes page, and the lesson and the due list without Look closer.
+  expect(dashboardApprovals(pend("CLM-7416"),"2026-12-11")).toContain("w3-carer,w3-due");
+  expect(dashboardApprovals(pend("CLM-7416"),"2026-12-11")).not.toContain("w3-two-homes");
+  expect(dashboardApprovals(pend("CLM-7610"),"2026-12-11")).toContain("w3-due,w3-lesson,notice");
+  expect(dashboardApprovals(pend("CLM-7610"),"2026-12-11")).not.toContain("w3-look-closer");
+  expect(dashboardApprovals(pend("CLM-7605"),"2026-12-11")).toContain("w3-due,w3-look-closer");
+  // The notice never opens on its own: with no wave 3 group complete it stays closed too.
+  const noW3 = signed.map(c => /^KW-352\/w3-/.test(c.owner) ? {...c,status:"pending-ben"} : c);
+  expect(dashboardApprovals(noW3,"2026-12-11")).toBe("dashboard,times,child,provider,directory,sharing-details");
+  // A new row under a split owner that no group claims closes every group of that owner until it is placed.
+  const stray = [...signed, {...signed.find(c => c.id === "CLM-7400")!, id:"CLM-7499"}];
+  expect(dashboardApprovals(stray,"2026-12-11")).not.toMatch(/w3-carer|w3-two-homes/);
   expect(dashboardApprovals(signed.slice(1))).not.toContain("dashboard");
   expect(dashboardApprovals(signed.map(c => ({...c,editor:""})))).toBe("");
   expect(dashboardApprovals(signed.map(c => ({...c,approvedOn:"2026-02-30"})))).toBe("");

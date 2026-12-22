@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AgeUpCards, BandReview } from "../../components/household/AgeUp";
 import { Glance } from "../../components/household/HouseholdGlance";
 import { MapHome } from "../../components/household/MapHome";
-import { AGE_UP, AGE_UP_GUIDE, INDEPENDENCE_TOOL, ageUpMoments, bandCheckOn, nextStepFor, nextThreshold } from "../../lib/household/age-up";
+import { AGE_UP, AGE_UP_GUIDE, DRAFT_AGE_RULES, INDEPENDENCE_TOOL, ageUpMoments, cardLines, draftRulesShown, bandCheckOn, nextStepFor, nextThreshold } from "../../lib/household/age-up";
 import { AGE_BANDS } from "../../lib/household/catalogue";
 import { allActions, buildPlan } from "../../lib/household/plan";
 import { addPerson, markDone, personLabel, setFamilyTime, startMap, updatePerson, type HouseholdMap } from "../../lib/household/state";
@@ -67,15 +67,28 @@ describe("age-up moments (pure)", () => {
 });
 
 describe("age-up cards on the Today dashboard and household page", () => {
-  it("shows the next-band card with its guide, pack and independence links", () => {
+  it("shows the next-band card with its guide, pack and independence links (Today: only once the yearly check is due)", () => {
     const map = family("13-14");
-    const page = renderToStaticMarkup(<Glance map={map} viewer={null} today={day} />);
+    // Today shows age-up cards only while the yearly age check is due; the household page always has them.
+    expect(text(renderToStaticMarkup(<Glance map={map} viewer={null} today={day} />))).not.toContain("What changes at the next age band");
+    const page = renderToStaticMarkup(<AgeUpCards map={map} today={day} label={label(map)} onPage />);
     const words = text(page);
     expect(words).toContain("What changes at the next age band");
     expect(words).toContain("Your child · Age 13 to 14");
     expect(words).toContain(AGE_UP[16].title);
     for (const href of [AGE_UP_GUIDE, "/library/age/15-16", INDEPENDENCE_TOOL]) expect(page).toContain(`href="${href}"`);
     expect(words).not.toContain("yearly age check is due");
+    expect(text(renderToStaticMarkup(<Glance map={map} viewer={null} today={yearOn} />))).toContain(AGE_UP[16].title);
+  });
+
+  it("never mentions draft rules in a launch build (launch rule 4), and keeps the sentence only where no release is set", () => {
+    const map = family("11-12");
+    const launch = text(renderToStaticMarkup(<AgeUpCards map={map} today={day} label={label(map)} onPage />));
+    expect(launch).toContain("Many mainstream social apps set 13 as their minimum age today. Check each app's own current age rules first.");
+    expect(launch).not.toMatch(/draft|Parliament|May 2027/i);
+    expect(cardLines(AGE_UP[13], draftRulesShown(""))[0]).toContain(DRAFT_AGE_RULES);
+    expect(draftRulesShown("r0")).toBe(false);
+    expect(AGE_UP[13].lines[0]).toContain(DRAFT_AGE_RULES);
   });
 
   it("asks for the yearly age check first when it is due, linking to the household check-in", () => {
