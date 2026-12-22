@@ -92,6 +92,6 @@ test("native code keeps only a checked session number, clears it on request, and
   assert.match(plugin, /public void forgetCourse\(PluginCall call\) \{\s*saveCourse\(0\);/);
   assert.match(plugin, /public void openEmergency[\s\S]*?getLocalUrl\(\) \+ "\/emergency\.html"/);
   const activity = read("android/app/src/main/java/uk/keepwise/app/MainActivity.java");
-  assert.match(activity, /public void onPause\(\) \{\s*super\.onPause\(\);\s*CookieManager\.getInstance\(\)\.flush\(\);\s*\}/);
+  assert.match(activity, /public void onPause\(\) \{\s*if \(rules != null\) rules\.cover\(\);\s*super\.onPause\(\);\s*CookieManager\.getInstance\(\)\.flush\(\);\s*\}/);
   assert.doesNotMatch(activity + plugin, /setCookie|removeAllCookies|Max-Age|Expires=/);
 });

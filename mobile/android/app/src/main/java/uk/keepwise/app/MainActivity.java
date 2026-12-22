@@ -118,16 +118,12 @@ public class MainActivity extends BridgeActivity {
 
     // A6: sign-in that stays. Write the site's sign-in cookie to disk when the app leaves the screen, so closing the
     // app doesn't lose it. Its length is the site's own (at most one hour, never renewed); the app does not extend it.
-    @Override
-    public void onPause() {
-        super.onPause();
-        CookieManager.getInstance().flush();
-    }
-
+    // The household lock (PR 370) covers the page first, so the app switcher's snapshot never shows it.
     @Override
     public void onPause() {
         if (rules != null) rules.cover();
         super.onPause();
+        CookieManager.getInstance().flush();
     }
 
     @Override
