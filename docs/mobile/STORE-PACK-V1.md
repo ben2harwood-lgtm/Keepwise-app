@@ -134,7 +134,7 @@ Apple (App Review Information), with the A7 in-app subscription: replace the fir
 says the KeepWise membership can be bought in the app as an auto-renewing subscription, and that members who
 joined on keepwise.uk can sign in to use what they already have (Apple 3.1.3(b)). Draft it with the A7 purchase
 screen; it goes to Ben with the prices and the purchase-screen wording, and replaces CLM-5413 for Apple. The
-demo account must be able to reach the purchase screen in the sandbox.
+Apple demo account has no web-paid membership, so the purchase screen shows and can be used in the sandbox.
 
 ## 4. Privacy answers (pre-filled, provisional)
 
@@ -280,7 +280,7 @@ then re-attest, and ship a new iOS build with a matching manifest, before sharin
 4. Reminders: allow notifications, choose Every month, set the phone clock forward, the reminder fires and
    opens the check-in. Switch to Off: nothing more fires.
 5. Learn tab: Courses, Guides and Research switch; open a guide; open a course session; back works.
-6. Sign in with the reviewer account: Plan tab opens the dashboard; Account shows no purchase offers, upgrade or buy buttons, and (once hidden in app mode) no past-payment amounts; the renewal terms line and receipts still read;
+6. Sign in with the reviewer account: Plan tab opens the dashboard; Account shows no purchase offers, upgrade or buy buttons (iPhone and iPad: none except the A7 purchase screen), and (once hidden in app mode) no past-payment amounts; the renewal terms line and receipts still read;
    pricing, gift and checkout addresses are refused (both platforms).
 7. Face ID or fingerprint (A3): the plan and code word ask to unlock; cancel keeps them locked; Who to contact
    still opens; background the app for 5 minutes, it locks again.
