@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useId, useMemo, useState } from "react";
+import React, { useId, useMemo, useRef, useState } from "react";
 import { formatDay } from "../../../lib/first-phone/assemble";
 import { todayLocal } from "../../../lib/first-phone/progress";
 import { useMember } from "../../../lib/member/browser";
@@ -52,18 +52,20 @@ export function PlannerView({ state, ready, message, today, rules = currentRules
   const plan = child.age && buildPlan(child.age, child.apps, today, rules);
   const toAdd = plan ? plan.steps.filter(({ id, day }) => day >= today && !child.done.some(({ step }) => step === id)) : [];
   const [clearing, setClearing] = useState(false);
+  const choices = useRef<HTMLDivElement>(null);
+  const clearButton = useRef<HTMLButtonElement>(null);
   function saveCalendar() {
     const file = planCalendar(toAdd, today, new Date(), () => crypto.randomUUID());
     if (file) downloadPlanCalendar(file);
   }
 
   return <div className={styles.planner}>
-    <div className={`kw-glass ${styles.choices} no-print`}>
+    <div ref={choices} tabIndex={-1} role="group" aria-label="Your choices" className={`kw-glass ${styles.choices} no-print`}>
       {(state.children.length > 1 || child.age) && <div role="group" aria-label="Which child" className={styles.children}>
         {state.children.map((_, i) => <button key={i} type="button" className="button button-secondary" style={memberButton}
           aria-pressed={i === index} onClick={() => { setPicked(i); setClearing(false); }}>Child {i + 1}</button>)}
         {state.children.length < MAX_CHILDREN && <button type="button" className="button button-secondary" style={memberButton} disabled={!ready}
-          onClick={() => { change(addChild); setPicked(state.children.length); }}>Add another child</button>}
+          onClick={() => { change(addChild); setPicked(state.children.length); setClearing(false); }}>Add another child</button>}
       </div>}
       <fieldset disabled={!ready}>
         <legend>{rules.stage === "stopped" || today >= rules.starts ? "How old is your child?" : `How old will your child be on ${formatDay(rules.starts)}?`}</legend>
@@ -107,15 +109,15 @@ export function PlannerView({ state, ready, message, today, rules = currentRules
         {toAdd.length > 0 && <button type="button" className="button button-primary" style={memberButton}
           onClick={saveCalendar}>Add these dates to my calendar</button>}
         <button type="button" className="button button-secondary" style={memberButton} onClick={() => window.print()}>Print this plan</button>
-        {!clearing && <button type="button" className="button button-secondary" style={memberButton}
-          onClick={() => setClearing(true)}>Clear this plan</button>}
+        <button ref={clearButton} type="button" className="button button-secondary" style={memberButton} aria-expanded={clearing}
+          onClick={() => setClearing(true)}>Clear this plan</button>
       </div>
       {clearing && <div role="group" aria-label="Clear this plan" className={`${styles.actions} ${styles.clear} no-print`}>
         <p>Clear this child’s age, apps and marks? You can’t undo this.</p>
         <button type="button" autoFocus className="button button-secondary" style={memberButton}
-          onClick={() => setClearing(false)}>Keep it</button>
+          onClick={() => { setClearing(false); clearButton.current?.focus(); }}>Keep it</button>
         <button type="button" className="button button-secondary" style={memberButton}
-          onClick={() => { change((s) => removeChild(s, index)); setPicked(0); setClearing(false); }}>Yes, clear it</button>
+          onClick={() => { change((s) => removeChild(s, index)); setPicked(0); setClearing(false); choices.current?.focus(); }}>Yes, clear it</button>
       </div>}
 
       {plan.later.length > 0 && <><h2>Later on</h2>{plan.later.map((text) => <p key={text}>{text}</p>)}</>}

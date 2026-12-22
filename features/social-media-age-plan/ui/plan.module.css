@@ -10,9 +10,7 @@
 .clear { margin-block-start: var(--kw-space-3); }
 .clear p { flex-basis: 100%; margin: 0; }
 .hint { margin: 0 0 var(--kw-space-3); color: var(--kw-color-text-muted); }
-.options + .clear { margin-block-start: var(--kw-space-3); }
-.clear p { flex-basis: 100%; margin: 0; }
-.hint { margin-block-start: var(--kw-space-4); }
+.options + .hint { margin-block-start: var(--kw-space-4); }
 
 .options { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr)); gap: var(--kw-space-2); }
 .wide { grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }

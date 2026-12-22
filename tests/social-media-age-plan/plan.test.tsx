@@ -168,6 +168,10 @@ describe("calendar file", () => {
     expect(file).not.toMatch(/TikTok|13|16 or/);
     const teen = planCalendar(buildPlan("16-17", ["x"], today, rules).steps, today, new Date(), () => "id")!;
     expect(teen).not.toMatch(/age check/);
+    const law = planCalendar(buildPlan("13-15", ["x"], today, { ...rules, stage: "law" }).steps, today, new Date(), () => "id")!;
+    const draft = planCalendar(buildPlan("13-15", ["x"], today, rules).steps, today, new Date(), () => "id")!;
+    expect(draft).toContain("Planned start of the rules (check the date)");
+    expect(law).toContain("Family plan: The rules start");
     expect(planCalendar(steps, "2027-12-01", new Date(), () => "id")).toBeNull();
   });
 });

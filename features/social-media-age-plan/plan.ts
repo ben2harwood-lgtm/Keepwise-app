@@ -24,6 +24,8 @@ export interface PlanStep {
   /** "by" is a day to finish something. "on" is a day something is due to happen. */
   when: "by" | "on";
   title: string;
+  /** Used in the calendar file instead of the title, where the title alone would say too much or sound settled. */
+  calendarTitle?: string;
   body: string[];
   say?: string;
   links?: CopyLink[];
@@ -111,6 +113,7 @@ export function buildPlan(age: Age, apps: readonly AppId[], today: string, rules
     if (older && mayBeCovered) {
       steps.push({
         id: "checks", when: "by", day: addDays(starts, -115), title: "Agree how to handle age checks",
+        calendarTitle: "Talk about it early",
         body: [
           "Apps may check age in different ways, such as a face scan that estimates age, photo ID, a bank check or a digital ID. Not everyone will have to upload ID.",
           "Always start an age check inside the app or on its own website. If a message or pop-up asks for ID or a photo, close it and open the app yourself.",
@@ -176,6 +179,7 @@ export function buildPlan(age: Age, apps: readonly AppId[], today: string, rules
     if (mayBeCovered) {
       steps.push({
         id: "start", when: "on", day: starts, title: law ? "The rules start" : "The rules are due to start",
+        ...(law ? {} : { calendarTitle: "Planned start of the rules (check the date)" }),
         body: older
           ? ["If an app wrongly decides your teenager is under 16, follow the app’s own steps to challenge it."]
           : [
