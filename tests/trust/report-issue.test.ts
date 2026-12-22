@@ -39,6 +39,13 @@ describe("source watcher issue", () => {
     expect(calls[1][2]?.body).toMatch(/: 1\.\n\n```\nhttps:\/\/example\.gov\.uk\/@a → \/guides\/x\n```$/);
   });
 
+  it("says when a recheck has been cleared", async () => {
+    const { calls } = await run([own], { cleared: ["https://example.gov.uk/a"], rechecks: [recheck("2026-12-28")] });
+    expect(calls.slice(1).map(([, , comment]) => comment?.body)).toEqual([
+      expect.stringMatching(/cleared on 2026-12-28: 1\.[^]*\nhttps:\/\/example\.gov\.uk\/a\n/), expect.stringContaining("New rechecks"),
+    ]);
+  });
+
   it("comments on a failed run and keeps the last results", async () => {
     const { calls } = await run([own], { failed: true });
     expect(calls).toEqual([["POST", "/issues/7/comments", { body: expect.stringContaining("actions/runs/1") }]]);
@@ -57,8 +64,21 @@ describe("source watcher workflow", () => {
     expect(steps[0]).toMatchObject({ with: { ref: "ultimate", "persist-credentials": false } });
     expect(steps.map(({ run }) => run).join("\n")).not.toMatch(/push[^\n]*(?:--force|-f\b|\+HEAD)/);
     // The step that reads outside pages never holds the token.
-    expect(steps.find(({ run }) => run?.includes("watch.mjs"))?.env).toBeUndefined();
+    expect(steps.find(({ run }) => run?.includes("tee watch-report.md"))!.env).toBeUndefined();
     expect(steps.at(-1)).toMatchObject({ if: "failure()", run: expect.stringContaining("--failed") });
+  });
+
+  it("clears each address it is given, never runs one as a command, and stops at one that isn't open", () => {
+    const step = steps.find(({ name }) => name?.startsWith("Clear"))!;
+    expect(step).toMatchObject({ if: "inputs.clear", env: { CLEAR: "${{ inputs.clear }}" } });
+    expect(steps.map(({ run }) => run).join()).not.toContain("inputs.");
+    const bin = mkdtempSync(join(tmpdir(), "kw-bin-"));
+    writeFileSync(join(bin, "node"), `#!/bin/bash\necho "$3" >> ${bin}/seen\n[ "$3" != stop ]\n`, { mode: 0o755 });
+    const clear = (CLEAR: string) => spawnSync("bash", ["-e", "-c", step.run!], { cwd: "/", env: { ...process.env, PATH: `${bin}:${process.env.PATH}`, CLEAR } }).status;
+    expect(clear("https://a.gov.uk/x?y=* $(id);b")).toBe(0);
+    expect(clear("stop never")).not.toBe(0);
+    expect(readFileSync(join(bin, "seen"), "utf8")).toBe("https://a.gov.uk/x?y=*\n$(id);b\nstop\n");
+    rmSync(bin, { recursive: true });
   });
 
   it("starts from newer results, saves on top of them and keeps today's files", () => {

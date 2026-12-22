@@ -15,8 +15,11 @@ dependent pages by hand, then retry. An empty queue alone gives no evidence of c
 `content/watch/state.json` records the latest run even on quiet weeks. Last full fetch means every URL in
 that run's non-empty inventory returned usable content. It says nothing about whether anyone checked the advice.
 The public report uses the merged snapshot. Compare its date with the scheduled run and investigate gaps.
-After checking all pages for a changed URL, use `node scripts/sources/watch.mjs --clear URL` and review the
-state and queue changes together. Clearing a recheck does not count as a fetch.
+Open the source before acting on a recheck: some sites send the watcher a holding page instead of the real one.
+After checking all pages for a changed URL, run the workflow by hand with that address in its `clear` box. It clears
+the recheck, checks every source again and says so on the issue. To do it on a branch instead, use
+`node scripts/sources/watch.mjs --clear URL` and review the state and queue changes together. Clearing a recheck
+does not count as a fetch.
 
 ## Steps
 
