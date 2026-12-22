@@ -1,5 +1,6 @@
 import React from "react";
 import type { Step } from "../course/types";
+import { onPaper } from "../../lib/academy/steps";
 import { PrintOpen } from "./PrintOpen";
 import styles from "./academy.module.css";
 
@@ -40,7 +41,7 @@ export function PaperActivity({ title, steps }: { title: string; steps: readonly
     </>}
     {finish.map((step) => <React.Fragment key={step.title}>
       <h3 className={styles.h3}>{step.title}</h3>
-      {step.kind === "end" && step.body.map((line) => <p key={line}>{line}</p>)}
+      {step.kind === "end" && step.body.map(onPaper).filter(Boolean).map((line) => <p key={line}>{line}</p>)}
     </React.Fragment>)}
     <PrintOpen />
   </details>;

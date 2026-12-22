@@ -308,3 +308,13 @@ describe("academy tracks", () => {
     }
   });
 });
+
+it("leaves out of the paper version the line that points below the practice round", async () => {
+  const { renderToStaticMarkup } = await import("react-dom/server");
+  const { PaperActivity } = await import("../../components/academy/PaperActivity");
+  for (const { activities } of TRACKS) for (const { title, practice } of activities) {
+    const html = renderToStaticMarkup(PaperActivity({ title, steps: practice }));
+    expect(html, title).not.toContain("below this practice round");
+    expect(html, title).toContain("Your mission: ");
+  }
+});
