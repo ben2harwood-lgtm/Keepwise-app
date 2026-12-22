@@ -32,9 +32,9 @@ function TooYoung() {
     <h2>What to do instead</h2>
     <p>These are the companies’ own rules. Please don’t set up an account with an older birthday, because that can switch off the settings made for children.</p>
     <ol>
-      <li><strong>Use it together.</strong> If they’re curious, sign in to your own account and do the typing yourself, with your child beside you. Leave out their name, school and photos.</li>
-      <li><strong>Check what they already have.</strong> Some apps have AI built in, such as Snapchat, Instagram and WhatsApp. Ask your child to show you. If they already use one of the apps on this page, look through it together before you delete it.</li>
-      <li><strong>Make new apps need your OK.</strong> Follow our guide for an <Link href="/guides/first-iphone">iPhone</Link>, an <Link href="/guides/first-android">Android phone</Link> or a <Link href="/guides/tablets">tablet</Link>.</li>
+      <li><strong>Use it together.</strong> If they’re curious, sign in to your own account and do the typing yourself, with your child beside you. Leave out their name, school and photos. Your account is set up for an adult, so it can show things that aren’t right for a child. Try the question yourself first, and sign out afterwards.</li>
+      <li><strong>Check what they already have.</strong> Some apps have AI built in, such as Snapchat, Instagram and WhatsApp. Snapchat and Instagram are for 13 and over, and so is WhatsApp unless you manage the account. Ask your child to show you what they use. If anything worries you, don’t delete it yet. <a href="/emergency">See who can help now</a>.</li>
+      <li><strong>Make new apps need your OK.</strong> Follow our guide for an <Link href="/guides/first-iphone">iPhone</Link>, an <Link href="/guides/first-android">Android phone</Link> or an <Link href="/guides/tablets">iPad or Fire tablet</Link>. This won’t block AI websites, so check the web settings too.</li>
       <li><strong>Ask their school.</strong> It may use an AI tool made for schools, with its own rules.</li>
     </ol>
   </section>;
@@ -47,12 +47,13 @@ export function AiAppsCompared({ today, initialAge = null, used = [] }: { today:
   const allowed = age && allowedAt(age);
   const tooYoung = allowed?.length === 0;
   const shown = firstMatching(apps, ({ id }) => used.includes(id));
+  const mapNote = used.length > 0 && <p className="no-print">The apps on your household map come first. We read the map saved in this browser. This page doesn’t send it anywhere.</p>;
   const cards = <>
     {shown.map((app) => <details key={app.id} className={styles.card}>
       <summary>
         <h3>{app.name}</h3>
         <span className={styles.maker}>{app.maker !== app.name && `From ${app.maker}. `}For ages {app.minAge} and over.</span>
-        {used.includes(app.id) && <span><strong className={styles.status}>On your family map</strong></span>}
+        {used.includes(app.id) && <span className="no-print"><strong className={styles.status}>On your household map</strong></span>}
         {allowed && !allowed.includes(app)
           ? <span className={styles.under}>{app.name} isn’t allowed at the age you chose.</span>
           : <span className={styles.chips}>
@@ -89,11 +90,11 @@ export function AiAppsCompared({ today, initialAge = null, used = [] }: { today:
     <p role="status" className={styles.summary}>{age && ageSummary(age)}</p>
 
     {tooYoung
-      ? <><TooYoung /><details className={styles.more}><summary>Show the eight apps anyway</summary>{cards}</details></>
+      ? <><TooYoung /><details className={styles.more}><summary>Show the eight apps anyway</summary>{mapNote}{cards}</details></>
       : <>
         <h2>The apps</h2>
         <p>No app here shows a parent everything. Asking your child to show you how they use it will usually tell you more.</p>
-        {used.length > 0 && <p>The apps on your family map come first. We read the map saved in this browser. This page doesn’t send it anywhere.</p>}
+        {mapNote}
         {cards}
       </>}
 

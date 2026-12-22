@@ -21,7 +21,7 @@
 .summary { font-size: var(--kw-text-body-lg); line-height: var(--kw-leading-body); color: var(--kw-color-text-strong); }
 .summary:empty { margin: 0; }
 
-.status { display: inline-block; padding: 0 var(--kw-space-2); border-radius: var(--kw-radius-pill); background: var(--kw-color-surface-sunken); color: var(--kw-color-text-strong); font-size: var(--kw-text-small); font-weight: 700; white-space: nowrap; }
+.status { display: inline-block; padding: 0 var(--kw-space-2); border-radius: var(--kw-radius-pill); background: var(--kw-color-surface-sunken); color: var(--kw-color-text-strong); font-size: var(--kw-text-small); font-weight: 700; }
 .status[data-status="yes"] { background: var(--kw-color-accent-soft); }
 .status[data-status="part"] { background: var(--kw-color-caution-soft); }
 

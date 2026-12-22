@@ -84,7 +84,7 @@ export const tools: Tool[] = [
     sources: ["mon-apple-screen-time", "mon-apple-communication", "mon-apple-location"],
   },
   {
-    id: "google", name: "Google Family Link", kind: "From Google, for Android phones, tablets and Chromebooks", devices: ["android-phone", "chromebook"],
+    id: "google", name: "Google Family Link", kind: "From Google, for Android phones, tablets and Chromebooks (not Fire tablets)", devices: ["android-phone", "android-tablet", "chromebook"],
     needs: {
       time: { status: "part", text: "On supervised devices. Time limits don’t apply on an iPhone." },
       apps: { status: "part", text: "On supervised devices. App controls don’t apply on an iPhone." },
@@ -180,7 +180,7 @@ export const tools: Tool[] = [
 /** Our own set-up guides for the free controls, matched to devices on the family map. */
 export const SETUP_GUIDES: { href: string; label: string; devices: DeviceId[] }[] = [
   { href: "/guides/first-iphone", label: "iPhone", devices: ["iphone"] },
-  { href: "/guides/first-android", label: "Android phone", devices: ["android-phone"] },
+  { href: "/guides/first-android", label: "Android phone or tablet", devices: ["android-phone", "android-tablet"] },
   { href: "/guides/tablets", label: "iPad or Fire tablet", devices: ["ipad", "android-tablet"] },
   { href: "/guides/windows-pc", label: "Windows laptop or PC", devices: ["windows"] },
   { href: "/guides/mac-screen-time", label: "Mac", devices: ["mac"] },

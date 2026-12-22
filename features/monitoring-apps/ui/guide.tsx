@@ -15,8 +15,9 @@ import {
 const Status = ({ answer }: { answer: Answer }) =>
   <strong className={styles.status} data-status={answer.status}>{STATUS_LABELS[answer.status]}</strong>;
 
+/** No prefetch: which guides load early would tell the server which devices are on the map. */
 const GuideLinks = ({ guides }: { guides: typeof SETUP_GUIDES }) =>
-  <ul className={styles.links}>{guides.map(({ href, label }) => <li key={href}><Link href={href}>{label}</Link></li>)}</ul>;
+  <ul className={styles.links}>{guides.map(({ href, label }) => <li key={href}><Link href={href} prefetch={false}>{label}</Link></li>)}</ul>;
 
 export function MonitoringApps({ today, initialNeed = null, devices = [] }: { today: string; initialNeed?: NeedId | null; devices?: readonly DeviceId[] }) {
   const [need, setNeed] = useState<NeedId | null>(initialNeed);
@@ -29,10 +30,12 @@ export function MonitoringApps({ today, initialNeed = null, devices = [] }: { to
 
   return <div ref={root} className={styles.guide}>
     <p className={styles.summary}>No app shows you everything, and none replaces your child being able to come to you. The controls already on the phone are free, so start there.</p>
-    <p>{matched ? "These set-up guides match your family map:" : "Our guides show you how to set them up:"}</p>
+    <div className="no-print">
+    <p>{matched ? "These set-up guides match your household map:" : "Our guides show you how to set them up:"}</p>
     <GuideLinks guides={first} />
     <details className={styles.more}><summary>Set-up guides for other devices</summary><GuideLinks guides={SETUP_GUIDES.filter((guide) => !first.includes(guide))} /></details>
     {matched && <p>We read the map saved in this browser. This page doesn’t send it anywhere.</p>}
+    </div>
     <CheckedOn checkedOn={checkedOn} today={today} />
 
     <fieldset className={`kw-glass ${styles.picker} no-print`}>
@@ -61,7 +64,7 @@ export function MonitoringApps({ today, initialNeed = null, devices = [] }: { to
 
     <h2>Six tools, one at a time</h2>
     {shown.map((tool) => <details key={tool.id} className={styles.card}>
-      <summary><h3>{tool.name}</h3><span className={styles.maker}>{tool.kind}</span>{onMap(tool) && <span><strong className={styles.status}>Fits a device on your family map</strong></span>}</summary>
+      <summary><h3>{tool.name}</h3><span className={styles.maker}>{tool.kind}</span>{onMap(tool) && <span className="no-print"><strong className={styles.status}>Free controls for a device on your household map</strong></span>}</summary>
       <dl>
         {NEED_IDS.map((id) => <div key={id}><dt>{NEEDS[id]}</dt><dd><Status answer={tool.needs[id]} /> {tool.needs[id].text}</dd></div>)}
         <div><dt>What your child sees</dt><dd>{tool.child}</dd></div>

@@ -53,7 +53,7 @@ export default function CleanUp({ today, initialFound = [], initialSent = "" }: 
 
     <h2>1. Search for your family</h2>
     <p>Use a private window, so the searches aren’t kept in this device’s history. The search engine still gets what you type, so don’t put your child’s full name, school and address in the same search.</p>
-    <p>These ticks clear when you leave this page. If you’ll be coming back to it, print it or write down where you got to.</p>
+    <p>These ticks clear when you leave this page. If you’ll be coming back to it, print it or write down where you got to. Keep that somewhere private. If someone you’re worried about could find it, don’t print it.</p>
     <fieldset className={`kw-glass ${styles.picker}`}>
       <legend>Tick each one as you go</legend>
       <div className={own.searches}>{SEARCHES.map(({ id, text, example }) => <label key={id} className={styles.option}>
@@ -100,7 +100,8 @@ export default function CleanUp({ today, initialFound = [], initialSent = "" }: 
       <button type="button" className="button button-secondary" style={memberButton} onClick={() => printOpen(root.current)}>Print these steps</button>
     </div>
     <h3>Last step: your reminder</h3>
-    <p>This page won’t remember what you asked for. Before you leave, put in the date you sent it and add the reminder to your calendar.</p>
+    <p>If you asked a company to delete something, put in the date you sent it and add the reminder to your calendar before you leave. This page won’t remember it. Set an alert on it if you want one.</p>
+    <p>If someone you’re worried about can see your calendar, keep the date somewhere private instead.</p>
     <div className={own.date}>
       <label htmlFor={`${group}-sent`}>When did you send your request?</label>
       <input id={`${group}-sent`} type="date" max={today} value={sent} style={memberInput} onChange={(event) => setSent(event.target.value)} />

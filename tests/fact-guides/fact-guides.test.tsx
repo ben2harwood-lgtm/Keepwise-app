@@ -126,12 +126,25 @@ describe("the family map", () => {
     const at = (name: string) => html.indexOf(`<h3>${name}</h3>`);
     expect(at("My AI")).toBeLessThan(at("Grok"));
     expect(at("Grok")).toBeLessThan(at("ChatGPT"));
-    expect(html.split("On your family map").length).toBe(3);
+    expect(html.split("On your household map").length).toBe(3);
   });
   it("puts the family's devices first in the monitoring guide", () => {
     const html = renderToStaticMarkup(<MonitoringApps today={today} devices={["android-phone"]} />);
     expect(html.indexOf('href="/guides/first-android')).toBeLessThan(html.indexOf('href="/guides/first-iphone'));
     expect(html.indexOf("<h3>Google Family Link")).toBeLessThan(html.indexOf("<h3>Apple Screen Time"));
+  });
+  it("never loads a guide early or prints what the children use", () => {
+    const source = readFileSync("features/monitoring-apps/ui/guide.tsx", "utf8");
+    expect(source.match(/<Link /g)?.length).toBe(source.match(/prefetch=\{false\}/g)?.length);
+    for (const html of [
+      renderToStaticMarkup(<AiAppsCompared today={today} used={["grok"]} />),
+      renderToStaticMarkup(<MonitoringApps today={today} devices={["android-phone"]} />),
+    ]) {
+      // Each mention sits inside an element that is left out of print.
+      for (const part of html.split("household map").slice(0, -1)) {
+        expect(part.slice(-400)).toContain('class="no-print"');
+      }
+    }
   });
   it("links only to set-up guides that exist", () => {
     for (const { href } of monitor.SETUP_GUIDES) expect(existsSync(`content${href}.mdx`), href).toBe(true);
