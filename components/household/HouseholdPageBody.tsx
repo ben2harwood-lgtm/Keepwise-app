@@ -16,17 +16,17 @@ import styles from "./household.module.css";
 
 type Slices = ComponentProps<typeof HouseholdWithSlices>;
 
-export function HouseholdPageBody({ baseSchema, syncOn, syncPaused, corrections, childCard, recheck, facts, courses, tools }: {
+/** Everything HouseholdWithSlices takes apart from the schema (facts, courses, tools and any later prop) passes through. */
+export function HouseholdPageBody({ baseSchema, syncOn, syncPaused, corrections, childCard, recheck, ...saved }: {
   baseSchema: MemberSchema; syncOn: boolean; syncPaused: boolean; corrections: boolean; childCard: boolean;
   recheck: { changed: ChangedPage[]; email: RecheckEmail | null } | null;
-  facts: Slices["facts"]; courses: Slices["courses"]; tools: Slices["tools"];
-}) {
+} & Omit<Slices, "schema">) {
   return <SoloProvider>{(solo) => <>
     <HouseholdApp baseSchema={baseSchema} syncOn={syncOn} syncPaused={syncPaused} corrections={corrections} childCard={childCard} />
     <div className={styles.soloHidden} hidden={solo}>
       {recheck && <YearlyRecheckCard baseSchema={baseSchema} changed={recheck.changed} email={recheck.email} folded />}
       <h2 style={{ marginTop: "var(--kw-space-8)" }}>Everything else saved in this browser</h2>
-      <HouseholdWithSlices schema={baseSchema} facts={facts} courses={courses} tools={tools} />
+      <HouseholdWithSlices {...saved} schema={baseSchema} />
     </div>
   </>}</SoloProvider>;
 }
