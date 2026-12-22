@@ -119,9 +119,9 @@ describe("optional course phone", () => {
   });
 
   it("leaves existing course and Academy callers on the plain player", () => {
-    for (const component of [player, () => player(ROUTES.slice(0, 1))]) {
+    for (const [component, start] of [[player, "Together"], [() => player(ROUTES.slice(0, 1)), "Start"]] as const) {
       const page = mount(component);
-      page.click("Together");
+      page.click(start);
       expect(page.html()).not.toContain("phone-practice");
       expect(page.html()).toContain("Grandma (new phone)");
     }
@@ -597,14 +597,15 @@ describe("course front door", () => {
     expect(page.html()).toContain("Together · Step 1");
   });
 
-  it("leaves the single-route Academy chooser alone", () => {
+  it("gives a single-route Academy activity one Start button and no talk of other routes", () => {
     const page = mount(() => player([ROUTES[0]]), "#route-together");
     expect(page.html()).not.toMatch(/Short practice round|#for-adults/);
     expect(page.html()).not.toContain("Start Together");
+    expect(page.html()).toContain("Ready to start?");
+    expect(page.html()).not.toContain("Pick the route");
     page.click("Ages 8 to 11");
-    page.click("Change route");
-    expect(page.html()).toContain("Ages 8 to 11");
-    expect(page.html()).not.toContain("Restart this session?");
+    expect(page.html()).toContain("Step 1 of");
+    expect(page.html()).not.toMatch(/Change route|Restart this session/);
   });
 });
 

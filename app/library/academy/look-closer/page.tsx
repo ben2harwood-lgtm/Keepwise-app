@@ -4,6 +4,7 @@ import { requireLibraryAccess } from "../../../../lib/guard";
 import { MemberFrame } from "../../../../lib/member/ui";
 import { approved } from "../../../../lib/household/copy";
 import { LookCloser } from "../../../../components/academy/LookCloser";
+import { SomethingReal } from "../../../../components/academy/SomethingReal";
 import styles from "../../../../components/academy/look-closer.module.css";
 import academy from "../../../../components/academy/academy.module.css";
 
@@ -29,6 +30,7 @@ export default async function LookCloserPage() {
       </div>
       <LookCloser />
       <p className={styles.small}>Every card is made up. Answers stay on this screen and are not saved or sent.</p>
+      <SomethingReal />
     </div>
   </MemberFrame>;
 }

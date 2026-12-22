@@ -11,6 +11,7 @@ const written = ["app/course/[session]/page.tsx", "app/course/the-voice-and-the-
 const shared = [
   "app/library/academy/[track]/[activity]/page.tsx",
   "app/library/academy/practice/page.tsx", "app/library/academy/[track]/practice/[sim]/page.tsx",
+  "app/library/academy/look-closer/page.tsx",
   "app/library/academy/missions/page.tsx", "app/library/academy/[track]/missions/[mission]/page.tsx",
 ];
 
