@@ -11,8 +11,10 @@ import styles from "./household.module.css";
 import { useViewer } from "./viewer";
 
 /** Signature moment 6: the quarterly family check-in. Fifteen minutes: what changed, a recheck, a practice round, an AI-wise talk. */
-export function CheckIn({ map, plan, today, save, onEdit }: {
+export function CheckIn({ map, plan, today, save, onEdit, onConfirmed }: {
   map: HouseholdMap; plan: Plan; today: string; save: (next: HouseholdMap) => boolean; onEdit: (id: Person["id"]) => void;
+  /** After the adult confirms a child's band: leads into that child's rules review (components/household/AgeUp.tsx). */
+  onConfirmed?: (id: Person["id"]) => void;
 }) {
   const { label } = useViewer(map);
   const state = checkInState(map, today);
@@ -45,7 +47,7 @@ export function CheckIn({ map, plan, today, save, onEdit }: {
           <p style={{ margin: 0 }}>A new phone, console, app or AI tool? Someone new to look out for? Update the map first: the plan follows it.</p>
           {bands.map((p) => <div key={p.id} className={styles.row}>
             <span className={styles.rowLabel}>Is {label(p)} still age {AGE_BAND_LABELS[p.ageBand!]}?</span>
-            <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => save(confirmBand(map, p.id, today))}>Yes, still right</button>
+            <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => { if (save(confirmBand(map, p.id, today))) onConfirmed?.(p.id); }}>Yes, still right</button>
             <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => onEdit(p.id)}>Change it</button>
           </div>)}
           <p style={{ margin: 0 }}><a href="#the-map">Go to the map</a></p>

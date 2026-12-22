@@ -1,0 +1,43 @@
+/* KW117 layout. Version B tokens only. */
+.choices {
+  display: grid;
+  gap: var(--kw-space-2);
+  justify-items: start;
+}
+
+.notes {
+  padding: var(--kw-space-4);
+}
+
+.notes h2 {
+  margin: 0 0 var(--kw-space-2);
+  font-size: var(--kw-text-title-3);
+}
+
+.notes ul {
+  margin: 0;
+}
+
+.card {
+  display: grid;
+  gap: var(--kw-space-3);
+}
+
+.card label {
+  display: grid;
+  gap: var(--kw-space-2);
+}
+
+.card select {
+  border-radius: var(--kw-radius-md);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kw-space-2);
+}
+
+.exitCard {
+  padding: var(--kw-space-4);
+}

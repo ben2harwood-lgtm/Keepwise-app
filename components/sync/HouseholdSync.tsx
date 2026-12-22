@@ -8,7 +8,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { sliceReaders } from "../../features/_shell/generated-state";
 import { MEMBER_CHANGE_EVENT } from "../../lib/member/change-event";
 import type { MemberSchema } from "../../lib/member/types";
-import { SyncProblem, VIEWER_EVENT, loadDevice, syncNow, type SyncStatus } from "../../lib/sync/client";
+import { SyncProblem, VIEWER_EVENT, detailsListed, loadDevice, syncNow, type SyncStatus } from "../../lib/sync/client";
 import { noticeText } from "./notices";
 import styles from "./sharing.module.css";
 
@@ -88,7 +88,8 @@ export function HouseholdSync({ baseSchema, enabled }: { baseSchema: MemberSchem
     {notes.map((note) => <p key={note} className={styles.small}>{note}</p>)}
     <button type="button" className={styles.linkButton} onClick={() => setNotes([])}>OK, hide this</button>
   </div>}<p className={styles.small} role="status" aria-live="polite">
-    {failed !== null ? LASTING[failed] ?? "Couldn’t reach the shared plan just now. Sharing is still on: your changes are kept here and will be sent next time. "
+    {failed === "new_details" && detailsListed() ? "This browser has new child details to share that weren’t on the list when sharing started, so nothing was sent. Open Sharing to read what’s new. "
+      : failed !== null ? LASTING[failed] ?? "Couldn’t reach the shared plan just now. Sharing is still on: your changes are kept here and will be sent next time. "
       : synced ? adults <= 1 ? `Sharing is on (${browsers}). No other adults have joined yet. Changes here are sent automatically. `
       : `Shared with ${adults === 2 ? "1 other adult" : `${adults - 1} other adults`} (${browsers} in all). Changes here are sent automatically. `
       : status?.kind === "pending" ? "Waiting for an adult in the household to say yes. "
