@@ -139,7 +139,8 @@ const PATTERNS: { id: Exclude<SignalId, "family-new-number">; level: SignalLevel
   { id: "gift-card-or-crypto", level: "warning", pattern: /\b(?:gift ?cards?|(?:itunes|apple|google play|steam|amazon|ebay|xbox|playstation|psn) (?:gift )?(?:cards?|vouchers?)|bitcoin|crypto(?:currency)?|usdt|tether|btc)\b/gi },
   // Asks and threats aimed at children and teens: intimate pictures, threats to share them, and free game currency.
   { id: "asks-for-images", level: "warning", pattern: /\b(?:send|show|give|swap|trade)\b[^.!?\n]{0,25}\b(?:nudes?|naked|topless|underwear|private (?:pics?|photos?|pictures?)|sexy (?:pics?|photos?|pictures?)|spicy (?:pics?|photos?))\b|\b(?:pics?|photos?|pictures?|selfies?|videos?) of (?:you|yourself)\b[^.!?\n]{0,40}\b(?:in (?:bed|your underwear|the bath|your room)|alone|no one|nobody|between us|delete|private|our secret)\b/gi },
-  { id: "image-threat", level: "warning", pattern: /\b(?:i have|i've got|i got|we have|got) (?:your|the|those|these|all your) (?:pics?|photos?|pictures?|videos?|nudes|screenshots)\b|\b(?:send|share|post|show|leak|spread)\b[^.!?\n]{0,25}\b(?:pics?|photos?|pictures?|videos?|nudes|screenshots)\b[^.!?\n]{0,30}\bto (?:your|all your|everyone|every)\b|\bunless you pay\b|\bor (?:i|we)(?:'ll| will) (?:post|leak|spread|expose)\b/gi },
+  // Threats that need no picture word. Every other picture threat is in imageThreat() below.
+  { id: "image-threat", level: "warning", pattern: /\bunless you pay\b|\bor (?:i|we)(?:'ll| will) (?:post|leak|spread|expose)\b/gi },
   { id: "game-freebie", level: "warning", pattern: /\bfree (?:robux|v-?bucks|nitro|discord nitro|skins?|gems|diamonds|minecoins|battle ?pass|primogems|valorant points|fortnite skins?)\b|\b(?:robux|v-?bucks|nitro|skins?|gems) (?:generator|giveaway|hack|glitch)\b|\bclaim (?:your )?(?:free )?(?:robux|v-?bucks|nitro|skins?|battle ?pass|gems)\b/gi },
   { id: "pressure", level: "check", pattern: /\b(?:urgent(?:ly)?|immediately|right now|right away|asap|as soon as possible|within (?:the next )?(?:\d+|one|two|24|48) ?(?:hours?|hrs?|minutes?|mins?)|today only|final (?:notice|warning|reminder|demand)|last chance|act now|(?:account|card|service|access|licen[cs]e|membership|profile|photos|files|data|emails|messages)(?: will| may) be (?:suspended|closed|locked|blocked|frozen|cancelled|deleted)|before it'?s too late|before it expires|within \d+ ?(?:hours?|hrs?|days?)|to avoid (?:a |any )?(?:fine|charge|fee|prosecution|interruption|restrictions?|suspension|being)|limited (?:time|spaces)|(?:spaces|places) are limited|expires? (?:today|tonight|soon)|(?:to )?avoid (?:a |any |your |the )?(?:disconnection|losing|loss|late (?:fees?|charges?)|penalt(?:y|ies)|court|cancellation|permanent|being cut off)|before (?:spaces|places|slots|stock|it|they|tickets) (?:run|runs|sell|sells|go|goes|are|is) (?:out|gone|released|taken)|(?:spaces|places|slots) (?:are )?(?:running|run|filling) (?:out|up|fast)|only \d+ (?:left|remaining|spaces|places)|lots of interest|or (?:i|we) will (?:send|share|post|tell|report|contact|publish)|(?:if you )?miss(?:ed)? the call|may be issued|this week only|today,? (?:or|before))\b/gi },
   { id: "secrecy", level: "check", pattern: /\b(?:don'?t tell (?:anyone|anybody|dad|mum|mom|mam|nan|gran|the bank|your bank|them)|please don'?t tell|keep (?:this|it) (?:between us|secret|quiet|to yourself|private)|don'?t mention (?:this|it)|tell no one|don'?t tell anyone yet|(?:must|should) not (?:discuss|tell|mention)|do not (?:discuss|tell anyone|mention)|don'?t (?:discuss|mention)|keep (?:this|it|everything) (?:confidential|between)|(?:this is|it'?s|is) (?:strictly )?confidential|tell nobody|don'?t tell (?:the )?(?:bank staff|staff|cashier|police)|don'?t tell (?:mum|dad|my mum|my dad))\b/gi },
@@ -230,6 +231,115 @@ export function negated(text: string, start: number): boolean {
   return NEGATION.test(prefix);
 }
 
+// ---- Picture threats (sextortion): one picture-word list, and each threat shape as its own branch ----
+/** Picture words, in one place: "pics", "pix", "nudes", "vids", "screenshots", "what you sent me" and so on. */
+export const PICTURE = String.raw`(?:pics?|pix|picc?ies|pictures?|pitcures?|photos?|fotos?|phots|selfies?|vids?|vidz|videos?|clips?|nudes?|nudez|nudies|noods|screenshots?|screen ?shots?|recordings?|what (?:you|u) sent(?: me)?|the stuff (?:you|u) sent)`;
+// Words that make any picture intimate, so a share or a "will see" needs no other threat.
+const INTIMATE = /\b(?:nudes?|nudez|nudies|noods|naked|nakid|intimate|explicit|sexy|topless|sexual|xxx)\b/i;
+// "your nudes", "ur private pics": a picture of the reader's own.
+const YOUR_PICTURE = new RegExp(String.raw`\b(?:your|ur|yr|ya|those|these)\s+(?:(?:naked|nude|sexy|private|intimate|dirty|spicy|little|lil)\s+)?${PICTURE}\b`, "i");
+// Spreading pictures. "send" and "show" are everyday, so they count only with an audience; never "send me" or "show us".
+const SPREAD = String.raw`(?:shar(?:e|es|ed|ing)|post(?:s|ed|ing)?|leak(?:s|ed|ing)?|spread(?:s|ing)?|upload(?:s|ed|ing)?|expos(?:e|es|ed|ing)|publish(?:es|ed|ing)?|releas(?:e|es|ed|ing)|sell(?:s|ing)?|sold|plaster(?:ed|ing)?|forward(?:s|ed|ing)?|put(?:s|ting)? (?:them |it |those |these )?(?:up|out|online)|airdrop(?:s|ped|ping)?)`;
+const SEND = String.raw`(?:send(?:s|ing)?|sent|show(?:s|n|ed|ing)?|giv(?:e|es|ing)|dm|message)`;
+const AUDIENCE = String.raw`(?:(?:to|2|with|on|in|across|all over|around|round|into|at) (?:all (?:of )?)?(?:(?:your|ur|yr|ya|the|his|her|my|our) )?(?:whole |entire )?(?:famil(?:y|ies)|fam|friends|mates|m8s|school|class|year group|followers|contacts|parents|mum|mom|mam|mother|dad|father|nan|gran|boss|work|colleagues|teachers?|story|stories|feed|insta(?:gram)?|snap(?:chat)?|tiktok|facebook|fb|twitter|group ?chats?|gc|uni|college|church|team|wife|husband|gf|bf|girlfriend|boyfriend|partner|kids|brothers?|sisters?|siblings)\b|(?:to|2|with) (?:every(?:one|1|body)|evry(?:one|1|body)|everyon|all)\b|\bonline\b|\beverywhere\b|\bon (?:the )?(?:internet|net|web)\b|\bon social(?: media)?\b|\bpublic(?:ly)?\b|\bviral\b|\bporn ?(?:sites?|hub)\b|\b(?:group ?chats?|gc)\b)`;
+const SHARE_PICTURE = new RegExp(String.raw`\b(?:${SPREAD}|${SEND})\b${near(40)}\b${PICTURE}\b|\b${PICTURE}\b${near(40)}\b(?:${SPREAD}|${SEND})\b`, "gi");
+const SEND_ONLY = new RegExp(String.raw`^${SEND}$`, "i");
+// "send me your pics", "share them with me", "we'll post your photos to you": handing pictures over, not spreading them.
+const ASKED_OF_ME = /^\W*(?:with|to|2)\s+(?:me|us|meh|you|u|ya)\b|^\s*(?:me|us)\b/i;
+// The threat around it: "unless", "if you don't", "or else", and "or I'll" straight before a share.
+const IF_YOU = String.raw`\b(?:unless (?:you|u|ya|i|we|£|\d|payment|the money)|if (?:you|u|ya) (?:don'?t|dont|dnt|do not|won'?t|wont|refuse|ignore|block|tell|report))\b`;
+const IF_NOT = String.raw`\b(?:unless (?:you|u|ya|i|we|£|\d|payment|the money)|or else|otherwise|if (?:you|u|ya) (?:don'?t|dont|dnt|do not|won'?t|wont|refuse|ignore|block|tell|report)|if i (?:don'?t|dont|do not) (?:get|see|receive|have))\b`;
+const OR_I = String.raw`\bor (?:else )?(?:i|we|imma|ima|ill|il|i'll|we'll|i'm|im)(?:'?ll|'?m| will| am| shall| wil)?(?: (?:gonna|going to|just|def|start|be))*`;
+// "...or everyone you know gets it", "or ur mum sees them".
+const OR_THEY_SEE = String.raw`\bor (?:else )?(?:every(?:one|1|body)|evry(?:one|1)|all (?:your|ur) \w+|(?:your|ur) \w+)${near(20)}\b(?:sees?|seeing|gets?|getting|will see|gonna see|finds? out)\b`;
+const OR_ELSE = new RegExp(String.raw`${IF_NOT}|${OR_I}\s+(?:${SPREAD}|${SEND})\b|${OR_THEY_SEE}|\bor (?:else )?(?:your|ur|yr|those|these|the) (?:\w+ )?${PICTURE}\b`, "i");
+// A payment or a demand anywhere in the message.
+const DEMAND = /[£$€]\s?\d|\b\d+\s?(?:quid|pounds|gbp|usd|k)\b|\b(?:bitcoin|btc|crypto|usdt|gift ?cards?|steam cards?|amazon cards?|itunes|apple cards?|paypal|cash ?app|venmo|bank transfer|ransom)\b|\b(?:pay|payment|money|cash)\b|\bdo (?:what|as) (?:i|we) (?:say|tell)\b|\bsend (?:me |us )?(?:more|another|money|cash|£)\b|\b(?:you|u) (?:have|got|'ve got) (?:\d+|one|two|24|48) ?(?:hours?|hrs?|mins?|minutes?|days?)\b|\bby (?:tonight|tomorrow|midnight|the end of the day)\b|\bi want (?:£|\d|money|more|cash)\b/i;
+// The writer speaking about their own act: "I'll post", "ima leak", "we are sharing".
+const BY_THE_WRITER = /\b(?:i|we|imma|ima|ill|il)(?:'?ll|'?m|'?d| will| am| are| shall| (?:am |'m )?(?:gonna|going to)| just| def(?:initely)?)*\s+(?:(?:gonna|going to|go(?:ing)? to|will|be|just|def(?:initely)?)\s+)*$/i;
+const WILL = String.raw`(?:will|'ll|ll|wil|wl|shall|gonna|gna|going to|goin to|is gonna|are gonna|r gonna|'s gonna|'re gonna|re gonna|is going to|are going to)`;
+const WILL_SEE = new RegExp(String.raw`\b(?:every(?:one|1|body)|evry(?:one|1|body)|everyon|they all|all (?:your|ur) \w+|(?:your|ur) (?:whole |entire )?(?:famil(?:y|ies)|fam|friends|mates|school|class|followers|contacts|parents|mum|mom|mam|dad|boss|teachers?|wife|husband|gf|bf|girlfriend|boyfriend|partner|kids)|the whole (?:school|class|world|internet))'?s?\b${near(25)}\b(?:see|seeing|get|getting|watch|watching|have|receive|know about)\s+(?:(?:your|ur|yr|ya|those|these|the|all (?:your|ur))\s+)(?:\w+\s+)?${PICTURE}\b`, "gi");
+const WILL_BE = new RegExp(String.raw`\b(?:your|ur|yr|ya|those|these|the)\s+(?:\w+\s+)?${PICTURE}\b${near(10)}\b(?:${WILL}|go|goes|get|gets|end up|be)\b${near(10)}\b(?:posted|leaked|shared|sent|uploaded|spread|out there|everywhere|online|viral|public|exposed|all over)\b|\b(?:your|ur|yr|ya|those|these|the)\s+(?:\w+\s+)?${PICTURE}\b${near(10)}\b(?:go|goes|going|gone|on (?:its|their) way|${WILL}(?: be)?)\s+${near(15)}${AUDIENCE}`, "gi");
+// Leaked, exposed, everywhere: a harm on its own. Posted, shared, online: harm only beside a threat or an intimate word.
+const HARM_ALONE = /\b(?:leaked|exposed|everywhere|viral|public|all over|out there)\b/i;
+// Friendly places pictures go: "everyone will see your photos at the exhibition".
+const FRIENDLY_PLACE = /\b(?:exhibition|gallery|show|website|newsletter|yearbook|assembly|display|album|wedding|party|prom|graduation|parents'? evening|open day|class page|school page|portal|holiday|school photos?|class photos?|photographer|prints?|portraits?|order form|lovely|gorgeous|beautiful|amazing|great|proud|congrat\w*)\b/i;
+// "I've got your pics", "we have those videos".
+const HAVE_PICTURE = new RegExp(String.raw`\b(?:i have|i've got|ive got|i got|i still have|we have|we've got|got|(?:i|we)(?:'ve| have)? (?:saved|recorded|screenshotted|screenshot|screen ?recorded|kept|downloaded)) (?:your|ur|the|those|these|all (?:your|ur)|every) (?:\w+ )?${PICTURE}\b`, "gi");
+// News, warnings and advice about sextortion name the same words in the third person ("criminals threaten to share
+// nudes unless victims pay"). There, only a threat in the writer's own voice counts.
+const ABOUT_SEXTORTION = /\b(?:sextortion|sextorsion|scammers?|criminals?|offenders?|blackmailers?|victims?|perpetrators?|jailed|convicted|charged with|court|police (?:say|said|warn|are warning)|warn(?:s|ed|ing)? (?:parents|that|about|of|young)|threaten(?:s|ed|ing)? to|if (?:anyone|any1|someone|somebody|they|a stranger|you'?re (?:ever )?(?:being )?threatened)|report it|ceop|childline|helpline|stopncii|take it down|report remove|what to do if|never pay)\b/i;
+
+export type ImageThreatBranch = "audience" | "or-else" | "demand" | "intimate" | "will-see" | "have-pictures";
+
+/**
+ * A threat to share someone's pictures, in any of its usual shapes. A share alone never counts: it needs an "or else",
+ * a demand or payment, a "will see" consequence, or an intimate word (nudes, naked, intimate). Advice and news about
+ * sextortion count only in the writer's own voice ("I will post them"), and friendly sharing stays calm.
+ */
+export function imageThreat(text: string): { branch: ImageThreatBranch; start: number; end: number } | null {
+  const orElse = OR_ELSE.test(text);
+  const demand = DEMAND.test(text);
+  const about = ABOUT_SEXTORTION.test(text);
+  // Every start is tried, so "Send me £500 ... share your nudes" still finds the second, threatening share.
+  const scan = new RegExp(SHARE_PICTURE.source, "gi");
+  for (let match = scan.exec(text); match; match = scan.exec(text)) {
+    const start = match.index;
+    scan.lastIndex = start + 1;
+    const end = start + match[0].length;
+    const verb = match[0].match(new RegExp(String.raw`\b(?:${SPREAD}|${SEND})\b`, "i"))!;
+    const verbAt = start + (verb.index ?? 0);
+    const after = text.slice(verbAt + verb[0].length);
+    // "send me your pics", "share them with me": an ask, not a share.
+    if (ASKED_OF_ME.test(after) || ASKED_OF_ME.test(text.slice(end, end + 20))) continue;
+    const sentence = sentenceAround(text, start);
+    const audience = new RegExp(AUDIENCE, "i").test(sentence);
+    if (SEND_ONLY.test(verb[0]) && !audience) continue;
+    const writer = BY_THE_WRITER.test(text.slice(Math.max(0, verbAt - 30), verbAt));
+    // "or you can share the pics with grandma" is a suggestion: the reader is the one sharing.
+    const byReader = /\b(?:you|u|ya)\s+(?:can|could|may|might|should|just|need to|want to|wanna)?\s*$/i.test(text.slice(Math.max(0, verbAt - 20), verbAt));
+    if (byReader) continue;
+    if (about && !writer) continue;
+    if (negated(text, verbAt) && !orElse) continue;
+    const intimate = INTIMATE.test(sentence);
+    const yours = YOUR_PICTURE.test(sentence);
+    // "...or I'll share your nudes", "or else ur pics get posted", "I'll post them unless you pay".
+    const lead = text.slice(Math.max(0, start - 40), start);
+    if (new RegExp(String.raw`(?:${OR_I}|\bor else|\botherwise)[^.!?\n]{0,25}$`, "i").test(lead) || new RegExp(String.raw`^${near(40)}${IF_YOU}`, "i").test(text.slice(end))) {
+      return { branch: "or-else", start, end };
+    }
+    // "...with your family", "...on your story", "...online": an audience, and something that makes it a threat.
+    if (audience && (intimate || orElse || (demand && yours))) return { branch: "audience", start, end };
+    // "Send me £500 in bitcoin. I'll share your nudes.": a demand, and the writer's own share of the reader's pictures.
+    if (demand && writer && (intimate || (yours && !FRIENDLY_PLACE.test(text)))) return { branch: "demand", start, end };
+    // "I'm uploading your intimate video tonight": the writer sharing the reader's intimate pictures needs nothing more.
+    if (writer && intimate && yours) return { branch: "intimate", start, end };
+  }
+  for (const pattern of [WILL_SEE, WILL_BE]) {
+    for (const match of text.matchAll(new RegExp(pattern.source, "gi"))) {
+      const start = match.index ?? 0;
+      const sentence = sentenceAround(text, start);
+      if (negated(text, start) && !orElse) continue;
+      if (about && !/\b(?:i|we|i'?ll|ill|i'?m|im)\b/i.test(sentence)) continue;
+      // A demand counts unless the message is plainly about ordinary photos ("pay £10 for the school photos").
+      const threat = INTIMATE.test(sentence) || orElse || (demand && !FRIENDLY_PLACE.test(text));
+      const harm = pattern === WILL_SEE ? !FRIENDLY_PLACE.test(sentence) && YOUR_PICTURE.test(sentence) : HARM_ALONE.test(match[0]) && !FRIENDLY_PLACE.test(sentence);
+      if (threat || harm) return { branch: "will-see", start, end: start + match[0].length };
+    }
+  }
+  // "I've got your pics" is a threat only beside a demand, an "or else" or an intimate word.
+  for (const match of text.matchAll(HAVE_PICTURE)) {
+    const start = match.index ?? 0;
+    if (about || negated(text, start)) continue;
+    // Saving or recording someone's pictures is already a threat beside a demand.
+    const kept = /\b(?:saved|recorded|screenshot\w*|kept|downloaded)\b/i.test(match[0]);
+    if (orElse || (demand && (kept || /\b(?:your|ur|those|these|all)\b/i.test(match[0]))) || INTIMATE.test(sentenceAround(text, start))) {
+      return { branch: "have-pictures", start, end: start + match[0].length };
+    }
+  }
+  return null;
+}
+
 export function findSignals(input: string): Signal[] {
   // Phones type curly apostrophes ("won’t"). Each replacement keeps the length, so offsets still match the input.
   const text = input.replace(/[‘’ʼ]/g, "'");
@@ -244,6 +354,11 @@ export function findSignals(input: string): Signal[] {
     while ((match = scan.exec(source))) {
       const start = match.index;
       if (negated(text, start) || (SELF_ASKS.includes(id) && selfAction(text, start, match[0]))) {
+        scan.lastIndex = start + 1;
+        continue;
+      }
+      // "If someone says they'll post your nudes unless you pay, report it" is advice, not a threat (see imageThreat).
+      if (id === "image-threat" && ABOUT_SEXTORTION.test(text) && !/\b(?:i|we|i'?ll|ill|i'?m|im)\b/i.test(sentenceAround(text, start))) {
         scan.lastIndex = start + 1;
         continue;
       }
@@ -301,6 +416,13 @@ export function findSignals(input: string): Signal[] {
       signals.push({ id, level, start, end: start + match[0].length });
       break; // one cue of each kind is enough to explain it
     }
+  }
+  // One picture-threat cue, at the first words that show it.
+  const picture = imageThreat(text);
+  const earlier = signals.findIndex((signal) => signal.id === "image-threat");
+  if (picture && (earlier < 0 || picture.start < signals[earlier].start)) {
+    if (earlier >= 0) signals.splice(earlier, 1);
+    signals.push({ id: "image-threat", level: "warning", start: picture.start, end: picture.end });
   }
   const relation = RELATION.test(text) || /\b(?:it'?s|this is) me\b/i.test(text);
   for (const story of text.matchAll(PHONE_STORY)) {
