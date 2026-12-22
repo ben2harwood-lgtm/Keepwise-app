@@ -43,6 +43,7 @@ function ledger(holdDelivery?: string) {
       switch (name) {
         case "kwn_renewal_support": return { data: [] };
         case "kwn_due_acks": return { data: [] };
+        case "kwn_due_gift_confirmations": return { data: [] };
         case "kwn_due_confirmations": return { data: due.bought.filter(r => !accepted.has("purchase_confirmation/" + r.key)) };
         case "kwn_due_renewals":
           expect(args).toEqual({ at: expect.any(String), early_days: 30, late_days: 7 });

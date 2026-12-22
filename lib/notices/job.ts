@@ -15,7 +15,7 @@ import { expectedPence, isPlan } from "../pricing";
 import { cancelDeadlines } from "../billing/subscription";
 import { addDays, ukDate } from "../billing/uk-days.mjs";
 import { SendFailed, type EmailSender } from "./provider";
-import { acknowledgement, checkInReminder, coolingOffNotice, purchaseConfirmation, radarEmail, renewalReminder, yearlyRecheckReminder, type Plan, type Rendered } from "./templates";
+import { acknowledgement, checkInReminder, coolingOffNotice, giftPurchaseConfirmation, purchaseConfirmation, radarEmail, renewalReminder, yearlyRecheckReminder, type Plan, type Rendered } from "./templates";
 import { unsubscribeQuery, type OptInKind } from "./tokens";
 import { DEFAULT_WINDOWS, type NoticeWindows } from "./schedule";
 import { ukQuarter, ukWeek } from "./periods";
@@ -24,7 +24,7 @@ import { yearlyRecheckOn } from "../recheck/flag";
 import { RECHECK_WINDOW_DAYS } from "../recheck/schedule";
 import type { RadarIssue } from "./templates";
 
-export type NoticeKind = "purchase_confirmation" | "acknowledgement" | "renewal_early" | "renewal_late" | "renewal_monthly" | "cooling_off" | "checkin" | "radar" | "recheck";
+export type NoticeKind = "purchase_confirmation" | "gift_confirmation" | "acknowledgement" | "renewal_early" | "renewal_late" | "renewal_monthly" | "cooling_off" | "checkin" | "radar" | "recheck";
 
 export { DEFAULT_WINDOWS, type NoticeWindows } from "./schedule";
 /** Resend's free plan allows 100 a day; keep a margin for anything sent by hand. */
@@ -77,7 +77,7 @@ function noticeTiming(row: NoticeDates, basis: Date) {
 interface Due { kind: NoticeKind; userId: string; email: string; key: string; lastSafeDay?: string; render: (basis: Date) => Rendered | null; optIn?: OptInKind }
 
 const zero = (): Record<NoticeKind, number> =>
-  ({ purchase_confirmation: 0, acknowledgement: 0, renewal_early: 0, renewal_late: 0, renewal_monthly: 0, cooling_off: 0, checkin: 0, radar: 0, recheck: 0 });
+  ({ purchase_confirmation: 0, gift_confirmation: 0, acknowledgement: 0, renewal_early: 0, renewal_late: 0, renewal_monthly: 0, cooling_off: 0, checkin: 0, radar: 0, recheck: 0 });
 
 async function rpc<T>(db: SupabaseClient, name: string, args: Record<string, unknown>): Promise<T[]> {
   const { data, error } = await db.rpc(name, args);
@@ -112,6 +112,11 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
       start_wording: string | null; start_requested_at: string | null }>(db, "kwn_due_confirmations", { at });
     for (const r of bought) due.push({ kind: "purchase_confirmation", userId: r.user_id, email: r.email, key: r.key,
       lastSafeDay: ukDate(new Date(r.paid_at)), render: (basis) => confirmationFor(origin, r, basis) });
+    const gifts = await rpc<{ user_id: string; email: string; key: string; amount_pence: number; paid_at: string; payment_until: string }>(
+      db, "kwn_due_gift_confirmations", { at });
+    for (const r of gifts) due.push({ kind: "gift_confirmation", userId: r.user_id, email: r.email, key: r.key,
+      lastSafeDay: ukDate(new Date(r.paid_at)), render: (basis) => giftPurchaseConfirmation({ origin, reference: r.key, pence: r.amount_pence,
+        paidAt: new Date(r.paid_at), refundUntil: new Date(r.payment_until), asOf: basis }) });
     if (options.only === "confirmations") return send(db, sender, due, report, options);
   }
 
@@ -244,11 +249,11 @@ export const nearUkMidnight = (now: Date) => ukDate(now) !== ukDate(new Date(now
 // Confirmations are due immediately. For equal UK deadlines, send renewal-day notices and
 // final reminders before early ones. Stable ties keep the database's oldest-first order.
 const priority: Record<NoticeKind, number> = {
-  purchase_confirmation: 0, acknowledgement: 0, cooling_off: 1, renewal_late: 2, renewal_monthly: 2, renewal_early: 3, checkin: 4, radar: 5, recheck: 6,
+  purchase_confirmation: 0, gift_confirmation: 0, acknowledgement: 0, cooling_off: 1, renewal_late: 2, renewal_monthly: 2, renewal_early: 3, checkin: 4, radar: 5, recheck: 6,
 };
 function byDeadline(a: Due, b: Due) {
   const tie = priority[a.kind] - priority[b.kind];
-  if (!a.lastSafeDay || !b.lastSafeDay || a.kind === "purchase_confirmation" || b.kind === "purchase_confirmation") return tie;
+  if (!a.lastSafeDay || !b.lastSafeDay || !priority[a.kind] || !priority[b.kind]) return tie;
   return a.lastSafeDay.localeCompare(b.lastSafeDay) || tie;
 }
 

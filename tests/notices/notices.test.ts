@@ -4,7 +4,8 @@ import { companyDisclosure, stubCompany } from "../helpers/company";
 import { senderSettings, resendSender, SendFailed, optInEmailsReady, type EmailMessage, type EmailSender } from "../../lib/notices/provider";
 import { readUnsubscribe, unsubscribeQuery, unsubscribeToken } from "../../lib/notices/tokens";
 import { ukQuarter, ukWeek, startOfUkDay } from "../../lib/notices/periods";
-import { acknowledgement, coolingOffNotice, checkInReminder, purchaseConfirmation, radarEmail, renewalReminder, followingRenewal, MEMBERSHIP_INCLUDES, START_NOW_WORDINGS } from "../../lib/notices/templates";
+import { acknowledgement, coolingOffNotice, checkInReminder, giftPurchaseConfirmation, purchaseConfirmation, radarEmail, renewalReminder, followingRenewal, MEMBERSHIP_INCLUDES, START_NOW_WORDINGS } from "../../lib/notices/templates";
+import { GIFT_REFUNDS, GIFT_TERMS } from "../../lib/billing/gift";
 import { START_NOW_DECEMBER, START_NOW_JANUARY, START_NOW_VERSIONS } from "../../lib/checkout";
 const START_NOW_LABEL = START_NOW_DECEMBER.label; const START_NOW_WORDING_VERSION = START_NOW_DECEMBER.version;
 import { readFileSync } from "node:fs";
@@ -491,7 +492,7 @@ describe("radar issues", () => {
 });
 
 /** A fake database answering the job's RPCs from lists. */
-function fakeDb(due: { missed?: unknown[]; support?: unknown[]; acks?: unknown[]; renewals?: unknown[]; cooling?: unknown[]; checkin?: unknown[]; radar?: unknown[]; bought?: unknown[] },
+function fakeDb(due: { missed?: unknown[]; support?: unknown[]; acks?: unknown[]; renewals?: unknown[]; cooling?: unknown[]; checkin?: unknown[]; radar?: unknown[]; bought?: unknown[]; gifts?: unknown[] },
   onClaim?: () => void) {
   const calls: { name: string; args: Record<string, unknown> }[] = [];
   let ids = 0;
@@ -499,6 +500,7 @@ function fakeDb(due: { missed?: unknown[]; support?: unknown[]; acks?: unknown[]
     rpc: async (name: string, args: Record<string, unknown>) => {
     calls.push({ name, args });
     if (name === "kwn_due_confirmations") return { data: due.bought ?? [], error: null };
+    if (name === "kwn_due_gift_confirmations") return { data: due.gifts ?? [], error: null };
     if (name === "kwn_renewal_support") return { data: due.support ?? [], error: null };
     if (name === "kwn_due_acks") return { data: due.acks ?? [], error: null };
     if (name === "kwn_due_renewals") return { data: due.renewals ?? [], error: null };
@@ -517,6 +519,39 @@ function fakeDb(due: { missed?: unknown[]; support?: unknown[]; acks?: unknown[]
 }
 const renewalRow = (i: number) => ({ user_id: USER, email: `p${i}@example.test`, plan: "family-year", renews_at: "2028-01-18T00:00:00Z", kind: "renewal_late", key: `sub${i}:20280118T000000`, contract_made: "2027-01-18T10:00:00Z" });
 const NOW = new Date("2027-12-20T08:00:00Z");
+
+describe("the gift buyer's confirmation email", () => {
+  const reference = "12345678-1234-4234-8234-123456789abc";
+  const facts = { origin: "https://keepwise.test", reference, pence: 9900, paidAt: new Date("2027-01-12T23:30:00Z"),
+    refundUntil: new Date("2027-01-27T00:00:00Z"), asOf: new Date("2027-01-12T23:31:00Z") };
+
+  it("goes with the quick run after a payment, once per gift, and names the purchase", async () => {
+    const { db, calls } = fakeDb({ gifts: [{ user_id: USER, email: "buyer@example.test", key: reference, amount_pence: 9900,
+      paid_at: "2027-12-20T07:59:00Z", payment_until: "2028-01-05T00:00:00Z" }] });
+    const sent: { to: string; subject: string; text: string; headers?: unknown }[] = [];
+    const report = await runNotices(db, { name: "outbox", send: async (m) => { sent.push(m); return { id: "em_1" }; } } as EmailSender,
+      { origin: "https://keepwise.test", now: NOW, dryRun: false, only: "confirmations" });
+    expect(report.sent.gift_confirmation).toBe(1);
+    expect(sent).toHaveLength(1);
+    expect(sent[0]).toMatchObject({ to: "buyer@example.test", headers: undefined });
+    expect(sent[0].text).toContain(reference);
+    expect(calls.find((c) => c.name === "kwn_claim")!.args).toMatchObject({ adult: USER, what: "gift_confirmation", send_key: reference });
+  });
+
+  it("carries the whole contract, the least refund time and the next step, and never a code or a release date", () => {
+    const { text, html } = giftPurchaseConfirmation(facts);
+    for (const part of [GIFT_TERMS, GIFT_REFUNDS, MEMBERSHIP_INCLUDES, "You paid £99 on 12 January 2027", "at least until the end of 26 January 2027 (UK time)",
+      "Save gift confirmation", "Refund this unused gift", "Model cancellation form", "https://keepwise.test/gift"]) expect(text).toContain(part);
+    expect(text).toContain("does not contain the gift code");
+    expect(html).not.toMatch(/<img|<script/);
+  });
+
+  it("drops the date once it has passed, because an unsaved gift can still be refunded", () => {
+    const { text } = giftPurchaseConfirmation({ ...facts, asOf: new Date("2027-01-27T00:00:00Z") });
+    expect(text).toContain("while the gift is locked.");
+    expect(text).not.toContain("at least until the end of 26 January");
+  });
+});
 
 describe("notices job", () => {
   // Sends look at the real clock (never inside the last 10 minutes of a UK day): pin it to midday.
