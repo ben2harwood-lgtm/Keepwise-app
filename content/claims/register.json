@@ -12905,6 +12905,18 @@
       "withdrawWhen": "The wording, the provider, the screening rules, the caps or what is stored changes."
     },
     {
+      "id": "CLM-5320",
+      "wording": "Learn together.",
+      "sources": ["app/app/learn/page.tsx"],
+      "surfaces": ["/app/learn"],
+      "kind": "access",
+      "evidence": "App design screen 6. The family course has adult and young player routes.",
+      "scope": "Preview heading only. Ordinary releases use the navigation label Learn.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The family course is removed from the preview."
+    },
+    {
       "id": "CLM-5319",
       "wording": "Official pages this guide was checked against",
       "sources": ["lib/ask/copy.ts"],

@@ -44,7 +44,7 @@ export default async function CourseSessionPage({ params }: { params: Promise<{ 
   return (
     <>
       <SiteHeader />
-      <main className={`${styles.page} kw-backdrop`}>
+      <main className={`${styles.page} kw-backdrop app-lesson`}>
         <section className={styles.hero}>
           <div className="narrow">
             <p className={styles.kicker}>
