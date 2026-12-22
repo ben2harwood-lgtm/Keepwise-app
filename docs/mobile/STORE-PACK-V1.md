@@ -294,7 +294,7 @@ then re-attest, and ship a new iOS build with a matching manifest, before sharin
    Restore purchases on a second device opens it there; cancel in Apple's subscription settings, and access stays
    to the end of the period; let a sandbox subscription expire, and access ends; a member who paid on the web sees
    no purchase screen; a refund (sandbox) ends access.
-13. Saving and printing (A8): on a free tool (calendar date, set-up receipt), the household download and the recovery
+14. Saving and printing (A8): on a free tool (calendar date, set-up receipt), the household download and the recovery
    code page, every Save, Download, Add to calendar and Print control either opens a sheet or is not shown at all.
    Android: the save-to-file picker opens; save, and the file is in the chosen folder with the right name and
    contents; the page then says it was saved or prepared. iPhone: the share sheet opens; save to Files, and the
