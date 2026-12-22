@@ -1,8 +1,8 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { parseCapabilityManifest } from "../../../contracts/capability";
-import { buildSearchIndex, loadSearchIndex } from "../../../features/library-search/index-source";
+import { buildSearchIndex, loadSearchIndex, menuPages } from "../../../features/library-search/index-source";
 import { manifest } from "../../../features/library-search/manifest";
 import { EMERGENCY, findIt, MAX_QUERY_CHARS, searchLibrary, SOMETHING_HAPPENED, type SearchEntry } from "../../../features/library-search/search";
 import { SearchView } from "../../../features/library-search/ui/search";
@@ -47,7 +47,7 @@ describe("released local library index", () => {
     const result = loadSearchIndex([manifest, release]);
     expect(result.length).toBeGreaterThan(0);
     expect(new Set(result.map(({ kind }) => kind))).toEqual(new Set(["guide", "lesson", "tool"]));
-    expect(result.every(({ href }) => isLaunchPath(href.replace(/#lesson-\d+$/, "")))).toBe(true);
+    expect(result.every(({ href }) => isLaunchPath(href.split("#", 1)[0]))).toBe(true);
     // A lesson result opens that lesson, not the start of its course.
     const lessons = result.filter(({ kind }) => kind === "lesson");
     expect(lessons.every(({ href }) => /^\/library\/courses\/[a-z\d-]+#lesson-[1-9]\d*$/.test(href))).toBe(true);
@@ -238,6 +238,8 @@ describe("the child-picture draft's search words", () => {
 describe("only what's open on 3 January", () => {
   const ALLOWED = [/^\/emergency$/, /^\/first-hour$/, /^\/code-word$/, /^\/library\/practice$/, /^\/guides\/[a-z\d-]+$/,
     /^\/library\/platforms\/[a-z\d-]+$/, /^\/library\/courses\/[a-z\d-]+#lesson-\d+$/,
+    // The member menu's open launch features (menuPages): parts of the household page and the open list pages.
+    /^\/library\/household#(routines|carer-brief|keep-a-copy|check-in)$/, /^\/library\/(whats-changing|courses|programmes|platforms)$/,
     /^\/library\/tools\/(household-plan|family-agreement|new-app-decision|first-device-decision|screen-routine|caregiver-sheet|gaming-spending|ai-homework-agreement|independence-review)$/];
   // Names and search words of every feature that is off at launch (dashboard/placement/place.js).
   const OFF = ["Add another adult", "partner husband wife share invite grandparent nan grandad login two phones who does what",
@@ -286,5 +288,39 @@ describe("findIt, for the dashboard", () => {
     const markup = renderToStaticMarkup(<SearchView entries={index} query="zzqxv" kind={undefined}
       onQuery={() => {}} onKind={() => {}} />);
     expect(markup).toContain('<a href="/emergency">Find official help</a>');
+  });
+});
+
+describe("every open launch feature, by its everyday words", () => {
+  afterEach(() => vi.unstubAllEnvs());
+  // As released on 3 January: the dashboard, phone times and child groups open, the carer brief closed.
+  const launch = () => { vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,child"); return loadSearchIndex([manifest]); };
+  it.each([
+    ["phone times", "/library/household#routines"], ["bedtime", "/library/household#routines"],
+    ["code word", "/code-word"], ["family code word", "/code-word"],
+    ["carer", "/library/tools/caregiver-sheet"], ["carer sheet", "/library/tools/caregiver-sheet"], ["babysitter", "/library/tools/caregiver-sheet"],
+    ["check-in", "/library/household#check-in"], ["family check in", "/library/household#check-in"],
+    ["keep a copy", "/library/household#keep-a-copy"], ["backup", "/library/household#keep-a-copy"], ["new phone", "/library/household#keep-a-copy"],
+    ["family updates", "/library/whats-changing"], ["what's changed", "/library/whats-changing"],
+    ["next lesson", "/library/courses"], ["courses", "/library/courses"],
+    ["app guides", "/library/platforms"], ["guides", "/library/platforms"],
+  ])("finds %s first", (query, href) => {
+    expect(findIt(query, launch())[0]?.href).toBe(href);
+  });
+
+  it("lists a grouped feature only while its group is open, under the menu's own name", () => {
+    expect(menuPages(() => false).map(({ id }) => id)).toEqual(["menu:copy", "menu:courses", "menu:programmes", "menu:guides", "menu:checkin", "menu:changed"]);
+    expect(menuPages(() => true).map(({ title }) => title)).toEqual(expect.arrayContaining(["Phone times", "Our rules on paper"]));
+    expect(links("phone times")).not.toContain("/library/household#routines");
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,child,w3-carer");
+    expect(findIt("carer", loadSearchIndex([manifest])).map(({ href }) => href)).toContain("/library/household#carer-brief");
+    expect(findIt("carer", launch()).map(({ href }) => href)).not.toContain("/library/household#carer-brief");
+  });
+
+  it("never lists a page that isn't open, and never Help by situation", () => {
+    const closed = buildSearchIndex({ manifest: [], guides: [], courses: [], tools: [], pages: menuPages(() => true) }, () => false);
+    expect(closed).toEqual([]);
+    for (const query of ["situation help", "help by situation", "lost phone", "locked account"])
+      expect(JSON.stringify(findIt(query, launch()))).not.toContain("situation-help");
   });
 });

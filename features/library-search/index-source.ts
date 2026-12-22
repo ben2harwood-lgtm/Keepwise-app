@@ -7,7 +7,9 @@ import { isLaunchPath } from "../../lib/launch";
 import { getPlatformCatalogue } from "../../lib/catalogue";
 import { getAddedGuides, getCourses, getTools } from "../../lib/member/content";
 import type { Course, Tool } from "../../lib/member/types";
-import type { SearchEntry } from "./search";
+import type { SearchEntry, SearchKind } from "./search";
+import { ALL_MENU_ITEMS, type MenuItem } from "../../lib/member/menu";
+import { approved as copyApproved } from "../../lib/household/copy";
 
 type LegacyGuide = { id: string; title: string; terms: string[] };
 type Sources = {
@@ -42,7 +44,7 @@ const EVERYDAY: Record<string, string> = {
   // Phone times
   "/library/tools/screen-routine": "bedtime sleep screen time limit evening downtime holiday night won't wont addicted hours turn off wifi phone times",
   // Our rules on paper
-  "/library/tools/caregiver-sheet": "babysitter childminder nanny grandparent sitter carer sleepover rules print rules on paper",
+  "/library/tools/caregiver-sheet": "babysitter childminder nanny grandparent sitter carer carer sheet sleepover rules print rules on paper",
   "/library/tools/family-agreement": "rules agreement promises",
   "/library/tools/new-app-decision": "new app",
   // The four existing pages that stay as they are
@@ -52,6 +54,15 @@ const EVERYDAY: Record<string, string> = {
   "/library/tools/independence-review": "older independence trust more freedom",
   // Family code word
   "/code-word": "voice clone fake call impersonate family password phrase code word",
+  // The member menu's open launch features (lib/member/menu.ts), by the words parents use for them.
+  "/library/household#routines": "phone times phone time bedtime phones away school night weekend holiday night",
+  "/library/household#carer-brief": "carer carers carer sheet carer brief babysitter babysitting childminder nanny grandparent sitter rules on paper print",
+  "/library/household#keep-a-copy": "keep a copy copy backup back up save download new phone move phone restore bring your plan",
+  "/library/household#check-in": "check-in check in checkin review family meeting",
+  "/library/whats-changing": "family updates updates update news what's changed what's changing changes",
+  "/library/courses": "next lesson lesson lessons course courses learn",
+  "/library/programmes": "programme programmes step by step",
+  "/library/platforms": "app guides app guide apps device guides devices consoles console guides",
 };
 
 /**
@@ -65,6 +76,20 @@ const PAGES: readonly SearchEntry[] = [
   { id: "page:practice", kind: "tool", title: "Practise a conversation", href: "/library/practice", terms: [] },
   { id: "page:code-word", kind: "tool", title: "Family code word", href: "/code-word", terms: [] },
 ];
+
+/**
+ * The member menu's launch features that have no record of their own, under the menu's own names (no new words).
+ * Each is listed only while its page is open and, for a grouped item, while its approval group is open. Items found
+ * another way stay out: the code word and practice (PAGES), Find official help (always first for help words) and
+ * capabilities (listed from their own released manifests).
+ */
+const MENU_PAGES: Readonly<Record<string, SearchKind>> = {
+  times: "tool", rules: "tool", copy: "tool", checkin: "tool", changed: "guide", courses: "guide", programmes: "guide", guides: "guide",
+};
+export function menuPages(approved: (group: NonNullable<MenuItem["group"]>) => boolean = copyApproved): SearchEntry[] {
+  return ALL_MENU_ITEMS.filter((item) => MENU_PAGES[item.id] && !item.feature && (!item.group || approved(item.group)))
+    .map((item) => ({ id: `menu:${item.id}`, kind: MENU_PAGES[item.id], title: item.label, href: item.href, terms: [] }));
+}
 
 const SLUG = /^[a-z\d]+(?:-[a-z\d]+)*$/;
 
@@ -116,7 +141,7 @@ export function buildSearchIndex({ manifest, guides, courses, tools, freeGuides 
     if (launchPath(href)) entries.push({ id: item.id, kind: item.mode === "guide" ? "guide" : "tool",
       title: item.title, href, terms: item.searchTerms ?? [] });
   }
-  for (const page of pages) if (launchPath(page.href)) entries.push(page);
+  for (const page of pages) if (launchPath(page.href.split("#", 1)[0])) entries.push(page);
   return entries.filter(({ href }) => !OFF_AT_LAUNCH.has(href)).map((entry) => EVERYDAY[entry.href] ? { ...entry, keywords: EVERYDAY[entry.href] } : entry);
 }
 
@@ -142,5 +167,5 @@ function visibleGuides(): LegacyGuide[] {
 
 /** Server-side projection. The client receives small index rows, never the authoring corpus. */
 export function loadSearchIndex(manifest: readonly CapabilityManifest[]): SearchEntry[] {
-  return buildSearchIndex({ manifest, guides: visibleGuides(), courses: getCourses(), tools: getTools(), freeGuides: getGuides(), pages: PAGES });
+  return buildSearchIndex({ manifest, guides: visibleGuides(), courses: getCourses(), tools: getTools(), freeGuides: getGuides(), pages: [...PAGES, ...menuPages()] });
 }
