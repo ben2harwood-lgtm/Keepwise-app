@@ -75,6 +75,10 @@ const { outputFiles } = await build({
           return json({ ok: true, version });
         }
         if (body.action === "cancel-invites") { put = true; return json({ ok: true }); }
+        if (body.action === "create" && answers.create === "ok") { put = true; return json({ ok: true, household: body.household, device: body.device }); }
+        if (body.action === "create" && answers.create === "signin") return json({ error: "sign_in_required" }, 401);
+        // A 2xx that isn't the server's own answer (a proxy, a captive portal): no ok in it.
+        if (body.action === "invite" && answers.invite === "empty") return json({});
         return json({ error: "sync_unavailable" }, 503);
       };
     };
@@ -140,15 +144,15 @@ try {
     assert.deepEqual(await page.evaluate((n) => window.calls.slice(n), before), ["state"]);
     assert.ok(!(await text()).includes("Nothing was sent"));
   });
-  await state("another action works, then the refresh fails: its message stays, with Check again", { stateAfterPut: "unavailable", plain: true }, async (page, text) => {
+  await state("another action works, then the refresh fails: says it worked, with Check again", { stateAfterPut: "unavailable", plain: true }, async (page, text) => {
     await page.getByRole("button", { name: "Cancel open invites" }).click();
-    await wait(page, "Open invites cancelled.");
+    await wait(page, "That worked, but we couldn’t check sharing again just now. Use Check again.");
     await page.getByRole("button", { name: "Check again" }).first().waitFor({ timeout: 5000 });
     assert.ok(!/Nothing was sent|couldn’t reach sharing/i.test(await text()));
   });
   await state("Check again when sharing can't be reached says so, without “nothing was sent”", { stateAfterPut: "unavailable", plain: true }, async (page, text) => {
     await page.getByRole("button", { name: "Cancel open invites" }).click();
-    await wait(page, "Open invites cancelled.");
+    await wait(page, "That worked, but we couldn’t check sharing again just now.");
     await page.getByRole("button", { name: "Check again" }).first().click();
     await wait(page, "We couldn’t reach sharing just now, so we can’t confirm whether anything changed.");
     assert.ok(!(await text()).includes("Nothing was sent"));
@@ -168,6 +172,25 @@ try {
     await page.getByRole("button", { name: "Start sharing" }).click();
     await wait(page, "We couldn’t reach sharing just now, so we can’t confirm whether anything changed. Use Check again");
     await page.getByRole("button", { name: "Check again" }).waitFor({ timeout: 5000 });
+  });
+  await state("F5 Start sharing works but the look after it fails: no “Sharing is on”, says it worked, and Check again is there",
+    { noRecord: true, plain: true, create: "ok", stateAfterPut: "unavailable" }, async (page, text) => {
+    await page.getByRole("button", { name: "Start sharing" }).click();
+    await wait(page, "That worked, but we couldn’t check sharing again just now. Use Check again.");
+    await page.getByRole("button", { name: "Check again" }).waitFor({ timeout: 5000 });
+    assert.ok(!(await text()).includes("Sharing is on"), "no success line over a page that can't show the household");
+  });
+  await state("F6 signed out while not sharing: “sign in again”, never “stop sharing below”", { noRecord: true, plain: true, create: "signin" }, async (page, text) => {
+    await page.getByRole("button", { name: "Start sharing" }).click();
+    await wait(page, "Please sign in again.");
+    assert.ok(!(await text()).includes("stop sharing on this browser below"));
+    assert.equal(await page.getByRole("button", { name: /Stop sharing/ }).count(), 0);
+  });
+  await state("F7 an invite reply without ok: no link, and “couldn’t confirm” with Check again", { plain: true, invite: "empty" }, async (page, text) => {
+    await page.getByRole("button", { name: "Invite an adult" }).click();
+    await wait(page, "We couldn’t reach sharing just now, so we can’t confirm whether anything changed.");
+    assert.ok(!(await text()).includes("#join="), "no link from a reply that isn't the server's");
+    await page.getByRole("button", { name: "Check again" }).first().waitFor({ timeout: 5000 });
   });
 } finally { await browser.close(); }
 if (failures) { console.log(`${failures} state(s) failed`); process.exit(1); }

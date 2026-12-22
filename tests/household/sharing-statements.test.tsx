@@ -120,7 +120,8 @@ describe("the sync line (shown only while sharing is live)", () => {
   });
   it("S3 anything else: promises only to try", async () => {
     const { householdLine } = await import("../../lib/sync/problems");
-    expect(householdLine("something_new")).toBe("Couldn’t reach the shared plan just now. Your changes are kept in this browser. If this browser is still sharing, it will try to send them next time. ");
+    // A reply may have been lost after the changes were stored: never “weren’t sent”, never “couldn’t reach”.
+    expect(householdLine("something_new")).toBe("We couldn’t confirm the last sync, so your changes may or may not have reached the other adults. They are kept in this browser, and if it’s still sharing it will check again next time. ");
     expect(sync).not.toContain("Sharing is still on: your changes are kept here and will be sent next time.");
   });
 });

@@ -9,7 +9,7 @@ import { readMember, updateMember } from "../../lib/member/browser";
 import { getMemberSchema } from "../../lib/member/content";
 import { PROGRAMMES_SLICE } from "../../lib/programmes/state";
 import {
-  approveDevice, codeFor, confirmJoin, contents, forgetDevice, joinHousehold, loadDevice, markClearedHere, removeFromHousehold,
+  approveDevice, cancelInvites, codeFor, confirmJoin, contents, declineDevice, forgetDevice, makeInvite, retryLeave, joinHousehold, loadDevice, markClearedHere, removeFromHousehold,
   peekNow, readContents, setViewer, startHousehold, syncNow, updateDevice, type Member,
 } from "../../lib/sync/client";
 import { openRecord, sealRecord } from "../../lib/sync/crypto";
@@ -274,4 +274,38 @@ it("approving and removing never claim nothing happened when it may have", async
     .mockImplementationOnce((async () => { await forgetDevice(); return Response.json({ ok: true, version: 2 }); }) as never);
   await expect(approveDevice(pending)).rejects.toThrow("changed_then_stopped");
   expect(device).toBeTruthy();
+});
+
+it("a reply without ok is never taken as done: decline, cancel invites, invite, leave and start", async () => {
+  const { state } = await start();
+  const target = crypto.randomUUID();
+  api.mockReset().mockImplementation(() => Response.json({}));
+  await expect(declineDevice(target)).rejects.toThrow("sync_unavailable");
+  await expect(cancelInvites()).rejects.toThrow("sync_unavailable");
+  await expect(makeInvite()).rejects.toThrow("sync_unavailable");
+  await expect(retryLeave(state.devices[0].id, false)).resolves.toBe("failed");
+  // An ok with a token that isn't one: no link is made from it.
+  api.mockReset().mockImplementation(() => Response.json({ ok: true, token: "undefined", expires: "2026-12-23T00:00:00Z" }));
+  await expect(makeInvite()).rejects.toThrow("sync_unavailable");
+  // The server's own answers.
+  api.mockReset().mockImplementation(() => Response.json({ ok: true }));
+  await expect(declineDevice(target)).resolves.toBeUndefined();
+  await expect(cancelInvites()).resolves.toBeUndefined();
+  await expect(retryLeave(state.devices[0].id, false)).resolves.toBe("done");
+
+  // Starting: keys are kept only once the server says the household was made.
+  const useOther = browser(); useOther();
+  save(original);
+  api.mockReset().mockImplementation(() => Response.json({}));
+  await expect(startHousehold(schema, false)).rejects.toThrow("sync_unavailable");
+  expect(await loadDevice()).toBeUndefined();
+});
+
+it("a stop found after the shared plan took this browser's changes says so, not that the sync didn't finish", async () => {
+  const { state, plan } = await start();
+  save(markDone(plan, "checks:p2", 1, day));
+  api.mockReset().mockReturnValueOnce(Response.json(state))
+    .mockImplementationOnce((async () => { await forgetDevice(); return Response.json({ ok: true, version: 2 }); }) as never);
+  await expect(syncNow(schema)).rejects.toThrow("changed_then_stopped");
+  expect(api.mock.calls.map(([request]) => request.action)).toEqual(["state", "put"]);
 });

@@ -164,7 +164,7 @@ describe("starting to share", () => {
     await expect(startHousehold(schema, false)).rejects.toThrow("new_details");
     expect(fetchSpy).not.toHaveBeenCalled();
     vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "notice,sharing-details");
-    fetchSpy.mockImplementation(async () => new Response("{}", { status: 200, headers: { "content-type": "application/json" } }));
+    fetchSpy.mockImplementation(async () => new Response(JSON.stringify({ ok: true }), { status: 200, headers: { "content-type": "application/json" } }));
     await startHousehold(schema, false);
     expect((await loadDevice())?.details).toBe(1);
   });

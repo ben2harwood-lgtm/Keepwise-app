@@ -83,7 +83,7 @@ describe("states of the child-details flow", () => {
     const { startHousehold, loadDevice } = await import("../../lib/sync/client");
     const { updateMember } = await import("../../lib/member/browser");
     updateMember(schema, (m) => ({ ...m, version: 2, slices: { [SLICE]: withSpend } }) as never);
-    fetchSpy.mockImplementation(async () => new Response("{}", { status: 200, headers: { "content-type": "application/json" } }));
+    fetchSpy.mockImplementation(async () => new Response(JSON.stringify({ ok: true }), { status: 200, headers: { "content-type": "application/json" } }));
     await startHousehold(schema, false);
     expect((await loadDevice())?.details).toBe(1);
   });

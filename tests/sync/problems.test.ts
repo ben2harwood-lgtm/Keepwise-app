@@ -23,7 +23,7 @@ function browserCodes(): Set<string> {
     }
   }
   // Literals that are not codes: the action names compared in the same lines.
-  for (const notCode of ["synced", "leave", "pending", "active", "off", "removed", "confirm", "string", "boolean", "adult", "older", "starting", "done", "failed"]) found.delete(notCode);
+  for (const notCode of ["synced", "leave", "pending", "active", "off", "removed", "confirm", "string", "boolean", "adult", "older", "starting", "done", "failed", "create", "decline"]) found.delete(notCode);
   return found;
 }
 
@@ -72,7 +72,8 @@ describe("the one table of sharing problems", () => {
     expect(refusals).toEqual(["invalid", "invalid_request", "not_confirmed", "not_ready", "request_not_allowed", "stale_key", "sync_invalid", "sync_stale_epoch", "too_large"]);
     // A lost reply or a 5xx may have been stored: never "nothing changed".
     expect(PROBLEMS.sync_unavailable.sharing).toBe(UNREACHED);
-    expect(PROBLEMS.busy.sharing).toBe(UNREACHED);
+    // Busy: nothing from the attempt was stored, and it says so without claiming the server couldn't be reached.
+    expect(PROBLEMS.busy.sharing).not.toBe(UNREACHED);
   });
 
   it("promises a later try on the Household page only where a later sync can work", () => {

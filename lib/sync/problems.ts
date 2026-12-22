@@ -15,8 +15,13 @@
 export const UNREACHED = "We couldn’t reach sharing just now, so we can’t confirm whether anything changed. Use Check again before you try a second time.";
 /** CLM-3855. */
 export const REFUSED = "That didn’t go ahead, so nothing changed. Use Check again before you try a second time.";
-/** The Household page's line for a failure a later sync may fix (the default there). */
-export const TRY_LATER = "Couldn’t reach the shared plan just now. Your changes are kept in this browser. If this browser is still sharing, it will try to send them next time. ";
+/**
+ * CLM-3871. The Household page's line for a failure a later sync may fix, and for any code it doesn't know (the
+ * default there): a reply may have been lost after the changes were stored, so it never says they weren't sent.
+ */
+export const TRY_LATER = "We couldn’t confirm the last sync, so your changes may or may not have reached the other adults. They are kept in this browser, and if it’s still sharing it will check again next time. ";
+/** CLM-3867. After an action that worked, when the look that follows it fails. */
+export const WORKED_UNCHECKED = "That worked, but we couldn’t check sharing again just now. Use Check again.";
 /** CLM-3856. The Household page's line when the shared plan turned this browser's changes down. */
 export const NOT_TAKEN = "The shared plan didn’t take this browser’s changes, so they are kept in this browser. Check the Sharing page. ";
 
@@ -39,8 +44,12 @@ export const PROBLEMS = {
   no_plan: { means: "There is no household plan here to start sharing.", sharing: "Make your household plan first, then come back to share it." },
   start_interrupted: { means: "Starting was interrupted in this tab (it lost its claim to start) before the keys were saved.",
     sharing: "Starting sharing was interrupted. Please try again. If your account still shows a shared plan, stop sharing there first." },
-  busy: { means: "Another window on this browser is starting to share, or the household kept changing while this was tried four times.",
-    sharing: UNREACHED, household: TRY_LATER },
+  busy: { means: "Another window on this browser is starting to share, or the household kept changing while this was tried four times. Nothing from this attempt was stored.",
+    // CLM-3868
+    sharing: "Another window on this browser is busy with sharing, or the household kept changing, so this didn’t finish. Try again in a moment.", household: TRY_LATER },
+  recover_changed: { means: "The server refused the recovery (ok false): the household changed while this browser was being added.",
+    // CLM-3869
+    sharing: "The household changed while this browser was being added, so it wasn’t added. Try again." },
   stale: { means: "Another window changed this browser's sharing record first, so this change wasn't saved here.",
     // CLM-3857
     sharing: "Another window on this browser changed sharing at the same time, so this wasn’t saved. Try again.", household: TRY_LATER },
@@ -55,9 +64,11 @@ export const PROBLEMS = {
   clear_incomplete: { means: "Clearing the plan here was refused by browser storage after a copy had arrived.",
     sharing: "The plan was cleared in this browser, but a copy that had just arrived couldn’t be removed, so it may still be here. Nothing more is sent or brought back. Use “Clear only the household map” or “Clear everything saved in this browser” on the Household page again, then stop sharing below.",
     household: "You cleared the plan in this browser, but a copy that had just arrived couldn’t be removed, so it may still be here. Nothing more is sent or brought back. Clear it again, then stop sharing on this browser. " },
-  changed_then_stopped: { means: "The server made the change (approve or remove), then sharing stopped on this browser before it could record it.",
+  changed_then_stopped: { means: "The server took the change (approve, remove, a key change or this browser's changes), then sharing stopped on this browser before it could record it.",
     // CLM-3858
-    sharing: "The household took the change, but sharing was stopped on this browser at the same moment. Check from a browser that still shares." },
+    sharing: "The household took the change, but sharing was stopped on this browser at the same moment. Check from a browser that still shares.",
+    // CLM-3870
+    household: "This browser’s changes reached the household, but sharing was stopped on this browser at the same moment. Check the Sharing page. " },
   not_ready: { means: "The household's own plan hasn't arrived on this browser yet, so no person can be chosen.", sharing: REFUSED },
   invalid: { means: "A choice or request this browser or the server can't use (a person who isn't an adult, a malformed body).", sharing: REFUSED, household: NOT_TAKEN },
   use_leave: { means: "Remove was pressed for this browser or this adult's own account.", sharing: "To take this browser or your own account out, use Stop sharing below." },
@@ -107,7 +118,8 @@ export const PROBLEMS = {
     sharing: "Household sharing isn’t on right now. Your changes are kept in this browser.",
     household: "Household sharing isn’t on right now. Your changes are kept in this browser. " },
   sign_in_required: { means: "Not signed in, or the session ended.",
-    sharing: "Please sign in again. You can still stop sharing on this browser below.",
+    // The Sharing page adds that Stop still works only while its Stop control is on screen.
+    sharing: "Please sign in again.",
     household: "Please sign in again to keep sharing. Changes stay in this browser until you do. " },
   membership_required: { means: "Starting a household needs a current membership.",
     sharing: "Starting a shared plan needs a KeepWise membership. You can still join one you’re invited to." },
@@ -115,13 +127,14 @@ export const PROBLEMS = {
   invalid_request: { means: "The request's shape was refused before the database was touched.", sharing: REFUSED, household: NOT_TAKEN },
   too_large: { means: "The request was larger than the server accepts.", sharing: REFUSED,
     // CLM-3862
-    household: "Your household plan is now too large to share, so this browser didn’t send it. Your changes are kept in this browser. " },
+    household: "Your household plan is now too large to share, so the shared plan didn’t take this browser’s changes. They are kept in this browser. " },
   sync_invalid: { means: "The database refused the request's values.", sharing: REFUSED, household: NOT_TAKEN },
-  sync_not_member: { means: "This account isn't in the household on the server (removed, or left from another browser).",
+  sync_not_member: { means: "The server has no active row for this browser in the household (it was removed, declined or left).",
     // CLM-3863
-    sharing: "This account isn’t in the household on our server, so this didn’t go ahead. Check below whether this browser still shares.",
-    household: "This account isn’t in the household on our server, so this browser’s changes weren’t taken. Check the Sharing page. " },
-  sync_no_user: { means: "The server has no account for this sign-in.", sharing: "Please sign in again. You can still stop sharing on this browser below.",
+    sharing: "This browser isn’t in the household on our server, so this didn’t go ahead. Check below whether this browser still shares.",
+    // CLM-3865
+    household: "This browser isn’t in the household on our server, so its changes weren’t taken. Check the Sharing page. " },
+  sync_no_user: { means: "The server has no account for this sign-in.", sharing: "Please sign in again.",
     household: "Please sign in again to keep sharing. Changes stay in this browser until you do. " },
   sync_stale_epoch: { means: "The household's key or version moved on before this change was stored, so it was refused.", sharing: REFUSED, household: TRY_LATER },
   sync_no_request: { means: "The join request to approve or decline is no longer waiting.",
@@ -145,4 +158,4 @@ export const sharingLine = (code: string): string => entry(code)?.sharing ?? UNR
 /** The Household page's line for a code a sync ended on. Unknown, or a code a sync never ends on: TRY_LATER. */
 export const householdLine = (code: string): string => entry(code)?.household ?? TRY_LATER;
 /** Lines after which the page must offer Check again. */
-export const asksToCheck = (line: string): boolean => line.includes(UNREACHED) || line.includes(REFUSED);
+export const asksToCheck = (line: string): boolean => line.includes(UNREACHED) || line.includes(REFUSED) || line.includes(WORKED_UNCHECKED);

@@ -26,7 +26,7 @@ import { HelpIfWorried, QuickExit } from "./HelpIfWorried";
 import { approved } from "../../lib/household/copy";
 import type { SharingSite } from "../../lib/sync/switch";
 import { noticeText } from "./notices";
-import { PROBLEMS, asksToCheck, sharingLine } from "../../lib/sync/problems";
+import { PROBLEMS, WORKED_UNCHECKED, asksToCheck, sharingLine } from "../../lib/sync/problems";
 import styles from "./sharing.module.css";
 
 /** Said only once the "sharing-details" wording is approved; before that the table's general line stands in. */
@@ -34,8 +34,11 @@ const NEW_DETAILS = "This browser has new child details that weren’t on the li
 /** Problems the adult must act on, said after the "couldn't confirm" line when agreeing ends on one of them. */
 const ALSO_SAY = ["cleared_here", "clear_incomplete", "not_on_roster", "key_unverified", "wrong_household", "sign_in_required", "record_rejected"];
 /** One line per problem code, from the one table (lib/sync/problems.ts). Unknown codes: the couldn't-confirm line. */
-const say = (error: unknown) => {
+/** Said after the sign-in line only while the Stop sharing control is on screen (this browser holds sharing keys). */
+const STOP_STILL = " You can still stop sharing on this browser below.";
+const say = (error: unknown, stopShown = false) => {
   const code = error instanceof SyncProblem ? error.message : "";
+  if (code === "sign_in_required" || code === "sync_no_user") return `${sharingLine(code)}${stopShown ? STOP_STILL : ""}`;
   if (code === "new_details" && detailsListed()) return NEW_DETAILS;
   const cause = error instanceof SyncProblem ? error.cause_ ?? "" : "";
   if (code === "agree_unconfirmed" && ALSO_SAY.includes(cause)) return `${sharingLine(code)} ${sharingLine(cause)}`;
@@ -155,20 +158,29 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
    * with no second request that could fail. After an action that worked (`kept`), a failed look never replaces what
    * the action said: the screen empties and offers Check again instead.
    */
-  const look = useCallback(async (known?: SyncStatus, kept = false) => {
+  /**
+   * `after` is set by an action: "failed" keeps the line the failure already put up; { done } is the action's own
+   * line, said only if the page ends on the household list (anything else on screen would contradict it).
+   */
+  const look = useCallback(async (known?: SyncStatus, after?: "failed" | { done?: string }) => {
     // A record that can't be read may still be a household's: keep Stop on screen rather than hide it.
     let unreadable = false;
     const me = await loadDevice().catch(() => { unreadable = true; return undefined; });
     setEnrolled(!!me || unreadable);
     if (!signedIn) { setStatus(me ? null : { kind: "off" }); return; }
+    let ended: SyncStatus | null = known ?? null;
     if (known) setStatus(known);
-    else try { setStatus(await peekNow()); }
+    else try { ended = await peekNow(); setStatus(ended); }
     catch (error) {
-      setMessage((said) => kept && said ? said : say(error));
+      if (after === "failed") setMessage((said) => said || say(error, !!me || unreadable));
+      // An action that put up its own line (Share these details, Send and get changes now) keeps it.
+      else if (after) setMessage((said) => !after.done && said ? said : WORKED_UNCHECKED);
+      else setMessage(say(error, !!me || unreadable));
       // After an action that worked, a list already on screen stays (with the time it was checked), so what the action
       // gave (the check digits after an approval, a new invite link) isn't lost. Anything else empties.
-      setStatus((was) => kept && was?.kind === "synced" ? was : null);
+      setStatus((was) => after && after !== "failed" && was?.kind === "synced" ? was : null);
     }
+    if (after && after !== "failed" && after.done && ended?.kind === "synced") setMessage(after.done);
     setDetailsHeld(detailsListed() && await detailsWaiting(schema).catch(() => false));
   }, [signedIn, schema]);
   useEffect(() => {
@@ -189,10 +201,15 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
   async function act(work: () => Promise<SyncStatus | void>, done?: string) {
     setBusy(true); setMessage("");
     let worked = false;
-    try { const known = await work(); worked = true; if (done) setMessage(done); await look(known ?? undefined, true); }
+    try { const known = await work(); worked = true; await look(known ?? undefined, { done }); }
     // A failed action also looks again (keeping what it said), so the page shows the state it really ended in.
-    catch (error) { if (!worked) { setMessage(say(error)); await look(undefined, true); } }
+    catch (error) { if (!worked) { setMessage(say(error, !!enrolled)); await look(undefined, "failed"); } }
     finally { setBusy(false); }
+  }
+  /** Check again: a look only, saying what it finds (never "that worked"). */
+  async function checkAgain() {
+    setBusy(true); setMessage("");
+    try { await look(); } finally { setBusy(false); }
   }
   const button = (primary = false) => `button ${primary ? "button-primary" : "button-secondary"} ${styles.button}`;
   // The stop panel goes only once this browser's keys really are gone, so a blocked delete can be tried again.
@@ -264,7 +281,7 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
       <p>Ask the adult who invited you to open Household, then Sharing, on their phone or computer. They should see these numbers:</p>
       <p className={styles.code} aria-label={`Join code ${status.code}`}>{status.code}</p>
       <p className={styles.small}>Check them together in person, or on a call you start yourself. If they don’t match, don’t go ahead. They can already see your partly hidden email, a short code for this browser and when you asked.</p>
-      <div className={styles.actions}><button type="button" className={button()} disabled={busy} onClick={() => act(async () => undefined)}>Check again</button></div>
+      <div className={styles.actions}><button type="button" className={button()} disabled={busy} onClick={() => void checkAgain()}>Check again</button></div>
     </section>}
 
     {status?.kind === "confirm" && <section className={`${styles.glass} ${styles.tinted}`} aria-labelledby="confirm-h">
@@ -342,7 +359,7 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
 
       <section className={styles.glass} aria-labelledby="who-h">
         <h2 id="who-h" className={styles.h2}>Every browser that can see this plan</h2>
-        <p className={styles.small}>Checked at {time(status.checkedAt)}. This browser is {tags[status.device] ?? "…"}. <button type="button" className={`${styles.linkButton}`} disabled={busy} onClick={() => act(async () => undefined)}>Check again</button></p>
+        <p className={styles.small}>Checked at {time(status.checkedAt)}. This browser is {tags[status.device] ?? "…"}. <button type="button" className={`${styles.linkButton}`} disabled={busy} onClick={() => void checkAgain()}>Check again</button></p>
         <ul className={styles.list}>
           {status.members.map((member) => <li key={member.id}>
             <span>
@@ -388,7 +405,7 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
 
     {/* Whenever a line says to use Check again, the button is here, whatever else is on screen. */}
     {(asksToCheck(message) || (status === null && signedIn && !stopped)) && <div className={styles.actions}>
-      <button type="button" className={button()} disabled={busy} onClick={() => act(async () => undefined)}>Check again</button>
+      <button type="button" className={button()} disabled={busy} onClick={() => void checkAgain()}>Check again</button>
     </div>}
     {stopPanel}
     <HelpIfWorried />

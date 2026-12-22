@@ -595,7 +595,8 @@ async function startWith(schema: MemberSchema, withRecovery: boolean, held: () =
     // Cleared or changed here meanwhile, before anything was sent.
     if (!now || plain(now) !== plain(local)) throw new SyncProblem("start_interrupted");
     if (!held()) throw new SyncProblem("start_interrupted");
-    await api({ action: "create", household, device, publicKey: keys.publicKey, wrapped, ...sealed, recovery, recoveryCheck: check });
+    // Keys are kept only once the server says the household was made.
+    if (!answered(await api({ action: "create", household, device, publicKey: keys.publicKey, wrapped, ...sealed, recovery, recoveryCheck: check }))) throw new SyncProblem("sync_unavailable");
     await saveEnrolment({ household, device, privateKey: keys.privateKey, publicKey: keys.publicKey, epoch: 1, version: 1, base: local, key, fp, viewer: null, viewerChosen: true,
       ...(listed && { details: DETAILS_VERSION }) },
       start, held);
@@ -654,7 +655,9 @@ export async function joinHousehold(token: string): Promise<string> {
   const start = started();
   const keys = await makeDeviceKeys();
   if (interrupted(start)) throw new SyncProblem(await stopCode());
-  const joined = await api<{ household: string; device: string }>({ action: "join", token, publicKey: keys.publicKey });
+  const joined = await api<{ household?: unknown; device?: unknown }>({ action: "join", token, publicKey: keys.publicKey });
+  // Keys are kept only for a request the server really made: both ids in the reply.
+  if (typeof joined.household !== "string" || typeof joined.device !== "string" || !joined.household || !joined.device) throw new SyncProblem("sync_unavailable");
   await saveEnrolment({ household: joined.household, device: joined.device, privateKey: keys.privateKey, publicKey: keys.publicKey,
     epoch: 0, version: 0, base: null, viewer: null, viewerChosen: false, ...(detailsListed() && { details: DETAILS_VERSION }) }, start);
   return safetyCode(joined.household, keys.publicKey);
@@ -709,7 +712,8 @@ export async function approveDevice(target: Member): Promise<string> {
 }
 export const declineDevice = async (target: string) => {
   const me = await loadDevice(); if (!me) throw new SyncProblem("not_sharing");
-  await api({ action: "decline", device: me.device, target });
+  // Declined only when the server says so: a reply without ok may or may not have been stored.
+  if (!answered(await api({ action: "decline", device: me.device, target }))) throw new SyncProblem("sync_unavailable");
 };
 export const codeFor = (household: string, member: Member) => safetyCode(household, member.publicKey);
 
@@ -732,11 +736,14 @@ export async function confirmJoin(expected: string): Promise<void> {
 
 export async function makeInvite(): Promise<{ token: string; expires: string }> {
   const me = await loadDevice(); if (!me) throw new SyncProblem("not_sharing");
-  return api({ action: "invite", device: me.device });
+  const made = await api<{ ok?: unknown; token?: unknown; expires?: unknown }>({ action: "invite", device: me.device });
+  // A link is shown only from a reply that says ok and carries a token and its expiry.
+  if (!answered(made) || typeof made.token !== "string" || !/^[A-Za-z0-9_-]{43}$/.test(made.token) || typeof made.expires !== "string") throw new SyncProblem("sync_unavailable");
+  return { token: made.token, expires: made.expires };
 }
 export async function cancelInvites(): Promise<void> {
   const me = await loadDevice(); if (!me) throw new SyncProblem("not_sharing");
-  await api({ action: "cancel-invites", device: me.device });
+  if (!answered(await api({ action: "cancel-invites", device: me.device }))) throw new SyncProblem("sync_unavailable");
 }
 
 /**
@@ -961,6 +968,15 @@ async function recordChange(device: string, patch: Parameters<typeof updateDevic
   }
 }
 
+/** Work done after the server took a change: a stop found meanwhile is "changed_then_stopped", never "didn't finish". */
+async function afterSent<T>(work: () => Promise<T>): Promise<T> {
+  try { return await work(); }
+  catch (problem) {
+    if (problem instanceof SyncProblem && problem.message === "not_sharing") throw new SyncProblem("changed_then_stopped");
+    throw problem;
+  }
+}
+
 /** A write's answer: ok must be true or false, or the write may or may not have happened. */
 function answered(reply: { ok?: unknown }): boolean {
   if (typeof reply.ok !== "boolean") throw new SyncProblem("sync_unavailable");
@@ -1069,7 +1085,7 @@ async function syncOnce(schema: MemberSchema, agreeing = false): Promise<SyncSta
       await stillSharing();
       if (!await remember()) continue;
       if (!await rotate(me, state, key, value, remote.roster, rogue, [], stillSharing, { from: local, to: value, replace, id })) continue;
-      await finishPending(schema, me.device, gen);
+      await afterSent(() => finishPending(schema, me.device, gen));
       return { kind: "synced", household: me.household, members: state.devices.filter(({ id }) => !rogue.includes(id)),
         hasRecovery: false, notices, ...viewerStatus(me, value.map), map: value.map, device: me.device, checkedAt: new Date().toISOString() };
     }
@@ -1083,8 +1099,9 @@ async function syncOnce(schema: MemberSchema, agreeing = false): Promise<SyncSta
       const put = await api<{ ok: boolean; version?: number }>({ action: "put", device: me.device, epoch: state.epoch, base: version, ...sealed });
       if (!answered(put)) continue;
       version = put.version!;
-    }
-    if (!await accept({ version, epoch: me.epoch })) continue;
+      // The server holds this browser's changes now: a stop found from here on is said as that.
+      if (!await afterSent(() => accept({ version, epoch: me.epoch }))) continue;
+    } else if (!await accept({ version, epoch: me.epoch })) continue;
     return { kind: "synced", household: me.household, members: state.devices, hasRecovery: state.hasRecovery, notices, ...viewerStatus(me, value.map),
       map: value.map, device: me.device, checkedAt: new Date().toISOString() };
   }
@@ -1202,7 +1219,8 @@ export async function stopSharing(schema: MemberSchema, everywhere: boolean, cle
 }
 /** Ask the server to drop this browser (or all of this adult's browsers). Needs only the id and a sign-in. */
 export async function retryLeave(device: string, everywhere: boolean): Promise<"done" | "failed"> {
-  try { await api({ action: "leave", device, everywhere }); return "done"; } catch { return "failed"; }
+  // Taken off the list only when the server says so.
+  try { return answered(await api({ action: "leave", device, everywhere })) ? "done" : "failed"; } catch { return "failed"; }
 }
 
 /** After losing every device: a signed-in adult rejoins on this browser with the printed recovery code. */
@@ -1226,7 +1244,7 @@ export async function restoreWithCode(code: string): Promise<void> {
     if (interrupted(start)) throw new SyncProblem(await stopCode());
     const result = await api<{ ok: boolean; version?: number }>({ action: "recover", household: found.household, device, publicKey: keys.publicKey,
       epoch: found.epoch, wrapped, base: found.version, ...sealed, proof });
-    if (!answered(result)) throw new SyncProblem("busy");
+    if (!answered(result)) throw new SyncProblem("recover_changed");
     me = { household: found.household, device, privateKey: keys.privateKey, publicKey: keys.publicKey, epoch: found.epoch,
       version: result.version!, base: null, key, fp: await keyFingerprint(raw, found.household, found.epoch), viewer: null, viewerChosen: false,
       // The restore form sits under the list of what is shared, as the start screen does.

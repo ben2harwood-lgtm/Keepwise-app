@@ -42167,7 +42167,7 @@
     },
     {
       "id": "CLM-3862",
-      "wording": "Your household plan is now too large to share, so this browser didn’t send it. Your changes are kept in this browser.",
+      "wording": "Your household plan is now too large to share, so the shared plan didn’t take this browser’s changes. They are kept in this browser.",
       "sources": [
         "lib/sync/problems.ts"
       ],
@@ -42183,7 +42183,7 @@
     },
     {
       "id": "CLM-3863",
-      "wording": "This account isn’t in the household on our server, so this didn’t go ahead. Check below whether this browser still shares.",
+      "wording": "This browser isn’t in the household on our server, so this didn’t go ahead. Check below whether this browser still shares.",
       "sources": [
         "lib/sync/problems.ts"
       ],
@@ -42215,7 +42215,7 @@
     },
     {
       "id": "CLM-3865",
-      "wording": "This account isn’t in the household on our server, so this browser’s changes weren’t taken. Check the Sharing page.",
+      "wording": "This browser isn’t in the household on our server, so its changes weren’t taken. Check the Sharing page.",
       "sources": [
         "lib/sync/problems.ts"
       ],
@@ -42232,6 +42232,86 @@
     {
       "id": "CLM-3866",
       "wording": "The plan was cleared in this browser while this ran, so this browser kept no sharing keys.",
+      "sources": [
+        "lib/sync/problems.ts"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/sync/client.ts openContents and readContents throw record_rejected before the plan they read is merged, shown or sent; tests/sync/cleared.test.ts (a record that can't be opened).",
+      "scope": "Sharing screen, when the household's plan arrives but can't be opened or read in this browser. Shown only once sharing is open, which needs every row in the notice group approved.",
+      "owner": "KW-352/sharing-details",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-3867",
+      "wording": "That worked, but we couldn’t check sharing again just now. Use Check again.",
+      "sources": [
+        "lib/sync/problems.ts"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/sync/client.ts openContents and readContents throw record_rejected before the plan they read is merged, shown or sent; tests/sync/cleared.test.ts (a record that can't be opened).",
+      "scope": "Sharing screen, when the household's plan arrives but can't be opened or read in this browser. Shown only once sharing is open, which needs every row in the notice group approved.",
+      "owner": "KW-352/sharing-details",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-3868",
+      "wording": "Another window on this browser is busy with sharing, or the household kept changing, so this didn’t finish. Try again in a moment.",
+      "sources": [
+        "lib/sync/problems.ts"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/sync/client.ts openContents and readContents throw record_rejected before the plan they read is merged, shown or sent; tests/sync/cleared.test.ts (a record that can't be opened).",
+      "scope": "Sharing screen, when the household's plan arrives but can't be opened or read in this browser. Shown only once sharing is open, which needs every row in the notice group approved.",
+      "owner": "KW-352/sharing-details",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-3869",
+      "wording": "The household changed while this browser was being added, so it wasn’t added. Try again.",
+      "sources": [
+        "lib/sync/problems.ts"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/sync/client.ts openContents and readContents throw record_rejected before the plan they read is merged, shown or sent; tests/sync/cleared.test.ts (a record that can't be opened).",
+      "scope": "Sharing screen, when the household's plan arrives but can't be opened or read in this browser. Shown only once sharing is open, which needs every row in the notice group approved.",
+      "owner": "KW-352/sharing-details",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-3870",
+      "wording": "This browser’s changes reached the household, but sharing was stopped on this browser at the same moment. Check the Sharing page.",
+      "sources": [
+        "lib/sync/problems.ts"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/sync/client.ts openContents and readContents throw record_rejected before the plan they read is merged, shown or sent; tests/sync/cleared.test.ts (a record that can't be opened).",
+      "scope": "Sharing screen, when the household's plan arrives but can't be opened or read in this browser. Shown only once sharing is open, which needs every row in the notice group approved.",
+      "owner": "KW-352/sharing-details",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-3871",
+      "wording": "We couldn’t confirm the last sync, so your changes may or may not have reached the other adults. They are kept in this browser, and if it’s still sharing it will check again next time.",
       "sources": [
         "lib/sync/problems.ts"
       ],

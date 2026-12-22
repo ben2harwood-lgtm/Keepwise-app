@@ -61,7 +61,7 @@ describe("starting to share tells every window first (Astra, PR 76 round 6)", ()
     await expect(startHousehold(schema, false)).rejects.toThrow();
     expect(seen).toMatchObject({ state: "starting" });
     expect(store.has(SHARING_HINT)).toBe(false); // the start failed: other windows go back to local-only
-    fetchSpy.mockImplementationOnce(async () => { seen = sharingHint(); return new Response("{}", { status: 200, headers: { "content-type": "application/json" } }); });
+    fetchSpy.mockImplementationOnce(async () => { seen = sharingHint(); return new Response(JSON.stringify({ ok: true }), { status: 200, headers: { "content-type": "application/json" } }); });
     await startHousehold(schema, false);
     expect(seen).toMatchObject({ state: "starting" });
     expect(sharingHint()).toMatchObject({ state: "shared" });
@@ -80,7 +80,7 @@ describe("starting to share tells every window first (Astra, PR 76 round 6)", ()
     const { startHousehold, sharingHint, loadDevice, START_BEAT_MS, STALE_START_MS } = await import("../../lib/sync/client");
     const { updateMember } = await import("../../lib/member/browser");
     updateMember(schema, (m) => ({ ...m, version: 2, slices: { [SLICE]: stored } }) as never);
-    const ok = () => new Response("{}", { status: 200, headers: { "content-type": "application/json" } });
+    const ok = () => new Response(JSON.stringify({ ok: true }), { status: 200, headers: { "content-type": "application/json" } });
     vi.useFakeTimers({ toFake: ["setInterval", "clearInterval", "Date"] });
     try {
       // Slow but alive: the beats keep the note fresh past STALE_START_MS, and the start finishes.
@@ -148,7 +148,7 @@ describe("a plan cleared while this browser shares", () => {
   it("leave on all my browsers always asks the server (account-wide), even with no record of this browser", async () => {
     const { stopSharing } = await import("../../lib/sync/client");
     fetchSpy.mockClear();
-    fetchSpy.mockImplementationOnce(async () => new Response("{}", { status: 200, headers: { "content-type": "application/json" } }));
+    fetchSpy.mockImplementationOnce(async () => new Response(JSON.stringify({ ok: true }), { status: 200, headers: { "content-type": "application/json" } }));
     const result = await stopSharing(schema, true, false);
     expect(fetchSpy).toHaveBeenCalledTimes(1);
     expect(JSON.parse(String(fetchSpy.mock.calls[0][1]?.body))).toMatchObject({ action: "leave", everywhere: true });
