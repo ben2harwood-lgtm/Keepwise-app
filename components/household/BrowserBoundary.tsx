@@ -1,6 +1,6 @@
 "use client";
 
-import React, { lazy, Suspense, useEffect, useState } from "react";
+import React, { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { HiddenChoices } from "./ClearSavedChoices";
 import { beginSignOut, beginSignOutEverywhere, lockBrowser, openBrowser, OWNER_KEY, PENDING_KEY, PENDING_MS, signOutFailed, type CheckSession, type Choice } from "../../lib/household/browser-privacy";
@@ -33,6 +33,12 @@ function pageHold() {
 
 export function BrowserGate({ children, checkAction }: Props) {
   const [{ Page, release }] = useState(pageHold);
+  // A route refresh (router.refresh, or a server action that sets a cookie) hands this gate a new copy of the same
+  // server action. That is not a new page or a new adult, so it must not lock the open page and check again: the page's
+  // readers would reload while locked and show "We couldn't read the saved plan" until a reload. A new path still
+  // mounts a new gate (BrowserBoundary's key), and each check uses the latest action.
+  const check = useRef(checkAction);
+  useEffect(() => { check.current = checkAction; }, [checkAction]);
   const [state, setState] = useState<"checking" | "ready" | "blocked" | "expired">("checking");
   const [hidden, setHidden] = useState(false);
   const [choose, setChoose] = useState<((answer: Choice) => void) | null>(null);
@@ -72,7 +78,8 @@ export function BrowserGate({ children, checkAction }: Props) {
         (pathname === "/account/delete" && params.get("state") === "done");
       if ((pathname === "/account" && params.get("result") === "still-signed-in") ||
           (pathname === "/sign-in" && params.get("reason") === "still-signed-in")) signOutFailed();
-      const account = await openBrowser(checkAction, () => new Promise((resolve, reject) => {
+      const checkNow: CheckSession = () => check.current();
+      const account = await openBrowser(checkNow, () => new Promise((resolve, reject) => {
         cancel = reject;
         setChoose(() => (answer: Choice) => { setChoose(null); resolve(answer); });
       }), signedOut);
@@ -83,7 +90,7 @@ export function BrowserGate({ children, checkAction }: Props) {
           return;
         }
         setHidden(true);
-      } else if (account) unwatch = watchSession(account, checkAction, reload);
+      } else if (account) unwatch = watchSession(account, checkNow, reload);
       release();
       setState("ready");
     }
@@ -104,7 +111,7 @@ export function BrowserGate({ children, checkAction }: Props) {
       window.removeEventListener("pageshow", back);
       window.removeEventListener("storage", changed);
     };
-  }, [checkAction, release]);
+  }, [release]);
 
   if (!choose && (state === "checking" || state === "ready")) {
     return <div style={{ display: "contents" }} {...{ inert: state === "checking" || undefined }}>

@@ -44,13 +44,19 @@ const { outputFiles } = await build({
       localStorage.setItem("member:slices:v2", JSON.stringify({"household-map":map}));
       window.dispatchEvent(new StorageEvent("storage", {key:"member:slices:v2"}));
     };
-    createRoot(document.querySelector("main")).render(<BrowserGate checkAction={window.testSession}>
-      {location.pathname === "/library" ? <HouseholdGlance baseSchema={baseSchema} /> :
-        <><HouseholdApp baseSchema={baseSchema} syncPaused childCard />
-        <HouseholdWithSlices schema={baseSchema} facts={{apps,pairings,steps}}
+    const page = (checkAction, schema) => <BrowserGate checkAction={checkAction}>
+      {location.pathname === "/library" ? <HouseholdGlance baseSchema={schema} /> :
+        <><HouseholdApp baseSchema={schema} syncPaused childCard />
+        <HouseholdWithSlices schema={schema} facts={{apps,pairings,steps}}
           courses={[{id:"example",title:"Adult lessons",lessons:[{title:"Adult example"}]}]}
           tools={[{id:"example", title:"Adult worksheet"}]} /></>}
-    </BrowserGate>);
+    </BrowserGate>;
+    const root = createRoot(document.querySelector("main"));
+    root.render(page(window.testSession, baseSchema));
+    // What a route refresh does (router.refresh, or a server action that sets a cookie): the same page again, with a new
+    // copy of the server's check and of the schema. Counts the checks, so the walk can see the page wasn't locked again.
+    window.checks = 0;
+    window.refresh = () => root.render(page(() => { window.checks++; return window.testSession(); }, { ...baseSchema }));
   ` },
 });
 const css = ["tokens","brand","globals"].map(name => readFileSync("app/" + name + ".css", "utf8")).join("\n");
@@ -83,6 +89,12 @@ try {
   await page.getByText("Create a map to set phone times").waitFor();
   await seed(3);
   await page.getByRole("heading", {name:/7 pm\. ?Phones away\./}).waitFor();
+  // A route refresh on Today (a lesson or practice answer saved, then Today) kept the plan, with no read error.
+  await page.evaluate(() => window.refresh());
+  await page.waitForTimeout(300);
+  assert.doesNotMatch(await page.locator("main").innerText(), /couldn’t read the saved plan/);
+  await page.getByRole("heading", {name:/7 pm\. ?Phones away\./}).waitFor();
+  assert.equal(await page.evaluate(() => window.checks), 0);
   await page.clock.fastForward(61000);
   await page.getByRole("heading", {name:/9 pm\. ?Phones away\./}).waitFor();
   assert.doesNotMatch(await page.locator("main").innerText(), /22:30|10\.30 pm/);
