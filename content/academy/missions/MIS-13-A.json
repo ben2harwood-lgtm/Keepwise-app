@@ -151,7 +151,7 @@
   "steps": [
     {
       "id": "step-1",
-      "instruction": "Use the supplied paper-folding video description. Say what success looks like for an intended viewer in one line.",
+      "instruction": "Use this made-up video: two hands fold a paper boat on a table, and a paper label with a made-up name is in view. In one line, say what success looks like for a viewer.",
       "alternative": "A viewer can repeat the fold after seeing it once."
     },
     {

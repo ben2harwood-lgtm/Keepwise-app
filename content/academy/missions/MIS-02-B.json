@@ -115,7 +115,7 @@
     },
     {
       "id": "if-then-plan",
-      "instruction": "Make a real plan. Pick one person: a friend, a classmate or someone at home. Say their name aloud; do not write it down. Pick one time: within three days, on a claim you both have seen. Tell them your plan: “If an answer gives me a date or a source, then I find the original record before I say it is right.” Then ask them to say it back to you.",
+      "instruction": "Make a real plan. Pick one person: a friend, a colleague or someone at home. Say their name aloud; do not write it down. Pick one time: within three days, on a claim you both have seen. Tell them your plan: “If an answer gives me a date or a source, then I find the original record before I say it is right.” Then ask them to say it back to you.",
       "alternative": "Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked."
     }
   ],

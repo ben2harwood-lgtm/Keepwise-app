@@ -1,0 +1,9 @@
+Reviewer: Claude Opus 5.6 reviewer EE
+Author: Codex and Claude writers, Academy thread
+Date: 2026-12-22
+
+- CLM-9179 approved for Academy adults: You can stop the exchange and ask for support. Never forward money for someone else. If you have shared your bank details for real, or money has already come in or gone out, contact your bank straight away on the number on your card. Then report it to Report Fraud on 0300 123 2040. In Scotland, call Police Scotland on 101.
+- CLM-9179 approved for Academy adults: Official UK police recruitment-fraud guidance. If you have shared your bank details, or money has already come in or gone out, contact your bank straight away on the number on your card. Don’t send any of the money on. Then report it to Report Fraud on 0300 123 2040. In Scotland, call Police Scotland on 101.
+- CLM-9206 approved for Academy adults: Stop before entering real banking or application details, replying, paying or forwarding money. Never forward money for someone else. If you have shared your bank details for real, or money has already come in or gone out, contact your bank straight away on the number on your card. Then report it to Report Fraud on 0300 123 2040. In Scotland, call Police Scotland on 101.
+- CLM-9206 approved for Academy adults: Official UK police recruitment-fraud guidance. If you have shared your bank details, or money has already come in or gone out, contact your bank straight away on the number on your card. Don’t send any of the money on. Then report it to Report Fraud on 0300 123 2040. In Scotland, call Police Scotland on 101.
+- CLM-9225 approved for Academy 13-14, 15-16, 17-18, adults: Say it as an if-then: “If someone online asks where to find me, then I say I keep that private. If they ask again, or want to move to another app, I stop and tell an adult.”
