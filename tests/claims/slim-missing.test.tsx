@@ -22,6 +22,7 @@ afterEach(() => vi.unstubAllEnvs());
 
 /** Every runtime file that reads the slim register. The missing-claim cases below cover each one. */
 const READERS = [
+  "app/library/conversations/page.tsx",
   "app/guides/ChristmasPhone.tsx",
   "app/privacy/page.tsx",
   "components/MemberExample.tsx",
