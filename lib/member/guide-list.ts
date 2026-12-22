@@ -1,8 +1,8 @@
 /**
  * How each app guide is listed at /library/platforms: the name people know it by, one group, and other words they
- * might type. A test fails if a guide in the catalogue is missing here.
+ * might type. A test fails if a guide in the catalogue is missing here. A few free guides fill gaps in the catalogue.
  */
-import { APPS, CONSOLES, DEVICES, type DeviceId } from "../household/catalogue";
+import { AI_TOOLS, APPS, CONSOLES, keys, DEVICES, type DeviceId } from "../household/catalogue";
 import type { Person } from "../household/state";
 
 export const GUIDE_GROUPS = [
@@ -10,6 +10,8 @@ export const GUIDE_GROUPS = [
 ] as const;
 
 const [DEVICE, SOCIAL, GAMES, VIDEO, AI, SCHOOL] = GUIDE_GROUPS;
+/** Every AI tool on the household map except the voice assistants, which have the smart speakers guide. */
+const CHATBOTS = keys(AI_TOOLS).filter((id) => id !== "voice-assistant");
 type Listing = { name: string; group: typeof GUIDE_GROUPS[number]; words?: string };
 
 export const GUIDE_LIST: Record<string, Listing> = {
@@ -17,6 +19,9 @@ export const GUIDE_LIST: Record<string, Listing> = {
   "google-family-link": { name: "Android phone and tablet", group: DEVICE, words: "google family link screen time samsung pixel galaxy phones chromebook parental controls time limits bedtime downtime block apps websites porn adult content" },
   "broadband-router": { name: "Home Wi-Fi and router", group: DEVICE, words: "wifi broadband internet filter block websites porn adult content bt sky virgin talktalk" },
   "windows-family-safety": { name: "Windows computer", group: DEVICE, words: "microsoft family safety pc computer laptop parental controls" },
+  "mac-screen-time": { name: "Mac", group: DEVICE, words: "macbook imac apple computer laptop screen time" },
+  "smart-speakers": { name: "Smart speakers", group: DEVICE, words: "alexa echo google home assistant" },
+  smartwatches: { name: "Smartwatches", group: DEVICE, words: "apple watch smart watch kids" },
   chromebook: { name: "Chromebook", group: DEVICE, words: "google laptop computer" },
   "amazon-kids": { name: "Amazon Fire tablet", group: DEVICE, words: "amazon kids kindle parental controls" },
   "apple-ask-to-buy": { name: "Apple Ask to Buy", group: DEVICE, words: "iphone ipad app store purchases spending money approve" },
@@ -56,19 +61,25 @@ export const GUIDE_LIST: Record<string, Listing> = {
   "apple-tv": { name: "Apple TV", group: VIDEO },
   spotify: { name: "Spotify", group: VIDEO, words: "music podcasts" },
 
-  "ai-chatbots": { name: "AI chatbots", group: AI, words: "chatgpt chat gpt gemini my ai artificial intelligence" },
+  "ai-chatbots": { name: "AI chatbots", group: AI, words: `chat gpt my ai artificial intelligence ${CHATBOTS.map((id) => AI_TOOLS[id]).join(" ")}` },
+  "ai-companions": { name: "AI companions", group: AI, words: "character ai replika talkie virtual friend girlfriend boyfriend" },
+  "other-ai-apps": { name: "Other AI apps", group: AI, words: "copilot meta ai claude" },
   chatgpt: { name: "ChatGPT", group: AI, words: "chat gpt openai" },
   gemini: { name: "Google Gemini", group: AI },
   "microsoft-copilot": { name: "Microsoft Copilot", group: AI, words: "co-pilot" },
   khanmigo: { name: "Khanmigo", group: AI, words: "khan academy" },
 
-  "school-devices": { name: "School laptops and tablets", group: SCHOOL, words: "school device ipad chromebook" },
+  "school-devices": { name: "School laptops and tablets", group: SCHOOL, words: "school device laptop or tablet ipad chromebook" },
   "google-classroom": { name: "Google Classroom", group: SCHOOL, words: "homework" },
   "teams-education": { name: "Microsoft Teams", group: SCHOOL, words: "homework" },
   "google-photos": { name: "Google Photos", group: SCHOOL, words: "pictures" },
   "google-drive": { name: "Google Drive", group: SCHOOL, words: "docs files" },
   "google-maps-sharing": { name: "Google Maps location sharing", group: SCHOOL, words: "track where" },
 };
+
+/** Free guides on things the catalogue has no guide for. */
+export const FREE_GUIDES = ["mac-screen-time", "smart-speakers", "smartwatches", "ai-companions", "other-ai-apps"] as const;
+export const guideHref = (slug: string) => (FREE_GUIDES as readonly string[]).includes(slug) ? `/guides/${slug}` : `/library/platforms/${slug}`;
 
 /** Lower case, with accents and punctuation dropped, so "Wi-Fi", "wifi" and "wi fi" all match. */
 const plain = (text: string) => text.toLowerCase().normalize("NFKD").replace(/[^a-z0-9+ ]/g, "");
@@ -120,7 +131,7 @@ function match(slugs: readonly string[], query: string): string[] {
 /** Phones, iPads, consoles and school devices open the same guide as the household plan (lib/household/plan.ts). */
 const DEVICE_GUIDES: Partial<Record<DeviceId, string>> = {
   iphone: "apple-screen-time", ipad: "apple-screen-time", "android-phone": "google-family-link",
-  windows: "windows-family-safety", chromebook: "chromebook", "school-device": "school-devices",
+  mac: "mac-screen-time", windows: "windows-family-safety", chromebook: "chromebook", "school-device": "school-devices",
   ...Object.fromEntries(CONSOLES.map((id) => [id, "game-consoles"])), "pc-games": "steam",
 };
 
@@ -138,11 +149,11 @@ export function guidesFor(person: Pick<Person, "apps" | "devices" | "ai">) {
     const { guide, label } = APPS[app];
     if (guide) add(guide, label); else missing.push(label);
   }
-  if (person.ai.length) add("ai-chatbots", GUIDE_LIST["ai-chatbots"].name);
+  if (person.ai.includes("voice-assistant")) add("smart-speakers", GUIDE_LIST["smart-speakers"].name);
+  if (person.ai.some((id) => id !== "voice-assistant")) add("ai-chatbots", GUIDE_LIST["ai-chatbots"].name);
   for (const device of person.devices) {
     // The map keeps these two as one choice, but each has its own guide.
     if (device === "android-tablet") { add("google-family-link", "Android tablet"); add("amazon-kids", "Fire tablet"); }
-    else if (device === "mac") missing.push(DEVICES.mac);
     else add(DEVICE_GUIDES[device], DEVICES[device]);
   }
   return { guides: [...found].map(([slug, labels]) => ({ slug, label: list(labels) })), missing };

@@ -5,11 +5,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { GuideFinderView } from "../components/GuideFinder";
 import { getPlatformCatalogue } from "../lib/catalogue";
 import { claims } from "../content/claims/register.json";
-import { findGuides, GUIDE_GROUPS, GUIDE_LIST, guidesFor } from "../lib/member/guide-list";
-import { APPS, DEVICES, keys } from "../lib/household/catalogue";
+import { findGuides, FREE_GUIDES, guideHref, GUIDE_GROUPS, GUIDE_LIST, guidesFor } from "../lib/member/guide-list";
+import { AI_TOOLS, APPS, DEVICES, keys } from "../lib/household/catalogue";
 import { startMap, updatePerson } from "../lib/household/state";
 
-const slugs = getPlatformCatalogue().map(({ slug }) => slug);
+const slugs = [...getPlatformCatalogue().map(({ slug }) => slug), ...FREE_GUIDES];
 const family = (children: ("5-10" | "11-12" | "13-14")[] = ["11-12"]) => startMap({ adults: [], children, older: [] }, "2026-12-22");
 const page = (map: ReturnType<typeof family> | null, ready = true) =>
   renderToStaticMarkup(<GuideFinderView slugs={slugs} ready={ready} household={map && { map, viewer: null }} />);
@@ -27,7 +27,7 @@ describe("the list of guides", () => {
       expect(GUIDE_GROUPS).toContain(group);
     }
     const html = page(null);
-    for (const slug of slugs) expect(html.split(`href="/library/platforms/${slug}"`)).toHaveLength(2);
+    for (const slug of slugs) expect(html.split(`href="${guideHref(slug)}"`)).toHaveLength(2);
   });
 
   it("shows no working notes", () => {
@@ -56,6 +56,21 @@ describe("finding a guide by name", () => {
     expect(findGuides(slugs, "you").slice(0, 3)).toEqual(["youtube", "youtube-kids", "youtube-supervised"]);
   });
 
+  it("links to free guides that exist", () => {
+    for (const slug of FREE_GUIDES) expect(existsSync(`content/guides/${slug}.mdx`)).toBe(true);
+  });
+
+  it("finds a guide for every app, AI tool and device on the household map", () => {
+    const { missing } = guidesFor({ apps: keys(APPS), devices: [], ai: [] });
+    for (const { label } of Object.values(APPS)) if (!missing.includes(label)) expect(findGuides(slugs, label), label).not.toEqual([]);
+    for (const [id, label] of Object.entries(AI_TOOLS)) if (id !== "voice-assistant")
+      expect(findGuides(slugs, label.replace(/ \(.*/, "")), label).toContain("ai-chatbots");
+    for (const query of ["character ai", "meta ai", "grok", "claude", "perplexity"]) expect(findGuides(slugs, query)).toContain("ai-chatbots");
+    for (const query of ["alexa", "google assistant"]) expect(findGuides(slugs, query)).toContain("smart-speakers");
+    for (const [id, label] of Object.entries(DEVICES)) if (!["basic-phone", "landline", "pc-games", "android-tablet"].includes(id))
+      expect(findGuides(slugs, label), label).not.toEqual([]);
+  });
+
   it("finds nothing for something we don't cover, or for no words", () => {
     for (const query of ["", "  ", "?!", "not-a-real-app", "monkey", "the app", "groomed", "<script>"]) expect(findGuides(slugs, query)).toEqual([]);
   });
@@ -65,7 +80,7 @@ describe("your own child's apps", () => {
   it("opens a guide that exists for every app and device on the map, or says there isn't one", () => {
     const all = guidesFor({ apps: keys(APPS), devices: keys(DEVICES), ai: ["chatgpt"] });
     for (const { slug } of all.guides) expect(slugs).toContain(slug);
-    expect(all.missing).toEqual(["Facebook", "Banking app", "Mac"]);
+    expect(all.missing).toEqual(["Facebook", "Banking app"]);
     expect(all.guides.find(({ slug }) => slug === "apple-screen-time")?.label).toBe("iPhone and iPad");
     expect(all.guides).toContainEqual({ slug: "amazon-kids", label: "Fire tablet" });
     expect(all.guides.find(({ slug }) => slug === "google-family-link")?.label).toBe("Android phone and Android tablet");
@@ -92,6 +107,10 @@ describe("your own child's apps", () => {
     expect(yours(page(null))).toContain('href="/library/household"');
     expect(yours(page(family()))).toContain('href="/library/household#the-map"');
     for (const map of [null, family()]) expect(yours(page(map))).toContain("Add your child’s apps");
+  });
+
+  it("offers adults without children nothing to add", () => {
+    expect(yours(page(startMap({ adults: ["partner"], children: [], older: [] }, "2026-12-22")))).not.toContain("Add your child");
   });
 
   it("says nothing about a map it can't show yet", () => {

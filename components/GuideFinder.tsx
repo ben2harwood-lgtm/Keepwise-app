@@ -8,15 +8,14 @@ import Link from "next/link";
 import { sliceReaders } from "../features/_shell/generated-state";
 import { useMember } from "../lib/member/browser";
 import type { MemberSchema } from "../lib/member/types";
-import { findGuides, GUIDE_GROUPS, GUIDE_LIST, guidesFor, list } from "../lib/member/guide-list";
-import { AGE_BAND_LABELS, APPS } from "../lib/household/catalogue";
+import { findGuides, GUIDE_GROUPS, GUIDE_LIST, guideHref, guidesFor, list } from "../lib/member/guide-list";
+import { AGE_BAND_LABELS } from "../lib/household/catalogue";
 import { personLabel, type HouseholdMap, type PersonId } from "../lib/household/state";
 import { servedPath } from "../lib/release";
 import { useSharingHere } from "../lib/sync/viewer";
 import { householdDisplay } from "./household/display";
 import styles from "./guide-finder.module.css";
 
-const guideHref = (slug: string) => `/library/platforms/${slug}`;
 const MAP = "/library/household";
 
 export function GuideFinder({ slugs, baseSchema }: { slugs: readonly string[]; baseSchema: MemberSchema }) {
@@ -79,6 +78,7 @@ function Names({ items }: { items: { slug: string; label: string }[] }) {
 function YourChildren({ household }: { household: { map: HouseholdMap; viewer: PersonId | null } | null }) {
   const canAdd = servedPath(MAP);
   const children = household?.map.people.filter(({ role }) => role === "child") ?? [];
+  if (household && children.length === 0) return null; // Adults only: nothing to add for a child.
   const known = children.map((person) => ({ person, ...guidesFor(person) }))
     .filter(({ guides, missing }) => guides.length || missing.length);
   if (known.length === 0) return canAdd ? <section className={`kw-glass ${styles.yours}`}>
@@ -90,10 +90,10 @@ function YourChildren({ household }: { household: { map: HouseholdMap; viewer: P
       <h2>{personLabel(household!.map, person, household!.viewer)}{person.ageBand && <small> Age {AGE_BAND_LABELS[person.ageBand]}</small>}</h2>
       {guides.length > 0 && <ul className={styles.chips}>{guides.map(({ slug, label }) =>
         <li key={slug}><Link prefetch={false} href={guideHref(slug)}>{label}</Link></li>)}</ul>}
-      {missing.length > 0 && (person.apps.every((app) => APPS[app].guide) ? <p className={styles.missing}>No guide yet for {list(missing)}.</p> : <details className={styles.missing}>
-        <summary>No guide yet for {list(missing)}. <u>What to check</u></summary>
+      {missing.length > 0 && <details className={styles.missing}>
+        <summary><span>No guide yet for {list(missing)}.</span> <u>What to check</u></summary>
         <NotCovered />
-      </details>)}
+      </details>}
     </div>)}
     {canAdd && <Link prefetch={false} className={styles.change} href={`${MAP}#the-map`}>Change what they use</Link>}
   </section>;
