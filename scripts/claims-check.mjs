@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
  * FIN-CLAIMS check (KW148). Validates content/claims/register.json: every claim has wording, evidence, scope,
- * owner, permission and a withdrawal trigger; approved claims name Ben and a date; the wording still appears
+ * owner, permission and a withdrawal trigger; approved claims name Ben, or Astra with proof
+ * of the check (astra-approval.mjs), and a date; the wording still appears
  * in each listed source file (so the register can't drift from the copy); expired claims fail.
  * Exit 1 on any problem. Separate from scripts/content-lint.mjs (FIN-CONTENT's file).
  */
@@ -10,6 +11,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { heldClaims } from "../lib/held-claims.ts";
 import { audienceReviewProblems, realDay } from "./age-group-review.mjs";
+import { astraProblems } from "./astra-approval.mjs";
 import { approvedWording, approvedWordingProblems, claimText } from "./approved-wording.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -37,12 +39,15 @@ export function checkRegister(register, { root = ROOT, today = new Date().toISOS
       if (c.kind === "testing" || c.kind === "outcome") fields.push(c.evidence, ...Object.values(c.testing ?? {}));
       for (const area of heldClaims("register", ...fields)) {
         const why = audienceReviewProblems(area, c, { root, today, files });
-        if (why.length) problems.push(`${at}: ${area} claims are held pending audience-specific checks and Ben's decision (${why.join("; ")})`);
+        if (why.length) problems.push(`${at}: ${area} claims are held pending audience-specific checks and an approval (${why.join("; ")})`);
       }
     }
-    if (c.status === "approved" && (c.approvedBy !== "Ben" || !realDay(c.approvedOn) || c.approvedOn > today)) {
-      problems.push(`${at}: an approved claim needs approvedBy "Ben" and approvedOn YYYY-MM-DD`);
+    if (c.status === "approved" && c.approvedBy === "Astra") {
+      problems.push(...astraProblems(c, { root, today }).map((problem) => `${at}: checked by Astra: ${problem}`));
+    } else if (c.status === "approved" && (c.approvedBy !== "Ben" || !realDay(c.approvedOn) || c.approvedOn > today)) {
+      problems.push(`${at}: an approved claim needs approvedBy "Ben" or "Astra", and approvedOn YYYY-MM-DD`);
     }
+    if (c.astraReview !== undefined && c.approvedBy !== "Astra") problems.push(`${at}: only a claim Astra approved names astraReview`);
     if (c.status !== "approved" && (c.approvedBy || c.approvedOn)) problems.push(`${at}: only an approved claim records an approval`);
     if (c.kind === "testing" && !(c.testing && ["build", "participants", "task", "result"].every((k) => c.testing[k]))) {
       problems.push(`${at}: a testing claim records build, participants, task and result`);
@@ -68,6 +73,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     process.exitCode = 1;
   } else {
     const pending = register.claims.filter((c) => c.status === "pending-ben").length;
-    console.log(`✓ Claims register passed: ${register.claims.length} claims, ${pending} awaiting Ben's approval.`);
+    const astra = register.claims.filter((c) => c.approvedBy === "Astra").length;
+    console.log(`✓ Claims register passed: ${register.claims.length} claims, ${pending} awaiting approval, ${astra} checked by Astra and not read by Ben.`);
   }
 }

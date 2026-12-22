@@ -1,10 +1,11 @@
 import { claims } from "./claims-slim.generated.json";
 import { validDay } from "../../contracts/primitives";
 import { servedPath } from "../release";
+import { canApprove } from "./approver.mjs";
 
 function signedOff(claim: typeof claims[number]) {
   const today = new Date().toISOString().slice(0, 10);
-  return claim.status === "approved" && claim.approvedBy === "Ben" &&
+  return claim.status === "approved" && canApprove(claim.approvedBy) &&
     validDay(claim.approvedOn) && claim.approvedOn <= today &&
     (!("endsOn" in claim) || (validDay(claim.endsOn) && claim.endsOn >= today)) &&
     claim.complete;
@@ -19,7 +20,7 @@ export function trustPageClaim(id: string, wording: string) {
     claim.wording === wording;
 }
 
-// One register entry, signed off by Ben and in date. For lines whose claim lives outside the trust page source.
+// One register entry, signed off and in date. For lines whose claim lives outside the trust page source.
 export function claimSignedOff(id: string) {
   const matches = claims.filter(c => c.id === id);
   return matches.length === 1 && signedOff(matches[0]);

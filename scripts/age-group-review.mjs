@@ -1,6 +1,7 @@
 /**
  * Course and Academy claims (claims-check.mjs) need a review for each age group that sees the line, then Ben's own
- * approval on the same day or later (Ben, 21 Dec 2026). Either one alone leaves the line held (lib/held-claims.ts).
+ * approval on the same day or later (Ben, 21 Dec 2026). Astra's check can take the place of Ben's for lines Ben doesn't
+ * read (Ben, 22 Dec 2026, astra-approval.mjs). Either one alone leaves the line held (lib/held-claims.ts).
  *
  * "audienceReviews" lists the reviews: { "area": "course", "audience": ["12-14"], "review", "reviewer", "author", "on" }.
  * Each review file is in docs/reviews/ and names the same people and day as the record. Lines and ages can be split over
@@ -18,6 +19,7 @@
  */
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { canApprove } from "../lib/trust/approver.mjs";
 import { claimText } from "./approved-wording.mjs";
 
 const RULE_DAY = "2026-12-21";
@@ -82,7 +84,7 @@ function recordProblems(record, area, claim, { root, today, files }) {
   if (name(record.reviewer) === name(record.author)) problems.push("the reviewer is also the author");
   if (/\bben\b/.test(name(record.reviewer))) problems.push('Ben\'s own approval is approvedBy "Ben", not a review');
   if (!realDay(record.on) || record.on > today || record.on < RULE_DAY) problems.push(`"on" must be a real day from ${RULE_DAY} to today`);
-  if (claim.approvedBy === "Ben" && !(claim.approvedOn >= record.on)) problems.push("Ben's approval must come after the review");
+  if (canApprove(claim.approvedBy) && !(claim.approvedOn >= record.on)) problems.push(`${claim.approvedBy}'s approval must come after the review`);
   const file = String(record.review ?? "");
   if (!REVIEW_FILE.test(file)) return [...problems, "the review must be a file in docs/reviews/"];
   if (!existsSync(join(root, file))) return [...problems, `the review file ${file} does not exist`];
@@ -114,7 +116,7 @@ export function audienceReviewProblems(area, claim, { root, today, files = new M
   if (claim.courseCopyFile) return [`its wording is in ${claim.courseCopyFile}, which this check can't match to a review`];
   const problems = [];
   if (all.some((record) => !Object.hasOwn(AUDIENCES, record?.area))) problems.push('the area must be "course" or "Academy"');
-  if (claim.approvedBy !== "Ben") problems.push("Ben must give the approval, after the review");
+  if (!canApprove(claim.approvedBy)) problems.push("Ben or Astra must give the approval, after the review");
   for (const record of records) problems.push(...recordProblems(record, area, claim, { root, today, files }));
   if (problems.length) return [...new Set(problems)];
 
