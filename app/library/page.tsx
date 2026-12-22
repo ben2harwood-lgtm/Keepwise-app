@@ -13,7 +13,6 @@ import { refundablePurchase } from "@/lib/billing/refund";
 import styles from "./dashboard.module.css";
 import { FamilyAgreementScreen } from "@/components/FamilyAgreementBuilder";
 import { HouseholdGlance } from "@/components/household/HouseholdGlance";
-import { getCapability } from "@/features/_shell";
 import { getMemberSchema } from "@/lib/member/content";
 import { approved } from "@/lib/household/copy";
 import { servedPath } from "@/lib/release";
@@ -81,7 +80,7 @@ export default async function LibraryHubPage(props: { searchParams?: Promise<{ c
         </div>
       </section>
 
-      <div className="container"><AgePlanLine /><EveningJourneys /></div>
+      <div className="container"><EveningJourneys /></div>
 
       <LibrarySection
         eyebrow="Threat playbooks"
@@ -148,13 +147,6 @@ const AREA_ICONS: Record<string, ReactNode> = {
   help: <><circle cx="12" cy="12" r="9" /><path d="M12 8v5M12 16v.5" /></>,
 };
 
-/** A started age-16 plan's next step, only where that plan itself is open. */
-function AgePlanLine() {
-  const plan = getCapability("social-media-age-plan", process.env.LAUNCH_ALL === "1");
-  if (!plan?.Dashboard || !servedPath(`/library/x/${plan.manifest.slug}`)) return null;
-  return <plan.Dashboard />;
-}
-
 async function MemberHome() {
   const user = await getCurrentUser();
   const notice = await renewalNotice(user);
@@ -170,7 +162,6 @@ async function MemberHome() {
         <RefundRequest purchase={refund} />
 
         <HouseholdGlance baseSchema={getMemberSchema()} childCard={childCardShown()} />
-        <AgePlanLine />
 
         <EveningJourneys />
 

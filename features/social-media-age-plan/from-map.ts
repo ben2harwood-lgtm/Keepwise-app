@@ -1,7 +1,8 @@
 /** Starts the plan from what the household map already holds, so a parent isn't asked for the same apps twice. */
 import { AGE_BAND_LABELS, type AiToolId, type AppKey } from "../../lib/household/catalogue";
-import { SLICE as MAP_SLICE, readHouseholdMap, type Person } from "../../lib/household/state";
-import { APP_IDS, EXPECTED_APPS, type AppId } from "./rules";
+import { SLICE as MAP_SLICE, addDays, readHouseholdMap, type Person } from "../../lib/household/state";
+import type { Age } from "./plan";
+import { APP_IDS, EXPECTED_APPS, rules, type AppId } from "./rules";
 import { emptyChild, emptyPlan, readSlice, type PlanState } from "./state";
 
 export const PLAN_SLICE = "social-media-age-plan";
@@ -22,16 +23,30 @@ export const NOT_ON_MAP = EXPECTED_APPS.filter((id) => !Object.values(MAP_APPS).
  * Each child on the map, with a tag for which one they are. The map can give a removed child's number to someone added
  * later, or start again from p1, so a number only counts together with the day that map was made.
  */
-function mapChildren(slices: Slices): { person: Person; ref: string }[] {
+export function childrenOnMap(slices: Slices): { madeOn?: string; children: { person: Person; ref: string }[] } {
   const map = readHouseholdMap(slices[MAP_SLICE]);
-  return map?.people.filter(({ role }) => role === "child").map((person) => ({ person, ref: person.k ?? `${person.id}@${map.madeOn}` })) ?? [];
+  if (!map) return { children: [] };
+  return {
+    madeOn: map.madeOn,
+    children: map.people.filter(({ role }) => role === "child").map((person) => ({ person, ref: person.k ?? `${person.id}@${map.madeOn}` })),
+  };
 }
 
-/** Everything but the age on the start day, which the map's age bands don't settle. */
+/**
+ * The age on the start day, only where the map's band leaves one answer. A band is right on the day the parent last
+ * confirmed it, so it counts for a year. 11 to 12 may have turned 13, and 15 to 16 straddles the limit: ask.
+ */
+export function ageFromBand({ ageBand, bandOn }: Pick<Person, "ageBand" | "bandOn">, starts: string): Age | null {
+  if (ageBand === "17-18") return "16-17";
+  if (!bandOn || addDays(bandOn, 365) <= starts) return null;
+  return ageBand === "5-10" ? "under-13" : ageBand === "13-14" ? "13-15" : null;
+}
+
+/** Each child on the map, with their apps, and their age on the start day where the map settles it. */
 export function planFromMap(slices: Slices): PlanState | null {
-  const children = mapChildren(slices).map(({ person, ref }) => {
+  const children = childrenOnMap(slices).children.map(({ person, ref }) => {
     const used = new Set([...person.apps.map((app) => MAP_APPS[app]), ...(person.ai.some(isChatbot) ? ["chatbot" as const] : [])]);
-    return { ...emptyChild(), apps: APP_IDS.filter((id) => used.has(id)), from: ref };
+    return { ...emptyChild(), age: ageFromBand(person, rules.starts), apps: APP_IDS.filter((id) => used.has(id)), from: ref };
   });
   return children.length ? { version: 1, children } : null;
 }
@@ -44,7 +59,7 @@ export function currentPlan(slices: Slices): PlanState {
 
 /** "11 to 12", so a parent can tell which child is which. Nothing once the child has left the map. */
 export function bandLabels(state: PlanState, slices: Slices): (string | undefined)[] {
-  const people = mapChildren(slices);
+  const people = childrenOnMap(slices).children;
   return state.children.map(({ from }) => {
     const band = from && people.find(({ ref }) => ref === from)?.person.ageBand;
     return band ? AGE_BAND_LABELS[band] : undefined;

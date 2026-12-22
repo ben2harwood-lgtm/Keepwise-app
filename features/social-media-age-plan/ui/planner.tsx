@@ -76,10 +76,12 @@ function useOpenForPrint(area: React.RefObject<HTMLElement | null>) {
   }, [area]);
 }
 
-export function PlannerView({ state, ready, message, today, rules = currentRules, bands = [], change }: {
+export function PlannerView({ state, ready, message, today, rules = currentRules, bands = [], saved = true, change }: {
   state: PlanState; ready: boolean; message: string; today: string; rules?: Rules; change: Change;
   /** Each child's age band on the household map, where the plan came from it. */
   bands?: readonly (string | undefined)[];
+  /** False while the choices are only a start from the household map, for the parent to check. */
+  saved?: boolean;
 }) {
   const [picked, setPicked] = useState(0);
   const [editing, setEditing] = useState(false);
@@ -105,7 +107,7 @@ export function PlannerView({ state, ready, message, today, rules = currentRules
   const index = Math.min(picked, state.children.length - 1);
   const child = state.children[index];
   const plan = child.age && buildPlan(child.age, child.apps, today, rules);
-  const formOpen = editing || !child.age;
+  const formOpen = editing || !child.age || !saved;
   const doneOn = (step: PlanStep) => child.done.find((mark) => mark.step === step.id)?.day;
   const open = plan ? plan.steps.filter((step) => !doneOn(step)) : [];
   const [next, ...comingUp] = open;
@@ -116,6 +118,7 @@ export function PlannerView({ state, ready, message, today, rules = currentRules
   const planHeading = `${group}-plan`;
   const nextHeading = `${group}-next`;
 
+  const edit: Change = (updater) => { setEditing(true); change(updater); };
   function show(i: number) { setPicked(i); setEditing(false); setClearing(false); }
   function saveCalendar() {
     const file = planCalendar(toAdd, today, new Date(), () => crypto.randomUUID());
@@ -131,6 +134,8 @@ export function PlannerView({ state, ready, message, today, rules = currentRules
   };
   const names = plan ? [...plan.covered, ...plan.others.map(({ name }) => name)] : [];
 
+  const fromMap = child.from && child.apps.length > 0 && <p className={styles.fromMap}>We’ve filled in the apps from your household map. Check them and change anything that’s wrong. The map doesn’t ask about {listOf(NOT_ON_MAP.map((id) => expectedApps[id].name))}, so add those if your child uses them.</p>;
+
   return <div ref={area} className={styles.planner}>
     {(state.children.length > 1 || child.age) && <div role="group" aria-label="Which child" className={`${styles.children} no-print`}>
       {state.children.map((_, i) => <button key={i} type="button" className="button button-secondary" style={memberButton}
@@ -142,15 +147,16 @@ export function PlannerView({ state, ready, message, today, rules = currentRules
       {!formOpen && child.age ? <div className={styles.chosen}>
         <p><strong>{AGE_LABELS[child.age]}</strong>{rules.stage === "stopped" || today >= rules.starts ? "" : ` on ${formatDay(rules.starts)}`}</p>
         <p>{names.length ? names.join(", ") : "No apps picked"}</p>
+        {!finished.length && fromMap}
         <button type="button" className="button button-secondary" style={memberButton}
           onClick={() => { setEditing(true); choices.current?.focus(); }}>Change age or apps</button>
       </div> : <>
-        {child.from && child.apps.length > 0 && <p className={styles.fromMap}>We’ve filled in the apps from your household map. Check them and change anything that’s wrong. The map doesn’t ask about {listOf(NOT_ON_MAP.map((id) => expectedApps[id].name))}, so tick those here if your child uses them.</p>}
+        {fromMap}
         <fieldset disabled={!ready}>
           <legend>{rules.stage === "stopped" || today >= rules.starts ? "How old is your child?" : `How old will your child be on ${formatDay(rules.starts)}?`}</legend>
           {rules.stage === "draft" && today < rules.starts && <p className={styles.hint}>That’s when the rules would start, if Parliament approves them.</p>}
           <div className={styles.options}>{AGES.map((age) => <label key={age} className={styles.option}>
-            <input type="radio" name={`${group}-age`} checked={child.age === age} onChange={() => { setEditing(true); change((s) => setAge(s, index, age)); }} />
+            <input type="radio" name={`${group}-age`} checked={child.age === age} onChange={() => edit((s) => setAge(s, index, age))} />
             <span>{AGE_LABELS[age]}</span>
           </label>)}</div>
         </fieldset>
@@ -158,19 +164,19 @@ export function PlannerView({ state, ready, message, today, rules = currentRules
           <legend>Which of these do they use?</legend>
           <p className={styles.hint}>Tick any they have an account on. Leave them all blank if there are none.</p>
           <div className={styles.options}>{EXPECTED_APPS.map((app) => <label key={app} className={styles.option}>
-            <input type="checkbox" checked={child.apps.includes(app)} onChange={() => change((s) => toggleApp(s, index, app))} />
+            <input type="checkbox" checked={child.apps.includes(app)} onChange={() => edit((s) => toggleApp(s, index, app))} />
             <span>{expectedApps[app].name}</span>
           </label>)}</div>
           <p className={styles.hint}>Anything else?</p>
           <div className={`${styles.options} ${styles.wide}`}>{OTHER_APPS.map((app) => <label key={app} className={styles.option}>
-            <input type="checkbox" checked={child.apps.includes(app)} onChange={() => change((s) => toggleApp(s, index, app))} />
+            <input type="checkbox" checked={child.apps.includes(app)} onChange={() => edit((s) => toggleApp(s, index, app))} />
             <span>{otherApps[app].name}</span>
           </label>)}</div>
         </fieldset>
         <div className={styles.actions}>
           {!child.age && <p className={styles.hint}>Choose an age to see the plan.</p>}
           <button type="button" className="button button-primary" style={memberButton} disabled={!ready || !child.age}
-            onClick={() => { focusNext.current = planHeading; setEditing(false); }}>Show the plan</button>
+            onClick={() => { focusNext.current = planHeading; setEditing(false); if (!saved) change((s) => s); }}>Show the plan</button>
           {!child.age && state.children.length > 1 && <button type="button" className="button button-secondary" style={memberButton} disabled={!ready}
             onClick={() => { change((s) => removeChild(s, index)); show(0); choices.current?.focus(); }}>Remove child {index + 1}</button>}
         </div>
@@ -243,5 +249,5 @@ export default function SocialMediaAgePlan({ baseSchema }: { baseSchema: MemberS
     } : member);
   };
   return <PlannerView state={plan} ready={ready} message={message} today={todayLocal()} change={change}
-    bands={bandLabels(plan, slices)} />;
+    bands={bandLabels(plan, slices)} saved={slices[PLAN_SLICE] !== undefined || !plan.children.some(({ from }) => from)} />;
 }
