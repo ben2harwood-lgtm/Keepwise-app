@@ -6,6 +6,7 @@ import { readFileSync, mkdirSync } from "node:fs";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
+import { dashboardApprovals } from "../../lib/household/approval.mjs";
 
 const require = createRequire(import.meta.url);
 const { chromium } = (() => { try { return require("playwright-core"); } catch { return require("playwright"); } })();
@@ -15,9 +16,10 @@ if (shots) mkdirSync(shots, { recursive: true });
 const origin = "https://fictional-household.test";
 const { outputFiles } = await build({
   absWorkingDir: root, bundle: true, write: false, outdir: "out", entryNames: "household",
-  loader: { ".module.css": "local-css" },
+  loader: { ".module.css": "local-css" }, external: ["/images/*"],
   define: { "process.env.NODE_ENV": '"production"' },
-  banner: { js: "var process = { env: {} };" },
+  // The page sees the same approved wording groups as a real build (lib/household/approval.mjs).
+  banner: { js: `var process = { env: { KEEPWISE_DASHBOARD_COPY: ${JSON.stringify(dashboardApprovals())} } };` },
   plugins: [{ name: "household-navigation", setup(builder) {
     builder.onResolve({ filter: /^next\/navigation$/ }, () => ({ path: "router", namespace: "household" }));
     builder.onLoad({ filter: /.*/, namespace: "household" }, () => ({
