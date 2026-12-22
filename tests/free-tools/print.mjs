@@ -37,6 +37,8 @@ try {
     const firstHour = route === "/first-hour";
     // Seven steps, other incidents and easy-read, or eight emergency contacts.
     const sections = page.locator(firstHour ? "main section[id], section[aria-labelledby=other]" : "main article");
+    // The bullying card (held in lib/safety/picture-help.ts) adds a ninth contact and a third sheet.
+    const bullying = await page.locator("#bullying").count();
     const banner = page.locator(firstHour ? '[aria-label="Urgent help"]' : ".emergency-band");
     const urgentText = await banner.innerText();
     const screenText = await sections.allInnerTexts();
@@ -45,7 +47,7 @@ try {
       assert.deepEqual(ids, ["stop", "bank", "secure", "evidence", "report", "rules", "family", "other", "easy-read"]);
       assert.match(screenText.at(-1), /^Short steps, in this order\..*1\. Stop all contact.*5\. Report it/s);
     } else {
-      assert.equal(screenText.length, 8, route);
+      assert.equal(screenText.length, bullying ? 9 : 8, route);
     }
 
     await page.emulateMedia({ media: "print" });
@@ -73,7 +75,7 @@ try {
       originalPages = await a4Pages(page);
       assert.ok(count > originalPages, `${route} missing separate easy-read pages`);
     }
-    assert.ok(originalPages >= 1 && originalPages <= 2, `${route} original printed ${originalPages} pages`);
+    assert.ok(originalPages >= 1 && originalPages <= (bullying ? 3 : 2), `${route} original printed ${originalPages} pages`);
     console.log(`${route}: ${count} A4 pages`);
   }
 } finally {

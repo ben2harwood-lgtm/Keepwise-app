@@ -3,7 +3,7 @@ import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { brand } from "../../lib/brand";
-import { PICTURE_HELP, pictureHelpHeld } from "../../lib/safety/picture-help";
+import { BULLYING_HELP, PICTURE_HELP, pictureHelpHeld } from "../../lib/safety/picture-help";
 import { WhatNext } from "../../components/free-tools/WhatNext";
 import styles from "./print.module.css";
 
@@ -77,7 +77,7 @@ const ADULT_LINKS: Record<string, string> = {
 
 /** One of the lines above, word for word, with its phone numbers and official sites made tappable. */
 function Tappable({ line }: { line: string }) {
-  return line.split(/\b(999|101|111|116 123|0345 6000 459|0808 808 8000|0800 1111|85258|check its website|StopNCII|Take It Down)\b/).map((part, i) => {
+  return line.split(/\b(999|101|111|116 123|0345 6000 459|0808 808 8000|0800 1111|0808 800 5000|85258|check its website|StopNCII|Take It Down)\b/).map((part, i) => {
     if (i % 2 === 0) return part;
     // Shout only takes texts, so its number opens a text and never a call.
     if (part === "85258") return <a key={i} className={styles.tel} href="sms:85258?body=SHOUT">{part}</a>;
@@ -182,6 +182,10 @@ export default function EmergencyPage() {
           <nav className={`container narrow ${styles.jump}`} aria-labelledby="situations-title">
             <h2 id="situations-title" className={styles.jumpTitle}>Something else? Find your situation</h2>
             <ul>
+              {!pictureHelpHeld() && <>
+                <li><a href="#bullying">{BULLYING_HELP.TITLE}</a></li>
+                <li><a href="#image-shared">{BULLYING_HELP.PICTURE_ENTRY}</a></li>
+              </>}
               {SITUATIONS.map((s) => (
                 <li key={s.id}><a href={`#${s.id}`}>{s.label}</a></li>
               ))}
@@ -189,7 +193,7 @@ export default function EmergencyPage() {
           </nav>
 
           <div className="container two-card-grid">
-            <article id="image-shared" className={pictureHelpHeld() ? "emergency-card" : `emergency-card ${styles.shortLinks}`}>
+            <article id="image-shared" className="emergency-card">
               <h3>A nude or sexual image or video of an under-18 — shared or threatened</h3>
               <p>{COPY.NUDIFY}</p>
               <p>
@@ -217,6 +221,23 @@ export default function EmergencyPage() {
               </>}
             </article>
 
+            {!pictureHelpHeld() && (
+              <article id="bullying" className="emergency-card">
+                <h3>{BULLYING_HELP.TITLE}</h3>
+                <p><strong><Tappable line={BULLYING_HELP.DANGER} /></strong></p>
+                <p>{BULLYING_HELP.SELF_HARM.ask} <a href="#distress">{BULLYING_HELP.SELF_HARM.link}</a></p>
+                <p><strong><Tappable line={BULLYING_HELP.POLICE.lead} /></strong> {BULLYING_HELP.POLICE.rest}</p>
+                <p>{BULLYING_HELP.BLACKMAIL.ask} <a href="#child-threatened">{BULLYING_HELP.BLACKMAIL.link}</a></p>
+                <p><Tappable line={BULLYING_HELP.ADULT} /></p>
+                <p>{BULLYING_HELP.CHILD}</p>
+                <p><strong>{BULLYING_HELP.SEXUAL.ask}</strong> <a href="#image-shared">{BULLYING_HELP.SEXUAL.link}</a></p>
+                <p>{BULLYING_HELP.RECORD}</p>
+                <p>{BULLYING_HELP.SCHOOL}</p>
+                <p><Tappable line={BULLYING_HELP.TALK} /></p>
+                <p><Link href="/guides/cyberbullying">{BULLYING_HELP.GUIDE}</Link></p>
+              </article>
+            )}
+
             <article id="grooming" className="emergency-card">
               <h3>Suspected grooming</h3>
               <p>{COPY.GROOMING_WHO}</p>
@@ -228,7 +249,7 @@ export default function EmergencyPage() {
               <p>
                 You can also report to{" "}
                 <a href="https://www.ceop.police.uk/ceop-reporting/">CEOP</a>.{" "}
-                {COPY.CEOP_SCOPE}
+                {pictureHelpHeld() ? COPY.CEOP_SCOPE : BULLYING_HELP.CEOP_SCOPE}
               </p>
             </article>
 
@@ -255,7 +276,7 @@ export default function EmergencyPage() {
 
             <article id="platform" className="emergency-card">
               <h3>Harmful content or abuse on a platform</h3>
-              <p>{COPY.HARM_KINDS}</p>
+              <p>{pictureHelpHeld() ? COPY.HARM_KINDS : BULLYING_HELP.HARM_KINDS}</p>
               <p>
                 Report it to the platform first. If that doesn&apos;t resolve it,
                 use{" "}
@@ -268,7 +289,7 @@ export default function EmergencyPage() {
               <p>{COPY.HACKED}</p>
             </article>
 
-            <article id="distress" className="emergency-card">
+            <article id="distress" className={pictureHelpHeld() ? "emergency-card" : `emergency-card ${styles.whole}`}>
               <h3>Your child is distressed, or at risk of self-harm</h3>
               <p>
                 <strong>
@@ -296,7 +317,7 @@ export default function EmergencyPage() {
 
             <article id="school" className="emergency-card">
               <h3>A concern connected to school</h3>
-              <p>Peer-on-peer abuse, image-sharing among classmates, bullying.</p>
+              <p>{pictureHelpHeld() ? "Peer-on-peer abuse, image-sharing among classmates, bullying." : BULLYING_HELP.SCHOOL_KINDS}</p>
               <p>
                 If a child is in immediate danger, call <Tel n="999" />. Report blackmail,
                 sexual pressure or suspected abuse to the police (<Tel n="101" /> when

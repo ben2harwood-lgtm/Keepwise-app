@@ -21,16 +21,18 @@ afterEach(() => { vi.doUnmock("../../lib/safety/picture-help"); vi.resetModules(
 
 describe("help for a shared picture, and for bullying", () => {
   it("comes off hold only once Ben has approved every line", async () => {
-    const { pictureHelpHeld, PICTURE_HELP_LINES } = await import("../../lib/safety/picture-help");
+    const { pictureHelpHeld, PICTURE_HELP_LINES, BULLYING_HELP_LINES } = await import("../../lib/safety/picture-help");
     if (pictureHelpHeld()) return;
     const approved = claims.filter((c) => c.status === "approved" && c.approvedBy === "Ben").map((c) => c.wording);
-    expect(PICTURE_HELP_LINES.filter((line) => !approved.includes(line))).toEqual([]);
+    expect([...PICTURE_HELP_LINES, ...BULLYING_HELP_LINES].filter((line) => !approved.includes(line))).toEqual([]);
   });
 
   it("shows nothing new while it is held", async () => {
-    const { PICTURE_HELP_LINES } = await import("../../lib/safety/picture-help");
-    const page = text(await load(true));
-    for (const line of PICTURE_HELP_LINES) expect(page).not.toContain(line);
+    const { PICTURE_HELP_LINES, BULLYING_HELP_LINES } = await import("../../lib/safety/picture-help");
+    const held = await load(true);
+    const page = text(held);
+    expect(held.querySelector("#bullying")).toBeFalsy();
+    for (const line of [...PICTURE_HELP_LINES, ...BULLYING_HELP_LINES]) expect(page).not.toContain(line);
   });
 
   it("says who to tell, on the image card, once it is on", async () => {
@@ -47,6 +49,30 @@ describe("help for a shared picture, and for bullying", () => {
       .toEqual(["tel:101", "tel:999", "tel:08001111"]);
     expect(card.querySelector('a[href="/guides/cyberbullying"]')).toBeTruthy();
     expect(getGuide("cyberbullying")).toBeTruthy();
+  });
+
+  it("gives bullying its own card, with danger and the police before anything else", async () => {
+    const page = await load(false);
+    const { BULLYING_HELP: B, BULLYING_HELP_LINES } = await import("../../lib/safety/picture-help");
+    const all = text(page);
+    for (const line of BULLYING_HELP_LINES) expect(all).toContain(line);
+
+    const card = page.querySelector("#bullying");
+    const words = text(card);
+    const order = [B.DANGER, B.SELF_HARM.ask, B.POLICE.lead, B.BLACKMAIL.ask, B.ADULT, B.CHILD, B.SEXUAL.ask, B.RECORD, B.SCHOOL].map((line) => words.indexOf(line));
+    expect(order).not.toContain(-1);
+    expect(order).toEqual([...order].sort((a, b) => a - b));
+    const hrefs = card.querySelectorAll("a").map((a: { getAttribute(name: string): string }) => a.getAttribute("href"));
+    expect(hrefs).toEqual(["tel:999", "#distress", "tel:101", "#child-threatened", "tel:101", "#image-shared", "tel:08001111", "tel:08088005000", "/guides/cyberbullying"]);
+    for (const href of hrefs.filter((h: string) => h.startsWith("#"))) expect(page.querySelector(href)).toBeTruthy();
+    expect(getGuide("cyberbullying")!.title).toBe(B.GUIDE);
+
+    // The list opens both cards, and no other card still sends bullying to the wrong place.
+    expect(page.querySelector('nav a[href="#bullying"]')).toBeTruthy();
+    expect(text(page.querySelector('nav a[href="#image-shared"]'))).toBe(B.PICTURE_ENTRY);
+    expect(all).not.toContain("Bullying, fake accounts, or harmful material.");
+    expect(all).not.toContain("For those, use the harmful content card below.");
+    expect(all).not.toContain("image-sharing among classmates, bullying.");
   });
 
   it("sends each dashboard row to a real place, and names only the claim that holds its words", async () => {
