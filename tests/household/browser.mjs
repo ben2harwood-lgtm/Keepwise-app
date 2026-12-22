@@ -194,15 +194,30 @@ try {
     await page.getByRole("heading", { name: "Do one thing now" }).waitFor();
     await shot("3-map");
     const now = page.getByRole("region", { name: "Do one thing now" });
-    // Choosing who does it doesn't finish it: the first action stays until it's answered.
-    await now.getByLabel("Who’s doing this").selectOption({ label: "Partner" });
-    await now.getByLabel("Who’s doing this").selectOption({ label: "Not decided yet" });
-    assert.equal(await page.getByText("Done. That’s the first thing in your household plan").count(), 0);
-    await now.getByLabel("Checks with").selectOption({ label: "Partner" });
-    await page.getByText("Done. That’s the first thing in your household plan").waitFor();
-
-    // This week: the code word leads; mark it done and it moves to Done with a date to look again.
+    // Day one with children at home: tonight's phone time comes first, the family code word second (This week).
     const week = page.getByRole("region", { name: "This week" });
+    const secondStep = () => week.getByRole("listitem").first().getByRole("heading").textContent();
+    const openFold = async (id) => {
+      const fold = page.locator(`#${id}`);
+      if (!await fold.evaluate((node) => node.open)) await fold.locator(":scope > summary").click();
+    };
+    const done = page.getByText("Done. That’s the first thing in your household plan");
+    assert.equal(await secondStep(), "Agree a family code word and the callback rule");
+    // The step's link must land on the times, ready to choose: the Routines fold opens.
+    await now.getByRole("link", { name: "Agree tonight’s phone time" }).click();
+    const tonight = await page.evaluate(() => [5, 6].includes(new Date().getDay()) ? "Weekend nights" : "School nights");
+    const tonightTime = page.getByRole("combobox", { name: `Family phone times · ${tonight}` });
+    assert.ok(await page.locator("#routines-fold").evaluate((node) => node.open), "Agree tonight’s phone time opens Routines");
+    // Leaving it undecided doesn't finish it: the first step stays until a time is agreed.
+    await tonightTime.selectOption("not-decided");
+    await now.getByRole("link", { name: "Agree tonight’s phone time" }).waitFor();
+    assert.equal(await done.count(), 0);
+    await tonightTime.selectOption("20:30");
+    await done.waitFor();
+    assert.equal(await now.count(), 0);
+
+    // This week: with the time agreed, the code word leads; mark it done and it moves to Done with a date to look again.
+    assert.equal(await secondStep(), "Agree a family code word and the callback rule");
     await week.getByRole("heading", { name: "Agree a family code word and the callback rule" }).waitFor();
     // Who does what: the partner takes the code word on, and the share shows under their label.
     const codeword = week.getByRole("article").filter({ has: page.getByRole("heading", { name: "Agree a family code word and the callback rule" }) });
@@ -366,10 +381,7 @@ try {
 
     // "Keep a copy of your saved plan" and "Clear everything" are closed folds (22 Dec): open them as a parent would.
     const openFolds = async () => {
-      for (const id of ["keep-a-copy", "clear-everything"]) {
-        const fold = page.locator(`#${id}`);
-        if (!await fold.evaluate((node) => node.open)) await fold.locator(":scope > summary").click();
-      }
+      for (const id of ["keep-a-copy", "clear-everything"]) await openFold(id);
     };
     const download = async () => {
       await openFolds();
@@ -390,6 +402,7 @@ try {
     const schoolNights = page.getByRole("combobox", { name: "Family phone times · School nights" });
     const bedtimeKey = "bedtime:p3";
     await bedtime.getByLabel("Overnight charging place").selectOption("kitchen");
+    await openFold("routines-fold");
     await schoolNights.selectOption("20:30");
     await bedtime.getByText("Still to check", { exact: true }).waitFor();
     assert.equal(await bedtime.getByRole("button", { name: "Mark done" }).count(), 0);
@@ -585,6 +598,7 @@ try {
     const charging = whole.getByRole("listitem").filter({ hasText: "Where will the phone charge overnight?" });
     await charging.getByLabel("Who’s doing this").selectOption({ label: "Partner" });
     await charging.getByLabel("Overnight charging place").selectOption("kitchen");
+    await openFold("routines-fold");
     await schoolNights.selectOption("20:30");
     await charging.getByText("I checked Downtime on the phone").click();
     await whole.getByRole("listitem").filter({ hasText: "Run the phone settings check" }).getByText("Mark done").click();

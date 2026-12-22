@@ -138,6 +138,13 @@ try {
   await focus("open-p3");
   await page.getByRole("button",{name:"Edit Your child"}).click();
   assert.ok(await page.evaluate(() => document.activeElement.matches("select")));
+  // The adult's download sits in a closed fold. Open it, so the card below has a showing, readable control to shut out.
+  const download = page.getByRole("button",{name:"Download your saved plan"});
+  const cdp = await page.context().newCDPSession(page);
+  const readable = async () => (await cdp.send("Accessibility.getFullAXTree")).nodes.filter(n => !n.ignored).map(n => n.name?.value);
+  await page.locator("#keep-a-copy > summary").click();
+  await download.waitFor();
+  assert.ok((await readable()).includes("Download your saved plan"));
   await opener.click();
   await page.getByText("Someone is being mean to me").click();
   await seed(3);
@@ -145,7 +152,7 @@ try {
   assert.equal(await page.locator("dialog [aria-pressed]").count(),0);
   // The adult's controls stay on the page behind the closed card. Nothing there can be tapped, focused or
   // read by a screen reader (getByRole doesn't leave out content behind a modal, so ask the browser itself).
-  const download = page.getByRole("button",{name:"Download your saved plan"});
+  assert.equal(await page.locator("#keep-a-copy").evaluate(fold => fold.open),true);
   assert.equal(await download.count(),1);
   assert.equal(await page.locator("dialog:modal").count(),1);
   assert.equal(await download.evaluate(button => {
@@ -155,8 +162,7 @@ try {
     const hit = document.elementFromPoint(left + width / 2, top + height / 2);
     return document.activeElement === button || button.contains(hit);
   }),false);
-  const cdp = await page.context().newCDPSession(page);
-  const read = (await cdp.send("Accessibility.getFullAXTree")).nodes.filter(n => !n.ignored).map(n => n.name?.value);
+  const read = await readable();
   assert.ok(read.includes("Open your household"));
   assert.ok(!read.includes("Download your saved plan"));
   await page.goto(home);
