@@ -41,7 +41,8 @@ describe("finding a guide by name", () => {
     ["snap", "snapchat"], ["insta", "instagram"], ["you tube", "youtube"], ["YOUTUBE KIDS", "youtube-kids"], ["whats app", "whatsapp"],
     ["iphone", "apple-screen-time"], ["screen time", "apple-screen-time"], ["android", "google-family-link"], ["wifi", "broadband-router"],
     ["Wi-Fi", "broadband-router"], ["ps5", "game-consoles"], ["fire tablet", "amazon-kids"], ["samsung", "google-family-link"], ["ipad", "apple-screen-time"], ["tik tok", "tiktok"],
-    ["watsapp", "whatsapp"], ["instgram", "instagram"], ["robolx", "roblox"], ["youtbue", "youtube"], ["family link", "google-family-link"], ["robux", "roblox"], ["brawl stars", "supercell-games"], ["chat gpt", "chatgpt"],
+    ["watsapp", "whatsapp"], ["instgram", "instagram"], ["robolx", "roblox"], ["youtbue", "youtube"], ["family link", "google-family-link"],
+    ["tiktok app", "tiktok"], ["iphone 15 pro", "apple-screen-time"], ["parental controls on iphone", "apple-screen-time"], ["roblox game", "roblox"], ["fortnight", "fortnite"], ["robux", "roblox"], ["brawl stars", "supercell-games"], ["chat gpt", "chatgpt"],
     ["disney+", "disney-plus"], ["disney plus", "disney-plus"], ["bereal", "pinterest-bereal"], ["x box", "xbox"], ["switch", "nintendo-switch"],
   ])("%s opens %s", (query, slug) => expect(first(query)).toBe(slug));
 
@@ -50,12 +51,13 @@ describe("finding a guide by name", () => {
   });
 
   it("puts a name that starts with the words before one that only mentions them", () => {
+    expect(findGuides(slugs, "pc").sort()).toEqual(["steam", "windows-family-safety"]);
     expect(findGuides(slugs, "xbox")).toEqual(["xbox", "game-consoles"]);
     expect(findGuides(slugs, "you").slice(0, 3)).toEqual(["youtube", "youtube-kids", "youtube-supervised"]);
   });
 
   it("finds nothing for something we don't cover, or for no words", () => {
-    for (const query of ["", "  ", "?!", "not-a-real-app", "groomed", "<script>"]) expect(findGuides(slugs, query)).toEqual([]);
+    for (const query of ["", "  ", "?!", "not-a-real-app", "monkey", "the app", "groomed", "<script>"]) expect(findGuides(slugs, query)).toEqual([]);
   });
 });
 
@@ -63,8 +65,10 @@ describe("your own child's apps", () => {
   it("opens a guide that exists for every app and device on the map, or says there isn't one", () => {
     const all = guidesFor({ apps: keys(APPS), devices: keys(DEVICES), ai: ["chatgpt"] });
     for (const { slug } of all.guides) expect(slugs).toContain(slug);
-    expect(all.missing).toEqual(["Facebook", "Banking app"]);
-    expect(all.guides.find(({ slug }) => slug === "apple-screen-time")?.label).toBe("iPhone, iPad and Mac");
+    expect(all.missing).toEqual(["Facebook", "Banking app", "Mac"]);
+    expect(all.guides.find(({ slug }) => slug === "apple-screen-time")?.label).toBe("iPhone and iPad");
+    expect(all.guides).toContainEqual({ slug: "amazon-kids", label: "Fire tablet" });
+    expect(all.guides.find(({ slug }) => slug === "google-family-link")?.label).toBe("Android phone and Android tablet");
     expect(all.guides.filter(({ slug }) => slug === "ai-chatbots")).toHaveLength(1);
   });
 
@@ -88,6 +92,12 @@ describe("your own child's apps", () => {
     expect(yours(page(null))).toContain('href="/library/household"');
     expect(yours(page(family()))).toContain('href="/library/household#the-map"');
     for (const map of [null, family()]) expect(yours(page(map))).toContain("Add your child’s apps");
+  });
+
+  it("says nothing about a map it can't show yet", () => {
+    const html = renderToStaticMarkup(<GuideFinderView slugs={slugs} household={undefined} />);
+    expect(yours(html)).not.toMatch(/Add your child|household/);
+    expect(html).toContain("Snapchat");
   });
 
   it("stays hidden, without moving, until the map has been read", () => {

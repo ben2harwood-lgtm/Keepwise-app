@@ -9,7 +9,7 @@ import { sliceReaders } from "../features/_shell/generated-state";
 import { useMember } from "../lib/member/browser";
 import type { MemberSchema } from "../lib/member/types";
 import { findGuides, GUIDE_GROUPS, GUIDE_LIST, guidesFor, list } from "../lib/member/guide-list";
-import { AGE_BAND_LABELS } from "../lib/household/catalogue";
+import { AGE_BAND_LABELS, APPS } from "../lib/household/catalogue";
 import { personLabel, type HouseholdMap, type PersonId } from "../lib/household/state";
 import { servedPath } from "../lib/release";
 import { useSharingHere } from "../lib/sync/viewer";
@@ -24,12 +24,18 @@ export function GuideFinder({ slugs, baseSchema }: { slugs: readonly string[]; b
   const member = useMember(schema);
   const here = useSharingHere(true);
   const display = householdDisplay(member, here);
-  return <GuideFinderView slugs={slugs} ready={member.ready && here.loaded}
-    household={display.view === "map" ? { map: display.map, viewer: display.viewer } : null} />;
+  // Sharing is read again each time someone comes back to this tab. Once shown, the page must not disappear.
+  const loaded = member.ready && here.loaded;
+  const [seen, setSeen] = useState(false);
+  useEffect(() => { if (loaded) setSeen(true); }, [loaded]);
+  return <GuideFinderView slugs={slugs} ready={seen || loaded}
+    household={display.view === "map" ? { map: display.map, viewer: display.viewer } : display.view === "empty" ? null : undefined} />;
 }
 
 export function GuideFinderView({ slugs, household, ready = true }: {
-  slugs: readonly string[]; ready?: boolean; household: { map: HouseholdMap; viewer: PersonId | null } | null;
+  slugs: readonly string[]; ready?: boolean;
+  /** null: no map yet. undefined: a map we can't show, such as one still being read, so nothing is said about it. */
+  household: { map: HouseholdMap; viewer: PersonId | null } | null | undefined;
 }) {
   const [query, setQuery] = useState("");
   const box = useRef<HTMLDivElement>(null);
@@ -41,7 +47,7 @@ export function GuideFinderView({ slugs, household, ready = true }: {
   useEffect(() => { if (asking) box.current?.scrollIntoView({ block: "start" }); }, [asking]);
   // Hidden, not missing, until the household map is read: otherwise the list jumps down when the child's apps arrive.
   return <div className={styles.page} data-ready={ready || undefined}>
-    <YourChildren household={household} />
+    {household !== undefined && <YourChildren household={household} />}
     <div role="search" ref={box} className={styles.find}>
       <label htmlFor="guide-query">Find an app or device</label>
       <input id="guide-query" type="search" autoComplete="off" autoCapitalize="none" spellCheck={false} enterKeyHint="search"
@@ -84,10 +90,10 @@ function YourChildren({ household }: { household: { map: HouseholdMap; viewer: P
       <h2>{personLabel(household!.map, person, household!.viewer)}{person.ageBand && <small> Age {AGE_BAND_LABELS[person.ageBand]}</small>}</h2>
       {guides.length > 0 && <ul className={styles.chips}>{guides.map(({ slug, label }) =>
         <li key={slug}><Link prefetch={false} href={guideHref(slug)}>{label}</Link></li>)}</ul>}
-      {missing.length > 0 && <details className={styles.missing}>
+      {missing.length > 0 && (person.apps.every((app) => APPS[app].guide) ? <p className={styles.missing}>No guide yet for {list(missing)}.</p> : <details className={styles.missing}>
         <summary>No guide yet for {list(missing)}. <u>What to check</u></summary>
         <NotCovered />
-      </details>}
+      </details>)}
     </div>)}
     {canAdd && <Link prefetch={false} className={styles.change} href={`${MAP}#the-map`}>Change what they use</Link>}
   </section>;

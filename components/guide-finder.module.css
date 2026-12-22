@@ -1,6 +1,8 @@
 /* App guides: your child's apps, one box, then names only. Tokens only (docs/design/DESIGN-SYSTEM.md). */
 .page { display: grid; gap: var(--kw-space-5); margin-top: var(--kw-space-5); }
-.page:not([data-ready]) { visibility: hidden; }
+/* It shows after three seconds whatever happens, so a script that never answers can't leave an empty page. */
+.page:not([data-ready]) { visibility: hidden; animation: reveal 0s 3s forwards; }
+@keyframes reveal { to { visibility: visible; } }
 @media (scripting: none) { .page:not([data-ready]) { visibility: visible; } }
 .page p { margin: 0; }
 
