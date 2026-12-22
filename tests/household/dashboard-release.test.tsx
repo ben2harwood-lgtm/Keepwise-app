@@ -1,4 +1,5 @@
 import React from "react";
+import { existsSync, readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
@@ -53,7 +54,12 @@ it("requires a complete register, Ben and a dated editor for every section", () 
   expect(dashboardApprovals(signed.map(c => ({...c,editor:""})))).toBe("");
   expect(dashboardApprovals(signed.map(c => ({...c,approvedOn:"2026-02-30"})))).toBe("");
   const wording = rows.flatMap(c => [c.wording, ...(c.fixedParts ?? [])]);
-  for (const area of MEMBER_AREAS) for (const text of [area.title, area.text, ...area.links.map(l => l.label)])
+  // A link label that is just the title of the page it opens is that page's own label, not a dashboard line.
+  const ownTitle = (href: string, label: string) => {
+    const file = `app${href}/page.tsx`;
+    return existsSync(file) && readFileSync(file, "utf8").includes(`title="${label}"`);
+  };
+  for (const area of MEMBER_AREAS) for (const text of [area.title, area.text, ...area.links.filter(l => !ownTitle(l.href, l.label)).map(l => l.label)])
     expect(wording).toContain(text);
 });
 
