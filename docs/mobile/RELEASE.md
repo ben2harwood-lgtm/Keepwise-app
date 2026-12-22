@@ -82,6 +82,21 @@ Keep the checker off. Use no real account data, calls or messages.
    Account, the running membership block, the cancellation or refund route and, after the membership ends,
    confirmation, deletion and sign-out. Check for prices or buying links on each deletion screen.
    Keep submission blocked until both devices pass and Team 2 and Ben verify the route and store answers.
+4. Household plan offline (A4, only on an app configured with `--plan-offline` whose site has
+   `KEEPWISE_APP_OFFLINE=1`, and only once A3's lock answers `householdUnlocked`). Signed in with the test account,
+   household lock on, and online, open **Plan**, then **Household**. Answer the first questions with made-up choices
+   and wait ten seconds. Turn on airplane mode, force-quit the app and open it again. The home's Plan link must be
+   live. Open it, pass Face ID or the fingerprint prompt: the plan must open with the same choices, the tab bar must
+   work and, on preview builds, "Saved on this phone" and the offline note show. Tap **Help**, then go back and tap
+   the emergency signpost at the top of the page: both must open the bundled contacts. Tap the **Plan** tab: it must
+   show the household plan, not an error. Tick one action, then open the printable pack. Turn airplane mode off, reopen the household page and
+   check the tick is still there.
+   Then check it stays closed: cancel the lock prompt (no plan); switch the lock off in Settings (the plan must not
+   open offline); set the phone's clock back an hour with automatic time off (the plan must not open offline); leave
+   the phone offline past the hour (no plan); with airplane mode off, set the clock back a day, open the plan online,
+   then go offline and set the clock right (no plan). Sign out, turn airplane mode on: the home's Plan link must be inactive.
+   On Android also check that the plan opens offline after the app has been swiped away, since the app's own
+   request handling sits in front of the website's offline worker there. Record any page that fails offline.
 
 4. A6, on a test build: sign in with a disposable test account, close the app fully and reopen it within the
    hour. Check you are still signed in. After the hour, check the app asks you to sign in again. On a preview
