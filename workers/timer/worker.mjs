@@ -34,6 +34,11 @@ export function dueJobs(now, { retention = false } = {}) {
     jobs.push({ name: "notices", path: "/api/ops/notices",
       body: { mode: "send", batch: BATCH, ...(hour === 17 && minute < 5 ? { alert: true } : {}) } });
   }
+  // A renewal keeps the time of day of the purchase, and its note must go on the renewal day itself. After 8pm the notes
+  // carry on alone until midnight. One due overnight goes at 8am, still the same day.
+  if (hour >= 20) {
+    jobs.push({ name: "renewals", path: "/api/ops/notices", body: { mode: "send", only: "renewals", batch: BATCH } });
+  }
   if (retention && hour === 3 && minute < 5) jobs.push({ name: "retention", path: "/api/ops/retention", body: { mode: "erase" } });
   return jobs;
 }

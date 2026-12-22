@@ -173,7 +173,7 @@ export function keyInfo(now = new Date(), plan: Plan = "family-year"): string[] 
     : `${renews} (UK time) if you start now`;
   return [
     `Today: you pay ${gbpPence(pence)} for your first ${interval}${equivalent}.`,
-    `Starts: today. Your membership opens as soon as the payment goes through. Your first ${interval} lasts ${yearly ? "365 days" : "one calendar month from the start of your subscription"}. ${MINIMUM_COMMITMENT}`,
+    `Starts: today. Your membership opens when your confirmation email arrives, or as soon as you save the copy on screen. Your first ${interval} lasts ${yearly ? "365 days" : "one calendar month from the start of your subscription"}. ${MINIMUM_COMMITMENT}`,
     `First renewal: ${timing}, at ${gbpPence(pence)}${equivalent}. It then renews automatically every ${interval} unless you cancel.`,
     `If we ever change the renewal price, we tell you before your next renewal. ${PRICE_CHANGES}`,
     ...(yearly ? [RENEWAL_REMINDER_LINE] : [MONTHLY_BILLING, MONTHLY_REMINDERS]),
@@ -211,18 +211,21 @@ const originalJanuary = {
   version: "2027-01-01.1",
   label: "Please start my membership straight away. I understand it opens as soon as I pay, inside my 14 days to cancel. I keep my legal right to cancel within those 14 days, and KeepWise’s own promise means I get the whole payment back if I do.",
 } as const;
+/** Since 22 December 2026 the plan ticks say when the membership really opens: once the confirmation is delivered or
+ * saved (lib/notices/waiting.ts). An upgrade is already open, so it keeps the original wording. */
+const opens = (label: string) => label.replace("it opens as soon as I pay, inside", "it opens once my confirmation has reached me, or I have saved it, inside");
 // Keep each recorded label immutable. The database accepts date.revision values only.
 // These are the choices the buyer ticked, including the billing period for Family.
 function planTicks(choice: string, december: string, january: string) {
   return {
-    december: { version: december, label: `${choice} ${originalDecember.label}` },
-    january: { version: january, label: `${choice} ${originalJanuary.label}` },
+    december: { version: december, label: `${choice} ${opens(originalDecember.label)}` },
+    january: { version: january, label: `${choice} ${opens(originalJanuary.label)}` },
   };
 }
 const ticks = {
-  "family-year": planTicks("I choose KeepWise Family for a year.", "2026-12-13.1", "2027-01-01.2"),
-  "family-month": planTicks("I choose KeepWise Family for a month.", "2026-12-13.2", "2027-01-01.3"),
-  "plus-year": planTicks("I choose KeepWise Family Plus for a year.", "2026-12-13.3", "2027-01-01.4"),
+  "family-year": planTicks("I choose KeepWise Family for a year.", "2026-12-22.1", "2027-01-01.6"),
+  "family-month": planTicks("I choose KeepWise Family for a month.", "2026-12-22.2", "2027-01-01.7"),
+  "plus-year": planTicks("I choose KeepWise Family Plus for a year.", "2026-12-22.3", "2027-01-01.8"),
 };
 export const START_NOW_DECEMBER = ticks["family-year"].december;
 export const START_NOW_JANUARY = ticks["family-year"].january;
@@ -236,9 +239,17 @@ export function upgradeStartWording(now: Date) {
 export function startNowWording(now = new Date(), plan: Plan = "family-year") {
   return ukDate(now) >= DMCC_SUBSCRIPTIONS_START ? ticks[plan].january : ticks[plan].december;
 }
+/** The plan ticks used before 22 December 2026, never on a live sale. */
+const earlierTicks = [
+  ["I choose KeepWise Family for a year.", "2026-12-13.1", "2027-01-01.2"],
+  ["I choose KeepWise Family for a month.", "2026-12-13.2", "2027-01-01.3"],
+  ["I choose KeepWise Family Plus for a year.", "2026-12-13.3", "2027-01-01.4"],
+].flatMap(([choice, december, january]) => [
+  { version: december, label: `${choice} ${originalDecember.label}` }, { version: january, label: `${choice} ${originalJanuary.label}` },
+]);
 /** Purchase confirmations must still quote the original, pre-plan wording. */
 export const START_NOW_VERSIONS: Readonly<Record<string, string>> = Object.fromEntries(
-  [originalDecember, originalJanuary, ...Object.values(ticks).flatMap(pair => [pair.december, pair.january])]
+  [originalDecember, originalJanuary, ...earlierTicks, ...Object.values(ticks).flatMap(pair => [pair.december, pair.january])]
     .map(({ version, label }) => [version, label]),
 );
 /** Minutes a Stripe Checkout Session must stay open at the least (Stripe: expires_at at least 30 minutes ahead). */

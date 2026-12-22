@@ -25,6 +25,15 @@ describe("the membership timer", () => {
     expect(names("2027-07-10T19:00:00Z")).not.toContain("notices");
   });
 
+  it("sends renewal notes alone from 8pm to midnight in the UK, so an evening renewal is told the same day", () => {
+    expect(names("2027-01-10T19:55:00Z")).not.toContain("renewals");
+    expect(names("2027-01-10T20:00:00Z")).toEqual(["cancellations", "confirmations", "renewals"]);
+    expect(names("2027-01-10T23:55:00Z")).toContain("renewals");
+    expect(names("2027-01-11T00:00:00Z")).not.toContain("renewals");
+    expect(names("2027-07-10T22:55:00Z")).toContain("renewals");
+    expect(names("2027-07-10T23:00:00Z")).not.toContain("renewals");
+  });
+
   it("covers a full day of the sending plan with small batches, and tells support exactly once", () => {
     const ticks = Array.from({ length: 288 }, (_, i) => dueJobs(new Date(Date.UTC(2027, 2, 10, 0, i * 5)), { retention: true })).flat();
     const notices = ticks.filter((j) => j.name === "notices");

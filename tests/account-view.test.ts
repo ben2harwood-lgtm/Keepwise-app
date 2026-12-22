@@ -358,11 +358,23 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     expect(hasLibraryAccess(adult)).toBe(false);
     for (const page of [await account(), await receiptForPurchase(), ...await lockedPages(adult)]) {
       expect(page).toContain('data-membership-state="expired"');
-      expect(page).toContain("Access ended on 2 June 2027.");
+      expect(page).toContain(cancelAtPeriodEnd ? "Access ended on 2 June 2027." : "Your last paid period ended on 2 June 2027. Your renewal payment is being taken. Your membership stays open");
+      if (!cancelAtPeriodEnd) expect(page).not.toContain("Your membership has ended");
       expect(page).toContain("already due or in progress");
       expect(page).not.toMatch(/Nothing more is charged|nothing more to pay|It renews on|when it renews|2 June 2028/);
     }
     expect(await account()).toContain(cancelAtPeriodEnd ? ">Keep my membership</button>" : ">Cancel renewal</button>");
+  });
+
+  it("stops saying the membership is open once the three days for taking a renewal payment have passed", () => {
+    const end = "2027-06-02T12:00:00Z";
+    const live = sub({ accessStarts: "2026-06-02T12:00:00Z", currentPeriodEnd: "2028-06-02T12:00:00Z",
+      payments: [{ ...sub().payments[0], paidAt: "2026-06-02T12:00:00Z", periodEnd: end }] });
+    const at = (now: string) => membershipState({ ...member, accessEndsAt: end }, live, { now: Date.parse(now) });
+    expect(at("2027-06-05T11:59:59Z").message).toContain("Your membership stays open while we wait for it.");
+    const late = at("2027-06-05T12:00:00Z");
+    expect(late.message).toContain("your library is closed for now. It opens again when the payment goes through.");
+    expect(late).toMatchObject({ kind: "expired", control: { value: "cancel" } });
   });
 
   it.each(["2027-06-02", "2028-06-02"])("keeps past_due visible after a paid renewal until the status read clears it, schedule ending %s", async schedule => {
@@ -574,7 +586,7 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
       paidAt: purchase.paid_at!, cancelInfoAt: purchase.paid_at, periodEnd: end }] }));
     for (const page of [await account(), await receiptForPurchase(), ...await lockedPages(adult)]) {
       expect(page).toContain('data-membership-state="expired"');
-      expect(page).toContain("Access ended on 31 May 2027.");
+      expect(page).toContain("Your last paid period ended on 31 May 2027. Your renewal payment is being taken. Your membership stays open while we wait for it.");
       expect(page).toContain("Refund deadline: the end of 17 May 2027 (UK time).");
       expect(page).not.toMatch(/Refund this payment|data-buy-box|href="\/checkout\//);
     }
@@ -678,7 +690,7 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
       expect(html).not.toMatch(/when it renews|It renews on/);
     }
     for (const html of [renderToStaticMarkup(await planNotice(adult)), (await memberPages())[1]]) {
-      expect(html).toContain(kind === "past_due" ? "Your renewal payment failed." : "Your membership has ended.");
+      expect(html).toContain(kind === "past_due" ? "Your renewal payment failed." : kind === "expired" ? "Your renewal payment is being taken." : "Your membership has ended.");
       expect(html).not.toMatch(/stay-current|data-buy-box/);
     }
   });
@@ -974,7 +986,7 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
   it("does not confirm an end just because the URL says so", async () => {
     vi.mocked(memberSubscription).mockResolvedValueOnce(sub());
     const html = renderToStaticMarkup(await AccountPage({ searchParams: Promise.resolve({ result: "ended" }) }));
-    expect(html).toContain("We could not confirm this request.");
+    expect(html).toContain("We could not confirm this yet");
     expect(html).not.toContain("Nothing more will be taken");
   });
   it("after cancelling, offers undo and no cancel; after 14 days there is no refund button", async () => {

@@ -39,7 +39,7 @@ describe("KW-A8 locked library view", () => {
   });
   it("only a signed-in adult with the explicit return marker sees payment confirmation, with no content", () => {
     const confirming = renderToStaticMarkup(<LibraryLockedView sales={salesShown()} email="adult@example.test" returned />);
-    expect(text(confirming)).toContain("We are confirming your payment. This page opens as soon as it is confirmed; reload in a moment.");
+    expect(text(confirming)).toContain("We are confirming your payment. Reload in a moment to see your confirmation.");
     expect(confirming).not.toMatch(/href="\/library\//);
     expect(text(renderToStaticMarkup(<LibraryLockedView sales={salesShown()} email={null} returned />))).not.toContain("We are confirming");
     expect(text(signedIn)).not.toContain("We are confirming");

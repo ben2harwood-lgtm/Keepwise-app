@@ -94,9 +94,9 @@ describe("KW-A9 purchase standing (server side, read-only)", () => {
 });
 
 describe("KW-A9 locked library: pending and confirming are told apart, with no buy button", () => {
-  it("pending says it can take a few working days and offers no checkout", () => {
+  it("pending says when the library opens and offers no checkout", () => {
     const html = renderToStaticMarkup(<LibraryLockedView sales={salesShown()} email="adult@example.test" standing="pending" />);
-    expect(text(html)).toContain("Some payment types take a few working days.");
+    expect(text(html)).toContain("The library opens once the payment has gone through and your confirmation has reached you.");
     expect(text(html)).not.toContain("reload in a moment");
     expect(html).not.toContain("data-buy-box"); expect(html).not.toContain('href="/checkout/');
   });

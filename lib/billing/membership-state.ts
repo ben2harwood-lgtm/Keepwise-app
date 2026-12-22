@@ -4,7 +4,7 @@ import { accessOpen, endDateWords, renewalOpen } from "../membership";
 import { expectedPence, gbpPence, plans } from "../pricing";
 import type { AccountPurchase } from "./account";
 import { paymentPeriod, ukDay, type MemberPayment, type MemberSubscription } from "./membership-account";
-import { cancelEnds, commercialRefundEnds } from "./subscription";
+import { cancelEnds, commercialRefundEnds, RENEWAL_GRACE_DAYS } from "./subscription";
 
 const cancel = { value: "cancel", label: "Cancel renewal" } as const;
 const resume = { value: "resume", label: "Keep my membership" } as const;
@@ -37,6 +37,8 @@ export const membershipMessages = {
   waiting: "Payment received. Your membership is waiting for confirmation.",
   ended: "Your membership has ended.",
   past_due: "Your renewal payment failed.",
+  collecting: "Your renewal payment is being taken. Your membership stays open while we wait for it.",
+  unconfirmed: "We have not been able to confirm your renewal payment, so your library is closed for now. It opens again when the payment goes through.",
 };
 const { waiting, ended } = membershipMessages;
 
@@ -153,6 +155,11 @@ export function membershipState(adult: AccessUser, sub: MemberSubscription | nul
     const guidance = sub.cancelAtPeriodEnd
       ? "You have stopped future renewals."
       : "“Cancel renewal” stops future renewals at the end of the billing period.";
+    // Stripe takes the payment some time after the new period starts. Access stays open meanwhile (kws_renewal_grace.sql).
+    if (live && !sub.cancelAtPeriodEnd) {
+      const collecting = now < Date.parse(periodEnd) + RENEWAL_GRACE_DAYS * 86_400_000;
+      return { kind: "expired", source: "automatic", control, message: `Your last paid period ended on ${ukDay(periodEnd)}. ${collecting ? membershipMessages.collecting : membershipMessages.unconfirmed} ${guidance} We may still take a payment already due or in progress.` };
+    }
     return { kind: "expired", source: "automatic", control: live ? control : null,
       message: live ? `${base} ${guidance} We may still take a payment already due or in progress.` : base };
   }

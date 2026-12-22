@@ -93,7 +93,7 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
     : startMissing && ready ? "Nothing was charged. To continue, tick the box to say you want your membership to start straight away."
     : wordingChanged && ready ? (checkoutOpenNow(now)
       ? "Nothing was charged. The words below changed since this page opened. Please read them and tick the box again."
-      : "Nothing was charged. Checkout pauses for the last few minutes of 31 December while the new year’s terms start. Please come back after midnight.")
+      : "Nothing was charged. Checkout pauses from 11.15pm on 31 December while the new year’s terms start. Please come back after midnight.")
     : refused && ready ? "We could not start checkout just now. Nothing was charged. Please try again in a few minutes."
     : refused ? "Checkout is not open yet, so nothing was charged. It opens when the details below are ready."
     : available ? ((local || billing?.mode === "test") ? "Test mode. No real money is taken." : "Continue to payment for your household membership.")
@@ -170,7 +170,7 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
                 <p>Read the full terms on <Link href="/terms#cancelling">cancelling and refunds</Link> and{" "}
                   <Link href="/terms#consumer-rights">your consumer rights</Link>.</p>
               </section>}
-              {available && !checkoutOpenNow(now) && <p data-checkout-paused>Checkout pauses for the last few minutes of 31 December while the new year’s terms start. Please come back after midnight. Nothing has been charged.</p>}
+              {available && !checkoutOpenNow(now) && <p data-checkout-paused>Checkout pauses from 11.15pm on 31 December while the new year’s terms start. Please come back after midnight. Nothing has been charged.</p>}
               {available && checkoutOpenNow(now) && <form action={local ? "/api/billing/local" : "/api/billing/checkout"} method="post" data-kw-buy>
                 <input type="hidden" name={local ? "action" : "tier"} value={local ? "start" : params.tier} />
                 {recurring && <input type="hidden" name="plan" value={plan} />}

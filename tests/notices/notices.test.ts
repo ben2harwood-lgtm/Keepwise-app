@@ -221,8 +221,8 @@ describe("email words", () => {
     expect(r.text).toContain("Our refund promise runs for 14 days after we take payment");
     expect(r.subject).not.toContain("you can cancel until");
     for (const body of [r.text, r.html.replace(/&#34;/g, '"')]) {
-      expect(body).toContain('To cancel this unpaid renewal, open your account page and choose "End now".');
-      expect(body).toContain("This ends your membership straight away and stops future renewals. You no longer owe this payment.");
+      expect(body).toContain('To cancel this renewal, open your account page. If the payment has failed, choose "End now".');
+      expect(body).toContain('This ends your membership straight away and stops future renewals, and you no longer owe this payment. If the payment has gone through, choose "Refund this payment" instead.');
       expect(body).toContain('"Cancel renewal" only stops future renewals. This payment is still due');
       expect(body).not.toContain('choose "Cancel renewal"');
       expect(body).toContain("If the payment goes through while we end your membership, we automatically refund the full £99 to your card.");
@@ -642,7 +642,7 @@ describe("notices job", () => {
     expect(calls[0].args.only_key).toBe(ack.key);
   });
   it.each([
-    ["cancel", false, "will not renew", "no further payment"],
+    ["cancel", false, "will not renew", "does not refund the period you have paid for"],
     ["cancel", true, "will not renew", "may still take the payment already due"],
     ["end-now", false, "ended", "unpaid renewal has been cancelled"],
     ["refund", false, "ended", `refund of ${gbpPence(expectedPence("family-month"))}`],
@@ -664,7 +664,7 @@ describe("notices job", () => {
       expect(body.toLowerCase()).toContain(payment);
       if (action === "refund") {
         expect(body).toContain("5 to 10 working days");
-        expect(body).toContain("You have asked for a full refund");
+        expect(body).toContain("you asked us to cancel with a full refund");
       }
       if (action === "end-now") {
         expect(body).toContain("you are entitled to a full refund to your original payment method");

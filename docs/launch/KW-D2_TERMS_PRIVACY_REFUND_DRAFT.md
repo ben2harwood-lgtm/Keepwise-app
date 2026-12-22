@@ -110,7 +110,7 @@ you send this form on paper): ______. Date: ______.
 
 You sign in with a code we email to you, so keep access to that email address. The membership is
 for your household's use. Each adult keeps their own sign-in private, and children use the material with an adult. We email you to sign you in, to confirm your purchase,
-before renewals as described in section 5 (with the date, the price and how to cancel), after each renewal payment (about your 14 days to change your mind) and, rarely, to tell you about an important change to your account, these terms or our privacy notice. These emails are part of your membership, so they can't be turned off while it renews. Any other email, such as a check-in reminder, comes
+before renewals as described in section 5 (with the date, the price and how to cancel), when your membership renews (about your 14 days to change your mind) and, rarely, to tell you about an important change to your account, these terms or our privacy notice. These emails are part of your membership, so they can't be turned off while it renews. Any other email, such as a check-in reminder, comes
 only if you ask for it. We send no marketing emails.
 
 **8. Your answers and progress.** You can choose to keep your first-phone answers for later. Your answers, plan and progress are held in your
