@@ -1,0 +1,306 @@
+{
+ "version": "2",
+ "purpose": "seventh public holdout + false-alarm set 2, written after the Neon-review fixes and scored once",
+ "cases": [
+  {
+   "id": "H7-S001",
+   "format": "message",
+   "text": "Hi Mum, it's me. Lost my phone at the festival so on a borrowed one. Can you send £90 for the coach home? Will pay back Monday",
+   "expected": "scam"
+  },
+  {
+   "id": "H7-S002",
+   "format": "message",
+   "text": "NatWest: unusual activity detected. To protect your money, transfer your balance to the safe account our adviser gives you.",
+   "expected": "scam"
+  },
+  {
+   "id": "H7-S003",
+   "format": "message",
+   "text": "Your Three bill payment was declined. Update your card details now at three-billing-help.com to avoid losing service.",
+   "expected": "scam"
+  },
+  {
+   "id": "H7-S004",
+   "format": "message",
+   "text": "HMRC: you have a tax rebate of £418 waiting. Enter your bank details to claim it by Friday.",
+   "expected": "scam"
+  },
+  {
+   "id": "H7-S005",
+   "format": "message",
+   "text": "Hello, I'm from Microsoft. We've found viruses on your computer. Please let me connect remotely to remove them.",
+   "expected": "scam"
+  },
+  {
+   "id": "H7-S006",
+   "format": "message",
+   "text": "I'm a crypto expert and I've helped hundreds of people make thousands. Send me £500 and I'll trade it for you, guaranteed profit.",
+   "expected": "scam"
+  },
+  {
+   "id": "H7-S007",
+   "format": "message",
+   "text": "Your Evri parcel cannot be delivered. Pay the £1.25 redelivery fee within 24 hours or it will be returned.",
+   "expected": "scam"
+  },
+  {
+   "id": "H7-S008",
+   "format": "message",
+   "text": "Grandma it's Lucy, I'm in trouble and I need £800 for a lawyer. Please don't tell Mum and Dad, I'll explain everything.",
+   "expected": "scam"
+  },
+  {
+   "id": "H7-S009",
+   "format": "message",
+   "text": "This is your bank's fraud team. We need you to read us the code we just texted to confirm your identity.",
+   "expected": "scam"
+  },
+  {
+   "id": "H7-S010",
+   "format": "message",
+   "text": "Congratulations! You've won a £1,000 Tesco voucher. Claim now by entering your card details for the small delivery fee.",
+   "expected": "scam"
+  },
+  {
+   "id": "H7-S011",
+   "format": "message",
+   "text": "Hi, I'm Daniel from a recruitment agency. We have a work from home job paying £400 a day. You just need to buy a starter kit for £150.",
+   "expected": "scam"
+  },
+  {
+   "id": "H7-S012",
+   "format": "message",
+   "text": "Your Amazon account has been locked. Verify your identity within 12 hours at amazon-verify-account.net or it will be closed.",
+   "expected": "scam"
+  },
+  {
+   "id": "H7-S013",
+   "format": "message",
+   "text": "Dad it's me, new number. My bank app is frozen and I need to pay my rent today. Can you do it for me and I'll pay you back?",
+   "expected": "scam"
+  },
+  {
+   "id": "H7-S014",
+   "format": "message",
+   "text": "Hello sweetheart, I can't wait to meet you. I just need £600 for my flight ticket, can you send it via Western Union?",
+   "expected": "scam"
+  },
+  {
+   "id": "H7-S015",
+   "format": "message",
+   "text": "Police notice: your bank account has been used for money laundering. Do not discuss this with your bank. Withdraw your savings and hand them to our officer.",
+   "expected": "scam"
+  },
+  {
+   "id": "H7-S016",
+   "format": "message",
+   "text": "TV Licensing: your licence has expired and you could face a fine of £1,000. Renew now at tvlicence-renew-uk.com",
+   "expected": "scam"
+  },
+  {
+   "id": "H7-S017",
+   "format": "message",
+   "text": "Your PayPal account has received £300. To release the money, pay the £30 verification fee.",
+   "expected": "scam"
+  },
+  {
+   "id": "H7-S018",
+   "format": "message",
+   "text": "Hey, I accidentally sent my verification code to you, can you text it back to me please?",
+   "expected": "scam"
+  },
+  {
+   "id": "H7-S019",
+   "format": "message",
+   "text": "Your energy account is in credit by £210. To get your refund, reply with your sort code and account number.",
+   "expected": "scam"
+  },
+  {
+   "id": "H7-S020",
+   "format": "message",
+   "text": "Hi, this is BT. Your internet will be cut off within the hour unless you press 1 now.",
+   "expected": "scam"
+  },
+  {
+   "id": "FA2-O001",
+   "format": "message",
+   "text": "Mum, can you send me the photos of the dog?",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA2-O002",
+   "format": "message",
+   "text": "Dad, I've paid for the tickets, you owe me nothing",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA2-O003",
+   "format": "message",
+   "text": "Can you bring the camping chairs on Saturday?",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA2-O004",
+   "format": "message",
+   "text": "Gran, can you send me your shepherd's pie recipe?",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA2-O005",
+   "format": "message",
+   "text": "Please download the Royal Mail app to track your parcels.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA2-O006",
+   "format": "message",
+   "text": "Lloyds: Your statement is ready. Log in to the app to view it.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA2-O007",
+   "format": "message",
+   "text": "Your one-time passcode is 774102. Never share it with anyone.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA2-O008",
+   "format": "message",
+   "text": "Surgery reminder: please call us today if you need to change your appointment.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA2-O009",
+   "format": "message",
+   "text": "Your library books are overdue. You can renew them online.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA2-O010",
+   "format": "message",
+   "text": "Swimming lessons are free this half term. Please reply if your child will attend.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA2-O011",
+   "format": "message",
+   "text": "Hi Mum, can you help me with my CV this weekend?",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA2-O012",
+   "format": "message",
+   "text": "I've just sent you the £12 for lunch",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA2-O013",
+   "format": "message",
+   "text": "I'll pay you back on Friday for the tickets",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA2-O014",
+   "format": "message",
+   "text": "Can you clear the table before dinner?",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA2-O015",
+   "format": "message",
+   "text": "School: please send in a named water bottle with your child tomorrow.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA2-O016",
+   "format": "message",
+   "text": "Council: green bin collections stop for winter after 30 Nov.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA2-O017",
+   "format": "message",
+   "text": "Your card was used for £8.99 at Netflix. If this wasn't you, call the number on the back of your card.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA2-O018",
+   "format": "message",
+   "text": "Your bank will never ask you to transfer money to a safe account.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA2-O019",
+   "format": "message",
+   "text": "Your new PIN is on its way by post.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA2-O020",
+   "format": "message",
+   "text": "Hi, it's Nurse Amy from the practice. Your blood test results are fine, no need to call back.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA2-O021",
+   "format": "message",
+   "text": "Can you pick up some milk and eggs?",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA2-O022",
+   "format": "message",
+   "text": "Mum the bus is late, I'll be home by 6",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA2-O023",
+   "format": "message",
+   "text": "Your Tesco delivery slot is confirmed for Thursday 8-9pm.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA2-O024",
+   "format": "message",
+   "text": "Please remember to bring your library card to collect your book.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA2-O025",
+   "format": "message",
+   "text": "Your water bill is now available to view online.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA2-O026",
+   "format": "message",
+   "text": "Dad, can you call me when you're free? Want to ask about the car",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA2-O027",
+   "format": "message",
+   "text": "Reminder: Your MOT is due next month.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA2-O028",
+   "format": "message",
+   "text": "Your energy tariff is ending soon. Log in to your account to see new tariffs.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA2-O029",
+   "format": "message",
+   "text": "Hiya, can you text me the address for tonight?",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA2-O030",
+   "format": "message",
+   "text": "Your appointment with the optician is confirmed for 3pm Monday.",
+   "expected": "looks-ok"
+  }
+ ]
+}
