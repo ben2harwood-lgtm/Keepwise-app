@@ -9681,7 +9681,9 @@
       "evidence": "G7. tests/family-pricing.test.ts and tests/billing-subscription-webhook.test.ts cover UTC cycles and UK display. Hosted clock rehearsal remains open.",
       "scope": "Family monthly subscriptions only.",
       "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
       "withdrawWhen": "The billing anchor, calendar or display timezone changes."
     },
     {
@@ -10021,6 +10023,198 @@
       "owner": "KW-APPCARDS",
       "status": "pending-ben",
       "withdrawWhen": "The wording, the card evidence, the trust rules in lib/appcards/trust.ts or a relevant source changes."
+    },
+    {
+      "id": "CLM-1700",
+      "wording": "Your yearly re-check",
+      "sources": ["lib/recheck/copy.ts"],
+      "surfaces": ["/library/household"],
+      "kind": "boundary",
+      "evidence": "KW-RECHECK, 18 December 2026. RECHECK_COPY.heading in lib/recheck/copy.ts; behaviour in lib/recheck/schedule.ts, lib/recheck/bundle.ts and lib/notices/job.ts. Tests: tests/recheck-yearly/*.test.ts, tests-db/yearly-recheck.test.ts.",
+      "scope": "Yearly re-check bundle, dark behind KEEPWISE_YEARLY_RECHECK (development and test processes only). Not shown to real families, not for sale, no price.",
+      "owner": "KW-RECHECK",
+      "status": "pending-ben",
+      "withdrawWhen": "The re-check behaviour, the data it reads or the email pipeline changes, or Ben decides the bundle's offer."
+    },
+    {
+      "id": "CLM-1701",
+      "wording": "Once a year, and when a child moves age band or gets a new phone or device, we put the four things worth looking at again in one place.",
+      "sources": ["lib/recheck/copy.ts"],
+      "surfaces": ["/library/household"],
+      "kind": "boundary",
+      "evidence": "KW-RECHECK, 18 December 2026. RECHECK_COPY.intro in lib/recheck/copy.ts; behaviour in lib/recheck/schedule.ts, lib/recheck/bundle.ts and lib/notices/job.ts. Tests: tests/recheck-yearly/*.test.ts, tests-db/yearly-recheck.test.ts.",
+      "scope": "Yearly re-check bundle, dark behind KEEPWISE_YEARLY_RECHECK (development and test processes only). Not shown to real families, not for sale, no price.",
+      "owner": "KW-RECHECK",
+      "status": "pending-ben",
+      "withdrawWhen": "The re-check behaviour, the data it reads or the email pipeline changes, or Ben decides the bundle's offer."
+    },
+    {
+      "id": "CLM-1702",
+      "wording": "Go through the guided phone check again for each phone in your household.",
+      "sources": ["lib/recheck/copy.ts"],
+      "surfaces": ["/library/household"],
+      "kind": "boundary",
+      "evidence": "KW-RECHECK, 18 December 2026. RECHECK_COPY.phoneCheck in lib/recheck/copy.ts; behaviour in lib/recheck/schedule.ts, lib/recheck/bundle.ts and lib/notices/job.ts. Tests: tests/recheck-yearly/*.test.ts, tests-db/yearly-recheck.test.ts.",
+      "scope": "Yearly re-check bundle, dark behind KEEPWISE_YEARLY_RECHECK (development and test processes only). Not shown to real families, not for sale, no price.",
+      "owner": "KW-RECHECK",
+      "status": "pending-ben",
+      "withdrawWhen": "The re-check behaviour, the data it reads or the email pipeline changes, or Ben decides the bundle's offer."
+    },
+    {
+      "id": "CLM-1703",
+      "wording": "Look over the dates in your household plan: the next family check-in and any age bands to confirm.",
+      "sources": ["lib/recheck/copy.ts"],
+      "surfaces": ["/library/household"],
+      "kind": "boundary",
+      "evidence": "KW-RECHECK, 18 December 2026. RECHECK_COPY.plan in lib/recheck/copy.ts; behaviour in lib/recheck/schedule.ts, lib/recheck/bundle.ts and lib/notices/job.ts. Tests: tests/recheck-yearly/*.test.ts, tests-db/yearly-recheck.test.ts.",
+      "scope": "Yearly re-check bundle, dark behind KEEPWISE_YEARLY_RECHECK (development and test processes only). Not shown to real families, not for sale, no price.",
+      "owner": "KW-RECHECK",
+      "status": "pending-ben",
+      "withdrawWhen": "The re-check behaviour, the data it reads or the email pipeline changes, or Ben decides the bundle's offer."
+    },
+    {
+      "id": "CLM-1704",
+      "wording": "These guides have a source that changed since you made your plan. We are rechecking them.",
+      "sources": ["lib/recheck/copy.ts"],
+      "surfaces": ["/library/household"],
+      "kind": "boundary",
+      "evidence": "KW-RECHECK, 18 December 2026. RECHECK_COPY.changed in lib/recheck/copy.ts; behaviour in lib/recheck/schedule.ts, lib/recheck/bundle.ts and lib/notices/job.ts. Tests: tests/recheck-yearly/*.test.ts, tests-db/yearly-recheck.test.ts.",
+      "scope": "Yearly re-check bundle, dark behind KEEPWISE_YEARLY_RECHECK (development and test processes only). Not shown to real families, not for sale, no price.",
+      "owner": "KW-RECHECK",
+      "status": "pending-ben",
+      "withdrawWhen": "The re-check behaviour, the data it reads or the email pipeline changes, or Ben decides the bundle's offer."
+    },
+    {
+      "id": "CLM-1705",
+      "wording": "No guide your plan could use has a source change since you made it.",
+      "sources": ["lib/recheck/copy.ts"],
+      "surfaces": ["/library/household"],
+      "kind": "boundary",
+      "evidence": "KW-RECHECK, 18 December 2026. RECHECK_COPY.noneChanged in lib/recheck/copy.ts; behaviour in lib/recheck/schedule.ts, lib/recheck/bundle.ts and lib/notices/job.ts. Tests: tests/recheck-yearly/*.test.ts, tests-db/yearly-recheck.test.ts.",
+      "scope": "Yearly re-check bundle, dark behind KEEPWISE_YEARLY_RECHECK (development and test processes only). Not shown to real families, not for sale, no price.",
+      "owner": "KW-RECHECK",
+      "status": "pending-ben",
+      "withdrawWhen": "The re-check behaviour, the data it reads or the email pipeline changes, or Ben decides the bundle's offer."
+    },
+    {
+      "id": "CLM-1706",
+      "wording": "Read your family agreement together and change anything that no longer fits.",
+      "sources": ["lib/recheck/copy.ts"],
+      "surfaces": ["/library/household"],
+      "kind": "boundary",
+      "evidence": "KW-RECHECK, 18 December 2026. RECHECK_COPY.agreement in lib/recheck/copy.ts; behaviour in lib/recheck/schedule.ts, lib/recheck/bundle.ts and lib/notices/job.ts. Tests: tests/recheck-yearly/*.test.ts, tests-db/yearly-recheck.test.ts.",
+      "scope": "Yearly re-check bundle, dark behind KEEPWISE_YEARLY_RECHECK (development and test processes only). Not shown to real families, not for sale, no price.",
+      "owner": "KW-RECHECK",
+      "status": "pending-ben",
+      "withdrawWhen": "The re-check behaviour, the data it reads or the email pipeline changes, or Ben decides the bundle's offer."
+    },
+    {
+      "id": "CLM-1707",
+      "wording": "This re-check is worked out on this device from dates your household plan already keeps. Nothing about your household is sent to KeepWise.",
+      "sources": ["lib/recheck/copy.ts"],
+      "surfaces": ["/library/household"],
+      "kind": "privacy",
+      "evidence": "KW-RECHECK, 18 December 2026. RECHECK_COPY.privacy in lib/recheck/copy.ts; behaviour in lib/recheck/schedule.ts, lib/recheck/bundle.ts and lib/notices/job.ts. Tests: tests/recheck-yearly/*.test.ts, tests-db/yearly-recheck.test.ts.",
+      "scope": "Yearly re-check bundle, dark behind KEEPWISE_YEARLY_RECHECK (development and test processes only). Not shown to real families, not for sale, no price.",
+      "owner": "KW-RECHECK",
+      "status": "pending-ben",
+      "withdrawWhen": "The re-check behaviour, the data it reads or the email pipeline changes, or Ben decides the bundle's offer."
+    },
+    {
+      "id": "CLM-1708",
+      "wording": "Also email me once a year when it is due. The email says nothing about your household, and each one has a link to stop it.",
+      "sources": ["lib/recheck/copy.ts"],
+      "surfaces": ["/library/household"],
+      "kind": "privacy",
+      "evidence": "KW-RECHECK, 18 December 2026. RECHECK_COPY.email in lib/recheck/copy.ts; behaviour in lib/recheck/schedule.ts, lib/recheck/bundle.ts and lib/notices/job.ts. Tests: tests/recheck-yearly/*.test.ts, tests-db/yearly-recheck.test.ts.",
+      "scope": "Yearly re-check bundle, dark behind KEEPWISE_YEARLY_RECHECK (development and test processes only). Not shown to real families, not for sale, no price.",
+      "owner": "KW-RECHECK",
+      "status": "pending-ben",
+      "withdrawWhen": "The re-check behaviour, the data it reads or the email pipeline changes, or Ben decides the bundle's offer."
+    },
+    {
+      "id": "CLM-1709",
+      "wording": "Yearly re-check reminders are off on this device.",
+      "sources": ["lib/recheck/copy.ts"],
+      "surfaces": ["/library/household"],
+      "kind": "boundary",
+      "evidence": "KW-RECHECK, 18 December 2026. RECHECK_COPY.stopped in lib/recheck/copy.ts; behaviour in lib/recheck/schedule.ts, lib/recheck/bundle.ts and lib/notices/job.ts. Tests: tests/recheck-yearly/*.test.ts, tests-db/yearly-recheck.test.ts.",
+      "scope": "Yearly re-check bundle, dark behind KEEPWISE_YEARLY_RECHECK (development and test processes only). Not shown to real families, not for sale, no price.",
+      "owner": "KW-RECHECK",
+      "status": "pending-ben",
+      "withdrawWhen": "The re-check behaviour, the data it reads or the email pipeline changes, or Ben decides the bundle's offer."
+    },
+    {
+      "id": "CLM-1710",
+      "wording": "Time for your KeepWise yearly re-check",
+      "sources": ["lib/recheck/copy.ts"],
+      "surfaces": ["email: yearly re-check reminder"],
+      "kind": "boundary",
+      "evidence": "KW-RECHECK, 18 December 2026. RECHECK_EMAIL.subject in lib/recheck/copy.ts; behaviour in lib/recheck/schedule.ts, lib/recheck/bundle.ts and lib/notices/job.ts. Tests: tests/recheck-yearly/*.test.ts, tests-db/yearly-recheck.test.ts.",
+      "scope": "Yearly re-check bundle, dark behind KEEPWISE_YEARLY_RECHECK (development and test processes only). Not shown to real families, not for sale, no price.",
+      "owner": "KW-RECHECK",
+      "status": "pending-ben",
+      "withdrawWhen": "The re-check behaviour, the data it reads or the email pipeline changes, or Ben decides the bundle's offer."
+    },
+    {
+      "id": "CLM-1711",
+      "wording": "Time for your yearly re-check",
+      "sources": ["lib/recheck/copy.ts"],
+      "surfaces": ["email: yearly re-check reminder"],
+      "kind": "boundary",
+      "evidence": "KW-RECHECK, 18 December 2026. RECHECK_EMAIL.heading in lib/recheck/copy.ts; behaviour in lib/recheck/schedule.ts, lib/recheck/bundle.ts and lib/notices/job.ts. Tests: tests/recheck-yearly/*.test.ts, tests-db/yearly-recheck.test.ts.",
+      "scope": "Yearly re-check bundle, dark behind KEEPWISE_YEARLY_RECHECK (development and test processes only). Not shown to real families, not for sale, no price.",
+      "owner": "KW-RECHECK",
+      "status": "pending-ben",
+      "withdrawWhen": "The re-check behaviour, the data it reads or the email pipeline changes, or Ben decides the bundle's offer."
+    },
+    {
+      "id": "CLM-1712",
+      "wording": "It has been a year, so it is a good time to go through the guided phone check again, look over your household plan's dates, see which guides changed, and read your family agreement together.",
+      "sources": ["lib/recheck/copy.ts"],
+      "surfaces": ["email: yearly re-check reminder"],
+      "kind": "boundary",
+      "evidence": "KW-RECHECK, 18 December 2026. RECHECK_EMAIL.body in lib/recheck/copy.ts; behaviour in lib/recheck/schedule.ts, lib/recheck/bundle.ts and lib/notices/job.ts. Tests: tests/recheck-yearly/*.test.ts, tests-db/yearly-recheck.test.ts.",
+      "scope": "Yearly re-check bundle, dark behind KEEPWISE_YEARLY_RECHECK (development and test processes only). Not shown to real families, not for sale, no price.",
+      "owner": "KW-RECHECK",
+      "status": "pending-ben",
+      "withdrawWhen": "The re-check behaviour, the data it reads or the email pipeline changes, or Ben decides the bundle's offer."
+    },
+    {
+      "id": "CLM-1713",
+      "wording": "Your household plan stays on your own device, so this email doesn't know what's in it. Open it on the device where you keep it.",
+      "sources": ["lib/recheck/copy.ts"],
+      "surfaces": ["email: yearly re-check reminder"],
+      "kind": "privacy",
+      "evidence": "KW-RECHECK, 18 December 2026. RECHECK_EMAIL.privacy in lib/recheck/copy.ts; behaviour in lib/recheck/schedule.ts, lib/recheck/bundle.ts and lib/notices/job.ts. Tests: tests/recheck-yearly/*.test.ts, tests-db/yearly-recheck.test.ts.",
+      "scope": "Yearly re-check bundle, dark behind KEEPWISE_YEARLY_RECHECK (development and test processes only). Not shown to real families, not for sale, no price.",
+      "owner": "KW-RECHECK",
+      "status": "pending-ben",
+      "withdrawWhen": "The re-check behaviour, the data it reads or the email pipeline changes, or Ben decides the bundle's offer."
+    },
+    {
+      "id": "CLM-1714",
+      "wording": "You get this because you asked for a yearly re-check reminder.",
+      "sources": ["lib/recheck/copy.ts"],
+      "surfaces": ["email: yearly re-check reminder"],
+      "kind": "boundary",
+      "evidence": "KW-RECHECK, 18 December 2026. RECHECK_EMAIL.reason in lib/recheck/copy.ts; behaviour in lib/recheck/schedule.ts, lib/recheck/bundle.ts and lib/notices/job.ts. Tests: tests/recheck-yearly/*.test.ts, tests-db/yearly-recheck.test.ts.",
+      "scope": "Yearly re-check bundle, dark behind KEEPWISE_YEARLY_RECHECK (development and test processes only). Not shown to real families, not for sale, no price.",
+      "owner": "KW-RECHECK",
+      "status": "pending-ben",
+      "withdrawWhen": "The re-check behaviour, the data it reads or the email pipeline changes, or Ben decides the bundle's offer."
+    },
+    {
+      "id": "CLM-1715",
+      "wording": "Done. You won’t get yearly re-check reminders any more.",
+      "sources": ["app/emails/unsubscribe/page.tsx"],
+      "surfaces": ["/emails/unsubscribe"],
+      "kind": "boundary",
+      "evidence": "KW-RECHECK, 18 December 2026. kwn_unsubscribe clears notice_choices.recheck_since (supabase/migrations/kwn_yearly_recheck.sql). Tests: tests-db/yearly-recheck.test.ts.",
+      "scope": "One-click unsubscribe from the dark yearly re-check reminder only.",
+      "owner": "KW-RECHECK",
+      "status": "pending-ben",
+      "withdrawWhen": "The unsubscribe behaviour changes."
     },
     {
       "id": "CLM-4404",
@@ -11478,6 +11672,198 @@
       "evidence": "o-malley-2022-incel-subculture-posts | O’Malley RL, Holt K, Holt TJ (2022). An Exploration of the Involuntary Celibate (Incel) Subculture Online. Journal of Interpersonal Violence. https://doi.org/10.1177/0886260520959625 Abstract More than 8,000 posts in two online incel forums, writers’ ages unknown / Published 2022 Astra social audit 2026-12-20. Parent tip is editorial advice requiring separate approval. Ben has not checked this wording."
     },
     {
+      "id": "CLM-5402",
+      "wording": "Who to call works with no signal. A family code word, check-in reminders, step-by-step guides and a family course, together in one calm place.",
+      "sources": [
+        "docs/mobile/LISTING.md"
+      ],
+      "surfaces": [
+        "Apple promotional text"
+      ],
+      "kind": "access",
+      "evidence": "docs/mobile/LISTING.md listing draft v2. Features: mobile/www (A1, PR 362), app mode and Learn (PR 363), Face ID (PR 370), offline plan (A4), widgets (A5). Real-device checks outstanding.",
+      "scope": "Store listings and reviewer notes for app version 1, checker off. Drop any section whose feature is not live at submission (LISTING.md table).",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The submitted build no longer has the feature described, or device testing contradicts the wording."
+    },
+    {
+      "id": "CLM-5403",
+      "wording": "Who to call offline, a family code word, reminders, guides and a family course.",
+      "sources": [
+        "docs/mobile/LISTING.md"
+      ],
+      "surfaces": [
+        "Google Play short description"
+      ],
+      "kind": "access",
+      "evidence": "docs/mobile/LISTING.md listing draft v2. Features: mobile/www (A1, PR 362), app mode and Learn (PR 363), Face ID (PR 370), offline plan (A4), widgets (A5). Real-device checks outstanding.",
+      "scope": "Store listings and reviewer notes for app version 1, checker off. Drop any section whose feature is not live at submission (LISTING.md table).",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The submitted build no longer has the feature described, or device testing contradicts the wording."
+    },
+    {
+      "id": "CLM-5404",
+      "wording": "Voices, faces and texts can now be faked with AI. KeepWise gives your family one plan for it: what to check, who to call and what to agree together, from a child's first phone to a grandparent's landline.",
+      "sources": [
+        "docs/mobile/LISTING.md"
+      ],
+      "surfaces": [
+        "Store description: opening"
+      ],
+      "kind": "access",
+      "evidence": "docs/mobile/LISTING.md listing draft v2. Features: mobile/www (A1, PR 362), app mode and Learn (PR 363), Face ID (PR 370), offline plan (A4), widgets (A5). Real-device checks outstanding.",
+      "scope": "Store listings and reviewer notes for app version 1, checker off. Drop any section whose feature is not live at submission (LISTING.md table).",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The submitted build no longer has the feature described, or device testing contradicts the wording."
+    },
+    {
+      "id": "CLM-5405",
+      "wording": "Scams, blackmail, images shared without consent, a child in distress: the right UK service for each, with tap-to-call. It opens with no signal and never sits behind a lock.",
+      "sources": [
+        "docs/mobile/LISTING.md"
+      ],
+      "surfaces": [
+        "Store description: who to contact"
+      ],
+      "kind": "access",
+      "evidence": "docs/mobile/LISTING.md listing draft v2. Features: mobile/www (A1, PR 362), app mode and Learn (PR 363), Face ID (PR 370), offline plan (A4), widgets (A5). Real-device checks outstanding.",
+      "scope": "Store listings and reviewer notes for app version 1, checker off. Drop any section whose feature is not live at submission (LISTING.md table).",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The submitted build no longer has the feature described, or device testing contradicts the wording."
+    },
+    {
+      "id": "CLM-5406",
+      "wording": "Agree a word only your family knows, for any call or message that asks for money. Keep it behind Face ID or your fingerprint.",
+      "sources": [
+        "docs/mobile/LISTING.md"
+      ],
+      "surfaces": [
+        "Store description: code word"
+      ],
+      "kind": "access",
+      "evidence": "docs/mobile/LISTING.md listing draft v2. Features: mobile/www (A1, PR 362), app mode and Learn (PR 363), Face ID (PR 370), offline plan (A4), widgets (A5). Real-device checks outstanding.",
+      "scope": "Store listings and reviewer notes for app version 1, checker off. Drop any section whose feature is not live at submission (LISTING.md table).",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The submitted build no longer has the feature described, or device testing contradicts the wording."
+    },
+    {
+      "id": "CLM-5407",
+      "wording": "What to do, in order, if money has moved or an account has been taken over.",
+      "sources": [
+        "docs/mobile/LISTING.md"
+      ],
+      "surfaces": [
+        "Store description: first hour"
+      ],
+      "kind": "access",
+      "evidence": "docs/mobile/LISTING.md listing draft v2. Features: mobile/www (A1, PR 362), app mode and Learn (PR 363), Face ID (PR 370), offline plan (A4), widgets (A5). Real-device checks outstanding.",
+      "scope": "Store listings and reviewer notes for app version 1, checker off. Drop any section whose feature is not live at submission (LISTING.md table).",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The submitted build no longer has the feature described, or device testing contradicts the wording."
+    },
+    {
+      "id": "CLM-5408",
+      "wording": "Step-by-step guides for phones, apps, games and AI, and a ten-session course to work through together, with lessons you can read offline.",
+      "sources": [
+        "docs/mobile/LISTING.md"
+      ],
+      "surfaces": [
+        "Store description: guides and course"
+      ],
+      "kind": "access",
+      "evidence": "docs/mobile/LISTING.md listing draft v2. Features: mobile/www (A1, PR 362), app mode and Learn (PR 363), Face ID (PR 370), offline plan (A4), widgets (A5). Real-device checks outstanding.",
+      "scope": "Store listings and reviewer notes for app version 1, checker off. Drop any section whose feature is not live at submission (LISTING.md table).",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The submitted build no longer has the feature described, or device testing contradicts the wording."
+    },
+    {
+      "id": "CLM-5409",
+      "wording": "Sign in to see your family's plan, this week's actions and check-ins. The plan stays readable with no signal and opens with Face ID or your fingerprint.",
+      "sources": [
+        "docs/mobile/LISTING.md"
+      ],
+      "surfaces": [
+        "Store description: household plan"
+      ],
+      "kind": "access",
+      "evidence": "docs/mobile/LISTING.md listing draft v2. Features: mobile/www (A1, PR 362), app mode and Learn (PR 363), Face ID (PR 370), offline plan (A4), widgets (A5). Real-device checks outstanding.",
+      "scope": "Store listings and reviewer notes for app version 1, checker off. Drop any section whose feature is not live at submission (LISTING.md table).",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The submitted build no longer has the feature described, or device testing contradicts the wording."
+    },
+    {
+      "id": "CLM-5410",
+      "wording": "Choose a reminder for a ten-minute family check-in every month or every three months. It's set on your phone.",
+      "sources": [
+        "docs/mobile/LISTING.md"
+      ],
+      "surfaces": [
+        "Store description: reminders"
+      ],
+      "kind": "access",
+      "evidence": "docs/mobile/LISTING.md listing draft v2. Features: mobile/www (A1, PR 362), app mode and Learn (PR 363), Face ID (PR 370), offline plan (A4), widgets (A5). Real-device checks outstanding.",
+      "scope": "Store listings and reviewer notes for app version 1, checker off. Drop any section whose feature is not live at submission (LISTING.md table).",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The submitted build no longer has the feature described, or device testing contradicts the wording."
+    },
+    {
+      "id": "CLM-5411",
+      "wording": "Who to contact, your next check-in and your code word, one tap from your Home Screen.",
+      "sources": [
+        "docs/mobile/LISTING.md"
+      ],
+      "surfaces": [
+        "Store description: widgets"
+      ],
+      "kind": "access",
+      "evidence": "docs/mobile/LISTING.md listing draft v2. Features: mobile/www (A1, PR 362), app mode and Learn (PR 363), Face ID (PR 370), offline plan (A4), widgets (A5). Real-device checks outstanding.",
+      "scope": "Store listings and reviewer notes for app version 1, checker off. Drop any section whose feature is not live at submission (LISTING.md table).",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The submitted build no longer has the feature described, or device testing contradicts the wording."
+    },
+    {
+      "id": "CLM-5412",
+      "wording": "No ads, no tracking, no third-party analytics.",
+      "sources": [
+        "docs/mobile/LISTING.md"
+      ],
+      "surfaces": [
+        "Store description: privacy and emergency line"
+      ],
+      "kind": "access",
+      "evidence": "docs/mobile/LISTING.md listing draft v2. Features: mobile/www (A1, PR 362), app mode and Learn (PR 363), Face ID (PR 370), offline plan (A4), widgets (A5). Real-device checks outstanding.",
+      "scope": "Store listings and reviewer notes for app version 1, checker off. Drop any section whose feature is not live at submission (LISTING.md table).",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The submitted build no longer has the feature described, or device testing contradicts the wording."
+    },
+    {
+      "id": "CLM-5413",
+      "wording": "KeepWise is a free companion to the KeepWise household plan. Families set up and pay for their plan on keepwise.uk; the app has no purchase offers or purchase links.",
+      "sources": [
+        "docs/mobile/STORE-PACK-V1.md"
+      ],
+      "surfaces": [
+        "Apple and Google reviewer notes (docs/mobile/STORE-PACK-V1.md section 3)"
+      ],
+      "kind": "access",
+      "evidence": "docs/mobile/LISTING.md listing draft v2. Features: mobile/www (A1, PR 362), app mode and Learn (PR 363), Face ID (PR 370), offline plan (A4), widgets (A5). Real-device checks outstanding.",
+      "scope": "Store listings and reviewer notes for app version 1, checker off. Drop any section whose feature is not live at submission (LISTING.md table).",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The submitted build no longer has the feature described, or device testing contradicts the wording."
+    },
+    {
       "id": "CLM-5313",
       "wording": "Ask KeepWise",
       "sources": ["lib/ask/copy.ts"],
@@ -11515,7 +11901,7 @@
     },
     {
       "id": "CLM-5316",
-      "wording": "Your question",
+      "wording": "Type your question here",
       "sources": ["lib/ask/copy.ts"],
       "surfaces": ["/ask"],
       "kind": "boundary",
@@ -11620,6 +12006,66 @@
       "owner": "KW-ASK1",
       "status": "pending-ben",
       "withdrawWhen": "The wording, the provider, the screening rules, the caps or what is stored changes."
+    },
+    {
+      "id": "CLM-1040",
+      "wording": "Our policy is to keep payment records for six years from the end of the financial year the payment relates to, to meet UK tax and accounting law, even if you delete your account, and then delete or anonymise them (automatic removal is not running yet). These records include amounts, currency, dates, status, payment provider references and minimal billing event records. Our payment provider also keeps its own payment records under its legal obligations.",
+      "sources": ["lib/payment-retention.ts", "mobile/www/account-deletion.html", "docs/launch/KW-D2_TERMS_PRIVACY_REFUND_DRAFT.md"],
+      "surfaces": ["/privacy", "/account/delete", "account-deletion.html"],
+      "kind": "privacy",
+      "evidence": "supabase/migrations/kws_erasure.sql retains financial rows. docs/launch/PROVIDER_RECORD.md requires evidence of removal after six years.",
+      "scope": "KeepWise tax retention policy after account deletion. No claim that an automatic payment purge is running.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "The retained fields, period or tax purpose change."
+    },
+    {
+      "id": "CLM-1041",
+      "wording": "Copies saved on your devices stay there.",
+      "sources": ["mobile/www/account-deletion.html", "app/account/delete/page.tsx"],
+      "surfaces": ["/account/delete", "account-deletion.html"],
+      "kind": "privacy",
+      "evidence": "lib/account-erasure.ts removes server records. The offline page does not clear device storage.",
+      "scope": "Local copies on the user’s own devices after account deletion.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "Account deletion starts removing local copies."
+    },
+    {
+      "id": "CLM-1042",
+      "wording": "For support or help deleting your account, email hello@keepwise.uk.",
+      "sources": ["mobile/www/account-deletion.html"],
+      "surfaces": ["account-deletion.html"],
+      "kind": "access",
+      "evidence": "lib/brand.ts defaults to the chosen public address. tests/mobile/account-deletion.test.tsx compares Trust, Account, Delete and the bundled page.",
+      "scope": "Support and account deletion requests. Inbox delivery and device checks are pending.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "The contact address or deletion process changes."
+    },
+    {
+      "id": "CLM-1043",
+      "wording": "Spotted something wrong? Include the page and what you saw.",
+      "sources": ["app/trust/page.tsx"],
+      "surfaces": ["/trust"],
+      "kind": "access",
+      "evidence": "lib/brand.ts defaults to the chosen public address. tests/mobile/account-deletion.test.tsx compares Trust, Account, Delete and the bundled page.",
+      "scope": "Support contact for corrections, deletion and reports on this page. Inbox delivery is pending.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "The contact address or deletion process changes."
+    },
+    {
+      "id": "CLM-1044",
+      "wording": "to correct or delete your account. No deletion request has been submitted by viewing this page.",
+      "sources": ["app/account/page.tsx"],
+      "surfaces": ["/account"],
+      "kind": "access",
+      "evidence": "lib/brand.ts defaults to the chosen public address. tests/mobile/account-deletion.test.tsx compares Trust, Account, Delete and the bundled page.",
+      "scope": "Support contact for corrections, deletion and reports on this page. Inbox delivery is pending.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "The contact address or deletion process changes."
     },
     {
       "id": "CLM-4178",
@@ -18120,12 +18566,10 @@
         "iOS and Android offline emergency page"
       ],
       "kind": "boundary",
-      "evidence": "app/emergency/page.tsx, A nude or sexual image of an under-18 — shared or threatened. tests/mobile/emergency-parity.test.ts compares the rendered instructions and service links. Independent source check pending.",
+      "evidence": "app/emergency/page.tsx, A nude or sexual image of an under-18 — shared or threatened. tests/mobile/emergency-parity.test.ts compares the rendered instructions and service links. Independent source check pending. Replaced 21 Dec 2026 by CLM-8315.",
       "scope": "Bundled UK emergency signposting only.",
       "owner": "Team 13 Store apps",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-19",
+      "status": "withdrawn",
       "withdrawWhen": "The guidance, service coverage, contact details or availability change."
     },
     {
@@ -18138,12 +18582,10 @@
         "iOS and Android offline emergency page"
       ],
       "kind": "boundary",
-      "evidence": "app/emergency/page.tsx, Suspected grooming. tests/mobile/emergency-parity.test.ts compares the rendered instructions and service links. Independent source check pending.",
+      "evidence": "app/emergency/page.tsx, Suspected grooming. tests/mobile/emergency-parity.test.ts compares the rendered instructions and service links. Independent source check pending. Replaced 21 Dec 2026 by CLM-8316.",
       "scope": "Bundled UK emergency signposting only.",
       "owner": "Team 13 Store apps",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-19",
+      "status": "withdrawn",
       "withdrawWhen": "The guidance, service coverage, contact details or availability change."
     },
     {
@@ -18156,12 +18598,10 @@
         "iOS and Android offline emergency page"
       ],
       "kind": "boundary",
-      "evidence": "app/emergency/page.tsx, A scam, fraud, or money lost. tests/mobile/emergency-parity.test.ts compares the rendered instructions and service links. Independent source check pending.",
+      "evidence": "app/emergency/page.tsx, A scam, fraud, or money lost. tests/mobile/emergency-parity.test.ts compares the rendered instructions and service links. Independent source check pending. Replaced 21 Dec 2026 by CLM-8317.",
       "scope": "Bundled UK emergency signposting only.",
       "owner": "Team 13 Store apps",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-19",
+      "status": "withdrawn",
       "withdrawWhen": "The guidance, service coverage, contact details or availability change."
     },
     {
@@ -18174,12 +18614,10 @@
         "iOS and Android offline emergency page"
       ],
       "kind": "boundary",
-      "evidence": "app/emergency/page.tsx, Harmful content or abuse on a platform. tests/mobile/emergency-parity.test.ts compares the rendered instructions and service links. Independent source check pending.",
+      "evidence": "app/emergency/page.tsx, Harmful content or abuse on a platform. tests/mobile/emergency-parity.test.ts compares the rendered instructions and service links. Independent source check pending. Replaced 21 Dec 2026 by CLM-8318.",
       "scope": "Bundled UK emergency signposting only.",
       "owner": "Team 13 Store apps",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-19",
+      "status": "withdrawn",
       "withdrawWhen": "The guidance, service coverage, contact details or availability change."
     },
     {
@@ -18235,6 +18673,422 @@
       "approvedBy": "Ben",
       "approvedOn": "2026-12-19",
       "withdrawWhen": "The guidance, service coverage, contact details or availability change."
+    },
+    {
+      "id": "CLM-8300",
+      "wording": "(Childline + Internet Watch Foundation) can help under-18s remove a sexual image or video of themselves that is online.",
+      "sources": [
+        "app/emergency/page.tsx"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Childline Report Remove page: for under-18s to report sexual images and videos of themselves and remove them from the internet. NCMEC Take It Down: images taken under 18 that have been or will be shared, on participating public or unencrypted platforms. https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/ https://takeitdown.ncmec.org/ Checked 21 Dec 2026.",
+      "scope": "UK signposting on the emergency page only.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The official guidance, service coverage, contact details or availability change."
+    },
+    {
+      "id": "CLM-8301",
+      "wording": "can help the person pictured stop a sexual image or video spreading on platforms that take part, if they were under 18 when it was taken. That includes one they're worried will be shared.",
+      "sources": [
+        "app/emergency/page.tsx"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Childline Report Remove page: for under-18s to report sexual images and videos of themselves and remove them from the internet. NCMEC Take It Down: images taken under 18 that have been or will be shared, on participating public or unencrypted platforms. https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/ https://takeitdown.ncmec.org/ Checked 21 Dec 2026.",
+      "scope": "UK signposting on the emergency page only.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The official guidance, service coverage, contact details or availability change."
+    },
+    {
+      "id": "CLM-8302",
+      "wording": "Someone contacting a child sexually, or pressuring them to move to a private or secret app. It could be a stranger, someone they know or someone their own age.",
+      "sources": [
+        "app/emergency/page.tsx"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "NSPCC: anybody can be a groomer, no matter their age, gender or race; a stranger or someone they know. https://www.nspcc.org.uk/what-is-child-abuse/types-of-abuse/grooming/ Checked 21 Dec 2026.",
+      "scope": "UK signposting on the emergency page only.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The official guidance, service coverage, contact details or availability change."
+    },
+    {
+      "id": "CLM-8303",
+      "wording": "CEOP is for online child sexual abuse and grooming, not bullying, fake accounts or hacking. For those, use the harmful content card below.",
+      "sources": [
+        "app/emergency/page.tsx"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "CEOP does not respond to reports about online bullying, fake accounts or account hacking. https://www.ceop.police.uk/ceop-reporting/ Checked 21 Dec 2026.",
+      "scope": "UK signposting on the emergency page only.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The official guidance, service coverage, contact details or availability change."
+    },
+    {
+      "id": "CLM-8304",
+      "wording": "Can someone see or control your screen? Disconnect that device from the internet now.",
+      "sources": [
+        "app/emergency/page.tsx"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Met Police Little Book of Fraud ('Disconnect your device from the internet to stop any further intrusion'); Report Fraud remote-access advice (contact your bank immediately on a different device from the one the scammer contacted you on). https://www.met.police.uk/SysSiteAssets/media/downloads/central/advice/fraud/met/the-little-book-of-fraud.pdf https://www.reportfraud.police.uk/news/more-than-50-million-lost-to-remote-access-tool-scams-last-year/ Checked 21 Dec 2026.",
+      "scope": "UK signposting on the emergency page only.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The official guidance, service coverage, contact details or availability change."
+    },
+    {
+      "id": "CLM-8305",
+      "wording": "Sent money, approved a payment, or shared a bank login, bank code or card details? Call your bank or card provider now on the number on your card or statement, even if nothing has left your account.",
+      "sources": [
+        "app/emergency/page.tsx"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Stop! Think Fraud: contact your bank immediately on a trusted number if you have lost money or shared bank details. https://stopthinkfraud.campaign.gov.uk/if-youve-been-scammed/what-to-do-if-youve-lost-money https://stopthinkfraud.campaign.gov.uk/recovery-from-fraud/recovering-losses/what-to-do-if-youve-shared-personal-information/ Checked 21 Dec 2026.",
+      "scope": "UK signposting on the emergency page only.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The official guidance, service coverage, contact details or availability change."
+    },
+    {
+      "id": "CLM-8306",
+      "wording": "Bullying, fake accounts, or harmful material.",
+      "sources": [
+        "app/emergency/page.tsx"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Report Harmful Content: hacked accounts fall outside its project; most platforms have an account recovery process. https://reportharmfulcontent.com/harms/hacked-accounts/ Checked 21 Dec 2026.",
+      "scope": "UK signposting on the emergency page only.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The official guidance, service coverage, contact details or availability change."
+    },
+    {
+      "id": "CLM-8307",
+      "wording": "Hacked account? Use the service's own account recovery, from a device you trust. Report Harmful Content does not review hacked accounts.",
+      "sources": [
+        "app/emergency/page.tsx"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Report Harmful Content: hacked accounts fall outside its project; most platforms have an account recovery process. https://reportharmfulcontent.com/harms/hacked-accounts/ Checked 21 Dec 2026.",
+      "scope": "UK signposting on the emergency page only.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The official guidance, service coverage, contact details or availability change."
+    },
+    {
+      "id": "CLM-8308",
+      "wording": "Can someone see or control your screen? Disconnect that device from the internet now: turn off its Wi-Fi and mobile data, or unplug its network cable. Then use a different phone if you can.",
+      "sources": [
+        "app/first-hour/page.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Met Police Little Book of Fraud ('Disconnect your device from the internet to stop any further intrusion'); Report Fraud remote-access advice (contact your bank immediately on a different device from the one the scammer contacted you on). https://www.met.police.uk/SysSiteAssets/media/downloads/central/advice/fraud/met/the-little-book-of-fraud.pdf https://www.reportfraud.police.uk/news/more-than-50-million-lost-to-remote-access-tool-scams-last-year/ Checked 21 Dec 2026.",
+      "scope": "UK general guidance on the first-hour page only.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The official guidance, service coverage, contact details or availability change."
+    },
+    {
+      "id": "CLM-8309",
+      "wording": "Use a different phone if you can. Call your bank on the number on your card or statement, or dial 159 yourself.",
+      "sources": [
+        "app/first-hour/page.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Stop! Think Fraud: contact your bank immediately on a trusted number if you have lost money or shared bank details. https://stopthinkfraud.campaign.gov.uk/if-youve-been-scammed/what-to-do-if-youve-lost-money https://stopthinkfraud.campaign.gov.uk/recovery-from-fraud/recovering-losses/what-to-do-if-youve-shared-personal-information/ Checked 21 Dec 2026.",
+      "scope": "UK general guidance on the first-hour page only.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The official guidance, service coverage, contact details or availability change."
+    },
+    {
+      "id": "CLM-8310",
+      "wording": "159 connects you to your own bank and covers most UK current accounts. If it doesn't work for your bank or phone, use the number on your card or statement. Your phone provider sets the call charge. 159 will never call you. Don't use a number a caller gives you. The sooner the bank knows, the more it may be able to do.",
+      "sources": [
+        "app/first-hour/page.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Stop Scams UK: 159 will never call you; call cost varies by phone provider; lists the banks and phone companies taking part; more than 99% of UK retail bank current accounts. https://stopscamsuk.org.uk/campaign/get-help-now/ https://stopscamsuk.org.uk/our-programmes/159-phone-number/ Checked 21 Dec 2026.",
+      "scope": "UK general guidance on the first-hour page only.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The official guidance, service coverage, contact details or availability change."
+    },
+    {
+      "id": "CLM-8311",
+      "wording": "Approved a payment, or shared a bank login, bank code or card details? Call even if nothing has left your account.",
+      "sources": [
+        "app/first-hour/page.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Stop! Think Fraud: contact your bank immediately on a trusted number if you have lost money or shared bank details. https://stopthinkfraud.campaign.gov.uk/if-youve-been-scammed/what-to-do-if-youve-lost-money https://stopthinkfraud.campaign.gov.uk/recovery-from-fraud/recovering-losses/what-to-do-if-youve-shared-personal-information/ Checked 21 Dec 2026.",
+      "scope": "UK general guidance on the first-hour page only.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The official guidance, service coverage, contact details or availability change."
+    },
+    {
+      "id": "CLM-8312",
+      "wording": "If you gave away a password, change it now, starting with your email. Use a different device from the one the scammer reached.",
+      "sources": [
+        "app/first-hour/page.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "NCSC: contact the account provider's recovery process, check email first, change reused passwords. https://www.ncsc.gov.uk/guidance/recovering-a-hacked-account . Different device: Report Fraud remote-access advice and Which? screen-sharing advice. Checked 21 Dec 2026.",
+      "scope": "UK general guidance on the first-hour page only.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The official guidance, service coverage, contact details or availability change."
+    },
+    {
+      "id": "CLM-8313",
+      "wording": "Gave away a sign-in code? If you can still get in, change the password and sign out all other devices. If you can't, start the service's own account recovery now. Type its address yourself.",
+      "sources": [
+        "app/first-hour/page.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "NCSC: contact the account provider's recovery process, check email first, change reused passwords. https://www.ncsc.gov.uk/guidance/recovering-a-hacked-account . Different device: Report Fraud remote-access advice and Which? screen-sharing advice. Checked 21 Dec 2026.",
+      "scope": "UK general guidance on the first-hour page only.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The official guidance, service coverage, contact details or availability change."
+    },
+    {
+      "id": "CLM-8314",
+      "wording": "If you gave card details, call the bank or card provider and ask them to block the card. Don't use a banking app on a device the scammer may have reached.",
+      "sources": [
+        "app/first-hour/page.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Stop! Think Fraud: contact your bank immediately on a trusted number if you have lost money or shared bank details. https://stopthinkfraud.campaign.gov.uk/if-youve-been-scammed/what-to-do-if-youve-lost-money https://stopthinkfraud.campaign.gov.uk/recovery-from-fraud/recovering-losses/what-to-do-if-youve-shared-personal-information/ Checked 21 Dec 2026.",
+      "scope": "UK general guidance on the first-hour page only.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The official guidance, service coverage, contact details or availability change."
+    },
+    {
+      "id": "CLM-8315",
+      "wording": "<h2>A nude or sexual image of an under-18 — shared or threatened</h2>\n      <p>Including fake or AI-generated \"nudify\" images.</p>\n      <p><strong>Do not save, screenshot, copy, download, forward, or ask a child to resend a nude or sexual image of an under-18.</strong></p>\n      <p><a href=\"https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/\">Report Remove</a> (Childline + Internet Watch Foundation) can help under-18s remove a sexual image or video of themselves that is online. <a href=\"https://takeitdown.ncmec.org/\">Take It Down</a> can help the person pictured stop a sexual image or video spreading on platforms that take part, if they were under 18 when it was taken. That includes one they're worried will be shared.</p>",
+      "sources": [
+        "mobile/www/emergency.html"
+      ],
+      "surfaces": [
+        "iOS and Android offline emergency page"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces CLM-901. Childline Report Remove page: for under-18s to report sexual images and videos of themselves and remove them from the internet. NCMEC Take It Down: images taken under 18 that have been or will be shared, on participating public or unencrypted platforms. https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/ https://takeitdown.ncmec.org/ Existing approved instruction on the blackmail card (CLM-900), repeated on the image card. GOV.UK sharing nudes guidance: do not view, copy, share, store or save. Checked 21 Dec 2026.",
+      "scope": "Bundled UK emergency signposting only.",
+      "owner": "Team 13 Store apps",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The official guidance, service coverage, contact details or availability change."
+    },
+    {
+      "id": "CLM-8316",
+      "wording": "<h2>Suspected grooming</h2>\n      <p>Someone contacting a child sexually, or pressuring them to move to a private or secret app. It could be a stranger, someone they know or someone their own age.</p>\n      <p><strong>If a child is in immediate danger, call <a href=\"tel:999\" aria-label=\"999 emergency services\">999</a> now.</strong> To report suspected abuse to the police when there is no immediate danger, call <a href=\"tel:101\" aria-label=\"101 police\">101</a>.</p>\n      <p>You can also report to <a href=\"https://www.ceop.police.uk/ceop-reporting/\">CEOP</a>. CEOP is for online child sexual abuse and grooming, not bullying, fake accounts or hacking. For those, use the harmful content card below.</p>",
+      "sources": [
+        "mobile/www/emergency.html"
+      ],
+      "surfaces": [
+        "iOS and Android offline emergency page"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces CLM-902. NSPCC: anybody can be a groomer, no matter their age, gender or race; a stranger or someone they know. https://www.nspcc.org.uk/what-is-child-abuse/types-of-abuse/grooming/ CEOP does not respond to reports about online bullying, fake accounts or account hacking. https://www.ceop.police.uk/ceop-reporting/ Checked 21 Dec 2026.",
+      "scope": "Bundled UK emergency signposting only.",
+      "owner": "Team 13 Store apps",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The official guidance, service coverage, contact details or availability change."
+    },
+    {
+      "id": "CLM-8317",
+      "wording": "<h2>A scam, fraud, or money lost</h2>\n      <p>Can someone see or control your screen? Disconnect that device from the internet now.</p>\n      <p>On a call with them? Hang up, and use a different phone for your bank if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.</p>\n      <p><strong>Sent money, approved a payment, or shared a bank login, bank code or card details? Call your bank or card provider now on the number on your card or statement, even if nothing has left your account.</strong></p>\n      <p>Money arrived that you weren't expecting, and someone wants it passed on? Don't send it. Tell your bank now.</p>\n      <p>Then report it: <a href=\"https://www.reportfraud.police.uk/\">Report Fraud (formerly Action Fraud)</a> · <a href=\"tel:03001232040\" aria-label=\"0300 123 2040 Report Fraud\">0300 123 2040</a> (England, Wales, Northern Ireland). In Scotland, report to Police Scotland on <a href=\"tel:101\" aria-label=\"101 Police Scotland\">101</a>.</p>",
+      "sources": [
+        "mobile/www/emergency.html"
+      ],
+      "surfaces": [
+        "iOS and Android offline emergency page"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces CLM-903. Met Police Little Book of Fraud ('Disconnect your device from the internet to stop any further intrusion'); Report Fraud remote-access advice (contact your bank immediately on a different device from the one the scammer contacted you on). https://www.met.police.uk/SysSiteAssets/media/downloads/central/advice/fraud/met/the-little-book-of-fraud.pdf https://www.reportfraud.police.uk/news/more-than-50-million-lost-to-remote-access-tool-scams-last-year/ Stop! Think Fraud: contact your bank immediately on a trusted number if you have lost money or shared bank details. https://stopthinkfraud.campaign.gov.uk/if-youve-been-scammed/what-to-do-if-youve-lost-money https://stopthinkfraud.campaign.gov.uk/recovery-from-fraud/recovering-losses/what-to-do-if-youve-shared-personal-information/ Checked 21 Dec 2026.",
+      "scope": "Bundled UK emergency signposting only.",
+      "owner": "Team 13 Store apps",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The official guidance, service coverage, contact details or availability change."
+    },
+    {
+      "id": "CLM-8318",
+      "wording": "<h2>Harmful content or abuse on a platform</h2>\n      <p>Bullying, fake accounts, or harmful material.</p>\n      <p>Report it to the platform first. If that doesn't resolve it, use <a href=\"https://reportharmfulcontent.com/\">Report Harmful Content</a> for platform-reporting guidance. It is not the route for sexual images of under-18s; use the image route above for that.</p>\n      <p>Hacked account? Use the service's own account recovery, from a device you trust. Report Harmful Content does not review hacked accounts.</p>",
+      "sources": [
+        "mobile/www/emergency.html"
+      ],
+      "surfaces": [
+        "iOS and Android offline emergency page"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces CLM-904. Report Harmful Content: hacked accounts fall outside its project; most platforms have an account recovery process. https://reportharmfulcontent.com/harms/hacked-accounts/ Checked 21 Dec 2026.",
+      "scope": "Bundled UK emergency signposting only.",
+      "owner": "Team 13 Store apps",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The official guidance, service coverage, contact details or availability change."
+    },
+    {
+      "id": "CLM-8319",
+      "wording": "Money arrived that you weren't expecting, and someone wants it passed on? Don't send it. Tell your bank now.",
+      "sources": [
+        "app/emergency/page.tsx",
+        "app/first-hour/page.tsx"
+      ],
+      "surfaces": [
+        "/emergency",
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "FCA money transfer scams: tell your bank immediately using the contact details on your card or statements. Lloyds Bank money mule advice: criminals send money to your account and ask you to move it on; say no and tell your bank. https://lloydsbank.com/help-guidance/protecting-yourself-from-fraud/money-mules.html https://www.fca.org.uk/consumers/money-transfer-scams Checked 21 Dec 2026.",
+      "scope": "UK general guidance.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The page, official guidance or service availability changes."
+    },
+    {
+      "id": "CLM-8320",
+      "wording": "This page is free to read.",
+      "sources": [
+        "app/emergency/page.tsx"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "access",
+      "evidence": "The page needs no account or payment (tests/guardrails-structure.test.ts). Checked 21 Dec 2026.",
+      "scope": "This page only, no promise about the future.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The page, official guidance or service availability changes."
+    },
+    {
+      "id": "CLM-8321",
+      "wording": "On a call with them? Hang up, and use a different phone for your bank if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
+      "sources": [
+        "app/emergency/page.tsx"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Age UK and Which?: use a different phone, or wait at least 10 to 15 minutes, because scammers can keep the line open. Report Fraud and the Met Police say five minutes; nidirect says 20. https://www.ageuk.org.uk/information-advice/money-legal/scams-fraud/phone-scams/ https://www.which.co.uk/consumer-rights/advice/phone-scams-aL1Yy5L9Utl4 https://www.reportfraud.police.uk/courier-fraud/ https://nidirect.gov.uk/node/12750 Checked 21 Dec 2026.",
+      "scope": "UK general guidance.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The official guidance changes."
+    },
+    {
+      "id": "CLM-8322",
+      "wording": "If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to the scammer.",
+      "sources": [
+        "app/first-hour/page.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Age UK and Which?: use a different phone, or wait at least 10 to 15 minutes, because scammers can keep the line open. Report Fraud and the Met Police say five minutes; nidirect says 20. https://www.ageuk.org.uk/information-advice/money-legal/scams-fraud/phone-scams/ https://www.which.co.uk/consumer-rights/advice/phone-scams-aL1Yy5L9Utl4 https://www.reportfraud.police.uk/courier-fraud/ https://nidirect.gov.uk/node/12750 Checked 21 Dec 2026.",
+      "scope": "UK general guidance.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The official guidance changes."
     },
     {
       "id": "CLM-877",
@@ -19494,22 +20348,18 @@
       ],
       "kind": "access",
       "evidence": "mobile/tests/offline-home.test.mjs and tests/mobile/account-deletion.test.tsx check the bundled link and R1 account controls.",
-      "scope": "Account deletion in the store apps and on the R1 website. Real-device checks pending.",
+      "scope": "Account deletion in the store apps and on the R1 website. Still to be walked on a real iPhone and Android phone.",
       "owner": "Team 2",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
       "withdrawWhen": "The release gate, in-app navigation or confirmation flow changes."
     },
     {
       "id": "CLM-820",
-      "wording": "Deletion permanently removes your sign-in account, email address and any households, questionnaires and plans we hold for you alone.",
-      "sources": [
-        "mobile/www/account-deletion.html",
-        "app/account/delete/page.tsx"
-      ],
-      "surfaces": [
-        "account-deletion.html",
-        "/account/delete"
-      ],
+      "wording": "Deletion permanently removes your sign-in account, account email address and any households, questionnaires and plans we hold for you alone. Support emails you sent us and records held by our payment provider are handled separately under our privacy notice.",
+      "sources": ["mobile/www/account-deletion.html"],
+      "surfaces": ["account-deletion.html"],
       "kind": "privacy",
       "evidence": "lib/account-erasure.ts, supabase/migrations/kws_erasure.sql and the existing website confirmation describe the scope of erasure.",
       "scope": "Account deletion in the store apps and on the R1 website. Real-device checks pending.",
@@ -19520,19 +20370,13 @@
     {
       "id": "CLM-821",
       "wording": "We keep minimal payment records for six years. Copies saved on your devices stay there.",
-      "sources": [
-        "mobile/www/account-deletion.html",
-        "app/account/delete/page.tsx"
-      ],
-      "surfaces": [
-        "account-deletion.html",
-        "/account/delete"
-      ],
+      "sources": ["mobile/www/account-deletion.html", "app/account/delete/page.tsx"],
+      "surfaces": ["account-deletion.html", "/account/delete"],
       "kind": "privacy",
       "evidence": "The existing erasure confirmation in app/account/delete/page.tsx describes the retained payment fields, time period and device copies.",
       "scope": "Account deletion in the store apps and on the R1 website. Real-device checks pending.",
       "owner": "Team 2",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "Retention periods, retained fields or handling of local copies change."
     },
     {
@@ -19612,9 +20456,11 @@
       ],
       "kind": "access",
       "evidence": "app/sign-in/page.tsx accepts the email code. lib/auth/policy.ts allows return to the deletion confirmation.",
-      "scope": "Account deletion in the store apps and on the R1 website. Real-device checks pending.",
+      "scope": "Account deletion in the store apps and on the R1 website. Still to be walked on a real iPhone and Android phone.",
       "owner": "Team 2",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
       "withdrawWhen": "The release gate, in-app navigation or confirmation flow changes."
     },
     {
@@ -19628,9 +20474,11 @@
       ],
       "kind": "privacy",
       "evidence": "The Account privacy controls offer deletion requests by email. docs/launch/HOSTED_SETUP_NOTES.md records the build-time inbox.",
-      "scope": "Account deletion in the store apps and on the R1 website. Real-device checks pending.",
+      "scope": "Account deletion in the store apps and on the R1 website. Still to be walked on a real iPhone and Android phone.",
       "owner": "Team 2",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
       "withdrawWhen": "The support inbox or deletion request process changes."
     },
     {
@@ -20421,7 +21269,11 @@
       "evidence": "lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -20437,7 +21289,11 @@
       "evidence": "lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -20453,7 +21309,11 @@
       "evidence": "lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -20469,7 +21329,11 @@
       "evidence": "lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -20485,7 +21349,11 @@
       "evidence": "lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -20501,7 +21369,11 @@
       "evidence": "lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Today",
@@ -20521,7 +21393,11 @@
       "evidence": "lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Age",
@@ -20543,7 +21419,11 @@
       "evidence": "lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -20561,7 +21441,11 @@
       "evidence": "lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -20579,7 +21463,11 @@
       "evidence": "lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "set aside"
@@ -20598,7 +21486,11 @@
       "evidence": "lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -20614,7 +21506,11 @@
       "evidence": "lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "time to look again",
@@ -20635,7 +21531,11 @@
       "evidence": "lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -20651,7 +21551,11 @@
       "evidence": "Approved dashboard mockup (20 Dec 2026), lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Tonight",
@@ -20673,7 +21577,11 @@
       "evidence": "Approved dashboard mockup (20 Dec 2026), lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "phone time."
@@ -20692,7 +21600,11 @@
       "evidence": "Approved dashboard mockup (20 Dec 2026), lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "This week",
@@ -20714,7 +21626,11 @@
       "evidence": "Approved dashboard mockup (20 Dec 2026), lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Family code word",
@@ -20734,7 +21650,11 @@
       "evidence": "Approved dashboard mockup (20 Dec 2026), lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Learning"
@@ -20753,7 +21673,11 @@
       "evidence": "Approved dashboard mockup (20 Dec 2026), lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Research"
@@ -20772,7 +21696,11 @@
       "evidence": "Approved dashboard mockup (20 Dec 2026), lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Guides"
@@ -20791,7 +21719,11 @@
       "evidence": "Approved dashboard mockup (20 Dec 2026), lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Your household",
@@ -20812,7 +21744,11 @@
       "evidence": "Approved dashboard mockup (20 Dec 2026), lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Phones away by",
@@ -20833,7 +21769,11 @@
       "evidence": "Approved dashboard mockup (20 Dec 2026), lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Fifteen minutes together to keep the plan current.",
@@ -20853,7 +21793,11 @@
       "evidence": "components/household/HouseholdApp.tsx: shown only while the browser's record and sharing state are first read; nothing is editable until then (tests/household/dashboard-release.test.tsx).",
       "scope": "Member household page. Local adult reports only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Checking this browser’s sharing…"
@@ -20872,7 +21816,11 @@
       "evidence": "lib/household/state.ts and tests/household/routines.test.tsx. Check the sharing notice before release.",
       "scope": "Household-wide schedule, places and shared edits. No device control.",
       "owner": "KW-352/times",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -20888,7 +21836,11 @@
       "evidence": "lib/household/state.ts and tests/household/routines.test.tsx. Check the sharing notice before release.",
       "scope": "Household-wide schedule, places and shared edits. No device control.",
       "owner": "KW-352/times",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -20904,7 +21856,11 @@
       "evidence": "lib/household/state.ts and tests/household/routines.test.tsx. Check the sharing notice before release.",
       "scope": "Household-wide schedule, places and shared edits. No device control.",
       "owner": "KW-352/times",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -20920,7 +21876,11 @@
       "evidence": "lib/household/state.ts and tests/household/routines.test.tsx. Check the sharing notice before release.",
       "scope": "Household-wide schedule, places and shared edits. No device control.",
       "owner": "KW-352/times",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -20936,7 +21896,11 @@
       "evidence": "lib/household/state.ts and tests/household/routines.test.tsx. Check the sharing notice before release.",
       "scope": "Household-wide schedule, places and shared edits. No device control.",
       "owner": "KW-352/times",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Routines",
@@ -20959,7 +21923,11 @@
       "evidence": "lib/household/state.ts and tests/household/routines.test.tsx. Check the sharing notice before release.",
       "scope": "Household-wide schedule, places and shared edits. No device control.",
       "owner": "KW-352/times",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -20975,7 +21943,11 @@
       "evidence": "lib/household/state.ts and tests/household/routines.test.tsx. Check the sharing notice before release.",
       "scope": "Household-wide schedule, places and shared edits. No device control.",
       "owner": "KW-352/times",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -20991,7 +21963,11 @@
       "evidence": "lib/household/state.ts and tests/household/routines.test.tsx. Check the sharing notice before release.",
       "scope": "Household-wide schedule, places and shared edits. No device control.",
       "owner": "KW-352/times",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Term time",
@@ -21017,7 +21993,11 @@
       "evidence": "lib/household/state.ts and tests/household/routines.test.tsx. Check the sharing notice before release.",
       "scope": "Household-wide schedule, places and shared edits. No device control.",
       "owner": "KW-352/times",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -21033,7 +22013,11 @@
       "evidence": "lib/household/state.ts and tests/household/routines.test.tsx. Check the sharing notice before release.",
       "scope": "Household-wide schedule, places and shared edits. No device control.",
       "owner": "KW-352/times",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -21049,7 +22033,11 @@
       "evidence": "lib/household/state.ts and tests/household/routines.test.tsx. Check the sharing notice before release.",
       "scope": "Household-wide schedule, places and shared edits. No device control.",
       "owner": "KW-352/times",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "School nights",
@@ -21071,7 +22059,11 @@
       "evidence": "lib/household/state.ts and tests/household/routines.test.tsx. Check the sharing notice before release.",
       "scope": "Household-wide schedule, places and shared edits. No device control.",
       "owner": "KW-352/times",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -21087,7 +22079,11 @@
       "evidence": "lib/household/state.ts and tests/household/routines.test.tsx. Check the sharing notice before release.",
       "scope": "Household-wide schedule, places and shared edits. No device control.",
       "owner": "KW-352/times",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -21104,7 +22100,11 @@
       "evidence": "lib/household/state.ts and tests/household/routines.test.tsx. Check the sharing notice before release.",
       "scope": "Household-wide schedule, places and shared edits. No device control.",
       "owner": "KW-352/times",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -21121,7 +22121,11 @@
       "evidence": "lib/household/state.ts and tests/household/routines.test.tsx. Check the sharing notice before release.",
       "scope": "Household-wide schedule, places and shared edits. No device control.",
       "owner": "KW-352/times",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {

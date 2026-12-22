@@ -16,6 +16,7 @@ What KeepWise emails, why, and how to switch it on. Code: `lib/notices/**`, rout
 | Renewal cooling-off notice | Anyone whose membership has just renewed, from the renewal date (paid yet or not) until the notice is sent; never once the renewal is refunded or the membership has ended | No | DMCC Act 2024 s266 for yearly contracts made from 1 Jan 2027 (a separate notice on the first day of the cooling-off period); our own promise for earlier contracts and monthly renewals, and the email says so |
 | Family check-in reminder | Members who ticked it, once a quarter | Yes: `/library/emails` or the link in each email (RFC 8058 one-click) | Opt-in |
 | Weekly scam radar | Sign-up closed. Existing choices are retained. The job requires a valid issue for the current UK week. | Yes, as above | Opt-in |
+| Yearly re-check reminder (dark, [KW-RECHECK](../YEARLY-RECHECK.md)) | Members who ticked it on the household page, once a year from opting in. Never queried while `KEEPWISE_YEARLY_RECHECK` is off, and off in production | Yes: the card on the household page or the link in each email (RFC 8058 one-click) | Opt-in |
 
 Keep radar off the choices form and reject radar submissions until Team 12 confirms a named editor,
 cover and a valid issue for the next UK week. The first eligible week starts after sign-up.
