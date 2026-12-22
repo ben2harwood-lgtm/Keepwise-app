@@ -26,7 +26,7 @@ function Row({ label, answer }: { label: string; answer: Answer }) {
   </div>;
 }
 
-/** Under 13 the useful answer is what to do instead, not eight cards that all say no. */
+/** Under 13 the useful answer is what to do instead, not eight cards that all say no. No prefetch, which would tell the server the age chosen. */
 function TooYoung() {
   return <section className={styles.card} aria-label="What to do instead">
     <h2>What to do instead</h2>
@@ -34,9 +34,10 @@ function TooYoung() {
     <ol>
       <li><strong>Use it together.</strong> If they’re curious, sign in to your own account and do the typing yourself, with your child beside you. Leave out their name, school and photos. Your account is set up for an adult, so it can show things that aren’t right for a child. Try the question yourself first, and sign out afterwards.</li>
       <li><strong>Check what they already have.</strong> Some apps have AI built in, such as Snapchat, Instagram and WhatsApp. Snapchat and Instagram are for 13 and over, and so is WhatsApp unless you manage the account. Ask your child to show you what they use. If anything worries you, don’t delete it yet. <a href="/emergency">See who can help now</a>.</li>
-      <li><strong>Make new apps need your OK.</strong> Follow our guide for an <Link href="/guides/first-iphone">iPhone</Link>, an <Link href="/guides/first-android">Android phone</Link> or an <Link href="/guides/tablets">iPad or Fire tablet</Link>. This won’t block AI websites, so check the web settings too.</li>
+      <li><strong>Make new apps need your OK.</strong> Follow our guide for an <Link href="/guides/first-iphone" prefetch={false}>iPhone</Link>, an <Link href="/guides/first-android" prefetch={false}>Android phone</Link> or an <Link href="/guides/tablets" prefetch={false}>iPad or Fire tablet</Link>. This won’t block AI websites, so check the web settings too. In Google Family Link, choose your child, then Controls, then Google Chrome and Web.</li>
       <li><strong>Ask their school.</strong> It may use an AI tool made for schools, with its own rules.</li>
     </ol>
+    <SourceLinks ids={["ai-chatgpt-age", "ai-family-link-web"]} sources={sources} />
   </section>;
 }
 
@@ -103,7 +104,7 @@ export function AiAppsCompared({ today, initialAge = null, used = [] }: { today:
     <SourceLinks ids={["ai-common-sense"]} sources={sources} label="Where the ratings come from" />
 
     <h2>Not in this list</h2>
-    <p>We couldn’t read Perplexity’s own terms when we checked, so we’ve left it out. There are many other AI apps, including ones made to feel like a friend or partner. Our guide to <Link href="/guides/ai-companions">AI companions</Link> covers those.</p>
+    <p>We couldn’t read Perplexity’s own terms when we checked, so we’ve left it out. There are many other AI apps, including ones made to feel like a friend or partner. Our guide to <Link href="/guides/ai-companions" prefetch={false}>AI companions</Link> covers those.</p>
 
     {!tooYoung && <>
       <h2>Three things to do this week</h2>

@@ -84,7 +84,7 @@ export const tools: Tool[] = [
     sources: ["mon-apple-screen-time", "mon-apple-communication", "mon-apple-location"],
   },
   {
-    id: "google", name: "Google Family Link", kind: "From Google, for Android phones, tablets and Chromebooks (not Fire tablets)", devices: ["android-phone", "android-tablet", "chromebook"],
+    id: "google", name: "Google Family Link", kind: "From Google, for Android phones, tablets and Chromebooks. Fire tablets have Amazon’s own controls", devices: ["android-phone", "android-tablet", "chromebook"],
     needs: {
       time: { status: "part", text: "On supervised devices. Time limits don’t apply on an iPhone." },
       apps: { status: "part", text: "On supervised devices. App controls don’t apply on an iPhone." },

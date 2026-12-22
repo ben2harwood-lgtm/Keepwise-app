@@ -23,7 +23,7 @@ import { collectSources } from "../../scripts/sources/watch.mjs";
 
 const today = "2026-12-22";
 const guides = [
-  { manifest: aiManifest, sources: ai.sources as Record<string, CheckedSource>, checkedOn: ai.checkedOn, used: ["ai-common-sense", ...ai.apps.flatMap((app) => app.sources)], html: renderToStaticMarkup(<AiAppsCompared today={today} />) },
+  { manifest: aiManifest, sources: ai.sources as Record<string, CheckedSource>, checkedOn: ai.checkedOn, used: ["ai-common-sense", "ai-family-link-web", ...ai.apps.flatMap((app) => app.sources)], html: renderToStaticMarkup(<><AiAppsCompared today={today} /><AiAppsCompared today={today} initialAge="under-13" /></>) },
   { manifest: monitorManifest, sources: monitor.sources as Record<string, CheckedSource>, checkedOn: monitor.checkedOn, used: [], html: renderToStaticMarkup(<MonitoringApps today={today} />) },
   { manifest: cleanManifest, sources: clean.sources as Record<string, CheckedSource>, checkedOn: clean.checkedOn, used: clean.routes.flatMap((route) => route.sources), html: renderToStaticMarkup(<CleanUp today={today} initialFound={clean.routes.map(({ id }) => id)} />) },
 ];
@@ -134,8 +134,10 @@ describe("the family map", () => {
     expect(html.indexOf("<h3>Google Family Link")).toBeLessThan(html.indexOf("<h3>Apple Screen Time"));
   });
   it("never loads a guide early or prints what the children use", () => {
-    const source = readFileSync("features/monitoring-apps/ui/guide.tsx", "utf8");
-    expect(source.match(/<Link /g)?.length).toBe(source.match(/prefetch=\{false\}/g)?.length);
+    for (const file of ["ai-apps-compared/ui/compare.tsx", "monitoring-apps/ui/guide.tsx"]) {
+      const source = readFileSync(`features/${file}`, "utf8");
+      expect(source.match(/<Link /g)?.length, file).toBe(source.match(/prefetch=\{false\}/g)?.length);
+    }
     for (const html of [
       renderToStaticMarkup(<AiAppsCompared today={today} used={["grok"]} />),
       renderToStaticMarkup(<MonitoringApps today={today} devices={["android-phone"]} />),
