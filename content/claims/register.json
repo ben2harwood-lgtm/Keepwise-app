@@ -20037,7 +20037,11 @@
       "evidence": "lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -20053,7 +20057,11 @@
       "evidence": "lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -20069,7 +20077,11 @@
       "evidence": "lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -20085,7 +20097,11 @@
       "evidence": "lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -20101,7 +20117,11 @@
       "evidence": "lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -20117,7 +20137,11 @@
       "evidence": "lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Today",
@@ -20137,7 +20161,11 @@
       "evidence": "lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Age",
@@ -20159,7 +20187,11 @@
       "evidence": "lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -20177,7 +20209,11 @@
       "evidence": "lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -20195,7 +20231,11 @@
       "evidence": "lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "set aside"
@@ -20214,7 +20254,11 @@
       "evidence": "lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -20230,7 +20274,11 @@
       "evidence": "lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "time to look again",
@@ -20251,7 +20299,11 @@
       "evidence": "lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -20267,7 +20319,11 @@
       "evidence": "Approved dashboard mockup (20 Dec 2026), lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Tonight",
@@ -20289,7 +20345,11 @@
       "evidence": "Approved dashboard mockup (20 Dec 2026), lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "phone time."
@@ -20308,7 +20368,11 @@
       "evidence": "Approved dashboard mockup (20 Dec 2026), lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "This week",
@@ -20330,7 +20394,11 @@
       "evidence": "Approved dashboard mockup (20 Dec 2026), lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Family code word",
@@ -20350,7 +20418,11 @@
       "evidence": "Approved dashboard mockup (20 Dec 2026), lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Learning"
@@ -20369,7 +20441,11 @@
       "evidence": "Approved dashboard mockup (20 Dec 2026), lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Research"
@@ -20388,7 +20464,11 @@
       "evidence": "Approved dashboard mockup (20 Dec 2026), lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Guides"
@@ -20407,7 +20487,11 @@
       "evidence": "Approved dashboard mockup (20 Dec 2026), lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Your household",
@@ -20428,7 +20512,11 @@
       "evidence": "Approved dashboard mockup (20 Dec 2026), lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Phones away by",
@@ -20449,7 +20537,11 @@
       "evidence": "Approved dashboard mockup (20 Dec 2026), lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Fifteen minutes together to keep the plan current.",
@@ -20469,7 +20561,11 @@
       "evidence": "components/household/HouseholdApp.tsx: shown only while the browser's record and sharing state are first read; nothing is editable until then (tests/household/dashboard-release.test.tsx).",
       "scope": "Member household page. Local adult reports only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Checking this browser’s sharing…"
@@ -20488,7 +20584,11 @@
       "evidence": "lib/household/state.ts and tests/household/routines.test.tsx. Check the sharing notice before release.",
       "scope": "Household-wide schedule, places and shared edits. No device control.",
       "owner": "KW-352/times",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -20504,7 +20604,11 @@
       "evidence": "lib/household/state.ts and tests/household/routines.test.tsx. Check the sharing notice before release.",
       "scope": "Household-wide schedule, places and shared edits. No device control.",
       "owner": "KW-352/times",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -20520,7 +20624,11 @@
       "evidence": "lib/household/state.ts and tests/household/routines.test.tsx. Check the sharing notice before release.",
       "scope": "Household-wide schedule, places and shared edits. No device control.",
       "owner": "KW-352/times",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -20536,7 +20644,11 @@
       "evidence": "lib/household/state.ts and tests/household/routines.test.tsx. Check the sharing notice before release.",
       "scope": "Household-wide schedule, places and shared edits. No device control.",
       "owner": "KW-352/times",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -20552,7 +20664,11 @@
       "evidence": "lib/household/state.ts and tests/household/routines.test.tsx. Check the sharing notice before release.",
       "scope": "Household-wide schedule, places and shared edits. No device control.",
       "owner": "KW-352/times",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Routines",
@@ -20575,7 +20691,11 @@
       "evidence": "lib/household/state.ts and tests/household/routines.test.tsx. Check the sharing notice before release.",
       "scope": "Household-wide schedule, places and shared edits. No device control.",
       "owner": "KW-352/times",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -20591,7 +20711,11 @@
       "evidence": "lib/household/state.ts and tests/household/routines.test.tsx. Check the sharing notice before release.",
       "scope": "Household-wide schedule, places and shared edits. No device control.",
       "owner": "KW-352/times",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -20607,7 +20731,11 @@
       "evidence": "lib/household/state.ts and tests/household/routines.test.tsx. Check the sharing notice before release.",
       "scope": "Household-wide schedule, places and shared edits. No device control.",
       "owner": "KW-352/times",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Term time",
@@ -20633,7 +20761,11 @@
       "evidence": "lib/household/state.ts and tests/household/routines.test.tsx. Check the sharing notice before release.",
       "scope": "Household-wide schedule, places and shared edits. No device control.",
       "owner": "KW-352/times",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -20649,7 +20781,11 @@
       "evidence": "lib/household/state.ts and tests/household/routines.test.tsx. Check the sharing notice before release.",
       "scope": "Household-wide schedule, places and shared edits. No device control.",
       "owner": "KW-352/times",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -20665,7 +20801,11 @@
       "evidence": "lib/household/state.ts and tests/household/routines.test.tsx. Check the sharing notice before release.",
       "scope": "Household-wide schedule, places and shared edits. No device control.",
       "owner": "KW-352/times",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "School nights",
@@ -20687,7 +20827,11 @@
       "evidence": "lib/household/state.ts and tests/household/routines.test.tsx. Check the sharing notice before release.",
       "scope": "Household-wide schedule, places and shared edits. No device control.",
       "owner": "KW-352/times",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -20703,7 +20847,11 @@
       "evidence": "lib/household/state.ts and tests/household/routines.test.tsx. Check the sharing notice before release.",
       "scope": "Household-wide schedule, places and shared edits. No device control.",
       "owner": "KW-352/times",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -20720,7 +20868,11 @@
       "evidence": "lib/household/state.ts and tests/household/routines.test.tsx. Check the sharing notice before release.",
       "scope": "Household-wide schedule, places and shared edits. No device control.",
       "owner": "KW-352/times",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -20737,7 +20889,11 @@
       "evidence": "lib/household/state.ts and tests/household/routines.test.tsx. Check the sharing notice before release.",
       "scope": "Household-wide schedule, places and shared edits. No device control.",
       "owner": "KW-352/times",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
