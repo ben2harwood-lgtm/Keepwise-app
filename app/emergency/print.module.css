@@ -51,7 +51,19 @@
   box-sizing: border-box;
 }
 
+/* Slightly narrower margins than other pages, so every card stays at 11pt on two sheets. */
+@page signpost {
+  size: A4;
+  margin: 9mm 12mm;
+}
+
 @media print {
+  div.urgent,
+  .sheet,
+  footer.sources {
+    page: signpost;
+  }
+
   /* The global print rules hide the emergency band and footer on other pages. */
   div.urgent,
   footer.sources {
@@ -127,6 +139,11 @@
     content: " (" attr(href) ")";
     overflow-wrap: anywhere;
     font-size: 9pt;
+  }
+
+  /* The blackmail block above already prints these two addresses, so the sheet stays within two pages. */
+  .sheet :global(#image-shared) a[href^="https://"]::after {
+    content: none;
   }
 
   .sources p {

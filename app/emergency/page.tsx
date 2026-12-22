@@ -3,6 +3,7 @@ import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { brand } from "../../lib/brand";
+import { PICTURE_HELP, pictureHelpHeld } from "../../lib/safety/picture-help";
 import { WhatNext } from "../../components/free-tools/WhatNext";
 import styles from "./print.module.css";
 
@@ -76,7 +77,7 @@ const ADULT_LINKS: Record<string, string> = {
 
 /** One of the lines above, word for word, with its phone numbers and official sites made tappable. */
 function Tappable({ line }: { line: string }) {
-  return line.split(/\b(999|101|111|116 123|0345 6000 459|0808 808 8000|85258|check its website|StopNCII|Take It Down)\b/).map((part, i) => {
+  return line.split(/\b(999|101|111|116 123|0345 6000 459|0808 808 8000|0800 1111|85258|check its website|StopNCII|Take It Down)\b/).map((part, i) => {
     if (i % 2 === 0) return part;
     // Shout only takes texts, so its number opens a text and never a call.
     if (part === "85258") return <a key={i} className={styles.tel} href="sms:85258?body=SHOUT">{part}</a>;
@@ -194,6 +195,10 @@ export default function EmergencyPage() {
               <p>
                 <strong>{COPY.IMG_WARNING}</strong>
               </p>
+              {!pictureHelpHeld() && <>
+                <p><strong>{PICTURE_HELP.SCHOOL.lead}</strong> {PICTURE_HELP.SCHOOL.rest}</p>
+                <p><strong><Tappable line={PICTURE_HELP.POLICE.lead} /></strong> <Tappable line={PICTURE_HELP.POLICE.rest} /></p>
+              </>}
               <p>
                 <a href="https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/">
                   Report Remove
@@ -202,6 +207,14 @@ export default function EmergencyPage() {
                 <a href="https://takeitdown.ncmec.org/">Take It Down</a>{" "}
                 {COPY.TAKE_IT_DOWN}
               </p>
+              {!pictureHelpHeld() && <>
+                <p>{PICTURE_HELP.LIMIT}</p>
+                <p><Tappable line={PICTURE_HELP.CHILD} /></p>
+                <p>
+                  <strong>{PICTURE_HELP.ORDINARY.lead}</strong> {PICTURE_HELP.ORDINARY.rest}{" "}
+                  <Link href="/guides/cyberbullying">{PICTURE_HELP.ORDINARY.link}</Link>.
+                </p>
+              </>}
             </article>
 
             <article id="grooming" className="emergency-card">
