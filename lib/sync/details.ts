@@ -3,8 +3,9 @@
  * age-band confirmation dates, phone charging places and phone replacement dates, school rules on AI and devices,
  * spending rules and two homes. Sharing itself can't open before that wording is approved (lib/sync/switch.ts), and
  * a browser whose adult agreed to an older list sends none of them it would add or change until the adult has seen
- * the current line and agreed. Received values are never held back, and holding back stops the whole send (it never
- * strips a field), so it can't read as a deletion to the other adults.
+ * the current line and agreed. Holding back stops the whole sync (it never strips a field, so it can't read as a
+ * deletion to the other adults): until the adult agrees, this browser also takes in no other adult's changes.
+ * Details only received from the household's copy never cause a hold.
  */
 import type { Person, StoredMap } from "../household/state";
 

@@ -1,8 +1,8 @@
 /**
  * Child details (age-band dates, charging places, phone replacement dates, school rules, spending rules, two homes)
  * are listed on the sharing screens only once the "notice" wording is approved. A browser whose adult hasn't agreed
- * to the current list, or whose list isn't shown, sends none it would add or change (lib/sync/details.ts). Received
- * details are never held back. Gemini's check of 22 Dec 2026 (/mnt/project-files/gemini-384-child-details-2026-12-22.md).
+ * to the current list, or whose list isn't shown, sends none it would add or change (lib/sync/details.ts). Details
+ * only received from the household's copy never cause a hold. Gemini's check of 22 Dec 2026 (/mnt/project-files/gemini-384-child-details-2026-12-22.md).
  */
 import "fake-indexeddb/auto";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -70,7 +70,7 @@ describe("which changes count as new child details", () => {
 });
 
 describe("a browser that shares before the details were listed", () => {
-  async function setup(local: typeof plain, remote: typeof plain, extra: Record<string, unknown> = {}) {
+  async function setup(local: typeof plain, remote: typeof plain, extra: Record<string, unknown> = {}, server: Record<string, unknown> = {}) {
     const { contents } = await import("../../lib/sync/client");
     const { updateMember } = await import("../../lib/member/browser");
     const key = await importHouseholdKey(makeHouseholdKey());
@@ -81,9 +81,10 @@ describe("a browser that shares before the details were listed", () => {
     updateMember(schema, (m) => ({ ...m, version: 2, slices: { [SLICE]: local } }) as never);
     fetchSpy.mockImplementation(async (_url: unknown, init?: { body?: string }) => {
       const body = JSON.parse(init?.body ?? "{}");
-      if (body.action === "put") return new Response(JSON.stringify({ ok: true, version: 3 }), { status: 200 });
+      if (body.action === "put" || body.action === "rotate") return new Response(JSON.stringify({ ok: true, version: 3 }), { status: 200 });
       return new Response(JSON.stringify({ status: "active", household: "h1", epoch: 1, version: 2, iv: sealed.iv, ciphertext: sealed.ct,
-        wrapped: null, keyEpoch: 1, hasRecovery: false, rotate: false, devices: [], links: {} }), { status: 200 });
+        wrapped: null, keyEpoch: 1, hasRecovery: false, rotate: false, devices: [], links: {},
+        ...(typeof server === "function" ? (server as (d: string, k: string) => object)(device, keys.publicKey) : server) }), { status: 200 });
     });
   }
   const puts = () => fetchSpy.mock.calls.filter(([, init]) => JSON.parse(String(init?.body ?? "{}")).action === "put").length;
@@ -133,6 +134,16 @@ describe("a browser that shares before the details were listed", () => {
     expect(puts()).toBe(0);
     const member = readMember(schema);
     expect(member.version === 2 && member.slices[SLICE]).toEqual(withSpend);
+  });
+
+  it("still changes the key after someone leaves, re-sealing only the household's copy (reviewer, 22 Dec)", async () => {
+    const { syncNow } = await import("../../lib/sync/client");
+    await setup(withSpend, plain, {}, ((device: string, publicKey: string) => ({ rotate: true,
+      devices: [{ id: device, adultId: "a1", status: "active", publicKey, label: "This browser", addedAt: "2026-12-01" }] })) as never);
+    await expect(syncNow(schema)).rejects.toThrow("new_details");
+    const sent = fetchSpy.mock.calls.map(([, init]) => JSON.parse(String(init?.body ?? "{}")));
+    expect(sent.some((b) => b.action === "rotate")).toBe(true);
+    expect(puts()).toBe(0);
   });
 
   it("a browser that has seen the line sends as usual", async () => {

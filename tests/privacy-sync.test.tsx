@@ -22,6 +22,9 @@ describe("privacy notice: household sharing", () => {
     expect(syncPaused("1", undefined, undefined, "1")).toBe(false);
     expect(syncPaused(undefined, undefined, undefined, undefined)).toBe(false);
     vi.unstubAllEnvs();
+    // On the launch list but the notice wording lapsed (withdrawn, expired, being reworded): paused, so anyone can leave.
+    expect(syncPaused(undefined, "1", undefined, undefined)).toBe(true);
+    expect(syncPaused(undefined, "1", "r0", undefined)).toBe(false);
     const html = renderToStaticMarkup(await Page());
     expect(html).not.toContain("household-sharing");
     expect(html).not.toContain("The one exception is the household plan");
@@ -59,8 +62,9 @@ describe("privacy notice: household sharing", () => {
       [{ KEEPWISE_STUDY: "1", LAUNCH_ALL: "1", KEEPWISE_DASHBOARD_COPY: "notice" }, true, false],
       [{ SYNC_PAUSED: "1" }, true, true],
       [{ LAUNCH_ALL: "1", KEEPWISE_DASHBOARD_COPY: "notice" }, true, false],
-      // Sharing can't open before the notice wording is approved: the pages don't describe it either.
-      [{ LAUNCH_ALL: "1" }, false, false],
+      // On the launch list without the notice wording approved: sharing is paused, so people can still leave and the
+      // pages still say what we hold.
+      [{ LAUNCH_ALL: "1" }, true, true],
     ];
     const SWITCHES = ["LAUNCH_ALL", "KEEPWISE_PREVIEW", "KEEPWISE_RELEASE", "KEEPWISE_STUDY", "SYNC_PAUSED", "KEEPWISE_DASHBOARD_COPY"];
     for (const [env, shown, paused] of cases) {

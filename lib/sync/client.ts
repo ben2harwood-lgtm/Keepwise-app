@@ -989,11 +989,16 @@ async function syncOnce(schema: MemberSchema, agreeing = false): Promise<SyncSta
 
     // Newer child details this browser would add or change wait until this adult has seen them listed (and agreed),
     // and stop again whenever the list isn't shown (its wording withdrawn, expired or being reworded), even for an
-    // adult who agreed before. Nothing is written or sent: the plan here keeps them.
+    // adult who agreed before. Nothing from this browser is sent or written: the plan here keeps them.
     const agreed = detailsListed() && (agreeing || (me.details ?? 0) >= DETAILS_VERSION);
-    if (!agreed && addsNewDetails(value.map, remote.household.map)) throw new SyncProblem("new_details");
-
     const rogue = rogueDevices(state, remote.roster);
+    if (!agreed && addsNewDetails(value.map, remote.household.map)) {
+      // Someone left or the server lists a browser not on the roster: the key still changes, re-sealing the
+      // household's plan exactly as the server holds it (nothing from this browser), as removing a browser does.
+      if (state.rotate || rogue.length) { await stillSharing(); await rotate(me, state, key, remote.household, remote.roster, rogue, [], stillSharing); }
+      throw new SyncProblem("new_details");
+    }
+
     if (state.rotate || rogue.length) {
       await stillSharing();
       if (!await remember()) continue;
