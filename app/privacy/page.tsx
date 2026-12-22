@@ -1,4 +1,4 @@
-import { claims } from "../../content/claims/register.json";
+import { claims } from "../../lib/trust/claims-slim.generated.json";
 import { searchMetadata } from "@/lib/search";
 import React from "react";
 import type { Metadata } from "next";
