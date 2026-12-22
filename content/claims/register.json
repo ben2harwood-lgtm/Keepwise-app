@@ -13057,9 +13057,7 @@
       "evidence": "Return hook is static text. tests/free-tools/free-tools.test.tsx asserts no storage, network or analytics calls in the page files; LearningExtras.tsx has none either (no hooks, no state).",
       "scope": "The return-hook panel only. Does not cover what a visitor's own browser or calendar keeps.",
       "owner": "F1 education-rigour builder",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-19",
+      "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, permission or relevant source changes."
     },
     {
@@ -13071,9 +13069,7 @@
       "evidence": "Easy-read repeat of the reporting routes already on the full /first-hour page (checked 6 Dec 2026 against Report Fraud and Police Scotland per that page's own source line). Not re-opened in this build; reviewer to re-check https://www.reportfraud.police.uk/ and https://www.scotland.police.uk/ before approval. The 159 line in easy-read is the same fact as CLM-2451 (K2 range); reuse that entry's approval rather than a second one.",
       "scope": "Easy-read section of /first-hour. Phone numbers only, no outcome promised.",
       "owner": "F1 education-rigour builder",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-19",
+      "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, permission or relevant source changes."
     },
     {
