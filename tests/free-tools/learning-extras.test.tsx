@@ -72,7 +72,7 @@ describe("first hour keeps its order in the easy-read version", () => {
     const easy = text(pages["/first-hour"].split('id="easy-read"')[1]);
     expect(easy.indexOf("Never screenshot, save or send a nude or sexual picture or video of anyone under 18.")).toBeGreaterThan(-1);
     expect(easy.indexOf("sexual picture or video of anyone under 18")).toBeLessThan(easy.indexOf("Write down the time"));
-    expect(easy).toContain("We can't say if you will get money back.");
+    expect(easy).toContain("We can't tell you whether you'll get money back.");
     expect(easy).toContain("Police Scotland on 101");
   });
 });

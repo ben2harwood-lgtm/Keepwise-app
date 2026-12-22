@@ -82,11 +82,11 @@ function Tappable({ line }: { line: string }) {
 }
 
 const SITUATIONS = [
-  { id: "image-shared", label: "A nude or sexual image or video of an under-18" },
+  { id: "image-shared", label: "A nude or sexual image or video of an under-18 — shared or threatened" },
   { id: "grooming", label: "Suspected grooming" },
-  { id: "scam", label: "A scam, fraud or money lost" },
+  { id: "scam", label: "A scam, fraud, or money lost" },
   { id: "platform", label: "Harmful content or abuse on a platform" },
-  { id: "distress", label: "Your child is distressed or at risk of self-harm" },
+  { id: "distress", label: "Your child is distressed, or at risk of self-harm" },
   { id: "school", label: "A concern connected to school" },
   { id: "worried", label: "Worried about a child in general" },
 ] as const;
@@ -107,8 +107,8 @@ export default function EmergencyPage() {
         </div>
       </header>
 
-      <div className={`emergency-band ${styles.urgent}`} role="region" aria-label="In immediate danger">
-        <div className="container">
+      <div className={`emergency-band ${styles.urgent}`} role="region" aria-labelledby="danger-now">
+        <div className="container" id="danger-now">
           If a child is in immediate danger, call <Tel n="999" /> now.
         </div>
       </div>

@@ -263,7 +263,7 @@ export default function FirstHourPage() {
               <li>Forward scam texts to 7726. It is free.</li>
             </ul>
             <ul className={styles.easyReadAfter}>
-              <li>{"We can't say if you will get money back."}</li>
+              <li>We can&apos;t tell you whether you&apos;ll get money back.</li>
               <li>Your bank decides.</li>
               <li>You can ask them to look again.</li>
               <li>{"Tell one person you trust. If you're under 18, tell a trusted adult."}</li>

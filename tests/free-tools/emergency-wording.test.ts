@@ -115,8 +115,6 @@ describe("emergency signpost and offline help", () => {
     // The browser check in print.mjs also applies the print stylesheet and checks visibility.
     for (const page of [web, firstHour]) {
       const copy = parsePage(page.toString());
-      // The note for the adult helping is screen-only by design; its 999 line is a reminder, not the page's instruction.
-      for (const node of copy.querySelectorAll('section[aria-labelledby="adult-note"]')) node.remove();
       const instructions = () => copy.querySelectorAll(".emergency-band, aside, p, li").map(text)
         .filter((line: string) => urgent.test(line));
       const screen = instructions();
