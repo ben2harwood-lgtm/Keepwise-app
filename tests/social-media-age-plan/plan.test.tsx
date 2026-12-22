@@ -9,9 +9,14 @@ import { manifest } from "../../features/social-media-age-plan/manifest";
 import { AGES, buildPlan, noticesFor, sourceOrder, STEP_IDS, type Age } from "../../features/social-media-age-plan/plan";
 import { APP_IDS, EXPECTED_APPS, OTHER_APPS, expectedApps, rules, sources, type AppId, type Rules } from "../../features/social-media-age-plan/rules";
 import {
-  MAX_CHILDREN, addChild, emptyPlan, readSlice, removeChild, setAge, toggleApp, toggleStep, type PlanState,
+  MAX_CHILDREN, addChild, emptyPlan, markStep, readSlice, removeChild, setAge, toggleApp, toggleStep, type PlanState,
 } from "../../features/social-media-age-plan/state";
+import { MAP_APPS, NOT_ON_MAP, PLAN_SLICE, bandLabels, currentPlan, planFromMap } from "../../features/social-media-age-plan/from-map";
+import { nextForFamily, sameStepFor } from "../../features/social-media-age-plan/progress";
+import { NextLineView } from "../../features/social-media-age-plan/ui/next-line";
 import { PlannerView } from "../../features/social-media-age-plan/ui/planner";
+import { APPS } from "../../lib/household/catalogue";
+import { SLICE as MAP_SLICE, splitHousehold, startMap } from "../../lib/household/state";
 import { emptyBackup, parseBackupFile } from "../../lib/member/state";
 import { getMemberSchema } from "../../lib/member/content";
 
@@ -186,5 +191,74 @@ describe("screen", () => {
   });
   it("marks a step still open after its day as still worth doing", () => {
     expect(view(setAge(emptyPlan(), 0, "13-15"), "2027-02-20")).toContain("Still worth doing");
+  });
+});
+
+describe("starting from the household map", () => {
+  const made = startMap({ adults: [], children: ["13-14", "5-10"], older: ["grandparent"] }, today);
+  const [first, second] = made.people.filter(({ role }) => role === "child");
+  Object.assign(first, { apps: ["snapchat", "whatsapp", "instagram", "tiktok", "roblox", "minecraft", "banking"], ai: ["my-ai"] });
+  Object.assign(second, { ai: ["voice-assistant"] });
+  const slices = { [MAP_SLICE]: splitHousehold(made)[0] };
+
+  it("brings in each child and their apps, and leaves the age to the parent", () => {
+    const plan = planFromMap(slices)!;
+    expect(plan.children.map(({ apps }) => apps)).toEqual([["instagram", "tiktok", "snapchat", "messaging", "games", "chatbot"], []]);
+    expect(plan.children.every(({ age, done }) => age === null && !done.length)).toBe(true);
+    expect(readSlice(plan)).toEqual(plan);
+    expect(bandLabels(plan, slices)).toEqual(["13 to 14", "10 or under"]);
+  });
+  it("covers every map app and names the expected apps the map doesn't ask about", () => {
+    expect(Object.keys(MAP_APPS).sort()).toEqual(Object.keys(APPS).sort());
+    expect(NOT_ON_MAP).toEqual(["x", "threads", "pinterest"]);
+    expect(view(planFromMap(slices)!)).toContain("The map doesn’t ask about X, Threads and Pinterest");
+  });
+  it("never overwrites a saved plan, even a cleared or unreadable one", () => {
+    expect(currentPlan({ ...slices, [PLAN_SLICE]: emptyPlan() })).toEqual(emptyPlan());
+    expect(currentPlan({ ...slices, [PLAN_SLICE]: { version: 9 } })).toEqual(emptyPlan());
+    expect(currentPlan({})).toEqual(emptyPlan());
+    expect(currentPlan({ [MAP_SLICE]: "broken" })).toEqual(emptyPlan());
+  });
+  it("doesn't mistake a new child who was given a removed child's number", () => {
+    const plan = planFromMap(slices)!;
+    const later = { ...made, people: made.people.map((person) => person === second ? { ...person, k: "abcd1234" } : person) };
+    expect(bandLabels(plan, { [MAP_SLICE]: splitHousehold(later)[0] })).toEqual(["13 to 14", undefined]);
+  });
+});
+
+describe("what to do next", () => {
+  const two = [0, 1].reduce((s, i) => toggleApp(setAge(s, i, "13-15"), i, "tiktok"), addChild(emptyPlan()));
+  const step = (id: string, age: Age = "13-15", apps: AppId[] = ["tiktok"]) => buildPlan(age, apps, today, rules).steps.find((s) => s.id === id)!;
+
+  it("shows only the next unmarked step open, and folds the rest", () => {
+    const html = view(toggleStep(two, 0, "talk", today));
+    expect(html.indexOf("Do this next")).toBeLessThan(html.indexOf(step("touch").title));
+    expect(html.indexOf(step("touch").title)).toBeLessThan(html.indexOf("After that"));
+    expect(html.indexOf(">Done</h3>")).toBeLessThan(html.lastIndexOf(step("talk").title));
+    expect(html).not.toMatch(/<details[^>]*open/);
+    expect(html).not.toContain("<fieldset");
+    expect(html).toContain("This isn’t law yet");
+    // An out-of-date warning never folds away.
+    expect(view(toggleStep(two, 0, "talk", today), "2027-02-20")).toMatch(/data-tone="caution"><p><strong>This page may be out of date/);
+  });
+  it("offers one mark for children whose step reads the same, and only then", () => {
+    expect(sameStepFor(two, 0, step("copies"), today, rules)).toEqual([1]);
+    const differ = toggleApp(two, 1, "discord");
+    expect(sameStepFor(differ, 0, step("copies"), today, rules)).toEqual([]);
+    expect(sameStepFor(differ, 0, step("talk"), today, rules)).toEqual([1]);
+    const teen = setAge(two, 1, "16-17");
+    expect(sameStepFor(teen, 0, step("list"), today, rules)).toEqual([1]);
+    expect(sameStepFor(teen, 0, step("talk"), today, rules)).toEqual([]);
+    expect(view(two)).toContain("Mark as done for Child\u00a01 and Child\u00a02");
+    const marked = markStep(toggleStep(two, 1, "talk", "2026-12-01"), [0, 1], "talk", today);
+    expect(marked.children.map(({ done }) => done[0].day)).toEqual([today, "2026-12-01"]);
+  });
+  it("gives the dashboard the family's earliest open step, or nothing", () => {
+    expect(nextForFamily(emptyPlan(), today, rules)).toBeUndefined();
+    expect(nextForFamily(toggleStep(two, 0, "talk", today), today, rules)!.id).toBe("talk");
+    expect(nextForFamily(markStep(two, [0, 1], "talk", today), today, rules)!.id).toBe("touch");
+    expect(nextForFamily(two, today, { ...rules, stage: "stopped" })).toBeUndefined();
+    expect(renderToStaticMarkup(<NextLineView step={step("copies")} today={today} />)).toContain("by 31 March 2027");
+    expect(renderToStaticMarkup(<NextLineView step={step("copies")} today="2027-04-02" />)).toContain("Still worth doing");
   });
 });

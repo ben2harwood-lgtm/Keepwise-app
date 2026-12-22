@@ -11,7 +11,7 @@ export type Age = (typeof AGES)[number];
 export const AGE_LABELS: Record<Age, string> = {
   "under-13": "12 or under",
   "13-15": "13 to 15",
-  "16-17": "16 or 17",
+  "16-17": "16 or over",
 };
 
 export const STEP_IDS = ["talk", "touch", "copies", "checks", "list", "accounts", "start", "review"] as const;
@@ -66,7 +66,7 @@ export function noticesFor(rules: Rules, today: string): Notice[] {
     });
   } else if (rules.stage === "law") {
     notices.push(begun
-      ? { tone: "info", title: `The rules started on ${starts}`, text: "The duty is on the companies that run the apps, not on you or your child. If your child has turned 16 since then, choose “16 or 17”." }
+      ? { tone: "info", title: `The rules started on ${starts}`, text: "The duty is on the companies that run the apps, not on you or your child. If your child has turned 16 since then, choose “16 or over”." }
       : { tone: "info", title: `This is now law, and starts on ${starts}`, text: "The duty is on the companies that run the apps, not on you or your child." });
   } else if (!begun) {
     notices.push({
