@@ -10,6 +10,10 @@ on:
   schedule:
     - cron: "17 6 * * 1"
   workflow_dispatch:
+    inputs:
+      clear:
+        description: "Rechecks to clear once every page that relies on them has been checked: source addresses with a space between"
+        required: false
 
 permissions: {}
 
@@ -53,6 +57,14 @@ jobs:
             exit 1
           fi
 
+      - name: Clear the rechecks someone has finished
+        if: inputs.clear
+        env:
+          CLEAR: ${{ inputs.clear }}
+        run: |
+          set -euf
+          for url in $CLEAR; do node scripts/sources/watch.mjs --clear "$url"; done
+
       - name: Check every source
         run: |
           set -o pipefail
@@ -93,6 +105,7 @@ jobs:
       - name: Update the results issue
         env:
           GH_TOKEN: ${{ github.token }}
+          CLEAR: ${{ inputs.clear }}
         run: node scripts/sources/report-issue.mjs watch-report.md
 
       - name: Say that the run failed

@@ -288,6 +288,7 @@ describe("watch run", () => {
     const cleared = clearRecheck({ state: back.state, rechecks: back.rechecks }, url, "2026-12-09");
     expect(cleared.rechecks.rechecks).toEqual([]);
     expect(src(cleared).fingerprint).toBe(src(first).fingerprint);
+    expect(() => clearRecheck({ state: cleared.state, rechecks: cleared.rechecks }, url, "2026-12-09")).toThrow("No open recheck");
   });
 
   it("records figures for older state without raising a recheck", async () => {

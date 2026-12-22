@@ -292,6 +292,7 @@ export async function runWatch({ root = ROOT, fetchPage, now = new Date().toISOS
 
 /** A person rechecked the pages relying on `url`: accept the page as it is now and close the recheck. */
 export function clearRecheck({ state, rechecks }, url, today) {
+  if (!rechecks.rechecks.some((r) => r.url === url)) throw new Error(`No open recheck for ${url}`);
   const s = state.sources[url];
   if (s?.pendingFingerprint) {
     state.sources[url] = { ...s, fingerprint: s.pendingFingerprint, recordedOn: today };
