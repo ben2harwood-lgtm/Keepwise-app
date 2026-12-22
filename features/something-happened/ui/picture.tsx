@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import {
-  changedPicture, CONTACTS, emptyPicture, KINDS, nextPicture, parsePicture, pictureDone, PICTURE_STEPS, removalDate, schoolDate, TALK,
+  changedPicture, CONTACTS, emptyPicture, KINDS, nextPicture, parsePicture, pictureDone, PICTURE_STEPS, removalDate, SCHOOL, schoolDate, TALK,
   type PictureNextId, type PictureRecord, type PictureStep,
 } from "../logic/picture";
 import { CHECK_INS, checkInOn, toggled, YES_NO } from "../logic/shared";
@@ -57,11 +57,16 @@ function What(part: PicturePart) {
       onChange={(pressure) => change({ pressure })} />
     {record.pressure === "yes" && <>
       {callPolice}
-      <p>{COPIED.alone} {COPIED.note}</p>
+      <p>{COPIED.note}</p>
+      <p>{BULLYING.adult}</p>
       <p>{PICTURE.ceop} <Outside href="https://www.ceop.police.uk/ceop-reporting/">CEOP</Outside>.</p>
       <ContactForm id="police" words={CONTACT_WORDS.police} part={part} />
     </>}
-    {record.kind === "sexual" && <p>{PICTURE.trouble}</p>}
+    {record.kind === "sexual" && <>
+      <p>{COPIED.alone}</p>
+      <p>{PICTURE.trouble}</p>
+      <p className={styles.warning}>{PICTURE.passedOn}</p>
+    </>}
   </>;
 }
 
@@ -70,26 +75,31 @@ function Remove(part: PicturePart) {
   const { kind, contacts, down } = record;
   return <>
     {kind !== "other" && warning}
+    {kind === "sexual" && <><p><strong>{PICTURE.dontOpen}</strong></p><p>{COPIED.alone}</p></>}
     {kind === null && <p>Answer the first question in step 2 to see what to do.</p>}
     {kind === "sexual" && <>
       <p>{reportRemove} {COPIED.reportRemove} {COPIED.limits}</p>
       <p>{PICTURE.beside} {COPIED.sit} {PICTURE.fake}</p>
       <p>{COPIED.iwf} <Outside href="https://www.iwf.org.uk/en/uk-report/">IWF public reporting form</Outside>, {COPIED.iwfWhy}</p>
+      <p>{PICTURE.noCopy}</p>
       <p><Outside href="https://takeitdown.ncmec.org/">Take It Down</Outside> {COPIED.takeItDown}</p>
     </>}
-    {kind === "other" && <p>{PICTURE.ask}</p>}
+    {kind === "other" && <p>{record.pressure === "no" ? PICTURE.ask : PICTURE.dontContact}</p>}
     {kind && <>
       <p>{COPIED.button}</p>
       {kind === "other" && <p>{PICTURE.harmful} <Outside href="https://reportharmfulcontent.com/">Report Harmful Content</Outside></p>}
-      {!record.nothingOnline && <ContactForm id="removal" words={CONTACT_WORDS.removal} reference={false} part={part} />}
-      {contacts.removal && !record.nothingOnline && <>
+      {!record.left && <ContactForm id="removal" words={CONTACT_WORDS.removal} reference={false} part={part} />}
+      {contacts.removal && !record.left && <>
         {kind === "sexual" && down === null && <p>{PICTURE.time} {COPIED.locker}</p>}
         <Due label="Check again on" on={removalDate(record)} context="Check again" />
         <Choice legend="Is it down?" options={["none", ...YES_NO] as const} words={DOWN_WORDS} value={down ?? "none"}
           onChange={(next) => change({ down: next === "none" ? null : next })} />
         {down === "no" && <p>{PICTURE.again}</p>}
       </>}
-      <Tick checked={record.nothingOnline} onChange={() => change({ nothingOnline: !record.nothingOnline })}>There’s nothing online to report.</Tick>
+      <Tick checked={record.left} onChange={() => change({ left: !record.left })}>
+        We’ve done what we can for now, there’s nothing online to report, or my child doesn’t want to report it.
+      </Tick>
+      {record.left && <p>{PICTURE.leave}</p>}
     </>}
   </>;
 }
@@ -99,10 +109,10 @@ function School(part: PicturePart) {
   const { contacts } = record;
   const review = schoolDate(record);
   return <>
-    <Choice legend="Is anyone from your child’s school involved?" options={YES_NO} words={PICTURE_SCHOOL_WORDS} value={record.school}
+    <Choice legend="Is anyone from your child’s school involved?" options={SCHOOL} words={PICTURE_SCHOOL_WORDS} value={record.school}
       onChange={(school) => change({ school })} />
+    {(record.school === "yes" || record.school === "later") && <p>{PICTURE.agree}</p>}
     {record.school === "yes" && <>
-      <p>{PICTURE.agree}</p>
       <p>Call the school and {COPIED.schoolWho}</p>
       <p>{COPIED.schoolAsk}</p>
       <p>{PICTURE.staff}</p>
@@ -114,9 +124,10 @@ function School(part: PicturePart) {
         {review?.from === "us" && <p>{PICTURE.ourReview}</p>}
         <Due label="Go back to the school on" on={review?.on ?? null} context="Go back to the school" />
       </>}
-      <Tick checked={record.schoolDone} onChange={() => change({ schoolDone: !record.schoolDone })}>The school part is finished.</Tick>
       <p>{PICTURE.bullying}</p>
     </>}
+    {(record.school === "yes" || record.school === "later") && <Tick checked={record.schoolDone}
+      onChange={() => change({ schoolDone: !record.schoolDone })}>The school part is finished.</Tick>}
   </>;
 }
 
@@ -147,7 +158,7 @@ function rows(record: PictureRecord, today: string): Row[] {
 }
 
 export const picture: Plan<PictureRecord, PictureStep, PictureNextId> = {
-  problem: "picture", parse: parsePicture, empty: emptyPicture, changed: changedPicture, danger: BULLYING_COPIED.danger, notThis: PICTURE.notThis,
+  problem: "picture", parse: parsePicture, empty: emptyPicture, changed: changedPicture, danger: BULLYING_COPIED.danger, notThis: PICTURE.notThis, keepNote: PICTURE.keepNote,
   begin: (startedOn) => ({ startedOn }),
   steps: PICTURE_STEPS, stepWords: PICTURE_STEP_WORDS, done: pictureDone, next: nextPicture, nextWords: PICTURE_NEXT,
   actions: { police: callPolice, child: warning },

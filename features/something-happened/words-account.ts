@@ -19,6 +19,7 @@ export const ACCOUNT = {
   homeHours: "These lines are free, and open day and night unless they say otherwise.",
   helpers: "Anyone who messages offering to get an account back for you is very likely a scammer, even if other people say it worked.",
   noDate: "Ask when you'll hear back. If the service gives you a day, put it here.",
+  emailGone: "Change the email address on every account that used it, starting with your bank.",
   lost: "Make a new account and tell your contacts. If the lost one was an email account, give your new address to your bank, your phone network and anyone else who used it.",
   report: "Hacking is a crime, so you can report it even if no money has gone. You don't have to.",
   child: "Do these together. Thank them for telling you, and don't take the device away as a punishment, so they tell you next time.",
@@ -52,7 +53,7 @@ export const OTHERS_WORDS: Record<AccountRecord["others"][number], string> = {
 };
 export const ACCOUNT_PEOPLE = { me: "Mine", adult: "Another adult’s", child: "A child’s" } as const;
 export const EMAIL_CHECK = "Check your email account for forwarding rules or filters you didn't set up. They can send your messages to someone else. Write down what you find, then delete them.";
-export const EMAIL_WORDS = { done: "Yes, and nobody else can use it", cant: "No, I can't get into it" } as const;
+export const EMAIL_WORDS = { done: "Yes, and nobody else can use it", cant: "No, I can't get into it", gone: "The service says it can't give it back" } as const;
 export const WARN = "Tell people who know the account not to trust messages from it for now, especially ones asking for money or a code.";
 
 export const ACCOUNT_STEP_WORDS: Record<AccountStep, { title: string; done: string }> = {

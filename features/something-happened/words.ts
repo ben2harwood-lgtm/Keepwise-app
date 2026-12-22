@@ -84,7 +84,7 @@ export const START = {
   question: "What happened?",
   money: { title: "Money was sent to a scammer", text: "Or a payment was made that nobody here agreed to. Your bank needs a call first." },
   bullying: { title: "A child is being bullied online", text: "What to do today, what to ask the school, and when to go back to them." },
-  picture: { title: "A picture of a child is being shared", text: "Nude, fake or embarrassing. Who to tell, how to get it taken down, and what to say to your child." },
+  picture: { title: "A picture of a child is being shared", text: "Nude, fake or embarrassing. Who to tell, how to ask for it to be taken down, and what to say to your child." },
   account: { title: "Someone got into an account", text: "Email, games, social media or shopping. How to take it back and lock them out." },
   intimate: "Blackmail or threats, or an intimate image of an adult?",
   worried: "Worried an adult is grooming a child, or anything else that feels unsafe?",

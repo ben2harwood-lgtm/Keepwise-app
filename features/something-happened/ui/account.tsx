@@ -61,6 +61,7 @@ function Access(part: AccountPart) {
     <p>{EMAIL_CHECK}</p>
     <Choice legend="Have you checked your email account?" options={EMAIL} words={EMAIL_WORDS} value={record.email} onChange={(email) => change({ email })} />
     {record.email === "cant" && access !== "out" && <p className={styles.lead}>{COPIED.recovery}</p>}
+    {record.email === "gone" && <p className={styles.lead}>{ACCOUNT.emailGone}</p>}
     <Choice legend="Can you still sign in?" options={ACCESS} words={ACCESS_WORDS} value={access} onChange={(next) => change({ access: next })} />
     {access === "out" && <>
       <p className={styles.lead}>{COPIED.recovery}</p>

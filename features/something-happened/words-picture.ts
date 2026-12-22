@@ -28,20 +28,26 @@ export const PICTURE_COPIED = {
 /** New wording, not yet read by Ben. */
 export const PICTURE = {
   notThis: "Is someone blackmailing your child, or asking for money or more pictures? Use the emergency signpost instead.",
+  keepNote: "This includes your answer about whether the picture is nude or sexual. Don't keep it on a device your child, or the person who shared it, can use.",
   look: "You don't need to see the picture to answer. Your child can tell you.",
-  trouble: "Worried your child will be in trouble for taking or sending it? Police forces are told to put children's safety first, and most of these cases aren't taken further.",
+  trouble: "Worried your child will be in trouble for taking or sending a picture of themselves? The law is there to protect children, and the NSPCC says they're very unlikely to be prosecuted. The police decide each case.",
+  passedOn: "Has your child passed on someone else's picture? Tell them to stop sharing it. Leave the picture where it is and call the police on 101 for advice. This is more serious, but they still need your support.",
+  dontOpen: "Don't open or search for the picture to do this. If you'd have to open it, report the account instead, or leave this part. You don't need to check for yourself whether it's down.",
+  dontContact: "Don't contact the person who shared it. Tell the police who they are.",
+  leave: "You can come back to this at any time.",
+  noCopy: "Has your child got no link or copy? They can still tell the police or the school.",
   ceop: "If an adult may be involved, you can also report to",
   beside: "This is for your child to do, because it's their picture. Offer to sit beside them.",
-  fake: "It works for fake pictures too.",
+  fake: "You can use Report Remove for fake pictures too.",
   time: "Childline says most pictures come down within one working day, but it can take longer. We suggest checking after three days.",
   ask: "If you know who posted it, and it feels safe, ask them to take it down. If it was another pupil, leave that to the school.",
   harmful: "If the app says no or doesn't answer, Report Harmful Content has advice on what to do next. It might not reply.",
 
   ourReview: "The school hasn't given a day, so we've suggested a week after you told them. Ask the school for its own day.",
   again: "It can be reported again at any time. Report the new post in the app too. When you've done that, change the date above and choose “We don't know yet”.",
-  agree: "Talk to your child first about who at school will know. If they aren't safe, you may need to tell the school even if they don't want you to.",
+  agree: "Talk to your child first about who at school will know. If they aren't safe, you may need to tell the school even if they don't want you to. If they say no and they're safe, ask what worries them and who they'd be happy to tell. You can call the NSPCC for advice first.",
   bullying: "Is the school not doing enough? Go back and choose “A child is being bullied online” to see how to complain.",
-  staff: "If someone who works at the school is involved, don't go to that person. Tell the head teacher. If it's the head teacher, tell the police.",
+  staff: "If someone who works at the school is involved, don't speak to that person about it. If the picture is sexual, or there are threats, call the police on 101 first. Otherwise tell the head teacher. If it's the head teacher, tell the chair of governors, the council or the police.",
   childline: "Your child can talk to Childline free, any time, on 0800 1111.",
 } as const;
 
@@ -56,18 +62,19 @@ export const KIND_WORDS: Record<NonNullable<PictureRecord["kind"]>, string> = {
 export const PRESSURE_WORDS = { yes: "Yes, or I'm not sure", no: "No, none of these" } as const;
 export const PRESSURES = [
   "Threats, or asking for money or more pictures",
-  "A nude or sexual picture shared to hurt or humiliate them",
+  "A nude or sexual picture passed on without your child's agreement",
   "Pressure to send it, or to meet",
+  "A nude or sexual picture of a child under 13",
   "An adult, or someone your child only knows online",
 ] as const;
 export const DOWN_WORDS = { none: "We don't know yet", yes: "Yes, it's down", no: "No, or it's come back" } as const;
-export const PICTURE_SCHOOL_WORDS = { yes: "Yes, or my child is worried about going in", no: "No" } as const;
+export const PICTURE_SCHOOL_WORDS = { yes: "Yes, or I'm not sure", later: "My child doesn't want the school to know yet", no: "No" } as const;
 
 const done = "Marked complete by you";
 export const PICTURE_STEP_WORDS: Record<PictureStep, { title: string; done: string }> = {
   child: { title: "Stay with your child", done },
   what: { title: "Say what's happened", done },
-  remove: { title: "Get it taken down", done },
+  remove: { title: "Ask for it to be taken down", done },
   school: { title: "Tell the school", done },
   after: { title: "Look after your child", done },
 };
@@ -76,11 +83,12 @@ export const PICTURE_NEXT: Record<PictureNextId, { title: string; text: string }
   child: { title: "Stay with your child", text: "They come first. Everything else can wait a few minutes." },
   what: { title: "Say what's happened", text: "Two questions, so we show you the right people to tell." },
   police: { title: "Tell the police", text: "Do this today." },
-  remove: { title: "Get it taken down", text: "Start with your child beside you." },
-  "check-removal": { title: "Check whether it's down", text: "Ask your child to look for a reply. Don't search for the picture yourself. Then say what you find in step 3." },
-  "still-up": { title: "Report it again", text: "Step 3 shows how." },
+  remove: { title: "Ask for it to be taken down", text: "Start with your child beside you." },
+  "check-removal": { title: "Check whether it's down", text: "Ask your child to look for a reply. Don't search for the picture yourself. Then say what you know in step 3. If there's no way to tell, tick the last box there." },
+  "still-up": { title: "Report it again", text: "Step 3 shows how. If you've done what you can, tick the last box there." },
   "school-who": { title: "Is anyone from school involved?", text: "Your answer sets the next steps." },
-  school: { title: "Tell the school", text: "Ask for the safeguarding or child-protection lead today." },
+  school: { title: "Tell the school", text: "Talk to your child first. Then ask for the safeguarding or child-protection lead." },
+  "school-later": { title: "Ask again about telling the school", text: "See how your child feels about it now. Then change your answer in step 4, or tick that part as finished." },
   "wait-removal": { title: "Give it time to come down", text: "Look for a reply on the day below." },
   "wait-school": { title: "Give the school until this day", text: "If anything new happens, tell the school straight away. If there are threats or you're worried about abuse, don't wait. Go back to step 2." },
   "review-school": { title: "Go back to the school", text: "Ask what's been done. Then tick that part as finished in step 4, or put in the next day you agree." },
@@ -101,6 +109,8 @@ export const PICTURE_CHECK_INS: Record<CheckIn, string> = {
 };
 
 export const PICTURE_SOURCES = [
+  ["NSPCC: sending nudes and sexting", "https://www.nspcc.org.uk/keeping-children-safe/online-safety/sexting-sending-nudes/"],
+  ["College of Policing: nude images of young people", "https://www.app.college.police.uk/guidance/responding-taking-or-sharing-nude-and-semi-nude-images-young-people"],
   ["Childline: Report Remove", "https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/"],
   ["Childline: after your report", "https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/after-your-report/"],
   ["CEOP Education: questions parents ask about nude selfies", "https://ceopeducation.co.uk/parents/articles/7-questions-parents-ask-about-nude-selfies"],

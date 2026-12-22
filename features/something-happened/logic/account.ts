@@ -3,7 +3,7 @@ import { CHECK_INS, checkInOn, NATIONS, PEOPLE, validContact, YES_NO, type Check
 
 /** Someone else has got into an account. Never keeps which account, a username, an email address or a password. */
 export const ACCESS = ["in", "out", "back", "lost"] as const;
-export const EMAIL = ["done", "cant"] as const;
+export const EMAIL = ["done", "cant", "gone"] as const;
 export const LOCK = ["password", "signout"] as const;
 export const OTHERS = ["details", "same", "twostep", "devices"] as const;
 export const CONTACTS = ["bank", "recovery", "report"] as const;
@@ -96,7 +96,7 @@ export function accountDone(record: AccountRecord, step: AccountStep): boolean {
   switch (step) {
     case "money": return record.money === "no" || record.contacts.bank !== undefined;
     case "access": return record.access === "lost" ? record.email !== null
-      : record.email === "done" && (record.access === "in" || record.access === "back") && record.lock.length === LOCK.length;
+      : (record.email === "done" || record.email === "gone") && (record.access === "in" || record.access === "back") && record.lock.length === LOCK.length;
     case "others": return record.others.length === OTHERS.length;
     case "report": return record.warned && (record.noReport || record.contacts.report !== undefined);
     case "after": return LOOK_BACK.every((id) => record.checkIns.includes(id));

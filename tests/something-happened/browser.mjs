@@ -274,12 +274,12 @@ await Promise.all([
     ok('picture: the police come first', await p.locator('#next-picture').innerText() === 'Tell the police');
     await shot('picture-2');
     await p.getByLabel('No, none of these').and(p.locator('#picture-what input')).check();
-    await step(/Get it taken down/);
+    await step(/Ask for it to be taken down/);
     await p.getByRole('button', { name: "It's been reported" }).click();
     ok('picture: a day to check', (await p.locator('#picture-remove').innerText()).includes('Thursday 14 January 2027'));
     await shot('picture-3');
     await step(/Tell the school/);
-    await p.getByLabel(/Yes, or my child is worried/).check();
+    await p.locator('#picture-school').getByLabel("Yes, or I'm not sure").check();
     await shot('picture-4');
     await step(/Look after your child/);
     ok('picture: no sideways scroll', await p.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 0);

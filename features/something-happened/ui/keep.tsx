@@ -94,8 +94,8 @@ export function useKept<R>(slot: Slot<R>, record: R, finished: boolean, today: s
   };
 }
 
-export function KeepPanel<Step extends string>({ problem, kept, started, finished, prints, title, waiting, onOpen, onClear }: {
-  problem: Problem; kept: ReturnType<typeof useKept>; started: boolean; finished: boolean; prints: boolean; title: string;
+export function KeepPanel<Step extends string>({ problem, keepNote, kept, started, finished, prints, title, waiting, onOpen, onClear }: {
+  problem: Problem; keepNote?: string; kept: ReturnType<typeof useKept>; started: boolean; finished: boolean; prints: boolean; title: string;
   /** Steps with something typed that hasn’t been added yet, with their numbers. */
   waiting: readonly { step: Step; number: number }[]; onOpen: (step: Step) => void; onClear: () => void;
 }) {
@@ -127,7 +127,7 @@ export function KeepPanel<Step extends string>({ problem, kept, started, finishe
     {state === "off" && !started && <p>{NEW.keepLater}</p>}
     {state === "off" && started && <>
       <p>{NEW.keepShort}</p>
-      <p className={styles.warning}>{NEW.keepWho}</p>
+      <p className={styles.warning}>{NEW.keepWho}{keepNote && ` ${keepNote}`}</p>
       <button type="button" className="button button-primary" onClick={() => { kept.keep(); heading.current?.focus(); }}>Keep this on this device</button>
       <details className={styles.more}>
         <summary>How it’s kept, and when it’s deleted</summary>

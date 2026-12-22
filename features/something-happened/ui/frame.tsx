@@ -114,7 +114,7 @@ export function Path<R extends object, Step extends string, Id extends string>({
       })}
     </ol>
 
-    <KeepPanel problem={problem} kept={kept} started={started} finished={finished} prints={prints} title={keepTitle} waiting={waiting} onOpen={go} onClear={() => {
+    <KeepPanel problem={problem} keepNote={plan.keepNote} kept={kept} started={started} finished={finished} prints={prints} title={keepTitle} waiting={waiting} onOpen={go} onClear={() => {
       update(null);
       setClears((count) => count + 1);
       setOpen(steps[0]);

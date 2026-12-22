@@ -18,6 +18,8 @@ export type Plan<R, Step extends string, Id extends string> = Slot<R> & {
   danger: string;
   /** The line that sends an adult with a more urgent problem to the emergency page. */
   notThis: string;
+  /** Anything more to know before keeping this kind of record. */
+  keepNote?: string;
   steps: readonly Step[];
   stepWords: Record<Step, { title: string; done: string }>;
   bodies: Record<Step, (part: Part<R>) => ReactElement>;

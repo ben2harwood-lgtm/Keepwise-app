@@ -159,7 +159,18 @@ describe("a shared picture: what to do next", () => {
     expect(id({ ...reported, down: "no" }, "2027-01-14")).toBe("still-up");
     expect(id({ ...reported, contacts: { removal: on("2027-01-14") } }, "2027-01-15")).toBe("wait-removal");
     expect(id({ ...reported, down: "yes" }, "2027-01-15")).toBe("check-in");
-    expect(id({ ...reported, contacts: {}, nothingOnline: true }, "2027-01-11")).toBe("check-in");
+    expect(id({ ...reported, contacts: {}, left: true }, "2027-01-11")).toBe("check-in");
+  });
+  it("never lets an unanswered online report hold up the school or a check-in", () => {
+    expect(id({ ...reported, school: null }, "2027-02-11")).toBe("school-who");
+    expect(id({ ...reported, down: "no", school: "yes" }, "2027-02-11")).toBe("school");
+    expect(id({ ...reported, down: "no", left: true }, "2027-01-20")).toBe("check-in");
+  });
+  it("waits for a child who doesn't want the school to know, and asks again", () => {
+    const later: PictureRecord = { ...reported, down: "yes", school: "later", checkIns: ["today", "week"] };
+    expect(id({ ...later, checkIns: ["today"] }, "2027-01-12")).toBe("check-in");
+    expect(nextPicture({ ...later, checkIns: ["today", "week", "month"] }, "2027-02-11")).toMatchObject({ id: "school-later", step: "school" });
+    expect(id({ ...later, checkIns: ["today", "week", "month"], schoolDone: true }, "2027-02-11")).toBe("finished");
   });
   it("follows the school up on its own day, or after a week", () => {
     const told: PictureRecord = { ...reported, down: "yes", school: "yes", checkIns: ["today", "week", "month"] };

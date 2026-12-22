@@ -169,6 +169,12 @@ describe("wording", () => {
     const ui = read("features/something-happened/ui/picture.tsx");
     for (const step of ["function Child(", "function Remove("]) expect(ui.slice(ui.indexOf(step), ui.indexOf("\n}", ui.indexOf(step)))).toContain("warning}");
   });
+  it("says to leave a sexual picture alone whatever else is happening, and never to confront someone making threats", () => {
+    const ui = read("features/something-happened/ui/picture.tsx");
+    expect(ui).toMatch(/record\.kind === "sexual" && <>\s*<p>\{COPIED\.alone\}/);
+    expect(ui).toMatch(/kind === "sexual" && <><p><strong>\{PICTURE\.dontOpen\}/);
+    expect(ui).toContain('record.pressure === "no" ? PICTURE.ask : PICTURE.dontContact');
+  });
   it("never asks anyone to keep a picture without the under-18 warning first", () => {
     for (const file of ["money", "bullying"]) {
       const ui = read(`features/something-happened/ui/${file}.tsx`);
