@@ -3,7 +3,7 @@
   "order": 3,
   "shelf": "parenting-approaches",
   "question": "Do parental controls and parenting programmes work?",
-  "appliesTo": "Parents of children and teenagers. The research is international.",
+  "appliesTo": "Parents of children and teenagers. The research is international, and the review of parental controls covers studies found by a search in March 2021.",
   "answers": [
     {
       "heading": "Do parental control tools work?",
@@ -19,7 +19,7 @@
       "heading": "Do programmes for parents help?",
       "certainty": "mixed",
       "why": "A few trials, with results that varied a lot, and different effects on different outcomes.",
-      "text": "Some measures of parents' knowledge or skills improved and others didn't change clearly. Children's screen time was lower than in comparison families. The particular cyberbullying measures studied didn't show a clear change.",
+      "text": "Some measures of parents' knowledge or skills improved and others didn't change clearly. Pooling five trials, children's screen time was lower on average than in comparison families, but results varied a lot between trials. The particular cyberbullying measures studied didn't show a clear change.",
       "claims": [
         "zgambo-knowledge",
         "zgambo-screen-time",
@@ -28,7 +28,7 @@
     }
   ],
   "uncertainty": "Less screen time isn't the same as fewer harmful experiences. Few studies measure outcomes such as bullying or unwanted contact.",
-  "implication": "Set up the controls on each device and app, explain why, and keep talking, so your child knows they can come to you.",
+  "implication": "If you use controls, set them up with your child, explain why, and keep talking. The research suggests controls on their own aren't enough, but it hasn't tested this combination.",
   "evidence": [
     {
       "claims": [
@@ -46,7 +46,7 @@
   ],
   "wedDo": {
     "text": "Use the controls on every device and app together with your child, and make it easy for them to tell you when something goes wrong.",
-    "why": "Parents in the research valued controls more as part of a wider approach, and the review found little support for controls on their own."
+    "why": "Parents in the research valued controls more as part of a wider approach, and the review found little support for controls on their own. No study here tested this exact approach, so it is our suggestion."
   },
   "changeMind": "Trials that measure harmful experiences, not just minutes, and compare controls with and without regular family conversations.",
   "links": [],
