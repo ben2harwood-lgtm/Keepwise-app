@@ -165,7 +165,7 @@ describe("/first-hour step 4 (F2)", () => {
   it("starts the screenshot advice with the image condition", () => {
     const items = page.querySelector("#evidence").querySelectorAll("li").map(text);
     const advice = items.find((li: string) => /screenshot the messages/i.test(li))!;
-    expect(advice).toMatch(/^Only if no image is visible, and never an image of anyone under 18:/);
+    expect(advice).toMatch(/^Only if no image or video is visible, and never an image or video of anyone under 18:/);
   });
   it("keeps the approved 159 wording untouched", () => {
     const bank = text(page.querySelector("#bank"));

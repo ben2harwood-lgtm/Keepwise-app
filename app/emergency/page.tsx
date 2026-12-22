@@ -121,7 +121,7 @@ export default function EmergencyPage() {
               <h2 id="child-threatened-title" className={styles.crisisTitle}>
                 If your child is being threatened or blackmailed
               </h2>
-              <p className={styles.crisisLede}>For example, someone is threatening to share a nude or intimate image unless your child pays or sends more. Take these steps in order.</p>
+              <p className={styles.crisisLede}>For example, someone is threatening to share a nude or intimate image or video unless your child pays or sends more. Take these steps in order.</p>
               <ol className={styles.steps}>
                 <li><strong>If anyone is in immediate danger or someone is threatening violence, call <Tel n="999" /> now.</strong></li>
                 <li>If there is no immediate danger, report the blackmail to police on <Tel n="101" /> now. You can report the threat even if you have never seen the image.</li>

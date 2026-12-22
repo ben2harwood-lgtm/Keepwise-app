@@ -13074,7 +13074,7 @@
     },
     {
       "id": "CLM-2103",
-      "wording": "For example, someone is threatening to share a nude or intimate image unless your child pays or sends more. Take these steps in order.",
+      "wording": "For example, someone is threatening to share a nude or intimate image or video unless your child pays or sends more. Take these steps in order.",
       "sources": ["app/emergency/page.tsx"],
       "surfaces": ["/emergency"],
       "kind": "boundary",
@@ -13086,7 +13086,7 @@
     },
     {
       "id": "CLM-2112",
-      "wording": "Only if no image is visible, and never an image of anyone under 18:",
+      "wording": "Only if no image or video is visible, and never an image or video of anyone under 18:",
       "sources": ["app/first-hour/page.tsx"],
       "surfaces": ["/first-hour"],
       "kind": "boundary",

@@ -154,7 +154,7 @@ export default function FirstHourPage() {
               {/* Red-team F2: the condition comes first so a stressed reader sees it before "screenshot".
                   Dark until approved (lib/crisis-route.ts); the current approved line shows until then. */}
               {crisisRouteEnabled() ? (
-                <li><strong>Only if no image is visible, and never an image of anyone under 18:</strong> screenshot the messages, the profile and any website address.</li>
+                <li><strong>Only if no image or video is visible, and never an image or video of anyone under 18:</strong> screenshot the messages, the profile and any website address.</li>
               ) : (
                 <li><strong>Only if no image is visible:</strong> Screenshot the messages, the profile and any website address.</li>
               )}
