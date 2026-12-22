@@ -108,11 +108,11 @@ it("applies the same sharing and read decision in both real views, including a p
   expect(render()).toContain("household-question");
 });
 
-it("rejects r0m in the actual build and walk, and closes account paths and sales", async () => {
-  vi.stubEnv("KEEPWISE_RELEASE","r0m");
+it("rejects an unknown release in the actual build and walk, and closes account paths and sales", async () => {
+  vi.stubEnv("KEEPWISE_RELEASE","r0x");
   expect(salesShown()).toBe(false);
   expect(servedPath("/library/household")).toBeUndefined();
-  expect(() => releaseWalk("r0m",{},{})).toThrow(/explicit r0 or r1/);
+  expect(() => releaseWalk("r0x",{},{})).toThrow(/explicit r0, r0m or r1/);
   const config = (await import("../../next.config.mjs")).default;
   await expect(config("phase-test")).rejects.toThrow(/Unsupported KEEPWISE_RELEASE/);
 });

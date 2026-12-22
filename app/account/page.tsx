@@ -7,11 +7,12 @@ import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
 import { getAdultSession } from "../../lib/auth/session";
 import { getDb } from "../../lib/db";
+import { foundingEnds, giftCoversAccess } from "../../lib/billing/founding";
 import { START_NOW_FIELD, SUBSCRIPTION_BILLING_READY, upgradeStartWording } from "../../lib/checkout";
 import { accountPurchases, refundEligible, type AccountPurchase } from "../../lib/billing/account";
 import { localBillingRequest, localBillingUrl } from "../../lib/billing/local";
+import { salesShown, servedPath } from "../../lib/release";
 import { brand } from "../../lib/brand";
-import { servedPath } from "../../lib/release";
 import { isStoreApp } from "../../lib/store-app";
 import { membershipState, refundDeadline, refundMessage, renewalMarker, unpaidMessage, type MembershipState } from "../../lib/billing/membership-state";
 import { MONTHLY_BILLING } from "../../lib/offer";
@@ -20,7 +21,7 @@ import { gbp, gbpPence, plans } from "../../lib/pricing";
 import { followingRenewal } from "../../lib/billing/subscription";
 import { upgradeAvailable, upgradeQuote } from "../../lib/billing/upgrade";
 import { stripeConfig } from "../../lib/billing/fulfilment";
-import { memberSubscription, needsEndNowCheck, ukDay, paymentRefund, endNowProgress, type MemberSubscription } from "../../lib/billing/membership-account";
+import { memberSubscription, needsEndNowCheck, settledAtStripe, ukDay, paymentRefund, endNowProgress, type MemberSubscription } from "../../lib/billing/membership-account";
 import { ScheduledDeletion } from "./ScheduledDeletion";
 import { deletionState } from "../../lib/account-erasure";
 import { BrowserPrivacy } from "./BrowserPrivacy";
@@ -65,8 +66,8 @@ function Membership({ sub, state, progress, canUpgrade, queued, storeApp }: {
     </>}
     {renews && <p data-kw-commitment>{state.message} {plans[sub.plan].interval === "month" ? MONTHLY_REMINDERS : YEARLY_REMINDERS}</p>}
     {renews && sub.plan === "family-month" && <p>{MONTHLY_BILLING}</p>}
-    {renews && canUpgrade && !storeApp && <Upgrade sub={sub} now={now} />}
-    {!queued && state.control && (!storeApp || state.control.value === "cancel") && <form action="/api/account/membership" method="post">
+    {renews && canUpgrade && !storeApp && salesShown() && <Upgrade sub={sub} now={now} />}
+    {!queued && state.control && ((!storeApp && salesShown()) || state.control.value === "cancel") && <form action="/api/account/membership" method="post">
       <input type="hidden" name="action" value={state.control.value} />
       <button className="button button-secondary" type="submit">{state.control.label}</button>
     </form>}
@@ -113,17 +114,25 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
   const accountDb = deletion && getDb();
   const queue = accountDb ? await deletionState(accountDb, session.user.id).catch(() => null) : null;
   let progress: EndProgress = null;
+  // False when Stripe could not be asked. Our own record may then be a step behind, so nothing is confirmed.
+  let settled = true;
   try {
     const db = getDb(); if (!db) throw new Error("unavailable");
     [purchases, membership] = await Promise.all([accountPurchases(db, session.user), memberSubscription(db, session.user)]);
     if (membership && needsEndNowCheck(membership, searchParams?.result)) {
       const config = stripeConfig();
       if (config) progress = await endNowProgress(config, membership);
+    } else if (membership && searchParams?.result) {
+      const config = stripeConfig();
+      if (config) membership = await settledAtStripe(config, membership, searchParams.result).catch(() => { settled = false; return membership; });
     }
   }
   catch { unavailable = true; }
   // Any browser of this adult still registered in a shared household: always leavable, live or paused.
   let browsers = 0;
+  // A Founding Families grant is free and invited, and is shown in its own words, never as a gift or a purchase.
+  let founding: string | null = null;
+  if (session.user.viaGift) { const db = getDb(); if (db) founding = await foundingEnds(db, session.user.id).catch(() => null); }
   if (syncDisclosed()) { const db = getDb(); if (db) browsers = await householdBrowsers(db, session.user.id).catch(() => -1); }
   const local = Boolean(localBillingUrl());
   const purchase = purchases.find(p => membership ? p.id === membership.intentId : p.tier === "system");
@@ -135,14 +144,14 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
   // A redirect can be replayed or arrive before the billing webhook. Confirm against this adult's records.
   const result = searchParams?.result;
   const renewable = own.control && membership?.status !== "incomplete" ? membership : null;
-  const confirmed = !unavailable && (
+  const confirmed = !unavailable && settled && (
     (result === "left" && browsers === 0) ||
     (result === "cancelled" && renewable?.cancelAtPeriodEnd === true) ||
     (result === "resumed" && renewable?.cancelAtPeriodEnd === false) ||
     (result === "refunded" && own.source === "automatic" && own.kind === "refunded")
   );
   const messages: Record<string, string> = {
-    cancelled: own.kind === "cancelling" && !storeApp
+    cancelled: own.kind === "cancelling" && !storeApp && salesShown()
       ? "Done. Your membership will not renew. It stays open until the end of the period you have paid for, and you can undo this until then."
       : "Done. Your automatic renewal is off.",
     resumed: own.kind === "active" ? "Done. Your membership will renew as before." : "Done. Your automatic renewal is on.",
@@ -167,21 +176,22 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
     {(unavailable || result === "held" || unconfirmed || (result === "ended" && !progress)) && <p role="status">We could not confirm this request. No success is recorded here. Reload your account before trying again.</p>}
     <div className={styles.actions}>
       <p><Link href="/library">{state.kind === "waiting" && state.source !== "covered" ? "Check your confirmation" : "Open your membership"}</Link></p>
-      {SUBSCRIPTION_BILLING_READY && <p data-kw-buy><Link href="/gift">Give a membership or use a gift code</Link></p>}
+      {SUBSCRIPTION_BILLING_READY && salesShown() && <p data-kw-buy><Link href="/gift">Give a membership or use a gift code</Link></p>}
       <p><Link href="/library/emails">Choose your emails</Link></p>
     </div>
     {membership && <Membership sub={membership} state={own} progress={progress} storeApp={storeApp}
       queued={!!queue?.due} canUpgrade={!queue?.due && !unavailable && !session.user.viaHousehold && session.user.isCurrent && session.user.hasPaidPurchase && searchParams?.result !== "upgrading"} />}
-    {session.user.viaGift && session.user.accessEndsAt &&
+    {founding && <p>Your free Founding Families year runs until {ukDay(founding)}. It ends by itself and never charges you.</p>}
+    {session.user.viaGift && session.user.accessEndsAt && giftCoversAccess(session.user.accessEndsAt, founding) &&
       <p>Your gift covers library access until {ukDay(session.user.accessEndsAt)}. It does not renew.</p>}
     {!unavailable && state.kind === "unpaid" && !membership && !purchases.some(p => p.tier === "gift" && p.paid_at) && <p>{unpaidMessage()}
-      {purchases.length === 0 && <span data-kw-buy> <Link href="/checkout/system">See the membership</Link>.</span>}</p>}
+      {purchases.length === 0 && salesShown() && <span data-kw-buy> <Link href="/checkout/system">See the membership</Link>.</span>}</p>}
     {await Promise.all(purchases.map(async purchase => {
       if (purchase.tier === "gift") return <article className="card" key={purchase.id} data-kw-buy={purchase.paid_at ? undefined : true}>
         <h2>Gift membership</h2>
         <p>{gbp(purchase.amount_pence / 100)} · {purchase.refunded ? "Refunded" : purchase.paid_at ? "Paid" : "Payment not confirmed"}</p>
         {purchase.paid_at && <p><Link href={`/account/receipt?purchase=${purchase.id}`}>View and print receipt</Link></p>}
-        {SUBSCRIPTION_BILLING_READY && !purchase.refunded && <Link data-kw-buy href="/gift">Manage your gifts</Link>}
+        {SUBSCRIPTION_BILLING_READY && salesShown() && !purchase.refunded && <Link data-kw-buy href="/gift">Manage your gifts</Link>}
       </article>;
       let status = purchase.refunded ? "confirmed" : "none";
       let refundUnavailable = false;
@@ -223,7 +233,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
     <section className="kw-glass">
       <h2>Privacy controls</h2>
       <h3>Account download</h3>
-      <p><a href="/api/account/export">Download account and purchase details</a> (JSON). The file includes your email, purchases, subscriptions, invoice payments and refunds. Amounts are in pence.</p>
+      <p><a href="/api/account/export">Download account and purchase details</a> (JSON). The file includes your email, purchases, subscriptions, invoice payments and refunds. Amounts are in pence. If you have used a Founding Families invitation, it also includes your free-year record.</p>
       <h3>First Phone on this browser</h3>
       <p>Signing out leaves saved plans and progress in this browser. Anyone using the same browser profile may see them. Remove downloaded copies separately.</p>
       <p>Your household answers and plan stay in your browser. <Link href="/plan">Open your plan</Link> to download or clear your answers. Keep a copy before clearing browser data. On a shared browser, check whose answers are saved before downloading or clearing them.</p>

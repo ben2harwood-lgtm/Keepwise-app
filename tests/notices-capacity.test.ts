@@ -45,7 +45,7 @@ function ledger(holdDelivery?: string) {
         case "kwn_due_acks": return { data: [] };
         case "kwn_due_confirmations": return { data: due.bought.filter(r => !accepted.has("purchase_confirmation/" + r.key)) };
         case "kwn_due_renewals":
-          expect(args).toMatchObject({ early_days: 30, late_days: 7, monthly_gap_days: 175 });
+          expect(args).toEqual({ at: expect.any(String), early_days: 30, late_days: 7 });
           return { data: due.renewals.filter(r => !accepted.has(r.kind + "/" + r.key)) };
         case "kwn_due_cooling_off":
           expect(args.within_days).toBe(400);

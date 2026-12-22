@@ -74,6 +74,7 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 
 | PR / branch | Lane | Builder | Tier | What |
 | --- | --- | --- | --- | --- |
+| `claude/founding-families-grants` (PR 328) | Team 2 Money, account and legal / Team 1 Gate and release | Codex (repair) | 2 | Return invitees to the founding form after sign-in, count founding cover in account retention and keep member navigation visible in r0m |
 | PR 312 (`claude/check-anything-links-fix`) | Team 5 Check anything | Codex | 2 | Keep browser-only checks out of the Cloudflare worker. Preview stays closed. Independent review required. |
 | `astra/kw-app-a2` | Team 13 Store apps / Gate and release / Content | Codex | 1 | A2 in-app website layout, Learn, course styling and bundled Home navigation |
 | `claude/kw-redteam-infra` (PR 330) | Team 1 Gate and release | Codex (repair) | 2 | Bound per-IP request history, test recovery after rejected retries and exempt the signed email delivery webhook |

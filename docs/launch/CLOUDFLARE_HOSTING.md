@@ -2,6 +2,7 @@
 
 Same pattern as JobGuard (`docs/operations/cloudflare-hosting.md` in that repo). Keepwise no longer deploys to Vercel (Ben, 25 Nov 2026): `deploy.sh` and `.vercelignore` are gone. Roll back by restoring the previous Worker version under the Worker's Deployments tab (or `wrangler rollback`).
 
+- Set `KEEPWISE_RELEASE` (`r0`, `r0m` or `r1`) for every production build. Without it the build stops.
 - Build: `npm run build:cloudflare` (OpenNext 1.20.12 runs `next build --webpack`, then makes `.open-next/worker.js`).
 - Local check, no login and no deploy: put made-up values in `.dev.vars` (git ignores it), then `npm run preview:cloudflare`.
 - Size: `npx wrangler deploy --dry-run` prints the upload and gzip size. Keep gzip within 3 MiB (Workers Free).

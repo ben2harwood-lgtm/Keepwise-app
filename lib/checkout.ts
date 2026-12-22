@@ -1,4 +1,4 @@
-import { MONTHLY_REMINDERS, YEARLY_REMINDER_TIMING } from "./notices/schedule";
+import { MONTHLY_REMINDERS, yearlyReminderTiming } from "./notices/schedule";
 import { gbpPence, isOfferedPlan, isPlan, offer, plans, type Plan } from "./pricing";
 import { MONTHLY_BILLING } from "./offer";
 import { DMCC_SUBSCRIPTIONS_START, firstRenewal, startOfUkDay, ukDate } from "./billing/subscription";
@@ -26,7 +26,7 @@ export function checkoutConfig(tier: BillingTier, plan: Plan = "family-year") {
   };
   const { name, pence, interval } = plans[plan];
   const price = gbpPence(pence);
-  const reminders = interval === "month" ? MONTHLY_REMINDERS : `We email you ${YEARLY_REMINDER_TIMING} each renewal.`;
+  const reminders = interval === "month" ? MONTHLY_REMINDERS : `We email you ${yearlyReminderTiming("each renewal")}.`;
   return {
     tier, label: tier === "system" ? name : "Membership renewal",
     price: tier === "system" ? `${price} for a ${interval}` : `${price}, one payment`,
@@ -148,7 +148,7 @@ export function liveCheckoutAllowed(mode: "test" | "live" | undefined): boolean 
   return mode !== "live" || SUBSCRIPTION_BILLING_READY;
 }
 
-export const RENEWAL_REMINDER_LINE = `Reminder: we email you ${YEARLY_REMINDER_TIMING} each yearly renewal, with the date, the price and how to cancel.`;
+export const RENEWAL_REMINDER_LINE = `Reminder: we email you ${yearlyReminderTiming("each yearly renewal")}, with the date, the price and how to cancel.`;
 
 /** The UK date for checkout and the examples in section 5 of the terms. */
 export function firstRenewalDate(paidAt: Date, interval: "year" | "month" = "year"): string {

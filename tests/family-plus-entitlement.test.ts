@@ -81,6 +81,7 @@ describe("Family Plus entitlement (pure)", () => {
       .toEqual({ holds: true });
   });
 
+  // Only a paid invoice sets the membership window, so a missing or lapsed one is refused as waiting or expired first.
   const closed: [string, AccessUser | null, MemberSubscription | null, { purchase?: AccountPurchase }, string][] = [
     ["signed out", null, plus(), { purchase }, "signed_out"],
     ["no subscription (one-off Family or nothing)", adult, null, { purchase }, "no_subscription"],
@@ -104,8 +105,8 @@ describe("Family Plus entitlement (pure)", () => {
     ["expired period", { ...adult, accessEndsAt: "2027-05-01T12:00:00Z" }, plus({ currentPeriodEnd: "2027-05-01T12:00:00Z", payments: [payment({ periodEnd: "2027-05-01T12:00:00Z" })] }), { purchase }, "expired"],
     ["waiting for first invoice", { ...adult, hasPaidPurchase: false }, plus({ status: "incomplete", payments: [] }), { purchase: { ...purchase, paid_at: null } }, "waiting"],
     ["access not yet open", adult, plus({ accessStarts: "2027-07-01T12:00:00Z" }), { purchase }, "waiting"],
-    ["no paid Plus invoice yet", adult, plus({ payments: [] }), { purchase }, "no_plus_payment"],
-    ["open access but only an old Plus invoice", adult, plus({ payments: [payment({ periodEnd: "2027-05-01T12:00:00Z" })] }), { purchase }, "no_plus_payment"],
+    ["no paid Plus invoice yet", adult, plus({ payments: [] }), { purchase }, "waiting"],
+    ["open access but only an old Plus invoice", adult, plus({ payments: [payment({ periodEnd: "2027-05-01T12:00:00Z" })] }), { purchase }, "expired"],
     ["Plus invoice dated in the future", adult, plus({ payments: [payment({ paidAt: "2027-07-01T12:00:00Z" })] }), { purchase }, "no_plus_payment"],
     ["verified access has not started", { ...adult, accessStartsAt: "2027-07-01T12:00:00Z" }, plus(), { purchase }, "waiting"],
     ["expired own access despite a current invoice and gift", { ...gifted, ownAccessEndsAt: "2027-05-01T12:00:00Z" }, plus(), { purchase }, "expired"],

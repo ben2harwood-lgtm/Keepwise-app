@@ -11,7 +11,7 @@ export async function GET() {
     const db = getDb(); if (!db) throw new Error("unavailable");
     const records = await accountExport(db, session.user);
     return Response.json({ email: session.user.email, ...records,
-      scope: "Your account email, purchases, subscriptions, invoice payments and refunds. Amounts are in pence (GBP). " +
+      scope: "Your account email, purchases, subscriptions, invoice payments, refunds and any Founding Families free year. Amounts are in pence (GBP). " +
         "For subscription totals, use payments for the first charge and renewals. Each subscription links to its original purchase by intent_id. " +
         "Browser plans are exported separately from the plan page." },
     { headers: { ...AUTH_HEADERS, "Content-Disposition": 'attachment; filename="account-purchases.json"' } });

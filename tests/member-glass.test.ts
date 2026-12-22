@@ -13,3 +13,10 @@ it.each([...pages.map(route => `app/${route}/page.tsx`), "app/account/BrowserPri
     expect(readFileSync(file, "utf8")).not.toMatch(/#(?:[a-f\d]{3,4}|[a-f\d]{6}|[a-f\d]{8})\b/i);
   },
 );
+
+it("keeps the tinted card dark behind its light text", () => {
+  // layout.tsx loads glass.css after tokens.css, so its plain .kw-glass must not be the last word on the background.
+  const css = readFileSync("app/glass.css", "utf8");
+  expect(css.indexOf("\n.kw-glass--tinted {")).toBeGreaterThan(css.indexOf("\n.kw-glass {"));
+  expect(css).toMatch(/\.kw-glass--tinted \{\s*background: var\(--kw-glass-tinted-bg\);\s*color: var\(--kw-glass-tinted-text\);/);
+});

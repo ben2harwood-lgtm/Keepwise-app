@@ -15,7 +15,7 @@ No entry represents approval or a recommendation to replace one version with the
 
 | Location | Reference | Current copy or order |
 | --- | --- | --- |
-| Offline • Sextortion or blackmail in progress • 1 | If anyone is in immediate danger or someone is threatening violence, call 999 now. If there is no immediate danger, report the blackmail to police on 101 now. You can report the threat even if you have never seen the image. | If anyone is in immediate danger, call 999 now. If someone is threatening violence, call 999 now. If there is no immediate danger, report the blackmail to police on 101 now. You can report the threat even if you have never seen the image. |
+| Offline • Sextortion or blackmail in progress • 1 | If anyone is in immediate danger or someone is threatening violence, call 999 now. If there is no immediate danger, report the blackmail to police on 101 now. You can report the threat even if you have never seen the image or video. | If anyone is in immediate danger, call 999 now. If someone is threatening violence, call 999 now. If there is no immediate danger, report the blackmail to police on 101 now. You can report the threat even if you have never seen the image or video. |
 | Offline • Blackmail order | 999 → 101 → Stop all contact. | 999 → 999 → 101 → Stop all contact. |
 | /first-hour | In Scotland, report to Police Scotland on 101. | Scotland: call Police Scotland on 101. |
 | hi-mum-texts | In Scotland, report to Police Scotland on 101. | In Scotland, call Police Scotland on 101. |
