@@ -13,6 +13,9 @@ const salesAction = /^(?:buy|join|purchase|sign up|get keepwise)\b/i;
 const recurringPrice = /£\d+(?:\.\d+)?\s*(?:\/|a |per )(?:year|month)/i;
 const normalise = (text) => text.replace(/\s+/g, " ").trim();
 
+/** Names of our own drafts, content files and code. A reader should never see one, least of all as a source. */
+const internalFile = /[\w./-]+\.(?:mdx?|json|tsx?)\b/i;
+
 export function auditPage(screen, page, origin, served, freeOnly) {
   const failures = [];
   for (const link of page.querySelectorAll("a[href]")) {
@@ -22,6 +25,9 @@ export function auditPage(screen, page, origin, served, freeOnly) {
     const target = url.pathname.replace(/\/+$/, "") || "/";
     if (!served(target)) failures.push(`${screen} -> ${href}`);
   }
+  const file = page.querySelectorAll("p, li, dt, dd, td, th, a, span, label, summary, h1, h2, h3, h4")
+    .map((el) => internalFile.exec(el.text)?.[0]).find(Boolean);
+  if (file) failures.push(`${screen}: shows our own file name "${file}"`);
   if (!freeOnly) return failures;
 
   if (!page.querySelectorAll("h1").some((h) => normalise(h.text))) failures.push(`${screen}: missing h1`);

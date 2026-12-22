@@ -14,8 +14,8 @@ export default async function ToolPage(props: { params: Promise<{ slug: string }
   return <MemberFrame title={tool.title}>
     <div className={`kw-glass ${styles.activity}`}>
       {tool.fields ? <MemberTool tool={tool} schema={getMemberSchema()} /> : <>
-        <p>{tool.summary}</p><p>{tool.output}</p><p>Use the existing first-phone choices and dated progress:</p>
-        <ul>{existingToolRoutes(tool).map((href, i) => <li key={href}><a href={href}>{tool.id === "household-plan" ? (i === 0 ? "Choose or update your four answers" : "Open your plan") : tool.id === "setup-navigator" ? "Open your pairing-aware set-up steps" : "Open your agreement and unified handover pack"}</a></li>)}</ul>
+        <p>{tool.summary}</p>
+        <ul>{existingToolRoutes(tool).map((href, i) => <li key={href}><a href={href}>{tool.id === "household-plan" ? (i === 0 ? "Choose or update your four answers" : "Open your plan") : tool.id === "setup-navigator" ? "Open your set-up steps" : "Open your agreement and handover pack"}</a></li>)}</ul>
       </>}
     </div>
   </MemberFrame>;

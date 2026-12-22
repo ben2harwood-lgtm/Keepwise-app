@@ -32,9 +32,9 @@ describe("released local library index", () => {
     const guides = [{ id: "visible-guide", title: "Visible guide", terms: [] },
       { id: "draft-guide", title: "Draft guide", terms: [], status: "draft" }];
     const lesson = { title: "Live lesson", understand: ["full body"], do: [], output: "" };
-    const courses = [{ id: "public-course", title: "Public course", summary: "Released course", toolId: "", sources: [],
+    const courses = [{ id: "public-course", title: "Public course", summary: "Released course", toolId: "", sources: [], guides: [],
       lessons: [lesson, { ...lesson, title: "Held lesson", visibility: "held" }] },
-    { id: "hidden-course", title: "Hidden course", summary: "", toolId: "", sources: [], visibility: "held", lessons: [lesson] }];
+    { id: "hidden-course", title: "Hidden course", summary: "", toolId: "", sources: [], guides: [], visibility: "held", lessons: [lesson] }];
     const tools = [{ id: "legacy-tool", title: "Legacy tool", summary: "" },
       { id: "withdrawn-tool", title: "Withdrawn tool", summary: "", status: "withdrawn" }];
     const result = buildSearchIndex({ manifest: records, guides, courses, tools }, (path) => !path.endsWith("/closed"));
