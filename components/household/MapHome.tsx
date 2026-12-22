@@ -25,6 +25,7 @@ import { twoHomeChildren } from "../../lib/household/carer";
 import { usePageFlags, useViewer } from "./viewer";
 import { Chips, formatDay } from "./parts";
 import { HouseholdRecord, WhoDoesWhat } from "./WhoDoesWhat";
+import { Fold, useSolo } from "./Fold";
 import styles from "./household.module.css";
 
 type Save = (next: HouseholdMap | null) => boolean;
@@ -99,9 +100,12 @@ export function MapHome({ map, today, justMade, save, clear, onOpen, sheet = [] 
     setBrief(null);
     requestAnimationFrame(() => document.getElementById(id)?.focus());
   };
+  const briefOpen = (carer && brief === "carer" && children.length > 0) || (homes && brief === "homes" && twoHomes.length > 0);
+  const showing = relative && olderPeople.find((p) => p.id === relative);
+  // The brief, the shared rules and the large-type view stand alone: the rest of the page hides on screen and paper.
+  useSolo(!!briefOpen || !!showing);
   if (carer && brief === "carer" && children.length > 0) return <CarerBrief map={map} today={today} onClose={closeBrief("open-carer-brief")} />;
   if (homes && brief === "homes" && twoHomes.length > 0) return <SharedRules map={map} sheet={sheet} onClose={closeBrief("open-shared-rules")} />;
-  const showing = relative && olderPeople.find((p) => p.id === relative);
   if (showing) return <RelativeView map={map} person={showing} today={today} save={save}
     practice={plan.actions.find(a => a.key === `practised:${showing.id}`)!} onClose={() => {
     setRelative(null);
@@ -204,14 +208,13 @@ export function MapHome({ map, today, justMade, save, clear, onOpen, sheet = [] 
       </div>
     </section>
 
-    <section className={styles.glass} aria-labelledby="unlocks">
-      <h2 id="unlocks" className={styles.h2}>Which account unlocks which</h2>
-      <p className={styles.muted}>Each person’s main account opens their email, photos and backups. This is who can get them back in.</p>
+    <Fold id="accounts" headingId="unlocks" title="Which account unlocks which" hint="Who can get each person back into their main account.">
+      <p className={styles.muted} style={{ margin: 0 }}>Each person’s main account opens their email, photos and backups. This is who can get them back in.</p>
       <ul className={styles.list}>{map.people.map((person) => <li key={person.id}>
         <span>{label(person)}: {ACCOUNTS[person.account]}</span>
         <span className={styles.muted}>{person.account === "none" ? "" : recoveryWords(map, person.recovery, label)}</span>
       </li>)}</ul>
-    </section>
+    </Fold>
 
     {approved("child") && childCard && children.length > 0 && <section className={`${styles.glass} ${styles.noPrint}`} aria-labelledby="child-cards">
       <h2 tabIndex={-1} id="child-cards" className={styles.h2}>Your child’s card</h2>
@@ -246,7 +249,7 @@ export function MapHome({ map, today, justMade, save, clear, onOpen, sheet = [] 
       <PlanList title="Done" map={map} today={today} save={save} items={plan.actions.filter((a) => a.status === "done")} />
     </section>
 
-    <HouseholdRecord map={map} plan={plan} />
+    <HouseholdRecord map={map} plan={plan} folded />
 
     <section className={styles.noPrint} aria-labelledby="clear-map">
       <h2 id="clear-map" className={styles.h3}>Start again</h2>

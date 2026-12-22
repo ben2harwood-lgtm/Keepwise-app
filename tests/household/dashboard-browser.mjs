@@ -141,7 +141,7 @@ try {
   await seed(3);
   await page.getByText("Open your household", {exact:true}).waitFor();
   assert.equal(await page.locator("dialog [aria-pressed]").count(),0);
-  assert.equal(await page.getByRole("button",{name:"Download household JSON"}).count(),0);
+  assert.equal(await page.getByRole("button",{name:"Download your saved plan"}).count(),0);
   await page.goto(home);
   await page.evaluate(() => {
     localStorage.setItem("member:slices:v2","bad");

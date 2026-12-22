@@ -58,7 +58,8 @@ describe("dark flag", () => {
   });
   it("adds no page or API route of its own", () => {
     const page = readFileSync("app/library/household/page.tsx", "utf8");
-    expect(page).toContain("{recheck && <YearlyRecheckCard");
+    expect(page).toContain("recheck={recheck}");
+    expect(readFileSync("components/household/HouseholdPageBody.tsx", "utf8")).toContain("{recheck && <YearlyRecheckCard");
     expect(readFileSync("lib/recheck/load.ts", "utf8")).toMatch(/if \(!yearlyRecheckOn\(\)\) return null;/);
   });
 });

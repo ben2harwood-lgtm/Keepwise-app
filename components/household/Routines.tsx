@@ -6,6 +6,7 @@ import { NIGHTS, downtimeGuide, modeOf, nightOf } from "../../lib/household/rout
 import { setFamilyTime, setMode, toggleFree, type HouseholdMap } from "../../lib/household/state";
 import { withdrawnGuide } from "../../lib/household/plan";
 import { Chips, formatDay } from "./parts";
+import { Fold } from "./Fold";
 import styles from "./household.module.css";
 
 type Save = (next: HouseholdMap) => unknown;
@@ -19,8 +20,8 @@ export function Routines({ map, today, save }: { map: HouseholdMap; today: strin
     const guide = downtimeGuide(person);
     if (guide && !withdrawnGuide(guide.href, today)) guides.set(guide.href, guide.label);
   }
-  return <section className={styles.glass} aria-labelledby="routines">
-    <h2 id="routines" tabIndex={-1} className={styles.h2}>Routines</h2>
+  // Folded (household page, 22 Dec): opened by a link to #routines.
+  return <Fold id="routines-fold" headingId="routines" title="Routines" hint="Phone times and phone-free places for everyone.">
     <p>These are the times you agreed. KeepWise doesn’t change your phone. Check the schedule and any exceptions on each device.</p>
     <fieldset className={styles.fieldset}>
       <legend>Which times apply now</legend>
@@ -51,5 +52,5 @@ export function Routines({ map, today, save }: { map: HouseholdMap; today: strin
       onToggle={place => save(toggleFree(map, place))} />
     <div className={styles.row}>{Array.from(guides, ([href, label]) =>
       <a className={styles.tapLink} key={href} href={href}>{label}</a>)}</div>
-  </section>;
+  </Fold>;
 }
