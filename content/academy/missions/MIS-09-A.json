@@ -93,7 +93,7 @@
   "steps": [
     {
       "id": "choose",
-      "instruction": "Start with the Screen-Routine Builder’s ordinary activity and purpose. In the family conversation choose one broad change: quiet one nonessential chat, choose the last game start, or put devices in a shared place for a short routine.",
+      "instruction": "Start with one question: where would a routine help most? As a family, choose one broad change: quiet one chat you do not need, choose the last game start, or put devices in a shared place for a short routine.",
       "alternative": "Use a seven-day paper reminder if a device or account change is unnecessary."
     },
     {

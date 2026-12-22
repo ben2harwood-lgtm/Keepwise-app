@@ -91,7 +91,7 @@ export const AI_AT_WORK: AdvancedTrack = {
   }, {
     id: "the-voice-on-the-phone", title: "The boss’s voice on the phone", minutes: 6, claim: "CLM-1622",
     aim: "After this, you can check an urgent work call on a number you already had, then act on what you find.",
-    summary: "A voice can be faked. If a call asks for money or secrets, hang up and call back on a number you already have.",
+    summary: "A voice can be faked. If a call asks for money or secrets, hang up. Call back from a different phone, on a number you already have.",
     scene: { title: "Late shift", lead: "You’re on the late shift at a sports centre. The caller sounds just like Ruth, the area manager. “I’m locked out. A code has just gone to the office phone. Read it to me, quick, I’m about to walk into a meeting.” What do you do?", options: [
       ok("Hang up, and ring Ruth on the number in the staff list", "Yes. If it was Ruth, she’ll pick up or call you back. If it wasn’t, the code is still yours."),
       hmm("Ask her a question that only Ruth could answer", "It slows things down, which helps. Answers can be guessed or found out, though. Which number do you already have for her?"),
@@ -99,7 +99,8 @@ export const AI_AT_WORK: AdvancedTrack = {
     ] },
     rule: [
       "You didn’t try to judge the voice. You changed the route, and used a number you already had.",
-      "Look at the ask, not the sound: money, a code or something private means you call back.",
+      "Look at the ask, not the sound: money, a code or something private means you call back. If a landline is your only phone, first ring someone whose voice you know, or wait at least 10 to 15 minutes.",
+      "If you’ve already paid or shared a work code, tell your manager at once. If it was your own money or a bank code, ring your bank on the number on your card. If the code was for another account, open the real app or site yourself, change your password and use its official help.",
     ],
     cases: [{ kind: "changed", title: "Three faces on a screen", lead: "It’s a video call this time. You can see the finance director and two people you know. “Set up this new payee now. Don’t bring Sam in, it’s confidential.” Sam always signs off new payees. What do you do?", options: [
       no("Go ahead. You can see all three of them, so it must be real", "Faces feel like proof. Pictures can be faked as well as voices. What usually happens when there’s a new payee?"),
@@ -114,7 +115,7 @@ export const AI_AT_WORK: AdvancedTrack = {
     recall: "Without scrolling up, what tells you to call back: how the voice sounds, or what it asks for?",
     back: "Come back in a week and say your call-back line out loud again. Nothing is stored.",
     action: { title: "Agree a family callback rule", steps: [
-      "Pick a day this week. Tell the family about the callback rule: hang up and call back on a number you already have.",
+      "Pick a day this week. Tell the family about the callback rule: hang up, then call back from a different phone, on a number you already have. If a landline is the only phone, first ring someone whose voice you know, or wait at least 10 to 15 minutes.",
       "Check everyone has each other’s numbers saved.",
       "Agree that nobody in the family will ever be cross about being called back.",
       "Say it as an if-then: “If one of us rings and asks for money, then we call back.”",
@@ -133,6 +134,7 @@ export const AI_AT_WORK: AdvancedTrack = {
     rule: [
       "You left the email and used a number that was already in your records.",
       "It’s the same for a supplier, a landlord or a colleague. A new account means one call before you change anything.",
+      "If money has already gone, ring the bank at once. If it was work money, tell your manager too. Then report it to Report Fraud on 0300 123 2040. In Scotland, call Police Scotland on 101.",
     ],
     cases: [{ kind: "changed", title: "A number that doesn’t work", lead: "A cleaning firm emails new bank details. You ring the number in your records, and it’s been cut off. The email says, “We’ve moved, use this mobile.” The invoice is due today. What do you do?", options: [
       hmm("Leave the old details in place, and wait to hear from them", "Not changing anything yet is right. Waiting could take a while, though. Where else might you find a number for them?"),

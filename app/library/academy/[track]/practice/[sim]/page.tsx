@@ -1,20 +1,21 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import React from "react";
-import { BeforeYouStart, OfficialHelp, TalkAboutIt } from "../../../../../components/academy/ItemNotes";
-import { PaperSimulation } from "../../../../../components/academy/PaperSimulation";
-import styles from "../../../../../components/academy/academy.module.css";
-import { SimulationPlayer } from "../../../../../features/academy/sim/ui/player";
-import { findSimulation, forBrowser } from "../../../../../lib/academy/practice-library";
-import { requireLibraryAccess } from "../../../../../lib/guard";
-import { MemberFrame } from "../../../../../lib/member/ui";
+import { BeforeYouStart, OfficialHelp, TalkAboutIt } from "../../../../../../components/academy/ItemNotes";
+import { PaperSimulation } from "../../../../../../components/academy/PaperSimulation";
+import styles from "../../../../../../components/academy/academy.module.css";
+import { SimulationPlayer } from "../../../../../../features/academy/sim/ui/player";
+import { findSimulation, forBrowser } from "../../../../../../lib/academy/practice-library";
+import { requireLibraryAccess } from "../../../../../../lib/guard";
+import { MemberFrame } from "../../../../../../lib/member/ui";
 
 export const metadata = { title: "Academy practice story" };
 
-/** One practice story: played on the page with nothing stored, or read from paper. */
-export default async function SimulationPage({ params }: { params: Promise<{ sim: string }> }) {
+/** Opens only under an age the item was written for; any other age in the address is a 404. One practice story: played on the page with nothing stored, or read from paper. */
+export default async function SimulationPage({ params }: { params: Promise<{ track: string; sim: string }> }) {
   await requireLibraryAccess();
-  const item = findSimulation((await params).sim);
+  const { track, sim } = await params;
+  const item = findSimulation(track, sim);
   if (!item) notFound();
   const simulation = forBrowser(item.record);
   const together = { label: "", simulation, together: true };

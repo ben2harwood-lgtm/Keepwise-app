@@ -5,9 +5,9 @@ import { describe, expect, it, vi } from "vitest";
 import AcademyPage from "../../app/library/academy/page";
 import ActivityPage from "../../app/library/academy/[track]/[activity]/page";
 import MissionsPage from "../../app/library/academy/missions/page";
-import MissionPage from "../../app/library/academy/missions/[mission]/page";
+import MissionPage from "../../app/library/academy/[track]/missions/[mission]/page";
 import PracticePage from "../../app/library/academy/practice/page";
-import SimulationPage from "../../app/library/academy/practice/[sim]/page";
+import SimulationPage from "../../app/library/academy/[track]/practice/[sim]/page";
 import { SomethingReal } from "../../components/academy/SomethingReal";
 import type { LearningContent } from "../../contracts/learning-content";
 import { SimulationPlayer } from "../../features/academy/sim/ui/player";
@@ -16,7 +16,7 @@ import { splitEnding, splitPrompt } from "../../features/academy/sim/ui/text";
 import { MISSION_FILES, SIMULATION_FILES, readDrafts } from "../../lib/academy/practice-content";
 import { DISPLAY, RELATED } from "../../lib/academy/practice-display";
 import {
-  MISSIONS, PARKED, SIMULATIONS, admitMissions, admitSimulations, byTopic, findMission, findSimulation, forBrowser, isParked, relatedTo,
+  MISSIONS, PARKED, SIMULATIONS, admitMissions, admitSimulations, byTopic, findMission, findSimulation, forBrowser, isParked, itemPath, relatedTo,
 } from "../../lib/academy/practice-library";
 import { TRACKS, TRACK_IDS } from "../../lib/academy/tracks";
 import { lintText } from "../../lib/content-lint.mjs";
@@ -33,8 +33,8 @@ const missionFiles = onDisk("missions");
 const out = ({ record: { content } }: (typeof simFiles)[number]) => content.status !== "draft" || content.holds.length > 0
   || content.riskTier === "safeguarding" || isParked(content.id);
 
-const simPage = (sim: string) => SimulationPage({ params: Promise.resolve({ sim }) });
-const missionPage = (mission: string) => MissionPage({ params: Promise.resolve({ mission }) });
+const simPage = (sim: string, track = "adults") => SimulationPage({ params: Promise.resolve({ track, sim }) });
+const missionPage = (mission: string, track = "adults") => MissionPage({ params: Promise.resolve({ track, mission }) });
 const notice = renderToStaticMarkup(<SomethingReal />);
 
 describe("which practice stories and missions are shown", () => {
@@ -105,8 +105,9 @@ describe("which practice stories and missions are shown", () => {
       [await PracticePage(), SIMULATIONS, simFiles, "practice"], [await MissionsPage(), MISSIONS, missionFiles, "missions"],
     ] as const) {
       const html = renderToStaticMarkup(page);
-      const links = [...html.matchAll(new RegExp(`href="/library/academy/${base}/([^"]+)"`, "g"))].map((match) => match[1]);
-      expect(links.sort()).toEqual(items.map(({ slug }) => slug).sort());
+      const cards = [...html.matchAll(new RegExp(`href="(/library/academy/[^/"]+/${base}/([^"]+))"`, "g"))];
+      const links = cards.map((match) => match[2]);
+      expect(cards.map((match) => match[1]).sort()).toEqual(items.map(({ home, slug }) => itemPath(base, home, slug)).sort());
       for (const { record: { content } } of files.filter(out)) {
         expect(links).not.toContain(content.id.toLowerCase());
         if (!items.some(({ record }) => record.content.title === content.title)) expect(html).not.toContain(content.title);
@@ -114,6 +115,26 @@ describe("which practice stories and missions are shown", () => {
       expect(html).toContain(notice);
       expect(byTopic(items as never[]).flatMap(({ items: found }) => found)).toHaveLength(items.length);
     }
+  });
+
+  it("opens an item only under an age it was written for, and under adults", async () => {
+    const band = (track: string) => track === "8-10" ? "5-10" : track;
+    for (const [items, page] of [[SIMULATIONS, simPage], [MISSIONS, missionPage]] as const) {
+      for (const { slug, home, tracks, record: { content } } of items) {
+        for (const track of TRACK_IDS) {
+          const fits = track === "adults" || (content.ageBands as readonly string[]).includes(band(track));
+          expect((tracks as readonly string[]).includes(track), `${track}/${slug}`).toBe(fits);
+          if (fits) expect(renderToStaticMarkup(await page(slug, track))).toContain(notice);
+          else await expect(page(slug, track), `${track}/${slug}`).rejects.toThrow(/404/);
+        }
+        expect(tracks).toContain(home);
+        // The addresses before ages were added now reach the lesson page, which knows no such track.
+        for (const old of ["practice", "missions"]) {
+          await expect(ActivityPage({ params: Promise.resolve({ track: old, activity: slug }) })).rejects.toThrow(/404/);
+        }
+      }
+    }
+    for (const track of ["", "practice", "9-10", "__proto__"]) await expect(simPage("sim-09-a", track)).rejects.toThrow(/404/);
   });
 
   it("asks for library access before showing anything", async () => {
@@ -178,7 +199,7 @@ describe("the pages", () => {
   });
 
   it("draws the printed code as a picture instead of a block of characters", () => {
-    const { story, code, recall } = splitPrompt(findSimulation("sim-04-c")!.record.nodes[0].prompt);
+    const { story, code, recall } = splitPrompt(findSimulation("adults", "sim-04-c")!.record.nodes[0].prompt);
     expect(code).toHaveLength(29);
     expect(new Set(code.map((row) => row.length))).toEqual(new Set([29]));
     expect(story + recall).not.toMatch(/[█░]/);
@@ -207,7 +228,7 @@ describe("links into practice and missions", () => {
       const html = renderToStaticMarkup(await ActivityPage({ params: Promise.resolve({ track: trackId, activity: activityId }) }));
       for (const { href } of links) {
         const slug = href.split("/").pop()!;
-        const item = (findSimulation(slug) ?? findMission(slug))!;
+        const item = (findSimulation(track.id, slug) ?? findMission(track.id, slug))!;
         if (track.id !== "adults") expect(item.record.content.ageBands, key).toContain(track.band);
         expect(html).toContain(`href="${href}"`);
       }

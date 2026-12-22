@@ -3,7 +3,7 @@ import { parseMission, type Mission } from "../../contracts/mission";
 import { parseSimulation, type Simulation } from "../../contracts/simulation";
 import { MISSION_FILES, SIMULATION_FILES, readDrafts } from "./practice-content";
 import { DISPLAY, RELATED, TOPICS, type Display } from "./practice-display";
-import { findTrack, type TrackId } from "./tracks";
+import { TRACK_IDS, findTrack, type TrackId } from "./tracks";
 
 /** Parked until a named reviewer clears them, whatever their file says. A track number covers everything under it. */
 export const PARKED = [
@@ -29,6 +29,10 @@ export interface Item<Record> extends Display, Notes {
   /** Who it is for, in words. */
   who: string;
   adultsOnly: boolean;
+  /** The age tracks it is written for. An adult is always there, so "adults" is always one of them. */
+  tracks: readonly TrackId[];
+  /** The track its card on the shared list opens. */
+  home: TrackId;
   record: Record;
 }
 
@@ -60,7 +64,9 @@ function notes({ applicability, behaviours }: LearningContent): Notes | null {
 
 function audience({ ageBands, variant }: LearningContent) {
   if (!ageBands.length) return "For adults";
-  const ages = `ages ${ageBands[0].split("-")[0]} to ${ageBands[ageBands.length - 1].split("-")[1]}`;
+  // The academy starts at 8, and nothing here has been checked for anyone younger.
+  const from = Math.max(8, Number(ageBands[0].split("-")[0]));
+  const ages = `ages ${from} to ${ageBands[ageBands.length - 1].split("-")[1]}`;
   if (variant === "adult") return `An adult leads, for ${ages}`;
   return variant === "teen" ? `${sentence(ages)}, adult alongside` : `${sentence(ages)}, with an adult`;
 }
@@ -73,9 +79,17 @@ function admit<Record extends { content: LearningContent }>(records: readonly un
     const display = DISPLAY[content.id];
     const adult = notes(content);
     if (!display || !adult) return [];
-    return [{ ...display, ...adult, id: content.id, slug: content.id.toLowerCase(), who: audience(content), adultsOnly: !content.ageBands.length, record }];
+    return [{ ...display, ...adult, id: content.id, slug: content.id.toLowerCase(), who: audience(content), adultsOnly: !content.ageBands.length, ...placement(content), record }];
   });
 }
+
+/** Each story is shown only under the ages it was written and checked for: /library/academy/<track>/practice/<story>. */
+function placement({ ageBands, variant }: LearningContent) {
+  const tracks = TRACK_IDS.filter((id) => id === "adults" || ageBands.includes(findTrack(id)!.band!));
+  return { tracks, home: variant === "adult" ? "adults" as const : tracks[0] };
+}
+
+export const itemPath = (kind: "practice" | "missions", track: TrackId, slug: string) => `/library/academy/${track}/${kind}/${slug}`;
 
 export const admitSimulations = (records: readonly unknown[]) => admit<Simulation>(records, parseSimulation);
 export const admitMissions = (records: readonly unknown[]) => admit<Mission>(records, parseMission);
@@ -83,8 +97,11 @@ export const admitMissions = (records: readonly unknown[]) => admit<Mission>(rec
 export const SIMULATIONS = admitSimulations(readDrafts("sims", SIMULATION_FILES));
 export const MISSIONS = admitMissions(readDrafts("missions", MISSION_FILES));
 
-export const findSimulation = (slug: string) => SIMULATIONS.find((item) => item.slug === slug);
-export const findMission = (slug: string) => MISSIONS.find((item) => item.slug === slug);
+/** Null unless the item is written for the track in the address. */
+const find = <T extends Item<unknown>>(items: readonly T[], track: string, slug: string) =>
+  items.find((item) => item.slug === slug && (item.tracks as readonly string[]).includes(track));
+export const findSimulation = (track: string, slug: string) => find(SIMULATIONS, track, slug);
+export const findMission = (track: string, slug: string) => find(MISSIONS, track, slug);
 
 /** The index: topics in order, leaving out the empty ones. */
 export function byTopic<T extends Display>(items: readonly T[]) {
@@ -104,13 +121,11 @@ export interface RelatedLink { href: string; title: string; kind: "Practice" | "
 
 /** Practice and missions that follow on from an activity, where the ages fit too. */
 export function relatedTo(trackId: TrackId, activityId: string): RelatedLink[] {
-  const band = findTrack(trackId)?.band;
-  const fits = ({ ageBands }: LearningContent) => trackId === "adults" || Boolean(band && ageBands.includes(band));
   return (RELATED[`${trackId}/${activityId}`] ?? []).flatMap((id): RelatedLink[] => {
     const slug = id.toLowerCase();
-    const sim = findSimulation(slug);
-    if (sim && fits(sim.record.content)) return [{ href: `/library/academy/practice/${slug}`, title: sim.title, kind: "Practice" }];
-    const mission = findMission(slug);
-    return mission && fits(mission.record.content) ? [{ href: `/library/academy/missions/${slug}`, title: mission.title, kind: "Mission" }] : [];
+    const sim = findSimulation(trackId, slug);
+    if (sim) return [{ href: itemPath("practice", trackId, slug), title: sim.title, kind: "Practice" }];
+    const mission = findMission(trackId, slug);
+    return mission ? [{ href: itemPath("missions", trackId, slug), title: mission.title, kind: "Mission" }] : [];
   });
 }

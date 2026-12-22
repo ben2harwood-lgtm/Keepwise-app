@@ -181,7 +181,7 @@
     },
     {
       "id": "if-then-plan",
-      "instruction": "Make a real plan. Pick one person: a trusted friend or family member who lives apart. Say their name aloud; do not write it down. Pick one time: within two weeks, on a date you pick. Tell them your plan: “If I see a payment I do not recognise, then I call my bank through the number I have, and I tell you.” Then ask them to say it back to you.",
+      "instruction": "Make a real plan. Pick one person: a trusted friend or family member who lives apart. Say their name aloud; do not write it down. Pick one time: within two weeks, on a date you pick. Tell them your plan: “If I see a payment I do not recognise, then I call my bank on the number on the back of my card, and I tell you.” Then ask them to say it back to you.",
       "alternative": "Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked."
     }
   ],

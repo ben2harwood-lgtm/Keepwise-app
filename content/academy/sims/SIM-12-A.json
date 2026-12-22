@@ -178,7 +178,7 @@
           "text": "Ask them to send me a screenshot to look at later.",
           "kind": "alternative",
           "nextNodeId": "unclear",
-          "feedback": "A screenshot can work if they choose to send one. Ask first, say where it will go, and offer to read it together instead.",
+          "feedback": "They chose to read it aloud and leave details out. A screenshot could show those details and make another copy. Read it together instead.",
           "rationale": "Added so the node has three or more plausible options."
         },
         {

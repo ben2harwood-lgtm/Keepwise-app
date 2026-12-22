@@ -22626,7 +22626,7 @@
     },
     {
       "id": "CLM-1614",
-      "wording": "Friends you meet in games and apps can be real friends. Keep personal details back until you know who they are.",
+      "wording": "Friends you meet in games and apps can be real friends. Keep personal details back from anyone you only know online.",
       "sources": [
         "content/academy-advanced/teens.ts"
       ],
@@ -22694,7 +22694,7 @@
     },
     {
       "id": "CLM-1622",
-      "wording": "A voice can be faked. If a call asks for money or secrets, hang up and call back on a number you already have.",
+      "wording": "A voice can be faked. If a call asks for money or secrets, hang up. Call back from a different phone, on a number you already have.",
       "sources": [
         "content/academy-advanced/ai-at-work.ts"
       ],
@@ -22830,7 +22830,7 @@
     },
     {
       "id": "CLM-1634",
-      "wording": "Grandchildren cope best when the phone rules at your house match home. Agree them with the parents beforehand.",
+      "wording": "It’s simpler for everyone when the phone rules at your house match home. Agree them with the parents beforehand.",
       "sources": [
         "content/academy-advanced/grandparent.ts"
       ],
@@ -25200,7 +25200,7 @@
     },
     {
       "id": "CLM-9031",
-      "wording": "If you’re still school age, she may need a permit from the council before you start, so ask her first.",
+      "wording": "If you’re still school age, she may need a permit before you start, so ask her first.",
       "sources": [
         "lib/academy/tracks-13-16.ts"
       ],
@@ -25208,7 +25208,7 @@
         "/library/academy/15-16"
       ],
       "kind": "sources",
-      "evidence": "GOV.UK council rules for child employment permits, read 2026-12-21. Scotland’s detail was not checked, so the wording says may.",
+      "evidence": "GOV.UK council rules for child employment permits, read 2026-12-21. In Northern Ireland the Education Authority issues it (nibusinessinfo.co.uk), so the wording names no council. Scotland’s detail was not checked, so it says may.",
       "scope": "Ages 15 to 16, easy-money.",
       "owner": "KW-EDU-ACADEMY",
       "status": "pending-ben",

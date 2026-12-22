@@ -118,7 +118,7 @@
   "nodes": [
     {
       "id": "start",
-      "prompt": "Recall first: what changed between day one and day three of the job? Day one. An advert describes editing product photos, with a written brief and payment for finished images. Day two. The contact asks for a registration fee to unlock the first brief. What do you do?",
+      "prompt": "Recall first: what would make you stop and check a job offer? Day one. An advert describes editing product photos, with a written brief and payment for finished images. Day two. The contact asks for a registration fee to unlock the first brief. What do you do?",
       "choices": [
         {
           "id": "continue",

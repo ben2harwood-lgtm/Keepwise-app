@@ -1,18 +1,19 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import React from "react";
-import { BeforeYouStart, OfficialHelp, TalkAboutIt } from "../../../../../components/academy/ItemNotes";
-import styles from "../../../../../components/academy/academy.module.css";
-import { findMission } from "../../../../../lib/academy/practice-library";
-import { requireLibraryAccess } from "../../../../../lib/guard";
-import { MemberFrame } from "../../../../../lib/member/ui";
+import { BeforeYouStart, OfficialHelp, TalkAboutIt } from "../../../../../../components/academy/ItemNotes";
+import styles from "../../../../../../components/academy/academy.module.css";
+import { findMission } from "../../../../../../lib/academy/practice-library";
+import { requireLibraryAccess } from "../../../../../../lib/guard";
+import { MemberFrame } from "../../../../../../lib/member/ui";
 
 export const metadata = { title: "Academy mission" };
 
-/** One mission, written to be read aloud or printed. Nothing is ticked off or stored. */
-export default async function MissionPage({ params }: { params: Promise<{ mission: string }> }) {
+/** Opens only under an age the item was written for; any other age in the address is a 404. One mission, written to be read aloud or printed. Nothing is ticked off or stored. */
+export default async function MissionPage({ params }: { params: Promise<{ track: string; mission: string }> }) {
   await requireLibraryAccess();
-  const item = findMission((await params).mission);
+  const { track, mission } = await params;
+  const item = findMission(track, mission);
   if (!item) notFound();
   const { steps, expectedOutput, safeStop, privacyBoundary, content } = item.record;
   return <MemberFrame title={item.title}>

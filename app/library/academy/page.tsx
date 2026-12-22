@@ -33,7 +33,7 @@ export default async function AcademyPage() {
           </article></li>
           <li><article className={`${styles.glass} ${styles.card}`}>
             <h3 className={styles.h3}><Link className={styles.cardLink} href="/library/academy/missions">Missions</Link></h3>
-            <p style={{ margin: 0 }}>Small jobs to do at home, on paper or out loud.</p>
+            <p style={{ margin: 0 }}>Small jobs to try together at home.</p>
           </article></li>
         </ul>
       </section>}

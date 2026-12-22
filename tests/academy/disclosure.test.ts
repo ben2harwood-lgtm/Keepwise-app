@@ -10,8 +10,8 @@ const written = ["app/course/[session]/page.tsx", "app/course/the-voice-and-the-
 /** These pages all show the one shared component. tests/academy/practice.test.tsx also reads each rendered page. */
 const shared = [
   "app/library/academy/[track]/[activity]/page.tsx",
-  "app/library/academy/practice/page.tsx", "app/library/academy/practice/[sim]/page.tsx",
-  "app/library/academy/missions/page.tsx", "app/library/academy/missions/[mission]/page.tsx",
+  "app/library/academy/practice/page.tsx", "app/library/academy/[track]/practice/[sim]/page.tsx",
+  "app/library/academy/missions/page.tsx", "app/library/academy/[track]/missions/[mission]/page.tsx",
 ];
 
 describe("disclosure script on learning pages", () => {

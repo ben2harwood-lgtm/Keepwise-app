@@ -1,10 +1,10 @@
 import Link from "next/link";
 import React from "react";
-import { byTopic, type Item } from "../../lib/academy/practice-library";
+import { byTopic, itemPath, type Item } from "../../lib/academy/practice-library";
 import styles from "./academy.module.css";
 
 /** The practice and mission indexes: one group for each topic. */
-export function PracticeList({ items, base }: { items: readonly Item<unknown>[]; base: string }) {
+export function PracticeList({ items, kind }: { items: readonly Item<unknown>[]; kind: "practice" | "missions" }) {
   const topics = byTopic(items);
   return <>
     <nav aria-label="Topics" className={styles.noPrint}>
@@ -15,7 +15,7 @@ export function PracticeList({ items, base }: { items: readonly Item<unknown>[];
       <ul className={styles.grid}>{found.map((item) => <li key={item.id}>
         <article className={`${styles.glass} ${styles.card}`}>
           <span className={styles.tag}>{item.who}</span>
-          <h3 className={styles.h3}><Link prefetch={false} className={styles.cardLink} href={`${base}/${item.slug}`}>{item.title}</Link></h3>
+          <h3 className={styles.h3}><Link prefetch={false} className={styles.cardLink} href={itemPath(kind, item.home, item.slug)}>{item.title}</Link></h3>
           <p className={styles.muted} style={{ margin: 0 }}>{item.summary}</p>
         </article>
       </li>)}</ul>

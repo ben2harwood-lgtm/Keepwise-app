@@ -339,5 +339,5 @@
   ],
   "maxDepth": 4,
   "replay": "use-unseen-variant-first",
-  "notice": "Fictional menu and payment choice. A plain-text decoded version is built into the scenario. No scanning is required. Pause or skip to the short read in QR codes before opening."
+  "notice": "A made-up menu and payment choice. You do not need to scan anything, because the story gives the words in the code. You can pause or stop at any time."
 }

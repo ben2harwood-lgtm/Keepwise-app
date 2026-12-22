@@ -110,7 +110,7 @@
   "steps": [
     {
       "id": "purpose",
-      "instruction": "Use the New-App Decision Builder’s purpose prompt. For the fictional family, choose finding a short tutorial, watching a known video, or browsing together. Compare the two options before picking a decision.",
+      "instruction": "For the made-up family, say what the app is for: finding a short tutorial, watching a known video, or browsing together. Then compare YouTube Kids and Supervised YouTube before you decide.",
       "alternative": "Use the same three choices on paper."
     },
     {

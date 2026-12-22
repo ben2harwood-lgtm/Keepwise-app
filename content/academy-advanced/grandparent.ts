@@ -149,7 +149,7 @@ export const GRANDPARENT: AdvancedTrack = {
   }, {
     id: "rules-at-your-house", title: "Rules at your house", minutes: 6, claim: "CLM-1634",
     aim: "After this, you can agree phone rules with the parents before a visit, and stay calm when something comes up that they don’t cover.",
-    summary: "Grandchildren cope best when the phone rules at your house match home. Agree them with the parents beforehand.",
+    summary: "It’s simpler for everyone when the phone rules at your house match home. Agree them with the parents beforehand.",
     scene: { title: "The first sleepover", lead: "Your grandson Eli, 12, is staying on Friday with his new phone. You ask about rules. His parent texts back: “Oh, whatever works for you!” What do you do?", options: [
       no("Leave it there, as they don’t seem worried, and see how Friday goes", "It’s a friendly reply, so it’s easy to leave it. Bedtime is a harder time to start guessing. What do you most need to know?"),
       hmm("Make up some clear rules yourself, and tell Eli when he comes", "Clear rules help. You don’t know yet if they match home. What’s one thing you could ask?"),
@@ -174,7 +174,7 @@ export const GRANDPARENT: AdvancedTrack = {
     action: { title: "Agree the visit rules", steps: [
       "Pick a day before the next visit. Ask the parents about phones at night, screen time and buying in apps.",
       "Write the rules down and keep them by the door or the fridge.",
-      "Tell the grandchild the rules are the same as at home.",
+      "Tell the grandchild which rules you and their parents have agreed for the visit.",
       "Say it as an if-then: “If it isn’t on the list, then we ask before we change it.”",
     ] },
     talk: ["Which rules would be hardest to keep at your house?", "What would you like the parents to know?"],

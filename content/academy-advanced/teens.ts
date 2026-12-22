@@ -150,7 +150,7 @@ export const TEENS: AdvancedTrack = {
   }, {
     id: "friends-made-online", title: "Friends made online", minutes: 8, claim: "CLM-1614",
     aim: "After this, you can keep back the details that show where to find you, and check who someone is before you share more.",
-    summary: "Friends you meet in games and apps can be real friends. Keep personal details back until you know who they are.",
+    summary: "Friends you meet in games and apps can be real friends. Keep personal details back from anyone you only know online.",
     scene: { title: "Saturday’s match", lead: "You’ve built a whole town in a game with someone called Fen. You’ve never met. Tonight Fen writes: “You play football, right? Which club? What time’s the match on Saturday?” What do you say?", options: [
       hmm("Say you play, but not for which club", "Less is good. Small clues can still add up over time. Is there a line that closes the question in a friendly way?"),
       ok("“I keep that stuff private. Shall we finish the bridge?”", "Yes. It’s friendly, it’s clear, and the game goes on."),

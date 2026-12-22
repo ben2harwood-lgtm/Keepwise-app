@@ -180,10 +180,10 @@
     },
     {
       "id": "paused",
-      "prompt": "Poster unknown",
+      "prompt": "Request not made yet",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "You chose to pause and avoided sending the picture to other people. Your plan: If a friend posts a picture I wanted kept private, then I ask them privately or ask an adult to help me ask. Tell one person your plan this week, and try it again on a new example next time.",
+      "feedback": "No private request has been made yet. You can still ask your friend privately, or ask an adult to help you ask. Your plan: If a friend posts a picture I wanted kept private, then I ask them privately or ask an adult to help me ask. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     }
   ],

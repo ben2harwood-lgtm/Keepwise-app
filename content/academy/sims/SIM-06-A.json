@@ -105,7 +105,7 @@
         {
           "id": "enter",
           "text": "Send the sign-in code.",
-          "feedback": "A sign-in code can let someone authorise a login. Pause and choose a way to check without sending it.",
+          "feedback": "Stop before you send it. A sign-in code can let someone else into your account. If you have already sent one for real, tell an adult you trust straight away. Change your password together in the real game or app.",
           "nextNodeId": "repair",
           "rationale": "The code is a credential and the message is an unofficial request.",
           "kind": "repair"
@@ -113,7 +113,7 @@
         {
           "id": "inspect",
           "text": "Inspect the wording and branding.",
-          "feedback": "That can identify a request for a credential. A logo or familiar style can still be copied. Decide what would count as evidence.",
+          "feedback": "Reading the words shows you what it wants: your sign-in code. A logo or familiar style can be copied, so it does not prove who sent it. Choose another way to check.",
           "nextNodeId": "repair",
           "rationale": "Appearance is weak evidence for the offer.",
           "kind": "uncertain"
@@ -154,7 +154,7 @@
         {
           "id": "close",
           "text": "Leave it alone and optionally ask an adult for help.",
-          "feedback": "That avoids revealing credentials. You can leave the offer unanswered.",
+          "feedback": "That keeps your sign-in code private. You do not have to answer the offer. An adult you trust can help you check it.",
           "nextNodeId": "open-question",
           "rationale": "Disengaging is a valid response even when the claim is unresolved.",
           "kind": "alternative"
