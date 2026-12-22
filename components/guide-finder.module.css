@@ -1,0 +1,70 @@
+/* App guides: your child's apps, one box, then names only. Tokens only (docs/design/DESIGN-SYSTEM.md). */
+.page { display: grid; gap: var(--kw-space-5); margin-top: var(--kw-space-5); }
+.page:not([data-ready]) { visibility: hidden; }
+@media (scripting: none) { .page:not([data-ready]) { visibility: visible; } }
+.page p { margin: 0; }
+
+.yours { display: grid; gap: var(--kw-space-4); justify-items: start; padding: clamp(var(--kw-space-4), 3vw, var(--kw-space-6)); }
+.yours h2 {
+  margin: 0 0 var(--kw-space-3);
+  color: var(--kw-color-text-strong);
+  font-family: var(--kw-font-display);
+  font-weight: 400;
+  font-size: var(--kw-text-title-2);
+  line-height: var(--kw-leading-title);
+}
+.yours > div + div { margin-top: var(--kw-space-2); }
+.yours h2 small { margin-left: var(--kw-space-1); letter-spacing: 0; color: var(--kw-color-text-muted); font-family: var(--kw-font-text); font-size: var(--kw-text-small); }
+.muted { color: var(--kw-color-text-muted); font-size: var(--kw-text-small); }
+.missing { margin-top: var(--kw-space-3); }
+.missing summary { display: flex; align-items: center; min-height: var(--kw-tap); cursor: pointer; }
+.missing summary u { margin-left: 0.4em; }
+.change { display: inline-flex; align-items: center; min-height: var(--kw-tap); }
+
+.chips { display: flex; flex-wrap: wrap; gap: var(--kw-space-2); margin: 0; padding: 0; list-style: none; }
+.chips a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--kw-tap);
+  padding: var(--kw-space-2) var(--kw-space-4);
+  border-radius: var(--kw-radius-pill);
+  background: var(--kw-color-accent);
+  color: var(--kw-color-text-on-accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+.chips a:hover { text-decoration: underline; }
+
+.find label { display: block; letter-spacing: 0; text-transform: none; font-size: var(--kw-text-body, 1rem); margin-bottom: var(--kw-space-2); color: var(--kw-color-text-strong); font-weight: 700; }
+.find input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 52px;
+  padding: var(--kw-space-2) var(--kw-space-4);
+  border: 1px solid var(--kw-color-text-muted);
+  border-radius: var(--kw-radius-md);
+  background: var(--kw-color-surface);
+  color: var(--kw-color-text-strong);
+  font: inherit;
+  font-size: max(1rem, 16px);
+}
+/* Room to bring the box to the top of a phone while typing, so its answers sit above the keyboard. */
+.answers { min-height: 80svh; }
+.none { display: grid; gap: var(--kw-space-2); }
+
+.group { margin: 0 0 var(--kw-space-1); color: var(--kw-color-text-muted); font-family: var(--kw-font-text); font-weight: 700; font-size: var(--kw-text-small); }
+.names { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(8rem, 21%), 1fr)); column-gap: var(--kw-space-4); margin: 0; padding: 0; list-style: none; }
+.names li { border-top: 1px solid var(--kw-color-border); }
+.names a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding-block: var(--kw-space-2);
+  color: var(--kw-color-text-strong);
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.names a:hover { text-decoration: underline; }
+.chips a:focus-visible, .names a:focus-visible, .change:focus-visible, .find input:focus-visible { outline: 3px solid var(--kw-color-focus); outline-offset: 2px; }

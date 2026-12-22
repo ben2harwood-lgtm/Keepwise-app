@@ -1,0 +1,137 @@
+/**
+ * How each app guide is listed at /library/platforms: the name people know it by, one group, and other words they
+ * might type. A test fails if a guide in the catalogue is missing here.
+ */
+import { APPS, CONSOLES, DEVICES, type DeviceId } from "../household/catalogue";
+import type { Person } from "../household/state";
+
+export const GUIDE_GROUPS = [
+  "Phones, tablets and computers", "Chat and social", "Games and consoles", "Video and music", "AI", "School, photos and files",
+] as const;
+
+const [DEVICE, SOCIAL, GAMES, VIDEO, AI, SCHOOL] = GUIDE_GROUPS;
+type Listing = { name: string; group: typeof GUIDE_GROUPS[number]; words?: string };
+
+export const GUIDE_LIST: Record<string, Listing> = {
+  "apple-screen-time": { name: "iPhone and iPad", group: DEVICE, words: "apple screen time mac ios tablet parental controls time limits bedtime downtime block apps websites porn adult content family sharing" },
+  "google-family-link": { name: "Android phone and tablet", group: DEVICE, words: "google family link screen time samsung pixel galaxy phones chromebook parental controls time limits bedtime downtime block apps websites porn adult content" },
+  "broadband-router": { name: "Home Wi-Fi and router", group: DEVICE, words: "wifi broadband internet filter block websites porn adult content bt sky virgin talktalk" },
+  "windows-family-safety": { name: "Windows computer", group: DEVICE, words: "microsoft family safety pc computer laptop parental controls" },
+  chromebook: { name: "Chromebook", group: DEVICE, words: "google laptop computer" },
+  "amazon-kids": { name: "Amazon Fire tablet", group: DEVICE, words: "amazon kids kindle parental controls" },
+  "apple-ask-to-buy": { name: "Apple Ask to Buy", group: DEVICE, words: "iphone ipad app store purchases spending money approve" },
+  "google-play": { name: "Google Play", group: DEVICE, words: "android app store purchases spending money approve" },
+
+  snapchat: { name: "Snapchat", group: SOCIAL, words: "snap map" },
+  instagram: { name: "Instagram", group: SOCIAL, words: "insta reels" },
+  tiktok: { name: "TikTok", group: SOCIAL, words: "tik tok" },
+  whatsapp: { name: "WhatsApp", group: SOCIAL, words: "whats app messages group chat" },
+  discord: { name: "Discord", group: SOCIAL },
+  reddit: { name: "Reddit", group: SOCIAL },
+  "pinterest-bereal": { name: "Pinterest and BeReal", group: SOCIAL, words: "be real" },
+  signal: { name: "Signal", group: SOCIAL, words: "messages" },
+  telegram: { name: "Telegram", group: SOCIAL, words: "messages" },
+  "google-meet": { name: "Google Meet", group: SOCIAL, words: "video call" },
+  gmail: { name: "Gmail", group: SOCIAL, words: "google email" },
+
+  "game-consoles": { name: "All consoles", group: GAMES, words: "games playstation ps4 ps5 xbox nintendo switch parental controls" },
+  playstation: { name: "PlayStation", group: GAMES, words: "ps4 ps5 sony" },
+  xbox: { name: "Xbox", group: GAMES, words: "x box microsoft" },
+  "nintendo-switch": { name: "Nintendo Switch", group: GAMES },
+  roblox: { name: "Roblox", group: GAMES, words: "robux" },
+  minecraft: { name: "Minecraft", group: GAMES },
+  fortnite: { name: "Fortnite", group: GAMES, words: "epic games vbucks v-bucks" },
+  steam: { name: "Steam", group: GAMES, words: "pc games" },
+  "ea-account": { name: "EA games", group: GAMES, words: "fc fifa sims" },
+  "ubisoft-connect": { name: "Ubisoft games", group: GAMES },
+  "supercell-games": { name: "Supercell games", group: GAMES, words: "clash of clans clash royale brawl stars" },
+
+  youtube: { name: "YouTube", group: VIDEO, words: "you tube shorts" },
+  "youtube-kids": { name: "YouTube Kids", group: VIDEO, words: "you tube" },
+  "youtube-supervised": { name: "YouTube supervised accounts", group: VIDEO, words: "you tube" },
+  twitch: { name: "Twitch", group: VIDEO, words: "livestream streaming" },
+  netflix: { name: "Netflix", group: VIDEO },
+  "disney-plus": { name: "Disney+", group: VIDEO, words: "disney plus" },
+  "prime-video": { name: "Prime Video", group: VIDEO, words: "amazon" },
+  "apple-tv": { name: "Apple TV", group: VIDEO },
+  spotify: { name: "Spotify", group: VIDEO, words: "music podcasts" },
+
+  "ai-chatbots": { name: "AI chatbots", group: AI, words: "chatgpt chat gpt gemini my ai artificial intelligence" },
+  chatgpt: { name: "ChatGPT", group: AI, words: "chat gpt openai" },
+  gemini: { name: "Google Gemini", group: AI },
+  "microsoft-copilot": { name: "Microsoft Copilot", group: AI, words: "co-pilot" },
+  khanmigo: { name: "Khanmigo", group: AI, words: "khan academy" },
+
+  "school-devices": { name: "School laptops and tablets", group: SCHOOL, words: "school device ipad chromebook" },
+  "google-classroom": { name: "Google Classroom", group: SCHOOL, words: "homework" },
+  "teams-education": { name: "Microsoft Teams", group: SCHOOL, words: "homework" },
+  "google-photos": { name: "Google Photos", group: SCHOOL, words: "pictures" },
+  "google-drive": { name: "Google Drive", group: SCHOOL, words: "docs files" },
+  "google-maps-sharing": { name: "Google Maps location sharing", group: SCHOOL, words: "track where" },
+};
+
+/** Lower case, with accents and punctuation dropped, so "Wi-Fi", "wifi" and "wi fi" all match. */
+const plain = (text: string) => text.toLowerCase().normalize("NFKD").replace(/[^a-z0-9+ ]/g, "");
+const squeezed = (text: string) => plain(text).replace(/ /g, "");
+
+/** Guides whose name starts with the words come first, then a match anywhere in the name, then other words. */
+/** A letter missing, added, changed or swapped, so "watsapp" and "instgram" still find the app. */
+function nearly(a: string, b: string): boolean {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0;
+  while (i < a.length && a[i] === b[i]) i++;
+  const rest = (x: string, from: number) => x.slice(from);
+  return rest(a, i + 1) === rest(b, i + 1) || rest(a, i) === rest(b, i + 1) || rest(a, i + 1) === rest(b, i) ||
+    (a[i] === b[i + 1] && a[i + 1] === b[i] && rest(a, i + 2) === rest(b, i + 2));
+}
+
+export function findGuides(slugs: readonly string[], query: string): string[] {
+  const wanted = squeezed(query);
+  if (!wanted) return [];
+  const parts = plain(query).split(" ").filter(Boolean);
+  const rank = (slug: string) => {
+    const { name, words = "" } = GUIDE_LIST[slug];
+    const own = squeezed(name);
+    if (own.startsWith(wanted)) return 0;
+    if (own.includes(wanted)) return 1;
+    const all = plain(`${name} ${words}`).split(" ");
+    if (parts.every((part) => all.some((word) => word.startsWith(part)))) return 2;
+    return squeezed(words).includes(wanted) && wanted.length > 3 ? 3 : -1;
+  };
+  const found = slugs.map((slug, i) => ({ slug, i, at: rank(slug) })).filter(({ at }) => at >= 0)
+    .sort((a, b) => a.at - b.at || a.i - b.i).map(({ slug }) => slug);
+  // Only when nothing matches, and only for longer words, so a slip never pushes a real match down.
+  if (found.length || wanted.length < 5) return found;
+  return slugs.filter((slug) => [squeezed(GUIDE_LIST[slug].name), ...plain(`${GUIDE_LIST[slug].name} ${GUIDE_LIST[slug].words ?? ""}`).split(" ")]
+    .some((word) => nearly(wanted, word)));
+}
+
+/** The same guides the household plan opens for each device (lib/household/plan.ts). */
+const DEVICE_GUIDES: Partial<Record<DeviceId, string>> = {
+  iphone: "apple-screen-time", ipad: "apple-screen-time", mac: "apple-screen-time",
+  "android-phone": "google-family-link", "android-tablet": "google-family-link",
+  windows: "windows-family-safety", chromebook: "chromebook", "school-device": "school-devices",
+  ...Object.fromEntries(CONSOLES.map((id) => [id, "game-consoles"])), "pc-games": "steam",
+};
+
+/** What one person uses, in the names the household map uses. One entry a guide, apps first; the rest have no guide. */
+export function guidesFor(person: Pick<Person, "apps" | "devices" | "ai">) {
+  const found = new Map<string, string[]>();
+  const missing: string[] = [];
+  const add = (slug: string | null | undefined, label: string) => {
+    if (!slug) return;
+    const labels = found.get(slug);
+    if (!labels) found.set(slug, [label]);
+    else if (!labels.includes(label)) labels.push(label);
+  };
+  for (const app of person.apps) {
+    const { guide, label } = APPS[app];
+    if (guide) add(guide, label); else missing.push(label);
+  }
+  if (person.ai.length) add("ai-chatbots", GUIDE_LIST["ai-chatbots"].name);
+  for (const device of person.devices) add(DEVICE_GUIDES[device], DEVICES[device]);
+  return { guides: [...found].map(([slug, labels]) => ({ slug, label: list(labels) })), missing };
+}
+
+export const list = (items: readonly string[]) =>
+  items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`;
