@@ -18,6 +18,8 @@ import { approved } from "@/lib/household/copy";
 import { servedPath } from "@/lib/release";
 import { MEMBER_AREAS } from "@/lib/member/areas";
 import { childCardShown } from "@/lib/household/kids";
+import { loadSearchIndex } from "@/features/library-search/index-source";
+import { getCapabilities } from "@/features/_shell";
 
 export const metadata: Metadata = { title: "Guidance library" };
 
@@ -161,7 +163,8 @@ async function MemberHome() {
         {notice}
         <RefundRequest purchase={refund} />
 
-        <HouseholdGlance baseSchema={getMemberSchema()} childCard={childCardShown()} />
+        <HouseholdGlance baseSchema={getMemberSchema()} childCard={childCardShown()}
+          search={approved("search") ? loadSearchIndex(getCapabilities(false)) : undefined} />
 
         <EveningJourneys />
 

@@ -43,7 +43,10 @@ describe("member side menu", () => {
   it("puts Something's happened at the top and first in Check only while it is open", () => {
     const shut = memberMenu({ ...everything, featureOpen: () => false });
     expect(shut.top.map(i => i.id)).toEqual(["account"]);
-    expect(shut.sections.find(s => s.id === "check")!.items.map(i => i.id)).toEqual(["official"]);
+    expect(shut.sections.find(s => s.id === "check")!.items.map(i => i.id)).toEqual(["official", "find"]);
+    // Find a guide or tool shows only with its own group, "search".
+    const noSearch = memberMenu({ ...everything, featureOpen: () => false, approved: g => g !== "search" });
+    expect(noSearch.sections.find(s => s.id === "check")!.items.map(i => i.id)).toEqual(["official"]);
     const open = memberMenu(everything);
     expect(open.top.map(i => i.id)).toEqual(["happened", "account"]);
     expect(open.sections.find(s => s.id === "check")!.items[0].id).toBe("happened");
@@ -84,8 +87,12 @@ describe("member side menu", () => {
   it("has every visible word in the register, in the menu group", () => {
     const rows = claims.filter(c => c.owner === "KW-352/menu");
     const words = rows.flatMap(c => [c.wording, ...(c.fixedParts ?? [])]);
-    for (const text of [...ALL_MENU_ITEMS.map(i => i.label), ...MENU_SECTIONS.map(s => s.title), "Dashboard menu", "Family dashboard", "Close the menu"])
+    // Find a guide or tool belongs to its own group's row (KW-352/search, CLM-3976), shared with the dashboard row.
+    const search = claims.filter(c => c.owner === "KW-352/search").flatMap(c => [c.wording, ...(c.fixedParts ?? [])]);
+    for (const item of ALL_MENU_ITEMS.filter(i => i.group === "search")) expect(search, item.label).toContain(item.label);
+    for (const text of [...ALL_MENU_ITEMS.filter(i => i.group !== "search").map(i => i.label), ...MENU_SECTIONS.map(s => s.title), "Dashboard menu", "Family dashboard", "Close the menu"])
       expect(words, text).toContain(text);
+    expect(dashboardApprovals()).not.toContain("search");
     expect(rows.every(c => c.status === "pending-ben")).toBe(true);
     expect(dashboardApprovals()).not.toContain("menu");
   });

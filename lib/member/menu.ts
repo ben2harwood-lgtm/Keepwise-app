@@ -56,6 +56,8 @@ export const MENU_SECTIONS: readonly MenuSection[] = [
   { id: "check", title: "Check", items: [
     HAPPENED,
     { id: "official", label: "Find official help", href: "/emergency" },
+    // Opens the dashboard's Find a guide or tool row, already open (components/household/FindRow.tsx). Words: CLM-3976.
+    { id: "find", label: "Find a guide or tool", href: "/library#find-a-guide", group: "search", needs: "map" },
     // Built by the AI, monitoring and clean-up guides thread; not on ultimate yet. Rename the slug if it lands under another.
     { id: "clean", label: "Clean up what’s public", href: capabilityHref("clean-up-public"), feature: "clean-up-public" },
   ] },

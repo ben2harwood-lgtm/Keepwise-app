@@ -44014,6 +44014,24 @@
       ]
     },
     {
+      "id": "CLM-3976",
+      "wording": "Find a guide or tool",
+      "sources": [
+        "components/household/FindRow.tsx",
+        "lib/member/menu.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/*"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/FindRow.tsx (findIt from features/library-search/search.ts), components/household/HouseholdGlance.tsx, lib/member/menu.ts; tests/household/find-row.test.tsx, tests/ult/t15/library-search.test.tsx.",
+      "scope": "Member dashboard and side menu, group search (closed). One row under the picture tiles opens a search box in place; the menu item under Check opens the same row. Results are open pages only, matched in the browser tab; nothing typed is kept or sent. Status lines reuse the library search's own words (CLM-6050 to CLM-6052).",
+      "owner": "KW-352/search",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
       "id": "CLM-2400",
       "wording": "Creators are meant to make clear when a post is an ad, with words like “ad” or “paid partnership”. Many do. Some don’t.",
       "sources": [

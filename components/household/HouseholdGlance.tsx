@@ -18,6 +18,8 @@ import { servedPath } from "../../lib/release";
 import { useSharingHere } from "../../lib/sync/viewer";
 import { householdDisplay, useLocalDay } from "./display";
 import { SPENDING_TOOL } from "./SchoolLink";
+import { FindRow } from "./FindRow";
+import type { SearchEntry } from "../../features/library-search/search";
 import styles from "./glance.module.css";
 
 const home = "/library/household";
@@ -33,19 +35,21 @@ const shortDay = (day: string) => new Date(day + "T12:00:00Z").toLocaleDateStrin
 export interface TodaySlots {
   problem?: { on: string | null } | null;
   updates?: ReactNode;
+  /** The open pages Find a guide or tool searches (features/library-search, loadSearchIndex). Shown with group "search". */
+  search?: readonly SearchEntry[];
 }
 export const PROBLEM_HREF = "/library/x/something-happened";
 
-export function HouseholdGlance({ baseSchema, childCard = false, problem, updates }: { baseSchema: MemberSchema; childCard?: boolean } & TodaySlots) {
+export function HouseholdGlance({ baseSchema, childCard = false, problem, updates, search }: { baseSchema: MemberSchema; childCard?: boolean } & TodaySlots) {
   if (!servedPath(home)) return null;
   // Keep the original, non-personalised route available during editorial review.
   if (!approved("dashboard")) return <section data-household-entry className={`kw-glass ${styles.glance}`}>
     <NextLink className="button button-primary" href={home}>Open your household</NextLink>
   </section>;
-  return <SavedGlance baseSchema={baseSchema} childCard={childCard} problem={problem} updates={updates} />;
+  return <SavedGlance baseSchema={baseSchema} childCard={childCard} problem={problem} updates={updates} search={search} />;
 }
 
-function SavedGlance({ baseSchema, childCard, problem, updates }: { baseSchema: MemberSchema; childCard: boolean } & TodaySlots) {
+function SavedGlance({ baseSchema, childCard, problem, updates, search }: { baseSchema: MemberSchema; childCard: boolean } & TodaySlots) {
   const schema = useMemo(() => ({ ...baseSchema, sliceReaders }), [baseSchema]);
   const member = useMember(schema);
   const here = useSharingHere(true);
@@ -54,7 +58,7 @@ function SavedGlance({ baseSchema, childCard, problem, updates }: { baseSchema: 
   const slices = member.state.version === 2 ? member.state.slices : {};
   const academy = (slices[ACADEMY_SLICE] === undefined ? null : readAcademyProgress(slices[ACADEMY_SLICE])) ?? EMPTY_ACADEMY;
   if (display.view === "map") return <Glance map={display.map} viewer={display.viewer} childCard={childCard} today={today} academy={academy}
-    lessons={member.state.lessons} problem={problem} updates={updates} />;
+    lessons={member.state.lessons} problem={problem} updates={updates} search={search} />;
   return <section className={`kw-glass ${styles.glance}`} data-household-entry aria-busy={!here.loaded || !member.ready} aria-labelledby="household-entry">
     <h2 id="household-entry">Your household</h2>
     {display.view === "empty" ? <>
@@ -103,7 +107,7 @@ export function shownTiles(open: (tile: Tile) => boolean = (t) => !!servedPath(t
   return TILES.filter((t) => chosen.includes(t));
 }
 
-export function Glance({ map, viewer, today, childCard = false, academy = EMPTY_ACADEMY, lessons, problem, updates }: {
+export function Glance({ map, viewer, today, childCard = false, academy = EMPTY_ACADEMY, lessons, problem, updates, search }: {
   map: HouseholdMap; viewer: PersonId | null; today: string; childCard?: boolean; academy?: AcademyProgress;
   lessons?: Readonly<Record<string, string>>;
 } & TodaySlots) {
@@ -193,6 +197,8 @@ export function Glance({ map, viewer, today, childCard = false, academy = EMPTY_
         <span className={styles.arrow} aria-hidden="true">↗</span>
       </NextLink>)}
     </nav>}
+
+    {approved("search") && search && <FindRow entries={search} />}
 
     <LearnRow map={map} plan={plan} today={today} academy={academy} lessons={lessons} />
 

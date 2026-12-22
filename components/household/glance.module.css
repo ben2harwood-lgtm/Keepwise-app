@@ -277,3 +277,22 @@
 /* Something's happened: one line above the picture, only while a kept problem is unfinished. Never names it. */
 .problem { margin: 0; padding: var(--kw-space-3) var(--kw-space-5); color: var(--kw-color-text-strong); font-weight: 700; }
 .problem a { color: inherit; }
+
+/* Find a guide or tool (group "search"): one pill row under the picture tiles, opening a search box in place. */
+.find { display: grid; gap: var(--kw-space-2); }
+.find:focus { outline: none; }
+.findButton, .findField {
+  display: flex; align-items: center; gap: 14px; width: 100%; min-height: 60px; padding: 0 24px;
+  border: 1px solid var(--kw-color-border-strong); border-radius: var(--kw-radius-pill);
+  background: var(--kw-color-surface); color: var(--kw-color-text-strong); font: inherit; text-align: left;
+}
+.findButton { cursor: pointer; font-weight: 700; }
+.findField { text-transform: none; letter-spacing: normal; font-size: var(--kw-text-body); }
+.findButton:focus-visible, .findField:focus-within { outline: 3px solid var(--kw-color-focus); outline-offset: 2px; }
+.findButton svg, .findField svg { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.findLabel { font-weight: 700; white-space: nowrap; text-transform: none; letter-spacing: normal; font-size: var(--kw-text-body); color: inherit; }
+.findField input { flex: 1 1 auto; min-width: 0; min-height: 44px; border: 0; background: transparent; color: inherit; font: inherit; outline: none; }
+.findStatus { margin: 0 0 0 24px; color: var(--kw-color-text-muted); font-size: var(--kw-text-small); }
+.findResults { display: grid; gap: var(--kw-space-2); margin: 0; padding: 0; list-style: none; }
+.findResults a { display: block; padding: var(--kw-space-3) 24px; border-radius: var(--kw-radius-pill); background: var(--kw-color-surface); color: var(--kw-color-text-strong); font-weight: 650; }
+@media (max-width: 30rem) { .findLabel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
