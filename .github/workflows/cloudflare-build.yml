@@ -36,3 +36,7 @@ jobs:
           gzip_kib=$(sed -n 's/.*gzip: \([0-9.]*\) KiB.*/\1/p' dry-run.txt)
           test -n "$gzip_kib" && awk -v k="$gzip_kib" 'BEGIN { exit !(k <= 3072) }'
       - run: node scripts/validate-content.mjs --check-bundle
+      # Opens the member pages in workerd (Miniflare) as a paid member, an adult with no membership and a signed-out
+      # visitor, with a stand-in for the sign-in and data provider: no secrets, nothing contacted. Fails on any page
+      # that errors or misses its own content, and on member text in a public file.
+      - run: node scripts/gate/workerd-pages.mjs
