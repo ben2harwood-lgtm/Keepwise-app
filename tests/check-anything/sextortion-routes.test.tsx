@@ -59,7 +59,7 @@ describe("the sextortion result splits by the age of the person pictured", () =>
   it("uses the adult route lines exactly as registered", async () => {
     const { claims } = (await import("../../content/claims/register.json")).default as { claims: { id: string; wording: string }[] };
     const adultLines = lines.slice(6);
-    const registered = ["004", "005", "006", "007", "008"].map((n) => claims.find((c) => c.id === `CLM-FOLLOWUP-${n}`)!.wording);
+    const registered = ["004", "005", "006", "007", "008"].map((n) => claims.find((c) => c.id === `CLM-390-${n}`)!.wording);
     expect(adultLines).toEqual(registered);
   });
 });
