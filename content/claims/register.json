@@ -14901,7 +14901,7 @@
       "withdrawWhen": "The contact address or deletion process changes."
     },
     {
-      "id": "CLM-5545",
+      "id": "CLM-397-001",
       "wording": "KeepWise is opening soon",
       "sources": [
         "lib/holding.ts"
@@ -14919,7 +14919,7 @@
       "withdrawWhen": "The site opens, what the page links to changes, or Ben withdraws sign-off."
     },
     {
-      "id": "CLM-5546",
+      "id": "CLM-397-002",
       "wording": "Online safety help for UK families. You can’t buy anything here yet.",
       "sources": [
         "lib/holding.ts"
@@ -14937,7 +14937,7 @@
       "withdrawWhen": "The site opens, what the page links to changes, or Ben withdraws sign-off."
     },
     {
-      "id": "CLM-5547",
+      "id": "CLM-397-003",
       "wording": "Sign in · Contact us · Privacy notice · If you’ve been scammed",
       "sources": [
         "lib/holding.ts"

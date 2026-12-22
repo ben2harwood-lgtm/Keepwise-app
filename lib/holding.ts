@@ -38,9 +38,9 @@ export const HOLDING_HEADERS = {
 
 /** Each line is a claim in content/claims/register.json. The links line is registered as one row, joined with " · ". */
 export const HOLDING_COPY = {
-  heading: { id: "CLM-5545", wording: "KeepWise is opening soon" },
-  text: { id: "CLM-5546", wording: "Online safety help for UK families. You can’t buy anything here yet." },
-  links: { id: "CLM-5547", wording: "Sign in · Contact us · Privacy notice · If you’ve been scammed" },
+  heading: { id: "CLM-397-001", wording: "KeepWise is opening soon" },
+  text: { id: "CLM-397-002", wording: "Online safety help for UK families. You can’t buy anything here yet." },
+  links: { id: "CLM-397-003", wording: "Sign in · Contact us · Privacy notice · If you’ve been scammed" },
 } as const;
 
 /**
