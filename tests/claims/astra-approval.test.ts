@@ -47,7 +47,16 @@ describe("wording Astra has checked", () => {
     ["the terms, by source file", { sources: ["app/terms/page.tsx"] }],
     ["the first-hour page", { surfaces: ["/guides/example", "/first-hour"] }],
     ["a line about Ben", { lines: ["Ben built this for families."] }],
+    ["the about page", { surfaces: ["/about"] }],
+    ["the privacy notice, by full address", { surfaces: ["https://keepwise.uk/privacy#cookies"] }],
+    ["999 written as HTML", { lines: ["Call 9&#57;9 now."] }],
+    ["self-harm with another hyphen", { lines: ["If they talk about self\u2011harm, stay with them."] }],
+    ["cyberbullying", { lines: ["Cyberbullying can follow them home."] }],
+    ["a request for pictures", { lines: ["Asks for private pictures or videos."] }],
+    ["a child being told it isn't their fault", { lines: ["You are not in trouble, and it is not your fault."] }],
+    ["how harm can start", { lines: ["This is how adults who want to harm young people start."] }],
     ["a line Ben held by name", { id: "CLM-853" }],
+    ["the checker's answer about pictures", { id: "CLM-2023" }],
     ["no page named", { surfaces: [] }],
   ])("still needs Ben for %s", (_name, change) => {
     expect(check(change)).toContain("Ben must read this one");
@@ -75,7 +84,7 @@ describe("wording Astra has checked", () => {
   it.each([
     ["no record of what was sent", (text: string) => text.replace(/^Sent.*\n/m, ""), "text sent"],
     ["no saved answer", (text: string) => text.replace(/^Answer.*\n/m, ""), "saved answer"],
-    ["a verdict inside a comment", (text: string) => text.replace("- passed", "<!--\n- passed"), "comments"],
+    ["a verdict inside a comment", (text: string) => text.replace("- passed", "<!--\n- passed"), "unclear line"],
     ["a longer line than the page shows", (text: string) => text.replace("choose Family.", "choose Family. Then stop."), "needs this exact line"],
   ])("fails with %s", (_name, change, reason) => {
     put("docs/astra/one.md", change(`${HEAD}- passed: ${wording}\n`));
@@ -89,6 +98,17 @@ describe("wording Astra has checked", () => {
     expect(check()).toBe("");
     put("docs/astra/one.md", `${HEAD}Replaces: docs/astra/one.md\n- passed: ${wording}\n- failed: ${wording} Reason: unsure.\n`);
     expect(check()).toContain("docs/astra/one.md fails");
+  });
+
+  it.each(["- Failed: X Reason: y", "* failed: X Reason: y", "- **failed**: X", "- rejected: X", "- unsure: X", "- failed: X (the menu moved)", "I could not check two of these."])("doesn't skip a verdict it can't read: %s", (line) => {
+    put("docs/astra/two.md", `${HEAD}${line.replace("X", wording)}\n`);
+    expect(check()).toContain("docs/astra/two.md has an unclear line");
+  });
+
+  it("doesn't let an older pass replace a later failure", () => {
+    put("docs/astra/two.md", `${HEAD.replace("2026-12-23", "2026-12-24")}- failed: ${wording} Reason: the menu moved.\n`);
+    put("docs/astra/one.md", `${HEAD}Replaces: docs/astra/two.md\n- passed: ${wording}\n`);
+    expect(check()).toContain("docs/astra/two.md fails");
   });
 
   it("needs the age-group review as well for a course line", () => {

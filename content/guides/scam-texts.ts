@@ -1,6 +1,7 @@
 import type { Guide } from "../../lib/guides";
 import { validDay } from "../../contracts/primitives";
 import { claims } from "../../lib/trust/claims-slim.generated.json";
+import { canApprove } from "../../lib/trust/approver.mjs";
 
 // Drafts live outside the automatic MDX scan. Only publishedScamTexts feeds the public catalogue.
 const impersonation = {
@@ -143,5 +144,5 @@ export function publishedScamTexts(): Guide[] {
   return scamTextGuides.filter((guide, index) =>
     [guide.title, drafts[index].copy, reportAndShare].every(wording =>
       claims.some(c => c.surfaces.includes(`/guides/${guide.slug}`) && c.wording === wording &&
-        c.status === "approved" && c.approvedBy === "Ben" && validDay(c.approvedOn) && c.approvedOn <= today)));
+        c.status === "approved" && canApprove(c.approvedBy) && validDay(c.approvedOn) && c.approvedOn <= today)));
 }
