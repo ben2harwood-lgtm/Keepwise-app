@@ -217,7 +217,7 @@ Practice bank card · 03069 990003 · pretend only. The caller rang from 07700 9
 - Search result · 0161 496 0777
 
 After the choice, explain that the number on the card is independent of the call. Use a different phone if possible.
-The bank's own app, or 159 for participating banks after an unexpected financial call, are other options (claim CLM-2451, which is registered with the 15 to 16 track). Have the teen say their first sentence
+The bank's own app, or 159 for participating banks after an unexpected financial call, are other options (claim CLM-8417, which is registered with the 15 to 16 track). Have the teen say their first sentence
 before offering an example.
 
 **Four things to look out for.** After the first sentence and before the swap, read together: “A cloned voice or a copied profile can sound right. What tells you to be careful is what the message asks you to do. Look out for these four things. Spotting one is a reason to slow down. Check what the message asks before you act.” Show the four cards: trouble, a deadline, a secret, an ask.
@@ -345,7 +345,7 @@ session.
   "contact the bank yourself" so the number is found in the next step, not named early; paper version puts help and
   permission to skip before the cases; read aloud includes the feedback and uses only an on-device voice; the four
   tells have simple drawings.
-- 159: wording is claim CLM-2451 (registered with the 15 to 16 track; source read 18 Dec 2026, Stop Scams UK, stopscamsuk.org.uk/159). Not every bank takes part.
+- 159: wording is claim CLM-8417 (registered with the 15 to 16 track; source read 18 Dec 2026, Stop Scams UK, stopscamsuk.org.uk/159). Not every bank takes part.
 - No statistics. Two plain statements about the real world have claims-register entries: some computer tools can copy a
   voice (CLM-2650) and being asked to move money to a new account is a warning sign (CLM-2651).
 - Rev 7 (18 Dec 2026, education rigour): swap-roles lead cut to one short adult line, with the adult notes moved here and

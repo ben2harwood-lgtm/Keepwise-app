@@ -72,7 +72,7 @@ For both donation stories say “Leave the link. If you’re worried, tell an ad
 After the drama case use “Come to a different room on your own.” The response is “Stay with my group and tell a teacher.”
 
 Case 9, route C: the sample answer mentions 159 for participating banks after an unexpected financial call
-(claims register CLM-2451, pending Ben).
+(claims register CLM-8417, pending Ben).
 
 ### Route A extras
 

@@ -38,8 +38,8 @@ for (const { number, id, title } of COURSE_SESSIONS.filter(s => [2, 3, 4, 5, 6, 
       expect(response.status).toBe(404);
       const html = await response.text();
       // The private paper already carries the pending practice notice. No additional claims may appear.
-      // Sessions 5, 8 and 9 carry their own pending claims (CLM-2700 to 2702, CLM-2451, CLM-2750, CLM-2800) and the PR 349 repair wording (CLM-2900 and up); everything else must match the practice notice.
-      const own = (list: string[]) => list.filter((line) => !/CLM-(270[0-2]|2451|2750|2800|29\d\d|3[01]\d\d|6[0-3]\d\d)\b/.test(line));
+      // Sessions 5, 8 and 9 carry their own pending claims (CLM-2700 to 2702, CLM-8417, CLM-2750, CLM-2800) and the PR 349 repair wording (CLM-2913 to 3146, CLM-6000 to 6399 and CLM-8417 to 8485); everything else must match the practice notice.
+      const own = (list: string[]) => list.filter((line) => !/CLM-(270[0-2]|2750|2800|291[3-9]|29[2-4]\d|296[1-9]|29[7-9]\d|30[0-4]\d|3050|3059|30[6-9]\d|312[1-9]|31[3-4]\d|6[0-3]\d\d|84[0-8]\d)\b/.test(line));
       expect(own(checkRenderedClaims(path, text(draft), claims))).toEqual(checkRenderedClaims(path, PRACTICE, claims));
       for (const step of extras(withInteractions(number, routes, true)[0].steps)) {
         expect(JSON.stringify(routes)).not.toContain(step.title);

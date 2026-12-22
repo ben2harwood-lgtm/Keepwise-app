@@ -10226,6 +10226,198 @@
       "withdrawWhen": "The wording, the card evidence, the trust rules in lib/appcards/trust.ts or a relevant source changes."
     },
     {
+      "id": "CLM-1700",
+      "wording": "Your yearly re-check",
+      "sources": ["lib/recheck/copy.ts"],
+      "surfaces": ["/library/household"],
+      "kind": "boundary",
+      "evidence": "KW-RECHECK, 18 December 2026. RECHECK_COPY.heading in lib/recheck/copy.ts; behaviour in lib/recheck/schedule.ts, lib/recheck/bundle.ts and lib/notices/job.ts. Tests: tests/recheck-yearly/*.test.ts, tests-db/yearly-recheck.test.ts.",
+      "scope": "Yearly re-check bundle, dark behind KEEPWISE_YEARLY_RECHECK (development and test processes only). Not shown to real families, not for sale, no price.",
+      "owner": "KW-RECHECK",
+      "status": "pending-ben",
+      "withdrawWhen": "The re-check behaviour, the data it reads or the email pipeline changes, or Ben decides the bundle's offer."
+    },
+    {
+      "id": "CLM-1701",
+      "wording": "Once a year, and when a child moves age band or gets a new phone or device, we put the four things worth looking at again in one place.",
+      "sources": ["lib/recheck/copy.ts"],
+      "surfaces": ["/library/household"],
+      "kind": "boundary",
+      "evidence": "KW-RECHECK, 18 December 2026. RECHECK_COPY.intro in lib/recheck/copy.ts; behaviour in lib/recheck/schedule.ts, lib/recheck/bundle.ts and lib/notices/job.ts. Tests: tests/recheck-yearly/*.test.ts, tests-db/yearly-recheck.test.ts.",
+      "scope": "Yearly re-check bundle, dark behind KEEPWISE_YEARLY_RECHECK (development and test processes only). Not shown to real families, not for sale, no price.",
+      "owner": "KW-RECHECK",
+      "status": "pending-ben",
+      "withdrawWhen": "The re-check behaviour, the data it reads or the email pipeline changes, or Ben decides the bundle's offer."
+    },
+    {
+      "id": "CLM-1702",
+      "wording": "Go through the guided phone check again for each phone in your household.",
+      "sources": ["lib/recheck/copy.ts"],
+      "surfaces": ["/library/household"],
+      "kind": "boundary",
+      "evidence": "KW-RECHECK, 18 December 2026. RECHECK_COPY.phoneCheck in lib/recheck/copy.ts; behaviour in lib/recheck/schedule.ts, lib/recheck/bundle.ts and lib/notices/job.ts. Tests: tests/recheck-yearly/*.test.ts, tests-db/yearly-recheck.test.ts.",
+      "scope": "Yearly re-check bundle, dark behind KEEPWISE_YEARLY_RECHECK (development and test processes only). Not shown to real families, not for sale, no price.",
+      "owner": "KW-RECHECK",
+      "status": "pending-ben",
+      "withdrawWhen": "The re-check behaviour, the data it reads or the email pipeline changes, or Ben decides the bundle's offer."
+    },
+    {
+      "id": "CLM-1703",
+      "wording": "Look over the dates in your household plan: the next family check-in and any age bands to confirm.",
+      "sources": ["lib/recheck/copy.ts"],
+      "surfaces": ["/library/household"],
+      "kind": "boundary",
+      "evidence": "KW-RECHECK, 18 December 2026. RECHECK_COPY.plan in lib/recheck/copy.ts; behaviour in lib/recheck/schedule.ts, lib/recheck/bundle.ts and lib/notices/job.ts. Tests: tests/recheck-yearly/*.test.ts, tests-db/yearly-recheck.test.ts.",
+      "scope": "Yearly re-check bundle, dark behind KEEPWISE_YEARLY_RECHECK (development and test processes only). Not shown to real families, not for sale, no price.",
+      "owner": "KW-RECHECK",
+      "status": "pending-ben",
+      "withdrawWhen": "The re-check behaviour, the data it reads or the email pipeline changes, or Ben decides the bundle's offer."
+    },
+    {
+      "id": "CLM-1704",
+      "wording": "These guides have a source that changed since you made your plan. We are rechecking them.",
+      "sources": ["lib/recheck/copy.ts"],
+      "surfaces": ["/library/household"],
+      "kind": "boundary",
+      "evidence": "KW-RECHECK, 18 December 2026. RECHECK_COPY.changed in lib/recheck/copy.ts; behaviour in lib/recheck/schedule.ts, lib/recheck/bundle.ts and lib/notices/job.ts. Tests: tests/recheck-yearly/*.test.ts, tests-db/yearly-recheck.test.ts.",
+      "scope": "Yearly re-check bundle, dark behind KEEPWISE_YEARLY_RECHECK (development and test processes only). Not shown to real families, not for sale, no price.",
+      "owner": "KW-RECHECK",
+      "status": "pending-ben",
+      "withdrawWhen": "The re-check behaviour, the data it reads or the email pipeline changes, or Ben decides the bundle's offer."
+    },
+    {
+      "id": "CLM-1705",
+      "wording": "No guide your plan could use has a source change since you made it.",
+      "sources": ["lib/recheck/copy.ts"],
+      "surfaces": ["/library/household"],
+      "kind": "boundary",
+      "evidence": "KW-RECHECK, 18 December 2026. RECHECK_COPY.noneChanged in lib/recheck/copy.ts; behaviour in lib/recheck/schedule.ts, lib/recheck/bundle.ts and lib/notices/job.ts. Tests: tests/recheck-yearly/*.test.ts, tests-db/yearly-recheck.test.ts.",
+      "scope": "Yearly re-check bundle, dark behind KEEPWISE_YEARLY_RECHECK (development and test processes only). Not shown to real families, not for sale, no price.",
+      "owner": "KW-RECHECK",
+      "status": "pending-ben",
+      "withdrawWhen": "The re-check behaviour, the data it reads or the email pipeline changes, or Ben decides the bundle's offer."
+    },
+    {
+      "id": "CLM-1706",
+      "wording": "Read your family agreement together and change anything that no longer fits.",
+      "sources": ["lib/recheck/copy.ts"],
+      "surfaces": ["/library/household"],
+      "kind": "boundary",
+      "evidence": "KW-RECHECK, 18 December 2026. RECHECK_COPY.agreement in lib/recheck/copy.ts; behaviour in lib/recheck/schedule.ts, lib/recheck/bundle.ts and lib/notices/job.ts. Tests: tests/recheck-yearly/*.test.ts, tests-db/yearly-recheck.test.ts.",
+      "scope": "Yearly re-check bundle, dark behind KEEPWISE_YEARLY_RECHECK (development and test processes only). Not shown to real families, not for sale, no price.",
+      "owner": "KW-RECHECK",
+      "status": "pending-ben",
+      "withdrawWhen": "The re-check behaviour, the data it reads or the email pipeline changes, or Ben decides the bundle's offer."
+    },
+    {
+      "id": "CLM-1707",
+      "wording": "This re-check is worked out on this device from dates your household plan already keeps. Nothing about your household is sent to KeepWise.",
+      "sources": ["lib/recheck/copy.ts"],
+      "surfaces": ["/library/household"],
+      "kind": "privacy",
+      "evidence": "KW-RECHECK, 18 December 2026. RECHECK_COPY.privacy in lib/recheck/copy.ts; behaviour in lib/recheck/schedule.ts, lib/recheck/bundle.ts and lib/notices/job.ts. Tests: tests/recheck-yearly/*.test.ts, tests-db/yearly-recheck.test.ts.",
+      "scope": "Yearly re-check bundle, dark behind KEEPWISE_YEARLY_RECHECK (development and test processes only). Not shown to real families, not for sale, no price.",
+      "owner": "KW-RECHECK",
+      "status": "pending-ben",
+      "withdrawWhen": "The re-check behaviour, the data it reads or the email pipeline changes, or Ben decides the bundle's offer."
+    },
+    {
+      "id": "CLM-1708",
+      "wording": "Also email me once a year when it is due. The email says nothing about your household, and each one has a link to stop it.",
+      "sources": ["lib/recheck/copy.ts"],
+      "surfaces": ["/library/household"],
+      "kind": "privacy",
+      "evidence": "KW-RECHECK, 18 December 2026. RECHECK_COPY.email in lib/recheck/copy.ts; behaviour in lib/recheck/schedule.ts, lib/recheck/bundle.ts and lib/notices/job.ts. Tests: tests/recheck-yearly/*.test.ts, tests-db/yearly-recheck.test.ts.",
+      "scope": "Yearly re-check bundle, dark behind KEEPWISE_YEARLY_RECHECK (development and test processes only). Not shown to real families, not for sale, no price.",
+      "owner": "KW-RECHECK",
+      "status": "pending-ben",
+      "withdrawWhen": "The re-check behaviour, the data it reads or the email pipeline changes, or Ben decides the bundle's offer."
+    },
+    {
+      "id": "CLM-1709",
+      "wording": "Yearly re-check reminders are off on this device.",
+      "sources": ["lib/recheck/copy.ts"],
+      "surfaces": ["/library/household"],
+      "kind": "boundary",
+      "evidence": "KW-RECHECK, 18 December 2026. RECHECK_COPY.stopped in lib/recheck/copy.ts; behaviour in lib/recheck/schedule.ts, lib/recheck/bundle.ts and lib/notices/job.ts. Tests: tests/recheck-yearly/*.test.ts, tests-db/yearly-recheck.test.ts.",
+      "scope": "Yearly re-check bundle, dark behind KEEPWISE_YEARLY_RECHECK (development and test processes only). Not shown to real families, not for sale, no price.",
+      "owner": "KW-RECHECK",
+      "status": "pending-ben",
+      "withdrawWhen": "The re-check behaviour, the data it reads or the email pipeline changes, or Ben decides the bundle's offer."
+    },
+    {
+      "id": "CLM-1710",
+      "wording": "Time for your KeepWise yearly re-check",
+      "sources": ["lib/recheck/copy.ts"],
+      "surfaces": ["email: yearly re-check reminder"],
+      "kind": "boundary",
+      "evidence": "KW-RECHECK, 18 December 2026. RECHECK_EMAIL.subject in lib/recheck/copy.ts; behaviour in lib/recheck/schedule.ts, lib/recheck/bundle.ts and lib/notices/job.ts. Tests: tests/recheck-yearly/*.test.ts, tests-db/yearly-recheck.test.ts.",
+      "scope": "Yearly re-check bundle, dark behind KEEPWISE_YEARLY_RECHECK (development and test processes only). Not shown to real families, not for sale, no price.",
+      "owner": "KW-RECHECK",
+      "status": "pending-ben",
+      "withdrawWhen": "The re-check behaviour, the data it reads or the email pipeline changes, or Ben decides the bundle's offer."
+    },
+    {
+      "id": "CLM-1711",
+      "wording": "Time for your yearly re-check",
+      "sources": ["lib/recheck/copy.ts"],
+      "surfaces": ["email: yearly re-check reminder"],
+      "kind": "boundary",
+      "evidence": "KW-RECHECK, 18 December 2026. RECHECK_EMAIL.heading in lib/recheck/copy.ts; behaviour in lib/recheck/schedule.ts, lib/recheck/bundle.ts and lib/notices/job.ts. Tests: tests/recheck-yearly/*.test.ts, tests-db/yearly-recheck.test.ts.",
+      "scope": "Yearly re-check bundle, dark behind KEEPWISE_YEARLY_RECHECK (development and test processes only). Not shown to real families, not for sale, no price.",
+      "owner": "KW-RECHECK",
+      "status": "pending-ben",
+      "withdrawWhen": "The re-check behaviour, the data it reads or the email pipeline changes, or Ben decides the bundle's offer."
+    },
+    {
+      "id": "CLM-1712",
+      "wording": "It has been a year, so it is a good time to go through the guided phone check again, look over your household plan's dates, see which guides changed, and read your family agreement together.",
+      "sources": ["lib/recheck/copy.ts"],
+      "surfaces": ["email: yearly re-check reminder"],
+      "kind": "boundary",
+      "evidence": "KW-RECHECK, 18 December 2026. RECHECK_EMAIL.body in lib/recheck/copy.ts; behaviour in lib/recheck/schedule.ts, lib/recheck/bundle.ts and lib/notices/job.ts. Tests: tests/recheck-yearly/*.test.ts, tests-db/yearly-recheck.test.ts.",
+      "scope": "Yearly re-check bundle, dark behind KEEPWISE_YEARLY_RECHECK (development and test processes only). Not shown to real families, not for sale, no price.",
+      "owner": "KW-RECHECK",
+      "status": "pending-ben",
+      "withdrawWhen": "The re-check behaviour, the data it reads or the email pipeline changes, or Ben decides the bundle's offer."
+    },
+    {
+      "id": "CLM-1713",
+      "wording": "Your household plan stays on your own device, so this email doesn't know what's in it. Open it on the device where you keep it.",
+      "sources": ["lib/recheck/copy.ts"],
+      "surfaces": ["email: yearly re-check reminder"],
+      "kind": "privacy",
+      "evidence": "KW-RECHECK, 18 December 2026. RECHECK_EMAIL.privacy in lib/recheck/copy.ts; behaviour in lib/recheck/schedule.ts, lib/recheck/bundle.ts and lib/notices/job.ts. Tests: tests/recheck-yearly/*.test.ts, tests-db/yearly-recheck.test.ts.",
+      "scope": "Yearly re-check bundle, dark behind KEEPWISE_YEARLY_RECHECK (development and test processes only). Not shown to real families, not for sale, no price.",
+      "owner": "KW-RECHECK",
+      "status": "pending-ben",
+      "withdrawWhen": "The re-check behaviour, the data it reads or the email pipeline changes, or Ben decides the bundle's offer."
+    },
+    {
+      "id": "CLM-1714",
+      "wording": "You get this because you asked for a yearly re-check reminder.",
+      "sources": ["lib/recheck/copy.ts"],
+      "surfaces": ["email: yearly re-check reminder"],
+      "kind": "boundary",
+      "evidence": "KW-RECHECK, 18 December 2026. RECHECK_EMAIL.reason in lib/recheck/copy.ts; behaviour in lib/recheck/schedule.ts, lib/recheck/bundle.ts and lib/notices/job.ts. Tests: tests/recheck-yearly/*.test.ts, tests-db/yearly-recheck.test.ts.",
+      "scope": "Yearly re-check bundle, dark behind KEEPWISE_YEARLY_RECHECK (development and test processes only). Not shown to real families, not for sale, no price.",
+      "owner": "KW-RECHECK",
+      "status": "pending-ben",
+      "withdrawWhen": "The re-check behaviour, the data it reads or the email pipeline changes, or Ben decides the bundle's offer."
+    },
+    {
+      "id": "CLM-1715",
+      "wording": "Done. You won’t get yearly re-check reminders any more.",
+      "sources": ["app/emails/unsubscribe/page.tsx"],
+      "surfaces": ["/emails/unsubscribe"],
+      "kind": "boundary",
+      "evidence": "KW-RECHECK, 18 December 2026. kwn_unsubscribe clears notice_choices.recheck_since (supabase/migrations/kwn_yearly_recheck.sql). Tests: tests-db/yearly-recheck.test.ts.",
+      "scope": "One-click unsubscribe from the dark yearly re-check reminder only.",
+      "owner": "KW-RECHECK",
+      "status": "pending-ben",
+      "withdrawWhen": "The unsubscribe behaviour changes."
+    },
+    {
       "id": "CLM-4404",
       "wording": "Source fetched [date] and unchanged. That is not a check of the setting.",
       "sources": ["lib/appcards/copy.ts"],
@@ -11086,7 +11278,7 @@
     },
     {
       "id": "CLM-5316",
-      "wording": "Your question",
+      "wording": "Type your question here",
       "sources": ["lib/ask/copy.ts"],
       "surfaces": ["/ask"],
       "kind": "boundary",
@@ -11191,6 +11383,66 @@
       "owner": "KW-ASK1",
       "status": "pending-ben",
       "withdrawWhen": "The wording, the provider, the screening rules, the caps or what is stored changes."
+    },
+    {
+      "id": "CLM-1040",
+      "wording": "Our policy is to keep payment records for six years from the end of the financial year the payment relates to, to meet UK tax and accounting law, even if you delete your account, and then delete or anonymise them (automatic removal is not running yet). These records include amounts, currency, dates, status, payment provider references and minimal billing event records. Our payment provider also keeps its own payment records under its legal obligations.",
+      "sources": ["lib/payment-retention.ts", "mobile/www/account-deletion.html", "docs/launch/KW-D2_TERMS_PRIVACY_REFUND_DRAFT.md"],
+      "surfaces": ["/privacy", "/account/delete", "account-deletion.html"],
+      "kind": "privacy",
+      "evidence": "supabase/migrations/kws_erasure.sql retains financial rows. docs/launch/PROVIDER_RECORD.md requires evidence of removal after six years.",
+      "scope": "KeepWise tax retention policy after account deletion. No claim that an automatic payment purge is running.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "The retained fields, period or tax purpose change."
+    },
+    {
+      "id": "CLM-1041",
+      "wording": "Copies saved on your devices stay there.",
+      "sources": ["mobile/www/account-deletion.html", "app/account/delete/page.tsx"],
+      "surfaces": ["/account/delete", "account-deletion.html"],
+      "kind": "privacy",
+      "evidence": "lib/account-erasure.ts removes server records. The offline page does not clear device storage.",
+      "scope": "Local copies on the user’s own devices after account deletion.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "Account deletion starts removing local copies."
+    },
+    {
+      "id": "CLM-1042",
+      "wording": "For support or help deleting your account, email hello@keepwise.uk.",
+      "sources": ["mobile/www/account-deletion.html"],
+      "surfaces": ["account-deletion.html"],
+      "kind": "access",
+      "evidence": "lib/brand.ts defaults to the chosen public address. tests/mobile/account-deletion.test.tsx compares Trust, Account, Delete and the bundled page.",
+      "scope": "Support and account deletion requests. Inbox delivery and device checks are pending.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "The contact address or deletion process changes."
+    },
+    {
+      "id": "CLM-1043",
+      "wording": "Spotted something wrong? Include the page and what you saw.",
+      "sources": ["app/trust/page.tsx"],
+      "surfaces": ["/trust"],
+      "kind": "access",
+      "evidence": "lib/brand.ts defaults to the chosen public address. tests/mobile/account-deletion.test.tsx compares Trust, Account, Delete and the bundled page.",
+      "scope": "Support contact for corrections, deletion and reports on this page. Inbox delivery is pending.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "The contact address or deletion process changes."
+    },
+    {
+      "id": "CLM-1044",
+      "wording": "to correct or delete your account. No deletion request has been submitted by viewing this page.",
+      "sources": ["app/account/page.tsx"],
+      "surfaces": ["/account"],
+      "kind": "access",
+      "evidence": "lib/brand.ts defaults to the chosen public address. tests/mobile/account-deletion.test.tsx compares Trust, Account, Delete and the bundled page.",
+      "scope": "Support contact for corrections, deletion and reports on this page. Inbox delivery is pending.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "The contact address or deletion process changes."
     },
     {
       "id": "CLM-4178",
@@ -19072,15 +19324,9 @@
     },
     {
       "id": "CLM-820",
-      "wording": "Deletion permanently removes your sign-in account, email address and any households, questionnaires and plans we hold for you alone.",
-      "sources": [
-        "mobile/www/account-deletion.html",
-        "app/account/delete/page.tsx"
-      ],
-      "surfaces": [
-        "account-deletion.html",
-        "/account/delete"
-      ],
+      "wording": "Deletion permanently removes your sign-in account, account email address and any households, questionnaires and plans we hold for you alone. Support emails you sent us and records held by our payment provider are handled separately under our privacy notice.",
+      "sources": ["mobile/www/account-deletion.html"],
+      "surfaces": ["account-deletion.html"],
       "kind": "privacy",
       "evidence": "lib/account-erasure.ts, supabase/migrations/kws_erasure.sql and the existing website confirmation describe the scope of erasure.",
       "scope": "Account deletion in the store apps and on the R1 website. Real-device checks pending.",
@@ -19091,19 +19337,13 @@
     {
       "id": "CLM-821",
       "wording": "We keep minimal payment records for six years. Copies saved on your devices stay there.",
-      "sources": [
-        "mobile/www/account-deletion.html",
-        "app/account/delete/page.tsx"
-      ],
-      "surfaces": [
-        "account-deletion.html",
-        "/account/delete"
-      ],
+      "sources": ["mobile/www/account-deletion.html", "app/account/delete/page.tsx"],
+      "surfaces": ["account-deletion.html", "/account/delete"],
       "kind": "privacy",
       "evidence": "The existing erasure confirmation in app/account/delete/page.tsx describes the retained payment fields, time period and device copies.",
       "scope": "Account deletion in the store apps and on the R1 website. Real-device checks pending.",
       "owner": "Team 2",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "Retention periods, retained fields or handling of local copies change."
     },
     {
@@ -19992,7 +20232,11 @@
       "evidence": "lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -20008,7 +20252,11 @@
       "evidence": "lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -20024,7 +20272,11 @@
       "evidence": "lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -20040,7 +20292,11 @@
       "evidence": "lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -20056,7 +20312,11 @@
       "evidence": "lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -20072,7 +20332,11 @@
       "evidence": "lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Today",
@@ -20092,7 +20356,11 @@
       "evidence": "lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Age",
@@ -20114,7 +20382,11 @@
       "evidence": "lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -20132,7 +20404,11 @@
       "evidence": "lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -20150,7 +20426,11 @@
       "evidence": "lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "set aside"
@@ -20169,7 +20449,11 @@
       "evidence": "lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -20185,7 +20469,11 @@
       "evidence": "lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "time to look again",
@@ -20206,7 +20494,11 @@
       "evidence": "lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -20222,7 +20514,11 @@
       "evidence": "Approved dashboard mockup (20 Dec 2026), lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Tonight",
@@ -20244,7 +20540,11 @@
       "evidence": "Approved dashboard mockup (20 Dec 2026), lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "phone time."
@@ -20263,7 +20563,11 @@
       "evidence": "Approved dashboard mockup (20 Dec 2026), lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "This week",
@@ -20285,7 +20589,11 @@
       "evidence": "Approved dashboard mockup (20 Dec 2026), lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Family code word",
@@ -20305,7 +20613,11 @@
       "evidence": "Approved dashboard mockup (20 Dec 2026), lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Learning"
@@ -20324,7 +20636,11 @@
       "evidence": "Approved dashboard mockup (20 Dec 2026), lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Research"
@@ -20343,7 +20659,11 @@
       "evidence": "Approved dashboard mockup (20 Dec 2026), lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Guides"
@@ -20362,7 +20682,11 @@
       "evidence": "Approved dashboard mockup (20 Dec 2026), lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Your household",
@@ -20383,7 +20707,11 @@
       "evidence": "Approved dashboard mockup (20 Dec 2026), lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Phones away by",
@@ -20404,7 +20732,11 @@
       "evidence": "Approved dashboard mockup (20 Dec 2026), lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
       "scope": "Member dashboard. Local adult reports and dates only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Fifteen minutes together to keep the plan current.",
@@ -20424,7 +20756,11 @@
       "evidence": "components/household/HouseholdApp.tsx: shown only while the browser's record and sharing state are first read; nothing is editable until then (tests/household/dashboard-release.test.tsx).",
       "scope": "Member household page. Local adult reports only.",
       "owner": "KW-352/dashboard",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Checking this browser’s sharing…"
@@ -20443,7 +20779,11 @@
       "evidence": "lib/household/state.ts and tests/household/routines.test.tsx. Check the sharing notice before release.",
       "scope": "Household-wide schedule, places and shared edits. No device control.",
       "owner": "KW-352/times",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -20459,7 +20799,11 @@
       "evidence": "lib/household/state.ts and tests/household/routines.test.tsx. Check the sharing notice before release.",
       "scope": "Household-wide schedule, places and shared edits. No device control.",
       "owner": "KW-352/times",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -20475,7 +20819,11 @@
       "evidence": "lib/household/state.ts and tests/household/routines.test.tsx. Check the sharing notice before release.",
       "scope": "Household-wide schedule, places and shared edits. No device control.",
       "owner": "KW-352/times",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -20491,7 +20839,11 @@
       "evidence": "lib/household/state.ts and tests/household/routines.test.tsx. Check the sharing notice before release.",
       "scope": "Household-wide schedule, places and shared edits. No device control.",
       "owner": "KW-352/times",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -20507,7 +20859,11 @@
       "evidence": "lib/household/state.ts and tests/household/routines.test.tsx. Check the sharing notice before release.",
       "scope": "Household-wide schedule, places and shared edits. No device control.",
       "owner": "KW-352/times",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Routines",
@@ -20530,7 +20886,11 @@
       "evidence": "lib/household/state.ts and tests/household/routines.test.tsx. Check the sharing notice before release.",
       "scope": "Household-wide schedule, places and shared edits. No device control.",
       "owner": "KW-352/times",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -20546,7 +20906,11 @@
       "evidence": "lib/household/state.ts and tests/household/routines.test.tsx. Check the sharing notice before release.",
       "scope": "Household-wide schedule, places and shared edits. No device control.",
       "owner": "KW-352/times",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -20562,7 +20926,11 @@
       "evidence": "lib/household/state.ts and tests/household/routines.test.tsx. Check the sharing notice before release.",
       "scope": "Household-wide schedule, places and shared edits. No device control.",
       "owner": "KW-352/times",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Term time",
@@ -20588,7 +20956,11 @@
       "evidence": "lib/household/state.ts and tests/household/routines.test.tsx. Check the sharing notice before release.",
       "scope": "Household-wide schedule, places and shared edits. No device control.",
       "owner": "KW-352/times",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -20604,7 +20976,11 @@
       "evidence": "lib/household/state.ts and tests/household/routines.test.tsx. Check the sharing notice before release.",
       "scope": "Household-wide schedule, places and shared edits. No device control.",
       "owner": "KW-352/times",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -20620,7 +20996,11 @@
       "evidence": "lib/household/state.ts and tests/household/routines.test.tsx. Check the sharing notice before release.",
       "scope": "Household-wide schedule, places and shared edits. No device control.",
       "owner": "KW-352/times",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "School nights",
@@ -20642,7 +21022,11 @@
       "evidence": "lib/household/state.ts and tests/household/routines.test.tsx. Check the sharing notice before release.",
       "scope": "Household-wide schedule, places and shared edits. No device control.",
       "owner": "KW-352/times",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -20658,7 +21042,11 @@
       "evidence": "lib/household/state.ts and tests/household/routines.test.tsx. Check the sharing notice before release.",
       "scope": "Household-wide schedule, places and shared edits. No device control.",
       "owner": "KW-352/times",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -20675,7 +21063,11 @@
       "evidence": "lib/household/state.ts and tests/household/routines.test.tsx. Check the sharing notice before release.",
       "scope": "Household-wide schedule, places and shared edits. No device control.",
       "owner": "KW-352/times",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -20692,7 +21084,11 @@
       "evidence": "lib/household/state.ts and tests/household/routines.test.tsx. Check the sharing notice before release.",
       "scope": "Household-wide schedule, places and shared edits. No device control.",
       "owner": "KW-352/times",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "editor": "Ben",
+      "editedOn": "2026-12-21",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -22605,7 +23001,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-2950",
+      "id": "CLM-8446",
       "wording": "Never share a login or sign-in code, even with a real friend. If I already shared one, I tell a grown-up I trust now and show them which game, school or app sent it. Bank code or bank login? They call the bank now. Game or app code? We get help from that service on another device we trust. School login? We tell school now.",
       "sources": [
         "components/course/recovery.ts"
@@ -22622,7 +23018,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-2951",
+      "id": "CLM-8447",
       "wording": "If someone can control your device, disconnect it from the internet now. Borrow a phone or get help in person. Tell someone you trust now. Approved a payment, sent money or shared a bank code, bank login or card details? Call your bank or payment provider now on the number on your card or statement. Use another phone if you can. Ask them to stop the payment and block any card at risk. Don’t wait for a debit, a scan or an adult. Shared a sign-in code or password? Tell school or work IT now if it’s their device or login. For anything else, use a different device you trust and the service’s own recovery page now, even if you see no alert. If your email may be at risk, secure it first. Check filters and remove forwarding rules you didn’t set. Change the password and any others you reused, using different passwords. Sign out all devices and apps, turn on two-step verification and update your devices. Check purchases and bank activity. Tell your bank immediately about anything unfamiliar, and warn contacts another way. Gift card photo or code sent? Tell a trusted adult now. Contact the seller straight away and the card brand too if different. Keep the card, receipt and messages.",
       "sources": [
         "components/course/recovery.ts"
@@ -22641,7 +23037,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-2952",
+      "id": "CLM-8448",
       "wording": "Bank code, bank login, card details or payment made or agreed? Tell a grown-up you trust now. Ask them to call the bank now from another phone if possible. Don’t use the banking app on this device.",
       "sources": [
         "components/course/recovery.ts"
@@ -22660,7 +23056,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-2953",
+      "id": "CLM-8449",
       "wording": "Approved a payment, sent money or shared a bank code, bank login or card details? Call your bank or payment provider now on the number on your card or statement. Use another phone if you can. Ask them to stop the payment and block any card at risk. Don’t wait for a debit, a scan or an adult. Gift card photo or code sent? Tell a trusted adult now. Contact the seller straight away and the card brand too if different. Keep the card, receipt and messages.",
       "sources": [
         "components/course/recovery.ts"
@@ -22679,7 +23075,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-2954",
+      "id": "CLM-8450",
       "wording": "If someone can control your device, disconnect it from the internet now. Borrow a phone or get help in person. Approved a payment, sent money or shared a bank code, bank login or card details? Call your bank or payment provider now on the number on your card or statement. Use another phone if you can. Ask them to stop the payment and block any card at risk. Don’t wait for a debit, a scan or an adult. Opened a suspicious link? Close it. If you typed a password, use another device you trust to get the account back now. Don’t bank on that device until it’s been checked. On a phone, contact your mobile provider. On a work device, tell IT now. Leave downloaded files closed. Get help checking the device and run a full scan if you have antivirus. Shared a sign-in code or password? Tell school or work IT now if it’s their device or login. For anything else, use a different device you trust and the service’s own recovery page now, even if you see no alert.",
       "sources": [
         "components/course/recovery.ts"
@@ -22696,7 +23092,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-2955",
+      "id": "CLM-8451",
       "wording": "If someone wants a secret chat, a meeting or a private photo, or threatens me, I stop. I don’t meet them, call back, pay or send more. I tell an adult I trust now, even if I already replied. If they can’t help, I tell another. Get help with pressure or threats at keepwise.uk/emergency.",
       "sources": [
         "components/course/recovery.ts"
@@ -22713,7 +23109,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-2956",
+      "id": "CLM-8452",
       "wording": "If someone online asks me to keep a secret or to meet, I don’t reply and I don’t go. I tell an adult now, even if I already replied or sent something. Together we use Report, then Block.",
       "sources": [
         "components/course/recovery.ts"
@@ -22723,14 +23119,14 @@
         "/course/[session]/paper"
       ],
       "kind": "sources",
-      "evidence": "Astra advice review round 2 (20 Dec 2026). Withdrawn: the secret-chat line was merged into the single pressure signpost (CLM-2955, recovery.ts PRESSURE) so the exception reads the same everywhere.",
+      "evidence": "Astra advice review round 2 (20 Dec 2026). Withdrawn: the secret-chat line was merged into the single pressure signpost (CLM-8451, recovery.ts PRESSURE) so the exception reads the same everywhere.",
       "scope": "Shared recovery wording (SECRET) in components/course/recovery.ts, used on the session endings and follow-ups that need it, paper and speech.",
       "owner": "Team 8 Content",
       "status": "withdrawn",
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-2957",
+      "id": "CLM-8453",
       "wording": "Still drafting? Clear the unsent text. Already sent or uploaded it? Stop adding details and tell a trusted adult. For school, work or someone else’s records, tell the teacher, manager or data team straight away what went where and when. Don’t send it again, and follow their instructions. For your own chat, ask the service what it can delete. Copies may remain. If a login went in, use a different device you trust, open that service yourself and start account recovery now.",
       "sources": [
         "components/course/recovery.ts"
@@ -22747,7 +23143,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-2958",
+      "id": "CLM-8454",
       "wording": "Already used help you’re unsure about? Stop. Keep your own draft and the record of help. Tell your teacher now, even if you handed it in. Don’t change a submitted assessment yourself.",
       "sources": [
         "components/course/recovery.ts"
@@ -22764,7 +23160,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-2959",
+      "id": "CLM-8455",
       "wording": "Sent ID to someone suspicious? Stop contact. If your bank account could be at risk, call the bank now. For a timetable or school ID, tell a trusted adult and school now. If home is the worry, go straight to a teacher or another trusted adult. Report the account and ask whoever issued the ID what to do next. Check for unfamiliar accounts or credit applications, and challenge any you didn’t make with the lender and the credit reference agency. Ask an adult to help if you’re under 18. If you live in Scotland or it happened there, call Police Scotland on 101. Otherwise report fraud in England, Wales or Northern Ireland at reportfraud.police.uk or on 0300 123 2040.",
       "sources": [
         "components/course/recovery.ts"
@@ -22781,7 +23177,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-2960",
+      "id": "CLM-8456",
       "wording": "If who collects me changes, I show my teacher or group leader and stay with them. They use the contact details they hold. I only leave when staff confirm who can collect me. If nobody answers, I stay with staff while they follow the collection plan. If I feel uncomfortable, I tell another adult. I don’t have to go alone.",
       "sources": [
         "components/course/recovery.ts"
@@ -24408,7 +24804,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-3051",
+      "id": "CLM-8457",
       "wording": "Someone has control",
       "sources": [
         "components/course/help.tsx"
@@ -24427,7 +24823,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-3052",
+      "id": "CLM-8458",
       "wording": "Money or bank details",
       "sources": [
         "components/course/help.tsx"
@@ -24446,7 +24842,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-3053",
+      "id": "CLM-8459",
       "wording": "A link or download",
       "sources": [
         "components/course/help.tsx"
@@ -24465,7 +24861,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-3054",
+      "id": "CLM-8460",
       "wording": "My account",
       "sources": [
         "components/course/help.tsx"
@@ -24484,7 +24880,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-3055",
+      "id": "CLM-8461",
       "wording": "Submit that record with your work, including your original if the tool changed it. Identify any AI wording you used. Check and cite the original sources.",
       "sources": [
         "components/course/sessions/session-05.ts"
@@ -24503,7 +24899,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-3056",
+      "id": "CLM-8462",
       "wording": "Already acted in another way? Tell a trusted adult now.",
       "sources": [
         "app/course/the-voice-and-the-ask/paper/draft.tsx"
@@ -24522,7 +24918,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-3057",
+      "id": "CLM-8463",
       "wording": "Time to pause",
       "sources": [
         "components/course/SessionPlayer.tsx"
@@ -24541,7 +24937,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-3058",
+      "id": "CLM-8464",
       "wording": "Another message",
       "sources": ["components/course/SessionPlayer.tsx", "app/course/[session]/paper/draft.tsx"],
       "surfaces": [
@@ -25295,7 +25691,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-3100",
+      "id": "CLM-8465",
       "wording": "Three results",
       "sources": [
         "components/course/returns.ts"
@@ -25312,7 +25708,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-3101",
+      "id": "CLM-8466",
       "wording": "Shared post",
       "sources": [
         "components/course/returns.ts"
@@ -25329,7 +25725,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-3102",
+      "id": "CLM-8467",
       "wording": "The town pool closes for good on Friday! Share!",
       "sources": [
         "components/course/returns.ts"
@@ -25346,7 +25742,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-3103",
+      "id": "CLM-8468",
       "wording": "Local chat page · reposted Tuesday",
       "sources": [
         "components/course/returns.ts"
@@ -25363,7 +25759,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-3104",
+      "id": "CLM-8469",
       "wording": "Pool closing for good Friday!! Share!!",
       "sources": [
         "components/course/returns.ts"
@@ -25380,7 +25776,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-3105",
+      "id": "CLM-8470",
       "wording": "Council leisure page · updated Monday",
       "sources": [
         "components/course/returns.ts"
@@ -25397,7 +25793,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-3106",
+      "id": "CLM-8471",
       "wording": "The pool closes on Friday for two weeks of repairs. It reopens on the 20th.",
       "sources": [
         "components/course/returns.ts"
@@ -25414,7 +25810,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-3107",
+      "id": "CLM-8472",
       "wording": "Swim club newsletter · last month",
       "sources": [
         "components/course/returns.ts"
@@ -25431,7 +25827,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-3108",
+      "id": "CLM-8473",
       "wording": "Training moves to Saturday mornings from next term.",
       "sources": [
         "components/course/returns.ts"
@@ -25448,7 +25844,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-3109",
+      "id": "CLM-8474",
       "wording": "The local chat page",
       "sources": [
         "components/course/returns.ts"
@@ -25465,7 +25861,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-3110",
+      "id": "CLM-8475",
       "wording": "That one repeats the post. Who runs the pool?",
       "sources": [
         "components/course/returns.ts"
@@ -25482,7 +25878,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-3111",
+      "id": "CLM-8476",
       "wording": "The same words appear again.",
       "sources": [
         "components/course/returns.ts"
@@ -25499,7 +25895,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-3112",
+      "id": "CLM-8477",
       "wording": "Look for the pool’s own notice.",
       "sources": [
         "components/course/returns.ts"
@@ -25516,7 +25912,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-3113",
+      "id": "CLM-8478",
       "wording": "The council leisure page",
       "sources": [
         "components/course/returns.ts"
@@ -25533,7 +25929,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-3114",
+      "id": "CLM-8479",
       "wording": "Yes. It’s the original notice, dated Monday. “It reopens on the 20th” changes the decision. The chat page only repeats the post.",
       "sources": [
         "components/course/returns.ts"
@@ -25550,7 +25946,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-3115",
+      "id": "CLM-8480",
       "wording": "The notice gives the real dates.",
       "sources": [
         "components/course/returns.ts"
@@ -25567,7 +25963,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-3116",
+      "id": "CLM-8481",
       "wording": "You can tell friends what it says.",
       "sources": [
         "components/course/returns.ts"
@@ -25584,7 +25980,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-3117",
+      "id": "CLM-8482",
       "wording": "The swim club newsletter",
       "sources": [
         "components/course/returns.ts"
@@ -25601,7 +25997,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-3118",
+      "id": "CLM-8483",
       "wording": "It’s older and about training. Which result is about Friday?",
       "sources": [
         "components/course/returns.ts"
@@ -25618,7 +26014,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-3119",
+      "id": "CLM-8484",
       "wording": "The newsletter talks about something else.",
       "sources": [
         "components/course/returns.ts"
@@ -25635,7 +26031,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-3120",
+      "id": "CLM-8485",
       "wording": "Find the result about Friday.",
       "sources": [
         "components/course/returns.ts"
@@ -31436,7 +31832,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-2451",
+      "id": "CLM-8417",
       "wording": "dial 159 if your bank and phone provider take part.",
       "sources": ["components/course/session-01.ts", "components/course/sessions/session-08.ts"],
       "surfaces": [
@@ -31543,7 +31939,7 @@
       "withdrawWhen": "The practice round or its wording changes."
     },
     {
-      "id": "CLM-2851",
+      "id": "CLM-8418",
       "wording": "A chatbot answers your question. Which words make it sound checked when nobody has checked it?",
       "sources": [
         "components/course/sessions/interactions.ts"
@@ -31560,7 +31956,7 @@
       "withdrawWhen": "The exercise, its wording or the intended action changes."
     },
     {
-      "id": "CLM-2852",
+      "id": "CLM-8419",
       "wording": "A chatbot gives you a fact and names a book. How would you put it on your poster?",
       "sources": [
         "components/course/sessions/interactions.ts"
@@ -31577,7 +31973,7 @@
       "withdrawWhen": "The exercise, its wording or the intended action changes."
     },
     {
-      "id": "CLM-2853",
+      "id": "CLM-8420",
       "wording": "Three messages arrive while you do your homework. What would you do with each one?",
       "sources": [
         "components/course/sessions/interactions.ts"
@@ -31594,7 +31990,7 @@
       "withdrawWhen": "The exercise, its wording or the intended action changes."
     },
     {
-      "id": "CLM-2854",
+      "id": "CLM-8421",
       "wording": "This is pretend. Leave the tool closed. For real practice, check the age rule and permission with your grown-up and check what your teacher allows for this task. A new quiz app wants you to start. Which words ask for something that never goes in?",
       "sources": [
         "components/course/sessions/interactions.ts"
@@ -31611,7 +32007,7 @@
       "withdrawWhen": "The exercise, its wording or the intended action changes."
     },
     {
-      "id": "CLM-2855",
+      "id": "CLM-8422",
       "wording": "This is pretend. Leave the tool closed. For real practice, check the age rule and permission with your grown-up and check what your teacher allows for this task. A story app asks for a photo of your face to make a character. What do you do?",
       "sources": [
         "components/course/sessions/interactions.ts"
@@ -31628,7 +32024,7 @@
       "withdrawWhen": "The exercise, its wording or the intended action changes."
     },
     {
-      "id": "CLM-2856",
+      "id": "CLM-8423",
       "wording": "Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. Three things pop up. What would you do with each one?",
       "sources": [
         "components/course/sessions/interactions.ts"
@@ -31645,7 +32041,7 @@
       "withdrawWhen": "The exercise, its wording or the intended action changes."
     },
     {
-      "id": "CLM-2857",
+      "id": "CLM-8424",
       "wording": "This is pretend. Keep the app closed. Which words on the sheet tell you what help is allowed?",
       "sources": [
         "components/course/sessions/interactions.ts"
@@ -31662,7 +32058,7 @@
       "withdrawWhen": "The exercise, its wording or the intended action changes."
     },
     {
-      "id": "CLM-2858",
+      "id": "CLM-8425",
       "wording": "This is pretend. Keep the app closed. You want help with a school task. How do you find out what is allowed?",
       "sources": [
         "components/course/sessions/interactions.ts"
@@ -31679,7 +32075,7 @@
       "withdrawWhen": "The exercise, its wording or the intended action changes."
     },
     {
-      "id": "CLM-2859",
+      "id": "CLM-8426",
       "wording": "This is pretend. Keep the app closed. Your group is making a poster about rivers. What would you do with each message?",
       "sources": [
         "components/course/sessions/interactions.ts"
@@ -31696,7 +32092,7 @@
       "withdrawWhen": "The exercise, its wording or the intended action changes."
     },
     {
-      "id": "CLM-2860",
+      "id": "CLM-8427",
       "wording": "Which words show this message has been passed along before it reached you?",
       "sources": [
         "components/course/sessions/interactions.ts"
@@ -31713,7 +32109,7 @@
       "withdrawWhen": "The exercise, its wording or the intended action changes."
     },
     {
-      "id": "CLM-2861",
+      "id": "CLM-8428",
       "wording": "A video says it shows snow in your town today. How would you check before you share it?",
       "sources": [
         "components/course/sessions/interactions.ts"
@@ -31730,7 +32126,7 @@
       "withdrawWhen": "The exercise, its wording or the intended action changes."
     },
     {
-      "id": "CLM-2862",
+      "id": "CLM-8429",
       "wording": "Three posts appear in the class chat. What would you do with each one?",
       "sources": [
         "components/course/sessions/interactions.ts"
@@ -31747,7 +32143,7 @@
       "withdrawWhen": "The exercise, its wording or the intended action changes."
     },
     {
-      "id": "CLM-2863",
+      "id": "CLM-8430",
       "wording": "Which words try to stop you asking anyone for help?",
       "sources": [
         "components/course/sessions/interactions.ts"
@@ -31764,7 +32160,7 @@
       "withdrawWhen": "The exercise, its wording or the intended action changes."
     },
     {
-      "id": "CLM-2864",
+      "id": "CLM-8431",
       "wording": "A message worries you and you can’t tell if it’s real. What do you do?",
       "sources": [
         "components/course/sessions/interactions.ts"
@@ -31781,7 +32177,7 @@
       "withdrawWhen": "The exercise, its wording or the intended action changes."
     },
     {
-      "id": "CLM-2865",
+      "id": "CLM-8432",
       "wording": "What would you do with each of these?",
       "sources": [
         "components/course/sessions/interactions.ts"
@@ -31798,7 +32194,7 @@
       "withdrawWhen": "The exercise, its wording or the intended action changes."
     },
     {
-      "id": "CLM-2900",
+      "id": "CLM-8433",
       "wording": "Your class needs a kind name for a goldfish. A chatbot suggests Bubbles, Captain Fin and Goldie. Who decides?",
       "sources": [
         "components/course/exemplar-steps.ts"
@@ -31815,7 +32211,7 @@
       "withdrawWhen": "Any change to wording, task, evidence or delivery."
     },
     {
-      "id": "CLM-2901",
+      "id": "CLM-8434",
       "wording": "Your cousin wants a quiet evening with no screens. A chatbot suggests party themes. What would fit?",
       "sources": [
         "components/course/exemplar-steps.ts"
@@ -31832,7 +32228,7 @@
       "withdrawWhen": "Any change to wording, task, evidence or delivery."
     },
     {
-      "id": "CLM-2902",
+      "id": "CLM-8435",
       "wording": "Your workplace allows this writing tool for your age and this task. You used role placeholders. Compare the draft with the note.",
       "sources": [
         "components/course/exemplar-steps.ts"
@@ -31849,7 +32245,7 @@
       "withdrawWhen": "Any change to wording, task, evidence or delivery."
     },
     {
-      "id": "CLM-2903",
+      "id": "CLM-8436",
       "wording": "Which slide can go up now?",
       "sources": [
         "components/course/exemplar-steps.ts"
@@ -31866,7 +32262,7 @@
       "withdrawWhen": "Any change to wording, task, evidence or delivery."
     },
     {
-      "id": "CLM-2904",
+      "id": "CLM-8437",
       "wording": "A review calls a slime kit the best way to learn chemistry. You want to know who benefits. These are fictional results. Which would you check first?",
       "sources": [
         "components/course/exemplar-steps.ts"
@@ -31883,7 +32279,7 @@
       "withdrawWhen": "Any change to wording, task, evidence or delivery."
     },
     {
-      "id": "CLM-2905",
+      "id": "CLM-8438",
       "wording": "Which line can the school paper print from this card alone?",
       "sources": [
         "components/course/exemplar-steps.ts"
@@ -31900,7 +32296,7 @@
       "withdrawWhen": "Any change to wording, task, evidence or delivery."
     },
     {
-      "id": "CLM-2906",
+      "id": "CLM-8439",
       "wording": "An institute says all teenagers need a study lamp. Who paid for the work? These are fictional results. Which would you check first?",
       "sources": [
         "components/course/exemplar-steps.ts"
@@ -31917,7 +32313,7 @@
       "withdrawWhen": "Any change to wording, task, evidence or delivery."
     },
     {
-      "id": "CLM-2907",
+      "id": "CLM-8440",
       "wording": "You and your adult have a revision tool allowed for your age and task. Choose the shortest useful prompt for a French food quiz.",
       "sources": [
         "components/course/exemplar-steps.ts"
@@ -31934,7 +32330,7 @@
       "withdrawWhen": "Any change to wording, task, evidence or delivery."
     },
     {
-      "id": "CLM-2908",
+      "id": "CLM-8441",
       "wording": "For this practice task your teacher and adult have agreed a tool for your age. Use made-up details. Your real statement stays out of the tool. If you want feedback on how to open a statement, which example would you give it? You can also edit alone.",
       "sources": [
         "components/course/exemplar-steps.ts"
@@ -31951,7 +32347,7 @@
       "withdrawWhen": "Any change to wording, task, evidence or delivery."
     },
     {
-      "id": "CLM-2909",
+      "id": "CLM-8442",
       "wording": "For this practice task your teacher and adult have agreed a tool for your age. Use made-up details. Your sheet says to try the seven times table in the class app. You already know the twos.",
       "sources": [
         "components/course/exemplar-steps.ts"
@@ -31968,7 +32364,7 @@
       "withdrawWhen": "Any change to wording, task, evidence or delivery."
     },
     {
-      "id": "CLM-2910",
+      "id": "CLM-8443",
       "wording": "On a fictional practice course your teacher and adult agreed a tool for your age and this task. You used it for spelling and grammar on a made-up paragraph. The course requires a declaration. What goes on the cover sheet?",
       "sources": [
         "components/course/exemplar-steps.ts"
@@ -31985,7 +32381,7 @@
       "withdrawWhen": "Any change to wording, task, evidence or delivery."
     },
     {
-      "id": "CLM-2911",
+      "id": "CLM-8444",
       "wording": "The school page shows your class meeting lambs on a trip you remember. Grandad asks for a copy.",
       "sources": [
         "components/course/exemplar-steps.ts"
@@ -32002,7 +32398,7 @@
       "withdrawWhen": "Any change to wording, task, evidence or delivery."
     },
     {
-      "id": "CLM-2912",
+      "id": "CLM-8445",
       "wording": "Which caption conflicts with this earlier copy? Point to the record before explaining.",
       "sources": [
         "components/course/exemplar-steps.ts"
