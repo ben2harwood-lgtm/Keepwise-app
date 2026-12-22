@@ -28,6 +28,7 @@
     "/auth/sign-out": "Sign-out form (our own route).",
     "/auth/sign-out-everywhere": "Account page form (our own route): ends every sign-in this adult has, at the sign-in provider.",
     "<dynamic <media src> (DOM) media.audioUrl> in components/GuidanceAudio.tsx": "Guidance audio Retry button reloads the same audio. media.audioUrl is a data: URI built in lib/media-manifest.ts, and the button only sets it when it starts with data:audio/ (runtime check), so nothing leaves the site.",
+    "<dynamic input> in lib/db.ts": "Supabase database client fetch wrapper (refuses to follow a redirect, so the service key stays with our own project); server side. The same requests as before.",
     "<dynamic input> in lib/auth/session.ts": "Supabase auth client fetch wrapper (adds no-store and a timeout); server side.",
     "https://api.resend.com/emails": "Server-side email sending (lib/notices/provider.ts), only when NOTICES_SENDER=resend: sends renewal reminders, the renewal cooling-off notice and opt-in emails. Sends the recipient address and the email; no tracking.",
     "https://api.stripe.com${…}": "Stripe checkout and fulfilment, server side only.",
