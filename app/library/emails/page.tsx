@@ -9,7 +9,7 @@ import { optInEmailsReady } from "../../../lib/notices/provider";
 import { unsubscribeQuery } from "../../../lib/notices/tokens";
 import { latestPurchaseCopyFor } from "../../../lib/notices/waiting";
 import { ConfirmationDownload } from "../../../components/notices/ConfirmationGate";
-import { salesShown } from "../../../lib/release";
+import { salesOpen } from "../../../lib/sales-open";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Your emails" };
 
@@ -27,6 +27,8 @@ export default async function EmailsPage(props: { searchParams?: Promise<{ resul
   try { const db = getDb(); if (db) choices = await readChoices(db, session.user.id); } catch { choices = null; }
   const purchase = await latestPurchaseCopyFor(session.user.id);
   const stopRadar = choices?.radar && unsubscribeQuery(session.user.id, "radar");
+  // Someone who has bought still gets these emails while buying is closed.
+  const buyer = purchase !== null || await salesOpen();
   return <MemberFrame title="Your emails">
     {params.result && RESULTS[params.result] && <p role="status">{RESULTS[params.result]}</p>}
     <p>We email {session.user.email}. We never send marketing, and no email says anything about what’s in your household plan.</p>
@@ -40,7 +42,7 @@ export default async function EmailsPage(props: { searchParams?: Promise<{ resul
       <button className="button" type="submit">Save my choices</button>
     </form> : <p role="status">We couldn’t load your choices just now. Please try again in a few minutes.</p>}
     {stopRadar && <p><a href={`/emails/unsubscribe?${stopRadar}`}>Stop the weekly scam radar</a></p>}
-    {salesShown() ? <article className="card">
+    {buyer ? <article className="card">
       <h2>Emails we always send</h2>
       <ul>
         <li>Sign-in codes, when you ask for one.</li>

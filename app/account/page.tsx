@@ -11,7 +11,8 @@ import { foundingEnds, giftCoversAccess } from "../../lib/billing/founding";
 import { START_NOW_FIELD, SUBSCRIPTION_BILLING_READY, upgradeStartWording } from "../../lib/checkout";
 import { accountPurchases, refundEligible, type AccountPurchase } from "../../lib/billing/account";
 import { localBillingRequest, localBillingUrl } from "../../lib/billing/local";
-import { salesShown, servedPath } from "../../lib/release";
+import { salesOpen } from "../../lib/sales-open";
+import { servedPath } from "../../lib/release";
 import { brand } from "../../lib/brand";
 import { isStoreApp } from "../../lib/store-app";
 import { membershipState, refundDeadline, refundMessage, renewalMarker, unpaidMessage, type MembershipState } from "../../lib/billing/membership-state";
@@ -49,8 +50,8 @@ function Upgrade({ sub, now }: { sub: MemberSubscription; now: Date }) {
   </form>;
 }
 
-function Membership({ sub, state, progress, canUpgrade, queued, storeApp }: {
-  queued: boolean; sub: MemberSubscription; state: MembershipState; progress: EndProgress; canUpgrade: boolean; storeApp: boolean;
+function Membership({ sub, state, progress, canUpgrade, queued, storeApp, sales }: {
+  queued: boolean; sub: MemberSubscription; state: MembershipState; progress: EndProgress; canUpgrade: boolean; storeApp: boolean; sales: boolean;
 }) {
   const renews = state.kind === "active" && state.source === "automatic";
   const now = new Date();
@@ -66,8 +67,8 @@ function Membership({ sub, state, progress, canUpgrade, queued, storeApp }: {
     </>}
     {renews && <p data-kw-commitment>{state.message} {plans[sub.plan].interval === "month" ? MONTHLY_REMINDERS : YEARLY_REMINDERS}</p>}
     {renews && sub.plan === "family-month" && <p>{MONTHLY_BILLING}</p>}
-    {renews && canUpgrade && !storeApp && salesShown() && <Upgrade sub={sub} now={now} />}
-    {!queued && state.control && ((!storeApp && salesShown()) || state.control.value === "cancel") && <form action="/api/account/membership" method="post">
+    {renews && canUpgrade && !storeApp && sales && <Upgrade sub={sub} now={now} />}
+    {!queued && state.control && ((!storeApp && sales) || state.control.value === "cancel") && <form action="/api/account/membership" method="post">
       <input type="hidden" name="action" value={state.control.value} />
       <button className="button button-secondary" type="submit">{state.control.label}</button>
     </form>}
@@ -139,6 +140,8 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
   const state = membershipState(session.user, membership, { purchase, endedNow: !!progress });
   // The store apps leave past payment amounts out. The renewal price and receipts stay (docs/mobile/README.md).
   const storeApp = (membership !== null || purchases.length > 0) && isStoreApp((await headers()).get("user-agent"));
+  // During the quiet opening buying and restarting a renewal are closed, as in r0m (app/api/account/membership/route.ts).
+  const sales = await salesOpen();
   // A covered adult can still manage their own previous subscription. Never borrow the payer's controls.
   const own = membership && state.source === "covered"
     ? membershipState(session.user, membership, { purchase, own: true, endedNow: !!progress }) : state;
@@ -152,7 +155,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
     (result === "refunded" && own.source === "automatic" && own.kind === "refunded")
   );
   const messages: Record<string, string> = {
-    cancelled: own.kind === "cancelling" && !storeApp && salesShown()
+    cancelled: own.kind === "cancelling" && !storeApp && sales
       ? "Done. Your membership will not renew. It stays open until the end of the period you have paid for, and you can undo this until then."
       : "Done. Your automatic renewal is off.",
     resumed: own.kind === "active" ? "Done. Your membership will renew as before." : "Done. Your automatic renewal is on.",
@@ -177,22 +180,22 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
     {(unavailable || result === "held" || unconfirmed || (result === "ended" && !progress)) && <p role="status">We could not confirm this request. No success is recorded here. Reload your account before trying again.</p>}
     <div className={styles.actions}>
       <p><Link prefetch={false} href="/library">{state.kind === "waiting" && state.source !== "covered" ? "Check your confirmation" : "Open your membership"}</Link></p>
-      {SUBSCRIPTION_BILLING_READY && salesShown() && <p data-kw-buy><Link prefetch={false} href="/gift">Give a membership or use a gift code</Link></p>}
+      {SUBSCRIPTION_BILLING_READY && sales && <p data-kw-buy><Link prefetch={false} href="/gift">Give a membership or use a gift code</Link></p>}
       <p><Link prefetch={false} href="/library/emails">Choose your emails</Link></p>
     </div>
-    {membership && <Membership sub={membership} state={own} progress={progress} storeApp={storeApp}
+    {membership && <Membership sub={membership} state={own} progress={progress} storeApp={storeApp} sales={sales}
       queued={!!queue?.due} canUpgrade={!queue?.due && !unavailable && !session.user.viaHousehold && session.user.isCurrent && session.user.hasPaidPurchase && searchParams?.result !== "upgrading"} />}
     {founding && <p>Your free Founding Families year runs until {ukDay(founding)}. It ends by itself and never charges you.</p>}
     {session.user.viaGift && session.user.accessEndsAt && giftCoversAccess(session.user.accessEndsAt, founding) &&
       <p>Your gift covers library access until {ukDay(session.user.accessEndsAt)}. It does not renew.</p>}
     {!unavailable && state.kind === "unpaid" && !membership && !purchases.some(p => p.tier === "gift" && p.paid_at) && <p>{unpaidMessage()}
-      {purchases.length === 0 && salesShown() && <span data-kw-buy> <Link prefetch={false} href="/checkout/system">See the membership</Link>.</span>}</p>}
+      {purchases.length === 0 && sales && <span data-kw-buy> <Link prefetch={false} href="/checkout/system">See the membership</Link>.</span>}</p>}
     {await Promise.all(purchases.map(async purchase => {
       if (purchase.tier === "gift") return <article className="card" key={purchase.id} data-kw-buy={purchase.paid_at ? undefined : true}>
         <h2>Gift membership</h2>
         <p>{!storeApp && <>{gbp(purchase.amount_pence / 100)} · </>}{purchase.refunded ? "Refunded" : purchase.paid_at ? "Paid" : "Payment not confirmed"}</p>
         {purchase.paid_at && <p><Link prefetch={false} href={`/account/receipt?purchase=${purchase.id}`}>View and print receipt</Link></p>}
-        {SUBSCRIPTION_BILLING_READY && salesShown() && !purchase.refunded && <Link prefetch={false} data-kw-buy href="/gift">Manage your gifts</Link>}
+        {SUBSCRIPTION_BILLING_READY && sales && !purchase.refunded && <Link prefetch={false} data-kw-buy href="/gift">Manage your gifts</Link>}
       </article>;
       let status = purchase.refunded ? "confirmed" : "none";
       let refundUnavailable = false;

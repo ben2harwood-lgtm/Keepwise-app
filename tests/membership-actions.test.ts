@@ -297,6 +297,27 @@ describe("KW-S2 account membership actions", () => {
     expect((await post("action=resume")).status).toBe(404);
     expect(f.calls).toHaveLength(asked);
   });
+  it("offers no way to restart a charge during the quiet opening, and still lets people leave", async () => {
+    vi.stubEnv("KEEPWISE_RELEASE", "r1"); vi.stubEnv("KEEPWISE_HOLDING", "1");
+    const f = fixture();
+    f.subRow.cancel_at_period_end = f.provider.cancel_at_period_end = true;
+    const html = renderToStaticMarkup(await AccountPage({ searchParams: Promise.resolve({ result: "cancelled" }) }));
+    expect(html).toContain("Your membership will not renew");
+    expect(html).not.toMatch(/Keep my membership|value="resume"|value="upgrade"|you can undo this/);
+    const asked = f.calls.length;
+    for (const body of ["action=resume", "action=upgrade"]) expect((await post(body)).status).toBe(404);
+    expect(f.calls).toHaveLength(asked);
+    f.subRow.cancel_at_period_end = f.provider.cancel_at_period_end = false;
+    expect((await post("action=cancel")).headers.get("location")).toBe("/account?result=cancelled");
+  });
+  it("refuses to restart a charge on keepwise.uk when the holding setting is missing", async () => {
+    vi.stubEnv("KEEPWISE_RELEASE", "r1"); vi.stubEnv("KEEPWISE_HOLDING", "");
+    const f = fixture();
+    const response = await POST(new Request(`${APP}/api/account/membership`, { method: "POST", body: "action=resume",
+      headers: { origin: APP, host: "keepwise.uk", "content-type": "application/x-www-form-urlencoded" } }));
+    expect(response.status).toBe(404);
+    expect(f.calls).toHaveLength(0);
+  });
   it("confirms a refund from Stripe's own record before the webhook arrives, and never from a partial one", async () => {
     const f = fixture();
     const response = await post("action=refund&invoice=in_first");

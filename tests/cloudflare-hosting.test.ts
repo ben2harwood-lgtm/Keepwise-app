@@ -23,6 +23,11 @@ describe("Cloudflare Workers hosting config", () => {
     }
   });
 
+  it("answers only on our own domain, never on a public workers.dev or preview address", () => {
+    expect(wrangler.workers_dev).toBe(false);
+    expect(wrangler.preview_urls).toBe(false);
+  });
+
   it("keeps request logs off, as the privacy notice promises (change the notice first)", () => {
     expect(wrangler.observability).toEqual({ enabled: false });
     expect(wrangler).not.toHaveProperty("logpush");
