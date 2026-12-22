@@ -8,9 +8,9 @@ vi.mock("../lib/legal", async importOriginal => ({ ...(await importOriginal<type
 vi.mock("../lib/auth/session", () => ({ getAdultSession: vi.fn(async () => ({ status: "authenticated", user: { id: "adult" } })) }));
 vi.mock("../lib/billing/standing", async importOriginal => {
   const real = await importOriginal<typeof import("../lib/billing/standing")>();
-  return { ...real, purchaseStanding: vi.fn(real.purchaseStanding) };
+  return { ...real, purchaseDetails: vi.fn(real.purchaseDetails) };
 });
-import { purchaseStanding, STANDING_WORDS } from "../lib/billing/standing";
+import { purchaseDetails, purchaseStanding, STANDING_WORDS } from "../lib/billing/standing";
 import { LibraryLockedView } from "../components/LibraryLocked";
 import { salesShown } from "../lib/release";
 import CheckoutPage from "../app/checkout/[tier]/page";
@@ -117,12 +117,20 @@ describe("KW-A9 locked library: pending and confirming are told apart, with no b
 
 describe("KW-A9 checkout page: no second checkout, and refusals land on plain words with a way back", () => {
   it.each(["member", "refunded", "pending", "confirming"] as const)("%s: plain words, no continue button, a way back", async standing => {
-    configure(); vi.mocked(purchaseStanding).mockResolvedValueOnce(standing);
+    configure(); vi.mocked(purchaseDetails).mockResolvedValueOnce({ standing });
     const html = renderToStaticMarkup(await CheckoutPage({ params: Promise.resolve({ tier: "system" }) }));
     expect(text(html)).toContain(STANDING_WORDS[standing]);
     expect(html).not.toContain('action="/api/billing/checkout"');
     expect(html).toContain(standing === "member" ? 'href="/library/first-phone"' : 'href="/library"');
     expect(html).toContain('href="/"');
+  });
+  it("a renewal still being taken is not called ended", async () => {
+    const message = "Your last paid period ended on 2 June 2027. Your renewal payment is being taken.";
+    configure(); vi.mocked(purchaseDetails).mockResolvedValueOnce({ standing: "closed", state: { kind: "expired", source: "automatic", control: null, message } });
+    const html = renderToStaticMarkup(await CheckoutPage({ params: Promise.resolve({ tier: "system" }) }));
+    expect(text(html)).toContain(message);
+    expect(text(html)).not.toContain(STANDING_WORDS.closed);
+    expect(html).not.toContain('action="/api/billing/checkout"');
   });
   it("a refused start says nothing was charged, keeps the continue button and the way back", async () => {
     configure();
@@ -159,7 +167,7 @@ describe("KW-STAGE-END: /plan, refunded next step and closed-sale wording", () =
   it("N2: the locked library and the checkout page give a refunded adult that next step; other standings do not get it", async () => {
     expect(renderToStaticMarkup(<LibraryLockedView sales={salesShown()} email="adult@example.test" standing="refunded" />)).toContain("data-refund-help");
     expect(renderToStaticMarkup(<LibraryLockedView sales={salesShown()} email="adult@example.test" standing="pending" />)).not.toContain("data-refund-help");
-    configure(); vi.mocked(purchaseStanding).mockResolvedValueOnce("refunded");
+    configure(); vi.mocked(purchaseDetails).mockResolvedValueOnce({ standing: "refunded" });
     expect(renderToStaticMarkup(await CheckoutPage({ params: Promise.resolve({ tier: "system" }) }))).toContain("data-refund-help");
     expect(renderToStaticMarkup(await planNotice(adult, async () => "refunded") as React.ReactElement)).toContain("data-refund-help");
   });

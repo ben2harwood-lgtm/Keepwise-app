@@ -54,7 +54,7 @@ export async function readOwnMembership(db: SupabaseClient, adult: AccessUser) {
   return { sub, state: membershipState(adult, sub, { own: true, purchase }) };
 }
 
-async function purchaseDetails(adult: AccessUser | null, db: SupabaseClient | null, fetcher: typeof fetch): Promise<StandingDetails> {
+export async function purchaseDetails(adult: AccessUser | null, db: SupabaseClient | null = getDb(), fetcher: typeof fetch = fetch): Promise<StandingDetails> {
   if (!adult) return { standing: "none" };
   const own = membershipState(adult, null, { own: true });
   if (!db || (own.kind === "active" && !adult.accessStartsAt)) return details(own);
@@ -108,6 +108,12 @@ export async function lockedMembership(adult: AccessUser | null): Promise<Standi
 
 export async function lockedStanding(adult: AccessUser | null): Promise<Standing> {
   return (await lockedMembership(adult)).standing;
+}
+
+/** The words for a standing. A renewal that is still being taken has not ended the membership. */
+export function standingWords({ standing, state }: StandingDetails): string | null {
+  if (standing === "none") return null;
+  return state?.kind === "expired" && state.source === "automatic" ? state.message : STANDING_WORDS[standing];
 }
 
 /** Plain words for each standing, shared by the locked library and the checkout page. */

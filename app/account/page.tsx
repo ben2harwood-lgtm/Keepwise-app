@@ -84,6 +84,8 @@ function Membership({ sub, state, progress, canUpgrade, queued, storeApp, sales 
     {sub.payments.some(payment => !payment.renewal) && <p><Link prefetch={false} href={`/account/receipt?purchase=${sub.intentId}`}>View and print your first receipt</Link></p>}
     {sub.payments.length > 0 && <h3>Payments</h3>}
     <ul>{sub.payments.map((payment) => {
+      // Once the upgrade is refunded, Family carries on alone and there is no Plus payment left to mention.
+      const plus = sub.plan === "plus-year" ? sub.payments.find(p => p.invoice === sub.upgradeInvoice && !p.refunded) : undefined;
       const refund = paymentRefund(payment, now);
       // A refund you asked for in time ends the membership first; if the money step then failed, you can
       // finish it here after the deadline (the server checks Stripe's record of your request).
@@ -96,7 +98,7 @@ function Membership({ sub, state, progress, canUpgrade, queued, storeApp, sales 
         {!payment.refunded && (!refund.right || !payment.cancelInfoAt) && <p>{refundMessage(payment)}</p>}
         {refund.right && refund.until && <form action="/api/account/membership" method="post">
           <input type="hidden" name="action" value="refund" /><input type="hidden" name="invoice" value={payment.invoice} />
-          <p>{payment.cancelInfoAt && <>You can cancel and get this payment back in full until {refundDeadline(refund.until)}. </>}{payment.invoice === sub.upgradeInvoice ? PLUS_REFUND : sub.upgradeInvoice && !payment.renewal ? "A refund ends your membership straight away, including Family Plus. It does not refund your Family Plus payment, which is listed separately." : "A refund ends your membership straight away."}</p>
+          <p>{payment.cancelInfoAt && <>You can cancel and get this payment back in full until {refundDeadline(refund.until)}. </>}{payment.invoice === sub.upgradeInvoice ? PLUS_REFUND : plus && Date.parse(payment.paidAt) < Date.parse(plus.paidAt) ? "A refund ends your membership straight away, including Family Plus. It does not refund your Family Plus payment, which is listed separately." : "A refund ends your membership straight away."}</p>
           <button className="button button-secondary" type="submit">Refund this payment</button>
         </form>}
         {unfinished && <form action="/api/account/membership" method="post">

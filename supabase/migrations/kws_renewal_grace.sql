@@ -1,13 +1,16 @@
 -- Renewals: access stays open while the renewal payment is being taken, and the renewal note waits for the first
 -- attempt. Apply after kwn_reminder_rules.sql.
--- Rollback: apply the kws_subscription_window, kwn_due_cooling_off and kwn_start_wording_fits blocks of
--- kws_plus_upgrade.sql again.
+-- Rollback: apply only the kws_subscription_window and kwn_due_cooling_off blocks of kws_plus_upgrade.sql again.
+-- Never put the earlier kwn_start_wording_fits back: access depends on the tick each buyer saw, so everyone who ticked
+-- the newer wording would lose their membership.
 begin;
 
 -- Stripe starts the new period first and takes the payment afterwards, usually about an hour later and up to three days
 -- later if its events to us are failing. A live, renewing membership therefore stays open for at most three days past
 -- the last paid period. The first failed attempt makes it past_due, which closes it at once; a retry that succeeds adds
--- the new paid period and opens it again. A stopped renewal, an ended membership or any refund gets no extra time.
+-- the new paid period and opens it again. An ended membership or any refund gets no extra time, and neither does a
+-- renewal stopped before it was due. Cancelling once the new period has begun stops only later renewals: this one is
+-- still being taken, so access stays open for it.
 -- Until the paid period is over, access_ends is still its real end, so no page shows a later date.
 -- The three days match RENEWAL_GRACE_DAYS in lib/billing/subscription.ts.
 create or replace function kws_subscription_window(adult uuid) returns table(access_starts timestamptz, access_ends timestamptz)
@@ -16,7 +19,8 @@ language sql stable set search_path = public, pg_temp as $$
       else w.paid_until end, w.ended)
   from (
     select s.access_starts as starts, max(p.period_end) as paid_until, coalesce(s.ended_at, 'infinity'::timestamptz) as ended,
-      s.status in ('active','trialing') and not s.cancel_at_period_end and s.ended_at is null
+      s.status in ('active','trialing') and s.ended_at is null
+        and (not s.cancel_at_period_end or s.current_period_end > max(p.period_end))
         and not exists(select 1 from billing_payments r where r.subscription_id = s.id and r.refunded) as collecting
     from billing_subscriptions s
     join billing_payments p on p.subscription_id = s.id and not p.refunded
