@@ -44084,7 +44084,7 @@
       "sources": ["components/LibraryLocked.tsx"],
       "surfaces": ["/library"],
       "kind": "access",
-      "evidence": "Heading for a signed-in adult back from the payment page when neither Stripe nor our records show a payment on their account. See tests/purchase-standing.test.tsx.",
+      "evidence": "Heading for a signed-in adult back from the payment page when we have not found a payment on their account, including when a read failed. See tests/purchase-standing.test.tsx.",
       "scope": "Household membership checkout. Renumber to the real pull request.",
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",
