@@ -28,9 +28,12 @@ it("matches registered core and full drafts in both directions and keeps all pen
   const {courseCopy,bundleCopy} = await import("./draft-copy");
   const full = await courseCopy();
   const actual = bundleCopy(core,full);
-  expect(record.courseCopy?.length).toBe(10);
+  expect(record.courseCopyFile).toBe("content/claims/course-copy.json");
+  const stored = JSON.parse(readFileSync(record.courseCopyFile!, "utf8"));
+  expect(stored.claim).toBe("CLM-232");
+  expect(stored.courseCopy?.length).toBe(10);
   for (const [i,session] of actual.entries()) {
-    expect(session).toEqual(record.courseCopy![i]);
+    expect(session).toEqual(stored.courseCopy[i]);
     expect(session.byRoute).toHaveLength(3);
     const words = session.byRoute[0].json;
     expect(words).toContain("Adult, read this example");
