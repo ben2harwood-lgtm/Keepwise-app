@@ -11,6 +11,7 @@ import { checkoutConfig, checkoutOpenNow, START_NOW_DECEMBER, START_NOW_FIELD, s
 import { getDb } from "../../lib/db";
 import { canSell, legal } from "../../lib/legal";
 import { gbpPence } from "../../lib/pricing";
+import { ukDay } from "../../lib/billing/membership-account";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Gift membership", robots: { index: false } };
@@ -25,7 +26,7 @@ const messages = new Map([
 
 function BoughtGift({ gift }: { gift: Gift }) {
   return <article className="card">
-    <h3>{gbpPence(gift.amount_pence)} paid on {new Date(gift.paid_at).toLocaleString("en-GB", { timeZone: "Europe/London" })}</h3>
+    <h3>{gbpPence(gift.amount_pence)} paid on {ukDay(gift.paid_at)}</h3>
     <p>Reference <wbr />{gift.intent}</p>
     <form method="post" action={endpoint} data-kw-buy>
       <input type="hidden" name="intent" value={gift.intent} />
@@ -37,7 +38,7 @@ function BoughtGift({ gift }: { gift: Gift }) {
       <input type="hidden" name="intent" value={gift.intent} />
       {gift.pending ? <p>Refund awaiting confirmation. Your gift is closed. You can retry this same request.</p> :
         !gift.refund_until ? <p>Gift locked. Save your confirmation for the release date, then refresh this page.</p> : gift.refundable ?
-        <p>Gift locked. You can download and use the code from {new Date(gift.refund_until).toLocaleString("en-GB", { timeZone: "Europe/London" })} UK time.</p> : <>
+        <p>Gift locked. You can download and use the code from {new Date(gift.refund_until).toLocaleString("en-GB", { dateStyle: "long", timeStyle: "short", timeZone: "Europe/London" })} UK time.</p> : <>
         <p>Download the code and send the file privately to the recipient. We cannot show it again.
           Refresh this page after downloading if you need a replacement. Replacing a code cancels the old one.</p>
         <button className="button button-secondary" name="action" value={gift.issued ? "replace" : "issue"}>

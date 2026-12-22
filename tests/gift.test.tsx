@@ -99,7 +99,7 @@ describe("gift page and server actions", () => {
     expect(locked).toContain(`<strong>${GIFT_TERMS}</strong>`);
     expect(locked.indexOf(GIFT_TERMS)).toBeLessThan(locked.indexOf("Continue to checkout for £99"));
     expect(locked).toContain("Gift locked");
-    expect(locked).toContain("30/12/2026");
+    expect(locked).toContain("30 December 2026");
     expect(locked).toContain("Refund this unused gift");
     expect(locked).not.toMatch(/value="(issue|replace)"/);
     fixture.rpc.mockResolvedValueOnce({ data: [{ ...gift, refundable: false }], error: null });

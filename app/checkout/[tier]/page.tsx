@@ -106,7 +106,7 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
       <main className={`kw-backdrop ${styles.screen}`}>
         <section className="container narrow">
           <div className={`kw-glass kw-glass--tinted ${styles.intro}`}>
-            <p className="eyebrow">Checkout setup</p>
+            <p className="eyebrow">{available ? "Checkout" : "Checkout setup"}</p>
             <h1 className="page-title">{config.label} checkout</h1>
             <p className="page-lede" role={standing !== "none" || renewalNote || refused || startMissing || wordingChanged ? "status" : undefined}>{lede}</p>
             <div className="trust-rail">
@@ -161,8 +161,8 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
                 cannot enable payment or grant access.
               </p>}
               <p className="fine">
-                Do not collect child names, school details, screenshots, messages,
-                account handles or incident details in the payment flow.
+                Please don’t add your child’s name, school, messages or accounts when you pay.
+                We don’t need them.
               </p>
               {available && params.tier === "system" && <section className="card" data-key-info data-kw-buy aria-labelledby="key-info-heading"
                 style={{ marginBlock: 24, padding: 20 }}>

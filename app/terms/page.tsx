@@ -61,7 +61,8 @@ function FreeTerms({ accounts, membershipProposed }: { accounts: boolean; member
         {accounts
           ? <p>Parents and carers aged 18 or over can sign in with an emailed code. Keep your sign-in private.</p>
           : <p>You can use the guides, checklists and family tools for free. There is no sign-in and we take no payments.</p>}
-        {membershipProposed && <p>Checkout is closed. We plan to offer membership, but you cannot buy it here yet.</p>}
+        {/* Pages that show prices link here before checkout opens. */}
+        {membershipProposed && <p id="cancelling">Checkout is closed. We plan to offer membership, but you cannot buy it here yet.</p>}
         {accounts && <DeviceTerms />}
         <p>Parents and carers can use the guides with children. Talk through the steps together before changing a device setting.</p>
       </section>

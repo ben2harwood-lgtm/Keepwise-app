@@ -104,6 +104,8 @@ describe("KW-A9 locked library: pending and confirming are told apart, with no b
     for (const html of [renderToStaticMarkup(<LibraryLockedView sales={salesShown()} email="adult@example.test" standing="confirming" />),
       renderToStaticMarkup(<LibraryLockedView sales={salesShown()} email="adult@example.test" returned />)]) {
       expect(text(html)).toContain(STANDING_WORDS.confirming);
+      expect(html).toContain("We are confirming your payment.</h1>");
+      expect(html).not.toContain("Members only");
       expect(html).not.toContain("data-buy-box");
     }
     expect(STANDING_WORDS.pending).not.toBe(STANDING_WORDS.confirming);
