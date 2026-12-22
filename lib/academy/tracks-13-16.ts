@@ -94,7 +94,7 @@ export const AGES_13_14: Activity[] = [{
     { kind: "read", title: "What you just did", body: [
       "Even disappearing messages can be screenshotted. Once something is shared on, you can’t control where it goes.",
       "The rule: ask who it was written for before you pass it on. That’s true for messages, photos and voice notes.",
-      "Asking for help is different. If the words in a message worry you, show them to an adult you trust on your own phone. That isn’t spreading it. If there’s a private picture or video of someone, don’t show it or send it on. Tell the adult what happened instead.",
+      "Asking for help is different. If the words in a message worry you, show them to an adult you trust on your own phone. That isn’t spreading it. If there’s a private picture or video of someone, don’t save, screenshot, show or send it on. Tell the adult what happened instead.",
     ] },
     { kind: "choice", title: "When your close friend sends it to you", lead: "Your best friend sends you a screenshot from a group chat you’re not in.", message: { from: "Your best friend (made up)", text: "look what Alex said about you!! 😳 should I send this round?" }, options: [
       hmm("Say nothing back for now, and try to work out why Alex would say that about you", "Taking time is a good start. Your friend is still waiting to send it round. What do you want to tell them?"),
@@ -108,7 +108,7 @@ export const AGES_13_14: Activity[] = [{
       ok("Take it down, say sorry, and ask people not to pass it on", "Yes. You can’t undo it all. You can still limit it."),
       hmm("Ask a grown-up to get it removed", "Asking is never wrong. Here you can take it down yourself first, and an adult can help if it spreads."),
     ] },
-    { kind: "say", title: "Teach it back", prompt: "Teen, explain to your adult what you’d do before sharing a message or photo that isn’t just yours. Then finish: “If a message or photo isn’t mine, then I ...”", example: ["Example: “If a message or photo isn’t mine, then I don’t pass it on unless the person who wrote or took it, and anyone in it, says yes.”"] },
+    { kind: "say", title: "Teach it back", prompt: "Teen, explain to your adult what you’d do before sharing a message or photo that isn’t just yours. Then finish: “If a message or photo isn’t mine, then I ...”", example: ["Example: “If a message or photo isn’t mine, then I don’t pass it on unless the person who wrote or took it, and anyone in it, says yes. If it’s a private picture or video, I never pass it on, even with a yes.”"] },
     end("check who can see your stories and posts.", ["Recall: without scrolling up, say the question to ask before you pass something on.", "Come back in a week and name one time you stopped before you forwarded something. Nothing is stored."]),
   ],
   mission: { title: "Who sees your posts", steps: [
