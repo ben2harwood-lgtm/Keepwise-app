@@ -118,6 +118,14 @@ describe("the first hour after a scam", () => {
     expect(text).toMatch(/\b999\b/);
     expect(text).toMatch(/116 123/);
   });
+  it("disconnects a watched device first, then the bank, and never relies on a used code", () => {
+    const at = (s: string) => { const i = text.indexOf(s); expect(i, s).toBeGreaterThan(-1); return i; };
+    expect(at("Disconnect that device")).toBeLessThan(at("Hang up, stop replying"));
+    expect(at("If the landline they rang")).toBeLessThan(at("159 connects you"));
+    expect(at("Call even if nothing has left your account")).toBeLessThan(at("Gave away a sign-in code"));
+    expect(text).toMatch(/159 will never call you/);
+    expect(text).not.toMatch(/can't fake|freeze the card in your banking app/);
+  });
   it("uses only the sourced APP figure", () => {
     expect(text).toMatch(/£576\.4 million/);
     expect(text).toMatch(/UK Finance Annual Fraud Report 2026/);

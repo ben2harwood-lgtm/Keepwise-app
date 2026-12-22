@@ -52,14 +52,25 @@ export function checkRenderedClaims(route, copy, claims) {
   if (!text) return [`${route}: empty rendered page`];
   const problems = productClaims(route, copy);
   const spans = [];
+  const { pathname } = new URL(route, "http://localhost");
+  // A claim can hold more wording than its own line. Shorter parts are pieces of a sentence that turn up in other copy.
+  const more = (claim) => [claim.lines, claim.fixedParts, claim.scenes].flatMap((list) => list ?? [])
+    .map((line) => normalise(visibleText(line))).filter((line) => line.split(" ").length >= 5);
+  const approved = claims.filter((claim) => claim.status === "approved")
+    .flatMap((claim) => [normalise(visibleText(claim.wording)), ...more(claim)]).join("\n");
   for (const claim of claims) {
+    if (claim.status !== "approved") {
+      for (const line of more(claim)) {
+        if (text.includes(line) && !approved.includes(line)) problems.push(`${route}: ${claim.id} is ${claim.status}: "${line}"`);
+      }
+    }
     const wording = normalise(visibleText(claim.wording));
     if (!wording || !text.includes(wording)) continue;
     if (claim.status !== "approved") {
       problems.push(`${route}: ${claim.id} is ${claim.status}: "${claim.wording}"`);
       continue;
     }
-    if (!claim.surfaces?.includes(route)) continue;
+    if (!claim.surfaces?.includes(pathname)) continue;
     for (let at = text.indexOf(wording); at >= 0; at = text.indexOf(wording, at + wording.length)) {
       spans.push({ start: at, end: at + wording.length });
     }
