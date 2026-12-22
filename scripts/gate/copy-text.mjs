@@ -72,6 +72,8 @@ export function copyBlocks(file, source, { whole = false } = {}) {
         if (whole && (name === "query" || name === "prepare")) return true; // Database commands.
       }
       if (ts.isPropertyAssignment(p) && p.name === node) return true;
+      // Hidden words that search matches. Anything written like a sentence, with a capital or punctuation, is still read.
+      if (whole && p === node.parent && ts.isPropertyAssignment(p) && /^(words|keywords|searchWords)$/.test(p.name.getText(sf)) && /^[a-z0-9 ]+$/.test(node.text ?? "")) return true;
       if (ts.isPropertyAssignment(p) && /^(className|style|href|src|id|key|type|path|url|icon|tone|variant)$/.test(p.name.getText(sf))) return true;
       if (ts.isJsxElement(p) || ts.isJsxSelfClosingElement(p) || ts.isFunctionLike(p)) return false;
     }

@@ -33,6 +33,13 @@ describe("gate: sentences missing from the claims register", () => {
       .toEqual(["Your plan is saved on this phone.", "Nobody else can see this plan."]);
   });
 
+  it("leaves out hidden search words, but not a sentence kept under the same name", () => {
+    const text = (source: string) => copyBlocks("lib/x.ts", source, { whole: true }).map((b: { text: string }) => b.text);
+    expect(text(`const a = { words: "wifi broadband internet filter block websites bt sky" };`)).toEqual([]);
+    expect(text(`const a = { words: "Turn on the filter for every phone at home", intro: "ask who can see the photos before you post them" };`))
+      .toEqual(["Turn on the filter for every phone at home", "ask who can see the photos before you post them"]);
+  });
+
   it("reads Markdown by block, with the title and summary, without comments or code", () => {
     const found = markdownBlocks(`---\ntitle: "A calm guide to one new phone."\nslug: x\n---\n\n## Start here with your child\n\n- **Turn it on first.** Then sit down\n  together.\n- Agree one rule tonight.\n\n<Callout\n  title="Do this part before bed."\n/>\n\n{/* Not shown to any reader. */}\n\`\`\`\nnot shown at all here.\n\`\`\`\n`)
       .flatMap((b: { text: string }) => sentences(b.text));
