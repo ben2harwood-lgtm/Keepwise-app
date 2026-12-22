@@ -52,11 +52,11 @@ function compareOffline(compare: Compare) {
   }
 
   const actions = (page: typeof web) => text(page.querySelector("main article, main section.card"))
-    .match(/999|101|Stop all contact\./g)?.join(" → ") ?? "Absent";
+    .match(/999|101|Stop replying\./g)?.join(" → ") ?? "Absent";
   compare("Offline • Blackmail order", actions(web), actions(offline));
 
   // The original parity target gives each blackmail condition its own tap-to-call link.
-  const target = ["999", "999", "101", "999", "101", "101", "999", "999", "0808 808 8000", "999", "101", "0808 800 5000"];
+  const target = ["999", "999", "999", "101", "999", "101", "101", "999", "999", "0808 808 8000", "999", "101", "0808 800 5000"];
   const linked = offline.querySelectorAll('a[href^="tel:"]').map(text).filter((n: string) => /^(999|101|0808)/.test(n));
   compare("Offline • Call links", target.join(" → "), linked.join(" → "));
 }
@@ -115,6 +115,8 @@ describe("emergency signpost and offline help", () => {
     // The browser check in print.mjs also applies the print stylesheet and checks visibility.
     for (const page of [web, firstHour]) {
       const copy = parsePage(page.toString());
+      // The note for the adult helping is screen-only by design; its 999 line is a reminder, not the page's instruction.
+      for (const node of copy.querySelectorAll('section[aria-labelledby="adult-note"]')) node.remove();
       const instructions = () => copy.querySelectorAll(".emergency-band, aside, p, li").map(text)
         .filter((line: string) => urgent.test(line));
       const screen = instructions();
@@ -127,8 +129,8 @@ describe("emergency signpost and offline help", () => {
 
   it("puts police first on the web and dials the displayed numbers offline", () => {
     const card = text(web.querySelector("main article"));
-    expect(card).toContain("Stop all contact.");
-    expect(card.indexOf("999")).toBeLessThan(card.indexOf("Stop all contact."));
+    expect(card).toContain("Stop replying.");
+    expect(card.indexOf("999")).toBeLessThan(card.indexOf("Stop replying."));
     expect(card).toContain("If there is no immediate danger, report the blackmail to police on 101 now.");
     for (const link of offline.querySelectorAll('a[href^="tel:"]')) {
       expect(dialsDisplayedNumber(link), link.toString()).toBe(true);
@@ -146,6 +148,10 @@ describe("emergency signpost and offline help", () => {
 });
 
 describe("shared instructions in first-hour help and free guides", () => {
+  it("keeps the rendered first-hour page clear of pending claims", () => {
+    expect(checkRenderedClaims("/first-hour", text(firstHour), claims)).toEqual([]);
+  });
+
   it("keeps the urgent first-hour banner and Scottish reporting reference", () => {
     expect(text(firstHour.querySelector('[aria-label="Urgent help"]')))
       .toBe("If someone is in danger, or a crime is happening right now, call 999.");

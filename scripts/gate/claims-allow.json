@@ -1,4 +1,10 @@
 {
   "$comment": "Exceptions to the gate's claims lint. Each entry needs file, phrase (a match or the sentence it sits in) and a reason. Adding an entry is legal copy (Tier 2): a second model reviews it before merge. Keep it short; an empty list is the goal.",
-  "allow": []
+  "allow": [
+    {
+      "file": "app/code-word/page.tsx",
+      "phrase": "built to hurry us",
+      "reason": "Describes what scam calls do to the family; it is not urgency applied to the reader."
+    }
+  ]
 }
