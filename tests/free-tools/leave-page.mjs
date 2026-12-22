@@ -36,11 +36,13 @@ try {
     await page.goto(`${site}/help`);
     if (app) await page.evaluate(() => document.documentElement.setAttribute("data-app", "1"));
 
+    await page.evaluate(() => history.replaceState({ router: "kept" }, ""));
     await page.getByText("Other help").click();
     assert.equal(new URL(page.url()).hash, "#other");
     await page.getByText("This help").click();
     assert.equal(new URL(page.url()).hash, "#card");
     assert.ok(await page.evaluate(() => scrollY > 3000), "the jump link moves down the page");
+    assert.deepEqual(await page.evaluate(() => history.state), { router: "kept" }, "Next can still come Back to this page");
 
     // Asked from inside the page, because the browser can't be questioned while the next page is loading.
     const display = page.waitForEvent("console", (message) => message.text().startsWith("display:"));

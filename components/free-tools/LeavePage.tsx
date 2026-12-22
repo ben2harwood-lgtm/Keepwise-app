@@ -27,7 +27,10 @@ export function LeavePage({ className, children }: { className?: string; childre
       const target = jumpTarget(event);
       if (!target) return;
       event.preventDefault();
+      // Replacing the address clears the state Next keeps for this page. Without it, Back from another page changes only the address.
+      const state = window.history.state;
       window.location.replace(target);
+      window.history.replaceState(state, "");
     };
     document.addEventListener("click", jump);
     return () => document.removeEventListener("click", jump);
