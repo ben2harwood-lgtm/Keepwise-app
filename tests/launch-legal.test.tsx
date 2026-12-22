@@ -213,6 +213,18 @@ describe("legal notices by release", () => {
     expect(terms + privacy).not.toMatch(/cancellation-form|Your purchase and membership|Stripe/);
   });
 
+  it.each([false, true])("says there is nothing to cancel only while nobody can have paid (live buying built: %s)", async ready => {
+    fixture();
+    vi.stubEnv("BILLING_MODE", "off");
+    vi.doMock("../lib/checkout", async original => ({ ...await original<typeof import("../lib/checkout")>(), SUBSCRIPTION_BILLING_READY: ready }));
+    try {
+      const { terms } = await notices();
+      expect(terms).toContain("Checkout is closed");
+      expect(terms.includes("there is nothing to cancel or refund")).toBe(!ready);
+      expect(terms.match(/id="cancelling"/g)?.length ?? 0).toBe(ready ? 0 : 1);
+    } finally { vi.doUnmock("../lib/checkout"); }
+  });
+
   it("keeps the year-end checkout pause separate from existing members' notices", async () => {
     fixture();
     vi.useFakeTimers({ toFake: ["Date"] });
