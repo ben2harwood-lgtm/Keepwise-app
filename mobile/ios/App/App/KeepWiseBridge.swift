@@ -420,11 +420,23 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
     let identifier = "StoreRulesPlugin"
     let jsName = "StoreRules"
     let pluginMethods: [CAPPluginMethod] = [
+        CAPPluginMethod(name: "openHome", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "openCheckIn", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "lockStatus", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "changeLock", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "unlock", returnType: CAPPluginReturnPromise)
     ]
+
+    @objc func openHome(_ call: CAPPluginCall) {
+        DispatchQueue.main.async { [weak self] in
+            guard let bridge = self?.bridge, let webView = bridge.webView else {
+                call.reject("Web view unavailable")
+                return
+            }
+            call.resolve()
+            webView.load(URLRequest(url: bridge.config.appStartServerURL.appendingPathComponent("index.html")))
+        }
+    }
 
     @objc func openCheckIn(_ call: CAPPluginCall) {
         DispatchQueue.main.async { [weak self] in
