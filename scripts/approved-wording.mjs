@@ -16,9 +16,13 @@ const at = (path) => fileURLToPath(new URL(`../content/claims/${path}`, import.m
 const read = (path) => JSON.parse(readFileSync(at(path), "utf8"));
 export const approvedWording = () => read("approved-wording.json");
 
-/** Everything a claim lets a page show, so a change to any of it needs a new approval. */
-export const fingerprint = ({ wording, lines = [], fixedParts = [], scenes = [] }) =>
-  createHash("sha256").update(JSON.stringify([wording, lines, fixedParts, scenes])).digest("hex").slice(0, 16);
+/** Every string a claim lets a page show. */
+export const claimText = ({ wording, lines = [], fixedParts = [], scenes = [], copy = [] }) => [wording, ...lines, ...fixedParts, ...scenes, ...copy];
+
+/** Covers everything a claim lets a page show, so a change to any of it needs a new approval. */
+export const fingerprint = ({ wording, lines = [], fixedParts = [], scenes = [], copy, courseCopyFile }) =>
+  createHash("sha256").update(JSON.stringify([wording, lines, fixedParts, scenes, ...(copy ? [copy] : []),
+    ...(courseCopyFile ? [readFileSync(new URL(`../${courseCopyFile}`, import.meta.url), "utf8")] : [])])).digest("hex").slice(0, 16);
 
 export function approvedWordingProblems({ claims }, recorded) {
   return claims.filter((claim) => claim.status === "approved" && recorded[claim.id] !== fingerprint(claim)).map(({ id }) =>

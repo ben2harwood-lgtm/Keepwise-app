@@ -42,7 +42,8 @@ describe("FIN-CLAIMS register (KW148)", () => {
     const approved = { ...base, id: "CLM-1234", status: "approved", approvedBy: "Ben", approvedOn: "2026-12-21" };
     const recorded = record({ claims: [approved] }, {}, ["CLM-1234"]);
     expect(approvedWordingProblems({ claims: [approved] }, recorded)).toEqual([]);
-    for (const change of [{ wording: "New words." }, { lines: ["One more line."] }, { fixedParts: ["A new part."] }, { scenes: ["A new scene."] }]) {
+    for (const change of [{ wording: "New words." }, { lines: ["One more line."] }, { fixedParts: ["A new part."] }, { scenes: ["A new scene."] }, { copy: ["A new choice."] },
+      { courseCopyFile: "package.json" }]) {
       expect(approvedWordingProblems({ claims: [{ ...approved, ...change }] }, recorded)).toEqual([expect.stringContaining("the wording changed after it was approved")]);
     }
     expect(approvedWordingProblems({ claims: [{ ...approved, wording: "New words.", status: "pending-ben" }] }, recorded)).toEqual([]);
