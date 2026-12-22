@@ -50,8 +50,8 @@ function plainLine(line) {
 }
 
 /**
- * The member pages, each with the heading a member must see and, on every course, tool, practice and app guide page,
- * a line of member text that only a member may see. The data comes from the same files the Worker imports. Throws
+ * The member pages, each with the heading a member must see and, on every course, tool, practice, app guide, age-band,
+ * playbook and conversations page, a line of member text that only a member may see. The data comes from the same files the Worker imports. Throws
  * when a detail page has no such line, so a page is never checked without one.
  */
 export async function memberPages() {
@@ -61,7 +61,8 @@ export async function memberPages() {
   for (const path of ["/account/delete", "/library/household/sharing"]) pages.set(path, {});
   const add = (path, title, marker) => {
     if (typeof marker !== "string" || marker.length < 20) throw new Error(`No member text to look for on ${path}`);
-    pages.set(path, { title, marker });
+    // The age-band, playbook and conversations pages are off the launch list: only an all-routes build serves them.
+    if (isMemberPage(path) || !/^\/library\/(?:age|playbooks|conversations)\b/.test(path)) pages.set(path, { title, marker });
   };
   for (const course of json("lib/member/data/courses.generated.json")) {
     add(`/library/courses/${course.id}`, course.title, course.lessons[0].understand[0]);
@@ -73,11 +74,16 @@ export async function memberPages() {
   // Member tools (/library/x/<slug>) this build registered: features/_shell/generated-index.ts, written by the build
   // for its release. An r1 build registers none (every tool is dark), so they are checked only on builds that serve them.
   for (const { slug, title, jobToBeDone } of registeredTools()) add(`/library/x/${slug}`, title, jobToBeDone);
-  for (const doc of await legacyPlatforms()) {
-    const line = doc.body.split("\n").filter((text) => !/^\s*(?:\||<|import |export )/.test(text)).map(plainLine)
-      .find((text) => text.length >= 40);
-    add(`/library/platforms/${doc.data.slug}`, doc.data.title, line);
+  const docs = await legacyDocs();
+  for (const doc of docs.filter(({ data }) => data.type === "platform")) add(`/library/platforms/${doc.data.slug}`, doc.data.title, proseLines(doc)[0]);
+  // The age-band packs (/library/age/<band>), playbooks and modules (/library/playbooks/<slug>) and the conversation
+  // library (/library/conversations). The age-band and conversations pages have their own headings.
+  for (const doc of docs.filter(({ data }) => data.type === "ageband")) add(`/library/age/${doc.data.slug}`, undefined, proseLines(doc)[0]);
+  for (const doc of docs.filter(({ data }) => ["playbook", "module"].includes(data.type))) {
+    add(`/library/playbooks/${doc.data.slug}`, doc.data.title, proseLines(doc)[0]);
   }
+  for (const doc of docs.filter(({ data }) => data.type === "conversation")) add("/library/conversations", undefined, proseLines(doc)[0]);
+
   return pages;
 }
 
@@ -107,17 +113,31 @@ export function dashboardText(surface) {
     .map((claim) => claim.wording.trim()).filter((text) => text.length >= 20);
 }
 
-async function legacyPlatforms() {
+/** The legacy library MDX the Worker serves (lib/content.generated.mjs), without the public guides. */
+async function legacyDocs() {
   const { default: content } = await import(pathToFileURL(resolve(root, "lib/content.generated.mjs")).href);
-  return content.filter((doc) => doc.data.type === "platform");
+  return content.filter((doc) => !doc.file.startsWith("content/guides/"));
+}
+
+/** The prose lines of an MDX body, as a reader sees them (no tables, HTML or MDX imports), 40 characters or longer. */
+function proseLines(doc) {
+  return doc.body.split("\n").filter((text) => !/^\s*(?:\||<|import |export )/.test(text)).map(plainLine)
+    .filter((text) => text.length >= 40);
 }
 
 /**
  * Every line of member text a non-member must never see: each detail page's line, every tool question and answer
- * label (short generic answers such as "This week" are left out), and every practice reply and "why" line.
+ * label (short generic answers such as "This week" are left out), every practice reply and "why" line, and the first
+ * three prose lines of every legacy library article: app guides, age-band packs, playbooks, modules, the conversation
+ * library and the what's-changing note (content/currency, which no page renders today, but the Worker holds it).
  */
 export async function memberText() {
   const text = new Set([...(await memberPages()).values()].map(({ marker }) => marker).filter(Boolean));
+  for (const doc of await legacyDocs()) {
+    const lines = proseLines(doc);
+    if (!lines.length) throw new Error(`No member text to look for in ${doc.file}`);
+    for (const line of lines.slice(0, 3)) text.add(line);
+  }
   for (const tool of json("lib/member/data/tools.json")) {
     for (const field of tool.fields ?? []) {
       for (const label of [field.label, ...(field.choices ?? []).map(([, choice]) => choice)]) if (label.length >= 16) text.add(label);
@@ -188,10 +208,19 @@ async function open(mf, logs, path, cookie) {
   const notFound = /NEXT_HTTP_ERROR_FALLBACK;404/.test(html) || response.status === 404;
   const outcome = redirect ? `redirect to ${redirect.replace(SITE, "")}` : notFound ? "not found" : `${response.status}`;
   return {
-    path, status: response.status, outcome, h1: redirect || notFound ? "" : h1, html,
+    path, status: response.status, outcome, h1: redirect || notFound ? "" : h1, heading: h1, html,
     errors: [...new Set(logs.filter((line) => ERROR_LOG.test(line)).map((line) => line.split("\n")[0].slice(0, 200)))],
     errorPage: ERROR_PAGE.test(html),
   };
+}
+
+/** What a non-member's response gives away: member text or screen wording anywhere in its body, or a member heading. */
+export function leaks(page, { markers, screens = [], titles = new Set() }) {
+  const found = [];
+  for (const marker of [...markers, ...screens]) if (holds(page.html, marker)) found.push(`shows member text: "${marker.slice(0, 60)}"`);
+  if (titles.has(page.heading)) found.push(`shows a member page: "${page.heading}"`);
+  if (page.heading === "Your family dashboard") found.push("shows the member dashboard");
+  return found;
 }
 
 /** The stand-in has no purchases, so a receipt is not found, as for any purchase id that is not the member's. */
@@ -237,11 +266,10 @@ export async function checkWorkerPages({ worker, assets }) {
             const next = href.length > 1 ? href.replace(/\/+$/, "") : href;
             if (!seen.has(next) && isMemberPage(next) && seen.size < 400) { seen.add(next); queue.push(next); pages.set(next, {}); }
           }
-        } else if (page.outcome === "200") {
-          const shown = [...markers, ...screens].find((marker) => holds(page.html, marker));
-          if (shown) fail(`shows member text: "${shown.slice(0, 60)}"`);
-          if (titles.has(page.h1)) fail(`shows a member page: "${page.h1}"`);
-          if (page.h1 === "Your family dashboard") fail("shows the member dashboard");
+        } else {
+          // Every response, whatever it ends as: a page can stream member text and then redirect or end as not found,
+          // and the RSC payload in the body counts too.
+          for (const problem of leaks(page, { markers, screens, titles })) fail(problem);
         }
         rows.push({ visitor, path, outcome: page.outcome, h1: page.h1 });
       }
