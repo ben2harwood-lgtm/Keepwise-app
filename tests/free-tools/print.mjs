@@ -60,6 +60,7 @@ try {
     assert.match(text, /^If [^\n]+call 999/, route);
     assert.match(text, firstHour ? /Stop all contact.*Call your bank.*159/s : /Sextortion or blackmail in progress.*Stop replying\. Don't pay, and don't send any more images or videos\..*101 now/s);
     assert.match(text, /Last checked/);
+    assert.doesNotMatch(text, /Afraid of someone at home/, route);
     if (firstHour) {
       assert.match(text, /Never screenshot, save or forward a nude or sexual image or video of anyone under 18.*Only if no image or video is visible, and never an image or video of anyone under 18: screenshot the messages/s);
     }

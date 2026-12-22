@@ -188,7 +188,7 @@ export default function EmergencyPage() {
               {SITUATIONS.map((s) => (
                 <li key={s.id}><a href={`#${s.id}`}>{s.id === "image-shared" && !pictureHelpHeld() ? PICTURE_HELP.TITLE : s.label}</a></li>
               ))}
-              {!homeAbuseHelpHeld() && <li><a href="#home-abuse">{HOME_ABUSE_HELP.TITLE}</a></li>}
+              {!homeAbuseHelpHeld() && <li><a href="#more-help">{HOME_ABUSE_HELP.TITLE}</a></li>}
             </ul>
           </nav>
 
@@ -362,8 +362,9 @@ export default function EmergencyPage() {
             </article>
 
             {/* Not printed: its button and its line about browser history only make sense on a screen, and a sheet at home can be seen. */}
+            {/* The id can show in the address bar and the browser history, so it doesn't say what the card is about. */}
             {!homeAbuseHelpHeld() && (
-              <article id="home-abuse" className="emergency-card no-print">
+              <article id="more-help" className="emergency-card no-print">
                 <h3>{HOME_ABUSE_HELP.TITLE}</h3>
                 <p>
                   <LeavePage className="button button-secondary">{HOME_ABUSE_HELP.LEAVE}</LeavePage>
