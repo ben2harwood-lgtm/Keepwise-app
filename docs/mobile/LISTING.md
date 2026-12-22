@@ -14,9 +14,13 @@ submission. Drop the section (and its keyword) if its dependency isn't met:
 | --- | --- |
 | Who to contact, code word, first hour, reminders, guides | Ships today (bundled pages and free site) |
 | Face ID or fingerprint on the code word and plan | A3 merged (PR 370) |
-| Family course | The course released on keepwise.uk (it is held on ordinary releases today) |
+| Family course | The course released on keepwise.uk (held today; it may open early). Without it, the guides heading is "GUIDES" and its text ends after "AI." |
 | Your household plan, offline plan | Sign-in live on keepwise.uk (R0m or R1) and A4 merged |
-| Home Screen widgets | A5 merged |
+| Home Screen widgets | A5 merged (not merged on 22 Dec; drop the section and the promotional text's mention if A5 misses the build) |
+| Members' features in "Your household plan" | Each one switched on for 3 Jan (list: the fit thread's "On or off on 3 January"). On a free-first iPhone app, drop the section |
+
+Never describe, on 3 Jan: sharing between adults, breach checks, a message, link or photo checker, AI answers,
+The Light, the under-16 plan or the research hub. The code word is the spoken word only.
 
 See [STORE-PACK-V1.md](STORE-PACK-V1.md) for privacy answers, review risks, reviewer notes and the release order.
 
