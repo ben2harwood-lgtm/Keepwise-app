@@ -1,8 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import React, { useState, type CSSProperties } from "react";
-import type { PlatformCatalogueEntry } from "../lib/catalogue";
+import React, { Suspense, useState, type CSSProperties } from "react";
+import type { PlatformCatalogueEntry as FullEntry } from "../lib/catalogue";
+
+/** Only what the page shows, so 50 guides don't slow its first view. A missing comparison fact is unknown. */
+export type ExplorerEntry = Pick<FullEntry, "slug" | "title" | "summary" | "guideHref" | "coverage" | "guideAgeBands" | "platformTags" | "topicTags"> & {
+  source: Pick<FullEntry["source"], "providerUrl" | "sourceConsultedOn" | "declaredUpdatedAt" | "sourceAttributions">;
+  comparison: Partial<FullEntry["comparison"]>;
+};
 
 export interface ExplorerFilters {
   query: string;
@@ -15,7 +21,7 @@ export const emptyExplorerFilters: ExplorerFilters = { query: "", age: "", purpo
 // These are editorial topic tags, not claims that a provider offers a control.
 const controlTopics = new Set(["contact", "privacy", "location", "spending", "screen-time", "filtering"]);
 
-export function filterPlatformGuides(catalogue: readonly PlatformCatalogueEntry[], filters: ExplorerFilters) {
+export function filterPlatformGuides(catalogue: readonly ExplorerEntry[], filters: ExplorerFilters) {
   const words = filters.query.trim().toLowerCase().split(/\s+/).filter(Boolean);
   return catalogue.filter((entry) => {
     const text = [entry.title, entry.summary, entry.slug, ...entry.platformTags, ...entry.topicTags].join(" ").toLowerCase();
@@ -26,21 +32,25 @@ export function filterPlatformGuides(catalogue: readonly PlatformCatalogueEntry[
   });
 }
 
+const FIRST_CARDS = 4;
 const inputStyle: CSSProperties = { width: "100%", minWidth: 0, minHeight: 44, font: "inherit", padding: "0.5rem", boxSizing: "border-box" };
 
 /** Existing hub embeds a link; the sole search lives on /library/platforms. */
-export function PlatformExplorer({ catalogue, indexPage = false }: { catalogue: readonly PlatformCatalogueEntry[]; indexPage?: boolean }) {
+export function PlatformExplorer({ catalogue, indexPage = false }: { catalogue: readonly ExplorerEntry[]; indexPage?: boolean }) {
   const [filters, setFilters] = useState<ExplorerFilters>({ ...emptyExplorerFilters });
   if (!indexPage) return <p><Link href="/library/platforms" prefetch={false}>Browse and search all {catalogue.length} app guides</Link></p>;
   return <PlatformExplorerView catalogue={catalogue} filters={filters} onChange={setFilters} />;
 }
 
 export function PlatformExplorerView({ catalogue, filters, onChange }: {
-  catalogue: readonly PlatformCatalogueEntry[];
+  catalogue: readonly ExplorerEntry[];
   filters: ExplorerFilters;
   onChange: (filters: ExplorerFilters) => void;
 }) {
   const matches = filterPlatformGuides(catalogue, filters);
+  // Split by place in the full list, not in the results, so filtering never moves a card and closes its details.
+  const first = catalogue.slice(0, FIRST_CARDS);
+  const isFirst = (entry: ExplorerEntry) => first.includes(entry);
   const topics = [...new Set(catalogue.flatMap((entry) => entry.topicTags))].sort();
   const ages = [...new Set(catalogue.flatMap((entry) => entry.guideAgeBands))].sort((a, b) => parseInt(a) - parseInt(b));
   const selects = [
@@ -85,7 +95,11 @@ export function PlatformExplorerView({ catalogue, filters, onChange }: {
         <p>Compare guide coverage by age bands and topic tags below. Shared tags do not make platforms equivalent alternatives.
           Contact, privacy, commercial and family-control facts have no structured source evidence in this catalogue and remain unknown.</p>
         <div className="card-grid">
-          {matches.map((entry) => <GuideCard key={entry.slug} entry={entry} />)}
+          {matches.filter(isFirst).map((entry) => <GuideCard key={entry.slug} entry={entry} />)}
+          {/* All the cards in one piece hold back the whole page on a slow phone, so the rest stream in after the first. */}
+          <Suspense fallback={<div style={{ minHeight: "100vh" }} />}>
+            {matches.filter((entry) => !isFirst(entry)).map((entry) => <GuideCard key={entry.slug} entry={entry} />)}
+          </Suspense>
         </div>
         <aside className="card" style={{ marginTop: "1rem" }} aria-labelledby="platform-gap-heading">
           <h3 id="platform-gap-heading">{matches.length === 0 ? "No matching guide — a coverage gap, not a rating." : "New app or missing guide?"}</h3>
@@ -102,7 +116,7 @@ export function PlatformExplorerView({ catalogue, filters, onChange }: {
   );
 }
 
-function GuideCard({ entry }: { entry: PlatformCatalogueEntry }) {
+function GuideCard({ entry }: { entry: ExplorerEntry }) {
   const comparisonLabels = { contactFromOthers: "Contact from others", privacyDefaults: "Privacy defaults", commercialModel: "Commercial model", familyControls: "Family controls" };
   return (
     <article className="card" style={{ minWidth: 0, overflowWrap: "anywhere" }}>
@@ -126,7 +140,7 @@ function GuideCard({ entry }: { entry: PlatformCatalogueEntry }) {
           {Object.entries(comparisonLabels).map(([key, label]) => (
             <React.Fragment key={key}>
               <dt>{label}</dt>
-              <dd>{entry.comparison[key as keyof typeof entry.comparison].status === "unknown"
+              <dd>{(entry.comparison[key as keyof typeof entry.comparison]?.status ?? "unknown") === "unknown"
                 ? "Unknown — no structured source evidence." : "Source-stated but unverified; not compared here."}</dd>
             </React.Fragment>
           ))}
