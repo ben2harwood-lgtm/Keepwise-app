@@ -540,7 +540,7 @@ textarea.input {
   }
 
   .firstHour .panel {
-    margin-top: 7pt;
+    margin-top: 5pt;
     padding: 0;
     border: 0;
     break-inside: avoid;
@@ -564,7 +564,7 @@ textarea.input {
 
   .firstHour .panelBody {
     margin: 0;
-    font: 10.5pt/1.2 Arial, sans-serif;
+    font: 10.5pt/1.17 Arial, sans-serif;
   }
 
   .firstHour .panelBody p,
