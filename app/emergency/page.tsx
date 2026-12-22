@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { brand } from "../../lib/brand";
 import { WhatNext } from "../../components/free-tools/WhatNext";
+import { crisisRouteEnabled } from "../../lib/crisis-route";
 import styles from "./print.module.css";
 
 export const metadata: Metadata = {
@@ -43,10 +44,40 @@ const COPY = {
  *    distress routes re-checked 2026-11-20; a closed crisis line was removed;
  *    scam, image, grooming and harmful content cards re-checked 2026-12-21).
  *
+ * NSPCC Helpline hours: phone 0808 800 5000, 10am to 4pm, Monday to Friday; email 11am to 4pm, seven days.
+ * Source: https://www.nspcc.org.uk/about-us/our-services/nspcc-helpline/ (read 18 Dec 2026 by the
+ * coordinator for the red-team fix, finding K1). Keep "Mon–Fri 10am–4pm" exactly; recheck before any change.
+ *
  * Do not add tracking beyond the plain global pageview, and do not add any
  * purchase prompt to this file — both are tested guardrails.
  */
+/** A phone number that dials when tapped. The visible text is always the number dialled. */
+function Tel({ n }: { n: string }) {
+  return <a className={styles.tel} href={`tel:${n.replace(/ /g, "")}`}>{n}</a>;
+}
+
+/** An official site, opened in a new tab so this page stays open. The link says so in words. */
+function External({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer">
+      {children}<span className={styles.newTab}> (opens in a new tab)</span>
+    </a>
+  );
+}
+
+const SITUATIONS = [
+  { id: "sextortion", label: "Sextortion or blackmail" },
+  { id: "image-shared", label: "A nude or sexual image or video of an under-18" },
+  { id: "grooming", label: "Suspected grooming" },
+  { id: "scam", label: "A scam, fraud or money lost" },
+  { id: "platform", label: "Harmful content or abuse on a platform" },
+  { id: "distress", label: "Your child is distressed or at risk of self-harm" },
+  { id: "school", label: "A concern connected to school" },
+  { id: "worried", label: "Worried about a child in general" },
+] as const;
+
 export default function EmergencyPage() {
+  const childSteps = crisisRouteEnabled();
   return (
     <>
       <header className="site-header">
@@ -62,9 +93,9 @@ export default function EmergencyPage() {
         </div>
       </header>
 
-      <div className={`emergency-band ${styles.urgent}`}>
+      <div className={`emergency-band ${styles.urgent}`} role="region" aria-label="In immediate danger">
         <div className="container">
-          If a child is in immediate danger, call 999 now.
+          If a child is in immediate danger, call <Tel n="999" /> now.
         </div>
       </div>
 
@@ -86,10 +117,40 @@ export default function EmergencyPage() {
           </div>
         </section>
 
+        {/* Dark until its claims are approved (lib/crisis-route.ts). Every step reuses the cards' wording below exactly. */}
+        {childSteps && (
+          <section id="child-threatened" className={styles.crisis} aria-labelledby="child-threatened-title">
+            <div className="container narrow">
+              <h2 id="child-threatened-title" className={styles.crisisTitle}>
+                If your child is being threatened or blackmailed
+              </h2>
+              <p className={styles.crisisLede}>For example, someone is threatening to share a nude or intimate image or video unless your child pays or sends more. Take these steps in order.</p>
+              <ol className={styles.steps}>
+                <li><strong>If anyone is in immediate danger or someone is threatening violence, call <Tel n="999" /> now.</strong></li>
+                <li>If there is no immediate danger, report the blackmail to police on <Tel n="101" /> now. {COPY.NEVER_SEEN}</li>
+                <li><strong>Stop all contact. Don&apos;t pay.</strong> Paying tends to invite more demands.</li>
+                <li>{COPY.IMG_WARNING}</li>
+                <li>For suspected online child sexual abuse or grooming, you can also report to <External href="https://www.ceop.police.uk/ceop-reporting/">CEOP</External>.</li>
+                <li><External href="https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/">Report Remove</External> {COPY.REPORT_REMOVE} <External href="https://takeitdown.ncmec.org/">Take It Down</External> {COPY.TAKE_IT_DOWN}</li>
+                <li>It is not the child&apos;s fault. <External href="https://www.childline.org.uk/">Childline</External> (under-19s): <Tel n="0800 1111" />. NSPCC Helpline: <Tel n="0808 800 5000" /> (phone Mon–Fri 10am–4pm).</li>
+              </ol>
+            </div>
+          </section>
+        )}
+
+        <nav className={`container narrow ${styles.jump}`} aria-labelledby="situations-title">
+          <h2 id="situations-title" className={styles.jumpTitle}>{childSteps ? "Something else? Find your situation" : "Find your situation"}</h2>
+          <ul>
+            {SITUATIONS.map((s) => (
+              <li key={s.id}><a href={`#${s.id}`}>{s.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+
         <section className="section" style={{ paddingTop: 0 }} aria-labelledby="who-to-contact">
           <h2 id="who-to-contact" className="visually-hidden">Who to contact</h2>
           <div className="container two-card-grid">
-            <article className="emergency-card">
+            <article id="sextortion" className="emergency-card">
               <h3>Sextortion or blackmail in progress</h3>
               <p>
                 Someone threatening to share a nude or intimate image or video unless paid.
@@ -97,10 +158,10 @@ export default function EmergencyPage() {
               <p>
                 <strong>
                   If anyone is in immediate danger or someone is threatening
-                  violence, call 999 now.
+                  violence, call <Tel n="999" /> now.
                 </strong>{" "}
-                If there is no immediate danger, report the blackmail to police on
-                101 now. {COPY.NEVER_SEEN}
+                If there is no immediate danger, report the blackmail to police on{" "}
+                <Tel n="101" /> now. {COPY.NEVER_SEEN}
               </p>
               <p>
                 <strong>Stop all contact. Don&apos;t pay.</strong>{" "}
@@ -116,7 +177,7 @@ export default function EmergencyPage() {
               </p>
             </article>
 
-            <article className="emergency-card">
+            <article id="image-shared" className="emergency-card">
               <h3>A nude or sexual image or video of an under-18 — shared or threatened</h3>
               <p>{COPY.NUDIFY}</p>
               <p>
@@ -132,13 +193,13 @@ export default function EmergencyPage() {
               </p>
             </article>
 
-            <article className="emergency-card">
+            <article id="grooming" className="emergency-card">
               <h3>Suspected grooming</h3>
               <p>{COPY.GROOMING_WHO}</p>
               <p>
-                <strong>If a child is in immediate danger, call 999 now.</strong>{" "}
+                <strong>If a child is in immediate danger, call <Tel n="999" /> now.</strong>{" "}
                 To report suspected abuse to the police when there is no immediate
-                danger, call 101.
+                danger, call <Tel n="101" />.
               </p>
               <p>
                 You can also report to{" "}
@@ -147,7 +208,7 @@ export default function EmergencyPage() {
               </p>
             </article>
 
-            <article className="emergency-card">
+            <article id="scam" className="emergency-card">
               <h3>A scam, fraud, or money lost</h3>
               <p>{COPY.SCAM_SCREEN}</p>
               <p>{COPY.SCAM_PHONE}</p>
@@ -160,15 +221,15 @@ export default function EmergencyPage() {
                 <a href="https://www.reportfraud.police.uk/">
                   Report Fraud (formerly Action Fraud)
                 </a>{" "}
-                · 0300 123 2040 (England, Wales, Northern Ireland). In Scotland,
-                report to Police Scotland on 101.
+                · <Tel n="0300 123 2040" /> (England, Wales, Northern Ireland). In Scotland,
+                report to Police Scotland on <Tel n="101" />.
               </p>
               <p>
                 <Link href="/first-hour">What to do in the first hour after a scam</Link>
               </p>
             </article>
 
-            <article className="emergency-card">
+            <article id="platform" className="emergency-card">
               <h3>Harmful content or abuse on a platform</h3>
               <p>{COPY.HARM_KINDS}</p>
               <p>
@@ -183,11 +244,11 @@ export default function EmergencyPage() {
               <p>{COPY.HACKED}</p>
             </article>
 
-            <article className="emergency-card">
+            <article id="distress" className="emergency-card">
               <h3>Your child is distressed, or at risk of self-harm</h3>
               <p>
                 <strong>
-                  Call 999 if their life is at risk: a possible overdose, serious
+                  Call <Tel n="999" /> if their life is at risk: a possible overdose, serious
                   self-injury, or you feel unable to keep them from harm.
                 </strong>
               </p>
@@ -196,25 +257,25 @@ export default function EmergencyPage() {
                 life and you can keep them from harm for now, stay with them and
                 seek urgent advice today from their GP, out-of-hours service or
                 mental health team. If you become unsure you can keep them from
-                harm, call 999.
+                harm, call <Tel n="999" />.
               </p>
               <p>{COPY.CRISIS}</p>
               <p>
-                <a href="https://www.childline.org.uk/">Childline</a> (under-19s):
-                0800 1111
+                <a href="https://www.childline.org.uk/">Childline</a> (under-19s):{" "}
+                <Tel n="0800 1111" />
               </p>
               <p>
                 Shout (24/7 text): <strong>text SHOUT to 85258</strong>
               </p>
-              <p>Samaritans (anyone, 24/7): 116 123</p>
+              <p>Samaritans (anyone, 24/7): <Tel n="116 123" /></p>
             </article>
 
-            <article className="emergency-card">
+            <article id="school" className="emergency-card">
               <h3>A concern connected to school</h3>
               <p>Peer-on-peer abuse, image-sharing among classmates, bullying.</p>
               <p>
-                If a child is in immediate danger, call 999. Report blackmail,
-                sexual pressure or suspected abuse to the police (101 when
+                If a child is in immediate danger, call <Tel n="999" />. Report blackmail,
+                sexual pressure or suspected abuse to the police (<Tel n="101" /> when
                 there&apos;s no immediate danger) without waiting for school.
               </p>
               <p>
@@ -227,13 +288,13 @@ export default function EmergencyPage() {
               </p>
             </article>
 
-            <article className="emergency-card">
+            <article id="worried" className="emergency-card">
               <h3>Worried about a child in general</h3>
               <p>
                 <a href="https://www.nspcc.org.uk/">
                   NSPCC Helpline
                 </a>
-                : 0808 800 5000 (phone Mon–Fri 10am–4pm).
+                : <Tel n="0808 800 5000" /> (phone Mon–Fri 10am–4pm).
               </p>
               <p>
                 The NSPCC receives email at help@nspcc.org.uk from 11am to 4pm

@@ -15835,6 +15835,54 @@
       "withdrawWhen": "The wording, the /emergency routing or the ruled callback order changes."
     },
     {
+      "id": "CLM-2100",
+      "wording": "My child is being threatened or blackmailed.",
+      "sources": ["app/page.tsx"],
+      "surfaces": ["/"],
+      "kind": "boundary",
+      "evidence": "Red-team report 2026-12-18 finding L2. Links to /emergency#child-threatened, which lists who to call first (999, then police on 101) and the reporting routes (CEOP, Report Remove, Take It Down). Dark behind CRISIS_ROUTE_PREVIEW (lib/crisis-route.ts) until approved.",
+      "scope": "Home page 'Something has happened' choice. Signposting only; no incident handling.",
+      "owner": "Crisis route (red-team fix)",
+      "status": "pending-ben",
+      "withdrawWhen": "The guidance, service coverage, contact details, opening hours or links change, or the safeguarding editor asks for a change."
+    },
+    {
+      "id": "CLM-2101",
+      "wording": "Is your child being threatened or blackmailed right now?",
+      "sources": ["app/start/page.tsx"],
+      "surfaces": ["/start"],
+      "kind": "boundary",
+      "evidence": "Red-team report 2026-12-18 finding L2. Links to /emergency#child-threatened. Dark behind CRISIS_ROUTE_PREVIEW (lib/crisis-route.ts) until approved.",
+      "scope": "/start hero notice. Signposting only.",
+      "owner": "Crisis route (red-team fix)",
+      "status": "pending-ben",
+      "withdrawWhen": "The guidance, service coverage, contact details, opening hours or links change, or the safeguarding editor asks for a change."
+    },
+    {
+      "id": "CLM-2103",
+      "wording": "For example, someone is threatening to share a nude or intimate image or video unless your child pays or sends more. Take these steps in order.",
+      "sources": ["app/emergency/page.tsx"],
+      "surfaces": ["/emergency"],
+      "kind": "boundary",
+      "evidence": "Red-team report 2026-12-18 finding L2 (crisis route). The seven steps that follow reuse the existing /emergency card wording exactly (sextortion card: 999 including threats of violence, 101 now, stop contact, don't pay, the image rule, CEOP, paying invites more demands, not the child's fault; image card: Report Remove and Take It Down, aligned 22 Dec 2026 to the approved 21 Dec wording, CLM-8300 and CLM-8301; distress card: Childline; general card: NSPCC Helpline hours), so only their order and this lede are new. Independent safeguarding editor check pending (LANES.md emergency wording rule). Dark behind CRISIS_ROUTE_PREVIEW (lib/crisis-route.ts) until approved.",
+      "scope": "Emergency signpost, child threatened or blackmailed steps: this lede and the order of the reused steps.",
+      "owner": "Crisis route (red-team fix)",
+      "status": "pending-ben",
+      "withdrawWhen": "The guidance, service coverage, contact details, opening hours or links change, or the safeguarding editor asks for a change."
+    },
+    {
+      "id": "CLM-2112",
+      "wording": "Only if no image or video is visible, and never an image or video of anyone under 18:",
+      "sources": ["app/first-hour/page.tsx"],
+      "surfaces": ["/first-hour"],
+      "kind": "boundary",
+      "evidence": "Red-team report 2026-12-18 finding F2: put the image condition first. Keeps the stricter existing rule (no image at all) and the IMAGE_WARNING callout above it. Dark behind CRISIS_ROUTE_PREVIEW (lib/crisis-route.ts) until approved.",
+      "scope": "/first-hour step 4 evidence advice.",
+      "owner": "Crisis route (red-team fix)",
+      "status": "pending-ben",
+      "withdrawWhen": "The guidance, service coverage, contact details, opening hours or links change, or the safeguarding editor asks for a change."
+    },
+    {
       "id": "CLM-4179",
       "wording": "I can only answer questions about KeepWise’s guides.",
       "sources": ["lib/ask/copy.ts"],

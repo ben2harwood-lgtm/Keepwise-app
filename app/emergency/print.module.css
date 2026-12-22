@@ -1,3 +1,77 @@
+/* Red-team 18 Dec (L2): the child threatened or blackmailed steps, tap-to-call numbers and the situation list. */
+.crisis {
+  padding: var(--kw-space-5, 24px) 0;
+}
+
+.crisisTitle {
+  margin: 0 0 8px;
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+.crisisLede {
+  margin: 0 0 12px;
+}
+
+.steps {
+  margin: 0;
+  padding-left: 1.5em;
+  line-height: 1.6;
+}
+
+.steps > li {
+  margin: 0 0 12px;
+  padding-left: 4px;
+}
+
+/* Numbers and links in running text stay inline (WCAG 2.2 SC 2.5.8 inline exception), so tap areas on
+   wrapped lines never overlap and focus rings sit tight around the words. */
+.tel {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* The situation list puts one link on each line, so each gets a full 44px tap height. */
+.jump a {
+  display: inline-block;
+  min-height: 44px;
+}
+
+.tel:focus-visible,
+.crisis a:focus-visible,
+.jump a:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+}
+
+.newTab {
+  font-weight: 400;
+}
+
+.jump {
+  padding-bottom: var(--kw-space-4, 16px);
+}
+
+.jumpTitle {
+  margin: 0 0 4px;
+  font-size: 1.125rem;
+}
+
+.jump ul {
+  margin: 0;
+  padding-left: 1.25em;
+}
+
+.jump li {
+  margin: 0;
+}
+
+.jump a {
+  margin: 0;
+  padding: 10px 0;
+  box-sizing: border-box;
+}
+
 @media print {
   /* The global print rules hide the emergency band and footer on other pages. */
   div.urgent,
@@ -55,6 +129,14 @@
     color: black !important;
     font: inherit;
     letter-spacing: normal;
+  }
+
+  .jump {
+    display: none !important;
+  }
+
+  .newTab {
+    display: none;
   }
 
   .sheet a[href^="https://"]::after {

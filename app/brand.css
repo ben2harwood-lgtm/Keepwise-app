@@ -3133,6 +3133,52 @@ a.kw-mk-moment__inner:hover {
   text-transform: uppercase;
 }
 
+/* Crisis route (dark, lib/crisis-route.ts): a choice between the child steps and the adult scam steps. */
+.kw-home-urgent--choices {
+  display: grid;
+  gap: var(--kw-space-3, 12px);
+}
+
+.kw-home-urgent__label {
+  margin: 0;
+}
+
+.kw-home-urgent__choices {
+  display: grid;
+  gap: var(--kw-space-3, 12px);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+}
+
+.kw-home-urgent__choice {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 44px;
+  padding: var(--kw-space-3, 12px) var(--kw-space-4, 16px);
+  border: 1px solid var(--kw-color-border-strong);
+  border-radius: var(--kw-radius-md, 10px);
+  color: var(--kw-color-text);
+  text-decoration: none;
+}
+
+.kw-home-urgent__choice .kw-home-urgent__text {
+  flex: none;
+}
+
+.kw-home-urgent__choice--child {
+  border: 2px solid var(--kw-color-urgent);
+}
+
+.kw-home-urgent__choice:hover .kw-home-urgent__cta {
+  text-decoration: underline;
+}
+
+.kw-home-urgent__choice:focus-visible {
+  outline: 3px solid var(--kw-color-accent);
+  outline-offset: 2px;
+}
+
 .kw-home-urgent__text {
   flex: 1 1 18rem;
   font-size: var(--kw-text-small);

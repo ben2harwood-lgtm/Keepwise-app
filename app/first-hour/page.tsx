@@ -1,6 +1,7 @@
 import { searchMetadata } from "@/lib/search";
 import React from "react";
 import Link from "next/link";
+import { crisisRouteEnabled } from "../../lib/crisis-route";
 import type { Metadata } from "next";
 import { brand } from "../../lib/brand";
 import { PrintButton } from "../../components/free-tools/PrintButton";
@@ -150,7 +151,13 @@ export default function FirstHourPage() {
             </div>
             <p className={styles.doFirst}>Don&apos;t delete other evidence yet. Write down what happened while it&apos;s fresh.</p>
             <ul>
-              <li><strong>Only if no image or video is visible:</strong> Screenshot the messages, the profile and any website address.</li>
+              {/* Red-team F2: the condition comes first so a stressed reader sees it before "screenshot".
+                  Dark until approved (lib/crisis-route.ts); the current approved line shows until then. */}
+              {crisisRouteEnabled() ? (
+                <li><strong>Only if no image or video is visible, and never an image or video of anyone under 18:</strong> screenshot the messages, the profile and any website address.</li>
+              ) : (
+                <li><strong>Only if no image or video is visible:</strong> Screenshot the messages, the profile and any website address.</li>
+              )}
               <li>Note the number that called you, the time, and the account details you paid.</li>
               <li>Keep emails, receipts and bank statements together.</li>
             </ul>
