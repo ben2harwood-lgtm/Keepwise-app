@@ -11,7 +11,7 @@ import { MapHome } from "../../components/household/MapHome";
 import { ViewerProvider } from "../../components/household/viewer";
 import { rememberConcern } from "../../lib/household/today";
 import type { HouseholdMap } from "../../lib/household/state";
-import { DESIGN_CHANGES } from "../../lib/household/design-changes";
+import { DESIGN_CHANGES, type DesignChanges } from "../../lib/household/design-changes";
 
 const day = "2026-12-11"; // a Friday
 const text = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/&#x27;|’/g, "'").replace(/\s+/g, " ");
@@ -118,7 +118,7 @@ describe("Today's first step, step links and slots (22 Dec)", () => {
     // family() has no phone time agreed, so "Agree tonight's phone time" leads.
     const before = family();
     const agreedTonight = setFamilyTime(setFamilyTime(before, "school", "19:00"), "weekend", "21:00");
-    const count = (map: HouseholdMap, design = DESIGN_CHANGES) => text(html(map, { design })).match(/(\d+) of (\d+) things done/)!.slice(1).map(Number);
+    const count = (map: HouseholdMap, design: DesignChanges = DESIGN_CHANGES) => text(html(map, { design })).match(/(\d+) of (\d+) things done/)!.slice(1).map(Number);
     const plan = buildPlan(before, day, allActions(before));
     expect(steps(html(before))[0][1]).toBe("Agree tonight's phone time");
     expect(steps(html(agreedTonight)).map(([, t]) => t)).not.toContain("Agree tonight's phone time");

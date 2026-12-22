@@ -96,6 +96,8 @@ async function memberPages(groups: string) {
   out.push(renderToStaticMarkup(<Layout><p>Page</p></Layout>));
   // The top of Learn (the next lesson card, the programmes link) and the member frame every library page shares.
   out.push(await coursesPage());
+  // App guides: the AI apps and monitoring links at the top (menu words, guarded as the menu guards them).
+  out.push(renderToStaticMarkup(await (await import("../../app/library/platforms/page")).default()));
   return normalise(out.join("\n"));
 }
 // As the rendered-claims gate: a line that is also approved wording (an old button label reused as a fold title) is fine.
@@ -171,6 +173,36 @@ describe("the member frame and the top of Learn (22 Dec)", () => {
     expect(html).toContain('<a href="/emergency">Something happening now? Official help</a>');
     // Emails moved to Your account, which already links them.
     expect(readFileSync("app/account/page.tsx", "utf8")).toContain('href="/library/emails">Choose your emails</Link>');
+  });
+
+  it("with the menu group open, move the calmer-evening links beside Our phone times and drop the list of links on Today", async () => {
+    const today = async (groups: string, map: HouseholdMap) => {
+      vi.stubEnv("KEEPWISE_DASHBOARD_COPY", groups);
+      vi.spyOn(member, "useMember").mockReturnValue(stateFor(map) as unknown as ReturnType<typeof member.useMember>);
+      vi.spyOn(sharing, "useSharingHere").mockReturnValue({ loaded: true, shared: false, viewer: null } as ReturnType<typeof sharing.useSharingHere>);
+      session.mockResolvedValue({ status: "authenticated", user: { hasPaidPurchase: true } });
+      const hub = await (await import("../../app/library/page")).default({});
+      return renderToStaticMarkup(await (hub.type as (p: unknown) => Promise<React.ReactElement>)(hub.props));
+    };
+    const evening = ['href="/library?agreement=shorts"', 'href="/library?agreement=bedtime"'];
+    // Closed: exactly as before, the evening panel and the list of links at the foot.
+    const closed = await today(OPEN, homes.family);
+    expect(closed).toContain("Keep an activity you value");
+    expect(closed).toContain(">Read the updates</a>");
+    for (const link of evening) expect(closed.split(link).length - 1).toBe(1);
+    // Open: the two links inside Our phone times, no panel of their own, no list.
+    const open = await today(`${OPEN},menu`, homes.family);
+    const times = open.slice(open.indexOf('aria-labelledby="agreement-heading"'));
+    for (const link of evening) {
+      expect(open.split(link).length - 1).toBe(1);
+      expect(times.slice(0, times.indexOf("</section>"))).toContain(link);
+    }
+    expect(open).not.toContain("Keep an activity you value");
+    expect(open).not.toContain(">Read the updates</a>");
+    // A home with no phone times agreed: the links keep a small panel of their own.
+    const noTimes = await today(`${OPEN},menu`, homes.newChild);
+    expect(noTimes).toContain('id="evening-heading"');
+    for (const link of evening) expect(noTimes).toContain(link);
   });
 
   it("with w3-lesson open, put the next lesson at the top of Learn, opening the lesson it names", async () => {

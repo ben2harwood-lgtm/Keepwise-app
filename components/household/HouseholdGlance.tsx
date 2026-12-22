@@ -33,28 +33,40 @@ const shortDay = (day: string) => new Date(day + "T12:00:00Z").toLocaleDateStrin
  *   isn't finished, and the day of its next step (null: now). Today never names the problem or the step.
  * - `updates`: the family updates line, after "This week". Hidden whenever the problem line shows, and always on day one
  *   (the day the household map was made): placement plan rule 3, "never on day one". See updatesShown.
+ * - `evening`: with the menu group open, the two calmer-evening links (app/library/page.tsx) sit beside Our phone times
+ *   instead of in their own panel lower down. Without a map, they stay in a small panel of their own.
  */
 export interface TodaySlots {
   problem?: { on: string | null } | null;
   updates?: ReactNode;
   /** The open pages Find a guide or tool searches (features/library-search, loadSearchIndex). Shown with group "search". */
   search?: readonly SearchEntry[];
+  evening?: ReactNode;
 }
 export const PROBLEM_HREF = "/library/x/something-happened";
 
 /** The family updates slot stays empty on day one (the map's madeOn day, or earlier) and while the problem line shows. */
 export const updatesShown = (map: Pick<HouseholdMap, "madeOn">, today: string, problemShown: boolean) => !problemShown && today > map.madeOn;
 
-export function HouseholdGlance({ baseSchema, childCard = false, problem, updates, search }: { baseSchema: MemberSchema; childCard?: boolean } & TodaySlots) {
-  if (!servedPath(home)) return null;
+export function HouseholdGlance({ baseSchema, childCard = false, problem, updates, search, evening }: { baseSchema: MemberSchema; childCard?: boolean } & TodaySlots) {
+  if (!servedPath(home)) return <EveningPanel links={evening} />;
   // Keep the original, non-personalised route available during editorial review.
-  if (!approved("dashboard")) return <section data-household-entry className={`kw-glass ${styles.glance}`}>
+  if (!approved("dashboard")) return <><section data-household-entry className={`kw-glass ${styles.glance}`}>
     <NextLink className="button button-primary" href={home}>Open your household</NextLink>
-  </section>;
-  return <SavedGlance baseSchema={baseSchema} childCard={childCard} problem={problem} updates={updates} search={search} />;
+  </section><EveningPanel links={evening} /></>;
+  return <SavedGlance baseSchema={baseSchema} childCard={childCard} problem={problem} updates={updates} search={search} evening={evening} />;
 }
 
-function SavedGlance({ baseSchema, childCard, problem, updates, search }: { baseSchema: MemberSchema; childCard: boolean } & TodaySlots) {
+/** The calmer-evening links on their own, where there is no Our phone times to sit beside. */
+function EveningPanel({ links }: { links?: ReactNode }) {
+  if (!links) return null;
+  return <section className={`kw-glass ${styles.evening}`} aria-labelledby="evening-heading">
+    <h2 id="evening-heading" className={styles.eyebrow}>Make room for a calmer evening</h2>
+    {links}
+  </section>;
+}
+
+function SavedGlance({ baseSchema, childCard, problem, updates, search, evening }: { baseSchema: MemberSchema; childCard: boolean } & TodaySlots) {
   const schema = useMemo(() => ({ ...baseSchema, sliceReaders }), [baseSchema]);
   const member = useMember(schema);
   const here = useSharingHere(true);
@@ -63,8 +75,8 @@ function SavedGlance({ baseSchema, childCard, problem, updates, search }: { base
   const slices = member.state.version === 2 ? member.state.slices : {};
   const academy = (slices[ACADEMY_SLICE] === undefined ? null : readAcademyProgress(slices[ACADEMY_SLICE])) ?? EMPTY_ACADEMY;
   if (display.view === "map") return <Glance map={display.map} viewer={display.viewer} childCard={childCard} today={today} academy={academy}
-    lessons={member.state.lessons} problem={problem} updates={updates} search={search} />;
-  return <section className={`kw-glass ${styles.glance}`} data-household-entry aria-busy={!here.loaded || !member.ready} aria-labelledby="household-entry">
+    lessons={member.state.lessons} problem={problem} updates={updates} search={search} evening={evening} />;
+  return <><section className={`kw-glass ${styles.glance}`} data-household-entry aria-busy={!here.loaded || !member.ready} aria-labelledby="household-entry">
     <h2 id="household-entry">Your household</h2>
     {display.view === "empty" ? <>
       <p>Start with one person, choose a concern and add their devices. You can add other people later.</p>
@@ -72,7 +84,7 @@ function SavedGlance({ baseSchema, childCard, problem, updates, search }: { base
     </> : <NextLink href={home}>{display.view === "error"
       ? "We couldn’t read the saved plan. Open Household to restore it."
       : "Open Household to finish setting up sharing"}</NextLink>}
-  </section>;
+  </section><EveningPanel links={evening} /></>;
 }
 
 /** "21:30" as people say it on the dashboard: "9.30 pm". */
@@ -112,7 +124,7 @@ export function shownTiles(open: (tile: Tile) => boolean = (t) => !!servedPath(t
   return TILES.filter((t) => chosen.includes(t));
 }
 
-export function Glance({ map, viewer, today, childCard = false, academy = EMPTY_ACADEMY, lessons, problem, updates, search, design = DESIGN_CHANGES }: {
+export function Glance({ map, viewer, today, childCard = false, academy = EMPTY_ACADEMY, lessons, problem, updates, search, evening, design = DESIGN_CHANGES }: {
   map: HouseholdMap; viewer: PersonId | null; today: string; childCard?: boolean; academy?: AcademyProgress;
   lessons?: Readonly<Record<string, string>>;
   /** Design changes waiting for Ben (lib/household/design-changes.ts). Tests and Ben's pictures pass their own. */
@@ -152,6 +164,7 @@ export function Glance({ map, viewer, today, childCard = false, academy = EMPTY_
   const rules = approved("w3-school");
   const kids = map.people.some(p => p.role === "child");
   const spendingTool = servedPath(SPENDING_TOOL);
+  const phoneTimes = approved("times") && (kids || !design.phoneTimesNeedChildren) && (school || weekend);
   return <div className={styles.stack} data-household-entry>
     {problemHref && <p className={`kw-glass ${styles.problem}`}>
       <NextLink href={problemHref}>Carry on where you left off</NextLink> · {shortDay(problem!.on ?? today)}
@@ -258,13 +271,14 @@ export function Glance({ map, viewer, today, childCard = false, academy = EMPTY_
     <AgeUpCards map={map} today={today} label={(person) => personLabel(map, person, viewer)} dueOnly={design.ageUpDueOnly} />
 
     <div className={styles.bottom}>
-      {approved("times") && (kids || !design.phoneTimesNeedChildren) && (school || weekend) && <section className={styles.agreement} aria-labelledby="agreement-heading">
+      {phoneTimes ? <section className={styles.agreement} aria-labelledby="agreement-heading">
         <h2 id="agreement-heading" className={styles.eyebrow}>Our phone times</h2>
         <p className={styles.paper}>Phones away by {[
           school && `${spokenTime(school)} on school nights`,
           weekend && `${spokenTime(weekend)} at weekends`,
         ].filter(Boolean).join(" and ")}.</p>
-      </section>}
+        {evening && <div className={styles.eveningLinks}>{evening}</div>}
+      </section> : <EveningPanel links={evening} />}
       <section className={`kw-glass ${styles.review}`} aria-labelledby="review-heading">
         <h2 id="review-heading" className={styles.eyebrow}>Next family check-in</h2>
         <p className={styles.reviewDate}>{longDay(checkIn.dueOn)}</p>

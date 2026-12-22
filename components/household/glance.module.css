@@ -296,3 +296,27 @@
 .findResults { display: grid; gap: var(--kw-space-2); margin: 0; padding: 0; list-style: none; }
 .findResults a { display: block; padding: var(--kw-space-3) 24px; border-radius: var(--kw-radius-pill); background: var(--kw-color-surface); color: var(--kw-color-text-strong); font-weight: 650; }
 @media (max-width: 30rem) { .findLabel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
+
+/* The calmer-evening links, with the menu group open: beside Our phone times, or in a small panel of their own. */
+.eveningLinks ul,
+.evening ul {
+  display: grid;
+  gap: var(--kw-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.eveningLinks a,
+.evening a {
+  display: inline-block;
+  min-height: 24px;
+  color: var(--kw-color-text-strong);
+  font-weight: 600;
+}
+.evening {
+  display: grid;
+  align-content: center;
+  gap: var(--kw-space-3);
+  padding: clamp(var(--kw-space-4), 3vw, var(--kw-space-6));
+  border-radius: var(--kw-radius-lg);
+}

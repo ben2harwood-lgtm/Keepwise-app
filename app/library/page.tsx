@@ -164,10 +164,13 @@ async function MemberHome() {
         {notice}
         <RefundRequest purchase={refund} />
 
+        {/* With the menu open, the calmer-evening links sit beside Our phone times, and the list of links at the foot of
+            the page goes: the menu holds them. Closed: the page is exactly as before. */}
         <HouseholdGlance baseSchema={getMemberSchema()} childCard={childCardShown()}
-          search={approved("search") ? loadSearchIndex(getCapabilities(false)) : undefined} />
+          search={approved("search") ? loadSearchIndex(getCapabilities(false)) : undefined}
+          evening={approved("menu") ? <EveningLinks /> : undefined} />
 
-        <EveningJourneys />
+        {!approved("menu") && <EveningJourneys />}
 
         {approved("directory") ? <section aria-labelledby="everything-heading" className={styles.areas}>
           <h2 id="everything-heading" className={styles.areasTitle}>Family tools and guides</h2>
@@ -187,7 +190,7 @@ async function MemberHome() {
               </article>;
             })}
           </div>
-        </section> : <div className={styles.featured}>
+        </section> : !approved("menu") && <div className={styles.featured}>
           {[
             ["/plan", "Your plan"], ["/library/first-phone", "Set-up steps"],
             ["/library/first-phone/pack", "Your printable pack"], ["/library/tools", "Browse household tools"],
@@ -242,13 +245,17 @@ function LibrarySection({
   );
 }
 
+function EveningLinks() {
+  return <ul>
+    <li><Link prefetch={false} href="/library?agreement=shorts">Shorts swallows the evening</Link></li>
+    <li><Link prefetch={false} href="/library?agreement=bedtime">The class chat wakes them, but the phone is essential</Link></li>
+  </ul>;
+}
+
 function EveningJourneys() {
   return <section className={`kw-glass ${styles.action} ${styles.evening}`} aria-labelledby="evening-heading">
     <h2 id="evening-heading">Make room for a calmer evening</h2>
     <p>Keep an activity you value, try one change for seven days and review it together.</p>
-    <ul>
-      <li><Link prefetch={false} href="/library?agreement=shorts">Shorts swallows the evening</Link></li>
-      <li><Link prefetch={false} href="/library?agreement=bedtime">The class chat wakes them, but the phone is essential</Link></li>
-    </ul>
+    <EveningLinks />
   </section>;
 }
