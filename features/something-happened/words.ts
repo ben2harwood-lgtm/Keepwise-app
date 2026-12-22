@@ -1,6 +1,8 @@
 import { brand } from "../../lib/brand";
 import type { NextId, StepId } from "./logic/path";
-import type { ContactId, PathRecord, RefProblem } from "./logic/record";
+import type { ContactId, PathRecord } from "./logic/record";
+import type { RefProblem } from "./logic/shared";
+import type { Problem } from "./key";
 
 /**
  * Wording that is already on /first-hour or /emergency, copied word for word. The tests compare every line with
@@ -39,7 +41,9 @@ export const NEW = {
   notKeptYet: `Nothing you type here is sent to ${brand.name}. It clears when you close, reload or leave this page, unless you choose to keep it on this device.`,
   keptNow: `Your dates, ticks, choices and reference numbers are kept on this device. They aren't sent to ${brand.name}, but your device's own backup may include them, and anyone who can use this device may be able to see them. Changes you make are kept too.`,
   keepLater: "Once you've put something in, you can keep it on this device or clear it here.",
-  keepWhat: `You can keep your dates, ticks, choices and reference numbers on this device, ready for when you come back. They aren't sent to ${brand.name}, shared with your household or put in your ${brand.name} download. Your device's own backup may include them.`,
+  keepShort: `Keep your dates, ticks, choices and reference numbers on this device, ready for when you come back. They aren't sent to ${brand.name}.`,
+  keepWhat: `They aren't shared with your household or put in your ${brand.name} download. Your device's own backup may include them.`,
+  keepSoon: "Coming back to this later?",
   keepWho: "Anyone who can use this device may be able to see them. Don't keep them here if one of those people shouldn't know, or if a scammer may have been able to see or control this device.",
   keepLose: "You'd lose them if this device is lost or its browser data is cleared. Some browsers clear it on their own if you don't visit for a while. So write dates and reference numbers down too.",
   keepEnds: "They're deleted when you press delete, when you sign out on this device, or when someone else signs in here. Signing out from another device, or being signed out automatically, hides them but doesn't delete them. We also delete them 30 days after you finish every step, or 12 months after your last change. That happens the next time you open your library or account on this device.",
@@ -74,6 +78,20 @@ export const NEW = {
   complaint: "Tell the bank you want to make a complaint, and why you disagree. For a complaint about a scam it has 15 working days to reply. In unusual cases it can take up to 35, but it has to tell you why.",
   ombudsman: "The Financial Ombudsman Service is free. You have 6 months from the date on the bank's final answer to ask it to look at your case.",
 } as const;
+
+/** The first question. */
+export const START = {
+  question: "What happened?",
+  money: { title: "Money was sent to a scammer", text: "Or a payment was made that nobody here agreed to. Your bank needs a call first." },
+  bullying: { title: "A child is being bullied online", text: "What to do today, what to ask the school, and when to go back to them." },
+  account: { title: "Someone got into an account", text: "Email, games, social media or shopping. How to take it back and lock them out." },
+  intimate: "Blackmail, threats, or an intimate image or video?",
+  worried: "Worried an adult is grooming a child, or anything else that feels unsafe?",
+  lost: "Lost a phone, or had one stolen?",
+  other: "Choose a different problem",
+  kept: "Kept on this device",
+} as const satisfies Record<Problem, { title: string; text: string }> & Record<string, unknown>;
+export const CHECK_IN_TITLES = { today: "Today", week: "In a week", month: "In a month" } as const;
 
 export const KEEP_NOTES = {
   kept: "Kept on this device.",

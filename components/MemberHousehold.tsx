@@ -12,15 +12,15 @@ import { checkMember, verifyAccount } from "../lib/household/browser-privacy";
 import { MAX_DOWNLOAD_BYTES, openBackup } from "../lib/household/backup";
 import { emptyBackup, parseBackupFile, type MemberBackup } from "../lib/member/state";
 import { MEMBER_CHANGE_EVENT, downloadBackup, readBackup, restoreBackup, updateMember } from "../lib/member/browser";
-import { deleteRecord } from "../features/something-happened/browser";
-import { INCIDENT_KEY } from "../features/something-happened/key";
+import { deleteRecords } from "../features/something-happened/browser";
+import { INCIDENT_KEYS } from "../features/something-happened/key";
 import { PairingNote } from "./FirstPhonePlan";
 import { CONVERSATION_STAGES, isTicked, keysFor, recheckFor, tickLine } from "./FirstPhoneWalkthrough";
 
 type ClearScope = "all" | "map";
 
-function hasIncident() {
-  try { return window.localStorage.getItem(INCIDENT_KEY) !== null; } catch { return false; }
+function hasIncidents() {
+  try { return INCIDENT_KEYS.some((key) => window.localStorage.getItem(key) !== null); } catch { return false; }
 }
 
 async function prepareClear() {
@@ -127,8 +127,8 @@ export function MemberHousehold({ schema, facts, courses, tools }: {
         setMessage("Household choices were cleared, but we couldn’t clear course progress. Try again." + pause);
         return;
       }
-      if (scope === "all" && hasIncident() && !deleteRecord()) {
-        setMessage("Household choices were cleared, but we couldn’t clear your Something’s happened record. Try again." + pause);
+      if (scope === "all" && hasIncidents() && !deleteRecords()) {
+        setMessage("Household choices were cleared, but we couldn’t clear your Something’s happened records. Try again." + pause);
         return;
       }
       setMessage((scope === "map"
@@ -204,7 +204,7 @@ export function MemberHousehold({ schema, facts, courses, tools }: {
               <li>First-phone answers and dated steps</li>
               <li>Practice choices</li>
               <li>Saved sheets, tools and their choices</li>
-              {hasIncident() && <li>Your Something’s happened record, with its dates and reference numbers (the household download leaves this out)</li>}
+              {hasIncidents() && <li>Your Something’s happened records, with their dates and reference numbers (the household download leaves this out)</li>}
             </>}
             <li>The household map and its done marks</li>
             <li>Programme progress</li>

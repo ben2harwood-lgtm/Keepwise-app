@@ -1,11 +1,14 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { manifest } from "../../features/something-happened/manifest";
 import { capabilityVisible } from "../../features/_shell/catalogue";
 import { addMonths, addWorkingDays } from "../../features/something-happened/logic/days";
 import { bankDate, checkInDate, lastBankDate, nextAction, ombudsmanDate, stepDone } from "../../features/something-happened/logic/path";
-import { changed, emptyRecord, makeContact, refProblem, type PathRecord } from "../../features/something-happened/logic/record";
+import { changed, emptyRecord, type PathRecord } from "../../features/something-happened/logic/record";
+import { makeContact, refProblem } from "../../features/something-happened/logic/shared";
 import { APPROVED, NEW } from "../../features/something-happened/words";
+import * as accountWords from "../../features/something-happened/words-account";
+import * as bullyingWords from "../../features/something-happened/words-bullying";
 
 const called = { on: "2027-01-11", ref: "AB 123" };
 const firstDay: PathRecord = {
@@ -122,7 +125,8 @@ describe("what can be typed", () => {
 
 describe("closed, and sending nothing", () => {
   const read = (path: string) => readFileSync(new URL(`../../${path}`, import.meta.url), "utf8");
-  const files = ["ui/path.tsx", "ui/keep.tsx", "ui/index.tsx", "key.ts", "logic/record.ts", "logic/path.ts", "logic/days.ts", "words.ts"];
+  const folder = new URL("../../features/something-happened/", import.meta.url);
+  const files = readdirSync(folder, { recursive: true }).map(String).filter((file) => /\.tsx?$/.test(file) && file !== "browser.ts");
 
   it("is hidden from members", () => {
     expect(capabilityVisible(manifest, false)).toBe(false);
@@ -130,6 +134,7 @@ describe("closed, and sending nothing", () => {
   it("stores what is typed in one file only, and has no way to send it", () => {
     // state.ts would join the member's saved choices and backup file.
     expect(existsSync(new URL("../../features/something-happened/state.ts", import.meta.url))).toBe(false);
+    expect(files.length).toBeGreaterThan(15);
     for (const file of files) {
       expect(read(`features/something-happened/${file}`), file)
         .not.toMatch(/localStorage|sessionStorage|indexedDB|document\.cookie|\bfetch\(|sendBeacon|XMLHttpRequest|useMember|updateMember|recordEvent/);
@@ -141,19 +146,31 @@ describe("closed, and sending nothing", () => {
 });
 
 describe("wording", () => {
+  const read = (path: string) => readFileSync(new URL(`../../${path}`, import.meta.url), "utf8");
   const plain = (source: string) => source
     .replace(/\{"\s*"\}/g, " ").replace(/<[^<>]*>/g, "").replace(/&apos;/g, "'").replace(/\s+/g, " ");
-  const pages = ["app/first-hour/page.tsx", "app/emergency/page.tsx"]
-    .map((path) => plain(readFileSync(new URL(`../../${path}`, import.meta.url), "utf8"))).join(" ");
+  const urgent = ["app/first-hour/page.tsx", "app/emergency/page.tsx"].map((path) => plain(read(path))).join(" ");
+  const guide = plain(read("content/guides/cyberbullying.mdx").replace(/\*\*/g, ""));
 
-  it.each(Object.entries(APPROVED))("%s matches the live page word for word", (_, line) => {
-    expect(pages).toContain(line);
+  it.each(Object.entries({ ...APPROVED, ...accountWords.ACCOUNT_COPIED }))("%s matches the live page word for word", (_, line) => {
+    expect(urgent).toContain(line);
+  });
+  it.each(Object.entries(bullyingWords.BULLYING_COPIED))("%s matches the live page or guide word for word", (_, line) => {
+    expect(`${urgent} ${guide}`).toContain(line);
   });
   it("never asks anyone to keep a picture without the under-18 warning first", () => {
-    const ui = readFileSync(new URL("../../features/something-happened/ui/path.tsx", import.meta.url), "utf8");
-    const keep = ui.slice(ui.indexOf("function Keep("), ui.indexOf("function Report("));
-    expect(keep.indexOf("APPROVED.image")).toBeGreaterThan(-1);
-    expect(keep.indexOf("APPROVED.image")).toBeLessThan(keep.indexOf("KEEP.map"));
-    expect(Object.values(NEW).join(" ")).not.toMatch(/screenshot|photograph/i);
+    for (const file of ["money", "bullying"]) {
+      const ui = read(`features/something-happened/ui/${file}.tsx`);
+      const keep = ui.slice(ui.indexOf("function Keep("));
+      expect(keep.indexOf("APPROVED.image"), file).toBeGreaterThan(-1);
+      expect(keep.indexOf("APPROVED.image"), file).toBeLessThan(keep.indexOf("KEEP.map"));
+    }
+    const all = JSON.stringify([NEW, accountWords, bullyingWords]).replace(APPROVED.keepMessages, "").replace(bullyingWords.BULLYING_COPIED.dontReply, "");
+    expect(all).not.toMatch(/screenshot|photograph/i);
+  });
+  it("uses the helpline numbers checked at source, and never the wrong Wales number", () => {
+    const all = JSON.stringify([accountWords, bullyingWords]);
+    expect(all).toContain("0808 80 10 800");
+    expect(all).not.toContain("0808 80 10 100");
   });
 });

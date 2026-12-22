@@ -2,19 +2,14 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { isStoreApp } from "../../../lib/store-app";
-import { deleteRecord, keepRecord, openRecord } from "../browser";
-import { INCIDENT_KEY } from "../key";
+import { deleteRecords, keepRecord, openRecord, type Slot } from "../browser";
+import { incidentKey, type Problem } from "../key";
 import { longDay } from "../logic/days";
-import {
-  bankDate, checkInDate, complaintDate, lastBankDate, nextAction, ombudsmanDate, stepDone, STEPS, type StepId,
-} from "../logic/path";
-import { CHECK_INS, CONTACTS, type ContactId, type PathRecord } from "../logic/record";
-import { CONTACT_WORDS, KEEP_NOTES, NEW, NEXT_WORDS, OUTCOME_WORDS, PAYMENT_WORDS, PEOPLE_WORDS, STEP_WORDS } from "../words";
+import { KEEP_NOTES, NEW } from "../words";
 import styles from "./path.module.css";
 
 export type KeepState = "unavailable" | "off" | "on" | "elsewhere" | "unreadable";
 type Note = keyof typeof KEEP_NOTES | null;
-const CONTACT_STEP: Record<ContactId, StepId> = { bank: "bank", report: "report", complaint: "chase", ombudsman: "chase" };
 
 /** Printing doesn't work inside the phone apps yet, so it is only offered in a browser. */
 export function useCanPrint(): boolean {
@@ -23,8 +18,8 @@ export function useCanPrint(): boolean {
   return prints;
 }
 
-/** Joins the open page to the one kept record. `adopt` replaces what the page shows, or clears it when given null. */
-export function useKept(record: PathRecord, today: string, adopt: (record: PathRecord | null) => void) {
+/** Joins the open page to the one kept record for its problem. `adopt` replaces what the page shows, or clears it when given null. */
+export function useKept<R>(slot: Slot<R>, record: R, finished: boolean, today: string, adopt: (record: R | null) => void) {
   const [state, setState] = useState<KeepState>("unavailable");
   const [endsOn, setEndsOn] = useState("");
   const [note, setNote] = useState<Note>(null);
@@ -34,7 +29,7 @@ export function useKept(record: PathRecord, today: string, adopt: (record: PathR
   const opened = useRef(false);
 
   function open(): KeepState {
-    const found = openRecord(today);
+    const found = openRecord(slot, today);
     seen.current = found.state === "kept" ? found.raw : null;
     if (found.state === "kept") { adopt(found.record); setEndsOn(found.endsOn); }
     const next = found.state === "kept" ? "on" : found.state === "none" ? "off" : found.state;
@@ -51,7 +46,7 @@ export function useKept(record: PathRecord, today: string, adopt: (record: PathR
   }
 
   function write(from: string | null): boolean {
-    const written = keepRecord(record, from, nextAction(record, today).id === "finished", today);
+    const written = keepRecord(slot, record, from, finished, today);
     if (written.state === "kept") { seen.current = written.raw; setEndsOn(written.endsOn); setBehind(false); }
     else if (written.state === "conflict" && from !== null) follow();
     else if (written.state === "conflict") setState("elsewhere");
@@ -73,7 +68,7 @@ export function useKept(record: PathRecord, today: string, adopt: (record: PathR
 
   useEffect(() => {
     const listen = (event: StorageEvent) => {
-      if (!today || (event.key !== INCIDENT_KEY && event.key !== null)) return;
+      if (!today || (event.key !== incidentKey(slot.problem) && event.key !== null)) return;
       if (state === "on") follow();
       else if (state === "off" && event.newValue !== null) setState("elsewhere");
       else if (state === "elsewhere" || state === "unreadable") { if (event.newValue === null) setState("off"); }
@@ -88,7 +83,7 @@ export function useKept(record: PathRecord, today: string, adopt: (record: PathR
     keep() { setNote(null); if (write(null)) { setState("on"); setNote("kept"); } },
     openOther() { setNote(null); if (open() === "off") setNote("gone"); },
     remove() {
-      if (!deleteRecord()) { setNote("notDeleted"); return false; }
+      if (!deleteRecords([slot.problem])) { setNote("notDeleted"); return false; }
       seen.current = null;
       setState("off");
       setBehind(false);
@@ -99,9 +94,10 @@ export function useKept(record: PathRecord, today: string, adopt: (record: PathR
   };
 }
 
-export function KeepPanel({ kept, started, finished, prints, title, unsaved, onOpen, onClear }: {
-  kept: ReturnType<typeof useKept>; started: boolean; finished: boolean; prints: boolean; title: string;
-  unsaved: readonly ContactId[]; onOpen: (step: StepId) => void; onClear: () => void;
+export function KeepPanel<Step extends string>({ problem, kept, started, finished, prints, title, waiting, onOpen, onClear }: {
+  problem: Problem; kept: ReturnType<typeof useKept>; started: boolean; finished: boolean; prints: boolean; title: string;
+  /** Steps with something typed that hasn’t been added yet, with their numbers. */
+  waiting: readonly { step: Step; number: number }[]; onOpen: (step: Step) => void; onClear: () => void;
 }) {
   const { state, note, behind } = kept;
   const [asking, setAsking] = useState(false);
@@ -111,15 +107,14 @@ export function KeepPanel({ kept, started, finished, prints, title, unsaved, onO
   useEffect(() => { if (asking) cancelButton.current?.focus(); }, [asking]);
   const stored = state === "on" || state === "unreadable";
   useEffect(() => { if (!stored) setAsking(false); }, [stored]);
-  const waiting = STEPS.filter((step) => unsaved.some((id) => CONTACT_STEP[id] === step));
 
-  return <section id="keep-this" className={`card ${styles.keep}`} aria-labelledby="keep-heading">
-    <h2 id="keep-heading" ref={heading} tabIndex={-1}>{behind ? "Your latest changes aren’t kept" : state === "on" ? "Kept on this device" : title}</h2>
+  return <section id={`keep-${problem}`} className={`card ${styles.keep}`} aria-labelledby={`keep-heading-${problem}`}>
+    <h2 id={`keep-heading-${problem}`} ref={heading} tabIndex={-1}>{behind ? "Your latest changes aren’t kept" : state === "on" ? "Kept on this device" : title}</h2>
     <p role="status" className={styles.note} data-problem={note === "failed" || note === "notDeleted" || undefined}>{note && KEEP_NOTES[note]}</p>
     {waiting.length > 0 && <div className={`${styles.warning} ${styles.ask}`} role="status">
       <p>{NEW.unsaved}</p>
-      {waiting.map((step) => <button key={step} type="button" className="button button-secondary" onClick={() => onOpen(step)}>
-        Go to step {STEPS.indexOf(step) + 1}
+      {waiting.map(({ step, number }) => <button key={step} type="button" className="button button-secondary" onClick={() => onOpen(step)}>
+        Go to step {number}
       </button>)}
     </div>}
 
@@ -131,11 +126,15 @@ export function KeepPanel({ kept, started, finished, prints, title, unsaved, onO
     </>}
     {state === "off" && !started && <p>{NEW.keepLater}</p>}
     {state === "off" && started && <>
-      <p>{NEW.keepWhat}</p>
+      <p>{NEW.keepShort}</p>
       <p className={styles.warning}>{NEW.keepWho}</p>
-      <p>{NEW.keepLose}</p>
-      <p>{NEW.keepEnds}</p>
       <button type="button" className="button button-primary" onClick={() => { kept.keep(); heading.current?.focus(); }}>Keep this on this device</button>
+      <details className={styles.more}>
+        <summary>How it’s kept, and when it’s deleted</summary>
+        <p>{NEW.keepWhat}</p>
+        <p>{NEW.keepLose}</p>
+        <p>{NEW.keepEnds}</p>
+      </details>
     </>}
     {state === "on" && <>
       {behind ? <button type="button" className="button button-primary" onClick={kept.retry}>Try again</button> : <p>{NEW.keptNow}</p>}
@@ -162,41 +161,4 @@ export function KeepPanel({ kept, started, finished, prints, title, unsaved, onO
     </div>}
     {started && !stored && <button type="button" className="button button-secondary" onClick={onClear}>Clear everything on this page</button>}
   </section>;
-}
-
-/** Only on paper: the facts to have ready when ringing the bank. The steps themselves stay on the screen. */
-export function PrintedCopy({ record, today }: { record: PathRecord; today: string }) {
-  const { contacts, payment, outcome, who } = record;
-  const next = nextAction(record, today);
-  const bank = bankDate(record);
-  const challenging = (outcome === "part" || outcome === "refused") && !record.settled;
-  const rows: [string, string | null | undefined][] = [
-    ["Do this next", NEXT_WORDS[next.id].title + (next.on ? `, ${longDay(next.on)}${next.on < today ? " (this date has passed)" : ""}` : "")],
-    ["Who it happened to", who && PEOPLE_WORDS[who]],
-    ["How the money was paid", payment && PAYMENT_WORDS[payment]],
-    ...CONTACTS.map((id): [string, string | undefined] => {
-      const contact = contacts[id];
-      return [CONTACT_WORDS[id].saved, contact && `${longDay(contact.on)}. ${contact.ref ? `Reference: ${contact.ref}` : "No reference yet"}`];
-    }),
-    [bank?.from === "bank" ? "The bank said you’d hear by" : "You should hear by", bank && !outcome && !record.settled ? longDay(bank.on) : null],
-    ["A decision is due no later than", payment === "transfer" && !outcome ? dated(lastBankDate(record)) : null],
-    ["What the bank said", outcome && OUTCOME_WORDS[outcome]],
-    ["The bank should reply to your complaint by", challenging && !record.finalOn ? dated(complaintDate(record)) : null],
-    ["Date on the bank’s final answer", dated(record.finalOn)],
-    ["Ask the ombudsman before", challenging && !contacts.ombudsman ? dated(ombudsmanDate(record)) : null],
-    ["Steps done", STEPS.filter((id) => stepDone(record, id)).map((id) => STEP_WORDS[id].title).join("; ")],
-    ["Check in on", CHECK_INS.filter((id) => !record.checkIns.includes(id)).map((id) => {
-      const on = checkInDate(record, id);
-      return on && (on <= today ? "Now" : longDay(on));
-    }).filter((day, index, days) => day && days.indexOf(day) === index).join("; ")],
-  ];
-  return <section className={styles.copy}>
-    <h2>Dates and references</h2>
-    <p>Printed {today && longDay(today)}. {NEW.printKeep}</p>
-    <dl>{rows.map(([label, value]) => value ? <div key={label}><dt>{label}</dt><dd>{value}</dd></div> : null)}</dl>
-  </section>;
-}
-
-function dated(day: string | null): string | null {
-  return day && longDay(day);
 }

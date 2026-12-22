@@ -1,0 +1,93 @@
+import type { AccountContact, AccountNextId, AccountRecord, AccountStep } from "./logic/account";
+
+/** Already on /first-hour, word for word. Tested like APPROVED. */
+export const ACCOUNT_COPIED = {
+  emailFirst: "Your email can reset everything else, so do it first. Then banking, then anything that uses the same password.",
+  twostep: "Turn on 2-step verification wherever you can.",
+  recovery: "Use the service's own recovery page: type its address yourself, never use a link from a message.",
+} as const;
+
+/** New wording, not yet read by Ben. */
+export const ACCOUNT = {
+  device: "Use a phone or computer you trust, not one a stranger has controlled.",
+  money: "Look for payments, orders or game purchases you don't recognise, in the account itself and in your bank app.",
+  tricked: "Were you tricked into sending money? Go back and choose “Money was sent to a scammer” instead.",
+  homeAsk: "Could it be a partner, an ex or someone you live with?",
+  home: "Changing a password can show them that you know. If you're afraid of them, get advice first, from a phone they can't check. These lines are free, and open day and night unless they say otherwise.",
+  helpers: "Anyone who messages offering to get an account back for you is very likely a scammer, even if other people say it worked.",
+  noDate: "Ask when you'll hear back. If the service gives you a day, put it here.",
+  lost: "Make a new account and tell your contacts. If the lost one was an email account, give your new address to your bank, your phone network and anyone else who used it.",
+  report: "Hacking is a crime, so you can report it even if no money has gone. You don't have to.",
+  child: "Do these together. Thank them for telling you, and don't take the device away as a punishment, so they tell you next time.",
+} as const;
+
+/** Free, day or night, unless it says otherwise. */
+export const HOME_LINES = [
+  ["England, for women", "0808 2000 247", ""],
+  ["Scotland", "0800 027 1234", ""],
+  ["Wales", "0808 80 10 800", ""],
+  ["Northern Ireland", "0808 802 1414", ""],
+  ["Men’s Advice Line", "0808 801 0327", "Monday to Friday, 10am to 5pm"],
+] as const;
+
+export const ACCOUNT_MONEY_WORDS = { yes: "Yes, or I'm not sure", no: "No" } as const;
+export const ACCESS_WORDS: Record<NonNullable<AccountRecord["access"]>, string> = {
+  in: "Yes, I can still sign in",
+  out: "No, I'm locked out",
+  back: "I was locked out, but I'm back in",
+  lost: "The service says it can't give it back",
+};
+export const LOCK_WORDS: Record<AccountRecord["lock"][number], string> = {
+  password: "Change the password to a new one you don't use anywhere else. If the service offers a passkey, set one up as well.",
+  signout: "Sign out all other devices. Look in the account's settings, under security or privacy.",
+};
+export const OTHERS_WORDS: Record<AccountRecord["others"][number], string> = {
+  email: "Check your email account for forwarding rules or filters you didn't set up, and delete them. They can send your messages to someone else.",
+  details: "Check that the recovery phone number and email address on the account are yours.",
+  same: "Change the password anywhere else you used the same one.",
+  twostep: ACCOUNT_COPIED.twostep,
+};
+export const ACCOUNT_PEOPLE = { me: "Mine", adult: "Another adult’s", child: "A child’s" } as const;
+export const WARN = "Tell people who know the account not to trust messages from it for now, especially ones asking for money or a code.";
+
+export const ACCOUNT_STEP_WORDS: Record<AccountStep, { title: string; done: string }> = {
+  money: { title: "Check for money first", done: "Marked complete by you" },
+  access: { title: "Take the account back", done: "Marked complete by you" },
+  others: { title: "Close the other ways in", done: "Marked complete by you" },
+  report: { title: "Warn people and report it", done: "Marked complete by you" },
+  after: { title: "Look again later", done: "Marked complete by you" },
+};
+
+export const ACCOUNT_NEXT: Record<AccountNextId, { title: string; text: string }> = {
+  money: { title: "Check for money first", text: "One quick question, because a bank can sometimes stop a payment if it knows soon." },
+  bank: { title: "Call the bank", text: "Do this before anything else on the page." },
+  access: { title: "Try to sign in", text: "Your answer sets the next steps." },
+  recover: { title: "Start the service's own recovery", text: "Do it from a device you trust." },
+  lock: { title: "Lock them out", text: "Change the password, then sign out every other device." },
+  others: { title: "Close the other ways in", text: "Four checks, so they can't get back in another way." },
+  warn: { title: "Warn people", text: "Hacked accounts are often used to ask friends and family for money." },
+  report: { title: "Report it, if you want to", text: "Choose where you live to see who to tell." },
+  "ask-service": { title: "Look for an answer from the service", text: "Check its messages, then change your answer in step 2 when you're back in." },
+  "wait-service": { title: "Wait for the service", text: "It said you'd hear by the day below. Change your answer in step 2 when you're back in." },
+  "chase-service": { title: "Go back to the service", text: "The day below has passed. Try its recovery page again, and put in any new day it gives you." },
+  "check-in": { title: "Look again", text: "See step 5 for what to check." },
+  finished: { title: "Nothing left to do", text: "Every step is marked complete by you." },
+};
+
+export const ACCOUNT_CONTACT_WORDS: Record<AccountContact, { save: string; saved: string }> = {
+  bank: { save: "I've called the bank", saved: "Called the bank" },
+  recovery: { save: "I've asked for the account back", saved: "Asked for the account back" },
+  report: { save: "I've reported it", saved: "Reported" },
+};
+
+export const ACCOUNT_CHECK_INS = {
+  week: "Look at the list of signed-in devices, your email forwarding rules and your bank payments again.",
+  month: "Look once more. If everything is yours, you're done.",
+} as const;
+
+export const ACCOUNT_SOURCES = [
+  ["National Cyber Security Centre: recovering a hacked account", "https://www.ncsc.gov.uk/guidance/recovering-a-hacked-account"],
+  ["Stop! Think Fraud: what to do if you've been hacked", "https://stopthinkfraud.campaign.gov.uk/recovery-from-fraud/recovering-losses/what-to-do-if-youve-been-hacked"],
+  ["Report Fraud: computer hacking", "https://www.reportfraud.police.uk/computer-hacking/"],
+  ["Police Scotland: hacked accounts", "https://www.scotland.police.uk/advice/internet-safety/hacked-accounts/"],
+] as const;

@@ -1,0 +1,124 @@
+import { describe, expect, it } from "vitest";
+import {
+  accountDone, changedAccount, emptyAccount, nextAccount, parseAccount, type AccountRecord,
+} from "../../features/something-happened/logic/account";
+import {
+  bullyingDone, changedBullying, emptyBullying, nextBullying, parseBullying, reviewDate, type BullyingRecord,
+} from "../../features/something-happened/logic/bullying";
+
+const on = (day: string) => ({ on: day, ref: "" });
+
+describe("online bullying: what to do next", () => {
+  const id = (record: BullyingRecord, today: string) => nextBullying(record, today).id;
+  const firstDay: BullyingRecord = {
+    ...emptyBullying, startedOn: "2027-01-11", talk: ["listened", "together"], crime: "no", keep: ["written", "messages"],
+    app: ["reply", "report", "block"], checkIns: ["today"],
+  };
+  const told: BullyingRecord = { ...firstDay, school: "yes", nation: "england", contacts: { school: on("2027-01-11") } };
+
+  it("starts by listening, then asks about the police before anything is kept, reported or blocked", () => {
+    expect(id(emptyBullying, "")).toBe("listen");
+    expect(id({ ...emptyBullying, talk: ["listened", "together"] }, "2027-01-11")).toBe("crime");
+    expect(id({ ...firstDay, keep: [] }, "2027-01-11")).toBe("keep");
+    expect(id({ ...firstDay, app: ["reply"] }, "2027-01-11")).toBe("app");
+    expect(id(firstDay, "2027-01-11")).toBe("school-who");
+    expect(id({ ...firstDay, school: "yes" }, "2027-01-11")).toBe("school");
+  });
+  it("puts the police ahead of everything, including a listening box not ticked yet", () => {
+    expect(id({ ...emptyBullying, crime: "yes" }, "2027-01-11")).toBe("police");
+    expect(id({ ...told, crime: "yes", stopped: "no" }, "2027-03-01")).toBe("police");
+    expect(id({ ...told, crime: "yes", contacts: { ...told.contacts, police: on("2027-01-11") } }, "2027-01-12")).toBe("wait-school");
+  });
+  it("uses the school's own day, or suggests a week and says so", () => {
+    expect(reviewDate(told)).toEqual({ on: "2027-01-18", from: "us" });
+    expect(reviewDate({ ...told, reviewOn: "2027-01-14" })).toEqual({ on: "2027-01-14", from: "school" });
+    expect(id({ ...told, reviewOn: "2027-01-14" }, "2027-01-13")).toBe("wait-school");
+    expect(id({ ...told, reviewOn: "2027-01-14" }, "2027-01-14")).toBe("review-school");
+  });
+  it("doesn't hide the day to go back behind an unticked box", () => {
+    expect(id({ ...told, app: [] }, "2027-01-18")).toBe("review-school");
+  });
+  it("goes from the school to a complaint, its answer, and whoever is next", () => {
+    const again: BullyingRecord = { ...told, stopped: "no", checkIns: ["today", "week", "month"] };
+    expect(id(again, "2027-01-19")).toBe("complain");
+    const complained: BullyingRecord = { ...again, contacts: { ...again.contacts, complaint: on("2027-01-19") } };
+    expect(id(complained, "2027-01-19")).toBe("ask-answer");
+    const dated: BullyingRecord = { ...complained, answerOn: "2027-02-02" };
+    expect(id(dated, "2027-02-02")).toBe("wait-answer");
+    expect(id(dated, "2027-02-03")).toBe("chase-answer");
+    const final: BullyingRecord = { ...dated, finalAnswer: true };
+    expect(id(final, "2027-02-03")).toBe("further");
+    expect(id({ ...final, contacts: { ...final.contacts, further: on("2027-02-03") } }, "2027-02-04")).toBe("wait-further");
+  });
+  it("shows a check-in that is due beside a school step, and ahead of a wait", () => {
+    expect(nextBullying({ ...told, stopped: "no" }, "2027-01-18")).toMatchObject({ id: "complain", then: { id: "check-in", on: "2027-01-18" } });
+    expect(id({ ...told, reviewOn: "2027-02-01" }, "2027-01-18")).toBe("check-in");
+  });
+  it("comes back after a week when no school is involved, and keeps going while it does", () => {
+    const home: BullyingRecord = { ...firstDay, school: "no", checkIns: ["today", "week"] };
+    expect(nextBullying(home, "2027-01-12")).toMatchObject({ id: "review-home", on: "2027-01-18" });
+    expect(nextBullying({ ...home, stopped: "no" }, "2027-01-18")).toMatchObject({ id: "still-going", step: "school" });
+    expect(id({ ...home, stopped: "no" }, "2027-02-10")).toBe("check-in");
+  });
+  it("is finished only once it has stopped, or been left, and every check-in is done", () => {
+    const stopped: BullyingRecord = { ...told, stopped: "yes" };
+    expect(nextBullying(stopped, "2027-01-15")).toEqual({ id: "check-in", step: "after", on: "2027-01-18" });
+    const checked: BullyingRecord = { ...stopped, checkIns: ["today", "week", "month"] };
+    expect(id(checked, "2027-02-10")).toBe("finished");
+    expect(bullyingDone(checked, "school")).toBe(true);
+    expect(id({ ...checked, stopped: "no" }, "2027-02-10")).toBe("complain");
+    expect(id({ ...checked, stopped: "no", settled: true }, "2027-02-10")).toBe("finished");
+    expect(id({ ...checked, stopped: null }, "2027-02-10")).toBe("review-school");
+  });
+  it("drops a day that a corrected date has overtaken, and an ending that no longer applies", () => {
+    expect(changedBullying({ ...told, reviewOn: "2027-01-14" }, { contacts: { school: on("2027-01-15") } }).reviewOn).toBeNull();
+    expect(changedBullying({ ...told, stopped: "no", settled: true }, { stopped: "yes" }).settled).toBe(false);
+  });
+  it("refuses a record that names anyone", () => {
+    expect(parseBullying(told)).toEqual(told);
+    expect(parseBullying({ ...told, schoolName: "Hill Road" })).toBeNull();
+    expect(parseBullying({ ...told, nation: "england-wales" })).toBeNull();
+  });
+});
+
+describe("a hacked account: what to do next", () => {
+  const id = (record: AccountRecord, today: string) => nextAccount(record, today).id;
+  const secured: AccountRecord = {
+    ...emptyAccount, startedOn: "2027-01-11", money: "no", access: "in", lock: ["password", "signout"], others: ["email", "details", "same", "twostep"],
+    warned: true, noReport: true,
+  };
+
+  it("asks about money first, and sends anyone unsure to the bank", () => {
+    expect(id(emptyAccount, "")).toBe("money");
+    expect(id({ ...secured, money: "yes" }, "2027-01-11")).toBe("bank");
+  });
+  it("splits on whether they can still sign in", () => {
+    expect(id({ ...secured, access: null }, "2027-01-11")).toBe("access");
+    expect(id({ ...secured, access: "out", lock: [] }, "2027-01-11")).toBe("recover");
+    expect(id({ ...secured, lock: ["password"] }, "2027-01-11")).toBe("lock");
+    expect(id({ ...secured, access: "back", lock: [] }, "2027-01-11")).toBe("lock");
+    expect(id({ ...secured, access: "lost", lock: [], others: [] }, "2027-01-11")).toBe("others");
+  });
+  it("goes on with the other checks while the service decides, then waits and chases", () => {
+    const out: AccountRecord = { ...secured, access: "out", lock: [], contacts: { recovery: on("2027-01-11") } };
+    expect(id({ ...out, others: [] }, "2027-01-11")).toBe("others");
+    expect(id(out, "2027-01-12")).toBe("ask-service");
+    expect(id({ ...out, answerOn: "2027-01-14" }, "2027-01-14")).toBe("wait-service");
+    expect(id({ ...out, answerOn: "2027-01-14", others: [] }, "2027-01-15")).toBe("chase-service");
+    expect(id({ ...out, answerOn: "2027-01-30" }, "2027-01-18")).toBe("check-in");
+    // Back in: locking them out is the next thing again, and the old date no longer chases.
+    expect(id({ ...out, access: "back", answerOn: "2027-01-14" }, "2027-01-20")).toBe("lock");
+    expect(accountDone(out, "access")).toBe(false);
+  });
+  it("lets an adult choose not to report, and finishes after the second look", () => {
+    expect(id({ ...secured, noReport: false }, "2027-01-11")).toBe("report");
+    expect(nextAccount(secured, "2027-01-11")).toEqual({ id: "check-in", step: "after", on: "2027-01-18" });
+    expect(id({ ...secured, checkIns: ["week", "month"] }, "2027-02-11")).toBe("finished");
+  });
+  it("drops an answer day that a corrected date has overtaken, and refuses a record naming the account", () => {
+    const out: AccountRecord = { ...secured, access: "out", contacts: { recovery: on("2027-01-11") }, answerOn: "2027-01-12" };
+    expect(changedAccount(out, { contacts: { recovery: on("2027-01-13") } }).answerOn).toBeNull();
+    expect(parseAccount(out)).toEqual(out);
+    expect(parseAccount({ ...out, email: "sam@example.com" })).toBeNull();
+  });
+});
