@@ -10,6 +10,7 @@ import type { Course, Tool } from "../../lib/member/types";
 import type { SearchEntry, SearchKind } from "./search";
 import { ALL_MENU_ITEMS, type MenuItem } from "../../lib/member/menu";
 import { approved as copyApproved } from "../../lib/household/copy";
+import { servedPath } from "../../lib/release";
 
 type LegacyGuide = { id: string; title: string; terms: string[] };
 type Sources = {
@@ -39,9 +40,7 @@ const EVERYDAY: Record<string, string> = {
   "/guides/broadband-router": "porn adult content filter block website wifi",
   "/library/platforms/broadband-router": "porn adult content filter block website wifi",
   "/guides/ai-chatbots": "chatgpt gemini copilot character ai chatbot which ai",
-  // Phone times
-  "/library/tools/screen-routine": "bedtime sleep screen time limit evening downtime holiday night won't wont addicted hours turn off wifi phone times",
-  // Our rules on paper
+  // Our rules on paper, until the carer brief opens (then TWO_HOMES below)
   "/library/tools/caregiver-sheet": "babysitter childminder nanny grandparent sitter carer carer sheet sleepover rules print rules on paper",
   "/library/tools/new-app-decision": "new app",
   // The four existing pages that stay as they are
@@ -50,9 +49,16 @@ const EVERYDAY: Record<string, string> = {
   "/library/tools/ai-homework-agreement": "homework ai cheating chatgpt school teacher",
   "/library/tools/independence-review": "older independence trust more freedom",
   // Family code word
-  "/code-word": "voice clone fake call impersonate family password phrase code word",
+  "/code-word": "codeword voice clone fake call impersonate family password phrase code word",
+  // Where a family starts with a first phone (the household plan builder closed; these are where it led).
+  "/plan": "first phone where do i start start plan four questions",
+  "/library/first-phone": "first phone where do i start start set up setup steps",
+  // Your account, the real account page: membership, renewal and the emails choices it links to.
+  "/account": "account my account membership cancel cancel membership subscription renew renewal billing receipt",
+  "/library/emails": "email emails unsubscribe reminder reminders",
   // The member menu's open launch features (lib/member/menu.ts), by the words parents use for them.
-  "/library/household#routines": "phone times phone time bedtime phones away school night weekend holiday night",
+  // Phone times, with the screen routine's words now that it is out of search (place.js, times).
+  "/library/household#routines": "phone times phone time bedtime phones away school night weekend holiday night sleep screen time limit evening downtime won't wont addicted hours turn off wifi get off",
   "/library/household#carer-brief": "carer carers carer sheet carer brief babysitter babysitting childminder nanny grandparent sitter rules on paper print",
   "/library/household#keep-a-copy": "keep a copy copy backup back up save download new phone move phone restore bring your plan",
   "/library/household#check-in": "check-in check in checkin review family meeting",
@@ -63,15 +69,31 @@ const EVERYDAY: Record<string, string> = {
 };
 
 /**
- * Pages that exist but whose feature is off on 3 January (dashboard/placement/PLAN.md, "On or off on 3 January").
- * Setup Navigator belongs to This device, which opens later.
+ * The carer and two-home sheet's own words once Our rules on paper (the carer brief, group w3-carer) is open: the brief
+ * then answers "carer" and "babysitter", and the old sheet stays findable for a second home (place.js KEPT k-homes).
  */
-const OFF_AT_LAUNCH = new Set(["/library/tools/setup-navigator"]);
+const TWO_HOMES = "separated two homes co-parent other parent ex dad's mum's house";
+const CARER_BRIEF = "/library/household#carer-brief";
+const CARER_WORDS = "babysitter childminder nanny grandparent sitter carer carer sheet sleepover rules print rules on paper";
 
-/** Open pages with no record of their own to index. Titles are the dashboard's approved names. */
+/**
+ * The /library/tools pages that stay open (dashboard/placement/PLAN.md, "Older pages that already work"; place.js KEPT).
+ * Every other tool is left out: the three that only hold links redirect, the setup navigator belongs to This device,
+ * which opens later, and the screen routine stays out of search because Phone times does its job.
+ */
+export const OPEN_TOOLS: ReadonlySet<string> = new Set(["gaming-spending", "ai-homework-agreement", "independence-review", "new-app-decision",
+  "first-device-decision", "caregiver-sheet"]);
+
+/** Open pages with no record of their own to index. Titles are names these pages and the dashboard already use. */
 const PAGES: readonly SearchEntry[] = [
   { id: "page:practice", kind: "tool", title: "Practise a conversation", href: "/library/practice", terms: [] },
   { id: "page:code-word", kind: "tool", title: "Family code word", href: "/code-word", terms: [] },
+  { id: "page:plan", kind: "tool", title: "Your first-phone plan", href: "/plan", terms: [] },
+  { id: "page:first-phone", kind: "guide", title: "First-phone set-up steps", href: "/library/first-phone", terms: [] },
+  { id: "page:account", kind: "tool", title: "Your account", href: "/account", terms: [] },
+  { id: "page:emails", kind: "tool", title: "Your emails", href: "/library/emails", terms: [] },
+  // Off the menu, one link under the courses, and search finds them (PLAN.md).
+  { id: "page:programmes", kind: "guide", title: "Step-by-step programmes", href: "/library/programmes", terms: [] },
 ];
 
 /**
@@ -81,7 +103,7 @@ const PAGES: readonly SearchEntry[] = [
  * capabilities (listed from their own released manifests).
  */
 const MENU_PAGES: Readonly<Record<string, SearchKind>> = {
-  times: "tool", rules: "tool", copy: "tool", checkin: "tool", changed: "guide", courses: "guide", programmes: "guide", guides: "guide",
+  times: "tool", rules: "tool", copy: "tool", checkin: "tool", changed: "guide", courses: "guide", guides: "guide",
 };
 export function menuPages(approved: (group: NonNullable<MenuItem["group"]>) => boolean = copyApproved): SearchEntry[] {
   return ALL_MENU_ITEMS.filter((item) => MENU_PAGES[item.id] && !item.feature && (!item.group || approved(item.group)))
@@ -99,7 +121,8 @@ function legacyVisible(record: object): boolean {
     && (legacy.release === undefined || legacy.release === "enabled");
 }
 
-export function buildSearchIndex({ manifest, guides, courses, tools, freeGuides = [], pages = [] }: Sources, launchPath = isLaunchPath): SearchEntry[] {
+export function buildSearchIndex({ manifest, guides, courses, tools, freeGuides = [], pages = [] }: Sources, launchPath = isLaunchPath,
+  openTools: ReadonlySet<string> = OPEN_TOOLS): SearchEntry[] {
   const entries: SearchEntry[] = [];
 
   for (const guide of guides) {
@@ -129,7 +152,7 @@ export function buildSearchIndex({ manifest, guides, courses, tools, freeGuides 
   for (const tool of tools) {
     // A tool with no fields of its own only sends people on (app/library/tools/[slug]/page.tsx): its address redirects,
     // and the page it leads to is listed under its own name.
-    if (!SLUG.test(tool.id) || !legacyVisible(tool) || !tool.fields) continue;
+    if (!SLUG.test(tool.id) || !legacyVisible(tool) || !tool.fields || !openTools.has(tool.id)) continue;
     const href = `/library/tools/${tool.id}`;
     if (launchPath(href)) entries.push({ id: `tool:${tool.id}`, kind: "tool", title: tool.title, href, terms: [tool.summary] });
   }
@@ -141,7 +164,13 @@ export function buildSearchIndex({ manifest, guides, courses, tools, freeGuides 
       title: item.title, href, terms: item.searchTerms ?? [] });
   }
   for (const page of pages) if (launchPath(page.href.split("#", 1)[0])) entries.push(page);
-  return entries.filter(({ href }) => !OFF_AT_LAUNCH.has(href)).map((entry) => EVERYDAY[entry.href] ? { ...entry, keywords: EVERYDAY[entry.href] } : entry);
+  const brief = entries.some(({ href }) => href === CARER_BRIEF);
+  return entries.map((entry) => {
+    // With the carer brief open, the old sheet is still found by carer words, but below it (matched, not chosen words).
+    if (brief && entry.href === "/library/tools/caregiver-sheet") return { ...entry, terms: [...entry.terms, CARER_WORDS], keywords: TWO_HOMES };
+    const keywords = EVERYDAY[entry.href];
+    return keywords ? { ...entry, keywords } : entry;
+  });
 }
 
 function visibleGuides(): LegacyGuide[] {
@@ -164,7 +193,11 @@ function visibleGuides(): LegacyGuide[] {
   });
 }
 
-/** Server-side projection. The client receives small index rows, never the authoring corpus. */
+/**
+ * Server-side projection. The client receives small index rows, never the authoring corpus. Only open pages: on the
+ * launch list, served by this release (lib/release.ts servedPath) and, for a grouped part of a page, its group open.
+ */
 export function loadSearchIndex(manifest: readonly CapabilityManifest[]): SearchEntry[] {
-  return buildSearchIndex({ manifest, guides: visibleGuides(), courses: getCourses(), tools: getTools(), freeGuides: getGuides(), pages: [...PAGES, ...menuPages()] });
+  return buildSearchIndex({ manifest, guides: visibleGuides(), courses: getCourses(), tools: getTools(), freeGuides: getGuides(), pages: [...PAGES, ...menuPages()] },
+    (path) => isLaunchPath(path) && !!servedPath(path));
 }

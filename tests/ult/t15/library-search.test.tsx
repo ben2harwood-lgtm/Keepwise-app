@@ -2,7 +2,7 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { parseCapabilityManifest } from "../../../contracts/capability";
-import { buildSearchIndex, loadSearchIndex, menuPages } from "../../../features/library-search/index-source";
+import { buildSearchIndex, loadSearchIndex, menuPages, OPEN_TOOLS } from "../../../features/library-search/index-source";
 import { manifest } from "../../../features/library-search/manifest";
 import { EMERGENCY, findIt, MAX_QUERY_CHARS, searchLibrary, SOMETHING_HAPPENED, type SearchEntry } from "../../../features/library-search/search";
 import { SearchView } from "../../../features/library-search/ui/search";
@@ -38,7 +38,9 @@ describe("released local library index", () => {
     // A tool with fields has a page of its own; one without only redirects and is left out.
     const tools = [{ id: "legacy-tool", title: "Legacy tool", summary: "", fields: [] }, { id: "link-only", title: "Link only", summary: "" },
       { id: "withdrawn-tool", title: "Withdrawn tool", summary: "", status: "withdrawn" }];
-    const result = buildSearchIndex({ manifest: records, guides, courses, tools }, (path) => !path.endsWith("/closed"));
+    // Only the /library/tools pages that stay open are listed (OPEN_TOOLS): a tool not on that list is left out.
+    expect(buildSearchIndex({ manifest: [], guides: [], courses: [], tools }, () => true)).toEqual([]);
+    const result = buildSearchIndex({ manifest: records, guides, courses, tools }, (path) => !path.endsWith("/closed"), new Set(["legacy-tool", "link-only", "withdrawn-tool"]));
     expect(result.map(({ title }) => title)).toEqual(["Visible guide", "Live lesson", "Legacy tool", "Public tool"]);
     expect(result[1]).toMatchObject({ kind: "lesson", context: "Public course", href: "/library/courses/public-course#lesson-1" });
     expect(JSON.stringify(result)).not.toMatch(/full body|withdrawn|held|draft|closed/i);
@@ -90,7 +92,11 @@ const happenedManifest = parseCapabilityManifest({
   ...manifest, id: "KW077", slug: "something-happened", title: "Something’s happened", mode: "self-reported",
   reviewStatus: "published", release: "enabled", sourceIds: ["source-1"],
 })!;
+// As built for 3 January: release r1, with the dashboard, phone times and child groups open.
+vi.stubEnv("KEEPWISE_RELEASE", "r1");
+vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,child");
 const index = loadSearchIndex([manifest, release]);
+vi.unstubAllEnvs();
 const happened = buildSearchIndex({ manifest: [happenedManifest], guides: [], courses: [], tools: [] }, () => true);
 const opened = [...index, ...happened];
 const links = (query: string, entries: readonly SearchEntry[] = index, kind?: "lesson" | "tool") =>
@@ -165,12 +171,12 @@ describe("the placement plan's search phrases, on the real index", () => {
   it.each([
     ["how do I stop him buying things", "/library/tools/gaming-spending"],
     ["my child saw porn", "/library/platforms/broadband-router"],
-    ["wifi off at night", "/library/tools/screen-routine"],
-    ["he wont get off his phone", "/library/tools/screen-routine"],
+    ["wifi off at night", "/library/household#routines"],
+    ["he wont get off his phone", "/library/household#routines"],
     ["nightmares scary video", "/library/practice"],
     ["babysitter tonight", "/library/tools/caregiver-sheet"],
     ["which ai", "/guides/ai-chatbots"],
-    ["phone times", "/library/tools/screen-routine"],
+    ["phone times", "/library/household#routines"],
     ["family code word", "/code-word"],
     ["our rules on paper", "/library/tools/caregiver-sheet"],
     ["practise a conversation", "/library/practice"],
@@ -256,7 +262,7 @@ describe("the child-picture draft's search words", () => {
   it("reads a typo and a whole sentence", () => {
     expect(links("roblx")).toContain("/guides/roblox-chat-and-spending");
     expect(links("is roblx ok for my child to chat on")[0]).toMatch(/roblox/);
-    expect(links("How do I stop my son playing games at bedtime?")).toContain("/library/tools/screen-routine");
+    expect(links("How do I stop my son playing games at bedtime?")).toContain("/library/household#routines");
     expect(links("qr code")[0]).toBe("/guides/parcel-texts");
     expect(links("bedtime")).toContain("/guides/screen-time-agreement");
   });
@@ -267,7 +273,9 @@ describe("only what's open on 3 January", () => {
     /^\/library\/platforms\/[a-z\d-]+$/, /^\/library\/courses\/[a-z\d-]+#lesson-\d+$/,
     // The member menu's open launch features (menuPages): parts of the household page and the open list pages.
     /^\/library\/household#(routines|carer-brief|keep-a-copy|check-in)$/, /^\/library\/(whats-changing|courses|programmes|platforms)$/,
-    /^\/library\/tools\/(household-plan|family-agreement|new-app-decision|first-device-decision|screen-routine|caregiver-sheet|gaming-spending|ai-homework-agreement|independence-review)$/];
+    // The pages kept from before (PLAN.md, "Older pages that already work"), without the screen routine (Phone times does its job).
+    /^\/library\/tools\/(new-app-decision|first-device-decision|caregiver-sheet|gaming-spending|ai-homework-agreement|independence-review)$/,
+    /^\/(plan|account|library\/first-phone|library\/emails)$/];
   // Names and search words of every feature that is off at launch (dashboard/placement/place.js).
   const OFF = ["Add another adult", "partner husband wife share invite grandparent nan grandad login two phones who does what",
     "Spending rules", "robux v-bucks in-app purchase refund subscription cancel", "Under-16 social media plan", "ban banned under 16 social media law age 26 may",
@@ -321,7 +329,11 @@ describe("findIt, for the dashboard", () => {
 describe("every open launch feature, by its everyday words", () => {
   afterEach(() => vi.unstubAllEnvs());
   // As released on 3 January: the dashboard, phone times and child groups open, the carer brief closed.
-  const launch = () => { vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,child"); return loadSearchIndex([manifest]); };
+  const launch = (more = "") => {
+    vi.stubEnv("KEEPWISE_RELEASE", "r1");
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,child" + more);
+    return loadSearchIndex([manifest]);
+  };
   it.each([
     ["phone times", "/library/household#routines"], ["bedtime", "/library/household#routines"],
     ["code word", "/code-word"], ["family code word", "/code-word"],
@@ -336,11 +348,11 @@ describe("every open launch feature, by its everyday words", () => {
   });
 
   it("lists a grouped feature only while its group is open, under the menu's own name", () => {
-    expect(menuPages(() => false).map(({ id }) => id)).toEqual(["menu:copy", "menu:courses", "menu:programmes", "menu:guides", "menu:checkin", "menu:changed"]);
-    expect(menuPages(() => true).map(({ title }) => title)).toEqual(expect.arrayContaining(["Phone times", "Our rules on paper"]));
-    expect(links("phone times")).not.toContain("/library/household#routines");
-    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,child,w3-carer");
-    expect(findIt("carer", loadSearchIndex([manifest])).map(({ href }) => href)).toContain("/library/household#carer-brief");
+    expect(menuPages(() => false).map(({ id }) => id)).toEqual(["menu:copy", "menu:courses", "menu:guides", "menu:checkin", "menu:changed"]);
+    expect(menuPages(() => true).map(({ title }) => title)).toEqual(expect.arrayContaining(["Phone times", "Our rules on paper", "Family updates"]));
+    vi.stubEnv("KEEPWISE_RELEASE", "r1");
+    expect(findIt("phone times", loadSearchIndex([manifest])).map(({ href }) => href)).not.toContain("/library/household#routines");
+    expect(findIt("carer", launch(",w3-carer")).map(({ href }) => href)).toContain("/library/household#carer-brief");
     expect(findIt("carer", launch()).map(({ href }) => href)).not.toContain("/library/household#carer-brief");
   });
 
@@ -349,5 +361,57 @@ describe("every open launch feature, by its everyday words", () => {
     expect(closed).toEqual([]);
     for (const query of ["situation help", "help by situation", "lost phone", "locked account"])
       expect(JSON.stringify(findIt(query, launch()))).not.toContain("situation-help");
+  });
+});
+
+describe("the design review's search phrases (22 Dec)", () => {
+  afterEach(() => vi.unstubAllEnvs());
+  const launch = (more = "") => {
+    vi.stubEnv("KEEPWISE_RELEASE", "r1");
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,child" + more);
+    return loadSearchIndex([manifest]);
+  };
+  const hrefs = (query: string, more = "") => findIt(query, launch(more)).map(({ href }) => href);
+
+  it.each(["codeword", "code word", "family code word"])("finds the Family code word for %s", (query) => expect(hrefs(query)[0]).toBe("/code-word"));
+
+  it.each(["eat", "eating", "food", "starving", "anorexia", "bulimia", "won't eat", "my daughter won't eat", "he wont eat anything"])(
+    "shows Find official help alone for %s, never a screen routine", (query) => expect(hrefs(query)).toEqual(["/emergency"]));
+
+  it.each(["first phone", "where do i start"])("leads %s with the first-phone pages, never a closed tool", (query) => {
+    const found = hrefs(query);
+    expect(found.slice(0, 2).sort()).toEqual(["/library/first-phone", "/plan"]);
+    expect(found.join(" ")).not.toMatch(/household-plan|setup-navigator|family-agreement|screen-routine/);
+  });
+
+  it("indexes only the open tools, and never the screen routine", () => {
+    const tools = launch().map(({ href }) => href).filter((href) => href.startsWith("/library/tools/")).sort();
+    expect(tools).toEqual([...OPEN_TOOLS].map((id) => `/library/tools/${id}`).sort());
+    for (const query of ["screen routine", "screen-routine builder", "household plan builder", "setup navigator", "family agreement maker"])
+      expect(hrefs(query).join(" "), query).not.toMatch(/\/library\/tools\/(screen-routine|household-plan|setup-navigator|family-agreement)/);
+  });
+
+  it("puts Our rules on paper above the old two-home sheet for carer and babysitter once w3-carer is open", () => {
+    for (const query of ["carer", "babysitter"]) {
+      expect(hrefs(query)[0]).toBe("/library/tools/caregiver-sheet");
+      expect(hrefs(query)).not.toContain("/library/household#carer-brief");
+      expect(hrefs(query, ",w3-carer").slice(0, 2), query).toEqual(["/library/household#carer-brief", "/library/tools/caregiver-sheet"]);
+    }
+    // The old sheet still answers a second home.
+    expect(hrefs("two homes", ",w3-carer")[0]).toBe("/library/tools/caregiver-sheet");
+  });
+
+  it.each(["my account", "account", "cancel my membership", "membership"])("finds Your account for %s", (query) =>
+    expect(findIt(query, launch())[0]).toMatchObject({ href: "/account", title: "Your account" }));
+
+  it("finds the programmes by search, though they left the menu", () => expect(hrefs("step by step programmes")[0]).toBe("/library/programmes"));
+
+  it("lists only pages this release serves", async () => {
+    const { servedPath } = await import("../../../lib/release");
+    const index = launch(",w3-carer");
+    expect(index.every(({ href }) => !!servedPath(href.split("#", 1)[0]))).toBe(true);
+    // Without a release, the household page isn't served, so none of its parts is listed.
+    vi.stubEnv("KEEPWISE_RELEASE", "");
+    expect(loadSearchIndex([manifest]).map(({ href }) => href).filter((href) => href.startsWith("/library/household"))).toEqual([]);
   });
 });
