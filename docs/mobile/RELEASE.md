@@ -60,8 +60,9 @@ The listing text, privacy answers and reviewer notes for version 1 are in `SUBMI
 - Category: Lifestyle (primary), Utilities (secondary). Age rating: 4+ / Everyone (the app itself has no
   user-generated content; the emergency page names services for sexual abuse, so answer the rating questionnaire
   honestly: "infrequent/mild mature themes" if asked).
-- Privacy labels (iOS) and Data safety (Play): the website collects an email address and purchase history for
-  members (Team 2 to confirm). The app itself collects nothing, no tracking, no third-party SDKs.
+- Privacy labels (iOS) and Data safety (Play): use the recommended answers in
+  [STORE-PACK-V1.md section 4](STORE-PACK-V1.md#4-privacy-answers-pre-filled-provisional), which cover the
+  website inside the app, including household sharing. No tracking, no third-party SDKs.
 - Support URL `https://keepwise.uk/trust` or a contact page; privacy policy `https://keepwise.uk/privacy`.
 - Account deletion is built and awaiting device checks and Ben’s Apple/Play answers. In R1 the bundled
   page links to `https://keepwise.uk/account/delete` in the sign-in view. Only the website submits the form.

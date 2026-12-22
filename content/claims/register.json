@@ -11040,6 +11040,198 @@
       "evidence": "o-malley-2022-incel-subculture-posts | O’Malley RL, Holt K, Holt TJ (2022). An Exploration of the Involuntary Celibate (Incel) Subculture Online. Journal of Interpersonal Violence. https://doi.org/10.1177/0886260520959625 Abstract More than 8,000 posts in two online incel forums, writers’ ages unknown / Published 2022 Astra social audit 2026-12-20. Parent tip is editorial advice requiring separate approval. Ben has not checked this wording."
     },
     {
+      "id": "CLM-5402",
+      "wording": "Who to call works with no signal. A family code word, check-in reminders, step-by-step guides and a family course, together in one calm place.",
+      "sources": [
+        "docs/mobile/LISTING.md"
+      ],
+      "surfaces": [
+        "Apple promotional text"
+      ],
+      "kind": "access",
+      "evidence": "docs/mobile/LISTING.md listing draft v2. Features: mobile/www (A1, PR 362), app mode and Learn (PR 363), Face ID (PR 370), offline plan (A4), widgets (A5). Real-device checks outstanding.",
+      "scope": "Store listings and reviewer notes for app version 1, checker off. Drop any section whose feature is not live at submission (LISTING.md table).",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The submitted build no longer has the feature described, or device testing contradicts the wording."
+    },
+    {
+      "id": "CLM-5403",
+      "wording": "Who to call offline, a family code word, reminders, guides and a family course.",
+      "sources": [
+        "docs/mobile/LISTING.md"
+      ],
+      "surfaces": [
+        "Google Play short description"
+      ],
+      "kind": "access",
+      "evidence": "docs/mobile/LISTING.md listing draft v2. Features: mobile/www (A1, PR 362), app mode and Learn (PR 363), Face ID (PR 370), offline plan (A4), widgets (A5). Real-device checks outstanding.",
+      "scope": "Store listings and reviewer notes for app version 1, checker off. Drop any section whose feature is not live at submission (LISTING.md table).",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The submitted build no longer has the feature described, or device testing contradicts the wording."
+    },
+    {
+      "id": "CLM-5404",
+      "wording": "Voices, faces and texts can now be faked with AI. KeepWise gives your family one plan for it: what to check, who to call and what to agree together, from a child's first phone to a grandparent's landline.",
+      "sources": [
+        "docs/mobile/LISTING.md"
+      ],
+      "surfaces": [
+        "Store description: opening"
+      ],
+      "kind": "access",
+      "evidence": "docs/mobile/LISTING.md listing draft v2. Features: mobile/www (A1, PR 362), app mode and Learn (PR 363), Face ID (PR 370), offline plan (A4), widgets (A5). Real-device checks outstanding.",
+      "scope": "Store listings and reviewer notes for app version 1, checker off. Drop any section whose feature is not live at submission (LISTING.md table).",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The submitted build no longer has the feature described, or device testing contradicts the wording."
+    },
+    {
+      "id": "CLM-5405",
+      "wording": "Scams, blackmail, images shared without consent, a child in distress: the right UK service for each, with tap-to-call. It opens with no signal and never sits behind a lock.",
+      "sources": [
+        "docs/mobile/LISTING.md"
+      ],
+      "surfaces": [
+        "Store description: who to contact"
+      ],
+      "kind": "access",
+      "evidence": "docs/mobile/LISTING.md listing draft v2. Features: mobile/www (A1, PR 362), app mode and Learn (PR 363), Face ID (PR 370), offline plan (A4), widgets (A5). Real-device checks outstanding.",
+      "scope": "Store listings and reviewer notes for app version 1, checker off. Drop any section whose feature is not live at submission (LISTING.md table).",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The submitted build no longer has the feature described, or device testing contradicts the wording."
+    },
+    {
+      "id": "CLM-5406",
+      "wording": "Agree a word only your family knows, for any call or message that asks for money. Keep it behind Face ID or your fingerprint.",
+      "sources": [
+        "docs/mobile/LISTING.md"
+      ],
+      "surfaces": [
+        "Store description: code word"
+      ],
+      "kind": "access",
+      "evidence": "docs/mobile/LISTING.md listing draft v2. Features: mobile/www (A1, PR 362), app mode and Learn (PR 363), Face ID (PR 370), offline plan (A4), widgets (A5). Real-device checks outstanding.",
+      "scope": "Store listings and reviewer notes for app version 1, checker off. Drop any section whose feature is not live at submission (LISTING.md table).",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The submitted build no longer has the feature described, or device testing contradicts the wording."
+    },
+    {
+      "id": "CLM-5407",
+      "wording": "What to do, in order, if money has moved or an account has been taken over.",
+      "sources": [
+        "docs/mobile/LISTING.md"
+      ],
+      "surfaces": [
+        "Store description: first hour"
+      ],
+      "kind": "access",
+      "evidence": "docs/mobile/LISTING.md listing draft v2. Features: mobile/www (A1, PR 362), app mode and Learn (PR 363), Face ID (PR 370), offline plan (A4), widgets (A5). Real-device checks outstanding.",
+      "scope": "Store listings and reviewer notes for app version 1, checker off. Drop any section whose feature is not live at submission (LISTING.md table).",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The submitted build no longer has the feature described, or device testing contradicts the wording."
+    },
+    {
+      "id": "CLM-5408",
+      "wording": "Step-by-step guides for phones, apps, games and AI, and a ten-session course to work through together, with lessons you can read offline.",
+      "sources": [
+        "docs/mobile/LISTING.md"
+      ],
+      "surfaces": [
+        "Store description: guides and course"
+      ],
+      "kind": "access",
+      "evidence": "docs/mobile/LISTING.md listing draft v2. Features: mobile/www (A1, PR 362), app mode and Learn (PR 363), Face ID (PR 370), offline plan (A4), widgets (A5). Real-device checks outstanding.",
+      "scope": "Store listings and reviewer notes for app version 1, checker off. Drop any section whose feature is not live at submission (LISTING.md table).",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The submitted build no longer has the feature described, or device testing contradicts the wording."
+    },
+    {
+      "id": "CLM-5409",
+      "wording": "Sign in to see your family's plan, this week's actions and check-ins. The plan stays readable with no signal and opens with Face ID or your fingerprint.",
+      "sources": [
+        "docs/mobile/LISTING.md"
+      ],
+      "surfaces": [
+        "Store description: household plan"
+      ],
+      "kind": "access",
+      "evidence": "docs/mobile/LISTING.md listing draft v2. Features: mobile/www (A1, PR 362), app mode and Learn (PR 363), Face ID (PR 370), offline plan (A4), widgets (A5). Real-device checks outstanding.",
+      "scope": "Store listings and reviewer notes for app version 1, checker off. Drop any section whose feature is not live at submission (LISTING.md table).",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The submitted build no longer has the feature described, or device testing contradicts the wording."
+    },
+    {
+      "id": "CLM-5410",
+      "wording": "Choose a reminder for a ten-minute family check-in every month or every three months. It's set on your phone.",
+      "sources": [
+        "docs/mobile/LISTING.md"
+      ],
+      "surfaces": [
+        "Store description: reminders"
+      ],
+      "kind": "access",
+      "evidence": "docs/mobile/LISTING.md listing draft v2. Features: mobile/www (A1, PR 362), app mode and Learn (PR 363), Face ID (PR 370), offline plan (A4), widgets (A5). Real-device checks outstanding.",
+      "scope": "Store listings and reviewer notes for app version 1, checker off. Drop any section whose feature is not live at submission (LISTING.md table).",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The submitted build no longer has the feature described, or device testing contradicts the wording."
+    },
+    {
+      "id": "CLM-5411",
+      "wording": "Who to contact, your next check-in and your code word, one tap from your Home Screen.",
+      "sources": [
+        "docs/mobile/LISTING.md"
+      ],
+      "surfaces": [
+        "Store description: widgets"
+      ],
+      "kind": "access",
+      "evidence": "docs/mobile/LISTING.md listing draft v2. Features: mobile/www (A1, PR 362), app mode and Learn (PR 363), Face ID (PR 370), offline plan (A4), widgets (A5). Real-device checks outstanding.",
+      "scope": "Store listings and reviewer notes for app version 1, checker off. Drop any section whose feature is not live at submission (LISTING.md table).",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The submitted build no longer has the feature described, or device testing contradicts the wording."
+    },
+    {
+      "id": "CLM-5412",
+      "wording": "No ads, no tracking, no third-party analytics.",
+      "sources": [
+        "docs/mobile/LISTING.md"
+      ],
+      "surfaces": [
+        "Store description: privacy and emergency line"
+      ],
+      "kind": "access",
+      "evidence": "docs/mobile/LISTING.md listing draft v2. Features: mobile/www (A1, PR 362), app mode and Learn (PR 363), Face ID (PR 370), offline plan (A4), widgets (A5). Real-device checks outstanding.",
+      "scope": "Store listings and reviewer notes for app version 1, checker off. Drop any section whose feature is not live at submission (LISTING.md table).",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The submitted build no longer has the feature described, or device testing contradicts the wording."
+    },
+    {
+      "id": "CLM-5413",
+      "wording": "KeepWise is a free companion to the KeepWise household plan. Families set up and pay for their plan on keepwise.uk; the app has no purchase offers or purchase links.",
+      "sources": [
+        "docs/mobile/STORE-PACK-V1.md"
+      ],
+      "surfaces": [
+        "Apple and Google reviewer notes (docs/mobile/STORE-PACK-V1.md section 3)"
+      ],
+      "kind": "access",
+      "evidence": "docs/mobile/LISTING.md listing draft v2. Features: mobile/www (A1, PR 362), app mode and Learn (PR 363), Face ID (PR 370), offline plan (A4), widgets (A5). Real-device checks outstanding.",
+      "scope": "Store listings and reviewer notes for app version 1, checker off. Drop any section whose feature is not live at submission (LISTING.md table).",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The submitted build no longer has the feature described, or device testing contradicts the wording."
+    },
+    {
       "id": "CLM-5313",
       "wording": "Ask KeepWise",
       "sources": ["lib/ask/copy.ts"],
