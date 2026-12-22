@@ -51,7 +51,7 @@ export const PHONE_STEP_WORDS: Record<PhoneStep, { title: string; done: string }
 export const PHONE_NEXT: Record<PhoneNextId, { title: string; text: string }> = {
   lock: { title: "Lock the phone", text: "Do it from another device. If it doesn't work after a few minutes, tick it and carry on." },
   network: { title: "Call the mobile network", text: "Find the number on its website or a bill." },
-  open: { title: "Could someone use it?", text: "Two quick questions in step 2, so we know whether to call the bank or the network first." },
+  open: { title: "Could someone use it?", text: "Two quick questions in step 2, so we know who to call." },
   bank: { title: "Call the bank", text: "Do this now, before any other call." },
   accounts: { title: "Protect your accounts", text: "Start with email." },
   police: { title: "Tell the police", text: "You may need the crime reference number for insurance." },

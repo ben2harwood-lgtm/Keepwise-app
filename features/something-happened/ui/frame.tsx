@@ -90,6 +90,7 @@ export function Path<R extends object, Step extends string, Id extends string>({
     {kept.state === "on" && <p className={styles.privacy}>
       {kept.behind ? <strong>{NEW.notKept}</strong> : START.kept + "."} {toKeep(undefined, keepTitle)}
     </p>}
+    {(kept.state === "elsewhere" || kept.state === "unreadable") && <p>{toKeep(undefined, keepTitle)}</p>}
     {/* Offered as soon as there is something to lose. The panel says who could see it before anything is kept. */}
     {offer && <p>{NEW.keepSoon} {toKeep("button button-secondary", keepTitle)}</p>}
 
