@@ -29,7 +29,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-030 approved for course 8-11, 12-14, 15-18, adults: Contacts
 - CLM-349-030 approved for course 8-11, 12-14, 15-18, adults: Down
 - CLM-349-030 approved for course 8-11, 12-14, 15-18, adults: Made-up message
-- CLM-349-030 approved for course 8-11, 12-14, 15-18, adults: Stop
 - CLM-349-030 approved for course 8-11, 12-14, 15-18, adults: Trouble
 - CLM-349-030 approved for course 8-11, 12-14, 15-18, adults: Try message 1 again.
 - CLM-349-030 approved for course 8-11, 12-14, 15-18, adults: Up

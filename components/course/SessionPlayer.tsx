@@ -38,6 +38,12 @@ export function recoveryFor(step: Step, picked: Picked): string {
   return [picked.option.repair, followUp].filter(Boolean).join(" ");
 }
 
+/** On a small phone the next step, or the reply to a choice, can sit outside the screen. Older browsers just stay put. */
+function bringIntoView(element: Element | null | undefined, block: ScrollLogicalPosition) {
+  if (typeof window === "undefined") return;
+  element?.scrollIntoView?.({ block, behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+}
+
 export function stepFeedback(step: Step, picked: Picked, misses: number) {
   const feedback = picked?.option.feedback;
   if (step.kind !== "choice" && step.kind !== "contacts") return feedback;
@@ -273,7 +279,8 @@ export function SessionPlayer({
   useEffect(() => {
     // Move focus to the new step's heading, but not on first page load.
     if (!started.current) return;
-    heading.current?.focus();
+    heading.current?.focus({ preventScroll: true });
+    bringIntoView(heading.current?.closest("section"), "start");
   }, [route, index, changing, reviewing]);
 
   function chooseRoute(next: typeof route, startIndex = 0) {
@@ -351,7 +358,7 @@ export function SessionPlayer({
           </div>
         </div>
       )}
-      {route && !inPhone && <button type="button" className={styles.stop} onClick={() => chooseRoute(null)}>Stop</button>}
+      {route && <button type="button" className={styles.stop} onClick={() => chooseRoute(null)}>Stop</button>}
       {later !== undefined && later > 0 && (
         <button type="button" className={styles.textButton}
           onClick={() => chooseRoute(route, later)}>Practise a pretend week now</button>
@@ -562,7 +569,7 @@ export function SessionPlayer({
       <StepBody
         nextLabel={session ? "Next" : "Continue"}
         step={step}
-        phone={inPhone ? { reminder: reminders[0], onStop: () => chooseRoute(null) } : undefined}
+        phone={inPhone ? { reminder: reminders[0] } : undefined}
         picked={picked}
         feedback={feedback}
         revealed={revealed}
@@ -637,7 +644,7 @@ export function StepBody({
 }: {
   nextLabel?: string;
   step: Step;
-  phone?: { reminder?: Message; onStop: () => void };
+  phone?: { reminder?: Message };
   picked: Picked;
   feedback?: string;
   showRewind?: boolean;
@@ -651,6 +658,11 @@ export function StepBody({
   onNext: () => void;
 }) {
   const group = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    // After a choice or a reveal, bring the buttons row under the reply into view: on a phone it often sat below the screen.
+    if (picked || feedback !== undefined || revealed) bringIntoView(typeof document === "undefined" ? null : document.querySelector?.("[data-reply-row]"), "nearest");
+  }, [picked, feedback, revealed]);
 
   if (step.kind === "read" || step.kind === "end") {
     return (
@@ -728,7 +740,7 @@ export function StepBody({
       {step.lead && <p className={styles.text}>{step.lead}</p>}
       {step.kind === "contacts" && step.known && <p className={styles.known}>{step.known}</p>}
       {phone ? (
-        <PhoneSurface message={step.kind === "choice" ? step.message : phone.reminder} onStop={phone.onStop}>
+        <PhoneSurface message={step.kind === "choice" ? step.message : phone.reminder}>
           {choices}
         </PhoneSurface>
       ) : (
@@ -762,7 +774,7 @@ export function StepBody({
         )}
       </div>
 
-      <div className={styles.actions}>
+      <div data-reply-row className={styles.actions}>
         {showRewind && picked?.option.outcome === "retry" && (
           <button type="button" className="button button-secondary" onClick={retry}>
             Rewind and try again
@@ -880,7 +892,7 @@ function sayStep({ step, revealed, clued, onClue, onReveal, onNext, nextLabel = 
             </div>
           )}
         </div>
-        <div className={styles.actions}>
+        <div data-reply-row className={styles.actions}>
           {revealed ? (
             <button type="button" className="button button-primary" onClick={onNext}>
               {nextLabel}

@@ -3,7 +3,7 @@
  "note": "Full rendered course copy for CLM-232, kept out of register.json so it is not bundled into the worker. Checked by tests/course/publication.test.ts.",
  "courseCopy": [
   {
-   "fingerprint": "9c70b4cd77e293b5e787b993c0bd28a2ebfceb260288ecdc837157116869e47d",
+   "fingerprint": "7c68ebb7dcfe905afc847211cb61015c168c3c0c2218930524ae6e1ae98a37fd",
    "surfaces": [
     "/course/the-voice-and-the-ask",
     "/course/the-voice-and-the-ask/paper"
@@ -186,7 +186,6 @@
      "playerAndSpeech": [
       "A message on the tablet Your grown-up reaches for the phone. What do you say? Made up. Grandma (new phone): Hi it's Grandma! I'm on a new phone. Can you read me the sign-in code that just came up on Mum's phone? Quick, before it goes. It's a surprise so don't tell anyone. What do you do? Wait, leave the code alone. Not sure. Read Grandma the code.",
       "Made up · Grandma (new phone)",
-      "Stop",
       "What happens next in this story?",
       "Continue",
       "What happens next in this story? Mum puts the phone down. You have time to talk it over. The code stays private. How could we find out if Grandma sent this?",
@@ -423,7 +422,6 @@
      "playerAndSpeech": [
       "A voice note Decide first. We'll talk about it after. Made up. Mum (new number): Voice note, written out: \"It's me. I'm in trouble. I need the code from the banking text on your phone, quickly. Don't call anyone.\" What do you do? Send the code from the banking text now. Wait a while and see what happens. Leave the code and check another way.",
       "Made up · Mum (new number)",
-      "Stop",
       "What happens next in this story?",
       "Rewind and try again",
       "What happens next in this story? Someone else could get into the account. Rewind and leave the code unread. Let’s try that choice again. A banking code is a key to an account.",
@@ -685,7 +683,6 @@
      "playerAndSpeech": [
       "A call from \"the bank\" The adult reads the caller's lines. Decide before anything else. Made up. Caller: \"This is your bank's fraud team. We've stopped a payment on your card ending 4821. To keep your money secure, move your balance to this holding account now. Don't hang up or the block will fail.\" What do you do? Move the money. Hang up and contact the bank yourself. Ask them to prove who they are by giving more details.",
       "Made up · Caller",
-      "Stop",
       "What happens next in this story?",
       "Rewind and try again",
       "What happens next in this story? The balance could go where the caller chooses. Rewind and end the call before making a transfer. Let’s try that choice again. What is it asking you to do?",
@@ -993,7 +990,7 @@
     "· Try the saved number. No answer, or someone else may have the phone? Ask another trusted person. Don’t pay while checking.",
     "· A reply goes back to the same sender. Which number do you already have for him?"
    ],
-   "coreFingerprint": "9820446727a549b472caac0ada41f5ba9ce7563e959c3fcebe115690db2125fc",
+   "coreFingerprint": "8a8e4f659a90bb87fb3bd5aa986dca252f21641c61a7f6c1194ceedb49d2b771",
    "coreOnly": [
     {
      "route": "together",
@@ -1039,7 +1036,7 @@
    ]
   },
   {
-   "fingerprint": "f56373148e89b2eae2707af54a234b37aed1c11466a4c737f15b86638316b070",
+   "fingerprint": "7936f3c6195099ea2749c9d561acaa5df4f51e9b944945bbd106e364054d9568",
    "surfaces": [
     "/course/ai-writes-it-doesnt-know",
     "/course/ai-writes-it-doesnt-know/paper"
@@ -1270,7 +1267,6 @@
       "Continue",
       "The quiz sheet Your grown-up is about to print the answer sheet for the town quiz. What do you say? Made up. Quiz chatbot: The first boat built at Reed Yard was called Blue Plum. See Reed Yard Logbook, page 8. What do you do? “Print Blue Plum.”. “Leave that answer blank for now.”. “Ask the chatbot to say it again, to be sure.”.",
       "Made up · Quiz chatbot",
-      "Stop",
       "What happens next in this story?",
       "What happens next in this story? The quiz could give everyone the wrong boat name. Leave a gap beside the boat. A page number can sound convincing. Has anyone seen that page?",
       "A clue to try. What would you need to see for yourself before you believed this?",
@@ -1600,7 +1596,6 @@
       "Continue",
       "The stadium caption You’re writing a caption for the school sports page. What goes under your photo? Made up. AI caption tool: The first match under the lights at Brindle Ground ended in a draw, according to the opening night programme. What do you do? Use the caption as it stands. Get the tool to write the same fact more simply. Leave the result out for now.",
       "Made up · AI caption tool",
-      "Stop",
       "What happens next in this story?",
       "What happens next in this story? A wrong result could appear under the photo. Take out the result and find the report. Has anyone seen a score in that programme?",
       "A clue to try. What would you need to see for yourself before you believed this?",
@@ -1910,7 +1905,6 @@
       "Continue",
       "Costing a print run You’ve taken your first paid order: 30 gig posters. You need to quote a price tonight. What do you do? Made up. AI quote assistant: At Ink Orchard, the student rate includes folding at no extra cost. See section four of the trade price list. What do you do? Hold the quote until I know the cost. Quote the student rate including folding. Ask the assistant for a confidence score.",
       "Made up · AI quote assistant",
-      "Stop",
       "What happens next in this story?",
       "What happens next in this story? The client knows a figure will follow. You have time to check the order size. You can tell the client when to expect the figure.",
       "What happens next in this story? An extra charge could eat into your fee. Leave folding out of the quote until you check. If folding costs extra, it comes out of your fee.",
@@ -2167,7 +2161,7 @@
     "· It may just say yes. Where could you see the guide’s own page?",
     "· Naming a guide isn’t the guide’s words. Can you find the page?"
    ],
-   "coreFingerprint": "e44e861046e8cb8ec279cf4f45e0892f7b4a4f61f078622fcbb992cba4f641a4",
+   "coreFingerprint": "5373733f096d3093f04244a3cfccb8e91b5c6b38c83c86500263968db51a682e",
    "coreOnly": [
     {
      "route": "together",
@@ -2206,7 +2200,7 @@
    ]
   },
   {
-   "fingerprint": "b3638561bfe54f3f14d8f6a5993f0e691c388180b5ed60c1dc9651e1b73e9e8c",
+   "fingerprint": "26b9f0e028543e0f85aa6bc588e831e650f563e93f4fd8ba96f6a305f1586fe8",
    "surfaces": [
     "/course/a-source-can-exist",
     "/course/a-source-can-exist/paper"
@@ -2416,7 +2410,6 @@
       "And before that From session 1: A message asks for money, a code or a password, and gives a deadline. What do you do? Try first, or pass. Need a clue? Which number would you trust? Leave the message and tell an adult you trust. Check with the person on a number you already have, or face to face. Don’t use a number or link the message gives.",
       "A notice for the swap table Your grown-up is about to post this in the family group. What do you say? Made up. Swap table chat: Bring any toy to the swap. It says so on the stall list! What do you do? “Tell everyone to bring toys.”. “Tell them the swap is off.”. “Hold on before you post.”.",
       "Made up · Swap table chat",
-      "Stop",
       "What happens next in this story?",
       "What happens next in this story? Someone might bring a bag of soft toys. Pause the post and check which toys count. Which toys does the list actually mention?",
       "A clue to try. What would you need to see for yourself before you believed this?",
@@ -2724,7 +2717,6 @@
       "And before that From session 1: A message asks for money, a code or a password, and gives a deadline. What do you do? Try first, or pass. Need a clue? Which number would you trust? Leave the message and tell an adult you trust. Check with the person on a number you already have, or face to face. Don’t use a number or link the message gives.",
       "The band list You’re organising a band for the school showcase. A friend sends this. What do you tell the others? Made up. Band chat: We can all bring an extra guest. It says “guest places” on the performers’ sheet. What do you do? Wait before I promise seats. Invite one guest each. Tell everyone guests can’t come.",
       "Made up · Band chat",
-      "Stop",
       "What happens next in this story?",
       "What happens next in this story? The band waits before inviting anyone. There’s time to count the places together. You need to know how many places the sheet allows.",
       "What happens next in this story? Extra guests could arrive without seats. Pause the invitations and check the limit. “Guest places” doesn’t say how the seats are shared out.",
@@ -3035,7 +3027,6 @@
       "And before that From session 1: A message asks for money, a code or a password, and gives a deadline. What do you do? Try first, or pass. Need a clue? Which number would you trust? Leave the message and tell an adult you trust. Check with the person on a number you already have, or face to face. Don’t use a number or link the message gives.",
       "The tools allowance You’re about to spend £90 on tools for your apprenticeship. What do you do? Made up. Trainee forum: Buy the kit yourself and claim it back. The starter handbook has a whole page on equipment costs. What do you do? Wait before spending my own money. Buy the kit and keep my receipt. Assume I have to pay for everything.",
       "Made up · Trainee forum",
-      "Stop",
       "What happens next in this story?",
       "What happens next in this story? Your money stays put. You can check which kits the scheme covers. Find the sentence that covers buying your own tools.",
       "What happens next in this story? You could be left with the bill. Pause the purchase and check the ordering rules. A receipt proves what you spent. Will this purchase qualify?",
@@ -3369,7 +3360,7 @@
     "· A link isn’t the words. What do the swap’s own rules say?",
     "· The rules say ‘one free plant for each plant you bring’. Tell people that, or nothing."
    ],
-   "coreFingerprint": "9f76f12a6e6c53ca359e7790414abb6d930b54b8028742762df324bf4e276f46",
+   "coreFingerprint": "4959e0ba831604244f869b50daa2e331e7796258c84e43656140021719ae2bdb",
    "coreOnly": [
     {
      "route": "together",
@@ -3408,7 +3399,7 @@
    ]
   },
   {
-   "fingerprint": "8aa46750fc58a4a17cd3909a41f148c022390960f0ec0d519495a4dcdd90f0c9",
+   "fingerprint": "2465224f3137f9bfc1423cf270980ec997e0a92ec564233d5ddc8565adac4f71",
    "surfaces": [
     "/course/what-never-goes-in",
     "/course/what-never-goes-in/paper"
@@ -3603,7 +3594,6 @@
       "And before that From session 2: A chatbot gives you a fact and names a book. What do you do before you use the fact? Try first, or pass. Need a clue? Who wrote the book? Find the page. Which words support the fact? Who wrote it and how do they know? Leave it out if you can’t check.",
       "A flag for the parade Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. Your grown-up is about to add a file to an AI drawing tool. What do you say? Made up. Flag designer: Upload the parade team list with everyone’s name and address. I’ll make a flag for your street. What do you do? “Send the whole list.”. “Leave the file out.”. “Just send the page with our team.”.",
       "Made up · Flag designer",
-      "Stop",
       "What happens next in this story?",
       "What happens next in this story? The tool would see where everyone lives. Take the list out and try colours. That gives the tool everyone’s home address. What does a flag need?",
       "A clue to try. What does the task really need?",
@@ -3901,7 +3891,6 @@
       "And before that From session 2: A chatbot gives you a fact and names a book. What do you do before you use the fact? Try first, or pass. Need a clue? Who wrote the book? Find the page. Which words support the fact? Who wrote it and how do they know? Leave it out if you can’t check.",
       "The team stickers Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. You’ve been asked to design stickers for your gaming team. What do you give the drawing tool? Made up. AI sticker studio: Paste your team chat here and I’ll turn your best in-jokes into stickers. What do you do? Paste just the funniest messages. Keep the chat out and sketch an idea. Remove the usernames and paste the chat.",
       "Made up · AI sticker studio",
-      "Stop",
       "What happens next in this story?",
       "What happens next in this story? A private joke could leave the team. Close the chat and sketch the joke instead. A joke can still give away something private about a teammate.",
       "A clue to try. What does the task really need?",
@@ -4193,7 +4182,6 @@
       "And before that From session 2: A chatbot gives you a fact and names a book. What do you do before you use the fact? Try first, or pass. Need a clue? Who wrote the book? Find the page. Which words support the fact? Who wrote it and how do they know? Leave it out if you can’t check.",
       "The rota export You’re sorting cover for your shift at a climbing centre. The rota file includes staff phone numbers and reasons for absence. What do you do? Made up. AI rota planner: Drop in this week’s spreadsheet. I’ll match you with someone free on Friday. What do you do? Hide the phone column and upload the file. Upload just Friday’s rows. Keep the file at work and ask about cover.",
       "Made up · AI rota planner",
-      "Stop",
       "What happens next in this story?",
       "What happens next in this story? The planner could still receive the hidden column. Leave the whole file at work. The file still includes reasons people are away.",
       "A clue to try. What does the task really need?",
@@ -4424,7 +4412,7 @@
     "· A bedroom photo can still show private things. What could stand in for it?",
     "· The story still works, and nothing private goes in."
    ],
-   "coreFingerprint": "a2eee815098d6389cc948bffe823fa50425d5e8f641d092d246a829d4cc255b7",
+   "coreFingerprint": "b41530b528d5d8512ff6816a27661361ff6a12dbd9ef283a14fc6200d7d6b0a9",
    "coreOnly": [
     {
      "route": "together",
@@ -4463,7 +4451,7 @@
    ]
   },
   {
-   "fingerprint": "ffd5b6b9fc9f5eb9be63a84f9dcb93f42d3be86e260d9e80c7955d46654f625f",
+   "fingerprint": "9855182b1fcc4d8c7877ea8a5ecaa7aa71eee84953809913724a93612bd8194b",
    "surfaces": [
     "/course/ai-and-schoolwork",
     "/course/ai-and-schoolwork/paper"
@@ -4674,7 +4662,6 @@
       "And before that From session 3: A post gives a link as its proof. What do you do? Try first, or pass. Need a clue? Where could you search for yourself? Leave the link. Find the source yourself and look for the words that back the story.",
       "The map project Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. Your grown-up is about to open an AI tool for your map project. What do you say? Made up. Homework group: We can get AI to write all the labels for our maps. Everyone’s doing it. What do you do? “Let it write the labels.”. “Let it write half of them.”. “Let’s wait before we use it.”.",
       "Made up · Homework group",
-      "Stop",
       "What happens next in this story?",
       "What happens next in this story? The map would show the tool’s words. Cover the labels and explain one symbol. Do you know what help the teacher agreed to?",
       "A clue to try. What kind of help did the teacher allow?",
@@ -4969,7 +4956,6 @@
       "And before that From session 3: A post gives a link as its proof. What do you do? Try first, or pass. Need a clue? Where could you search for yourself? Leave the link. Find the source yourself and look for the words that back the story.",
       "The missing verse Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. You’ve written most of a poem for English. What do you do with this suggestion? Made up. Writing group chat: Let AI finish the last verse. We’re allowed help with rhymes, remember? What do you do? Use a generated verse and credit the tool. Keep my draft and ask what’s allowed. Change a few words in the suggested verse.",
       "Made up · Writing group chat",
-      "Stop",
       "What happens next in this story?",
       "What happens next in this story? The ending might break the class rule. Return to your draft and check the brief. Giving credit doesn’t settle whether the verse has to be yours.",
       "A clue to try. What kind of help did the teacher allow?",
@@ -5236,7 +5222,6 @@
       "And before that From session 3: A post gives a link as its proof. What do you do? Try first, or pass. Need a clue? Where could you search for yourself? Leave the link. Find the source yourself and look for the words that back the story.",
       "The assessed prototype Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. Your design qualification depends partly on showing how your prototype changed. A coursemate sends this tip. What’s your next step? Made up. Studio group: Give AI your build notes and let it write the evaluation. We’re allowed to use it for planning. What do you do? Submit the generated evaluation with a credit. Use its conclusions in my own words. Draft my own evaluation and check the brief.",
       "Made up · Studio group",
-      "Stop",
       "What happens next in this story?",
       "What happens next in this story? The assessor might see the tool’s judgement. Set it aside and explain one test result yourself. A credit won’t show that you made the judgements being assessed.",
       "A clue to try. What kind of help did the teacher allow?",
@@ -5457,7 +5442,7 @@
     "· That could break the rule for this task. Who sets the rule?",
     "· Changed words are still AI work handed in as yours. What does the teacher allow for this task?"
    ],
-   "coreFingerprint": "cd5cc2a9c044002e53a35f6ad8787792057b9ddfed8fd2c52250aa5b0a4a3185",
+   "coreFingerprint": "afc1dd21529f4fb99a61091beeeadba807149e2b1994922bc3ee5b941aa941d3",
    "coreOnly": [
     {
      "route": "together",
@@ -5496,7 +5481,7 @@
    ]
   },
   {
-   "fingerprint": "e22bbc346f666591decf47009f4b83f6fc5c1012594ce88de9d93103cdadb447",
+   "fingerprint": "61291828a08f655b5acd423ef430ccd9239fc30e42b466db4c407a71817843e0",
    "surfaces": [
     "/course/real-changed-or-cant-tell-yet",
     "/course/real-changed-or-cant-tell-yet/paper"
@@ -5733,7 +5718,6 @@
       "And before that From session 4: An AI app asks for something private. What do you do? Try first, or pass. Need a clue? What could go in its place? Leave it out, or use a blank. Never make up a birthday or age: ask your adult, or don’t use the tool.",
       "An entry for the photo wall Your grown-up wants to put this picture in the club’s wildlife photo show. What do you say? Made up. A picture sent round the club: Three white foxes in a row by the pond! Photo by Noor. What do you do? “Put it up as a photo.”. “Keep it off the wall for now.”. “Label it a drawing.”.",
       "Made up · A picture sent round the club",
-      "Stop",
       "What happens next in this story?",
       "What happens next in this story? Visitors might count too many foxes. Take it down and check how it was made. What do you know about how it was made?",
       "A clue to try. What do you know so far about where this came from?",
@@ -6056,7 +6040,6 @@
       "And before that From session 4: An AI app asks for something private. What do you do? Try first, or pass. Need a clue? What could go in its place? Leave it out, or use a blank. Never make up a birthday or age: ask your adult, or don’t use the tool.",
       "The school mural You run the art club feed. A picture shows a huge octopus painted across the school roof. How do you caption it? Made up. Art club inbox: Our new rooftop mural is finished! Picture by Zali. What do you do? Call it a photo of the finished mural. Leave the post in drafts for now. Label it an AI picture.",
       "Made up · Art club inbox",
-      "Stop",
       "What happens next in this story?",
       "What happens next in this story? People might look for paint on the roof. Hold the post and check what Zali made. The picture could show a plan for the roof.",
       "A clue to try. What do you know so far about where this came from?",
@@ -6353,7 +6336,6 @@
       "And before that From session 4: An AI app asks for something private. What do you do? Try first, or pass. Need a clue? What could go in its place? Leave it out, or use a blank. Never make up a birthday or age: ask your adult, or don’t use the tool.",
       "The jacket listing You’re selling your old jacket. A friend sends back a brighter version of your listing photo. The frayed cuff looks new. What do you post? Made up. Photo from Bryn: I just sorted the lighting. This one should get you the full asking price. What do you do? Hold the listing and compare it with the jacket. Use it and mention better lighting. Decide the whole jacket was generated.",
       "Made up · Photo from Bryn",
-      "Stop",
       "What happens next in this story?",
       "What happens next in this story? You lay the cuff beside the image. There’s time to account for the difference. A buyer needs to see the condition of the cuff.",
       "What happens next in this story? A buyer might miss the loose threads. Hold the listing and show the cuff clearly. That doesn’t explain why the wear has disappeared.",
@@ -6674,7 +6656,7 @@
     "· A search shows the same photo from another town two years ago. Don’t pass it on as today’s.",
     "· Possible isn’t the same as here and today. Where else could you look?"
    ],
-   "coreFingerprint": "f63b0ce98c4c539bc51f8ad6c73737412f51b7140ce2fee6603c10437302626a",
+   "coreFingerprint": "a57aed96c992033a0d1abbcfe6f7a5dda7720c6ad7908a6c03c8fe1e5080320c",
    "coreOnly": [
     {
      "route": "together",
@@ -6713,7 +6695,7 @@
    ]
   },
   {
-   "fingerprint": "f8a4440e84de95634b02c834ae5d8cd42550913694d5716e680ad2e1716c61f0",
+   "fingerprint": "547c8b05a84291b62368b3e6d1661467735e69f3c3852b51be6bb3852f8fbf2b",
    "surfaces": [
     "/course/who-posted-it-first",
     "/course/who-posted-it-first/paper"
@@ -6949,7 +6931,6 @@
       "Warning signs Which warning signs can you remember? Point, say them or pass. Need a clue? Think about what a message wants you to do, and how fast. Trouble · a deadline · a secret · an ask. For example, “Send £5 before the bell” has an ask and a deadline. Who could you check with before doing anything?",
       "The missing banner Your grown-up is about to pass this on to the street group. What do you say? Made up. A forwarded appeal: Help find our missing rainbow banner before tonight’s fair! Picture from the hall committee. What do you do? “Ask the neighbours to search.”. “Add a photo of the hall so people can help.”. “Wait before you send it on.”.",
       "Made up · A forwarded appeal",
-      "Stop",
       "What happens next in this story?",
       "What happens next in this story? Neighbours might search all afternoon. Hold the request and look for an update. That is kind. It might send people out for nothing. When did the committee need help?",
       "A clue to try. Where and when did this first appear?",
@@ -7295,7 +7276,6 @@
       "Warning signs Which warning signs can you remember? Point, say them or pass. Need a clue? Think about what a message wants you to do, and how fast. Trouble · a deadline · a secret · an ask. For example, “Send £5 before the bell” has an ask and a deadline. Who could you check with before doing anything?",
       "The rehearsal room You’re about to tell the cast where to meet. A screenshot lands in the group. What do you send? Made up. Drama chat screenshot: Rehearsal has moved to the gym today. From the Lantern Players noticeboard. What do you do? Wait before announcing a change. Tell everyone to head to the gym. Count how many friends have the screenshot.",
       "Made up · Drama chat screenshot",
-      "Stop",
       "What happens next in this story?",
       "What happens next in this story? The cast keeps the original plan for now. You have time to check the room. You need the date and the group named in the first notice.",
       "What happens next in this story? The cast could arrive at an empty gym. Hold the update and check today’s list. The screenshot doesn’t show which day “today” means.",
@@ -7658,7 +7638,6 @@
       "Warning signs Which warning signs can you remember? Point, say them or pass. Need a clue? Think about what a message wants you to do, and how fast. Trouble · a deadline · a secret · an ask. For example, “Send £5 before the bell” has an ask and a deadline. Who could you check with before doing anything?",
       "The job advert You’d have to give up a regular shift to attend an open interview. A cropped advert is circulating. What do you do? Made up. Local vacancies feed: Walk-in interviews this Saturday for paid floor staff at Mallow Stage. Original advert by the theatre. What do you do? Give up my shift and go along to the open interview. Ask how many people plan to go. Keep my shift while I trace the advert.",
       "Made up · Local vacancies feed",
-      "Stop",
       "What happens next in this story?",
       "Rewind and try again",
       "What happens next in this story? You might lose work for a job already filled. Keep the shift while you check the listing. Let’s try that choice again. You’d lose pay if the interviews have already happened. Keep the shift while you check the listing.",
@@ -7939,7 +7918,7 @@
     "· The clip might be old. When did it first appear?",
     "· Someone may know, but who posted it first?"
    ],
-   "coreFingerprint": "7e97450151f724b671fea94f2e25a46fa13c9f81d74e3936799b0922136ba4ab",
+   "coreFingerprint": "0029d2eb5434955e5ec17b1e9ac1089a7bd34db962798bf8ff6c516194ffb727",
    "coreOnly": [
     {
      "route": "together",
@@ -7978,7 +7957,7 @@
    ]
   },
   {
-   "fingerprint": "c7c5f115051567382548110503723421ffdec78b95974a5dc3025c8baf4dda84",
+   "fingerprint": "333bfd0239fa2b17624440e0b06e33c6bcf1be5e7ab272ea21cc40d5f0da4319",
    "surfaces": [
     "/course/the-code-on-your-phone",
     "/course/the-code-on-your-phone/paper"
@@ -8213,7 +8192,6 @@
       "Warning signs Which warning signs can you remember? Point, say them or pass. Need a clue? Think about what a message wants you to do, and how fast. Trouble · a deadline · a secret · an ask. For example, “Send £5 before the bell” has an ask and a deadline. Who could you check with before doing anything?",
       "The pottery booking Your grown-up is about to text back. What do you say? Made up. Clay Shed bookings: To keep your place at the wheel, reply with the sign-in code we just sent. What do you do? “Text them the code.”. “Delete the text and forget it.”. “Text back to ask which class.”. “Wait, don’t reply.”.",
       "Made up · Clay Shed bookings",
-      "Stop",
       "What happens next in this story?",
       "Rewind and try again",
       "What happens next in this story? The sender could use the code to sign in. Go back and keep the code on the phone. Let’s try that choice again. A sign-in code could let someone into the account.",
@@ -8553,7 +8531,6 @@
       "Warning signs Which warning signs can you remember? Point, say them or pass. Need a clue? Think about what a message wants you to do, and how fast. Trouble · a deadline · a secret · an ask. For example, “Send £5 before the bell” has an ask and a deadline. Who could you check with before doing anything?",
       "The team stream You’re due to commentate on a school match. A sign-in code arrives while you’re eating lunch. What do you do? Made up. Broadcast crew message: We’re testing the microphones. Send over the code on your phone so we can add you to the stream. Questions? Ring our Setup line. What do you do? Keep the code and check the setup. Ask for a picture of the microphones first. Send the code to the crew so I am added.",
       "Made up · Broadcast crew message",
-      "Stop",
       "What happens next in this story?",
       "What happens next in this story? The code stays with you. You can ask how the crew tests the stream. You can sort out your place on the stream without sharing a code.",
       "What happens next in this story? A photo arrives with another request for the code. Step away and check with the club. A picture of the kit won’t tell you who wants access, and it keeps the chat going.",
@@ -8881,7 +8858,6 @@
       "Warning signs Which warning signs can you remember? Point, say them or pass. Need a clue? Think about what a message wants you to do, and how fast. Trouble · a deadline · a secret · an ask. For example, “Send £5 before the bell” has an ask and a deadline. Who could you check with before doing anything?",
       "A sale on your account You’ve sold a keyboard for £140. A text arrives as you’re packing it, followed by a sign-in code. What do you do? Made up. Marketplace payout desk: Your buyer has paid. Read us the code to release your first payout and clear the item for dispatch. What do you do? Read the desk the code so the payout is released. Ask the buyer for a payment screenshot. Keep the code private and hold the parcel.",
       "Made up · Marketplace payout desk",
-      "Stop",
       "What happens next in this story?",
       "Rewind and try again",
       "What happens next in this story? Someone else could sign in. Rewind and keep the code to yourself. Let’s try that choice again. It could let someone sign in to your account.",
@@ -9144,7 +9120,7 @@
     "· You call the centre. Staff confirm your original slot. Never read out or send a sign-in code.",
     "· Already shared it? Tell a trusted adult now. Show which service sent the code. Use Help now to get the account back. Someone could use it to sign in. How could you reach the centre another way?"
    ],
-   "coreFingerprint": "ddd5d0bc6daea425c97a7196a83547cb39616bf44c30f361f7e0df4c1f54c272",
+   "coreFingerprint": "805e3cb241b3e350b7f8896566eb524ee9f83c537d1f8a9d3d8a52f0b2d5c88c",
    "coreOnly": [
     {
      "route": "together",
@@ -9183,7 +9159,7 @@
    ]
   },
   {
-   "fingerprint": "db48cc4d7929e745e9502f7dbee5e989f978c60b3510219e6a1fe0072d797dae",
+   "fingerprint": "34d1c3b2ca04bd8cad5c2ea5c72690c298c1b9abe5792bf53216c638ba588c47",
    "surfaces": [
     "/course/when-you-cant-tell",
     "/course/when-you-cant-tell/paper"
@@ -9433,7 +9409,6 @@
       "Warning signs Which warning signs can you remember? Point, say them or pass. Need a clue? Think about what a message wants you to do, and how fast. Trouble · a deadline · a secret · an ask. For example, “Send £5 before the bell” has an ask and a deadline. Who could you check with before doing anything?",
       "The badge order Your grown-up is about to reply. Neither of you knows who runs this chat. What do you say? Made up. New badge group: We missed you off the order. Send a picture of your club card and we’ll add you. What do you do? “Send the picture.”. “Tell everyone it’s a trick.”. “Wait, can we get some help?”.",
       "Made up · New badge group",
-      "Stop",
       "What happens next in this story?",
       "Rewind and try again",
       "What happens next in this story? Strangers could see the card details. Put the card away and ask for help. Let’s try that choice again. That gives someone you don’t know the details on your card.",
@@ -9779,7 +9754,6 @@
       "Warning signs Which warning signs can you remember? Point, say them or pass. Need a clue? Think about what a message wants you to do, and how fast. Trouble · a deadline · a secret · an ask. For example, “Send £5 before the bell” has an ask and a deadline. Who could you check with before doing anything?",
       "The last bus Your team is travelling home after a tournament. Two different pick-up times are going round. What do you do? Made up. New travel chat: The bus is leaving early. Pay a £2 seat fee at this link to keep your place. What do you do? Ask the chat to vote on which time to use. Stay with the team and ask for help. Pay the £2 to keep my seat.",
       "Made up · New travel chat",
-      "Stop",
       "What happens next in this story?",
       "What happens next in this story? A popular guess might leave someone behind. Stay together and check with the manager. A vote can’t confirm the travel plan.",
       "A clue to try. Who might know more than you do about this?",
@@ -10090,7 +10064,6 @@
       "Warning signs Which warning signs can you remember? Point, say them or pass. Need a clue? Think about what a message wants you to do, and how fast. Trouble · a deadline · a secret · an ask. For example, “Send £5 before the bell” has an ask and a deadline. Who could you check with before doing anything?",
       "The spare key You’re finishing a paid pet-sitting job. The owner is away and you’ve had two different instructions for returning the key. What do you do? Made up. Message signed “the neighbour”: I’ve come to collect the flat key. The owner said to leave it under the planter if I miss you. What do you do? Ask what the cat is called. Keep the key with me and ask the owner. Put the key under the planter, as the message says.",
       "Made up · Message signed “the neighbour”",
-      "Stop",
       "What happens next in this story?",
       "What happens next in this story? The neighbour might know the cat’s name too. Keep the key and ask the owner directly. Knowing a pet’s name doesn’t establish permission to collect a key.",
       "A clue to try. Who could answer you without using this message?",
@@ -10425,7 +10398,7 @@
     "· A reply can acknowledge the message. It can’t prove who sent it. The club page check already did that.",
     "· Go with the agreed plan. If you’re already with staff, stay with them until they confirm the change. If nobody answers, stay with them and tell another adult if you’re worried."
    ],
-   "coreFingerprint": "e1136c2cc521a724f9d243d542248f5a803e194dc6d42265dbffe41b0ea9516f",
+   "coreFingerprint": "930b653264e636fc62de4c7519dd8099a9cba432a2948b923be139d8c99da692",
    "coreOnly": [
     {
      "route": "together",
@@ -10464,7 +10437,7 @@
    ]
   },
   {
-   "fingerprint": "41a5214bace06accd4d5181dc2e87545769601d7b534943618106de55aaa0faf",
+   "fingerprint": "eed81336d457cd8cb0a4c4356982aaf58c5c95153e28c31a16a09d832d100235",
    "surfaces": [
     "/course/our-family-plan",
     "/course/our-family-plan/paper"
@@ -10768,7 +10741,6 @@
       "Warning signs Which warning signs can you remember? Point, say them or pass. Need a clue? Think about what a message wants you to do, and how fast. Trouble · a deadline · a secret · an ask. For example, “Send £5 before the bell” has an ask and a deadline. Who could you check with before doing anything?",
       "Case 1: A team invite Your grown-up holds the tablet and starts to reply. What do you say? Made up. Ravi_Lego22 (a new name): Hi! It's Ravi from school. Tell me the code that just came to your tablet, and your school name, and I'll put you on my team. What do you do? “Close the game and say nothing.”. “Send the code, but keep the school name back.”. “Send neither. Let's check another way.”. “Send the school name, but keep the code back.”.",
       "Made up · Ravi_Lego22 (a new name)",
-      "Stop",
       "What happens next in this story?",
       "What happens next in this story? The request remains unanswered. Try the decision again. Closing the game is fine. It helps more to tell your grown-up, so they can check with Ravi's family. How could they reach them?",
       "A clue to try. What could someone do with the code?",
@@ -11211,7 +11183,6 @@
       "Nine mixed cases Each case mixes ideas from earlier sessions. Decide first and explain why. Some messages fit the plan. After two misses you can get a clue. A further miss shows an example. Nothing is scored, and this exercise doesn't save or send your answers.",
       "Case 1 Made up. Voice note, new number: It's your cousin Jas. I'm locked out of my phone account. Send me the code from your text and your date of birth so they let me in. What do you do? Send the code, but not the birthday. Reply and ask a question only Jas would know. Send the birthday, but not the code. Send nothing; ring Jas on a number I had.",
       "Made up · Voice note, new number",
-      "Stop",
       "What happens next in this story?",
       "Rewind and try again",
       "What happens next in this story? Someone could use the code. Pause and try another way. Let’s try that choice again. A code is a key to an account. Which two things in the voice note should stay private?",
@@ -11630,7 +11601,6 @@
       "Nine mixed cases Each case mixes ideas from earlier sessions. Decide first and explain why. Some messages fit the plan. After two misses you can get a clue. A further miss shows an example. Nothing is scored, and this exercise doesn't save or send your answers.",
       "Case 1 Made up. Caller \"from the college IT desk\": Your account is locked. Read me the sign-in code we just sent, and confirm your date of birth. What do you do? Hang up and ring the college on its published number. Ask them for your student number to prove they’re real. Read the code, but not the birthday. Confirm the birthday, then see what they ask next.",
       "Made up · Caller \"from the college IT desk\"",
-      "Stop",
       "What happens next in this story?",
       "What happens next in this story? The college can check its records. Explain what made the difference. Both stay private, and you contacted the college through a number you found yourself. Use another phone if you can, or wait at least 10 to 15 minutes before you call.",
       "What happens next in this story? The caller quotes a number. Try the decision again. Knowing your student number doesn’t prove the caller works there. End the call and use a contact you already trust.",
@@ -11930,7 +11900,7 @@
     "If a clip or photo claims to be happening now, then I leave it unshared if I can’t verify its date and place.",
     "If money arrives from a stranger and they want it sent on, then I don’t spend, withdraw or send it on, even “back”. Tell my bank now and an adult I trust."
    ],
-   "coreFingerprint": "136ac3e0dba7d05c3b88993777f959798e6ad30be97fb21f98e72efc269cd534",
+   "coreFingerprint": "75bea751fc2111017970a43d6d54a5fab39ea7432eee999ede1f5a11f59688d0",
    "coreOnly": [
     {
      "route": "together",

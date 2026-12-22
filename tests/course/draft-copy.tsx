@@ -34,7 +34,7 @@ function variants(route: Route | typeof SAMPLE, steps: Step[]) {
         revealed onDraft={noop} onNext={noop} onPick={noop} onReveal={noop} />);
       nodes(body).forEach(t => copy.add(t));
       if (!option && step.kind === "choice" && step.message) {
-        nodes(render(<StepBody step={step} picked={null} draft={[]} revealed={false} phone={{onStop:noop}}
+        nodes(render(<StepBody step={step} picked={null} draft={[]} revealed={false} phone={{}}
           onDraft={noop} onNext={noop} onPick={noop} onReveal={noop} />)).forEach(t => copy.add(t));
       }
       if (option) {

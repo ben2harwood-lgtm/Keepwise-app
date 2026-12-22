@@ -98,7 +98,7 @@ export function ArrangeStep({ step, draft, change, feedback, check, onNext, next
         </ol>
       )}
       <div role="status">{feedback && <p className={styles.feedback}>{feedback.feedback}</p>}</div>
-      <div className={styles.actions}>
+      <div data-reply-row className={styles.actions}>
         <button type="button" className="button button-primary" disabled={!ready} onClick={submit}>
           {resolved ? nextLabel : step.kind === "order" ? "Check my order" : "Check my choices"}
         </button>

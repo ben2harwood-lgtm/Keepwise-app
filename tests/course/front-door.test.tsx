@@ -137,7 +137,9 @@ describe("optional course phone", () => {
     const frame = () => page.html().split('aria-labelledby="phone-practice"')[1]?.split("</section>")[0] ?? "";
     expect(frame()).toContain("Grandma (new phone)");
     expect(frame()).toContain('aria-label="What do you do?"');
-    expect(frame()).toContain(">Stop</button>");
+    // Stop sits with the controls above the phone, never inside it (child walk-through, 22 Dec 2026).
+    expect(frame()).not.toContain(">Stop</button>");
+    expect(page.html()).toContain(">Stop</button>");
     expect(page.html()).not.toMatch(/saved before today|code stays private/);
     page.click("Wait, leave the code alone");
     page.click("Continue");
