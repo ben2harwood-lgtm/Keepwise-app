@@ -18,7 +18,7 @@ export const GUIDE_LIST: Record<string, Listing> = {
   "apple-screen-time": { name: "iPhone and iPad", group: DEVICE, words: "apple screen time ios tablet parental controls time limits bedtime downtime block apps websites porn adult content family sharing" },
   "google-family-link": { name: "Android phone and tablet", group: DEVICE, words: "google family link screen time samsung pixel galaxy phones chromebook parental controls time limits bedtime downtime block apps websites porn adult content" },
   "broadband-router": { name: "Home Wi-Fi and router", group: DEVICE, words: "wifi broadband internet filter block websites porn adult content bt sky virgin talktalk" },
-  "windows-family-safety": { name: "Windows computer", group: DEVICE, words: "microsoft family safety pc computer laptop parental controls" },
+  "windows-family-safety": { name: "Windows computer", group: DEVICE, words: "microsoft family safety gaming pc computer laptop parental controls" },
   "mac-screen-time": { name: "Mac", group: DEVICE, words: "macbook macos imac apple computer laptop screen time" },
   "smart-speakers": { name: "Smart speakers", group: DEVICE, words: "alexa echo google home assistant" },
   smartwatches: { name: "Smartwatches", group: DEVICE, words: "apple watch smart watch kids" },
@@ -45,7 +45,7 @@ export const GUIDE_LIST: Record<string, Listing> = {
   roblox: { name: "Roblox", group: GAMES, words: "robux" },
   minecraft: { name: "Minecraft", group: GAMES },
   fortnite: { name: "Fortnite", group: GAMES, words: "fortnight epic games vbucks v-bucks" },
-  steam: { name: "Steam", group: GAMES, words: "pc games" },
+  steam: { name: "Steam", group: GAMES, words: "pc games gaming pc" },
   "ea-account": { name: "EA account settings", group: GAMES, words: "ea games fc fifa sims" },
   "ubisoft-connect": { name: "Ubisoft Connect account settings", group: GAMES, words: "ubisoft games" },
   "supercell-games": { name: "Supercell games", group: GAMES, words: "clash of clans clash royale brawl stars boom beach hay day" },
@@ -103,14 +103,21 @@ function nearly(a: string, b: string): boolean {
     (a[i] === b[i + 1] && a[i + 1] === b[i] && rest(a, i + 2) === rest(b, i + 2));
 }
 
+const CONTROLS = /\bparent(al)? controls?\b/;
+const MAKER = /^(apple|google|amazon|microsoft)$/;
+
 /** Words people add around a name: "tiktok app", "iphone 15 pro", "how to set up roblox". Dropped only if nothing matches. */
-const EXTRA = /^(\d+|a|an|the|my|our|for|on|in|to|how|set|up|setup|app|apps|game|games|guide|settings|pro|max|mini|plus|air|new|old|child|childs|son|sons|daughter|daughters)$/;
+const EXTRA = /^(\d+|a|an|the|my|our|for|on|in|to|how|set|up|setup|app|apps|game|games|guide|settings|pro|max|mini|plus|air|new|old|child|childs|son|sons|daughter|daughters|kid|kids|children|childrens|online|one|series|x|s|what|are|is|turn|get|find)$/;
 
 export function findGuides(slugs: readonly string[], query: string): string[] {
-  // "Roblox parental controls" means the Roblox guide. On its own, "parental controls" finds the phone settings.
-  const named = plain(query).replace(/\bparental controls?\b/, " ").trim();
-  const about = named && named !== plain(query).trim() ? search(slugs, named) : [];
-  return about.length ? about : search(slugs, query);
+  // "Roblox parental controls" means the Roblox guide. Without a name ("my kids parental controls"), or with only a
+  // maker's ("Apple parental controls"), it means the phone, tablet and computer settings.
+  const words = plain(query).split(" ").filter(Boolean);
+  const named = words.join(" ").replace(CONTROLS, " ").split(" ").filter(Boolean);
+  if (named.length === words.length) return search(slugs, query);
+  const names = named.filter((word) => !EXTRA.test(word));
+  if (names.every((word) => MAKER.test(word))) return search(slugs, [...names, "parental controls"].join(" "));
+  return search(slugs, named.join(" "));
 }
 
 function search(slugs: readonly string[], query: string): string[] {
@@ -140,7 +147,7 @@ function match(guides: readonly string[], query: string): string[] {
     .sort((a, b) => a.at - b.at || a.i - b.i).map(({ slug }) => slug);
   // Only when nothing matches, and only for longer words, so a slip never pushes a real match down.
   if (found.length || wanted.length < 6) return found;
-  return guides.filter((slug) => [squeezed(GUIDE_LIST[slug].name), ...plain(`${GUIDE_LIST[slug].name} ${GUIDE_LIST[slug].words ?? ""}`).split(" ")]
+  return slugs.filter((slug) => !MAKER_HELP[slug] && [squeezed(GUIDE_LIST[slug].name), ...plain(`${GUIDE_LIST[slug].name} ${GUIDE_LIST[slug].words ?? ""}`).split(" ")]
     .some((word) => word.length > 5 && nearly(wanted, word)));
 }
 
