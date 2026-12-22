@@ -26,13 +26,13 @@ const { outputFiles } = await build({
     import { SessionData, summaries } from "./components/course/SessionData";
     import { AcademyStatus, ActivityDone } from "./components/academy/AcademyProgress";
     import { PaperActivity } from "./components/academy/PaperActivity";
-    import { activityRoute, findActivity } from "./lib/academy/tracks";
+    import { TRACKS, activityRoute, findActivity, trackSummary } from "./lib/academy/tracks";
     import styles from "./components/academy/academy.module.css";
     const baseSchema = { lessonKeys: [], tools: [], practice: [], phoneStepKeys: [] };
     const { track, activity } = findActivity("11-12", "free-skins");
     const route = activityRoute(track, activity);
     createRoot(document.querySelector("#app")).render(<div className={styles.stack}>
-      <AcademyStatus baseSchema={baseSchema} />
+      <AcademyStatus baseSchema={baseSchema} tracks={TRACKS.map(trackSummary)} />
       <p className={styles.lede}>{activity.summary}</p>
       <SessionData id="activity-data" routes={[route]} />
       <SessionPlayer sessionId="academy-11-12-free-skins" routes={summaries([route])} paperHref="#on-paper" dataId="activity-data" />
