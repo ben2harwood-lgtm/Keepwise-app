@@ -39,13 +39,10 @@ const EVERYDAY: Record<string, string> = {
   "/guides/broadband-router": "porn adult content filter block website wifi",
   "/library/platforms/broadband-router": "porn adult content filter block website wifi",
   "/guides/ai-chatbots": "chatgpt gemini copilot character ai chatbot which ai",
-  // This week's steps
-  "/library/tools/household-plan": "plan next step to do list start where do i start worried this week steps",
   // Phone times
   "/library/tools/screen-routine": "bedtime sleep screen time limit evening downtime holiday night won't wont addicted hours turn off wifi phone times",
   // Our rules on paper
   "/library/tools/caregiver-sheet": "babysitter childminder nanny grandparent sitter carer carer sheet sleepover rules print rules on paper",
-  "/library/tools/family-agreement": "rules agreement promises",
   "/library/tools/new-app-decision": "new app",
   // The four existing pages that stay as they are
   "/library/practice": "practise practice conversation what do i say argument talk refuse scary nightmares upset",
@@ -130,7 +127,9 @@ export function buildSearchIndex({ manifest, guides, courses, tools, freeGuides 
   }
 
   for (const tool of tools) {
-    if (!SLUG.test(tool.id) || !legacyVisible(tool)) continue;
+    // A tool with no fields of its own only sends people on (app/library/tools/[slug]/page.tsx): its address redirects,
+    // and the page it leads to is listed under its own name.
+    if (!SLUG.test(tool.id) || !legacyVisible(tool) || !tool.fields) continue;
     const href = `/library/tools/${tool.id}`;
     if (launchPath(href)) entries.push({ id: `tool:${tool.id}`, kind: "tool", title: tool.title, href, terms: [tool.summary] });
   }

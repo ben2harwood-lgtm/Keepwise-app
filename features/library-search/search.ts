@@ -25,11 +25,13 @@ export type SearchResult = Omit<SearchEntry, "kind" | "terms" | "keywords"> & { 
 /**
  * Words a worried parent types, and the help that opens first for them (emergency-pages/child-picture draft, section 4,
  * and the placement plan's search words). Matched, never shown. Groups are in order: when two match, the earlier
- * one's pages come first. Something's happened is always second when it is open. Every group but spending ends with
- * Find official help. Links go to /emergency itself, never to an anchor on it.
- * No words for abuse at home yet: those searches find nothing and so show Find official help alone.
+ * one's pages come first. Something's happened is second when it is open (third for bullying and a hacked account,
+ * where Find official help is second). Every group but spending ends with Find official help. Links go to /emergency
+ * itself, never to an anchor on it. Abuse at home: see HOME_ADULT below.
  */
-type HelpGroup = { name: string; words: string; pages: readonly string[]; official?: false };
+type HelpGroup = { name: string; words: string; pages: readonly string[]; official?: false;
+  /** Find official help comes second, right after the group's guide, and Something's happened third (22 Dec). */
+  officialSecond?: true };
 const HAPPENED = SOMETHING_HAPPENED;
 const GROUPS: readonly HelpGroup[] = [
   { name: "threatened", pages: ["/emergency"],
@@ -40,7 +42,7 @@ const GROUPS: readonly HelpGroup[] = [
     words: "photo going round, picture going around, picture going round, photo going around, pic going round, video going round, shared, sharing, spreading, sent round, passed round, group chat, posted without permission" },
   { name: "deepfake", pages: ["/emergency", "/guides/deepfake-of-your-child"],
     words: "deepfake, deepfakes, fake picture, fake photo, fake video, ai picture, ai photo" },
-  { name: "bullying", pages: ["/guides/cyberbullying", HAPPENED],
+  { name: "bullying", pages: ["/guides/cyberbullying", HAPPENED], officialSecond: true,
     words: "bully, bullied, bullies, bullying, cyberbullying, cyberbullied, picked on, nasty messages, left out, embarrassing photo" },
   { name: "grooming", pages: ["/emergency"],
     words: "groomed, grooming, groomer, stranger, strangers, stranger messaging, older man, secret chat, wants to meet, meet, meeting, predator, paedophile, pedophile" },
@@ -48,7 +50,7 @@ const GROUPS: readonly HelpGroup[] = [
     words: "suicide, suicidal, self harm, selfharm, cutting, hurting themselves, overdose, wants to die" },
   { name: "scam", pages: ["/first-hour", HAPPENED],
     words: "scam, scams, scammed, scammer, scammers, scamming, fraud, fraudster, lost money, sent money, money sent, bank details, gave details, clicked link, clicked a link" },
-  { name: "hacked", pages: ["/guides/hacked-account-or-lost-phone", HAPPENED],
+  { name: "hacked", pages: ["/guides/hacked-account-or-lost-phone", HAPPENED], officialSecond: true,
     words: "hack, hacked, hacker, hacking, locked out, lost phone, stolen phone, phone stolen, phone lost, stolen, gave password" },
   { name: "worried", pages: ["/emergency"],
     words: "worried about child, being hurt, neglect, abuse, abused, police, childline, nspcc" },
@@ -67,12 +69,16 @@ const STOP = new Set(("a about after again all also am an and any are as at be b
   + "child children kid kids son sons daughter daughters girl girls boy boys teen teenager mum mom dad parent parents family "
   + "husband wife partner ok okay stop").split(" "));
 /**
- * Abuse at home has no approved help card yet, so no words lead to one. A harm word with "me" or an adult in the
- * home shows Find official help alone, never a list of tools.
+ * Abuse at home has no approved help card yet, so no words lead to one. A harm word with "me" or "us", or with an
+ * adult in the home (a parent, a partner, an ex, or just "he" or "she"), shows Find official help alone, never a list
+ * of tools. So do words for stalking and controlling behaviour on their own.
  */
-const HOME_ADULT = new Set("me husband wife partner boyfriend girlfriend ex stepdad stepfather stepmum stepmother".split(" "));
+const HOME_ADULT = new Set(("me us home husband wife partner boyfriend girlfriend ex he she dad daddy mum mummy mom mommy father mother "
+  + "stepdad stepfather stepmum stepmom stepmother").split(" "));
 const HOME_HARM = new Set(("hit hits hitting hurt hurts hurting beat beats beating kick kicks kicked punch punches punched slap slaps slapped "
-  + "scared scares scaring afraid frightened frightens frightening violent violence controlling threatens shouts").split(" "));
+  + "scared scares scaring afraid frightened frightens frightening violent violence controlling threatens threatening threatened "
+  + "shouts stalk stalks stalking stalked").split(" "));
+const HOME_ALONE = new Set(("stalk stalks stalking stalked stalker stalkers coercive coercion controlling domestic").split(" "));
 /** Too common to find a page on their own when other words are typed. */
 const COMMON = new Set(["phone", "phones", "video", "videos", "chat", "group", "online", "code", "app", "apps"]);
 /** Dropped from help phrases: "wants to die" is matched by "wants" and "die". */
@@ -153,6 +159,9 @@ function helpFor(readingsTyped: readonly string[][], entries: readonly SearchEnt
   // Something's happened is second whenever it is open, after the first page of the first group.
   const happened = ordered.findIndex(({ href }) => href === SOMETHING_HAPPENED);
   if (happened > 1) ordered.splice(1, 0, ...ordered.splice(happened, 1));
+  // For bullying and a hacked account or lost phone, Find official help is second, after the guide (22 Dec).
+  const second = ordered.findIndex(({ href }) => href === EMERGENCY.href);
+  if (matched[0].officialSecond && second > 1) ordered.splice(1, 0, ...ordered.splice(second, 1));
   return ordered.length || !official ? ordered : [EMERGENCY];
 }
 
@@ -163,6 +172,7 @@ function helpFor(readingsTyped: readonly string[][], entries: readonly SearchEnt
 export function searchLibrary(entries: readonly SearchEntry[], query: string, kind?: SearchKind): SearchResult[] {
   const typed = [...new Set(words(query.slice(0, MAX_QUERY_CHARS)))];
   if (!typed.length) return [];
+  if (typed.some((word) => HOME_ALONE.has(word))) return [EMERGENCY];
   if (typed.some((word) => HOME_ADULT.has(word)) && typed.some((word) => HOME_HARM.has(word))) return [EMERGENCY];
   const tokens = typed.filter((word) => !STOP.has(word)).slice(0, 12);
 

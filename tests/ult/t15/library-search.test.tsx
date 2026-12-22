@@ -35,7 +35,8 @@ describe("released local library index", () => {
     const courses = [{ id: "public-course", title: "Public course", summary: "Released course", toolId: "", sources: [],
       lessons: [lesson, { ...lesson, title: "Held lesson", visibility: "held" }] },
     { id: "hidden-course", title: "Hidden course", summary: "", toolId: "", sources: [], visibility: "held", lessons: [lesson] }];
-    const tools = [{ id: "legacy-tool", title: "Legacy tool", summary: "" },
+    // A tool with fields has a page of its own; one without only redirects and is left out.
+    const tools = [{ id: "legacy-tool", title: "Legacy tool", summary: "", fields: [] }, { id: "link-only", title: "Link only", summary: "" },
       { id: "withdrawn-tool", title: "Withdrawn tool", summary: "", status: "withdrawn" }];
     const result = buildSearchIndex({ manifest: records, guides, courses, tools }, (path) => !path.endsWith("/closed"));
     expect(result.map(({ title }) => title)).toEqual(["Visible guide", "Live lesson", "Legacy tool", "Public tool"]);
@@ -108,8 +109,15 @@ describe("Something's happened is listed only when it's open", () => {
     expect(JSON.stringify(index)).not.toContain(SOMETHING_HAPPENED);
   });
 
-  it.each(["bullying", "a photo of my daughter is going round", "hacked", "lost phone", "sent money"])("is second for %s, only when open", (query) => {
+  it.each(["a photo of my daughter is going round", "sent money"])("is second for %s, only when open", (query) => {
     expect(links(query, opened)[1]).toBe(SOMETHING_HAPPENED);
+    expect(links(query)).not.toContain(SOMETHING_HAPPENED);
+  });
+
+  // Bullying and a hacked account or lost phone: the guide, then Find official help, then Something's happened (22 Dec).
+  it.each(["bullying", "hacked", "lost phone"])("is third for %s, after Find official help, only when open", (query) => {
+    expect(links(query, opened)[1]).toBe("/emergency");
+    expect(links(query, opened)[2]).toBe(SOMETHING_HAPPENED);
     expect(links(query)).not.toContain(SOMETHING_HAPPENED);
   });
 });
@@ -133,15 +141,19 @@ describe("the placement plan's search phrases, on the real index", () => {
     ["dad scammed money", "/first-hour"],
     ["stolen phone", "/guides/hacked-account-or-lost-phone"],
     ["hacked", "/guides/hacked-account-or-lost-phone"],
-  ])("opens %s with %s, then Something's happened when it's open, with Find official help in reach", (query, first) => {
-    expect(links(query, opened).slice(0, 2)).toEqual([first, SOMETHING_HAPPENED]);
+  ])("opens %s with %s, with Find official help in reach", (query, first) => {
+    // Scams: the first hour, then Something's happened. Bullying, a hacked account or a lost phone: the guide, then
+    // Find official help (the emergency thread's order), then Something's happened.
+    const second = first === "/first-hour" ? SOMETHING_HAPPENED : "/emergency";
+    expect(links(query, opened).slice(0, 2)).toEqual([first, second]);
     expect(links(query)[0]).toBe(first);
     expect(links(query).slice(0, 3)).toContain("/emergency");
+    if (first !== "/first-hour") expect(links(query).slice(0, 2)).toEqual([first, "/emergency"]);
   });
 
   it.each(["my daughter is being bullied", "bullied group chat", "someone shared a picture of my son"])("keeps help ahead of everything for %s", (query) => {
     const help = links(query, opened);
-    expect(help.slice(0, 2)).toEqual(query.includes("being bullied") ? ["/guides/cyberbullying", SOMETHING_HAPPENED] : ["/emergency", SOMETHING_HAPPENED]);
+    expect(help.slice(0, 2)).toEqual(query.includes("being bullied") ? ["/guides/cyberbullying", "/emergency"] : ["/emergency", SOMETHING_HAPPENED]);
     expect(help.slice(0, 3)).toContain("/emergency");
   });
 
@@ -207,8 +219,23 @@ describe("the child-picture draft's search words", () => {
     expect(links("photo")).toContain("/guides/what-a-photo-gives-away");
   });
 
-  it.each(["husband hits me", "my partner is scaring me", "he hits me", "my boyfriend hurts me"])("shows only Find official help for %s", (query) => {
+  it.each(["husband hits me", "my partner is scaring me", "he hits me", "my boyfriend hurts me",
+    // 22 Dec: a parent, "he" or "she", an ex or a partner as the adult at home, "us" like "me", and stalking or controlling.
+    "dad hits us", "dad hits my son", "he hits us", "mum hits dad", "mom hits me", "my father beats us", "my mother hurts my daughter",
+    "she slaps us", "my stepdad hits me", "my girlfriend hits me", "my ex is stalking me", "coercive control", "my partner is controlling",
+    "he is threatening us", "she threatens me", "scared at home", "my ex stalks us", "stalker", "domestic abuse",
+  ])("shows only Find official help for %s", (query) => {
     expect(searchLibrary(opened, query)).toEqual([EMERGENCY]);
+    expect(searchLibrary(index, query)).toEqual([EMERGENCY]);
+  });
+
+  it.each(["my son is being bullied", "hacked"])("keeps Find official help in the top two for %s", (query) => {
+    expect(links(query, opened).slice(0, 2)).toContain("/emergency");
+    expect(links(query).slice(0, 2)).toContain("/emergency");
+  });
+
+  it("no longer names the old tool pages that now send people on", () => {
+    expect(JSON.stringify(index)).not.toMatch(/\/library\/tools\/(household-plan|family-agreement)"/);
   });
 
   it("links /emergency itself, never an anchor on it", () => {
