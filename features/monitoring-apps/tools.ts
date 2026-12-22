@@ -1,3 +1,4 @@
+import type { DeviceId } from "../../lib/household/catalogue";
 import type { CheckedSource } from "../_kit/checked";
 
 /**
@@ -51,6 +52,8 @@ export interface Tool {
   id: string;
   name: string;
   kind: string;
+  /** Devices on the family map that this tool comes with or is made for. */
+  devices: DeviceId[];
   needs: Record<NeedId, Answer>;
   /** What it doesn't show, or where it stops working. */
   misses: string[];
@@ -63,7 +66,7 @@ export interface Tool {
 
 export const tools: Tool[] = [
   {
-    id: "apple", name: "Apple Screen Time", kind: "Built in to iPhones, iPads and Macs",
+    id: "apple", name: "Apple Screen Time", kind: "Built in to iPhones, iPads and Macs", devices: ["iphone", "ipad", "mac"],
     needs: {
       time: { status: "yes", text: "Set limits for apps and for time on the device." },
       apps: { status: "yes", text: "Approve apps before they’re used." },
@@ -81,7 +84,7 @@ export const tools: Tool[] = [
     sources: ["mon-apple-screen-time", "mon-apple-communication", "mon-apple-location"],
   },
   {
-    id: "google", name: "Google Family Link", kind: "From Google, for Android phones, tablets and Chromebooks",
+    id: "google", name: "Google Family Link", kind: "From Google, for Android phones, tablets and Chromebooks", devices: ["android-phone", "chromebook"],
     needs: {
       time: { status: "part", text: "On supervised devices. Time limits don’t apply on an iPhone." },
       apps: { status: "part", text: "On supervised devices. App controls don’t apply on an iPhone." },
@@ -99,7 +102,7 @@ export const tools: Tool[] = [
     sources: ["mon-google-supervision", "mon-google-faq"],
   },
   {
-    id: "microsoft", name: "Microsoft Family Safety", kind: "From Microsoft, for Windows, Xbox and Android",
+    id: "microsoft", name: "Microsoft Family Safety", kind: "From Microsoft, for Windows, Xbox and Android", devices: ["windows", "xbox"],
     needs: {
       time: { status: "part", text: "For connected Windows, Xbox and Android devices. Phone limits only work on Android." },
       apps: { status: "part", text: "You repeat the steps for each app, each device and each child." },
@@ -117,7 +120,7 @@ export const tools: Tool[] = [
     sources: ["mon-ms-setup", "mon-ms-time", "mon-ms-block-apps", "mon-ms-activity"],
   },
   {
-    id: "qustodio", name: "Qustodio", kind: "A separate app, with free and paid plans",
+    id: "qustodio", name: "Qustodio", kind: "A separate app, with free and paid plans", devices: [],
     needs: {
       time: { status: "yes", text: "Daily limits and set times without screens." },
       apps: { status: "yes", text: "Block apps or limit time in them." },
@@ -136,7 +139,7 @@ export const tools: Tool[] = [
     sources: ["mon-qustodio-features", "mon-qustodio-android-messages", "mon-qustodio-ios-messages", "mon-qustodio-alerts", "mon-qustodio-child-view", "mon-qustodio-hide"],
   },
   {
-    id: "norton", name: "Norton Family", kind: "A separate, paid app",
+    id: "norton", name: "Norton Family", kind: "A separate, paid app", devices: [],
     needs: {
       time: { status: "yes", text: "On Windows, Android, iPhone and iPad." },
       apps: { status: "part", text: "On Android and Windows, not on iPhone or iPad." },
@@ -154,7 +157,7 @@ export const tools: Tool[] = [
     sources: ["mon-norton-uk", "mon-norton-features"],
   },
   {
-    id: "life360", name: "Life360", kind: "A location-sharing app for families, with free and paid plans",
+    id: "life360", name: "Life360", kind: "A location-sharing app for families, with free and paid plans", devices: [],
     needs: {
       time: { status: "none", text: "It’s for sharing location, not for limiting screen time." },
       apps: { status: "none", text: "We found nothing about blocking apps." },
@@ -172,6 +175,17 @@ export const tools: Tool[] = [
     start: { text: "Life360’s UK page", source: "mon-life360-uk" },
     sources: ["mon-life360-uk", "mon-life360-control", "mon-life360-sharing"],
   },
+];
+
+/** Our own set-up guides for the free controls, matched to devices on the family map. */
+export const SETUP_GUIDES: { href: string; label: string; devices: DeviceId[] }[] = [
+  { href: "/guides/first-iphone", label: "iPhone", devices: ["iphone"] },
+  { href: "/guides/first-android", label: "Android phone", devices: ["android-phone"] },
+  { href: "/guides/tablets", label: "iPad or Fire tablet", devices: ["ipad", "android-tablet"] },
+  { href: "/guides/windows-pc", label: "Windows laptop or PC", devices: ["windows"] },
+  { href: "/guides/mac-screen-time", label: "Mac", devices: ["mac"] },
+  { href: "/guides/chromebook", label: "Chromebook", devices: ["chromebook"] },
+  { href: "/guides/game-consoles", label: "Xbox, PlayStation or Switch", devices: ["xbox", "playstation", "switch"] },
 ];
 
 /** Apps a parent may come across that we haven't read up on. Named so nobody thinks we've judged them. */

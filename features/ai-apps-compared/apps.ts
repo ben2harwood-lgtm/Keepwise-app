@@ -37,7 +37,12 @@ export const sources = {
 export type SourceId = keyof typeof sources;
 
 export const STATUS_LABELS = { yes: "Yes", part: "Partly", none: "None found" } as const;
-export interface Answer { status: keyof typeof STATUS_LABELS; text: string }
+export interface Answer {
+  status: keyof typeof STATUS_LABELS;
+  text: string;
+  /** Replaces the one-word answer where that word alone would mislead. */
+  short?: string;
+}
 
 export interface AiApp {
   id: string;
@@ -63,7 +68,7 @@ export const apps: AiApp[] = [
     age: "13 and over. Under-18s need a parent’s permission.",
     link: { status: "yes", text: "You or your teen can send the invitation. Each teen can link to one parent. Either of you can unlink, and you’re told if your teen does." },
     limit: { status: "yes", text: "You can set quiet hours when ChatGPT won’t open, and turn off things like voice, memory and making images." },
-    alert: { status: "yes", text: "OpenAI may tell you in a few serious situations, such as signs of serious self-harm. It says this isn’t live monitoring and may not catch everything. In tests published in October 2026, Common Sense Media got no alerts on newly linked accounts, even when testers talked openly about suicide. Don’t rely on alerts alone." },
+    alert: { status: "part", short: "Yes, but don’t rely on it", text: "OpenAI may tell you in a few serious situations, such as signs of serious self-harm. It says this isn’t live monitoring and may not catch everything. In tests published in October 2026, Common Sense Media got no alerts on newly linked accounts, even when testers talked openly about suicide. Don’t rely on alerts alone." },
     know: [
       "You can’t read your teen’s chats or see what they’re doing in the app.",
       "OpenAI says it gives under-18s a teen version. It goes by the age they gave, an age check, or its own estimate of their age.",

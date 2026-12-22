@@ -1,21 +1,24 @@
 import { createHash } from "node:crypto";
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { capabilityId, parseCapabilityManifest } from "../../contracts/capability";
 import { parseSourceRecord } from "../../contracts/source";
 import { FRESH_DAYS, isStale, londonToday, type CheckedSource } from "../../features/_kit/checked";
+import { childrenUse } from "../../features/_kit/family-map";
 import { capabilityVisible } from "../../features/_shell/catalogue";
 import * as ai from "../../features/ai-apps-compared/apps";
 import { manifest as aiManifest } from "../../features/ai-apps-compared/manifest";
-import AiAppsCompared, { ageSummary } from "../../features/ai-apps-compared/ui/compare";
+import { AiAppsCompared, ageSummary } from "../../features/ai-apps-compared/ui/compare";
 import { manifest as cleanManifest } from "../../features/clean-up-whats-public/manifest";
 import * as clean from "../../features/clean-up-whats-public/routes";
 import CleanUp from "../../features/clean-up-whats-public/ui/steps";
 import { manifest as monitorManifest } from "../../features/monitoring-apps/manifest";
 import * as monitor from "../../features/monitoring-apps/tools";
-import MonitoringApps from "../../features/monitoring-apps/ui/guide";
+import { MonitoringApps } from "../../features/monitoring-apps/ui/guide";
+import { getMemberSchema } from "../../lib/member/content";
+import { emptyMember, type MemberState } from "../../lib/member/state";
 import { collectSources } from "../../scripts/sources/watch.mjs";
 
 const today = "2026-12-22";
@@ -80,6 +83,17 @@ describe("AI apps", () => {
     expect(ai.allowedAt("13-15").map(({ id }) => id)).toEqual(["chatgpt", "gemini", "copilot", "meta-ai", "my-ai", "grok"]);
     expect(ageSummary("16-17")).toBe("The companies’ rules allow ChatGPT, Gemini, Copilot, Meta AI, My AI, Character.AI and Grok at this age, but not Claude. Being allowed doesn’t mean it’s right for your child.");
   });
+  it("gives a parent of an under-13 one answer, with the apps behind a choice", () => {
+    const html = renderToStaticMarkup(<AiAppsCompared today={today} initialAge="under-13" />);
+    expect(html).toContain("At this age, none of these apps allow your child to have an account.");
+    expect(html.indexOf("What to do instead")).toBeLessThan(html.indexOf("Show the eight apps anyway"));
+    expect(html.indexOf("Show the eight apps anyway")).toBeLessThan(html.indexOf("<h3>ChatGPT</h3>"));
+    expect(html).not.toContain("Link a parent:");
+  });
+  it("never leaves a bare Yes beside ChatGPT's alerts", () => {
+    const card = guides[0].html.slice(guides[0].html.indexOf("<h3>ChatGPT</h3>"));
+    expect(card.slice(0, card.indexOf("</summary>"))).toContain("Yes, but don’t rely on it");
+  });
   it("marks apps that aren't allowed at the chosen age", () => {
     const html = renderToStaticMarkup(<AiAppsCompared today={today} initialAge="13-15" />);
     expect(html).toContain("Character.AI isn’t allowed at the age you chose.");
@@ -90,6 +104,37 @@ describe("AI apps", () => {
       expect(rating.date <= ai.checkedOn).toBe(true);
       expect(guides[0].html).toContain(ai.ratingUrl(rating.slug));
     }
+  });
+});
+
+describe("the family map", () => {
+  const map = {
+    version: 1, madeOn: "2026-12-01", shared: [], checkIns: [],
+    people: [
+      { id: "p1", role: "you", devices: ["windows"], apps: [], ai: ["claude"], account: "google", recovery: "self", checksWith: "unsure" },
+      { id: "p2", role: "child", ageBand: "13-14", bandOn: "2026-12-01", devices: ["android-phone"], apps: [], ai: ["grok", "my-ai"], account: "google", recovery: "p1", checksWith: "p1" },
+    ],
+  };
+  const state = (slice: unknown) => ({ ...emptyMember(getMemberSchema()), version: 2, slices: { "household-map": slice } }) as MemberState;
+  it("uses only what the children have, and ignores a record it can't read", () => {
+    expect(childrenUse(state(map))).toEqual({ ai: ["my-ai", "grok"], devices: ["android-phone"] });
+    expect(childrenUse(state({ ...map, people: map.people.slice(0, 1) }))).toBeNull();
+    expect(childrenUse(state({ broken: true }))).toBeNull();
+  });
+  it("puts the family's AI apps first", () => {
+    const html = renderToStaticMarkup(<AiAppsCompared today={today} used={["my-ai", "grok"]} />);
+    const at = (name: string) => html.indexOf(`<h3>${name}</h3>`);
+    expect(at("My AI")).toBeLessThan(at("Grok"));
+    expect(at("Grok")).toBeLessThan(at("ChatGPT"));
+    expect(html.split("On your family map").length).toBe(3);
+  });
+  it("puts the family's devices first in the monitoring guide", () => {
+    const html = renderToStaticMarkup(<MonitoringApps today={today} devices={["android-phone"]} />);
+    expect(html.indexOf('href="/guides/first-android')).toBeLessThan(html.indexOf('href="/guides/first-iphone'));
+    expect(html.indexOf("<h3>Google Family Link")).toBeLessThan(html.indexOf("<h3>Apple Screen Time"));
+  });
+  it("links only to set-up guides that exist", () => {
+    for (const { href } of monitor.SETUP_GUIDES) expect(existsSync(`content${href}.mdx`), href).toBe(true);
   });
 });
 
@@ -138,6 +183,11 @@ describe("cleaning up", () => {
   it("gives the age rule for Scotland and for the other nations", () => {
     expect(html).toContain("In Scotland, a child aged 12 or over");
     expect(html).toContain("In England, Wales and Northern Ireland, there’s no set age.");
+  });
+  it("repeats that ticks clear, and ends on the reminder", () => {
+    expect(html.match(/clear when you leave this page/g)).toHaveLength(2);
+    const dated = renderToStaticMarkup(<CleanUp today={today} initialSent="2026-12-01" />);
+    expect(dated.lastIndexOf("<button")).toBe(dated.lastIndexOf("<button", dated.indexOf("Add recheck date to calendar")));
   });
   it("sends and saves nothing", () => {
     for (const file of ["ui/steps.tsx", "ui/index.tsx", "routes.ts"]) {

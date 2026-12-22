@@ -31,7 +31,12 @@
 .card > summary::after { content: "Show details"; color: var(--kw-color-link); font-weight: 650; text-decoration: underline; text-underline-offset: 0.16em; }
 .card[open] > summary::after { content: "Hide details"; }
 .card > summary:focus-visible { outline: 2px solid var(--kw-color-focus); outline-offset: var(--kw-space-1); }
+.guide .card h2 { margin-block-start: 0; }
 .card h3 { margin: 0; font-size: var(--kw-text-title-3); line-height: var(--kw-leading-title); }
+.more > summary { min-height: 44px; padding-block: var(--kw-space-3); color: var(--kw-color-link); font-weight: 650; cursor: pointer; }
+.links { padding: 0; list-style: none; }
+.guide .links li { margin: 0; }
+.links a { display: inline-block; padding-block: var(--kw-space-2); font-weight: 650; }
 .chips { display: flex; flex-wrap: wrap; gap: var(--kw-space-1) var(--kw-space-4); }
 .card h4 { margin: var(--kw-space-4) 0 var(--kw-space-1); }
 .maker { margin: 0; color: var(--kw-color-text-muted); }
