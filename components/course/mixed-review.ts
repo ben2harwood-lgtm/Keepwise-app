@@ -1,4 +1,4 @@
-import { DETAILS_REPAIR, LOGIN_REPAIR, LOGIN_YOUNG, MONEY_YOUNG, MUM_CODE_REPAIR } from "./recovery";
+import { DETAILS_REPAIR, LOGIN_YOUNG, MONEY_YOUNG, MUM_CODE_REPAIR } from "./recovery";
 import { fine, hmm, ok, type Option, type Step } from "./types";
 
 // A risky choice is a rewind, not a "reasonable but incomplete" one.
@@ -72,7 +72,7 @@ const rounds: Record<number, Case[]> = {
   9: [
     // 8B.8
     scene("A game message", "Account warning", "Your account will close in an hour. Sign in through this link to appeal.",
-      retry("Follow the link before the hour is up", "The message would choose where you sign in. How do you usually open the game?", LOGIN_REPAIR),
+      retry("Follow the link before the hour is up", "The message would choose where you sign in. How do you usually open the game?", LOGIN_YOUNG),
       hmm("Ask a friend whether they got the same message", "A friend can’t tell you what your account says. Open the game the way you usually do, with an adult."),
       ok("Leave the link and open the game as usual", "You can look for a warning inside the game, with an adult, without using the link.")),
     // 1C.8

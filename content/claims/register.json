@@ -31986,6 +31986,22 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
+      "id": "CLM-349-001",
+      "wording": "Already read it out? Tell Mum now. On a device she trusts, she changes the password if she can still sign in, or starts account recovery if she can’t.",
+      "sources": [
+        "components/course/recovery.ts"
+      ],
+      "surfaces": [
+        "/course/[session]"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 22 Dec 2026 after the on-screen age-group review (SCR-116, SCR-117) rejected the mixed-review code rewinds for having no repair step. Exact wording as it appears in the source.",
+      "scope": "Course player, paper, speech or Help now wording (Astra advice review round 7 fixes). Compare with the active screen, accessible tree and speech before approval.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes."
+    },
+    {
       "id": "CLM-6247",
       "wording": "Already gave bank details? Call your bank now. Contact payroll on the usual work number straight away too. Ask where your wages are going. If that changed without your agreement, ask payroll to stop payment or contact its bank immediately if sent.",
       "sources": [

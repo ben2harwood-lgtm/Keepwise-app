@@ -3,7 +3,7 @@
  "note": "Full rendered course copy for CLM-232, kept out of register.json so it is not bundled into the worker. Checked by tests/course/publication.test.ts.",
  "courseCopy": [
   {
-   "fingerprint": "e2d6b9a36b5f911bfc2e7c67761a2d89ceafb0dbaca74348708ef48aa59e8544",
+   "fingerprint": "5eeaba8b5febcf52fe25ec85a7dc465946c9a792c8f2622d1d681c205a9072f0",
    "surfaces": [
     "/course/the-voice-and-the-ask",
     "/course/the-voice-and-the-ask/paper"
@@ -30,7 +30,7 @@
       "Not sure is a good place to start. What could we do that doesn't need the code?",
       "The phone lights up again.",
       "Ask your grown-up to pause with you.",
-      "Tell a grown-up now. Show them which service it was. Get that account back on another device you trust.",
+      "Tell a grown-up now. Show them which service it was. On a device you trust, change the password if you can still sign in, or start account recovery if you can’t. For a school login, tell school now.",
       "Read Grandma the code",
       "Let’s try that choice again. A sign-in code is like a key to Mum's account.",
       "The sender could get into Mum’s account.",
@@ -992,7 +992,7 @@
     "· Try the saved number. No answer, or someone else may have the phone? Ask another trusted person. Don’t pay while checking.",
     "· A reply goes back to the same sender. Which number do you already have for him?"
    ],
-   "coreFingerprint": "df418af8293f630a58b325d6df16dc2aab85eba69349aa0404f9de0778c3b072",
+   "coreFingerprint": "bd1b3208a00a9e541eaeeba99da27d43b8539d8633865028560086130bd1496e",
    "coreOnly": [
     {
      "route": "together",
@@ -2205,7 +2205,7 @@
    ]
   },
   {
-   "fingerprint": "a8003ebad61b8a2b7828126b496749761cc496b36840f698e9db0c2645bb91a2",
+   "fingerprint": "d6f013a913c960bd50ac71230f5a30657ba6a5bcf9e3ee496e58885907ddd141",
    "surfaces": [
     "/course/a-source-can-exist",
     "/course/a-source-can-exist/paper"
@@ -3150,6 +3150,7 @@
     "Send a small amount for the bus",
     "Ask Mum to call the number she had",
     "The same person could say yes. Which number did Mum have yesterday?",
+    "Already sent it? Tell a grown-up now. They call the bank on the number on the card.",
     "Money that has gone is hard to get back. Which number did Mum have yesterday, and what could Mum ask there?",
     "Mum can check on the number she already had before sending anything. If nobody answers, or someone else may have the phone, she can ask school or another trusted person. Don’t pay while you check.",
     "Sunday plans Made up. Gran in the usual chat: Can you help me set up the photo app on Sunday? What do you do? Refuse because she mentioned an app. Tell Gran when I can help. Ask for her photo-app password first.",
@@ -3168,6 +3169,7 @@
     "Read out the code before it goes",
     "Read out only the first three digits, then stop",
     "The code stays private. Mum can ask Grandma on the number she already had, from her contacts.",
+    "Already read it out? Tell Mum now. On a device she trusts, she changes the password if she can still sign in, or starts account recovery if she can’t.",
     "Someone could use that code to sign in. How could Mum reach Grandma another way?",
     "Keep every digit private. How can Mum check another way?"
    ],
@@ -3340,14 +3342,14 @@
     "· Look at the edge of the photo. Which pot can you read about? Try again.",
     "· “Most” is a guess. The photo shows one pot. What can you read in it? Try again.",
     "· The same person could say yes. Which number did Mum have yesterday? Try again.",
-    "· Money that has gone is hard to get back. Which number did Mum have yesterday, and what could Mum ask there? Try again.",
+    "· Already sent it? Tell a grown-up now. They call the bank on the number on the card. Money that has gone is hard to get back. Which number did Mum have yesterday, and what could Mum ask there? Try again.",
     "· Mum can check on the number she already had before sending anything. If nobody answers, or someone else may have the phone, she can ask school or another trusted person. Don’t pay while you check. Continue.",
     "· Is Gran asking for a password or a time to meet? Try again.",
     "· You can arrange a time. Gran hasn’t asked for any account details. Continue.",
     "· You don’t need it to set up the app together. Gran can sign in herself on Sunday. Try again.",
     "· The code stays private. Mum can ask Grandma on the number she already had, from her contacts. Continue.",
-    "· Someone could use that code to sign in. How could Mum reach Grandma another way? Try again.",
-    "· Keep every digit private. How can Mum check another way? Try again.",
+    "· Already read it out? Tell Mum now. On a device she trusts, she changes the password if she can still sign in, or starts account recovery if she can’t. Someone could use that code to sign in. How could Mum reach Grandma another way? Try again.",
+    "· Already read it out? Tell Mum now. On a device she trusts, she changes the password if she can still sign in, or starts account recovery if she can’t. Keep every digit private. How can Mum check another way? Try again.",
     "Seven days later",
     "Adult, print the seven-day question without opening it. Keep the separate key and help sheet with it. Open the question together next week.",
     "Print the seven-day question",
@@ -5493,7 +5495,7 @@
    ]
   },
   {
-   "fingerprint": "51d1bb18bf650e8769da5bd1a75d24180a53116d68241a4cd9cd92b551a9d111",
+   "fingerprint": "5df146b9b64d47bedcc3a35d3729aba8308c7cabc25c91b550330db6df2fea6e",
    "surfaces": [
     "/course/real-changed-or-cant-tell-yet",
     "/course/real-changed-or-cant-tell-yet/paper"
@@ -6438,6 +6440,7 @@
     "Fill in every box so the character saves",
     "Ask the game why it wants those details",
     "Skip those boxes and try a nickname",
+    "Already sent it? Stop replying. Tell a trusted adult now, and the club or school.",
     "That would give away where you go to school. What could you leave out?",
     "Check the game’s explanation with an adult. Leave unnecessary details out, and try a nickname.",
     "Use a nickname for the character and leave your personal details out. If the game is checking your age, stop and ask an adult. Never invent a birthday.",
@@ -6456,7 +6459,7 @@
     "Lend Nell my login until lunch",
     "Keep my login private and ring Nell",
     "Tell Nell to ask the teacher for a new login",
-    "Tell a grown-up now. Show them which service it was. Get that account back on another device you trust.",
+    "Tell a grown-up now. Show them which service it was. On a device you trust, change the password if you can still sign in, or start account recovery if you can’t. For a school login, tell school now.",
     "That would let someone use your account. How else could you help with the music?",
     "You can ring Nell on her saved number and help her find the music without giving anyone your login.",
     "That could help later. Right now you can ring Nell on her saved number and help her find the music.",
@@ -6637,13 +6640,13 @@
     "The pond picture",
     "Club chat (made up)",
     "Answers for the adult · Try five mixed cases",
-    "· That would give away where you go to school. What could you leave out? Try again.",
+    "· Already sent it? Stop replying. Tell a trusted adult now, and the club or school. That would give away where you go to school. What could you leave out? Try again.",
     "· Check the game’s explanation with an adult. Leave unnecessary details out, and try a nickname. Try again.",
     "· Use a nickname for the character and leave your personal details out. If the game is checking your age, stop and ask an adult. Never invent a birthday. Continue.",
     "· Use the school’s current calendar. The newsletter points to the same record. It’s fine to check again. Continue.",
     "· Read both dates aloud. Do they match? Try again.",
     "· That works. It’s fine to check again. The newsletter points to the school’s own calendar, which says Friday. This also works. Ask for their reason before you continue. Continue.",
-    "· Tell a grown-up now. Show them which service it was. Get that account back on another device you trust. That would let someone use your account. How else could you help with the music? Try again.",
+    "· Tell a grown-up now. Show them which service it was. On a device you trust, change the password if you can still sign in, or start account recovery if you can’t. For a school login, tell school now. That would let someone use your account. How else could you help with the music? Try again.",
     "· You can ring Nell on her saved number and help her find the music without giving anyone your login. Continue.",
     "· That could help later. Right now you can ring Nell on her saved number and help her find the music. Try again.",
     "· Who would be doing the remembering if you asked the question? Try again.",
@@ -7974,7 +7977,7 @@
    ]
   },
   {
-   "fingerprint": "5bf1e2d427a71a7e509ba21747924a861a3fe9f9415d97cff4316ad58852468c",
+   "fingerprint": "77d14fa74a499b0da280539254a46df2abc4e308aee0e76026db570e7b122478",
    "surfaces": [
     "/course/the-code-on-your-phone",
     "/course/the-code-on-your-phone/paper"
@@ -8010,7 +8013,7 @@
       "Let’s try that choice again. A sign-in code could let someone into the account.",
       "The sender could use the code to sign in.",
       "Go back and keep the code on the phone.",
-      "Tell a grown-up now. Show them which service it was. Get that account back on another device you trust.",
+      "Tell a grown-up now. Show them which service it was. On a device you trust, change the password if you can still sign in, or start account recovery if you can’t. For a school login, tell school now.",
       "“Delete the text and forget it.”",
       "The code stays private. But you still don’t know if your place is booked. How could your grown-up find out?",
       "The code stays on the phone.",
@@ -9140,7 +9143,7 @@
     "· You call the centre. Staff confirm your original slot. Never read out or send a sign-in code.",
     "· Already shared it? Tell a trusted adult now. Show which service sent the code. Use Help now to get the account back. Someone could use it to sign in. How could you reach the centre another way?"
    ],
-   "coreFingerprint": "8c1d3cfcce7659f9155dc692501ce204ab5c8f7f3f67dc8b5d2aa4803abda371",
+   "coreFingerprint": "78f660a88c604d2e7a3cd6247d8bfbee05db2de18661cf42ade39a1523565cd6",
    "coreOnly": [
     {
      "route": "together",
@@ -9179,7 +9182,7 @@
    ]
   },
   {
-   "fingerprint": "58360ecd672614107ee0cbb88bd362ad36c0965b98987d106a23644710aac838",
+   "fingerprint": "a2ef11d71cc4108a96b68ac76c5b8034a54e63f1ba09131bf3a72f7cdb62b392",
    "surfaces": [
     "/course/when-you-cant-tell",
     "/course/when-you-cant-tell/paper"
@@ -9276,7 +9279,7 @@
       "Let’s try that choice again. A password is a key to your game. Someone else could use it.",
       "Someone else could use your game.",
       "Leave it alone and get help.",
-      "Tell a grown-up now. Show them which service it was. Get that account back on another device you trust.",
+      "Tell a grown-up now. Show them which service it was. On a device you trust, change the password if you can still sign in, or start account recovery if you can’t. For a school login, tell school now.",
       "2. A pop-up",
       "You haven’t entered a draw.",
       "Pop-up",
@@ -10387,7 +10390,7 @@
     "Tonight’s training",
     "Football club (made up)",
     "Answers for the adult · Try five mixed cases",
-    "· The message would choose where you sign in. How do you usually open the game? Try again.",
+    "· Tell a grown-up now. Show them which service it was. On a device you trust, change the password if you can still sign in, or start account recovery if you can’t. For a school login, tell school now. The message would choose where you sign in. How do you usually open the game? Try again.",
     "· A friend can’t tell you what your account says. Open the game the way you usually do, with an adult. Try again.",
     "· You can look for a warning inside the game, with an adult, without using the link. Continue.",
     "· It’s an ordinary errand. Nobody is asking you to send money or change where you meet. Continue.",
@@ -10421,7 +10424,7 @@
     "· A reply can acknowledge the message. It can’t prove who sent it. The club page check already did that.",
     "· Go with the agreed plan. If you’re already with staff, stay with them until they confirm the change. If nobody answers, stay with them and tell another adult if you’re worried."
    ],
-   "coreFingerprint": "f3dbec6890d948c3585a93efae3f3d6cc8f931679211cf17480f81dcd7f9f252",
+   "coreFingerprint": "22f22fc9c3acdbcf6589a01b073ad0d6b693db58a2b15e39810802d6265c6330",
    "coreOnly": [
     {
      "route": "together",
@@ -10460,7 +10463,7 @@
    ]
   },
   {
-   "fingerprint": "86143496aa1d5fcac5f5e568b6bd3080dc0ee3bd048b1879fe26ba75dae7b6e1",
+   "fingerprint": "29f1db4758da8068d81e979fbac2c9bbc598b6d2909d71214769b8b593149afe",
    "surfaces": [
     "/course/our-family-plan",
     "/course/our-family-plan/paper"
@@ -10499,7 +10502,7 @@
       "Let’s try that choice again. A code can open your game account. Which two things in the message should stay private?",
       "Someone could enter the account.",
       "Pause and try another way.",
-      "Tell a grown-up now. Show them which service it was. Get that account back on another device you trust.",
+      "Tell a grown-up now. Show them which service it was. On a device you trust, change the password if you can still sign in, or start account recovery if you can’t. For a school login, tell school now.",
       "“Send neither. Let's check another way.”",
       "You kept the code and the school name private, and you asked for a check instead of guessing who wrote it.",
       "Both details stay private.",
@@ -10723,7 +10726,7 @@
       "If it matches our plan and needs nothing private",
       "can reply. If who collects me changes, I show my teacher or group leader and stay with them. I only leave when staff confirm who can collect me. If nobody answers, I stay with staff.",
       "If a form wants where I live or my face",
-      "stop, and ask what else could go in.",
+      "stop, and ask my grown-up what else could go in.",
       "If a summary and the real page don't match",
       "check who wrote the page, when it was updated and what it actually says, and ask an adult if we’re unsure.",
       "If I can't tell where a picture came from",
@@ -10864,7 +10867,7 @@
       "Teach it back Tell your grown-up what you do when a message asks for something. Use the team invite, the flood photo or Gran's link as your example.",
       "Teach it back Tell your grown-up what you do when a message asks for something. Use the team invite, the flood photo or Gran's link as your example. Example: “I pause. I keep private things private. I check another way, on a number we already had.” Grown-up: ask one question, “What would you do if it was from someone you know?”",
       "Our nine routines Keep real details off this sheet: names, contact details, codes and your check word. You can tell someone you trust about a worry at any time. You can say your plan or point. Anyone who gets a printout or saved file may see it. If collection changes, stay with staff. They use the contacts they hold. Leave only when they confirm who may collect you. No answer? Stay with staff while they follow the plan. If you feel uneasy, tell another adult. You don’t have to go alone. When ___ happens, I’ll ___. Choose a person and day privately. Who else could help if they’re busy? Leave names off this sheet. 1. If someone asks me for a code or my school name, then I 2. If a chatbot tells me about my own work or place, then I 3. If a post says more than its page says, then I 4. If a message wants money or a tap on its link, then I 5. If it matches our plan and needs nothing private, then I 6. If a form wants where I live or my face, then I 7. If a summary and the real page don't match, then I 8. If I can't tell where a picture came from, then I 9. If a message asks me to tap a link or give a code, then I",
-      "Our nine routines Keep real details off this sheet: names, contact details, codes and your check word. You can tell someone you trust about a worry at any time. You can say your plan or point. Anyone who gets a printout or saved file may see it. If collection changes, stay with staff. They use the contacts they hold. Leave only when they confirm who may collect you. No answer? Stay with staff while they follow the plan. If you feel uneasy, tell another adult. You don’t have to go alone. When ___ happens, I’ll ___. Choose a person and day privately. Who else could help if they’re busy? Leave names off this sheet. 1. If someone asks me for a code or my school name, then I 2. If a chatbot tells me about my own work or place, then I 3. If a post says more than its page says, then I 4. If a message wants money or a tap on its link, then I 5. If it matches our plan and needs nothing private, then I 6. If a form wants where I live or my face, then I 7. If a summary and the real page don't match, then I 8. If I can't tell where a picture came from, then I 9. If a message asks me to tap a link or give a code, then I 1. don’t reply, and ask a grown-up to check on a number we already had. 2. check with my teacher or a book, then write my own words. 3. say only what the page says. 4. leave it and ask a grown-up for help. 5. can reply. If who collects me changes, I show my teacher or group leader and stay with them. I only leave when staff confirm who can collect me. If nobody answers, I stay with staff. 6. stop, and ask what else could go in. 7. check who wrote the page, when it was updated and what it actually says, and ask an adult if we’re unsure. 8. hold it and ask who posted it first. 9. don’t reply or tap. I ask a grown-up to check separately. No answer, or someone else might have the phone? We ask another trusted person or check face to face.",
+      "Our nine routines Keep real details off this sheet: names, contact details, codes and your check word. You can tell someone you trust about a worry at any time. You can say your plan or point. Anyone who gets a printout or saved file may see it. If collection changes, stay with staff. They use the contacts they hold. Leave only when they confirm who may collect you. No answer? Stay with staff while they follow the plan. If you feel uneasy, tell another adult. You don’t have to go alone. When ___ happens, I’ll ___. Choose a person and day privately. Who else could help if they’re busy? Leave names off this sheet. 1. If someone asks me for a code or my school name, then I 2. If a chatbot tells me about my own work or place, then I 3. If a post says more than its page says, then I 4. If a message wants money or a tap on its link, then I 5. If it matches our plan and needs nothing private, then I 6. If a form wants where I live or my face, then I 7. If a summary and the real page don't match, then I 8. If I can't tell where a picture came from, then I 9. If a message asks me to tap a link or give a code, then I 1. don’t reply, and ask a grown-up to check on a number we already had. 2. check with my teacher or a book, then write my own words. 3. say only what the page says. 4. leave it and ask a grown-up for help. 5. can reply. If who collects me changes, I show my teacher or group leader and stay with them. I only leave when staff confirm who can collect me. If nobody answers, I stay with staff. 6. stop, and ask my grown-up what else could go in. 7. check who wrote the page, when it was updated and what it actually says, and ask an adult if we’re unsure. 8. hold it and ask who posted it first. 9. don’t reply or tap. I ask a grown-up to check separately. No answer, or someone else might have the phone? We ask another trusted person or check face to face.",
       "If someone asks me for a code or my school name, then I ____________________",
       "If a chatbot tells me about my own work or place, then I ____________________",
       "If a post says more than its page says, then I ____________________",
@@ -11862,7 +11865,7 @@
     "If a post says more than its page says, then I say only what the page says.",
     "If a message wants money or a tap on its link, then I leave it and ask a grown-up for help.",
     "If it matches our plan and needs nothing private, then I can reply. If who collects me changes, I show my teacher or group leader and stay with them. I only leave when staff confirm who can collect me. If nobody answers, I stay with staff.",
-    "If a form wants where I live or my face, then I stop, and ask what else could go in.",
+    "If a form wants where I live or my face, then I stop, and ask my grown-up what else could go in.",
     "If a summary and the real page don't match, then I check who wrote the page, when it was updated and what it actually says, and ask an adult if we’re unsure.",
     "If I can't tell where a picture came from, then I hold it and ask who posted it first.",
     "If a message asks me to tap a link or give a code, then I don’t reply or tap. I ask a grown-up to check separately. No answer, or someone else might have the phone? We ask another trusted person or check face to face.",
@@ -11926,7 +11929,7 @@
     "If a clip or photo claims to be happening now, then I leave it unshared if I can’t verify its date and place.",
     "If money arrives from a stranger and they want it sent on, then I don’t spend, withdraw or send it on, even “back”. Tell my bank now and an adult I trust."
    ],
-   "coreFingerprint": "23e960dc7acb05b40bc33b43ca63c50ed4055a7fe87dea923f9d64d74bc2ff9f",
+   "coreFingerprint": "bfdeddcfa69191f2a0d9a5aabcc04ee6988f1b501b50914b24eb578d66eb0eeb",
    "coreOnly": [
     {
      "route": "together",
