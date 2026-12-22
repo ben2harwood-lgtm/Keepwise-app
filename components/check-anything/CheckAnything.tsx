@@ -614,6 +614,9 @@ export function SextortionRoutes() {
       <ul className={styles.report} data-sextortion-routes>
         <li><strong>If anyone is in immediate danger or someone is threatening violence, call <a href="tel:999">999</a> now.</strong></li>
         <li>If there is no immediate danger, report the blackmail to police on <a href="tel:101">101</a> now. You can report the threat even if you have never seen the image.</li>
+      </ul>
+      <h4 className={styles.h3} data-sextortion-under-18>If the person pictured is under 18</h4>
+      <ul className={styles.report}>
         <li><strong>Stop all contact. Don&apos;t pay.</strong> Do not save, screenshot, copy, download, forward, or ask a child to resend a nude or sexual image of an under-18. Tell a trusted adult and use the routes below.</li>
         <li>For suspected online child sexual abuse or grooming, you can also report to <a href="https://www.ceop.police.uk/ceop-reporting/">CEOP</a>. Paying tends to invite more demands. It is not the child&apos;s fault.</li>
         <li><a href="https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/">Report Remove</a> (Childline + Internet Watch Foundation) can help under-18s remove a sexual image or video of themselves that is online.</li>

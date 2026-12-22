@@ -25907,6 +25907,18 @@
       "approvedBy": "Ben",
       "approvedOn": "2026-12-21",
       "withdrawWhen": "The page, official guidance or service availability changes."
+    },
+    {
+      "id": "CLM-FOLLOWUP-002",
+      "wording": "If the person pictured is under 18",
+      "sources": ["components/check-anything/CheckAnything.tsx"],
+      "surfaces": ["/library/check"],
+      "kind": "boundary",
+      "evidence": "Layout heading in the checker's sextortion result, so the child-only steps (trusted adult, CEOP, Report Remove, Take It Down) show only under it and 999 and 101 stay first for everyone. Asked for after Gemini's checker-lines review (22 Dec 2026, SX-3 and SX-6).",
+      "scope": "Heading only. Says nothing beyond who the steps under it are for.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The sextortion result's layout or routes change."
     }
   ]
 }
