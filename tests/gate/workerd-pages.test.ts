@@ -1,5 +1,6 @@
 // The workerd gate (scripts/gate/workerd-pages.mjs) runs on the Worker bundle in the Cloudflare bundle workflow.
 // These check its page list, its member text and its leak check without a build.
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { leaks, memberPages, memberText } from "../../scripts/gate/workerd-pages.mjs";
 import contentDocs from "../../lib/content.generated.mjs";
@@ -32,5 +33,14 @@ describe("workerd gate", () => {
     for (const page of [redirect, notFound, payload]) expect(leaks(page, { markers })).toEqual([expect.stringContaining("shows member text")]);
     expect(leaks({ html: "<p>Sign in</p>", heading: "Your family dashboard" }, { markers })).toEqual(["shows the member dashboard"]);
     expect(leaks({ html: "<p>Sign in</p>", heading: "Sign in" }, { markers })).toEqual([]);
+  });
+
+  it("runs the leak check on every non-member response, not only those answering 200", () => {
+    const source = readFileSync("scripts/gate/workerd-pages.mjs", "utf8");
+    const call = source.indexOf("for (const problem of leaks(page");
+    expect(call).toBeGreaterThan(0);
+    const branch = source.slice(source.lastIndexOf("} else", call), call);
+    expect(branch).toMatch(/^\} else \{/);
+    expect(branch).not.toMatch(/outcome/);
   });
 });

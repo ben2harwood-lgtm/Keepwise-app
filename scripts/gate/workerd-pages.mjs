@@ -11,10 +11,14 @@
  *
  * Three visitors open the member pages on the launch list (scripts/gate/config.json `member.routes`, the same pages the
  * gate's made-up member checks), every course, tool, practice and app guide page, every member tool (/library/x) the
- * build registered, and the member pages those link to:
+ * build registered, and the member pages those link to. On a build that serves them (LAUNCH_ALL=1), they also open the
+ * age-band, playbook and module pages and the conversation library:
  *  - a paid member: every page answers 200 with its own heading and, on a detail page, its own text;
  *  - a signed-in adult with no membership, and a signed-out visitor: whatever each page does (a redirect, the locked
- *    library, its own public copy), it shows no member text and nobody's dashboard.
+ *    library, its own public copy, not found or an error), the whole response body, the RSC payload included, is
+ *    searched, and it shows no member text and nobody's dashboard.
+ * Member text means course, tool, practice and app guide wording plus the opening lines of every legacy library
+ * article the Worker holds (age-band packs, playbooks, modules, conversations and the what's-changing note).
  * Any page that errors fails, for every visitor: a 5xx, Next's error boundary, or an error in the Worker's log (a file
  * read, or code built from a string).
  * It also checks that no file anyone can fetch (the static assets and the prerendered page cache) holds any of that
