@@ -26,5 +26,5 @@ export const manifest = {
   release: "dark",
   dependencies: [],
   supportOwner: "Household programme",
-  searchTerms: ["ChatGPT", "Gemini", "Copilot", "Meta AI", "My AI", "Character.AI", "Grok", "Claude", "chatbot", "AI companion", "parental controls"],
+  searchTerms: ["ChatGPT", "Gemini", "Copilot", "Meta AI", "My AI", "Character.AI", "Grok", "Claude", "chatbot", "which AI", "AI companion", "parental controls"],
 } satisfies CapabilityManifest;

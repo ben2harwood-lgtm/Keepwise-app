@@ -30,7 +30,7 @@ export function MonitoringApps({ today, initialNeed = null, devices = [] }: { to
 
   return <div ref={root} className={styles.guide}>
     <p className={styles.summary}>No app shows you everything, and none replaces your child being able to come to you. The controls already on the phone are free, so start there.</p>
-    <div className="no-print">
+    <div id="set-up-guides" className="no-print">
     <p>{matched ? "These set-up guides match your household map:" : "Our guides show you how to set them up:"}</p>
     <GuideLinks guides={first} />
     <details className={styles.more}><summary>Set-up guides for other devices</summary><GuideLinks guides={SETUP_GUIDES.filter((guide) => !first.includes(guide))} /></details>
@@ -85,6 +85,7 @@ export function MonitoringApps({ today, initialNeed = null, devices = [] }: { to
     <ul>{BEFORE_YOU_PAY.map((text) => <li key={text}>{text}</li>)}</ul>
 
     <p className={styles.urgent}>If you’re here because something has already happened, or your child may be in danger, <a href="/emergency">see who can help now</a>. An app won’t be quick enough.</p>
+    <p className={`${styles.summary} no-print`}>Next: <a href="#set-up-guides">set up the free controls on your child’s device</a>.</p>
     <div className={`${styles.actions} no-print`}>
       <button type="button" className="button button-secondary" style={memberButton} onClick={() => printOpen(root.current)}>Print this guide</button>
     </div>
