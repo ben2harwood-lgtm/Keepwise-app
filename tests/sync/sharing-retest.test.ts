@@ -9,7 +9,7 @@ import { readMember, updateMember } from "../../lib/member/browser";
 import { getMemberSchema } from "../../lib/member/content";
 import { PROGRAMMES_SLICE } from "../../lib/programmes/state";
 import {
-  approveDevice, codeFor, confirmJoin, contents, joinHousehold, loadDevice, markClearedHere,
+  approveDevice, codeFor, confirmJoin, contents, forgetDevice, joinHousehold, loadDevice, markClearedHere, removeFromHousehold,
   peekNow, readContents, setViewer, startHousehold, syncNow, updateDevice, type Member,
 } from "../../lib/sync/client";
 import { openRecord, sealRecord } from "../../lib/sync/crypto";
@@ -213,7 +213,7 @@ it("a second device needs approval and matching digits before replacing its priv
   api.mockClear().mockImplementation(() => Response.json(active));
   await expect(syncNow(schema)).resolves.toEqual({ kind: "confirm", check });
   const wrong = (check[0] === "0" ? "1" : "0") + check.slice(1);
-  await expect(confirmJoin(wrong)).rejects.toThrow("request_changed");
+  await expect(confirmJoin(wrong)).rejects.toThrow("join_check_failed");
   expect((await loadDevice())?.key).toBeUndefined();
   expect(slices()).toEqual(before);
 
@@ -227,4 +227,51 @@ it("a second device needs approval and matching digits before replacing its priv
   await setViewer(null);
   expect(await loadDevice()).toMatchObject({ viewer: null, viewerChosen: true });
   expect(api.mock.calls.map(([request]) => request)).toEqual(Array(4).fill({ action: "state", device: id }));
+});
+
+/**
+ * Every call that grants or removes access (approve, remove) says only what happened (Gemini, 22 Dec round 5):
+ * a reply that doesn't say ok is "couldn't confirm", a request already granted gives its digits again, and a refusal
+ * found before sending says nothing went ahead.
+ */
+it("approving and removing never claim nothing happened when it may have", async () => {
+  const { state, device, roster } = await start();
+  const joiner = await (async () => { const { makeDeviceKeys } = await import("../../lib/sync/crypto"); return makeDeviceKeys(); })();
+  const id = crypto.randomUUID();
+  const pending: Member = { ...state.devices[0], id, publicKey: joiner.publicKey, status: "pending", mine: false, adultId: "b".repeat(32) };
+  const sent = () => api.mock.calls.map(([request]) => request.action);
+
+  // A reply without ok: the approval may be stored, so "couldn't confirm", never "didn't approve it".
+  api.mockReturnValueOnce(Response.json({ ...state, devices: [...state.devices, pending] })).mockReturnValueOnce(Response.json({}));
+  await expect(approveDevice(pending)).rejects.toThrow("sync_unavailable");
+
+  // Asked again: the server lists the browser as approved and the household's own list has it, so the digits are given
+  // again and nothing more is sent.
+  const me = (await loadDevice())!;
+  const sealed = await sealRecord(me.key!, contents({ map: me.base!.map, marks: me.base!.marks }, [...roster, { d: id, k: joiner.publicKey }]),
+    { household: state.household, epoch: 1, version: 2 });
+  api.mockClear().mockReturnValueOnce(Response.json({ ...state, version: 2, iv: sealed.iv, ciphertext: sealed.ct,
+    devices: [...state.devices, { ...pending, status: "active" }] }));
+  await expect(approveDevice(pending)).resolves.toMatch(/^\d{4} \d{4}$/);
+  expect(sent()).toEqual(["state"]);
+
+  // Gone and never approved (declined or withdrawn): this browser didn't approve it, and nothing is sent.
+  api.mockClear().mockReturnValueOnce(Response.json(state));
+  await expect(approveDevice(pending)).rejects.toThrow("request_changed");
+  expect(sent()).toEqual(["state"]);
+
+  // This browser is no longer in the household, or the server names another household: nothing is sent.
+  api.mockClear().mockReturnValue(Response.json({ status: "none" }));
+  await expect(approveDevice(pending)).rejects.toThrow("removed_here");
+  await expect(removeFromHousehold({ devices: [id] })).rejects.toThrow("removed_here");
+  expect(sent()).toEqual(["state", "state"]);
+  api.mockClear().mockReturnValue(Response.json({ ...state, household: crypto.randomUUID() }));
+  await expect(approveDevice(pending)).rejects.toThrow("wrong_household");
+  expect(sent()).toEqual(["state"]);
+
+  // The server approves, then sharing stops on this browser before it records that: said as that, not "didn't finish".
+  api.mockReset().mockReturnValueOnce(Response.json({ ...state, devices: [...state.devices, pending] }))
+    .mockImplementationOnce((async () => { await forgetDevice(); return Response.json({ ok: true, version: 2 }); }) as never);
+  await expect(approveDevice(pending)).rejects.toThrow("changed_then_stopped");
+  expect(device).toBeTruthy();
 });

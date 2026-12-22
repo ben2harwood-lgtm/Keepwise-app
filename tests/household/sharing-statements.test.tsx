@@ -105,17 +105,22 @@ describe("household page, other screens and messages", () => {
 
 describe("the sync line (shown only while sharing is live)", () => {
   const sync = read("components/sync/HouseholdSync.tsx");
-  it("S1 a stop in another tab, a paused server or an unreadable plan never says “sharing is still on”", () => {
-    expect(sync).toContain('not_sharing: "Sharing was stopped on this browser, or was being stopped, while this ran, so it didn’t finish. Check the Sharing page. "');
-    expect(sync).not.toContain("Sharing was stopped on this browser, so nothing was sent");
-    expect(sync).toContain('sync_paused: "Household sharing isn’t on right now. Your changes are kept in this browser. "');
-    expect(sync).toContain('record_rejected: "The shared plan couldn’t be read here, so this browser didn’t use it.');
+  it("S1 a stop in another tab, a paused server or an unreadable plan never says “sharing is still on”", async () => {
+    const { householdLine } = await import("../../lib/sync/problems");
+    expect(householdLine("not_sharing")).toBe("Sharing was stopped on this browser, or was being stopped, while this ran, so it didn’t finish. Check the Sharing page. ");
+    expect(householdLine("sync_paused")).toBe("Household sharing isn’t on right now. Your changes are kept in this browser. ");
+    expect(householdLine("record_rejected")).toContain("The shared plan couldn’t be read here, so this browser didn’t use it.");
+    // A stop in another window: the line looks at this browser again instead of saying a sync failed.
+    expect(sync).toContain('code === "not_sharing" && !(await loadDevice()');
+    expect(sync).toContain("new BroadcastChannel(RECORD_CHANNEL)");
   });
-  it("S2 held child details while their list isn't shown: no network claim", () => {
-    expect(sync).toContain(': failed === "new_details" ? DETAILS_UNLISTED');
+  it("S2 held child details while their list isn't shown: no network claim", async () => {
+    const { householdLine } = await import("../../lib/sync/problems");
+    expect(householdLine("new_details")).toBe("Some child details on this browser can’t be shared yet, so this browser holds them back. Your changes are kept in this browser. ");
   });
-  it("S3 anything else: promises only to try", () => {
-    expect(sync).toContain("Couldn’t reach the shared plan just now. Your changes are kept in this browser. If this browser is still sharing, it will try to send them next time.");
+  it("S3 anything else: promises only to try", async () => {
+    const { householdLine } = await import("../../lib/sync/problems");
+    expect(householdLine("something_new")).toBe("Couldn’t reach the shared plan just now. Your changes are kept in this browser. If this browser is still sharing, it will try to send them next time. ");
     expect(sync).not.toContain("Sharing is still on: your changes are kept here and will be sent next time.");
   });
 });

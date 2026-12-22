@@ -375,7 +375,7 @@ describe("a plan cleared while this browser shares", () => {
       else store.set("keepwise:sync-stop", "other-tab");
       return activeState(sealed);
     });
-    await expect(peekNow()).rejects.toThrow("cleared_here");
+    await expect(peekNow()).rejects.toThrow(change === "clear" ? "cleared_here" : "not_sharing");
   });
 
   const legacy = untaggedStart({ adults: [], children: ["11-12"], older: [] }, "2026-12-09");
@@ -798,8 +798,8 @@ describe("a plan cleared while this browser shares", () => {
     const starting = startHousehold(schema, false);
     // The other tab finds no sharing record yet, so it clears the plan as private (and marks the clear).
     updateMember(schema, (m) => (m.version === 2 ? { ...m, slices: {} } : m));
-    store.set("keepwise:sync-stop", "other-tab");
-    await expect(starting).rejects.toThrow("cleared_here");
+    store.set("keepwise:sync-stop", "clear:other-tab");
+    await expect(starting).rejects.toThrow("cleared_meanwhile");
     expect(fetchSpy).not.toHaveBeenCalled();
     expect(await loadDevice()).toBeUndefined();
   });
@@ -813,10 +813,10 @@ describe("a plan cleared while this browser shares", () => {
       const action = JSON.parse(init?.body ?? "{}").action; sent.push(action);
       if (action === "leave") return new Response(JSON.stringify({ ok: true }), { status: 200 });
       updateMember(schema, (m) => (m.version === 2 ? { ...m, slices: {} } : m)); // cleared in another tab meanwhile
-      store.set("keepwise:sync-stop", "other-tab");
+      store.set("keepwise:sync-stop", "clear:other-tab");
       return new Response(JSON.stringify({ household: "h1", device: "d9" }), { status: 200 });
     });
-    await expect(joinHousehold("t".repeat(43))).rejects.toThrow("cleared_here");
+    await expect(joinHousehold("t".repeat(43))).rejects.toThrow("cleared_meanwhile");
     expect(await loadDevice()).toBeUndefined();
     expect(sent).toEqual(["join", "leave"]);
   });
@@ -903,7 +903,7 @@ describe("a plan cleared while this browser shares", () => {
       }
       return new Response(JSON.stringify({ ok: true }), { status: 200 });
     });
-    await expect(restoreWithCode(code)).rejects.toThrow("cleared_here");
+    await expect(restoreWithCode(code)).rejects.toThrow("not_sharing");
     expect(await loadDevice()).toBeUndefined();
     expect(sent.filter((a) => a === "leave")).toHaveLength(1);
   });
@@ -960,7 +960,7 @@ describe("a plan cleared while this browser shares", () => {
       await putRecord(record({ device: "newer", key: {} }));
       return new Response(JSON.stringify({ household: "h1", device: "d9" }), { status: 200 });
     });
-    await expect(joinHousehold("t".repeat(43))).rejects.toThrow("cleared_here");
+    await expect(joinHousehold("t".repeat(43))).rejects.toThrow("not_sharing");
     expect((await loadDevice())?.device).toBe("newer");
     expect(sent).toContain("leave:d9");
   });
