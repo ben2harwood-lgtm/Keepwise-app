@@ -2,14 +2,14 @@
 
 import React from "react";
 import {
-  ACCESS, accountDone, ACCOUNT_STEPS, changedAccount, CONTACTS, emptyAccount, LOCK, LOOK_BACK, nextAccount, OTHERS, parseAccount,
+  ACCESS, accountDone, ACCOUNT_STEPS, changedAccount, CONTACTS, EMAIL, emptyAccount, LOCK, LOOK_BACK, nextAccount, OTHERS, parseAccount,
   type AccountNextId, type AccountRecord, type AccountStep,
 } from "../logic/account";
 import { checkInOn, NATIONS, PEOPLE, toggled, YES_NO } from "../logic/shared";
 import { APPROVED, NATION_WORDS, NEW } from "../words";
 import {
   ACCESS_WORDS, ACCOUNT, ACCOUNT_CHECK_INS, ACCOUNT_CONTACT_WORDS as CONTACT_WORDS, ACCOUNT_COPIED as COPIED, ACCOUNT_MONEY_WORDS, ACCOUNT_NEXT,
-  ACCOUNT_PEOPLE, ACCOUNT_SOURCES, ACCOUNT_STEP_WORDS, EMAIL_CHECK, HOME_LINES, LOCK_WORDS, OTHERS_WORDS, WARN,
+  ACCOUNT_PEOPLE, ACCOUNT_SOURCES, ACCOUNT_STEP_WORDS, EMAIL_CHECK, EMAIL_WORDS, HOME_LINES, LOCK_WORDS, OTHERS_WORDS, WARN,
 } from "../words-account";
 import { Call, CheckIns, Choice, ContactForm, DateField, Due, Outside, Tick, type Part } from "./parts";
 import { checkInRow, contactRows, dated, type Plan, type Row } from "./plan";
@@ -58,7 +58,9 @@ function Access(part: AccountPart) {
       </details>
     </div>
     <p>{COPIED.emailFirst}</p>
-    <Tick checked={record.email} onChange={() => change({ email: !record.email })}>{EMAIL_CHECK}</Tick>
+    <p>{EMAIL_CHECK}</p>
+    <Choice legend="Have you checked your email account?" options={EMAIL} words={EMAIL_WORDS} value={record.email} onChange={(email) => change({ email })} />
+    {record.email === "cant" && access !== "out" && <p className={styles.lead}>{COPIED.recovery}</p>}
     <Choice legend="Can you still sign in?" options={ACCESS} words={ACCESS_WORDS} value={access} onChange={(next) => change({ access: next })} />
     {access === "out" && <>
       <p className={styles.lead}>{COPIED.recovery}</p>
@@ -123,7 +125,7 @@ export const account: Plan<AccountRecord, AccountStep, AccountNextId> = {
   problem: "account", parse: parseAccount, empty: emptyAccount, changed: changedAccount, danger: APPROVED.danger, notThis: NEW.notThis,
   begin: (startedOn) => ({ startedOn }),
   steps: ACCOUNT_STEPS, stepWords: ACCOUNT_STEP_WORDS, done: accountDone, next: nextAccount, nextWords: ACCOUNT_NEXT,
-  actions: { bank: callBank, email: homeCard, lock: homeCard, others: homeCard },
+  actions: { bank: callBank, email: homeCard, "email-again": homeCard, lock: homeCard, others: homeCard },
   bodies: { money: Money, access: Access, others: Others, report: Report, after: After },
   contactSteps: { bank: "money", recovery: "access", report: "report" },
   rows, sources: ACCOUNT_SOURCES,

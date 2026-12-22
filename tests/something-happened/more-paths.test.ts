@@ -85,7 +85,7 @@ describe("online bullying: what to do next", () => {
 describe("a hacked account: what to do next", () => {
   const id = (record: AccountRecord, today: string) => nextAccount(record, today).id;
   const secured: AccountRecord = {
-    ...emptyAccount, startedOn: "2027-01-11", money: "no", email: true, access: "in", lock: ["password", "signout"],
+    ...emptyAccount, startedOn: "2027-01-11", money: "no", email: "done", access: "in", lock: ["password", "signout"],
     others: ["details", "same", "twostep", "devices"],
     warned: true, noReport: true,
   };
@@ -115,8 +115,12 @@ describe("a hacked account: what to do next", () => {
   it("checks email before the account, and asks again for every check once they're back in", () => {
     expect(id({ ...emptyAccount, money: "no" }, "2027-01-11")).toBe("email");
     const out: AccountRecord = { ...secured, access: "out", lock: [], contacts: { recovery: on("2027-01-11") }, answerOn: "2027-01-14" };
-    expect(changedAccount(out, { access: "back" })).toMatchObject({ email: false, lock: [], others: [], answerOn: null });
-    expect(changedAccount(secured, { access: "out" })).toMatchObject({ email: true, lock: [], others: secured.others });
+    expect(changedAccount(out, { access: "back" })).toMatchObject({ email: null, lock: [], others: [], answerOn: "2027-01-14" });
+    expect(changedAccount(secured, { access: "out" })).toMatchObject({ email: "done", lock: [], others: secured.others });
+    const lostEmail: AccountRecord = { ...secured, email: "cant", checkIns: ["week", "month"] };
+    expect(id(lostEmail, "2027-02-11")).toBe("email-again");
+    expect(accountDone(lostEmail, "access")).toBe(false);
+    expect(id({ ...lostEmail, access: "lost" }, "2027-02-11")).toBe("finished");
     expect(changedAccount(secured, { access: "back" }).lock).toEqual(secured.lock);
   });
   it("lets an adult choose not to report, and finishes after the second look", () => {

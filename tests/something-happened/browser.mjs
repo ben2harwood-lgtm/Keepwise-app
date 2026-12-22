@@ -233,7 +233,7 @@ await Promise.all([
     await step(/Take the account back/);
     ok('the warning about someone at home is in view', (await p.locator('#account-access').innerText()).includes('can show them that you know'));
     await p.getByText('Who to call').click();
-    await p.locator('#account-access input[type=checkbox]').first().check();
+    await p.getByLabel('Yes, and nobody else').check();
     await p.getByLabel("No, I'm locked out").check();
     await p.getByRole('button', { name: "I've asked for the account back" }).click();
     await p.getByLabel(/hear by/).and(p.locator('#account-access input')).fill('2027-01-13');

@@ -51,7 +51,8 @@ export const OTHERS_WORDS: Record<AccountRecord["others"][number], string> = {
   devices: "Update your phone, computer and apps.",
 };
 export const ACCOUNT_PEOPLE = { me: "Mine", adult: "Another adult’s", child: "A child’s" } as const;
-export const EMAIL_CHECK = "Check your email account for forwarding rules or filters you didn't set up. They can send your messages to someone else. Write down what you find, then delete them. If you can't get into your email, tick this for now. We'll ask again when you're back in.";
+export const EMAIL_CHECK = "Check your email account for forwarding rules or filters you didn't set up. They can send your messages to someone else. Write down what you find, then delete them.";
+export const EMAIL_WORDS = { done: "Yes, and nobody else can use it", cant: "No, I can't get into it" } as const;
 export const WARN = "Tell people who know the account not to trust messages from it for now, especially ones asking for money or a code.";
 
 export const ACCOUNT_STEP_WORDS: Record<AccountStep, { title: string; done: string }> = {
@@ -66,6 +67,7 @@ export const ACCOUNT_NEXT: Record<AccountNextId, { title: string; text: string }
   money: { title: "Check for money first", text: "One quick question, because a bank can sometimes stop a payment if it knows soon." },
   bank: { title: "Call the bank", text: "Do this before anything else on the page." },
   email: { title: "Check your email first", text: "Whoever controls your email can reset everything else." },
+  "email-again": { title: "Get your email back", text: "Use your email service's own recovery page. When you're back in, make the check in step 2 and change your answer there." },
   access: { title: "Try to sign in", text: "Your answer sets the next steps." },
   recover: { title: "Start the service's own recovery", text: "Do it from a device you trust." },
   lock: { title: "Lock them out", text: "Change the password, then sign out every other device." },

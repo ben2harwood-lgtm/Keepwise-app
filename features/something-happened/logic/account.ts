@@ -3,6 +3,7 @@ import { CHECK_INS, checkInOn, NATIONS, PEOPLE, validContact, YES_NO, type Check
 
 /** Someone else has got into an account. Never keeps which account, a username, an email address or a password. */
 export const ACCESS = ["in", "out", "back", "lost"] as const;
+export const EMAIL = ["done", "cant"] as const;
 export const LOCK = ["password", "signout"] as const;
 export const OTHERS = ["details", "same", "twostep", "devices"] as const;
 export const CONTACTS = ["bank", "recovery", "report"] as const;
@@ -15,7 +16,7 @@ export type AccountRecord = {
   money: (typeof YES_NO)[number] | null;
   access: (typeof ACCESS)[number] | null;
   /** Email rules checked first, because email can reset the rest. */
-  email: boolean;
+  email: (typeof EMAIL)[number] | null;
   lock: (typeof LOCK)[number][];
   others: (typeof OTHERS)[number][];
   warned: boolean;
@@ -28,7 +29,7 @@ export type AccountRecord = {
 };
 
 export const emptyAccount: AccountRecord = {
-  startedOn: null, who: null, money: null, email: false, access: null, lock: [], others: [], warned: false, nation: null, contacts: {}, answerOn: null,
+  startedOn: null, who: null, money: null, email: null, access: null, lock: [], others: [], warned: false, nation: null, contacts: {}, answerOn: null,
   noReport: false, checkIns: [],
 };
 
@@ -39,8 +40,8 @@ export function changedAccount(record: AccountRecord, next: Partial<AccountRecor
   if (record.access && merged.access !== record.access) {
     const wasShut = record.access === "out" || record.access === "lost";
     const isShut = merged.access === "out" || merged.access === "lost";
-    if (wasShut !== isShut) Object.assign(merged, { lock: [], answerOn: null });
-    if (wasShut && !isShut) Object.assign(merged, { email: false, others: [] });
+    if (wasShut !== isShut) merged.lock = [];
+    if (wasShut && !isShut) Object.assign(merged, { email: null, others: [] });
   }
   if (recovery && merged.answerOn && merged.answerOn < recovery.on) merged.answerOn = null;
   return merged;
@@ -49,7 +50,7 @@ export function changedAccount(record: AccountRecord, next: Partial<AccountRecor
 export function parseAccount(value: unknown): AccountRecord | null {
   const record = readRecord<AccountRecord>(value, {
     startedOn: nullable(validDay), who: nullable(oneOf(PEOPLE)), money: nullable(oneOf(YES_NO)), access: nullable(oneOf(ACCESS)),
-    email: boolean, lock: uniqueTextList(oneOf(LOCK), LOCK.length), others: uniqueTextList(oneOf(OTHERS), OTHERS.length), warned: boolean,
+    email: nullable(oneOf(EMAIL)), lock: uniqueTextList(oneOf(LOCK), LOCK.length), others: uniqueTextList(oneOf(OTHERS), OTHERS.length), warned: boolean,
     nation: nullable(oneOf(NATIONS)),
     contacts: (contacts) => readRecord<AccountRecord["contacts"]>(contacts, {
       bank: validContact, recovery: validContact, report: validContact,
@@ -62,7 +63,7 @@ export function parseAccount(value: unknown): AccountRecord | null {
 export const ACCOUNT_STEPS = ["money", "access", "others", "report", "after"] as const;
 export type AccountStep = (typeof ACCOUNT_STEPS)[number];
 export type AccountNextId =
-  | "money" | "bank" | "email" | "access" | "recover" | "lock" | "others" | "warn" | "report" | "ask-service" | "wait-service" | "chase-service"
+  | "money" | "bank" | "email" | "email-again" | "access" | "recover" | "lock" | "others" | "warn" | "report" | "ask-service" | "wait-service" | "chase-service"
   | "check-in" | "finished";
 export type AccountNext = Next<AccountNextId, AccountStep>;
 
@@ -74,7 +75,7 @@ export function nextAccount(record: AccountRecord, today: string): AccountNext {
   const at = (id: AccountNextId, step: AccountStep, on: string | null = null): AccountNext => ({ id, step, on });
   if (money === null) return at("money", "money");
   if (money === "yes" && !contacts.bank) return at("bank", "money");
-  if (!record.email) return at("email", "access");
+  if (record.email === null) return at("email", "access");
   if (access === null) return at("access", "access");
   if (access === "out" && !contacts.recovery) return at("recover", "access");
   if ((access === "in" || access === "back") && record.lock.length < LOCK.length) return at("lock", "access");
@@ -82,7 +83,9 @@ export function nextAccount(record: AccountRecord, today: string): AccountNext {
   if (!record.warned) return at("warn", "report");
   if (access === "out" && record.answerOn && today > record.answerOn) return at("chase-service", "access", record.answerOn);
   if (!contacts.report && !record.noReport) return at("report", "report");
-  const waiting = access === "out" ? (record.answerOn ? at("wait-service", "access", record.answerOn) : at("ask-service", "access")) : null;
+  const waiting = access === "out" ? (record.answerOn ? at("wait-service", "access", record.answerOn) : at("ask-service", "access"))
+    // A stranger may still hold the email, so this is never finished while it is out of reach.
+    : access !== "lost" && record.email === "cant" ? at("email-again", "access") : null;
   const checkIn = LOOK_BACK.find((id) => !record.checkIns.includes(id));
   const on = checkIn ? checkInOn(record.startedOn, checkIn) : null;
   if (checkIn && (!waiting || (on && (on <= today || (waiting.on && on < waiting.on))))) return at("check-in", "after", on);
@@ -92,7 +95,8 @@ export function nextAccount(record: AccountRecord, today: string): AccountNext {
 export function accountDone(record: AccountRecord, step: AccountStep): boolean {
   switch (step) {
     case "money": return record.money === "no" || record.contacts.bank !== undefined;
-    case "access": return record.email && (record.access === "lost" || ((record.access === "in" || record.access === "back") && record.lock.length === LOCK.length));
+    case "access": return record.access === "lost" ? record.email !== null
+      : record.email === "done" && (record.access === "in" || record.access === "back") && record.lock.length === LOCK.length;
     case "others": return record.others.length === OTHERS.length;
     case "report": return record.warned && (record.noReport || record.contacts.report !== undefined);
     case "after": return LOOK_BACK.every((id) => record.checkIns.includes(id));
