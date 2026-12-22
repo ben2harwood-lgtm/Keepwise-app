@@ -1,0 +1,28 @@
+{
+  "id": "mon-qustodio-android-messages",
+  "version": 1,
+  "status": "draft",
+  "url": "https://help.qustodio.com/hc/en-us/articles/360005217117",
+  "supportingSection": "What messages Qustodio can and can't show.",
+  "claims": [
+    "monitoring-apps"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "a167d4a88326c7b0854d68d89c7366bb6c4df422c094b3c473a6bf6f5cad09dc",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

@@ -1,0 +1,28 @@
+{
+  "id": "pub-google-refresh",
+  "version": 1,
+  "status": "draft",
+  "url": "https://support.google.com/websearch/answer/6349986?hl=en-GB",
+  "supportingSection": "Updating results after a page has changed or gone.",
+  "claims": [
+    "clean-up-whats-public"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "14aeceb0f8d0eba97110b52af355e616290af3a5d0280e1b28928186f0ecd3a6",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

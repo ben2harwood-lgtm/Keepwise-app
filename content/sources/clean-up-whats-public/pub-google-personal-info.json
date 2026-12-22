@@ -1,0 +1,28 @@
+{
+  "id": "pub-google-personal-info",
+  "version": 1,
+  "status": "draft",
+  "url": "https://support.google.com/websearch/answer/9673730?hl=en-GB",
+  "supportingSection": "Asking for results showing an address, phone number, email or ID to be removed.",
+  "claims": [
+    "clean-up-whats-public"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "376b9d7050b7cbaa841291583dee641cc2f64af3d9e235f353ec60cc43421739",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

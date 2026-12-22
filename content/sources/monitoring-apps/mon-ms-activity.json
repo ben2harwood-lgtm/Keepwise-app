@@ -1,0 +1,28 @@
+{
+  "id": "mon-ms-activity",
+  "version": 1,
+  "status": "draft",
+  "url": "https://support.microsoft.com/en-gb/family-safety/view-device-and-app-use-with-family-safety-activity-reporting",
+  "supportingSection": "Reports of apps, sites and Bing searches, from the supported browser and connected devices only.",
+  "claims": [
+    "monitoring-apps"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "bd7374910aa680a07e9f91e0aba229ba51181a7216344c65e487ca806fe08a8c",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

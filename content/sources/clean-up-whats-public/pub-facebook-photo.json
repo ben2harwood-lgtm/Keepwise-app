@@ -1,0 +1,28 @@
+{
+  "id": "pub-facebook-photo",
+  "version": 1,
+  "status": "draft",
+  "url": "https://www.facebook.com/help/428478523862899",
+  "supportingSection": "Reporting a photo that breaks your child's privacy.",
+  "claims": [
+    "clean-up-whats-public"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "175f5e209f4069add0a582eaf7c06dcbd3e6b31f335ab922c7cbbb41cfb940d5",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

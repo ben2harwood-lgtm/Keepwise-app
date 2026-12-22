@@ -1,0 +1,28 @@
+{
+  "id": "mon-apple-location",
+  "version": 1,
+  "status": "draft",
+  "url": "https://support.apple.com/en-gb/105107",
+  "supportingSection": "Each family member chooses whether to share and can stop at any time.",
+  "claims": [
+    "monitoring-apps"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "9af5f60e0bc936766cc83ac096e2732c1d0aca81015a146e9a3072f4264b01e2",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

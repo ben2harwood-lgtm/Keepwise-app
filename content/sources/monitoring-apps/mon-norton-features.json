@@ -1,0 +1,28 @@
+{
+  "id": "mon-norton-features",
+  "version": 1,
+  "status": "draft",
+  "url": "https://support.norton.com/sp/en/us/home/current/solutions/v40429063",
+  "supportingSection": "Which features work on which devices, and that text message supervision is currently disabled.",
+  "claims": [
+    "monitoring-apps"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "445585af857e7b231218103366aba494080d3401764c7ed4d567b58f02b0a48e",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

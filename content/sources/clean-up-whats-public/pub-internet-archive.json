@@ -1,0 +1,28 @@
+{
+  "id": "pub-internet-archive",
+  "version": 1,
+  "status": "draft",
+  "url": "https://help.archive.org/help/how-do-i-request-to-remove-something-from-archive-org/",
+  "supportingSection": "Requests are made by email and aren't always agreed.",
+  "claims": [
+    "clean-up-whats-public"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "f87699156db661347b992a61caeb29a6280cbecc75c11a593cbbbc6fb39fd797",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

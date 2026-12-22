@@ -1,0 +1,28 @@
+{
+  "id": "pub-open-register",
+  "version": 1,
+  "status": "draft",
+  "url": "https://www.gov.uk/electoral-register/opt-out-of-the-open-register",
+  "supportingSection": "Anyone can opt out and it doesn't affect the right to vote.",
+  "claims": [
+    "clean-up-whats-public"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "81b927059086b041cc2cb1ad0243096d250759b7c69758825dd6a9a40613e033",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

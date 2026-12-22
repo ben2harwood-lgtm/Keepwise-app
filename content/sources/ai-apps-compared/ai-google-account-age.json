@@ -1,0 +1,28 @@
+{
+  "id": "ai-google-account-age",
+  "version": 1,
+  "status": "draft",
+  "url": "https://support.google.com/accounts/answer/1350409?hl=en-GB",
+  "supportingSection": "13 is the youngest age to manage your own Google Account in the UK.",
+  "claims": [
+    "ai-apps-compared"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "a8e371d51ec3bf1b086d323d99bad86a0fb60df181249580d7a5d3f24226fcf0",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

@@ -1,0 +1,28 @@
+{
+  "id": "ai-csm-grok",
+  "version": 1,
+  "status": "draft",
+  "url": "https://institute.commonsensemedia.org/risk-assessments/grok",
+  "supportingSection": "Harmful answers still appeared with Kids Mode on.",
+  "claims": [
+    "ai-apps-compared"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "bf6f652894087f69e8bc7143e6a1a5b976d2da116180a9c7effb23101384ae1a",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

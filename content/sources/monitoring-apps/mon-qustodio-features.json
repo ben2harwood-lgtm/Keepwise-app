@@ -1,0 +1,28 @@
+{
+  "id": "mon-qustodio-features",
+  "version": 1,
+  "status": "draft",
+  "url": "https://www.qustodio.com/en/features/",
+  "supportingSection": "Web, app, time, location and message features. Seeing iPhone texts needs a Windows or Mac computer.",
+  "claims": [
+    "monitoring-apps"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "3e609dda3c1bfbfdd4b8d3abd632eb445d7883a2a0f0455e36a26ffd93be370a",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

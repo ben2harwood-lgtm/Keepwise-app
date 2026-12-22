@@ -1,0 +1,28 @@
+{
+  "id": "pub-youtube-privacy",
+  "version": 1,
+  "status": "draft",
+  "url": "https://support.google.com/youtube/answer/142443?hl=en-GB",
+  "supportingSection": "Asking for a video to be removed; the person must be identifiable.",
+  "claims": [
+    "clean-up-whats-public"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "519d073aed385f2915f6b11eb16c1f0967731793084cdc4972fe96603aadff33",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

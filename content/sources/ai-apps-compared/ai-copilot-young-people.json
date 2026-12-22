@@ -1,0 +1,28 @@
+{
+  "id": "ai-copilot-young-people",
+  "version": 1,
+  "status": "draft",
+  "url": "https://support.microsoft.com/en-gb/privacy/microsoft-copilot/young-people",
+  "supportingSection": "Minimum age of 13, differences for young people, and what parents can block or limit.",
+  "claims": [
+    "ai-apps-compared"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "e26ea278a748c2a00bad48bdebdfa60da79d15f9eb393a7b32264c999423f419",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

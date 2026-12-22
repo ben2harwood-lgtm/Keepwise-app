@@ -1,0 +1,28 @@
+{
+  "id": "mon-qustodio-alerts",
+  "version": 1,
+  "status": "draft",
+  "url": "https://www.qustodio.com/en/blog/smart-alerts-ios/",
+  "supportingSection": "Alerts on iPhone work through Qustodio's keyboard and cover what the child types.",
+  "claims": [
+    "monitoring-apps"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "d0fe3969ea75e848dcda39fedfc8f5a25c3442bc2526db905ba6c4bdbf721321",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

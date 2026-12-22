@@ -1,0 +1,28 @@
+{
+  "id": "ai-gemini-signed-out",
+  "version": 1,
+  "status": "draft",
+  "url": "https://support.google.com/gemini/answer/13278668?hl=en-GB",
+  "supportingSection": "Some features of the Gemini web app work without signing in.",
+  "claims": [
+    "ai-apps-compared"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "1b1be85236cf0b68f587fce7be9c6ae2dbd947c9393f7c900342435118f05e37",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

@@ -1,0 +1,28 @@
+{
+  "id": "ai-grok-kids-mode",
+  "version": 1,
+  "status": "draft",
+  "url": "https://www.internetmatters.org/parental-controls/entertainment-search-engines/grok/",
+  "supportingSection": "How to switch on Kids Mode and lock it with a PIN.",
+  "claims": [
+    "ai-apps-compared"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "dfea7a4f37c5bc79f6a63c07546586cca31cb5fff7dfa4eefdb80511111979e6",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

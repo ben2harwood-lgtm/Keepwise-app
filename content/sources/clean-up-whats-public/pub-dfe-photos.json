@@ -1,0 +1,28 @@
+{
+  "id": "pub-dfe-photos",
+  "version": 1,
+  "status": "draft",
+  "url": "https://www.gov.uk/guidance/data-protection-in-schools/taking-and-using-photos-and-videos-and-using-cctv-in-schools",
+  "supportingSection": "Consent can be withdrawn at any time; families can ask to opt out; some uses can continue.",
+  "claims": [
+    "clean-up-whats-public"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "ba045c659863de40824c5c72bba4d07888423d0519c934d7026cf936514c1a29",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

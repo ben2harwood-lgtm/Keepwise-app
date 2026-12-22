@@ -1,0 +1,28 @@
+{
+  "id": "pub-google-images-under-18",
+  "version": 1,
+  "status": "draft",
+  "url": "https://support.google.com/websearch/answer/10949130?hl=en-GB",
+  "supportingSection": "A child, parent or relative can ask; it covers Google Search results, not the website itself.",
+  "claims": [
+    "clean-up-whats-public"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "4fb190778096fb41942983ffe4bab9c47e9bf92f6cb3d2f5b904208ef00b19f8",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}
