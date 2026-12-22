@@ -6,13 +6,15 @@
  * All 15 shown parent courses (the held sixteenth stays out). A course already started is finished first, at its next
  * lesson; otherwise the course that best fits the map's fixed choices and open plan steps (rules from the old
  * next-course work, dashboard/old-tool-pages/next-lesson-not-used.patch). A course about something no child uses is
- * never offered, and a children's course never to a home without children.
+ * never offered, and a children's course never to a home without children. A course for an age band (COURSE_RULES
+ * bands, the course's audience) is offered only for a child in that band, and the one that fits the youngest child wins
+ * a tie: a home with children of 15-16 and 17-18 never gets "Their First Phone".
  *
  * Client-safe: the course catalogue itself (lib/member/data/courses.json) is server-only, so the titles this needs are
  * copied here and tests/household/learn.test.tsx keeps them in step. Worked out from the map's fixed choices, the plan's
  * open steps and the lessons this browser has marked done (`${course}:${index}`); nothing new is stored.
  */
-import { CONSOLES, PHONES, type AgeBand, type AppKey, type DeviceId } from "../household/catalogue";
+import { AGE_BANDS, CONSOLES, PHONES, type AgeBand, type AppKey, type DeviceId } from "../household/catalogue";
 import type { PlannedAction } from "../household/plan";
 import type { HouseholdMap, Person } from "../household/state";
 import type { ProgrammeId } from "../programmes/catalogue";
@@ -86,6 +88,9 @@ export interface CoursePick { course: CourseRef; lesson: string; index: number; 
 export function courseFallback(map: HouseholdMap, done: Readonly<Record<string, string>>,
   served: (href: string) => boolean = () => true, actions: readonly PlannedAction[] = []): CoursePick | null {
   const children = map.people.filter((p) => p.role === "child");
+  // The youngest child's band: the courses written for that age come first among those that fit.
+  const youngest = children.map((p) => p.ageBand).filter((band): band is AgeBand => !!band)
+    .sort((a, b) => AGE_BANDS.indexOf(a) - AGE_BANDS.indexOf(b))[0];
   let best: { id: CourseId; index: number; reason: LessonReason; score: number } | null = null;
   (Object.keys(COURSE_RULES) as CourseId[]).forEach((id, order) => {
     const rule = COURSE_RULES[id];
@@ -103,7 +108,8 @@ export function courseFallback(map: HouseholdMap, done: Readonly<Record<string, 
     const started = lessons.some((_, i) => !!done[`${id}:${i}`]);
     if (rule.onlyIfUsed && !byUse && !byStep && !started) return;
     const reason: LessonReason = started ? "started" : byStep ? "programme" : byUse ? "device" : rule.bands ? "band" : "adults";
-    const score = (started ? 1000 : 0) + (byStep ? 60 : 0) + (byUse ? 50 : 0) + (rule.bands ? 5 : 0) + (rule.home && children.length ? -30 : 0) - order;
+    const score = (started ? 1000 : 0) + (byStep ? 60 : 0) + (byUse ? 50 : 0) + (rule.bands ? 5 : 0)
+      + (youngest && rule.bands?.includes(youngest) ? 20 : 0) + (rule.home && children.length ? -30 : 0) - order;
     if (!best || score > best.score) best = { id, index, reason, score };
   });
   if (!best) return null;

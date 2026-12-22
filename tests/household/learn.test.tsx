@@ -268,6 +268,27 @@ describe("parent course fallback", () => {
     expect(["scams-deepfakes-and-persuasive-content", "getting-more-from-technology"]).toContain(offered.course.id);
   });
 
+  it("picks by the youngest child's age band and the course's audience: older teenagers never get Their First Phone", () => {
+    // The reviewers' home: children of 15-16 and 17-18, both with phones, one lesson of Their First Phone already done.
+    let older = startMap({ adults: ["partner"], children: ["15-16", "17-18"], older: [] }, day);
+    for (const p of older.people.filter((person) => person.role === "child")) older = updatePerson(older, p.id, { devices: ["iphone"] });
+    for (const done of [{}, { "their-first-phone:0": day }] as Record<string, string>[]) {
+      const pick = courseFallback(older, done)!;
+      expect(pick.course.id).not.toBe("their-first-phone");
+      expect(pick.course.id).toBe("more-independence-less-guesswork");
+    }
+    // Every band course offered fits a child on the map.
+    for (const bands of [["15-16"], ["17-18"], ["13-14", "17-18"], ["5-10", "15-16"]] as const) {
+      const map = startMap({ adults: [], children: [...bands], older: [] }, day);
+      const pick = courseFallback(map, {});
+      const rule = pick && COURSE_RULES[pick.course.id as keyof typeof COURSE_RULES];
+      if (rule?.bands) expect(rule.bands.some((band) => (bands as readonly string[]).includes(band)), pick!.course.id).toBe(true);
+    }
+    // Two children: the course for the youngest's band beats the one for the eldest's.
+    const mixed = startMap({ adults: [], children: ["11-12", "17-18"], older: [] }, day);
+    expect(courseFallback(mixed, {})?.course.id).toBe("starting-secondary-school");
+  });
+
   it("links every pick to the lesson it names", () => {
     for (const done of [{}, { "their-first-phone:0": day }, { "their-first-phone:0": day, "their-first-phone:1": day }] as Record<string, string>[]) {
       const pick = courseFallback(family(), done)!;
