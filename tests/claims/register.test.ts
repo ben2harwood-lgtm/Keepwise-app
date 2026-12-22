@@ -12,6 +12,13 @@ describe("FIN-CLAIMS register (KW148)", () => {
     expect(checkRegister(register)).toEqual([]);
   });
 
+  it("accepts four-digit claim numbers without allowing additional zero padding", () => {
+    expect(checkRegister({ claims: [{ ...base, id: "CLM-1040" }] })).toEqual([]);
+    for (const id of ["CLM-40", "CLM-0040", "CLM-104x"]) {
+      expect(checkRegister({ claims: [{ ...base, id }] }).join()).toMatch(/id must/);
+    }
+  });
+
   it("nothing is approved without Ben", () => {
     for (const claim of register.claims) if (claim.status === "approved") expect(claim.approvedBy).toBe("Ben");
     expect(checkRegister({ claims: [{ ...base, status: "approved", approvedBy: "Codex", approvedOn: "2026-12-05" }] })).not.toEqual([]);

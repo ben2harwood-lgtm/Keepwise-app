@@ -7,7 +7,7 @@ export const askCopy = {
   heading: "Ask KeepWise",
   intro: "Answers are taken word for word from KeepWise guides and app pages, with the sources shown.",
   privacy: "Don’t include names, contact details or anything about a child. We don’t keep your question.",
-  label: "Your question",
+  label: "Type your question here",
   answerLead: "From our guides:",
   sourcesHeading: "Sources used",
   officialSources: "Official pages this guide was checked against",
