@@ -103,12 +103,12 @@ export default function HomePage() {
               <p id="kw-home-urgent-label" className="kw-home-urgent__label">Something has happened</p>
               <div className="kw-home-urgent__choices">
                 <Link href="/emergency#child-threatened" prefetch={false} className="kw-home-urgent__choice kw-home-urgent__choice--child">
-                  <span className="kw-home-urgent__text"><strong>My child is being threatened or blackmailed.</strong> Who to call first and how to report it.</span>
-                  <span className="kw-home-urgent__cta">Help with threats <span className="kw-arrow" aria-hidden="true">→</span></span>
+                  <span className="kw-home-urgent__text"><strong>My child is being threatened or blackmailed.</strong></span>
+                  <span className="kw-home-urgent__cta"><span className="kw-b-urgent__cta-words">Help with threats</span> <span className="kw-arrow" aria-hidden="true">→</span></span>
                 </Link>
                 <Link href="/first-hour" prefetch={false} className="kw-home-urgent__choice">
-                  <span className="kw-home-urgent__text"><strong>Think you’ve been scammed?</strong> Official numbers first. Free, no account.</span>
-                  <span className="kw-home-urgent__cta">The first hour <span className="kw-arrow" aria-hidden="true">→</span></span>
+                  <span className="kw-home-urgent__text"><strong>Think you’ve been scammed?</strong></span>
+                  <span className="kw-home-urgent__cta"><span className="kw-b-urgent__cta-words">The first hour</span> <span className="kw-arrow" aria-hidden="true">→</span></span>
                 </Link>
               </div>
             </div>

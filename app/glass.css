@@ -819,31 +819,89 @@ label:where(:has(> input[type="checkbox"], > input[type="radio"])) {
   padding-top: var(--kw-space-4);
 }
 
+/* Urgent help is a slim strip above the headline: found first, without taking the first screen. */
 .kw-b-urgent .kw-home-urgent {
+  display: flex;
+  flex-wrap: nowrap;
   align-items: center;
+  gap: var(--kw-space-5);
   margin: 0;
-  padding: 18px 24px;
+  padding: 6px 20px;
   border: 1px solid var(--kw-glass-border);
   border-left: 4px solid var(--kw-color-urgent);
   border-radius: 18px;
   background: var(--kw-glass-bg-strong);
-  box-shadow: var(--kw-glass-highlight), var(--kw-glass-shadow);
+  box-shadow: var(--kw-glass-highlight);
 }
 
 .kw-b-urgent .kw-home-urgent__label {
+  flex: none;
   font-size: var(--kw-text-label);
   font-weight: 800;
   letter-spacing: var(--kw-tracking-label);
 }
 
-.kw-b-urgent .kw-home-urgent__text {
+.kw-b-urgent .kw-home-urgent__choices {
+  flex: 1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+}
+
+.kw-b-urgent .kw-home-urgent__choice {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--kw-space-4);
+  min-height: 48px;
+  padding: 6px var(--kw-space-4);
+  border: 0;
+  border-left: 1px solid var(--kw-glass-border);
+  border-radius: 0;
+}
+
+.kw-b-urgent .kw-home-urgent__choice .kw-home-urgent__text {
+  flex: 1;
   color: var(--kw-color-text);
   font-weight: 600;
+  line-height: 1.35;
 }
 
 .kw-b-urgent .kw-home-urgent__cta {
+  flex: none;
   color: var(--kw-color-text-strong);
   font-weight: 800;
+}
+
+@media (max-width: 900px) {
+  .kw-b-urgent .kw-home-urgent {
+    display: block;
+    padding: 12px 16px 4px;
+  }
+
+  .kw-b-urgent .kw-home-urgent__choices {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 4px;
+  }
+
+  .kw-b-urgent .kw-home-urgent__choice {
+    padding: 6px 0;
+    border-left: 0;
+  }
+
+  .kw-b-urgent .kw-home-urgent__choice + .kw-home-urgent__choice {
+    border-top: 1px solid var(--kw-glass-border);
+  }
+}
+
+/* On a phone the arrow is enough to look at; screen readers still hear the link's words. */
+@media (max-width: 600px) {
+  .kw-b-urgent__cta-words {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }
 
 .kw-b-doors {

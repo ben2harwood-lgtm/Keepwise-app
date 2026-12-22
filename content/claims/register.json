@@ -16633,22 +16633,6 @@
       "withdrawWhen": "The steps or services it points to change."
     },
     {
-      "id": "CLM-324-044",
-      "wording": "Who to call first and how to report it.",
-      "sources": [
-        "app/page.tsx"
-      ],
-      "surfaces": [
-        "/"
-      ],
-      "kind": "boundary",
-      "evidence": "Signposting or support wording with no new fact. Line C of the page Ben was shown on 22 Dec 2026.",
-      "scope": "Help pages for blackmail and the first hour after a scam.",
-      "owner": "Team 6 Free tools",
-      "status": "pending-ben",
-      "withdrawWhen": "The steps or services it points to change."
-    },
-    {
       "id": "CLM-324-045",
       "wording": "Help with threats",
       "sources": [
