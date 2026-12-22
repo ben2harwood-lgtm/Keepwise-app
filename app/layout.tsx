@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./store-app.css";
+import { StoreTabs } from "@/components/StoreTabs";
+import { servedPath } from "@/lib/release";
 import "./glass.css";
 import { STORE_APP_MARKER } from "@/lib/store-app";
 import { brand } from "@/lib/brand";
 import { Analytics } from "@/components/Analytics";
 import { PreviewBanner } from "@/components/PreviewBanner";
 import { OfflineReading } from "@/components/OfflineReading";
-import { manifestPath, pwaEnabled } from "@/lib/pwa/config";
+import { APP_OFFLINE_PAGES, appOfflineEnabled, manifestPath, pwaEnabled } from "@/lib/pwa/config";
 
 export const metadata: Metadata = {
   ...(pwaEnabled() ? { manifest: manifestPath } : {}),
@@ -21,6 +24,9 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
+// Store app pages kept for offline use (A4): only those this build serves.
+const appOffline = () => appOfflineEnabled() ? APP_OFFLINE_PAGES.filter(path => servedPath(path)) : [];
+
 export default function RootLayout({
   children,
 }: {
@@ -34,14 +40,16 @@ export default function RootLayout({
         <link rel="preload" href="/fonts/newsreader-60pt-regular.woff2" as="font" type="font/woff2" crossOrigin="" />
         {/* Older Android WebViews inject the native guard only after load. Apply the buy CSS before first paint. */}
         <script dangerouslySetInnerHTML={{ __html:
-          `if(navigator.userAgent.includes(${JSON.stringify(STORE_APP_MARKER)}))document.documentElement.classList.add("kw-store-app")`
+          `if(navigator.userAgent.includes(${JSON.stringify(STORE_APP_MARKER)})){const root=document.documentElement;root.classList.add("kw-store-app");if(root.setAttribute)root.setAttribute("data-app","1")}`
         }} />
       </head>
       <body>
         <PreviewBanner />
         {children}
+        <StoreTabs planAvailable={!!servedPath("/library")} />
         <Analytics />
-        {pwaEnabled() && <OfflineReading />}
+        {/* Always present, so a build with either flag off retires an earlier worker (KW161, A4). */}
+        <OfflineReading web={pwaEnabled()} app={appOffline()} />
       </body>
     </html>
   );

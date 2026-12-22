@@ -1,12 +1,85 @@
 "use client";
 
 import type { browserSession } from "./browser-session";
+import { isStoreApp } from "../store-app";
+import { OFFLINE_WINDOW_MS } from "./offline-window";
 
-export type CheckSession = typeof browserSession;
-type Account = NonNullable<Awaited<ReturnType<CheckSession>>>;
+type Checked = NonNullable<Awaited<ReturnType<typeof browserSession>>>;
+// member and offline (A4) are optional: without them nothing is kept for offline opening.
+type Account = Omit<Checked, "member" | "offline"> & Partial<Pick<Checked, "member" | "offline">>;
+export type CheckSession = () => Promise<Account | null>;
 export const OWNER_KEY = "keepwise:member-owner:v1";
+/**
+ * Store app only (A4): the last checked account digest, that sign-in's expiry, when it was checked and the
+ * latest time the app has seen. Never the download key.
+ */
+export const OFFLINE_KEY = "keepwise:member-offline:v1";
 const CLEARING = "clearing";
 const owner = () => window.localStorage.getItem(OWNER_KEY);
+const inApp = () => typeof navigator !== "undefined" && isStoreApp(navigator.userAgent);
+type OfflinePass = { owner: string; expires: number; issued: number; seen: number };
+
+/** Only for a member, for the window the server measured; anything else (signed out, membership over) removes it. */
+function rememberOffline(account: Account | null) {
+  try {
+    const now = Date.now();
+    const window_ = Math.min(account?.offline ?? 0, OFFLINE_WINDOW_MS);
+    if (account && account.member === true && window_ > 0 && inApp()) {
+      const pass: OfflinePass = { owner: account.owner, expires: now + window_, issued: now, seen: now };
+      window.localStorage.setItem(OFFLINE_KEY, JSON.stringify(pass));
+    } else window.localStorage.removeItem(OFFLINE_KEY);
+  } catch { /* Offline opening is optional. */ }
+}
+
+type LockBridge = { householdUnlocked?: () => Promise<{ unlocked?: unknown } | undefined> };
+
+/**
+ * The native household lock (A3) must be set up and passed in this app session. Missing, unavailable,
+ * switched off or failing: no. A page's own clock can be wound back, so offline opening never rests on it alone.
+ */
+export async function householdLockPassed(): Promise<boolean> {
+  const bridge = (window as Window & { Capacitor?: { Plugins?: { StoreRules?: LockBridge } } })
+    .Capacitor?.Plugins?.StoreRules;
+  if (typeof bridge?.householdUnlocked !== "function") return false;
+  try {
+    return (await bridge.householdUnlocked())?.unlocked === true;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * With no connection the account can't be checked. In the store app only, reopen the same adult's plan
+ * when the device lock has just been passed, until that sign-in would have expired, and never when the
+ * clock reads earlier than the check or the latest time seen (a wound-back clock). Any other failure,
+ * owner, a pending clear or an expired sign-in still blocks. The download key is never available offline,
+ * so backups need a connection.
+ */
+async function offlineAccount(previous: string | null, error: unknown): Promise<Account | null> {
+  if (!inApp() || !previous || previous === CLEARING) return null;
+  if (!(error instanceof TypeError) && navigator.onLine !== false) return null;
+  let pass: Partial<OfflinePass> | null;
+  try {
+    pass = JSON.parse(window.localStorage.getItem(OFFLINE_KEY) ?? "null");
+  } catch {
+    return null; // A damaged record never opens anything.
+  }
+  const fresh = () => {
+    const now = Date.now();
+    return pass?.owner === previous && [pass.expires, pass.issued, pass.seen].every(Number.isFinite) &&
+      pass.expires! - pass.issued! <= OFFLINE_WINDOW_MS &&
+      now >= pass.issued! && now >= pass.seen! && now < pass.expires!;
+  };
+  if (!fresh() || !(await householdLockPassed()) || !fresh()) return null;
+  // A sign-out or another adult while the lock was asked: never write the record back.
+  if (owner() !== previous || window.localStorage.getItem(OFFLINE_KEY) === null) return null;
+  try {
+    window.localStorage.setItem(OFFLINE_KEY, JSON.stringify({ ...pass, seen: Date.now() }));
+  } catch {
+    return null;
+  }
+  return { owner: previous, backup: "", expires: pass!.expires!, member: true, offline: 0 };
+}
 
 // A mounted document is bound to one adult. A queued callback from a previous document must
 // fail even before its storage event arrives, and while a clear is awaiting IndexedDB.
@@ -26,6 +99,7 @@ export function lockBrowser() {
 export function beginSignOut() {
   lockBrowser();
   try {
+    window.localStorage.removeItem(OFFLINE_KEY);
     if (owner()) window.localStorage.setItem(OWNER_KEY, CLEARING);
   } catch { /* Signing out at the server must still work. */ }
 }
@@ -80,6 +154,7 @@ async function hasAnonymousChoices() {
 async function clearSavedChoices() {
   // A failed or interrupted clear must never turn the remaining keys into anonymous choices.
   window.localStorage.setItem(OWNER_KEY, CLEARING);
+  window.localStorage.removeItem(OFFLINE_KEY);
   const records = await import("./browser-records");
   const marked = await records.markClearedHere();
   if (marked === "unknown") throw new Error("Sharing unavailable");
@@ -95,9 +170,19 @@ export async function openBrowser(check: CheckSession, choose: () => Promise<Cho
   lockBrowser();
   const started = generation;
   const previous = owner();
-  const account = await check();
+  let account: Account | null;
+  let checked = true;
+  try {
+    account = await check();
+  } catch (error) {
+    account = await offlineAccount(previous, error);
+    if (!account) throw error;
+    checked = false;
+  }
   const next = account?.owner ?? null;
   if (generation !== started || owner() !== previous) throw new Error("Account changed");
+  // A server that says signed out, expired or no membership ends offline opening at once, whatever happens next.
+  if (checked && account?.member !== true) rememberOffline(null);
   // An expired session is not a request to erase a returning adult's work.
   if (!next && previous && previous !== CLEARING && !signedOut) return "expired" as const;
 
@@ -115,6 +200,7 @@ export async function openBrowser(check: CheckSession, choose: () => Promise<Cho
       if (next) window.localStorage.setItem(OWNER_KEY, next);
       else window.localStorage.removeItem(OWNER_KEY);
     }
+    if (checked) rememberOffline(account);
     active = account;
     verify = check;
     locked = false;
