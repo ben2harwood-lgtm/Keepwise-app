@@ -21883,6 +21883,42 @@
       "withdrawWhen": "The official guidance changes."
     },
     {
+      "id": "CLM-8505",
+      "wording": "Do not save, screenshot, copy, download, forward, or ask a child to resend a nude or sexual image or video of an under-18.",
+      "sources": [
+        "components/check-anything/CheckAnything.tsx"
+      ],
+      "surfaces": [
+        "/library/check"
+      ],
+      "kind": "boundary",
+      "evidence": "England and Wales: Protection of Children Act 1978 s.7(2), (4), (5) (https://www.legislation.gov.uk/ukpga/1978/37); Scotland: Civic Government (Scotland) Act 1982 s.52(8)(a), (c), (d) (https://www.legislation.gov.uk/ukpga/1982/45/section/52); Northern Ireland: Protection of Children (Northern Ireland) Order 1978 art. 2(2) (https://www.legislation.gov.uk/nisi/1978/1047/article/2) — an indecent photograph includes an indecent film/video-recording, a copy, a photograph comprised in a film, and electronic data capable of conversion into a photograph. Checked 21 Dec 2026.",
+      "scope": "UK handling warning for under-18 sexual images and videos.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The law or official guidance changes."
+    },
+    {
+      "id": "CLM-8511",
+      "wording": "You can report the threat even if you have never seen the image or video.",
+      "sources": [
+        "components/check-anything/CheckAnything.tsx"
+      ],
+      "surfaces": [
+        "/library/check"
+      ],
+      "kind": "boundary",
+      "evidence": "England and Wales: Protection of Children Act 1978 s.7(2), (4), (5) (https://www.legislation.gov.uk/ukpga/1978/37); Scotland: Civic Government (Scotland) Act 1982 s.52(8)(a), (c), (d) (https://www.legislation.gov.uk/ukpga/1982/45/section/52); Northern Ireland: Protection of Children (Northern Ireland) Order 1978 art. 2(2) (https://www.legislation.gov.uk/nisi/1978/1047/article/2) — an indecent photograph includes an indecent film/video-recording, a copy, a photograph comprised in a film, and electronic data capable of conversion into a photograph. Checked 21 Dec 2026.",
+      "scope": "UK sextortion card, reporting a threat to police.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The law or official guidance changes."
+    },
+    {
       "id": "CLM-877",
       "wording": "The first-phone questions never ask for child names or screenshots.",
       "sources": [

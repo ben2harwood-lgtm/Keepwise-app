@@ -604,7 +604,8 @@ function AskSomeone({ verdict }: { verdict: Verdict }) {
 
 /**
  * Shown when a message threatens to share someone's pictures or videos. The /emergency sextortion card and its
- * Report Remove and Take It Down routes, word for word and 999 first (tests/check-anything/sextortion-routes.test.tsx).
+ * Report Remove and Take It Down routes, word for word and 999 first, then the no-pay line for every age, then the
+ * age split. Picture lines say "image or video" (CLM-8505, CLM-8511; tests/check-anything/sextortion-routes.test.tsx).
  * Display only: which messages get it is decided by the "image-threat" signal, unchanged.
  */
 export function SextortionRoutes() {
@@ -613,12 +614,13 @@ export function SextortionRoutes() {
       <h3 className={styles.h3}>Sextortion or blackmail in progress</h3>
       <ul className={styles.report} data-sextortion-routes>
         <li><strong>If anyone is in immediate danger or someone is threatening violence, call <a href="tel:999">999</a> now.</strong></li>
-        <li>If there is no immediate danger, report the blackmail to police on <a href="tel:101">101</a> now. You can report the threat even if you have never seen the image.</li>
+        <li>If there is no immediate danger, report the blackmail to police on <a href="tel:101">101</a> now. You can report the threat even if you have never seen the image or video.</li>
+        <li><strong>Stop all contact. Don&apos;t pay.</strong> Paying tends to invite more demands.</li>
       </ul>
       <h4 className={styles.h3} data-sextortion-under-18>If the person pictured is under 18</h4>
       <ul className={styles.report}>
-        <li><strong>Stop all contact. Don&apos;t pay.</strong> Do not save, screenshot, copy, download, forward, or ask a child to resend a nude or sexual image of an under-18. Tell a trusted adult and use the routes below.</li>
-        <li>For suspected online child sexual abuse or grooming, you can also report to <a href="https://www.ceop.police.uk/ceop-reporting/">CEOP</a>. Paying tends to invite more demands. It is not the child&apos;s fault.</li>
+        <li>Do not save, screenshot, copy, download, forward, or ask a child to resend a nude or sexual image or video of an under-18. Tell a trusted adult and use the routes below.</li>
+        <li>For suspected online child sexual abuse or grooming, you can also report to <a href="https://www.ceop.police.uk/ceop-reporting/">CEOP</a>. It is not the child&apos;s fault.</li>
         <li><a href="https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/">Report Remove</a> (Childline + Internet Watch Foundation) can help under-18s remove a sexual image or video of themselves that is online.</li>
         <li><a href="https://takeitdown.ncmec.org/">Take It Down</a> can help the person pictured stop a sexual image or video spreading on platforms that take part, if they were under 18 when it was taken. That includes one they&apos;re worried will be shared.</li>
       </ul>
@@ -643,7 +645,7 @@ function TrustedAdult() {
         <li>You are not in trouble, and it is not your fault. Don&apos;t reply, and don&apos;t meet them.</li>
         <li>Tell a parent, carer, teacher or another adult you trust, today. Show them this message.</li>
         <li>{"Keep the messages, but don't save, screenshot or forward any picture or video in them."} Don&apos;t delete them.</li>
-        <li>Do not save, screenshot, copy, download, forward, or ask a child to resend a nude or sexual image of an under-18.</li>
+        <li>Do not save, screenshot, copy, download, forward, or ask a child to resend a nude or sexual image or video of an under-18.</li>
         <li>Childline is free and private, any time: <strong>0800 1111</strong>. It won&apos;t show on a phone bill.</li>
         <li>Report online child sexual abuse or grooming to <a href="https://www.ceop.police.uk/ceop-reporting/">CEOP</a> (part of the National Crime Agency).</li>
       </ul>
