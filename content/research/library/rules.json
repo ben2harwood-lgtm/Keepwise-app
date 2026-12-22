@@ -21,12 +21,13 @@
       "year": 2026,
       "design": "longitudinal",
       "country": "Australia",
-      "headline": "Soon after Australia's under-sixteen social media law began, most under-sixteens in one study were still using the platforms covered.",
+      "headline": "Australian teenagers reported using covered platforms after the minimum age for holding accounts took effect.",
       "authors": "Barnes C, Hall A, Mantach S, Oldmeadow C, Attia J, Backholer K et al.",
       "venue": "BMJ",
       "caveats": [
-        "Early effects only, shortly after the law began.",
-        "A few hundred adolescents, self-reported."
+        "Researchers found no clear jump in use at the age cutoff.",
+        "The law concerns holding accounts. The survey asked about using platforms.",
+        "The 408 participants followed up included older teenagers. The percentage covers only those under 16."
       ],
       "verified": {
         "exists": "crossref",
@@ -36,9 +37,9 @@
       "claims": [
         {
           "id": "barnes-2026-australia-minimum-age-1",
-          "statement": "More than 85% of participants under 16 still reported using platforms covered by the Act at follow-up, mostly through their own accounts.",
+          "statement": "About three months after the change, more than 85% of under-sixteens in the study said they had used a covered platform.",
           "question": "Do age limits and age checks work?",
-          "population": "Australian adolescents surveyed before and after the under-16 social media law",
+          "population": "Australian participants aged under 16 at follow-up",
           "geography": "Australia",
           "period": "Baseline and follow-up around the start of the age restrictions",
           "locator": "Abstract",
@@ -52,18 +53,13 @@
             }
           ],
           "ben": null,
-          "denominator": "Participants aged under 16 among 408 followed up",
-          "figure": {
-            "value": 85,
-            "unit": "%",
-            "of": "of under-16s still used covered platforms"
-          },
+          "denominator": "Australian participants aged under 16 at follow-up",
           "certainty": "limited",
-          "certaintyWhy": "One early study of a few hundred adolescents."
+          "certaintyWhy": "More than 85% reported use at the early follow-up, but the survey cannot show how use changed longer term."
         },
         {
           "id": "barnes-2026-australia-minimum-age-2",
-          "statement": "Some reported getting around the rules, such as using a fake account or a private browser.",
+          "statement": "Researchers found no clear jump in use at the age cutoff. Some participants said they had got around the checks.",
           "question": "Do age limits and age checks work?",
           "population": "Australian adolescents surveyed before and after the under-16 social media law",
           "geography": "Australia",
@@ -80,15 +76,14 @@
           ],
           "ben": null,
           "certainty": "limited",
-          "certaintyWhy": "Self-reported."
+          "certaintyWhy": "The researchers relied on what participants told them about the checks."
         }
       ],
       "sample": {
         "n": 408,
-        "unit": "adolescents followed up"
+        "unit": "participants at follow-up, including older teenagers"
       },
-      "doi": "10.1136/bmj-2026-363695",
-      "keyClaim": "barnes-2026-australia-minimum-age-1"
+      "doi": "10.1136/bmj-2026-363695"
     },
     {
       "id": "livingstone-2024-age-assurance-childrens-rights",
@@ -109,12 +104,11 @@
       "year": 2024,
       "design": "report",
       "country": "Europe",
-      "headline": "Age checks online are often ineffective as currently used, and can undermine children's other rights, such as privacy and being heard.",
+      "headline": "The authors found that some checks used in Europe fell short and could interfere with children’s privacy and other rights.",
       "authors": "Livingstone S, Nair A, Stoilova M, van der Hof S, Caglar C",
       "venue": "The International Journal of Children’s Rights",
       "caveats": [
-        "Focused on Europe.",
-        "Age assurance technology is changing fast."
+        "The review did not test today’s individual services."
       ],
       "verified": {
         "exists": "crossref",
@@ -124,7 +118,7 @@
       "claims": [
         {
           "id": "livingstone-2024-age-assurance-childrens-rights-1",
-          "statement": "In law and in practice, age assurance was often ineffective at keeping children away from online risks.",
+          "statement": "The authors found shortcomings in some European age checks in their 2024 review.",
           "question": "Do age limits and age checks work?",
           "population": "Children in Europe; companies' age assurance practices",
           "geography": "Europe",
@@ -139,13 +133,11 @@
               "note": "Checked against the published abstract; full text not read."
             }
           ],
-          "ben": null,
-          "certainty": "limited",
-          "certaintyWhy": "A legal and social research analysis in Europe, not a measurement study."
+          "ben": null
         },
         {
           "id": "livingstone-2024-age-assurance-childrens-rights-2",
-          "statement": "As currently implemented, age assurance risks children's rights to privacy, non-discrimination and to be heard.",
+          "statement": "They raised concerns about children’s privacy, equal treatment and right to be heard.",
           "question": "Do age limits and age checks work?",
           "population": "Children in Europe; companies' age assurance practices",
           "geography": "Europe",
@@ -160,9 +152,7 @@
               "note": "Checked against the published abstract; full text not read."
             }
           ],
-          "ben": null,
-          "certainty": "limited",
-          "certaintyWhy": "An analysis of rights, drawing on law and research."
+          "ben": null
         }
       ],
       "doi": "10.1163/15718182-32030001"
@@ -187,27 +177,27 @@
       "year": 2024,
       "design": "report",
       "country": "OECD countries",
-      "headline": "The OECD sets out what companies should build into digital services from the start for children, including age checks and easy ways to complain.",
+      "headline": "The OECD proposes ways for companies to consider children’s needs from the start.",
       "authors": "OECD",
       "venue": "OECD Digital Economy Papers",
       "caveats": [
-        "A policy framework rather than evidence of what works.",
-        "We read the summary only."
+        "The OECD gives examples from national laws. Its proposals do not set out UK obligations.",
+        "The evidence here comes from the OECD summary."
       ],
       "verified": {
         "exists": "crossref",
         "on": "2026-12-19",
-        "read": "abstract"
+        "read": "summary-page"
       },
       "claims": [
         {
           "id": "oecd-2024-digital-safety-by-design-1",
-          "statement": "The report proposes eight components of digital safety by design for children, including practical tools, a culture of safety and ways to reduce harm.",
+          "statement": "The OECD proposes eight components of digital safety by design for children. It describes age checks and accessible complaints systems in some countries’ laws.",
           "question": "Do age limits and age checks work?",
           "population": "Children using digital services",
           "geography": "OECD countries",
           "period": "Published June 2024",
-          "locator": "Abstract",
+          "locator": "OECD publication summary",
           "sourceVersion": "Version of record, OECD Digital Economy Papers, 2024-06-19",
           "checks": [
             {
