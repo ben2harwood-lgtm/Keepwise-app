@@ -1,5 +1,9 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { createElement, type ReactElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import EmergencyPage from "../../app/emergency/page";
+import FirstHourPage from "../../app/first-hour/page";
 import { manifest } from "../../features/something-happened/manifest";
 import { capabilityVisible } from "../../features/_shell/catalogue";
 import { addMonths, addWorkingDays } from "../../features/something-happened/logic/days";
@@ -149,10 +153,13 @@ describe("closed, and sending nothing", () => {
 
 describe("wording", () => {
   const read = (path: string) => readFileSync(new URL(`../../${path}`, import.meta.url), "utf8");
-  const plain = (source: string) => source
-    .replace(/\{"\s*"\}/g, " ").replace(/<[^<>]*>/g, "").replace(/&apos;/g, "'").replace(/\s+/g, " ");
-  const urgent = ["app/first-hour/page.tsx", "app/emergency/page.tsx"].map((path) => plain(read(path))).join(" ");
-  const guide = plain(read("content/guides/cyberbullying.mdx").replace(/\*\*/g, ""));
+  // What a reader sees, so a number that becomes a link doesn't count as a change of words.
+  const page = (Page: () => ReactElement) => renderToStaticMarkup(createElement(Page)).replace(/<[^<>]*>/g, "")
+    .replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/\s+/g, " ");
+  const guideText = (slug: string) => read(`content/guides/${slug}.mdx`).replace(/\*\*/g, "").replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/\s+/g, " ");
+  const emergency = page(EmergencyPage);
+  const urgent = `${page(FirstHourPage)} ${emergency}`;
+  const guide = guideText("cyberbullying");
 
   it.each(Object.entries({ ...APPROVED, ...accountWords.ACCOUNT_COPIED }))("%s matches the live page word for word", (_, line) => {
     expect(urgent).toContain(line);
@@ -161,12 +168,10 @@ describe("wording", () => {
     expect(`${urgent} ${guide}`).toContain(line);
   });
   it.each(Object.entries(pictureWords.PICTURE_COPIED))("picture: %s matches the live page or guide word for word", (_, line) => {
-    const fake = plain(read("content/guides/deepfake-of-your-child.mdx").replace(/\*\*/g, "").replace(/\[([^\]]*)\]\([^)]*\)/g, "$1"));
-    const emergency = plain(read("app/emergency/page.tsx").replace(/\\"/g, '"'));
-    expect(`${emergency} ${fake}`).toContain(line);
+    expect(`${emergency} ${guideText("deepfake-of-your-child")}`).toContain(line);
   });
   it.each(Object.entries(phoneWords.PHONE_COPIED))("phone: %s matches the live page or guide word for word", (_, line) => {
-    expect(`${urgent} ${plain(read("content/guides/hacked-account-or-lost-phone.mdx").replace(/\*\*/g, ""))}`).toContain(line);
+    expect(`${urgent} ${guideText("hacked-account-or-lost-phone")}`).toContain(line);
   });
   it("never asks anyone to look for, open or keep the picture in that path", () => {
     expect(JSON.stringify(pictureWords).replace(pictureWords.PICTURE_COPIED.warning, "")).not.toMatch(/screenshot|download|take a photo/i);
