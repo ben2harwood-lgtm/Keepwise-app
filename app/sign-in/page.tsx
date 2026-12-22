@@ -7,6 +7,7 @@ import { ClearHiddenChoices } from "../../components/household/ClearSavedChoices
 import { brand } from "../../lib/brand";
 import { authConfigured, getAdultSession } from "../../lib/auth/session";
 import { safeReturnPath } from "../../lib/auth/policy";
+import { justSignedOutEverywhere } from "../../lib/auth/signed-out";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Adult sign in", robots: { index: false, follow: false } };
@@ -22,6 +23,7 @@ export default async function SignInPage(props: {
   const available = authConfigured();
   const session = await getAdultSession();
   const codeAsked = searchParams?.sent === "1" || reason === "code-invalid";
+  const signedOut = session.status !== "authenticated";
   // An adult who is already signed in may be here to confirm it's them, so each later step must keep the form and code box.
   const reconfirm = deleting || paying || codeAsked || ["code-no-request", "invalid", "expired", "unavailable"].includes(reason);
   const notice = !available || reason === "unavailable" || session.status === "unavailable"
@@ -35,8 +37,8 @@ export default async function SignInPage(props: {
           : reason === "link-required"
             ? "This sign-in could not be linked to an existing account. Please contact support using the details on your receipt."
             : reason === "still-signed-in" ? "We could not sign you out everywhere, so your other devices may still be signed in. Please try again."
-            : searchParams?.signed_out === "everywhere" ? "You are signed out on every device."
-              : searchParams?.signed_out === "1" ? "You are signed out on this browser."
+            : signedOut && searchParams?.signed_out === "everywhere" && justSignedOutEverywhere(searchParams.at) ? "You are signed out on every device."
+              : signedOut && (searchParams?.signed_out === "1" || searchParams?.signed_out === "everywhere") ? "You are signed out on this browser."
               : searchParams?.sent === "1" ? "Your sign-in request was accepted. If an email can be sent to that address, it holds a link and a code. Open the link in this browser, or type the code below." : null;
   const codeForm = available ? (
               <form method="post" action="/auth/code" data-sign-in-code>

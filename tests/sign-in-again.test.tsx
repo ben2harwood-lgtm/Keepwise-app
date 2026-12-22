@@ -1,9 +1,11 @@
 /** An adult who is still signed in must be able to finish confirming it's them. */
-import { beforeEach, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 const session = vi.hoisted(() => vi.fn());
 vi.mock("../lib/auth/session", () => ({ authConfigured: () => true, getAdultSession: session }));
 import SignInPage from "../app/sign-in/page";
+import { justSignedOutEverywhere, signedOutEverywherePath } from "../lib/auth/signed-out";
+afterEach(() => { vi.unstubAllEnvs(); vi.useRealTimers(); });
 
 const page = async (query: Record<string, string>) => renderToStaticMarkup(await SignInPage({ searchParams: Promise.resolve(query) }));
 beforeEach(() => { session.mockResolvedValue({ status: "authenticated", user: { email: "adult@example.test" } }); });
@@ -33,4 +35,25 @@ it("asks an adult whose sign-in ran out to sign in, without blaming a link they 
   // The answer to asking for a new email must show too.
   expect(await page({ sent: "1" })).toContain("Your sign-in request was accepted.");
   expect(await page({ reason: "expired" })).toContain("That link has expired");
+});
+it("says every device is signed out only just after the server confirmed it", async () => {
+  vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "made-up-service-key");
+  vi.useFakeTimers(); vi.setSystemTime(new Date("2027-01-04T10:00:00Z"));
+  const landed = Object.fromEntries(new URL(signedOutEverywherePath(), "https://keepwise.test").searchParams) as { signed_out: string; at: string };
+  session.mockResolvedValue({ status: "absent", user: null });
+  const every = "You are signed out on every device.", here = "You are signed out on this browser.";
+  expect(await page(landed)).toContain(every);
+  // An old page, a copied flag, a changed time and a made-up mark claim nothing about other devices.
+  const [time, mark] = landed.at.split(".");
+  for (const query of [{ signed_out: "everywhere" }, { ...landed, at: `${Number(time) - 1}.${mark}` }, { ...landed, at: `${time}.${"A".repeat(43)}` }]) {
+    const html = await page(query); expect(html).toContain(here); expect(html).not.toContain(every);
+  }
+  vi.advanceTimersByTime(2 * 60_000 + 1);
+  expect(await page(landed)).not.toContain(every); expect(await page(landed)).toContain(here);
+  // Signed in again since: neither line.
+  vi.setSystemTime(new Date("2027-01-04T10:00:30Z")); session.mockResolvedValue({ status: "authenticated", user: { email: "adult@example.test" } });
+  const back = await page({ ...landed, next: "/account/delete" });
+  expect(back).not.toContain(every); expect(back).not.toContain(here);
+  vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "");
+  expect(signedOutEverywherePath()).toBe("/sign-in?signed_out=everywhere"); expect(justSignedOutEverywhere(landed.at)).toBe(false);
 });

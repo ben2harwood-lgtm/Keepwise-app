@@ -274,7 +274,8 @@ describe("sign out", () => {
     mocks.revokeProviderSession.mockResolvedValueOnce(true);
     const done = await signOutEverywhere(post("/auth/sign-out-everywhere"));
     expect(mocks.revokeProviderSession).toHaveBeenLastCalledWith(TOKEN, "global");
-    expect(done.headers.get("location")).toBe(`${ORIGIN}/sign-in?signed_out=everywhere`);
+    const landed = new URL(done.headers.get("location")!);
+    expect(landed.pathname + "?signed_out=" + landed.searchParams.get("signed_out")).toBe("/sign-in?signed_out=everywhere");
     expect(done.cookies.get(SESSION_COOKIE)?.maxAge).toBe(0); expect(done.cookies.get(RENEW_COOKIE)?.maxAge).toBe(0); expect(done.cookies.get(KEPT_COOKIE)?.maxAge).toBe(0);
     expect((await signOutEverywhere(post("/auth/sign-out-everywhere", "", "https://evil.test"))).status).toBe(403);
   });
