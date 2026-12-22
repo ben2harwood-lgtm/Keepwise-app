@@ -7,6 +7,7 @@ import { dashboardApprovals } from "../../lib/household/approval.mjs";
 import { servedPath } from "../../lib/release";
 import { getCapability } from "../../features/_shell";
 import { claims } from "../../content/claims/register.json";
+import { PROGRAMMES_LINK } from "../../lib/member/menu";
 
 const access = vi.hoisted(() => vi.fn(async () => true));
 vi.mock("../../lib/guard", () => ({ canAccessLibrary: access }));
@@ -24,7 +25,7 @@ const manifests = readdirSync("features").filter(slug => existsSync(`features/${
 
 describe("member side menu", () => {
   it("hides a heading with nothing under it for this family", () => {
-    const learnOff = memberMenu({ ...everything, served: href => !href.startsWith("/library/courses") && !href.startsWith("/library/programmes") && !href.startsWith("/library/practice") && !href.startsWith("/library/platforms") });
+    const learnOff = memberMenu({ ...everything, featureOpen: () => false, served: href => !href.startsWith("/library/courses") && !href.startsWith("/library/programmes") && !href.startsWith("/library/practice") && !href.startsWith("/library/platforms") });
     expect(learnOff.sections.map(s => s.id)).toEqual(["family", "check", "reviews"]);
     // Before the household is read, family-specific items wait; a section left empty by that is hidden too.
     const onlyNeeds = { top: [], today: null, sections: [{ id: "reviews" as const, title: "Reviews", items: [MENU_SECTIONS[3].items[0]] }] };
@@ -100,6 +101,62 @@ describe("member side menu", () => {
     expect(dashboardApprovals()).not.toContain("search");
     expect(rows.every(c => c.status === "pending-ben")).toBe(true);
     expect(dashboardApprovals()).not.toContain("menu");
+  });
+});
+
+/**
+ * Capabilities the menu links to that land from other bundles, not this branch, with the bundle that brings each. A slug
+ * in neither features/ nor this list fails, as clean-up-public did (the feature is clean-up-whats-public). Remove a slug
+ * once its features/<slug> is on the branch.
+ */
+const JOINED_ELSEWHERE: Record<string, string> = {
+  "something-happened": "sh-bundle/something-happened-joined (features/something-happened)",
+  "clean-up-whats-public": "ai-monitoring-clean-up/guides.bundle (KW312, /library/x/clean-up-whats-public)",
+  "ai-apps-compared": "ai-monitoring-clean-up/guides.bundle (KW309, /library/x/ai-apps-compared)",
+  "monitoring-apps": "ai-monitoring-clean-up/guides.bundle (KW315, /library/x/monitoring-apps)",
+};
+
+describe("every menu target exists", () => {
+  it("each capability item names a real feature slug, here or in its named bundle, and links to that slug's page", () => {
+    for (const item of ALL_MENU_ITEMS.filter(i => i.feature)) {
+      const slug = item.feature!;
+      expect(existsSync(`features/${slug}/manifest.ts`) || slug in JOINED_ELSEWHERE, `${item.id}: features/${slug} is missing`).toBe(true);
+      expect(item.href, item.id).toBe(`/library/x/${slug}`);
+    }
+    // A slug listed as joining from elsewhere that is already here belongs in features/ only.
+    for (const slug of Object.keys(JOINED_ELSEWHERE)) expect(existsSync(`features/${slug}`), slug).toBe(false);
+    expect(ALL_MENU_ITEMS.map(i => i.feature)).not.toContain("clean-up-public");
+  });
+
+  it("every other item opens an app route on this branch, and a fragment an id that page renders", () => {
+    const fragments: Record<string, string> = { "find-a-guide": "components/household/FindRow.tsx" };
+    for (const item of [...ALL_MENU_ITEMS.filter(i => !i.feature), PROGRAMMES_LINK]) {
+      const [path, fragment] = item.href.split("#");
+      expect(existsSync(`app${path}/page.tsx`), `${item.label}: app${path}/page.tsx is missing`).toBe(true);
+      if (!fragment) continue;
+      // Household page fragments: the id is in a household component.
+      const files = fragments[fragment] ? [fragments[fragment]] : readdirSync("components/household").map(f => `components/household/${f}`)
+        .concat("components/MemberHousehold.tsx").filter(f => /\.tsx$/.test(f));
+      // An element with that id, an id list that a hash opens, or a hash the page reads itself (#carer-brief opens the brief).
+      const opens = (code: string) => code.includes(`id="${fragment}"`) || code.includes(`id={"${fragment}"}`) || code.includes(`"${fragment}",`)
+        || code.includes(`, "${fragment}"`) || code.includes(`hash === "#${fragment}"`) || code.includes(`FIND_ID = "${fragment}"`);
+      expect(files.some(f => opens(readFileSync(f, "utf8"))), `${item.label}: #${fragment}`).toBe(true);
+    }
+  });
+
+  it("puts AI apps compared and the monitoring guide in Learn, under the plan's names, only while each is open", () => {
+    const learn = (open: (slug: string) => boolean) => memberMenu({ ...everything, featureOpen: open }).sections.find(s => s.id === "learn")!.items.map(i => i.label);
+    expect(learn(() => true)).toEqual(["Parent courses", "Practise a conversation", "App, device and console guides", "AI apps compared", "Honest guide to monitoring apps"]);
+    expect(learn(() => false)).toEqual(["Parent courses", "Practise a conversation", "App, device and console guides"]);
+    expect(learn(slug => slug === "monitoring-apps")).not.toContain("AI apps compared");
+    // Not served (the page isn't on this build's list): hidden even when the capability says open.
+    const unserved = memberMenu({ ...everything, served: href => !href.startsWith("/library/x/") });
+    expect(JSON.stringify(unserved)).not.toMatch(/AI apps compared|monitoring apps|Clean up/);
+    // Step-by-step programmes is off the menu (one link under the courses instead).
+    expect(ALL_MENU_ITEMS.map(i => i.href)).not.toContain("/library/programmes");
+    // The plan's names: Family updates, not "What's changed".
+    expect(ALL_MENU_ITEMS.map(i => i.label)).toContain("Family updates");
+    expect(ALL_MENU_ITEMS.map(i => i.label)).not.toContain("What’s changed");
   });
 });
 

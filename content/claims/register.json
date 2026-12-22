@@ -43993,8 +43993,8 @@
         "/library/*"
       ],
       "kind": "boundary",
-      "evidence": "lib/member/menu.ts (memberMenu, forHousehold), app/library/layout.tsx, lib/release.ts servedPath and features/_shell getCapability; tests/member/menu.test.tsx.",
-      "scope": "Member side menu. Served, open destinations only. Existing member pages that are on the launch list.",
+      "evidence": "lib/member/menu.ts (memberMenu, forHousehold, PROGRAMMES_LINK), app/library/layout.tsx, app/library/courses/page.tsx, lib/release.ts servedPath and features/_shell getCapability; tests/member/menu.test.tsx.",
+      "scope": "Member side menu and /library/courses. Served, open destinations only. Existing member pages that are on the launch list. Step-by-step programmes is no longer a menu item: with the menu group open it is one link under the course list on /library/courses (PROGRAMMES_LINK).",
       "owner": "KW-352/menu",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
@@ -44017,7 +44017,7 @@
       ],
       "kind": "boundary",
       "evidence": "lib/member/menu.ts (memberMenu, forHousehold), app/library/layout.tsx, lib/release.ts servedPath and features/_shell getCapability; tests/member/menu.test.tsx.",
-      "scope": "Member side menu. Served, open destinations only. Find official help opens the existing /emergency page. Something’s happened (at the top of the menu and first in Check) and Clean up what’s public show only while their capability is open. Neither gives advice of its own. Reviews: Family check-in shows only once there is a household map; What’s changed opens the existing updates page.",
+      "scope": "Member side menu. Served, open destinations only. Find official help opens the existing /emergency page. Something’s happened (at the top of the menu and first in Check) and Clean up what’s public (features/clean-up-whats-public) show only while their capability is open. Neither gives advice of its own. Reviews: Family check-in shows only once there is a household map; Family updates (the plan's name) opens the existing updates page.",
       "owner": "KW-352/menu",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
@@ -44027,7 +44027,27 @@
         "Find official help",
         "Reviews",
         "Family check-in",
-        "What’s changed"
+        "Family updates"
+      ]
+    },
+    {
+      "id": "CLM-3978",
+      "wording": "AI apps compared",
+      "sources": [
+        "lib/member/menu.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/*"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/member/menu.ts (memberMenu, itemOpen), features/_shell getCapability; tests/member/menu.test.tsx.",
+      "scope": "Member side menu, Learn, after App, device and console guides (placement plan: in Guides). Each item shows only while its capability (features/ai-apps-compared, features/monitoring-apps, from the AI, monitoring and clean-up guides) is open and its page is served. Names exactly as the placement plan. Neither gives advice of its own.",
+      "owner": "KW-352/menu",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Honest guide to monitoring apps"
       ]
     },
     {

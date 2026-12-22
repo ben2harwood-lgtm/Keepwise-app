@@ -5,7 +5,7 @@ import type { approved } from "../household/copy";
  * Pure, so the rules that keep it quiet are tested without a browser:
  * - only what is open shows: an item needs its page served, its approval group open and, for a capability, the capability open;
  * - a section with nothing in it for this family is hidden, and nothing says "coming soon".
- * Every visible word here is in content/claims/register.json (owner KW-352/menu, CLM-3956 to CLM-3959).
+ * Every visible word here is in content/claims/register.json (owner KW-352/menu, CLM-3956 to CLM-3959 and CLM-3978).
  */
 export type ApprovalGroup = Parameters<typeof approved>[0];
 /** What the household map must hold before an item shows: a child on the map, or any map at all. */
@@ -49,23 +49,32 @@ export const MENU_SECTIONS: readonly MenuSection[] = [
   ] },
   { id: "learn", title: "Learn", items: [
     { id: "courses", label: "Parent courses", href: "/library/courses" },
-    { id: "programmes", label: "Step-by-step programmes", href: "/library/programmes" },
     { id: "talk", label: "Practise a conversation", href: "/library/practice" },
     { id: "guides", label: "App, device and console guides", href: "/library/platforms" },
+    // In Guides (placement plan), built by the AI, monitoring and clean-up guides thread (guides.bundle, KW309, KW315).
+    // Each shows only while its capability is open in this build.
+    { id: "aiapps", label: "AI apps compared", href: capabilityHref("ai-apps-compared"), feature: "ai-apps-compared" },
+    { id: "monitor", label: "Honest guide to monitoring apps", href: capabilityHref("monitoring-apps"), feature: "monitoring-apps" },
   ] },
   { id: "check", title: "Check", items: [
     HAPPENED,
     { id: "official", label: "Find official help", href: "/emergency" },
     // Opens the dashboard's Find a guide or tool row, already open (components/household/FindRow.tsx). Words: CLM-3976.
     { id: "find", label: "Find a guide or tool", href: "/library#find-a-guide", group: "search", needs: "map" },
-    // Built by the AI, monitoring and clean-up guides thread; not on ultimate yet. Rename the slug if it lands under another.
-    { id: "clean", label: "Clean up what’s public", href: capabilityHref("clean-up-public"), feature: "clean-up-public" },
+    // Built by the AI, monitoring and clean-up guides thread (guides.bundle, KW312), as features/clean-up-whats-public.
+    { id: "clean", label: "Clean up what’s public", href: capabilityHref("clean-up-whats-public"), feature: "clean-up-whats-public" },
   ] },
   { id: "reviews", title: "Reviews", items: [
     { id: "checkin", label: "Family check-in", href: HOUSEHOLD + "#check-in", needs: "map" },
-    { id: "changed", label: "What’s changed", href: "/library/whats-changing" },
+    { id: "changed", label: "Family updates", href: "/library/whats-changing" },
   ] },
 ];
+
+/**
+ * Step-by-step programmes left the menu (placement plan: "One link under the courses, and search finds them"). With the
+ * menu group open, /library/courses shows this one link under the course list.
+ */
+export const PROGRAMMES_LINK = { label: "Step-by-step programmes", href: "/library/programmes" } as const;
 
 /** What the server knows: which pages are served, which approval groups and which capabilities are open. */
 export type MenuSwitches = {
