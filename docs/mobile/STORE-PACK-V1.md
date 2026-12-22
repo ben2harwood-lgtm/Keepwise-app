@@ -129,15 +129,18 @@ Google Play (App access): the same sign-in details, under "All or some functiona
 ## 4. Privacy answers (pre-filled, provisional)
 
 **Not yet attested.** Ben has not approved or attested these answers. They go to him only after his seven
-provider checks below and the sharing-screen update (see the Shares gate) are done.
+provider checks below are done. When they go to him, tell him in one line that the labels list more than the
+launch-day privacy notice shows (sharing is off at launch, so the notice hides its household section), and that a
+matching sharing-off version (end of this section) is ready if he prefers it.
 
 Source: the privacy notice (`app/privacy/page.tsx`), README Privacy, the reminder code. **Two things must be
 true before Ben attests:** the provider record in `lib/privacy-verification.ts` is filled (PR 304; Ben checks
 Cloudflare logs are off and the retention terms), and a test account confirms what sign-in sends.
 
 Recommended answers (21 Dec, revised after two reviews). Rule used: when a data item could fit a label, declare it.
-Household sharing rows apply if sharing can be reached in the app at submission; if it is still off, they can
-drop, but declaring them does no harm. Everything below is linked to the account and none is used for tracking.
+Decision (22 Dec): the 6 Jan build goes in with household sharing held off (PR 384), but these full answers and
+the full privacy manifest are kept, so sharing can be switched on later on the server without a new build or a
+second attestation. Both stores allow declaring data an app may collect. Everything below is linked to the account and none is used for tracking.
 
 How each item was placed (Apple: developer.apple.com/app-store/app-privacy-details; Google: Play Console
 Help "Provide information for Google Play's Data safety section", both read 21 Dec). Google purpose names are
@@ -211,10 +214,11 @@ Google Play Data safety:
   partly hidden email, each browser's device ID, public key (and the short code worked out from it), status and
   join date, the locked plan, and when the household's membership runs until. "Shares: none" relies on Google's
   user-initiated transfer exception: the adult reads what is shared, then presses Start sharing, Ask to join or
-  Approve. **Gate before submitting with sharing live:** the list shown before those buttons (`WhatIsShared` in
+  Approve. With sharing off, nothing reaches other adults, so "Shares: none" holds without the exception.
+  **Gate before sharing is switched on for app users:** the list shown before those buttons (`WhatIsShared` in
   `components/sync/SharingApp.tsx`) does not yet name each browser's short code and waiting or approved status,
   the household membership end date, or that adults approved later by someone else also see these details.
-  Add those lines, with Ben's sign-off, first. If sharing is off at submission, this gate doesn't apply.
+  Three lines are drafted and go to Ben with the other sharing lines; they must be live first.
 - Encrypted in transit: yes.
 - Deletion: yes, in the app and at https://keepwise.uk/account/delete. That page already says a running
   membership must end first (deletion can be scheduled for the end of the paid period) and that minimal payment
@@ -222,6 +226,14 @@ Google Play Data safety:
   (Google requires the app or developer name); the membership thread owns that page.
 - Not collected: location and diagnostics (both unless the provider record says otherwise), contacts, photos,
   messages, web browsing, health, advertising ID. The course-resume number (A6) stays on the phone, so it isn't collected.
+
+**Sharing-off version (on file, only if Ben prefers labels that match the launch-day notice exactly).** He would
+then re-attest, and ship a new iOS build with a matching manifest, before sharing is switched on.
+
+| Store | Declare with sharing off |
+| --- | --- |
+| Apple | Email address; User ID; Purchase history; Other usage data (account dates, email choices); Other data types (notice delivery records); Device ID only if the provider record shows IP is kept. Not Other user content. |
+| Google | Email address; User IDs; Purchase history; App interactions; Device or other IDs only if IP is kept (then required). Not Other user-generated content. Shares: none. |
 
 ## 5. Release and signing (in order)
 
