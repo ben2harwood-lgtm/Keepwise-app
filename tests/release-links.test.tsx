@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { NextRequest } from "next/server";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { getAdultSession } from "../lib/auth/session";
-import { middleware } from "../middleware";
+import { serve as middleware } from "../middleware";
 import { isLaunchPath, LAUNCH_PATHS, RENEWAL_PATH } from "../lib/launch";
 import { FREE_SITE_PATHS, FREE_SITE_PREFIXES, isFreeSitePath, servedPath } from "../lib/release";
 import { checkoutPath, SUBSCRIPTION_BILLING_READY } from "../lib/checkout";
@@ -41,7 +41,7 @@ vi.mock("next/navigation", async original => ({
   useRouter: () => ({ push: () => { throw new Error("Unexpected navigation while rendering"); } }),
 }));
 // Static R1 rendering includes the deletion page. This adult has no erasure receipt.
-vi.mock("next/headers", () => ({ cookies: async () => new Map() }));
+vi.mock("next/headers", () => ({ headers: async () => new Headers(), cookies: async () => new Map() }));
 vi.mock("../lib/auth/session", () => ({
   authConfigured: () => false,
   getAdultSession: vi.fn(async () => ({ status: "authenticated", user: { id: "adult", email: "adult@example.invalid", hasPaidPurchase: true } })),
@@ -262,7 +262,18 @@ describe("school services stay on hold", () => {
   });
 });
 
-it.each(["r0", "r1"])("%s renders no internal anchor to a closed or held page", async (release) => {
+it("r0m keeps member links and hides Pricing in both desktop and mobile navigation", () => {
+  vi.stubEnv("KEEPWISE_RELEASE", "r0m");
+  const header = parsePage(renderToStaticMarkup(<SiteHeader />));
+  for (const selector of ["nav", "details"]) {
+    const menu = header.querySelector(selector);
+    expect(menu.querySelector('a[href="/library"]')?.text, selector).toBe("Library");
+    expect(menu.querySelector('a[href="/account"]')?.text, selector).toBe("Your account");
+    expect(menu.querySelector('a[href="/pricing"]'), selector).toBeNull();
+  }
+});
+
+it.each(["r0", "r0m", "r1"])("%s renders no internal anchor to a closed or held page", async (release) => {
   vi.stubEnv("KEEPWISE_RELEASE", release);
   const failures: string[] = [];
   const paths = new Set<string>();
@@ -274,8 +285,13 @@ it.each(["r0", "r1"])("%s renders no internal anchor to a closed or held page", 
     for (const id of ids) if (status(base + "/" + id) === 200) paths.add(base + "/" + id);
   }
   expect(paths.has("/checkout/system")).toBe(release === "r1");
-  expect(paths.has("/account/delete")).toBe(release === "r1");
-  expect(paths.has("/library/platforms/tiktok")).toBe(release === "r1");
+  expect(paths.has("/account/delete")).toBe(release !== "r0");
+  expect(paths.has("/library/platforms/tiktok")).toBe(release !== "r0");
+  // Members, no checkout: the member side is open and every way to buy is closed.
+  if (release === "r0m") {
+    for (const path of ["/pricing", "/gift", "/checkout/system"]) expect(paths.has(path), path).toBe(false);
+    for (const path of ["/sign-in", "/account", "/library", "/founding"]) expect(paths.has(path), path).toBe(true);
+  }
   expect(paths.has("/guides/first-iphone")).toBe(true);
   if (release === "r0") {
     for (const path of [...FREE_SITE_PATHS, ...sitemapPaths(false)]) expect(paths.has(path), path).toBe(true);

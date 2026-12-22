@@ -1,4 +1,5 @@
 /** KW-S2 step 4: renewal, immediate cancellation and refunds for the signed-in adult's own membership. */
+import { PAY_FRESH_SECONDS, recentlyProved } from "../../../../lib/auth/renewal";
 import { getAdultSession } from "../../../../lib/auth/session";
 import { AUTH_HEADERS, readAuthForm, sameOriginPost } from "../../../../lib/auth/policy";
 import { getDb } from "../../../../lib/db";
@@ -7,6 +8,7 @@ import { requestCancellation, withRenewalClaim } from "../../../../lib/notices/a
 import { memberSubscription, setRenewal } from "../../../../lib/billing/membership-account";
 import { upgradeToPlus } from "../../../../lib/billing/upgrade";
 import { START_NOW_FIELD } from "../../../../lib/checkout";
+import { isMembersNoCheckout } from "../../../../lib/release";
 import { isStoreApp } from "../../../../lib/store-app";
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -20,6 +22,8 @@ export async function POST(request: Request): Promise<Response> {
   if ((action === "upgrade" || action === "resume") && isStoreApp(request.headers.get("user-agent"))) {
     return new Response("Please use the KeepWise website to make this change.", { status: 403, headers: AUTH_HEADERS });
   }
+  // Members, no checkout (r0m): nothing may start or restart a charge. Cancelling and refunds stay open.
+  if ((action === "upgrade" || action === "resume") && isMembersNoCheckout()) return new Response("Not found", { status: 404, headers: AUTH_HEADERS });
   const keys = [...form.keys()];
   const shapeOk = form.getAll("action").length === 1 && (["cancel", "resume", "end-now"].includes(action)
     ? keys.length === 1
@@ -30,6 +34,10 @@ export async function POST(request: Request): Promise<Response> {
     const session = await getAdultSession();
     if (session.status !== "authenticated") {
       return new Response(null, { status: 303, headers: { ...AUTH_HEADERS, Location: "/sign-in?next=%2Faccount" } });
+    }
+    // These start or restart a charge. Cancelling and refunds never ask for a new code: leaving must stay easy.
+    if ((action === "upgrade" || action === "resume") && !recentlyProved(session.signedInAt, PAY_FRESH_SECONDS)) {
+      return new Response(null, { status: 303, headers: { ...AUTH_HEADERS, Location: "/sign-in?reason=pay&next=%2Faccount" } });
     }
     const db = getDb();
     if (!db) return back("held");
@@ -50,10 +58,14 @@ export async function POST(request: Request): Promise<Response> {
     }
     if (action !== "cancel" && action !== "end-now" && action !== "refund") return back("held");
     const completed = await requestCancellation(db, session.user.id, sub, action, form.get("invoice"), notifiedAt);
+    // A second press finds the first already finished. The account page checks Stripe before it says so.
+    if (completed === null && action === "cancel") return back("cancelled");
     if (completed !== true) return back("held");
     if (action === "refund" && form.get("invoice") === sub.upgradeInvoice) return back("plus-refund");
     return back(action === "cancel" ? "cancelled" : action === "refund" ? "refunded" : "ended");
   } catch (error) {
+    // The same button pressed twice at once: the first press holds the claim. The account page checks Stripe either way.
+    if (action === "cancel" && error instanceof Error && error.message === "renewal_claim_unavailable") return back("cancelled");
     if (action === "end-now" && error instanceof Error &&
         (error.message === "stripe_partial_refund_held" || error.message === "stripe_capture_time")) {
       return new Response("We could not confirm your renewal refund.", { status: 503, headers: AUTH_HEADERS });

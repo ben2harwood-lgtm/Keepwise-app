@@ -4,6 +4,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import type { CheckoutIntent } from "./checkout";
 import { nativeTerminalUnpaid, stripeConfig } from "./billing/fulfilment";
 import { appOrigin } from "./auth/policy";
+import { recentlyProved } from "./auth/renewal";
 
 export type TerminalProof = { intent: string; provider_session: string | null; billing_off?: true };
 type TerminalUnpaid = (intent: CheckoutIntent) => Promise<string>;
@@ -76,11 +77,8 @@ export async function finishErasure(db: SupabaseClient, receipt: string,
   if (done.error) throw new Error("erasure_unavailable");
 }
 
-export function freshForDeletion(issuedAt: number | undefined, now = Date.now()) {
-  if (!issuedAt || !Number.isSafeInteger(issuedAt)) return false;
-  const age = now - issuedAt * 1000;
-  return age >= 0 && age < 600_000;
-}
+/** Deletion needs an emailed link or code from the last ten minutes. A renewed session never counts as one. */
+export const freshForDeletion = (signedInAt: number | undefined, now = Date.now()) => recentlyProved(signedInAt, 600, now);
 
 export async function deletionState(db: SupabaseClient, adult: string): Promise<{ due: string | null; pending: boolean }> {
   const { data, error } = await db.rpc("kwe_deletion_state", { adult });

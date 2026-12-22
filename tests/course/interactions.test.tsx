@@ -1,6 +1,6 @@
 import React, { Children, isValidElement, type ReactElement, type ReactNode } from "react";
 import { NextRequest } from "next/server";
-import { middleware } from "../../middleware";
+import { serve as middleware } from "../../middleware";
 import { PRACTICE } from "../../components/course/sample";
 import { ArrangeStep } from "../../components/course/ArrangeStep";
 import type { Option } from "../../components/course/types";

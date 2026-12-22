@@ -1,6 +1,6 @@
 import { NextRequest } from "next/server";
 import { beforeEach, expect, it, vi } from "vitest";
-import { middleware } from "../middleware";
+import { serve as middleware } from "../middleware";
 import { overLimit, RATE_LIMIT_MAX, resetRateLimit } from "../lib/edge-guard";
 
 beforeEach(() => { resetRateLimit(); vi.stubEnv("LAUNCH_ALL", "1"); });

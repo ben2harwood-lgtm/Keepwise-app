@@ -2219,7 +2219,7 @@
     },
     {
       "id": "CLM-180",
-      "wording": "Signing out leaves saved plans and progress in this browser. Anyone using the same browser profile may see them. Remove downloaded copies separately.",
+      "wording": "While you’re signed in, anyone using this browser can see your saved plans and progress. Signing out clears them from this browser, so download a copy first if you want to keep them. Remove downloaded copies separately.",
       "sources": [
         "app/account/page.tsx"
       ],
@@ -2227,13 +2227,13 @@
         "/account"
       ],
       "kind": "privacy",
-      "evidence": "app/auth/sign-out/route.ts clears session cookies. lib/member/browser.ts reads saved work from browser storage. tests/account-view.test.ts checks the warning.",
+      "evidence": "components/household/BrowserBoundary.tsx and lib/household/browser-privacy.ts clear the saved choices once sign-out finishes. Checked in a browser on 21 December 2026. tests/account-view.test.ts checks the line.",
       "scope": "Saved work in the same browser profile and copies downloaded by the adult. Shared-browser isolation still needs a two-adult walk.",
       "owner": "Team 2 Money, account and legal",
       "status": "approved",
       "approvedBy": "Ben",
-      "approvedOn": "2026-12-16",
-      "withdrawWhen": "Sign-out clears saved work or the browser stores it separately for each adult."
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "Sign-out stops clearing saved work, or the browser stores it separately for each adult."
     },
     {
       "id": "CLM-161",
@@ -6339,6 +6339,42 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "darvishi-2024-ai-assistance-student-agency | Darvishi A, Khosravi H, Sadiq S, Gašević D, Siemens G (2024). Impact of AI assistance on student agency. Computers & Education. https://doi.org/10.1016/j.compedu.2023.104967 | 1,625 university students | Version of record, Computers & Education, 2024-03 | Abstract | Astra audit, 20 December 2026. Revised wording pending Ben’s check."
+    },
+    {
+      "id": "CLM-9461",
+      "wording": "Saved on this phone",
+      "sources": ["lib/household/offline-copy.ts"],
+      "surfaces": ["/library/household"],
+      "kind": "privacy",
+      "evidence": "A4 household plan offline. The plan is kept in the app's own browser storage (lib/household/browser-records.ts, lib/member/browser.ts). The chip shows only inside the store app (components/household/SavedOnPhone.tsx). Tests: tests/mobile/offline-plan.test.tsx.",
+      "scope": "The household plan inside the KeepWise iPhone and Android apps, on the phone where it was made. With sharing on, encrypted copies also go to other adults' browsers (docs/sync/G3-SYNC-DESIGN.md).",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The household plan stops being kept on the device, or the app moves the plan to server storage."
+    },
+    {
+      "id": "CLM-9462",
+      "wording": "You’re offline. Changes you make here are saved on this phone.",
+      "sources": ["lib/household/offline-copy.ts"],
+      "surfaces": ["/library/household"],
+      "kind": "privacy",
+      "evidence": "A4. Household changes are written to browser storage on the device and need no connection (lib/member/browser.ts). The note shows only in the store app while the phone reports no connection. Device walk: docs/mobile/RELEASE.md, real-device handoff step 4.",
+      "scope": "The household plan page inside the store apps while offline.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "Offline changes stop being saved on the device, or the device walk finds a change lost after reconnecting."
+    },
+    {
+      "id": "CLM-9463",
+      "wording": "Sharing with other adults needs a connection.",
+      "sources": ["lib/household/offline-copy.ts"],
+      "surfaces": ["/library/household"],
+      "kind": "boundary",
+      "evidence": "G3-SYNC sends and fetches the encrypted record over the network only (docs/sync/G3-SYNC-DESIGN.md section 5). Shown only when sync is switched on for the site.",
+      "scope": "Household sharing (G3-SYNC) inside the store apps. Sync timing is unchanged by A4.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "Sync gains an offline queue or peer-to-peer delivery."
     },
     {
       "id": "CLM-1593",
@@ -14801,20 +14837,30 @@
       "evidence": "supabase/migrations/kws_erasure.sql retains financial rows. docs/launch/PROVIDER_RECORD.md requires evidence of removal after six years.",
       "scope": "KeepWise tax retention policy after account deletion. No claim that an automatic payment purge is running.",
       "owner": "Team 2",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The retained fields, period or tax purpose change."
     },
     {
       "id": "CLM-1041",
-      "wording": "Copies saved on your devices stay there.",
-      "sources": ["mobile/www/account-deletion.html", "app/account/delete/page.tsx"],
-      "surfaces": ["/account/delete", "account-deletion.html"],
+      "wording": "Deleting your account also clears the plans and progress saved in the browser or app you delete it in. Copies on your other devices and files you downloaded stay there, so remove those yourself. If you schedule deletion, or ask us to delete your account by email, nothing on your devices is cleared. Signing out on each one clears its saved plans.",
+      "sources": [
+        "lib/deletion-copies.ts",
+        "mobile/www/account-deletion.html"
+      ],
+      "surfaces": [
+        "/account/delete",
+        "account-deletion.html"
+      ],
       "kind": "privacy",
-      "evidence": "lib/account-erasure.ts removes server records. The offline page does not clear device storage.",
-      "scope": "Local copies on the user’s own devices after account deletion.",
+      "evidence": "tests/account-erasure.test.tsx and tests/household/browser-privacy.test.ts. A real deletion was walked in a browser against the local test stack on 22 December 2026.",
+      "scope": "Copies on devices after deleting an account at once, on a schedule or by email.",
       "owner": "Team 2",
-      "status": "pending-ben",
-      "withdrawWhen": "Account deletion starts removing local copies."
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "Deletion, or what signing out clears, changes, or Ben withdraws sign-off."
     },
     {
       "id": "CLM-1042",
@@ -14822,7 +14868,7 @@
       "sources": ["mobile/www/account-deletion.html"],
       "surfaces": ["account-deletion.html"],
       "kind": "access",
-      "evidence": "lib/brand.ts defaults to the chosen public address. tests/mobile/account-deletion.test.tsx compares Trust, Account, Delete and the bundled page.",
+      "evidence": "Ben approved these words on 22 December 2026. They stay pending here until the real-device check is done, because the register holds claims that wait for one. lib/brand.ts defaults to the chosen public address. tests/mobile/account-deletion.test.tsx compares Trust, Account, Delete and the bundled page.",
       "scope": "Support and account deletion requests. Inbox delivery and device checks are pending.",
       "owner": "Team 2",
       "status": "pending-ben",
@@ -14849,7 +14895,9 @@
       "evidence": "lib/brand.ts defaults to the chosen public address. tests/mobile/account-deletion.test.tsx compares Trust, Account, Delete and the bundled page.",
       "scope": "Support contact for corrections, deletion and reports on this page. Inbox delivery is pending.",
       "owner": "Team 2",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
       "withdrawWhen": "The contact address or deletion process changes."
     },
     {
@@ -19030,6 +19078,786 @@
       "withdrawWhen": "The linked page, setting or source changes, or Ben withdraws the outreach or post."
     },
     {
+      "id": "CLM-5501",
+      "wording": "Membership can’t be bought here at the moment.",
+      "sources": [
+        "components/LibraryLocked.tsx"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "boundary",
+      "evidence": "Approved with its lead-in: Been invited? Use your Founding Families code. lib/release.ts salesShown() is false in the members release; tests/r0m-no-purchase-offers.test.tsx.",
+      "scope": "Members release (r0m) only.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The page, terms or how the free year works changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5502",
+      "wording": "Your free year has ended. Membership can’t be bought here at the moment.",
+      "sources": [
+        "components/LibraryLocked.tsx"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "access",
+      "evidence": "components/LibraryLocked.tsx shows it only when an adult's access has ended in the members release.",
+      "scope": "Members release (r0m) only.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The page, terms or how the free year works changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5503",
+      "wording": "A free year of KeepWise Family, from Ben, for the families who help shape it.",
+      "sources": [
+        "app/founding/page.tsx"
+      ],
+      "surfaces": [
+        "/founding"
+      ],
+      "kind": "access",
+      "evidence": "supabase/migrations/kw_founding_families.sql grants 12 months with no payment row; tests-db/founding.test.ts.",
+      "scope": "Signed-in invitees only. Closed unless FOUNDING_FAMILIES=1.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The page, terms or how the free year works changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5504",
+      "wording": "It ends by itself and will never charge you.",
+      "sources": [
+        "app/founding/page.tsx"
+      ],
+      "surfaces": [
+        "/founding",
+        "/account"
+      ],
+      "kind": "access",
+      "evidence": "Approved with its lead-in: Your Family membership is free until the date shown. kw_founding_grants holds no card, price or renewal; tests-db/founding.test.ts.",
+      "scope": "Signed-in invitees only.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The page, terms or how the free year works changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5505",
+      "wording": "Your code is in the message Ben sent you. It works once.",
+      "sources": [
+        "app/founding/page.tsx"
+      ],
+      "surfaces": [
+        "/founding"
+      ],
+      "kind": "access",
+      "evidence": "kw_redeem_founding refuses a second use; tests-db/founding.test.ts.",
+      "scope": "Signed-in invitees only.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The page, terms or how the free year works changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5506",
+      "wording": "Free Family membership for 12 months, starting the moment you use your code. No card, no payment, nothing to cancel.",
+      "sources": [
+        "lib/billing/founding.ts"
+      ],
+      "surfaces": [
+        "/founding"
+      ],
+      "kind": "access",
+      "evidence": "Redeeming starts a 12-month window and takes no payment; tests-db/founding.test.ts.",
+      "scope": "Signed-in invitees only.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The page, terms or how the free year works changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5507",
+      "wording": "It covers your household: adults you link to your KeepWise household get the same free year while they stay linked.",
+      "sources": [
+        "lib/billing/founding.ts"
+      ],
+      "surfaces": [
+        "/founding"
+      ],
+      "kind": "access",
+      "evidence": "kws_household_window covers linked adults while they stay linked; tests-db/founding.test.ts (household flow).",
+      "scope": "Signed-in invitees only.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The page, terms or how the free year works changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5508",
+      "wording": "It ends by itself after 12 months and never turns into a charge. Buying afterwards is your choice, and we’ll tell you before it ends.",
+      "sources": [
+        "lib/billing/founding.ts"
+      ],
+      "surfaces": [
+        "/founding"
+      ],
+      "kind": "access",
+      "evidence": "The grant has no renewal. The reminder before the end is NOT built yet: build it, or Ben emails by hand, before the first free year ends.",
+      "scope": "Signed-in invitees only.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The page, terms or how the free year works changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5509",
+      "wording": "We’d love honest feedback: three short check-ins at about 2, 6 and 12 weeks. You don’t have to say anything nice.",
+      "sources": [
+        "lib/billing/founding.ts"
+      ],
+      "surfaces": [
+        "/founding"
+      ],
+      "kind": "access",
+      "evidence": "Ben's own check-in plan for Founding Families. Nothing in the product enforces it.",
+      "scope": "Signed-in invitees only.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The page, terms or how the free year works changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5510",
+      "wording": "Quotes are optional. We only use your words with your OK, we’ll say you had a free membership, and you can take it back.",
+      "sources": [
+        "lib/billing/founding.ts"
+      ],
+      "surfaces": [
+        "/founding"
+      ],
+      "kind": "access",
+      "evidence": "Ben's own undertaking. Any quote needs the person's written OK on file before use.",
+      "scope": "Signed-in invitees only.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The page, terms or how the free year works changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5511",
+      "wording": "No one is paid and nobody has to promote anything. You can stop at any time by emailing hello@keepwise.uk.",
+      "sources": [
+        "lib/billing/founding.ts"
+      ],
+      "surfaces": [
+        "/founding"
+      ],
+      "kind": "access",
+      "evidence": "No reward or promotion duty exists. Revoke with scripts/founding-codes.mjs.",
+      "scope": "Signed-in invitees only.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The page, terms or how the free year works changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5512",
+      "wording": "This invitation page isn’t open. If Ben invited you, he’ll tell you when it is.",
+      "sources": [
+        "app/founding/page.tsx"
+      ],
+      "surfaces": [
+        "/founding"
+      ],
+      "kind": "access",
+      "evidence": "app/founding/page.tsx shows it while FOUNDING_FAMILIES is unset; tests/founding-page.test.tsx.",
+      "scope": "Anyone who opens the page before invitations are switched on.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The page, terms or how the free year works changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5513",
+      "wording": "Each code works once, for one account, and stops working after 60 days.",
+      "sources": [
+        "app/founding/page.tsx"
+      ],
+      "surfaces": [
+        "/founding"
+      ],
+      "kind": "access",
+      "evidence": "kw_redeem_founding clears the code on use and allows one grant per adult; expires_at is 60 days after it was made.",
+      "scope": "The message when a code is refused.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The page, terms, records kept or reminder windows change, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5514",
+      "wording": "If yours has already been used, email hello@keepwise.uk.",
+      "sources": [
+        "app/founding/page.tsx"
+      ],
+      "surfaces": [
+        "/founding"
+      ],
+      "kind": "access",
+      "evidence": "Shown only when the database refuses the code; tests/founding-route.test.ts.",
+      "scope": "The message when a code is refused.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The page, terms, records kept or reminder windows change, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5515",
+      "wording": "We email you between 30 and 8 days before each yearly renewal, and again in the 7 days before it, with the date, the price and how to cancel.",
+      "sources": [
+        "docs/notices/NOTICES.md"
+      ],
+      "surfaces": [
+        "/terms"
+      ],
+      "kind": "access",
+      "evidence": "lib/notices/schedule.ts builds the line from the windows the daily job uses; kwn_due_renewals and tests/notices/schedule.test.ts. The law asks for the period: DMCC Act 2024 s259(3) and Sch 23 para 10.",
+      "scope": "Yearly plans, on the terms, pricing, checkout, account and email pages and in the confirmation email.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The page, terms, records kept or reminder windows change, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5516",
+      "wording": "When you use an invitation code, we record that your account used one, when you used it and when your free year ends. If we end it early, we record that date too. A code can carry a short note, such as which batch of invitations it came from. We don’t put names in it. We keep unused codes only in a scrambled form. We use this to give you the free year under our contract with you.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "supabase/migrations/kw_founding_families.sql lists every column kept.",
+      "scope": "Shown once invitations have opened, and after they stop (FOUNDING_FAMILIES=1 or closed). Heading: Your free year.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The page, terms, records kept or reminder windows change, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5517",
+      "wording": "We email you for feedback about 2, 6 and 12 weeks after you start, and to tell you before your free year ends. Replying is optional and doesn’t affect your free year. We use what you tell us to improve KeepWise, which is our legitimate interest. Please leave out children’s personal details. To stop the feedback emails, email hello@keepwise.uk.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "FOUNDING_TERMS in lib/billing/founding.ts. The emails are sent by Ben by hand.",
+      "scope": "Shown once invitations have opened, and after they stop (FOUNDING_FAMILIES=1 or closed). Heading: Feedback.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The page, terms, records kept or reminder windows change, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5518",
+      "wording": "We only quote you with your consent, and we say you had a free membership. You can take your consent back at any time by emailing hello@keepwise.uk, and we will stop using the quote.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "FOUNDING_TERMS in lib/billing/founding.ts. Ben asks before using any quote.",
+      "scope": "Shown once invitations have opened, and after they stop (FOUNDING_FAMILIES=1 or closed). Heading: Quotes.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The page, terms, records kept or reminder windows change, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5519",
+      "wording": "We keep the free-year record with your account, and count your free year as a membership when we work out how long to keep the account (see below). If your account is deleted, we keep the dates and the note, with nothing that links them to you. We delete your feedback 24 months after your free year ends, or sooner if you ask.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "kws_account_due counts the free year; recipient_id is cleared when the account is deleted. Ben deletes feedback by hand.",
+      "scope": "Shown once invitations have opened, and after they stop (FOUNDING_FAMILIES=1 or closed). Heading: How long.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The page, terms, records kept or reminder windows change, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5520",
+      "wording": "When you ask for a sign-in code, you tick a box to say you are an adult signing in to your own account. We don’t send a code without it, and we don’t keep a record of the tick.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "app/auth/request/route.ts refuses a request without the tick and stores nothing about it.",
+      "scope": "Everyone with an account. Replaces a line that said the tick was kept.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The page, terms, records kept or reminder windows change, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5521",
+      "wording": "Your account page lets you download your email address, any purchase details and any free-year record.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "app/api/account/export/route.ts; tests/account-export.test.ts.",
+      "scope": "Shown once Founding Families invitations have opened.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The page, terms, records kept or reminder windows change, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5522",
+      "wording": "If you have used a Founding Families invitation, it also includes your free-year record.",
+      "sources": [
+        "app/account/page.tsx"
+      ],
+      "surfaces": [
+        "/account"
+      ],
+      "kind": "privacy",
+      "evidence": "app/api/account/export/route.ts; tests/account-export.test.ts.",
+      "scope": "The account download description.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The page, terms, records kept or reminder windows change, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5523",
+      "wording": "Keep me signed in on this device for up to 30 days. Leave this unticked on a device a child uses.",
+      "sources": [
+        "app/sign-in/page.tsx"
+      ],
+      "surfaces": [
+        "/sign-in"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/auth/renewal.ts. tests/session-renewal.test.ts and tests/auth-routes.test.ts; walked in a browser on 21 December 2026.",
+      "scope": "The box on the sign-in form. It starts unticked.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "How long a sign-in lasts, how it renews or what signing out does changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5524",
+      "wording": "Without the 30-day tick, you are signed out after an hour.",
+      "sources": [
+        "app/sign-in/page.tsx"
+      ],
+      "surfaces": [
+        "/sign-in"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/auth/renewal.ts. tests/session-renewal.test.ts and tests/auth-routes.test.ts; walked in a browser on 21 December 2026.",
+      "scope": "The small print under the sign-in form.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "How long a sign-in lasts, how it renews or what signing out does changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5525",
+      "wording": "To carry on, use a new sign-in email to confirm it’s you.",
+      "sources": [
+        "app/sign-in/page.tsx"
+      ],
+      "surfaces": [
+        "/sign-in"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/auth/renewal.ts. tests/session-renewal.test.ts and tests/auth-routes.test.ts; walked in a browser on 21 December 2026.",
+      "scope": "Shown when a member starts to pay more than an hour after their last emailed link or code.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "How long a sign-in lasts, how it renews or what signing out does changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5526",
+      "wording": "You are signed out on every device.",
+      "sources": [
+        "app/sign-in/page.tsx"
+      ],
+      "surfaces": [
+        "/sign-in"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/auth/renewal.ts. tests/session-renewal.test.ts and tests/auth-routes.test.ts; walked in a browser on 21 December 2026.",
+      "scope": "Shown after Sign out everywhere succeeds.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "How long a sign-in lasts, how it renews or what signing out does changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5527",
+      "wording": "This signs you out on every phone, tablet and computer, including this one. It can’t remove plans saved on your other devices.",
+      "sources": [
+        "app/account/page.tsx"
+      ],
+      "surfaces": [
+        "/account"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/auth/renewal.ts. tests/session-renewal.test.ts and tests/auth-routes.test.ts; walked in a browser on 21 December 2026.",
+      "scope": "Beside the Sign out everywhere button.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "How long a sign-in lasts, how it renews or what signing out does changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5528",
+      "wording": "We could not sign you out everywhere, so your other devices may still be signed in. Please try again.",
+      "sources": [
+        "app/account/page.tsx",
+        "app/sign-in/page.tsx"
+      ],
+      "surfaces": [
+        "/account",
+        "/sign-in"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/auth/renewal.ts. tests/session-renewal.test.ts and tests/auth-routes.test.ts; walked in a browser on 21 December 2026.",
+      "scope": "Shown when Sign out everywhere fails.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "How long a sign-in lasts, how it renews or what signing out does changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5529",
+      "wording": "Up to three more last ten minutes while you sign in. One checks that the sign-in finishes in the browser that asked for it, and one holds the email address you typed, so the code from the email works. These two are needed for signing in, so we do not ask before setting them. If you tick “Keep me signed in”, a third remembers that until you use the link or code, and then two more last for up to 30 days from your last emailed link or code. One renews your sign-in, and one stops an old sign-in coming back after you sign out. We set those three only if you tick the box. Signing out removes them, and “Sign out everywhere” in your account ends your sign-in on all your devices.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/auth/renewal.ts. tests/session-renewal.test.ts and tests/auth-routes.test.ts; walked in a browser on 21 December 2026.",
+      "scope": "The cookies section, for everyone with an account.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "How long a sign-in lasts, how it renews or what signing out does changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5530",
+      "wording": "If you join as a Founding Family, we also email you for feedback and to tell you before your free year ends.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "FOUNDING_TERMS in lib/billing/founding.ts. The emails are sent by Ben by hand.",
+      "scope": "Emails we send, once Founding Families invitations have opened.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The page, terms, records kept or reminder windows change, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5531",
+      "wording": "Delete your KeepWise account",
+      "sources": [
+        "app/account/delete/page.tsx"
+      ],
+      "surfaces": [
+        "/account/delete"
+      ],
+      "kind": "access",
+      "evidence": "tests/account-erasure.test.tsx.",
+      "scope": "Heading and tab title, signed in or out.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The page, or what other adults can see, changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5532",
+      "wording": "This deletes your account for the KeepWise app on iPhone and Android and for keepwise.uk.",
+      "sources": [
+        "app/account/delete/page.tsx"
+      ],
+      "surfaces": [
+        "/account/delete"
+      ],
+      "kind": "privacy",
+      "evidence": "The website and store apps use one sign-in account. tests/account-erasure.test.tsx.",
+      "scope": "First line, before deletion is finished.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The page, or what other adults can see, changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5533",
+      "wording": "Every adult and browser that has access or has asked to join: a partly hidden email, a short code for the browser, whether it is approved or still waiting, and the date they joined or asked.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "kwsync_state in supabase/migrations/kwsync_household.sql returns these to every approved browser. tests/sync/what-is-shared.test.tsx.",
+      "scope": "Shown before starting, joining and approving.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The page, or what other adults can see, changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5534",
+      "wording": "If another adult gets into KeepWise through your membership, they can see the date it covers them until.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "membershipState in lib/billing/membership-state.ts tells a covered adult the date. tests/sync/what-is-shared.test.tsx.",
+      "scope": "Shown before starting, joining and approving.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The page, or what other adults can see, changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5535",
+      "wording": "Adults approved later will see all of this too, including about you, even if someone else approves them.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "kwsync_state in supabase/migrations/kwsync_household.sql returns these to every approved browser. tests/sync/what-is-shared.test.tsx.",
+      "scope": "Shown before starting, joining and approving.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The page, or what other adults can see, changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5536",
+      "wording": "When you ask, the adults already in the household will see your email (partly hidden), a short code for this browser and the date you asked.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "kwsync_state in supabase/migrations/kwsync_household.sql shows every approved browser each request's partly hidden email, date and public key, from which the short code is made.",
+      "scope": "Shown before asking to join.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The page, or what other adults can see, changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5537",
+      "wording": "They can already see your partly hidden email, a short code for this browser and when you asked.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "kwsync_state in supabase/migrations/kwsync_household.sql shows every approved browser each request's partly hidden email, date and public key, from which the short code is made.",
+      "scope": "Shown while waiting for approval.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The page, or what other adults can see, changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5538",
+      "wording": "Saved plans and progress on this browser",
+      "sources": [
+        "app/account/page.tsx"
+      ],
+      "surfaces": [
+        "/account"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/household/browser-privacy.ts clears both on sign-out. tests/household/browser-privacy.test.ts.",
+      "scope": "Heading. The next lines tell members where to download each plan.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The page, or what other adults can see, changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5539",
+      "wording": "This also cleared the plans and progress saved in this browser or app. Copies on your other devices and files you downloaded stay there, so remove those yourself. No email is sent.",
+      "sources": [
+        "lib/deletion-copies.ts"
+      ],
+      "surfaces": [
+        "/account/delete"
+      ],
+      "kind": "privacy",
+      "evidence": "tests/account-erasure.test.tsx and tests/household/browser-privacy.test.ts. A real deletion was walked in a browser against the local test stack on 22 December 2026.",
+      "scope": "Shown only once deletion has finished, on the address that clears this browser.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "Deletion, or what signing out clears, changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5540",
+      "wording": "If you share a household plan, your browsers are taken off our list, but the shared plan stays for any other approved adults. On your other browsers, and on all of them if you schedule deletion or ask us to delete your account by email, the plan and its keys stay until you sign out there, stop sharing there with “Also remove the household plan from this browser” ticked, or clear this site’s data there.",
+      "sources": [
+        "lib/deletion-copies.ts"
+      ],
+      "surfaces": [
+        "/account/delete"
+      ],
+      "kind": "privacy",
+      "evidence": "tests/account-erasure.test.tsx and tests/household/browser-privacy.test.ts. A real deletion was walked in a browser against the local test stack on 22 December 2026.",
+      "scope": "Shown before deletion while household sharing is on.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "Deletion, or what signing out clears, changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5541",
+      "wording": "Deleting your account removes your browsers from our server’s list and signs you out. It also clears the plan and its keys from the browser you delete it in. On your other browsers, and on all of them if you schedule deletion or ask us to delete your account by email, they stay until you sign out there, stop sharing there with “Also remove the household plan from this browser” ticked, or clear this site’s data there.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "tests/account-erasure.test.tsx and tests/household/browser-privacy.test.ts. A real deletion was walked in a browser against the local test stack on 22 December 2026.",
+      "scope": "Your rights, while household sharing is on.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "Deletion, or what signing out clears, changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5542",
+      "wording": "If you’ve deleted your account, or someone else uses this browser, you can clear them instead. This can’t be undone.",
+      "sources": [
+        "components/household/ClearSavedChoices.tsx"
+      ],
+      "surfaces": [
+        "/library",
+        "/plan",
+        "/start",
+        "/sign-in"
+      ],
+      "kind": "privacy",
+      "evidence": "tests/account-erasure.test.tsx and tests/household/browser-privacy.test.ts. A real deletion was walked in a browser against the local test stack on 22 December 2026.",
+      "scope": "Shown when saved plans are hidden because the session ended. The button beneath signs out, which clears them.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "Deletion, or what signing out clears, changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-2113",
+      "wording": "Deleting your account clears the plan and its keys only from the browser you delete it in. Leaving from your account page or another device, scheduling deletion or asking us to delete your account by email clears nothing on this one, so sign out here or clear this site’s data, above all on a shared computer.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "components/household/BrowserBoundary.tsx clears the browser on /account/delete?state=done and after a sign-out; lib/household/browser-privacy.ts clearSavedChoices also removes the sharing keys. Nothing reaches another device.",
+      "scope": "Household sharing section, only while sharing is on or paused.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "What sign-out or deletion clears changes, or Ben withdraws sign-off."
+    },
+    {
       "id": "CLM-3421",
       "wording": "App stores now list AI chat apps alongside the games.",
       "sources": [
@@ -21338,12 +22166,10 @@
         "iOS and Android offline emergency page"
       ],
       "kind": "boundary",
-      "evidence": "app/emergency/page.tsx, Sextortion or blackmail in progress. tests/mobile/emergency-parity.test.ts compares the rendered instructions and service links. Independent source check pending.",
+      "evidence": "app/emergency/page.tsx, Sextortion or blackmail in progress. tests/mobile/emergency-parity.test.ts compares the rendered instructions and service links. Independent source check pending. Replaced by CLM-8503.",
       "scope": "Bundled UK emergency signposting only.",
       "owner": "Team 13 Store apps",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-19",
+      "status": "withdrawn",
       "withdrawWhen": "The guidance, service coverage, contact details or availability change."
     },
     {
@@ -21420,12 +22246,10 @@
         "iOS and Android offline emergency page"
       ],
       "kind": "boundary",
-      "evidence": "app/emergency/page.tsx, Your child is distressed, or at risk of self-harm. tests/mobile/emergency-parity.test.ts compares the rendered instructions and service links. Independent source check pending.",
+      "evidence": "app/emergency/page.tsx, Your child is distressed, or at risk of self-harm. tests/mobile/emergency-parity.test.ts compares the rendered instructions and service links. Independent source check pending. Replaced by CLM-8502.",
       "scope": "Bundled UK emergency signposting only.",
       "owner": "Team 13 Store apps",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-19",
+      "status": "withdrawn",
       "withdrawWhen": "The guidance, service coverage, contact details or availability change."
     },
     {
@@ -21744,12 +22568,10 @@
         "iOS and Android offline emergency page"
       ],
       "kind": "boundary",
-      "evidence": "Replaces CLM-901. Childline Report Remove page: for under-18s to report sexual images and videos of themselves and remove them from the internet. NCMEC Take It Down: images taken under 18 that have been or will be shared, on participating public or unencrypted platforms. https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/ https://takeitdown.ncmec.org/ Existing approved instruction on the blackmail card (CLM-900), repeated on the image card. GOV.UK sharing nudes guidance: do not view, copy, share, store or save. Checked 21 Dec 2026.",
+      "evidence": "Replaces CLM-901. Childline Report Remove page: for under-18s to report sexual images and videos of themselves and remove them from the internet. NCMEC Take It Down: images taken under 18 that have been or will be shared, on participating public or unencrypted platforms. https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/ https://takeitdown.ncmec.org/ Existing approved instruction on the blackmail card (CLM-900), repeated on the image card. GOV.UK sharing nudes guidance: do not view, copy, share, store or save. Checked 21 Dec 2026. Replaced by CLM-8504.",
       "scope": "Bundled UK emergency signposting only.",
       "owner": "Team 13 Store apps",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-21",
+      "status": "withdrawn",
       "withdrawWhen": "The official guidance, service coverage, contact details or availability change."
     },
     {
@@ -21879,6 +22701,258 @@
       "approvedBy": "Ben",
       "approvedOn": "2026-12-21",
       "withdrawWhen": "The official guidance changes."
+    },
+    {
+      "id": "CLM-8500",
+      "wording": "For urgent mental health help in England, Scotland or Wales, call 111 and choose the mental health option. In Northern Ireland, call Lifeline on 0808 808 8000.",
+      "sources": [
+        "app/emergency/page.tsx"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "nidirect and the Public Health Agency: Lifeline 0808 808 8000, everyone in Northern Ireland, every age, free, 24 hours. NHS England, GOV.WALES and NHS inform: call 111 and choose the mental health option, all ages. https://www.nidirect.gov.uk/articles/mental-health-emergency-if-youre-crisis-or-despair https://england.nhs.uk/2024/08/nhs-111-offering-crisis-mental-health-support-for-the-first-time/ https://www.gov.wales/nhs-111-press-2 https://nhsinform.scot/illnesses-and-conditions/mental-health/mental-health-support/get-urgent-mental-health-help Checked 21 Dec 2026.",
+      "scope": "UK crisis signposting by nation.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The official guidance, numbers or coverage change."
+    },
+    {
+      "id": "CLM-8501",
+      "wording": "urgent mental-health crisis in England, Scotland or Wales, call **111** and choose the mental health option; in Northern Ireland, call **Lifeline 0808 808 8000**; or go to A&E",
+      "sources": [
+        "content/playbooks/self-harm.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/self-harm"
+      ],
+      "kind": "boundary",
+      "evidence": "nidirect and the Public Health Agency: Lifeline 0808 808 8000, everyone in Northern Ireland, every age, free, 24 hours. NHS England, GOV.WALES and NHS inform: call 111 and choose the mental health option, all ages. https://www.nidirect.gov.uk/articles/mental-health-emergency-if-youre-crisis-or-despair https://england.nhs.uk/2024/08/nhs-111-offering-crisis-mental-health-support-for-the-first-time/ https://www.gov.wales/nhs-111-press-2 https://nhsinform.scot/illnesses-and-conditions/mental-health/mental-health-support/get-urgent-mental-health-help Checked 21 Dec 2026.",
+      "scope": "UK crisis signposting by nation.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The official guidance, numbers or coverage change."
+    },
+    {
+      "id": "CLM-8502",
+      "wording": "<h2>Your child is distressed, or at risk of self-harm</h2>\n      <p><strong>Call <a href=\"tel:999\" aria-label=\"999 emergency services\">999</a> if their life is at risk: a possible overdose, serious self-injury, or you feel unable to keep them from harm.</strong></p>\n      <p>If your child is thinking about hurting themselves or ending their life and you can keep them from harm for now, stay with them and seek urgent advice today from their GP, out-of-hours service or mental health team. If you become unsure you can keep them from harm, call <a href=\"tel:999\" aria-label=\"999 emergency services\">999</a>.</p>\n      <p>For urgent mental health help in England, Scotland or Wales, call <a href=\"tel:111\" aria-label=\"111 NHS\">111</a> and choose the mental health option. In Northern Ireland, call Lifeline on <a href=\"tel:08088088000\" aria-label=\"0808 808 8000 Lifeline\">0808 808 8000</a>.</p>\n      <p><a href=\"https://www.childline.org.uk/\">Childline</a> (under-19s): <a href=\"tel:08001111\" aria-label=\"0800 1111 Childline\">0800 1111</a></p>\n      <p>Shout (24/7 text): <strong>text SHOUT to <a href=\"sms:85258?body=SHOUT\" aria-label=\"85258 Shout\">85258</a></strong></p>\n      <p>Samaritans (anyone, 24/7): <a href=\"tel:116123\" aria-label=\"116 123 Samaritans\">116 123</a></p>",
+      "sources": [
+        "mobile/www/emergency.html"
+      ],
+      "surfaces": [
+        "iOS and Android offline emergency page"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces CLM-905. nidirect and the Public Health Agency: Lifeline 0808 808 8000, everyone in Northern Ireland, every age, free, 24 hours. NHS England, GOV.WALES and NHS inform: call 111 and choose the mental health option, all ages. https://www.nidirect.gov.uk/articles/mental-health-emergency-if-youre-crisis-or-despair https://england.nhs.uk/2024/08/nhs-111-offering-crisis-mental-health-support-for-the-first-time/ https://www.gov.wales/nhs-111-press-2 https://nhsinform.scot/illnesses-and-conditions/mental-health/mental-health-support/get-urgent-mental-health-help Checked 21 Dec 2026.",
+      "scope": "UK crisis signposting by nation.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The official guidance, numbers or coverage change."
+    },
+    {
+      "id": "CLM-8503",
+      "wording": "<h2>Sextortion or blackmail in progress</h2>\n      <p>Someone threatening to share a nude or intimate image or video unless paid.</p>\n      <p><strong>If anyone is in immediate danger, call <a href=\"tel:999\" aria-label=\"999 emergency services\">999</a> now. If someone is threatening violence, call <a href=\"tel:999\" aria-label=\"999 emergency services\">999</a> now.</strong> If there is no immediate danger, report the blackmail to police on <a href=\"tel:101\" aria-label=\"101 police\">101</a> now. You can report the threat even if you have never seen the image or video.</p>\n      <p><strong>Stop all contact. Don't pay.</strong> Do not save, screenshot, copy, download, forward, or ask a child to resend a nude or sexual image or video of an under-18. Tell a trusted adult and use the routes below.</p>\n      <p>For suspected online child sexual abuse or grooming, you can also report to <a href=\"https://www.ceop.police.uk/ceop-reporting/\">CEOP</a>. Paying tends to invite more demands. It is not the child's fault.</p>",
+      "sources": [
+        "mobile/www/emergency.html"
+      ],
+      "surfaces": [
+        "iOS and Android offline emergency page"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces CLM-900. England and Wales: Protection of Children Act 1978 s.7(2), (4), (5) (https://www.legislation.gov.uk/ukpga/1978/37); Scotland: Civic Government (Scotland) Act 1982 s.52(8)(a), (c), (d) (https://www.legislation.gov.uk/ukpga/1982/45/section/52); Northern Ireland: Protection of Children (Northern Ireland) Order 1978 art. 2(2) (https://www.legislation.gov.uk/nisi/1978/1047/article/2) — an indecent photograph includes an indecent film/video-recording, a copy, a photograph comprised in a film, and electronic data capable of conversion into a photograph. Checked 21 Dec 2026.",
+      "scope": "UK handling warning for under-18 sexual images and videos.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The law or official guidance changes."
+    },
+    {
+      "id": "CLM-8504",
+      "wording": "<h2>A nude or sexual image or video of an under-18 — shared or threatened</h2>\n      <p>Including fake or AI-generated \"nudify\" images or videos.</p>\n      <p><strong>Do not save, screenshot, copy, download, forward, or ask a child to resend a nude or sexual image or video of an under-18.</strong></p>\n      <p><a href=\"https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/\">Report Remove</a> (Childline + Internet Watch Foundation) can help under-18s remove a sexual image or video of themselves that is online. <a href=\"https://takeitdown.ncmec.org/\">Take It Down</a> can help the person pictured stop a sexual image or video spreading on platforms that take part, if they were under 18 when it was taken. That includes one they're worried will be shared.</p>",
+      "sources": [
+        "mobile/www/emergency.html"
+      ],
+      "surfaces": [
+        "iOS and Android offline emergency page"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces CLM-8315. England and Wales: Protection of Children Act 1978 s.7(2), (4), (5) (https://www.legislation.gov.uk/ukpga/1978/37); Scotland: Civic Government (Scotland) Act 1982 s.52(8)(a), (c), (d) (https://www.legislation.gov.uk/ukpga/1982/45/section/52); Northern Ireland: Protection of Children (Northern Ireland) Order 1978 art. 2(2) (https://www.legislation.gov.uk/nisi/1978/1047/article/2) — an indecent photograph includes an indecent film/video-recording, a copy, a photograph comprised in a film, and electronic data capable of conversion into a photograph. Childline Report Remove (https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/) and NCMEC Take It Down (https://takeitdown.ncmec.org/) both cover images and videos. Checked 21 Dec 2026.",
+      "scope": "UK handling warning for under-18 sexual images and videos.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The law or official guidance changes."
+    },
+    {
+      "id": "CLM-8505",
+      "wording": "Do not save, screenshot, copy, download, forward, or ask a child to resend a nude or sexual image or video of an under-18.",
+      "sources": [
+        "app/emergency/page.tsx"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "England and Wales: Protection of Children Act 1978 s.7(2), (4), (5) (https://www.legislation.gov.uk/ukpga/1978/37); Scotland: Civic Government (Scotland) Act 1982 s.52(8)(a), (c), (d) (https://www.legislation.gov.uk/ukpga/1982/45/section/52); Northern Ireland: Protection of Children (Northern Ireland) Order 1978 art. 2(2) (https://www.legislation.gov.uk/nisi/1978/1047/article/2) — an indecent photograph includes an indecent film/video-recording, a copy, a photograph comprised in a film, and electronic data capable of conversion into a photograph. Checked 21 Dec 2026.",
+      "scope": "UK handling warning for under-18 sexual images and videos.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The law or official guidance changes."
+    },
+    {
+      "id": "CLM-8506",
+      "wording": "Never screenshot, save or forward a nude or sexual image or video of anyone under 18, even as evidence.",
+      "sources": [
+        "app/first-hour/page.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "England and Wales: Protection of Children Act 1978 s.7(2), (4), (5) (https://www.legislation.gov.uk/ukpga/1978/37); Scotland: Civic Government (Scotland) Act 1982 s.52(8)(a), (c), (d) (https://www.legislation.gov.uk/ukpga/1982/45/section/52); Northern Ireland: Protection of Children (Northern Ireland) Order 1978 art. 2(2) (https://www.legislation.gov.uk/nisi/1978/1047/article/2) — an indecent photograph includes an indecent film/video-recording, a copy, a photograph comprised in a film, and electronic data capable of conversion into a photograph. Checked 21 Dec 2026.",
+      "scope": "UK handling warning for under-18 sexual images and videos.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The law or official guidance changes."
+    },
+    {
+      "id": "CLM-8507",
+      "wording": "Only if no image or video is visible:",
+      "sources": [
+        "app/first-hour/page.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "England and Wales: Protection of Children Act 1978 s.7(2), (4), (5) (https://www.legislation.gov.uk/ukpga/1978/37); Scotland: Civic Government (Scotland) Act 1982 s.52(8)(a), (c), (d) (https://www.legislation.gov.uk/ukpga/1982/45/section/52); Northern Ireland: Protection of Children (Northern Ireland) Order 1978 art. 2(2) (https://www.legislation.gov.uk/nisi/1978/1047/article/2) — an indecent photograph includes an indecent film/video-recording, a copy, a photograph comprised in a film, and electronic data capable of conversion into a photograph. Checked 21 Dec 2026.",
+      "scope": "UK handling warning for under-18 sexual images and videos.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The law or official guidance changes."
+    },
+    {
+      "id": "CLM-8508",
+      "wording": "A private or intimate image or video has been shared",
+      "sources": [
+        "app/first-hour/page.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Under-18s: Protection of Children Act 1978 s.7 (England and Wales), Civic Government (Scotland) Act 1982 s.52(8) (Scotland), Protection of Children (Northern Ireland) Order 1978 art. 2(2) (Northern Ireland). Adults: StopNCII covers intimate images and videos of adults aged 18+ (https://stopncii.org/). Checked 21 Dec 2026.",
+      "scope": "UK signposting heading for non-consensually shared intimate images or videos (under-18s and adults).",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The law or official guidance changes."
+    },
+    {
+      "id": "CLM-8509",
+      "wording": "can help stop an image or video being shared on many platforms.",
+      "sources": [
+        "app/first-hour/page.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "StopNCII: free hash-based tool for intimate images and videos of adults (18+ when taken and 18+ now) across participating platforms. https://stopncii.org/ Checked 21 Dec 2026.",
+      "scope": "Adult (18+) intimate image and video hashing route via StopNCII.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The law or official guidance changes."
+    },
+    {
+      "id": "CLM-8510",
+      "wording": "Someone threatening to share a nude or intimate image or video unless paid.",
+      "sources": [
+        "app/emergency/page.tsx"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "England and Wales: Protection of Children Act 1978 s.7(2), (4), (5) (https://www.legislation.gov.uk/ukpga/1978/37); Scotland: Civic Government (Scotland) Act 1982 s.52(8)(a), (c), (d) (https://www.legislation.gov.uk/ukpga/1982/45/section/52); Northern Ireland: Protection of Children (Northern Ireland) Order 1978 art. 2(2) (https://www.legislation.gov.uk/nisi/1978/1047/article/2) — an indecent photograph includes an indecent film/video-recording, a copy, a photograph comprised in a film, and electronic data capable of conversion into a photograph. Checked 21 Dec 2026.",
+      "scope": "UK sextortion card description, any age.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The law or official guidance changes."
+    },
+    {
+      "id": "CLM-8511",
+      "wording": "You can report the threat even if you have never seen the image or video.",
+      "sources": [
+        "app/emergency/page.tsx"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "England and Wales: Protection of Children Act 1978 s.7(2), (4), (5) (https://www.legislation.gov.uk/ukpga/1978/37); Scotland: Civic Government (Scotland) Act 1982 s.52(8)(a), (c), (d) (https://www.legislation.gov.uk/ukpga/1982/45/section/52); Northern Ireland: Protection of Children (Northern Ireland) Order 1978 art. 2(2) (https://www.legislation.gov.uk/nisi/1978/1047/article/2) — an indecent photograph includes an indecent film/video-recording, a copy, a photograph comprised in a film, and electronic data capable of conversion into a photograph. Checked 21 Dec 2026.",
+      "scope": "UK sextortion card, reporting a threat to police.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The law or official guidance changes."
+    },
+    {
+      "id": "CLM-8512",
+      "wording": "A nude or sexual image or video of an under-18 — shared or threatened",
+      "sources": [
+        "app/emergency/page.tsx"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "England and Wales: Protection of Children Act 1978 s.7(2), (4), (5) (https://www.legislation.gov.uk/ukpga/1978/37); Scotland: Civic Government (Scotland) Act 1982 s.52(8)(a), (c), (d) (https://www.legislation.gov.uk/ukpga/1982/45/section/52); Northern Ireland: Protection of Children (Northern Ireland) Order 1978 art. 2(2) (https://www.legislation.gov.uk/nisi/1978/1047/article/2) — an indecent photograph includes an indecent film/video-recording, a copy, a photograph comprised in a film, and electronic data capable of conversion into a photograph. Checked 21 Dec 2026.",
+      "scope": "UK heading for under-18 sexual images and videos.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The law or official guidance changes."
+    },
+    {
+      "id": "CLM-8513",
+      "wording": "Including fake or AI-generated \"nudify\" images or videos.",
+      "sources": [
+        "app/emergency/page.tsx"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "England and Wales: Protection of Children Act 1978 s.7(2), (4), (5) (https://www.legislation.gov.uk/ukpga/1978/37); Scotland: Civic Government (Scotland) Act 1982 s.52(8)(a), (c), (d) (https://www.legislation.gov.uk/ukpga/1982/45/section/52); Northern Ireland: Protection of Children (Northern Ireland) Order 1978 art. 2(2) (https://www.legislation.gov.uk/nisi/1978/1047/article/2) — an indecent photograph includes an indecent film/video-recording, a copy, a photograph comprised in a film, and electronic data capable of conversion into a photograph. Checked 21 Dec 2026.",
+      "scope": "UK under-18 image card, AI-made images and videos.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The law or official guidance changes."
     },
     {
       "id": "CLM-877",
@@ -23148,10 +24222,16 @@
     {
       "id": "CLM-820",
       "wording": "Deletion permanently removes your sign-in account, account email address and any households, questionnaires and plans we hold for you alone. Support emails you sent us and records held by our payment provider are handled separately under our privacy notice.",
-      "sources": ["mobile/www/account-deletion.html"],
-      "surfaces": ["account-deletion.html"],
+      "sources": [
+        "mobile/www/account-deletion.html",
+        "app/account/delete/page.tsx"
+      ],
+      "surfaces": [
+        "account-deletion.html",
+        "/account/delete"
+      ],
       "kind": "privacy",
-      "evidence": "lib/account-erasure.ts, supabase/migrations/kws_erasure.sql and the existing website confirmation describe the scope of erasure.",
+      "evidence": "Ben approved these words on 22 December 2026. They stay pending here until the real-device check is done, because the register holds claims that wait for one. lib/account-erasure.ts, supabase/migrations/kws_erasure.sql and the existing website confirmation describe the scope of erasure.",
       "scope": "Account deletion in the store apps and on the R1 website. Real-device checks pending.",
       "owner": "Team 2",
       "status": "pending-ben",

@@ -2,6 +2,7 @@
 // Start the admitted app with LAUNCH_ALL=1 LIBRARY_PREVIEW=1 on an unused
 // loopback port. Supply FIN_H6_BASE_URL and PLAYWRIGHT_CHROMIUM_EXECUTABLE.
 import assert from "node:assert/strict";
+import { serialiseKeptChoices } from "../../../lib/first-phone/choices.ts";
 import { chromium } from "playwright-core";
 import { expectedRoutes } from "./expected-routes.mjs";
 import { geometry } from "./geometry.mjs";
@@ -11,7 +12,7 @@ assert.ok(["localhost", "127.0.0.1", "[::1]"].includes(base.hostname), "syntheti
 assert.ok(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE, "host must name its admitted browser executable");
 const choicesKey = "first-phone:choices:v1";
 const progressKey = "keepwise:first-phone:v1";
-const choices = JSON.stringify({ ageBand: "11-12", parentPhone: "iphone", childPhone: "iphone", apps: ["whatsapp"] });
+const choices = serialiseKeptChoices({ ageBand: "11-12", parentPhone: "iphone", childPhone: "iphone", apps: ["whatsapp"] });
 const progress = JSON.stringify({ version: 2, activeStage: "today", completed: { "today:iphone-family-group": "2026-11-11" } });
 const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE, headless: true });
 const geometryFailures = [];

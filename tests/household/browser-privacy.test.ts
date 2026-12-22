@@ -1,18 +1,20 @@
 import { createRequire } from "node:module";
 import { IDBFactory } from "fake-indexeddb";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { beginSignOut, openBrowser, OWNER_KEY } from "../../lib/household/browser-privacy";
+import { beginSignOut, beginSignOutEverywhere, openBrowser, OWNER_KEY, PENDING_KEY, PENDING_MS, signOutFailed } from "../../lib/household/browser-privacy";
 import { openBackup, sealBackup } from "../../lib/household/backup";
 import { downloadBackup, readBackup, restoreBackup, updateMember } from "../../lib/member/browser";
 import { emptyBackup, MEMBER_KEY, MEMBER_SLICES_KEY } from "../../lib/member/state";
 import * as sync from "../../lib/sync/client";
 import { sliceReaders } from "../../features/_shell/generated-state";
 import { startMap, setFamilyTime, splitHousehold } from "../../lib/household/state";
+import { readAnswers, setAnswers } from "../../lib/first-phone/browser";
+import type { FirstPhoneChoices } from "../../lib/first-phone/choices";
 import { browserSession } from "../../lib/household/browser-session";
 
 const session = vi.hoisted(() => vi.fn());
 vi.mock("../../lib/auth/session", () => ({ getAdultSession: session }));
-vi.mock("next/headers", () => ({ cookies: async () => ({ has: () => true }) }));
+vi.mock("next/headers", () => ({ cookies: async () => ({ has: () => true, get: () => undefined }) }));
 
 const schema = { lessonKeys: ["one"], practice: [], tools: [], phoneStepKeys: [], sliceReaders: {} };
 const adult = (owner: string) => ({ owner, backup: btoa(owner.repeat(32)), expires: Date.now() + 60_000 });
@@ -139,6 +141,18 @@ describe("shared browser", () => {
     expect(window.localStorage.getItem(MEMBER_KEY)).toBeNull();
   });
 
+  it("forgets answers held only in this tab when the adult changes or discards", async () => {
+    const answers = { ageBand: "11-12", childPhone: "iphone", parentPhone: "iphone", apps: [] } as FirstPhoneChoices;
+    await signIn("a");
+    setAnswers(answers);
+    expect(readAnswers()).not.toBeNull();
+    await signIn("b");
+    expect(readAnswers()).toBeNull();
+    setAnswers(answers);
+    await signOut();
+    expect(readAnswers()).toBeNull();
+  });
+
   it("does not attach to an account that changed during the prompt", async () => {
     window.localStorage.setItem(MEMBER_KEY, "existing");
     let id = "a";
@@ -232,4 +246,47 @@ it("excludes legacy helper lists and personal routines from both backup formats 
   expect(window.localStorage.getItem(MEMBER_SLICES_KEY)).toBe(stored);
   await signIn("b");
   expect(readBackup(full)).toEqual(emptyBackup(full));
+});
+
+describe("sign out everywhere", () => {
+  const visit = (id: string | null) => openBrowser(async () => id ? adult(id) : null, choose);
+  const press = async () => { await signIn("a"); saveLesson(); beginSignOutEverywhere(); };
+  it("locks the page at once and clears this browser even if the answer never arrived", async () => {
+    await press();
+    expect(saveLesson).toThrow();
+    expect(await visit(null)).toBeNull();
+    for (const key of [MEMBER_KEY, OWNER_KEY, PENDING_KEY]) expect(window.localStorage.getItem(key)).toBeNull();
+  });
+  it("keeps plans while still signed in, and forgets the press once it must have failed", async () => {
+    await press();
+    await visit("a");
+    expect(window.localStorage.getItem(PENDING_KEY)).not.toBeNull();
+    window.localStorage.setItem(PENDING_KEY, String(Date.now() - PENDING_MS));
+    await visit("a");
+    expect(window.localStorage.getItem(PENDING_KEY)).toBeNull();
+    // Weeks later the hour simply ran out. That is not a sign-out.
+    expect(await visit(null)).toBe("expired");
+    expect(window.localStorage.getItem(MEMBER_KEY)).not.toBeNull();
+  });
+  it("keeps plans when the server said it failed", async () => {
+    await press();
+    signOutFailed();
+    expect(await visit(null)).toBe("expired");
+    expect(window.localStorage.getItem(MEMBER_KEY)).not.toBeNull();
+  });
+  it.each(["absent", "expired"])("does not take a provider fault (%s, renewal waiting) for a sign-out", async status => {
+    session.mockResolvedValue({ status, user: null });
+    await expect(browserSession()).rejects.toThrow();
+  });
+});
+
+it("clears this browser when an account is deleted here, but not when a scheduled deletion ran without it", async () => {
+  const saved = () => window.localStorage.getItem(MEMBER_KEY);
+  await signIn("a"); saveLesson();
+  // The account has gone, but nobody was in this browser: it only looks like an ended session.
+  expect(await openBrowser(async () => null, choose)).toBe("expired");
+  expect(saved()).not.toBeNull();
+  // What BrowserBoundary passes for /account/delete?state=done, and after signing out.
+  await signOut();
+  expect(saved()).toBeNull();
 });

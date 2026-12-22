@@ -2,7 +2,8 @@
 
 import React, { lazy, Suspense, useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { beginSignOut, lockBrowser, openBrowser, OWNER_KEY, type CheckSession, type Choice } from "../../lib/household/browser-privacy";
+import { HiddenChoices } from "./ClearSavedChoices";
+import { beginSignOut, beginSignOutEverywhere, lockBrowser, openBrowser, OWNER_KEY, PENDING_KEY, PENDING_MS, signOutFailed, type CheckSession, type Choice } from "../../lib/household/browser-privacy";
 
 // A failed connection must still leave the retry and sign-out controls available.
 const BrowserPrompt = lazy(() => import("./BrowserPrompt").catch(() => ({ default: Blocked })));
@@ -32,14 +33,18 @@ function pageHold() {
 export function BrowserGate({ children, checkAction }: Props) {
   const [{ Page, release }] = useState(pageHold);
   const [state, setState] = useState<"checking" | "ready" | "blocked" | "expired">("checking");
+  const [hidden, setHidden] = useState(false);
   const [choose, setChoose] = useState<((answer: Choice) => void) | null>(null);
   useEffect(() => {
     let gone = false;
     let timer: number | undefined;
+    let recheck: number | undefined;
     let cancel: (() => void) | undefined;
     function submit(event: SubmitEvent) {
-      if (!event.defaultPrevented && event.target instanceof HTMLFormElement &&
-          event.target.getAttribute("action") === "/auth/sign-out") beginSignOut();
+      if (event.defaultPrevented || !(event.target instanceof HTMLFormElement)) return;
+      const action = event.target.getAttribute("action");
+      if (action === "/auth/sign-out") beginSignOut();
+      if (action === "/auth/sign-out-everywhere") beginSignOutEverywhere();
     }
     function hide() {
       gone = true;
@@ -55,13 +60,17 @@ export function BrowserGate({ children, checkAction }: Props) {
     }
     function changed(event: StorageEvent) {
       if (event.key === OWNER_KEY || event.key === null) reload();
+      // Another tab is signing out everywhere. Check again once the server must have answered.
+      if (event.key === PENDING_KEY && event.newValue) recheck = window.setTimeout(reload, PENDING_MS);
     }
     async function enter() {
       if (gone) return;
       const { pathname, search } = window.location;
       const params = new URLSearchParams(search);
-      const signedOut = (pathname === "/sign-in" && params.get("signed_out") === "1") ||
+      const signedOut = (pathname === "/sign-in" && ["1", "everywhere"].includes(params.get("signed_out") ?? "")) ||
         (pathname === "/account/delete" && params.get("state") === "done");
+      if ((pathname === "/account" && params.get("result") === "still-signed-in") ||
+          (pathname === "/sign-in" && params.get("reason") === "still-signed-in")) signOutFailed();
       const account = await openBrowser(checkAction, () => new Promise((resolve, reject) => {
         cancel = reject;
         setChoose(() => (answer: Choice) => { setChoose(null); resolve(answer); });
@@ -72,6 +81,7 @@ export function BrowserGate({ children, checkAction }: Props) {
           setState("expired");
           return;
         }
+        setHidden(true);
       } else if (account) timer = window.setTimeout(reload, account.expires - Date.now());
       release();
       setState("ready");
@@ -87,6 +97,7 @@ export function BrowserGate({ children, checkAction }: Props) {
       cancel?.();
       lockBrowser();
       window.clearTimeout(timer);
+      window.clearTimeout(recheck);
       window.removeEventListener("submit", submit);
       window.removeEventListener("pagehide", hide);
       window.removeEventListener("pageshow", back);
@@ -97,7 +108,7 @@ export function BrowserGate({ children, checkAction }: Props) {
   if (!choose && (state === "checking" || state === "ready")) {
     return <div style={{ display: "contents" }} {...{ inert: state === "checking" || undefined }}>
       <Suspense fallback={checking}>
-        {typeof window === "undefined" ? children : <Page>{children}</Page>}
+        {typeof window === "undefined" ? children : <HiddenChoices.Provider value={hidden}><Page>{children}</Page></HiddenChoices.Provider>}
       </Suspense>
     </div>;
   }

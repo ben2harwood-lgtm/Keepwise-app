@@ -129,10 +129,9 @@ describe("kws_subscriptions", () => {
     await expect(apply({ ...paid, amountPence: amount, periodEnd: "2025-04-15" })).rejects.toThrow(/billing_intents_paid_period/);
     await apply({ ...paid, amountPence: amount });
     expect(await rows(`select kind, plan, last_paid_pence, anchor_at from
-      kwn_due_renewals($1::timestamptz - interval '5 days',30,7,175) where subscription_id =
-      (select id from billing_subscriptions where intent_id=$2)`, [end, intent.id])).toEqual([{
-      plan, kind: plan === "family-month" ? "renewal_monthly" : "renewal_late", last_paid_pence: amount,
-      anchor_at: new Date(plan === "family-month" ? paid.paidAt : end),
+      kwn_due_renewals($1::timestamptz - interval '5 days',30, 7) where subscription_id =
+      (select id from billing_subscriptions where intent_id=$2)`, [end, intent.id])).toEqual(plan === "family-month" ? [] /* monthly: before the sixth renewal, not the first */ : [{
+      plan, kind: "renewal_late", last_paid_pence: amount, anchor_at: new Date(end),
     }]);
     expect(await rows("select period_end from billing_intents where id=$1", [intent.id])).toEqual([{ period_end: new Date(end) }]);
     expect(await rows("select * from kwn_request_cancellation($1,$2,'cancel','account',now(),null,null,true)",

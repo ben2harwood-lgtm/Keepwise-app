@@ -37,7 +37,7 @@ describe("privacy notice: household sharing", () => {
       "deleted when the household key changes", "deleted with your account", "can see and change the whole shared plan",
       "there is no administrator", "before anyone approves you", "We send no email when someone leaves",
       "stays on our server and on their devices", "it tries to delete its keys", "Another open tab of this site can stop",
-      "Leaving from another device or deleting your account does not", "sent to us locked", "no approved browsers left is deleted",
+      "Deleting your account clears the plan and its keys only from the browser you delete it in", "asking us to delete your account by email clears nothing on this one", "sent to us locked", "no approved browsers left is deleted",
       "part of our contract", "legitimate interest", "use the member library",
       "the locked household plan and the sharing details above", "We cannot read or export a shared household plan",
       "the browser stays listed there until you retry from that screen",
