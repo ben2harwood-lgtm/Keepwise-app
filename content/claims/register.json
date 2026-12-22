@@ -44329,6 +44329,24 @@
       "approvedBy": "Ben",
       "approvedOn": "2026-12-22",
       "withdrawWhen": "The blackmail block on /emergency, a service's hours or eligibility, or official guidance changes."
+    },
+    {
+      "id": "CLM-PT-001",
+      "wording": "[Placeholder] Help if someone is threatening to share your pictures or videos",
+      "sources": [
+        "features/check-anything/ui/safety-line.ts"
+      ],
+      "surfaces": [
+        "/library/check"
+      ],
+      "kind": "boundary",
+      "evidence": "Draft safety line on every checker result without the full sextortion routes block, linking to /emergency. See tests/check-anything/safety-line.test.tsx.",
+      "scope": "One link to the blackmail help on checker results. Placeholder wording until the drafted line replaces it; renumber at PR time.",
+      "owner": "Team 5 Check anything",
+      "status": "pending-ben",
+      "approvedBy": null,
+      "approvedOn": null,
+      "withdrawWhen": "The drafted safety line replaces the placeholder, or the line or its link target changes."
     }
   ]
 }

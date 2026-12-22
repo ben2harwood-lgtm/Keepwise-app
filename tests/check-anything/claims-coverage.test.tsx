@@ -9,6 +9,7 @@ import {
 } from "../../components/check-anything/CheckAnything";
 import { CALL_QUESTIONS } from "../../features/check-anything/logic/call";
 import { CALL_NEXT_STEP, MESSAGE_NEXT_STEP } from "../../features/check-anything/ui/next-step";
+import { SAFETY_LINE } from "../../features/check-anything/ui/safety-line";
 import type { LinkResult } from "../../features/check-anything/logic/links";
 
 type Claim = { id: string; wording: string; surfaces: string[]; status: string };
@@ -97,6 +98,7 @@ function resultLines(): string[] {
     ...Object.values(MESSAGE_ACTIONS),
     MESSAGE_NEXT_STEP,
     CALL_NEXT_STEP,
+    SAFETY_LINE,
   ];
 }
 
