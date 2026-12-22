@@ -1302,6 +1302,24 @@
       "documents": "dedcbe2f0ee87f85",
       "recordedOn": "2026-12-21"
     },
+    "https://www.nspcc.org.uk/keeping-children-safe/online-safety/children-phones-online-safety/": {
+      "fingerprint": "f3fd1e4fe7731931",
+      "figures": "e3b0c44298fc1c14",
+      "documents": "75be1b9b3638375b",
+      "recordedOn": "2026-12-22"
+    },
+    "https://www.nspcc.org.uk/keeping-children-safe/online-safety/talking-child-online-safety/": {
+      "fingerprint": "37967dce0f181ca6",
+      "figures": "e3b0c44298fc1c14",
+      "documents": "75be1b9b3638375b",
+      "recordedOn": "2026-12-22"
+    },
+    "https://www.nspcc.org.uk/keeping-children-safe/reporting-abuse/what-to-do-child-reveals-abuse/": {
+      "fingerprint": "f7fd91035959c004",
+      "figures": "e3b0c44298fc1c14",
+      "documents": "75be1b9b3638375b",
+      "recordedOn": "2026-12-22"
+    },
     "https://www.oii.ox.ac.uk/parental-controls-ineffective-at-preventing-teens-from-seeing-pornography-new-research-finds/": {
       "fingerprint": "982cabe9cca907df",
       "figures": "8e704866687a9fb6",
@@ -1467,9 +1485,9 @@
   },
   "lastRun": {
     "on": "2026-12-22",
-    "at": "2026-12-22T19:11:17.207Z",
+    "at": "2026-12-22T19:18:26.329Z",
     "total": 308,
-    "firstRecorded": 1,
+    "firstRecorded": 3,
     "compared": 239,
     "failures": [
       {
@@ -1509,7 +1527,7 @@
       },
       {
         "url": "https://esafety.gov.au/research/the-online-experiences-of-children-in-australia/who-knows-who-helps",
-        "status": 0,
+        "status": 403,
         "pages": [
           "/trust/evidence/make-it-easy-to-tell-you"
         ]
@@ -1600,20 +1618,6 @@
         ]
       },
       {
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8602050",
-        "status": 0,
-        "pages": [
-          "/trust/evidence/dont-trust-how-it-looks-or-sounds"
-        ]
-      },
-      {
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8872790",
-        "status": 0,
-        "pages": [
-          "/trust/evidence/dont-trust-how-it-looks-or-sounds"
-        ]
-      },
-      {
         "url": "https://pure.psu.edu/en/publications/a-matter-of-control-or-safety-examining-parental-use-of-technical/",
         "status": 403,
         "pages": [
@@ -1649,10 +1653,33 @@
         ]
       },
       {
+        "url": "https://www.childline.org.uk/get-support/contacting-childline/",
+        "status": 403,
+        "pages": [
+          "source:SRC-01-CHILDLINE-CONTACT"
+        ]
+      },
+      {
         "url": "https://www.childline.org.uk/info-advice/bullying-abuse-safety/getting-help/asking-adult-help/",
         "status": 403,
         "pages": [
           "source:SRC-01-CHILDLINE-ASK"
+        ]
+      },
+      {
+        "url": "https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/",
+        "status": 403,
+        "pages": [
+          "/guides/deepfake-of-your-child"
+        ]
+      },
+      {
+        "url": "https://www.childline.org.uk/info-advice/bullying-abuse-safety/types-bullying/bullying-cyberbullying/",
+        "status": 403,
+        "pages": [
+          "/guides/cyberbullying",
+          "source:SRC-05-CHILDLINE-SUPPORT",
+          "source:SRC-10-CHILDLINE-BULLYING"
         ]
       },
       {
@@ -1678,21 +1705,21 @@
       },
       {
         "url": "https://www.esafety.gov.au/kids/I-want-help-with/personal-information-online",
-        "status": 0,
+        "status": 403,
         "pages": [
           "source:src-08-ask-first"
         ]
       },
       {
         "url": "https://www.esafety.gov.au/parents/resources/family-tech-agreement",
-        "status": 0,
+        "status": 403,
         "pages": [
           "source:h11-esafety-agreements"
         ]
       },
       {
         "url": "https://www.esafety.gov.au/research/talking-to-machines-childrens-experiences-with-ai-assistants-and-companions",
-        "status": 0,
+        "status": 403,
         "pages": [
           "/research#src-esafety-talking-to-machines-2026"
         ]
@@ -1755,32 +1782,10 @@
         ]
       },
       {
-        "url": "https://www.nspcc.org.uk/keeping-children-safe/online-safety/children-phones-online-safety/",
-        "status": 403,
-        "pages": [
-          "source:h11-nspcc-phones"
-        ]
-      },
-      {
         "url": "https://www.nspcc.org.uk/keeping-children-safe/online-safety/parental-controls/",
         "status": 403,
         "pages": [
           "source:SRC-01-NSPCC-CONTROLS"
-        ]
-      },
-      {
-        "url": "https://www.nspcc.org.uk/keeping-children-safe/online-safety/talking-child-online-safety/",
-        "status": 403,
-        "pages": [
-          "source:SRC-01-NSPCC-TALK",
-          "source:h11-nspcc-conversations"
-        ]
-      },
-      {
-        "url": "https://www.nspcc.org.uk/keeping-children-safe/reporting-abuse/what-to-do-child-reveals-abuse/",
-        "status": 403,
-        "pages": [
-          "/guides/deepfake-of-your-child"
         ]
       },
       {
