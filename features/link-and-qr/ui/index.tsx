@@ -59,6 +59,7 @@ function PreviewResult({ title, examined, observations }: { title: string; exami
     <div className={styles.result} dir="ltr">
       <ResultCard
         title={title}
+        headingLevel={3}
         examined={examined}
         observations={[observation]}
         unknown="Who sent it, where it may redirect and what happens if it is used."

@@ -250,7 +250,9 @@ export function PhotoEditor({ image, info }: { image: ImageBitmap; info: PhotoIn
             { id: "png-chunks", text: "Only image-data chunks and their required headers were kept.", mode: "observed-test", name: "this tab" },
           ]}
           unknown="The remaining pixels may still reveal identifying details."
-          next={<><a className="button button-primary" href={output} download="photo-copy.png">Download PNG copy</a> The original file stays as it was.</>}
+          next="The original file stays as it was."
+          // In the card's actions row, not inside its text: the card's link colour made the button label unreadable.
+          actions={<a className="button button-primary" href={output} download="photo-copy.png">Download PNG copy</a>}
         />
       </>}
     </section>
