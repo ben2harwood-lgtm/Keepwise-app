@@ -1,0 +1,48 @@
+{
+  "topic": "influencers",
+  "appliesTo": "Children from about five to seventeen, plus some experiments with young women. Studies come from the UK, Europe, the US and pooled international research, and we read only the abstracts.",
+  "answers": [
+    {
+      "heading": "Do influencer food adverts change what children eat?",
+      "certainty": "limited",
+      "why": "A pooled analysis, a review and a UK trial agree on a short-term effect for unhealthy snacks, but most studies measured eating straight afterwards, so little is known about longer-term diet.",
+      "text": "Children tend to eat more straight after seeing influencers promote unhealthy snacks, but promotions of healthy foods such as vegetables made no clear difference. Teenagers who remembered junk food marketing on game livestreams were also more likely to say they bought and ate those foods.",
+      "claims": [
+        "evans-2023-game-influencer-food-marketing-meta-1",
+        "coates-2019-influencer-snacks-1",
+        "powell-2024-influencers-health-outcomes-1",
+        "evans-2023-livestream-food-marketing-1"
+      ]
+    },
+    {
+      "heading": "Can children tell when a post is an advert?",
+      "certainty": "limited",
+      "why": "The review found few studies of children under twelve. The app study was exploratory, and app stores and rules have changed since it was done.",
+      "text": "We don't know well. A review found little research on how children under twelve respond to influencer adverts, and the authors thought some might struggle to spot them. Adverts appeared in nearly every app studied that young children use, including apps labelled educational.",
+      "claims": [
+        "de-2019-influencer-marketing-children-1",
+        "meyer-2019-ads-in-childrens-apps-1",
+        "meyer-2019-ads-in-childrens-apps-2"
+      ]
+    },
+    {
+      "heading": "Do influencers shape how children see themselves and others?",
+      "certainty": "limited",
+      "why": "These are single small experiments and one small focus group, so they cannot tell us how common these effects are or how long they last.",
+      "text": "Small studies suggest they can play a part. Girls felt worse about their bodies straight after seeing edited selfies. In a small London study, some boys aged thirteen and fourteen saw a misogynist influencer's videos as jokes, and researchers thought his advice on dating and money helped sexist ideas appeal.",
+      "claims": [
+        "kleemans-2018-manipulated-instagram-photos-girls-1",
+        "haslop-2024-teen-boys-misogynist-influencer-1",
+        "haslop-2024-teen-boys-misogynist-influencer-2"
+      ]
+    }
+  ],
+  "uncertainty": "Nobody can say yet whether influencer adverts change children's diets or spending over months, or how following particular influencers affects children's views over time. Few studies looked at livestreams or at children under twelve.",
+  "forYou": {
+    "text": "When your child watches an influencer, ask together who paid for the post and what they want viewers to buy or believe.",
+    "why": "Children ate more straight after influencers promoted unhealthy snacks, and a review suggested some younger children may struggle to spot adverts. The step itself is our suggestion, and no study here tested it."
+  },
+  "changeMind": "Studies that follow UK children over months to see whether influencer adverts change diet or spending, and larger studies of how children of different ages recognise paid posts.",
+  "checkedOn": "2026-12-21",
+  "register": "CLM-6408"
+}

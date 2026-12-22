@@ -1,0 +1,83 @@
+{
+  "topic": "early-language-and-technoference",
+  "appliesTo": "Babies, toddlers and children up to about seven, and their parents. Most studies are small. Where the country is stated it is usually the United States, with others from Australia, France, Germany and Sweden. We read the abstracts only, and several studies are more than ten years old.",
+  "answers": [
+    {
+      "heading": "Can babies and toddlers learn words from screens?",
+      "certainty": "limited",
+      "why": "A review of many experiments agrees with several small ones, but most were short lab tasks and the review's authors warn the gap may be overstated.",
+      "text": "Young children learned less from video than from a real person showing them the same thing, and the gap narrowed as they grew. Babies who watched word-learning DVDs learned no more words than babies who did not. In small studies, toddlers learned from live video chat with an adult who responded to them, but not from recordings. One small trial found that a talking reading partner that asked questions helped young children understand a story as well as a person did.",
+      "claims": [
+        "strouse-2021-video-deficit-1",
+        "kuhl-2003-infants-learn-from-live-not-recorded-1",
+        "krcmar-2007-toddlers-vocabulary-from-tv-1",
+        "deloache-2010-baby-media-learning-1",
+        "deloache-2010-baby-media-learning-2",
+        "richert-2010-baby-videos-word-learning-1",
+        "roseberry-2014-skype-word-learning-1",
+        "myers-2017-toddlers-learn-video-chat-1",
+        "xu-2022-dialogic-reading-agent-1"
+      ]
+    },
+    {
+      "heading": "Does a TV on in the background matter?",
+      "certainty": "limited",
+      "why": "Small lab experiments and studies that recorded family talk agree, but each covered few families, and several authors of one recording study worked for the organisation that made the recorder.",
+      "text": "When a TV or other screen was on, parents and young children talked and played less, and toddlers' play was more often broken up. Background TV was also linked with lower language and thinking scores in reviews. These studies show links and short-term effects. They do not tell us about lasting effects.",
+      "claims": [
+        "kirkorian-2009-background-tv-parent-child-1",
+        "schmidt-2008-background-tv-toy-play-1",
+        "christakis-2009-audible-tv-conversational-turns-1",
+        "brushe-2024-parent-child-talk-1",
+        "madigan-2020-screen-use-language-2",
+        "mallawaarachchi-2024-screen-use-contexts-1",
+        "yang-2024-elfe-screens-cognition-1"
+      ]
+    },
+    {
+      "heading": "Does my own phone use affect my child?",
+      "certainty": "limited",
+      "why": "Mostly short lab tasks and small surveys. One experiment found a paper questionnaire had the same effect as a phone.",
+      "text": "When parents were absorbed in a phone, they responded less to their children, and some babies became upset. In one experiment a paper questionnaire distracted mothers just as much, so being distracted may matter more than the phone itself. Babies could still copy actions after a brief texting break. A small survey and a review linked more parental device use with more behaviour and emotional difficulties in young children, but neither can show which came first.",
+      "claims": [
+        "radesky-2015-mothers-phones-structured-task-2",
+        "radesky-2014-caregiver-phones-meals-1",
+        "konrad-2021-mother-child-phone-interruption-1",
+        "konrad-2021-texting-imitation-learning-1",
+        "stockdale-2020-phone-still-face-infants-1",
+        "sundqvist-2020-family-technoference-behaviour-1",
+        "mallawaarachchi-2024-screen-use-contexts-2"
+      ]
+    },
+    {
+      "heading": "Is more screen time linked with weaker language?",
+      "certainty": "limited",
+      "why": "A large review found a weak link, but most studies measured screens and language at the same time, and a large French study found no clear link with later development scores.",
+      "text": "On average, more screen time went with slightly lower language scores. What children watched and who they watched with seemed to matter. Educational programmes and watching with an adult were linked with stronger language. Nobody has shown that screens cause the difference.",
+      "claims": [
+        "madigan-2020-screen-use-language-1",
+        "madigan-2020-screen-use-language-2",
+        "yang-2024-elfe-screens-cognition-2",
+        "zimmerman-2007-baby-dvds-language-1",
+        "linebarger-2005-programme-content-language-1",
+        "mallawaarachchi-2024-screen-use-contexts-1"
+      ]
+    }
+  ],
+  "differ": {
+    "text": "The large review found a weak link between screen time and language, while a big French study found no clear link between total screen time and later development scores. A survey linking baby videos with lower vocabulary was questioned in a reanalysis. Studies measured screens and language in different ways and at different ages, which may explain the gap.",
+    "claims": [
+      "madigan-2020-screen-use-language-1",
+      "yang-2024-elfe-screens-cognition-2",
+      "zimmerman-2007-baby-dvds-language-1"
+    ]
+  },
+  "uncertainty": "Nobody can yet say whether everyday phone use by parents has lasting effects on children's language, because the studies were short or took a single snapshot. We also know little about today's apps and short videos.",
+  "forYou": {
+    "text": "With a baby or toddler, switch off a TV nobody is watching, and talk with them about what they are doing. If you use screens together, chat about what you see.",
+    "why": "Background TV went with less talk and play, young children learned more from a responsive person than from video, and watching with an adult was linked with stronger language."
+  },
+  "changeMind": "Studies that follow families over years and record how parents use phones in everyday life, or trials that reduce background screens at home and measure children's language later.",
+  "checkedOn": "2026-12-21",
+  "register": "CLM-6400"
+}

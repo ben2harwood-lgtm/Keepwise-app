@@ -1,0 +1,64 @@
+{
+  "topic": "talking-with-children",
+  "appliesTo": "Children and teenagers from about six to seventeen and their parents, mostly in Europe and the United States. We read the abstracts only, and some of the studies are from before smartphones were common.",
+  "answers": [
+    {
+      "heading": "Is talking things through better than strict rules?",
+      "certainty": "limited",
+      "why": "Several large surveys, all snapshots based mainly on what parents or children reported. They cannot show cause, and the older ones predate smartphones.",
+      "text": "Neither approach wins outright. In a large European survey, children whose parents encouraged and guided their use had more online opportunities and more risks, while strict rules went with fewer risks and fewer opportunities. In several European countries, parents have been moving from rules towards guidance.",
+      "claims": [
+        "livingstone-2017-enabling-restrictive-mediation-1",
+        "livingstone-2017-enabling-restrictive-mediation-2",
+        "livingstone-2008-parental-mediation-internet-1",
+        "livingstone-2008-parental-mediation-internet-2",
+        "kalmus-2022-parental-mediation-trends-europe-1"
+      ]
+    },
+    {
+      "heading": "Does a good relationship with my child matter online?",
+      "certainty": "limited",
+      "why": "One snapshot survey in three European countries, with consistent results across them, plus a workgroup review. Young people reported their own exposure.",
+      "text": "Young people with good family relationships were less likely to see harmful content online, in all three countries studied. Emotional problems and a taste for risk went with seeing more of it.",
+      "claims": [
+        "kvardova-2021-harmful-content-risk-factors-1",
+        "coyne-2017-parenting-and-digital-media-review-1"
+      ]
+    },
+    {
+      "heading": "Does building my child's online skills help?",
+      "certainty": "limited",
+      "why": "A review whose studies were all snapshot surveys, and a very large game study with no comparison group whose players chose to take part.",
+      "text": "Teenagers with stronger digital skills, especially at judging information, were linked with getting more out of the internet. Stronger skills also went with more exposure to risks, but not clearly with harm. Volunteers rated misleading examples as less trustworthy after playing a game about how false news is made, though that study had no comparison group.",
+      "claims": [
+        "livingstone-2023-digital-skills-outcomes-review-1",
+        "livingstone-2023-digital-skills-outcomes-review-2",
+        "roozenbeek-2019-fake-news-game-large-1"
+      ]
+    },
+    {
+      "heading": "Do school anti-bullying programmes help?",
+      "certainty": "limited",
+      "why": "One review pooled many randomised trials that agreed in direction, but the effects were small, varied by region and covered all bullying, not just online. We read only its abstract, so we can't rate it higher.",
+      "text": "School anti-bullying programmes reduced bullying and eased mental health problems by a small amount per child, and the effect did not fade during follow-up. They covered all bullying, not online bullying in particular.",
+      "claims": [
+        "fraguas-2021-anti-bullying-rcts-1"
+      ]
+    }
+  ],
+  "differ": {
+    "text": "Older studies disagree on whether talking and watching together go with fewer problems. A survey from the TV era linked talking about violent shows with less aggression, but found simply watching together went with more. A later survey found only limits on chatting with others online went with less risk, and shared use did not. The likely reasons are the different media, eras and outcomes measured.",
+    "claims": [
+      "nathanson-1999-parental-mediation-aggression-1",
+      "livingstone-2008-parental-mediation-internet-2"
+    ]
+  },
+  "uncertainty": "Nobody can yet say whether talking with children causes better outcomes online, because almost every study here is a snapshot survey. Few studies measure harm directly, and little is from the UK in the smartphone era.",
+  "forYou": {
+    "text": "Talk often with your child about what they do and see online and how to judge it, and keep a few clear limits, such as on who they chat with, while they are younger.",
+    "why": "Guidance went with more benefits and more risks, strict rules with fewer of both, and an older survey linked limits on chatting with others with less risk."
+  },
+  "changeMind": "Studies that follow the same UK children over time, or trials of ways for parents to talk with children, that measure harms as well as opportunities.",
+  "checkedOn": "2026-12-21",
+  "register": "CLM-6428"
+}

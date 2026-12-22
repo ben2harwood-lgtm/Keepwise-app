@@ -1,0 +1,44 @@
+{
+  "topic": "harmful-content",
+  "appliesTo": "Children and teenagers aged about eight to seventeen, mainly in European countries including Finland, the Czech Republic and Spain, plus an official UK survey. Most studies are snapshot surveys, some are several years old, and we read only the abstracts or summary pages.",
+  "answers": [
+    {
+      "heading": "How many children see something upsetting online?",
+      "kind": "statistics",
+      "why": "This is an official UK survey of what children said. It may miss things children did not report, and it does not say what they saw.",
+      "text": "About a third of UK children aged eight to seventeen told Ofcom they had seen something worrying or nasty online in the past year.",
+      "claims": [
+        "ofcom-2025-children-media-literacy-3"
+      ]
+    },
+    {
+      "heading": "Which children are more likely to come across harmful content?",
+      "certainty": "limited",
+      "why": "Three snapshot surveys in European countries point the same way, but they rely on what children reported and cannot show which came first.",
+      "text": "Children with emotional difficulties, those who seek thrills and those very active online were more likely to report seeing harmful content. Children with good family relationships or family support reported seeing it less often.",
+      "claims": [
+        "kvardova-2021-harmful-content-risk-factors-1",
+        "oksanen-2014-online-hate-young-finns-2",
+        "lahti-2024-social-media-threats-finland-2"
+      ]
+    },
+    {
+      "heading": "Is seeing harmful content linked with how children feel?",
+      "certainty": "limited",
+      "why": "This rests on one national snapshot survey in Finland, which cannot show whether the threats came before the poorer health.",
+      "text": "In a Finnish survey, children who met social media threats daily or weekly reported poorer health, more frequent low mood and more anxiety. Misinformation was the threat they met most often.",
+      "claims": [
+        "lahti-2024-social-media-threats-finland-1",
+        "lahti-2024-social-media-threats-finland-2"
+      ]
+    }
+  ],
+  "uncertainty": "Nobody can say yet whether seeing harmful content leads to poorer wellbeing, or which kinds of content matter most. The studies here are snapshots and say little about UK children in particular.",
+  "forYou": {
+    "text": "From about age eight, ask your child now and then whether they have seen anything worrying or nasty online, and whether they would like help reporting it.",
+    "why": "Children with good family relationships and support reported seeing harmful content less often, though the surveys cannot show that family support is the reason. The step itself is our suggestion, and no study here tested it."
+  },
+  "changeMind": "Studies that follow UK children over time to show whether family support changes what they see online, and how different kinds of harmful content relate to their wellbeing.",
+  "checkedOn": "2026-12-21",
+  "register": "CLM-6411"
+}
