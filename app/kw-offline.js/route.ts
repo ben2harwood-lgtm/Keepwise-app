@@ -1,14 +1,17 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { COURSE_SESSIONS } from "../../lib/course/sessions";
 import { getGuides } from "../../lib/guides";
 import { pwaEnabled } from "../../lib/pwa/config";
-import { isFreeSiteOnly } from "../../lib/release";
+import { isFreeSiteOnly, servedPath } from "../../lib/release";
 
 // Compile the same public slugs as /guides/[slug] into the standalone worker.
 export const dynamic = "force-static";
 
 export function GET() {
   const config = pwaEnabled() ? {
+    // A6: published course sessions and their paper versions. The app asks for the current and next only.
+    course: COURSE_SESSIONS.flatMap(({ href }) => href && servedPath(href) ? [href, href + "/paper"] : []),
     guides: ["/guides", ...getGuides().map(({ slug }) => "/guides/" + slug)],
     household: !isFreeSiteOnly(),
   } : null;

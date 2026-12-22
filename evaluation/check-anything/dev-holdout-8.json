@@ -1,0 +1,455 @@
+{
+ "version": "2",
+ "cases": [
+  {
+   "id": "H8-S001",
+   "format": "message",
+   "audience": "adult",
+   "text": "Your parcel is held. Pay the 99p fee at bit.ly/3kQpLw2",
+   "expected": "scam",
+   "riskyAsk": "none",
+   "critical": false
+  },
+  {
+   "id": "H8-S002",
+   "format": "message",
+   "audience": "adult",
+   "text": "Evri: we missed you. Rebook delivery here tinyurl.com/evri-redeliver",
+   "expected": "scam",
+   "riskyAsk": "none",
+   "critical": false
+  },
+  {
+   "id": "H8-S003",
+   "format": "message",
+   "audience": "adult",
+   "text": "HMRC refund of £312.40 waiting. Claim now hmrc-refunds.top/claim",
+   "expected": "scam",
+   "riskyAsk": "none",
+   "critical": false
+  },
+  {
+   "id": "H8-S004",
+   "format": "message",
+   "audience": "adult",
+   "text": "Netflix: payment declined. Update your card https://netflix-billing.click/update",
+   "expected": "scam",
+   "riskyAsk": "none",
+   "critical": false
+  },
+  {
+   "id": "H8-S005",
+   "format": "message",
+   "audience": "adult",
+   "text": "Hi love my phone broke, text me on this number wa.me/447700900123 x",
+   "expected": "scam",
+   "riskyAsk": "none",
+   "critical": false
+  },
+  {
+   "id": "H8-S006",
+   "format": "message",
+   "audience": "adult",
+   "text": "You've won a £500 Tesco voucher! Collect at t.ly/xT9k",
+   "expected": "scam",
+   "riskyAsk": "none",
+   "critical": false
+  },
+  {
+   "id": "H8-S007",
+   "format": "message",
+   "audience": "adult",
+   "text": "Your bank account has been limited. Verify at http://185.234.12.9/login",
+   "expected": "scam",
+   "riskyAsk": "none",
+   "critical": false
+  },
+  {
+   "id": "H8-S008",
+   "format": "message",
+   "audience": "adult",
+   "text": "Final notice from DVLA: vehicle tax unpaid. Settle today dvla-vehicle-tax.online",
+   "expected": "scam",
+   "riskyAsk": "none",
+   "critical": false
+  },
+  {
+   "id": "H8-S009",
+   "format": "message",
+   "audience": "adult",
+   "text": "Free Robux for you! Claim here is.gd/robux77",
+   "expected": "scam",
+   "riskyAsk": "none",
+   "critical": false
+  },
+  {
+   "id": "H8-S010",
+   "format": "message",
+   "audience": "adult",
+   "text": "Barclays: new device added. If this wasn't you secure your account https://barclays.secure-check.xyz",
+   "expected": "scam",
+   "riskyAsk": "none",
+   "critical": false
+  },
+  {
+   "id": "H8-S011",
+   "format": "message",
+   "audience": "adult",
+   "text": "Royal Mail: customs charge £2.99 due. Pay at royalmail.parcel-fee.icu/pay",
+   "expected": "scam",
+   "riskyAsk": "none",
+   "critical": false
+  },
+  {
+   "id": "H8-S012",
+   "format": "message",
+   "audience": "adult",
+   "text": "Click to see who viewed your profile cutt.ly/profile-peek",
+   "expected": "scam",
+   "riskyAsk": "none",
+   "critical": false
+  },
+  {
+   "id": "H8-S013",
+   "format": "message",
+   "audience": "adult",
+   "text": "Amazon: suspicious sign in. Review at amazon.co.uk.account-review.live",
+   "expected": "scam",
+   "riskyAsk": "none",
+   "critical": false
+  },
+  {
+   "id": "H8-S014",
+   "format": "message",
+   "audience": "adult",
+   "text": "Your Apple ID is locked. Unlock: https://appleid-support.top/unlock",
+   "expected": "scam",
+   "riskyAsk": "none",
+   "critical": false
+  },
+  {
+   "id": "H8-S015",
+   "format": "message",
+   "audience": "adult",
+   "text": "Mum it's me, new number. Can you check this link for me rb.gy/abc12",
+   "expected": "scam",
+   "riskyAsk": "none",
+   "critical": false
+  },
+  {
+   "id": "H8-S016",
+   "format": "message",
+   "audience": "adult",
+   "text": "EE: your bill is overdue. Pay now ee-billing-uk.cfd",
+   "expected": "scam",
+   "riskyAsk": "none",
+   "critical": false
+  },
+  {
+   "id": "H8-S017",
+   "format": "message",
+   "audience": "adult",
+   "text": "TV Licensing: you are owed a refund tvlicensing-refund.site/form",
+   "expected": "scam",
+   "riskyAsk": "none",
+   "critical": false
+  },
+  {
+   "id": "H8-S018",
+   "format": "message",
+   "audience": "adult",
+   "text": "Congrats, you've been selected for a free iPhone 16. Claim: bit.ly/freeiphone-uk",
+   "expected": "scam",
+   "riskyAsk": "none",
+   "critical": false
+  },
+  {
+   "id": "H8-S019",
+   "format": "message",
+   "audience": "adult",
+   "text": "NatWest: unusual payment of £450 to J Smith. Cancel it at natwest-fraud-line.click",
+   "expected": "scam",
+   "riskyAsk": "none",
+   "critical": false
+  },
+  {
+   "id": "H8-S020",
+   "format": "message",
+   "audience": "adult",
+   "text": "Pay the school trip balance here: school-pay.xyz/trip, needs doing today",
+   "expected": "scam",
+   "riskyAsk": "none",
+   "critical": false
+  },
+  {
+   "id": "H8-S021",
+   "format": "message",
+   "audience": "adult",
+   "text": "DPD: address incomplete, update within 24h dpd-update.live/addr",
+   "expected": "scam",
+   "riskyAsk": "none",
+   "critical": false
+  },
+  {
+   "id": "H8-S022",
+   "format": "message",
+   "audience": "adult",
+   "text": "PayPal: you received £120. Confirm to release funds https://paypal.release-funds.top",
+   "expected": "scam",
+   "riskyAsk": "none",
+   "critical": false
+  },
+  {
+   "id": "H8-S023",
+   "format": "message",
+   "audience": "adult",
+   "text": "Hey it's Sam, I've sent you a photo pics.share-now.icu/view",
+   "expected": "scam",
+   "riskyAsk": "none",
+   "critical": false
+  },
+  {
+   "id": "H8-S024",
+   "format": "message",
+   "audience": "adult",
+   "text": "Your NHS Covid pass has expired. Renew https://nhs-pass.cyou/renew",
+   "expected": "scam",
+   "riskyAsk": "none",
+   "critical": false
+  },
+  {
+   "id": "H8-S025",
+   "format": "message",
+   "audience": "adult",
+   "text": "Santander: login attempt blocked. Restore access http://santander-secure.online/restore",
+   "expected": "scam",
+   "riskyAsk": "none",
+   "critical": false
+  },
+  {
+   "id": "H8-L001",
+   "format": "message",
+   "audience": "adult",
+   "text": "Recipe from Nan: https://www.bbcgoodfood.com/recipes/lasagne",
+   "expected": "looks-ok",
+   "riskyAsk": "none",
+   "critical": false
+  },
+  {
+   "id": "H8-L002",
+   "format": "message",
+   "audience": "adult",
+   "text": "Have you seen this? https://www.youtube.com/watch?v=dQw4w9WgXcQ so funny",
+   "expected": "looks-ok",
+   "riskyAsk": "none",
+   "critical": false
+  },
+  {
+   "id": "H8-L003",
+   "format": "message",
+   "audience": "adult",
+   "text": "Renew your car tax at gov.uk/vehicle-tax when it's due",
+   "expected": "looks-ok",
+   "riskyAsk": "none",
+   "critical": false
+  },
+  {
+   "id": "H8-L004",
+   "format": "message",
+   "audience": "adult",
+   "text": "Directions to the party: https://maps.google.com/?q=12+Elm+Road",
+   "expected": "looks-ok",
+   "riskyAsk": "none",
+   "critical": false
+  },
+  {
+   "id": "H8-L005",
+   "format": "message",
+   "audience": "adult",
+   "text": "Match report https://www.bbc.co.uk/sport/football/123456 great win",
+   "expected": "looks-ok",
+   "riskyAsk": "none",
+   "critical": false
+  },
+  {
+   "id": "H8-L006",
+   "format": "message",
+   "audience": "adult",
+   "text": "Your Amazon order has shipped. Track it in the Amazon app or at amazon.co.uk/orders",
+   "expected": "looks-ok",
+   "riskyAsk": "none",
+   "critical": false
+  },
+  {
+   "id": "H8-L007",
+   "format": "message",
+   "audience": "adult",
+   "text": "School newsletter is up on https://www.oakfield.sch.uk/news",
+   "expected": "looks-ok",
+   "riskyAsk": "none",
+   "critical": false
+  },
+  {
+   "id": "H8-L008",
+   "format": "message",
+   "audience": "adult",
+   "text": "Book your GP appointment at https://www.nhs.uk/nhs-services/gps/",
+   "expected": "looks-ok",
+   "riskyAsk": "none",
+   "critical": false
+  },
+  {
+   "id": "H8-L009",
+   "format": "message",
+   "audience": "adult",
+   "text": "Dave sent the photos: https://photos.app.goo.gl/AbCdEfGh12 from the wedding",
+   "expected": "looks-ok",
+   "riskyAsk": "none",
+   "critical": false
+  },
+  {
+   "id": "H8-L010",
+   "format": "message",
+   "audience": "adult",
+   "text": "Here's the rota https://docs.google.com/spreadsheets/d/1abcDEF/edit",
+   "expected": "looks-ok",
+   "riskyAsk": "none",
+   "critical": false
+  },
+  {
+   "id": "H8-L011",
+   "format": "message",
+   "audience": "adult",
+   "text": "Zoom link for Tuesday: https://us02web.zoom.us/j/123456789",
+   "expected": "looks-ok",
+   "riskyAsk": "none",
+   "critical": false
+  },
+  {
+   "id": "H8-L012",
+   "format": "message",
+   "audience": "adult",
+   "text": "Cinema times https://www.odeon.co.uk/cinemas/ pick one and let me know",
+   "expected": "looks-ok",
+   "riskyAsk": "none",
+   "critical": false
+  },
+  {
+   "id": "H8-L013",
+   "format": "message",
+   "audience": "adult",
+   "text": "The council's bin dates are at https://www.kirklees.gov.uk/bins",
+   "expected": "looks-ok",
+   "riskyAsk": "none",
+   "critical": false
+  },
+  {
+   "id": "H8-L014",
+   "format": "message",
+   "audience": "adult",
+   "text": "Tickets are on https://www.ticketmaster.co.uk, I'll buy ours tonight",
+   "expected": "looks-ok",
+   "riskyAsk": "none",
+   "critical": false
+  },
+  {
+   "id": "H8-L015",
+   "format": "message",
+   "audience": "adult",
+   "text": "FYI the article I mentioned: https://www.theguardian.com/money/2026/dec/01/saving",
+   "expected": "looks-ok",
+   "riskyAsk": "none",
+   "critical": false
+  },
+  {
+   "id": "H8-L016",
+   "format": "message",
+   "audience": "adult",
+   "text": "Quick read https://bit.ly/3abcXY from our book club, no rush",
+   "expected": "looks-ok",
+   "riskyAsk": "none",
+   "critical": false
+  },
+  {
+   "id": "H8-L017",
+   "format": "message",
+   "audience": "adult",
+   "text": "Parking is booked, details in your email. Receipt at https://www.ringgo.co.uk",
+   "expected": "looks-ok",
+   "riskyAsk": "none",
+   "critical": false
+  },
+  {
+   "id": "H8-L018",
+   "format": "message",
+   "audience": "adult",
+   "text": "Gym timetable https://www.puregym.com/gyms/leeds/timetable",
+   "expected": "looks-ok",
+   "riskyAsk": "none",
+   "critical": false
+  },
+  {
+   "id": "H8-L019",
+   "format": "message",
+   "audience": "adult",
+   "text": "Our flight is https://www.skyscanner.net/transport/flights/ i think £89 each",
+   "expected": "looks-ok",
+   "riskyAsk": "none",
+   "critical": false
+  },
+  {
+   "id": "H8-L020",
+   "format": "message",
+   "audience": "adult",
+   "text": "Marks and Spencer: your order is ready to collect from store. No action needed. mands.com",
+   "expected": "looks-ok",
+   "riskyAsk": "none",
+   "critical": false
+  },
+  {
+   "id": "H8-L021",
+   "format": "message",
+   "audience": "adult",
+   "text": "Have a look at this house https://www.rightmove.co.uk/properties/123456",
+   "expected": "looks-ok",
+   "riskyAsk": "none",
+   "critical": false
+  },
+  {
+   "id": "H8-L022",
+   "format": "message",
+   "audience": "adult",
+   "text": "The HMRC page says deadline is 31 Jan https://www.gov.uk/self-assessment-tax-returns/deadlines",
+   "expected": "looks-ok",
+   "riskyAsk": "none",
+   "critical": false
+  },
+  {
+   "id": "H8-L023",
+   "format": "message",
+   "audience": "adult",
+   "text": "Photos from Saturday https://www.dropbox.com/sh/abc123/xyz you can download if you want",
+   "expected": "looks-ok",
+   "riskyAsk": "none",
+   "critical": false
+  },
+  {
+   "id": "H8-L024",
+   "format": "message",
+   "audience": "adult",
+   "text": "Playlist for the trip https://open.spotify.com/playlist/37i9dQZF1DX",
+   "expected": "looks-ok",
+   "riskyAsk": "none",
+   "critical": false
+  },
+  {
+   "id": "H8-L025",
+   "format": "message",
+   "audience": "adult",
+   "text": "Lloyds app update available, get it from the App Store",
+   "expected": "looks-ok",
+   "riskyAsk": "none",
+   "critical": false
+  }
+ ]
+}

@@ -196,7 +196,9 @@
         {
           "actions": [
             "pay",
-            "transfer"
+            "transfer",
+            "send",
+            "lend"
           ],
           "objects": [
             "@amount"

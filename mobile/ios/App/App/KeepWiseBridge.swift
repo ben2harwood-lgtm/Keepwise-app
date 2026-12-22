@@ -30,6 +30,14 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         bridge?.registerPluginInstance(rules)
     }
 
+    /// A6: sign-in that stays. The site's sign-in cookie lives in the persistent default store, so it survives the
+    /// app closing. Its length is the site's own (at most one hour, never renewed); the app does not extend it.
+    override func webViewConfiguration(for instanceConfiguration: InstanceConfiguration) -> WKWebViewConfiguration {
+        let configuration = super.webViewConfiguration(for: instanceConfiguration)
+        configuration.websiteDataStore = .default()
+        return configuration
+    }
+
     override func viewDidLoad() {
         super.viewDidLoad()
         KeepWiseBridgeViewController.current = self
@@ -415,6 +423,20 @@ enum StoreRules {
     }
 }
 
+/// A6: the one course number the bundled home shows ("Continue where you left off"). 0 to 10 only, 0 = none.
+/// The website sets it when its Home tab opens the bundled home, and clears it when progress is forgotten.
+enum CourseResume {
+    static let key = "kw.course"
+    static var saved: Int {
+        let value = UserDefaults.standard.integer(forKey: key)
+        return (0...10).contains(value) ? value : 0
+    }
+    static func save(_ value: Int) {
+        if value >= 1 && value <= 10 { UserDefaults.standard.set(value, forKey: key) }
+        else { UserDefaults.standard.removeObject(forKey: key) }
+    }
+}
+
 @objc(StoreRulesPlugin)
 final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
     let identifier = "StoreRulesPlugin"
@@ -424,10 +446,15 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "openCheckIn", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "lockStatus", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "changeLock", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "unlock", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "unlock", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "openEmergency", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "courseResume", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "forgetCourse", returnType: CAPPluginReturnPromise)
     ]
 
     @objc func openHome(_ call: CAPPluginCall) {
+        // A6: only a session number from 0 to 10 is kept, for the home's resume card. Never a URL.
+        if let course = call.getInt("course"), (0...10).contains(course) { CourseResume.save(course) }
         DispatchQueue.main.async { [weak self] in
             guard let bridge = self?.bridge, let webView = bridge.webView else {
                 call.reject("Web view unavailable")
@@ -450,6 +477,29 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
             self.supersedeQueuedLock()
             webView.load(URLRequest(url: target))
         }
+    }
+
+    /// Help from any website page opens the bundled contacts, which work with no connection.
+    @objc func openEmergency(_ call: CAPPluginCall) {
+        DispatchQueue.main.async { [weak self] in
+            guard let self, let bridge = self.bridge, let webView = bridge.webView else {
+                call.reject("Web view unavailable")
+                return
+            }
+            call.resolve()
+            // Help replaces the page: a queued lock screen must not overwrite emergency help or keep it hidden.
+            self.supersedeQueuedLock()
+            webView.load(URLRequest(url: bridge.config.appStartServerURL.appendingPathComponent("emergency.html")))
+        }
+    }
+
+    @objc func courseResume(_ call: CAPPluginCall) {
+        call.resolve(["course": CourseResume.saved])
+    }
+
+    @objc func forgetCourse(_ call: CAPPluginCall) {
+        CourseResume.save(0)
+        call.resolve()
     }
 
     private let preference = "kw.lockDisabled"
