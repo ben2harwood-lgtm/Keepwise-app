@@ -63,7 +63,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-006 approved for course 8-11, 12-14, 15-18, adults: Say it in your own words: "At home, AI can help me ____. It doesn't ____." Then finish: "If I'm not sure AI is allowed, then I ____." You can pass or ask for an example.
 - CLM-349-006 approved for course adults: 1. Go ahead. Your teacher set this app for practice. With your grown-up’s OK on the age rule, you can go ahead.
 - CLM-349-006 approved for course adults: 2. Check first. Ask the teacher what help is allowed for this poster.
-- CLM-349-006 approved for course adults: 3. Leave alone. Don’t reply or pay. Paid or shared payment details? Tell a trusted adult now, and call the bank or payment provider together on the number on the card. Report the offer in the app. Used the work? Tell the teacher now.
 - CLM-349-006 approved for course 8-11, 12-14, 15-18, adults: What did you change in last time’s pretend prompt? Why? You can pass or ask for an example.
 - CLM-349-006 approved for course 8-11, 12-14, 15-18, adults: Writing group chat (made up)
 - CLM-349-006 approved for course 8-11, 12-14, 15-18, adults: A classmate (made up)

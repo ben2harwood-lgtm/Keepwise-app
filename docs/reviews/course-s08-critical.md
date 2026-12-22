@@ -22,9 +22,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-6299 approved for course 12-14, 15-18: Report it: if someone is in danger now, call 999.
 - CLM-6300 approved for course 8-11: Already happened? Do this now. Help now has the rest.
 - CLM-6301 approved for course 8-11: Someone can use my screen? Stop and get a grown-up to disconnect it.
-- CLM-6302 approved for course 8-11: Money, a bank code or card details? Tell a grown-up now. They call the bank.
-- CLM-6303 approved for course 8-11: A game, school or app login? Tell a grown-up now. Get the account back on another device you trust.
-- CLM-6304 approved for course 8-11: Tapped a link? Close the page and tell a grown-up.
 - CLM-6305 approved for course 8-11: A photo or ID? Tell a trusted adult now.
 - CLM-6306 approved for course 8-11: Someone in danger now? Call 999.
 - CLM-6358 approved for course 12-14, 15-18: Already shared it? If it was a bank code, call your bank now on the number on your card. Otherwise, open that app or site yourself on a device you trust. Change the password if you can still sign in, or start account recovery if you can’t. Sign out other sessions. For a school or college login, tell their IT team now.
@@ -38,7 +35,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-009 approved for course 12-14: The link could collect your login.
 - CLM-349-009 approved for course 15-18: Let’s try that choice again. We don’t know who would answer. Don’t reply or use redial. Hang up. For a call, use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Use a trusted number you found separately. No answer, or someone else might have that phone? Check face to face or ask another trusted person. Keep the code private either way.
 - CLM-349-009 approved for course 15-18: The next message might ask you to move money.
-- CLM-349-009 approved for course 15-18: If you replied before, tell your bank and an adult.
 - CLM-349-009 approved for course 15-18: Don’t move the money. Get help now if already involved.
 - CLM-349-009 approved for course 15-18: You did the right thing. This could be money muling: someone may be trying to move stolen money through your account. Stop contact and don’t agree to receive money. If you agreed, gave details, or received or moved money, tell your bank now, including any pressure, and let it investigate. Forward the text to 7726 and report the recruiter to police on 101.
 - CLM-349-009 approved for course 15-18: Call the bank to check it

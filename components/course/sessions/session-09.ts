@@ -106,7 +106,7 @@ export const ROUTES: readonly Route[] = [
           ok("Ask a grown-up", "Yes. It looks like your classmate, but you can’t tell if it’s really them. Asking is a good move.",
             ["Your grown-up looks at the offer with you.", "The coins can wait."]),
           fine("Ignore it", "That works. Ignoring keeps the password private. Who could help check the account?",
-            ["The offer might pop up again.", "Show a grown-up what you saw."]),
+            ["The offer might pop up again.", "Show a grown-up you trust what you saw."]),
           no("Do it", "A password is a key to your game. Someone else could use it.",
             ["Someone else could use your game.", "Leave it alone and get help."], LOGIN_YOUNG),
         ],
@@ -119,11 +119,11 @@ export const ROUTES: readonly Route[] = [
         message: { from: "Pop-up", text: "You won a tablet! Tap to claim." },
         options: [
           no("Tap to claim", "Prizes you didn't enter for are the trick.",
-            ["A new page might open.", "Step away and tell a grown-up."]),
+            ["A new page might open.", "Step away and tell a grown-up you trust."]),
           ok("Ignore it, or ask", "Yes. Don't tap it.",
             ["The pop-up gets no reply.", "You can show a grown-up what appeared."]),
           no("Tap to see if it's real", "Tapping is the ask. Prizes you didn't enter for are the trick. Ignore it or show a grown-up.",
-            ["A new page opens and wants details.", "Step away and tell a grown-up."]),
+            ["A new page opens and wants details.", "Step away and tell a grown-up you trust."]),
         ],
       },
       {

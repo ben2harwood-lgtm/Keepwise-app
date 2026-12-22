@@ -9,11 +9,9 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-424 approved for course adults: Who could check this for you, without using the message?
 - CLM-425 approved for course adults: They can help you check it, without using the message.
 - CLM-710 approved for course adults: The dog walker’s number in our address book
-- CLM-711 approved for course adults: We had that number before the message arrived. We can ask about the walk and keep the code private. Shared a key photo or gate code? Tell a grown-up straight away so they can check who can get in.
 - CLM-734 approved for course adults: Our street name and house number
 - CLM-735 approved for course adults: Those details point to our home. What could we invent for the picture?
 - CLM-2972 approved for course 8-11, adults: At home, keep the door locked and let your grown-up check. If someone is trying to get in, call 999 now.
-- CLM-3012 approved for course adults: Shared a key photo or gate code? Tell a grown-up straight away so they can check who can get in.
 - CLM-3029 approved for course adults: Maker check: on a pretend picture card, write a made-up photographer’s name, then cover it. Ask your partner who took the picture and how they’d find out. Uncover it and compare.
 - CLM-6255 approved for course adults: Trouble · a deadline · a secret · an ask.
 - CLM-6377 approved for course adults: Can someone see or control your screen? Disconnect that device from the internet now. Borrow another phone or get help in person. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Don’t wait for a scan. Gift card photo or code sent? Tell a trusted adult now. Contact the card brand straight away, then the shop where you bought it. Keep the card, receipt and messages.
@@ -28,7 +26,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-002 approved for course adults: Explain what made the difference.
 - CLM-349-002 approved for course adults: Example: name a message or post from the first half, what it said, and how you checked it.
 - CLM-349-002 approved for course adults: Teach it back
-- CLM-349-002 approved for course adults: Adult, ask one question: "Who would you call first if money had already moved?" Answer: the bank, straight away, on the number on the card. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.
 - CLM-349-003 approved for course adults: NASA (real dates, in summary)
 - CLM-349-003 approved for course adults: Example: "Anyone can know a few details. I hang up and call the bank on a number I already have, from another phone, or after waiting at least 10 to 15 minutes."
 - CLM-349-004 approved for course adults: What's left to narrow? Source B does not report on grades.
@@ -53,7 +50,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-005 approved for course adults: You can compare the edit with your experience.
 - CLM-349-005 approved for course adults: Placement receptionist
 - CLM-349-006 approved for course adults: School librarian
-- CLM-349-006 approved for course adults: Don’t reply or pay. Paid or shared payment details? Tell a trusted adult now, and call the bank or payment provider together on the number on the card. Report the offer in the app. Used the work? Tell the teacher now.
 - CLM-349-006 approved for course adults: Choir organiser
 - CLM-349-006 approved for course adults: Example: "At home, with my grown-up's OK, AI can help me understand words when my teacher allows it. It doesn't write my work for me."
 - CLM-349-006 approved for course adults: Plan: "If I'm not sure AI is allowed, then I ask my teacher before I use it."

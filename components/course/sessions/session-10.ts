@@ -176,9 +176,9 @@ export const ROUTES: readonly Route[] = [
         message: { from: "A post", text: "Flood on our street today! Send £2 to help. Tap the link." },
         options: [
           no("“Tap the link and send £2 to help.”", "The message asks for money through its own link. Who would get the £2?", ["The money could go to the sender.", "Pause and try another way."]),
-          ok("“Wait. Leave the link.”", "Leave the link. If you’re worried, tell an adult now. You don’t need to look at the picture.", ["The money stays put.", "Explain what made the difference."]),
+          ok("“Wait. Leave the link.”", "Leave the link. If you’re worried, tell an adult you trust now. You don’t need to look at the picture.", ["The money stays put.", "Explain what made the difference."]),
           hmm("“Look closely at the photo for clues.”", "You don’t need to look. How could you get help now?", ["The picture still has no date.", "Try the decision again."]),
-          no("“Share it so more people can help.”", "Sharing passes the link on. Tell an adult now if you’re worried.", ["More people see the appeal.", "Pause and try another way."]),
+          no("“Share it so more people can help.”", "Sharing passes the link on. Tell an adult you trust now if you’re worried.", ["More people see the appeal.", "Pause and try another way."]),
         ],
         followUp: `What if someone had already tapped it or sent the £2? ${OPENED_YOUNG}`,
       },
@@ -386,7 +386,7 @@ export const ROUTES: readonly Route[] = [
         lead: "You don’t have to watch the video. You can stop and get help. What would you do about the request for money?",
         message: { from: "Group chat", text: "FIRE at the sports centre RIGHT NOW (video). Donate to the rebuild fund here: link." },
         options: [
-          ok("Leave the link and get help if worried", "Leave the link. If you’re worried, tell an adult now. You don’t need to watch the video.", ["The video stays closed.", "Explain what made the difference."]),
+          ok("Leave the link and get help if worried", "Leave the link. If you’re worried, tell an adult you trust now. You don’t need to watch the video.", ["The video stays closed.", "Explain what made the difference."]),
           no("Donate a small amount, it helps either way", "The link came with the video, so you don't know who gets the money. What could you find out first?", ["The sender could receive the donation.", "Pause and try another way."]),
           hmm("Check the comments for people saying it's real", "Comments can be wrong or posted by the same people. Where did the video first appear?", ["Comments repeat the appeal.", "Try the decision again."]),
         ],

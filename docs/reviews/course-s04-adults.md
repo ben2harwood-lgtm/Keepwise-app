@@ -164,7 +164,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-005 approved for course adults: The voice and the words would still go to the app.
 - CLM-349-005 approved for course adults: The name goes but the voice stays.
 - CLM-349-005 approved for course adults: Put the whole clip aside.
-- CLM-349-005 approved for course adults: What if you’d already uploaded a friend’s voice? Tell a grown-up now. Ask the service to remove it and get help telling your friend.
 - CLM-349-005 approved for course adults: Who could help with the roar?
 - CLM-349-005 approved for course adults: Choose where your grown-up asks about sounds for the show.
 - CLM-349-005 approved for course adults: Puppet ticket desk

@@ -53,7 +53,7 @@ const WEEK_LATER: Step[] = [
       hmm("“Take their name off first.”", "The voice and the words would still go to the app.",
         ["The name goes but the voice stays.", "Put the whole clip aside."]),
     ],
-    followUp: "What if you’d already uploaded a friend’s voice? Tell a grown-up now. Ask the service to remove it and get help telling your friend.",
+    followUp: "What if you’d already uploaded a friend’s voice? Tell a grown-up you trust now. Ask the service to remove it and get help telling your friend.",
   },
   {
     kind: "contacts",

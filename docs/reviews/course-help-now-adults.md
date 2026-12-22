@@ -64,9 +64,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-6299 approved for course adults: Report it: if someone is in danger now, call 999.
 - CLM-6300 approved for course adults: Already happened? Do this now. Help now has the rest.
 - CLM-6301 approved for course adults: Someone can use my screen? Stop and get a grown-up to disconnect it.
-- CLM-6302 approved for course adults: Money, a bank code or card details? Tell a grown-up now. They call the bank.
-- CLM-6303 approved for course adults: A game, school or app login? Tell a grown-up now. Get the account back on another device you trust.
-- CLM-6304 approved for course adults: Tapped a link? Close the page and tell a grown-up.
 - CLM-6305 approved for course adults: A photo or ID? Tell a trusted adult now.
 - CLM-6306 approved for course adults: Someone in danger now? Call 999.
 - CLM-6307 approved for course adults: Contact the card brand straight away, then the shop where you bought it. Keep the card, receipt and messages.
@@ -78,8 +75,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-6313 approved for course adults: For a fake profile or another harmful post, report the post or account in the app first. Block unwanted contact.
 - CLM-6314 approved for course adults: A suspicious call to your mobile? Text the word “Call” and their number to 7726.
 - CLM-6315 approved for course adults: Afterwards, write down what they said, in their words, and when.
-- CLM-6321 approved for course adults: Already sent it? Tell a grown-up now. They call the bank on the number on the card.
-- CLM-6323 approved for course adults: Already sent it on? Tell your bank now on the number on your card, and tell them everything, including any pressure. Don’t send anything else, even “back”.
 - CLM-6324 approved for course adults: Already sent it? Stop replying. Tell a trusted adult now, and the club or school.
 - CLM-6325 approved for course adults: Already left it? Tell the owner straight away so they can check the door. Don’t go back for it alone.
 - CLM-6349 approved for course adults: If someone is in immediate danger, or a serious crime is happening or has just happened, call 999 now. For a crime happening now, call 999. If it isn’t an emergency, call 101. Don’t wait for an online report. If you live in Scotland or it happened there, call Police Scotland on 101. Otherwise report fraud or cyber crime in England, Wales or Northern Ireland at reportfraud.police.uk or on 0300 123 2040. You can ask someone you trust to help.

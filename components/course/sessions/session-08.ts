@@ -372,7 +372,7 @@ export const ROUTES: readonly Route[] = [
           no("Reply to ask what the work involves and how I would be paid", "The ask is the use of your bank account. Replying keeps the chat going.",
             ["The next message might ask you to move money.", "Leave the offer and get help if you’ve agreed."]),
           hmm("Block the number and say nothing to anyone about it", "Blocking is a fair step, but not the whole fix. Don’t agree to receive money. If you said yes already, or money has come in, don’t spend, withdraw or send it on, even “back”. Tell your bank now, including any pressure, and let it investigate. Tell someone you trust.",
-            ["The number is blocked.", "If you replied before, tell your bank and an adult."]),
+            ["The number is blocked.", "If you replied before, tell your bank and an adult you trust."]),
           ok("Don’t move the money. Get help now if already involved.", "You did the right thing. This could be money muling: someone may be trying to move stolen money through your account. Stop contact and don’t agree to receive money. If you agreed, gave details, or received or moved money, tell your bank now, including any pressure, and let it investigate. Forward the text to 7726 and report the recruiter to police on 101.",
             ["The conversation stops here.", "You can explain the request without moving any money."]),
         ],
@@ -404,7 +404,7 @@ export const ROUTES: readonly Route[] = [
             ["An ordinary payment might cause needless worry.", "Compare it with the purchase you made."]),
           ok("Genuine", "Yes. You opened your usual bank app yourself and the £4.20 matches your receipt. Nothing else is requested.",
             ["The entry matches your payment.", "There’s nothing else to send."]),
-          fine("Call the bank to check it", "That works, using the number on your card. Which detail matches the payment you made? Point to it, say it or pass.",
+          fine("Call the bank to check it", "That works, using the number on your card or in your banking app. Which detail matches the payment you made? Point to it, say it or pass.",
             ["The bank says the payment is yours.", "Compare it with the purchase you made."]),
         ],
       },
@@ -418,11 +418,11 @@ export const ROUTES: readonly Route[] = [
         contacts: [
           {
             label: "Sender of the message", outcome: "retry", feedback: "We don’t know who would answer. Don’t reply or use redial. Hang up. Call the bank on the number on your card. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
-            consequence: ["The sender might answer while the bank is still unaware.", "End the call and use the number on your card."],
+            consequence: ["The sender might answer while the bank is still unaware.", "End the call and use the number on your card or in your banking app."],
           },
           {
             label: "Wait and see", outcome: "stay", feedback: "Quick action helps, even if you feel embarrassed. Who can act on your account?",
-            consequence: ["The bank might hear about the transfer late.", "Use the number on your card now."],
+            consequence: ["The bank might hear about the transfer late.", "Use the number on your card or in your banking app now."],
           },
           {
             label: "Your bank", outcome: "next", feedback: "Yes. Tell your bank now, from another phone if you can, using the number on your card. Tell them everything, including any pressure. You don’t need to wait for an adult. You can also dial 159 if your bank and phone provider take part.",

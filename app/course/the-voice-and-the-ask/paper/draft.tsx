@@ -27,13 +27,13 @@ export default function PaperSessionPage() {
               <h2 id="card-title" className={styles.h2}>Blank callback card</h2>
               <p>Use pretend contacts only. Leave out real names, numbers and your check word.</p>
               <div className={styles.card}>
-                <p className={styles.cardRule}>A secret chat, a meeting, pressure for a private picture or a threat? Stop. Don’t meet, call back, pay or send more. Tell an adult you trust now, even if you already replied. Get help with pressure or threats at keepwise.uk/emergency.</p>
+                <p className={styles.cardRule}>A secret chat, a meeting, pressure for a private picture or a threat? Stop. Don’t meet, call back, pay or send more. Tell an adult you trust now, even if you already replied or sent something. For help with pressure or threats, see Help now on this sheet or keepwise.uk/emergency.</p>
                 <p className={styles.cardRule}>If a message or call asks for money, a code, a password or a picture: pause. Hang up, then check on a trusted number you found separately, from another phone, or after waiting at least 10 to 15 minutes. No answer, or someone else might have that phone? Check face to face or ask another trusted person.</p>
                 <p className={styles.cardRule}>We can check even if someone gets cross.</p>
                 <p className={styles.cardRule}>Ages 8 to 11: {OPENED_YOUNG}</p>
                 <p className={styles.cardRule}>Ages 12 and over: {OPENED}</p>
                 <p className={styles.cardRule}>Gift card photo or code sent? Tell a trusted adult now. Contact the card brand straight away, then the shop where you bought it. Keep the card, receipt and messages.</p>
-                <p className={styles.cardRule}>Children: show a grown-up which game, school or app sent the code, and get help from that service together. For reporting, see Help now on this sheet or keepwise.uk/emergency.</p>
+                <p className={styles.cardRule}>Children: shared a sign-in code? Show a grown-up you trust which game, school or app sent it, and get help from that service together. For reporting, see Help now on this sheet or keepwise.uk/emergency.</p>
                 <p className={styles.line}>Pretend contact ____________________</p>
                 <p className={styles.line}>Pretend contact ____________________</p>
                 <p className={styles.line}>Pretend contact ____________________</p>

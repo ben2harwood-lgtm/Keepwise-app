@@ -122,7 +122,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-002 approved for course 8-11: Let’s try that choice again. The picture could let someone else spend the voucher.
 - CLM-349-002 approved for course 8-11: Someone else could use the picture at the shop.
 - CLM-349-002 approved for course 8-11: Put the voucher away and try again.
-- CLM-349-002 approved for course 8-11: Sent a photo of a voucher or gift card? Tell a grown-up now. They can contact the card brand, then the shop, and keep the card and receipt.
 - CLM-349-002 approved for course 8-11: “Ask for another voice note.”
 - CLM-349-002 approved for course 8-11: A second recording could sound familiar too.
 - CLM-349-002 approved for course 8-11: Another familiar voice asks for the photo.

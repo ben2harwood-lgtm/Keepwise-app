@@ -25,9 +25,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-6299 approved for course 12-14, 15-18: Report it: if someone is in danger now, call 999.
 - CLM-6300 approved for course 8-11: Already happened? Do this now. Help now has the rest.
 - CLM-6301 approved for course 8-11: Someone can use my screen? Stop and get a grown-up to disconnect it.
-- CLM-6302 approved for course 8-11: Money, a bank code or card details? Tell a grown-up now. They call the bank.
-- CLM-6303 approved for course 8-11: A game, school or app login? Tell a grown-up now. Get the account back on another device you trust.
-- CLM-6304 approved for course 8-11: Tapped a link? Close the page and tell a grown-up.
 - CLM-6305 approved for course 8-11: A photo or ID? Tell a trusted adult now.
 - CLM-6306 approved for course 8-11: Someone in danger now? Call 999.
 - CLM-6324 approved for course 8-11, 12-14: Already sent it? Stop replying. Tell a trusted adult now, and the club or school.

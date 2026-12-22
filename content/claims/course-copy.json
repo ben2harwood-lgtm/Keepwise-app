@@ -3,7 +3,7 @@
  "note": "Full rendered course copy for CLM-232, kept out of register.json so it is not bundled into the worker. Checked by tests/course/publication.test.ts.",
  "courseCopy": [
   {
-   "fingerprint": "4b5a2ccb3fd0e028b1cf4d8c83d9fc5a9ff775b5266fbc53507c44c0edcf7cee",
+   "fingerprint": "9c70b4cd77e293b5e787b993c0bd28a2ebfceb260288ecdc837157116869e47d",
    "surfaces": [
     "/course/the-voice-and-the-ask",
     "/course/the-voice-and-the-ask/paper"
@@ -30,7 +30,7 @@
       "Not sure is a good place to start. What could we do that doesn't need the code?",
       "The phone lights up again.",
       "Ask your grown-up to pause with you.",
-      "Tell a grown-up now. Show them which service it was. On a device you trust, change the password if you can still sign in, or start account recovery if you can’t. For a school login, tell school now.",
+      "Tell a grown-up you trust now. Show them which service it was. On a device you trust, change the password if you can still sign in, or start account recovery if you can’t. For a school login, tell school now.",
       "Read Grandma the code",
       "Let’s try that choice again. A sign-in code is like a key to Mum's account.",
       "The sender could get into Mum’s account.",
@@ -71,7 +71,7 @@
       "You find several similar names.",
       "Try the decision again.",
       "The dog walker’s number in our address book",
-      "We had that number before the message arrived. We can ask about the walk and keep the code private. Shared a key photo or gate code? Tell a grown-up straight away so they can check who can get in.",
+      "We had that number before the message arrived. We can ask about the walk and keep the code private. Shared a key photo or gate code? Tell a grown-up you trust straight away so they can check who can get in.",
       "The walker can check the request.",
       "Explain what made the difference.",
       "What will you say?",
@@ -87,7 +87,7 @@
       "Adult, read this made-up message and say, “Oh, poor thing, I’ll just send it…” Child, tell your adult what to do. Either of you can press Stop.",
       "Unknown number",
       "Mum, it's me, phone broke, this is my new number. Can you send £20 for the bus? Don't ring, I'm on the bus.",
-      "Already sent it? Tell a grown-up now. They call the bank on the number on the card.",
+      "Already sent it? Tell a grown-up you trust now. They contact the bank on the number on the card or in the banking app.",
       "Let them send it",
       "Let’s try that choice again. What do they want you to send? What do they ask you not to do?",
       "The fare could go to someone else.",
@@ -139,7 +139,7 @@
       "Let’s try that choice again. The picture could let someone else spend the voucher.",
       "Someone else could use the picture at the shop.",
       "Put the voucher away and try again.",
-      "Sent a photo of a voucher or gift card? Tell a grown-up now. They can contact the card brand, then the shop, and keep the card and receipt.",
+      "Sent a photo of a voucher or gift card? Tell a grown-up you trust now. They can contact the card brand, then the shop, and keep the card and receipt.",
       "“Ask for another voice note.”",
       "A second recording could sound familiar too.",
       "Another familiar voice asks for the photo.",
@@ -171,9 +171,9 @@
       "Your rule: pause, and check on a trusted number you found separately, not one the message gives. Hang up if you’re on a call, and use another phone, or wait at least 10 to 15 minutes before you call. If nobody answers, or someone else may have that phone, check face to face or with another trusted person. You can check even if the caller gets cross.",
       "Already happened? Do this now. Help now has the rest.",
       "Someone can use my screen? Stop and get a grown-up to disconnect it.",
-      "Money, a bank code or card details? Tell a grown-up now. They call the bank.",
-      "A game, school or app login? Tell a grown-up now. Get the account back on another device you trust.",
-      "Tapped a link? Close the page and tell a grown-up.",
+      "Money, a bank code or card details? Tell a grown-up you trust now. They call the bank.",
+      "A game, school or app login? Tell a grown-up you trust now. On a device you trust, change the password if you can still sign in, or start account recovery if you can’t. For a school login, tell school now.",
+      "Tapped a link? Close the page and tell a grown-up you trust.",
       "A photo or ID? Tell a trusted adult now.",
       "Someone in danger now? Call 999.",
       "Maker check: on a pretend message, add a deadline such as ‘in the next ten minutes’. Show your partner what changes. Put it back and say what you’d do instead.",
@@ -209,7 +209,7 @@
       "Finish the check A message says it’s from our dog walker and asks for the gate code. I haven’t replied. Which number should I use to check? What do you do? The number at the end of the message. Look the dog walker up online and ring the number on their website. The dog walker’s number in our address book.",
       "What happens next in this story? The sender answers again. Pause and try another way. That number came with the message. Which number did we already have for the dog walker?",
       "What happens next in this story? You find several similar names. Try the decision again. A website number can be right, but we don’t know it’s the dog walker’s. Which number did we already have before the message?",
-      "What happens next in this story? The walker can check the request. Explain what made the difference. We had that number before the message arrived. We can ask about the walk and keep the code private. Shared a key photo or gate code? Tell a grown-up straight away so they can check who can get in.",
+      "What happens next in this story? The walker can check the request. Explain what made the difference. We had that number before the message arrived. We can ask about the walk and keep the code private. Shared a key photo or gate code? Tell a grown-up you trust straight away so they can check who can get in.",
       "You can point, speak, think or pass. Adult, listen for what changed, why it matters and what they would do next.",
       "What will you say? Grandma picks up. Child, say or point to what you'll say first. The grown-up listens.",
       "What will you say? Grandma picks up. Child, say or point to what you'll say first. The grown-up listens. Example: \"Hi Grandma, did you just send me a message?\" Grown-up, play Grandma: \"No, love, I haven't got a new phone!\"",
@@ -257,7 +257,7 @@
       "Teach it back Use your notes if you want. Teach your grown-up the four things to look out for, and the one thing we do. Your grown-up asks one question. Example: a threat or trouble, a deadline, a secret, an ask. Then: pause, and check on a trusted number we found separately. No answer? Check face to face or ask another trusted person. Grown-up, ask: \"What would you do if I got a message like that?\" Give your child time. A pause is fine.",
       "Your if-then plan Finish this plan. Say it, point, write or pass: \"If a message asks for money, a code or a password, then I ...\" Your grown-up says it back.",
       "Your if-then plan Finish this plan. Say it, point, write or pass: \"If a message asks for money, a code or a password, then I ...\" Your grown-up says it back. Example: \"If a message asks for money, a code or a password, then I leave it alone and tell a grown-up. We call back on a number we already have.\"",
-      "Make your callback card If someone wants a secret chat, a meeting or a private photo, or threatens me, I stop. I don’t meet them, call back, pay or send more. I tell an adult I trust now, even if I already replied. If they can’t help, I tell another. Get help with pressure or threats at keepwise.uk/emergency. Your rule: pause, and check on a trusted number you found separately, not one the message gives. Hang up if you’re on a call, and use another phone, or wait at least 10 to 15 minutes before you call. If nobody answers, or someone else may have that phone, check face to face or with another trusted person. You can check even if the caller gets cross. Already happened? Do this now. Help now has the rest. Someone can use my screen? Stop and get a grown-up to disconnect it. Money, a bank code or card details? Tell a grown-up now. They call the bank. A game, school or app login? Tell a grown-up now. Get the account back on another device you trust. Tapped a link? Close the page and tell a grown-up. A photo or ID? Tell a trusted adult now. Someone in danger now? Call 999. Sent a photo of a voucher or gift card? Tell a grown-up now. They can contact the card brand, then the shop, and keep the card and receipt. Maker check: on a pretend message, add a deadline such as ‘in the next ten minutes’. Show your partner what changes. Put it back and say what you’d do instead. In about seven days, open the “Seven days later” page from the paper version together. It’s a new case. We don’t save your practice answers. If you mark this session finished, this browser keeps the session and day. Pick a person and a day next week. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead. Try a different made-up case before looking at the answer. Use pretend contacts only. Leave out real names, numbers and your check word."
+      "Make your callback card If someone wants a secret chat, a meeting or a private photo, or threatens me, I stop. I don’t meet them, call back, pay or send more. I tell an adult I trust now, even if I already replied. If they can’t help, I tell another. Get help with pressure or threats at keepwise.uk/emergency. Your rule: pause, and check on a trusted number you found separately, not one the message gives. Hang up if you’re on a call, and use another phone, or wait at least 10 to 15 minutes before you call. If nobody answers, or someone else may have that phone, check face to face or with another trusted person. You can check even if the caller gets cross. Already happened? Do this now. Help now has the rest. Someone can use my screen? Stop and get a grown-up to disconnect it. Money, a bank code or card details? Tell a grown-up you trust now. They call the bank. A game, school or app login? Tell a grown-up you trust now. On a device you trust, change the password if you can still sign in, or start account recovery if you can’t. For a school login, tell school now. Tapped a link? Close the page and tell a grown-up you trust. A photo or ID? Tell a trusted adult now. Someone in danger now? Call 999. Sent a photo of a voucher or gift card? Tell a grown-up you trust now. They can contact the card brand, then the shop, and keep the card and receipt. Maker check: on a pretend message, add a deadline such as ‘in the next ten minutes’. Show your partner what changes. Put it back and say what you’d do instead. In about seven days, open the “Seven days later” page from the paper version together. It’s a new case. We don’t save your practice answers. If you mark this session finished, this browser keeps the session and day. Pick a person and a day next week. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead. Try a different made-up case before looking at the answer. Use pretend contacts only. Leave out real names, numbers and your check word."
      ]
     },
     {
@@ -660,7 +660,7 @@
       "Teach it back",
       "Explain to the adult why knowing a detail about you, like four card digits, doesn't prove who is calling. Then say what you check instead. You can use your notes.",
       "Example: \"A caller can know a few details and still not be my bank. So I hang up and use a number I already have.\"",
-      "Adult, ask one question: \"Who would you call first if money had already moved?\" Answer: the bank, straight away, on the number on the card. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
+      "Adult, ask one question: \"Who would you call first if money had already moved?\" Answer: the bank, straight away, on the number on the card or in the banking app. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
       "Your if-then plan",
       "Finish this plan. Say it, point, write or pass: \"If a call, text or voicemail asks me to move money, share a code or pay in a hurry, then I ...\"",
       "Example: \"If a call asks me to move money in a hurry, then I hang up and call the number on my card, from another phone, or after waiting at least 10 to 15 minutes.\"",
@@ -761,7 +761,7 @@
       "One way to do it. “Sol · 07700 900451” A number you already had lets you check outside the new message. If that phone could be in someone else’s hands, check face to face or with another trusted person.",
       "What happens next in this story? The desk says they haven’t seen the delivery note. Look for Sol in your contacts. Someone at the desk may not know what Sol arranged. Which number do you already have for Sol?",
       "Teach it back Explain to the adult why knowing a detail about you, like four card digits, doesn't prove who is calling. Then say what you check instead. You can use your notes.",
-      "Teach it back Explain to the adult why knowing a detail about you, like four card digits, doesn't prove who is calling. Then say what you check instead. You can use your notes. Example: \"A caller can know a few details and still not be my bank. So I hang up and use a number I already have.\" Adult, ask one question: \"Who would you call first if money had already moved?\" Answer: the bank, straight away, on the number on the card. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
+      "Teach it back Explain to the adult why knowing a detail about you, like four card digits, doesn't prove who is calling. Then say what you check instead. You can use your notes. Example: \"A caller can know a few details and still not be my bank. So I hang up and use a number I already have.\" Adult, ask one question: \"Who would you call first if money had already moved?\" Answer: the bank, straight away, on the number on the card or in the banking app. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
       "Your if-then plan Finish this plan. Say it, point, write or pass: \"If a call, text or voicemail asks me to move money, share a code or pay in a hurry, then I ...\"",
       "Your if-then plan Finish this plan. Say it, point, write or pass: \"If a call, text or voicemail asks me to move money, share a code or pay in a hurry, then I ...\" Example: \"If a call asks me to move money in a hurry, then I hang up and call the number on my card, from another phone, or after waiting at least 10 to 15 minutes.\"",
       "Make your callback card If someone wants a secret chat, a meeting or a private photo, or threatens me, I stop. I don’t meet them, call back, pay or send more. I tell an adult I trust now, even if I already replied. If they can’t help, I tell another. Get help with pressure or threats at keepwise.uk/emergency. Your rule: pause, and check on a trusted number you found separately, not one the message gives. Hang up if you’re on a call, and use another phone, or wait at least 10 to 15 minutes before you call. If nobody answers, or someone else may have that phone, check face to face or with another trusted person. You can check even if the caller gets cross. Hang up. Use another phone if possible. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Already happened? Do the first step now. Help now has the rest. Someone can see or control my screen: disconnect that device from the internet now. Money: call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. My account: for a bank code or bank login, call the bank now, as in the money step. For any other login, use a different device you trust: change the password, or recover the account if you can’t sign in. A link: close it. Leave any download closed. My photo or ID: tell a trusted adult now. Report it: if someone is in danger now, call 999. Maker check: on a pretend message, add a deadline such as ‘in the next ten minutes’. Show your partner what changes. Put it back and say what you’d do instead. In about seven days, open the “Seven days later” page from the paper version together. It’s a new case. We don’t save your practice answers. If you mark this session finished, this browser keeps the session and day. Pick a person and a day next week. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead. Try a different made-up case before looking at the answer. Use pretend contacts only. Leave out real names, numbers and your check word."
@@ -966,13 +966,13 @@
     "A secret:",
     "An ask:",
     "Blank callback card",
-    "A secret chat, a meeting, pressure for a private picture or a threat? Stop. Don’t meet, call back, pay or send more. Tell an adult you trust now, even if you already replied. Get help with pressure or threats at keepwise.uk/emergency.",
+    "A secret chat, a meeting, pressure for a private picture or a threat? Stop. Don’t meet, call back, pay or send more. Tell an adult you trust now, even if you already replied or sent something. For help with pressure or threats, see Help now on this sheet or keepwise.uk/emergency.",
     "If a message or call asks for money, a code, a password or a picture: pause. Hang up, then check on a trusted number you found separately, from another phone, or after waiting at least 10 to 15 minutes. No answer, or someone else might have that phone? Check face to face or ask another trusted person.",
     "We can check even if someone gets cross.",
     "Ages 8 to 11: If someone can use your screen, stop and get a grown-up to disconnect it. Tapped a link? Close the page. Tell a grown-up you trust now. Use another phone for help. Show them which app or service sent any code. Don’t read the code out. Bank code, bank login, card details or payment made or agreed? Could someone see the bank screen? Ask your grown-up to call the bank now from another phone. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Don’t use the banking app on this device. Game or app code? Get help from that service on another device you trust. School login? Tell school now.",
     "Ages 12 and over: Can someone see or control your screen? Disconnect that device from the internet now. Borrow another phone or get help in person. Tell an adult you trust now. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Don’t wait for a scan. School or work login? Tell their IT team now. Another password or sign-in code? On a different device you trust, change the password now if you can still sign in, or start the service’s own account recovery if you can’t, even if you see no alert. Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones. Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unusual activity. Downloaded a file? Leave it closed. Installed something someone asked you to, or think someone has access? Keep that device offline and don’t bank on it until it’s checked. Get help removing the app. Get help checking the device and run a full scan if you have antivirus. On a phone, contact your mobile provider. On a work device, tell IT now.",
     "Gift card photo or code sent? Tell a trusted adult now. Contact the card brand straight away, then the shop where you bought it. Keep the card, receipt and messages.",
-    "Children: show a grown-up which game, school or app sent the code, and get help from that service together. For reporting, see Help now on this sheet or keepwise.uk/emergency.",
+    "Children: shared a sign-in code? Show a grown-up you trust which game, school or app sent it, and get help from that service together. For reporting, see Help now on this sheet or keepwise.uk/emergency.",
     "Pretend contact ____________________",
     "Seven days later",
     "Adult, print the seven-day question without opening it. Keep the separate key and help sheet with it. Open the question together next week.",
@@ -989,11 +989,11 @@
     "Reply to ask which station he’s at",
     "Answers for the adult · Seven days later",
     "New case: a text from an uncle at a station, not a voice. It asks for money and says don’t call. Good answer: leave it and check on the saved number. Don’t pay while checking.",
-    "· Already sent it? Tell a grown-up now. They call the bank on the number on the card. Small amounts get asked for too. Which number could you use to check?",
+    "· Already sent it? Tell a grown-up you trust now. They contact the bank on the number on the card or in the banking app. Small amounts get asked for too. Which number could you use to check?",
     "· Try the saved number. No answer, or someone else may have the phone? Ask another trusted person. Don’t pay while checking.",
     "· A reply goes back to the same sender. Which number do you already have for him?"
    ],
-   "coreFingerprint": "e3631ba98115c70c29f19e24b2541aeaab965976ea061079b60309b0ffba1f0b",
+   "coreFingerprint": "9820446727a549b472caac0ada41f5ba9ce7563e959c3fcebe115690db2125fc",
    "coreOnly": [
     {
      "route": "together",
@@ -1002,7 +1002,7 @@
      ],
      "playerAndSpeech": [
       "Adult, read without hints. Child, choose first.",
-      "Make your callback card If someone wants a secret chat, a meeting or a private photo, or threatens me, I stop. I don’t meet them, call back, pay or send more. I tell an adult I trust now, even if I already replied. If they can’t help, I tell another. Get help with pressure or threats at keepwise.uk/emergency. Your rule: pause, and check on a trusted number you found separately, not one the message gives. Hang up if you’re on a call, and use another phone, or wait at least 10 to 15 minutes before you call. If nobody answers, or someone else may have that phone, check face to face or with another trusted person. You can check even if the caller gets cross. Already happened? Do this now. Help now has the rest. Someone can use my screen? Stop and get a grown-up to disconnect it. Money, a bank code or card details? Tell a grown-up now. They call the bank. A game, school or app login? Tell a grown-up now. Get the account back on another device you trust. Tapped a link? Close the page and tell a grown-up. A photo or ID? Tell a trusted adult now. Someone in danger now? Call 999. Sent a photo of a voucher or gift card? Tell a grown-up now. They can contact the card brand, then the shop, and keep the card and receipt. Maker check: on a pretend message, add a deadline such as ‘in the next ten minutes’. Show your partner what changes. Put it back and say what you’d do instead. Pick a person and a day next week. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead. Try a different made-up case before looking at the answer. Use pretend contacts only. Leave out real names, numbers and your check word."
+      "Make your callback card If someone wants a secret chat, a meeting or a private photo, or threatens me, I stop. I don’t meet them, call back, pay or send more. I tell an adult I trust now, even if I already replied. If they can’t help, I tell another. Get help with pressure or threats at keepwise.uk/emergency. Your rule: pause, and check on a trusted number you found separately, not one the message gives. Hang up if you’re on a call, and use another phone, or wait at least 10 to 15 minutes before you call. If nobody answers, or someone else may have that phone, check face to face or with another trusted person. You can check even if the caller gets cross. Already happened? Do this now. Help now has the rest. Someone can use my screen? Stop and get a grown-up to disconnect it. Money, a bank code or card details? Tell a grown-up you trust now. They call the bank. A game, school or app login? Tell a grown-up you trust now. On a device you trust, change the password if you can still sign in, or start account recovery if you can’t. For a school login, tell school now. Tapped a link? Close the page and tell a grown-up you trust. A photo or ID? Tell a trusted adult now. Someone in danger now? Call 999. Sent a photo of a voucher or gift card? Tell a grown-up you trust now. They can contact the card brand, then the shop, and keep the card and receipt. Maker check: on a pretend message, add a deadline such as ‘in the next ten minutes’. Show your partner what changes. Put it back and say what you’d do instead. Pick a person and a day next week. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead. Try a different made-up case before looking at the answer. Use pretend contacts only. Leave out real names, numbers and your check word."
      ]
     },
     {
@@ -2206,7 +2206,7 @@
    ]
   },
   {
-   "fingerprint": "d6f013a913c960bd50ac71230f5a30657ba6a5bcf9e3ee496e58885907ddd141",
+   "fingerprint": "b3638561bfe54f3f14d8f6a5993f0e691c388180b5ed60c1dc9651e1b73e9e8c",
    "surfaces": [
     "/course/a-source-can-exist",
     "/course/a-source-can-exist/paper"
@@ -3151,7 +3151,7 @@
     "Send a small amount for the bus",
     "Ask Mum to call the number she had",
     "The same person could say yes. Which number did Mum have yesterday?",
-    "Already sent it? Tell a grown-up now. They call the bank on the number on the card.",
+    "Already sent it? Tell a grown-up you trust now. They contact the bank on the number on the card or in the banking app.",
     "Money that has gone is hard to get back. Which number did Mum have yesterday, and what could Mum ask there?",
     "Mum can check on the number she already had before sending anything. If nobody answers, or someone else may have the phone, she can ask school or another trusted person. Don’t pay while you check.",
     "Sunday plans Made up. Gran in the usual chat: Can you help me set up the photo app on Sunday? What do you do? Refuse because she mentioned an app. Tell Gran when I can help. Ask for her photo-app password first.",
@@ -3343,7 +3343,7 @@
     "· Look at the edge of the photo. Which pot can you read about? Try again.",
     "· “Most” is a guess. The photo shows one pot. What can you read in it? Try again.",
     "· The same person could say yes. Which number did Mum have yesterday? Try again.",
-    "· Already sent it? Tell a grown-up now. They call the bank on the number on the card. Money that has gone is hard to get back. Which number did Mum have yesterday, and what could Mum ask there? Try again.",
+    "· Already sent it? Tell a grown-up you trust now. They contact the bank on the number on the card or in the banking app. Money that has gone is hard to get back. Which number did Mum have yesterday, and what could Mum ask there? Try again.",
     "· Mum can check on the number she already had before sending anything. If nobody answers, or someone else may have the phone, she can ask school or another trusted person. Don’t pay while you check. Continue.",
     "· Is Gran asking for a password or a time to meet? Try again.",
     "· You can arrange a time. Gran hasn’t asked for any account details. Continue.",
@@ -3408,7 +3408,7 @@
    ]
   },
   {
-   "fingerprint": "ef3df46132b499f8d55013447614d95a1944d1136f1915d063a89ab4f4e860c1",
+   "fingerprint": "8aa46750fc58a4a17cd3909a41f148c022390960f0ec0d519495a4dcdd90f0c9",
    "surfaces": [
     "/course/what-never-goes-in",
     "/course/what-never-goes-in/paper"
@@ -3567,7 +3567,7 @@
       "The voice and the words would still go to the app.",
       "The name goes but the voice stays.",
       "Put the whole clip aside.",
-      "What if you’d already uploaded a friend’s voice? Tell a grown-up now. Ask the service to remove it and get help telling your friend.",
+      "What if you’d already uploaded a friend’s voice? Tell a grown-up you trust now. Ask the service to remove it and get help telling your friend.",
       "Already in the phone before today: Puppet theatre and Puppet ticket desk.",
       "Who could help with the roar?",
       "Choose where your grown-up asks about sounds for the show.",
@@ -4424,7 +4424,7 @@
     "· A bedroom photo can still show private things. What could stand in for it?",
     "· The story still works, and nothing private goes in."
    ],
-   "coreFingerprint": "8ac27b5668d281ed461a4dfa0c004a628083bf7229a7c7d1e0137a0b44a85011",
+   "coreFingerprint": "a2eee815098d6389cc948bffe823fa50425d5e8f641d092d246a829d4cc255b7",
    "coreOnly": [
     {
      "route": "together",
@@ -4463,7 +4463,7 @@
    ]
   },
   {
-   "fingerprint": "80c9d910826dc9b46c65f96cbbb8d9bc1d84fdda0e06a00b5dd27e0a4d361654",
+   "fingerprint": "ffd5b6b9fc9f5eb9be63a84f9dcb93f42d3be86e260d9e80c7955d46654f625f",
    "surfaces": [
     "/course/ai-and-schoolwork",
     "/course/ai-and-schoolwork/paper"
@@ -4624,7 +4624,7 @@
       "Ask the teacher what help is allowed for this poster.",
       "Someone you don’t know offers to make the whole poster for you, for money.",
       "Leave alone",
-      "Don’t reply or pay. Paid or shared payment details? Tell a trusted adult now, and call the bank or payment provider together on the number on the card. Report the offer in the app. Used the work? Tell the teacher now.",
+      "Don’t reply or pay. Paid or shared payment details? Tell a trusted adult now, and contact the bank or payment provider together using the number on the card or the official app. Report the offer in the app. Used the work? Tell the teacher now.",
       "A week later",
       "Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. Your grown-up has an idea for your music homework. What do you say?",
       "A suggestion at home",
@@ -4739,7 +4739,7 @@
       "Check my choices",
       "Try message 1 again. Your teacher set this app for practice. With your grown-up’s OK on the age rule, you can go ahead.",
       "Try message 2 again. Ask the teacher what help is allowed for this poster.",
-      "Try message 3 again. Don’t reply or pay. Paid or shared payment details? Tell a trusted adult now, and call the bank or payment provider together on the number on the card. Report the offer in the app. Used the work? Tell the teacher now.",
+      "Try message 3 again. Don’t reply or pay. Paid or shared payment details? Tell a trusted adult now, and contact the bank or payment provider together using the number on the card or the official app. Report the offer in the app. Used the work? Tell the teacher now.",
       "A week later Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. Your grown-up has an idea for your music homework. What do you say? Made up. A suggestion at home: How about we get AI to quiz us on the names of the instruments? What do you do? “Let’s find out if that’s allowed.”. “Start the quiz now.”. “AI is banned for all homework.”.",
       "Made up · A suggestion at home",
       "What happens next in this story? The quiz waits. You can check the music rule together. The rule for a quiz might be different from the rule for written work.",
@@ -4917,7 +4917,7 @@
       "Ask the teacher what help is allowed for this poster.",
       "Someone you don’t know offers to make the whole poster for you, for money.",
       "Leave alone",
-      "Don’t reply or pay. Paid or shared payment details? Tell a trusted adult now, and call the bank or payment provider together on the number on the card. Report the offer in the app. Used the work? Tell the teacher now.",
+      "Don’t reply or pay. Paid or shared payment details? Tell a trusted adult now, and contact the bank or payment provider together using the number on the card or the official app. Report the offer in the app. Used the work? Tell the teacher now.",
       "A week later",
       "Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. Your partner wants to practise for a French speaking task. How do you respond?",
       "Revision partner",
@@ -5041,7 +5041,7 @@
       "Check my choices",
       "Try message 1 again. Your teacher set this app for practice. With your grown-up’s OK on the age rule, you can go ahead.",
       "Try message 2 again. Ask the teacher what help is allowed for this poster.",
-      "Try message 3 again. Don’t reply or pay. Paid or shared payment details? Tell a trusted adult now, and call the bank or payment provider together on the number on the card. Report the offer in the app. Used the work? Tell the teacher now.",
+      "Try message 3 again. Don’t reply or pay. Paid or shared payment details? Tell a trusted adult now, and contact the bank or payment provider together using the number on the card or the official app. Report the offer in the app. Used the work? Tell the teacher now.",
       "A week later Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. Your partner wants to practise for a French speaking task. How do you respond? Made up. Revision partner: Could we get the school’s AI tutor to ask us surprise questions on hobbies? What do you do? Get it to write our replies as well. Tell my partner no practice tools are allowed. Check the practice rules before we start.",
       "Made up · Revision partner",
       "What happens next in this story? You could end up reading a script. Put it away and answer a surprise question. You’d be rehearsing someone else’s sentences.",
@@ -5423,7 +5423,7 @@
     "This also works. Ask for their reason before you continue.",
     "1. Go ahead. Your teacher set this app for practice. With your grown-up’s OK on the age rule, you can go ahead.",
     "2. Check first. Ask the teacher what help is allowed for this poster.",
-    "3. Leave alone. Don’t reply or pay. Paid or shared payment details? Tell a trusted adult now, and call the bank or payment provider together on the number on the card. Report the offer in the app. Used the work? Tell the teacher now.",
+    "3. Leave alone. Don’t reply or pay. Paid or shared payment details? Tell a trusted adult now, and contact the bank or payment provider together using the number on the card or the official app. Report the offer in the app. Used the work? Tell the teacher now.",
     "“Rewind” is never a telling-off: say “Let’s try that choice again.”",
     "Alongside: ages 12 to 14",
     "What did you change in last time’s pretend prompt? Why? You can pass or ask for an example.",
@@ -5496,7 +5496,7 @@
    ]
   },
   {
-   "fingerprint": "5df146b9b64d47bedcc3a35d3729aba8308c7cabc25c91b550330db6df2fea6e",
+   "fingerprint": "e22bbc346f666591decf47009f4b83f6fc5c1012594ce88de9d93103cdadb447",
    "surfaces": [
     "/course/real-changed-or-cant-tell-yet",
     "/course/real-changed-or-cant-tell-yet/paper"
@@ -6460,7 +6460,7 @@
     "Lend Nell my login until lunch",
     "Keep my login private and ring Nell",
     "Tell Nell to ask the teacher for a new login",
-    "Tell a grown-up now. Show them which service it was. On a device you trust, change the password if you can still sign in, or start account recovery if you can’t. For a school login, tell school now.",
+    "Tell a grown-up you trust now. Show them which service it was. On a device you trust, change the password if you can still sign in, or start account recovery if you can’t. For a school login, tell school now.",
     "That would let someone use your account. How else could you help with the music?",
     "You can ring Nell on her saved number and help her find the music without giving anyone your login.",
     "That could help later. Right now you can ring Nell on her saved number and help her find the music.",
@@ -6647,7 +6647,7 @@
     "· Use the school’s current calendar. The newsletter points to the same record. It’s fine to check again. Continue.",
     "· Read both dates aloud. Do they match? Try again.",
     "· That works. It’s fine to check again. The newsletter points to the school’s own calendar, which says Friday. This also works. Ask for their reason before you continue. Continue.",
-    "· Tell a grown-up now. Show them which service it was. On a device you trust, change the password if you can still sign in, or start account recovery if you can’t. For a school login, tell school now. That would let someone use your account. How else could you help with the music? Try again.",
+    "· Tell a grown-up you trust now. Show them which service it was. On a device you trust, change the password if you can still sign in, or start account recovery if you can’t. For a school login, tell school now. That would let someone use your account. How else could you help with the music? Try again.",
     "· You can ring Nell on her saved number and help her find the music without giving anyone your login. Continue.",
     "· That could help later. Right now you can ring Nell on her saved number and help her find the music. Try again.",
     "· Who would be doing the remembering if you asked the question? Try again.",
@@ -7978,7 +7978,7 @@
    ]
   },
   {
-   "fingerprint": "77d14fa74a499b0da280539254a46df2abc4e308aee0e76026db570e7b122478",
+   "fingerprint": "c7c5f115051567382548110503723421ffdec78b95974a5dc3025c8baf4dda84",
    "surfaces": [
     "/course/the-code-on-your-phone",
     "/course/the-code-on-your-phone/paper"
@@ -8014,7 +8014,7 @@
       "Let’s try that choice again. A sign-in code could let someone into the account.",
       "The sender could use the code to sign in.",
       "Go back and keep the code on the phone.",
-      "Tell a grown-up now. Show them which service it was. On a device you trust, change the password if you can still sign in, or start account recovery if you can’t. For a school login, tell school now.",
+      "Tell a grown-up you trust now. Show them which service it was. On a device you trust, change the password if you can still sign in, or start account recovery if you can’t. For a school login, tell school now.",
       "“Delete the text and forget it.”",
       "The code stays private. But you still don’t know if your place is booked. How could your grown-up find out?",
       "The code stays on the phone.",
@@ -8191,9 +8191,9 @@
       "I don't tap, and codes stay private. I tell a grown-up, and we check in the real app.",
       "Already happened? Do this now. Help now has the rest.",
       "Someone can use my screen? Stop and get a grown-up to disconnect it.",
-      "Money, a bank code or card details? Tell a grown-up now. They call the bank.",
-      "A game, school or app login? Tell a grown-up now. Get the account back on another device you trust.",
-      "Tapped a link? Close the page and tell a grown-up.",
+      "Money, a bank code or card details? Tell a grown-up you trust now. They call the bank.",
+      "A game, school or app login? Tell a grown-up you trust now. On a device you trust, change the password if you can still sign in, or start account recovery if you can’t. For a school login, tell school now.",
+      "Tapped a link? Close the page and tell a grown-up you trust.",
       "A photo or ID? Tell a trusted adult now.",
       "Someone in danger now? Call 999.",
       "Maker check: on a pretend text, change the sender to a new number. Show your partner what changes. Put it back and say which number you’d use instead.",
@@ -8296,7 +8296,7 @@
       "Teach it back Tell your grown-up what we do with a sign-in code, and why. Say it in your own words. Example: \"A code is like a key. I keep it private, even if someone I know asks. Then I check in the real app.\" Grown-up, ask one question: \"Who would you ask instead?\"",
       "Your if-then plan How does your answer change if a person asks for the code?",
       "Your if-then plan How does your answer change if a person asks for the code? If I started it in our usual app, I use the code there. If a person asks, I share nothing and get help. Adult, ask “What if it sounds like me?”",
-      "If a message wants money or a code I don't tap, and codes stay private. I tell a grown-up, and we check in the real app. Already happened? Do this now. Help now has the rest. Someone can use my screen? Stop and get a grown-up to disconnect it. Money, a bank code or card details? Tell a grown-up now. They call the bank. A game, school or app login? Tell a grown-up now. Get the account back on another device you trust. Tapped a link? Close the page and tell a grown-up. A photo or ID? Tell a trusted adult now. Someone in danger now? Call 999. Maker check: on a pretend text, change the sender to a new number. Show your partner what changes. Put it back and say which number you’d use instead. In about seven days, open the “Seven days later” page from the paper version together. It’s a new case. We don’t save your practice answers. If you mark this session finished, this browser keeps the session and day. Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Use a pretend sign-in card. If a person asks for the code, share nothing and get help. Try a different made-up case before looking at the answer. In a week, try your if-then plan on a new made-up message. Use your notes. Say it, point, write or pass."
+      "If a message wants money or a code I don't tap, and codes stay private. I tell a grown-up, and we check in the real app. Already happened? Do this now. Help now has the rest. Someone can use my screen? Stop and get a grown-up to disconnect it. Money, a bank code or card details? Tell a grown-up you trust now. They call the bank. A game, school or app login? Tell a grown-up you trust now. On a device you trust, change the password if you can still sign in, or start account recovery if you can’t. For a school login, tell school now. Tapped a link? Close the page and tell a grown-up you trust. A photo or ID? Tell a trusted adult now. Someone in danger now? Call 999. Maker check: on a pretend text, change the sender to a new number. Show your partner what changes. Put it back and say which number you’d use instead. In about seven days, open the “Seven days later” page from the paper version together. It’s a new case. We don’t save your practice answers. If you mark this session finished, this browser keeps the session and day. Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Use a pretend sign-in card. If a person asks for the code, share nothing and get help. Try a different made-up case before looking at the answer. In a week, try your if-then plan on a new made-up message. Use your notes. Say it, point, write or pass."
      ]
     },
     {
@@ -8721,7 +8721,7 @@
       "Block the number and say nothing to anyone about it",
       "Blocking is a fair step, but not the whole fix. Don’t agree to receive money. If you said yes already, or money has come in, don’t spend, withdraw or send it on, even “back”. Tell your bank now, including any pressure, and let it investigate. Tell someone you trust.",
       "The number is blocked.",
-      "If you replied before, tell your bank and an adult.",
+      "If you replied before, tell your bank and an adult you trust.",
       "Don’t move the money. Get help now if already involved.",
       "You did the right thing. This could be money muling: someone may be trying to move stolen money through your account. Stop contact and don’t agree to receive money. If you agreed, gave details, or received or moved money, tell your bank now, including any pressure, and let it investigate. Forward the text to 7726 and report the recruiter to police on 101.",
       "The conversation stops here.",
@@ -8761,7 +8761,7 @@
       "The entry matches your payment.",
       "There’s nothing else to send.",
       "Call the bank to check it",
-      "That works, using the number on your card. Which detail matches the payment you made? Point to it, say it or pass.",
+      "That works, using the number on your card or in your banking app. Which detail matches the payment you made? Point to it, say it or pass.",
       "The bank says the payment is yours.",
       "Which of these numbers could the caller not have chosen?",
       "Use the bank’s phone number printed on this card instead of a number from the call or message.",
@@ -8771,11 +8771,11 @@
       "Sender of the message",
       "We don’t know who would answer. Don’t reply or use redial. Hang up. Call the bank on the number on your card. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
       "The sender might answer while the bank is still unaware.",
-      "End the call and use the number on your card.",
+      "End the call and use the number on your card or in your banking app.",
       "Wait and see",
       "Quick action helps, even if you feel embarrassed. Who can act on your account?",
       "The bank might hear about the transfer late.",
-      "Use the number on your card now.",
+      "Use the number on your card or in your banking app now.",
       "Your bank",
       "Yes. Tell your bank now, from another phone if you can, using the number on your card. Tell them everything, including any pressure. You don’t need to wait for an adult. You can also dial 159 if your bank and phone provider take part.",
       "You reach the bank directly.",
@@ -8905,7 +8905,7 @@
       "What happens next in this story? The next message might ask you to move money. Leave the offer and get help if you’ve agreed. Let’s try that choice again. The ask is the use of your bank account. Replying keeps the chat going.",
       "A clue to try. Whose account would the money pass through?",
       "One way to do it. “Don’t move the money. Get help now if already involved.” Someone else would be using your account to move money.",
-      "What happens next in this story? The number is blocked. If you replied before, tell your bank and an adult. Blocking is a fair step, but not the whole fix. Don’t agree to receive money. If you said yes already, or money has come in, don’t spend, withdraw or send it on, even “back”. Tell your bank now, including any pressure, and let it investigate. Tell someone you trust.",
+      "What happens next in this story? The number is blocked. If you replied before, tell your bank and an adult you trust. Blocking is a fair step, but not the whole fix. Don’t agree to receive money. If you said yes already, or money has come in, don’t spend, withdraw or send it on, even “back”. Tell your bank now, including any pressure, and let it investigate. Tell someone you trust.",
       "What happens next in this story? The conversation stops here. You can explain the request without moving any money. You did the right thing. This could be money muling: someone may be trying to move stolen money through your account. Stop contact and don’t agree to receive money. If you agreed, gave details, or received or moved money, tell your bank now, including any pressure, and let it investigate. Forward the text to 7726 and report the recruiter to police on 101.",
       "Courier message Made up. Courier?: Your parcel is held. Pay a £1.49 redelivery fee within 12 hours. Practice shop order: Tracking record AB · delivery tomorrow · no fee listed. What do you do? Leave it; check the courier's own app. Pay the fee now to get the parcel delivered. Pay a smaller amount of the fee first.",
       "Made up · Courier?",
@@ -8921,15 +8921,15 @@
       "A clue to try. What are you being asked to give away?",
       "One way to do it. “Genuine” This time nobody is asking for money or private details.",
       "What happens next in this story? The entry matches your payment. There’s nothing else to send. Yes. You opened your usual bank app yourself and the £4.20 matches your receipt. Nothing else is requested.",
-      "What happens next in this story? The bank says the payment is yours. Compare it with the purchase you made. That works, using the number on your card. Which detail matches the payment you made? Point to it, say it or pass.",
+      "What happens next in this story? The bank says the payment is yours. Compare it with the purchase you made. That works, using the number on your card or in your banking app. Which detail matches the payment you made? Point to it, say it or pass.",
       "If money has already moved Money has already moved after a message like the job offer. Who do you call first? Practice bank card · 03069 990003 · pretend only. The message came from a different number. Contacts: Sender of the message. Wait and see. Your bank.",
       "S",
       "W",
       "Y",
-      "What happens next in this story? The sender might answer while the bank is still unaware. End the call and use the number on your card. We don’t know who would answer. Don’t reply or use redial. Hang up. Call the bank on the number on your card. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
+      "What happens next in this story? The sender might answer while the bank is still unaware. End the call and use the number on your card or in your banking app. We don’t know who would answer. Don’t reply or use redial. Hang up. Call the bank on the number on your card. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
       "A clue to try. Which of these numbers could the caller not have chosen?",
       "One way to do it. “Your bank” Use the bank’s phone number printed on this card instead of a number from the call or message.",
-      "What happens next in this story? The bank might hear about the transfer late. Use the number on your card now. Quick action helps, even if you feel embarrassed. Who can act on your account?",
+      "What happens next in this story? The bank might hear about the transfer late. Use the number on your card or in your banking app now. Quick action helps, even if you feel embarrassed. Who can act on your account?",
       "What happens next in this story? You reach the bank directly. You can explain what moved and when. Yes. Tell your bank now, from another phone if you can, using the number on your card. Tell them everything, including any pressure. You don’t need to wait for an adult. You can also dial 159 if your bank and phone provider take part.",
       "Good place to stop for today You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose. When you come back, the second half starts with one question about the first half.",
       "Welcome back One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.",
@@ -9144,7 +9144,7 @@
     "· You call the centre. Staff confirm your original slot. Never read out or send a sign-in code.",
     "· Already shared it? Tell a trusted adult now. Show which service sent the code. Use Help now to get the account back. Someone could use it to sign in. How could you reach the centre another way?"
    ],
-   "coreFingerprint": "78f660a88c604d2e7a3cd6247d8bfbee05db2de18661cf42ade39a1523565cd6",
+   "coreFingerprint": "ddd5d0bc6daea425c97a7196a83547cb39616bf44c30f361f7e0df4c1f54c272",
    "coreOnly": [
     {
      "route": "together",
@@ -9153,7 +9153,7 @@
      ],
      "playerAndSpeech": [
       "Adult, read without hints. Child, choose first.",
-      "If a message wants money or a code I don't tap, and codes stay private. I tell a grown-up, and we check in the real app. Already happened? Do this now. Help now has the rest. Someone can use my screen? Stop and get a grown-up to disconnect it. Money, a bank code or card details? Tell a grown-up now. They call the bank. A game, school or app login? Tell a grown-up now. Get the account back on another device you trust. Tapped a link? Close the page and tell a grown-up. A photo or ID? Tell a trusted adult now. Someone in danger now? Call 999. Maker check: on a pretend text, change the sender to a new number. Show your partner what changes. Put it back and say which number you’d use instead. Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Use a pretend sign-in card. If a person asks for the code, share nothing and get help. Try a different made-up case before looking at the answer. In a week, try your if-then plan on a new made-up message. Use your notes. Say it, point, write or pass."
+      "If a message wants money or a code I don't tap, and codes stay private. I tell a grown-up, and we check in the real app. Already happened? Do this now. Help now has the rest. Someone can use my screen? Stop and get a grown-up to disconnect it. Money, a bank code or card details? Tell a grown-up you trust now. They call the bank. A game, school or app login? Tell a grown-up you trust now. On a device you trust, change the password if you can still sign in, or start account recovery if you can’t. For a school login, tell school now. Tapped a link? Close the page and tell a grown-up you trust. A photo or ID? Tell a trusted adult now. Someone in danger now? Call 999. Maker check: on a pretend text, change the sender to a new number. Show your partner what changes. Put it back and say which number you’d use instead. Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Use a pretend sign-in card. If a person asks for the code, share nothing and get help. Try a different made-up case before looking at the answer. In a week, try your if-then plan on a new made-up message. Use your notes. Say it, point, write or pass."
      ]
     },
     {
@@ -9183,7 +9183,7 @@
    ]
   },
   {
-   "fingerprint": "a2ef11d71cc4108a96b68ac76c5b8034a54e63f1ba09131bf3a72f7cdb62b392",
+   "fingerprint": "db48cc4d7929e745e9502f7dbee5e989f978c60b3510219e6a1fe0072d797dae",
    "surfaces": [
     "/course/when-you-cant-tell",
     "/course/when-you-cant-tell/paper"
@@ -9275,12 +9275,12 @@
       "Ignore it",
       "That works. Ignoring keeps the password private. Who could help check the account?",
       "The offer might pop up again.",
-      "Show a grown-up what you saw.",
+      "Show a grown-up you trust what you saw.",
       "Do it",
       "Let’s try that choice again. A password is a key to your game. Someone else could use it.",
       "Someone else could use your game.",
       "Leave it alone and get help.",
-      "Tell a grown-up now. Show them which service it was. On a device you trust, change the password if you can still sign in, or start account recovery if you can’t. For a school login, tell school now.",
+      "Tell a grown-up you trust now. Show them which service it was. On a device you trust, change the password if you can still sign in, or start account recovery if you can’t. For a school login, tell school now.",
       "2. A pop-up",
       "You haven’t entered a draw.",
       "Pop-up",
@@ -9288,7 +9288,7 @@
       "Tap to claim",
       "Let’s try that choice again. Prizes you didn't enter for are the trick.",
       "A new page might open.",
-      "Step away and tell a grown-up.",
+      "Step away and tell a grown-up you trust.",
       "Ignore it, or ask",
       "Yes. Don't tap it.",
       "The pop-up gets no reply.",
@@ -9410,9 +9410,9 @@
       "If who collects me changes, I show my teacher or group leader and stay with them. They use the contact details they hold. I only leave when staff confirm who can collect me. If nobody answers, I stay with staff while they follow the collection plan. If I feel uncomfortable, I tell another adult. I don’t have to go alone.",
       "Already happened? Do this now. Help now has the rest.",
       "Someone can use my screen? Stop and get a grown-up to disconnect it.",
-      "Money, a bank code or card details? Tell a grown-up now. They call the bank.",
-      "A game, school or app login? Tell a grown-up now. Get the account back on another device you trust.",
-      "Tapped a link? Close the page and tell a grown-up.",
+      "Money, a bank code or card details? Tell a grown-up you trust now. They call the bank.",
+      "A game, school or app login? Tell a grown-up you trust now. On a device you trust, change the password if you can still sign in, or start account recovery if you can’t. For a school login, tell school now.",
+      "Tapped a link? Close the page and tell a grown-up you trust.",
       "A photo or ID? Tell a trusted adult now.",
       "Someone in danger now? Call 999.",
       "Shared a team list, school name, birthday, address or timetable with someone you don’t know? Stop replying. Tell a trusted adult and the school or organiser now. Report the account in the app. If home is the worry, tell a teacher or another trusted adult.",
@@ -9460,15 +9460,15 @@
       "1. In a game Made up. A classmate's name in your game: Give me your password for 5 minutes and I'll share my free coins. What do you do? Ask a grown-up. Ignore it. Do it.",
       "Made up · A classmate's name in your game",
       "What happens next in this story? Your grown-up looks at the offer with you. The coins can wait. Yes. It looks like your classmate, but you can’t tell if it’s really them. Asking is a good move.",
-      "What happens next in this story? The offer might pop up again. Show a grown-up what you saw. That works. Ignoring keeps the password private. Who could help check the account?",
+      "What happens next in this story? The offer might pop up again. Show a grown-up you trust what you saw. That works. Ignoring keeps the password private. Who could help check the account?",
       "What happens next in this story? Someone else could use your game. Leave it alone and get help. Let’s try that choice again. A password is a key to your game. Someone else could use it.",
       "One way to do it. “Ask a grown-up” Even if you’re unsure, you can pause and ask a trusted adult for help before you act.",
       "2. A pop-up You haven’t entered a draw. Made up. Pop-up: You won a tablet! Tap to claim. What do you do? Tap to claim. Ignore it, or ask. Tap to see if it's real.",
       "Made up · Pop-up",
-      "What happens next in this story? A new page might open. Step away and tell a grown-up. Let’s try that choice again. Prizes you didn't enter for are the trick.",
+      "What happens next in this story? A new page might open. Step away and tell a grown-up you trust. Let’s try that choice again. Prizes you didn't enter for are the trick.",
       "One way to do it. “Ignore it, or ask” Even if you’re unsure, you can pause and ask a trusted adult for help before you act.",
       "What happens next in this story? The pop-up gets no reply. You can show a grown-up what appeared. Yes. Don't tap it.",
-      "What happens next in this story? A new page opens and wants details. Step away and tell a grown-up. Let’s try that choice again. Tapping is the ask. Prizes you didn't enter for are the trick. Ignore it or show a grown-up.",
+      "What happens next in this story? A new page opens and wants details. Step away and tell a grown-up you trust. Let’s try that choice again. Tapping is the ask. Prizes you didn't enter for are the trick. Ignore it or show a grown-up.",
       "3. Grandma's usual number Made up. Grandma (saved): I'm outside, my doorbell's broken! What do you do? Ask an adult to check who’s there before opening. Wait and see if she texts again. Ignore it.",
       "Made up · Grandma (saved)",
       "What happens next in this story? Grandma gets a welcome. Your grown-up takes care of the door. Yes. Keep the door locked and let your grown-up check. If you’re ever home alone, don’t open it: call a trusted adult. A familiar name or number on screen doesn’t prove who sent this.",
@@ -9523,7 +9523,7 @@
       "Teach it back Tell your grown-up what we do when we can’t tell. Use the game, the pop-up or Grandma as an example. Example: \"We don't guess. We ask someone we trust. We looked at a game, a pop-up and Grandma.\" What if the first person can’t help? You can think or pass.",
       "Your if-then plan Finish this plan. Say it, point, write or pass: \"If I can't tell whether a message is real, then I ...\"",
       "Your if-then plan Finish this plan. Say it, point, write or pass: \"If I can't tell whether a message is real, then I ...\" Example: \"If I can't tell, then I ask a grown-up I trust before I do anything.\"",
-      "When I can't tell, I ask If someone wants a secret chat, a meeting or a private photo, or threatens me, I stop. I don’t meet them, call back, pay or send more. I tell an adult I trust now, even if I already replied. If they can’t help, I tell another. Get help with pressure or threats at keepwise.uk/emergency. At home, keep the door locked and let your grown-up check. If someone is trying to get in, call 999 now. If who collects me changes, I show my teacher or group leader and stay with them. They use the contact details they hold. I only leave when staff confirm who can collect me. If nobody answers, I stay with staff while they follow the collection plan. If I feel uncomfortable, I tell another adult. I don’t have to go alone. Already happened? Do this now. Help now has the rest. Someone can use my screen? Stop and get a grown-up to disconnect it. Money, a bank code or card details? Tell a grown-up now. They call the bank. A game, school or app login? Tell a grown-up now. Get the account back on another device you trust. Tapped a link? Close the page and tell a grown-up. A photo or ID? Tell a trusted adult now. Someone in danger now? Call 999. Shared a team list, school name, birthday, address or timetable with someone you don’t know? Stop replying. Tell a trusted adult and the school or organiser now. Report the account in the app. If home is the worry, tell a teacher or another trusted adult. Maker check: on a pretend message from a saved contact, change one detail so it no longer fits your plan. Which detail changed our plan? Show how you’d check it. Put it back. In about seven days, open the “Seven days later” page from the paper version together. It’s a new case. We don’t save your practice answers. If you mark this session finished, this browser keeps the session and day. Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Practise asking for help with the pretend game message. If they can’t help, try another trusted adult. Try a different made-up case before looking at the answer. In a week, think privately about who else could help if your first choice was unavailable."
+      "When I can't tell, I ask If someone wants a secret chat, a meeting or a private photo, or threatens me, I stop. I don’t meet them, call back, pay or send more. I tell an adult I trust now, even if I already replied. If they can’t help, I tell another. Get help with pressure or threats at keepwise.uk/emergency. At home, keep the door locked and let your grown-up check. If someone is trying to get in, call 999 now. If who collects me changes, I show my teacher or group leader and stay with them. They use the contact details they hold. I only leave when staff confirm who can collect me. If nobody answers, I stay with staff while they follow the collection plan. If I feel uncomfortable, I tell another adult. I don’t have to go alone. Already happened? Do this now. Help now has the rest. Someone can use my screen? Stop and get a grown-up to disconnect it. Money, a bank code or card details? Tell a grown-up you trust now. They call the bank. A game, school or app login? Tell a grown-up you trust now. On a device you trust, change the password if you can still sign in, or start account recovery if you can’t. For a school login, tell school now. Tapped a link? Close the page and tell a grown-up you trust. A photo or ID? Tell a trusted adult now. Someone in danger now? Call 999. Shared a team list, school name, birthday, address or timetable with someone you don’t know? Stop replying. Tell a trusted adult and the school or organiser now. Report the account in the app. If home is the worry, tell a teacher or another trusted adult. Maker check: on a pretend message from a saved contact, change one detail so it no longer fits your plan. Which detail changed our plan? Show how you’d check it. Put it back. In about seven days, open the “Seven days later” page from the paper version together. It’s a new case. We don’t save your practice answers. If you mark this session finished, this browser keeps the session and day. Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Practise asking for help with the pretend game message. If they can’t help, try another trusted adult. Try a different made-up case before looking at the answer. In a week, think privately about who else could help if your first choice was unavailable."
      ]
     },
     {
@@ -10391,7 +10391,7 @@
     "Tonight’s training",
     "Football club (made up)",
     "Answers for the adult · Try five mixed cases",
-    "· Tell a grown-up now. Show them which service it was. On a device you trust, change the password if you can still sign in, or start account recovery if you can’t. For a school login, tell school now. The message would choose where you sign in. How do you usually open the game? Try again.",
+    "· Tell a grown-up you trust now. Show them which service it was. On a device you trust, change the password if you can still sign in, or start account recovery if you can’t. For a school login, tell school now. The message would choose where you sign in. How do you usually open the game? Try again.",
     "· A friend can’t tell you what your account says. Open the game the way you usually do, with an adult. Try again.",
     "· You can look for a warning inside the game, with an adult, without using the link. Continue.",
     "· It’s an ordinary errand. Nobody is asking you to send money or change where you meet. Continue.",
@@ -10425,7 +10425,7 @@
     "· A reply can acknowledge the message. It can’t prove who sent it. The club page check already did that.",
     "· Go with the agreed plan. If you’re already with staff, stay with them until they confirm the change. If nobody answers, stay with them and tell another adult if you’re worried."
    ],
-   "coreFingerprint": "22f22fc9c3acdbcf6589a01b073ad0d6b693db58a2b15e39810802d6265c6330",
+   "coreFingerprint": "e1136c2cc521a724f9d243d542248f5a803e194dc6d42265dbffe41b0ea9516f",
    "coreOnly": [
     {
      "route": "together",
@@ -10434,7 +10434,7 @@
      ],
      "playerAndSpeech": [
       "Adult, read without hints. Child, choose first.",
-      "When I can't tell, I ask If someone wants a secret chat, a meeting or a private photo, or threatens me, I stop. I don’t meet them, call back, pay or send more. I tell an adult I trust now, even if I already replied. If they can’t help, I tell another. Get help with pressure or threats at keepwise.uk/emergency. At home, keep the door locked and let your grown-up check. If someone is trying to get in, call 999 now. If who collects me changes, I show my teacher or group leader and stay with them. They use the contact details they hold. I only leave when staff confirm who can collect me. If nobody answers, I stay with staff while they follow the collection plan. If I feel uncomfortable, I tell another adult. I don’t have to go alone. Already happened? Do this now. Help now has the rest. Someone can use my screen? Stop and get a grown-up to disconnect it. Money, a bank code or card details? Tell a grown-up now. They call the bank. A game, school or app login? Tell a grown-up now. Get the account back on another device you trust. Tapped a link? Close the page and tell a grown-up. A photo or ID? Tell a trusted adult now. Someone in danger now? Call 999. Shared a team list, school name, birthday, address or timetable with someone you don’t know? Stop replying. Tell a trusted adult and the school or organiser now. Report the account in the app. If home is the worry, tell a teacher or another trusted adult. Maker check: on a pretend message from a saved contact, change one detail so it no longer fits your plan. Which detail changed our plan? Show how you’d check it. Put it back. Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Practise asking for help with the pretend game message. If they can’t help, try another trusted adult. Try a different made-up case before looking at the answer. In a week, think privately about who else could help if your first choice was unavailable."
+      "When I can't tell, I ask If someone wants a secret chat, a meeting or a private photo, or threatens me, I stop. I don’t meet them, call back, pay or send more. I tell an adult I trust now, even if I already replied. If they can’t help, I tell another. Get help with pressure or threats at keepwise.uk/emergency. At home, keep the door locked and let your grown-up check. If someone is trying to get in, call 999 now. If who collects me changes, I show my teacher or group leader and stay with them. They use the contact details they hold. I only leave when staff confirm who can collect me. If nobody answers, I stay with staff while they follow the collection plan. If I feel uncomfortable, I tell another adult. I don’t have to go alone. Already happened? Do this now. Help now has the rest. Someone can use my screen? Stop and get a grown-up to disconnect it. Money, a bank code or card details? Tell a grown-up you trust now. They call the bank. A game, school or app login? Tell a grown-up you trust now. On a device you trust, change the password if you can still sign in, or start account recovery if you can’t. For a school login, tell school now. Tapped a link? Close the page and tell a grown-up you trust. A photo or ID? Tell a trusted adult now. Someone in danger now? Call 999. Shared a team list, school name, birthday, address or timetable with someone you don’t know? Stop replying. Tell a trusted adult and the school or organiser now. Report the account in the app. If home is the worry, tell a teacher or another trusted adult. Maker check: on a pretend message from a saved contact, change one detail so it no longer fits your plan. Which detail changed our plan? Show how you’d check it. Put it back. Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Practise asking for help with the pretend game message. If they can’t help, try another trusted adult. Try a different made-up case before looking at the answer. In a week, think privately about who else could help if your first choice was unavailable."
      ]
     },
     {
@@ -10464,7 +10464,7 @@
    ]
   },
   {
-   "fingerprint": "29f1db4758da8068d81e979fbac2c9bbc598b6d2909d71214769b8b593149afe",
+   "fingerprint": "41a5214bace06accd4d5181dc2e87545769601d7b534943618106de55aaa0faf",
    "surfaces": [
     "/course/our-family-plan",
     "/course/our-family-plan/paper"
@@ -10503,7 +10503,7 @@
       "Let’s try that choice again. A code can open your game account. Which two things in the message should stay private?",
       "Someone could enter the account.",
       "Pause and try another way.",
-      "Tell a grown-up now. Show them which service it was. On a device you trust, change the password if you can still sign in, or start account recovery if you can’t. For a school login, tell school now.",
+      "Tell a grown-up you trust now. Show them which service it was. On a device you trust, change the password if you can still sign in, or start account recovery if you can’t. For a school login, tell school now.",
       "“Send neither. Let's check another way.”",
       "You kept the code and the school name private, and you asked for a check instead of guessing who wrote it.",
       "Both details stay private.",
@@ -10589,13 +10589,13 @@
       "Let’s try that choice again. The message asks for money through its own link. Who would get the £2?",
       "The money could go to the sender.",
       "“Wait. Leave the link.”",
-      "Leave the link. If you’re worried, tell an adult now. You don’t need to look at the picture.",
+      "Leave the link. If you’re worried, tell an adult you trust now. You don’t need to look at the picture.",
       "The money stays put.",
       "“Look closely at the photo for clues.”",
       "You don’t need to look. How could you get help now?",
       "The picture still has no date.",
       "“Share it so more people can help.”",
-      "Let’s try that choice again. Sharing passes the link on. Tell an adult now if you’re worried.",
+      "Let’s try that choice again. Sharing passes the link on. Tell an adult you trust now if you’re worried.",
       "More people see the appeal.",
       "What if someone had already tapped it or sent the £2? If someone can use your screen, stop and get a grown-up to disconnect it. Tapped a link? Close the page. Tell a grown-up you trust now. Use another phone for help. Show them which app or service sent any code. Don’t read the code out. Bank code, bank login, card details or payment made or agreed? Could someone see the bank screen? Ask your grown-up to call the bank now from another phone. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Don’t use the banking app on this device. Game or app code? Get help from that service on another device you trust. School login? Tell school now.",
       "Which details did you agree?",
@@ -10742,9 +10742,9 @@
       "If someone wants a secret chat, a meeting or a private photo, or threatens me, I stop. I don’t meet them, call back, pay or send more. I tell an adult I trust now, even if I already replied. If they can’t help, I tell another. Get help with pressure or threats at keepwise.uk/emergency.",
       "Already happened? Do this now. Help now has the rest.",
       "Someone can use my screen? Stop and get a grown-up to disconnect it.",
-      "Money, a bank code or card details? Tell a grown-up now. They call the bank.",
-      "A game, school or app login? Tell a grown-up now. Get the account back on another device you trust.",
-      "Tapped a link? Close the page and tell a grown-up.",
+      "Money, a bank code or card details? Tell a grown-up you trust now. They call the bank.",
+      "A game, school or app login? Tell a grown-up you trust now. On a device you trust, change the password if you can still sign in, or start account recovery if you can’t. For a school login, tell school now.",
+      "Tapped a link? Close the page and tell a grown-up you trust.",
       "A photo or ID? Tell a trusted adult now.",
       "Someone in danger now? Call 999.",
       "Shared a team list, school name, birthday, address or timetable with someone you don’t know? Stop replying. Tell a trusted adult and the school or organiser now. Report the account in the app. If home is the worry, tell a teacher or another trusted adult.",
@@ -10812,9 +10812,9 @@
       "What happens next in this story? The money could go to the sender. Pause and try another way. Let’s try that choice again. The message asks for money through its own link. Who would get the £2?",
       "A clue to try. Where and when did this first appear?",
       "One way to do it. “Wait. Leave the link.” An old post can look new when someone shares it again.",
-      "What happens next in this story? The money stays put. Explain what made the difference. Leave the link. If you’re worried, tell an adult now. You don’t need to look at the picture.",
+      "What happens next in this story? The money stays put. Explain what made the difference. Leave the link. If you’re worried, tell an adult you trust now. You don’t need to look at the picture.",
       "What happens next in this story? The picture still has no date. Try the decision again. You don’t need to look. How could you get help now?",
-      "What happens next in this story? More people see the appeal. Pause and try another way. Let’s try that choice again. Sharing passes the link on. Tell an adult now if you’re worried.",
+      "What happens next in this story? More people see the appeal. Pause and try another way. Let’s try that choice again. Sharing passes the link on. Tell an adult you trust now if you’re worried.",
       "Case 5: The pool notice Made up. Swim club: Training is on Thursday as planned. Club timetable: Already agreed with your adult · Thursday training at the usual pool. What do you do? “Thanks! Thursday training is fine.”. “Call the club to check.”. “Skip practice because the day changed.”.",
       "Made up · Swim club",
       "What happens next in this story? Your calendar matches training. Explain what made the difference. The timetable matches the plan you agreed.",
@@ -10938,7 +10938,7 @@
       "keepwise.uk/emergency",
       "Print blank routines",
       "Read back your routines Read the routines you said, one after another. The child goes first. Change any of them. Leave private details out. You can pass.",
-      "Our family plan Update your Family AI & Trust Pact together, and choose a date to look at it again: in three months, or at the next birthday or new device. If someone wants a secret chat, a meeting or a private photo, or threatens me, I stop. I don’t meet them, call back, pay or send more. I tell an adult I trust now, even if I already replied. If they can’t help, I tell another. Get help with pressure or threats at keepwise.uk/emergency. Already happened? Do this now. Help now has the rest. Someone can use my screen? Stop and get a grown-up to disconnect it. Money, a bank code or card details? Tell a grown-up now. They call the bank. A game, school or app login? Tell a grown-up now. Get the account back on another device you trust. Tapped a link? Close the page and tell a grown-up. A photo or ID? Tell a trusted adult now. Someone in danger now? Call 999. Shared a team list, school name, birthday, address or timetable with someone you don’t know? Stop replying. Tell a trusted adult and the school or organiser now. Report the account in the app. If home is the worry, tell a teacher or another trusted adult. Already used help you’re unsure about? Stop. Keep your own draft and the record of help. Tell your teacher now, even if you handed it in. Don’t change a submitted assessment yourself. Pick a person and a day privately. If they’re busy, try another trusted adult. Use pretend details. Point, write, say it or pass. Try a different made-up case before looking at the answer. Pick a day about four weeks from now. Try a new made-up message and decide what to do first. Use your notes. Say it, point, write or pass. Write the day on paper. If you're keeping track on this device, mark this session finished below. The certificate appears on the course page once all ten are marked. Or tick it off on your paper record. Maker check: one pretend club notice has lost its date. The other has lost its colour. Which change could send us there on the wrong day? Show your grown-up where you’d check. You can point, say it, write or pass."
+      "Our family plan Update your Family AI & Trust Pact together, and choose a date to look at it again: in three months, or at the next birthday or new device. If someone wants a secret chat, a meeting or a private photo, or threatens me, I stop. I don’t meet them, call back, pay or send more. I tell an adult I trust now, even if I already replied. If they can’t help, I tell another. Get help with pressure or threats at keepwise.uk/emergency. Already happened? Do this now. Help now has the rest. Someone can use my screen? Stop and get a grown-up to disconnect it. Money, a bank code or card details? Tell a grown-up you trust now. They call the bank. A game, school or app login? Tell a grown-up you trust now. On a device you trust, change the password if you can still sign in, or start account recovery if you can’t. For a school login, tell school now. Tapped a link? Close the page and tell a grown-up you trust. A photo or ID? Tell a trusted adult now. Someone in danger now? Call 999. Shared a team list, school name, birthday, address or timetable with someone you don’t know? Stop replying. Tell a trusted adult and the school or organiser now. Report the account in the app. If home is the worry, tell a teacher or another trusted adult. Already used help you’re unsure about? Stop. Keep your own draft and the record of help. Tell your teacher now, even if you handed it in. Don’t change a submitted assessment yourself. Pick a person and a day privately. If they’re busy, try another trusted adult. Use pretend details. Point, write, say it or pass. Try a different made-up case before looking at the answer. Pick a day about four weeks from now. Try a new made-up message and decide what to do first. Use your notes. Say it, point, write or pass. Write the day on paper. If you're keeping track on this device, mark this session finished below. The certificate appears on the course page once all ten are marked. Or tick it off on your paper record. Maker check: one pretend club notice has lost its date. The other has lost its colour. Which change could send us there on the wrong day? Show your grown-up where you’d check. You can point, say it, write or pass."
      ]
     },
     {
@@ -11040,7 +11040,7 @@
       "Group chat",
       "FIRE at the sports centre RIGHT NOW (video). Donate to the rebuild fund here: link.",
       "Leave the link and get help if worried",
-      "Leave the link. If you’re worried, tell an adult now. You don’t need to watch the video.",
+      "Leave the link. If you’re worried, tell an adult you trust now. You don’t need to watch the video.",
       "The video stays closed.",
       "Donate a small amount, it helps either way",
       "Let’s try that choice again. The link came with the video, so you don't know who gets the money. What could you find out first?",
@@ -11242,7 +11242,7 @@
       "What happens next in this story? A teacher can check with you. Explain what made the difference. Stay with staff and your group. Only go when staff confirm the change. If you feel uncomfortable, tell another adult. You don’t have to go alone.",
       "Case 4 You don’t have to watch the video. You can stop and get help. What would you do about the request for money? Made up. Group chat: FIRE at the sports centre RIGHT NOW (video). Donate to the rebuild fund here: link. What do you do? Leave the link and get help if worried. Donate a small amount, it helps either way. Check the comments for people saying it's real.",
       "Made up · Group chat",
-      "What happens next in this story? The video stays closed. Explain what made the difference. Leave the link. If you’re worried, tell an adult now. You don’t need to watch the video.",
+      "What happens next in this story? The video stays closed. Explain what made the difference. Leave the link. If you’re worried, tell an adult you trust now. You don’t need to watch the video.",
       "What happens next in this story? The sender could receive the donation. Pause and try another way. Let’s try that choice again. The link came with the video, so you don't know who gets the money. What could you find out first?",
       "A clue to try. Where and when did this first appear?",
       "One way to do it. “Leave the link and get help if worried” An old post can look new when someone shares it again.",
@@ -11548,7 +11548,7 @@
       "Send it on. It isn't yours",
       "Let’s try that choice again. Sending money on can mean your account is used to move someone else's money. What could you do first?",
       "The funds could reach a stranger.",
-      "Already sent it on? Tell your bank now on the number on your card, and tell them everything, including any pressure. Don’t send anything else, even “back”.",
+      "Already sent it on? Tell your bank now on the number on your card or in your banking app, and tell them everything, including any pressure. Don’t send anything else, even “back”.",
       "Don't send it. Tell my bank and an adult",
       "You kept the money still and told people who can check. Let the bank investigate, and don’t agree to move money for anyone. Good to know: dial 159 to reach your own bank. It covers most UK current accounts.",
       "Your bank can investigate.",
@@ -11930,7 +11930,7 @@
     "If a clip or photo claims to be happening now, then I leave it unshared if I can’t verify its date and place.",
     "If money arrives from a stranger and they want it sent on, then I don’t spend, withdraw or send it on, even “back”. Tell my bank now and an adult I trust."
    ],
-   "coreFingerprint": "bfdeddcfa69191f2a0d9a5aabcc04ee6988f1b501b50914b24eb578d66eb0eeb",
+   "coreFingerprint": "136ac3e0dba7d05c3b88993777f959798e6ad30be97fb21f98e72efc269cd534",
    "coreOnly": [
     {
      "route": "together",

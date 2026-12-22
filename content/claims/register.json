@@ -7729,7 +7729,7 @@
         "The same desk asks for the code again. End the call and contact the marketplace separately.",
         "Your friend says payouts take a day. Contact the marketplace you already use.",
         "The next message might ask you to move money. Leave the offer and get help if you’ve agreed.",
-        "The number is blocked. If you replied before, tell your bank and an adult.",
+        "The number is blocked. If you replied before, tell your bank and an adult you trust.",
         "The conversation stops here. You can explain the request without moving any money.",
         "You have the shop’s tracking number handy. You can compare the records before paying.",
         "The fee and your card details could go to the wrong person. The parcel can wait.",
@@ -7737,8 +7737,8 @@
         "An ordinary payment might cause needless worry. Compare it with the purchase you made.",
         "The entry matches your payment. There’s nothing else to send.",
         "The bank says the payment is yours. Compare it with the purchase you made.",
-        "The sender might answer while the bank is still unaware. End the call and use the number on your card.",
-        "The bank might hear about the transfer late. Use the number on your card now.",
+        "The sender might answer while the bank is still unaware. End the call and use the number on your card or in your banking app.",
+        "The bank might hear about the transfer late. Use the number on your card or in your banking app now.",
         "You reach the bank directly. You can explain what moved and when.",
         "The form stays blank. You can check tomorrow’s pay with work.",
         "A familiar date might make the sender sound genuine. Leave the thread and contact work separately.",
@@ -7753,11 +7753,11 @@
         "The leader listens to your question. You can wait while they find out.",
         "They haven’t heard of the group. Ask the person who runs the club.",
         "Your grown-up looks at the offer with you. The coins can wait.",
-        "The offer might pop up again. Show a grown-up what you saw.",
+        "The offer might pop up again. Show a grown-up you trust what you saw.",
         "Someone else could use your game. Leave it alone and get help.",
-        "A new page might open. Step away and tell a grown-up.",
+        "A new page might open. Step away and tell a grown-up you trust.",
         "The pop-up gets no reply. You can show a grown-up what appeared.",
-        "A new page opens and wants details. Step away and tell a grown-up.",
+        "A new page opens and wants details. Step away and tell a grown-up you trust.",
         "Grandma gets a welcome. Your grown-up takes care of the door.",
         "Grandma stays on the step. Show your grown-up her message.",
         "Grandma might be left waiting. Show your grown-up her message.",
@@ -24375,7 +24375,7 @@
     },
     {
       "id": "CLM-711",
-      "wording": "We had that number before the message arrived. We can ask about the walk and keep the code private. Shared a key photo or gate code? Tell a grown-up straight away so they can check who can get in.",
+      "wording": "We had that number before the message arrived. We can ask about the walk and keep the code private. Shared a key photo or gate code? Tell a grown-up you trust straight away so they can check who can get in.",
       "sources": [
         "components/course/worked-examples.ts"
       ],
@@ -24393,22 +24393,12 @@
         {
           "area": "course",
           "audience": [
-            "adults"
-          ],
-          "review": "docs/reviews/course-adults-recheck.md",
-          "reviewer": "Adults reviewer A12",
-          "author": "Claude writer (course thread)",
-          "on": "2026-12-21"
-        },
-        {
-          "area": "course",
-          "audience": [
             "8-11"
           ],
-          "review": "docs/reviews/course-fixes-1.md",
-          "reviewer": "Claude reviewer (Opus) fixes-1",
+          "review": "docs/reviews/course-fix-s-2026-12-22.md",
+          "reviewer": "Claude reviewer T",
           "author": "Claude writer (course thread)",
-          "on": "2026-12-21"
+          "on": "2026-12-22"
         }
       ]
     },
@@ -37827,7 +37817,7 @@
     },
     {
       "id": "CLM-3012",
-      "wording": "Shared a key photo or gate code? Tell a grown-up straight away so they can check who can get in.",
+      "wording": "Shared a key photo or gate code? Tell a grown-up you trust straight away so they can check who can get in.",
       "sources": [
         "components/course/recovery.ts"
       ],
@@ -37840,19 +37830,7 @@
       "scope": "Shared recovery wording (KEY_SHARED) in components/course/recovery.ts, used on the session endings and cases that need it, paper and speech.",
       "owner": "Team 8 Content",
       "status": "pending-ben",
-      "withdrawWhen": "The wording, the source page or its advice changes.",
-      "audienceReviews": [
-        {
-          "area": "course",
-          "audience": [
-            "adults"
-          ],
-          "review": "docs/reviews/course-adults-recheck.md",
-          "reviewer": "Adults reviewer A12",
-          "author": "Claude writer (course thread)",
-          "on": "2026-12-21"
-        }
-      ]
+      "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
       "id": "CLM-3013",
@@ -38155,7 +38133,7 @@
     },
     {
       "id": "CLM-3024",
-      "wording": "Children: show a grown-up which game, school or app sent the code, and get help from that service together. For reporting, see Help now on this sheet or keepwise.uk/emergency.",
+      "wording": "Children: shared a sign-in code? Show a grown-up you trust which game, school or app sent it, and get help from that service together. For reporting, see Help now on this sheet or keepwise.uk/emergency.",
       "sources": [
         "app/course/the-voice-and-the-ask/paper/draft.tsx"
       ],
@@ -38177,8 +38155,8 @@
             "15-18",
             "adults"
           ],
-          "review": "docs/reviews/course-paper-1-2026-12-22.md",
-          "reviewer": "Claude reviewer P1",
+          "review": "docs/reviews/course-fix-u-2026-12-22.md",
+          "reviewer": "Claude reviewer U",
           "author": "Claude writer (course thread)",
           "on": "2026-12-22"
         }
@@ -39093,22 +39071,7 @@
       "scope": "Session 1 take-home card.",
       "owner": "Team 8 Content",
       "status": "withdrawn",
-      "withdrawWhen": "The wording, the source page or its advice changes.",
-      "audienceReviews": [
-        {
-          "area": "course",
-          "audience": [
-            "8-11",
-            "12-14",
-            "15-18",
-            "adults"
-          ],
-          "review": "docs/reviews/course-fix-q-2026-12-22.md",
-          "reviewer": "Claude reviewer Q",
-          "author": "Claude writer (course thread)",
-          "on": "2026-12-22"
-        }
-      ]
+      "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
       "id": "CLM-8463",
@@ -49064,7 +49027,7 @@
     },
     {
       "id": "CLM-6245",
-      "wording": "Tell a grown-up now. Show them which service it was. On a device you trust, change the password if you can still sign in, or start account recovery if you can’t. For a school login, tell school now.",
+      "wording": "Tell a grown-up you trust now. Show them which service it was. On a device you trust, change the password if you can still sign in, or start account recovery if you can’t. For a school login, tell school now.",
       "sources": [
         "components/course/recovery.ts"
       ],
@@ -49084,13 +49047,10 @@
         {
           "area": "course",
           "audience": [
-            "8-11",
-            "12-14",
-            "15-18",
-            "adults"
+            "8-11"
           ],
-          "review": "docs/reviews/course-fix-k-2026-12-22.md",
-          "reviewer": "Claude reviewer K",
+          "review": "docs/reviews/course-fix-s-2026-12-22.md",
+          "reviewer": "Claude reviewer T",
           "author": "Claude writer (course thread)",
           "on": "2026-12-22"
         }
@@ -49231,14 +49191,17 @@
         "A secret:",
         "An ask:",
         "Blank callback card",
-        "A secret chat, a meeting, pressure for a private picture or a threat? Stop. Don’t meet, call back, pay or send more. Tell an adult you trust now, even if you already replied. Get help with pressure or threats at keepwise.uk/emergency.",
+        "A secret chat, a meeting, pressure for a private picture or a threat? Stop. Don’t meet, call back, pay or send more. Tell an adult you trust now, even if you already replied or sent something. For help with pressure or threats, see Help now on this sheet or keepwise.uk/emergency.",
         "If a message or call asks for money, a code, a password or a picture: pause. Hang up, then check on a trusted number you found separately, from another phone, or after waiting at least 10 to 15 minutes. No answer, or someone else might have that phone? Check face to face or ask another trusted person.",
         "We can check even if someone gets cross.",
+        "Ages 8 to 11: If someone can use your screen, stop and get a grown-up to disconnect it. Tapped a link? Close the page. Tell a grown-up you trust now. Use another phone for help. Show them which app or service sent any code. Don’t read the code out. Bank code, bank login, card details or payment made or agreed? Could someone see the bank screen? Ask your grown-up to call the bank now from another phone. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Don’t use the banking app on this device. Game or app code? Get help from that service on another device you trust. School login? Tell school now.",
+        "Ages 12 and over: Can someone see or control your screen? Disconnect that device from the internet now. Borrow another phone or get help in person. Tell an adult you trust now. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Don’t wait for a scan. School or work login? Tell their IT team now. Another password or sign-in code? On a different device you trust, change the password now if you can still sign in, or start the service’s own account recovery if you can’t, even if you see no alert. Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones. Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unusual activity. Downloaded a file? Leave it closed. Installed something someone asked you to, or think someone has access? Keep that device offline and don’t bank on it until it’s checked. Get help removing the app. Get help checking the device and run a full scan if you have antivirus. On a phone, contact your mobile provider. On a work device, tell IT now.",
+        "Gift card photo or code sent? Tell a trusted adult now. Contact the card brand straight away, then the shop where you bought it. Keep the card, receipt and messages.",
         "Pretend contact ____________________",
         "Adult, print the seven-day question without opening it. Keep the separate key and help sheet with it. Open the question together next week.",
         "Seven days later: the question (open it next week)",
         "Session 1 · Seven days later · Unknown number (made up)",
-        "· Already sent it? Tell a grown-up now. They call the bank on the number on the card. Small amounts get asked for too. Which number could you use to check?",
+        "· Already sent it? Tell a grown-up you trust now. They contact the bank on the number on the card or in the banking app. Small amounts get asked for too. Which number could you use to check?",
         "· Try the saved number. No answer, or someone else may have the phone? Ask another trusted person. Don’t pay while checking.",
         "· A reply goes back to the same sender. Which number do you already have for him?",
         "Both of you decide privately before each choice. Adult, read without hints. Young player, choose first. You can read silently and point.",
@@ -49379,7 +49342,7 @@
         "Let’s try that choice again. The picture could let someone else spend the voucher.",
         "Someone else could use the picture at the shop.",
         "Put the voucher away and try again.",
-        "Sent a photo of a voucher or gift card? Tell a grown-up now. They can contact the card brand, then the shop, and keep the card and receipt.",
+        "Sent a photo of a voucher or gift card? Tell a grown-up you trust now. They can contact the card brand, then the shop, and keep the card and receipt.",
         "“Ask for another voice note.”",
         "A second recording could sound familiar too.",
         "Another familiar voice asks for the photo.",
@@ -49653,7 +49616,7 @@
         "Look for Sol in your contacts.",
         "Explain to the adult why knowing a detail about you, like four card digits, doesn't prove who is calling. Then say what you check instead. You can use your notes.",
         "Example: \"A caller can know a few details and still not be my bank. So I hang up and use a number I already have.\"",
-        "Adult, ask one question: \"Who would you call first if money had already moved?\" Answer: the bank, straight away, on the number on the card. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
+        "Adult, ask one question: \"Who would you call first if money had already moved?\" Answer: the bank, straight away, on the number on the card or in the banking app. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
         "Finish this plan. Say it, point, write or pass: \"If a call, text or voicemail asks me to move money, share a code or pay in a hurry, then I ...\"",
         "Example: \"If a call asks me to move money in a hurry, then I hang up and call the number on my card, from another phone, or after waiting at least 10 to 15 minutes.\""
       ],
@@ -49688,6 +49651,31 @@
             "12-14",
             "15-18",
             "adults"
+          ],
+          "review": "docs/reviews/course-fix-r-2026-12-22.md",
+          "reviewer": "Claude reviewer R",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-22"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "8-11",
+            "12-14",
+            "15-18",
+            "adults"
+          ],
+          "review": "docs/reviews/course-fix-s-2026-12-22.md",
+          "reviewer": "Claude reviewer T",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-22"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "8-11",
+            "12-14",
+            "15-18"
           ],
           "review": "docs/reviews/course-fixes-1.md",
           "reviewer": "Claude reviewer (Opus) fixes-1",
@@ -51201,7 +51189,7 @@
         "· Look at the edge of the photo. Which pot can you read about? Try again.",
         "· “Most” is a guess. The photo shows one pot. What can you read in it? Try again.",
         "· The same person could say yes. Which number did Mum have yesterday? Try again.",
-        "· Already sent it? Tell a grown-up now. They call the bank on the number on the card. Money that has gone is hard to get back. Which number did Mum have yesterday, and what could Mum ask there? Try again.",
+        "· Already sent it? Tell a grown-up you trust now. They contact the bank on the number on the card or in the banking app. Money that has gone is hard to get back. Which number did Mum have yesterday, and what could Mum ask there? Try again.",
         "· Mum can check on the number she already had before sending anything. If nobody answers, or someone else may have the phone, she can ask school or another trusted person. Don’t pay while you check. Continue.",
         "· Is Gran asking for a password or a time to meet? Try again.",
         "· You can arrange a time. Gran hasn’t asked for any account details. Continue.",
@@ -51720,6 +51708,19 @@
         {
           "area": "course",
           "audience": [
+            "8-11",
+            "12-14",
+            "15-18",
+            "adults"
+          ],
+          "review": "docs/reviews/course-fix-s-2026-12-22.md",
+          "reviewer": "Claude reviewer T",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-22"
+        },
+        {
+          "area": "course",
+          "audience": [
             "12-14",
             "15-18"
           ],
@@ -52086,7 +52087,7 @@
         "The voice and the words would still go to the app.",
         "The name goes but the voice stays.",
         "Put the whole clip aside.",
-        "What if you’d already uploaded a friend’s voice? Tell a grown-up now. Ask the service to remove it and get help telling your friend.",
+        "What if you’d already uploaded a friend’s voice? Tell a grown-up you trust now. Ask the service to remove it and get help telling your friend.",
         "Who could help with the roar?",
         "Choose where your grown-up asks about sounds for the show.",
         "Puppet ticket desk",
@@ -52413,6 +52414,16 @@
         {
           "area": "course",
           "audience": [
+            "8-11"
+          ],
+          "review": "docs/reviews/course-fix-s-2026-12-22.md",
+          "reviewer": "Claude reviewer T",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-22"
+        },
+        {
+          "area": "course",
+          "audience": [
             "8-11",
             "12-14",
             "15-18"
@@ -52613,7 +52624,7 @@
         "Say it in your own words: \"At home, AI can help me ____. It doesn't ____.\" Then finish: \"If I'm not sure AI is allowed, then I ____.\" You can pass or ask for an example.",
         "1. Go ahead. Your teacher set this app for practice. With your grown-up’s OK on the age rule, you can go ahead.",
         "2. Check first. Ask the teacher what help is allowed for this poster.",
-        "3. Leave alone. Don’t reply or pay. Paid or shared payment details? Tell a trusted adult now, and call the bank or payment provider together on the number on the card. Report the offer in the app. Used the work? Tell the teacher now.",
+        "3. Leave alone. Don’t reply or pay. Paid or shared payment details? Tell a trusted adult now, and contact the bank or payment provider together using the number on the card or the official app. Report the offer in the app. Used the work? Tell the teacher now.",
         "What did you change in last time’s pretend prompt? Why? You can pass or ask for an example.",
         "Writing group chat (made up)",
         "A classmate (made up)",
@@ -52726,7 +52737,7 @@
         "Group project chat",
         "Your teacher set this app for practice. With your grown-up’s OK on the age rule, you can go ahead.",
         "Ask the teacher what help is allowed for this poster.",
-        "Don’t reply or pay. Paid or shared payment details? Tell a trusted adult now, and call the bank or payment provider together on the number on the card. Report the offer in the app. Used the work? Tell the teacher now.",
+        "Don’t reply or pay. Paid or shared payment details? Tell a trusted adult now, and contact the bank or payment provider together using the number on the card or the official app. Report the offer in the app. Used the work? Tell the teacher now.",
         "Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. Your grown-up has an idea for your music homework. What do you say?",
         "A suggestion at home",
         "How about we get AI to quiz us on the names of the instruments?",
@@ -53038,6 +53049,17 @@
             "8-11",
             "12-14"
           ],
+          "review": "docs/reviews/course-fix-s-2026-12-22.md",
+          "reviewer": "Claude reviewer T",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-22"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "8-11",
+            "12-14"
+          ],
           "review": "docs/reviews/course-fixes-1.md",
           "reviewer": "Claude reviewer (Opus) fixes-1",
           "author": "Claude writer (course thread)",
@@ -53224,7 +53246,7 @@
         "· Use the school’s current calendar. The newsletter points to the same record. It’s fine to check again. Continue.",
         "· Read both dates aloud. Do they match? Try again.",
         "· That works. It’s fine to check again. The newsletter points to the school’s own calendar, which says Friday. This also works. Ask for their reason before you continue. Continue.",
-        "· Tell a grown-up now. Show them which service it was. On a device you trust, change the password if you can still sign in, or start account recovery if you can’t. For a school login, tell school now. That would let someone use your account. How else could you help with the music? Try again.",
+        "· Tell a grown-up you trust now. Show them which service it was. On a device you trust, change the password if you can still sign in, or start account recovery if you can’t. For a school login, tell school now. That would let someone use your account. How else could you help with the music? Try again.",
         "· You can ring Nell on her saved number and help her find the music without giving anyone your login. Continue.",
         "· That could help later. Right now you can ring Nell on her saved number and help her find the music. Try again.",
         "· Who would be doing the remembering if you asked the question? Try again.",
@@ -53744,6 +53766,19 @@
           ],
           "review": "docs/reviews/course-fix-k-2026-12-22.md",
           "reviewer": "Claude reviewer K",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-22"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "8-11",
+            "12-14",
+            "15-18",
+            "adults"
+          ],
+          "review": "docs/reviews/course-fix-s-2026-12-22.md",
+          "reviewer": "Claude reviewer T",
           "author": "Claude writer (course thread)",
           "on": "2026-12-22"
         },
@@ -54998,7 +55033,7 @@
         "Leave the offer and get help if you’ve agreed.",
         "Block the number and say nothing to anyone about it",
         "The number is blocked.",
-        "If you replied before, tell your bank and an adult.",
+        "If you replied before, tell your bank and an adult you trust.",
         "Don’t move the money. Get help now if already involved.",
         "You did the right thing. This could be money muling: someone may be trying to move stolen money through your account. Stop contact and don’t agree to receive money. If you agreed, gave details, or received or moved money, tell your bank now, including any pressure, and let it investigate. Forward the text to 7726 and report the recruiter to police on 101.",
         "The conversation stops here.",
@@ -55030,7 +55065,7 @@
         "The entry matches your payment.",
         "There’s nothing else to send.",
         "Call the bank to check it",
-        "That works, using the number on your card. Which detail matches the payment you made? Point to it, say it or pass.",
+        "That works, using the number on your card or in your banking app. Which detail matches the payment you made? Point to it, say it or pass.",
         "The bank says the payment is yours.",
         "If money has already moved",
         "Money has already moved after a message like the job offer. Who do you call first?",
@@ -55038,11 +55073,11 @@
         "Sender of the message",
         "We don’t know who would answer. Don’t reply or use redial. Hang up. Call the bank on the number on your card. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
         "The sender might answer while the bank is still unaware.",
-        "End the call and use the number on your card.",
+        "End the call and use the number on your card or in your banking app.",
         "Wait and see",
         "Quick action helps, even if you feel embarrassed. Who can act on your account?",
         "The bank might hear about the transfer late.",
-        "Use the number on your card now.",
+        "Use the number on your card or in your banking app now.",
         "Your bank",
         "Yes. Tell your bank now, from another phone if you can, using the number on your card. Tell them everything, including any pressure. You don’t need to wait for an adult. You can also dial 159 if your bank and phone provider take part.",
         "You reach the bank directly.",
@@ -55106,6 +55141,16 @@
           "reviewer": "Claude reviewer H",
           "author": "Claude writer (course thread)",
           "on": "2026-12-21"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "15-18"
+          ],
+          "review": "docs/reviews/course-fix-s-2026-12-22.md",
+          "reviewer": "Claude reviewer T",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-22"
         },
         {
           "area": "course",
@@ -55328,7 +55373,7 @@
         "Lost and found",
         "A number you don’t know (made up)",
         "Tonight’s training",
-        "· Tell a grown-up now. Show them which service it was. On a device you trust, change the password if you can still sign in, or start account recovery if you can’t. For a school login, tell school now. The message would choose where you sign in. How do you usually open the game? Try again.",
+        "· Tell a grown-up you trust now. Show them which service it was. On a device you trust, change the password if you can still sign in, or start account recovery if you can’t. For a school login, tell school now. The message would choose where you sign in. How do you usually open the game? Try again.",
         "· A friend can’t tell you what your account says. Open the game the way you usually do, with an adult. Try again.",
         "· You can look for a warning inside the game, with an adult, without using the link. Continue.",
         "· It’s an ordinary errand. Nobody is asking you to send money or change where you meet. Continue.",
@@ -55436,7 +55481,7 @@
         "The coins can wait.",
         "That works. Ignoring keeps the password private. Who could help check the account?",
         "The offer might pop up again.",
-        "Show a grown-up what you saw.",
+        "Show a grown-up you trust what you saw.",
         "Let’s try that choice again. A password is a key to your game. Someone else could use it.",
         "Someone else could use your game.",
         "Leave it alone and get help.",
@@ -55447,7 +55492,7 @@
         "Tap to claim",
         "Let’s try that choice again. Prizes you didn't enter for are the trick.",
         "A new page might open.",
-        "Step away and tell a grown-up.",
+        "Step away and tell a grown-up you trust.",
         "Ignore it, or ask",
         "Yes. Don't tap it.",
         "The pop-up gets no reply.",
@@ -55806,10 +55851,13 @@
         {
           "area": "course",
           "audience": [
+            "8-11",
+            "12-14",
+            "15-18",
             "adults"
           ],
-          "review": "docs/reviews/course-fix-k-2026-12-22.md",
-          "reviewer": "Claude reviewer K",
+          "review": "docs/reviews/course-fix-s-2026-12-22.md",
+          "reviewer": "Claude reviewer T",
           "author": "Claude writer (course thread)",
           "on": "2026-12-22"
         },
@@ -56071,12 +56119,12 @@
         "Let’s try that choice again. The message asks for money through its own link. Who would get the £2?",
         "The money could go to the sender.",
         "“Wait. Leave the link.”",
-        "Leave the link. If you’re worried, tell an adult now. You don’t need to look at the picture.",
+        "Leave the link. If you’re worried, tell an adult you trust now. You don’t need to look at the picture.",
         "“Look closely at the photo for clues.”",
         "You don’t need to look. How could you get help now?",
         "The picture still has no date.",
         "“Share it so more people can help.”",
-        "Let’s try that choice again. Sharing passes the link on. Tell an adult now if you’re worried.",
+        "Let’s try that choice again. Sharing passes the link on. Tell an adult you trust now if you’re worried.",
         "More people see the appeal.",
         "What if someone had already tapped it or sent the £2? If someone can use your screen, stop and get a grown-up to disconnect it. Tapped a link? Close the page. Tell a grown-up you trust now. Use another phone for help. Show them which app or service sent any code. Don’t read the code out. Bank code, bank login, card details or payment made or agreed? Could someone see the bank screen? Ask your grown-up to call the bank now from another phone. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Don’t use the banking app on this device. Game or app code? Get help from that service on another device you trust. School login? Tell school now.",
         "Case 5: The pool notice",
@@ -56271,7 +56319,7 @@
         "You don’t have to watch the video. You can stop and get help. What would you do about the request for money?",
         "FIRE at the sports centre RIGHT NOW (video). Donate to the rebuild fund here: link.",
         "Leave the link and get help if worried",
-        "Leave the link. If you’re worried, tell an adult now. You don’t need to watch the video.",
+        "Leave the link. If you’re worried, tell an adult you trust now. You don’t need to watch the video.",
         "The video stays closed.",
         "Donate a small amount, it helps either way",
         "Let’s try that choice again. The link came with the video, so you don't know who gets the money. What could you find out first?",
@@ -56545,6 +56593,17 @@
           ],
           "review": "docs/reviews/course-fix-k-2026-12-22.md",
           "reviewer": "Claude reviewer K",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-22"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "8-11",
+            "12-14"
+          ],
+          "review": "docs/reviews/course-fix-s-2026-12-22.md",
+          "reviewer": "Claude reviewer T",
           "author": "Claude writer (course thread)",
           "on": "2026-12-22"
         },
@@ -60470,7 +60529,7 @@
     },
     {
       "id": "CLM-6302",
-      "wording": "Money, a bank code or card details? Tell a grown-up now. They call the bank.",
+      "wording": "Money, a bank code or card details? Tell a grown-up you trust now. They call the bank.",
       "sources": [
         "components/course/recovery.ts"
       ],
@@ -60490,109 +60549,18 @@
         {
           "area": "course",
           "audience": [
-            "adults"
-          ],
-          "review": "docs/reviews/course-help-now-adults.md",
-          "reviewer": "Adults reviewer A11",
-          "author": "Claude writer (course thread)",
-          "on": "2026-12-21"
-        },
-        {
-          "area": "course",
-          "audience": [
-            "8-11",
-            "adults"
-          ],
-          "review": "docs/reviews/course-help-now.md",
-          "reviewer": "Claude reviewer (Opus) help-now",
-          "author": "Claude writer (course thread)",
-          "on": "2026-12-21"
-        },
-        {
-          "area": "course",
-          "audience": [
-            "adults"
-          ],
-          "review": "docs/reviews/course-s01-adults.md",
-          "reviewer": "Adults reviewer A1",
-          "author": "Claude writer (course thread)",
-          "on": "2026-12-21"
-        },
-        {
-          "area": "course",
-          "audience": [
             "8-11"
           ],
-          "review": "docs/reviews/course-s01-critical.md",
-          "reviewer": "Claude reviewer (Opus) s01-critical",
+          "review": "docs/reviews/course-fix-s-2026-12-22.md",
+          "reviewer": "Claude reviewer T",
           "author": "Claude writer (course thread)",
-          "on": "2026-12-21"
-        },
-        {
-          "area": "course",
-          "audience": [
-            "adults"
-          ],
-          "review": "docs/reviews/course-s08-adults.md",
-          "reviewer": "Adults reviewer A8",
-          "author": "Claude writer (course thread)",
-          "on": "2026-12-21"
-        },
-        {
-          "area": "course",
-          "audience": [
-            "8-11"
-          ],
-          "review": "docs/reviews/course-s08-critical.md",
-          "reviewer": "Claude reviewer (Opus) s08-10-critical",
-          "author": "Claude writer (course thread)",
-          "on": "2026-12-21"
-        },
-        {
-          "area": "course",
-          "audience": [
-            "adults"
-          ],
-          "review": "docs/reviews/course-s09-adults.md",
-          "reviewer": "Adults reviewer A9",
-          "author": "Claude writer (course thread)",
-          "on": "2026-12-21"
-        },
-        {
-          "area": "course",
-          "audience": [
-            "8-11"
-          ],
-          "review": "docs/reviews/course-s09-critical.md",
-          "reviewer": "Claude reviewer (Opus) s08-10-critical",
-          "author": "Claude writer (course thread)",
-          "on": "2026-12-21"
-        },
-        {
-          "area": "course",
-          "audience": [
-            "adults"
-          ],
-          "review": "docs/reviews/course-s10-adults.md",
-          "reviewer": "Adults reviewer A10",
-          "author": "Claude writer (course thread)",
-          "on": "2026-12-21"
-        },
-        {
-          "area": "course",
-          "audience": [
-            "8-11"
-          ],
-          "review": "docs/reviews/course-s10-critical.md",
-          "reviewer": "Claude reviewer (Opus) s08-10-critical",
-          "author": "Claude writer (course thread)",
-          "on": "2026-12-21"
+          "on": "2026-12-22"
         }
       ]
     },
     {
       "id": "CLM-6303",
-      "wording": "A game, school or app login? Tell a grown-up now. Get the account back on another device you trust.",
+      "wording": "A game, school or app login? Tell a grown-up you trust now. On a device you trust, change the password if you can still sign in, or start account recovery if you can’t. For a school login, tell school now.",
       "sources": [
         "components/course/recovery.ts"
       ],
@@ -60612,109 +60580,18 @@
         {
           "area": "course",
           "audience": [
-            "adults"
-          ],
-          "review": "docs/reviews/course-help-now-adults.md",
-          "reviewer": "Adults reviewer A11",
-          "author": "Claude writer (course thread)",
-          "on": "2026-12-21"
-        },
-        {
-          "area": "course",
-          "audience": [
-            "8-11",
-            "adults"
-          ],
-          "review": "docs/reviews/course-help-now.md",
-          "reviewer": "Claude reviewer (Opus) help-now",
-          "author": "Claude writer (course thread)",
-          "on": "2026-12-21"
-        },
-        {
-          "area": "course",
-          "audience": [
-            "adults"
-          ],
-          "review": "docs/reviews/course-s01-adults.md",
-          "reviewer": "Adults reviewer A1",
-          "author": "Claude writer (course thread)",
-          "on": "2026-12-21"
-        },
-        {
-          "area": "course",
-          "audience": [
             "8-11"
           ],
-          "review": "docs/reviews/course-s01-critical.md",
-          "reviewer": "Claude reviewer (Opus) s01-critical",
+          "review": "docs/reviews/course-fix-s-2026-12-22.md",
+          "reviewer": "Claude reviewer T",
           "author": "Claude writer (course thread)",
-          "on": "2026-12-21"
-        },
-        {
-          "area": "course",
-          "audience": [
-            "adults"
-          ],
-          "review": "docs/reviews/course-s08-adults.md",
-          "reviewer": "Adults reviewer A8",
-          "author": "Claude writer (course thread)",
-          "on": "2026-12-21"
-        },
-        {
-          "area": "course",
-          "audience": [
-            "8-11"
-          ],
-          "review": "docs/reviews/course-s08-critical.md",
-          "reviewer": "Claude reviewer (Opus) s08-10-critical",
-          "author": "Claude writer (course thread)",
-          "on": "2026-12-21"
-        },
-        {
-          "area": "course",
-          "audience": [
-            "adults"
-          ],
-          "review": "docs/reviews/course-s09-adults.md",
-          "reviewer": "Adults reviewer A9",
-          "author": "Claude writer (course thread)",
-          "on": "2026-12-21"
-        },
-        {
-          "area": "course",
-          "audience": [
-            "8-11"
-          ],
-          "review": "docs/reviews/course-s09-critical.md",
-          "reviewer": "Claude reviewer (Opus) s08-10-critical",
-          "author": "Claude writer (course thread)",
-          "on": "2026-12-21"
-        },
-        {
-          "area": "course",
-          "audience": [
-            "adults"
-          ],
-          "review": "docs/reviews/course-s10-adults.md",
-          "reviewer": "Adults reviewer A10",
-          "author": "Claude writer (course thread)",
-          "on": "2026-12-21"
-        },
-        {
-          "area": "course",
-          "audience": [
-            "8-11"
-          ],
-          "review": "docs/reviews/course-s10-critical.md",
-          "reviewer": "Claude reviewer (Opus) s08-10-critical",
-          "author": "Claude writer (course thread)",
-          "on": "2026-12-21"
+          "on": "2026-12-22"
         }
       ]
     },
     {
       "id": "CLM-6304",
-      "wording": "Tapped a link? Close the page and tell a grown-up.",
+      "wording": "Tapped a link? Close the page and tell a grown-up you trust.",
       "sources": [
         "components/course/recovery.ts"
       ],
@@ -60734,103 +60611,12 @@
         {
           "area": "course",
           "audience": [
-            "adults"
-          ],
-          "review": "docs/reviews/course-help-now-adults.md",
-          "reviewer": "Adults reviewer A11",
-          "author": "Claude writer (course thread)",
-          "on": "2026-12-21"
-        },
-        {
-          "area": "course",
-          "audience": [
-            "8-11",
-            "adults"
-          ],
-          "review": "docs/reviews/course-help-now.md",
-          "reviewer": "Claude reviewer (Opus) help-now",
-          "author": "Claude writer (course thread)",
-          "on": "2026-12-21"
-        },
-        {
-          "area": "course",
-          "audience": [
-            "adults"
-          ],
-          "review": "docs/reviews/course-s01-adults.md",
-          "reviewer": "Adults reviewer A1",
-          "author": "Claude writer (course thread)",
-          "on": "2026-12-21"
-        },
-        {
-          "area": "course",
-          "audience": [
             "8-11"
           ],
-          "review": "docs/reviews/course-s01-critical.md",
-          "reviewer": "Claude reviewer (Opus) s01-critical",
+          "review": "docs/reviews/course-fix-s-2026-12-22.md",
+          "reviewer": "Claude reviewer T",
           "author": "Claude writer (course thread)",
-          "on": "2026-12-21"
-        },
-        {
-          "area": "course",
-          "audience": [
-            "adults"
-          ],
-          "review": "docs/reviews/course-s08-adults.md",
-          "reviewer": "Adults reviewer A8",
-          "author": "Claude writer (course thread)",
-          "on": "2026-12-21"
-        },
-        {
-          "area": "course",
-          "audience": [
-            "8-11"
-          ],
-          "review": "docs/reviews/course-s08-critical.md",
-          "reviewer": "Claude reviewer (Opus) s08-10-critical",
-          "author": "Claude writer (course thread)",
-          "on": "2026-12-21"
-        },
-        {
-          "area": "course",
-          "audience": [
-            "adults"
-          ],
-          "review": "docs/reviews/course-s09-adults.md",
-          "reviewer": "Adults reviewer A9",
-          "author": "Claude writer (course thread)",
-          "on": "2026-12-21"
-        },
-        {
-          "area": "course",
-          "audience": [
-            "8-11"
-          ],
-          "review": "docs/reviews/course-s09-critical.md",
-          "reviewer": "Claude reviewer (Opus) s08-10-critical",
-          "author": "Claude writer (course thread)",
-          "on": "2026-12-21"
-        },
-        {
-          "area": "course",
-          "audience": [
-            "adults"
-          ],
-          "review": "docs/reviews/course-s10-adults.md",
-          "reviewer": "Adults reviewer A10",
-          "author": "Claude writer (course thread)",
-          "on": "2026-12-21"
-        },
-        {
-          "area": "course",
-          "audience": [
-            "8-11"
-          ],
-          "review": "docs/reviews/course-s10-critical.md",
-          "reviewer": "Claude reviewer (Opus) s08-10-critical",
-          "author": "Claude writer (course thread)",
-          "on": "2026-12-21"
+          "on": "2026-12-22"
         }
       ]
     },
@@ -61539,7 +61325,7 @@
     },
     {
       "id": "CLM-6321",
-      "wording": "Already sent it? Tell a grown-up now. They call the bank on the number on the card.",
+      "wording": "Already sent it? Tell a grown-up you trust now. They contact the bank on the number on the card or in the banking app.",
       "sources": [
         "components/course/recovery.ts"
       ],
@@ -61556,67 +61342,21 @@
       "status": "pending-ben",
       "withdrawWhen": "The wording, the source page or its advice changes.",
       "audienceReviews": [
-        {
-          "area": "course",
-          "audience": [
-            "8-11",
-            "12-14",
-            "15-18",
-            "adults"
-          ],
-          "review": "docs/reviews/course-fix-k-2026-12-22.md",
-          "reviewer": "Claude reviewer K",
-          "author": "Claude writer (course thread)",
-          "on": "2026-12-22"
-        },
-        {
-          "area": "course",
-          "audience": [
-            "adults"
-          ],
-          "review": "docs/reviews/course-help-now-adults.md",
-          "reviewer": "Adults reviewer A11",
-          "author": "Claude writer (course thread)",
-          "on": "2026-12-21"
-        },
-        {
-          "area": "course",
-          "audience": [
-            "8-11",
-            "12-14",
-            "15-18",
-            "adults"
-          ],
-          "review": "docs/reviews/course-help-now.md",
-          "reviewer": "Claude reviewer (Opus) help-now",
-          "author": "Claude writer (course thread)",
-          "on": "2026-12-21"
-        },
-        {
-          "area": "course",
-          "audience": [
-            "adults"
-          ],
-          "review": "docs/reviews/course-s01-adults.md",
-          "reviewer": "Adults reviewer A1",
-          "author": "Claude writer (course thread)",
-          "on": "2026-12-21"
-        },
         {
           "area": "course",
           "audience": [
             "8-11"
           ],
-          "review": "docs/reviews/course-s01-critical.md",
-          "reviewer": "Claude reviewer (Opus) s01-critical",
+          "review": "docs/reviews/course-fix-s-2026-12-22.md",
+          "reviewer": "Claude reviewer T",
           "author": "Claude writer (course thread)",
-          "on": "2026-12-21"
+          "on": "2026-12-22"
         }
       ]
     },
     {
       "id": "CLM-6323",
-      "wording": "Already sent it on? Tell your bank now on the number on your card, and tell them everything, including any pressure. Don’t send anything else, even “back”.",
+      "wording": "Already sent it on? Tell your bank now on the number on your card or in your banking app, and tell them everything, including any pressure. Don’t send anything else, even “back”.",
       "sources": [
         "components/course/recovery.ts"
       ],
@@ -61636,44 +61376,12 @@
         {
           "area": "course",
           "audience": [
-            "adults"
-          ],
-          "review": "docs/reviews/course-help-now-adults.md",
-          "reviewer": "Adults reviewer A11",
-          "author": "Claude writer (course thread)",
-          "on": "2026-12-21"
-        },
-        {
-          "area": "course",
-          "audience": [
-            "12-14",
-            "15-18",
-            "adults"
-          ],
-          "review": "docs/reviews/course-help-now.md",
-          "reviewer": "Claude reviewer (Opus) help-now",
-          "author": "Claude writer (course thread)",
-          "on": "2026-12-21"
-        },
-        {
-          "area": "course",
-          "audience": [
-            "adults"
-          ],
-          "review": "docs/reviews/course-s10-adults.md",
-          "reviewer": "Adults reviewer A10",
-          "author": "Claude writer (course thread)",
-          "on": "2026-12-21"
-        },
-        {
-          "area": "course",
-          "audience": [
             "15-18"
           ],
-          "review": "docs/reviews/course-s10-critical.md",
-          "reviewer": "Claude reviewer (Opus) s08-10-critical",
+          "review": "docs/reviews/course-fix-s-2026-12-22.md",
+          "reviewer": "Claude reviewer T",
           "author": "Claude writer (course thread)",
-          "on": "2026-12-21"
+          "on": "2026-12-22"
         }
       ]
     },

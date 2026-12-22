@@ -100,7 +100,7 @@ export const ROOM_ACCESS = "Already let someone in? Stop chatting. Ask a trusted
 export const GROUP_PHOTO = "Shared an ordinary group picture without agreement? Take down your copy. Ask the organiser to help report other copies and ask recipients not to pass it on. Copies may remain.";
 
 /** A key photo or gate code shared. */
-export const KEY_SHARED = "Shared a key photo or gate code? Tell a grown-up straight away so they can check who can get in.";
+export const KEY_SHARED = "Shared a key photo or gate code? Tell a grown-up you trust straight away so they can check who can get in.";
 
 /** A number supplied by the message. */
 export const CALLBACK = "We don’t know who would answer. Don’t reply or use redial. Hang up. For a call, use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Use a trusted number you found separately. No answer, or someone else might have that phone? Check face to face or ask another trusted person. Keep the code private either way.";
@@ -119,11 +119,11 @@ export const LOGIN_REPAIR = "Close it. If you entered a password or gave away a 
 /** A code or login already shared, with nothing opened (12 to 18). NCSC: change the password if you can sign in, recover if locked out. */
 export const CODE_REPAIR = "Already shared it? If it was a bank code, call your bank now on the number on your card. Otherwise, open that app or site yourself on a device you trust. Change the password if you can still sign in, or start account recovery if you can’t. Sign out other sessions. For a school or college login, tell their IT team now.";
 /** Money or a bank code already sent (8 to 11). */
-export const MONEY_YOUNG = "Already sent it? Tell a grown-up now. They call the bank on the number on the card.";
+export const MONEY_YOUNG = "Already sent it? Tell a grown-up you trust now. They contact the bank on the number on the card or in the banking app.";
 /** Money or a bank code already sent, or a transfer made (12 to 18). */
 export const MONEY_REPAIR = "Already sent the code or moved money? Call your bank now on the number on your card or statement, even if nothing has left the account. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Your bank will never ask you to move money to a “safe account”.";
 /** Money received and already sent on (National Crime Agency). */
-export const MULE_SENT = "Already sent it on? Tell your bank now on the number on your card, and tell them everything, including any pressure. Don’t send anything else, even “back”.";
+export const MULE_SENT = "Already sent it on? Tell your bank now on the number on your card or in your banking app, and tell them everything, including any pressure. Don’t send anything else, even “back”.";
 /** Personal details already sent to someone you don't know. */
 export const DETAILS_REPAIR = "Already sent it? Stop replying. Tell a trusted adult now, and the club or school.";
 /** A list with other people's details already uploaded (8 to 11). */
@@ -132,7 +132,7 @@ export const LIST_REPAIR = "Already sent the list? Tell your grown-up and the pa
 export const BANK_FORM_REPAIR = "Already filled it in? Call the bank now on the number on the card or statement, even if nothing has left the account. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Ask them to block any card at risk.";
 /** A key or door code already given away. */
 export const KEY_REPAIR = "Already left it? Tell the owner straight away so they can check the door. Don’t go back for it alone.";
-export const LOGIN_YOUNG = "Tell a grown-up now. Show them which service it was. On a device you trust, change the password if you can still sign in, or start account recovery if you can’t. For a school login, tell school now.";
+export const LOGIN_YOUNG = "Tell a grown-up you trust now. Show them which service it was. On a device you trust, change the password if you can still sign in, or start account recovery if you can’t. For a school login, tell school now.";
 export const MUM_CODE_REPAIR = "Already read it out? Tell Mum now. On a device she trusts, she changes the password if she can still sign in, or starts account recovery if she can’t.";
 export const CARD_REPAIR = "Already paid, approved it or entered card details? Call your bank or card provider now on the number on your card or statement. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Ask them to stop the payment and block the card.";
 export const PAYROLL_REPAIR = "Already gave bank details? Call your bank now. Contact payroll on the usual work number straight away too. Ask where your wages are going. If that changed without your agreement, ask payroll to stop payment or contact its bank immediately if sent.";
@@ -157,9 +157,9 @@ export const FIRST_STEPS = [
 export const FIRST_STEPS_YOUNG = [
   "Already happened? Do this now. Help now has the rest.",
   "Someone can use my screen? Stop and get a grown-up to disconnect it.",
-  "Money, a bank code or card details? Tell a grown-up now. They call the bank.",
-  "A game, school or app login? Tell a grown-up now. Get the account back on another device you trust.",
-  "Tapped a link? Close the page and tell a grown-up.",
+  "Money, a bank code or card details? Tell a grown-up you trust now. They call the bank.",
+  "A game, school or app login? Tell a grown-up you trust now. On a device you trust, change the password if you can still sign in, or start account recovery if you can’t. For a school login, tell school now.",
+  "Tapped a link? Close the page and tell a grown-up you trust.",
   "A photo or ID? Tell a trusted adult now.",
   "Someone in danger now? Call 999.",
 ] as const;

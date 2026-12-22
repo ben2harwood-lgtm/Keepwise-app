@@ -7,7 +7,6 @@ Date: 2026-12-21
 Restated on 22 December 2026 by the course writer from the reviewer's own record, with the claim that holds each line in place of the reviewer's line label. The verdicts and the words are the reviewer's, unchanged. A line held by more than one claim appears once for each.
 
 - CLM-424 approved for course 8-11, 12-14, 15-18: Who could check this for you, without using the message?
-- CLM-711 approved for course 8-11: We had that number before the message arrived. We can ask about the walk and keep the code private. Shared a key photo or gate code? Tell a grown-up straight away so they can check who can get in.
 - CLM-3029 approved for course 8-11, 12-14, 15-18: Maker check: on a pretend picture card, write a made-up photographer’s name, then cover it. Ask your partner who took the picture and how they’d find out. Uncover it and compare.
 - CLM-6374 approved for course 8-11, 12-14, 15-18, adults: Ask them to stop the payment and block any card at risk. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Don’t wait for a scan.
 - CLM-6379 approved for course 12-14, 15-18: Money: call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.
@@ -16,7 +15,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-6383 approved for course 8-11, 12-14, 15-18: Leave it out, or use a blank. Never make up a birthday or age: ask your adult, or don’t use the tool.
 - CLM-8441 approved for course 15-18: For this practice task your teacher and adult have agreed a tool for your age. Use made-up details. Your real statement stays out of the tool. If you want feedback on how to open a statement, which example would you give it? You can also edit alone.
 - CLM-349-002 approved for course 8-11, 12-14, 15-18: Example: name a message or post from the first half, what it said, and how you checked it.
-- CLM-349-002 approved for course 15-18, adults: Adult, ask one question: "Who would you call first if money had already moved?" Answer: the bank, straight away, on the number on the card. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.
 - CLM-349-003 approved for course 15-18: Example: "Anyone can know a few details. I hang up and call the bank on a number I already have, from another phone, or after waiting at least 10 to 15 minutes."
 - CLM-349-004 approved for course 12-14: What's left to narrow? Source B does not report on grades.
 - CLM-349-004 approved for course 12-14: Teach the adult the difference between narrowing a claim and dropping it. Use Source A and Source B for dropping, and the dog example for narrowing. You can use your notes.
@@ -26,7 +24,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-005 approved for course 12-14: Let’s try that choice again. A full name, birthday and school are far more than an avatar needs.
 - CLM-349-005 approved for course 15-18: Say you'd rather leave that out, and keep the statement out of the tool.
 - CLM-349-005 approved for course 15-18: Use only a general example like this in an allowed tool. Your real statement stays out.
-- CLM-349-006 approved for course 8-11, 12-14: Don’t reply or pay. Paid or shared payment details? Tell a trusted adult now, and call the bank or payment provider together on the number on the card. Report the offer in the app. Used the work? Tell the teacher now.
 - CLM-349-006 approved for course 8-11: Example: "At home, with my grown-up's OK, AI can help me understand words when my teacher allows it. It doesn't write my work for me."
 - CLM-349-006 approved for course 12-14: Yes, if your adult has said the tool is OK for your age. It's yours, for fun. Before handing in any version, check what the task allows, keep your own draft and explain any help you were allowed.
 - CLM-349-007 approved for course 8-11: That works. Who does the park name? Ask your teacher to check permission before putting it up. We still don’t know whether it was changed.

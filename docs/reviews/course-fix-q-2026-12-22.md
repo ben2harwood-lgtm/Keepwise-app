@@ -110,7 +110,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-3033 approved for course 8-11, 12-14, 15-18, adults: More on what to do now, including pressure or threats: keepwise dot UK slash emergency.
 - CLM-3038 approved for course 8-11, 12-14, 15-18, adults: Choose “Try another message” for a different case while this page is open, or pick another card on paper.
 - CLM-3039 approved for course 8-11, 12-14, 15-18, adults: by choosing Read aloud on each step to hear this device read it
-- CLM-8462 approved for course 8-11, 12-14, 15-18, adults: Already acted in another way? Tell a trusted adult now.
 - CLM-8463 approved for course 8-11, 12-14, 15-18, adults: Time to pause
 - CLM-8464 approved for course 8-11, 12-14, 15-18, adults: Another message
 - CLM-3059 approved for course 8-11, 12-14, 15-18, adults: Skip this step

@@ -127,7 +127,7 @@ const practice: Partial<Record<number, Step[]>> = {
       messages: [
         { text: "Your teacher’s class page says: practise your spellings on the class app tonight.", action: "Go ahead", why: "Your teacher set this app for practice. With your grown-up’s OK on the age rule, you can go ahead." },
         { text: "A group member asks if you can get AI to write the poster title.", action: "Check first", why: "Ask the teacher what help is allowed for this poster." },
-        { text: "Someone you don’t know offers to make the whole poster for you, for money.", action: "Leave alone", why: "Don’t reply or pay. Paid or shared payment details? Tell a trusted adult now, and call the bank or payment provider together on the number on the card. Report the offer in the app. Used the work? Tell the teacher now." },
+        { text: "Someone you don’t know offers to make the whole poster for you, for money.", action: "Leave alone", why: "Don’t reply or pay. Paid or shared payment details? Tell a trusted adult now, and contact the bank or payment provider together using the number on the card or the official app. Report the offer in the app. Used the work? Tell the teacher now." },
       ],
     },
   ],
