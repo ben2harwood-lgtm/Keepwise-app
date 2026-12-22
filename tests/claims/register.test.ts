@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { approvedWording, approvedWordingProblems, record } from "../../scripts/approved-wording.mjs";
 import { checkRegister } from "../../scripts/claims-check.mjs";
 
 const ROOT = join(__dirname, "../..");
@@ -31,5 +32,21 @@ describe("FIN-CLAIMS register (KW148)", () => {
     expect(checkRegister({ claims: [{ ...base, kind: "testing" }] }).join()).toMatch(/build, participants, task and result/);
     expect(checkRegister({ claims: [{ ...base, status: "approved", approvedBy: "Ben", approvedOn: "2026-01-01", endsOn: "2026-02-01" }] }, { today: "2026-12-05" }).join()).toMatch(/expired/);
     expect(checkRegister({ claims: [base, base] }).join()).toMatch(/duplicate/);
+  });
+
+  it("keeps every approval tied to the exact words Ben approved", () => {
+    expect(approvedWordingProblems(register, approvedWording())).toEqual([]);
+  });
+
+  it("fails when wording changes and its approval stays, as when two branches merge", () => {
+    const approved = { ...base, id: "CLM-1234", status: "approved", approvedBy: "Ben", approvedOn: "2026-12-21" };
+    const recorded = record({ claims: [approved] }, {}, ["CLM-1234"]);
+    expect(approvedWordingProblems({ claims: [approved] }, recorded)).toEqual([]);
+    for (const change of [{ wording: "New words." }, { lines: ["One more line."] }, { fixedParts: ["A new part."] }, { scenes: ["A new scene."] }]) {
+      expect(approvedWordingProblems({ claims: [{ ...approved, ...change }] }, recorded)).toEqual([expect.stringContaining("the wording changed after it was approved")]);
+    }
+    expect(approvedWordingProblems({ claims: [{ ...approved, wording: "New words.", status: "pending-ben" }] }, recorded)).toEqual([]);
+    expect(approvedWordingProblems({ claims: [approved] }, {})).toEqual([expect.stringContaining("no record of the exact words")]);
+    expect(() => record({ claims: [{ ...approved, status: "pending-ben" }] }, {}, ["CLM-1234"])).toThrow("not approved");
   });
 });
