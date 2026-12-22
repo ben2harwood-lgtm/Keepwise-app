@@ -45,6 +45,8 @@ export function MapHome({ map, today, justMade, save, clear, onOpen, sheet = [] 
   // The carer brief and the shared rules for both homes. The Today dashboard opens the brief with #carer-brief.
   const [brief, setBrief] = useState<"carer" | "homes" | null>(null);
   const homes = approved("w3-homes");
+  // The relative's view holds emergency and fraud advice: it opens only once Ben has approved every line of it.
+  const relativeOpen = approved("relative");
   useEffect(() => {
     if (homes && window.location.hash === "#carer-brief" && map.people.some((p) => p.role === "child")) setBrief("carer");
     // Only on arrival: a later change of map never reopens it.
@@ -79,7 +81,7 @@ export function MapHome({ map, today, justMade, save, clear, onOpen, sheet = [] 
   if (homes && brief === "carer" && children.length > 0) return <CarerBrief map={map} today={today} onClose={closeBrief("open-carer-brief")} />;
   if (homes && brief === "homes" && twoHomes.length > 0) return <SharedRules map={map} sheet={sheet} onClose={closeBrief("open-shared-rules")} />;
   const showing = relative && olderPeople.find((p) => p.id === relative);
-  if (showing) return <RelativeView map={map} person={showing} today={today} save={save}
+  if (showing && relativeOpen) return <RelativeView map={map} person={showing} today={today} save={save}
     practice={plan.actions.find(a => a.key === `practised:${showing.id}`)!} onClose={() => {
     setRelative(null);
     requestAnimationFrame(() => document.getElementById("relative-views")?.scrollIntoView());
@@ -186,7 +188,8 @@ export function MapHome({ map, today, justMade, save, clear, onOpen, sheet = [] 
         id={"open-" + p.id} onClick={() => onOpen?.(p)}>Open the card for {phrase(p)}</button>)}</div>
     </section>}
 
-    {olderPeople.length > 0 && <section className={`${styles.glass} ${styles.noPrint}`} aria-labelledby="relative-views">
+    {olderPeople.length > 0 && !relativeOpen && <p className={styles.noPrint}><a href="/emergency">Free official help and emergency routes</a></p>}
+    {olderPeople.length > 0 && relativeOpen && <section className={`${styles.glass} ${styles.noPrint}`} aria-labelledby="relative-views">
       <h2 id="relative-views" className={styles.h2}>Large-type view</h2>
       <p className={styles.muted}>A simple page for an older relative: what to do if something feels wrong, and who they check with. Show it on their tablet or print it for the fridge.</p>
       <div className={styles.row}>{olderPeople.map((p) => <button key={p.id} type="button" className={`button button-secondary ${styles.button}`}
