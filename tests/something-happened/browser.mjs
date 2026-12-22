@@ -279,7 +279,7 @@ await Promise.all([
     ok('picture: a day to check', (await p.locator('#picture-remove').innerText()).includes('Thursday 14 January 2027'));
     await shot('picture-3');
     await step(/Tell the school/);
-    await p.locator('#picture-school').getByLabel("Yes, or I'm not sure").check();
+    await p.getByLabel(/Yes, I'm not sure, or my child/).check();
     await shot('picture-4');
     await step(/Look after your child/);
     ok('picture: no sideways scroll', await p.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 0);

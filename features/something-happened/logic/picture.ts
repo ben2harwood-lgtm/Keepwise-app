@@ -93,7 +93,7 @@ export function nextPicture(record: PictureRecord, today: string): PictureNext {
   const checkIn = CHECK_INS.find((id) => !record.checkIns.includes(id));
   const waits: PictureNext[] = [];
   if (checkIn) waits.push(at("check-in", "after", checkInOn(record.startedOn, checkIn)));
-  // Asked again at each check-in, so a child who said no is never pressed, and never forgotten.
+  // The words of each check-in ask again too. This keeps the question open after the last one.
   if (school === "later" && !record.schoolDone) {
     waits.push(at("school-later", "school", checkInOn(record.startedOn, record.checkIns.includes("week") ? "month" : "week")));
   }

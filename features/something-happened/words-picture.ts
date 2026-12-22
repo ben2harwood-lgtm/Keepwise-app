@@ -68,7 +68,7 @@ export const PRESSURES = [
   "An adult, or someone your child only knows online",
 ] as const;
 export const DOWN_WORDS = { none: "We don't know yet", yes: "Yes, it's down", no: "No, or it's come back" } as const;
-export const PICTURE_SCHOOL_WORDS = { yes: "Yes, or I'm not sure", later: "My child doesn't want the school to know yet", no: "No" } as const;
+export const PICTURE_SCHOOL_WORDS = { yes: "Yes, I'm not sure, or my child is worried about going in", later: "My child doesn't want the school to know yet", no: "No" } as const;
 
 const done = "Marked complete by you";
 export const PICTURE_STEP_WORDS: Record<PictureStep, { title: string; done: string }> = {
@@ -104,8 +104,8 @@ export const PICTURE_CONTACT_WORDS: Record<PictureContact, { save: string; saved
 
 export const PICTURE_CHECK_INS: Record<CheckIn, string> = {
   today: "Tell them again that they're not in trouble with you. Do something ordinary together.",
-  week: "Ask how it's been, at school and online, and whether anyone has said anything about it.",
-  month: "Ask again, even if it seems to be over. Ask whether they still feel all right about being online.",
+  week: "Ask how it's been, at school and online, and whether anyone has said anything about it. If they didn't want the school to know, ask how they feel about that now.",
+  month: "Ask again, even if it seems to be over. Ask whether they still feel all right about being online, and about telling the school if they haven't yet.",
 };
 
 export const PICTURE_SOURCES = [

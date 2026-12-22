@@ -173,6 +173,7 @@ describe("wording", () => {
     const ui = read("features/something-happened/ui/picture.tsx");
     expect(ui).toMatch(/record\.kind === "sexual" && <>\s*<p>\{COPIED\.alone\}/);
     expect(ui).toMatch(/kind === "sexual" && <><p><strong>\{PICTURE\.dontOpen\}/);
+    for (const id of ["week", "month"] as const) expect(pictureWords.PICTURE_CHECK_INS[id]).toContain("the school");
     expect(ui).toContain('record.pressure === "no" ? PICTURE.ask : PICTURE.dontContact');
   });
   it("never asks anyone to keep a picture without the under-18 warning first", () => {
