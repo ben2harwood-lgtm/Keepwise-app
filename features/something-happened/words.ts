@@ -50,7 +50,7 @@ export const NEW = {
   meMonth: "Look through your recent bank payments once more for anything you don't recognise.",
   transfer: "For most bank transfer scams, the bank should give you an answer within 5 working days of your claim.",
   notAgreed: "The bank should normally refund a payment you didn't agree to by the end of the next working day. It can refuse in some cases.",
-  covers: "These dates are for bank transfers made in the UK by Faster Payments or CHAPS. They don't cover transfers sent abroad or to an account you control.",
+  covers: "These dates are for bank transfers made in the UK by Faster Payments or CHAPS. They don't cover transfers sent abroad or to an account you control. For those, or a payment from a credit union, municipal bank or national savings bank, choose the second option above.",
   deductions: "The bank can take off up to £100 in some cases, and the most it has to refund is £85,000.",
   pause: "The bank can pause the clock while it asks you for more information, but it must reach a decision within 35 working days.",
   thirteen: "If more than one payment was made, tell the bank about all of them. The refund rules only cover claims made within 13 months of the last payment.",
@@ -94,7 +94,7 @@ export const NATION_WORDS: Record<NonNullable<PathRecord["nation"]>, string> = {
 };
 export const PAYMENT_WORDS: Record<NonNullable<PathRecord["payment"]>, string> = {
   transfer: "A bank transfer someone was tricked into making",
-  "transfer-outside": "A transfer sent abroad, or from a credit union, municipal bank or national savings bank",
+  "transfer-outside": "A transfer sent abroad or to your own account, or from a credit union, municipal bank or national savings bank",
   "not-agreed": "A payment nobody here made or agreed to",
   card: "A card payment someone was tricked into making",
   other: "Cash, gift cards, cryptocurrency or something else",
