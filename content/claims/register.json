@@ -40425,6 +40425,18 @@
       "scope": "Member dashboard and academy practice. Adult-held; local plan dates and fixed choices only.",
       "owner": "KW-352/w3-learn",
       "status": "pending-ben",
+      "audienceReviews": [
+        {
+          "area": "Academy",
+          "audience": [
+            "adults"
+          ],
+          "review": "docs/reviews/w3-learn-lines.md",
+          "reviewer": "Claude Sonnet reviewer W3",
+          "author": "Claude dashboard thread",
+          "on": "2026-12-22"
+        }
+      ],
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -40441,6 +40453,18 @@
       "scope": "Member dashboard and academy practice. Adult-held; local plan dates and fixed choices only.",
       "owner": "KW-352/w3-learn",
       "status": "pending-ben",
+      "audienceReviews": [
+        {
+          "area": "Academy",
+          "audience": [
+            "adults"
+          ],
+          "review": "docs/reviews/w3-learn-lines.md",
+          "reviewer": "Claude Sonnet reviewer W3",
+          "author": "Claude dashboard thread",
+          "on": "2026-12-22"
+        }
+      ],
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Add ",
@@ -40652,6 +40676,23 @@
       "scope": "Member dashboard and academy practice. Adult-held; local plan dates and fixed choices only.",
       "owner": "KW-352/w3-learn",
       "status": "pending-ben",
+      "audienceReviews": [
+        {
+          "area": "Academy",
+          "audience": [
+            "8-10",
+            "11-12",
+            "13-14",
+            "15-16",
+            "17-18",
+            "adults"
+          ],
+          "review": "docs/reviews/w3-learn-lines.md",
+          "reviewer": "Claude Sonnet reviewer W3",
+          "author": "Claude dashboard thread",
+          "on": "2026-12-22"
+        }
+      ],
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
