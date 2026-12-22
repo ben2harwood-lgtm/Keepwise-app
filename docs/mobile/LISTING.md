@@ -16,7 +16,7 @@ submission. Drop the section (and its keyword) if its dependency isn't met:
 | Face ID or fingerprint on the code word and plan | A3 merged (PR 370) |
 | Family course | The course released on keepwise.uk (held today; it may open early). Without it, use the no-course version below: guides heading "GUIDES", its text ending after "AI.", no `course` keyword, no Course session screenshot |
 | Your household plan, offline plan | Sign-in live on keepwise.uk (R0m or R1) and A4 merged |
-| Home Screen widgets | Widgets built for that store's app. A5 (PR 418) is Android only and not merged on 22 Dec: drop the section from the App Store description, and keep it on Play only if PR 418 is in the build |
+| Home Screen widgets | Widgets built for that store's app. A5 (PR 418) is Android only and not merged on 22 Dec: the App Store description never has the section; Play's adds it only if PR 418 is in the build |
 | Members' features in "Your household plan" | Each one actually switched on in the release at submission (on 3 Jan planned: this week's steps, family check-in, family updates, keep a copy of your plan). If Ben chooses a free-first iPhone app (not decided), drop the section there |
 
 Never describe, on 3 Jan: sharing between adults, breach checks, a message, link or photo checker, AI answers,
@@ -62,9 +62,6 @@ See [STORE-PACK-V1.md](STORE-PACK-V1.md) for privacy answers, review risks, revi
 > QUIET CHECK-IN REMINDERS
 > Choose a reminder for a ten-minute family check-in every month or every three months. It's set on your phone.
 >
-> HOME SCREEN WIDGETS
-> Who to contact, your next check-in and your code word, one tap from your Home Screen.
->
 > PRIVATE BY DESIGN
 > No ads, no tracking, no third-party analytics.
 >
@@ -79,7 +76,11 @@ See [STORE-PACK-V1.md](STORE-PACK-V1.md) for privacy answers, review risks, revi
 ## Google Play
 
 - **Short description (80 max):** Who to call offline, a family code word, reminders, guides and a family course.
-- **Full description:** same as the App Store description above.
+- **Full description:** the App Store description above, plus this section after QUIET CHECK-IN REMINDERS, only
+  if A5 (PR 418, Android widgets) is in the build:
+
+  > HOME SCREEN WIDGETS
+  > Who to contact, your next check-in and your code word, one tap from your Home Screen.
 - **Data safety:** see STORE-PACK-V1.md section 4. In short: the app's own screens collect nothing. Signing in
   sends the adult's email address to KeepWise's sign-in service. Data is encrypted in transit. Users can ask for
   their account to be deleted in the app, at https://keepwise.uk/account/delete, or by emailing support

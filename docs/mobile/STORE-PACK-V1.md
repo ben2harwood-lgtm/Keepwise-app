@@ -126,7 +126,7 @@ temporary content", so:
 Google Play (App access, "All or some functionality is restricted"), and the base for Apple's notes:
 
 > KeepWise is a free companion to the KeepWise household plan. Families set up and pay for their plan on keepwise.uk; the app has no purchase offers or purchase links.
-> Native features: Face ID, fingerprint or passcode lock on the household plan and family code word; Home Screen widgets; offline "Who to contact" page with tap-to-call; local check-in reminders; offline reading of the plan and course lessons. (Include each only if it is in the submitted build: widgets are Android only for now.)
+> Native features: Face ID, fingerprint or passcode lock on the household plan and family code word; Home Screen widgets (Google Play note only; never in Apple's note); offline "Who to contact" page with tap-to-call; local check-in reminders; offline reading of the plan and course lessons. (Include each only if it is in the submitted build: widgets are Android only for now.)
 > "Who to contact" never needs unlocking and works without a connection. Calls, texts and websites need service.
 > Demo sign-in: [reviewer email] and code [ten digits], valid until [date]. The account can be deleted in the app under Account, Delete my account; it is recreated on the next sign-in.
 
@@ -294,7 +294,7 @@ then re-attest, and ship a new iOS build with a matching manifest, before sharin
 7. Face ID or fingerprint (A3): the plan and code word ask to unlock; cancel keeps them locked; Who to contact
    still opens; background the app for 5 minutes, it locks again.
 8. Offline plan (A4): open the plan, go offline, reopen the app: the plan reads with the "Saved on this phone" note.
-9. Widgets (A5): add all three; Who to contact buttons open the confirm-and-call sheet; the code word widget never
+9. Android only (A5; there are no iPhone widgets): add all three widgets; Who to contact buttons open the confirm-and-call sheet; the code word widget never
    shows the word; check-in shows the right days.
 10. Delete my account: offline note when offline; online, the deletion flow completes and signs out. With an
     Apple subscription (A7), the page offers both "delete now" and deletion at the end of the paid period (our
