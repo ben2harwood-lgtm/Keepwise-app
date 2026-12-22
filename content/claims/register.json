@@ -36513,7 +36513,7 @@
     },
     {
       "id": "CLM-3635",
-      "wording": "If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to the scammer.",
+      "wording": "Use a different phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to the scammer.",
       "sources": [
         "components/household/RelativeView.tsx"
       ],
@@ -36526,9 +36526,7 @@
       "owner": "KW-352/relative",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
-      "fixedParts": [
-        "Use a different phone if you can."
-      ]
+      "fixedParts": []
     },
     {
       "id": "CLM-7600",
@@ -37543,9 +37541,7 @@
       "owner": "KW-352/w3-school",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
-      "fixedParts": [
-        "Read the AI and schoolwork guide"
-      ]
+      "fixedParts": []
     },
     {
       "id": "CLM-7204",
