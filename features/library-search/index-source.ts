@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import matter from "gray-matter";
 import type { CapabilityManifest } from "../../contracts/capability";
+import { parseFrontmatter } from "../../lib/frontmatter";
 import { isLaunchPath } from "../../lib/launch";
 import { getPlatformCatalogue } from "../../lib/catalogue";
 import { getAddedGuides, getCourses, getTools } from "../../lib/member/content";
@@ -73,7 +73,7 @@ function visibleGuides(): LegacyGuide[] {
     } else {
       try {
         const file = path.join(process.cwd(), "content", "platforms", `${guide.slug}.mdx`);
-        const { data } = matter(readFileSync(file, "utf8"));
+        const { data } = parseFrontmatter(readFileSync(file, "utf8"));
         if (data.slug !== guide.slug || data.type !== "platform" || !legacyVisible(data)) return [];
       } catch {
         return [];
