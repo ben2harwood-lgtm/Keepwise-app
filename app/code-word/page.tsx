@@ -9,7 +9,6 @@ import { SiteFooter } from "../../components/SiteFooter";
 import { CodeWordBuilder } from "../../components/free-tools/CodeWordBuilder";
 import { TryIt } from "../../components/free-tools/TryIt";
 import { WhatNext } from "../../components/free-tools/WhatNext";
-import { EasyRead, EasyReadLink, FacilitatorNote, RecallPrompt, ReturnHook } from "../../components/free-tools/LearningExtras";
 import styles from "../../components/free-tools/FreeTools.module.css";
 
 export const metadata: Metadata = {
@@ -35,7 +34,6 @@ export default function CodeWordPage() {
             <p className={styles.lede}>
               AI can copy a voice from a short clip. If someone who sounds like your child, parent or partner calls in a panic asking for money, you need a plan you made before that moment. Here&apos;s one you can make together now.
             </p>
-            <p className={styles.lede}><EasyReadLink />: shorter lines and bigger type.</p>
             <ul className={styles.meta} aria-label="About this tool">
               <li>{CODE_WORD_SHARE ? "KeepWise uses what you type only to make your printable callback cards." : "Nothing saved or sent"}</li>
               <li>Your word stays off the card</li>
@@ -45,12 +43,6 @@ export default function CodeWordPage() {
         </section>
 
         <div className={`narrow ${styles.stack}`}>
-          <RecallPrompt
-            title="Before you start"
-            question="A voice you know rings in a panic and asks for money. What is your first move? Say it out loud, then check."
-            answer="Hang up. Use a different phone if you can, and call that person back on a number you already have. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to the scammer. If you don't know what to do yet, that's fine. The next steps show you."
-          />
-
           <CodeWordBuilder />
 
           <section className={`kw-glass ${styles.panel} ${styles.screenOnly}`} aria-labelledby="try-it">
@@ -100,39 +92,6 @@ export default function CodeWordPage() {
               Phone numbers checked 6 December 2026 against Stop Scams UK (159), Report Fraud and Police Scotland. This is general guidance, not legal or financial advice.
             </p>
           </section>
-
-          <ReturnHook
-            intro="A month on, ask the family these questions. It takes two minutes and nobody is tested."
-            checks={[
-              "If someone can't find their card, then print it again and put it somewhere they will see it.",
-              "If a number on the card has changed, then fix it on the card today.",
-              "If anyone had a call or message that felt odd, then talk about it with no telling-off, and say what you each did.",
-              "If the made-up call above is too easy now, then ask each person to make up a new one for the others.",
-            ]}
-          />
-
-          <FacilitatorNote
-            ifWrong="If someone picks 'send the money', say: 'Lots of people would. These calls are built to hurry us.' Read the reason together, then try again."
-            light="Use a silly made-up family for the practice call. Keep it to five minutes, with a biscuit if that helps."
-            stop="Stop when anyone is tired or worried. You can finish another day. If a real call has already happened, go to the first hour page."
-          />
-
-          <EasyRead intro="Short lines. One idea each. Read them out loud together.">
-            <ul>
-              <li>A voice on the phone can be copied.</li>
-              <li>A code word can be overheard.</li>
-              <li>So we have one rule that matters more.</li>
-              <li>If a call asks for money in a rush: stop.</li>
-              <li>Hang up.</li>
-              <li>Use a different phone if you can, and call them back on a number you already have.</li>
-              <li>If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to the scammer.</li>
-              <li>Pick two odd words together, face to face.</li>
-              <li>Do not write the words down. Do not text them.</li>
-              <li>Pick one or two back-up people for your card.</li>
-              <li>Checking is never rude.</li>
-              <li>Nobody gets told off for checking.</li>
-            </ul>
-          </EasyRead>
           <WhatNext page="/code-word" />
         </div>
       </main>
