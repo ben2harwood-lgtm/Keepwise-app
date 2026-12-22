@@ -7,7 +7,7 @@ import { afterEach, expect, it, vi } from "vitest";
 import Page, { metadata } from "../app/member-example/page";
 import { PUBLIC_PAGES, sitemapPaths } from "../app/sitemap";
 import { MemberExample } from "../components/MemberExample";
-import { claims } from "../content/claims/register.json";
+import { claims } from "../lib/trust/claims-slim.generated.json";
 import { isLaunchPath } from "../lib/launch";
 import { planPrices } from "../lib/offer";
 import { isFreeSitePath } from "../lib/release";
@@ -37,7 +37,7 @@ it("keeps the route out of search and unlinked from site code and content", () =
   const references = [];
   for (const root of ["app", "components", "lib", "features", "content"]) {
     for (const file of readdirSync(root, { recursive: true, encoding: "utf8" })) {
-      if (!/\.(tsx?|jsx?|mdx?|json)$/.test(file) || file === "claims/register.json" || !statSync(join(root, file)).isFile()) continue;
+      if (!/\.(tsx?|jsx?|mdx?|json)$/.test(file) || file === "claims/register.json" || file === "trust/claims-slim.generated.json" || !statSync(join(root, file)).isFile()) continue;
       if (readFileSync(join(root, file), "utf8").includes(path)) references.push(join(root, file));
     }
   }

@@ -4,9 +4,10 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { Research } from "../../components/trust/Research";
 import { TrustShell } from "../../components/trust/TrustShell";
-import { trustPageClaim } from "../../lib/trust/claims";
+import { claimSignedOff, trustPageClaim } from "../../lib/trust/claims";
 import { FRESHNESS_DAYS } from "../../lib/trust/freshness";
 import { pricingShown } from "../../lib/release";
+import { brand } from "../../lib/brand";
 import { legal } from "../../lib/legal";
 import styles from "../../components/trust/Trust.module.css";
 
@@ -25,7 +26,10 @@ export const metadata: Metadata = {
  * workflow only. Keep the registered statements in sync with content/claims/register.json.
  */
 export default function TrustPage() {
-  const email = legal.supportEmail !== "to be confirmed" ? legal.supportEmail : null;
+  const email = brand.supportEmail;
+  // The direct support line waits for Ben's sign-off on CLM-860 and CLM-1043.
+  const supportLine = claimSignedOff("CLM-860") && claimSignedOff("CLM-1043");
+  const fallbackEmail = legal.supportEmail !== "to be confirmed" ? legal.supportEmail : null;
   return (
     <TrustShell current="/trust" title="How KeepWise checks its advice" lede={LEDE}>
       <ol className={styles.questions}>
@@ -123,8 +127,13 @@ export default function TrustPage() {
                 what changed, why and when.
               </p>
               <p>
-                {email ? (
-                  <>Spotted something wrong? Email <a href={`mailto:${email}`}>{email}</a> with the page and what you saw.</>
+                {supportLine ? (
+                  <>
+                    For support, account deletion or corrections, email <a href={`mailto:${email}`}>{email}</a>.
+                    Spotted something wrong? Include the page and what you saw.
+                  </>
+                ) : fallbackEmail ? (
+                  <>Spotted something wrong? Email <a href={`mailto:${fallbackEmail}`}>{fallbackEmail}</a> with the page and what you saw.</>
                 ) : (
                   <>Spotted something wrong? Tell us through the contact details on our <Link href="/privacy">privacy page</Link>, with the page and what you saw.</>
                 )}

@@ -4,8 +4,35 @@ Owner: Team 1, Gate and release. The bar comes from the plan of record, "KeepWis
 and its gate definition in "KeepWise: the road to 10/10 on every lens" (Ben adopted both on 6 Dec 2026).
 Part B (the scored 7A review plus "Wow") and Part C (written reviewer questions) are done by reviewers, not CI.
 
-Workflow: `.github/workflows/gate.yml` ("10/10 gate"). On a pull request it fails if any line below fails for what the
-PR touches. On a push to `ultimate`, or run by hand, it checks every public route and reports without failing.
+The quick checks run on every push: `gate.yml` ("10/10 gate"), `ci.yml` and `cloudflare-build.yml`. The browser checks
+are slow, so they run once per change, when the pull request is marked ready for review (`browser.yml`). A pull
+request fails if any line below fails for what it touches. `browser-nightly.yml` checks every page each night, or
+when run by hand, and reports without failing.
+
+## Marking a change ready
+
+Six checks must pass on a pull request's latest commit before it can merge into `ultimate`. Until the browser checks
+have run on that commit, GitHub shows "Axe, Lighthouse, screenshots" as expected and blocks the merge.
+
+1. Work as a draft pull request, and push as often as you like.
+2. When the quick checks are green and review is done, mark it ready for review. That starts the browser checks.
+3. If you push again, start them again: convert it to a draft, then mark it ready.
+
+```sh
+gh api -X POST repos/{owner}/{repo}/pulls/{n}/ccr/convert_to_draft   # from a Claude cloud session
+gh api -X POST repos/{owner}/{repo}/pulls/{n}/ccr/ready_for_review
+```
+
+If the check stays missing after you mark it ready:
+
+- A pull request opened as ready never sent the signal. Convert it to a draft and back.
+- GitHub runs nothing while there is a merge conflict. Resolve it, then convert and mark ready again.
+- A pull request stacked on another branch can't pass. Change its base to `ultimate`, then convert and mark ready again.
+- The source watcher's pull requests start no checks at all, because a workflow opened them. Close and reopen the
+  pull request by hand for the quick checks, then convert it and mark it ready.
+
+GitHub counts a skipped job as passed. So no required check may have an `if:` or a path filter that could skip it.
+`tests/gate/browser-workflow.test.ts` holds that rule.
 
 | Check | Pass means | Script |
 | --- | --- | --- |
@@ -67,7 +94,7 @@ Reviewers still verify the actual wording, scope, model identities and Ben’s p
 
 ## What "touches" means
 
-- Browser checks run on every public route whose page, layouts or imports (followed through TypeScript) changed.
+- The browser checks cover every public route whose page, layouts or imports (followed through TypeScript) changed.
   A change to content, data, config, CSS or `public/` checks every public route (`allRoutesWhenChanged`).
 - A route whose own folder changed must meet the full bar. A route reached only through shared code (components,
   `lib/`, styles, layouts, content) must be no worse than on the base branch: no new problem, no more instances of an
@@ -75,12 +102,17 @@ Reviewers still verify the actual wording, scope, model identities and Ben’s p
   build is checked in the same run. Old problems are listed as notes so the page's owner can see them.
 - The claims lint fails on problems in files the PR changed. Older problems elsewhere are listed, and they block the
   next PR that edits that file. Touch a page, bring it to the bar.
+- The pages are split into up to five parts that run at the same time (`shards.mjs`).
 - When the browser job runs, rendered claims checks every signed-out launch page, including every generated slug
   in the production build. It uses the ordinary launch list even when CI serves drafts. It checks visible body
   text after loading, without clicking. For `/plan` it supplies fictional answers in a fresh browser context and
   waits for the plan. Pending and withdrawn wording fails anywhere, including shared components.
   Each numeric match from the claims lint must occur inside an approved claim on one of its `surfaces`. The
   script also checks common forbidden product promises. Reviewers still need to judge new wording and paraphrases.
+- Rendered claims compares the text a reader sees, so a claim registered with Markdown, MDX or HTML around it still
+  matches the page (`visible-text.mjs`).
+- A page that crashes fails, even though its error text has no pending wording. Member pages are not checked for pending
+  wording yet.
 - A change to the gate itself (`gateSelfCheck` in `config.json`) touches no page, so it checks the front page and a few
   member pages instead, no worse than base. That proves the gate, member sign-in included, still runs.
 - Dynamic routes need a sample URL in `config.json` (`dynamicSamples`); the gate fails until one is added.

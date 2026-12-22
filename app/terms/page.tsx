@@ -10,6 +10,7 @@ import { CANCEL_NOTICE, firstRenewalDate, MINIMUM_COMMITMENT, PRICE_CHANGES, SUB
 import { GIFT_REFUNDS, GIFT_TERMS } from "../../lib/billing/gift";
 import { MONTHLY_REMINDERS, YEARLY_REMINDERS } from "../../lib/notices/schedule";
 import { membershipStart, planPrices, MONTHLY_BILLING } from "../../lib/offer";
+import { isOfferedPlan } from "../../lib/pricing";
 
 // Built on each request, to match the release, contact settings and household sharing.
 export const dynamic = "force-dynamic";
@@ -157,8 +158,8 @@ function MembershipTerms({ identity, email }: { identity: string; email: string 
         <dl>
           <dt>Family monthly</dt>
           <dd>{MONTHLY_BILLING}</dd>
-          <dt>Family Plus</dt>
-          <dd>Family Plus is available yearly only.</dd>
+          {isOfferedPlan("plus-year") && <><dt>Family Plus</dt>
+          <dd>Family Plus is available yearly only.</dd></>}
         </dl>
       </aside>
     </>

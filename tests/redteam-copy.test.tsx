@@ -120,10 +120,11 @@ describe("Check a message is not advertised", () => {
 });
 
 describe("/first-hour 159", () => {
-  it("no longer says scammers can't fake 159, and says to dial it yourself", () => {
+  it("no longer says scammers can't fake 159, and uses the approved 21 Dec wording", () => {
     const page = text(renderToStaticMarkup(FirstHourPage()));
     expect(page).not.toMatch(/can't fake/i);
-    expect(page).toContain("Dial 159 yourself, or use the number on the back of your card. Never use a number a caller gives you.");
+    expect(page).toContain("Use a different phone if you can. Call your bank on the number on your card or statement, or dial 159 yourself.");
+    expect(page).toContain("159 will never call you. Don't use a number a caller gives you.");
   });
 });
 
