@@ -9,7 +9,7 @@ import { validDay } from "../../../contracts/primitives";
  */
 export const PEOPLE = ["me", "adult", "child"] as const;
 export const NATIONS = ["england-wales", "scotland", "ni"] as const;
-export const PAYMENTS = ["transfer", "not-agreed", "card", "other"] as const;
+export const PAYMENTS = ["transfer", "transfer-outside", "not-agreed", "card", "other"] as const;
 export const OUTCOMES = ["refunded", "part", "refused"] as const;
 export const SECURE = ["password", "code", "card"] as const;
 export const KEEP = ["messages", "numbers", "payment"] as const;
@@ -62,6 +62,16 @@ export function refProblem(value: string): RefProblem | null {
 /** Null if the date is missing or in the future, or the reference can't be kept. */
 export function makeContact(on: string, ref: string, today: string): Contact | null {
   return validDay(on) && on <= today && refProblem(ref) === null ? { on, ref: ref.trim() } : null;
+}
+
+/** Moving a call or complaint later drops a date that would now come before it. */
+export function changed(record: PathRecord, next: Partial<PathRecord>): PathRecord {
+  const merged = { ...record, ...next };
+  const { bank, complaint } = merged.contacts;
+  if (bank && merged.promisedOn && merged.promisedOn < bank.on) merged.promisedOn = null;
+  if (complaint && merged.finalOn && merged.finalOn < complaint.on) merged.finalOn = null;
+  if (merged.outcome === null) merged.settled = false;
+  return merged;
 }
 
 export function toggled<T>(list: readonly T[], item: T): T[] {

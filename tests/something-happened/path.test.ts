@@ -4,7 +4,7 @@ import { manifest } from "../../features/something-happened/manifest";
 import { capabilityVisible } from "../../features/_shell/catalogue";
 import { addMonths, addWorkingDays } from "../../features/something-happened/logic/days";
 import { bankDate, checkInDate, lastBankDate, nextAction, ombudsmanDate, stepDone } from "../../features/something-happened/logic/path";
-import { emptyRecord, makeContact, refProblem, type PathRecord } from "../../features/something-happened/logic/record";
+import { changed, emptyRecord, makeContact, refProblem, type PathRecord } from "../../features/something-happened/logic/record";
 import { APPROVED, NEW } from "../../features/something-happened/words";
 
 const called = { on: "2027-01-11", ref: "AB 123" };
@@ -23,6 +23,8 @@ describe("working days", () => {
   });
   it("gives no date outside the years it holds holidays for", () => {
     expect(addWorkingDays("2028-12-28", 5)).toBeNull();
+    // 30 November is a holiday in Scotland.
+    expect(addWorkingDays("2026-11-27", 1)).toBe("2026-12-01");
     expect(addWorkingDays("2025-01-02", 5)).toBeNull();
     expect(addWorkingDays("", 5)).toBeNull();
   });
@@ -53,8 +55,32 @@ describe("what to do next", () => {
     expect(bankDate(promised)).toEqual({ on: "2027-01-29", from: "bank" });
     expect(id(promised, "2027-01-19")).toBe("wait-bank");
   });
+  it("never lets the bank's date run past the published limit", () => {
+    const late: PathRecord = { ...waiting, promisedOn: "2027-05-28" };
+    expect(bankDate(late)).toEqual({ on: "2027-03-01", from: "rules" });
+    expect(id(late, "2027-03-10")).toBe("chase-bank");
+    expect(bankDate({ ...late, payment: "not-agreed" })).toEqual({ on: "2027-01-12", from: "rules" });
+    expect(bankDate({ ...late, payment: "card" })).toEqual({ on: "2027-05-28", from: "bank" });
+  });
+  it("never hides a passed date or an ombudsman deadline behind an unticked box", () => {
+    const loose: PathRecord = { ...waiting, secure: [], keep: [], contacts: { bank: called } };
+    expect(id(loose, "2027-01-18")).toBe("secure");
+    expect(nextAction(loose, "2027-01-18").then).toBeUndefined();
+    // A way in for the scammer comes first, with the passed date shown beside it.
+    expect(nextAction(loose, "2027-01-19")).toMatchObject({ id: "secure", then: { id: "chase-bank", on: "2027-01-18" } });
+    const secured: PathRecord = { ...loose, secure: waiting.secure };
+    expect(id(secured, "2027-01-19")).toBe("chase-bank");
+    expect(id({ ...secured, outcome: "refused", finalOn: "2027-01-20" }, "2027-07-19")).toBe("ombudsman");
+  });
+  it("drops a date that a corrected call has overtaken", () => {
+    const moved = changed({ ...waiting, promisedOn: "2027-01-15" }, { contacts: { bank: { on: "2027-02-01", ref: "" } } });
+    expect(moved.promisedOn).toBeNull();
+  });
+  it("reopens the money part when the answer is taken back", () => {
+    expect(changed({ ...waiting, outcome: "refused", settled: true }, { outcome: null }).settled).toBe(false);
+  });
   it("invents no date for a payment without a fixed limit", () => {
-    for (const payment of ["card", "other"] as const) {
+    for (const payment of ["card", "other", "transfer-outside"] as const) {
       expect(bankDate({ ...waiting, payment })).toBeNull();
       expect(id({ ...waiting, payment }, "2027-01-12")).toBe("ask-date");
     }

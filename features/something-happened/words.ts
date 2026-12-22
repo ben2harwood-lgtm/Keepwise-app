@@ -1,3 +1,4 @@
+import { brand } from "../../lib/brand";
 import type { NextId, StepId } from "./logic/path";
 import type { ContactId, PathRecord, RefProblem } from "./logic/record";
 
@@ -23,6 +24,7 @@ export const APPROVED = {
   keepPayment: "Keep emails, receipts and bank statements together.",
   reportWhy: "Reporting helps police link cases, and your bank may ask for the reference.",
   refund: "We can't tell you whether you'll get money back. Your bank decides, and you can challenge its answer.",
+  cardPayment: "Ask your card provider about a chargeback. If you paid at least part of it on a credit card and the item's cash price was more than £100 and no more than £30,000, Section 75 of the Consumer Credit Act may also help.",
   second: "Watch for a second scam. Anyone who contacts you offering to get your money back for a fee is very likely another scammer.",
   tell: "Tell one person you trust today. No blame: these scams are built to fool careful people.",
   low: "If this has left you very low, talk to someone now: Samaritans, any time, on 116 123.",
@@ -33,7 +35,8 @@ export const APPROVED = {
 /** New wording, not yet read by Ben. It stays behind the closed switch until he has approved it. */
 export const NEW = {
   notThis: "Is it blackmail, threats, or an intimate image or video? Use the emergency signpost instead.",
-  notSaved: "Nothing on this page is saved or sent. It clears when you close or reload the page, so write reference numbers down too.",
+  notSaved: `${brand.name} doesn't save or send anything you type here. If you add a date to your calendar, that date is saved on your device. This page clears if you close, reload or leave it, so write dates and reference numbers down too.`,
+  giftCard: "Paid with a gift card? Contact the gift card company now too, and ask it to block the card. Find its number on the card or its own website.",
   dontWrite: "Leave out names, account numbers, card numbers and passwords.",
   childStart: "Tell them it isn't their fault, and that you're glad they told you.",
   childWeek: "Ask how they feel about it now, even if the money part is finished.",
@@ -48,9 +51,11 @@ export const NEW = {
   transfer: "For most bank transfer scams, the bank should give you an answer within 5 working days of your claim.",
   notAgreed: "The bank should normally refund a payment you didn't agree to by the end of the next working day. It can refuse in some cases.",
   covers: "These dates are for bank transfers made in the UK by Faster Payments or CHAPS. They don't cover transfers sent abroad or to an account you control.",
+  deductions: "The bank can take off up to £100 in some cases, and the most it has to refund is £85,000.",
   pause: "The bank can pause the clock while it asks you for more information, but it must reach a decision within 35 working days.",
   thirteen: "If more than one payment was made, tell the bank about all of them. The refund rules only cover claims made within 13 months of the last payment.",
   noFixed: "There's no fixed date for this kind of payment. Ask the bank when you'll hear back, and put that date here.",
+  cardTime: "Ask about a chargeback now, because there's a time limit, often 120 days. Ask when you'll hear back, and put that date here.",
   complaint: "Tell the bank you want to make a complaint, and why you disagree. For a complaint about a scam it has 15 working days to reply. In unusual cases it can take up to 35, but it has to tell you why.",
   ombudsman: "The Financial Ombudsman Service is free. You have 6 months from the date on the bank's final answer to ask it to look at your case.",
 } as const;
@@ -75,7 +80,7 @@ export const NEXT_WORDS: Record<NextId, { title: string; text: string }> = {
   "chase-bank": { title: "Call the bank again", text: "The date below has passed. Have your reference ready and ask what's happening with your claim." },
   complain: { title: "Decide whether to challenge the answer", text: "If you disagree with the bank, you can make a complaint for free." },
   "wait-complaint": { title: "Wait for the bank's answer to your complaint", text: "The bank should reply by the date below, or tell you why it needs longer." },
-  "chase-complaint": { title: "Chase your complaint", text: "The date below has passed. If the bank hasn't told you why it needs longer, you can go to the Financial Ombudsman Service now." },
+  "chase-complaint": { title: "Chase your complaint", text: "The date below has passed. If the bank hasn't replied, you can go to the Financial Ombudsman Service now. If it told you why it needs longer, it must give its final answer within 35 working days of your complaint. After that, you can go to the ombudsman." },
   ombudsman: { title: "Decide whether to go to the ombudsman", text: "It's free. Ask before the date below." },
   "ombudsman-late": { title: "Ask the ombudsman if it can still help", text: "The six months have passed. It can sometimes look at a late case, so ask." },
   "wait-ombudsman": { title: "Wait for the ombudsman", text: "It will contact you about your case." },
@@ -89,12 +94,14 @@ export const NATION_WORDS: Record<NonNullable<PathRecord["nation"]>, string> = {
 };
 export const PAYMENT_WORDS: Record<NonNullable<PathRecord["payment"]>, string> = {
   transfer: "A bank transfer someone was tricked into making",
+  "transfer-outside": "A transfer sent abroad, or from a credit union, municipal bank or national savings bank",
   "not-agreed": "A payment nobody here made or agreed to",
   card: "A card payment someone was tricked into making",
   other: "Cash, gift cards, cryptocurrency or something else",
 };
-export const OUTCOME_WORDS: Record<NonNullable<PathRecord["outcome"]>, string> = {
-  refunded: "All of it is coming back", part: "Some of it is coming back", refused: "The bank said no",
+export const OUTCOME_WORDS: Record<NonNullable<PathRecord["outcome"]> | "none", string> = {
+  none: "No answer yet",
+  refunded: "All of it is back in the account", part: "Only some of it was refunded", refused: "The bank said no",
 };
 export const CONTACT_WORDS: Record<ContactId, { save: string; saved: string }> = {
   bank: { save: "I've called the bank", saved: "Called the bank" },

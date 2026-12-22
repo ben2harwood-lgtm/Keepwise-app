@@ -216,7 +216,7 @@
 .contact > :global(.button) { justify-self: start; }
 .contact > .error { grid-column: 1 / -1; }
 
-.path :is(.contact label, .date) {
+.path :is(.contact, .date) label {
   display: grid;
   gap: var(--kw-space-2);
   font-weight: 650;
@@ -233,6 +233,7 @@
 
 .date { max-width: 24rem; }
 .path .error { color: var(--kw-color-urgent); font-weight: 650; }
+.option:has(:disabled) { cursor: default; border-style: dashed; }
 .error:empty { display: none; }
 
 .saved,

@@ -15,15 +15,21 @@ export const LIMITS = { transfer: 5, transferLast: 35, notAgreed: 1, complaint: 
 export type NextId =
   | "bank" | "secure" | "keep" | "report" | "payment" | "ask-date" | "wait-bank" | "chase-bank" | "complain"
   | "wait-complaint" | "chase-complaint" | "ombudsman" | "ombudsman-late" | "wait-ombudsman" | "check-in" | "finished";
-export type Next = { id: NextId; step: StepId; on: string | null };
+export type Next = { id: NextId; step: StepId; on: string | null; then?: Next };
 
-/** When the bank should have answered the first claim, and whether that date came from the bank itself. */
+/**
+ * When the bank should have answered the first claim, and whether that date came from the bank itself. The bank can
+ * name its own date, but never one past the published limit.
+ */
 export function bankDate(record: PathRecord): { on: string; from: "bank" | "rules" } | null {
   const claim = record.contacts.bank;
   if (!claim) return null;
-  if (record.promisedOn) return { on: record.promisedOn, from: "bank" };
   const days = record.payment === "transfer" ? LIMITS.transfer : record.payment === "not-agreed" ? LIMITS.notAgreed : null;
   const on = days === null ? null : addWorkingDays(claim.on, days);
+  const latest = record.payment === "transfer" ? lastBankDate(record) : on;
+  if (record.promisedOn) {
+    return latest && latest < record.promisedOn ? { on: latest, from: "rules" } : { on: record.promisedOn, from: "bank" };
+  }
   return on ? { on, from: "rules" } : null;
 }
 
@@ -68,16 +74,21 @@ function moneyNext(record: PathRecord, today: string): Next | null {
   return { id: due !== null && today > due ? "chase-complaint" : "wait-complaint", step: "chase", on: due };
 }
 
+/** Money steps with a deadline that has passed or is running out. */
+const PRESSING: readonly NextId[] = ["chase-bank", "chase-complaint", "ombudsman", "ombudsman-late"];
 const WAITING: readonly NextId[] = ["wait-bank", "wait-complaint", "wait-ombudsman"];
 
 /** One thing to do now. Waiting only shows once nothing else can be done today. */
 export function nextAction(record: PathRecord, today: string): Next {
   if (!record.contacts.bank) return { id: "bank", step: "bank", on: null };
-  if (record.secure.length < SECURE.length) return { id: "secure", step: "secure", on: null };
+  const money = moneyNext(record, today);
+  const pressing = money && PRESSING.includes(money.id) ? money : undefined;
+  // A scammer may still have a way in, so this comes even before a passed date. The date is shown beside it.
+  if (record.secure.length < SECURE.length) return { id: "secure", step: "secure", on: null, ...(pressing && { then: pressing }) };
+  if (pressing) return pressing;
   if (record.keep.length < KEEP.length) return { id: "keep", step: "keep", on: null };
   if (!record.contacts.report) return { id: "report", step: "report", on: null };
 
-  const money = moneyNext(record, today);
   if (money && !WAITING.includes(money.id)) return money;
   const checkIn = CHECK_INS.find((id) => !record.checkIns.includes(id));
   const checkInOn = checkIn ? checkInDate(record, checkIn) : null;

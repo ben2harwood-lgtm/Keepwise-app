@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useId, useReducer, useRef, useState, type ReactNode } from "react";
+import { validDay } from "../../../contracts/primitives";
 import { todayLocal } from "../../../lib/first-phone/progress";
 import { CalendarReminderButton } from "../../calendar-reminders/ui/button";
 import { longDay } from "../logic/days";
@@ -8,7 +9,7 @@ import {
   bankDate, checkInDate, complaintDate, lastBankDate, nextAction, ombudsmanDate, stepDone, STEPS, type StepId,
 } from "../logic/path";
 import {
-  CHECK_INS, emptyRecord, KEEP, makeContact, MAX_REF, NATIONS, OUTCOMES, PAYMENTS, PEOPLE, refProblem, SECURE, toggled,
+  changed, CHECK_INS, emptyRecord, KEEP, makeContact, MAX_REF, NATIONS, OUTCOMES, PAYMENTS, PEOPLE, refProblem, SECURE, toggled,
   type ContactId, type PathRecord,
 } from "../logic/record";
 import {
@@ -33,9 +34,11 @@ function Choice<T extends string>({ legend, options, words, value, onChange }: {
   </fieldset>;
 }
 
-function Tick({ checked, onChange, children }: { checked: boolean; onChange: () => void; children: ReactNode }) {
+function Tick({ checked, disabled, onChange, children }: {
+  checked: boolean; disabled?: boolean; onChange: () => void; children: ReactNode;
+}) {
   return <label className={styles.option}>
-    <input type="checkbox" checked={checked} onChange={onChange} />
+    <input type="checkbox" checked={checked} disabled={disabled} onChange={onChange} />
     <span>{children}</span>
   </label>;
 }
@@ -50,6 +53,8 @@ function ContactForm({ id, record, change, today }: Part & { id: ContactId }) {
   const [ref, setRef] = useState(saved?.ref ?? "");
   const [error, setError] = useState("");
   const errorId = useId();
+  const dateInput = useRef<HTMLInputElement>(null);
+  const refInput = useRef<HTMLInputElement>(null);
   const editButton = useRef<HTMLButtonElement>(null);
   const moveFocus = useRef(false);
   const words = CONTACT_WORDS[id];
@@ -70,6 +75,7 @@ function ContactForm({ id, record, change, today }: Part & { id: ContactId }) {
     const problem = refProblem(ref);
     const contact = makeContact(on, ref, today);
     if (!contact) {
+      (problem ? refInput : dateInput).current?.focus();
       setError(problem ? REF_WORDS[problem] : "Choose today or an earlier date.");
       return;
     }
@@ -79,27 +85,50 @@ function ContactForm({ id, record, change, today }: Part & { id: ContactId }) {
     change({ contacts: { ...record.contacts, [id]: contact } });
   }}>
     <label>Date
-      <input type="date" value={on} max={today} onChange={(event) => setOn(event.target.value)}
-        aria-describedby={error ? errorId : undefined} />
+      <input ref={dateInput} type="date" value={on} max={today} onChange={(event) => setOn(event.target.value)}
+        aria-invalid={error ? true : undefined} aria-describedby={error ? errorId : undefined} />
     </label>
     <label>Reference number, if you have one
-      <input type="text" value={ref} maxLength={MAX_REF} autoComplete="off" autoCapitalize="characters" spellCheck={false}
-        onChange={(event) => setRef(event.target.value)} aria-describedby={error ? errorId : undefined} />
+      <input ref={refInput} type="text" value={ref} maxLength={MAX_REF} autoComplete="off" autoCapitalize="characters" spellCheck={false}
+        onChange={(event) => setRef(event.target.value)} aria-invalid={error ? true : undefined} aria-describedby={error ? errorId : undefined} />
     </label>
     <button className="button button-primary">{saved ? "Save the change" : words.save}</button>
     <p id={errorId} role="alert" className={styles.error}>{error}</p>
   </form>;
 }
 
+/** Keeps what is typed, even a half-typed year, and only passes on a date it can use. */
 function DateField({ label, value, max, min, onChange }: {
-  label: string; value: string | null; max?: string; min?: string; onChange: (value: string | null) => void;
+  label: string; value: string | null; max?: string; min: string; onChange: (value: string | null) => void;
 }) {
-  return <label className={styles.date}>{label}
-    <input type="date" value={value ?? ""} max={max} min={min} onChange={(event) => {
-      const day = event.target.value;
-      if (day === "" || ((!max || day <= max) && (!min || day >= min))) onChange(day || null);
-    }} />
-  </label>;
+  const [typed, setTyped] = useState(value ?? "");
+  const [left, setLeft] = useState(false);
+  const passedOn = useRef(value);
+  const errorId = useId();
+  const usable = (day: string) => validDay(day) && day >= min && (!max || day <= max);
+  const wrong = left && typed !== "" && !usable(typed);
+  useEffect(() => {
+    if (value !== passedOn.current) { passedOn.current = value; setTyped(value ?? ""); }
+  }, [value]);
+  // A date refused earlier counts as soon as an earlier call date makes it possible.
+  useEffect(() => {
+    if (value === null && usable(typed)) { passedOn.current = typed; onChange(typed); }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only a moved limit should do this
+  }, [min, max]);
+  return <div className={styles.date}>
+    <label>{label}
+      <input type="date" value={typed} max={max} min={min} aria-invalid={wrong || undefined} aria-describedby={wrong ? errorId : undefined}
+        onBlur={() => setLeft(true)} onChange={(event) => {
+          const day = event.target.value;
+          setTyped(day);
+          passedOn.current = usable(day) ? day : null;
+          onChange(passedOn.current);
+        }} />
+    </label>
+    <p id={errorId} role="alert" className={styles.error}>
+      {wrong && (max ? `Choose a date from ${longDay(min)} to today.` : `Choose ${longDay(min)} or later.`)}
+    </p>
+  </div>;
 }
 
 function Due({ label, on, context }: { label: string; on: string | null; context: string }) {
@@ -119,6 +148,7 @@ function Bank(part: Part) {
     <p>{APPROVED.landline}</p>
     <p>{APPROVED.about159}</p>
     <p>{APPROVED.askBank}</p>
+    <p>{NEW.giftCard}</p>
     <h4>When you’ve called</h4>
     <p>{NEW.dontWrite}</p>
     <ContactForm id="bank" {...part} />
@@ -153,7 +183,7 @@ function Report(part: Part) {
       onChange={(nation) => change({ nation })} />
     {record.nation === "scotland" && <p className={styles.lead}>Call Police Scotland on <a href="tel:101">101</a>.</p>}
     {record.nation && record.nation !== "scotland" && <p className={styles.lead}>
-      <a href="https://www.reportfraud.police.uk/" rel="noreferrer">Report Fraud</a> online, or call <a href="tel:03001232040">0300 123 2040</a>.
+      <a href="https://www.reportfraud.police.uk/" target="_blank" rel="noopener noreferrer">Report Fraud</a> online, or call <a href="tel:03001232040">0300 123 2040</a>.
     </p>}
     {record.nation && <ContactForm id="report" {...part} />}
   </>;
@@ -174,18 +204,20 @@ function Chase(part: Part) {
     {payment === "transfer" && <>
       <p>{NEW.transfer} {NEW.pause}</p>
       <p>{NEW.covers}</p>
+      <p>{NEW.deductions}</p>
       <p>{NEW.thirteen}</p>
     </>}
     {payment === "not-agreed" && <p>{NEW.notAgreed}</p>}
-    {(payment === "card" || payment === "other") && <p>{NEW.noFixed}</p>}
+    {payment === "card" && <><p>{APPROVED.cardPayment}</p><p>{NEW.cardTime}</p></>}
+    {(payment === "other" || payment === "transfer-outside") && <p>{NEW.noFixed}</p>}
     {payment && !claim && <p>Add the date you called the bank in step 1 to see your dates.</p>}
     {payment && claim && <>
       <DateField label="If the bank gave you a date, put it here" value={record.promisedOn} min={claim.on}
         onChange={(promisedOn) => change({ promisedOn })} />
       <Due label={due?.from === "bank" ? "The bank said you’d hear by" : "You should hear by"} on={due?.on ?? null} context="Bank’s answer" />
       {payment === "transfer" && !outcome && <Due label="A decision is due no later than" on={lastBankDate(record)} context="Bank’s last date" />}
-      <Choice legend="What did the bank say?" options={OUTCOMES} words={OUTCOME_WORDS} value={outcome}
-        onChange={(next) => change({ outcome: next })} />
+      <Choice legend="What did the bank say?" options={["none", ...OUTCOMES] as const} words={OUTCOME_WORDS} value={outcome ?? "none"}
+        onChange={(next) => change({ outcome: next === "none" ? null : next })} />
     </>}
     {refused && <>
       <h4>If you disagree with the bank</h4>
@@ -195,7 +227,7 @@ function Chase(part: Part) {
         <Due label="The bank should reply by" on={complaintDue} context="Answer to your complaint" />
         <DateField label="Date on the bank’s final answer, once you have it" value={record.finalOn} min={contacts.complaint.on} max={today}
           onChange={(finalOn) => change({ finalOn })} />
-        <p>{NEW.ombudsman} <a href="https://www.financial-ombudsman.org.uk/" rel="noreferrer">Financial Ombudsman Service</a></p>
+        <p>{NEW.ombudsman} <a href="https://www.financial-ombudsman.org.uk/" target="_blank" rel="noopener noreferrer">Financial Ombudsman Service</a></p>
         <Due label="Ask the ombudsman before" on={ombudsmanDate(record)} context="Ombudsman" />
         <ContactForm id="ombudsman" {...part} />
       </>}
@@ -213,18 +245,19 @@ const CHECK_IN_WORDS = {
   child: { today: NEW.childStart, week: NEW.childWeek, month: NEW.childMonth },
 };
 
-function After({ record, change }: Part) {
+function After({ record, change, today }: Part) {
   const { who, nation } = record;
   return <>
     <p>{APPROVED.tell}</p>
+    <p>{APPROVED.low}</p>
+    <p>{APPROVED.crisis}</p>
     <Choice legend="Who did it happen to?" options={PEOPLE} words={PEOPLE_WORDS} value={who} onChange={(next) => change({ who: next })} />
-    {who === "child" && <p className={styles.warning}><strong>{APPROVED.lifeAtRisk}</strong></p>}
-    {who && who !== "child" && <p>{APPROVED.low}</p>}
-    {who && <p>{APPROVED.crisis}</p>}
+    {(who === "child" || who === "adult") && <p className={styles.warning}><strong>{APPROVED.lifeAtRisk}</strong></p>}
     {who && CHECK_INS.map((id) => {
       const on = checkInDate(record, id);
       return <div key={id} className={styles.checkIn}>
-        <Tick checked={record.checkIns.includes(id)} onChange={() => change({ checkIns: toggled(record.checkIns, id) })}>
+        <Tick checked={record.checkIns.includes(id)} disabled={id !== "today" && (!on || today < on) && !record.checkIns.includes(id)}
+          onChange={() => change({ checkIns: toggled(record.checkIns, id) })}>
           <strong>{CHECK_IN_TITLES[id]}{on && id !== "today" && <> · {longDay(on)}</>}</strong><br />{CHECK_IN_WORDS[who][id]}
         </Tick>
         {id !== "today" && !record.checkIns.includes(id) && <CalendarReminderButton date={on} context={CHECK_IN_TITLES[id]} />}
@@ -238,7 +271,7 @@ function After({ record, change }: Part) {
 const BODIES: Record<StepId, (part: Part) => ReactNode> = { bank: Bank, secure: Secure, keep: Keep, report: Report, chase: Chase, after: After };
 
 function reduce(record: PathRecord, next: Partial<PathRecord> | null): PathRecord {
-  return next ? { ...record, ...next } : emptyRecord;
+  return next ? changed(record, next) : emptyRecord;
 }
 
 export function SomethingHappened({ initial = emptyRecord, day }: { initial?: PathRecord; day?: string }) {
@@ -280,6 +313,7 @@ export function SomethingHappened({ initial = emptyRecord, day }: { initial?: Pa
       <h2 id="next-heading" ref={heading} tabIndex={-1}>{words.title}</h2>
       <p>{words.text}</p>
       {next.on && <p className={styles.nextDate}><time dateTime={next.on}>{longDay(next.on)}</time></p>}
+      {next.then && <p><strong>Then: {NEXT_WORDS[next.then.id].title}</strong>{next.then.on && <> · <time dateTime={next.then.on}>{longDay(next.then.on)}</time></>}</p>}
       {open !== next.step && next.id !== "finished" && <button type="button" className="button button-primary" onClick={() => go(next.step)}>
         Open step {STEPS.indexOf(next.step) + 1}
       </button>}
@@ -318,7 +352,7 @@ export function SomethingHappened({ initial = emptyRecord, day }: { initial?: Pa
     <details className={styles.sources}>
       <summary>Where this comes from</summary>
       <p>Last checked 22 December 2026. The steps come from our <a href="/first-hour">first hour guide</a>. The dates come from:</p>
-      <ul>{SOURCES.map(([label, url]) => <li key={url}><a href={url} rel="noreferrer">{label}</a></li>)}</ul>
+      <ul>{SOURCES.map(([label, url]) => <li key={url}><a href={url} target="_blank" rel="noopener noreferrer">{label}</a></li>)}</ul>
     </details>
   </div>;
 }
