@@ -44146,9 +44146,9 @@
       "lines": [
         "Device",
         "Changed on 14 September 2026",
-        "Apple’s version 27 software adds new controls for children’s accounts. You can choose to approve each new website before your child opens it in Safari. Communication Safety now covers gore and violent content as well as nudity.",
-        "You’ll only get these once your devices are updated. For the new Screen Time, Apple says every device in your Family Sharing group needs the update. Website approval is on by default for children under 13, so your child may start sending you requests. Some features may not be available in every region or on every model.",
-        "Update your devices and your child’s. Then use Apple’s steps to choose which websites need your approval and to turn on Communication Safety.",
+        "Apple’s version 27 software adds new controls for children’s accounts. You can choose to approve each new website before your child opens it in Safari or another supported browser. Communication Safety now covers gore and violent content as well as nudity.",
+        "You’ll only get these once your devices are updated. For the new Screen Time, Apple says to update every eligible device in your Family Sharing group, then upgrade Screen Time as a separate step. After that, website approval is on by default for children under 13, so your child may start sending you requests. Some features may not be available in every region or on every model.",
+        "Update your devices and your child’s. On yours, open Settings (System Settings on a Mac), choose Family, then Get Started and Upgrade Now. After that, use Apple’s steps to choose which websites need your approval, and check that Communication Safety is on.",
         "Open Apple’s steps",
         "https://support.apple.com/en-gb/105121",
         "Shown first to homes with a child who uses iPhone or iPad or Mac",
@@ -44157,7 +44157,11 @@
         "Apple Support: about iOS 27 updates",
         "https://support.apple.com/en-gb/149076",
         "Apple Support: set up parental controls on your child’s iPhone or iPad",
-        "https://support.apple.com/en-gb/105121"
+        "https://support.apple.com/en-gb/105121",
+        "Apple Support: approve the websites your child can access (iPhone, iPad and Mac)",
+        "https://support.apple.com/en-gb/127512",
+        "Apple: update your family devices for the new parental controls",
+        "https://support.apple.com/guide/child-safety/update-family-devices-parental-controls-jrzvk3ml3unm/web"
       ],
       "sources": [
         "content/changes/log.json"
@@ -44167,7 +44171,7 @@
         "/library"
       ],
       "kind": "sources",
-      "evidence": "Official pages: https://www.apple.com/newsroom/2026/09/apples-new-child-safety-features-now-available/ https://support.apple.com/en-gb/149076 https://support.apple.com/en-gb/105121",
+      "evidence": "Official pages: https://www.apple.com/newsroom/2026/09/apples-new-child-safety-features-now-available/ https://support.apple.com/en-gb/149076 https://support.apple.com/en-gb/105121 https://support.apple.com/en-gb/127512 https://support.apple.com/guide/child-safety/update-family-devices-parental-controls-jrzvk3ml3unm/web",
       "scope": "Family update CHG-003, shown to signed-in members until 2027-03-15, then hidden unless it has been checked again.",
       "owner": "KW-CHANGES/CHG-003",
       "status": "pending-ben",
