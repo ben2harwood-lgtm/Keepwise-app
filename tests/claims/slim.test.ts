@@ -8,13 +8,23 @@ const ROOT = process.cwd();
 const register = JSON.parse(readFileSync(join(ROOT, "content/claims/register.json"), "utf8"));
 
 describe("slim claims register", () => {
-  it("is built from register.json and matches it claim for claim", () => {
+  const approved = register.claims.filter((c: { status: string }) => c.status === "approved");
+
+  it("is built from register.json and holds exactly its approved claims, in order", () => {
     expect(slim.claims).toEqual(slimClaims(register));
-    expect(slim.claims.map((c) => c.id)).toEqual(register.claims.map((c: { id: string }) => c.id));
+    expect(slim.claims.map((c) => c.id)).toEqual(approved.map((c: { id: string }) => c.id));
+    expect(slim.claims.every((c) => c.status === "approved")).toBe(true);
+  });
+
+  it("leaves out pending, withdrawn and every other unapproved claim", () => {
+    const ids = new Set(slim.claims.map((c) => c.id));
+    const others = register.claims.filter((c: { status: string }) => c.status !== "approved");
+    expect(others.length).toBeGreaterThan(0);
+    for (const c of others) expect(ids.has(c.id), c.id).toBe(false);
   });
 
   it("keeps status, wording and sign-off exactly as registered", () => {
-    for (const [i, c] of register.claims.entries()) {
+    for (const [i, c] of approved.entries()) {
       const s = slim.claims[i] as Record<string, unknown>;
       expect([s.status, s.wording, s.approvedBy, s.approvedOn, "endsOn" in s]).toEqual(
         [c.status, c.wording, c.approvedBy, c.approvedOn, "endsOn" in c]);

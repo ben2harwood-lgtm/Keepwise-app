@@ -4,11 +4,9 @@ import { isOfferedPlan } from "../lib/pricing";
 
 export function MemberExample() {
   const priceId = isOfferedPlan("plus-year") ? "CLM-062" : "CLM-063";
-  const terms = [priceId, "CLM-059", "CLM-066"].map(id => {
-    const claim = claims.find(c => c.id === id);
-    if (claim?.status !== "approved") throw new Error(`Missing approved membership wording: ${id}`);
-    return claim.wording;
-  });
+  // The slim register holds approved claims only. A missing term hides the whole cost line rather than half of it.
+  const terms = [priceId, "CLM-059", "CLM-066"].map(id => claims.find(c => c.id === id && c.status === "approved")?.wording);
+  const allTerms = terms.every(Boolean);
 
   return (
     <div className="container grid gap-8">
@@ -24,10 +22,10 @@ export function MemberExample() {
           <p>Last night we put all three phones on the kitchen shelf to charge at 9 pm. On Sunday we’ll check together how the first week went.</p>
         </section>
       </div>
-      <section data-kw-buy="">
+      {allTerms && <section data-kw-buy="">
         <h2>Membership cost and renewal</h2>
         <p>{terms.join(" ")}</p>
-      </section>
+      </section>}
     </div>
   );
 }
