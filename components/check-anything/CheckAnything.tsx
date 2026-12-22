@@ -549,7 +549,9 @@ export function CallResult({ verdict }: { verdict: Exclude<ReturnType<typeof cal
       <ol className={styles.steps}>
         <li>Do not move money or share a code while you check.</li>
         <li>Your bank and the police will never ask you to move money to a &quot;safe account&quot;.</li>
-        <li>If you can, use a different phone to call back.</li>
+        {/* PR 374's approved call-back lines, word for word (CLM-8309, CLM-8322), as in CALL_NEXT_STEP. */}
+        <li>Use a different phone if you can. Call your bank on the number on your card or statement, or dial 159 yourself.</li>
+        <li>If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to the scammer.</li>
         <li>A voice you know can be copied from a short clip. Hearing their voice isn&apos;t proof on its own.</li>
         <li>Ask for your family code word if you have one. It helps, but it never replaces calling back.</li>
       </ol>

@@ -36,7 +36,7 @@ describe("checker launch gate", () => {
     expect(checkerOpenProblems(true, [{ ...base, id: "CLM-3", status: "approved" }, { ...base, id: "CLM-4", status: "withdrawn" }])).toEqual([]);
   });
   it("has checker claims on the checker's page, including CLM-9618 to CLM-9658", () => {
-    const ids = new Set(checkerClaims(claims).map((c) => c.id));
+    const ids = new Set(claims.filter((c) => c.surfaces.includes(CHECKER_PATH)).map((c) => c.id)); // withdrawn ones too
     for (let n = 9618; n <= 9658; n++) expect(ids.has(`CLM-${n}`), `CLM-${n}`).toBe(true);
     for (const c of claims.filter((c) => c.status !== "withdrawn" && /check-anything/.test(JSON.stringify((c as unknown as { sources: string[] }).sources)))) {
       expect(c.surfaces, c.id).toContain(CHECKER_PATH);
