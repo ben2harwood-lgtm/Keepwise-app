@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { requireLibraryAccess } from "../../../../lib/guard";
 import { MemberFrame } from "../../../../lib/member/ui";
 import { advancedCopy, tapTarget, advancedLibraryEnabled, findAdvancedTrack } from "../../../../lib/academy/advanced";
+import { academyOpens } from "../../../../lib/academy/open";
 import styles from "../../../../components/academy/academy.module.css";
 
 export const dynamic = "force-dynamic";
@@ -17,7 +18,7 @@ export default async function AdvancedTrackPage({ params }: { params: Promise<{ 
   if (!track) notFound();
   return <MemberFrame title={track.name}>
     <div className={styles.stack}>
-      <p className={styles.small} style={{ margin: 0 }}>{advancedCopy.draft}</p>
+      {!academyOpens("/library/advanced") && <p className={styles.small} style={{ margin: 0 }}>{advancedCopy.draft}</p>}
       <p className={styles.lede}>{track.how}</p>
       <ol className={styles.list}>{track.sessions.map((s) => <li key={s.id}>
         <article className={`${styles.glass} ${styles.card}`}>

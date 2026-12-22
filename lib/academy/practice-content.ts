@@ -4,10 +4,9 @@ import { join } from "node:path";
 /**
  * The practice simulations and missions a member page may show, named one by one. Server side only.
  *
- * These are unpublished drafts, so they are read from disk and never imported: scripts/content/run.ts refuses an
- * import of authoring content, and next.config.mjs keeps content/academy out of the build's traced files. A hosted
- * build therefore holds none of this text, the indexes there are empty and every item is a 404. Publishing them
- * means the reviewed route in content/_schema/server.ts. Held and parked records are not named here, so they are
+ * Drafts are read from disk on a development or test server only, and never imported: scripts/content/run.ts refuses
+ * an import of authoring content, and next.config.mjs keeps content/academy out of the build's traced files. A hosted
+ * build holds only the records that are published, from the compiled catalogue (content/_schema/README.md). Held and parked records are not named here, so they are
  * never opened; lib/academy/practice-library.ts checks each record again before it is shown.
  */
 export const SIMULATION_FILES = [
@@ -25,6 +24,7 @@ export const MISSION_FILES = [
 ] as const;
 
 export function readDrafts(folder: "sims" | "missions", names: readonly string[]): unknown[] {
+  if (process.env.NODE_ENV === "production") return [];
   return names.map((name) => join(process.cwd(), "content/academy", folder, `${name}.json`))
     .filter((path) => existsSync(path))
     .map((path) => JSON.parse(readFileSync(path, "utf8")) as unknown);

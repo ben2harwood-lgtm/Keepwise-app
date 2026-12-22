@@ -9,7 +9,7 @@ import { SessionData, summaries } from "../../../../../components/course/Session
 import { ActivityDone } from "../../../../../components/academy/AcademyProgress";
 import { PaperActivity } from "../../../../../components/academy/PaperActivity";
 import { SomethingReal } from "../../../../../components/academy/SomethingReal";
-import { relatedTo } from "../../../../../lib/academy/practice-library";
+import { openPractice, relatedTo } from "../../../../../lib/academy/practice-library";
 import { PILLARS, activityRoute, findActivity } from "../../../../../lib/academy/tracks";
 import styles from "../../../../../components/academy/academy.module.css";
 
@@ -23,7 +23,7 @@ export default async function ActivityPage({ params }: { params: Promise<{ track
   if (!found) notFound();
   const { track, activity } = found;
   const route = activityRoute(track, activity);
-  const related = relatedTo(track.id, activity.id);
+  const related = relatedTo(await openPractice(), track.id, activity.id);
   return <MemberFrame title={activity.title}>
     <div className={styles.stack}>
       <p className={styles.small} style={{ margin: 0 }}><a href={`/library/academy/${track.id}`}>{track.name}</a> · {PILLARS[activity.pillar]} · about {activity.minutes} minutes</p>

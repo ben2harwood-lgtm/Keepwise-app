@@ -5,7 +5,7 @@ import { BeforeYouStart, OfficialHelp, TalkAboutIt } from "../../../../../../com
 import { PaperSimulation } from "../../../../../../components/academy/PaperSimulation";
 import styles from "../../../../../../components/academy/academy.module.css";
 import { SimulationPlayer } from "../../../../../../features/academy/sim/ui/player";
-import { findSimulation, forBrowser } from "../../../../../../lib/academy/practice-library";
+import { findItem, forBrowser, openPractice } from "../../../../../../lib/academy/practice-library";
 import { requireLibraryAccess } from "../../../../../../lib/guard";
 import { MemberFrame } from "../../../../../../lib/member/ui";
 
@@ -15,7 +15,7 @@ export const metadata = { title: "Academy practice story" };
 export default async function SimulationPage({ params }: { params: Promise<{ track: string; sim: string }> }) {
   await requireLibraryAccess();
   const { track, sim } = await params;
-  const item = findSimulation(track, sim);
+  const item = findItem((await openPractice()).simulations, track, sim);
   if (!item) notFound();
   const simulation = forBrowser(item.record);
   const together = { label: "", simulation, together: true };

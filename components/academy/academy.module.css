@@ -21,7 +21,7 @@
 .card a { color: var(--kw-color-link); }
 .cardLink { font-weight: 700; text-decoration: none; }
 .cardLink:hover { text-decoration: underline; }
-.tag { display: inline-block; width: fit-content; padding: var(--kw-space-1) var(--kw-space-3); font-size: var(--kw-text-caption); border-radius: var(--kw-radius-pill); background: var(--kw-color-surface-2); color: var(--kw-color-text); }
+.tag { display: inline-block; width: fit-content; padding: var(--kw-space-1) var(--kw-space-3); font-size: var(--kw-text-small); border-radius: var(--kw-radius-pill); background: var(--kw-color-surface-2); color: var(--kw-color-text); }
 .tagDone { background: var(--kw-color-accent-soft); }
 .steps { margin: 0; padding-left: 1.25rem; display: grid; gap: var(--kw-space-1); }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--kw-space-3); }
@@ -45,7 +45,7 @@
 .choice { width: 100%; justify-content: flex-start; padding: var(--kw-space-3) var(--kw-space-4); text-align: left; border-radius: var(--kw-radius-md); }
 .quiet { border: 1px solid var(--kw-color-text-muted); }
 .part { margin-block: var(--kw-space-6) var(--kw-space-3); }
-.playHeading { margin-top: var(--kw-space-4); scroll-margin-top: 6rem; }
+.playHeading { margin-top: var(--kw-space-4); }
 .playHeading:focus-visible { outline: 3px solid var(--kw-color-focus); outline-offset: 4px; }
 .playControls { margin-top: var(--kw-space-4); padding-top: var(--kw-space-4); border-top: 1px solid var(--kw-color-border); }
 .lettered { display: grid; gap: var(--kw-space-2); margin: var(--kw-space-2) 0 0; padding: 0; list-style: none; }

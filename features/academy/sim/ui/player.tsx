@@ -31,7 +31,9 @@ export function SimulationPlayer({ options, title: heading2 }: { options: readon
   useEffect(() => {
     if (!focusHeading.current) return;
     focusHeading.current = false;
-    heading.current?.focus();
+    heading.current?.focus({ preventScroll: true });
+    // Show the scene from its heading down, not a heading at the foot of a small phone.
+    heading.current?.scrollIntoView?.({ block: "start", behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }, [session]);
 
   function change(next?: Session) {

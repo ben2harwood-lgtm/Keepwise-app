@@ -32,7 +32,6 @@
   font-size: var(--kw-text-small);
 }
 
-.panel,
 .panel :is(button, a, h2, .actions) {
   scroll-margin-block: 5rem var(--kw-space-4);
 }

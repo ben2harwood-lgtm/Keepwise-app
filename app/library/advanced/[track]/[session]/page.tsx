@@ -7,6 +7,7 @@ import { SessionData, summaries } from "../../../../../components/course/Session
 import { SomethingReal } from "../../../../../components/academy/SomethingReal";
 import { PaperActivity } from "../../../../../components/academy/PaperActivity";
 import { advancedCopy, advancedLibraryEnabled, findAdvancedSession, sessionRoute, sessionSteps } from "../../../../../lib/academy/advanced";
+import { academyOpens } from "../../../../../lib/academy/open";
 import styles from "../../../../../components/academy/academy.module.css";
 
 export const dynamic = "force-dynamic";
@@ -27,7 +28,7 @@ export default async function AdvancedSessionPage({ params }: { params: Promise<
   return <MemberFrame title={session.title}>
     <div className={styles.stack}>
       <p className={styles.small} style={{ margin: 0 }}><a href={`/library/advanced/${track.id}`}>{track.name}</a> · about {session.minutes} minutes, then a family action</p>
-      <p className={styles.small} style={{ margin: 0 }}>{advancedCopy.draft}</p>
+      {!academyOpens("/library/advanced") && <p className={styles.small} style={{ margin: 0 }}>{advancedCopy.draft}</p>}
       <p className={styles.lede}>{session.aim}</p>
       <section className={styles.glass} aria-labelledby="facilitator-title">
         <h2 id="facilitator-title" className={styles.h2}>Before you start</h2>

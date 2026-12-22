@@ -14,6 +14,7 @@
 import type { Option, Route, Step } from "../../components/course/types";
 import { isPreviewSite } from "../preview";
 import { isFreeSiteOnly } from "../release";
+import { academyOpens } from "./open";
 import { TEENS } from "../../content/academy-advanced/teens";
 import { AI_AT_WORK } from "../../content/academy-advanced/ai-at-work";
 import { GRANDPARENT } from "../../content/academy-advanced/grandparent";
@@ -73,7 +74,10 @@ export interface AdvancedTrack {
 
 type Env = Record<string, string | undefined>;
 
-export function advancedLibraryEnabled(env: Env = process.env): boolean {
+/** Open when Ben has approved a session (lib/academy/open.ts), or as a draft on a development or test server. */
+export const advancedLibraryEnabled = (env: Env = process.env) => academyOpens("/library/advanced") || draftsShown(env);
+
+function draftsShown(env: Env): boolean {
   return env.ADVANCED_LIBRARY_PREVIEW === "1" &&
     (env.NODE_ENV === "development" || env.NODE_ENV === "test") &&
     !isFreeSiteOnly(env.KEEPWISE_RELEASE) && !isPreviewSite(env.KEEPWISE_PREVIEW);
@@ -83,7 +87,11 @@ export const ADVANCED_TRACKS: readonly AdvancedTrack[] = [TEENS, AI_AT_WORK, GRA
 
 /** The tracks a page may show: none unless the flag is on. */
 export function advancedTracks(env: Env = process.env): readonly AdvancedTrack[] {
-  return advancedLibraryEnabled(env) ? ADVANCED_TRACKS : [];
+  if (draftsShown(env)) return ADVANCED_TRACKS;
+  return ADVANCED_TRACKS.flatMap((track) => {
+    const sessions = track.sessions.filter(({ id }) => academyOpens(`/library/advanced/${track.id}/${id}`));
+    return sessions.length ? [{ ...track, sessions }] : [];
+  });
 }
 
 export const findAdvancedTrack = (id: string, env: Env = process.env) => advancedTracks(env).find((t) => t.id === id) ?? null;

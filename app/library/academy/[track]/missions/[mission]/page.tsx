@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import React from "react";
 import { BeforeYouStart, OfficialHelp, TalkAboutIt } from "../../../../../../components/academy/ItemNotes";
 import styles from "../../../../../../components/academy/academy.module.css";
-import { findMission } from "../../../../../../lib/academy/practice-library";
+import { findItem, openPractice } from "../../../../../../lib/academy/practice-library";
 import { requireLibraryAccess } from "../../../../../../lib/guard";
 import { MemberFrame } from "../../../../../../lib/member/ui";
 
@@ -13,7 +13,7 @@ export const metadata = { title: "Academy mission" };
 export default async function MissionPage({ params }: { params: Promise<{ track: string; mission: string }> }) {
   await requireLibraryAccess();
   const { track, mission } = await params;
-  const item = findMission(track, mission);
+  const item = findItem((await openPractice()).missions, track, mission);
   if (!item) notFound();
   const { steps, expectedOutput, safeStop, privacyBoundary, content } = item.record;
   return <MemberFrame title={item.title}>

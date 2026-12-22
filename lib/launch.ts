@@ -1,3 +1,4 @@
+import { academyOpens } from "./academy/open";
 import { accountPathAllowed } from "./account-release.mjs";
 // One build-time opt-in for the invitation and its exact destination in both releases.
 export const CODE_WORD_SHARE = process.env.NEXT_PUBLIC_CODE_WORD_SHARE === "1";
@@ -46,6 +47,7 @@ export function isLaunchPath(pathname: string): boolean {
   if (/^\/fonts\/[a-z0-9-]+\.woff2$/.test(path)) return true; // Version B type (public/fonts)
   if (/^\/images\/[a-z0-9-]+\/[a-z0-9-]+\.(webp|jpg|png)$/.test(path)) return true; // design pictures (public/images)
   if (!/^\/[a-zA-Z0-9/_-]*$/.test(path)) return false;
+  if (academyOpens(path)) return true; // approved academy pages, one address at a time
   return LAUNCH_PATHS.some((p) =>
     path === p || (!EXACT_ONLY.includes(p) && path.startsWith(`${p}/`)));
 }

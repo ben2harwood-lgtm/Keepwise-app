@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { requireLibraryAccess } from "../../../lib/guard";
 import { MemberFrame } from "../../../lib/member/ui";
 import { advancedCopy, tapTarget, advancedLibraryEnabled, advancedTracks } from "../../../lib/academy/advanced";
+import { academyOpens } from "../../../lib/academy/open";
 import styles from "../../../components/academy/academy.module.css";
 
 export const dynamic = "force-dynamic";
@@ -15,7 +16,7 @@ export default async function AdvancedLibraryPage() {
   await requireLibraryAccess();
   return <MemberFrame title="Advanced library">
     <div className={styles.stack}>
-      <p className={styles.small} style={{ margin: 0 }}>{advancedCopy.draft}</p>
+      {!academyOpens("/library/advanced") && <p className={styles.small} style={{ margin: 0 }}>{advancedCopy.draft}</p>}
       <p className={styles.lede}>{advancedCopy.intro}</p>
       <ul className={styles.grid}>{advancedTracks().map((track) => <li key={track.id}>
         <article className={`${styles.glass} ${styles.card}`}>
