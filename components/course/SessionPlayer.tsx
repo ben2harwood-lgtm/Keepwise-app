@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { useStoreApp } from "../useStoreApp";
+import { COURSE_SESSIONS } from "../../lib/course/sessions";
 import { TELLS } from "./tells";
 import { PRACTICE, SAMPLE } from "./sample";
 import type { MixedReview } from "./mixed-review";
@@ -215,6 +217,8 @@ export function SessionPlayer({
   const [lastCard, setLastCard] = useState<number>();
   const [saveFailed, setSaveFailed] = useState(false);
   const course = routes.length > 1;
+  const inApp = useStoreApp();
+  const session = course && inApp && COURSE_SESSIONS.find(s => s.id === sessionId);
   const offersSample = course && sessionId === "the-voice-and-the-ask";
   const [preferred, setPreferred] = useState<RouteSummary>();
   const [changing, setChanging] = useState(false);
@@ -319,6 +323,21 @@ export function SessionPlayer({
   const paperSection = round ? "#mixed-review" : route === SAMPLE ? "#sample" : "";
   const controls = course && (
     <div className={styles.controls}>
+      {session && (
+        <div className={styles.appProgress}>
+          <a href="/app/learn" aria-label="Back to Learn">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <path d="M15 5l-7 7 7 7" stroke="currentColor" strokeWidth="2" fill="none" />
+            </svg>
+          </a>
+          <div>
+            Session {session.number}{step && steps && ` · Step ${index + 1} of ${steps.length}`}
+            <div className={styles.bar} aria-hidden="true">
+              <span style={{ width: step && steps ? `${(index + 1) / steps.length * 100}%` : "0%" }} />
+            </div>
+          </div>
+        </div>
+      )}
       {route && !inPhone && <button type="button" className={styles.stop} onClick={() => chooseRoute(null)}>Stop</button>}
       <a href="#for-adults">Adult notes</a>
       <a href={paperHref + paperSection}>Paper</a>
@@ -443,7 +462,7 @@ export function SessionPlayer({
       {controls}
       <div className={styles.topline}>
         <p className={styles.progress}>
-          {round?.title ?? route.name} · Step {index + 1} of {total}
+          {round?.title ?? route.name}{!session && ` · Step ${index + 1} of ${total}`}
         </p>
         <div className={styles.tools}>
           {reading.available && (
@@ -478,7 +497,7 @@ export function SessionPlayer({
           )}
         </div>
       </div>
-      {!round && (
+      {!round && !session && (
         <div className={styles.bar} aria-hidden="true">
           <span style={{ width: `${((index + 1) / total) * 100}%` }} />
         </div>
@@ -493,6 +512,7 @@ export function SessionPlayer({
       {!inPhone && reminders.map((message) => <MessageCard key={message.from} message={message} />)}
 
       <StepBody
+        nextLabel={session ? "Next" : "Continue"}
         step={step}
         phone={inPhone ? { reminder: reminders[0], onStop: () => chooseRoute(null) } : undefined}
         picked={picked}
@@ -561,7 +581,9 @@ function StepBody({
   onPick,
   onReveal,
   onNext,
+  nextLabel = "Continue",
 }: {
+  nextLabel?: string;
   step: Step;
   phone?: { reminder?: Message; onStop: () => void };
   picked: Picked;
@@ -589,7 +611,7 @@ function StepBody({
         {step.kind === "read" && (
           <div className={styles.actions}>
             <button type="button" className="button button-primary" onClick={onNext}>
-              Continue
+              {nextLabel}
             </button>
           </div>
         )}
@@ -613,7 +635,7 @@ function StepBody({
         <div className={styles.actions}>
           {revealed ? (
             <button type="button" className="button button-primary" onClick={onNext}>
-              Continue
+              {nextLabel}
             </button>
           ) : (
             <button type="button" className="button button-primary" onClick={onReveal}>
@@ -626,7 +648,7 @@ function StepBody({
   }
 
   if (step.kind === "order" || step.kind === "sort") {
-    return <ArrangeStep step={step} draft={draft} feedback={picked?.option} onNext={onNext}
+    return <ArrangeStep nextLabel={nextLabel} step={step} draft={draft} feedback={picked?.option} onNext={onNext}
       change={next => { onPick(null); onDraft(next); }}
       check={option => onPick({ label: option.label, option })} />;
   }
@@ -716,7 +738,7 @@ function StepBody({
         )}
         {resolved && (
           <button type="button" className="button button-primary" onClick={onNext}>
-            Continue
+            {nextLabel}
           </button>
         )}
       </div>

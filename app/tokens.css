@@ -518,3 +518,91 @@
     --kw-duration-slow: 0ms;
   }
 }
+
+/* Store app and its standalone Learn preview. The preview stays emerald
+   in either scheme. No app aliases on ordinary web pages. */
+:where(html[data-app="1"], html:not([data-app="1"]) .app-learn) {
+  --kw-app-ink: var(--kw-forest-800);
+  --kw-app-brass: var(--kw-brass-400);
+  --kw-app-label: var(--kw-brass-800);
+  --kw-app-paper: var(--kw-sand-100);
+  --kw-app-track: var(--kw-ink-100);
+  --kw-app-dock: var(--kw-header-bg);
+  --kw-app-blur: var(--kw-glass-blur);
+  --kw-app-switch: var(--kw-glass-bg);
+  --kw-app-text: var(--kw-white);
+  --kw-app-accent: var(--kw-brass-400);
+  --kw-app-muted: var(--kw-deep-text-muted);
+  --kw-app-glass: var(--kw-deep-glass-bg);
+  --kw-app-edge: 1px solid var(--kw-deep-glass-border);
+  --kw-app-shadow: var(--kw-deep-glass-highlight), var(--kw-deep-glass-shadow);
+  --kw-app-selected: var(--kw-deep-pill-bg);
+  --kw-app-selected-text: var(--kw-deep-pill-text);
+  --kw-app-card: var(--kw-deep-pill-bg);
+  --kw-app-tint: var(--kw-deep-chip-bg);
+  --kw-app-wash: var(--kw-deep-bg);
+}
+
+@media screen {
+  :root[data-app="1"] {
+    --kw-app-wash: var(--kw-mist-100);
+    --kw-app-card: var(--kw-glass-bg);
+    --kw-app-text: var(--kw-color-text);
+    --kw-app-accent: var(--kw-color-highlight);
+    --kw-app-glass: var(--kw-glass-bg);
+    --kw-app-edge: 1px solid var(--kw-glass-border);
+    --kw-app-shadow: var(--kw-glass-highlight), var(--kw-glass-shadow);
+    --kw-app-muted: var(--kw-ink-500);
+    --kw-app-tint: var(--kw-sage-100);
+    --kw-app-selected: var(--kw-forest-800);
+    --kw-app-selected-text: var(--kw-white);
+    --kw-color-text: var(--kw-forest-800);
+    --kw-color-text-subtle: var(--kw-ink-500);
+    --kw-backdrop: var(--kw-app-wash);
+    --kw-band-bg: var(--kw-deep-glass-bg-strong);
+  }
+}
+
+/* Night Forest keeps the course card light for its ink and brass labels. */
+@media screen and (prefers-color-scheme: dark) {
+  :root[data-app="1"] {
+    --kw-app-wash: var(--kw-deep-bg);
+    --kw-app-card: var(--kw-deep-pill-bg);
+    --kw-app-glass: var(--kw-deep-glass-bg);
+    --kw-app-edge: 1px solid var(--kw-deep-glass-border);
+    --kw-app-muted: var(--kw-deep-text-muted);
+    --kw-app-tint: var(--kw-deep-chip-bg);
+    --kw-app-selected: var(--kw-deep-pill-bg);
+    --kw-app-selected-text: var(--kw-deep-pill-text);
+    --kw-color-bg: var(--kw-deep-base);
+    --kw-color-text-strong: var(--kw-white);
+    --kw-color-text: var(--kw-white);
+    --kw-color-text-muted: var(--kw-deep-text-muted);
+    --kw-color-text-subtle: var(--kw-deep-text-muted);
+    --kw-color-accent: var(--kw-brass-400);
+    --kw-color-link: var(--kw-brass-400);
+  }
+}
+
+/* Change the shared inputs locally so panels, bands and the dock all
+   inherit solid surfaces without changing the website's glass. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root[data-app="1"], html:not([data-app="1"]) .app-learn {
+    --kw-glass-bg: var(--kw-color-surface);
+    --kw-glass-bg-strong: var(--kw-color-surface);
+    --kw-glass-blur: none;
+    --kw-deep-glass-bg: var(--kw-forest-850);
+    --kw-deep-glass-bg-strong: var(--kw-deep-base);
+    --kw-header-bg: var(--kw-deep-base);
+    --kw-deep-pill-bg: var(--kw-white);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root[data-app="1"], html:not([data-app="1"]) .app-learn {
+    --kw-deep-glass-bg: var(--kw-forest-850);
+    --kw-deep-glass-bg-strong: var(--kw-deep-base);
+    --kw-header-bg: var(--kw-deep-base);
+    --kw-deep-pill-bg: var(--kw-white);
+  }
+}

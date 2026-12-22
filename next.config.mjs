@@ -82,6 +82,7 @@ const baseConfig = {
     // Derived from signed register entries only. Never read a deployment override or ship the register.
     KEEPWISE_DASHBOARD_COPY: dashboardApprovals(),
     KEEPWISE_PWA: process.env.KEEPWISE_PWA ?? "",
+    KEEPWISE_APP_OFFLINE: process.env.KEEPWISE_APP_OFFLINE ?? "",
     KEEPWISE_SEARCH_LIVE: process.env.KEEPWISE_SEARCH_LIVE ?? "",
     KEEPWISE_DELETION_ROLLBACK: process.env.KEEPWISE_DELETION_ROLLBACK ?? "",
     KEEPWISE_RELEASE: release, KEEPWISE_STUDY: study, KEEPWISE_PREVIEW: preview,
@@ -89,6 +90,8 @@ const baseConfig = {
     ...(launchAll ? {} : { LAUNCH_ALL: "" }),
   },
   transpilePackages: ["next-mdx-remote"],
+  // Screenshot reading (Check Anything) runs only in the browser: keep the OCR engine out of the server worker bundle.
+  turbopack: { resolveAlias: { "tesseract.js": { browser: "tesseract.js", default: "./features/check-anything/ui/no-ocr-on-server.js" } } },
   // Next 16 no longer runs ESLint during `next build`; lint stays advisory.
 };
 
