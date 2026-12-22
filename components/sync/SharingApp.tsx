@@ -272,13 +272,14 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
       </section>}
       {detailsHeld && <section className={`${styles.glass} ${styles.tinted}`} aria-labelledby="details-h">
         <h2 id="details-h" className={styles.h2}>New child details on your plan</h2>
-        <p>The list of what other adults see has changed since this browser started sharing. This browser won’t send new or changed child details until you agree. If you agree, every approved adult will see all of these:</p>
+        <p>The list of what other adults see has changed since this browser started sharing. This browser won’t send any of the new or changed child details below until you agree. If you agree, every approved adult will see all of these:</p>
         <ul className={styles.points}><li>{CHILD_DETAILS}</li></ul>
         <p className={styles.small}>If you’d rather not share the school rules, spending rules or two-homes choices, set them back to “Not answered yet” or “One home” on the Household page.</p>
         <div className={styles.actions}>
           <button type="button" className={button(true)} disabled={busy} onClick={() => act(async () => {
-            await agreeToNewDetails(schema);
-          }, "The new details are now on the shared plan.")}>Share these details</button>
+            // Removed or stopped meanwhile: nothing was sent, and the page below shows what happened instead.
+            if ((await agreeToNewDetails(schema)).kind === "synced") setMessage("The new details are now on the shared plan.");
+          })}>Share these details</button>
         </div>
       </section>}
       {recoveryCode && <section className={`${styles.glass} ${styles.tinted}`} aria-labelledby="rc-h">
@@ -424,7 +425,7 @@ function QrCode({ text }: { text: string }) {
 function RestoreForm({ busy, onRestore }: { busy: boolean; onRestore: (code: string) => void }) {
   const [code, setCode] = useState("");
   return <form onSubmit={(event) => { event.preventDefault(); onRestore(code); }}>
-    <p className={styles.small}>Sign in with the same account first. This adds this browser to your household, and it shows in the list for every adult.</p>
+    <p className={styles.small}>Sign in with the same account first. This adds this browser to your household, and it shows in the list for every adult. The household’s plan then replaces any household plan in this browser. <a href="/library/household">Download a copy first</a> if you want to keep yours.</p>
     <label htmlFor="rc">Recovery code</label>
     <input id="rc" className={styles.input} autoComplete="off" spellCheck={false} value={code} onChange={(event) => setCode(event.target.value)} />
     <div className={styles.actions}><button type="submit" className={`button button-secondary ${styles.button}`} disabled={busy || code.length < 20}>Use recovery code</button></div>

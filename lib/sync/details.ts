@@ -22,7 +22,9 @@ const value = (person: Person | undefined, field: (typeof NEW_CHILD_DETAILS)[num
 
 /** True when `next` adds or changes a child detail that `shared` (the household's copy, or nothing) doesn't hold. Removing one isn't. */
 export function addsNewDetails(next: StoredMap, shared: StoredMap | null): boolean {
+  // Only children: an adult's phone replacement date isn't on the "For each child" line, and is sent as before.
   return next.people.some((person) => {
+    if (person.role !== "child") return false;
     const before = shared?.people.find((other) => same(person, other));
     return NEW_CHILD_DETAILS.some((field) => person[field] !== undefined && value(person, field) !== value(before, field));
   });

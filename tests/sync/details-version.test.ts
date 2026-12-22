@@ -9,7 +9,9 @@ import { expect, it } from "vitest";
 import { DETAILS_VERSION, NEW_CHILD_DETAILS } from "../../lib/sync/details";
 
 const PINNED: Record<number, string> = {
-  1: "504ac9925d49306c25fac895368e65cd6c50e4a5602d29455737ad2399b705e6",
+  // Version 1 has never been served (sharing opens only once the notice wording is approved), so it was re-pinned
+  // when CLM-7829 was corrected before release (22 Dec 2026). After release, raise the version instead.
+  1: "bb22878b7ff14f4fcd72f8d87112b6154476b0e402420e14d1c6b249a177b624",
 };
 
 it("pins each details version to its wording and fields", () => {

@@ -36449,7 +36449,7 @@
     },
     {
       "id": "CLM-7829",
-      "wording": "The list of what other adults see has changed since this browser started sharing. This browser won’t send new or changed child details until you agree. If you agree, every approved adult will see all of these:",
+      "wording": "The list of what other adults see has changed since this browser started sharing. This browser won’t send any of the new or changed child details below until you agree. If you agree, every approved adult will see all of these:",
       "sources": [
         "components/sync/SharingApp.tsx"
       ],
@@ -36507,6 +36507,22 @@
       "kind": "privacy",
       "evidence": "lib/sync/details.ts, lib/sync/client.ts (new_details hold), lib/household/approval.mjs (notice group opens the notice lines and the wave 3 features together); tests/sync/new-details.test.ts, tests/household/dashboard-release.test.tsx. Checked against the code: /mnt/project-files/dashboard/wording/data-table-v2.md.",
       "scope": "Privacy notice and sharing screens for the member tools and the newer child details on the household map. Shown only when every row in the notice group is approved.",
+      "owner": "KW-352/notice",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-3851",
+      "wording": "The household’s plan then replaces any household plan in this browser.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/sync/client.ts restoreWithCode (base: null, so the first sync takes the household's plan in place of this browser's); tests/sync/details-states.test.ts.",
+      "scope": "Recovery-code form on the sharing screen. Shown only once sharing is open, which needs every row in the notice group approved.",
       "owner": "KW-352/notice",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."

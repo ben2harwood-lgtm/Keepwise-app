@@ -588,6 +588,9 @@ export const detailsListed = () => approved("notice");
 export async function detailsWaiting(schema: MemberSchema): Promise<boolean> {
   const me = await loadDevice();
   if (!me || (me.details ?? 0) >= DETAILS_VERSION || me.cleared) return false;
+  // Before the household's plan has first come in (just joined or restored), the first sync replaces this browser's
+  // plan and sends nothing from it: there is nothing to agree to yet, so never ask then.
+  if (!me.key || me.base === null || firstDownloadPending(me)) return false;
   const local = readLocal(schema);
   return !!local && addsNewDetails(local.map, me.base?.map ?? null);
 }
@@ -1162,7 +1165,9 @@ export async function restoreWithCode(code: string): Promise<void> {
       epoch: found.epoch, wrapped, base: found.version, ...sealed, proof });
     if (!result.ok) throw new SyncProblem("busy");
     me = { household: found.household, device, privateKey: keys.privateKey, publicKey: keys.publicKey, epoch: found.epoch,
-      version: result.version!, base: null, key, fp: await keyFingerprint(raw, found.household, found.epoch), viewer: null, viewerChosen: false };
+      version: result.version!, base: null, key, fp: await keyFingerprint(raw, found.household, found.epoch), viewer: null, viewerChosen: false,
+      // The restore form sits under the list of what is shared, as the start screen does.
+      ...(detailsListed() && { details: DETAILS_VERSION }) };
     await saveEnrolment(me, start);
   } finally { forget(raw); }
   // If someone left since the last key change, change it now, before this browser does anything else.
