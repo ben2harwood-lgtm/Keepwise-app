@@ -44029,6 +44029,191 @@
       "owner": "Team 13 Store apps",
       "status": "pending-ben",
       "withdrawWhen": "The course no longer has 10 sessions, or the resume card is removed."
+    },
+    {
+      "id": "CLM-413-001",
+      "wording": "Membership is not on sale yet, so there is nothing to cancel or refund. The cancellation and refund terms will be on this page before membership can be bought.",
+      "sources": [
+        "app/terms/page.tsx"
+      ],
+      "surfaces": [
+        "/terms"
+      ],
+      "kind": "boundary",
+      "evidence": "Shown only while membership is proposed and SUBSCRIPTION_BILLING_READY is false. Outside check of this legal wording still due before merge. Ben approved these words on 22 Dec 2026 (membership wording card, line 1).",
+      "scope": "Under the heading “Cancelling and refunds”.",
+      "owner": "KW-MEMBERSHIP",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "Membership can be bought."
+    },
+    {
+      "id": "CLM-413-002",
+      "wording": "Don&apos;t use the examples on this page as your own word.",
+      "sources": [
+        "components/free-tools/CodeWordBuilder.tsx"
+      ],
+      "surfaces": [
+        "/code-word"
+      ],
+      "kind": "sources",
+      "evidence": "KeepWise’s own advice: a word printed on a public page can be guessed. Ben approved these words on 22 Dec 2026 (membership wording card, line 2).",
+      "scope": "Tip in the code word builder.",
+      "owner": "KW-MEMBERSHIP",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The examples or the wording change."
+    },
+    {
+      "id": "CLM-413-003",
+      "wording": "Our word is banjo tractor, OK?",
+      "sources": [
+        "app/code-word/page.tsx"
+      ],
+      "surfaces": [
+        "/code-word"
+      ],
+      "kind": "boundary",
+      "evidence": "Fictional scam call. The words differ from the good example on the same page. Ben approved these words on 22 Dec 2026 (membership wording card, line 3).",
+      "scope": "Worked example only.",
+      "owner": "KW-MEMBERSHIP",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The example changes."
+    },
+    {
+      "id": "CLM-413-004",
+      "wording": "Who do you call if you can&apos;t reach them? (optional)",
+      "sources": [
+        "components/free-tools/CodeWordBuilder.tsx"
+      ],
+      "surfaces": [
+        "/code-word"
+      ],
+      "kind": "boundary",
+      "evidence": "Label for an optional field. Ben approved these words on 22 Dec 2026 (membership wording card, line 4).",
+      "scope": "The code word builder.",
+      "owner": "KW-MEMBERSHIP",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The field or wording changes."
+    },
+    {
+      "id": "CLM-413-005",
+      "wording": "You're offline. Your answers are still here. When you're back online, tap the last button again to see your plan.",
+      "sources": [
+        "components/OfflineNote.tsx"
+      ],
+      "surfaces": [
+        "/start"
+      ],
+      "kind": "access",
+      "evidence": "FirstPhoneQuestions stays on the page while navigator.onLine is false. Ben approved these words on 22 Dec 2026 (membership wording card, line 5).",
+      "scope": "First-phone questions while offline.",
+      "owner": "KW-MEMBERSHIP",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The offline behaviour changes."
+    },
+    {
+      "id": "CLM-413-006",
+      "wording": "You're offline. Your plan stays on this screen: don't reload or close this tab until you're back online.",
+      "sources": [
+        "components/OfflineNote.tsx"
+      ],
+      "surfaces": [
+        "/plan"
+      ],
+      "kind": "access",
+      "evidence": "There is no offline copy of /plan, so a reload shows the browser’s own error page. Ben approved these words on 22 Dec 2026 (membership wording card, line 6).",
+      "scope": "First-phone plan while offline.",
+      "owner": "KW-MEMBERSHIP",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The plan can be opened offline."
+    },
+    {
+      "id": "CLM-413-007",
+      "wording": "For the full set-up, read",
+      "lines": [
+        "our guide to a first Android phone",
+        "our first iPhone guide if your child has an iPhone"
+      ],
+      "sources": [
+        "app/sample/page.tsx"
+      ],
+      "surfaces": [
+        "/sample"
+      ],
+      "kind": "sources",
+      "evidence": "The page joins the parts into the approved line: “For the full set-up, read our guide to a first Android phone or our first iPhone guide if your child has an iPhone.” Each link shows only while its page is served. Ben approved these words on 22 Dec 2026 (membership wording card, line 7).",
+      "scope": "Sample plan, pointer to the two free set-up guides.",
+      "owner": "KW-MEMBERSHIP",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "Either guide closes or the wording changes."
+    },
+    {
+      "id": "CLM-413-008",
+      "wording": "Six moments that turn worry into a family routine.",
+      "sources": [
+        "components/marketing/Sections.tsx"
+      ],
+      "surfaces": [
+        "/what-you-get",
+        "/how-it-works"
+      ],
+      "kind": "access",
+      "evidence": "Counts MOMENTS in components/marketing/product.ts, which no longer lists Check a message. Ben approved these words on 22 Dec 2026 (membership wording card, line 10).",
+      "scope": "Heading shown only when all six are listed. Not on the home page.",
+      "owner": "KW-MEMBERSHIP",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The number of moments changes."
+    },
+    {
+      "id": "CLM-413-009",
+      "wording": "How we check our advice",
+      "sources": [
+        "components/SiteFooter.tsx"
+      ],
+      "surfaces": [
+        "footer"
+      ],
+      "kind": "sources",
+      "evidence": "Names the link to /trust, shown only where that page is served. Ben approved these words on 22 Dec 2026 (membership wording card, line 11).",
+      "scope": "Footer of every page except the home page.",
+      "owner": "KW-MEMBERSHIP",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The trust page closes or the wording changes."
+    },
+    {
+      "id": "CLM-413-010",
+      "wording": "Skip to main content",
+      "sources": [
+        "components/SkipLink.tsx"
+      ],
+      "surfaces": [
+        "every page"
+      ],
+      "kind": "access",
+      "evidence": "The link moves the keyboard to the page’s main content (tests/redteam-copy.test.tsx). Ben approved these words on 22 Dec 2026 (membership wording card, line 12).",
+      "scope": "Hidden until a keyboard or screen-reader user reaches it.",
+      "owner": "KW-MEMBERSHIP",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The link is removed."
     }
   ]
 }
