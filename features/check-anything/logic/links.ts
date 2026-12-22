@@ -199,10 +199,10 @@ export function findLinks(text: string): { start: number; end: number; text: str
       const rest = text.slice(start + value.length);
       // A dotted word or an escaped host label ("%2eevil%2eexample") can continue a host before its path.
       const hostOnly = !/[/?#]/.test(value.replace(/^https?:\/\//i, ""));
-      const continuation = hostOnly ? String.raw`|[\p{L}\p{N}][\p{L}\p{N}-]*\.[\p{L}\p{N}]|[\p{L}\p{N}.@-]*%[\da-fA-F]{2}` : "";
+      const continuation = hostOnly ? String.raw`|[\p{L}\p{N}][\p{L}\p{N}-]*[.\u3002\uff0e\uff61][\p{L}\p{N}]|[\p{L}\p{N}.@-]*%[\da-fA-F]{2}` : "";
       // Full-width dots and "_" join a host too ("https://paypal.com\t_evil.example"; Neon review, PR 312 finding 3), and so
-      // does any run of "-" or "_" before a dotted host ("\t---evil.example", "\t-.evil.example").
-      const breaks = new RegExp(`^[\\t\\r\\n]+(?=[.\\-_\u3002\uff0e\uff61][\\p{L}\\p{N}]|[\\-_]+[.\u3002\uff0e\uff61][\\p{L}\\p{N}]|[\\-_]{2,}[\\p{L}\\p{N}][^\\s<>"'()]*\\.[\\p{L}\\p{N}]|@[\\p{L}\\p{N}]|:[^\\s<>"'()/?#@]*@${continuation})`, "u").exec(rest)?.[0];
+      // does any run of "-" or "_" beside a dot of any kind ("\t---evil.example", "\t-.evil.example", "\t._evil.example").
+      const breaks = new RegExp(`^[\\t\\r\\n]+(?=[.\\-_\u3002\uff0e\uff61][\\p{L}\\p{N}]|[\\-_]*[.\u3002\uff0e\uff61][\\-_]*[\\p{L}\\p{N}]|[\\-_]{2,}[\\p{L}\\p{N}][^\\s<>"'()]*[.\u3002\uff0e\uff61][\\p{L}\\p{N}]|@[\\p{L}\\p{N}]|:[^\\s<>"'()/?#@]*@${continuation})`, "u").exec(rest)?.[0];
       const seg = breaks ? /^[^\s<>"'()]+/u.exec(rest.slice(breaks.length))?.[0] : undefined;
       if (!breaks || !seg) break;
       // A new line that starts with a time or number ("10.30am"), an abbreviation ("e.g.") or an address of its own
@@ -283,27 +283,36 @@ const HAND_ON = /[?&#](?:u|q|url|uri|redirect|redirect_uri|redirect_url|return|r
  * (Neon re-confirm, PR 312 finding 3).
  */
 function handsOnElsewhere(host: string, address: string, depth = 0): boolean {
-  for (const handOn of address.matchAll(new RegExp(HAND_ON.source, "gi"))) {
-    const decoded = safeDecode(handOn[1]);
-    let other = "";
-    try { other = new URL(decoded.replace(/^\/\//, "https://")).hostname.toLowerCase().replace(/\.$/, ""); } catch { other = "?"; }
-    if (!sameOrganisation(host, other)) return true;
-    if (new RegExp(HAND_ON.source, "i").test(decoded) && (depth >= 3 || handsOnElsewhere(host, decoded, depth + 1))) return true;
-  }
-  // A same-site path ("continue=%2Furl%3Fq%3Dhttps%3A%2F%2Fevil.example") stays on the site but can hand on again.
-  // Only the hand-on nested inside it counts; a plain path ("next=%2Faccount") stays calm (Neon review, PR 312).
-  for (const handOn of address.matchAll(new RegExp(ROOT_HAND_ON.source, "gi"))) {
-    const decoded = safeDecode(handOn[1]);
-    if (new RegExp(HAND_ON.source, "i").test(decoded) && (depth >= 3 || handsOnElsewhere(host, decoded, depth + 1))) return true;
+  const values = [
+    ...[...address.matchAll(new RegExp(HAND_ON.source, "gi"))].map((handOn) => ({ value: handOn[1], path: false })),
+    // A same-site path ("continue=%2Furl%3Fq%3Dhttps%3A%2F%2Fevil.example") stays on the site but can hand on again.
+    // Only a hand-on inside it, or a value that decodes to "//host", counts; "next=%2Faccount" stays calm (Neon reviews, PR 312).
+    ...[...address.matchAll(new RegExp(ROOT_HAND_ON.source, "gi"))].map((handOn) => ({ value: handOn[1], path: true })),
+  ];
+  for (const { value, path } of values) {
+    const decoded = safeDecode(value);
+    if (!path || decoded.startsWith("//")) {
+      let other = "";
+      try { other = new URL(decoded.replace(/^\/\//, "https://")).hostname.toLowerCase().replace(/\.$/, ""); } catch { other = "?"; }
+      if (!sameOrganisation(host, other)) return true;
+    }
+    // Chains of either kind are followed: absolute into same-site path, path into path, and so on.
+    const nested = new RegExp(HAND_ON.source, "i").test(decoded) || new RegExp(ROOT_HAND_ON.source, "i").test(decoded);
+    if (nested && (depth >= 3 || handsOnElsewhere(host, decoded, depth + 1))) return true;
   }
   return false;
 }
 const ROOT_HAND_ON = /[?&#](?:u|q|url|uri|redirect|redirect_uri|redirect_url|return|returnurl|return_to|next|continue|dest|destination|target|goto|link|to)=((?:\/(?!\/)|%2f(?!%2f))[^&#\s]*)/gi;
 
 // A stray "%" ("100%off") makes strict decoding throw; servers still decode the valid escapes around it, so do the same.
+// A run with an invalid byte ("%3D%FF%26") is decoded leniently, so its "=" and "&" still show (Neon review, PR 312).
 function safeDecode(value: string): string {
   try { return decodeURIComponent(value); } catch {
-    return value.replace(/(?:%[0-9a-fA-F]{2})+/g, (run) => { try { return decodeURIComponent(run); } catch { return run; } });
+    return value.replace(/(?:%[0-9a-fA-F]{2})+/g, (run) => {
+      try { return decodeURIComponent(run); } catch {
+        return new TextDecoder().decode(Uint8Array.from(run.match(/[0-9a-fA-F]{2}/g) ?? [], (hex) => parseInt(hex, 16)));
+      }
+    });
   }
 }
 /** The registered domain, e.g. "google.com" for accounts.google.com, "nhs.uk" stays with its own label ("www.nhs.uk"). */

@@ -176,9 +176,9 @@ function everydayApproach(text: string, start: number, matched: string): boolean
 // "Your appointment is Tue at 2pm. Call us to cancel if you can't attend" and a bank's "if you didn't authorise this,
 // call the number on the back of your card" are the genuine calls, not a call-back lure (Neon review, PR 312 finding 8).
 // Never when the message gives a number of its own to call (Neon re-confirm, PR 312 finding 1).
-// Any country code, "+44 (0) 330 …", "(020) 7946 0123" and "0330.123.4567" too; eight digits after the 0 keep dates
-// ("02.03.2026") out (Neon review, PR 312).
-const SUPPLIED_NUMBER = /(?:\+\s?\d{1,3}(?:[\s.-]*\(0\))?|(?<![\d£$€.,(])\(?\s?0)(?:[\s().-]*\d){8,}/;
+// Any country code, "+44 (0) 330 …", "(020) 7946 0123" and "0330.123.4567" too, on one line; a date ("02.03.2026 14:30")
+// is never a number (Neon reviews, PR 312).
+const SUPPLIED_NUMBER = /(?:\+[ \t\u00a0]?\d{1,3}(?:[ \t\u00a0.-]*\(0\))?|(?<![\d£$€.,(\/-])\(?[ \t\u00a0]?0(?!\d[.\/-]\d{2}[.\/-](?:19|20)\d{2}\b))(?:[ \t\u00a0().-]*\d){8,}/;
 const NUMBER_YOU_HAVE = /\bnumber on the back of your card\b|\bnumber (?:you|you'?ve) (?:already )?(?:know|trust|have)\b/i;
 const APPOINTMENT = /\b(?:appointment|booking|reservation)\b/i;
 const CANCEL_OR_MOVE = /\b(?:cancel|reschedule|re-?book|re-?arrange|can'?t (?:attend|make it|come))\b/i;
@@ -278,8 +278,9 @@ export function findSignals(input: string): Signal[] {
       // "enter the code printed on the proof card" is a code already in your hands, not one you were sent. Only when you
       // type it in yourself: "send me the code shown on the back of the card" hands it over (Neon review, PR 312 finding 6).
       if (id === "asks-for-code" && /^(?:enter|type|use|input|key in)\b/i.test(match[0]) && /\b(?:printed|written|shown) on (?:the |your |a )?(?:proof|card|voucher|ticket|leaflet|letter|label|back|bottom|box)/i.test(sentenceAround(text, start))
-        // A bank card's security code is never one of these, Visa or Mastercard included (Neon reviews of PR 312, finding 6).
-        && !/\b(?:security (?:code|number)|cvv|cvc|cv2|(?:3|three)[- ]digit|(?:bank|debit|credit|payment) card|back of (?:the |your |a )?(?:bank |debit |credit |payment |visa |mastercard |master card |amex |american express |maestro )?card)\b/i.test(sentenceAround(text, start))) {
+        // A bank card's security code is never one of these, any brand or bank included; only plainly non-payment cards
+        // (proof, photo, school, library, membership, loyalty) stay exempt (Neon reviews of PR 312, finding 6).
+        && !/\b(?:security (?:code|number)|cvv|cvc|cv2|(?:3|three)[- ]digit|(?:bank|debit|credit|payment) card|(?:visa|master ?card|amex|american express|maestro)\b|back of (?:the |your |a )?(?:(?!(?:proof|photo|school|library|membership|loyalty)\b)[a-z]+ ){0,2}card)\b/i.test(sentenceAround(text, start))) {
         scan.lastIndex = start + 1;
         continue;
       }

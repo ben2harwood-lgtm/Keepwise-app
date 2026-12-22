@@ -277,3 +277,62 @@ describe("Neon review of 2e65c34a (PR 312)", () => {
     expect(shipped(text)).toBe("check-first");
   });
 });
+
+// Neon's review of f5d3522f (22 Dec): its own probes, each one a miss on that commit.
+describe("Neon review of f5d3522f (PR 312)", () => {
+  it.each([
+    ["1. an invalid byte beside escaped delimiters", "https://www.google.com/ServiceLogin?continue=%2Furl%3Ffoo%3D%FF%26q%3Dhttps%3A%2F%2Fevil-login.top"],
+    ["1. an invalid byte beside escaped delimiters", "https://www.google.com/ServiceLogin?continue=%2Furl%3Ffoo%3D%80%26q%3Dhttps%3A%2F%2Fevil-login.top"],
+    ["2. absolute into a same-site path", "https://accounts.google.com/ServiceLogin?continue=https%3A%2F%2Fwww.google.com%2FServiceLogin%3Fcontinue%3D%252Furl%253Fq%253Dhttps%253A%252F%252Fevil-login.top"],
+    ["2. path into path", "https://www.google.com/ServiceLogin?continue=%2FServiceLogin%3Fcontinue%3D%252Furl%253Fq%253Dhttps%253A%252F%252Fevil-login.top"],
+    ["2. mixed-escape //host", "https://www.google.com/ServiceLogin?continue=%2f/evil-login.top"],
+    ["2. mixed-escape //host", "https://www.google.com/ServiceLogin?continue=/%2fevil-login.top"],
+  ])("%s: %s", (_finding, address) => {
+    expect(checkLink(address)?.findings).toContain("redirects-elsewhere");
+  });
+
+  it.each([
+    "https://www.google.com/ServiceLogin?continue=%2Fb%3Fnext%3D%252Faccount",
+    "https://www.google.com/ServiceLogin?continue=%2f/www.google.com/account",
+  ])("2. a nested same-site path stays calm: %s", (address) => {
+    expect(checkLink(address)?.findings ?? []).not.toContain("redirects-elsewhere");
+  });
+
+  it.each([
+    "https://paypal.com\t---evil\uff0eexample",
+    "https://paypal.com\t._evil.example",
+    "https://paypal.com\t.-evil.example",
+    "https://paypal.com\t-.-evil.example",
+  ])("3. joiners and dots of any kind continue the host: %j", (text) => {
+    expect(findLinks(text).map((l) => l.text)).toEqual([text]);
+    expect(rules(text)).toBe("check-first");
+  });
+
+  it.each([
+    "Enter the code printed on the back of your Mastercard",
+    "Enter the code printed on the back of your Visa",
+    "Enter the code printed on the back of your Amex",
+    "Enter the code printed on the back of your Barclays card",
+    "Enter the code printed on the back of your Monzo card",
+    "Enter the code printed on the back of your new card",
+    "Enter the code printed on the back of your gift card",
+  ])("4. a payment card's code by any name: %s", (text) => {
+    expect(rules(text)).toBe("check-first");
+    expect(shipped(text)).toBe("check-first");
+  });
+
+  it.each([
+    "Enter the code printed on the back of your library card",
+    "Enter the code printed on the back of your membership card",
+    "Enter the code printed on the back of your proof card",
+  ])("4. a non-payment card stays calm: %s", (text) => {
+    expect(rules(text)).not.toBe("check-first");
+  });
+
+  it.each([
+    "Barclays: £120 spent at Argos on 02.03.2026 14:30. If you didn't authorise this, call the number on the back of your card.",
+    "Barclays: £120 spent at Argos on 01-05-2026 09:15. If you didn't authorise this, call the number on the back of your card.",
+  ])("5. a date and time is not a number to call: %s", (text) => {
+    expect(rules(text)).not.toBe("check-first");
+  });
+});
