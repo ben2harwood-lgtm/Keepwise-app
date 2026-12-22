@@ -47,17 +47,32 @@ function productClaims(route, copy) {
   return problems;
 }
 
+// The register's extra lines, normalised once per register: the course alone holds thousands.
+const preparedCache = new WeakMap();
+function prepared(claims) {
+  let found = preparedCache.get(claims);
+  if (found) return found;
+  const lines = new WeakMap();
+  // A claim can hold more wording than its own line. Shorter parts are pieces of a sentence that turn up in other copy.
+  const more = (claim) => {
+    if (!lines.has(claim)) lines.set(claim, [claim.lines, claim.fixedParts, claim.scenes].flatMap((list) => list ?? [])
+      .map((line) => normalise(visibleText(line))).filter((line) => line.split(" ").length >= 5));
+    return lines.get(claim);
+  };
+  const approved = claims.filter((claim) => claim.status === "approved")
+    .flatMap((claim) => [normalise(visibleText(claim.wording)), ...more(claim)]).join("\n");
+  found = { more, approved };
+  preparedCache.set(claims, found);
+  return found;
+}
+
 export function checkRenderedClaims(route, copy, claims) {
   const text = normalise(copy);
   if (!text) return [`${route}: empty rendered page`];
   const problems = productClaims(route, copy);
   const spans = [];
   const { pathname } = new URL(route, "http://localhost");
-  // A claim can hold more wording than its own line. Shorter parts are pieces of a sentence that turn up in other copy.
-  const more = (claim) => [claim.lines, claim.fixedParts, claim.scenes].flatMap((list) => list ?? [])
-    .map((line) => normalise(visibleText(line))).filter((line) => line.split(" ").length >= 5);
-  const approved = claims.filter((claim) => claim.status === "approved")
-    .flatMap((claim) => [normalise(visibleText(claim.wording)), ...more(claim)]).join("\n");
+  const { more, approved } = prepared(claims);
   for (const claim of claims) {
     if (claim.status !== "approved") {
       for (const line of more(claim)) {

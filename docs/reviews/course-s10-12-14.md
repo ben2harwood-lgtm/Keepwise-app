@@ -57,7 +57,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-011 approved for course 12-14: If it matches our plan and needs nothing private
 - CLM-349-011 approved for course 12-14: Read back your routines
 - CLM-349-011 approved for course 12-14: Leave private details out. You can pass.
-- CLM-349-011 approved for course 12-14: Our family plan
 - CLM-349-011 approved for course 12-14: Update your Family AI & Trust Pact together, and choose a date to look at it again: in three months, or at the next birthday or new device.
 - CLM-349-011 approved for course 12-14: Pick a day about four weeks from now. Try a new made-up message and decide what to do first. Use your notes. Say it, point, write or pass. Write the day on paper.
 - CLM-349-011 approved for course 12-14: If you're keeping track on this device, mark this session finished below. The certificate appears on the course page once all ten are marked. Or tick it off on your paper record.
@@ -216,3 +215,4 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-011 approved for course 12-14: say "can't tell yet" and look for who had it first.
 - CLM-349-011 approved for course 12-14: If a message asks me to pay, tap a link or give a code
 - CLM-349-011 approved for course 12-14: Read the routines you said, one after another. The young person goes first. Change any of them.
+- CLM-349-030 approved for course 12-14: Our family plan

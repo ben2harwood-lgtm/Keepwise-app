@@ -158,6 +158,7 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-004 approved for course adults: A post
 - CLM-349-007 approved for course adults: Sports day
 - CLM-349-007 approved for course adults: Clue card
+- CLM-349-008 approved for course adults: Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Use a pretend post from this round. Find the earliest copy you can verify. If the trail runs out, say what you still don’t know and leave it unshared. Try a different made-up case before looking at the answer.
 - CLM-349-008 approved for course adults: Last time we saw a picture. What could we tell about it? Why?
 - CLM-349-008 approved for course adults: Grown-up: if they can’t remember, say "Here’s a clue: we didn’t pass it on."
 - CLM-349-008 approved for course adults: Example: "We held it and asked who shared it first."
@@ -315,7 +316,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-008 approved for course adults: Example: "If something surprising comes, then I check when it first appeared before I share it."
 - CLM-349-008 approved for course adults: Trace it back before sharing it on
 - CLM-349-008 approved for course adults: Before I share something surprising, I check when it first appeared.
-- CLM-349-008 approved for course adults: Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Use a pretend post from this round. Find the earliest copy you can verify. If the trail runs out, say what you still don’t know and leave it unshared. Try a different made-up case before looking at the answer.
 - CLM-349-008 approved for course adults: In a week, try your if-then plan on a new made-up message. Use your notes. Say it, point, write or pass.
 - CLM-349-008 approved for course adults: Last time we saw a picture. How did you decide what to believe? Why?
 - CLM-349-008 approved for course adults: Example: "Where it came from. Who made it, and when."

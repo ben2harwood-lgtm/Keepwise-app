@@ -64,6 +64,7 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-005 approved for course adults: Last time
 - CLM-349-005 approved for course adults: You hear a second opinion.
 - CLM-349-005 approved for course adults: Check with the person responsible.
+- CLM-349-006 approved for course adults: My rule: for coursework I ask my teacher which awarding body and rules cover the task. Where JCQ rules apply, I submit only my own work. For allowed use, I hand in the tool name, date, prompts and replies in a fixed form such as screenshots, explain how I used them, and include my original if AI changed my work. I identify any AI text I used directly, and check and cite the original sources myself.
 - CLM-349-006 approved for course adults: Last time you had an AI prompt. What did you leave out? Why?
 - CLM-349-006 approved for course adults: Example: "Where I live stays out, because the app could pass it on."
 - CLM-349-006 approved for course adults: From session 3: A post gives a link as its proof. What do you do? Try first, or pass.
@@ -451,6 +452,5 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-006 approved for course adults: Example: "For my history coursework, may I use AI to suggest sources?"
 - CLM-349-006 approved for course adults: Plan: "If a coursework task doesn't mention AI, then I ask the teacher before I use it."
 - CLM-349-006 approved for course adults: Before using AI on coursework
-- CLM-349-006 approved for course adults: My rule: for coursework I ask my teacher which awarding body and rules cover the task. Where JCQ rules apply, I submit only my own work. For allowed use, I hand in the tool name, date, prompts and replies in a fixed form such as screenshots, explain how I used them, and include my original if AI changed my work. I identify any AI text I used directly, and check and cite the original sources myself.
 - CLM-349-006 approved for course adults: For Qualifications Scotland assessments, check your subject rules first. Tell your teacher about any permitted AI use and explain how you used it. Check the answer for mistakes and bias. Use reliable published sources. Don’t list the chatbot as a source.
 - CLM-349-006 approved for course adults: If a coursework task doesn't mention AI, then I ask the teacher before I use it.

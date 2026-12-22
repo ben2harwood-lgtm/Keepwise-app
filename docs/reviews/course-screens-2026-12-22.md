@@ -13,7 +13,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-2627 approved for course 8-11, 12-14, 15-18, adults: Start part two
 - CLM-3007 approved for course 8-11, 12-14, 15-18, adults: More on what to do now, including pressure or threats:
 - CLM-2921 approved for course 8-11, 12-14, 15-18, adults: Start part two
-- CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: The voice and the ask
 - CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: Session 1 of 10 · With an adult
 - CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: What if a message sounded like someone you love?
 - CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: Adult notes
@@ -24,7 +23,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: Let the youngest player choose first, then talk it through together. You can switch routes at any time.
 - CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: Before you start:
 - CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: any of you can skip a step or stop at any time. Every message is made up. If they get stuck, ask what changed. Offer to show one example, take a break or stop.
-- CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: What happened?
 - CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: More steps
 - CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: if a child tells you something worrying, stop the activity and say, “Thank you for telling me. I’m listening. You did the right thing.”
 - CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: Read together
@@ -76,9 +74,7 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: Young player, lead the case. Adult, wait for the question after the first check. Two sittings, with a break halfway. You can stop after any step.
 - CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: Hard cases
 - CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: Ages 15 to 18
-- CLM-349-003 approved for course 8-11, 12-14, 15-18, adults: AI, Fakes & What to Trust
 - CLM-349-003 approved for course 8-11, 12-14, 15-18, adults: · session 2 of 10
-- CLM-349-003 approved for course 8-11, 12-14, 15-18, adults: AI writes, it doesn't know
 - CLM-349-003 approved for course 8-11, 12-14, 15-18, adults: Let the youngest player choose first. Give them time to decide before you talk it through together.
 - CLM-349-003 approved for course 8-11, 12-14, 15-18, adults: Ages 8 to 18, with an adult
 - CLM-349-003 approved for course 8-11, 12-14, 15-18, adults: This exercise doesn't save or send your answers
@@ -122,11 +118,8 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-004 approved for course 8-11, 12-14, 15-18, adults: Read out the code before it goes
 - CLM-349-004 approved for course 8-11, 12-14, 15-18, adults: Read out only the first three digits, then stop
 - CLM-349-004 approved for course 8-11, 12-14, 15-18, adults: The code stays private. Mum can ask Grandma on the number she already had, from her contacts.
-- CLM-349-005 approved for course 8-11, 12-14, 15-18, adults: What never goes in
 - CLM-349-005 approved for course 8-11, 12-14, 15-18, adults: · session 4 of 10
-- CLM-349-006 approved for course 8-11, 12-14, 15-18, adults: AI and schoolwork
 - CLM-349-006 approved for course 8-11, 12-14, 15-18, adults: · session 5 of 10
-- CLM-349-007 approved for course 8-11, 12-14, 15-18, adults: Real, changed or can't tell yet
 - CLM-349-007 approved for course 8-11, 12-14, 15-18, adults: · session 6 of 10
 - CLM-349-007 approved for course 8-11, 12-14, 15-18, adults: A new character Made up. A game you’ve just opened: Tell us your full name, birthday and school to make your character. What do you do? Fill in every box so the character saves. Ask the game why it wants those details. Skip those boxes and try a nickname.
 - CLM-349-007 approved for course 8-11, 12-14, 15-18, adults: Made up · A game you’ve just opened
@@ -169,9 +162,7 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-007 approved for course 8-11, 12-14, 15-18, adults: Noor says she copied one fox to make a puzzle. Ask first. If we can show it, add a label saying how it was made.
 - CLM-349-007 approved for course 8-11, 12-14, 15-18, adults: A label helps, but you’d still be showing it before you know how it was made. Ask Noor first.
 - CLM-349-008 approved for course 8-11, 12-14, 15-18, adults: · session 7 of 10
-- CLM-349-009 approved for course 8-11, 12-14, 15-18, adults: The code on your phone
 - CLM-349-009 approved for course 8-11, 12-14, 15-18, adults: · session 8 of 10
-- CLM-349-010 approved for course 8-11, 12-14, 15-18, adults: When you can't tell
 - CLM-349-010 approved for course 8-11, 12-14, 15-18, adults: · session 9 of 10
 - CLM-349-010 approved for course 8-11, 12-14, 15-18, adults: A game message Made up. Account warning: Your account will close in an hour. Sign in through this link to appeal. What do you do? Follow the link before the hour is up. Ask a friend whether they got the same message. Leave the link and open the game as usual.
 - CLM-349-010 approved for course 8-11, 12-14, 15-18, adults: Made up · Account warning
@@ -220,3 +211,12 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-014 rejected: Keep every digit private. How can Mum check another way? Reason: Check 5 fails. Part of a sign-in code has been given away, but the line and its option say nothing about telling Mum or a trusted adult now. Other risky rewinds in the same round carry a repair line.
 - CLM-349-028 rejected: That would give away where you go to school. What could you leave out? Reason: Check 5 fails. Full name, birthday and school given to an unknown game are personal details at risk, but the line and its option give no next step (stop, tell a trusted adult now). The address rewind in session 9 carries a repair line; this one has none.
 - CLM-349-029 rejected: The message would choose where you sign in. How do you usually open the game? Reason: Check 5 fails. Signing in through the message's link puts the game account at risk, but the line and its option give no next step (close it, tell a grown-up now, get the account back on another device you trust). Other risky rewinds in these rounds carry a repair line.
+- CLM-349-030 approved for course 8-11, 12-14, 15-18, adults: The voice and the ask
+- CLM-349-030 approved for course 8-11, 12-14, 15-18, adults: What happened?
+- CLM-349-030 approved for course 8-11, 12-14, 15-18, adults: AI, Fakes & What to Trust
+- CLM-349-030 approved for course 8-11, 12-14, 15-18, adults: AI writes, it doesn't know
+- CLM-349-030 approved for course 8-11, 12-14, 15-18, adults: What never goes in
+- CLM-349-030 approved for course 8-11, 12-14, 15-18, adults: AI and schoolwork
+- CLM-349-030 approved for course 8-11, 12-14, 15-18, adults: Real, changed or can't tell yet
+- CLM-349-030 approved for course 8-11, 12-14, 15-18, adults: The code on your phone
+- CLM-349-030 approved for course 8-11, 12-14, 15-18, adults: When you can't tell

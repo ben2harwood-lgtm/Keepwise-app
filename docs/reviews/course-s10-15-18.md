@@ -61,7 +61,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-011 approved for course 15-18: If it matches our plan and needs nothing private
 - CLM-349-011 approved for course 15-18: Read back your routines
 - CLM-349-011 approved for course 15-18: Leave private details out. You can pass.
-- CLM-349-011 approved for course 15-18: Our family plan
 - CLM-349-011 approved for course 15-18: Update your Family AI & Trust Pact together, and choose a date to look at it again: in three months, or at the next birthday or new device.
 - CLM-349-011 approved for course 15-18: Pick a day about four weeks from now. Try a new made-up message and decide what to do first. Use your notes. Say it, point, write or pass. Write the day on paper.
 - CLM-349-011 approved for course 15-18: If you're keeping track on this device, mark this session finished below. The certificate appears on the course page once all ten are marked. Or tick it off on your paper record.
@@ -212,3 +211,4 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-011 approved for course 15-18: leave it unread and ask my teacher what's allowed.
 - CLM-349-011 approved for course 15-18: If a clip or photo claims to be happening now
 - CLM-349-011 approved for course 15-18: leave it unshared if I can’t verify its date and place.
+- CLM-349-030 approved for course 15-18: Our family plan

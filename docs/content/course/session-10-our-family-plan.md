@@ -67,7 +67,7 @@ anyone wants to, without saying why.
 | 8 | Dragon cloud photo | Rare bird photo from a new account | "Happening now" flood photo from a new account |
 | 9 | Gran's saved number sends a link and a code | Aunt's saved number asks for a £30 payment by link | A stranger "mistakenly" sends £400 and asks for it to be sent on |
 
-For both donation stories say “Leave the link. If you’re worried, tell an adult now. You don’t need to watch the clip.”
+For both donation stories say “Leave the link. If you’re worried, tell an adult you trust now. You don’t need to watch the clip.”
 
 After the drama case use “Come to a different room on your own.” The response is “Stay with my group and tell a teacher.”
 

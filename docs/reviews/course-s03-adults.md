@@ -61,6 +61,7 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-003 approved for course adults: Check first
 - CLM-349-003 approved for course adults: Go ahead
 - CLM-349-003 approved for course adults: Leave alone
+- CLM-349-004 approved for course adults: Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Compare a claim with a book or school page you already know. Point to the words that match, or say what’s missing. Try a different made-up case before looking at the answer.
 - CLM-349-004 approved for course adults: Last time, a chatbot gave us a fact and a book. What did we do before we used the fact? Say it, point or write it. The grown-up listens.
 - CLM-349-004 approved for course adults: Grown-up: if they can't remember, say "Here's a clue: we didn't use it until we'd found it."
 - CLM-349-004 approved for course adults: Example: "We found it before we used it. We looked for the book."
@@ -199,7 +200,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-004 approved for course adults: Finish this plan. Say it, point, write or pass: "If a post says 'a study shows' and has a link, then I ..."
 - CLM-349-004 approved for course adults: If a post gives me a link, I leave it alone. My grown-up and I find the source ourselves and look for the words that back the story. If I can find only a repost, I hold the claim. I can say what I still need.
 - CLM-349-004 approved for course adults: Check the source says what the answer says
-- CLM-349-004 approved for course adults: Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Compare a claim with a book or school page you already know. Point to the words that match, or say what’s missing. Try a different made-up case before looking at the answer.
 - CLM-349-004 approved for course adults: From last time: an AI gives you a quote and a source. What are the three labels you can give a sentence once you've looked? Say them in your own words. The adult listens.
 - CLM-349-004 approved for course adults: Example: "Backed by the source, contradicted by the source, or not checked yet."
 - CLM-349-004 approved for course adults: The band list
@@ -343,7 +343,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-004 approved for course adults: Adult, ask one question: "How do you know when nothing is left?"
 - CLM-349-004 approved for course adults: Finish this plan. Say it, point, write or pass: "If a source is on the same topic but doesn't say what the claim says, then I ..."
 - CLM-349-004 approved for course adults: Example: "If a source is on the same topic but doesn't say it, then I narrow the claim to what it does say, or drop it." If I can find only a repost, I hold the claim. I can say what I still need.
-- CLM-349-004 approved for course adults: A source can exist and still not back the claim
 - CLM-349-004 approved for course adults: Narrow the claim to what the source says. If nothing's left, drop it.
 - CLM-349-004 approved for course adults: From last time: an AI hands you a reference. What do you do before it goes in your work, and what if you can't find it? Say it, point or write it. The adult listens.
 - CLM-349-004 approved for course adults: Example: "I find it and read it. If I can't find it, I leave it out."
@@ -488,3 +487,4 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-004 approved for course adults: Example: "If a reference mentions two things but never links them, then I write each on its own, and I don't join them." If I can find only a repost, I hold the claim. I can say what I still need.
 - CLM-349-004 approved for course adults: Your check before a reference goes in
 - CLM-349-004 approved for course adults: I read the part of the source that matters, and write only what it actually says.
+- CLM-349-030 approved for course adults: A source can exist and still not back the claim

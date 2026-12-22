@@ -202,5 +202,5 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-004 approved for course 12-14, adults: Adult, ask one question: "How do you know when nothing is left?"
 - CLM-349-004 approved for course 12-14: Finish this plan. Say it, point, write or pass: "If a source is on the same topic but doesn't say what the claim says, then I ..."
 - CLM-349-004 approved for course 12-14: Example: "If a source is on the same topic but doesn't say it, then I narrow the claim to what it does say, or drop it." If I can find only a repost, I hold the claim. I can say what I still need.
-- CLM-349-004 approved for course 12-14: A source can exist and still not back the claim
 - CLM-349-004 approved for course 12-14: Narrow the claim to what the source says. If nothing's left, drop it.
+- CLM-349-030 approved for course 12-14: A source can exist and still not back the claim

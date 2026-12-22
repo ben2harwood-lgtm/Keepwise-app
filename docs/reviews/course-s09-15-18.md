@@ -50,7 +50,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-010 approved for course 15-18: Your game account will close
 - CLM-349-010 approved for course 15-18: That’s the worry it wants you to feel. Which words keep you from asking?
 - CLM-349-010 approved for course 15-18: unless you sign in here,
-- CLM-349-010 approved for course 15-18: When you can’t tell
 - CLM-349-010 approved for course 15-18: Ask them in person or on a number you already have.
 - CLM-349-010 approved for course 15-18: Don’t reply.
 - CLM-349-010 approved for course 15-18: Who can help without using this message?
@@ -166,3 +165,4 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-010 approved for course 15-18: Example: "If someone asks me and I can't tell, then I say 'let's check together' and we use a number or app we already have."
 - CLM-349-010 approved for course 15-18: When someone asks me
 - CLM-349-010 approved for course 15-18: I say: "Let's check together."
+- CLM-349-030 approved for course 15-18: When you can’t tell

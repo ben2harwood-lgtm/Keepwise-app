@@ -141,7 +141,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-010 approved for course 8-11: Your game account will close
 - CLM-349-010 approved for course 8-11: That’s the worry it wants you to feel. Which words keep you from asking?
 - CLM-349-010 approved for course 8-11: unless you sign in here,
-- CLM-349-010 approved for course 8-11: When you can’t tell
 - CLM-349-010 approved for course 8-11: Ask them in person or on a number you already have.
 - CLM-349-010 approved for course 8-11: Don’t reply.
 - CLM-349-010 approved for course 8-11: Who can help without using this message?
@@ -185,3 +184,4 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-010 approved for course 8-11: Example: "If I can't tell, then I ask a grown-up I trust before I do anything."
 - CLM-349-010 approved for course 8-11: When I can't tell, I ask
 - CLM-349-010 approved for course 8-11: In a week, think privately about who else could help if your first choice was unavailable.
+- CLM-349-030 approved for course 8-11: When you can’t tell

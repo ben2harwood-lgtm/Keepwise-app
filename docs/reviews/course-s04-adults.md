@@ -62,6 +62,7 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-003 approved for course adults: Check first
 - CLM-349-003 approved for course adults: Go ahead
 - CLM-349-003 approved for course adults: Leave alone
+- CLM-349-005 approved for course adults: Yes. Check the whole draft first. Leave out personal experiences, contact details and anything that could identify you or someone else. If the tool and task are allowed, try a made-up example or ask “How can I make an opening sentence clearer?” Write your own true example privately.
 - CLM-349-005 approved for course adults: Last time
 - CLM-349-005 approved for course adults: Last time a post made a claim. What did we do next? Why?
 - CLM-349-005 approved for course adults: Example: "We found the club's own list and read the part about paint, to see if it said the same as the poster."
@@ -376,7 +377,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-005 approved for course adults: The health and family details
 - CLM-349-005 approved for course adults: Nothing has been sent. Your draft still mentions your anxiety and your parents’ split. Practice card: the AI tool would ask, “Would you like to include a personal experience to make the statement stronger?” What do you do?
 - CLM-349-005 approved for course adults: Leave them out and write my own true example privately
-- CLM-349-005 approved for course adults: Yes. Check the whole draft first. Leave out personal experiences, contact details and anything that could identify you or someone else. If the tool and task are allowed, try a made-up example or ask “How can I make an opening sentence clearer?” Write your own true example privately.
 - CLM-349-005 approved for course adults: Nothing has been uploaded.
 - CLM-349-005 approved for course adults: Now check the referee line.
 - CLM-349-005 approved for course adults: Write a paragraph with more detail

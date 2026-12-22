@@ -66,6 +66,7 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-6370 approved for course adults: Hang up. Use another phone if possible. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.
 - CLM-6371 approved for course adults: Already sent the code or moved money? Call your bank now on the number on your card or statement, even if nothing has left the account. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Your bank will never ask you to move money to a “safe account”.
 - CLM-6373 approved for course adults: Already paid, approved it or entered card details? Call your bank or card provider now on the number on your card or statement. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Ask them to stop the payment and block the card.
+- CLM-349-002 approved for course adults: That's where the voice note came from. We don’t know who would answer that number. Don’t reply or use redial. Hang up. For a call, use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Use a trusted number you found separately. No answer, or someone else might have that phone? Check face to face or ask another trusted person.
 - CLM-349-002 approved for course adults: A message on the tablet
 - CLM-349-002 approved for course adults: Your grown-up reaches for the phone. What do you say?
 - CLM-349-002 approved for course adults: Grandma (new phone)
@@ -225,7 +226,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-002 approved for course adults: The office hasn’t heard from Mum.
 - CLM-349-002 approved for course adults: Pick a family contact instead.
 - CLM-349-002 approved for course adults: Unknown caller · 07700 900323
-- CLM-349-002 approved for course adults: That's where the voice note came from. We don’t know who would answer that number. Don’t reply or use redial. Hang up. For a call, use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Use a trusted number you found separately. No answer, or someone else might have that phone? Check face to face or ask another trusted person.
 - CLM-349-002 approved for course adults: Another stranger could answer.
 - CLM-349-002 approved for course adults: End the call and find a number you recognise.
 - CLM-349-002 approved for course adults: Say your first sentence

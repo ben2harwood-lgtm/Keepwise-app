@@ -62,6 +62,7 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-005 approved for course adults: Last time
 - CLM-349-005 approved for course adults: You hear a second opinion.
 - CLM-349-005 approved for course adults: Check with the person responsible.
+- CLM-349-007 approved for course adults: Zali says, “I drew the octopus over a photo to show my idea. We haven’t painted anything.” Call it a design sketch. Keep it in drafts until the teacher or organiser checks we can use the original and the edit here. Ask how to credit the makers. Check everyone shown agrees.
 - CLM-349-007 approved for course adults: Last time we had homework. What did we need to know before using AI? Why?
 - CLM-349-007 approved for course adults: Example: "For this task, may I use AI to do this one thing?"
 - CLM-349-007 approved for course adults: From session 4: An AI app asks for something private. What do you do? Try first, or pass.
@@ -245,7 +246,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-007 approved for course adults: How was the picture made?
 - CLM-349-007 approved for course adults: Who do you ask about the roof?
 - CLM-349-007 approved for course adults: Zali
-- CLM-349-007 approved for course adults: Zali says, “I drew the octopus over a photo to show my idea. We haven’t painted anything.” Call it a design sketch. Keep it in drafts until the teacher or organiser checks we can use the original and the edit here. Ask how to credit the makers. Check everyone shown agrees.
 - CLM-349-007 approved for course adults: Zali opens the original picture.
 - CLM-349-007 approved for course adults: You can ask about the octopus.
 - CLM-349-007 approved for course adults: Fan who reposted the picture

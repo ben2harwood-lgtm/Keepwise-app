@@ -97,6 +97,7 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-008 approved for course adults: What you just did
 - CLM-349-008 approved for course adults: Ignore it
 - CLM-349-009 approved for course adults: The sender knows your number is active.
+- CLM-349-010 approved for course adults: Yes. A number you already have. Can someone see or control their screen? Disconnect that device from the internet now. If they typed in details, approved anything or someone could see their bank screen, call the bank straight away from another phone. Only opened the link, entered nothing, downloaded nothing and installed nothing? Close it and watch for anything unusual. Anyone can be caught out, so keep it kind.
 - CLM-349-010 approved for course adults: Last time a message wanted a code or money. What did we do with the code? Say it, point or write it. The grown-up listens.
 - CLM-349-010 approved for course adults: Grown-up: if they can’t remember, say "Here’s a clue: a code is like a key."
 - CLM-349-010 approved for course adults: Example: "We kept it private and checked in the real app."
@@ -199,7 +200,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-010 approved for course adults: A secret is a tell. That’s the moment to ask someone you trust.
 - CLM-349-010 approved for course adults: unless you sign in here,
 - CLM-349-010 approved for course adults: That’s the ask. Which words try to keep it secret?
-- CLM-349-010 approved for course adults: When you can’t tell
 - CLM-349-010 approved for course adults: Ask them in person or on a number you already have.
 - CLM-349-010 approved for course adults: Don’t reply.
 - CLM-349-010 approved for course adults: Pick someone you trust.
@@ -447,7 +447,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-010 approved for course adults: Grandparent
 - CLM-349-010 approved for course adults: My bank texted, I need to confirm my details with this link.
 - CLM-349-010 approved for course adults: "Let's not tap it. Let's call the number on your card together."
-- CLM-349-010 approved for course adults: Yes. A number you already have. Can someone see or control their screen? Disconnect that device from the internet now. If they typed in details, approved anything or someone could see their bank screen, call the bank straight away from another phone. Only opened the link, entered nothing, downloaded nothing and installed nothing? Close it and watch for anything unusual. Anyone can be caught out, so keep it kind.
 - CLM-349-010 approved for course adults: Your grandparent finds the card.
 - CLM-349-010 approved for course adults: They can lead the call with you beside them.
 - CLM-349-010 approved for course adults: "Tap it and fill in the form, then tell the bank afterwards if it was wrong"
@@ -508,3 +507,4 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-010 approved for course adults: When someone asks me
 - CLM-349-010 approved for course adults: I say: "Let's check together."
 - CLM-349-010 approved for course adults: Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Use a pretend message. Try a different made-up case before looking at the answer.
+- CLM-349-030 approved for course adults: When you can’t tell

@@ -49102,7 +49102,7 @@
     {
       "id": "CLM-349-002",
       "sources": [
-        "lib/course/sessions.ts"
+        "components/course/session-01.ts"
       ],
       "surfaces": [
         "/course/the-voice-and-the-ask",
@@ -49116,7 +49116,7 @@
       "owner": "Team 8 Content",
       "status": "pending-ben",
       "withdrawWhen": "The wording, the source page or its advice changes.",
-      "wording": "The voice and the ask",
+      "wording": "That's where the voice note came from. We don’t know who would answer that number. Don’t reply or use redial. Hang up. For a call, use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Use a trusted number you found separately. No answer, or someone else might have that phone? Check face to face or ask another trusted person.",
       "lines": [
         "Session 1 of 10 · With an adult",
         "What if a message sounded like someone you love?",
@@ -49128,7 +49128,6 @@
         "Let the youngest player choose first, then talk it through together. You can switch routes at any time.",
         "Before you start:",
         "any of you can skip a step or stop at any time. Every message is made up. If they get stuck, ask what changed. Offer to show one example, take a break or stop.",
-        "What happened?",
         "Money",
         "More steps",
         "A link",
@@ -49423,7 +49422,6 @@
         "The office hasn’t heard from Mum.",
         "Pick a family contact instead.",
         "Unknown caller · 07700 900323",
-        "That's where the voice note came from. We don’t know who would answer that number. Don’t reply or use redial. Hang up. For a call, use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Use a trusted number you found separately. No answer, or someone else might have that phone? Check face to face or ask another trusted person.",
         "Another stranger could answer.",
         "End the call and find a number you recognise.",
         "Say your first sentence",
@@ -50142,7 +50140,7 @@
     {
       "id": "CLM-349-003",
       "sources": [
-        "components/course/session-01.ts"
+        "components/course/sessions/session-02.ts"
       ],
       "surfaces": [
         "/course/the-voice-and-the-ask",
@@ -50156,10 +50154,9 @@
       "owner": "Team 8 Content",
       "status": "pending-ben",
       "withdrawWhen": "The wording, the source page or its advice changes.",
-      "wording": "AI, Fakes & What to Trust",
+      "wording": "Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Use a pretend chatbot fact. Compare it with a book. If you can’t find it, leave it out. Try a different made-up case before looking at the answer.",
       "lines": [
         "· session 2 of 10",
-        "AI writes, it doesn't know",
         "Let the youngest player choose first. Give them time to decide before you talk it through together.",
         "Ages 8 to 18, with an adult",
         "This exercise doesn't save or send your answers",
@@ -50374,7 +50371,6 @@
         "Example: \"If a chatbot gives me a fact and a book, then I look for the book before I use the fact.\"",
         "Rule two: find it before you use it",
         "Before I put an AI fact in my work, I find it somewhere we trust.",
-        "Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Use a pretend chatbot fact. Compare it with a book. If you can’t find it, leave it out. Try a different made-up case before looking at the answer.",
         "From last time: what are the four things to look out for, and what is the check? Say it in your own words. The adult listens.",
         "Example: \"Trouble, a deadline, a secret and an ask. The check is a channel I already have, like a saved number.\"",
         "Adult: if a part is missing, say \"Good start. What else was on the list?\" Don't give the answer.",
@@ -51137,7 +51133,7 @@
     {
       "id": "CLM-349-004",
       "sources": [
-        "components/course/mixed-review.ts"
+        "components/course/sessions/session-03.ts"
       ],
       "surfaces": [
         "/course/the-voice-and-the-ask",
@@ -51151,7 +51147,7 @@
       "owner": "Team 8 Content",
       "status": "pending-ben",
       "withdrawWhen": "The wording, the source page or its advice changes.",
-      "wording": "A birthday wish",
+      "wording": "Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Compare a claim with a book or school page you already know. Point to the words that match, or say what’s missing. Try a different made-up case before looking at the answer.",
       "lines": [
         "· session 3 of 10",
         "Session 3 of 10 · paper version",
@@ -51187,6 +51183,7 @@
         "Stallholders’ chat (made up)",
         "Explain to the adult why [3] doesn't count even though both topics are in the article. You can use your notes. You can pass or ask for an example.",
         "Finish this plan. Say it, point, write or pass: \"If a reference mentions two things but never links them, then I ...\" You can pass or ask for an example.",
+        "A birthday wish",
         "The garden headline",
         "Garden group (made up)",
         "The bus home",
@@ -51390,7 +51387,6 @@
         "Finish this plan. Say it, point, write or pass: \"If a post says 'a study shows' and has a link, then I ...\"",
         "If a post gives me a link, I leave it alone. My grown-up and I find the source ourselves and look for the words that back the story. If I can find only a repost, I hold the claim. I can say what I still need.",
         "Check the source says what the answer says",
-        "Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Compare a claim with a book or school page you already know. Point to the words that match, or say what’s missing. Try a different made-up case before looking at the answer.",
         "From last time: an AI gives you a quote and a source. What are the three labels you can give a sentence once you've looked? Say them in your own words. The adult listens.",
         "Example: \"Backed by the source, contradicted by the source, or not checked yet.\"",
         "The band list",
@@ -51536,7 +51532,6 @@
         "Adult, ask one question: \"How do you know when nothing is left?\"",
         "Finish this plan. Say it, point, write or pass: \"If a source is on the same topic but doesn't say what the claim says, then I ...\"",
         "Example: \"If a source is on the same topic but doesn't say it, then I narrow the claim to what it does say, or drop it.\" If I can find only a repost, I hold the claim. I can say what I still need.",
-        "A source can exist and still not back the claim",
         "Narrow the claim to what the source says. If nothing's left, drop it.",
         "From last time: an AI hands you a reference. What do you do before it goes in your work, and what if you can't find it? Say it, point or write it. The adult listens.",
         "Example: \"I find it and read it. If I can't find it, I leave it out.\"",
@@ -51963,7 +51958,7 @@
       "owner": "Team 8 Content",
       "status": "pending-ben",
       "withdrawWhen": "The wording, the source page or its advice changes.",
-      "wording": "What never goes in",
+      "wording": "Yes. Check the whole draft first. Leave out personal experiences, contact details and anything that could identify you or someone else. If the tool and task are allowed, try a made-up example or ask “How can I make an opening sentence clearer?” Write your own true example privately.",
       "lines": [
         "· session 4 of 10",
         "Session 4 of 10 · paper version",
@@ -52314,7 +52309,6 @@
         "The health and family details",
         "Nothing has been sent. Your draft still mentions your anxiety and your parents’ split. Practice card: the AI tool would ask, “Would you like to include a personal experience to make the statement stronger?” What do you do?",
         "Leave them out and write my own true example privately",
-        "Yes. Check the whole draft first. Leave out personal experiences, contact details and anything that could identify you or someone else. If the tool and task are allowed, try a made-up example or ask “How can I make an opening sentence clearer?” Write your own true example privately.",
         "Nothing has been uploaded.",
         "Now check the referee line.",
         "Write a paragraph with more detail",
@@ -52610,7 +52604,7 @@
     {
       "id": "CLM-349-006",
       "sources": [
-        "components/course/CoursePath.tsx"
+        "components/course/sessions/session-05.ts"
       ],
       "surfaces": [
         "/course/the-voice-and-the-ask",
@@ -52624,7 +52618,7 @@
       "owner": "Team 8 Content",
       "status": "pending-ben",
       "withdrawWhen": "The wording, the source page or its advice changes.",
-      "wording": "AI and schoolwork",
+      "wording": "My rule: for coursework I ask my teacher which awarding body and rules cover the task. Where JCQ rules apply, I submit only my own work. For allowed use, I hand in the tool name, date, prompts and replies in a fixed form such as screenshots, explain how I used them, and include my original if AI changed my work. I identify any AI text I used directly, and check and cite the original sources myself.",
       "lines": [
         "· session 5 of 10",
         "Session 5 of 10 · paper version",
@@ -53041,7 +53035,6 @@
         "Example: \"For my history coursework, may I use AI to suggest sources?\"",
         "Plan: \"If a coursework task doesn't mention AI, then I ask the teacher before I use it.\"",
         "Before using AI on coursework",
-        "My rule: for coursework I ask my teacher which awarding body and rules cover the task. Where JCQ rules apply, I submit only my own work. For allowed use, I hand in the tool name, date, prompts and replies in a fixed form such as screenshots, explain how I used them, and include my original if AI changed my work. I identify any AI text I used directly, and check and cite the original sources myself.",
         "For Qualifications Scotland assessments, check your subject rules first. Tell your teacher about any permitted AI use and explain how you used it. Check the answer for mistakes and bias. Use reliable published sources. Don’t list the chatbot as a source.",
         "If a coursework task doesn't mention AI, then I ask the teacher before I use it."
       ],
@@ -53215,7 +53208,7 @@
       "owner": "Team 8 Content",
       "status": "pending-ben",
       "withdrawWhen": "The wording, the source page or its advice changes.",
-      "wording": "Real, changed or can't tell yet",
+      "wording": "Zali says, “I drew the octopus over a photo to show my idea. We haven’t painted anything.” Call it a design sketch. Keep it in drafts until the teacher or organiser checks we can use the original and the edit here. Ask how to credit the makers. Check everyone shown agrees.",
       "lines": [
         "· session 6 of 10",
         "Session 6 of 10 · paper version",
@@ -53498,7 +53491,6 @@
         "How was the picture made?",
         "Who do you ask about the roof?",
         "Zali",
-        "Zali says, “I drew the octopus over a photo to show my idea. We haven’t painted anything.” Call it a design sketch. Keep it in drafts until the teacher or organiser checks we can use the original and the edit here. Ask how to credit the makers. Check everyone shown agrees.",
         "Zali opens the original picture.",
         "You can ask about the octopus.",
         "Fan who reposted the picture",
@@ -53964,7 +53956,7 @@
       "owner": "Team 8 Content",
       "status": "pending-ben",
       "withdrawWhen": "The wording, the source page or its advice changes.",
-      "wording": "Last time we saw a picture. What could we tell about it? Why?",
+      "wording": "Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Use a pretend post from this round. Find the earliest copy you can verify. If the trail runs out, say what you still don’t know and leave it unshared. Try a different made-up case before looking at the answer.",
       "lines": [
         "· session 7 of 10",
         "Session 7 of 10 · paper version",
@@ -54014,6 +54006,7 @@
         "· The first copy is from another bakery’s opening last year. Don’t share it as today’s.",
         "· The clip might be old. When did it first appear?",
         "· Someone may know, but who posted it first?",
+        "Last time we saw a picture. What could we tell about it? Why?",
         "Grown-up: if they can’t remember, say \"Here’s a clue: we didn’t pass it on.\"",
         "Example: \"We held it and asked who shared it first.\"",
         "From session 5: Before you use AI for schoolwork, what do you check? Try first, or pass.",
@@ -54170,7 +54163,6 @@
         "Example: \"If something surprising comes, then I check when it first appeared before I share it.\"",
         "Trace it back before sharing it on",
         "Before I share something surprising, I check when it first appeared.",
-        "Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Use a pretend post from this round. Find the earliest copy you can verify. If the trail runs out, say what you still don’t know and leave it unshared. Try a different made-up case before looking at the answer.",
         "In a week, try your if-then plan on a new made-up message. Use your notes. Say it, point, write or pass.",
         "Last time we saw a picture. How did you decide what to believe? Why?",
         "Example: \"Where it came from. Who made it, and when.\"",
@@ -54667,7 +54659,7 @@
       "owner": "Team 8 Content",
       "status": "pending-ben",
       "withdrawWhen": "The wording, the source page or its advice changes.",
-      "wording": "The code on your phone",
+      "wording": "We don’t know who would answer. Don’t reply or use redial. Hang up. Call the bank on the number on your card. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
       "lines": [
         "· session 8 of 10",
         "Session 8 of 10 · paper version",
@@ -55084,7 +55076,6 @@
         "Money has already moved after a message like the job offer. Who do you call first?",
         "Practice bank card · 03069 990003 · pretend only. The message came from a different number.",
         "Sender of the message",
-        "We don’t know who would answer. Don’t reply or use redial. Hang up. Call the bank on the number on your card. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
         "The sender might answer while the bank is still unaware.",
         "End the call and use the number on your card or in your banking app.",
         "Wait and see",
@@ -55338,7 +55329,7 @@
       "owner": "Team 8 Content",
       "status": "pending-ben",
       "withdrawWhen": "The wording, the source page or its advice changes.",
-      "wording": "When you can't tell",
+      "wording": "Yes. A number you already have. Can someone see or control their screen? Disconnect that device from the internet now. If they typed in details, approved anything or someone could see their bank screen, call the bank straight away from another phone. Only opened the link, entered nothing, downloaded nothing and installed nothing? Close it and watch for anything unusual. Anyone can be caught out, so keep it kind.",
       "lines": [
         "· session 9 of 10",
         "Session 9 of 10 · paper version",
@@ -55550,7 +55541,6 @@
         "A secret is a tell. That’s the moment to ask someone you trust.",
         "unless you sign in here,",
         "That’s the ask. Which words try to keep it secret?",
-        "When you can’t tell",
         "Ask them in person or on a number you already have.",
         "Don’t reply.",
         "Pick someone you trust.",
@@ -55798,7 +55788,6 @@
         "Grandparent",
         "My bank texted, I need to confirm my details with this link.",
         "\"Let's not tap it. Let's call the number on your card together.\"",
-        "Yes. A number you already have. Can someone see or control their screen? Disconnect that device from the internet now. If they typed in details, approved anything or someone could see their bank screen, call the bank straight away from another phone. Only opened the link, entered nothing, downloaded nothing and installed nothing? Close it and watch for anything unusual. Anyone can be caught out, so keep it kind.",
         "Your grandparent finds the card.",
         "They can lead the call with you beside them.",
         "\"Tap it and fill in the form, then tell the bank afterwards if it was wrong\"",
@@ -55970,7 +55959,7 @@
     {
       "id": "CLM-349-011",
       "sources": [
-        "components/course/sessions/session-05.ts"
+        "components/course/sessions/session-10.ts"
       ],
       "surfaces": [
         "/course/the-voice-and-the-ask",
@@ -55984,7 +55973,7 @@
       "owner": "Team 8 Content",
       "status": "pending-ben",
       "withdrawWhen": "The wording, the source page or its advice changes.",
-      "wording": "Look back",
+      "wording": "Keep real details off this sheet: names, contact details, codes and your check word. You can tell someone you trust about a worry at any time. You can say your plan or point. Anyone who gets a printout or saved file may see it. If collection changes, stay with staff. They use the contacts they hold. Leave only when they confirm who may collect you. No answer? Stay with staff while they follow the plan. If you feel uneasy, tell another adult. You don’t have to go alone. When ___ happens, I’ll ___. Choose a person and day privately. Who else could help if they’re busy? Leave names off this sheet.",
       "lines": [
         "· session 10 of 10",
         "Session 10 of 10 · paper version",
@@ -56068,6 +56057,7 @@
         "If a shared answer key would stand in for my own work, then I leave it unread and ask my teacher what's allowed.",
         "If a clip or photo claims to be happening now, then I leave it unshared if I can’t verify its date and place.",
         "If money arrives from a stranger and they want it sent on, then I don’t spend, withdraw or send it on, even “back”. Tell my bank now and an adult I trust.",
+        "Look back",
         "Compare your ideas after your first decision.",
         "From session 8: What would you do if someone asked you to read out a sign-in code? Try first, or pass.",
         "Need a clue? Who is the code meant for?",
@@ -56252,7 +56242,6 @@
         "Example: “I pause. I keep private things private. I check another way, on a number we already had.”",
         "Grown-up: ask one question, “What would you do if it was from someone you know?”",
         "Our nine routines",
-        "Keep real details off this sheet: names, contact details, codes and your check word. You can tell someone you trust about a worry at any time. You can say your plan or point. Anyone who gets a printout or saved file may see it. If collection changes, stay with staff. They use the contacts they hold. Leave only when they confirm who may collect you. No answer? Stay with staff while they follow the plan. If you feel uneasy, tell another adult. You don’t have to go alone. When ___ happens, I’ll ___. Choose a person and day privately. Who else could help if they’re busy? Leave names off this sheet.",
         "If someone asks me for a code or my school name",
         "don’t reply, and ask a grown-up to check on a number we already had.",
         "If a chatbot tells me about my own work or place",
@@ -56273,7 +56262,6 @@
         "Read back your routines",
         "Read the routines you said, one after another. The child goes first. Change any of them.",
         "Leave private details out. You can pass.",
-        "Our family plan",
         "Update your Family AI & Trust Pact together, and choose a date to look at it again: in three months, or at the next birthday or new device.",
         "Pick a person and a day privately. If they’re busy, try another trusted adult. Use pretend details. Point, write, say it or pass. Try a different made-up case before looking at the answer.",
         "Pick a day about four weeks from now. Try a new made-up message and decide what to do first. Use your notes. Say it, point, write or pass. Write the day on paper.",
@@ -57380,7 +57368,7 @@
     {
       "id": "CLM-349-030",
       "sources": [
-        "components/course/tells.ts"
+        "components/course/SessionPlayer.tsx"
       ],
       "surfaces": [
         "/course/the-voice-and-the-ask",
@@ -57394,10 +57382,10 @@
       "owner": "Team 8 Content",
       "status": "pending-ben",
       "withdrawWhen": "The wording, the source page or its advice changes.",
-      "wording": "A deadline",
+      "wording": "Adult, listen for what changed, why it matters and what they would do next.",
       "lines": [
+        "A deadline",
         "A secret",
-        "Adult, listen for what changed, why it matters and what they would do next.",
         "An ask",
         "Check my choices",
         "Check my choices.",
@@ -57449,6 +57437,119 @@
           "reviewer": "Age-group reviewer E",
           "author": "Claude writer (course thread)",
           "on": "2026-12-21"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "12-14"
+          ],
+          "review": "docs/reviews/course-s03-12-14.md",
+          "reviewer": "Claude reviewer (Sonnet) s03-12-14",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-21"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "adults"
+          ],
+          "review": "docs/reviews/course-s03-adults.md",
+          "reviewer": "Adults reviewer A3",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-21"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "12-14"
+          ],
+          "review": "docs/reviews/course-s09-12-14.md",
+          "reviewer": "Claude reviewer (Sonnet) s09-12-14",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-21"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "15-18"
+          ],
+          "review": "docs/reviews/course-s09-15-18.md",
+          "reviewer": "Claude reviewer (Sonnet) s09-15-18",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-21"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "8-11"
+          ],
+          "review": "docs/reviews/course-s09-8-11.md",
+          "reviewer": "Claude reviewer (Sonnet) s09-8-11",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-21"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "adults"
+          ],
+          "review": "docs/reviews/course-s09-adults.md",
+          "reviewer": "Adults reviewer A9",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-21"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "12-14"
+          ],
+          "review": "docs/reviews/course-s10-12-14.md",
+          "reviewer": "Claude reviewer (Sonnet) s10-12-14",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-21"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "15-18"
+          ],
+          "review": "docs/reviews/course-s10-15-18.md",
+          "reviewer": "Claude reviewer (Sonnet) s10-15-18",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-21"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "8-11"
+          ],
+          "review": "docs/reviews/course-s10-8-11.md",
+          "reviewer": "Claude reviewer (Sonnet) s10-8-11",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-21"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "adults"
+          ],
+          "review": "docs/reviews/course-s10-adults.md",
+          "reviewer": "Adults reviewer A10",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-21"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "8-11",
+            "12-14",
+            "15-18",
+            "adults"
+          ],
+          "review": "docs/reviews/course-screens-2026-12-22.md",
+          "reviewer": "Claude reviewer S",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-22"
         }
       ]
     },

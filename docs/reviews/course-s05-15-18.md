@@ -39,6 +39,7 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-005 approved for course 15-18: Last time
 - CLM-349-005 approved for course 15-18: You hear a second opinion.
 - CLM-349-005 approved for course 15-18: Check with the person responsible.
+- CLM-349-006 approved for course 15-18: My rule: for coursework I ask my teacher which awarding body and rules cover the task. Where JCQ rules apply, I submit only my own work. For allowed use, I hand in the tool name, date, prompts and replies in a fixed form such as screenshots, explain how I used them, and include my original if AI changed my work. I identify any AI text I used directly, and check and cite the original sources myself.
 - CLM-349-006 approved for course 15-18: From session 3: A post gives a link as its proof. What do you do? Try first, or pass.
 - CLM-349-006 approved for course 15-18: Need a clue? Where could you search for yourself?
 - CLM-349-006 approved for course 15-18: The homework sheet
@@ -175,7 +176,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-006 approved for course 15-18: Example: "For my history coursework, may I use AI to suggest sources?"
 - CLM-349-006 approved for course 15-18: Plan: "If a coursework task doesn't mention AI, then I ask the teacher before I use it."
 - CLM-349-006 approved for course 15-18: Before using AI on coursework
-- CLM-349-006 approved for course 15-18: My rule: for coursework I ask my teacher which awarding body and rules cover the task. Where JCQ rules apply, I submit only my own work. For allowed use, I hand in the tool name, date, prompts and replies in a fixed form such as screenshots, explain how I used them, and include my original if AI changed my work. I identify any AI text I used directly, and check and cite the original sources myself.
 - CLM-349-006 approved for course 15-18: For Qualifications Scotland assessments, check your subject rules first. Tell your teacher about any permitted AI use and explain how you used it. Check the answer for mistakes and bias. Use reliable published sources. Don’t list the chatbot as a source.
 - CLM-349-006 approved for course 15-18: If a coursework task doesn't mention AI, then I ask the teacher before I use it.
 - CLM-349-021 rejected: Write a story about winter. Use the class app to practise. Hand it in on Friday. Reason: Check 3 (suits the age): a primary-school style task ('a story about winter', 'the class app') is shown to 15-18; use a coursework or revision example at this level.

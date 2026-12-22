@@ -252,9 +252,9 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-011 approved for course 8-11: Read back your routines
 - CLM-349-011 approved for course 8-11, adults: Read the routines you said, one after another. The child goes first. Change any of them.
 - CLM-349-011 approved for course 8-11: Leave private details out. You can pass.
-- CLM-349-011 approved for course 8-11: Our family plan
 - CLM-349-011 approved for course 8-11: Update your Family AI & Trust Pact together, and choose a date to look at it again: in three months, or at the next birthday or new device.
 - CLM-349-011 approved for course 8-11: Pick a day about four weeks from now. Try a new made-up message and decide what to do first. Use your notes. Say it, point, write or pass. Write the day on paper.
 - CLM-349-011 approved for course 8-11: If you're keeping track on this device, mark this session finished below. The certificate appears on the course page once all ten are marked. Or tick it off on your paper record.
 - CLM-349-011 approved for course 8-11: Update the Family Pact
 - CLM-349-011 approved for course 8-11: See your course path
+- CLM-349-030 approved for course 8-11: Our family plan

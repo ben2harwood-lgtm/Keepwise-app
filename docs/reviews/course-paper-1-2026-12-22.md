@@ -154,7 +154,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-003 approved for course adults: · The guide says 60 metres. Use the guide’s number and name the guide.
 - CLM-349-003 approved for course adults: · It may just say yes. Where could you see the guide’s own page?
 - CLM-349-003 approved for course adults: · Naming a guide isn’t the guide’s words. Can you find the page?
-- CLM-349-004 approved for course 8-11, 12-14, 15-18, adults: A birthday wish
 - CLM-349-004 approved for course 8-11, 12-14, 15-18, adults: Session 3 of 10 · paper version
 - CLM-349-004 approved for course 8-11, 12-14, 15-18, adults: A source can exist and still not back the claim, on paper
 - CLM-349-004 approved for course 8-11, 12-14, 15-18, adults: Last time, a chatbot gave us a fact and a book. What did we do before we used the fact? Say it, point or write it. The grown-up listens. You can pass or ask for an example.
@@ -188,6 +187,7 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-004 approved for course 8-11, 12-14, 15-18, adults: Stallholders’ chat (made up)
 - CLM-349-004 approved for course 8-11, 12-14, 15-18, adults: Explain to the adult why [3] doesn't count even though both topics are in the article. You can use your notes. You can pass or ask for an example.
 - CLM-349-004 approved for course 8-11, 12-14, 15-18, adults: Finish this plan. Say it, point, write or pass: "If a reference mentions two things but never links them, then I ..." You can pass or ask for an example.
+- CLM-349-004 approved for course 8-11, 12-14, 15-18, adults: A birthday wish
 - CLM-349-004 approved for course 8-11, 12-14, 15-18, adults: The garden headline
 - CLM-349-004 approved for course 8-11, 12-14, 15-18, adults: Garden group (made up)
 - CLM-349-004 approved for course 8-11, 12-14, 15-18, adults: The bus home

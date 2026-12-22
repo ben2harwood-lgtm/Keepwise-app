@@ -97,6 +97,7 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-008 approved for course adults: Group chat
 - CLM-349-009 approved for course adults: New number
 - CLM-349-009 approved for course adults: Stop and get the bank and payroll on the line.
+- CLM-349-011 approved for course adults: Keep real details off this sheet: names, contact details, codes and your check word. You can tell someone you trust about a worry at any time. You can say your plan or point. Anyone who gets a printout or saved file may see it. If collection changes, stay with staff. They use the contacts they hold. Leave only when they confirm who may collect you. No answer? Stay with staff while they follow the plan. If you feel uneasy, tell another adult. You don’t have to go alone. When ___ happens, I’ll ___. Choose a person and day privately. Who else could help if they’re busy? Leave names off this sheet.
 - CLM-349-011 approved for course adults: Look back
 - CLM-349-011 approved for course adults: Compare your ideas after your first decision.
 - CLM-349-011 approved for course adults: From session 8: What would you do if someone asked you to read out a sign-in code? Try first, or pass.
@@ -279,7 +280,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-011 approved for course adults: Example: “I pause. I keep private things private. I check another way, on a number we already had.”
 - CLM-349-011 approved for course adults: Grown-up: ask one question, “What would you do if it was from someone you know?”
 - CLM-349-011 approved for course adults: Our nine routines
-- CLM-349-011 approved for course adults: Keep real details off this sheet: names, contact details, codes and your check word. You can tell someone you trust about a worry at any time. You can say your plan or point. Anyone who gets a printout or saved file may see it. If collection changes, stay with staff. They use the contacts they hold. Leave only when they confirm who may collect you. No answer? Stay with staff while they follow the plan. If you feel uneasy, tell another adult. You don’t have to go alone. When ___ happens, I’ll ___. Choose a person and day privately. Who else could help if they’re busy? Leave names off this sheet.
 - CLM-349-011 approved for course adults: If someone asks me for a code or my school name
 - CLM-349-011 approved for course adults: don’t reply, and ask a grown-up to check on a number we already had.
 - CLM-349-011 approved for course adults: If a chatbot tells me about my own work or place
@@ -300,7 +300,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-011 approved for course adults: Read back your routines
 - CLM-349-011 approved for course adults: Read the routines you said, one after another. The child goes first. Change any of them.
 - CLM-349-011 approved for course adults: Leave private details out. You can pass.
-- CLM-349-011 approved for course adults: Our family plan
 - CLM-349-011 approved for course adults: Update your Family AI & Trust Pact together, and choose a date to look at it again: in three months, or at the next birthday or new device.
 - CLM-349-011 approved for course adults: Pick a person and a day privately. If they’re busy, try another trusted adult. Use pretend details. Point, write, say it or pass. Try a different made-up case before looking at the answer.
 - CLM-349-011 approved for course adults: Pick a day about four weeks from now. Try a new made-up message and decide what to do first. Use your notes. Say it, point, write or pass. Write the day on paper.
@@ -618,3 +617,4 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-011 approved for course adults: leave it unshared if I can’t verify its date and place.
 - CLM-349-011 approved for course adults: If money arrives from a stranger and they want it sent on
 - CLM-349-011 approved for course adults: don’t spend, withdraw or send it on, even “back”. Tell my bank now and an adult I trust.
+- CLM-349-030 approved for course adults: Our family plan

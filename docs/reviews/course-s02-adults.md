@@ -55,6 +55,7 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-002 approved for course adults: Teach it back
 - CLM-349-002 approved for course adults: Your if-then plan
 - CLM-349-002 approved for course adults: Fresh case
+- CLM-349-003 approved for course adults: Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Use a pretend chatbot fact. Compare it with a book. If you can’t find it, leave it out. Try a different made-up case before looking at the answer.
 - CLM-349-003 approved for course adults: Before we start
 - CLM-349-003 approved for course adults: Last time, what did we do when the message arrived? Why?
 - CLM-349-003 approved for course adults: Grown-up: if they can't remember, say "That's fine, here's a clue: it began with a pause." Then move on.
@@ -221,7 +222,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-003 approved for course adults: Example: "If a chatbot gives me a fact and a book, then I look for the book before I use the fact."
 - CLM-349-003 approved for course adults: Rule two: find it before you use it
 - CLM-349-003 approved for course adults: Before I put an AI fact in my work, I find it somewhere we trust.
-- CLM-349-003 approved for course adults: Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Use a pretend chatbot fact. Compare it with a book. If you can’t find it, leave it out. Try a different made-up case before looking at the answer.
 - CLM-349-003 approved for course adults: From last time: what are the four things to look out for, and what is the check? Say it in your own words. The adult listens.
 - CLM-349-003 approved for course adults: Example: "Trouble, a deadline, a secret and an ask. The check is a channel I already have, like a saved number."
 - CLM-349-003 approved for course adults: Adult: if a part is missing, say "Good start. What else was on the list?" Don't give the answer.

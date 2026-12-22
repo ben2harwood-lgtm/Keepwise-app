@@ -54,7 +54,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-010 approved for course 12-14: Your game account will close
 - CLM-349-010 approved for course 12-14: That’s the worry it wants you to feel. Which words keep you from asking?
 - CLM-349-010 approved for course 12-14: unless you sign in here,
-- CLM-349-010 approved for course 12-14: When you can’t tell
 - CLM-349-010 approved for course 12-14: Ask them in person or on a number you already have.
 - CLM-349-010 approved for course 12-14: Don’t reply.
 - CLM-349-010 approved for course 12-14: Who can help without using this message?
@@ -197,3 +196,4 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-010 approved for course 12-14, adults: Adult, ask one question: "What would make you check a saved number by calling?"
 - CLM-349-010 approved for course 12-14: Finish this plan. Say it, point, write or pass: "If I can't tell and it asks me to go somewhere, pay or share a login, then I ..."
 - CLM-349-010 approved for course 12-14: Example: "If I can't tell and it asks me to go somewhere, pay or share a login, then I stop and ask someone I trust first."
+- CLM-349-030 approved for course 12-14: When you can’t tell

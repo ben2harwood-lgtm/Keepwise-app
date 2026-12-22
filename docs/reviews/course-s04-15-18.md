@@ -30,6 +30,7 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-003 approved for course 15-18: Check first
 - CLM-349-003 approved for course 15-18: Go ahead
 - CLM-349-003 approved for course 15-18: Leave alone
+- CLM-349-005 approved for course 15-18: Yes. Check the whole draft first. Leave out personal experiences, contact details and anything that could identify you or someone else. If the tool and task are allowed, try a made-up example or ask “How can I make an opening sentence clearer?” Write your own true example privately.
 - CLM-349-005 approved for course 15-18: Last time
 - CLM-349-005 approved for course 15-18: From session 2: A chatbot gives you a fact and names a book. What do you do before you use the fact? Try first, or pass.
 - CLM-349-005 approved for course 15-18: Need a clue? Who wrote the book?
@@ -102,7 +103,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-005 approved for course 15-18: The health and family details
 - CLM-349-005 approved for course 15-18: Nothing has been sent. Your draft still mentions your anxiety and your parents’ split. Practice card: the AI tool would ask, “Would you like to include a personal experience to make the statement stronger?” What do you do?
 - CLM-349-005 approved for course 15-18: Leave them out and write my own true example privately
-- CLM-349-005 approved for course 15-18: Yes. Check the whole draft first. Leave out personal experiences, contact details and anything that could identify you or someone else. If the tool and task are allowed, try a made-up example or ask “How can I make an opening sentence clearer?” Write your own true example privately.
 - CLM-349-005 approved for course 15-18: Nothing has been uploaded.
 - CLM-349-005 approved for course 15-18: Now check the referee line.
 - CLM-349-005 approved for course 15-18: Write a paragraph with more detail
