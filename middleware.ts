@@ -31,9 +31,13 @@ export function middleware(request: NextRequest) {
   // Block purchases before any release or preview exceptions, including client-side navigations.
   const storeAppPath = isStoreAppBlockedPath(request.nextUrl.pathname);
   const storeApp = isStoreApp(request.headers.get("user-agent"));
-  const response = storeAppPath && storeApp ? notFound() : releaseResponse(request);
+  const learn = request.nextUrl.pathname.replace(/\/+$/, "") === "/app/learn";
+  let response: NextResponse;
+  if (storeAppPath && storeApp) response = notFound();
+  else if (learn && !isPreviewSite()) response = storeApp ? NextResponse.next() : notFound();
+  else response = releaseResponse(request);
   // Keep both variants of buying routes and all store app refusals out of shared caches.
-  if (storeAppPath || (storeApp && response.status === 404)) {
+  if (learn || storeAppPath || (storeApp && response.status === 404)) {
     response.headers.append("Vary", "User-Agent");
     response.headers.set("Cache-Control", "no-store");
   }

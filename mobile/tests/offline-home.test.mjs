@@ -151,3 +151,86 @@ test("home keeps local destinations and leaves the lock and code word unavailabl
   assert.match(home, /id="today"/);
   assert.match(home, /id="greeting"/);
 });
+
+test("A4: only the Plan link stays live offline, and only when the build allows it and the app holds a saved plan", async () => {
+  assert.match(read("site.js"), /^window\.KW_PLAN_OFFLINE = false;$/m);
+  assert.deepEqual([...home.matchAll(/<a [^>]*data-offline-plan[^>]*>/g)].map(([tag]) => tag.match(/data-site="([^"]+)"/)[1]),
+    ["/library/household"]);
+  const saved = value => ({ planSaved: async () => ({ saved: value }) });
+  const cases = [
+    [true, true, saved(true), true], [true, true, saved(false), false], [true, true, saved("yes"), false],
+    [true, true, { planSaved: async () => { throw new Error("no"); } }, false], [true, true, {}, false],
+    [true, true, undefined, false], [true, false, saved(true), false], [false, true, saved(true), false],
+    [true, undefined, saved(true), false],
+  ];
+  for (const [accounts, planOffline, rules, live] of cases) {
+    const listeners = {};
+    const links = [...home.matchAll(/<a ([^>]*data-site="([^"]+)"[^>]*)>/g)].map(([, attrs, path]) => ({
+      path, offline: attrs.includes("data-offline-plan"), clicks: [],
+      getAttribute: () => path, hasAttribute(name) { return name === "data-offline-plan" && this.offline; },
+      addEventListener(type, fn) { if (type === "click") this.clicks.push(fn); },
+      setAttribute(k, v) { this[k] = v; }, removeAttribute(k) { delete this[k]; },
+    }));
+    const elements = {};
+    const context = vm.createContext({
+      navigator: { onLine: false }, location: { hash: "" }, localStorage: { getItem: () => null }, scrollTo() {},
+      addEventListener(name, fn) { listeners[name] = fn; }, Promise,
+      Capacitor: rules === undefined ? undefined : { Plugins: { StoreRules: rules } },
+      document: {
+        getElementById(id) { return elements[id] ??= { addEventListener() {} }; },
+        querySelectorAll(selector) { return selector === "[data-site]" ? links : []; },
+      },
+    });
+    context.window = context;
+    vm.runInContext(read("site.js"), context);
+    Object.assign(context, { KW_ACCOUNTS: accounts, KW_PLAN_OFFLINE: planOffline });
+    for (const file of ["logic.js", "app.js"]) vm.runInContext(read(file), context);
+    for (const link of links) assert.equal(link.href, undefined, "nothing is live before the app answers");
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(elements["offline-note"].hidden, false);
+    for (const link of links) {
+      const kept = live && link.offline;
+      assert.equal(link.href, kept ? "https://keepwise.uk" + link.path : undefined, link.path);
+      let prevented = false;
+      link.clicks.forEach(fn => fn({ preventDefault() { prevented = true; } }));
+      assert.equal(prevented, !kept, link.path);
+    }
+  }
+});
+
+test("A4: Help opens the bundled contacts, and the saved-plan flag is a yes or no only, on both platforms", () => {
+  const swift = readFileSync(new URL("../ios/App/App/KeepWiseBridge.swift", import.meta.url), "utf8");
+  const java = readFileSync(new URL("../android/app/src/main/java/uk/keepwise/app/StoreRulesPlugin.java", import.meta.url), "utf8");
+  for (const name of ["openEmergency", "setPlanSaved", "planSaved"]) assert.match(swift, new RegExp(`CAPPluginMethod\\(name: "${name}"`));
+  assert.match(swift, /func openEmergency[\s\S]*?appStartServerURL\.appendingPathComponent\("emergency\.html"\)/);
+  assert.match(java, /public void openEmergency[\s\S]*?getLocalUrl\(\) \+ "\/emergency\.html"/);
+  assert.match(swift, /func setPlanSaved[\s\S]*?call\.getBool\("saved"\) == true/);
+  assert.match(java, /public void setPlanSaved[\s\S]*?Boolean\.TRUE\.equals\(call\.getBoolean\("saved"\)\)/);
+  for (const source of [swift, java]) {
+    const body = source.slice(source.indexOf("openEmergency"), source.indexOf("shouldOverrideLoad"));
+    assert.doesNotMatch(body, /getString\(|call\.getString|getUrl/);
+  }
+});
+
+test("A4: returning to the home asks again, so a plan removed by sign-out turns the offline Plan link off", async () => {
+  const listeners = {};
+  let saved = true;
+  const link = { path: "/library/household", getAttribute: () => "/library/household", hasAttribute: () => true,
+    addEventListener() {}, setAttribute(k, v) { this[k] = v; }, removeAttribute(k) { delete this[k]; } };
+  const context = vm.createContext({
+    navigator: { onLine: false }, location: { hash: "" }, localStorage: { getItem: () => null }, scrollTo() {}, Promise,
+    addEventListener(name, fn) { listeners[name] = fn; },
+    Capacitor: { Plugins: { StoreRules: { planSaved: async () => ({ saved }) } } },
+    document: { getElementById: () => ({ addEventListener() {} }), querySelectorAll: s => s === "[data-site]" ? [link] : [] },
+  });
+  context.window = context;
+  vm.runInContext(read("site.js"), context);
+  Object.assign(context, { KW_ACCOUNTS: true, KW_PLAN_OFFLINE: true });
+  for (const file of ["logic.js", "app.js"]) vm.runInContext(read(file), context);
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(link.href, "https://keepwise.uk/library/household");
+  saved = false;
+  listeners.pageshow();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(link.href, undefined);
+});

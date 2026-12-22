@@ -58,3 +58,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-030 approved for course 8-11, 12-14, 15-18, adults: Session 10: Our family plan. Finished on ____________
 - CLM-349-030 approved for course 8-11, 12-14, 15-18, adults: Family course · ages 8 to 18 with an adult
 - CLM-349-030 approved for course 8-11, 12-14, 15-18, adults: For children · what we keep
+- CLM-349-030 approved for course 8-11, 12-14, 15-18, adults: Next
+- CLM-349-030 approved for course 8-11, 12-14, 15-18, adults: Back to Learn
+- CLM-349-030 approved for course 8-11, 12-14, 15-18, adults: Session 3 · Step 4 of 12

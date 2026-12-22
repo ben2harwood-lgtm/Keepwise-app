@@ -163,6 +163,16 @@ test("a reminder tap or Home note supersedes a queued lock screen on both platfo
   // A locked page still on screen stays hidden after the queued lock screen is dropped.
   assert.match(body(bridge, "func supersedeQueuedLock()"), /isHidden = covered \|\| \(HouseholdLock\.requiresUnlock\(view\.url\) && !session\.unlocked && enabled\)/);
 });
+test("Help (openEmergency) supersedes a queued lock screen on both platforms, as a reminder tap does", () => {
+  // Help pressed while a lock screen is queued: the queued lock.html must not replace emergency help or keep it hidden.
+  assert.match(body(plugin, "public void openEmergency("),
+    /supersedeQueuedLock\(\);\s*getBridge\(\)\.getWebView\(\)\.loadUrl\(getBridge\(\)\.getLocalUrl\(\) \+ "\/emergency\.html"\)/);
+  assert.match(body(bridge, "@objc func openEmergency("),
+    /self\.supersedeQueuedLock\(\)\s*webView\.load\(URLRequest\(url: bridge\.config\.appStartServerURL\.appendingPathComponent\("emergency\.html"\)\)\)/);
+  // The lock itself stays: superseding only drops the queued load, never unlocks the session.
+  assert.doesNotMatch(body(plugin, "private void supersedeQueuedLock()"), /session\.unlocked =|session\.unlock\(/);
+  assert.doesNotMatch(body(bridge, "func supersedeQueuedLock()"), /session\.unlocked =|session\.unlock\(/);
+});
 
 test("iOS: Back onto a spent lock screen keeps going back instead of bouncing forward", () => {
   const check = body(bridge, "func checkVisiblePage(");
@@ -179,4 +189,29 @@ test("a fresh unlock forgets time away, so resuming from the credential screen c
   assert.match(source("ios/App/App/HouseholdLock.swift"), /mutating func unlock\(\) \{\s*unlocked = true\s*away = nil/);
   assert.match(bridge, /self\.session\.unlock\(\)/);
   assert.doesNotMatch(bridge, /session\.unlocked = true/);
+});
+
+test("A4: householdUnlocked answers only a yes or no from the lock session, on both platforms", () => {
+  // Registered exactly once on iOS.
+  assert.equal(bridge.match(/CAPPluginMethod\(name: "householdUnlocked"/g)?.length, 1);
+  const android = body(plugin, "public void householdUnlocked(");
+  const ios = body(bridge, "@objc func householdUnlocked(");
+  // True only while the lock is in force and passed: a locked, switched-off or unavailable lock answers false.
+  assert.match(android, /response\.put\("unlocked", session\.unlocked && enabled\(\)\);\s*call\.resolve\(response\);/);
+  assert.match(ios, /call\.resolve\(\["unlocked": self\.session\.unlocked && self\.enabled\]\)/);
+  // Only the boolean: one key, no URL, page or setting data, and it never changes the session.
+  for (const method of [android, ios]) {
+    assert.equal(method.match(/"unlocked"/g)?.length, 1);
+    assert.doesNotMatch(method, /"(available|enabled|url|page|plan)"|session\.unlock\(|session\.unlocked =|pending/);
+  }
+  // Only the bundled pages or the KeepWise site may ask.
+  assert.match(android, /page\.startsWith\(getBridge\(\)\.getLocalUrl\(\) \+ "\/"\)[\s\S]*keepwise_site[\s\S]*call\.reject/);
+  assert.match(ios, /bundledPage \|\| \(site\.map \{ page\.absoluteString\.hasPrefix\(\$0 \+ "\/"\) \} \?\? false\)[\s\S]*call\.reject/);
+});
+
+test("a Home tap supersedes a queued lock screen on both platforms", () => {
+  assert.match(body(plugin, "public void openHome("),
+    /supersedeQueuedLock\(\);\s*getBridge\(\)\.getWebView\(\)\.loadUrl\(getBridge\(\)\.getLocalUrl\(\) \+ "\/index\.html"\)/);
+  assert.match(body(bridge, "@objc func openHome("),
+    /self\.supersedeQueuedLock\(\)\s*webView\.load\(URLRequest\(url: bridge\.config\.appStartServerURL\.appendingPathComponent\("index\.html"\)\)\)/);
 });

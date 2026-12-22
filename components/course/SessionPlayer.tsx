@@ -4,6 +4,8 @@ import { Disclosure } from "./Disclosure";
 import { localVoice } from "./voice";
 import { HelpStrip, helpSpeech } from "./help";
 import React, { useEffect, useRef, useState } from "react";
+import { useStoreApp } from "../useStoreApp";
+import { COURSE_SESSIONS } from "../../lib/course/sessions";
 import { TELLS } from "./tells";
 import { PRACTICE, SAMPLE } from "./sample";
 import type { MixedReview } from "./mixed-review";
@@ -230,6 +232,8 @@ export function SessionPlayer({
   const [finished, setFinished] = useState(false);
   const [lastCard, setLastCard] = useState<number>();
   const course = routes.length > 1;
+  const inApp = useStoreApp();
+  const session = course && inApp && COURSE_SESSIONS.find(s => s.id === sessionId);
   const offersSample = course && sessionId === "the-voice-and-the-ask";
   const [preferred, setPreferred] = useState<RouteSummary>();
   const [changing, setChanging] = useState(false);
@@ -332,6 +336,21 @@ export function SessionPlayer({
     ? routes.find(option => option.id === route.id)?.later : undefined;
   const controls = course && (
     <div className={`${styles.controls} ${step?.kind === "plan" ? styles.noPrint : ""}`}>
+      {session && (
+        <div className={styles.appProgress}>
+          <a href="/app/learn" aria-label="Back to Learn">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <path d="M15 5l-7 7 7 7" stroke="currentColor" strokeWidth="2" fill="none" />
+            </svg>
+          </a>
+          <div>
+            Session {session.number}{step && steps && ` · Step ${index + 1} of ${steps.length}`}
+            <div className={styles.bar} aria-hidden="true">
+              <span style={{ width: step && steps ? `${(index + 1) / steps.length * 100}%` : "0%" }} />
+            </div>
+          </div>
+        </div>
+      )}
       {route && !inPhone && <button type="button" className={styles.stop} onClick={() => chooseRoute(null)}>Stop</button>}
       {later !== undefined && later > 0 && (
         <button type="button" className={styles.textButton}
@@ -489,7 +508,7 @@ export function SessionPlayer({
       {controls}
       <div className={`${styles.topline} ${step.kind === "plan" ? styles.noPrint : ""}`}>
         <p className={styles.progress}>
-          {round?.title ?? route.name} · Step {index + 1} of {total}
+          {session ? round?.title ?? route.name : <>{round?.title ?? route.name} · Step {index + 1} of {total}</>}
         </p>
         <div className={styles.tools}>
           {reading.available && (
@@ -527,7 +546,7 @@ export function SessionPlayer({
           )}
         </div>
       </div>
-      {!round && (
+      {!round && !session && (
         <div className={`${styles.bar} ${step.kind === "plan" ? styles.noPrint : ""}`} aria-hidden="true">
           <span style={{ width: `${((index + 1) / total) * 100}%` }} />
         </div>
@@ -541,6 +560,7 @@ export function SessionPlayer({
       {!inPhone && reminders.map((message) => <MessageCard key={message.from} message={message} />)}
 
       <StepBody
+        nextLabel={session ? "Next" : "Continue"}
         step={step}
         phone={inPhone ? { reminder: reminders[0], onStop: () => chooseRoute(null) } : undefined}
         picked={picked}
@@ -613,7 +633,9 @@ export function StepBody({
   onPick,
   onReveal,
   onNext,
+  nextLabel = "Continue",
 }: {
+  nextLabel?: string;
   step: Step;
   phone?: { reminder?: Message; onStop: () => void };
   picked: Picked;
@@ -643,7 +665,7 @@ export function StepBody({
         {step.kind === "read" && (
           <div className={styles.actions}>
             <button type="button" className="button button-primary" onClick={onNext}>
-              Continue
+              {nextLabel}
             </button>
           </div>
         )}
@@ -651,11 +673,11 @@ export function StepBody({
     );
   }
 
-  if (step.kind === "say") return sayStep({ step, revealed, clued, onClue, onReveal, onNext });
-  if (step.kind === "plan") return <PlanStep step={step} revealed={revealed} onReveal={onReveal} onNext={onNext} />;
+  if (step.kind === "say") return sayStep({ step, revealed, clued, onClue, onReveal, onNext, nextLabel });
+  if (step.kind === "plan") return <PlanStep nextLabel={nextLabel} step={step} revealed={revealed} onReveal={onReveal} onNext={onNext} />;
 
   if (step.kind === "order" || step.kind === "sort") {
-    return <ArrangeStep step={step} draft={draft} feedback={picked?.option} onNext={onNext}
+    return <ArrangeStep nextLabel={nextLabel} step={step} draft={draft} feedback={picked?.option} onNext={onNext}
       change={next => { onPick(null); onDraft(next); }}
       check={option => onPick({ label: option.label, option })} />;
   }
@@ -748,7 +770,7 @@ export function StepBody({
         )}
         {resolved && (
           <button type="button" className="button button-primary" onClick={onNext}>
-            Continue
+            {nextLabel}
           </button>
         )}
       </div>
@@ -756,8 +778,8 @@ export function StepBody({
   );
 }
 
-function PlanStep({ step, revealed, onReveal, onNext }: {
-  step: Extract<Step, { kind: "plan" }>; revealed: boolean; onReveal: () => void; onNext: () => void;
+function PlanStep({ step, revealed, onReveal, onNext, nextLabel = "Continue" }: {
+  step: Extract<Step, { kind: "plan" }>; revealed: boolean; onReveal: () => void; onNext: () => void; nextLabel?: string;
 }) {
   return (
     <>
@@ -774,7 +796,7 @@ function PlanStep({ step, revealed, onReveal, onNext }: {
       <div className={`${styles.actions} ${styles.noPrint}`}>
         {!revealed && <button type="button" className="button button-secondary" onClick={onReveal}>Show examples</button>}
         <button type="button" className="button button-secondary" onClick={() => window.print()}>Print blank routines</button>
-        <button type="button" className="button button-primary" onClick={onNext}>Continue</button>
+        <button type="button" className="button button-primary" onClick={onNext}>{nextLabel}</button>
       </div>
     </>
   );
@@ -842,8 +864,8 @@ function Tells() {
 }
 
 /** Recall first, then an optional clue, then the answer: never the answer with the question (Astra round 7, finding 14). */
-function sayStep({ step, revealed, clued, onClue, onReveal, onNext }: {
-  step: Extract<Step, { kind: "say" }>; revealed: boolean; clued: boolean; onClue: () => void; onReveal: () => void; onNext: () => void;
+function sayStep({ step, revealed, clued, onClue, onReveal, onNext, nextLabel = "Continue" }: {
+  step: Extract<Step, { kind: "say" }>; revealed: boolean; clued: boolean; onClue: () => void; onReveal: () => void; onNext: () => void; nextLabel?: string;
 }) {
     return (
       <>
@@ -861,7 +883,7 @@ function sayStep({ step, revealed, clued, onClue, onReveal, onNext }: {
         <div className={styles.actions}>
           {revealed ? (
             <button type="button" className="button button-primary" onClick={onNext}>
-              Continue
+              {nextLabel}
             </button>
           ) : (
             <>

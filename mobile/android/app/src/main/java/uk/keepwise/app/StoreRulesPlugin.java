@@ -3,6 +3,7 @@ package uk.keepwise.app;
 import android.app.Activity;
 import android.app.KeyguardManager;
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.content.Intent;
 import android.hardware.biometrics.BiometricManager;
 import android.hardware.biometrics.BiometricPrompt;
@@ -57,6 +58,32 @@ public class StoreRulesPlugin extends Plugin {
         return !getActivity().getPreferences(Context.MODE_PRIVATE).getBoolean("lockDisabled", false) && available();
     }
 
+    // A6: the one course number the bundled home shows ("Continue where you left off"). 0 to 10 only, 0 = none.
+    // The website sets it when its Home tab opens the bundled home, and clears it when progress is forgotten.
+    private static final String COURSE = "kw.course";
+
+    private SharedPreferences prefs() {
+        return getContext().getSharedPreferences("keepwise_app", Context.MODE_PRIVATE);
+    }
+
+    private void saveCourse(int course) {
+        if (course >= 1 && course <= 10) prefs().edit().putInt(COURSE, course).apply();
+        else prefs().edit().remove(COURSE).apply();
+    }
+
+    // These destinations are fixed. Never accept a URL from the page.
+    @PluginMethod
+    public void openHome(PluginCall call) {
+        Integer course = call.getInt("course");
+        if (course != null && course >= 0 && course <= 10) saveCourse(course);
+        getActivity().runOnUiThread(() -> {
+            call.resolve();
+            // Home replaces the page: a queued lock screen must not overwrite Home or keep it hidden.
+            supersedeQueuedLock();
+            getBridge().getWebView().loadUrl(getBridge().getLocalUrl() + "/index.html");
+        });
+    }
+
     @PluginMethod
     public void openCheckIn(PluginCall call) {
         getActivity().runOnUiThread(() -> {
@@ -66,6 +93,48 @@ public class StoreRulesPlugin extends Plugin {
             supersedeQueuedLock();
             getBridge().getWebView().loadUrl(getBridge().getLocalUrl() + "/check-in.html");
         });
+    }
+
+    // Help from any website page opens the bundled contacts, which work with no connection.
+    @PluginMethod
+    public void openEmergency(PluginCall call) {
+        getActivity().runOnUiThread(() -> {
+            call.resolve();
+            // Help replaces the page: a queued lock screen must not overwrite emergency help or keep it hidden.
+            supersedeQueuedLock();
+            getBridge().getWebView().loadUrl(getBridge().getLocalUrl() + "/emergency.html");
+        });
+    }
+
+    // A4: whether the website has a saved household plan for offline use. Only a yes or no, never a URL or data.
+    private static final String PLAN_SAVED = "kw.planSaved";
+
+    @PluginMethod
+    public void setPlanSaved(PluginCall call) {
+        boolean saved = Boolean.TRUE.equals(call.getBoolean("saved"));
+        getContext().getSharedPreferences("keepwise_app", Context.MODE_PRIVATE).edit().putBoolean(PLAN_SAVED, saved).apply();
+        call.resolve();
+    }
+
+    @PluginMethod
+    public void planSaved(PluginCall call) {
+        JSObject result = new JSObject();
+        result.put("saved", getContext().getSharedPreferences("keepwise_app", Context.MODE_PRIVATE).getBoolean(PLAN_SAVED, false));
+        call.resolve(result);
+    }
+
+    @PluginMethod
+    public void courseResume(PluginCall call) {
+        int course = prefs().getInt(COURSE, 0);
+        JSObject result = new JSObject();
+        result.put("course", course >= 0 && course <= 10 ? course : 0);
+        call.resolve(result);
+    }
+
+    @PluginMethod
+    public void forgetCourse(PluginCall call) {
+        saveCourse(0);
+        call.resolve();
     }
 
     @Override public Boolean shouldOverrideLoad(Uri url) {
@@ -185,6 +254,23 @@ public class StoreRulesPlugin extends Plugin {
             JSObject response = new JSObject();
             response.put("available", available());
             response.put("enabled", enabled());
+            call.resolve(response);
+        });
+    }
+
+    // A4: true only while the lock is in force and has been passed in this session. Off, unavailable or locked:
+    // false, so a switched-off lock never opens the plan offline. Only the boolean, and only to the bundled pages
+    // or the KeepWise site.
+    @PluginMethod public void householdUnlocked(PluginCall call) {
+        getActivity().runOnUiThread(() -> {
+            String page = view().getUrl();
+            if (page == null || !(page.startsWith(getBridge().getLocalUrl() + "/") ||
+                    page.startsWith(getContext().getString(R.string.keepwise_site) + "/"))) {
+                call.reject("Not available here");
+                return;
+            }
+            JSObject response = new JSObject();
+            response.put("unlocked", session.unlocked && enabled());
             call.resolve(response);
         });
     }
