@@ -22,8 +22,8 @@ export const manifest = {
     "ai-character-terms", "ai-character-under-18", "ai-character-insights", "ai-grok-terms", "ai-grok-faq", "ai-grok-kids-mode", "ai-csm-grok", "ai-csm-chatgpt", "ai-claude-age",
     "ai-common-sense",
   ],
-  reviewStatus: "draft",
-  release: "dark",
+  reviewStatus: "published", // PREVIEW ONLY: never merge
+  release: "enabled", // PREVIEW ONLY: never merge
   dependencies: [],
   supportOwner: "Household programme",
   searchTerms: ["ChatGPT", "Gemini", "Copilot", "Meta AI", "My AI", "Character.AI", "Grok", "Claude", "chatbot", "AI companion", "parental controls"],

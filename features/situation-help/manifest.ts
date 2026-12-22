@@ -13,8 +13,8 @@ export const manifest = {
   limitations: ["Official links are shown for the listed providers and UK reporting regions.", "The practice list is temporary and stays in the open page."],
   sourceIds: ["google-account-security", "google-account-recovery", "apple-account-security", "apple-find-my",
     "android-find-hub", "uk-report-fraud", "govuk-bank-fraud", "police-scotland", "govuk-suspicious-messages", "fca-recovery-scam"],
-  reviewStatus: "draft",
-  release: "dark",
+  reviewStatus: "published", // PREVIEW ONLY: never merge
+  release: "enabled", // PREVIEW ONLY: never merge
   dependencies: [],
   supportOwner: "KeepWise",
 } satisfies CapabilityManifest;

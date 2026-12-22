@@ -22,8 +22,8 @@ export const manifest = {
     "mon-norton-features", "mon-life360-uk", "mon-life360-control", "mon-life360-sharing", "mon-bark-countries",
     "mon-internet-matters", "mon-action-for-children", "mon-ico-standard-11",
   ],
-  reviewStatus: "draft",
-  release: "dark",
+  reviewStatus: "published", // PREVIEW ONLY: never merge
+  release: "enabled", // PREVIEW ONLY: never merge
   dependencies: [],
   supportOwner: "Household programme",
   searchTerms: ["parental control app", "tracking", "spy app", "Family Link", "Screen Time", "Qustodio", "Norton Family", "Life360", "Bark", "location sharing"],

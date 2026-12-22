@@ -20,8 +20,8 @@ export const manifest = {
     "pub-bing-request", "pub-192", "pub-open-register", "pub-anonymous-registration", "pub-domestic-abuse", "pub-live-fear-free", "pub-ico-erasure", "pub-ico-children-rights", "pub-ico-school-photos",
     "pub-dfe-photos", "pub-facebook-photo", "pub-instagram-parents", "pub-youtube-privacy", "pub-tiktok-privacy", "pub-internet-archive",
   ],
-  reviewStatus: "draft",
-  release: "dark",
+  reviewStatus: "published", // PREVIEW ONLY: never merge
+  release: "enabled", // PREVIEW ONLY: never merge
   dependencies: [],
   supportOwner: "Household programme",
   searchTerms: ["digital footprint", "remove photo", "delete from Google", "right to erasure", "192.com", "open register", "school photos", "people search"],

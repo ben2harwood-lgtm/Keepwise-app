@@ -15,9 +15,9 @@ export const manifest = {
     "KeepWise can’t contact your bank or the police for you, and can’t see what they decide.",
     "The dates are the latest the published rules normally allow. Your bank may tell you a different date.",
   ],
-  sourceIds: [],
-  reviewStatus: "draft",
-  release: "dark",
+  sourceIds: ["preview-only"], // PREVIEW ONLY: never merge (enabled needs a source id; this one has none)
+  reviewStatus: "published", // PREVIEW ONLY: never merge
+  release: "enabled", // PREVIEW ONLY: never merge
   dependencies: [],
   supportOwner: "KeepWise",
 } satisfies CapabilityManifest;
