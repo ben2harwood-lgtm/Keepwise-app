@@ -81,7 +81,10 @@ describe("checker result wording is registered", () => {
     expect(resultLines().length).toBeGreaterThan(80);
   });
   it("every sentence in the checker's result lists belongs to a registered claim on the checker's page", () => {
-    const registered = checkerClaims(claims).map((c) => normalise(visibleText(c.wording)));
+    // Approved words reused exactly (PR 374's emergency lines) count too: a pending copy of them would fail the
+    // pending-wording check on the pages that already show them.
+    const reused = claims.filter((c) => c.status === "approved").map((c) => normalise(visibleText(c.wording)));
+    const registered = [...checkerClaims(claims).map((c) => normalise(visibleText(c.wording))), ...reused];
     const missing = [...new Set(resultLines().flatMap(sentences))].filter((s) => !registered.some((w) => w.includes(s)));
     expect(missing).toEqual([]);
   });
