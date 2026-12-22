@@ -19,6 +19,9 @@
 .yours h2 small { margin-left: var(--kw-space-1); letter-spacing: 0; color: var(--kw-color-text-muted); font-family: var(--kw-font-text); font-size: var(--kw-text-small); }
 .muted { color: var(--kw-color-text-muted); font-size: var(--kw-text-small); }
 .page .missing { margin-top: var(--kw-space-3); }
+.which { display: grid; gap: var(--kw-space-2); }
+.chips + .which, .which + .which { margin-top: var(--kw-space-4); }
+.which .chips a { background: var(--kw-color-surface); color: var(--kw-color-text-strong); box-shadow: inset 0 0 0 1px var(--kw-color-text-muted); }
 .missing summary { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.4em; min-height: var(--kw-tap); cursor: pointer; }
 .change { display: inline-flex; align-items: center; min-height: var(--kw-tap); }
 
@@ -51,7 +54,8 @@
 }
 /* Room to bring the box to the top of a phone while typing, so its answers sit above the keyboard. */
 .answers { min-height: 80svh; }
-.none { display: grid; gap: var(--kw-space-2); }
+.none { display: grid; gap: var(--kw-space-3); justify-items: start; }
+.none .group { margin: var(--kw-space-3) 0 0; }
 
 .group { margin: 0 0 var(--kw-space-1); color: var(--kw-color-text-muted); font-family: var(--kw-font-text); font-weight: 700; font-size: var(--kw-text-small); }
 .names { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(8rem, 21%), 1fr)); column-gap: var(--kw-space-4); margin: 0; padding: 0; list-style: none; }
@@ -68,4 +72,4 @@
   overflow-wrap: anywhere;
 }
 .names a:hover { text-decoration: underline; }
-.chips a:focus-visible, .names a:focus-visible, .change:focus-visible, .find input:focus-visible { outline: 3px solid var(--kw-color-focus); outline-offset: 2px; }
+.chips a:focus-visible, .names a:focus-visible, .change:focus-visible, .find input:focus-visible, .find:focus-visible { outline: 3px solid var(--kw-color-focus); outline-offset: 2px; }

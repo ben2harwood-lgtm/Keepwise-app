@@ -6,7 +6,7 @@ import { AI_TOOLS, APPS, CONSOLES, keys, DEVICES, type DeviceId } from "../house
 import type { Person } from "../household/state";
 
 export const GUIDE_GROUPS = [
-  "Phones, tablets and computers", "Chat and social", "Games and consoles", "Video and music", "AI", "School, photos and files",
+  "Devices and home Wi-Fi", "Chat and social", "Games and consoles", "Video and music", "AI", "School, photos, files and location",
 ] as const;
 
 const [DEVICE, SOCIAL, GAMES, VIDEO, AI, SCHOOL] = GUIDE_GROUPS;
@@ -19,7 +19,7 @@ export const GUIDE_LIST: Record<string, Listing> = {
   "google-family-link": { name: "Android phone and tablet", group: DEVICE, words: "google family link screen time samsung pixel galaxy phones chromebook parental controls time limits bedtime downtime block apps websites porn adult content" },
   "broadband-router": { name: "Home Wi-Fi and router", group: DEVICE, words: "wifi broadband internet filter block websites porn adult content bt sky virgin talktalk" },
   "windows-family-safety": { name: "Windows computer", group: DEVICE, words: "microsoft family safety pc computer laptop parental controls" },
-  "mac-screen-time": { name: "Mac", group: DEVICE, words: "macbook imac apple computer laptop screen time" },
+  "mac-screen-time": { name: "Mac", group: DEVICE, words: "macbook macos imac apple computer laptop screen time" },
   "smart-speakers": { name: "Smart speakers", group: DEVICE, words: "alexa echo google home assistant" },
   smartwatches: { name: "Smartwatches", group: DEVICE, words: "apple watch smart watch kids" },
   chromebook: { name: "Chromebook", group: DEVICE, words: "google laptop computer" },
@@ -39,7 +39,6 @@ export const GUIDE_LIST: Record<string, Listing> = {
   "google-meet": { name: "Google Meet", group: SOCIAL, words: "video call" },
   gmail: { name: "Gmail", group: SOCIAL, words: "google email" },
 
-  "game-consoles": { name: "All consoles", group: GAMES, words: "games playstation ps4 ps5 xbox nintendo switch parental controls" },
   playstation: { name: "PlayStation", group: GAMES, words: "ps4 ps5 sony" },
   xbox: { name: "Xbox", group: GAMES, words: "x box microsoft" },
   "nintendo-switch": { name: "Nintendo Switch", group: GAMES },
@@ -47,9 +46,11 @@ export const GUIDE_LIST: Record<string, Listing> = {
   minecraft: { name: "Minecraft", group: GAMES },
   fortnite: { name: "Fortnite", group: GAMES, words: "fortnight epic games vbucks v-bucks" },
   steam: { name: "Steam", group: GAMES, words: "pc games" },
-  "ea-account": { name: "EA games", group: GAMES, words: "fc fifa sims" },
-  "ubisoft-connect": { name: "Ubisoft games", group: GAMES },
-  "supercell-games": { name: "Supercell games", group: GAMES, words: "clash of clans clash royale brawl stars" },
+  "ea-account": { name: "EA account settings", group: GAMES, words: "ea games fc fifa sims" },
+  "ubisoft-connect": { name: "Ubisoft Connect account settings", group: GAMES, words: "ubisoft games" },
+  "supercell-games": { name: "Supercell games", group: GAMES, words: "clash of clans clash royale brawl stars boom beach hay day" },
+  // After the three it covers, so a console's own guide comes first.
+  "game-consoles": { name: "Console setup overview", group: GAMES, words: "all consoles games playstation ps4 ps5 xbox nintendo switch parental controls" },
 
   youtube: { name: "YouTube", group: VIDEO, words: "you tube shorts" },
   "youtube-kids": { name: "YouTube Kids", group: VIDEO, words: "you tube" },
@@ -71,21 +72,27 @@ export const GUIDE_LIST: Record<string, Listing> = {
 
   "school-devices": { name: "School laptops and tablets", group: SCHOOL, words: "school device laptop or tablet ipad chromebook" },
   "google-classroom": { name: "Google Classroom", group: SCHOOL, words: "homework" },
-  "teams-education": { name: "Microsoft Teams", group: SCHOOL, words: "homework" },
+  "teams-education": { name: "Microsoft Teams for school", group: SCHOOL, words: "homework" },
   "google-photos": { name: "Google Photos", group: SCHOOL, words: "pictures" },
   "google-drive": { name: "Google Drive", group: SCHOOL, words: "docs files" },
   "google-maps-sharing": { name: "Google Maps location sharing", group: SCHOOL, words: "track where" },
 };
 
+/** A maker's own help, for things we have no guide for that a related guide could be mistaken for. Shown in answers only. */
+export const MAKER_HELP: Record<string, { name: string; href: string; words: string }> = {
+  "kindle-e-reader": { name: "Kindle e-reader (Amazon’s help)", href: "https://digprjsurvey.amazon.co.uk/csad/help/node/G27XUUGLQ5TG84XC", words: "kindle ereader paperwhite scribe" },
+  "epic-account": { name: "Epic Games account (Epic’s help)", href: "https://safety.epicgames.com/parental-controls", words: "epic games account store rocket league fall guys" },
+};
+
 /** Free guides on things the catalogue has no guide for. */
 export const FREE_GUIDES = ["mac-screen-time", "smart-speakers", "smartwatches", "ai-companions", "other-ai-apps"] as const;
-export const guideHref = (slug: string) => (FREE_GUIDES as readonly string[]).includes(slug) ? `/guides/${slug}` : `/library/platforms/${slug}`;
+export const guideHref = (slug: string) => MAKER_HELP[slug]?.href ?? ((FREE_GUIDES as readonly string[]).includes(slug) ? `/guides/${slug}` : `/library/platforms/${slug}`);
+export const guideName = (slug: string) => (MAKER_HELP[slug] ?? GUIDE_LIST[slug]).name;
 
 /** Lower case, with accents and punctuation dropped, so "Wi-Fi", "wifi" and "wi fi" all match. */
 const plain = (text: string) => text.toLowerCase().normalize("NFKD").replace(/[^a-z0-9+ ]/g, "");
 const squeezed = (text: string) => plain(text).replace(/ /g, "");
 
-/** Guides whose name starts with the words come first, then a match anywhere in the name, then other words. */
 /** A letter missing, added, changed or swapped, so "watsapp" and "instgram" still find the app. */
 function nearly(a: string, b: string): boolean {
   if (Math.abs(a.length - b.length) > 1) return false;
@@ -100,6 +107,13 @@ function nearly(a: string, b: string): boolean {
 const EXTRA = /^(\d+|a|an|the|my|our|for|on|in|to|how|set|up|setup|app|apps|game|games|guide|settings|pro|max|mini|plus|air|new|old|child|childs|son|sons|daughter|daughters)$/;
 
 export function findGuides(slugs: readonly string[], query: string): string[] {
+  // "Roblox parental controls" means the Roblox guide. On its own, "parental controls" finds the phone settings.
+  const named = plain(query).replace(/\bparental controls?\b/, " ").trim();
+  const about = named && named !== plain(query).trim() ? search(slugs, named) : [];
+  return about.length ? about : search(slugs, query);
+}
+
+function search(slugs: readonly string[], query: string): string[] {
   const found = match(slugs, query);
   if (found.length) return found;
   const words = plain(query).split(" ").filter(Boolean);
@@ -107,16 +121,18 @@ export function findGuides(slugs: readonly string[], query: string): string[] {
   return kept.length && kept.length < words.length ? match(slugs, kept.join(" ")) : found;
 }
 
-function match(slugs: readonly string[], query: string): string[] {
+/** Guides whose name starts with the words come first, then a match anywhere in the name, then other words. */
+function match(guides: readonly string[], query: string): string[] {
+  const slugs = [...Object.keys(MAKER_HELP), ...Object.keys(GUIDE_LIST).filter((slug) => guides.includes(slug))];
   const wanted = squeezed(query);
   if (!wanted) return [];
   const parts = plain(query).split(" ").filter(Boolean);
   const rank = (slug: string) => {
-    const { name, words = "" } = GUIDE_LIST[slug];
+    const { name, words = "" } = MAKER_HELP[slug] ?? GUIDE_LIST[slug];
     const own = squeezed(name);
     if (own.startsWith(wanted)) return 0;
     if (wanted.length > 2 && own.includes(wanted)) return 1;
-    const all = plain(`${name} ${words}`).split(" ");
+    const all = plain(`${name} ${slug.replace(/-/g, " ")} ${words}`).split(" ");
     if (parts.every((part) => all.some((word) => word.startsWith(part)))) return 2;
     return squeezed(words).includes(wanted) && wanted.length > 3 ? 3 : -1;
   };
@@ -124,21 +140,31 @@ function match(slugs: readonly string[], query: string): string[] {
     .sort((a, b) => a.at - b.at || a.i - b.i).map(({ slug }) => slug);
   // Only when nothing matches, and only for longer words, so a slip never pushes a real match down.
   if (found.length || wanted.length < 6) return found;
-  return slugs.filter((slug) => [squeezed(GUIDE_LIST[slug].name), ...plain(`${GUIDE_LIST[slug].name} ${GUIDE_LIST[slug].words ?? ""}`).split(" ")]
+  return guides.filter((slug) => [squeezed(GUIDE_LIST[slug].name), ...plain(`${GUIDE_LIST[slug].name} ${GUIDE_LIST[slug].words ?? ""}`).split(" ")]
     .some((word) => word.length > 5 && nearly(wanted, word)));
 }
 
-/** Phones, iPads, consoles and school devices open the same guide as the household plan (lib/household/plan.ts). */
+/** Phones, iPads and school devices open the same guide as the household plan (lib/household/plan.ts). */
 const DEVICE_GUIDES: Partial<Record<DeviceId, string>> = {
   iphone: "apple-screen-time", ipad: "apple-screen-time", "android-phone": "google-family-link",
   mac: "mac-screen-time", windows: "windows-family-safety", chromebook: "chromebook", "school-device": "school-devices",
-  ...Object.fromEntries(CONSOLES.map((id) => [id, "game-consoles"])), "pc-games": "steam",
+  playstation: "playstation", xbox: "xbox", switch: "nintendo-switch",
 };
 
-/** What one person uses, in the names the household map uses. One entry a guide, apps first; the rest have no guide. */
+/** One choice on the map that could be several things: ask which, so no guide looks as if it was picked for them. */
+const ASK_WHICH: Partial<Record<DeviceId, { question: string; options: { slug: string; label: string }[] }>> = {
+  "android-tablet": { question: "Which tablet do they use?", options: [
+    { slug: "google-family-link", label: "Android tablet" }, { slug: "amazon-kids", label: "Fire tablet" }] },
+  "pc-games": { question: "Which service do they play on?", options: [
+    { slug: "steam", label: "Steam" }, { slug: "epic-account", label: MAKER_HELP["epic-account"].name },
+    { slug: "ea-account", label: "EA" }, { slug: "ubisoft-connect", label: "Ubisoft Connect" }] },
+};
+
+/** What one person uses, in the names the household map uses. One entry a guide, apps first; then what to ask about; the rest have no guide. */
 export function guidesFor(person: Pick<Person, "apps" | "devices" | "ai">) {
   const found = new Map<string, string[]>();
   const missing: string[] = [];
+  const unsure: { device: string; question: string; options: { slug: string; label: string }[] }[] = [];
   const add = (slug: string | null | undefined, label: string) => {
     if (!slug) return;
     const labels = found.get(slug);
@@ -152,11 +178,13 @@ export function guidesFor(person: Pick<Person, "apps" | "devices" | "ai">) {
   if (person.ai.includes("voice-assistant")) add("smart-speakers", GUIDE_LIST["smart-speakers"].name);
   if (person.ai.some((id) => id !== "voice-assistant")) add("ai-chatbots", GUIDE_LIST["ai-chatbots"].name);
   for (const device of person.devices) {
-    // The map keeps these two as one choice, but each has its own guide.
-    if (device === "android-tablet") { add("google-family-link", "Android tablet"); add("amazon-kids", "Fire tablet"); }
+    const which = ASK_WHICH[device];
+    if (which) unsure.push({ device: DEVICES[device], ...which });
     else add(DEVICE_GUIDES[device], DEVICES[device]);
   }
-  return { guides: [...found].map(([slug, labels]) => ({ slug, label: list(labels) })), missing };
+  // The set-up steps for all three consoles are in one guide.
+  if (CONSOLES.some((id) => id !== "pc-games" && person.devices.includes(id))) add("game-consoles", GUIDE_LIST["game-consoles"].name);
+  return { unsure, guides: [...found].map(([slug, labels]) => ({ slug, label: list(labels) })), missing };
 }
 
 export const list = (items: readonly string[]) =>

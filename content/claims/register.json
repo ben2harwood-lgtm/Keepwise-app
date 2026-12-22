@@ -44032,7 +44032,7 @@
     },
     {
       "id": "CLM-417-001",
-      "wording": "Add the apps your child uses, and their guides will be here at the top.",
+      "wording": "Add the apps your child uses. If we have a guide, it will appear here at the top.",
       "sources": [
         "components/GuideFinder.tsx"
       ],
@@ -44089,7 +44089,7 @@
     },
     {
       "id": "CLM-417-004",
-      "wording": "1 guide found",
+      "wording": "1 result found",
       "sources": [
         "components/GuideFinder.tsx"
       ],
@@ -44104,12 +44104,12 @@
       "withdrawWhen": "A guide is added or removed, or the page’s behaviour changes.",
       "fixedParts": [
         "Find an app or device",
-        " guides found"
+        " results found"
       ]
     },
     {
       "id": "CLM-417-005",
-      "wording": "We don’t have a guide for that yet.",
+      "wording": "No guides matched your search.",
       "sources": [
         "components/GuideFinder.tsx"
       ],
@@ -44123,12 +44123,13 @@
       "status": "pending-ben",
       "withdrawWhen": "A guide is added or removed, or the page’s behaviour changes.",
       "fixedParts": [
-        " Try a shorter name."
+        " Try just the app or device name, or browse all guides.",
+        "Browse all guides"
       ]
     },
     {
       "id": "CLM-417-006",
-      "wording": "For an app we don’t cover, look at its minimum age, who can contact your child and what it costs before they join.",
+      "wording": "Check who can contact your child or see their posts or location. Find out how to block and report someone. Check the app’s age rules, what your child might see and whether they can spend money in it.",
       "sources": [
         "components/GuideFinder.tsx"
       ],
@@ -44144,7 +44145,7 @@
     },
     {
       "id": "CLM-417-007",
-      "wording": "School, photos and files",
+      "wording": "School, photos, files and location",
       "sources": [
         "lib/member/guide-list.ts"
       ],
@@ -44161,7 +44162,7 @@
         "Chat and social",
         "Games and consoles",
         "Video and music",
-        "Phones, tablets and computers"
+        "Devices and home Wi-Fi"
       ]
     },
     {
@@ -44186,12 +44187,14 @@
         "Smart speakers",
         "Smartwatches",
         "Other AI apps",
-        "AI companions"
+        "AI companions",
+        "Which tablet do they use?",
+        "Kindle e-reader (Amazon’s help)"
       ]
     },
     {
       "id": "CLM-417-009",
-      "wording": "All consoles",
+      "wording": "Console setup overview",
       "sources": [
         "lib/member/guide-list.ts"
       ],
@@ -44205,9 +44208,11 @@
       "status": "pending-ben",
       "withdrawWhen": "A guide is added or removed, or the page’s behaviour changes.",
       "fixedParts": [
-        "EA games",
-        "Ubisoft games",
-        "Supercell games"
+        "EA account settings",
+        "Ubisoft Connect account settings",
+        "Supercell games",
+        "Which service do they play on?",
+        "Epic Games account (Epic’s help)"
       ]
     },
     {
@@ -44228,7 +44233,7 @@
       "fixedParts": [
         "School laptops and tablets",
         "YouTube supervised accounts",
-        "Microsoft Teams"
+        "Microsoft Teams for school"
       ]
     }
   ]

@@ -23,7 +23,7 @@ describe("the list of guides", () => {
     expect(Object.keys(GUIDE_LIST).sort()).toEqual([...slugs].sort());
     expect(new Set(Object.values(GUIDE_LIST).map(({ name }) => name)).size).toBe(slugs.length);
     for (const { name, group } of Object.values(GUIDE_LIST)) {
-      expect(name.length).toBeLessThanOrEqual(30);
+      expect(name.length).toBeLessThanOrEqual(32);
       expect(GUIDE_GROUPS).toContain(group);
     }
     const html = page(null);
@@ -40,7 +40,8 @@ describe("finding a guide by name", () => {
   it.each([
     ["snap", "snapchat"], ["insta", "instagram"], ["you tube", "youtube"], ["YOUTUBE KIDS", "youtube-kids"], ["whats app", "whatsapp"],
     ["iphone", "apple-screen-time"], ["screen time", "apple-screen-time"], ["android", "google-family-link"], ["wifi", "broadband-router"],
-    ["Wi-Fi", "broadband-router"], ["ps5", "game-consoles"], ["fire tablet", "amazon-kids"], ["samsung", "google-family-link"], ["ipad", "apple-screen-time"], ["tik tok", "tiktok"],
+    ["Wi-Fi", "broadband-router"], ["ps5", "playstation"], ["PS5 parental controls", "playstation"], ["EA Account", "ea-account"], ["Ubisoft Connect", "ubisoft-connect"], ["Roblox parental controls", "roblox"],
+    ["xbox parental control", "xbox"], ["all consoles", "game-consoles"], ["hay day", "supercell-games"], ["microsoft teams", "teams-education"], ["macOS", "mac-screen-time"], ["macbook", "mac-screen-time"], ["kindle", "kindle-e-reader"], ["epic games", "epic-account"], ["fire tablet", "amazon-kids"], ["samsung", "google-family-link"], ["ipad", "apple-screen-time"], ["tik tok", "tiktok"],
     ["watsapp", "whatsapp"], ["instgram", "instagram"], ["robolx", "roblox"], ["youtbue", "youtube"], ["family link", "google-family-link"],
     ["tiktok app", "tiktok"], ["iphone 15 pro", "apple-screen-time"], ["parental controls on iphone", "apple-screen-time"], ["roblox game", "roblox"], ["fortnight", "fortnite"], ["robux", "roblox"], ["brawl stars", "supercell-games"], ["chat gpt", "chatgpt"],
     ["disney+", "disney-plus"], ["disney plus", "disney-plus"], ["bereal", "pinterest-bereal"], ["x box", "xbox"], ["switch", "nintendo-switch"],
@@ -71,8 +72,19 @@ describe("finding a guide by name", () => {
       expect(findGuides(slugs, label), label).not.toEqual([]);
   });
 
+  it("finds every guide by its own short name, also with parental controls after it", () => {
+    for (const slug of slugs) for (const end of ["", " parental controls"])
+      expect(findGuides(slugs, slug.replace(/-/g, " ") + end), slug + end).toContain(slug);
+  });
+
+  it("shows a related guide beside the maker's own help, never instead of it", () => {
+    expect(findGuides(slugs, "kindle")).toEqual(["kindle-e-reader", "amazon-kids"]);
+    expect(findGuides(slugs, "epic games")).toEqual(["epic-account", "fortnite"]);
+    expect(guideHref("kindle-e-reader")).toMatch(/^https:/);
+  });
+
   it("finds nothing for something we don't cover, or for no words", () => {
-    for (const query of ["", "  ", "?!", "not-a-real-app", "facebook", "facebook app", "monkey", "the app", "groomed", "<script>"]) expect(findGuides(slugs, query)).toEqual([]);
+    for (const query of ["", "  ", "?!", "not-a-real-app", "facebook", "facebook app", "monkey", "the app", "groomed", "<script>", "monkey parental controls"]) expect(findGuides(slugs, query)).toEqual([]);
   });
 });
 
@@ -82,9 +94,23 @@ describe("your own child's apps", () => {
     for (const { slug } of all.guides) expect(slugs).toContain(slug);
     expect(all.missing).toEqual(["Facebook", "Banking app"]);
     expect(all.guides.find(({ slug }) => slug === "apple-screen-time")?.label).toBe("iPhone and iPad");
-    expect(all.guides).toContainEqual({ slug: "amazon-kids", label: "Fire tablet" });
-    expect(all.guides.find(({ slug }) => slug === "google-family-link")?.label).toBe("Android phone and Android tablet");
+    for (const [slug, label] of [["playstation", "PlayStation"], ["xbox", "Xbox"], ["nintendo-switch", "Nintendo Switch"], ["google-family-link", "Android phone"]])
+      expect(all.guides).toContainEqual({ slug, label });
     expect(all.guides.filter(({ slug }) => slug === "ai-chatbots")).toHaveLength(1);
+  });
+
+  it("asks which one when a choice on the map could be several things", () => {
+    const { guides, unsure, missing } = guidesFor({ apps: [], devices: ["android-tablet", "pc-games"], ai: [] });
+    expect({ guides, missing }).toEqual({ guides: [], missing: [] });
+    expect(unsure.map(({ options }) => options.map(({ slug }) => slug)))
+      .toEqual([["google-family-link", "amazon-kids"], ["steam", "epic-account", "ea-account", "ubisoft-connect"]]);
+    let map = family();
+    map = updatePerson(map, map.people.find(({ role }) => role === "child")!.id, { devices: ["pc-games"] });
+    expect(yours(page(map))).toContain("Which service do they play on?");
+  });
+
+  it("opens the Mac guide for a Mac", () => {
+    expect(guidesFor({ apps: [], devices: ["mac"], ai: [] })).toEqual({ guides: [{ slug: "mac-screen-time", label: "Mac" }], unsure: [], missing: [] });
   });
 
   it("puts each child's apps above the box, apps before devices, and leaves adults out", () => {
@@ -98,7 +124,8 @@ describe("your own child's apps", () => {
     expect(top.indexOf(">iPhone<")).toBeGreaterThan(top.indexOf(">Roblox<"));
     expect(top.indexOf(">Snapchat<")).toBeGreaterThan(top.indexOf("Child 2"));
     expect(top).toContain("No guide yet for Facebook.");
-    expect(top).toContain("look at its minimum age");
+    expect(top).toContain("Check who can contact your child");
+    expect(top).toContain('href="/emergency"');
     expect(top).not.toContain("Reddit");
     expect(top).not.toContain("Add your child");
   });
