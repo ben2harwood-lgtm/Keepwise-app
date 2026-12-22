@@ -42170,9 +42170,7 @@
       "owner": "KW-352/relative",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
-      "fixedParts": [
-        "If someone is in danger, or a crime is happening right now, call 999."
-      ]
+      "fixedParts": []
     },
     {
       "id": "CLM-3641",
@@ -42305,9 +42303,7 @@
       "owner": "KW-352/relative",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
-      "fixedParts": [
-        "No one in this family gets told off for checking."
-      ]
+      "fixedParts": []
     },
     {
       "id": "CLM-3648",
