@@ -23,7 +23,7 @@ import { claimText } from "../approved-wording.mjs";
 /** Folders shown to readers that pages load by name, so imports don't lead to them. */
 export const CONTENT_DIRS = ["content/evidence", "lib/member/data", "content/guides", "content/playbooks", "content/platforms", "content/agebands", "content/currency", "content/research/library"];
 /** Data the app imports that isn't page copy: the register itself, generated indexes and check settings. */
-const NOT_COPY = /^(content\/claims\/|scripts\/)|\.generated\.|\.(css|scss|d\.ts)$/;
+const NOT_COPY = /^(content\/claims\/|scripts\/|lib\/member\/data\/provenance\.json)|\.generated\.|\.(css|scss|d\.ts)$/;
 
 export const normalise = (text) => visibleText(text)
   .replace(/\\(['"`])/g, "$1")
@@ -130,9 +130,12 @@ export async function compare(ref, root = ROOT) {
     const opened = new Set(filesFor(pages.filter((page) => !before.has(page)), root).filter((f) => !shown.includes(f)));
     const there = sentencesIn(shown, base);
     const anywhere = sentencesIn(copyFiles(["app", "components", "features", "lib", "content"].flatMap((dir) => tree(base, dir))), base);
-    // Only a claim that was removed or reworded can turn an old registered sentence into an unregistered one.
+    // Only a claim that was removed or reworded can turn an old registered sentence into an unregistered one, so ask
+    // the slow question, whether the base register held it, only of sentences that touch such a claim.
     const now = new Set(claimsIn(root).filter((c) => c.status !== "withdrawn").flatMap(claimText).map(normalise));
-    const wasRegistered = registeredBy(claimsIn(base).filter((c) => c.status !== "withdrawn" && claimText(c).some((l) => !now.has(normalise(l)))));
+    const gone = claimsIn(base).filter((c) => c.status !== "withdrawn").flatMap(claimText).map(normalise).filter((l) => l && !now.has(l));
+    const heldByBase = registeredBy(claimsIn(base));
+    const wasRegistered = (key, sentence) => gone.some((l) => ` ${key} `.includes(` ${l} `) || ` ${l} `.includes(` ${key} `)) && heldByBase(sentence);
     const oldText = [...anywhere.keys()].join("\n");
     // A word swapped for a value, such as {price}, leaves a gap. The words around it are still the old sentence.
     const oldWithGap = ({ sentence }) => {
@@ -140,7 +143,7 @@ export async function compare(ref, root = ROOT) {
       const old = parts.join("\\b.*\\b");
       return sentence.includes("…") && parts.join(" ").split(" ").length >= 4 && new RegExp(`^${old}\\b|\\b${old}$`, "m").test(oldText);
     };
-    const fresh = [...found].filter(([key, v]) => wasRegistered(v.sentence)
+    const fresh = [...found].filter(([key, v]) => wasRegistered(key, v.sentence)
       || !there.has(key) && (opened.has(v.file) || !(anywhere.has(key) || oldWithGap(v)))).map(([, v]) => v);
     return { found, checked, fresh };
   }, root);

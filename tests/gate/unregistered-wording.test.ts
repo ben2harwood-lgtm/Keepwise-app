@@ -18,7 +18,7 @@ describe("gate: sentences missing from the claims register", () => {
 
   it("leaves out labels, buttons and messages only a developer sees", () => {
     expect(words(`<button>Save changes</button><h2>Your account</h2>`)).toEqual([]);
-    expect(copyBlocks("lib/x.ts", `if (a) throw new Error("The payment provider did not answer in time."); console.warn("This is only a log message.");`, { whole: true })).toEqual([]);
+    expect(copyBlocks("lib/x.ts", `if (a) throw new Error("The payment provider did not answer in time."); console.warn("This is only a log message."); db.query("SELECT id FROM purchases WHERE status = 'paid' AND intent = $1"); s.replace("you have a gift for your own family now", "");`, { whole: true })).toEqual([]);
   });
 
   it("reads eight words or more without a full stop, joined text and components among words", () => {
@@ -118,5 +118,14 @@ describe("gate: comparing with the main branch", () => {
     page("This line is in the register.");
     register("The guide has a registered line.");
     expect(await fresh()).toEqual(["This line is in the register."]);
+  });
+
+  it("stops a line that two claims held between them once one is taken out", async () => {
+    page("Open the settings on their phone and then turn on family pairing tonight.");
+    register("Open the settings on their phone", "and then turn on family pairing");
+    git("add", "."); git("commit", "-qm", "two claims");
+    expect(await fresh()).toEqual([]);
+    register("Open the settings on their phone");
+    expect(await fresh()).toEqual(["Open the settings on their phone and then turn on family pairing tonight."]);
   });
 });

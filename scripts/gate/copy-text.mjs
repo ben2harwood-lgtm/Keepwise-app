@@ -67,7 +67,9 @@ export function copyBlocks(file, source, { whole = false } = {}) {
         const callee = p.expression;
         const name = ts.isIdentifier(callee) ? callee.text : ts.isPropertyAccessExpression(callee) ? callee.name.text : "";
         // Joined and filled-in text is still read, so only the plain mode skips it.
-        if (SKIP_CALLS.has(name) && !(whole && (name === "join" || name === "replace"))) return true;
+        const filledIn = name === "join" || (name === "replace" && node !== p.arguments[0]);
+        if (SKIP_CALLS.has(name) && !(whole && filledIn)) return true;
+        if (whole && (name === "query" || name === "prepare")) return true; // Database commands.
       }
       if (ts.isPropertyAssignment(p) && p.name === node) return true;
       if (ts.isPropertyAssignment(p) && /^(className|style|href|src|id|key|type|path|url|icon|tone|variant)$/.test(p.name.getText(sf))) return true;
