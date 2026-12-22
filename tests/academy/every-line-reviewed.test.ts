@@ -32,6 +32,7 @@ const COURSE_ONLY = [
   "No account needed. This exercise doesn’t save or send your answers.", "Change route or restart",
   "We couldn’t confirm that this browser saved the case number. You can still play.", "Play again", "Choose a full session route",
   "A deadline", "A secret", "Four things to look out for",
+  "Back to Learn", // only with the player’s `course` setting, which no academy page uses (checked below)
 ];
 
 /** The words alone: a review may quote a label with its number, link or neighbour. */
