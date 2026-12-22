@@ -19,6 +19,8 @@ import { getMemberSchema } from "@/lib/member/content";
 import { approved } from "@/lib/household/copy";
 import { servedPath } from "@/lib/release";
 import { MEMBER_AREAS } from "@/lib/member/areas";
+import { FamilyChangesGlance } from "@/components/changes/FamilyChanges";
+import { familyChanges } from "@/lib/changes/published";
 import { childCardShown } from "@/lib/household/kids";
 
 export const metadata: Metadata = { title: "Guidance library" };
@@ -153,6 +155,7 @@ async function MemberHome() {
   const user = await getCurrentUser();
   const notice = await renewalNotice(user);
   const refund = await refundablePurchase(user);
+  const changes = servedPath("/library/whats-changing") ? familyChanges() : null;
   return (
     <main className={`kw-backdrop ${styles.dashboard}`} data-member-home>
       <div className="container">
@@ -164,7 +167,8 @@ async function MemberHome() {
         <RefundRequest purchase={refund} />
 
         <StorageNotice baseSchema={getMemberSchema()} markKept={markPlanKept} />
-        <HouseholdGlance baseSchema={getMemberSchema()} childCard={childCardShown()} />
+        <HouseholdGlance baseSchema={getMemberSchema()} childCard={childCardShown()}
+          updates={changes && changes.length > 0 && <FamilyChangesGlance changes={changes} baseSchema={getMemberSchema()} sharingEnabled />} />
 
         <EveningJourneys />
 

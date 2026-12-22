@@ -31,3 +31,10 @@ export function trustClaim(wording: string, surface: string) {
   const matches = claims.filter(c => c.owner === "KW-TRUST-A" && c.wording === wording);
   return matches.length === 1 && signedOff(matches[0]) && matches[0].surfaces?.includes(surface);
 }
+
+/** One claim found by its owner, signed off for exactly these words. Any edit to the words closes it until Ben approves again. */
+export function claimCovers(owner: string, wording: string, lines: readonly string[]) {
+  const matches = claims.filter(c => c.owner === owner);
+  return matches.length === 1 && signedOff(matches[0]) && matches[0].wording === wording &&
+    JSON.stringify(matches[0].lines) === JSON.stringify(lines);
+}
