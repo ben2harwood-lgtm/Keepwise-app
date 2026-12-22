@@ -24741,8 +24741,8 @@
     {
       "id": "CLM-2451",
       "wording": "You can also dial 159 yourself, if your bank takes part. 159 will never call you.",
-      "sources": ["lib/academy/tracks.ts"],
-      "surfaces": ["/library/academy/15-16", "/library/academy/17-18"],
+      "sources": ["lib/academy/tracks.ts", "lib/academy/tracks-scams-money.ts"],
+      "surfaces": ["/library/academy/15-16", "/library/academy/17-18", "/library/academy/adults"],
       "kind": "sources",
       "evidence": "Read 2026-12-18. Stop Scams UK, 159 Phone number (stopscamsuk.org.uk/159): 159 is a route back when you get an unexpected phone call about a financial matter and connects customers of many UK banks to their bank. No coverage figure is used in the wording. Reworded 2026-12-21 after the outside check: Stop Scams UK (stopscamsuk.org.uk/159) says you dial 159 yourself, it never calls you, and most but not all banks take part.",
       "scope": "Ages 15 to 16 academy mission “Bank app check”. Not every bank takes part.",
@@ -24909,6 +24909,119 @@
       "owner": "KW-EDU",
       "status": "pending-ben",
       "withdrawWhen": "The wording, the source page or its advice changes."
+    },
+    {
+      "id": "CLM-372-001",
+      "wording": "Dial it yourself: 159 will never call you.",
+      "sources": [
+        "lib/academy/tracks-scams-money.ts"
+      ],
+      "surfaces": [
+        "/library/academy/17-18",
+        "/library/academy/adults"
+      ],
+      "kind": "sources",
+      "evidence": "Stop Scams UK, 159 page (stopscamsuk.org.uk/159), read 2026-12-21: you dial 159 yourself and it never calls you. Same meaning as the line approved on /first-hour. Outside check: Gemini, 21 Dec 2026, clean.",
+      "scope": "Activities new-bank-details and money-back-and-routes. Follows the line that says 159 works if your bank takes part.",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The source page changes, a number or opening hours change, or the wording changes."
+    },
+    {
+      "id": "CLM-372-002",
+      "wording": "Your bank first, on the number on your card, or 159 if your bank takes part. Then report it",
+      "sources": [
+        "lib/academy/tracks-scams-money.ts"
+      ],
+      "surfaces": [
+        "/library/academy/17-18"
+      ],
+      "kind": "sources",
+      "evidence": "Order: bank first, then the report, as on /first-hour. 159: Stop Scams UK (stopscamsuk.org.uk/159), read 2026-12-21. Outside check: Gemini, 21 Dec 2026, clean.",
+      "scope": "Best answer in the activity money-back-offer. UK only.",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The source page changes, a number or opening hours change, or the wording changes."
+    },
+    {
+      "id": "CLM-372-003",
+      "wording": "You won’t be in trouble for telling me.",
+      "sources": [
+        "lib/academy/tracks.ts"
+      ],
+      "surfaces": [
+        "/library/academy/adults"
+      ],
+      "kind": "sources",
+      "evidence": "KeepWise’s own suggestion for what an adult can say. CLM-372-004 always follows it on the page. Outside check: Gemini, 21 Dec 2026, clean.",
+      "scope": "Adults activity talk-without-a-row. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The source page changes, a number or opening hours change, or the wording changes."
+    },
+    {
+      "id": "CLM-372-004",
+      "wording": "That line is a promise about trouble, not about action. If a child is at risk, you still act. If they’re in danger now, call 999.",
+      "sources": [
+        "lib/academy/tracks.ts"
+      ],
+      "surfaces": [
+        "/library/academy/adults"
+      ],
+      "kind": "sources",
+      "evidence": "999 when a child is in danger now: as in the shared wording for when a child says something worrying (CLM-9032 to CLM-9034 in the next change). Outside check: Gemini, 21 Dec 2026, clean.",
+      "scope": "Adults activity talk-without-a-row. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The source page changes, a number or opening hours change, or the wording changes."
+    },
+    {
+      "id": "CLM-372-005",
+      "wording": "A friend, your child’s school safeguarding lead, or the NSPCC helpline on 0808 800 5000 (Monday to Friday, 10am to 4pm).",
+      "sources": [
+        "lib/academy/tracks.ts"
+      ],
+      "surfaces": [
+        "/library/academy/adults"
+      ],
+      "kind": "sources",
+      "evidence": "NSPCC, Helpline page (nspcc.org.uk/keeping-children-safe/our-services/nspcc-helpline), number and hours read 2026-12-21. Outside check: Gemini, 21 Dec 2026, clean.",
+      "scope": "Who an adult can talk to, in four adult activities. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The source page changes, a number or opening hours change, or the wording changes."
+    },
+    {
+      "id": "CLM-372-006",
+      "wording": "Letting money pass through your account for someone else can get it closed, and may be against the law.",
+      "sources": [
+        "lib/academy/tracks.ts"
+      ],
+      "surfaces": [
+        "/library/academy/15-16"
+      ],
+      "kind": "sources",
+      "evidence": "GOV.UK, Money Mule and Financial Exploitation Action Plan (see CLM-2450), opened again by a reviewer on 2026-12-21: money muling is money laundering, a criminal offence, and accounts can be closed. Outside check: Gemini, 21 Dec 2026, clean.",
+      "scope": "Ages 15 to 16 activity easy-money. No legal advice; kept to “may”.",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The source page changes, a number or opening hours change, or the wording changes."
+    },
+    {
+      "id": "CLM-9041",
+      "wording": "Don’t save or share the picture. Tell a grown-up what happened instead.",
+      "sources": [
+        "lib/academy/tracks.ts"
+      ],
+      "surfaces": [
+        "/library/academy/11-12"
+      ],
+      "kind": "sources",
+      "evidence": "KeepWise’s own judgement: not keeping or passing on a picture of a child. Childline’s screenshot advice is about messages. Sharing added 2026-12-21 after the outside check.",
+      "scope": "Ages 11 to 12, first-group-chat. Someone shares a picture of J in the chat to laugh at them. The picture is not described. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The guidance, a number or the wording changes."
     }
   ]
 }
