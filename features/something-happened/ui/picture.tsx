@@ -57,6 +57,8 @@ function What(part: PicturePart) {
       onChange={(pressure) => change({ pressure })} />
     {record.pressure === "yes" && <>
       {callPolice}
+      <p>{PICTURE.advice}</p>
+      <p>{PICTURE.notTheirFault}</p>
       <p>{COPIED.note}</p>
       <p>{BULLYING.adult}</p>
       <p>{PICTURE.ceop} <Outside href="https://www.ceop.police.uk/ceop-reporting/">CEOP</Outside>.</p>
