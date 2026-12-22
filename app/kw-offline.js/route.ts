@@ -2,7 +2,8 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { COURSE_SESSIONS } from "../../lib/course/sessions";
 import { getGuides } from "../../lib/guides";
-import { APP_OFFLINE_PAGES, appOfflineEnabled, pwaEnabled } from "../../lib/pwa/config";
+import { appOfflineEnabled } from "../../lib/pwa/app-offline";
+import { APP_OFFLINE_PAGES, pwaEnabled } from "../../lib/pwa/config";
 import { isFreeSiteOnly, servedPath } from "../../lib/release";
 
 // Compile the same public slugs as /guides/[slug] into the standalone worker.

@@ -5,6 +5,7 @@ import { PretendShop } from "./pretend-shop";
 
 export default function RealCostLabScreen() {
   return <>
+    <p><strong>An adult runs this with a young person.</strong> Use made-up amounts and dates.</p>
     <PretendShop />
     <ExitChecklist schema={getMemberSchema()} />
     <h2>Plan the conversation</h2>

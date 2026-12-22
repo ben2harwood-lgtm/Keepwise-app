@@ -23,17 +23,19 @@ const entries = [
 ] as const;
 
 describe("ULT-H11 household independence", () => {
-  it("registers all six capabilities in adult draft preview only", () => {
+  it("registers all six capabilities as adult and dark; four are withdrawn in the focused release", () => {
     const catalogue = createCatalogue(entries.map(([manifest, Screen]) => ({ directory: manifest.slug, manifest, Screen })));
     expect([...catalogue.values()].map(({ manifest }) => manifest.id)).toEqual([
       "KW047", "KW048", "KW069", "KW070", "KW124", "KW125",
     ]);
     for (const { manifest } of catalogue.values()) {
       expect(manifest.audience).toEqual(["adult"]);
-      expect(manifest.reviewStatus).toBe("draft");
+      // KW047, KW048, KW069 and KW125 were folded into live pages and withdrawn (focused release, 21 Dec 2026).
+      const withdrawn = ["KW047", "KW048", "KW069", "KW125"].includes(manifest.id);
+      expect(manifest.reviewStatus).toBe(withdrawn ? "withdrawn" : "draft");
       expect(manifest.release).toBe("dark");
       expect(capabilityVisible(manifest, false)).toBe(false);
-      expect(capabilityVisible(manifest, true)).toBe(true);
+      expect(capabilityVisible(manifest, true)).toBe(!withdrawn);
     }
   });
 

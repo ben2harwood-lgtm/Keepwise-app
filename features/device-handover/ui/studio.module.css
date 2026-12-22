@@ -1,0 +1,77 @@
+/* Device Handover Studio: Version B layout on the capability glass panel. Tokens only. */
+.block {
+  display: grid;
+  gap: var(--kw-space-3);
+  min-inline-size: 0;
+}
+
+.setup {
+  display: grid;
+  gap: var(--kw-space-3);
+}
+
+.field {
+  display: grid;
+  gap: var(--kw-space-2);
+  max-inline-size: 28rem;
+}
+
+.field select {
+  min-block-size: var(--kw-tap);
+  padding: var(--kw-space-2) var(--kw-space-3);
+  border: 1px solid var(--kw-color-text-muted);
+  border-radius: var(--kw-radius-sm);
+  background: var(--kw-color-surface-2);
+  color: var(--kw-color-text);
+  font: inherit;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kw-space-3);
+}
+
+.actions :global(.button) {
+  max-inline-size: 100%;
+  white-space: normal;
+}
+
+.checklist,
+.surfaces {
+  display: grid;
+  gap: var(--kw-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checklist label {
+  min-block-size: var(--kw-tap);
+  padding: var(--kw-space-3);
+  border: 1px solid var(--kw-color-border);
+  border-radius: var(--kw-radius-sm);
+  cursor: pointer;
+}
+
+.checklist label:has(:checked) {
+  border-color: var(--kw-color-accent);
+  background: var(--kw-color-accent-soft);
+}
+
+.surfaces > li {
+  display: grid;
+  gap: var(--kw-space-2);
+  padding: var(--kw-space-3);
+  border: 1px solid var(--kw-color-border);
+  border-radius: var(--kw-radius-sm);
+}
+
+.surfaces p {
+  margin: 0;
+}
+
+.choices {
+  display: grid;
+  gap: var(--kw-space-2);
+}

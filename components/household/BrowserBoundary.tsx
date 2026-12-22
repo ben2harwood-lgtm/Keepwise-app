@@ -4,6 +4,7 @@ import React, { lazy, Suspense, useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { HiddenChoices } from "./ClearSavedChoices";
 import { beginSignOut, beginSignOutEverywhere, lockBrowser, openBrowser, OWNER_KEY, PENDING_KEY, PENDING_MS, signOutFailed, type CheckSession, type Choice } from "../../lib/household/browser-privacy";
+import { watchSession } from "../../lib/household/session-watch";
 
 // A failed connection must still leave the retry and sign-out controls available.
 const BrowserPrompt = lazy(() => import("./BrowserPrompt").catch(() => ({ default: Blocked })));
@@ -37,7 +38,7 @@ export function BrowserGate({ children, checkAction }: Props) {
   const [choose, setChoose] = useState<((answer: Choice) => void) | null>(null);
   useEffect(() => {
     let gone = false;
-    let timer: number | undefined;
+    let unwatch: (() => void) | undefined;
     let recheck: number | undefined;
     let cancel: (() => void) | undefined;
     function submit(event: SubmitEvent) {
@@ -82,7 +83,7 @@ export function BrowserGate({ children, checkAction }: Props) {
           return;
         }
         setHidden(true);
-      } else if (account) timer = window.setTimeout(reload, account.expires - Date.now());
+      } else if (account) unwatch = watchSession(account, checkAction, reload);
       release();
       setState("ready");
     }
@@ -96,7 +97,7 @@ export function BrowserGate({ children, checkAction }: Props) {
       gone = true;
       cancel?.();
       lockBrowser();
-      window.clearTimeout(timer);
+      unwatch?.();
       window.clearTimeout(recheck);
       window.removeEventListener("submit", submit);
       window.removeEventListener("pagehide", hide);

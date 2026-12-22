@@ -124,11 +124,11 @@ export function ExitChecklist({ schema }: { schema: MemberSchema }) {
   return <section aria-labelledby="exit-checklist" className={styles.panel}>
     <h2 id="exit-checklist" ref={heading} tabIndex={-1}>Subscription exit checklist</h2>
     <p>Use made-up amounts and dates. Entries stay in this browser and can appear in a household download.</p>
-    <p>This browser list is shared across accounts using this browser profile. Do not enter private or real subscription details.</p>
+    <p>This list is saved in this browser for your account only and cleared when you sign out. Do not enter private or real subscription details.</p>
     <p>KeepWise does not access bank accounts, make purchases, contact billers or cancel subscriptions. Every status is your own report.</p>
     <p>Choose a follow-up date if you want one. It appears in the list for you to check when you return.</p>
     <p>Opening help leaves your progress as it is. Choose a status based on what you did or saw.</p>
-    <p><a href="/library/x/household-data">Manage household browser data</a></p>
+    <p><a href="/library/household">Manage household browser data</a></p>
     <CommitmentForm disabled={entries === null || entries.length >= maxCommitments} onSave={(entry) => save((current) => [...current, entry])} />
     {entries?.length === maxCommitments && <p>The checklist is full. Remove an entry to add another.</p>}
     <p role="status">{message}</p>
