@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { CapabilityManifest } from "../../contracts/capability";
 import { parseFrontmatter } from "../../lib/frontmatter";
+import { getGuides } from "../../lib/guides";
 import { isLaunchPath } from "../../lib/launch";
 import { getPlatformCatalogue } from "../../lib/catalogue";
 import { getAddedGuides, getCourses, getTools } from "../../lib/member/content";
@@ -14,6 +15,22 @@ type Sources = {
   guides: readonly LegacyGuide[];
   courses: readonly Course[];
   tools: readonly Tool[];
+  /** Free public guides at /guides/[slug]. */
+  freeGuides?: readonly { slug: string; title: string; summary: string }[];
+};
+
+/** Everyday words a parent types, for pages whose own title and summary say it another way. Never shown. */
+const EVERYDAY: Record<string, string> = {
+  "/guides/hacked-account-or-lost-phone": "hacked hack locked password stolen lost police",
+  "/guides/cyberbullying": "bully bullying bullied bullies abuse",
+  "/guides/deepfake-of-your-child": "blackmail sextortion nude nudes naked photo picture image threat police",
+  "/guides/nudify-apps": "blackmail sextortion nude nudes naked photo picture image threat",
+  "/guides/what-a-photo-gives-away": "photo photos picture image location",
+  "/guides/hi-mum-texts": "scam scammed money message",
+  "/guides/parcel-texts": "scam scammed qr code link message website fake",
+  "/guides/screen-time-agreement": "bedtime evening",
+  "/library/tools/screen-routine": "bedtime evening sleep",
+  "/library/tools/caregiver-sheet": "babysitter nanny childminder sitter carer grandparent",
 };
 
 const SLUG = /^[a-z\d]+(?:-[a-z\d]+)*$/;
@@ -27,13 +44,19 @@ function legacyVisible(record: object): boolean {
     && (legacy.release === undefined || legacy.release === "enabled");
 }
 
-export function buildSearchIndex({ manifest, guides, courses, tools }: Sources, launchPath = isLaunchPath): SearchEntry[] {
+export function buildSearchIndex({ manifest, guides, courses, tools, freeGuides = [] }: Sources, launchPath = isLaunchPath): SearchEntry[] {
   const entries: SearchEntry[] = [];
 
   for (const guide of guides) {
     if (!SLUG.test(guide.id) || !legacyVisible(guide)) continue;
     const href = `/library/platforms/${guide.id}`;
     if (launchPath(href)) entries.push({ id: `guide:${guide.id}`, kind: "guide", title: guide.title, href, terms: guide.terms });
+  }
+
+  for (const guide of freeGuides) {
+    if (!SLUG.test(guide.slug) || !legacyVisible(guide)) continue;
+    const href = `/guides/${guide.slug}`;
+    if (launchPath(href)) entries.push({ id: `free-guide:${guide.slug}`, kind: "guide", title: guide.title, href, terms: [guide.summary] });
   }
 
   for (const course of courses) {
@@ -60,7 +83,7 @@ export function buildSearchIndex({ manifest, guides, courses, tools }: Sources, 
     if (launchPath(href)) entries.push({ id: item.id, kind: item.mode === "guide" ? "guide" : "tool",
       title: item.title, href, terms: item.searchTerms ?? [] });
   }
-  return entries;
+  return entries.map((entry) => EVERYDAY[entry.href] ? { ...entry, terms: [...entry.terms, EVERYDAY[entry.href]] } : entry);
 }
 
 function visibleGuides(): LegacyGuide[] {
@@ -85,5 +108,5 @@ function visibleGuides(): LegacyGuide[] {
 
 /** Server-side projection. The client receives small index rows, never the authoring corpus. */
 export function loadSearchIndex(manifest: readonly CapabilityManifest[]): SearchEntry[] {
-  return buildSearchIndex({ manifest, guides: visibleGuides(), courses: getCourses(), tools: getTools() });
+  return buildSearchIndex({ manifest, guides: visibleGuides(), courses: getCourses(), tools: getTools(), freeGuides: getGuides() });
 }

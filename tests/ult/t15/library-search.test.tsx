@@ -82,3 +82,46 @@ describe("browser-local matching", () => {
     expect(markup).not.toMatch(/<form|action=|href="[^"]*\?/);
   });
 });
+
+describe("everyday and danger words on the real index", () => {
+  const index = loadSearchIndex([manifest, release]);
+  const links = (query: string, kind?: "lesson") => searchLibrary(index, query, kind).map(({ href }) => href);
+
+  it.each(["blackmail", "sextortion", "nudes", "nude", "threat", "threatened", "bully", "bullying", "hacked", "scam", "lost phone", "police", "abuse",
+    "my child has been hacked", "Someone is blackmailing my daughter", "blackmial", "sextorsion"])("puts official help first for %s", (query) => {
+    expect(links(query).slice(0, 2)).toEqual(["/emergency", "/first-hour"]);
+  });
+
+  it("keeps official help first under a filter, and leaves the first hour out for self-harm", () => {
+    expect(links("blackmail", "lesson").slice(0, 2)).toEqual(["/emergency", "/first-hour"]);
+    expect(links("suicide")[0]).toBe("/emergency");
+    expect(links("suicide")).not.toContain("/first-hour");
+    expect(searchLibrary([], "blackmail").map(({ title }) => title)).toEqual(["Find official help", "The first hour after a scam"]);
+  });
+
+  it.each([
+    ["my child has been hacked", "/guides/hacked-account-or-lost-phone"],
+    ["lost phone", "/guides/hacked-account-or-lost-phone"],
+    ["bullying", "/guides/cyberbullying"],
+    ["sextortion", "/guides/deepfake-of-your-child"],
+    ["photo", "/guides/what-a-photo-gives-away"],
+    ["babysitter", "/library/tools/caregiver-sheet"],
+    ["qr code", "/guides/parcel-texts"],
+    ["bedtime", "/guides/screen-time-agreement"],
+    ["How do I stop my son playing games at bedtime?", "/library/tools/screen-routine"],
+  ])("finds the page for %s", (query, href) => expect(links(query)).toContain(href));
+
+  it("reads a typo and a whole sentence, ranked by how many words match", () => {
+    expect(links("roblx")).toContain("/guides/roblox-chat-and-spending");
+    expect(links("is roblx ok for my child to chat on")[0]).toMatch(/roblox/);
+    expect(links("loot")).not.toContain("/emergency");
+    expect(links("bedtime")).not.toContain("/emergency");
+  });
+
+  it("links official help when nothing matches", () => {
+    const markup = renderToStaticMarkup(<SearchView entries={index} query="zzqxv" kind={undefined}
+      onQuery={() => {}} onKind={() => {}} />);
+    expect(markup).toContain("No results.");
+    expect(markup).toContain('<a href="/emergency">Find official help</a>');
+  });
+});

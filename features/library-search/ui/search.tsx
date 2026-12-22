@@ -2,7 +2,7 @@
 
 import React, { useRef, useState } from "react";
 import { memberButton, memberInput } from "../../../lib/member/ui";
-import { MAX_QUERY_CHARS, searchLibrary, type SearchEntry, type SearchKind } from "../search";
+import { EMERGENCY, MAX_QUERY_CHARS, searchLibrary, type SearchEntry, type SearchKind } from "../search";
 import styles from "./search.module.css";
 
 const labels: Record<SearchKind, string> = { guide: "Guide", lesson: "Lesson", tool: "Tool" };
@@ -35,10 +35,11 @@ export function SearchView({ entries, query, kind, onQuery, onKind }: {
       }}>Clear search</button></p>}
     <p role="status" className={styles.status}>{query.trim() ? results.length ? `${results.length} shown` : "No results. Try an app name or a shorter phrase."
       : "Search stays in this browser tab."}</p>
+    {query.trim() && !results.length && <p><a href={EMERGENCY.href}>{EMERGENCY.title}</a></p>}
     {results.length > 0 && <ul aria-label="Search results" className={styles.results}>
       {results.map(({ id, title, kind: category, href, context }) => <li key={id} className="kw-glass">
         <a href={href}>{title}</a>
-        <span className={styles.kind}>{labels[category]}{context && <> in {context}</>}</span>
+        {category !== "help" && <span className={styles.kind}>{labels[category]}{context && <> in {context}</>}</span>}
       </li>)}
     </ul>}
   </section>;

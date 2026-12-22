@@ -27510,6 +27510,22 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
+      "id": "CLM-3770",
+      "wording": "Find official help",
+      "sources": [
+        "features/library-search/search.ts"
+      ],
+      "surfaces": [
+        "/library/x/library-search"
+      ],
+      "kind": "boundary",
+      "evidence": "features/library-search/ui/search.tsx; tests/ult/t15/library-search.test.tsx",
+      "scope": "Member tool library-search. Adult-held. Link to /emergency: first result for danger words and the line under no results. Same words as the dashboard link.",
+      "owner": "KW-tools/library-search",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
       "id": "CLM-6200",
       "wording": "See what an AI assistant could do with different permissions in a fictional workspace, then check a real assistant’s permission screen.",
       "sources": [

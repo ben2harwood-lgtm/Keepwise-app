@@ -122,6 +122,8 @@ export default async function nextConfig(phase) {
       // Precompiled MDX and parsed frontmatter, read at run time like the MDX files (scripts/generate-mdx.mjs).
       "/**": ["./lib/mdx.generated.json", "./lib/frontmatter.generated.json"],
       "/library/**": [...published, ...["app-guides", "conversations", "courses.generated", "tools"].map((file) => `./lib/member/data/${file}.json`)],
+      // "Find it" lists the free guides at run time (features/library-search/index-source.ts).
+      "/library/x/**": ["./content/guides/*.mdx"],
     },
     outputFileTracingExcludes: { "/**": [...excluded, "./lib/member/data/courses.json", "./evaluation/**", "./features/**/fixtures/**"] },
   };
