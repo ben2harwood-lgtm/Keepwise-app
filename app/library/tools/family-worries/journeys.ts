@@ -10,6 +10,8 @@ const tool = (slug: string) => `/library/tools/${slug}`;
 export const agreementRoute = (id: number) => `/library?agreement=${id === 1 ? "shorts" : "bedtime"}`;
 const agreement = agreementRoute(1);
 const help = "/emergency";
+/** The emergency page has no lost phone card, so these two worries go to the free guide that has the steps. */
+const lostOrHacked = "/guides/hacked-account-or-lost-phone";
 export const journeys: readonly Journey[] = [
   { id: 1, title: "Shorts swallows the evening", task: "Ask what they came to watch and what else they want time for. Identify the device, profile and account together.", choices: [
     { label: "We can find a limit on this account", action: "Use the YouTube guide to check what this account supports. Choose one stopping point together, then put it in a seven-day agreement.", href: app("youtube"), next: "Check the YouTube account guide" },
@@ -41,7 +43,7 @@ export const journeys: readonly Journey[] = [
   ], capability: { slug: "ai-companion-boundaries", label: "Open the existing adult fictional boundary and exit practice" }, review: "" },
   { id: 8, title: "Is the message real, and what if we already paid?", task: "Use a fictional message saying a relative needs a payment. Choose the stage; this page does not decide whether a message is genuine.", choices: [
     { label: "Check before I act", action: "Choose an independent callback route already known to the family, rather than the number or link in the message. If you cannot establish who asked, leave the request uncertain and defer the payment.", href: guide("scams-money-muling"), next: "Read the request-checking guide" },
-    { label: "I already acted", routeGroup: "money", action: "Use the existing situation navigator to distinguish a message report from money involved and choose the region. Find the payment provider independently; no recovery outcome is promised.", href: help, next: "Open official reporting routes" },
+    { label: "I already acted", routeGroup: "money", action: "Can someone see or control your screen? Disconnect that device from the internet now. On a call with them? Hang up, and use a different phone for your bank if you can. Sent money, approved a payment, or shared a bank login, bank code or card details? Call your bank or card provider now on the number on your card or statement, even if nothing has left your account. Then open the emergency help page and find “A scam, fraud, or money lost”. It covers what to do if the landline they rang is your only phone, and how to report it. We can’t promise you’ll get money back.", href: help, next: "Open the emergency help page" },
   ], review: "Recheck through the official provider. The urgent-voice rehearsal remains excluded." },
   { id: 9, title: "Leaving the class chat could mean being excluded", task: "Choose your role. Keep one friend reachable through a channel you already use.", choices: [
     { label: "I am in the chat", action: "Choose muting or leaving in the app guide, agree when a reply can wait and decide how to reach one friend. Check what read receipts reveal and ask before adding anyone to another group.", href: app("whatsapp"), next: "Find group and privacy controls" },
@@ -77,8 +79,8 @@ export const journeys: readonly Journey[] = [
     { label: "Details or money already sent", action: "", href: help, next: "Find official reporting and support routes" },
   ], capability: { slug: "first-earnings-lab", label: "Try the existing fictional first-earnings practice" }, review: "Check each new opportunity independently. Nothing here establishes a job, buyer or sponsor as genuine." },
   { id: 17, title: "The phone is lost or the account is locked", task: "From a second device, choose the situation. Make a paper fallback containing only the provider name, official help route and which adult owns the recovery channel. No passwords or recovery codes.", choices: [
-    { label: "Lost phone or tablet", routeGroup: "device", action: "Find the device maker’s official locate or lock guidance through the existing navigator. Identify the account owner before taking an action. This page cannot locate, lock or recover a device.", href: help, next: "Open official help" },
-    { label: "Locked account or unfamiliar activity", routeGroup: "account", action: "Choose the account provider’s recovery or security route in the existing navigator. If unavailable, independently open that provider’s official help on the second device. Do not sign in during a fictional rehearsal.", href: help, next: "Open official help" },
+    { label: "Lost phone or tablet", routeGroup: "device", action: "If you were threatened or hurt, or it’s happening now, call 999. Use another phone or computer you trust. Open Find My for an iPhone or iPad, or Find Hub for Android, and mark the device as lost. If it has a SIM, call your mobile network to block it, even if you couldn’t lock the device. If it was stolen, report it to the police on 101. KeepWise can’t find or lock a device for you.", href: lostOrHacked, next: "Open the free lost phone steps" },
+    { label: "Locked account or unfamiliar activity", routeGroup: "account", action: "Use the service’s own account recovery, from a device you trust. Type its address yourself, and never use a link from a message. Start with your email account. If money has gone, call your bank straight away. If you’re only practising, don’t sign in.", href: lostOrHacked, next: "Open the free hacked account steps" },
   ], review: "Recheck the paper route after an account or device change. Recovery is not guaranteed." },
   { id: 18, title: "They saw violent or explicit material. What do I say?", task: "", choices: [
     { label: "It happened to me", action: "", href: help, next: "Find free official help" },
