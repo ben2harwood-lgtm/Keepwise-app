@@ -10,10 +10,11 @@ import { isStoreApp, isStoreAppBlockedPath } from "./lib/store-app";
 import { syncPaused } from "./lib/sync/switch";
 import { allowHeader, clientIp, isLimitedPath, methodSupported, overLimit } from "./lib/edge-guard";
 import { workerPath } from "./lib/pwa/config";
+import { KEPT_COOKIE, keptSignIn, needsRenewal, RENEW_COOKIE, renewCookieValue, renewSession, SESSION_COOKIE, signedOutSince } from "./lib/auth/renewal";
 
 /** Switches off every page that is not on the launch list (lib/launch.ts). LAUNCH_ALL=1 turns them all back on.
  * The renewal checkout is served only while MEMBERSHIP_ACCESS_DAYS is set (KW-A8D). */
-export function middleware(request: NextRequest) {
+export function serve(request: NextRequest) {
   // TRACE and other unsupported methods get a plain 405, not a 500 from the router.
   if (!methodSupported(request.method)) {
     return new NextResponse("Method not allowed", {
@@ -41,6 +42,49 @@ export function middleware(request: NextRequest) {
     response.headers.append("Vary", "User-Agent");
     response.headers.set("Cache-Control", "no-store");
   }
+  return response;
+}
+
+/**
+ * Only answers made for one adult may carry new sign-in cookies. Public pages are built once and may be cached for
+ * everyone, so /start and /course renew only when their browser check posts back. The /auth routes set and clear these
+ * cookies themselves, so a renewal here could undo a sign-out.
+ */
+const mayRenew = (path: string, method: string) =>
+  /^\/(account|library|plan|gift|founding|checkout|sign-in|ask|circle|api\/(account|billing|notices|sync))(\/|$)/.test(path) ||
+  (method === "POST" && /^\/(start|course)(\/|$)/.test(path));
+
+/**
+ * Serves the page, first renewing an ended hour for an adult who ticked "Keep me signed in" (lib/auth/renewal.ts).
+ * This is the only place a sign-in is renewed. The page sees the new session in the same request. Cookies that a late
+ * renewal put back after a sign-out are removed instead.
+ */
+export async function middleware(request: NextRequest) {
+  const served = serve(request);
+  const late = signedOutSince(request.cookies);
+  const kept = keptSignIn(request.cookies);
+  if (!(late || kept) || served.headers.get("x-middleware-next") !== "1" || !mayRenew(request.nextUrl.pathname, request.method) ||
+      (kept && !needsRenewal(request.cookies.get(SESSION_COOKIE)?.value, kept.token))) return served;
+  const renewal = kept ? await renewSession(kept.token) : { status: "ended" as const };
+  if (renewal.status === "unavailable") return served;
+  const renewed = kept && renewal.status === "renewed"
+    ? { ...renewal, renew: renewCookieValue(kept.mark, renewal.renew) } : null;
+  if (renewed) {
+    request.cookies.set(SESSION_COOKIE, renewed.session);
+    request.cookies.set(RENEW_COOKIE, renewed.renew);
+  } else {
+    request.cookies.delete(SESSION_COOKIE);
+    request.cookies.delete(RENEW_COOKIE);
+    request.cookies.delete(KEPT_COOKIE);
+  }
+  const response = NextResponse.next({ request: { headers: request.headers } });
+  served.headers.forEach((value, name) => { if (!name.startsWith("x-middleware-")) response.headers.set(name, value); });
+  response.headers.set("Cache-Control", "private, no-store, max-age=0");
+  const options = (maxAge: number) => ({ httpOnly: true, sameSite: "lax" as const, path: "/", maxAge,
+    secure: process.env.NODE_ENV === "production" || request.nextUrl.protocol === "https:" });
+  response.cookies.set(SESSION_COOKIE, renewed?.session ?? "", options(renewed?.sessionSeconds ?? 0));
+  response.cookies.set(RENEW_COOKIE, renewed?.renew ?? "", options(renewed?.keepSeconds ?? 0));
+  if (!renewed) response.cookies.set(KEPT_COOKIE, "", options(0));
   return response;
 }
 

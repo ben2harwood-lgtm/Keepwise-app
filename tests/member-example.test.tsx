@@ -11,7 +11,7 @@ import { claims } from "../lib/trust/claims-slim.generated.json";
 import { isLaunchPath } from "../lib/launch";
 import { planPrices } from "../lib/offer";
 import { isFreeSitePath } from "../lib/release";
-import { middleware } from "../middleware";
+import { serve as middleware } from "../middleware";
 
 const path = "/member-example";
 afterEach(() => vi.unstubAllEnvs());

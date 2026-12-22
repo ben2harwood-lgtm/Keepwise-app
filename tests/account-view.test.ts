@@ -178,8 +178,8 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
   it("identifies the signed-in adult and explains what sign-out leaves on a shared browser", async () => {
     const html = await account();
     expect(html).toContain(`Signed in as ${member.email}.`);
-    expect(html).toContain("Signing out leaves saved plans and progress in this browser.");
-    expect(html).toContain("Anyone using the same browser profile may see them.");
+    expect(html).toContain("Signing out clears them from this browser");
+    expect(html).toContain("anyone using this browser can see your saved plans and progress.");
     expect(html).toContain("Remove downloaded copies separately.");
   });
   it("withholds a renewal quote when invoices disagree, without hiding the original receipt", async () => {

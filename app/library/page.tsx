@@ -53,7 +53,7 @@ export default async function LibraryHubPage(props: { searchParams?: Promise<{ c
             Everything is navigable by age band. Open your band first — your plan
             links straight to the guides and playbooks that apply to your child.
           </p>
-          <p><Link href="/library/x/ultimate-demo">Browse the KeepWise Ultimate preview</Link></p>
+          <p><Link prefetch={false} href="/library/x/ultimate-demo">Browse the KeepWise Ultimate preview</Link></p>
         </div>
       </section>
 
@@ -106,23 +106,23 @@ export default async function LibraryHubPage(props: { searchParams?: Promise<{ c
 
       <section className="section">
         <div className="container two-card-grid">
-          <Link className="card" href="/library/first-phone" style={{ textDecoration: "none" }}>
+          <Link prefetch={false} className="card" href="/library/first-phone" style={{ textDecoration: "none" }}>
             <h3>First phone walkthrough</h3>
             <p>Set up the phone, agree the ground rules and check in after three days.</p>
           </Link>
-          <Link className="card" href="/library/conversations" style={{ textDecoration: "none" }}>
+          <Link prefetch={false} className="card" href="/library/conversations" style={{ textDecoration: "none" }}>
             <h3>Conversation library</h3>
             <p>The words to use — and the &quot;what not to say&quot; card.</p>
           </Link>
-          <Link className="card" href="/library/whats-changing" style={{ textDecoration: "none" }}>
+          <Link prefetch={false} className="card" href="/library/whats-changing" style={{ textDecoration: "none" }}>
             <h3>What&apos;s changing</h3>
             <p>Monthly notes on what changed and what to check next.</p>
           </Link>
-          <Link className="card" href="/library/family-agreement" style={{ textDecoration: "none" }}>
+          <Link prefetch={false} className="card" href="/library/family-agreement" style={{ textDecoration: "none" }}>
             <h3>Family Agreement builder</h3>
             <p>Build and print a household agreement together.</p>
           </Link>
-          <Link className="card" href="/library/start" style={{ textDecoration: "none" }}>
+          <Link prefetch={false} className="card" href="/library/start" style={{ textDecoration: "none" }}>
             <h3>Your Household Plan</h3>
             <p>Your personalised plan and first three actions.</p>
           </Link>
@@ -157,7 +157,7 @@ async function MemberHome() {
       <div className="container">
         <div className={styles.intro}>
           <h1 className={`page-title ${styles.title}`}>Your family dashboard</h1>
-          {servedPath("/account") && <Link href="/account">Your account</Link>}
+          {servedPath("/account") && <Link prefetch={false} href="/account">Your account</Link>}
         </div>
         {notice}
         <RefundRequest purchase={refund} />
@@ -244,8 +244,8 @@ function EveningJourneys() {
     <h2 id="evening-heading">Make room for a calmer evening</h2>
     <p>Keep an activity you value, try one change for seven days and review it together.</p>
     <ul>
-      <li><Link href="/library?agreement=shorts">Shorts swallows the evening</Link></li>
-      <li><Link href="/library?agreement=bedtime">The class chat wakes them, but the phone is essential</Link></li>
+      <li><Link prefetch={false} href="/library?agreement=shorts">Shorts swallows the evening</Link></li>
+      <li><Link prefetch={false} href="/library?agreement=bedtime">The class chat wakes them, but the phone is essential</Link></li>
     </ul>
   </section>;
 }

@@ -1,7 +1,8 @@
 /**
  * A small stand-in for the hosted service, for development only. It answers only what the app calls:
  *
- *   Sign-in  POST /auth/v1/otp, POST /auth/v1/verify, GET /auth/v1/user, POST /auth/v1/logout
+ *   Sign-in  POST /auth/v1/otp, POST /auth/v1/verify, GET /auth/v1/user, POST /auth/v1/logout,
+ *            POST /auth/v1/token?grant_type=refresh_token
  *            POST /auth/v1/admin/{generate_link,users} (the store-review sign-in, lib/auth/reviewer.ts)
  *   Data     GET and POST /rest/v1/{users,purchases,subscriptions,billing_intents}; GET /rest/v1/{billing_subscriptions,billing_payments}
  *            POST /rest/v1/rpc/{kw005_create_intent,kw005_bind_session,kw005_apply_event,kwa8b_create_intent,kwa8b_retire_intent,kwa8d_create_renewal}
@@ -80,7 +81,7 @@ export function createStandIn({ sql, asRole, appUrl, outboxDir, now, otpTtlSecon
   const callback = new URL("/auth/callback", appUrl);
   const links = new Map(); // token hash -> one outbox entry
   const outbox = [];
-  const sessions = new Set();
+  const sessions = new Map(); // session id -> { user, provedAt, current, previous, rotatedAt }
 
   // ── Sign-in ────────────────────────────────────────────────────────────────
   function requireKey(request) {
@@ -189,16 +190,38 @@ export function createStandIn({ sql, asRole, appUrl, outboxDir, now, otpTtlSecon
       "update auth.users set email_confirmed_at = coalesce(email_confirmed_at, $2), last_sign_in_at = $2 where id = $1 returning *",
       [entry.userId, at])).rows[0];
     const sessionId = randomUUID();
-    sessions.add(sessionId);
+    sessions.set(sessionId, { user: user.id, provedAt: Math.floor(now() / 1000) });
+    return issue(sessionId, user);
+  }
+
+  /** A new hour for one session. Like the hosted service, `amr` keeps the time of the emailed code, not of the renewal. */
+  function issue(sessionId, user, rotate = true) {
+    const session = sessions.get(sessionId);
     const issued = Math.floor(now() / 1000);
+    if (rotate) Object.assign(session, { previous: session.current, current: randomBytes(12).toString("base64url"), rotatedAt: now() });
     const unsigned = `${base64url(JSON.stringify({ alg: "HS256", typ: "JWT" }))}.${base64url(JSON.stringify({
       iss: "local-stack", sub: user.id, aud: "authenticated", role: "authenticated", email: user.email,
-      session_id: sessionId, is_anonymous: false, iat: issued, exp: issued + SESSION_SECONDS,
+      session_id: sessionId, is_anonymous: false, amr: [{ method: "otp", timestamp: session.provedAt }], iat: issued, exp: issued + SESSION_SECONDS,
     }))}`;
     return { status: 200, body: {
       access_token: `${unsigned}.${sign(unsigned)}`, token_type: "bearer", expires_in: SESSION_SECONDS,
-      expires_at: issued + SESSION_SECONDS, refresh_token: randomBytes(12).toString("base64url"), user: userJson(user),
+      expires_at: issued + SESSION_SECONDS, refresh_token: session.current, user: userJson(user),
     } };
+  }
+
+  /** Renewal tokens work once. The last one may repeat for ten seconds; any other reuse ends the session. */
+  async function renew(request, url) {
+    requireKey(request);
+    if (url.searchParams.get("grant_type") !== "refresh_token") throw notHandled("this kind of token request");
+    const { refresh_token: token } = await readJson(request);
+    const refuse = () => authError(400, "refresh_token_not_found", "Invalid Refresh Token: Refresh Token Not Found");
+    const found = typeof token === "string" && token ? [...sessions].find(([, s]) => s.current === token || s.previous === token) : null;
+    if (!found) throw refuse();
+    const [id, session] = found;
+    if (session.previous === token && now() - session.rotatedAt > 10_000) { sessions.delete(id); throw refuse(); }
+    const user = (await sql("select * from auth.users where id = $1", [session.user])).rows[0];
+    if (!user) { sessions.delete(id); throw refuse(); }
+    return issue(id, user, session.current === token); // a repeat gets the live token back, not another new one
   }
 
   async function currentUser(request) {
@@ -208,9 +231,11 @@ export function createStandIn({ sql, asRole, appUrl, outboxDir, now, otpTtlSecon
     return { status: 200, body: userJson(user) };
   }
 
-  function signOut(request) {
+  function signOut(request, url) {
     requireKey(request);
-    sessions.delete(claims(request).session_id);
+    const { session_id: id, sub } = claims(request);
+    if (url.searchParams.get("scope") === "local") sessions.delete(id);
+    else for (const [key, session] of sessions) if (session.user === sub) sessions.delete(key);
     return { status: 204 };
   }
 
@@ -393,7 +418,8 @@ Open a link in the same browser that asked for it, or type its code there.</p><u
     if (method === "POST" && pathname === "/auth/v1/otp") return requestLink(request, url);
     if (method === "POST" && pathname === "/auth/v1/verify") return verifyLink(request);
     if (method === "GET" && pathname === "/auth/v1/user") return currentUser(request);
-    if (method === "POST" && pathname === "/auth/v1/logout") return signOut(request);
+    if (method === "POST" && pathname === "/auth/v1/logout") return signOut(request, url);
+    if (method === "POST" && pathname === "/auth/v1/token") return renew(request, url);
     const admin = pathname.match(/^\/auth\/v1\/admin\/(generate_link|users)$/);
     if (method === "POST" && admin) return adminSignIn(admin[1], request);
     const synthetic = pathname.match(/^\/local-billing\/(status|pay|refund|refund-confirm)$/);

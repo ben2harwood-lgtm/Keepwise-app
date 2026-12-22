@@ -55,7 +55,7 @@ const say = (error: unknown) =>
 const time = (iso: string) => new Date(iso).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
 
 /** What the other adults can see and do: said in full before starting, joining and approving. */
-function WhatIsShared() {
+export function WhatIsShared() {
   return <>
     <h3 className={styles.h3}>What every adult in the household can see</h3>
     <ul className={styles.points}>
@@ -63,7 +63,9 @@ function WhatIsShared() {
       <li>Everyone on the map by role and age band, what devices, apps and AI tools each person uses, and their main account type.</li>
       <li>Who can get each person back into their accounts, and who each person checks with before acting on an urgent request.</li>
       <li>Which steps are done or set aside, and on which day; the dates of household check-ins; and a short list of recent steps, some linked to a person.</li>
-      <li>Every adult and browser that has access, with a partly hidden email and the date they joined or asked to join.</li>
+      <li>Every adult and browser that has access or has asked to join: a partly hidden email, a short code for the browser, whether it is approved or still waiting, and the date they joined or asked.</li>
+      <li>If another adult gets into KeepWise through your membership, they can see the date it covers them until.</li>
+      <li>Adults approved later will see all of this too, including about you, even if someone else approves them.</li>
     </ul>
     <h3 className={styles.h3}>What every adult can do</h3>
     <ul className={styles.points}>
@@ -186,7 +188,7 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
       {token ? <section className={styles.glass} aria-labelledby="join-h">
         <h2 id="join-h" className={styles.h2}>Ask to join a shared household plan</h2>
         <ul className={styles.points}>
-          <li>When you ask, the adults already in the household will see your email (partly hidden) and the date you asked.</li>
+          <li>When you ask, the adults already in the household will see your email (partly hidden), a short code for this browser and the date you asked.</li>
           <li>You won’t see their plan until one of them checks a code with you and says yes. Then their plan replaces any household plan in this browser. <a href="/library/household">Download a copy first</a> if you want to keep yours.</li>
         </ul>
         <WhatIsShared />
@@ -232,7 +234,7 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
       <h2 id="pending-h" className={styles.h2}>Waiting for an adult to say yes</h2>
       <p>Ask the adult who invited you to open Household, then Sharing, on their phone or computer. They should see these numbers:</p>
       <p className={styles.code} aria-label={`Join code ${status.code}`}>{status.code}</p>
-      <p className={styles.small}>Check them together in person, or on a call you start yourself. If they don’t match, don’t go ahead. They can already see your partly hidden email and when you asked.</p>
+      <p className={styles.small}>Check them together in person, or on a call you start yourself. If they don’t match, don’t go ahead. They can already see your partly hidden email, a short code for this browser and when you asked.</p>
       <div className={styles.actions}><button type="button" className={button()} disabled={busy} onClick={() => act(async () => undefined)}>Check again</button></div>
     </section>}
 

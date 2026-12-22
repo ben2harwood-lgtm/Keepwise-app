@@ -6,7 +6,7 @@ import robots from "../app/robots";
 import { sitemapPaths } from "../app/sitemap";
 import { getAdultSession } from "../lib/auth/session";
 import { getDb } from "../lib/db";
-import { middleware } from "../middleware";
+import { serve as middleware } from "../middleware";
 
 vi.mock("../lib/auth/session", () => ({ getAdultSession: vi.fn() }));
 vi.mock("../lib/db", () => ({ getDb: vi.fn() }));

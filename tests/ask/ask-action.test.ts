@@ -6,7 +6,7 @@ import Page, { metadata } from "../../app/ask/page";
 import robots from "../../app/robots";
 import { sitemapPaths } from "../../app/sitemap";
 import { askEnabled, askTester } from "../../lib/ask/flag";
-import { middleware } from "../../middleware";
+import { serve as middleware } from "../../middleware";
 
 const mocks = vi.hoisted(() => ({ session: vi.fn(), rpc: vi.fn(), origin: vi.fn(), db: vi.fn() }));
 vi.mock("../../lib/auth/session", () => ({ getAdultSession: mocks.session }));
@@ -34,31 +34,31 @@ beforeEach(() => {
 });
 afterEach(() => { vi.unstubAllEnvs(); vi.resetAllMocks(); });
 
-const status = (path: string) => middleware(new NextRequest(new URL(path, origin))).status;
+const status = async (path: string) => (await middleware(new NextRequest(new URL(path, origin)))).status;
 const rpcCalls = (name: string) => mocks.rpc.mock.calls.filter(([n]) => n === name);
 
-it("is default-off: the flag alone, or testers alone, never opens /ask", () => {
+it("is default-off: the flag alone, or testers alone, never opens /ask", async () => {
   vi.stubEnv("ASK_KEEPWISE", undefined);
   expect(askEnabled()).toBe(false);
-  expect(status("/ask")).toBe(404);
+  expect(await status("/ask")).toBe(404);
   vi.stubEnv("ASK_KEEPWISE", "true");
-  expect(status("/ask")).toBe(404);
+  expect(await status("/ask")).toBe(404);
   vi.stubEnv("ASK_KEEPWISE", "1");
   for (const off of [undefined, "", " , "]) {
     vi.stubEnv("ASK_TEST_ADULTS", off);
-    expect(status("/ask")).toBe(404);
+    expect(await status("/ask")).toBe(404);
   }
   vi.stubEnv("ASK_TEST_ADULTS", adult.email);
-  expect(status("/ask")).toBe(200);
-  for (const path of ["/ask/other", "/ask-other", "/api/ask", "/admin"]) expect(status(path), path).toBe(404);
+  expect(await status("/ask")).toBe(200);
+  for (const path of ["/ask/other", "/ask-other", "/api/ask", "/admin"]) expect(await status(path), path).toBe(404);
 });
 
-it("is closed in production, R0 and the preview build even with the flag and a tester", () => {
+it("is closed in production, R0 and the preview build even with the flag and a tester", async () => {
   for (const [name, value] of [["NODE_ENV", "production"], ["KEEPWISE_RELEASE", "r0"], ["KEEPWISE_PREVIEW", "1"]]) {
     vi.stubEnv(name, value);
     expect(askEnabled(), name).toBe(false);
     expect(askTester(adult.email), name).toBe(false);
-    expect(status("/ask"), name).toBe(404);
+    expect(await status("/ask"), name).toBe(404);
     vi.stubEnv(name, name === "NODE_ENV" ? "test" : undefined);
   }
 });

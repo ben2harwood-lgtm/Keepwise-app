@@ -21,7 +21,7 @@ export async function renewalNotice(user: AccessUser | null) {
     if (!own) return null;
     state = own.state;
     if (!own.sub && user.hasSubscriptionWindow) {
-      return <p data-membership-end><Link href="/account">Go to your account</Link></p>;
+      return <p data-membership-end><Link prefetch={false} href="/account">Go to your account</Link></p>;
     }
   }
   if (state.kind === "unpaid" && user.viaGift && user.accessEndsAt) {
@@ -31,13 +31,13 @@ export async function renewalNotice(user: AccessUser | null) {
     if (founding && !giftCoversAccess(user.accessEndsAt, founding)) return <p data-membership-end>Your free Founding Families year runs until {endDateWords(founding)}. It ends by itself and never charges you.</p>;
     return <p data-membership-end>
       Your gift covers library access until {endDateWords(user.accessEndsAt)}. It does not renew.
-      {salesShown() && renewalOpen(user.accessEndsAt) && <span data-kw-buy> <Link href="/checkout/system">Buy a membership</Link></span>}
+      {salesShown() && renewalOpen(user.accessEndsAt) && <span data-kw-buy> <Link prefetch={false} href="/checkout/system">Buy a membership</Link></span>}
     </p>;
   }
   if (!state.message) return null;
   return <p data-membership-end data-membership={renewalMarker(state)} data-membership-state={state.kind}>
     {state.kind === "active" && state.source === "automatic" && <><strong>Household membership</strong> </>}{state.message}
-    {state.control && (state.control.value !== "resume" || salesShown()) && <> <Link href="/account">{state.kind === "past_due" ? "End now" : state.control.label}</Link></>}
+    {state.control && (state.control.value !== "resume" || salesShown()) && <> <Link prefetch={false} href="/account">{state.kind === "past_due" ? "End now" : state.control.label}</Link></>}
     {salesShown() && "canRenew" in state && state.canRenew &&
       <span data-kw-buy> <Link href={RENEWAL_PATH}>Renew the membership</Link></span>}
   </p>;

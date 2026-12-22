@@ -131,7 +131,12 @@ sandbox Worker's server-side secret setting. See [Supabase's key migration guide
 - The provider's built-in email sender delivers only to the project team's own addresses, at 2 messages an hour, and is
   "not meant for production use" (provider docs). Real customers need a separate email sender connected to it. That is a
   new outside service and a decision for Ben.
-- Session length: the app keeps a signed-in session for at most one hour and does not renew it. The adult asks for a new link.
+- Session length: one hour. If the adult ticks "Keep me signed in", `middleware.ts` renews it for up to 30 days from their last
+  emailed link or code (`lib/auth/renewal.ts`). Set these on the hosted service: access token expiry 3600 seconds; refresh token
+  rotation on, reuse interval 10 seconds; time-box user sessions 720 hours (Pro plan); no inactivity timeout.
+- Check on the hosted project before opening sign-in: (a) a sign-in token carries `amr` with the sign-in time, and a renewed token
+  still carries that first time, not the renewal's; (b) after "Sign out everywhere", another browser is refused on its next
+  page, not at the end of its hour; (c) two tabs renewing at once both stay signed in.
 
 ## 6. Only a hosted run can prove
 1. The ordered SQL files apply on the hosted PostgreSQL version (proven here on 18.6 only).
