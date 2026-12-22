@@ -1,4 +1,4 @@
-import { academyOpens } from "./academy/open";
+import { academyOpens } from "./academy/open.mjs";
 import { accountPathAllowed } from "./account-release.mjs";
 // One build-time opt-in for the invitation and its exact destination in both releases.
 export const CODE_WORD_SHARE = process.env.NEXT_PUBLIC_CODE_WORD_SHARE === "1";

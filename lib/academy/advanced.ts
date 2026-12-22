@@ -14,7 +14,7 @@
 import type { Option, Route, Step } from "../../components/course/types";
 import { isPreviewSite } from "../preview";
 import { isFreeSiteOnly } from "../release";
-import { academyOpens } from "./open";
+import { academyOpens } from "./open.mjs";
 import { TEENS } from "../../content/academy-advanced/teens";
 import { AI_AT_WORK } from "../../content/academy-advanced/ai-at-work";
 import { GRANDPARENT } from "../../content/academy-advanced/grandparent";

@@ -7,7 +7,7 @@ import { SessionData, summaries } from "../../../../../components/course/Session
 import { SomethingReal } from "../../../../../components/academy/SomethingReal";
 import { PaperActivity } from "../../../../../components/academy/PaperActivity";
 import { advancedCopy, advancedLibraryEnabled, findAdvancedSession, sessionRoute, sessionSteps } from "../../../../../lib/academy/advanced";
-import { academyOpens } from "../../../../../lib/academy/open";
+import { academyOpens } from "../../../../../lib/academy/open.mjs";
 import styles from "../../../../../components/academy/academy.module.css";
 
 export const dynamic = "force-dynamic";

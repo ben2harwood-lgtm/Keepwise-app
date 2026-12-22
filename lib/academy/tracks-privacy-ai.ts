@@ -35,11 +35,11 @@ export const L3_13_14: Activity[] = [{
     ] },
     { kind: "choice", title: "The place is off, but the caption isn’t", lead: "Mia turns the camera’s location setting off. The first photo still has its saved location. Mia retakes the bike photo and checks that it has no saved location. She posts the new photo with the caption “Home sweet home, 7 Oak Road”. The school bus stop sign is clear behind the bike. Has she hidden where she lives?", options: [
       no("Yes. The saved place is off, so the photo doesn’t say where it is", "The new photo has no saved location. The caption and the sign still say where it is. Read the three places again and find the two that are left."),
-      ok("No. The caption and the sign still give the place away", "Yes. Each of the three places can give a clue by itself. She can change the words, crop out the sign or choose a smaller group."),
+      ok("No. The caption and the sign still give the place away", "Yes. Each of the three places can give a clue by itself. She can take the post down first. Then she can take the address out of the words, crop out the sign, and choose who sees it before she posts again."),
       hmm("Nearly. She only needs to crop out the sign", "Cropping fixes the sign. The caption still has the address on it. What would you change in the words?"),
     ] },
     { kind: "choice", title: "Small clues that add up", lead: "A made-up account posts three things in one week. Monday: a photo at the school gate. Wednesday: a caption, “Bus at 8:05 as always”. Friday: a photo with a bag that shows the name of a sports club. What can a stranger put together?", options: [
-      ok("Roughly where this person is, and at what time, by joining the three posts", "Yes. Small clues add up. You don’t need to worry about each one. Pick the one that is easiest to change and change that."),
+      ok("Roughly where this person is, and at what time, by joining the three posts", "Yes. Small clues add up. If this was your account, you could take down the posts that show a school, a time or a place you go, and check who can see the rest."),
       no("Nothing, because each post alone doesn’t say much, and none of them has an address in it", "Each post alone is small. Together they can say where and when. Add them up and see what the three give."),
       hmm("Only the Wednesday caption matters, because it has a time", "The time is a big clue. The gate and the club name add the place. What is the easiest one to change?"),
     ] },

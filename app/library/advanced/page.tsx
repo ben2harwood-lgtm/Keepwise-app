@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { requireLibraryAccess } from "../../../lib/guard";
 import { MemberFrame } from "../../../lib/member/ui";
 import { advancedCopy, tapTarget, advancedLibraryEnabled, advancedTracks } from "../../../lib/academy/advanced";
-import { academyOpens } from "../../../lib/academy/open";
+import { academyOpens } from "../../../lib/academy/open.mjs";
 import styles from "../../../components/academy/academy.module.css";
 
 export const dynamic = "force-dynamic";

@@ -21,7 +21,7 @@ export const AGES_17_18: Activity[] = [{
     { kind: "choice", title: "Rent deposit", lead: "You’ve found a room you like. You haven’t seen it yet. What do you do?", message: { from: "Landlord (made up)", text: "Lots of interest in the room. Send the £400 deposit today to secure it, viewing next week." }, options: [
       no("Send the £400 now, so the room is held until the viewing next week", "A room can look real in photos and still not exist. Once the money has gone, it is hard to get back. Look at what you can check before any money moves."),
       hmm("Ask for a photo of their ID before you decide", "Asking is reasonable. An ID photo can be copied, so it doesn’t replace seeing the room. Ask to view first, and for a contract."),
-      ok("View it first, and pay once you’ve read and signed the contract", "Yes. See it, check who they are, then pay."),
+      ok("View it first, and pay once you’ve read and signed the contract", "Yes. See it, check who they are, then pay. Take someone with you to the viewing, or tell someone you trust the address and the time."),
       no("Send £50 now as a smaller deposit to hold it", "A smaller amount can still be lost, and it makes the next ask easier to say yes to. Try asking to view first."),
     ] },
     { kind: "read", title: "What you just did", body: [

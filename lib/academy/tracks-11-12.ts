@@ -114,7 +114,7 @@ export const AGES_11_12: Activity[] = [{
       hmm("Say no thanks, and text her when you get off the bus", "You’re allowed to say no, and a text may be enough. If the bus is late or you get lost, what would help Nan more?"),
     ] },
     { kind: "choice", title: "A friend asks", lead: "A friend from school texts: “Turn your location on so we can meet up! Just leave it on.” You like them a lot. What do you do?", options: [
-      no("Turn it on and leave it on, because you know them well", "You do know them, so “who” is fine. Now ask the next one. For how long do they need it?"),
+      no("Turn it on and leave it on, because you know them well", "You do know them. First check it’s really them, by calling or asking in person. Then ask the next question. For how long do they need it?"),
       hmm("Say you’ll have to ask your grown-up about it first", "Asking is never wrong. It helps to have a plan to show them. How long would you want to share for?"),
       ok("Say you can share for the meet-up, if your grown-up agrees", "Yes. You said yes to the fun part, and you set an end. A good friend will be fine with that."),
     ] },

@@ -117,7 +117,7 @@ export const AGES_13_14: Activity[] = [{
     "Remove any followers you don’t actually know.",
     "Agree one if-then: “If someone sends me a photo, video or message that isn’t theirs, then I don’t pass it round. If it worries me, I tell an adult I trust.”",
   ], link: { href: "/guides/instagram-teen-accounts", label: "Open the Instagram guide" } },
-  talk: ["Has a screenshot ever caused trouble at school?", "What would you do if a photo of you was shared without asking?", "Adult: if your teen says they’ve shared something, say “thanks for telling me, what would help now?” Don’t ask who else. Stop if it gets heated."],
+  talk: ["Has a screenshot ever caused trouble at school?", "What would you do if a photo of you was shared without asking?", "Adult: if your teen says they’ve shared something, say “thanks for telling me, what would help now?” Don’t press for names straight away. Stop if it gets heated."],
 }, {
   id: "why-this-feed", title: "Why am I seeing this?", pillar: "grow", minutes: 6,
   summary: "After this, you can say why your feed shows what it does and name two things you can do to change it.",
@@ -174,7 +174,7 @@ export const AGES_13_14: Activity[] = [{
     { kind: "choice", title: "The comments turn", lead: "You’re live, and it’s going well. Then three people start to push you. You feel silly saying no with everyone watching.", cards: [{ from: "Comments on your live (made up)", text: "boring 😴 climb on the wardrobe and jump off or we’re all leaving" }], options: [
       hmm("Ignore them and carry on with your song", "You don’t owe them an answer. If they keep going, what else could you do? Think about your third check."),
       no("Do a smaller jump from the bed, so that they stop asking and stay to watch", "It’s hard to say no with people watching. A small yes often brings a bigger ask. You choose what happens on your live."),
-      ok("Say “no, not doing that”, and end the live if they don’t stop", "Yes. You can stop at any time, with no reason and no goodbye. If it stays on your mind, tell an adult you trust."),
+      ok("Say “no, not doing that”, and end the live if they don’t stop", "Yes. You can stop at any time, with no reason and no goodbye. Block and report the people pushing you, and tell an adult you trust."),
       no("Say something nasty back, so that the others can see you’re not scared of them", "It’s normal to be angry. A row can keep them there, and someone may be recording. What would get you out of it?"),
     ] },
     { kind: "choice", title: "Someone walks in", lead: "You’re live at your friend Priya’s house. Only people you both know can watch. Priya walks in with wet hair and says, “Wait, am I on this?” Your settings are right, but there’s a new problem. What do you do?", options: [

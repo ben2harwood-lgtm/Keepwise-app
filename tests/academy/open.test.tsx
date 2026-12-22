@@ -1,12 +1,12 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { ACADEMY_OPEN, academyOpens } from "../../lib/academy/open";
+import { ACADEMY_OPEN, academyOpens } from "../../lib/academy/open.mjs";
 import { TRACKS } from "../../lib/academy/tracks";
 import { isLaunchPath } from "../../lib/launch";
 
 vi.mock("../../lib/guard", () => ({ requireLibraryAccess: vi.fn() }));
 beforeEach(() => { for (const flag of ["LAUNCH_ALL", "KEEPWISE_PREVIEW", "ADVANCED_LIBRARY_PREVIEW"]) vi.stubEnv(flag, ""); vi.stubEnv("KEEPWISE_RELEASE", "r1"); });
-afterEach(() => { vi.unstubAllEnvs(); vi.doUnmock("../../lib/academy/open"); vi.resetModules(); });
+afterEach(() => { vi.unstubAllEnvs(); vi.doUnmock("../../lib/academy/open.mjs"); vi.resetModules(); });
 
 const some = ["/library/academy/8-10/ask-before-you-tap", "/library/academy/13-14/practice/sim-09-a", "/library/advanced/teens/group-chat-screenshots"];
 
@@ -27,8 +27,8 @@ describe("opening the academy a page at a time", () => {
   });
 
   it("lists only the open lesson and session on the academy home and the age page", async () => {
-    vi.doMock("../../lib/academy/open", async (original) => {
-      const real = await original<typeof import("../../lib/academy/open")>();
+    vi.doMock("../../lib/academy/open.mjs", async (original) => {
+      const real = await original<typeof import("../../lib/academy/open.mjs")>();
       return { ...real, ACADEMY_OPEN: some, academyOpens: (path: string) => real.academyOpens(path, some) };
     });
     const links = (html: string) => [...html.matchAll(/href="(\/library\/a[^"#]+)/g)].map((match) => match[1]);
