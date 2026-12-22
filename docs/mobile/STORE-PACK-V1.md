@@ -26,13 +26,13 @@ no purchase offers or links to buy). Checker off.
 | Rule | Risk | What we do |
 | --- | --- | --- |
 | Apple 4.2 minimum functionality | Low to medium with the full offering. A web view of a website is the classic rejection. | Ship the native features first (Face ID lock, widgets, offline pages, local reminders). Reviewer note lists them. Never submit the bare shell. |
-| Apple 3.1.1 in-app purchase | **High.** The app opens member courses and the member library, which are paid for on the website. 3.1.1 says unlocking "access to premium content" must use in-app purchase. The free-companion exception, 3.1.3(f), names only paid web tools "for VoIP, Cloud Storage, Email Services, or Web Hosting", with no "such as", so KeepWise does not fit it. No other part of 3.1.3 fits (section 2a). | Plan A (Ben's choice, 21 Dec): submit early on 6 Jan as a free companion with no purchase offers, links to buy or "subscribe on our website" text, to learn the verdict by about 8 Jan. Expect a refusal. Plan B is written up in section 2a, ready to build from 8 Jan. |
+| Apple 3.1.1 in-app purchase | **High.** The app opens member courses and the member library, which are paid for on the website. 3.1.1 says unlocking "access to premium content" must use in-app purchase. The free-companion exception, 3.1.3(f), names only paid web tools "for VoIP, Cloud Storage, Email Services, or Web Hosting", with no "such as", so KeepWise does not fit it. No other part of 3.1.3 fits (section 2a). | **Decided 22 Dec (Ben, card): Plan B1.** The membership goes on sale as an Apple in-app subscription on iPhone and iPad (brief A7, built by the bridge, critical). The iPhone app follows in early February; Android and the website launch in late January. The 6 Jan early submission is dropped. |
 | Apple 5.1.1(v) account deletion | Required because the app lets people sign in to an account. | In-app route to `/account/delete` (built). Verify on devices with a test account. |
 | Apple 2.1 reviewer access | Reviewers can't read an inbox for sign-in codes. | PR 321 (merged) gives one synthetic reviewer account with a fixed, expiring code. Create it a day before submission and paste it in App Review Information. |
 | Apple 2.3 accurate metadata | Listing must match the build. | LISTING.md drops any section whose feature isn't live. |
 | Apple Kids category, Play Families policy | Content is about children but the app is for adults. Choosing Kids or a child audience brings strict ads, data and parental-gate rules. | Apple: not Kids category, no "Made for Kids". Play target audience: 18 and over only; "not designed for children"; accounts are adult-only (privacy notice says so). |
 | Age rating | Emergency and guide pages name sextortion, grooming and self-harm services. | Answer honestly: mature or suggestive themes and medical or treatment information, infrequent. Expect Apple 13+, Play PEGI 12 or Teen. |
-| Play policy: billing | Google allows apps that only use content bought elsewhere, with no purchase links. | Same guards as Apple. |
+| Play policy: billing | Low. Google's Payments policy help page (answer 10281818, read 22 Dec): "Google Play allows any app to be consumption-only, even if it is part of a paid service." Nothing may be bought in the app, and no links or wording may lead to buying elsewhere. | Same four guard layers as iPhone. Play's reviewer gets the reviewer sign-in. |
 | Play: new organisation account | Organisation accounts skip the 12-tester, 14-day closed test, but the console may still ask for testing evidence. | Check the console's Dashboard after verification; run internal testing either way. |
 
 ## 2a. Apple 3.1.1: what the rules say, and Plan B
@@ -57,8 +57,12 @@ Other evidence: Apple's developer forums show the same pattern. A B2B SaaS app w
 no purchases in the app was refused under 3.1.1 (thread 811018). A courses app that wanted web-only buying got no
 answer from Apple (thread 759766). None of this is an Apple ruling on KeepWise, but nothing found supports Plan A.
 
-**Google Play is different.** Play lets "consumption-only" apps open content bought elsewhere, as long as there
-are no purchase links. Android stays as it is under every plan.
+**Google Play is different.** Its Payments policy help page (support.google.com/googleplay/android-developer/
+answer/10281818, read 22 Dec) says "Google Play allows any app to be consumption-only, even if it is part of a
+paid service": a user may sign in and use content paid for elsewhere, as long as nothing can be bought in the app
+and nothing leads to buying elsewhere ("language that encourages a user to purchase the digital item outside of
+the app" is banned; account, privacy and help pages are fine if they don't lead to buying). Android stays as it
+is.
 
 **Plan B1: offer the membership as an Apple in-app subscription on iPhone and iPad.**
 
@@ -94,8 +98,8 @@ are no purchase links. Android stays as it is under every plan.
 - Effect: fast and cheap, but paying members get less on iPhone than on Android and the web, which goes against
   Ben's "full offering" decision. A thinner app also raises the 4.2 minimum-functionality risk.
 
-**Recommendation if Apple refuses:** B1. It is the only route to the full offering on iPhone. B2 is the fallback
-if B1 can't be tested in time for 18 Jan. The two can ship in sequence: B2 first, then B1 in an update.
+**Decision (Ben, 22 Dec 09:01): B1 now.** The iPhone app ships with the in-app subscription in early February.
+Android and the website launch in late January. Brief A7 in the app briefs; the bridge builds it.
 
 ## 2b. Quiet opening (holding page on keepwise.uk from about 2 Jan)
 
@@ -117,14 +121,18 @@ temporary content", so:
 
 ## 3. Notes for the reviewers
 
-Apple (App Review Information):
+Google Play (App access, "All or some functionality is restricted"), and the base for Apple's notes:
 
 > KeepWise is a free companion to the KeepWise household plan. Families set up and pay for their plan on keepwise.uk; the app has no purchase offers or purchase links.
 > Native features: Face ID or passcode lock on the household plan and family code word; Home Screen widgets; offline "Who to contact" page with tap-to-call; local check-in reminders; offline reading of the plan and course lessons.
 > "Who to contact" never needs unlocking and works without a connection. Calls, texts and websites need service.
 > Demo sign-in: [reviewer email] and code [ten digits], valid until [date]. The account can be deleted in the app under Account, Delete my account; it is recreated on the next sign-in.
 
-Google Play (App access): the same sign-in details, under "All or some functionality is restricted".
+Apple (App Review Information), with the A7 in-app subscription: replace the first line above with one that
+says the KeepWise membership can be bought in the app as an auto-renewing subscription, and that members who
+joined on keepwise.uk can sign in to use what they already have (Apple 3.1.3(b)). Draft it with the A7 purchase
+screen; it goes to Ben with the prices and the purchase-screen wording, and replaces CLM-5413 for Apple. The
+demo account must be able to reach the purchase screen in the sandbox.
 
 ## 4. Privacy answers (pre-filled, provisional)
 
@@ -138,7 +146,7 @@ true before Ben attests:** the provider record in `lib/privacy-verification.ts` 
 Cloudflare logs are off and the retention terms), and a test account confirms what sign-in sends.
 
 Recommended answers (21 Dec, revised after two reviews). Rule used: when a data item could fit a label, declare it.
-Decision (22 Dec): the 6 Jan build goes in with household sharing held off (PR 384), but these full answers and
+Decision (22 Dec): the first builds go in with household sharing held off (PR 384), but these full answers and
 the full privacy manifest are kept, so sharing can be switched on later by a website release (the sharing PR
 removes `lib/sync/held.ts`), without a new app build or a second attestation. No store review sees that release,
 so the gate below is the only check. Neither store penalises declaring data the app is built to collect;
@@ -277,32 +285,34 @@ then re-attest, and ship a new iOS build with a matching manifest, before sharin
 11. Light and dark mode, largest text size, VoiceOver or TalkBack on home and Who to contact: everything reads
     and nothing overlaps.
 
-## 7. Critical path to a late-January launch
+## 7. Critical path: Android and web late January, iPhone early February
 
-**Learn Apple's 3.1.1 answer early.** Submit the real App Store version as soon as sign-in is live, with
-"Manually release this version" selected. An approved version waits in Pending Developer Release, with no expiry
-(Apple emails a reminder after 30 days), until Ben presses Release This Version; it can take up to 24 hours to
-appear. A later build (widgets, final screenshots) is a new submission and needs another review, usually 1 to 3
-days. TestFlight external review is no substitute: Apple describes it only as a review of builds for external
-testers, and developers report it is lighter than App Store review, so a pass there doesn't tell us how
-App Review will apply 3.1.1.
+Ben chose Plan B1 on 22 Dec, so there is no early App Store test submission. Android goes to Play on the
+original dates. The iPhone app waits for the in-app subscription (A7). Apple's first subscription must be
+submitted for review together with an app version, so the iPhone submission carries both.
 
-Early submission **Wed 6 Jan** (manual release), verdict by about **Fri 8 Jan**. If 3.1.1 is refused (expected,
-section 2a): Plan B2 (hide member content on iPhone) fits 8 to 15 Jan and keeps the dates below. Plan B1
-(in-app subscription) takes 2 to 3 weeks, so with B1 the iPhone app would follow in early February unless B1
-work starts before the verdict. Android is not affected. Final build submission **Mon 18 Jan**,
-approval by about **Fri 22 Jan**, release and public launch **week of 25 Jan**.
+TestFlight external review: send one build with the purchase screen to external testers once Ben's Apple
+account is verified and he agrees to that submission. It checks the build runs for testers; it is not a 3.1.1
+verdict.
+
+Live sign-in, latest safe date: **Fri 8 Jan**. On the store side, Android needs it for the device test (Mon
+11 Jan: sign in, Plan tab, account deletion) and for Play's reviewer sign-in at submission (Mon 18 Jan). Ben's
+setup takes about three days to sign-in working, so it can move from 2 Jan to **Tue 5 Jan** at the latest. Other
+threads (quiet opening, membership) may need it earlier; ask them before moving it.
 
 | Date | Must be done | Threat |
 | --- | --- | --- |
 | Tue 22 Dec | Apple verification (passport route) | If Apple needs a callback or more ID, every Apple step waits |
 | Wed 23 Dec | Google Play ID and trader verification submitted | Google can take several working days; holidays slow both |
-| 26 to 31 Dec | A2, A3, A4, A6 merged (bridge back 26 Dec; Gemini checks A3) | Codex/Astra out until 26 Dec; CI queue 40 to 60 min per push |
-| Fri 1 Jan | Signing set up (step 3) and first TestFlight/Play builds | Needs steps 1 and 2 done |
-| Tue 5 Jan | Sign-in live on keepwise.uk for the reviewer account; privacy record filled; deletion verified | Without sign-in the plan, course and deletion can't be reviewed, so the early verdict slips |
-| Wed 6 Jan | Early App Store submission, manual release; Play internal testing | Needs App Privacy answers and the reviewer account |
-| Fri 8 Jan | Apple's verdict on 3.1.1; Ben picks Plan B only if refused | B2 (hide paid content) needs about a week; B1 (in-app subscription) 2 to 3 weeks |
-| Mon 11 Jan | Device test passed on iPhone, iPad, Android; A5 widgets merged | Needs Ben's devices |
-| Wed 13 Jan | Final screenshots, listing claims approved | |
-| Mon 18 Jan | Final builds submitted on both stores | A 4.2 or other rejection costs 3 to 10 days |
-| Week of 25 Jan | Ben releases both | |
+| 26 to 31 Dec | A2, A3, A4, A6 merged; A7 plan agreed and build started (bridge) | Codex/Astra out until 26 Dec; CI queue per push |
+| As soon as Apple verifies | Ben: Paid Applications Agreement, bank and tax forms, Small Business Program | Subscriptions can't be tested in the sandbox until the agreement is active |
+| Fri 1 Jan | Signing set up (step 3), first TestFlight and Play internal builds | Needs steps 1 and 2 done |
+| Tue 5 Jan | Latest day for Ben's sign-in setup | Later than this squeezes the device test |
+| Fri 8 Jan | Sign-in live on keepwise.uk; reviewer account; privacy record filled; deletion verified | Without it Android can't be device-tested or reviewed |
+| Mon 11 Jan | Android device test passed; A5 widgets merged | Needs Ben's Android phone |
+| Wed 13 Jan | Android screenshots, listing claims approved | |
+| Mid Jan | A7 built and checked by Gemini and Dot; Ben approves iPhone prices and purchase-screen wording; TestFlight external build | A7 is critical (payments) and is 2 to 3 weeks of work |
+| Mon 18 Jan | Android submitted to Play production | A rejection costs 3 to 10 days; first Play review can take up to a week |
+| Week of 25 Jan | Android and website launch (Ben releases) | |
+| About Mon 25 Jan | iPhone and iPad device test with sandbox purchases; App Store submission with the subscriptions | IAP review adds questions; a rejection costs 3 to 10 days |
+| Early February | Apple approval; Ben releases the iPhone app | |
