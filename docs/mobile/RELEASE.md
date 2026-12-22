@@ -98,6 +98,13 @@ Keep the checker off. Use no real account data, calls or messages.
    On Android also check that the plan opens offline after the app has been swiped away, since the app's own
    request handling sits in front of the website's offline worker there. Record any page that fails offline.
 
+4. A6, on a test build: sign in with a disposable test account, close the app fully and reopen it within the
+   hour. Check you are still signed in. After the hour, check the app asks you to sign in again. On a preview
+   build (the only one that shows the card until its wording is approved), start the course, tap Home, and check
+   "Continue where you left off" opens the right session; forget progress, close the app, and check the card is
+   gone. Offline lessons need a non-preview build with `KEEPWISE_PWA=1` and the course published: open a session
+   once online, switch to airplane mode, and check it and the next session read, and that Help shows the contacts.
+
 ## Notes for Apple's reviewer (paste in App Review Information)
 
 > Family check-in reminders. Read UK contact numbers offline. Calls, texts and websites need service.

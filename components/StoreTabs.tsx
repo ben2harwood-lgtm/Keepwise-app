@@ -3,6 +3,8 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { useStoreApp } from "./useStoreApp";
+import { readCourseProgress } from "@/lib/course/progress";
+import { resumeSession } from "@/lib/course/resume";
 
 const tabs = [
   { label: "Home", href: "/", icon: "M3 11l9-8 9 8v10h-7v-7h-4v7H3Z" },
@@ -13,12 +15,13 @@ const tabs = [
 
 export async function openHome(event: Pick<React.MouseEvent, "preventDefault">) {
   const bridge = (window as Window & {
-    Capacitor?: { Plugins?: { StoreRules?: { openHome?: () => Promise<void> } } };
+    Capacitor?: { Plugins?: { StoreRules?: { openHome?: (options: { course: number }) => Promise<void> } } };
   }).Capacitor?.Plugins?.StoreRules;
   if (!bridge?.openHome) return; // Older builds can still use the website home.
   event.preventDefault();
   try {
-    await bridge.openHome();
+    // Only the number of the session to resume (0 for none), so the bundled home can offer it. Never a URL.
+    await bridge.openHome({ course: resumeSession(readCourseProgress())?.number ?? 0 });
   } catch {
     window.location.assign("/");
   }
@@ -74,8 +77,9 @@ export function StoreTabs({ planAvailable }: { planAvailable: boolean }) {
     return () => document.removeEventListener("click", emergencyClick, true);
   }, [inApp]);
   if (!inApp) return null;
+  // A disabled Plan tab is never the current one (R0 still serves /plan and, in rollback, /account/delete).
   const current = /^\/(app\/learn|course|guides|research|trust\/evidence)(\/|$)/.test(path) ? "Learn"
-    : /^\/(library|plan|account|sign-in)(\/|$)/.test(path) ? "Plan"
+    : planAvailable && /^\/(library|plan|account|sign-in)(\/|$)/.test(path) ? "Plan"
     : /^\/(emergency|first-hour)(\/|$)/.test(path) ? "Help" : "Home";
 
   return (
@@ -84,7 +88,8 @@ export function StoreTabs({ planAvailable }: { planAvailable: boolean }) {
         const disabled = label === "Plan" && !planAvailable;
         return (
           <a key={label} href={disabled ? undefined : href} aria-disabled={disabled || undefined}
-             aria-current={current === label ? "page" : undefined} onClick={label === "Home" ? openHome : label === "Help" ? openEmergency : label === "Plan" && !disabled ? openPlan : undefined}>
+             aria-current={!disabled && current === label ? "page" : undefined}
+             onClick={label === "Home" ? openHome : label === "Help" ? openEmergency : label === "Plan" && !disabled ? openPlan : undefined}>
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                  strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d={icon} />

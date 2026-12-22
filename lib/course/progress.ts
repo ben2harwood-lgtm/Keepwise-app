@@ -99,7 +99,20 @@ export function writeCourseProgress(progress: CourseProgress): boolean {
   }
 }
 
+/** Store app A6: the app keeps the number of the session to resume for its own home. Forget that at once too. */
+function forgetInApp() {
+  try {
+    const rules = (window as Window & {
+      Capacitor?: { Plugins?: { StoreRules?: { forgetCourse?: () => Promise<void> } } };
+    }).Capacitor?.Plugins?.StoreRules;
+    void rules?.forgetCourse?.()?.catch(() => {});
+  } catch {
+    /* Not in the app. */
+  }
+}
+
 export function forgetCourseProgress(): boolean {
+  forgetInApp();
   try {
     if (window.localStorage.getItem("keepwise:course:v1") === null) return true;
     window.localStorage.removeItem("keepwise:course:v1");

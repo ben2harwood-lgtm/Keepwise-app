@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { COURSE_SESSIONS } from "../../lib/course/sessions";
 import { getGuides } from "../../lib/guides";
 import { APP_OFFLINE_PAGES, appOfflineEnabled, pwaEnabled } from "../../lib/pwa/config";
 import { isFreeSiteOnly, servedPath } from "../../lib/release";
@@ -11,6 +12,8 @@ export function GET() {
   const web = pwaEnabled();
   const app = appOfflineEnabled() ? APP_OFFLINE_PAGES.filter(path => servedPath(path)) : [];
   const config = web || app.length ? {
+    // A6: published course sessions and their paper versions. The app asks for the current and next only.
+    course: web ? COURSE_SESSIONS.flatMap(({ href }) => href && servedPath(href) ? [href, href + "/paper"] : []) : [],
     guides: web ? ["/guides", ...getGuides().map(({ slug }) => "/guides/" + slug)] : [],
     household: !isFreeSiteOnly(),
     app,

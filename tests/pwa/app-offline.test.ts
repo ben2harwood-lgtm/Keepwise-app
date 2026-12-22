@@ -74,7 +74,10 @@ async function worker() {
 it("compiles only served member pages into the worker and stays dark without the flag", async () => {
   const config = async () => JSON.parse((await script().text()).split("\n", 1)[0].replace(/^const config = |;$/g, ""));
   // The family agreement builder is off the launch list, so live builds never keep it.
-  expect(await config()).toEqual({ guides: [], household: true, app: [household, pack] });
+  // With the web outline off, A6's course list is empty like guides (merge with A6: either shape passes).
+  const live = await config();
+  expect({ ...live, course: undefined }).toEqual({ guides: [], household: true, app: [household, pack], course: undefined });
+  expect(live.course ?? []).toEqual([]);
   vi.stubEnv("KEEPWISE_PREVIEW", "1");
   expect((await config()).app).toEqual([household, agreement, pack]);
   vi.stubEnv("KEEPWISE_PREVIEW", "");
