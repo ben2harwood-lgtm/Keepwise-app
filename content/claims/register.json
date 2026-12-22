@@ -13536,7 +13536,7 @@
     },
     {
       "id": "CLM-9617",
-      "wording": "Then contact the organisation using a number from a card, bill or statement, or its own website that you type in yourself. Don't use a number from a search advert. If they said they were the police, call 101.",
+      "wording": "Then, using a different phone if you can, contact the organisation on a number from a card, bill or statement, or its own website that you type in yourself. Don't use a number from a search advert. If they said they were the police, call 101.",
       "sources": ["components/check-anything/CheckAnything.tsx"],
       "surfaces": ["/library/check"],
       "kind": "boundary",
