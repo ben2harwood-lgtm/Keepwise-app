@@ -1,6 +1,7 @@
 import { randomBytes, timingSafeEqual } from "node:crypto";
+import { KEEP_COOKIE, KEPT_COOKIE, RENEW_COOKIE, SESSION_COOKIE, tokenTime } from "./renewal";
 
-export const SESSION_COOKIE = "kw_adult_session";
+export { SESSION_COOKIE };
 export const FLOW_COOKIE = "kw_auth_flow";
 /** The address this browser asked a sign-in email for, so the emailed code can be typed here (path /auth, ten minutes). */
 export const EMAIL_COOKIE = "kw_auth_email";
@@ -32,7 +33,7 @@ export function safeReturnPath(value: unknown): string {
   try {
     const url = new URL(value, "https://keepwise.invalid");
     const path = url.pathname;
-    if (value === "/account/delete" || value === "/checkout/system?plan=family-month" || value === "/checkout/system?plan=plus-year") return value;
+    if (value === "/account" || value === "/account/delete" || value === "/checkout/system?plan=family-month" || value === "/checkout/system?plan=plus-year") return value;
     if (url.origin !== "https://keepwise.invalid" || !/^\/[a-zA-Z0-9/_-]*$/.test(path)) return "/library";
     return path === "/library" || path.startsWith("/library/") || path === "/start" ||
       path === "/plan" || path === "/gift" || path === "/founding" || path === "/checkout/system" ? path : "/library";
@@ -52,6 +53,18 @@ export function cookieOptions(maxAge: number, path = "/") {
     path,
     maxAge,
   };
+}
+
+type CookieJar = { cookies: { set(name: string, value: string, options: ReturnType<typeof cookieOptions>): unknown } };
+/** Forget the sign-in on this browser. The renewal cookie always goes with the session, or it would bring it back. */
+export function clearSession(response: CookieJar): void {
+  response.cookies.set(SESSION_COOKIE, "", cookieOptions(0));
+  response.cookies.set(RENEW_COOKIE, "", cookieOptions(0));
+  response.cookies.set(KEPT_COOKIE, "", cookieOptions(0));
+}
+/** Forget an unfinished sign-in request. */
+export function clearFlow(response: CookieJar): void {
+  for (const name of [FLOW_COOKIE, EMAIL_COOKIE, KEEP_COOKIE]) response.cookies.set(name, "", cookieOptions(0, "/auth"));
 }
 
 export function newFlowNonce(): string { return randomBytes(32).toString("hex"); }
@@ -76,18 +89,9 @@ export function validEmail(value: unknown): value is string {
   return typeof value === "string" && value.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }
 
-/** Only use issuance time after getUser has verified this exact token. */
+/** Only use token times after getUser has verified this exact token. */
 export function tokenExpiry(token: string): number | null {
   return tokenTime(token, "exp");
-}
-export function tokenTime(token: string, field: "iat" | "exp"): number | null {
-  if (token.length > 8192) return null;
-  const parts = token.split(".");
-  if (parts.length !== 3 || !parts.every(Boolean)) return null;
-  try {
-    const value = JSON.parse(Buffer.from(parts[1], "base64url").toString("utf8"))[field];
-    return typeof value === "number" && Number.isSafeInteger(value) && value > 0 ? value : null;
-  } catch { return null; }
 }
 
 /** Bounded plain HTML-form payload; don't read arbitrary uploads into memory. */

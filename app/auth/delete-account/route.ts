@@ -6,7 +6,7 @@ import { getDb } from "../../../lib/db";
 import { canEndNow, memberSubscription } from "../../../lib/billing/membership-account";
 import { requestCancellation } from "../../../lib/notices/acknowledgement";
 import { ERASURE_COOKIE, freshForDeletion, erasureReceipt, eraseAccount, finishErasure } from "../../../lib/account-erasure";
-import { appOrigin, AUTH_HEADERS, cookieOptions, EMAIL_COOKIE, FLOW_COOKIE, readAuthForm, sameOriginPost, SESSION_COOKIE } from "../../../lib/auth/policy";
+import { appOrigin, AUTH_HEADERS, clearFlow, clearSession, cookieOptions, readAuthForm, sameOriginPost, SESSION_COOKIE } from "../../../lib/auth/policy";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -58,7 +58,7 @@ export async function POST(request: NextRequest) {
         const result = await db.rpc("kwe_cancel_deletion", { adult });
         return back(!result.error && result.data === true ? "cancelled" : "held");
       }
-      if (!freshForDeletion(session.issuedAt)) return reauthenticate();
+      if (!freshForDeletion(session.signedInAt)) return reauthenticate();
       const identity = await db.from("users").select("auth_subject").eq("id", session.user.id).single();
       if (identity.error || !identity.data?.auth_subject) return back("retry");
       const expected = erasureReceipt(identity.data.auth_subject);
@@ -91,9 +91,8 @@ export async function POST(request: NextRequest) {
     }
     await finishErasure(db, receipt!);
     const response = back("done");
-    response.cookies.set(SESSION_COOKIE, "", cookieOptions(0));
-    response.cookies.set(FLOW_COOKIE, "", cookieOptions(0, "/auth"));
-    response.cookies.set(EMAIL_COOKIE, "", cookieOptions(0, "/auth"));
+    clearSession(response);
+    clearFlow(response);
     // Keep the opaque completed receipt briefly so a repeated POST is harmless.
     response.cookies.set(ERASURE_COOKIE, receipt!, cookieOptions(3600, "/"));
     return response;

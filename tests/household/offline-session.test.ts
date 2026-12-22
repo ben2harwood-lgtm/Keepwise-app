@@ -5,7 +5,7 @@ import { OFFLINE_WINDOW_MS } from "../../lib/household/offline-window";
 
 const session = vi.hoisted(() => vi.fn());
 vi.mock("../../lib/auth/session", () => ({ getAdultSession: session }));
-vi.mock("next/headers", () => ({ cookies: async () => ({ has: () => true }) }));
+vi.mock("next/headers", () => ({ cookies: async () => ({ has: () => true, get: () => undefined }) }));
 afterEach(() => vi.restoreAllMocks());
 
 const user = (paid: boolean) => ({ id: "adult-a", email: "a@example.test", hasPaidPurchase: paid, isCurrent: paid, isAdmin: false });

@@ -17,7 +17,7 @@ vi.mock("../lib/checkout", async original => ({
   ...await original<typeof import("../lib/checkout")>(),
   get SUBSCRIPTION_BILLING_READY() { return fixture.ready; },
 }));
-vi.mock("../lib/auth/session", () => ({ getAdultSession: vi.fn(async () => ({ status: "authenticated", user: { id: "adult" } })) }));
+vi.mock("../lib/auth/session", () => ({ getAdultSession: vi.fn(async () => ({ status: "authenticated", signedInAt: Math.floor(Date.now() / 1000), user: { id: "adult" } })) }));
 vi.mock("../lib/db", () => ({ getDb: () => ({ rpc: fixture.rpc }) }));
 vi.mock("../lib/legal", async original => ({ ...await original<typeof import("../lib/legal")>(), canSell: () => fixture.canSell, sellerDisclosure: "Fixture Seller Ltd, help@example.test" }));
 vi.mock("../components/SiteHeader", () => ({ SiteHeader: () => null }));
@@ -192,6 +192,13 @@ describe("gift page and server actions", () => {
     expect((await post("action=buy&start_now=" + startNowWording().version)).headers.get("location")).toContain("held");
     expect(fixture.rpc).not.toHaveBeenCalled();
     expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it.each(["issue", "replace"])("asks for a new emailed code before it will %s a gift code", async action => {
+    vi.mocked(getAdultSession).mockResolvedValueOnce({ status: "authenticated", expiresAt: 0,
+      signedInAt: Math.floor(Date.now() / 1000) - 3600, user: { id: "adult" } } as never);
+    expect((await post(`action=${action}&intent=${intent}`)).headers.get("location")).toBe("/sign-in?reason=pay&next=%2Fgift");
+    expect(fixture.rpc).not.toHaveBeenCalled();
   });
 
   it("downloads a random code privately and sends only its digest to the database in both directions", async () => {

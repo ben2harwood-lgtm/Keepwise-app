@@ -1,6 +1,6 @@
 import { NextRequest } from "next/server";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { middleware } from "../middleware";
+import { serve as middleware } from "../middleware";
 
 const status = (path: string) => middleware(new NextRequest(new URL(path, "https://example.test"))).status;
 const paths = ["/library/advanced", "/library/advanced/teens", "/library/advanced/teens/group-chat-screenshots"];

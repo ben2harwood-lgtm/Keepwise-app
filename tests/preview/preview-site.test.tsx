@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { NextRequest } from "next/server";
-import { middleware } from "../../middleware";
+import { serve as middleware } from "../../middleware";
 import { isPreviewSite } from "../../lib/preview";
 import { PreviewBanner } from "../../components/PreviewBanner";
 import { stripeConfig } from "../../lib/billing/fulfilment";

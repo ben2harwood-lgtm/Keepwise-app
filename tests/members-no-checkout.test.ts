@@ -1,7 +1,7 @@
 import { NextRequest } from "next/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { POST as changeMembership } from "../app/api/account/membership/route";
-import { middleware } from "../middleware";
+import { serve as middleware } from "../middleware";
 import { isMembersNoCheckout, isSalesPath, salesShown, servedPath } from "../lib/release";
 import { isFreeSiteOnly } from "../lib/account-release.mjs";
 

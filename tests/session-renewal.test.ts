@@ -1,0 +1,151 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { NextRequest } from "next/server";
+import { freshForDeletion } from "../lib/account-erasure";
+import { KEEP_SECONDS, keepSecondsLeft, needsRenewal, PAY_FRESH_SECONDS, provedAt, recentlyProved, RENEW_COOKIE, renewSession, SESSION_COOKIE, KEPT_COOKIE } from "../lib/auth/renewal";
+import { resolveAdultSession } from "../lib/auth/session";
+import { middleware } from "../middleware";
+
+const NOW = Date.parse("2027-01-10T09:00:00Z");
+const S = NOW / 1000;
+const DAY = 86_400;
+const jwt = (claims: object) => `h.${Buffer.from(JSON.stringify(claims)).toString("base64url")}.s`;
+const token = (proved: number, issued = S) => jwt({ iat: issued, exp: issued + 3600, amr: [{ method: "otp", timestamp: proved }] });
+const OLD = token(S - 2 * DAY, S - 7200);
+const answer = (status: number, body: unknown = {}) => vi.fn(async () => new Response(JSON.stringify(body), { status }));
+const good = (proved = S - 2 * DAY) => answer(200, { access_token: token(proved), refresh_token: "next-renew-token" });
+
+beforeEach(() => {
+  vi.useFakeTimers(); vi.setSystemTime(NOW);
+  vi.stubEnv("SUPABASE_URL", "https://supabase.example"); vi.stubEnv("SUPABASE_ANON_KEY", "sb_publishable_synthetic");
+  vi.stubEnv("KEEPWISE_RELEASE", "r1");
+});
+afterEach(() => { vi.useRealTimers(); vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
+
+describe("when the adult last proved it was them", () => {
+  it("reads the sign-in time, not the renewal's", () => {
+    expect(provedAt(token(S - DAY))).toBe(S - DAY);
+    expect(provedAt(jwt({ iat: S, amr: [{ method: "otp", timestamp: S - DAY }, { method: "token_refresh", timestamp: S }] }))).toBe(S - DAY);
+  });
+  it.each([{}, { amr: [] }, { amr: "otp" }, { amr: [null, { method: "otp" }] }, { amr: [{ method: "otp", timestamp: "now" }] }])("gives nothing for %j", claims => {
+    expect(provedAt(jwt({ iat: S, ...claims }))).toBeNull();
+    expect(keepSecondsLeft(jwt({ iat: S, ...claims }), NOW)).toBe(0);
+  });
+  it("a month-old sign-in with a brand new token cannot delete the account or pay", async () => {
+    const io = {
+      verify: async () => ({ id: "p", email: "a@example.test" }),
+      findAdult: async () => ({ id: "a", auth_subject: "p", email: "a@example.test", is_admin: false }),
+      accessRows: async () => ({ purchases: [], subscriptions: [] }),
+    };
+    const session = await resolveAdultSession(token(S - 29 * DAY), io, NOW);
+    expect(session).toMatchObject({ status: "authenticated", signedInAt: S - 29 * DAY });
+    const at = session.status === "authenticated" ? session.signedInAt : undefined;
+    expect(freshForDeletion(at, NOW)).toBe(false);
+    expect(recentlyProved(at, PAY_FRESH_SECONDS, NOW)).toBe(false);
+    expect(freshForDeletion(S - 599, NOW)).toBe(true);
+    expect(freshForDeletion(S - 600, NOW)).toBe(false);
+    expect(freshForDeletion(S + 5, NOW)).toBe(false);
+  });
+  it("a token renewed just before the 30 days end is refused once they are over", async () => {
+    const io = {
+      verify: async () => ({ id: "p", email: "a@example.test" }),
+      findAdult: async () => ({ id: "a", auth_subject: "p", email: "a@example.test", is_admin: false }),
+      accessRows: async () => ({ purchases: [], subscriptions: [] }),
+    };
+    const last = token(S - KEEP_SECONDS + 60);
+    expect(await resolveAdultSession(last, io, NOW)).toMatchObject({ status: "authenticated", expiresAt: S + 60 });
+    expect(await resolveAdultSession(last, io, NOW + 60_000)).toEqual({ status: "expired", user: null });
+  });
+  it("counts 30 days from the sign-in and never extends", () => {
+    expect(keepSecondsLeft(token(S), NOW)).toBe(KEEP_SECONDS);
+    expect(keepSecondsLeft(token(S - 29 * DAY), NOW)).toBe(DAY);
+    expect(keepSecondsLeft(token(S - 30 * DAY), NOW)).toBe(0);
+    expect(keepSecondsLeft(token(S + DAY), NOW)).toBe(0);
+  });
+});
+
+describe("renewing with the provider", () => {
+  it("only when the hour is over and the adult asked to stay signed in", () => {
+    expect(needsRenewal(OLD, "renew-token", NOW)).toBe(true);
+    expect(needsRenewal(undefined, "renew-token", NOW)).toBe(true);
+    expect(needsRenewal(token(S), "renew-token", NOW)).toBe(false);
+    expect(needsRenewal(OLD, undefined, NOW)).toBe(false);
+  });
+  it.each([400, 401, 403])("a %i means it has ended", async status => {
+    vi.stubGlobal("fetch", answer(status)); expect(await renewSession("renew-token")).toEqual({ status: "ended" });
+  });
+  it.each([429, 500, 503])("a %i keeps the cookie for next time", async status => {
+    vi.stubGlobal("fetch", answer(status)); expect(await renewSession("renew-token")).toEqual({ status: "unavailable" });
+  });
+  it("ends when the 30 days are over, and ends what the provider has just renewed", async () => {
+    const call = good(S - 30 * DAY); vi.stubGlobal("fetch", call);
+    expect(await renewSession("renew-token")).toEqual({ status: "ended" });
+    const [url, init] = call.mock.calls[1] as unknown as [URL, RequestInit];
+    expect(String(url)).toBe("https://supabase.example/auth/v1/logout?scope=local");
+    expect(init).toMatchObject({ method: "POST", headers: { Authorization: `Bearer ${token(S - 30 * DAY)}` } });
+  });
+  it("ends when the provider stops saying when the adult signed in", async () => {
+    vi.stubGlobal("fetch", answer(200, { access_token: jwt({ iat: S, exp: S + 3600 }), refresh_token: "next-renew-token" }));
+    expect(await renewSession("renew-token")).toEqual({ status: "ended" });
+  });
+  it("never sends the token over plain http in production", async () => {
+    vi.stubEnv("NODE_ENV", "production"); vi.stubEnv("SUPABASE_URL", "http://localhost:1");
+    const call = good(); vi.stubGlobal("fetch", call);
+    expect(await renewSession("renew-token")).toEqual({ status: "unavailable" }); expect(call).not.toHaveBeenCalled();
+  });
+});
+
+describe("middleware", () => {
+  const MARK = "0123456789abcdef".repeat(2);
+  const KEPT = { [RENEW_COOKIE]: `${MARK}.renew-token`, [KEPT_COOKIE]: MARK };
+  const visit = (path: string, cookies: Record<string, string>, method = "GET") => middleware(new NextRequest(`https://keepwise.example${path}`, { method,
+    headers: { cookie: Object.entries(cookies).map(([k, v]) => `${k}=${v}`).join("; ") } }));
+  it("renews before the page runs, and hands the page the new session", async () => {
+    vi.stubGlobal("fetch", good());
+    const response = await visit("/library", { [SESSION_COOKIE]: OLD, ...KEPT, other: "kept" });
+    const seen = response.headers.get("x-middleware-request-cookie")!;
+    expect(seen).toContain(`${SESSION_COOKIE}=${token(S - 2 * DAY)}`); expect(seen).toContain("other=kept"); expect(seen).not.toContain(OLD);
+    expect(response.cookies.get(SESSION_COOKIE)).toMatchObject({ httpOnly: true, secure: true, sameSite: "lax", maxAge: 3600 });
+    expect(response.cookies.get(RENEW_COOKIE)).toMatchObject({ value: `${MARK}.next-renew-token`, httpOnly: true, secure: true, maxAge: 28 * DAY });
+    expect(response.headers.get("set-cookie")).not.toContain(KEPT_COOKIE);
+    expect(response.headers.get("cache-control")).toContain("no-store");
+  });
+  it("forgets both cookies when the sign-in was ended elsewhere", async () => {
+    vi.stubGlobal("fetch", answer(400));
+    const response = await visit("/library", { [SESSION_COOKIE]: OLD, ...KEPT });
+    expect(response.cookies.get(SESSION_COOKIE)?.maxAge).toBe(0); expect(response.cookies.get(RENEW_COOKIE)?.maxAge).toBe(0); expect(response.cookies.get(KEPT_COOKIE)?.maxAge).toBe(0);
+    expect(response.headers.get("x-middleware-request-cookie") ?? "").not.toContain("kw_adult");
+  });
+  it("changes nothing while the provider is down", async () => {
+    vi.stubGlobal("fetch", answer(503));
+    expect((await visit("/library", { ...KEPT })).headers.get("set-cookie")).toBeNull();
+  });
+  it.each(["/account", "/account/delete", "/api/account/membership", "/checkout/system", "/gift", "/plan", "/sign-in"])("renews for %s", async path => {
+    const call = good(); vi.stubGlobal("fetch", call);
+    await visit(path, { ...KEPT }); expect(call).toHaveBeenCalledOnce();
+  });
+  it("renews on a public page only when its browser check posts back, never on the shared copy", async () => {
+    const call = good(); vi.stubGlobal("fetch", call);
+    expect((await visit("/start", { ...KEPT })).headers.get("set-cookie")).toBeNull();
+    expect(call).not.toHaveBeenCalled();
+    await visit("/start", { ...KEPT }, "POST"); expect(call).toHaveBeenCalledOnce();
+  });
+  it.each(["/", "/guides", "/privacy", "/accountant", "/icon.png", "/auth/code", "/auth/callback", "/auth/sign-out", "/auth/sign-out-everywhere",
+    "/auth/delete-account", "/not-a-page"])("does not renew for %s", async path => {
+    const call = good(); vi.stubGlobal("fetch", call);
+    await visit(path, { ...KEPT }); expect(call).not.toHaveBeenCalled();
+  });
+  it("does not renew without the tick, or while the hour lasts", async () => {
+    const call = good(); vi.stubGlobal("fetch", call);
+    await visit("/library", { [SESSION_COOKIE]: OLD }); await visit("/library", { [SESSION_COOKIE]: token(S), ...KEPT });
+    expect(call).not.toHaveBeenCalled();
+  });
+  it.each([["no mark", {}], ["another sign-in's mark", { [KEPT_COOKIE]: "f".repeat(32) }]])("removes cookies a late renewal put back: %s", async (_, mark) => {
+    const call = good(); vi.stubGlobal("fetch", call);
+    const response = await visit("/library", { [SESSION_COOKIE]: token(S), [RENEW_COOKIE]: `${MARK}.renew-token`, ...mark });
+    expect(call).not.toHaveBeenCalled(); expect(response.headers.get("x-middleware-request-cookie") ?? "").not.toContain("kw_adult");
+    for (const name of [SESSION_COOKIE, RENEW_COOKIE, KEPT_COOKIE]) expect(response.cookies.get(name)?.maxAge).toBe(0);
+  });
+  it("leaves a public page's shared copy without cookies then too", async () => {
+    expect((await visit("/start", { [RENEW_COOKIE]: `${MARK}.renew-token` })).headers.get("set-cookie")).toBeNull();
+  });
+});

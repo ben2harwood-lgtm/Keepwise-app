@@ -124,7 +124,7 @@ function fixture(opts: { paidAt?: string; renewal?: boolean; otherAdult?: boolea
   });
   vi.mocked(getDb).mockReturnValue({ from, rpc } as unknown as SupabaseClient);
   vi.stubGlobal("fetch", fetcher);
-  vi.mocked(getAdultSession).mockResolvedValue({ status: "authenticated", expiresAt: now / 1000 + 600,
+  vi.mocked(getAdultSession).mockResolvedValue({ status: "authenticated", signedInAt: Math.floor(Date.now() / 1000), expiresAt: now / 1000 + 600,
     user: { id: "adult", email: "a@example.test", hasPaidPurchase: true, isCurrent: true, isAdmin: false } });
   return { provider, calls, fetcher, subRow, payRow, extraPay, invoices, failures, rpc };
 }
@@ -180,6 +180,18 @@ describe("KW-S2 account membership actions", () => {
     expect(html).not.toMatch(/Keep my membership|value="resume"|you can undo this/);
     expect(html).toContain("Your membership will not renew");
     expect(html).toContain('value="refund"');
+  });
+
+  it("leaves past payment amounts out of the store app, and keeps the renewal price, dates and receipt", async () => {
+    fixture();
+    expect(renderToStaticMarkup(await AccountPage({}))).toContain("£99 on 25 January 2027, first year.");
+    requestHeaders.set("user-agent", STORE_UA);
+    const html = renderToStaticMarkup(await AccountPage({}));
+    expect(html).toContain("Paid on 25 January 2027, first year.");
+    expect(html).toContain("/account/receipt?purchase=intent");
+    const commitment = html.match(/<p data-kw-commitment[^>]*>.*?<\/p>/)![0];
+    expect(commitment).toContain("£99 a year");
+    expect(html.replace(commitment, "")).not.toContain("£");
   });
 
   it("refuses a direct store app resume before any renewal claim or provider call", async () => {
@@ -952,6 +964,16 @@ describe("scheduled cancellation recovery", () => {
     expect((await scheduled()).status).toBe(503);
     expect(f.rpc).toHaveBeenCalledWith("kwn_complete_cancellation", expect.objectContaining({ request_key: "case1" }));
   });
+});
+
+it("asks for a new code before an upgrade or restarting renewal, but never before cancelling, a refund or ending now", async () => {
+  fixture();
+  vi.mocked(getAdultSession).mockResolvedValue({ status: "authenticated", signedInAt: Math.floor(Date.now() / 1000) - 3600, expiresAt: Date.now() / 1000 + 600,
+    user: { id: "adult", email: "a@example.test", hasPaidPurchase: true, isCurrent: true, isAdmin: false } });
+  const send = async (body: string) => (await post(body)).headers.get("location");
+  expect(await send("action=upgrade&quote=q&start_now=v")).toBe("/sign-in?reason=pay&next=%2Faccount");
+  expect(await send("action=resume")).toBe("/sign-in?reason=pay&next=%2Faccount");
+  for (const body of ["action=cancel", "action=end-now", "action=refund&invoice=in_1"]) expect(await send(body)).not.toContain("/sign-in");
 });
 
 describe("Family to Family Plus", () => {
