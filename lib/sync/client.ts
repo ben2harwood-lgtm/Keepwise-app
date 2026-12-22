@@ -605,13 +605,22 @@ export async function agreeToNewDetails(schema: MemberSchema): Promise<SyncStatu
   if (!detailsListed()) throw new SyncProblem("new_details");
   if (!await loadDevice()) throw new SyncProblem("not_sharing");
   return oneTabAtATime(async () => {
-    // Once the plan has gone out, a lost reply or a stop in another tab can't be read as "nothing was sent".
-    let went = false;
-    const status = await syncOnce(schema, true, () => { went = true; }).catch((error: unknown) => {
-      throw went ? new SyncProblem("agree_unconfirmed") : error;
+    // Whether this browser's plan may be on the server: "out" while a write's answer is unknown (a lost reply),
+    // "stored" once the server took it. A write the server answered with a refusal (ok: false, rate limit, any
+    // error it sent) wrote nothing, so it goes back to "none" and a later failure says what it says.
+    let written: "none" | "out" | "stored" = "none";
+    const track: SendTrack = { out: () => { written = "out"; }, answer: (stored) => { written = stored ? "stored" : "none"; } };
+    const status = await syncOnce(schema, true, track).catch((error: unknown) => {
+      // A clear that couldn't finish keeps its own message: it says what to do next.
+      if (written === "none" || (error instanceof SyncProblem && error.message === "clear_incomplete")) throw error;
+      throw new SyncProblem("agree_unconfirmed");
     });
     const me = await loadDevice();
-    if (status.kind === "synced" && me && me.device === status.device) await updateDevice(me.device, { details: DETAILS_VERSION });
+    if (status.kind === "synced" && me && me.device === status.device) {
+      // Stopped in another tab just after the sync: the details did go, so say so, and record nothing.
+      try { await updateDevice(me.device, { details: DETAILS_VERSION }); }
+      catch (error) { if (!(error instanceof SyncProblem && error.message === "not_sharing")) throw error; }
+    }
     return status;
   });
 }
@@ -908,7 +917,13 @@ function oneTabAtATime<T>(work: () => Promise<T>): Promise<T> {
   return locks ? (locks.request("keepwise-sync", work) as Promise<T>) : work();
 }
 
-async function syncOnce(schema: MemberSchema, agreeing = false, sending: () => void = () => undefined): Promise<SyncStatus> {
+/** Lets the agreement step tell an unknown write from a refused one (agreeToNewDetails). */
+interface SendTrack { out: () => void; answer: (stored: boolean) => void }
+const NO_TRACK: SendTrack = { out: () => undefined, answer: () => undefined };
+/** A server that answered with an error wrote nothing. A lost reply (network) or an empty 5xx may have. */
+const refused = (error: unknown) => error instanceof SyncProblem && error.message !== "sync_unavailable";
+
+async function syncOnce(schema: MemberSchema, agreeing = false, track: SendTrack = NO_TRACK): Promise<SyncStatus> {
   const gen = started();
   for (let attempt = 0; attempt < 4; attempt += 1) {
     const stored = await loadDevice();
@@ -1009,7 +1024,7 @@ async function syncOnce(schema: MemberSchema, agreeing = false, sending: () => v
     if (state.rotate || rogue.length) {
       await stillSharing();
       if (!await remember()) continue;
-      if (!await rotate(me, state, key, value, remote.roster, rogue, [], async () => { await stillSharing(); sending(); }, { from: local, to: value, replace, id })) continue;
+      if (!await rotate(me, state, key, value, remote.roster, rogue, [], stillSharing, { from: local, to: value, replace, id }, track)) continue;
       await finishPending(schema, me.device, gen);
       return { kind: "synced", household: me.household, members: state.devices.filter(({ id }) => !rogue.includes(id)),
         hasRecovery: false, notices, ...viewerStatus(me, value.map), map: value.map, device: me.device, checkedAt: new Date().toISOString() };
@@ -1021,8 +1036,10 @@ async function syncOnce(schema: MemberSchema, agreeing = false, sending: () => v
       // last check, with nothing awaited between it and the request.
       if (!await remember()) continue;
       await stillSharing();
-      sending();
-      const put = await api<{ ok: boolean; version?: number }>({ action: "put", device: me.device, epoch: state.epoch, base: version, ...sealed });
+      track.out();
+      const put = await api<{ ok: boolean; version?: number }>({ action: "put", device: me.device, epoch: state.epoch, base: version, ...sealed })
+        .catch((error: unknown) => { if (refused(error)) track.answer(false); throw error; });
+      track.answer(put.ok);
       if (!put.ok) continue;
       version = put.version!;
     }
@@ -1038,7 +1055,7 @@ async function syncOnce(schema: MemberSchema, agreeing = false, sending: () => v
  * change. Server rows that are not on the roster get nothing and are removed. False if the household moved on.
  */
 async function rotate(me: DeviceRecord, state: ActiveState, key: CryptoKey, value: SyncedHousehold, roster: RosterEntry[], remove: string[],
-  removeAdults: string[], ready: () => Promise<void>, pending?: DeviceRecord["pending"]): Promise<boolean> {
+  removeAdults: string[], ready: () => Promise<void>, pending?: DeviceRecord["pending"], track: SendTrack = NO_TRACK): Promise<boolean> {
   const gone = (device: Member) => remove.includes(device.id) || removeAdults.includes(device.adultId);
   const active = state.devices.filter((device) => device.status === "active" && !gone(device));
   const keep = roster.filter(({ d, k }) => active.some((device) => device.id === d && device.publicKey === k));
@@ -1054,8 +1071,11 @@ async function rotate(me: DeviceRecord, state: ActiveState, key: CryptoKey, valu
     const removeIds = [...new Set([...remove, ...drop])].filter((id) => state.devices.some((device) => device.id === id));
     // Last check before anything leaves this browser: wrapping and sealing take time, and sharing may stop meanwhile.
     await ready();
+    track.out();
     const result = await api<{ ok: boolean; version?: number }>({ action: "rotate", device: me.device, remove: removeIds, removeAdults,
-      epoch, base: state.version, ...sealed, wraps, recovery: null, link });
+      epoch, base: state.version, ...sealed, wraps, recovery: null, link })
+      .catch((error: unknown) => { if (refused(error)) track.answer(false); throw error; });
+    track.answer(result.ok);
     if (!result.ok) return false;
     const keyed = { key: next, fp: await keyFingerprint(raw, me.household, epoch), epoch, version: result.version! };
     // A revocation re-seals the shared plan as-is. Preserve any unconfirmed send and pending local

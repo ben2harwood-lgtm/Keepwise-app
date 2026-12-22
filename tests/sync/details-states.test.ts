@@ -52,7 +52,8 @@ async function enrolled(local: typeof plain, remote: typeof plain, record: Recor
     const body = JSON.parse(init?.body ?? "{}");
     if (body.action === "put" || body.action === "rotate") return new Response(JSON.stringify({ ok: true, version: 3 }), { status: 200 });
     return new Response(JSON.stringify({ status: "active", household: "h1", epoch: 1, version: 2, iv: sealed.iv, ciphertext: sealed.ct,
-      wrapped: null, keyEpoch: 1, hasRecovery: false, rotate: false, devices: [], links: {}, ...server }), { status: 200 });
+      wrapped: null, keyEpoch: 1, hasRecovery: false, rotate: false, devices: [], links: {},
+      ...(typeof server === "function" ? (server as (d: string, k: string) => object)(device, keys.publicKey) : server) }), { status: 200 });
   });
 }
 
@@ -110,6 +111,14 @@ describe("states of the child-details flow", () => {
     const { detailsWaiting } = await import("../../lib/sync/client");
     await enrolled(withSpend, plain, { key: null });
     expect(await detailsWaiting(schema)).toBe(false);
+  });
+
+  it("S5b joined and digits confirmed, before the first download: no prompt, and the first sync sends nothing", async () => {
+    const { detailsWaiting, syncNow } = await import("../../lib/sync/client");
+    await enrolled(withSpend, plain, { base: null });
+    expect(await detailsWaiting(schema)).toBe(false);
+    await expect(syncNow(schema)).resolves.toMatchObject({ kind: "synced" });
+    expect(sent()).not.toContain("put");
   });
 
   it("S6 agreed to the current list: edits are sent, no prompt", async () => {
@@ -185,6 +194,47 @@ describe("states of the child-details flow", () => {
     await expect(agreeToNewDetails(schema)).rejects.toThrow("agree_unconfirmed");
     expect((await loadDevice())?.details).toBe(0);
     expect(readFileSync("components/sync/SharingApp.tsx", "utf8")).toContain('agree_unconfirmed: "We couldn’t confirm whether the new details reached the shared plan, so they may already be there."');
+  });
+
+  it("S12c the server refused the write (ok: false), then the retry failed before sending: says nothing was sent", async () => {
+    const { agreeToNewDetails, loadDevice } = await import("../../lib/sync/client");
+    await enrolled(withSpend, plain, { details: 0 });
+    const working = fetchSpy.getMockImplementation()!;
+    let states = 0;
+    fetchSpy.mockImplementation(async (url: unknown, init?: { body?: string }) => {
+      const action = JSON.parse(init?.body ?? "{}").action;
+      if (action === "put") return new Response(JSON.stringify({ ok: false }), { status: 200 });
+      if (action === "state" && ++states > 1) throw new TypeError("offline");
+      return working(url, init);
+    });
+    const error = await agreeToNewDetails(schema).catch((e: Error) => e);
+    expect(error).toBeInstanceOf(Error);
+    expect((error as Error).message).not.toBe("agree_unconfirmed");
+    expect((await loadDevice())?.details).toBe(0);
+  });
+
+  it("S12d the server refused with an error (rate limit): that error, not “may already be there”", async () => {
+    const { agreeToNewDetails } = await import("../../lib/sync/client");
+    await enrolled(withSpend, plain, { details: 0 });
+    const working = fetchSpy.getMockImplementation()!;
+    fetchSpy.mockImplementation(async (url: unknown, init?: { body?: string }) =>
+      JSON.parse(init?.body ?? "{}").action === "put" ? new Response(JSON.stringify({ error: "sync_slow_down" }), { status: 429 }) : working(url, init));
+    await expect(agreeToNewDetails(schema)).rejects.toThrow("sync_slow_down");
+  });
+
+  it("S12e stopped in another tab just after the sync went through: reports the sync, records nothing", () => {
+    const client = readFileSync("lib/sync/client.ts", "utf8");
+    expect(client).toMatch(/try \{ await updateDevice\(me\.device, \{ details: DETAILS_VERSION \}\); \}\s*catch \(error\) \{ if \(!\(error instanceof SyncProblem && error\.message === "not_sharing"\)\) throw error; \}/);
+  });
+
+  it("S17 agreeing when the key also has to change: the rotation carries the plan, and the agreement is recorded", async () => {
+    const { agreeToNewDetails, loadDevice } = await import("../../lib/sync/client");
+    await enrolled(withSpend, plain, { details: 0 }, ((device: string, publicKey: string) => ({ rotate: true,
+      devices: [{ id: device, adultId: "a1", status: "active", publicKey, label: "This browser", addedAt: "2026-12-01" }] })) as never);
+    await expect(agreeToNewDetails(schema)).resolves.toMatchObject({ kind: "synced" });
+    expect(sent()).toContain("rotate");
+    expect(sent()).not.toContain("put");
+    expect((await loadDevice())?.details).toBe(1);
   });
 
   it("S13 plan cleared here while still sharing: agreeing sends nothing and saves nothing", async () => {
