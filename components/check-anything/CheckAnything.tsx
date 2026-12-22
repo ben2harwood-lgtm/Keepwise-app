@@ -95,12 +95,12 @@ export const SIGNAL_COPY: Record<SignalId, string> = {
   "too-good-to-be-true": "Offers money, a reward or easy earnings that sound too good to be true.",
   "asks-to-click": "Asks you to tap a link, reply or call a number it gives. Use the website, app or number you already know instead.",
   "moves-to-private-chat": "Asks to carry on in a private chat app, a common step in job and investment scams.",
-  "authority-story": "Says it's from the police, a fraud team or tech support. On a call with them? Hang up, and use a different phone for your bank if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Contact the organisation on a number you find yourself.",
+  "authority-story": "Says it's from the police, a fraud team or tech support. On a call with them? Hang up, and use a different phone for your bank if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Then contact the organisation using a number from a card, bill or statement, or its own website that you type in yourself. Don't use a number from a search advert. If they said they were the police, call 101.",
   "payment-alert": "Asks about a payment or charge you may not know about. Check it in your banking app or on the back of your card, not through this message.",
   "job-offer": "Offers work out of the blue, a common start to job scams.",
   "famous-name": `Uses a famous name or a "mentor" to sell an investment. Famous people don't endorse these.`,
   "asks-for-images": "Asks for private pictures or videos. Never send them, and tell an adult you trust. You won't be in trouble.",
-  "adult-approach": "This looks like the way adults who want to harm young people start: secrecy, pictures, meeting up or gifts. You have done nothing wrong.",
+  "adult-approach": "This looks like the way someone who wants to harm young people starts: secrecy, pictures, meeting up or gifts. It could be a stranger, someone you know or someone your own age. You have done nothing wrong.",
   romance: "Sounds like a romance scam: someone you haven't met says they love you or need your trust, then asks for money, often for travel or a fee.",
   "image-threat": "Threatens to share pictures or videos. Don't pay or reply. Tell an adult you trust and report it: you won't be in trouble.",
   "reads-like-scam": "The way this message is written is very like scam messages we've learned from, even though no single phrase gave it away. Check it with the person or organisation, using a number or app you already know.",
@@ -546,7 +546,9 @@ export function CallResult({ verdict }: { verdict: Exclude<ReturnType<typeof cal
         ? "This sounds like the kind of call scammers make. It might still be genuine, so check another way before you do anything."
         : copy.line}</p>
       <h4 className={styles.h3}>What to do now</h4>
-      <ol className={styles.steps}>
+      <ol className={styles.steps} data-call-steps>
+        {/* 999 first, as on /first-hour and /emergency (PR 374). */}
+        <li>If someone is in danger right now, call <strong>999</strong>.</li>
         <li>Do not move money or share a code while you check.</li>
         <li>Your bank and the police will never ask you to move money to a &quot;safe account&quot;.</li>
         {/* PR 374's approved call-back lines, word for word (CLM-8309, CLM-8322), as in CALL_NEXT_STEP. */}
@@ -607,7 +609,7 @@ function TrustedAdult() {
         <li>If someone is in danger right now, call <strong>999</strong>.</li>
         <li>You are not in trouble, and it is not your fault. Don&apos;t reply, and don&apos;t meet them.</li>
         <li>Tell a parent, carer, teacher or another adult you trust, today. Show them this message.</li>
-        <li>Keep the messages. Don&apos;t delete them.</li>
+        <li>{"Keep the messages, but don't save, screenshot or forward any picture or video in them."} Don&apos;t delete them.</li>
         <li>Do not save, screenshot, copy, download, forward, or ask a child to resend a nude or sexual image of an under-18.</li>
         <li>Childline is free and private, any time: <strong>0800 1111</strong>. It won&apos;t show on a phone bill.</li>
         <li>Report it to the police&apos;s child protection team at <a href="https://www.ceop.police.uk/safety-centre/">CEOP</a>.</li>
