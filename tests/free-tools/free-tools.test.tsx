@@ -4,7 +4,7 @@ import { join } from "node:path";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { NextRequest } from "next/server";
-import { middleware } from "../../middleware";
+import { serve as middleware } from "../../middleware";
 import { isFreeSitePath } from "../../lib/release";
 import CodeWordPage from "../../app/code-word/page";
 import FamilyPactPage from "../../app/family-pact/page";
@@ -98,7 +98,7 @@ describe("the first hour after a scam", () => {
   });
 
   it("starts the lost phone panel with locking the device, without suggesting an immediate erase", () => {
-    const help = text.split("A phone is lost or stolen")[1].split("A private or intimate image")[0];
+    const help = text.split("A phone is lost or stolen")[1].split("A private or intimate image or video")[0];
     expect(help).toMatch(/lock.*Find My.*iPhone.*Find Hub.*Android.*block the SIM/);
     expect(help).not.toMatch(/erase/i);
   });
@@ -141,16 +141,16 @@ describe("the first hour after a scam", () => {
     expect(text).toMatch(/cash price was more than £100 and no more than £30,000/);
   });
   it("keeps the under-18 image exception next to the evidence advice", () => {
-    expect(text).toMatch(/Never screenshot, save or forward a nude or sexual image of anyone under 18/);
+    expect(text).toMatch(/Never screenshot, save or forward a nude or sexual image or video of anyone under 18/);
     expect(text.indexOf("Never screenshot")).toBeLessThan(text.indexOf("Screenshot the messages"));
   });
   it("doesn't prompt copying in the preview, step list or heading before the warning", () => {
     const before = text.split("Never screenshot")[0];
     expect(`${metadata.description} ${before}`).not.toMatch(/keep (the )?evidence|screenshot|save (the )?messages/i);
-    expect(text).toMatch(/Only if no image is visible: Screenshot the messages/);
+    expect(text).toMatch(/Only if no image or video is visible: Screenshot the messages/);
   });
   it("also warns people who jump straight to reporting", () => {
     const report = html.split('id="report"')[1].split("</section>")[0];
-    expect(report).toMatch(/Never screenshot, save or forward a nude or sexual image of anyone under 18.*Forward a scam text.*Forward a scam email/s);
+    expect(report).toMatch(/Never screenshot, save or forward a nude or sexual image or video of anyone under 18.*Forward a scam text.*Forward a scam email/s);
   });
 });

@@ -4,21 +4,28 @@ import { appCardsEnabled } from "./lib/appcards/flag";
 import { circleEnabled } from "./lib/circle/entitlement";
 import { isStudyBuild, shouldServe } from "./lib/launch";
 import { membershipAccessDays } from "./lib/membership";
-import { accountPathAllowed, deletionRollback, isFreeSiteOnly, isFreeSitePath } from "./lib/release";
+import { accountPathAllowed, deletionRollback, isFreeSiteOnly, isFreeSitePath, isMembersNoCheckout, isSalesPath } from "./lib/release";
 import { PREVIEW_ROBOTS_HEADER, PREVIEW_ROBOTS_TXT, isPreviewSite } from "./lib/preview";
+import { HOLDING_HEADERS, HOLDING_ROBOTS, holdingAnswer, holdingHtml, holdingOn, LIVE_HOST, openWhileHolding, siteHost } from "./lib/holding";
 import { isStoreApp, isStoreAppBlockedPath } from "./lib/store-app";
 import { syncPaused } from "./lib/sync/switch";
 import { allowHeader, clientIp, isLimitedPath, methodSupported, overLimit } from "./lib/edge-guard";
 import { workerPath } from "./lib/pwa/config";
+import { KEPT_COOKIE, keptSignIn, needsRenewal, RENEW_COOKIE, renewCookieValue, renewSession, SESSION_COOKIE, signedOutSince } from "./lib/auth/renewal";
 
 /** Switches off every page that is not on the launch list (lib/launch.ts). LAUNCH_ALL=1 turns them all back on.
  * The renewal checkout is served only while MEMBERSHIP_ACCESS_DAYS is set (KW-A8D). */
-export function middleware(request: NextRequest) {
+export function serve(request: NextRequest) {
   // TRACE and other unsupported methods get a plain 405, not a 500 from the router.
   if (!methodSupported(request.method)) {
     return new NextResponse("Method not allowed", {
       status: 405, headers: { Allow: allowHeader(request.nextUrl.pathname), "content-type": "text/plain; charset=utf-8", "Cache-Control": "no-store" },
     });
+  }
+  // One address for the site: sign-in refuses posts from www, and its cookies belong to keepwise.uk alone.
+  if (siteHost(request.headers.get("host")) === `www.${LIVE_HOST}`) {
+    return new NextResponse(null, { status: 308, headers: {
+      Location: `https://${LIVE_HOST}${request.nextUrl.pathname.replace(/^\/+/, "/")}${request.nextUrl.search}` } });
   }
   // Per-IP limit on /api and /auth (lib/edge-guard.ts). Webhooks and health checks are exempt.
   if (isLimitedPath(request.nextUrl.pathname) && overLimit(clientIp(request.headers))) {
@@ -32,8 +39,12 @@ export function middleware(request: NextRequest) {
   const storeAppPath = isStoreAppBlockedPath(request.nextUrl.pathname);
   const storeApp = isStoreApp(request.headers.get("user-agent"));
   const learn = request.nextUrl.pathname.replace(/\/+$/, "") === "/app/learn";
+  // The quiet opening (lib/holding.ts). A sign-in cookie or the app's name is enough to be shown the real site.
+  const holding = holdingAnswer(request.nextUrl.pathname,
+    storeApp || request.cookies.has(SESSION_COOKIE) || request.cookies.has(RENEW_COOKIE), request.headers.get("host"));
   let response: NextResponse;
-  if (storeAppPath && storeApp) response = notFound();
+  if (holding === "page") response = holdingPage();
+  else if (holding === "closed" || (storeAppPath && storeApp)) response = notFound();
   else if (learn && !isPreviewSite()) response = storeApp ? NextResponse.next() : notFound();
   else response = releaseResponse(request);
   // Keep both variants of buying routes and all store app refusals out of shared caches.
@@ -41,6 +52,56 @@ export function middleware(request: NextRequest) {
     response.headers.append("Vary", "User-Agent");
     response.headers.set("Cache-Control", "no-store");
   }
+  if (holdingOn(request.headers.get("host"))) {
+    response.headers.set("X-Robots-Tag", HOLDING_ROBOTS);
+    // A hidden page shown to the app or a member must never be kept and handed to a stranger. Some caches ignore Vary.
+    if (!openWhileHolding(request.nextUrl.pathname)) response.headers.set("Cache-Control", "no-store");
+    // This replaces Next's own Vary on Cloudflare, so it repeats those names.
+    response.headers.append("Vary", "User-Agent, Cookie, rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch");
+  }
+  return response;
+}
+
+/**
+ * Only answers made for one adult may carry new sign-in cookies. Public pages are built once and may be cached for
+ * everyone, so /start and /course renew only when their browser check posts back. The /auth routes set and clear these
+ * cookies themselves, so a renewal here could undo a sign-out.
+ */
+const mayRenew = (path: string, method: string) =>
+  /^\/(account|library|plan|gift|founding|checkout|sign-in|ask|circle|api\/(account|billing|notices|sync))(\/|$)/.test(path) ||
+  (method === "POST" && /^\/(start|course)(\/|$)/.test(path));
+
+/**
+ * Serves the page, first renewing an ended hour for an adult who ticked "Keep me signed in" (lib/auth/renewal.ts).
+ * This is the only place a sign-in is renewed. The page sees the new session in the same request. Cookies that a late
+ * renewal put back after a sign-out are removed instead.
+ */
+export async function middleware(request: NextRequest) {
+  const served = serve(request);
+  const late = signedOutSince(request.cookies);
+  const kept = keptSignIn(request.cookies);
+  if (!(late || kept) || served.headers.get("x-middleware-next") !== "1" || !mayRenew(request.nextUrl.pathname, request.method) ||
+      (kept && !needsRenewal(request.cookies.get(SESSION_COOKIE)?.value, kept.token))) return served;
+  const renewal = kept ? await renewSession(kept.token) : { status: "ended" as const };
+  if (renewal.status === "unavailable") return served;
+  const renewed = kept && renewal.status === "renewed"
+    ? { ...renewal, renew: renewCookieValue(kept.mark, renewal.renew) } : null;
+  if (renewed) {
+    request.cookies.set(SESSION_COOKIE, renewed.session);
+    request.cookies.set(RENEW_COOKIE, renewed.renew);
+  } else {
+    request.cookies.delete(SESSION_COOKIE);
+    request.cookies.delete(RENEW_COOKIE);
+    request.cookies.delete(KEPT_COOKIE);
+  }
+  const response = NextResponse.next({ request: { headers: request.headers } });
+  served.headers.forEach((value, name) => { if (!name.startsWith("x-middleware-")) response.headers.set(name, value); });
+  response.headers.set("Cache-Control", "private, no-store, max-age=0");
+  const options = (maxAge: number) => ({ httpOnly: true, sameSite: "lax" as const, path: "/", maxAge,
+    secure: process.env.NODE_ENV === "production" || request.nextUrl.protocol === "https:" });
+  response.cookies.set(SESSION_COOKIE, renewed?.session ?? "", options(renewed?.sessionSeconds ?? 0));
+  response.cookies.set(RENEW_COOKIE, renewed?.renew ?? "", options(renewed?.keepSeconds ?? 0));
+  if (!renewed) response.cookies.set(KEPT_COOKIE, "", options(0));
   return response;
 }
 
@@ -80,6 +141,8 @@ function releaseResponse(request: NextRequest) {
   if (!accountPathAllowed(path, process.env.LAUNCH_ALL)) return notFound();
   if (isFreeSiteOnly() && !isFreeSitePath(path) &&
       !(path === "/account/delete" && deletionRollback() && ["GET", "HEAD"].includes(request.method))) return notFound();
+  // Members, no checkout (r0m): every route that can start a purchase is closed.
+  if (isMembersNoCheckout() && isSalesPath(path)) return notFound();
   const study = isStudyBuild();
   if (shouldServe(request.nextUrl.pathname, process.env.LAUNCH_ALL, membershipAccessDays() !== null, study)) {
     const response = NextResponse.next();
@@ -90,6 +153,11 @@ function releaseResponse(request: NextRequest) {
   // Household sharing paused (lib/sync/switch.ts): the route stays reachable so people can still leave; it refuses anything else.
   if (request.nextUrl.pathname === "/api/sync" && syncPaused()) return NextResponse.next();
   return notFound();
+}
+
+function holdingPage() {
+  return new NextResponse(holdingHtml(), { headers: {
+    "content-type": "text/html; charset=utf-8", "Cache-Control": "no-store", ...HOLDING_HEADERS } });
 }
 
 function notFound() {

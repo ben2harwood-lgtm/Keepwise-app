@@ -9,6 +9,8 @@ import { useMember } from "../../../lib/member/browser";
 import type { MemberSchema } from "../../../lib/member/types";
 import { buildProgramme, type PhoneContext } from "../programme";
 import { downloadCalendarReminder } from "../../calendar-reminders/download";
+import { startPlan } from "../first-run";
+import { toggleGoal } from "../recheck";
 import { assignOwner, emptyHome, moveAction, readSlice, setConfirmedBy, setReview, toggleConfirmation, toggleSkipped, type HouseholdHomeState } from "../state";
 import { HouseholdHomeView } from "./home-view";
 
@@ -43,19 +45,20 @@ export function HouseholdHome({ baseSchema, facts, consultations }: Pick<PhoneCo
     return () => window.removeEventListener("storage", load);
   }, [showPhone, facts]);
 
-  function change(changeHome: (current: HouseholdHomeState) => HouseholdHomeState) {
+  function change(changeHome: (current: HouseholdHomeState) => HouseholdHomeState): boolean {
     setNote("");
-    update((member) => member.version === 2 ? {
+    return update((member) => member.version === 2 ? {
       ...member,
       slices: { ...member.slices, [SLICE]: changeHome(readSlice(member.slices[SLICE]) ?? emptyHome()) },
     } : member);
   }
 
-  const programme = buildProgramme(home, { ...(showPhone ? phone : emptyPhone), facts, consultations }, todayLocal());
+  const today = todayLocal();
+  const programme = buildProgramme(home, { ...(showPhone ? phone : emptyPhone), facts, consultations }, today);
   const visible = programme.actions.flatMap((item) => item.localId ? [item.localId] : []);
   return <HouseholdHomeView
     home={home} programme={programme}
-    ready={ready} message={note || message}
+    ready={ready} message={note || message} today={ready ? today : null}
     onEvent={(event) => change((current) => ({ ...current, event }))}
     onFocus={(focus) => change((current) => ({ ...current, focus }))}
     onToggle={(id) => change((current) => toggleConfirmation(current, id, todayLocal()))}
@@ -64,6 +67,12 @@ export function HouseholdHome({ baseSchema, facts, consultations }: Pick<PhoneCo
     onOwner={(id, owner) => change((current) => assignOwner(current, id, owner))}
     onReview={(id, day) => change((current) => setReview(current, id, day))}
     onConfirmedBy={(id, by) => change((current) => setConfirmedBy(current, id, by))}
+    onGoal={(goal) => change((current) => toggleGoal(current, goal))}
+    onStart={(event, starter, day) => {
+      if (change((current) => startPlan(current, event, starter, day) ?? current)) {
+        setNote("Plan started. It is saved in this browser only.");
+      }
+    }}
     onCalendar={(day) => {
       try {
         downloadCalendarReminder(day, "review");

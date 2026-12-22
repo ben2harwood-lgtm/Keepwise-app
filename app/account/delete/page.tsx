@@ -3,6 +3,7 @@ import styles from "../../member.module.css";
 import { syncLive } from "../../../lib/legal";
 import Link from "next/link";
 import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 import { getAdultSession } from "../../../lib/auth/session";
 import { getDb } from "../../../lib/db";
 import { ERASURE_COOKIE, deletionState, freshForDeletion, receiptHash } from "../../../lib/account-erasure";
@@ -10,19 +11,23 @@ import { canEndNow, memberSubscription, paymentRefund, ukDay } from "../../../li
 import { membershipState } from "../../../lib/billing/membership-state";
 import { deletionRollback } from "../../../lib/release";
 import { brand } from "../../../lib/brand";
+import { DELETED_COPIES, DELETION_COPIES, SHARED_COPIES } from "../../../lib/deletion-copies";
 import { PAYMENT_RETENTION } from "../../../lib/payment-retention";
 import { ScheduledDeletion } from "../ScheduledDeletion";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Delete my account" };
+export const metadata = { title: "Delete your KeepWise account" };
 
 const support = <a href={`mailto:${brand.supportEmail}`}>{brand.supportEmail}</a>;
+// Google Play needs this page to name the app the account belongs to.
+const covers = <p>This deletes your account for the KeepWise app on iPhone and Android and for keepwise.uk.</p>;
 const removed = <p>Deletion permanently removes your sign-in account, account email address and any households, questionnaires and plans we hold for you alone. Support emails you sent us and records held by our payment provider are handled separately under our privacy notice.</p>;
 const explanation = <>
   {removed}
-  <p>{PAYMENT_RETENTION} Copies saved on your devices stay there.</p>
+  <p>{PAYMENT_RETENTION}</p>
+  <p>{DELETION_COPIES}</p>
 </>;
-const finishing = <p role="status">We are finishing your cancellation. Try again in a few minutes. <Link href="/account/delete">Check again</Link></p>;
+const finishing = <p role="status">We are finishing your cancellation. Try again in a few minutes. <Link prefetch={false} href="/account/delete">Check again</Link></p>;
 const confirm = <form action="/auth/delete-account" method="post">
   <p><label><input type="checkbox" name="confirm" value="delete" required /> I understand and want to permanently delete my account.</label></p>
   <button className="button button-primary" type="submit">Permanently delete my account</button>
@@ -37,17 +42,17 @@ async function membershipOptions(session: Awaited<ReturnType<typeof getAdultSess
   const immediate = sub && !sub.endedAt && canEndNow(sub.status);
   const running = sub && !sub.endedAt && ["active", "trialing"].includes(sub.status);
   const eligible = sub?.payments.some(payment => paymentRefund(payment).right);
-  const fresh = freshForDeletion(session.issuedAt);
+  const fresh = freshForDeletion(session.signedInAt);
   return <>
     <h2>Your membership</h2>
     {immediate ? <p>{sub.status === "past_due" ? "Your renewal payment failed (past due)." : `Your membership is ${sub.status}.`}</p>
       : running ? <p>{sub.cancelAtPeriodEnd ? "Your membership will not renew." : queue.due ? "We are checking that renewal has stopped." : "Your membership is set to renew."} Your current period ends on {ukDay(sub.currentPeriodEnd)}.</p>
       : <p>{membership.message || "You have no membership of your own."}</p>}
-    {eligible && <p>For a faster option, <Link href="/account">ask for a refund</Link> now. You have a payment within the 14-day refund window or an extension. Check how a refund affects your access before confirming.</p>}
+    {eligible && <p>For a faster option, <Link prefetch={false} href="/account">ask for a refund</Link> now. You have a payment within the 14-day refund window or an extension. Check how a refund affects your access before confirming.</p>}
     {state === "cancelled" && !queue.due && <p role="status">There is no scheduled deletion for your account.</p>}
     {queue.due && <ScheduledDeletion due={queue.due} />}
     {queue.pending || (immediate && state === "ending") ? finishing
-      : !fresh ? <p><Link href="/sign-in?next=/account/delete">Sign in again</Link> to review and confirm deletion within ten minutes.</p>
+      : !fresh ? <p><Link prefetch={false} href="/sign-in?next=/account/delete">Sign in again</Link> to review and confirm deletion within ten minutes.</p>
       : immediate ? <form action="/auth/delete-account" method="post">
         <p>Ending now stops access and cancels outstanding invoices. This does not refund earlier payments. Once billing is settled, confirm deletion here.</p>
         <button className="button button-primary" type="submit" name="confirm" value="end-now">End my membership now and continue</button>
@@ -65,7 +70,7 @@ async function membershipOptions(session: Awaited<ReturnType<typeof getAdultSess
 
 export default async function DeleteAccountPage({ searchParams }: { searchParams?: Promise<{ state?: string }> }) {
   if (deletionRollback()) return <main className="container narrow">
-    <h1>Delete my account</h1><p>Sign-in is paused. To request account deletion, email {support}.</p>{explanation}
+    <h1>Delete your KeepWise account</h1>{covers}<p>Sign-in is paused. To request account deletion, email {support}.</p>{explanation}
   </main>;
   const state = (await searchParams)?.state;
   const session = await getAdultSession();
@@ -74,30 +79,32 @@ export default async function DeleteAccountPage({ searchParams }: { searchParams
     ? await getDb()?.from("kwe_erasure_jobs").select("subject").eq("receipt_hash", receiptHash(receipt)).maybeSingle() : null;
   const validReceipt = !!job?.data && !job.error;
   const done = validReceipt && job?.data?.subject === null && session.status === "absent";
-  const localCopies = <p>Choices, plans and downloaded files saved on your own devices remain there. You can remove those separately. No email is sent.</p>;
+  // Only this address clears the plans saved here (components/household/BrowserBoundary.tsx), so never say they were cleared anywhere else.
+  if (done && state !== "done") redirect("/account/delete?state=done");
   return <main className={`kw-backdrop ${styles.screen}`}>
   <div className="container narrow"><div className="kw-glass">
-    <h1 className="page-title">{done ? "Your account has been deleted" : "Delete my account"}</h1>
-    {done ? <><p>You are signed out. Your access has ended.</p>{localCopies}<Link href="/">Return home</Link></> :
+    <h1 className="page-title">{done ? "Your account has been deleted" : "Delete your KeepWise account"}</h1>
+    {!done && covers}
+    {done ? <><p>You are signed out. Your access has ended.</p><p>{DELETED_COPIES}</p><Link href="/">Return home</Link></> :
       session.status !== "authenticated" && !validReceipt ? <>
-        <p><Link href="/sign-in?next=/account/delete">Sign in</Link> to delete your own account.</p>
+        <p><Link prefetch={false} href="/sign-in?next=/account/delete">Sign in</Link> to delete your own account.</p>
         <p>Enter the code from your email on the sign-in page, then review what will be removed and confirm deletion.</p>
         <p>If you cannot sign in, email us to request account deletion. {support}</p>
         {explanation}
         <p>Any running membership must end first. You can schedule deletion here when you sign in.</p>
       </> : <>
         {removed}
-        <p>This cannot be undone. Remove any copies on your devices separately.</p>
-        {syncLive() && <p>If you share a household plan, your browsers are taken off our list, but the shared plan stays for any other approved adults. Deleting your account does not wipe your devices: the plan and keys stay on each browser until you stop sharing there with “Also remove the household plan from this browser” ticked, or clear this site's data there.</p>}
+        <p>This cannot be undone. {DELETION_COPIES}</p>
+        {syncLive() && <p>{SHARED_COPIES}</p>}
         <p>{PAYMENT_RETENTION}</p>
         <p>Deleting your account does not give you a refund. Request any refund first.</p>
         {state === "payment" && <p role="status">We cannot yet confirm that an unfinished checkout has ended without payment. Nothing has changed. If a payment is in progress, wait for its result, then try again. If you left checkout or it failed, retry here so we can check its status again. If this continues, <a href={`mailto:${brand.supportEmail}`}>contact support</a> for help resolving the checkout before deleting your account.</p>}
-        {state === "membership" && <p role="status">Nothing has been deleted. Check your options below. You can also <Link href="/account">cancel your renewal or ask for a refund</Link> if eligible.</p>}
+        {state === "membership" && <p role="status">Nothing has been deleted. Check your options below. You can also <Link prefetch={false} href="/account">cancel your renewal or ask for a refund</Link> if eligible.</p>}
         {state === "held" && <p role="status">We could not confirm the change. Check the details below or contact {support}.</p>}
         {state === "retry" && <p role="status">Deletion has not finished. Your access may already have ended. Please retry here to finish deleting your sign-in account.</p>}
         {await membershipOptions(session, state).catch(() => <p role="alert">We could not check your membership. Please reload or contact {support}.</p>)}
         <p>Need help? Email {support}.</p>
-        <p><Link href="/library">Return to member area</Link></p>
+        <p><Link prefetch={false} href="/library">Return to member area</Link></p>
       </>}
   </div></div></main>;
 }

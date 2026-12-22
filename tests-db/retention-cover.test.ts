@@ -64,6 +64,27 @@ const listed = async () => (await rows<{ user_id: string }>("select * from kws_l
 const erase = (subject: string) => stack.sql("select kws_erase_lapsed($1::uuid, $2, $3::timestamptz, '[]'::jsonb)", [subject, digest(), AT()]);
 const later = (due: Date | null, days: number) => due !== null && new Date(due).getTime() > Date.now() + days * DAY;
 
+describe("founding grant retention", () => {
+  it.each(["expiry", "early revocation"])("keeps the recipient and household for 24 months after %s", async (ending) => {
+    const recipient = await adult(1200, 1000);
+    const partner = await adult(1200, 1000);
+    await household(recipient.id, partner.id);
+    const year = new Date().getUTCFullYear();
+    const end = `${year - 1}-06-01T12:00:00Z`;
+    const revoked = ending === "early revocation";
+    await rows(`insert into kw_founding_grants(recipient_id, redeemed_at, ends_at, revoked_at)
+      values ($1, $2::timestamptz - interval '12 months', $2, $3)`,
+      [recipient.id, revoked ? `${year - 1}-09-01T12:00:00Z` : end, revoked ? end : null]);
+
+    const list = await listed();
+    for (const user of [recipient, partner]) {
+      expect(await dueOf(user.id)).toEqual(new Date(`${year + 1}-06-01T12:00:00Z`));
+      expect(list).not.toContain(user.id);
+      await expect(erase(user.subject)).rejects.toThrow(/not_lapsed/);
+    }
+  });
+});
+
 describe("household cover is remembered when it ends", () => {
   it("removal from a paying household: kept 24 months from the removal, not from the old sign-in", async () => {
     const payer = await adult(900, 1); const joiner = await adult(900, 800);

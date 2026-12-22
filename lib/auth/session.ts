@@ -6,7 +6,8 @@ import { unstable_noStore as noStore } from "next/cache";
 import { getDb } from "../db";
 import type { AccessUser } from "../access";
 import type { AdultIdentity } from "../household/contracts";
-import { appOrigin, SESSION_COOKIE, tokenExpiry, tokenTime } from "./policy";
+import { appOrigin, SESSION_COOKIE, tokenExpiry } from "./policy";
+import { KEEP_SECONDS, provedAt, tokenTime, signedOutSince } from "./renewal";
 import { accessOpen, membershipAccessDays, membershipEndsAt } from "../membership";
 
 export interface VerifiedIdentity { id: string; email: string }
@@ -18,7 +19,9 @@ interface MembershipWindow {
   access_starts: string; access_ends: string; via_gift?: boolean; subscription_ends?: string | null;
 }
 export type AdultSession =
-  | { status: "authenticated"; user: AccessUser; expiresAt: number; issuedAt?: number }
+  | { status: "authenticated"; user: AccessUser; expiresAt: number;
+    /** When the adult last used an emailed link or code. Renewal does not change it, unlike the token's issue time. */
+    signedInAt?: number }
   | { status: "absent" | "expired" | "invalid" | "unlinked" | "unavailable"; user: null };
 export interface SessionIo {
   verify(token: string): Promise<VerifiedIdentity | null>;
@@ -118,14 +121,18 @@ function currentDay(value: string | null, today: string): boolean {
 /** Testable boundary used by actual request reads, with no cookie/JWT authority. */
 export async function resolveAdultSession(token: string | null | undefined, io: SessionIo, now = Date.now()): Promise<AdultSession> {
   if (!token) return { status: "absent", user: null };
-  const expiry = tokenExpiry(token);
-  if (expiry === null) return { status: "invalid", user: null };
+  const tokenEnds = tokenExpiry(token);
+  if (tokenEnds === null) return { status: "invalid", user: null };
+  // A token renewed near the end can outlast the 30 days, so the limit is applied here as well as to the cookie.
+  const proved = provedAt(token);
+  const expiry = proved === null ? tokenEnds : Math.min(tokenEnds, proved + KEEP_SECONDS);
   if (expiry * 1000 <= now) return { status: "expired", user: null };
   try {
     const verified = await io.verify(token);
     if (!verified) return { status: "invalid", user: null };
-    const issuedAt = tokenTime(token, "iat");
-    const timing = issuedAt ? { issuedAt } : {};
+    // Only tokens with a sign-in time are ever renewed (./renewal.ts), so without one the issue time is the sign-in.
+    const signedInAt = proved ?? tokenTime(token, "iat");
+    const timing = signedInAt ? { signedInAt } : {};
     const adult = await io.findAdult(verified.id);
     if (!adult) return { status: "unlinked", user: null };
     if (adult.auth_subject !== verified.id) return { status: "invalid", user: null };
@@ -185,7 +192,9 @@ export async function getAdultSession(): Promise<AdultSession> {
   if (!authConfigured()) return { status: "unavailable", user: null };
   try {
     noStore();
-    const token = (await cookies()).get(SESSION_COOKIE)?.value;
+    const jar = await cookies();
+    // A renewal that crossed a sign-out can put a working session back, so it is refused here for every page and route.
+    const token = signedOutSince(jar) ? undefined : jar.get(SESSION_COOKIE)?.value;
     const client = getAuthClient();
     const db = getDb();
     if (!client || !db) return { status: "unavailable", user: null };
@@ -218,14 +227,17 @@ export async function getAdultSession(): Promise<AdultSession> {
   } catch { return { status: "unavailable", user: null }; }
 }
 
-/** Clears browser access separately; provider revocation is best-effort. */
-export async function revokeProviderSession(token: string | undefined): Promise<void> {
+/**
+ * Ends the sign-in at the provider: this browser's, or every one the adult has. Signing out here only clears this
+ * browser too, so its caller may ignore a failure. "Sign out everywhere" must not.
+ */
+export async function revokeProviderSession(token: string | undefined, scope: "local" | "global" = "local"): Promise<boolean> {
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!token || !url || !key) return;
+  if (!token || !url || !key) return false;
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 1500);
-  try { await createAuthClient(url, key, controller.signal).auth.admin.signOut(token, "local"); }
-  catch { /* local logout still completes */ }
+  const timeout = setTimeout(() => controller.abort(), scope === "global" ? 5000 : 1500);
+  try { return !(await createAuthClient(url, key, controller.signal).auth.admin.signOut(token, scope)).error; }
+  catch { return false; }
   finally { clearTimeout(timeout); }
 }

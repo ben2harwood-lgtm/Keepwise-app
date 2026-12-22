@@ -2,6 +2,7 @@
 
 Same pattern as JobGuard (`docs/operations/cloudflare-hosting.md` in that repo). Keepwise no longer deploys to Vercel (Ben, 25 Nov 2026): `deploy.sh` and `.vercelignore` are gone. Roll back by restoring the previous Worker version under the Worker's Deployments tab (or `wrangler rollback`).
 
+- Set `KEEPWISE_RELEASE` (`r0`, `r0m` or `r1`) for every production build. Without it the build stops.
 - Build: `npm run build:cloudflare` (OpenNext 1.20.12 runs `next build --webpack`, then makes `.open-next/worker.js`).
 - Local check, no login and no deploy: put made-up values in `.dev.vars` (git ignores it), then `npm run preview:cloudflare`.
 - Size: `npx wrangler deploy --dry-run` prints the upload and gzip size. Keep gzip within 3 MiB (Workers Free).
@@ -12,3 +13,24 @@ Same pattern as JobGuard (`docs/operations/cloudflare-hosting.md` in that repo).
 - Workers Free allows 10 ms CPU per request. A build or local run cannot show CPU time: check Worker CPU stats on a
   hosted test-mode run before switching, and keep the switch pending if pages go over.
 - Deploying (`npx opennextjs-cloudflare deploy` or connecting the repo) is Ben's step: it needs his sign-in.
+- The Worker has no public `workers.dev` or preview address (`wrangler.jsonc`), so a deploy shows nobody anything until
+  keepwise.uk is added as a custom domain. Add www.keepwise.uk too: `middleware.ts` forwards it to keepwise.uk.
+
+## Quiet opening
+
+On keepwise.uk visitors get one "opening soon" page (`lib/holding.ts`) unless the Worker setting `KEEPWISE_HOLDING` is exactly
+`off`. A missing or mistyped setting, or a rollback to a version without it, keeps the site closed. Sign-in, the privacy,
+terms, trust, account, unsubscribe and invitation pages and urgent help stay open. The store apps and signed-in people get
+the real site. Nobody can buy, upgrade or restart a cancelled renewal, and nothing is indexed. `KEEPWISE_HOLDING=1` shows
+the page on any address, for testing.
+
+1. Before adding the domain, check that `KEEPWISE_HOLDING` is not `off` on the deployed version. Keep the release at `r0` or
+   `r0m`: pages built in advance (the home page, the site header) can't tell that the page is up, so in `r1` they show
+   buying links that lead nowhere. The zone must have no "Cache Everything" rule for pages, which could keep a hidden page
+   and show it to visitors, and no rule that forwards keepwise.uk to www.
+2. Add keepwise.uk and www.keepwise.uk. Open both straight away in a private window: each must show the "opening soon" page.
+   Check /emergency, /first-hour and /privacy as well, and /sign-in in r0m and r1.
+3. To open the site with sales, deploy the `r1` build first, then set `KEEPWISE_HOLDING` to `off` and deploy that change in
+   the dashboard. The setting itself needs no rebuild. Opening is Ben's decision.
+4. To close it again, delete the setting and deploy that change in the dashboard. After any rollback, open the site in a
+   private window: a version from before this page existed (or one with the setting at `off`) shows the whole site.

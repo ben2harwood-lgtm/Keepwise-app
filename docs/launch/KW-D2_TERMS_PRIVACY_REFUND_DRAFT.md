@@ -75,7 +75,7 @@ renewal, in time for you to cancel before you are charged.
 date, unless you cancel before then. For example, if you pay yearly on 18 December 2026, your first renewal is on
 18 December 2027. If you pay on 8 January 2027, it is on 8 January 2028.
 
-We email you about 30 days and again about 7 days before each yearly renewal, with the date, the price and how to cancel. On the monthly plan, we email you a reminder in the 7 days before a renewal, at least once every six months, with the date, the price and how to cancel. You can
+We email you between 30 and 8 days before each yearly renewal, and again in the 7 days before it, with the date, the price and how to cancel. On the monthly plan, we email you a reminder in the 7 days before a renewal, at least once every six months, with the date, the price and how to cancel. You can
 cancel at any time from your account page in one step. Your membership then runs to the end of the period you have paid for
 and is not renewed.
 
@@ -159,8 +159,9 @@ ICO registration in the company's name: [ICO NUMBER].
 - Your email address, so you can sign in.
 - When your account was made and when you last signed in.
 - Your purchase and membership: each payment's amount and date, the payment provider's reference, whether it was refunded, your renewal date and whether renewal is switched off, and when you asked at checkout for your membership to start straight away.
-- That you ticked "I am an adult signing in to my own account".
 - Ordinary technical details [HOSTING PROVIDER] handles when any page is opened, such as the time of a request and the internet address it came from. It uses them to deliver the page and to stop attacks.
+
+When you ask for a sign-in code, you tick a box to say you are an adult signing in to your own account. We don’t send a code without it, and we don’t keep a record of the tick.
 
 **What we get from Stripe.** When a payment is made or refunded, Stripe tells us the amount, the date and its reference. When your membership changes, for example when renewal is switched off or the membership ends, Stripe tells us the new status and the dates.
 
@@ -170,7 +171,17 @@ This is optional and off by default. Anyone using this browser can see saved ans
 choose “Clear my answers from this device” on the plan or clear this site’s data. Downloads are separate.
 
 Your progress in the library, including which family course sessions you chose to mark finished, and anything you note in the household planner are kept in your browser on your device. They are not sent to
-us and we cannot see them. [Confirm at build: while household sharing is served (or paused), the page adds ", with one exception: if you share your household plan, it is sent to us locked, and while sharing is on every later change you make to the household map is sent automatically", and a full "If you share your household plan" section follows.] Clearing this site's data in your browser removes what is kept there.
+us and we cannot see them. [Confirm at build: while household sharing is served (or paused), the page adds ", with one exception: if you share your household plan, it is sent to us locked, and while sharing is on every later change you make to the household map is sent automatically", and a full "If you share your household plan" section follows.] Clearing this site's data in your browser removes what is kept there. [Confirm at build: once Founding Families invitations have opened, the page adds:
+
+**If you join as a Founding Family.** _Your free year._ When you use an invitation code, we record that your account used one, when you used it and when your free year ends. If we end it early, we record that date too. A code can carry a short note, such as which batch of invitations it came from. We don’t put names in it. We keep unused codes only in a scrambled form. We use this to give you the free year under our contract with you.
+
+_Feedback._ We email you for feedback about 2, 6 and 12 weeks after you start, and to tell you before your free year ends. Replying is optional and doesn’t affect your free year. We use what you tell us to improve KeepWise, which is our legitimate interest. Please leave out children’s personal details. To stop the feedback emails, email hello@keepwise.uk.
+
+_Quotes._ We only quote you with your consent, and we say you had a free membership. You can take your consent back at any time by emailing hello@keepwise.uk, and we will stop using the quote.
+
+_How long._ We keep the free-year record with your account, and count your free year as a membership when we work out how long to keep the account (see below). If your account is deleted, we keep the dates and the note, with nothing that links them to you. We delete your feedback 24 months after your free year ends, or sooner if you ask.
+
+Emails we send then adds: “If you join as a Founding Family, we also email you for feedback and to tell you before your free year ends.” Your rights then says: “Your account page lets you download your email address, any purchase details and any free-year record.” The section stays after invitations stop.]
 
 **About children.** The first-phone questions do not ask for a child's name, date of birth, school, photos, messages or account names. The family course certificate has an optional box for names: you can leave it blank, and names typed there stay on that page and are only used to print it. Anyone with access to the PDF or printer may see them.
 
@@ -180,7 +191,7 @@ We record your current choices and when you opted in. We send optional emails on
 
 For membership notices, we record the message reference and any reports of sending, delivery or failure. We use these to retry failed notices and calculate cancellation and refund deadlines. Deleting your account removes your email choices and linked delivery history. The date we gave you cancellation information can stay on the payment record.
 
-**Cookies.** One cookie keeps you signed in, for up to an hour. Two more last ten minutes while you sign in; one of them holds the email address you typed, so the code from the email works. These are needed for signing in, so we do not ask before setting them. If account deletion is unfinished, a receipt cookie lets you resume it for up to one hour. After deletion, the receipt cookie stays for up to one hour so that retrying shows the result without deleting anything again. No advertising or tracking cookies.
+**Cookies.** One cookie keeps you signed in, for up to an hour. Up to three more last ten minutes while you sign in. One checks that the sign-in finishes in the browser that asked for it, and one holds the email address you typed, so the code from the email works. These two are needed for signing in, so we do not ask before setting them. If you tick “Keep me signed in”, a third remembers that until you use the link or code, and then two more last for up to 30 days from your last emailed link or code. One renews your sign-in, and one stops an old sign-in coming back after you sign out. We set those three only if you tick the box. Signing out removes them, and “Sign out everywhere” in your account ends your sign-in on all your devices. If account deletion is unfinished, a receipt cookie lets you resume it for up to one hour. After deletion, the receipt cookie stays for up to one hour so that retrying shows the result without deleting anything again. No advertising or tracking cookies.
 [TO CONFIRM AT BUILD: whether page visits are counted at launch, and if so say here that it is done without cookies and
 without storing who you are.]
 

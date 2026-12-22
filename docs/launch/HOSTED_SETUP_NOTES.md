@@ -38,6 +38,8 @@ real PostgreSQL 18.6 and a stand-in for the hosted sign-in and data service (`sc
 31. `supabase/migrations/kw_plus_interest.sql` (independent adult notification requests. Leave `PLUS_IN_DEVELOPMENT` and `PLUS_ON_SALE` unset.)
 32. `supabase/migrations/kwe_deletion_queue.sql` (after file 31, before deploying account deletion or running retention with the new code).
 33. `supabase/migrations/kws_reviewer_lock.sql` (lockout for the store-review sign-in: five wrong codes lock it for six hours. Apply before deploying the code that uses `REVIEWER_EMAIL`; the sign-in stays off while the settings are unset.)
+34. `supabase/migrations/kw_founding_families.sql` (after file 33. Free, invited 12-month Family access by single-use code. No payment rows. Leave `FOUNDING_FAMILIES` unset until Ben invites people.)
+35. `supabase/migrations/kwn_reminder_rules.sql` (after file 28, together with the notices code: monthly reminders before every sixth renewal, and a kept record of any missed reminder)
 
 - Set a separate random server-only `ERASURE_RECEIPT_SECRET` of at least 32 characters for the site. Never reuse the service role key. Missing or short values prevent new self-service deletion requests. Scheduled retention generates a random receipt per job and retries provider deletion by stored hash, independently of the site's signing key.
 - Before offering scheduled deletion, rehearse the notices and retention jobs with test data, including cancellation recovery, a late terminal webhook and withdrawal. The existing retention run consumes due requests only after provider cancellation. Run it frequently enough for period-end requests. A dry run only lists candidates. R0 middleware blocks operations routes. Arrange a separate authorised job host for rollback, or reconcile outstanding requests before rollback and resume the jobs before reopening. Confirm that no provider checkout can complete before using explicit `BILLING_MODE=off` to retire unpaid intents on erasure.
@@ -129,7 +131,12 @@ sandbox Worker's server-side secret setting. See [Supabase's key migration guide
 - The provider's built-in email sender delivers only to the project team's own addresses, at 2 messages an hour, and is
   "not meant for production use" (provider docs). Real customers need a separate email sender connected to it. That is a
   new outside service and a decision for Ben.
-- Session length: the app keeps a signed-in session for at most one hour and does not renew it. The adult asks for a new link.
+- Session length: one hour. If the adult ticks "Keep me signed in", `middleware.ts` renews it for up to 30 days from their last
+  emailed link or code (`lib/auth/renewal.ts`). Set these on the hosted service: access token expiry 3600 seconds; refresh token
+  rotation on, reuse interval 10 seconds; time-box user sessions 720 hours (Pro plan); no inactivity timeout.
+- Check on the hosted project before opening sign-in: (a) a sign-in token carries `amr` with the sign-in time, and a renewed token
+  still carries that first time, not the renewal's; (b) after "Sign out everywhere", another browser is refused on its next
+  page, not at the end of its hour; (c) two tabs renewing at once both stay signed in.
 
 ## 6. Only a hosted run can prove
 1. The ordered SQL files apply on the hosted PostgreSQL version (proven here on 18.6 only).

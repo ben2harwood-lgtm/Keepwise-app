@@ -46,7 +46,7 @@ export default async function ActivityPage({ params }: { params: Promise<{ track
         <ul className={styles.steps}>{activity.talk.map((q, i) => <li key={i}>{q}</li>)}</ul>
         <p className={styles.small} style={{ margin: "var(--kw-space-3) 0 0" }}>Anyone can skip a question. Every case here is made up.</p>
         <p className={styles.small} style={{ margin: "var(--kw-space-3) 0 0" }}>
-          If a child tells you about something real, say: &ldquo;Thank you for telling me. We can stop. Let&apos;s find someone who can help.&rdquo; Anyone under 19 can call Childline free on 0800 1111. If someone is in danger now, see <a href="/emergency">what to do now</a>.
+          If a child tells you about something real, say: &ldquo;Thank you for telling me. We can stop. Let&apos;s find someone who can help.&rdquo; Anyone under 19 can call Childline free on 0800 1111. If a child is in immediate danger, call 999 now. Then see <a href="/emergency">what to do now</a>.
         </p>
       </section>
       <div className={styles.noPrint}><ActivityDone baseSchema={getMemberSchema()} track={track.id} activity={activity.id} /></div>

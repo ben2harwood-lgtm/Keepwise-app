@@ -2,7 +2,7 @@
 import { createHmac, createHash, timingSafeEqual } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { checkoutPath, isBillingTier, checkoutOpenNow, checkoutSessionExpiry, type BillingTier, type CheckoutIntent, type CheckoutIo } from "../checkout";
-import { MONTHLY_REMINDERS, YEARLY_REMINDER_TIMING } from "../notices/schedule";
+import { MONTHLY_REMINDERS, yearlyReminderTiming } from "../notices/schedule";
 import { commercialRefundEnds } from "./subscription";
 import { GIFT_TERMS } from "./gift";
 import { membershipAccessDays } from "../membership";
@@ -193,7 +193,7 @@ export function checkoutContext(config: StripeConfig, origin: string): string {
 export function renewalSummary(plan: Plan = "family-year"): string {
   const { pence, interval } = plans[plan];
   const timing = interval === "year" ? "365 days after the day you pay (UK time)" : "one calendar month from the start of your subscription (UTC)";
-  const reminder = interval === "year" ? `We email you ${YEARLY_REMINDER_TIMING}.` : MONTHLY_REMINDERS;
+  const reminder = interval === "year" ? `We email you ${yearlyReminderTiming("each renewal")}.` : MONTHLY_REMINDERS;
   return `Your membership starts as soon as you pay. It renews automatically at ${gbpPence(pence)} a ${interval}, ${timing}, unless you cancel. ${reminder} Cancel any time from your account page; cancel within 14 days of paying for a full refund.`;
 }
 /** Ordinary checkout creation retries reuse the original idempotency key. */

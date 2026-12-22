@@ -3,8 +3,9 @@ import { getDb } from "../../../lib/db";
 import { getAuthClient } from "../../../lib/auth/session";
 import { completeSignIn } from "../../../lib/auth/complete";
 import {
-  appOrigin, AUTH_HEADERS, cookieOptions, EMAIL_COOKIE, FLOW_COOKIE, isTemporaryAuthFailure, matchesFlowNonce, safeReturnPath, validEmail,
+  appOrigin, AUTH_HEADERS, clearFlow, EMAIL_COOKIE, FLOW_COOKIE, isTemporaryAuthFailure, matchesFlowNonce, safeReturnPath, validEmail,
 } from "../../../lib/auth/policy";
+import { KEEP_COOKIE } from "../../../lib/auth/renewal";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -19,10 +20,7 @@ export async function GET(request: NextRequest) {
     url.searchParams.set("reason", reason);
     url.searchParams.set("next", next);
     const response = NextResponse.redirect(url, { status: 303, headers: AUTH_HEADERS });
-    if (consumeNonce) {
-      response.cookies.set(FLOW_COOKIE, "", cookieOptions(0, "/auth"));
-      response.cookies.set(EMAIL_COOKIE, "", cookieOptions(0, "/auth"));
-    }
+    if (consumeNonce) clearFlow(response);
     return response;
   };
   // Check the browser-bound nonce BEFORE verification. Email scanners do not
@@ -42,7 +40,8 @@ export async function GET(request: NextRequest) {
     const { data, error } = await client.auth.verifyOtp({ token_hash: tokenHash, type: "email" });
     if (error) return isTemporaryAuthFailure(error) ? failure("unavailable") : failure("invalid", true);
     providerAcceptedOtp = true;
-    const result = await completeSignIn(client, db, data.session?.access_token, email, new URL(next, origin));
+    const result = await completeSignIn(client, db, data.session?.access_token, email, new URL(next, origin),
+      request.cookies.get(KEEP_COOKIE)?.value === "1" ? data.session?.refresh_token : undefined);
     return typeof result === "string" ? failure(result, true) : result;
   } catch { return failure("unavailable", providerAcceptedOtp); }
 }

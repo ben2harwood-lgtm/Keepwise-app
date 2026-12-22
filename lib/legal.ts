@@ -1,9 +1,11 @@
 import { isPreviewSite } from "./preview";
 import { servedPath } from "./release";
+import { salesOpen } from "./sales-open";
 import { validEmail } from "./auth/policy";
 import { getCurrentUser } from "./access";
 import { accountPurchases } from "./billing/account";
 import { stripeConfig } from "./billing/fulfilment";
+import { hasSubscription } from "./billing/membership-account";
 import { checkoutOpenNow, liveCheckoutAllowed } from "./checkout";
 import { getDb } from "./db";
 import { senderSettings } from "./notices/provider";
@@ -48,11 +50,14 @@ export const libraryRequirements = "You need an up-to-date web browser and an in
 async function hasMembershipOrPurchase() {
   const user = await getCurrentUser();
   if (!user) return false;
-  if (user.hasPaidPurchase || user.viaHousehold || user.viaGift) return true;
+  // Under r0m (members, no checkout) and in the quiet opening a Founding Families grant is not a purchase: it shows the free terms.
+  if (user.hasPaidPurchase || user.viaHousehold || (user.viaGift && await salesOpen())) return true;
   const db = getDb();
   if (!db) return false;
   try {
-    return (await accountPurchases(db, user)).length > 0;
+    // An unfinished checkout has neither a paid or refunded purchase nor a verified subscription.
+    return (await accountPurchases(db, user)).some(purchase => purchase.paid_at || purchase.refunded)
+      || await hasSubscription(db, user);
   } catch {
     return false;
   }
@@ -64,7 +69,7 @@ export async function noticeDetails() {
   const membershipProposed = accounts && !!servedPath("/checkout/system");
   // stripeConfig checks the system price too. The local billing adapter and file outbox never open sales.
   const billing = membershipProposed && canSell() ? stripeConfig() : null;
-  const salesOpen = !!billing && liveCheckoutAllowed(billing.mode) && checkoutOpenNow() && senderSettings()?.kind === "resend";
+  const selling = await salesOpen() && !!billing && liveCheckoutAllowed(billing.mode) && checkoutOpenNow() && senderSettings()?.kind === "resend";
   // This server-side override cannot open checkout.
   const email = supportAddress(process.env.SUPPORT_EMAIL?.trim()) ?? supportAddress(legal.supportEmail) ?? null;
   return {
@@ -73,7 +78,7 @@ export async function noticeDetails() {
     email,
     accounts,
     membershipProposed,
-    membership: salesOpen || (accounts && await hasMembershipOrPurchase()),
+    membership: selling || (accounts && await hasMembershipOrPurchase()),
     course: !!servedPath("/course"),
   };
 }

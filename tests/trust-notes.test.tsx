@@ -3,6 +3,7 @@ import { renderToStaticMarkup as render } from "react-dom/server";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { icoRegistration } from "../components/TrustNotes";
 import { LibraryLockedView } from "../components/LibraryLocked";
+import { salesShown } from "../lib/release";
 import HowItWorks from "../app/how-it-works/page";
 import WhatYouGet from "../app/what-you-get/page";
 import Home from "../app/page";
@@ -12,6 +13,7 @@ import Checkout from "../app/checkout/[tier]/page";
 import { getCurrentUser } from "../lib/access";
 import { claims } from "../lib/trust/claims-slim.generated.json";
 import { configureTestSales } from "./setup/legal-sales";
+import { addPendingClaims } from "./setup/pending-claims";
 import { lintText } from "../lib/content-lint.mjs";
 
 const registration = vi.hoisted(() => ({ icoRef: undefined as string | undefined }));
@@ -26,6 +28,7 @@ vi.mock("../lib/legal", async original => ({
   ...await original<typeof import("../lib/legal")>(), canSell: () => true,
 }));
 
+addPendingClaims(claims);
 const original = claims.slice();
 const stripe = "Payments are handled by Stripe. We never see or store your card number.";
 const renewal = "Your plan renews automatically unless you cancel in your account.";
@@ -170,12 +173,12 @@ it("does not reuse an approval on another surface, after expiry or without Ben",
 
 it("keeps approved terms with the buy action and out of a pending purchase", () => {
   approve(refund, renewal);
-  for (const page of [HowItWorks(), WhatYouGet(), <LibraryLockedView email={null} />]) {
+  for (const page of [HowItWorks(), WhatYouGet(), <LibraryLockedView sales={salesShown()} email={null} />]) {
     const html = render(page);
     expect(html).toContain(refund);
     expect(html).toMatch(/data-kw-buy="true"[^>]*>Your plan renews/);
   }
-  expect(render(<LibraryLockedView email="adult@example.test" standing="pending" />)).not.toContain(refund);
+  expect(render(<LibraryLockedView sales={salesShown()} email="adult@example.test" standing="pending" />)).not.toContain(refund);
 });
 
 it.each(["accredited", "Approved by", "CERTIFIED", "endorsed", "NCSC-approved", "<StripeLogo />", "<svg>", '<img src="ico.svg" />'])(

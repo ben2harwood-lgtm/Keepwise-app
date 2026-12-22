@@ -6,7 +6,7 @@ import { NextRequest } from "next/server";
 vi.mock("../../lib/guard", () => ({ canAccessLibrary: vi.fn(async () => true) }));
 vi.mock("../../lib/access", () => ({ getCurrentUser: vi.fn(async () => ({ id: "adult", email: "adult@example.invalid" })) }));
 import { canAccessLibrary } from "../../lib/guard";
-import { middleware } from "../../middleware";
+import { serve as middleware } from "../../middleware";
 import { FREE_SITE_PATHS, FREE_SITE_PREFIXES, isFreeSiteOnly, isFreeSitePath, salesShown } from "../../lib/release";
 import HomePage from "../../app/page";
 import ChecklistPage from "../../app/checklist/page";

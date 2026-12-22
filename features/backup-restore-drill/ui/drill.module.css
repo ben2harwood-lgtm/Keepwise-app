@@ -1,0 +1,68 @@
+/* Backup restore drill: Version B steps, file pickers styled as secondary buttons. Tokens only. */
+.step {
+  display: grid;
+  gap: var(--kw-space-3);
+  min-inline-size: 0;
+}
+
+.step p {
+  margin: 0;
+}
+
+.button {
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: var(--kw-leading-tight);
+  justify-self: start;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kw-space-3);
+}
+
+.file {
+  display: grid;
+  gap: var(--kw-space-2);
+  justify-items: start;
+}
+
+.file label {
+  position: relative;
+  font-size: var(--kw-text-body);
+  letter-spacing: normal;
+  text-transform: none;
+  cursor: pointer;
+}
+
+.file label:focus-within {
+  outline: 3px solid var(--kw-color-focus);
+  outline-offset: 2px;
+}
+
+.field {
+  display: grid;
+  gap: var(--kw-space-2);
+  max-inline-size: 28rem;
+}
+
+.field select {
+  min-block-size: var(--kw-tap);
+  padding: var(--kw-space-2) var(--kw-space-3);
+  border: 1px solid var(--kw-color-text-muted);
+  border-radius: var(--kw-radius-sm);
+  background: var(--kw-color-surface-2);
+  color: var(--kw-color-text);
+  font: inherit;
+}
+
+.hash {
+  overflow-wrap: anywhere;
+}
+
+.step:disabled .file label {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
