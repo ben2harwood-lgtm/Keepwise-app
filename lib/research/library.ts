@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { claims } from "../../content/claims/register.json";
+import { claims } from "../trust/claims-slim.generated.json";
 import sourcesData from "../../content/research/sources.json";
 import changesData from "../../content/research/changes.json";
 import { LABELS } from "../trust/evidence";
