@@ -163,6 +163,16 @@ test("a reminder tap or Home note supersedes a queued lock screen on both platfo
   // A locked page still on screen stays hidden after the queued lock screen is dropped.
   assert.match(body(bridge, "func supersedeQueuedLock()"), /isHidden = covered \|\| \(HouseholdLock\.requiresUnlock\(view\.url\) && !session\.unlocked && enabled\)/);
 });
+test("Help (openEmergency) supersedes a queued lock screen on both platforms, as a reminder tap does", () => {
+  // Help pressed while a lock screen is queued: the queued lock.html must not replace emergency help or keep it hidden.
+  assert.match(body(plugin, "public void openEmergency("),
+    /supersedeQueuedLock\(\);\s*getBridge\(\)\.getWebView\(\)\.loadUrl\(getBridge\(\)\.getLocalUrl\(\) \+ "\/emergency\.html"\)/);
+  assert.match(body(bridge, "@objc func openEmergency("),
+    /self\.supersedeQueuedLock\(\)\s*webView\.load\(URLRequest\(url: bridge\.config\.appStartServerURL\.appendingPathComponent\("emergency\.html"\)\)\)/);
+  // The lock itself stays: superseding only drops the queued load, never unlocks the session.
+  assert.doesNotMatch(body(plugin, "private void supersedeQueuedLock()"), /session\.unlocked =|session\.unlock\(/);
+  assert.doesNotMatch(body(bridge, "func supersedeQueuedLock()"), /session\.unlocked =|session\.unlock\(/);
+});
 
 test("iOS: Back onto a spent lock screen keeps going back instead of bouncing forward", () => {
   const check = body(bridge, "func checkVisiblePage(");

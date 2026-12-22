@@ -25893,6 +25893,30 @@
         "The first hour",
         "Find official help"
       ]
+    },
+    {
+      "id": "CLM-9611",
+      "wording": "Continue where you left off",
+      "sources": ["mobile/www/index.html"],
+      "surfaces": ["mobile/www/index.html"],
+      "kind": "access",
+      "evidence": "Store app A6. mobile/www/course.js shows the card only when the website's saved course progress (COURSE_PROGRESS_KEY) has an unfinished session, passed to the app home as a session number. See mobile/tests/course-resume.test.mjs.",
+      "scope": "Store apps only, on the bundled home. Hidden in store builds until approved (APPROVED in mobile/www/course.js); test builds on the preview site show it.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The course resume card or the family course is removed from the app."
+    },
+    {
+      "id": "CLM-9612",
+      "wording": "Session N of 10",
+      "sources": ["mobile/www/course.js"],
+      "surfaces": ["mobile/www/index.html"],
+      "kind": "access",
+      "evidence": "Store app A6. N is replaced with the number of the session to resume (1 to 10), from lib/course/sessions.ts. See mobile/tests/course-resume.test.mjs.",
+      "scope": "Store apps only, under the course resume card. Hidden in store builds until approved, with CLM-9611.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The course no longer has 10 sessions, or the resume card is removed."
     }
   ]
 }
