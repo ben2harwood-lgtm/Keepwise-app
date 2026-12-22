@@ -645,7 +645,7 @@ function TrustedAdult() {
         <li>{"Keep the messages, but don't save, screenshot or forward any picture or video in them."} Don&apos;t delete them.</li>
         <li>Do not save, screenshot, copy, download, forward, or ask a child to resend a nude or sexual image of an under-18.</li>
         <li>Childline is free and private, any time: <strong>0800 1111</strong>. It won&apos;t show on a phone bill.</li>
-        <li>Report online child sexual abuse or grooming to <a href="https://www.ceop.police.uk/safety-centre/">CEOP</a> (part of the National Crime Agency).</li>
+        <li>Report online child sexual abuse or grooming to <a href="https://www.ceop.police.uk/ceop-reporting/">CEOP</a> (part of the National Crime Agency).</li>
       </ul>
     </>
   );
