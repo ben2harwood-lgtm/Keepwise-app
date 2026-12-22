@@ -19,9 +19,9 @@ function result(text: string) {
 
 describe("a message that threatens to share someone's pictures", () => {
   it("shows the /emergency sextortion routes, 999 first, word for word", () => {
-    expect(lines).toHaveLength(6);
+    expect(lines).toHaveLength(11);
     expect(lines[0]).toBe("If anyone is in immediate danger or someone is threatening violence, call 999 now.");
-    for (const line of lines) expect(emergency, line).toContain(line);
+    for (const line of lines.slice(0, 6)) expect(emergency, line).toContain(line);
     expect(words(routes)).toContain("Sextortion or blackmail in progress");
     expect(emergency).toContain("Sextortion or blackmail in progress");
     for (const href of ["tel:999", "tel:101", "https://www.ceop.police.uk/ceop-reporting/", "https://takeitdown.ncmec.org/",
@@ -42,5 +42,24 @@ describe("a message that threatens to share someone's pictures", () => {
     const { outcome, html } = result("Your parcel is waiting. Pay the £1.45 fee at royalmail-redelivery.top today.");
     expect(outcome.signals.map((s) => s.id)).not.toContain("image-threat");
     expect(html).not.toContain("data-sextortion-routes");
+  });
+});
+
+describe("the sextortion result splits by the age of the person pictured", () => {
+  const plain = words(routes);
+  it("puts 999 and 101 first for everyone, then the under-18 steps, then the adult route", () => {
+    const under = plain.indexOf("If the person pictured is under 18");
+    const adult = plain.indexOf("If you're 18 or over");
+    expect(plain.indexOf("call 999 now")).toBeLessThan(under);
+    expect(plain.indexOf("police on 101")).toBeLessThan(under);
+    expect(under).toBeLessThan(plain.indexOf("Tell a trusted adult"));
+    expect(plain.indexOf("Take It Down can help")).toBeLessThan(adult);
+    expect(adult).toBeLessThan(plain.indexOf("StopNCII"));
+  });
+  it("uses the adult route lines exactly as registered", async () => {
+    const { claims } = (await import("../../content/claims/register.json")).default as { claims: { id: string; wording: string }[] };
+    const adultLines = lines.slice(6);
+    const registered = ["004", "005", "006", "007", "008"].map((n) => claims.find((c) => c.id === `CLM-FOLLOWUP-${n}`)!.wording);
+    expect(adultLines).toEqual(registered);
   });
 });

@@ -622,6 +622,14 @@ export function SextortionRoutes() {
         <li><a href="https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/">Report Remove</a> (Childline + Internet Watch Foundation) can help under-18s remove a sexual image or video of themselves that is online.</li>
         <li><a href="https://takeitdown.ncmec.org/">Take It Down</a> can help the person pictured stop a sexual image or video spreading on platforms that take part, if they were under 18 when it was taken. That includes one they&apos;re worried will be shared.</li>
       </ul>
+      <h4 className={styles.h3} data-sextortion-adult>{"If you're 18 or over"}</h4>
+      <ul className={styles.report}>
+        <li>{"It is not your fault. Report it to the police: 999 if you're in immediate danger or threatened with violence, or 101 if not. Don't delete anything until you've told them. Screenshot the threats and any details they gave you, because blocking can hide the chat. Don't screenshot the sexual image or video. Then block them."}</li>
+        <li>{"Was anyone in the image or video under 18 when it was taken, or might they have been, even you? Never screenshot, save or forward it. If you already have it, in a message or on your device, ask the police straight away what to do with it, and don't keep it longer than they tell you to."}</li>
+        <li>{"If you have harmed yourself or might, call 999 now. If you're struggling to cope, call Samaritans free, any time, on 116 123."}</li>
+        <li>{"The Revenge Porn Helpline supports adults anywhere in the UK: 0345 6000 459, 10am to 4pm, Monday to Friday. It closes on bank holidays and for longer at Christmas, so check its website for holiday hours. Don't wait for it to open before you call the police."}</li>
+        <li>{"StopNCII can help stop an intimate image or video of you being shared on platforms that take part, even if it is only a threat so far. You need to already have a copy (don't ask the blackmailer for one), and to have been 18 or over when it was taken. If you were under 18 when it was taken, use Take It Down instead."}</li>
+      </ul>
     </>
   );
 }
