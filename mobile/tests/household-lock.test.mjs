@@ -190,3 +190,28 @@ test("a fresh unlock forgets time away, so resuming from the credential screen c
   assert.match(bridge, /self\.session\.unlock\(\)/);
   assert.doesNotMatch(bridge, /session\.unlocked = true/);
 });
+
+test("A4: householdUnlocked answers only a yes or no from the lock session, on both platforms", () => {
+  // Registered exactly once on iOS.
+  assert.equal(bridge.match(/CAPPluginMethod\(name: "householdUnlocked"/g)?.length, 1);
+  const android = body(plugin, "public void householdUnlocked(");
+  const ios = body(bridge, "@objc func householdUnlocked(");
+  // True only while the lock is in force and passed: a locked, switched-off or unavailable lock answers false.
+  assert.match(android, /response\.put\("unlocked", session\.unlocked && enabled\(\)\);\s*call\.resolve\(response\);/);
+  assert.match(ios, /call\.resolve\(\["unlocked": self\.session\.unlocked && self\.enabled\]\)/);
+  // Only the boolean: one key, no URL, page or setting data, and it never changes the session.
+  for (const method of [android, ios]) {
+    assert.equal(method.match(/"unlocked"/g)?.length, 1);
+    assert.doesNotMatch(method, /"(available|enabled|url|page|plan)"|session\.unlock\(|session\.unlocked =|pending/);
+  }
+  // Only the bundled pages or the KeepWise site may ask.
+  assert.match(android, /page\.startsWith\(getBridge\(\)\.getLocalUrl\(\) \+ "\/"\)[\s\S]*keepwise_site[\s\S]*call\.reject/);
+  assert.match(ios, /bundledPage \|\| \(site\.map \{ page\.absoluteString\.hasPrefix\(\$0 \+ "\/"\) \} \?\? false\)[\s\S]*call\.reject/);
+});
+
+test("a Home tap supersedes a queued lock screen on both platforms", () => {
+  assert.match(body(plugin, "public void openHome("),
+    /supersedeQueuedLock\(\);\s*getBridge\(\)\.getWebView\(\)\.loadUrl\(getBridge\(\)\.getLocalUrl\(\) \+ "\/index\.html"\)/);
+  assert.match(body(bridge, "@objc func openHome("),
+    /self\.supersedeQueuedLock\(\)\s*webView\.load\(URLRequest\(url: bridge\.config\.appStartServerURL\.appendingPathComponent\("index\.html"\)\)\)/);
+});
