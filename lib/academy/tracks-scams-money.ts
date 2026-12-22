@@ -35,7 +35,7 @@ export const L1_13_14: Activity[] = [{
     { kind: "choice", title: "A trickier one", lead: "A second message has the same offer. Starlight Cinema’s own site is starlight.example. Where does this link go?", cards: [{ from: "Message from a classmate (made up)", text: "it’s legit, I used it: https://starlight.example.tickets-now.example/student" }], options: [
       ok("To tickets-now.example; “starlight.example” is only a label", "Yes. Skip https:// and stop before /student. The name ends in tickets-now.example."),
       no("To starlight.example, because I can see it just after https://", "That’s what the link wants you to think. The owner is the name at the end, tickets-now.example."),
-      hmm("Search for the cinema and open its own site to look for the offer", "A good route. Try also saying who the first link belonged to: tickets-now.example, not the cinema."),
+      hmm("Search for the cinema and open its own site to look for the offer", "A good route. Try also saying who this link belongs to: tickets-now.example, not the cinema."),
     ] },
     { kind: "choice", title: "One that checks out", lead: "You know the cinema’s own site is starlight.example, because it’s printed on your last ticket. An email about cheap Mondays has a link in it. You’d like to go.", cards: [{ from: "Link in the email (made up)", text: "https://www.starlight.example/offers/mondays" }], options: [
       no("Leave it, because a link in a message is always a trick", "Lots of links are fine. Read this one from the end of the name. Does it match the site on your ticket?"),
