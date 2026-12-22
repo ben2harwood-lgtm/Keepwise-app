@@ -15,7 +15,9 @@ export const metadata: Metadata = {
 
 /** Changed 21 December 2026. Each line is registered word for word in content/claims/register.json. */
 const COPY = {
-  IMG_WARNING: "Do not save, screenshot, copy, download, forward, or ask a child to resend a nude or sexual image of an under-18.",
+  NEVER_SEEN: "You can report the threat even if you have never seen the image or video.",
+  NUDIFY: 'Including fake or AI-generated "nudify" images or videos.',
+  IMG_WARNING: "Do not save, screenshot, copy, download, forward, or ask a child to resend a nude or sexual image or video of an under-18.",
   REPORT_REMOVE: "(Childline + Internet Watch Foundation) can help under-18s remove a sexual image or video of themselves that is online.",
   TAKE_IT_DOWN: "can help the person pictured stop a sexual image or video spreading on platforms that take part, if they were under 18 when it was taken. That includes one they're worried will be shared.",
   GROOMING_WHO: "Someone contacting a child sexually, or pressuring them to move to a private or secret app. It could be a stranger, someone they know or someone their own age.",
@@ -25,6 +27,7 @@ const COPY = {
   SCAM_BANK: "Sent money, approved a payment, or shared a bank login, bank code or card details? Call your bank or card provider now on the number on your card or statement, even if nothing has left your account.",
   SCAM_RECEIVED: "Money arrived that you weren't expecting, and someone wants it passed on? Don't send it. Tell your bank now.",
   HARM_KINDS: "Bullying, fake accounts, or harmful material.",
+  CRISIS: "For urgent mental health help in England, Scotland or Wales, call 111 and choose the mental health option. In Northern Ireland, call Lifeline on 0808 808 8000.",
   FREE: "This page is free to read.",
   HACKED: "Hacked account? Use the service's own account recovery, from a device you trust. Report Harmful Content does not review hacked accounts.",
 } as const;
@@ -89,7 +92,7 @@ export default function EmergencyPage() {
             <article className="emergency-card">
               <h3>Sextortion or blackmail in progress</h3>
               <p>
-                Someone threatening to share a nude or intimate image unless paid.
+                Someone threatening to share a nude or intimate image or video unless paid.
               </p>
               <p>
                 <strong>
@@ -97,13 +100,11 @@ export default function EmergencyPage() {
                   violence, call 999 now.
                 </strong>{" "}
                 If there is no immediate danger, report the blackmail to police on
-                101 now. You can report the threat even if you have never seen the
-                image.
+                101 now. {COPY.NEVER_SEEN}
               </p>
               <p>
-                <strong>Stop all contact. Don&apos;t pay.</strong> Do not save,
-                screenshot, copy, download, forward, or ask a child to resend a
-                nude or sexual image of an under-18. Tell a trusted adult and
+                <strong>Stop all contact. Don&apos;t pay.</strong>{" "}
+                {COPY.IMG_WARNING} Tell a trusted adult and
                 use the routes below.
               </p>
               <p>
@@ -116,8 +117,8 @@ export default function EmergencyPage() {
             </article>
 
             <article className="emergency-card">
-              <h3>A nude or sexual image of an under-18 — shared or threatened</h3>
-              <p>Including fake or AI-generated &quot;nudify&quot; images.</p>
+              <h3>A nude or sexual image or video of an under-18 — shared or threatened</h3>
+              <p>{COPY.NUDIFY}</p>
               <p>
                 <strong>{COPY.IMG_WARNING}</strong>
               </p>
@@ -197,6 +198,7 @@ export default function EmergencyPage() {
                 mental health team. If you become unsure you can keep them from
                 harm, call 999.
               </p>
+              <p>{COPY.CRISIS}</p>
               <p>
                 <a href="https://www.childline.org.uk/">Childline</a> (under-19s):
                 0800 1111
