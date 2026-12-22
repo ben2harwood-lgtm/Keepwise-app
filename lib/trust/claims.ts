@@ -1,4 +1,4 @@
-import { claims } from "../../content/claims/register.json";
+import { claims } from "./claims-slim.generated.json";
 import { validDay } from "../../contracts/primitives";
 import { servedPath } from "../release";
 
@@ -7,7 +7,7 @@ function signedOff(claim: typeof claims[number]) {
   return claim.status === "approved" && claim.approvedBy === "Ben" &&
     validDay(claim.approvedOn) && claim.approvedOn <= today &&
     (!("endsOn" in claim) || (validDay(claim.endsOn) && claim.endsOn >= today)) &&
-    [claim.evidence, claim.scope, claim.owner, claim.withdrawWhen].every(s => s?.trim().length >= 3);
+    claim.complete;
 }
 
 // A register edit alone must never substitute new copy into the existing trust page.
@@ -17,6 +17,12 @@ export function trustPageClaim(id: string, wording: string) {
   return matches.length === 1 && signedOff(claim) &&
     claim.sources?.includes("app/trust/page.tsx") && claim.surfaces?.includes("/trust") &&
     claim.wording === wording;
+}
+
+// One register entry, signed off by Ben and in date. For lines whose claim lives outside the trust page source.
+export function claimSignedOff(id: string) {
+  const matches = claims.filter(c => c.id === id);
+  return matches.length === 1 && signedOff(matches[0]);
 }
 
 // /trust is already live. Its additions follow the narrower /about release gate.

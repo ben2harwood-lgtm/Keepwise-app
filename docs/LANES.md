@@ -73,6 +73,7 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 
 | PR / branch | Lane | Builder | Tier | What |
 | --- | --- | --- | --- | --- |
+| `astra/kw-research-fix-ai` (PR 358) | Research library | Codex | 2 | Final AI research fixes. Separate family suggestions from findings and keep the Guess relative increase unscaled. Pending Ben. |
 | `claude/kw-appcards` (PR 313) | KW-APPCARDS | Codex (repair) | 2 | Keep policy numbers in source comparisons and prevent dry confirmations from writing state |
 | `astra/kw-app-a1` | Team 13 Store apps | Codex | 1 | A1 bundled glass shell, local fonts and offline visual checks. Checker and charging stay closed. |
 | PR 321 (`claude/project-thread-4d1yly`) | S1 Auth / Team 13 Store apps | Codex | 2 | Round 1 repair. Reserve reviewer attempts atomically before comparing codes. Independent review required. |
@@ -104,6 +105,7 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 | `astra/kw-emergency-rule` | Coordination | Astra bridge (Codex) | 1 | Require editorial sign-off for emergency wording in the review rules and PR template |
 | `astra/kw-lr-table` | Team 8 Content | Astra | 1 | [Session 1 decision table and day-seven paper practice](content/course/decision-table.md#session-1--the-voice-and-the-ask). Independent callback review pending. No player changes. |
 | `astra/kw-child-routes` | Team 1 Gate and release / Team 11 Academy / Team 8 Content | Codex | 2 | Keep child-facing routes out of R0 and R1 builds and clarify the hold on recruiting children |
+| `claude/project-thread-wt0mfp` | Household / Sync / Gate and release | Codex | 2 | PR 352 repair round 1. Dashboard evidence, privacy, copy holds and release checks. |
 | `astra/kw-whats-changed` | Team 8 Content | Codex | 1 (brief), 2 review | Member corrections and next household task on the dashboard’s existing updates route. Read-only household plan, separate review before merge. |
 | `astra/kw-release-auth` | Team 1 Gate and release | Codex | 1 | Reject superseded release orders and require independent review evidence for sensitive wording |
 | `astra/kw-correction` | Team 10 Trust and sources | Codex | 2 | Withdraw the correction deadline pending a timed drill and report source check coverage and failures |
@@ -132,6 +134,7 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 | `claude/first-phone-check-promise-1` | Team 8 Content | Astra | 1 | Show what each free first-phone step can confirm and where there is no check |
 | `claude/first-phone-progress-key-1` | Team 8 Content / Team 3 Household | Astra | 2 | Separate first-phone ticks by child and platform, with migration and backup recovery |
 | `claude/project-thread-4d1yly` | Team 13 Store apps | Claude (Opus, cloud) | 2 | iPhone and Android apps: Capacitor shell, share-to-check, reminders, offline emergency page, CI builds |
+| `claude/kw-yearly-recheck` | Team 3 Household / Team 12 Notices and email | Claude | 2 | [Yearly re-check bundle](YEARLY-RECHECK.md), dark behind `KEEPWISE_YEARLY_RECHECK`: in-app card and optional opt-in email. Claims CLM-1700 to CLM-1715 pending Ben |
 | this PR | Coordination | Claude | 1 | Point this file at the new repo |
 | next | S4 / build thread | Claude | 2 | R0 free-site terms and privacy (old PR 25; Codex passed; waits for Ben's wording approval) |
 | next | Styling thread | Claude | 1 | Narrow-screen clipping fixes (old PR 23) |
@@ -147,6 +150,7 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 | `claude/project-thread-u8g203` | Team 9 Device checks | Claude (Opus, cloud) | 2 | Browser set-up check merged dark (PR 43). Now: privacy guard also lists images and scripts loaded in code (`new Image()`, `el.src =`, `setAttribute("src")`); `scripts/gate/privacy-guard.mjs` is Team 1's file, changed with the coordinator's OK because Team 1's thread has finished |
 | `claude/project-thread-u8g203` | Team 9 Device checks | Claude (Opus, cloud) | 2 | Browser set-up check (Cloudflare family filter test sites, "in this browser on this network"), home network check (home Wi-Fi vs mobile data) and a dated router walkthrough, as a dark capability at `/library/x/browser-check`; spike record in `docs/device-checks/` |
 | `claude/project-thread-dp8tcb` | Team 11 Programmes and academy | Claude (Opus, cloud) | 2 | Household programmes, then academy age tracks |
+| `claude/kw-ask1` | Family Plus round 3 (KW-ASK1) | Claude | 2 | Ask KeepWise, sourced answers only: dark behind `ASK_KEEPWISE`, stub provider only, `lib/ask/**`, `app/ask/**`, `tests/ask/**`, `tests-db/ask.test.ts`, `supabase/migrations/kw_ask.sql` (local stack only), one `/ask` line in `middleware.ts`. See [docs/ASK-KEEPWISE.md](ASK-KEEPWISE.md) |
 | `claude/kw-security-headers` | Team 1 Gate and release (red-team B1) | Claude | 2 | Security headers on public pages: CSP, HSTS, frame protection, nosniff, Referrer-Policy, Permissions-Policy in `next.config.mjs` |
 | `claude/kw-entitlement` | Team 2 Money, account and legal | Claude | 2 | Inert Family Plus entitlement helper (`lib/entitlement/**`), reading membership state without changing billing |
 | `claude/kw-advlib` | Team 11 Programmes and academy | Claude | 2 | [Advanced library](ADVANCED-LIBRARY.md): teens, AI at work and grandparent tracks, dark behind `ADVANCED_LIBRARY_PREVIEW`, claims CLM-1600 to CLM-1635 pending Ben |

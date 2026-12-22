@@ -6,6 +6,8 @@
  * its guidance changes (its version goes up), so the plan keeps itself current. Copy rules: calm, specific,
  * no "safe", "protected" or "guarantee", no claims about what an app is suitable for at an age.
  */
+import { validDay } from "../../contracts/primitives";
+import { approved } from "./copy";
 import type { ProgrammeId } from "../programmes/catalogue";
 import { getCorrections, type Correction } from "../trust/corrections";
 import { ACCOUNTS, AI_TOOLS, APPS, CONSOLES, DEVICES, PHONES, isMobile, type AccountId } from "./catalogue";
@@ -75,6 +77,25 @@ const ACCOUNT_STEPS: Record<Exclude<AccountId, "none" | "unsure">, string[]> = {
   ],
 };
 
+/** Source dates must come from the editor. No date is inferred from the build or review. */
+type Provider = Exclude<AccountId, "none" | "unsure">;
+export const twoStepSources: Record<Provider, { href: string; checkedOn?: string; steps: string[] }> = {
+  apple: {
+    href: "https://support.apple.com/guide/iphone/use-two-factor-authentication-iphd709a3c46/ios",
+    steps: ["On your iPhone or iPad, open Settings, tap your name, then Sign-In & Security.",
+      "Check Two-Factor Authentication says On.", "If it doesn’t, turn it on and follow the steps.",
+      "Make sure the trusted phone number is one that is still in use."],
+  },
+  google: {
+    href: "https://support.google.com/accounts/answer/185839?hl=en",
+    steps: ["Open Security & sign-in.", "Under How you sign in to Google, choose 2-Step Verification and follow the prompts."],
+  },
+  microsoft: {
+    href: "https://support.microsoft.com/en-us/accounts-billing/security/how-to-use-two-step-verification-with-your-microsoft-account",
+    steps: ["Open Security, then Manage how I sign in.", "Under Additional security, choose Two-step verification and follow the prompts."],
+  },
+};
+
 export const AGREEMENT_DAYS = 30;
 
 const PRACTICE_TITLE = "We practised the callback together";
@@ -115,6 +136,17 @@ function personActions(map: HouseholdMap, person: Person, viewer?: PersonId | nu
     why: "If a phone is lost or an account is taken over, the recovery phone and email are how you get it back.",
     steps: ACCOUNT_STEPS[person.account],
     answer: { person: person.id, field: "recovery" },
+  });
+
+  // Grown-ups only: a child's account is usually managed through the family's own controls, which the phone check covers.
+  // Keeping it to adults also keeps the largest household's marks inside the slice limit.
+  const source = person.account !== "unsure" && person.account !== "none" ? twoStepSources[person.account] : null;
+  if (person.role !== "child" && source && validDay(source.checkedOn) && approved("provider")) actions.push({
+    key: `twostep:${person.id}`, v: 1, pillar: "setup", people, weight: you ? 63 : 59, review: 365, minutes: 5,
+    title: `Turn on two-step sign-in for ${their} ${ACCOUNTS[person.account]}`,
+    why: "A second step makes it harder to sign in with a stolen password.",
+    steps: source.steps,
+    link: { href: source.href, label: `Provider instructions · Source checked ${source.checkedOn}` },
   });
 
   if (person.apps.includes("banking")) actions.push({
@@ -303,7 +335,9 @@ function householdActions(map: HouseholdMap): Action[] {
 const own = (record: object, key: string | undefined) => key !== undefined && Object.prototype.hasOwnProperty.call(record, key);
 
 export function actionName(map: HouseholdMap, key: string, live?: ReadonlyMap<string, string>, viewer?: PersonId | null): string | null {
-  const current = live?.get(key);
+  // History never encoded the original provider or tablet model.
+  if (key.startsWith("twostep:") && (!approved("provider") || !live?.has(key))) return null;
+  const current = /^(twostep|tablet):/.test(key) ? undefined : live?.get(key);
   if (current) return current;
   // Only the fixed grammar: a household kind, "<kind>:<person>" or "app:<person>:<app>" (isActionKey rejects the rest).
   if (!isActionKey(key)) return null;
@@ -324,6 +358,7 @@ export function actionName(map: HouseholdMap, key: string, live?: ReadonlyMap<st
     checks: you ? "Choose who you would check with" : `Choose who ${who} checks with`,
     account: `Note which account ${whose} devices sign in with`,
     recovery: `Check how ${who} would get back into ${you ? "your" : "their"} main account`,
+    twostep: `Turn on two-step sign-in for ${whose} main account`,
     bank: you ? "Set your bank-call rule" : `Agree the bank-call rule with ${who}`,
     practised: PRACTICE_TITLE,
     calls: you ? "Get ready for calls that claim to be family" : `Talk ${who} through calls that claim to be family`,
@@ -351,6 +386,12 @@ export function allActions(map: HouseholdMap, viewer?: PersonId | null): Action[
 /** The page a link points at, without any #section or ?query. */
 const pageOf = (href: string) => href.split(/[?#]/)[0];
 
+export function withdrawnGuide(href: string, today: string, corrections: readonly Correction[] = getCorrections()) {
+  const latest = corrections.filter(c => c.page === pageOf(href) && c.fixedOn <= today)
+    .sort((a, b) => b.fixedOn.localeCompare(a.fixedOn))[0];
+  return latest?.action === "withdrawn" ? latest : undefined;
+}
+
 /**
  * `actions` is for tests that need a newer guidance version than the live one; `corrections` is the public
  * correction log (newest first), so a done action whose guide was corrected since comes back as "updated".
@@ -360,12 +401,7 @@ export function buildPlan(map: HouseholdMap, today: string, actions = allActions
     action.link ? corrections.find((c) => c.page === pageOf(action.link!.href) && c.fixedOn > doneOn && c.fixedOn <= today) : undefined;
   // A withdrawn guide is flagged on every action that links to it, done or not, so nobody is sent to it.
   // Decided by the latest entry for that page: a guide restored by a later correction is no longer withdrawn.
-  const withdrawnFor = (action: Action) => {
-    if (!action.link) return undefined;
-    const latest = corrections.filter((c) => c.page === pageOf(action.link!.href) && c.fixedOn <= today)
-      .sort((a, b) => b.fixedOn.localeCompare(a.fixedOn))[0];
-    return latest?.action === "withdrawn" ? latest : undefined;
-  };
+  const withdrawnFor = (action: Action) => action.link && withdrawnGuide(action.link.href, today, corrections);
   const note = (fix: Correction | undefined) => fix && { correction: { id: fix.id, title: fix.title, action: fix.action, what: fix.what, fixedOn: fix.fixedOn } };
   const planned = actions.map((action): PlannedAction => {
     const mark = readMark(map.marks[action.key]);
@@ -396,7 +432,7 @@ export function buildPlan(map: HouseholdMap, today: string, actions = allActions
     return { ...action, status: "open", ...withdrawn };
   }
   const due = (action: PlannedAction) => action.status === "open" || action.status === "recheck" || action.status === "updated";
-  const rank = (action: PlannedAction) => action.weight + (action.status === "open" ? 0 : 3);
+  const rank = (action: PlannedAction) => action.weight + (action.status === "open" ? 0 : 100);
   // One action of each kind first (a code word, a pact, an app check...), so the week isn’t three of the same.
   const ranked = planned.filter(due).sort((a, b) => rank(b) - rank(a));
   const kind = (a: Action) => a.key.split(":")[0];
@@ -433,4 +469,14 @@ export function bandsToConfirm(map: HouseholdMap, today: string): Person[] {
 /** Actions due another look: past their review date, or their guidance changed since they were done. */
 export function rechecks(plan: Plan): PlannedAction[] {
   return plan.actions.filter((a) => a.status === "recheck" || a.status === "updated");
+}
+
+/** The next scheduled event, even when the weekly list is empty. */
+export function nextReview(map: HouseholdMap, plan: Plan, today: string) {
+  const check = checkInState(map, today);
+  const dates = [check.dueOn, ...map.people.flatMap(p => p.bandOn ? [addDays(p.bandOn, BAND_DAYS)] : [])];
+  const reviewDue = dates.some(date => date <= today);
+  const deferred = plan.actions.filter(a => a.status === "later");
+  const returns = plan.actions.flatMap(a => a.laterUntil ?? (a.status === "done" && a.reviewOn ? a.reviewOn : []));
+  return { reviewDue, deferred: deferred.length, next: [...dates, ...returns].sort()[0] };
 }

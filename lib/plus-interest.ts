@@ -1,5 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { claims } from "../content/claims/register.json";
+import { claims } from "./trust/claims-slim.generated.json";
 import { getDb } from "./db";
 import { validDay } from "../contracts/primitives";
 import { gbpPence, plans } from "./pricing";
