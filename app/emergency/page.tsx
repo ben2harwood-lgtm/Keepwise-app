@@ -27,6 +27,7 @@ const COPY = {
   SCAM_BANK: "Sent money, approved a payment, or shared a bank login, bank code or card details? Call your bank or card provider now on the number on your card or statement, even if nothing has left your account.",
   SCAM_RECEIVED: "Money arrived that you weren't expecting, and someone wants it passed on? Don't send it. Tell your bank now.",
   HARM_KINDS: "Bullying, fake accounts, or harmful material.",
+  SHOUT: "text SHOUT to 85258",
   CRISIS: "For urgent mental health help in England, Scotland or Wales, call 111 and choose the mental health option. In Northern Ireland, call Lifeline on 0808 808 8000.",
   FREE: "This page is free to read.",
   SUPPORT: "If anyone has harmed themselves or might, call 999 now. If you or your child are struggling to cope, call Samaritans free, any time, on 116 123.",
@@ -75,8 +76,10 @@ const ADULT_LINKS: Record<string, string> = {
 
 /** One of the lines above, word for word, with its phone numbers and official sites made tappable. */
 function Tappable({ line }: { line: string }) {
-  return line.split(/(999|101|116 123|0345 6000 459|check its website|StopNCII|Take It Down)/).map((part, i) => {
+  return line.split(/\b(999|101|111|116 123|0345 6000 459|0808 808 8000|85258|check its website|StopNCII|Take It Down)\b/).map((part, i) => {
     if (i % 2 === 0) return part;
+    // Shout only takes texts, so its number opens a text and never a call.
+    if (part === "85258") return <a key={i} className={styles.tel} href="sms:85258?body=SHOUT">{part}</a>;
     return ADULT_LINKS[part] ? <a key={i} href={ADULT_LINKS[part]}>{part}</a> : <Tel key={i} n={part} />;
   });
 }
@@ -267,13 +270,13 @@ export default function EmergencyPage() {
                 mental health team. If you become unsure you can keep them from
                 harm, call <Tel n="999" />.
               </p>
-              <p>{COPY.CRISIS}</p>
+              <p><Tappable line={COPY.CRISIS} /></p>
               <p>
                 <a href="https://www.childline.org.uk/">Childline</a> (under-19s):{" "}
                 <Tel n="0800 1111" />
               </p>
               <p>
-                Shout (24/7 text): <strong>text SHOUT to 85258</strong>
+                Shout (24/7 text): <strong><Tappable line={COPY.SHOUT} /></strong>
               </p>
               <p>Samaritans (anyone, 24/7): <Tel n="116 123" /></p>
             </article>
