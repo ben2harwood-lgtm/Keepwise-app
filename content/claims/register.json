@@ -10683,13 +10683,24 @@
       "sources": [
         "lib/academy/tracks-scams-money.ts"
       ],
-      "surfaces": [
-        "/library/academy/13-14",
-        "/library/academy/15-16"
-      ],
+      "surfaces": ["/library/academy/13-14"],
       "kind": "sources",
       "evidence": "SRC-04-URI: IETF RFC 3986 section 3.2 (https://www.rfc-editor.org/rfc/rfc3986.html#section-3.2), source record content/sources/04/SRC-04-URI.json consulted 27 Nov 2026. Simplified for teens: the host is the part after // and before the next /.",
-      "scope": "Link and QR activities for ages 13-14 and 15-16. The made-up .example addresses use a simple host and path.",
+      "scope": "Link and QR activities for ages 13-14 and 15-16. The made-up .example addresses use a simple host and path. This entry: ages 13-14.",
+      "owner": "KW-EDU-L1",
+      "status": "pending-ben",
+      "withdrawWhen": "The source page changes, a route or number changes, or the wording changes."
+    },
+    {
+      "id": "CLM-398-002",
+      "wording": "Skip https:// or http:// if it’s at the start. In these examples, the site’s name runs up to the next “/”.",
+      "sources": [
+        "lib/academy/tracks-scams-money.ts"
+      ],
+      "surfaces": ["/library/academy/15-16"],
+      "kind": "sources",
+      "evidence": "SRC-04-URI: IETF RFC 3986 section 3.2 (https://www.rfc-editor.org/rfc/rfc3986.html#section-3.2), source record content/sources/04/SRC-04-URI.json consulted 27 Nov 2026. Simplified for teens: the host is the part after // and before the next /.",
+      "scope": "Link and QR activities for ages 13-14 and 15-16. The made-up .example addresses use a simple host and path. This entry: ages 15-16.",
       "owner": "KW-EDU-L1",
       "status": "pending-ben",
       "withdrawWhen": "The source page changes, a route or number changes, or the wording changes."
@@ -10748,13 +10759,24 @@
       "sources": [
         "lib/academy/tracks-scams-money.ts"
       ],
-      "surfaces": [
-        "/library/academy/17-18",
-        "/library/academy/adults"
-      ],
+      "surfaces": ["/library/academy/17-18"],
       "kind": "sources",
       "evidence": "GOV.UK Stop Think Fraud, Protecting your business, payment diversion fraud (https://stopthinkfraud.campaign.gov.uk/protecting-your-business/), read 18 Dec 2026: requests to change bank details are a warning sign. Source record content/sources/11/SRC-11-INVOICE.json consulted 27 Nov 2026.",
-      "scope": "Changed payment details activities, ages 17-18 and adults. No statistic.",
+      "scope": "Changed payment details activities, ages 17-18 and adults. No statistic. This entry: ages 17-18.",
+      "owner": "KW-EDU-L1",
+      "status": "pending-ben",
+      "withdrawWhen": "The source page changes, a route or number changes, or the wording changes."
+    },
+    {
+      "id": "CLM-398-003",
+      "wording": "A change to where money goes is a new request, even when it arrives in an old email thread.",
+      "sources": [
+        "lib/academy/tracks-scams-money.ts"
+      ],
+      "surfaces": ["/library/academy/adults"],
+      "kind": "sources",
+      "evidence": "GOV.UK Stop Think Fraud, Protecting your business, payment diversion fraud (https://stopthinkfraud.campaign.gov.uk/protecting-your-business/), read 18 Dec 2026: requests to change bank details are a warning sign. Source record content/sources/11/SRC-11-INVOICE.json consulted 27 Nov 2026.",
+      "scope": "Changed payment details activities, ages 17-18 and adults. No statistic. This entry: adults.",
       "owner": "KW-EDU-L1",
       "status": "pending-ben",
       "withdrawWhen": "The source page changes, a route or number changes, or the wording changes."
@@ -10765,13 +10787,24 @@
       "sources": [
         "lib/academy/tracks-scams-money.ts"
       ],
-      "surfaces": [
-        "/library/academy/17-18",
-        "/library/academy/adults"
-      ],
+      "surfaces": ["/library/academy/17-18"],
       "kind": "sources",
       "evidence": "Same page as above, read 18 Dec 2026: 'confirm both old and new account details using a known phone number, not one provided in the message'.",
-      "scope": "Changed payment details activities, ages 17-18 and adults. No statistic.",
+      "scope": "Changed payment details activities, ages 17-18 and adults. No statistic. This entry: ages 17-18.",
+      "owner": "KW-EDU-L1",
+      "status": "pending-ben",
+      "withdrawWhen": "The source page changes, a route or number changes, or the wording changes."
+    },
+    {
+      "id": "CLM-398-004",
+      "wording": "Check it using a phone number you already had, not one from the message.",
+      "sources": [
+        "lib/academy/tracks-scams-money.ts"
+      ],
+      "surfaces": ["/library/academy/adults"],
+      "kind": "sources",
+      "evidence": "Same page as above, read 18 Dec 2026: 'confirm both old and new account details using a known phone number, not one provided in the message'.",
+      "scope": "Changed payment details activities, ages 17-18 and adults. No statistic. This entry: adults.",
       "owner": "KW-EDU-L1",
       "status": "pending-ben",
       "withdrawWhen": "The source page changes, a route or number changes, or the wording changes."
@@ -10956,13 +10989,24 @@
       "sources": [
         "lib/academy/tracks-scams-money.ts"
       ],
-      "surfaces": [
-        "/library/academy/17-18",
-        "/library/academy/adults"
-      ],
+      "surfaces": ["/library/academy/17-18"],
       "kind": "sources",
       "evidence": "/first-hour step 2, last checked 6 Dec 2026 (Stop Scams UK, Report Fraud). Hedged with 'may'. GOV.UK Stop Think Fraud reporting page: tell your bank (SRC-11-BANK, consulted 27 Nov 2026).",
-      "scope": "Recovery and changed-payment activities; UK only; no promise of an outcome. No statistic.",
+      "scope": "Recovery and changed-payment activities; UK only; no promise of an outcome. No statistic. This entry: ages 17-18.",
+      "owner": "KW-EDU-L1",
+      "status": "pending-ben",
+      "withdrawWhen": "The source page changes, a route or number changes, or the wording changes."
+    },
+    {
+      "id": "CLM-398-005",
+      "wording": "The sooner your bank knows, the more it may be able to do.",
+      "sources": [
+        "lib/academy/tracks-scams-money.ts"
+      ],
+      "surfaces": ["/library/academy/adults"],
+      "kind": "sources",
+      "evidence": "/first-hour step 2, last checked 6 Dec 2026 (Stop Scams UK, Report Fraud). Hedged with 'may'. GOV.UK Stop Think Fraud reporting page: tell your bank (SRC-11-BANK, consulted 27 Nov 2026).",
+      "scope": "Recovery and changed-payment activities; UK only; no promise of an outcome. No statistic. This entry: adults.",
       "owner": "KW-EDU-L1",
       "status": "pending-ben",
       "withdrawWhen": "The source page changes, a route or number changes, or the wording changes."
