@@ -1,7 +1,7 @@
 import { claims } from "../trust/claims-slim.generated.json";
 import { validDay } from "../../contracts/primitives";
 import { isPreviewSite } from "../preview";
-import { canApprove } from "../trust/approver.mjs";
+import { canApprove, inDate } from "../trust/approver.mjs";
 
 /**
  * What an adult must be told before the app may open a plan offline: beside "Sign out everywhere" on /account and in
@@ -25,10 +25,9 @@ export type OfflinePlanCopy = Partial<Record<keyof typeof OFFLINE_PLAN_COPY, str
 function signedOff(id: string, wording: string, by: (approvedBy: unknown) => boolean = (name) => name === "Ben") {
   const today = new Date().toISOString().slice(0, 10);
   const matches = claims.filter(c => c.id === id);
-  const claim = matches[0] as (typeof claims)[number] & { approvedBy?: string; approvedOn?: string; endsOn?: string };
+  const claim = matches[0] as (typeof claims)[number] & { approvedBy?: string; approvedOn?: string };
   return matches.length === 1 && claim.status === "approved" && by(claim.approvedBy) &&
-    validDay(claim.approvedOn) && claim.approvedOn <= today &&
-    (!("endsOn" in claim) || (validDay(claim.endsOn) && claim.endsOn >= today)) && claim.wording === wording;
+    validDay(claim.approvedOn) && claim.approvedOn <= today && inDate(claim, today) && claim.wording === wording;
 }
 
 export const offlineNoticeApproved = () => Object.values(OFFLINE_NOTICE).every(({ id, wording }) => signedOff(id, wording));

@@ -11,7 +11,9 @@
  *     PASSED: D1.1-D1.3, D1.5
  *     FAILED: D1.4
  *     NOT CHECKED: D1.6
- * Only a line under PASSED, and under neither of the others, has passed. A Claude review never counts as Astra's.
+ * Only a line under PASSED, and under neither of the others, has passed. PASSED holds numbers only, a list ends at an empty
+ * line, and an empty list says "none". The text sent has "### Page D1: /guides", then "[D1.1] the exact words". Every original
+ * file, and every job in it with verdicts, needs a record. A Claude review never counts as Astra's.
  *
  * docs/astra/<name>.json ties those line numbers to claims. Each entry fixes the claim's id, pages, scope and exact words in
  * order, so a pass can't be used for another plan, page or age. Any change to them needs a new check.
@@ -26,7 +28,7 @@
  * This check can't open that message, so the record means "Astra's review, copied and compared by <name>".
  *
  * A failed line blocks every approved claim with those words, whoever approved it, until a later answer that names the
- * earlier file under "replaces" passes them. Ben can also overrule it: "benOverrules": ["docs/astra/<name>.json"].
+ * earlier file under "replaces" passes them. Ben can also overrule it, for a claim Ben approves: "benOverrules": ["docs/astra/<name>.json"].
  * Nothing in docs/astra/ may be edited or removed once merged: node scripts/astra-approval.mjs --base HEAD^1
  */
 import { execFileSync } from "node:child_process";
@@ -46,8 +48,8 @@ const ASTRA_FIRST = "2026-12-23";
 
 /** To change what Ben reads, change this list. It errs towards Ben. It can't judge meaning, so people must too. */
 export const BEN_READS = [
-  { why: "emergency wording", words: /\b(?:999|112|101|111|159|116 ?123|0800|0808|nine nine nine|emergenc\w*|ambulance|police|childline|samaritans|shout|nspcc|ceop|stop it now|report remove|report fraud|helplines?|crisis|in danger|immediate (?:danger|harm)|happening now|first hour|not breathing|difficulty breathing|(?:struggling|trouble) (?:to )?breath\w*|unconscious|poison\w*|a ?& ?e|silent solution|(?:press|dial|tap)\b[^.\n]{0,20}\b55|missing (?:child(?:ren)?|person|teen\w*)|(?:child|son|daughter|teen\w*)\b[^.\n]{0,20}\bmissing|report\w*\b[^.\n]{0,40}\bmissing)\b/i },
-  { why: "child-safety wording", words: /\b(?:abus\w*|groom\w*|sextort\w*|blackmail\w*|nudes?|naked|sexual\w*|sext\w*|intimate|porn\w*|nudif\w*|suicid\w*|self\W*harm\w*|hurt(?:ing)? (?:yourself|themselves|himself|herself)|harm (?:young people|children|a child|your child)|end (?:your|their|my) life|undress\w*|indecent\w*|(?:not|isn.?t) (?:your|their|the child.?s) fault|(?:not|won.?t be) in trouble|done nothing wrong|meet(?:ing)? (?:them|up)|(?:private|sexy|fake) (?:pictures?|photos?|videos?|images?)|more (?:pictures?|photos?|images?)|adult you trust|trusted adult|overdos\w*|kill\w*|violen\w*|threat\w*|exploit\w*|radicali\w*|safeguard\w*|(?:cyber)?bull(?:y|ies|ied|ying)|predator\w*|traffick\w*|weapons?|eating disorder\w*|strangers?|unsafe|harass\w*|coerc\w*|secret (?:chats?|friend\w*|messages?|conversations?)|(?:keep|kept|keeping)\b[^.\n]{0,60}\b(?:secret|between (?:us|you)))\b/i,
+  { why: "emergency wording", words: /\b(?:999|112|101|111|159|116 ?123|0800|0808|nine nine nine|emergenc\w*|ambulance|police|childline|samaritans|shout|nspcc|ceop|stop it now|report remove|report fraud|helplines?|crisis|in danger|immediate (?:danger|harm)|happening now|first hour|not breathing|difficulty breathing|(?:struggling|trouble) (?:to )?breath\w*|unconscious|poison\w*|a ?& ?e|(?:go|get|take \w+) (?:straight |back )?to (?:the |a )?hospital|silent solution|(?:5|five) twice|(?:press|dial|tap)\b[^.\n]{0,20}\b55|missing (?:child(?:ren)?|person|teen\w*)|(?:child|son|daughter|teen\w*)\b[^.\n]{0,20}\bmissing|report\w*\b[^.\n]{0,40}\bmissing)\b/i },
+  { why: "child-safety wording", words: /\b(?:abus\w*|groom\w*|sextort\w*|blackmail\w*|nudes?|naked|sexual\w*|sext\w*|intimate|porn\w*|nudif\w*|suicid\w*|self\W*harm\w*|hurt(?:ing)? (?:yourself|themselves|himself|herself)|harm (?:young people|children|a child|your child)|end (?:your|their|my) life|undress\w*|indecent\w*|(?:not|isn.?t) (?:your|their|the child.?s) fault|(?:not|won.?t be) in trouble|done nothing wrong|meet(?:ing)? (?:them|up)|(?:private|sexy|fake) (?:pictures?|photos?|videos?|images?)|more (?:pictures?|photos?|images?)|adult you trust|trusted adult|overdos\w*|kill\w*|violen\w*|threat\w*|exploit\w*|radicali\w*|safeguard\w*|(?:cyber)?bull(?:y|ies|ied|ying)|predator\w*|traffick\w*|weapons?|eating disorder\w*|strangers?|unsafe|harass\w*|coerc\w*|private from|secret (?:chats?|friend\w*|messages?|conversations?)|(?:keep|kept|keeping)\b[^.\n]{0,60}\b(?:secret|between (?:us|you)))\b/i,
     // Guides and scripts on these subjects, whatever words a line uses.
     places: /(?:^|\/)(?:ai-)?(?:nudify|deepfake|sextortion|sexting|grooming|self-harm|cyberbullying|disclosure|pornography|radicalisation|doxxing)[\w-]*(?:\.\w+|\/|$|[?#])/i },
   { why: "wording about Ben", words: /\b(?:ben|founder|director)\b/i, places: /(?:^|\/)(?:about|trust\/people)\b/i },
@@ -59,8 +61,11 @@ export const BEN_READS = [
 
 /** Without invisible characters and odd spaces, which would hide a word or make identical lines look different. */
 const clean = (text) => String(text ?? "").normalize("NFKC").replace(/[\u00ad\u200b-\u200f\u2060\ufeff]/g, "").replace(/\s+/g, " ").trim();
-/** Also as a page would show it, so "9&#57;9" reads as 999. */
-const shown = (text) => clean(String(text ?? "").replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&#x([\da-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16))).replace(/&amp;/g, "&").replace(/&(?:nbsp|ensp|emsp|thinsp);/g, " ").replace(/&(?:zwnj|zwj|shy);/g, ""));
+const ENTITIES = { quot: "\"", apos: "'", lsquo: "\u2018", rsquo: "\u2019", ldquo: "\u201c", rdquo: "\u201d", ndash: "\u2013", mdash: "\u2014", hellip: "\u2026", pound: "\u00a3", nbsp: " ", ensp: " ", emsp: " ", thinsp: " ", zwnj: "", zwj: "", shy: "", lt: "<", gt: ">", amp: "&" };
+/** As a page shows it: no tags, and "9&#57;9" reads as 999. */
+const rendered = (text) => String(text ?? "").replace(/<(?:br|\/?p|\/?li|\/?h\d)\b[^>]*>/gi, " ").replace(/<\/?[a-z][^>]*>/gi, "")
+  .replace(/&(?:#(\d+)|#x([\da-f]+)|([a-z]+));/gi, (all, n, hex, name) => name ? ENTITIES[name] ?? all : String.fromCodePoint(n ? +n : parseInt(hex, 16)));
+const shown = (text) => clean(rendered(text));
 const letters = (text) => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
 
 /** Why Ben must read this claim, or null. */
@@ -73,13 +78,13 @@ export function benReads(claim) {
   return rule ? `it is ${rule.why}` : null;
 }
 
-const sentences = (text) => text.split(/(?<=[.?!:])\s+/);
+const sentences = (text) => text.split(/(?<=[.?!])\s+/);
 /** Whether the text is the whole line, or whole sentences of it in order. Part of a sentence can mean something else. */
 function within(line, text, same = (value) => value) {
   const [all, part] = [sentences(line).map(same), sentences(text).map(same)];
   return same(line) === same(text) || all.some((_, i) => part.every((one, j) => one && one === all[i + j]));
 }
-/** The words as sent, with only line breaks and spacing evened out. Nothing else about them may differ for a pass. */
+/** With only line breaks and spacing evened out. For a pass, nothing else may differ between what was sent and what a page shows. */
 const spaced = (text) => String(text).replace(/\s+/g, " ").trim();
 const sameList = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
@@ -91,43 +96,54 @@ function run(text) {
   return to ? Array.from({ length: to - from + 1 }, (_, i) => `${prefix}${+from + i}`) : [`${prefix}${from}${letter}`];
 }
 
-/** Line numbers under each verdict in Astra's own answer. The PASSED list must be numbers only. Anything else is a problem. */
+/**
+ * Line numbers under each verdict in one job of Astra's answer, or null when it has no lists. A list ends at an empty line.
+ * PASSED may hold only numbers. Every number under the other two counts, even inside a remark. What can't be read for certain is
+ * a problem, because a failure lost here would look like a pass.
+ */
 function verdicts(answer) {
+  const lists = {};
   const found = { passed: new Set(), failed: new Set(), "not checked": new Set(), unclear: [] };
-  const seen = new Set();
+  const anyRun = () => new RegExp(`\\b${ID}(?:\\s*(?:-|\u2013|to)\\s*(?:${ID}|\\d+))?(?![\\w-])`, "g");
   let label = null;
-  const take = (list) => {
-    const bare = list.replace(/\([^()]*\)/g, " ").replace(/[*_`|]/g, " ").trim().replace(/^[-:]\s*/, "").replace(/[.;,\s]+$/, "");
-    if (!bare || /^none$/i.test(bare)) return;
-    const runs = label === "passed" ? bare.split(/\s*[,;]\s*(?:and\s+)?/)
-      // Finding numbers such as J01-3 aren't lines.
-      : bare.replace(/\bJ\d+-\d+\b/g, " ").match(new RegExp(`\\b${ID}(?:\\s*(?:-|\u2013|to)\\s*(?:${ID}|\\d+))?`, "g")) ?? [bare];
-    for (const one of runs) {
-      const items = run(one.trim());
-      if (items) for (const item of items) found[label].add(item);
-      else found.unclear.push(one);
-    }
-  };
-  for (const line of answer.split("\n")) {
-    const [, start, rest] = /^[\s>*_`#|-]*(PASSED|FAILED|NOT CHECKED)\b[*_`]*(.*)$/.exec(line) ?? [];
+  let ended = false;
+  for (const raw of answer.split(/\r?\n/)) {
+    const line = raw.replace(/[*_`]/g, "").replace(/^[\s>|#-]+/, "").trim();
+    const [, start, rest] = /^(PASSED|FAILED|NOT CHECKED)(?:\s*\(\d+\))?\s*(?::\s*(.*))?$/.exec(line) ?? [];
     if (start) {
       label = start.toLowerCase();
-      seen.add(label);
-      take(rest);
-    } else if (label && new RegExp(`^[\\s>*_\`|-]*${ID}\\b`).test(line)) take(line.replace(/^[\s>|*-]+/, ""));
-    else if (line.trim()) label = null;
+      ended = false;
+      if (label in lists) found.unclear.push(`a second ${start} list`);
+      lists[label] = rest ?? "";
+    } else if (/^#/.test(raw) || /^[A-Z][A-Z ]{3,}\b/.test(line)) label = null;
+    else if (label && !line) ended = Boolean(lists[label]);
+    else if (label && !ended) lists[label] += ` ${line.replace(/^\d+[.)]\s+/, "")}`;
+    else if (label && anyRun().test(line)) found.unclear.push(line);
   }
-  if (seen.size !== 3) found.unclear.push("it must have a PASSED, a FAILED and a NOT CHECKED list");
+  if (!Object.keys(lists).length) return null;
+  for (const name of ["passed", "failed", "not checked"]) {
+    if (!(name in lists)) { found.unclear.push(`it has no ${name.toUpperCase()} list`); continue; }
+    const list = lists[name].replace(/\bJ\d+-\d+\b/g, " ").trim().replace(/[.,;]$/, ""); // Finding numbers aren't lines.
+    if (/^none$/i.test(list)) continue;
+    const runs = name === "passed" ? list.split(/\s*[,;]\s*/) : list.match(anyRun()) ?? [];
+    let left = name === "passed" ? "" : list.replace(anyRun(), " ");
+    for (let before = ""; before !== left;) [before, left] = [left, left.replace(/\([^()]*\)/g, " ")];
+    if (!runs.length || /[\d()]/.test(left)) found.unclear.push(`${name.toUpperCase()}: ${list}`);
+    for (const one of runs) {
+      const items = run(one.trim());
+      if (items) for (const item of items) found[name].add(item);
+      else found.unclear.push(one);
+    }
+  }
   return found;
 }
 
-/** Only this job's part of a file that holds several, because each job numbers its own lines. */
-function jobPart(text, job) {
-  if (job === undefined) return text;
-  const lines = text.split("\n");
+/** A file cut into its jobs, because each job numbers its own lines. A file with no "Job" headings is one part. */
+function jobsIn(text) {
+  const lines = text.split(/\r?\n/);
   const starts = lines.flatMap((line, i) => /^#{1,2} job \d+\b/i.test(line) ? [i] : []);
-  const mine = starts.filter((i) => new RegExp(`^#{1,2} job ${Number(job)}\\b`, "i").test(lines[i]));
-  return mine.length === 1 ? lines.slice(mine[0], starts.find((i) => i > mine[0])).join("\n") : "";
+  if (!starts.length) return [{ job: undefined, text }];
+  return starts.map((from, i) => ({ job: Number(/\d+/.exec(lines[from])[0]), text: lines.slice(from, starts[i + 1]).join("\n") }));
 }
 
 /** One record, with what Astra's answer says about each line that was sent. */
@@ -149,19 +165,18 @@ function read(root, path) {
     if (!ORIGINAL.test(file ?? "") || !existsSync(join(root, file))) { need(false, `must name the original "${label}" file in ${DIR}/originals/`); return ""; }
     const bytes = readFileSync(join(root, file));
     need(createHash("sha256").update(bytes).digest("hex") === sha256, `gives a different fingerprint from ${file}`);
-    const part = jobPart(bytes.toString("utf8"), record.job);
-    need(part, `has no single "Job ${record.job}" in ${file}`);
-    return part;
+    const parts = jobsIn(bytes.toString("utf8")).filter(({ job }) => job === record.job);
+    need(parts.length === 1, `must name one job in ${file}, or none if it has no jobs`);
+    return parts.length === 1 ? parts[0].text : "";
   };
-  const [sent, answer] = [original("sent"), verdicts(original("answer"))];
+  const [sent, answer] = [original("sent"), verdicts(original("answer")) ?? { passed: new Set(), failed: new Set(), "not checked": new Set(), unclear: ["it has no lists"] }];
   for (const part of answer.unclear) need(false, `has an answer that can't be read: "${part}"`);
   const items = new Map();
   let page = "";
-  for (const line of sent.split("\n")) {
-    page = /^#+ (?:Page [A-Z]+\d+: |keepwise\.uk(?=\/))(\/[^\s:]*)/.exec(line)?.[1] ?? page;
-    const [, item, words] = new RegExp(`^\\[(${ID})\\] (?:\\((?:heading|title)\\) )?(.+)$`).exec(line) ?? [];
+  for (const line of sent.split(/\r?\n/)) {
+    page = /^#+ Page [A-Z]+\d+: (.+?)\s*$/.exec(line)?.[1] ?? page;
+    const [, item, text] = new RegExp(`^\\[(${ID})\\] (?:\\((?:heading|title)\\) )?(.+)$`).exec(line) ?? [];
     if (!item) continue;
-    const text = words.replace(/<(?:\/|https?:|tel:|sms:|mailto:)[^>]*>/g, ""); // The addresses noted beside links.
     need(!items.has(item), `sent two lines numbered ${item}`);
     const failed = answer.failed.has(item);
     items.set(item, { text: spaced(text), page, failed, passed: answer.passed.has(item) && !failed && !answer["not checked"].has(item) });
@@ -171,14 +186,28 @@ function read(root, path) {
   return { record, items, at, problems };
 }
 
-/** Every record, named or not, so a failure can't be left out. `files` caches them. */
-function records(root, files) {
-  if (!files.has(DIR)) files.set(DIR, new Map((existsSync(join(root, DIR)) ? readdirSync(join(root, DIR)) : []).filter((name) => name !== "originals")
-    .map((name) => [`${DIR}/${name}`, read(root, `${DIR}/${name}`)])));
-  return files.get(DIR);
+/** Answers and texts that no record covers, whole or for one job, because a failure in them would go unread. */
+function uncovered(root, all) {
+  const dir = join(root, DIR, "originals");
+  const done = [...all.values()].map(({ record }) => record).filter(Boolean);
+  return (existsSync(dir) ? readdirSync(dir) : []).flatMap((name) => {
+    const file = `${DIR}/originals/${name}`;
+    const using = done.filter((record) => record.sent?.file === file || record.answer?.file === file);
+    if (!using.length) return [`${file} is not named by any record`];
+    if (!using.some((record) => record.answer?.file === file)) return [];
+    return jobsIn(readFileSync(join(root, file), "utf8")).filter(({ job, text }) => verdicts(text) && !using.some((record) => record.job === job))
+      .map(({ job }) => `${file} has verdicts in Job ${job} that no record covers`);
+  });
 }
 
-const reviewFiles = (claim) => Array.isArray(claim.astraReview) ? claim.astraReview : [claim.astraReview];
+/** Every record, named or not, so a failure can't be left out. `files` caches them. */
+function records(root, files) {
+  if (files.has(DIR)) return files.get(DIR);
+  const all = new Map((existsSync(join(root, DIR)) ? readdirSync(join(root, DIR)) : []).filter((name) => name !== "originals")
+    .map((name) => [`${DIR}/${name}`, read(root, `${DIR}/${name}`)]));
+  files.set(DIR, { all, problems: [...[...all.values()].flatMap((one) => one.problems), ...uncovered(root, all)] });
+  return files.get(DIR);
+}
 
 /** Problems with one pass this claim names: Astra passed these exact words, for this claim, on these pages. */
 function passProblems(claim, all, name) {
@@ -194,9 +223,11 @@ function passProblems(claim, all, name) {
   const out = [];
   if (!sameList(surfaces, claim.surfaces) || scope !== claim.scope) out.push(`${file} checked it for other pages or another scope`);
   if (!sameList(lines.map((line) => line.text), claimText(claim))) out.push(`${file} checked other words, or the same words in another order`);
+  const pages = new Set([...items.values()].map((line) => line.page));
+  for (const surface of claim.surfaces) if (!pages.has(surface)) out.push(`${file}: ${surface} is not one of the pages sent`);
   for (const { text, item } of lines) {
     const line = items.get(item);
-    if (!line || !within(line.text, spaced(text))) out.push(`${file}: line ${item} of the text sent is not "${text}"`);
+    if (!line || !within(line.text, spaced(rendered(text)))) out.push(`${file}: line ${item} of the text sent is not "${text}"`);
     else if (!line.passed) out.push(`${file}: Astra did not pass ${item}: "${text}"`);
     else if (!claim.surfaces.includes(line.page)) out.push(`${file}: line ${item} was checked on ${line.page}, which isn't one of this claim's pages`);
   }
@@ -204,31 +235,36 @@ function passProblems(claim, all, name) {
   return out;
 }
 
-/** Problems with an approved claim. Failures come first, whoever approved it. */
+/** Problems with an approved claim, whoever approved it. */
 export function astraProblems(claim, { root, today, files: cache = new Map() }) {
-  const all = records(root, cache);
-  const problems = [...all.values()].flatMap((one) => one.problems);
+  const { all, problems: broken } = records(root, cache);
+  const problems = [...broken];
   const reason = benReads(claim);
   const byAstra = claim.approvedBy === "Astra";
   if (byAstra && reason) problems.push(`Ben must read this one: ${reason}`);
   if (byAstra && (!realDay(claim.approvedOn) || claim.approvedOn > today || claim.approvedOn < RULE_DAY)) problems.push(`approvedOn must be a real day from ${RULE_DAY} to today`);
-  const needed = byAstra || claim.astraReview !== undefined || (reason && claim.approvedOn >= ASTRA_FIRST);
-  const files = needed ? reviewFiles(claim) : [];
-  const pass = files.flatMap((file) => passProblems(claim, all, file));
-  // Two jobs read each course and Academy line, one for safety and one for teaching. Both must pass it.
-  if (needed && claim.audienceReviews && new Set(files).size < 2) pass.push("a course or Academy line needs a pass from both of Astra's jobs, so astraReview must list two files");
-  problems.push(...pass);
-  const own = pass.length ? [] : files.map((file) => all.get(file));
-  const overrules = Array.isArray(claim.benOverrules) ? claim.benOverrules : [];
-  if (claim.benOverrules !== undefined && (byAstra || !overrules.length || !overrules.every((file) => all.has(file)))) problems.push("only a claim Ben approved can list benOverrules, and each must be a file in docs/astra/");
+
   const texts = claimText(claim).map(shown);
-  for (const [file, { items, at, record }] of all) {
-    const later = own.some((one) => one.record.replaces?.includes(file) && one.at > at);
-    const overruled = overrules.includes(file) && claim.approvedOn >= String(record?.answeredAt).slice(0, 10);
-    if (later || overruled) continue;
-    for (const [item, { text, failed }] of items) {
-      if (failed && texts.some((one) => within(shown(text), one, letters) || within(one, shown(text), letters))) problems.push(`Astra failed ${item} in ${file}: "${text}"`);
-    }
+  const same = (one, line) => within(shown(line), one, letters) || within(one, shown(line), letters);
+  const overrules = Array.isArray(claim.benOverrules) ? claim.benOverrules : [];
+  if (claim.benOverrules !== undefined && (byAstra || !overrules.length || !overrules.every((file) => all.has(file) && claim.approvedOn >= String(all.get(file).record?.answeredAt).slice(0, 10)))) {
+    problems.push(`only a claim Ben approved can list benOverrules, and each must be an earlier file in ${DIR}/`);
+  }
+  // Ben can overrule a failure on a line that Astra never passed, but Astra must have given a verdict on all of it.
+  const judged = overrules.flatMap((file) => [...(all.get(file)?.items.values() ?? [])]).filter((line) => line.passed || line.failed);
+  const overruled = judged.length > 0 && texts.every((one) => judged.some((line) => same(one, line.text)));
+
+  const needed = byAstra || claim.astraReview !== undefined || (reason && claim.approvedOn >= ASTRA_FIRST && !overruled);
+  const files = !needed ? [] : Array.isArray(claim.astraReview) ? claim.astraReview : [claim.astraReview];
+  const pass = files.flatMap((file) => passProblems(claim, all, file));
+  const own = pass.length ? [] : files.map((file) => all.get(file));
+  // Two jobs read each course and Academy line, one for safety and one for teaching. Both must pass it.
+  if (needed && claim.audienceReviews && !pass.length && new Set(own.map(({ record }) => `${record.answer.sha256} ${record.job}`)).size < 2) pass.push("a course or Academy line needs a pass from two of Astra's jobs, so astraReview must list a file for each");
+  problems.push(...pass);
+
+  for (const [file, { items, at }] of all) {
+    if (overrules.includes(file) || own.some((one) => one.record.replaces?.includes(file) && one.at > at)) continue;
+    for (const [item, { text, failed }] of items) if (failed && texts.some((one) => same(one, text))) problems.push(`Astra failed ${item} in ${file}: "${text}"`);
   }
   return [...new Set(problems)];
 }
