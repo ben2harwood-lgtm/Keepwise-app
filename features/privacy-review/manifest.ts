@@ -17,9 +17,11 @@ export const manifest = {
   sourceIds: [
     "h8-whatsapp", "h8-apple-location", "h8-google-ads", "h8-ico-erasure", "h8-google-removal",
     "h8-nest-camera", "h8-nest-members", "h8-nest-speaker", "h8-samsung-tv", "h8-ncsc-devices",
+    "household-sharing-google-drive",
   ],
   reviewStatus: "draft",
   release: "dark",
   dependencies: [],
   supportOwner: "Editorial",
+  searchTerms: ["privacy settings", "who can see this", "sharing a file", "shared folder", "anyone with the link"],
 } satisfies CapabilityManifest;

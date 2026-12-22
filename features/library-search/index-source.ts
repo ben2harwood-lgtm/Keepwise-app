@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { CapabilityManifest } from "../../contracts/capability";
 import { parseFrontmatter } from "../../lib/frontmatter";
+import { getGuides } from "../../lib/guides";
 import { isLaunchPath } from "../../lib/launch";
 import { getPlatformCatalogue } from "../../lib/catalogue";
 import { getAddedGuides, getCourses, getTools } from "../../lib/member/content";
@@ -14,7 +15,56 @@ type Sources = {
   guides: readonly LegacyGuide[];
   courses: readonly Course[];
   tools: readonly Tool[];
+  /** Free public guides at /guides/[slug]. */
+  freeGuides?: readonly { slug: string; title: string; summary: string }[];
+  /** Open pages with no record of their own. */
+  pages?: readonly SearchEntry[];
 };
+
+/**
+ * Everyday words a parent types, for pages whose own title and summary say it another way. Never shown.
+ * From the placement plan (dashboard/placement/place.js, each open feature's search words).
+ */
+const EVERYDAY: Record<string, string> = {
+  "/guides/hacked-account-or-lost-phone": "hacked hack locked password stolen lost police",
+  "/guides/cyberbullying": "bully bullying bullied bullies abuse picked on left out nasty messages",
+  "/guides/deepfake-of-your-child": "deepfake deepfakes blackmail sextortion nude nudes naked photo picture image threat police fake ai",
+  "/guides/nudify-apps": "blackmail sextortion nude nudes naked photo picture image threat nudify undress",
+  "/guides/what-a-photo-gives-away": "photo photos picture image location metadata",
+  "/guides/hi-mum-texts": "scam scammed money message",
+  "/guides/parcel-texts": "scam scammed qr code link message website fake parcel delivery",
+  "/guides/screen-time-agreement": "bedtime evening",
+  "/guides/broadband-router": "porn adult content filter block website wifi",
+  "/library/platforms/broadband-router": "porn adult content filter block website wifi",
+  "/guides/ai-chatbots": "chatgpt gemini copilot character ai chatbot which ai",
+  // This week's steps
+  "/library/tools/household-plan": "plan next step to do list start where do i start worried this week steps",
+  // Phone times
+  "/library/tools/screen-routine": "bedtime sleep screen time limit evening downtime holiday night won't wont addicted hours turn off wifi phone times",
+  // Our rules on paper
+  "/library/tools/caregiver-sheet": "babysitter childminder nanny grandparent sitter carer sleepover rules print rules on paper",
+  "/library/tools/family-agreement": "rules agreement promises",
+  "/library/tools/new-app-decision": "new app",
+  // The four existing pages that stay as they are
+  "/library/practice": "practise practice conversation what do i say argument talk refuse scary nightmares upset",
+  "/library/tools/gaming-spending": "robux v-bucks roblox fortnite in-app spent spend purchase purchases buying buy bought money pocket money cost loot box",
+  "/library/tools/ai-homework-agreement": "homework ai cheating chatgpt school teacher",
+  "/library/tools/independence-review": "older independence trust more freedom",
+  // Family code word
+  "/code-word": "voice clone fake call impersonate family password phrase code word",
+};
+
+/**
+ * Pages that exist but whose feature is off on 3 January (dashboard/placement/PLAN.md, "On or off on 3 January").
+ * Setup Navigator belongs to This device, which opens later.
+ */
+const OFF_AT_LAUNCH = new Set(["/library/tools/setup-navigator"]);
+
+/** Open pages with no record of their own to index. Titles are the dashboard's approved names. */
+const PAGES: readonly SearchEntry[] = [
+  { id: "page:practice", kind: "tool", title: "Practise a conversation", href: "/library/practice", terms: [] },
+  { id: "page:code-word", kind: "tool", title: "Family code word", href: "/code-word", terms: [] },
+];
 
 const SLUG = /^[a-z\d]+(?:-[a-z\d]+)*$/;
 
@@ -27,13 +77,19 @@ function legacyVisible(record: object): boolean {
     && (legacy.release === undefined || legacy.release === "enabled");
 }
 
-export function buildSearchIndex({ manifest, guides, courses, tools }: Sources, launchPath = isLaunchPath): SearchEntry[] {
+export function buildSearchIndex({ manifest, guides, courses, tools, freeGuides = [], pages = [] }: Sources, launchPath = isLaunchPath): SearchEntry[] {
   const entries: SearchEntry[] = [];
 
   for (const guide of guides) {
     if (!SLUG.test(guide.id) || !legacyVisible(guide)) continue;
     const href = `/library/platforms/${guide.id}`;
     if (launchPath(href)) entries.push({ id: `guide:${guide.id}`, kind: "guide", title: guide.title, href, terms: guide.terms });
+  }
+
+  for (const guide of freeGuides) {
+    if (!SLUG.test(guide.slug) || !legacyVisible(guide)) continue;
+    const href = `/guides/${guide.slug}`;
+    if (launchPath(href)) entries.push({ id: `free-guide:${guide.slug}`, kind: "guide", title: guide.title, href, terms: [guide.summary] });
   }
 
   for (const course of courses) {
@@ -60,7 +116,8 @@ export function buildSearchIndex({ manifest, guides, courses, tools }: Sources, 
     if (launchPath(href)) entries.push({ id: item.id, kind: item.mode === "guide" ? "guide" : "tool",
       title: item.title, href, terms: item.searchTerms ?? [] });
   }
-  return entries;
+  for (const page of pages) if (launchPath(page.href)) entries.push(page);
+  return entries.filter(({ href }) => !OFF_AT_LAUNCH.has(href)).map((entry) => EVERYDAY[entry.href] ? { ...entry, keywords: EVERYDAY[entry.href] } : entry);
 }
 
 function visibleGuides(): LegacyGuide[] {
@@ -85,5 +142,5 @@ function visibleGuides(): LegacyGuide[] {
 
 /** Server-side projection. The client receives small index rows, never the authoring corpus. */
 export function loadSearchIndex(manifest: readonly CapabilityManifest[]): SearchEntry[] {
-  return buildSearchIndex({ manifest, guides: visibleGuides(), courses: getCourses(), tools: getTools() });
+  return buildSearchIndex({ manifest, guides: visibleGuides(), courses: getCourses(), tools: getTools(), freeGuides: getGuides(), pages: PAGES });
 }

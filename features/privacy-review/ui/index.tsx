@@ -7,6 +7,7 @@ import { ResultCard } from "../../_kit/result";
 import { reviewGroups, reviews, reviewSources, sourcesConsulted } from "../guidance";
 import { addReview, findReview, markReviewTask, planItems, taskStatuses, type PrivacyPlan } from "../plan";
 import styles from "./privacy.module.css";
+import SharingPractice from "./sharing-practice";
 
 export default function PrivacyReviewScreen() {
   const inputId = useId();
@@ -89,5 +90,6 @@ export default function PrivacyReviewScreen() {
         </button>
       </div>}
     />}
+    <SharingPractice />
   </>;
 }
