@@ -40424,7 +40424,11 @@
       "evidence": "lib/household/due.ts and tests/household/learn.test.tsx. Dates come from the saved plan only; check empty, due-now and returning states.",
       "scope": "Member dashboard calendar buttons (/library). Adult-held; local plan dates only.",
       "owner": "KW-352/w3-learn",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "audienceReviews": [
         {
           "area": "Academy",
@@ -40452,7 +40456,11 @@
       "evidence": "features/calendar-reminders/logic.ts and tests/ult/t16/calendar-reminders.test.ts. The file is made in the browser; its summary is only Household review or Household recheck.",
       "scope": "Member dashboard calendar buttons (/library). Adult-held; local plan dates only.",
       "owner": "KW-352/w3-learn",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "audienceReviews": [
         {
           "area": "Academy",
@@ -40675,7 +40683,11 @@
       "evidence": "lib/academy/look-closer.ts and tests/household/learn.test.tsx. Cards are the academy's own Spot the fakes choice steps; nothing is saved or sent.",
       "scope": "Member dashboard and academy practice. Adult-held; local plan dates and fixed choices only.",
       "owner": "KW-352/w3-learn",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "audienceReviews": [
         {
           "area": "Academy",

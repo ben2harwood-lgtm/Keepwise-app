@@ -167,12 +167,14 @@ describe("look closer rounds", () => {
 });
 
 describe("w3-learn claims", () => {
-  it("are contiguous from CLM-7600, pending Ben, in register order", () => {
+  it("are contiguous from CLM-7600, in register order, approved only by Ben after their review", () => {
     const rows = claims.filter(c => c.owner === "KW-352/w3-learn");
     expect(rows.length).toBeGreaterThan(0);
     rows.forEach((row, i) => {
       expect(row.id).toBe("CLM-" + (7600 + i));
-      expect(row.status).toBe("pending-ben");
+      // 22 Dec: Ben approved CLM-7602, 7603 and 7615 after their age-group review (docs/reviews/w3-learn-lines.md).
+      if (["CLM-7602", "CLM-7603", "CLM-7615"].includes(row.id)) expect(row).toMatchObject({ status: "approved", approvedBy: "Ben", editor: "Ben" });
+      else expect(row.status).toBe("pending-ben");
     });
   });
 });
