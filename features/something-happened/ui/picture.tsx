@@ -118,13 +118,13 @@ function School(part: PicturePart) {
     {(record.school === "yes" || record.school === "later") && <>
       <p>{PICTURE.now}</p>
       {/* An ordinary picture is bullying, so it starts with the class teacher and isn't a police matter by itself. */}
-      {record.kind === "other" ? <><p>{BULLYING.who}</p><p>{PICTURE.ordinaryNo}</p></>
+      {record.kind === "other" ? <><p>{BULLYING.who}</p><p>{BULLYING.childSaysNo}</p>{record.pressure === "yes" && <p>{BULLYING.lead}</p>}</>
         : <>{record.school === "yes" && <p>{PICTURE.schoolYes}</p>}<p>{PICTURE.schoolNo}</p></>}
+      <p>{PICTURE.staff}</p>
     </>}
     {record.school === "yes" && <>
-      {record.kind !== "other" && <p>Call the school and {COPIED.schoolWho}</p>}
+      {record.kind !== "other" && <p>If your child agrees, or any child may be unsafe, call the school and {COPIED.schoolWho}</p>}
       <p>{COPIED.schoolAsk}</p>
-      <p>{PICTURE.staff}</p>
       <p>{BULLYING.holiday}</p>
       <ContactForm id="school" words={CONTACT_WORDS.school} reference={false} part={part} />
       {contacts.school && !record.schoolDone && <>

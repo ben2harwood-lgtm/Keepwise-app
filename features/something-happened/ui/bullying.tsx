@@ -93,6 +93,7 @@ function School(part: BullyingPart) {
       <Choice legend="Where is the school?" options={FOUR_NATIONS} words={FOUR_NATION_WORDS} value={nation} onChange={(next) => change({ nation: next })} />
       {nation && <p>{SCHOOL_DUTY[nation]}</p>}
       <p>{BULLYING.who}</p>
+      <p>{BULLYING.childSaysNo}</p>
       <p>{BULLYING.lead}</p>
       <p>{BULLYING.staff}</p>
       <p>{BULLYING.ask}</p>

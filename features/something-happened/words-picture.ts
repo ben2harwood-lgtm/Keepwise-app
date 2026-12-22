@@ -51,7 +51,6 @@ export const PICTURE = {
   schoolYes: "If other children are sharing it, talk to your child about telling the school's safeguarding or child-protection lead today. Explain that the school may tell the police. In Northern Ireland, expect it to. If your child agrees, tell the lead together. Don't send anyone the picture or video.",
   schoolNo: "If your child says no and nobody is at risk, you can still call 101 for advice. Ask what worries them, remind them about Childline and ask again soon. If any child may be unsafe, tell the school or the police now, even if your child says no. If you can't speak to the school straight away, call the police on 101. Explain who you're telling and why.",
   now: "If anyone is in immediate danger or someone is threatening violence, call 999 now.",
-  ordinaryNo: "If they say no and nobody is at risk, ask what worries them, remind them about Childline and ask again soon.",
   bullying: "Is the school not doing enough? Go back and choose “A child is being bullied online” to see how to complain.",
   staff: "If someone who works at the school is involved, don't speak to that person about it. If there are threats of violence, or someone is in danger now, call 999. If the picture is sexual, or there are other threats, call the police on 101 first. Otherwise tell the head teacher. If it's the head teacher, tell the chair of governors, the council or the police.",
   childline: "Your child can talk to Childline free, any time, on 0800 1111.",
