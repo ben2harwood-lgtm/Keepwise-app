@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./store-app.css";
+import { StoreTabs } from "@/components/StoreTabs";
+import { servedPath } from "@/lib/release";
 import "./glass.css";
 import { STORE_APP_MARKER } from "@/lib/store-app";
 import { brand } from "@/lib/brand";
@@ -34,12 +37,13 @@ export default function RootLayout({
         <link rel="preload" href="/fonts/newsreader-60pt-regular.woff2" as="font" type="font/woff2" crossOrigin="" />
         {/* Older Android WebViews inject the native guard only after load. Apply the buy CSS before first paint. */}
         <script dangerouslySetInnerHTML={{ __html:
-          `if(navigator.userAgent.includes(${JSON.stringify(STORE_APP_MARKER)}))document.documentElement.classList.add("kw-store-app")`
+          `if(navigator.userAgent.includes(${JSON.stringify(STORE_APP_MARKER)})){const root=document.documentElement;root.classList.add("kw-store-app");if(root.setAttribute)root.setAttribute("data-app","1")}`
         }} />
       </head>
       <body>
         <PreviewBanner />
         {children}
+        <StoreTabs planAvailable={!!servedPath("/library")} />
         <Analytics />
         {pwaEnabled() && <OfflineReading />}
       </body>

@@ -25,7 +25,7 @@ export default function VoiceAndAskPage() {
   return (
     <>
       <SiteHeader />
-      <main className={`${styles.page} ${player.sessionOne} kw-backdrop`}>
+      <main className={`${styles.page} ${player.sessionOne} kw-backdrop app-lesson`}>
         <header className={`narrow ${player.intro}`}>
           <p className={styles.kicker}>Session 1 of 10 · With an adult</p>
           <h1>The voice and the ask</h1>

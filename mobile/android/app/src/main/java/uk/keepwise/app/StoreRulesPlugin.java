@@ -57,6 +57,15 @@ public class StoreRulesPlugin extends Plugin {
         return !getActivity().getPreferences(Context.MODE_PRIVATE).getBoolean("lockDisabled", false) && available();
     }
 
+    // These destinations are fixed. Never accept a URL from the page.
+    @PluginMethod
+    public void openHome(PluginCall call) {
+        getActivity().runOnUiThread(() -> {
+            call.resolve();
+            getBridge().getWebView().loadUrl(getBridge().getLocalUrl() + "/index.html");
+        });
+    }
+
     @PluginMethod
     public void openCheckIn(PluginCall call) {
         getActivity().runOnUiThread(() -> {

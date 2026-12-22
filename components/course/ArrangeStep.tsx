@@ -15,7 +15,8 @@ export function arrangementSpeech(step: Arrange, draft: string[]) {
   ];
 }
 
-export function ArrangeStep({ step, draft, change, feedback, check, onNext }: {
+export function ArrangeStep({ step, draft, change, feedback, check, onNext, nextLabel = "Continue" }: {
+  nextLabel?: string;
   step: Arrange;
   draft: string[];
   change: (draft: string[]) => void;
@@ -99,7 +100,7 @@ export function ArrangeStep({ step, draft, change, feedback, check, onNext }: {
       <div role="status">{feedback && <p className={styles.feedback}>{feedback.feedback}</p>}</div>
       <div className={styles.actions}>
         <button type="button" className="button button-primary" disabled={!ready} onClick={submit}>
-          {resolved ? "Continue" : step.kind === "order" ? "Check my order" : "Check my choices"}
+          {resolved ? nextLabel : step.kind === "order" ? "Check my order" : "Check my choices"}
         </button>
       </div>
     </>
