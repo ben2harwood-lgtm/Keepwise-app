@@ -30,7 +30,7 @@ const COPY = {
   CRISIS: "For urgent mental health help in England, Scotland or Wales, call 111 and choose the mental health option. In Northern Ireland, call Lifeline on 0808 808 8000.",
   FREE: "This page is free to read.",
   SUPPORT: "If anyone has harmed themselves or might, call 999 now. If you or your child are struggling to cope, call Samaritans free, any time, on 116 123.",
-  STOP: "Stop replying. Don't pay.",
+  STOP: "Stop replying. Don't pay, and don't send any more images or videos.",
   PROOF: "Before you block them, write down their usernames, what they said and any payment details, because blocking can hide the chat. Don't delete the chat, and never screenshot a nude or sexual image or video. Then block them.",
   STILL_REPORT: "If you've already blocked them or deleted the chat, still report it.",
   NOT_FAULT: "It is not your fault, or your child's.",
@@ -139,7 +139,7 @@ export default function EmergencyPage() {
             <article id="sextortion" className="emergency-card">
               <h3>Sextortion or blackmail in progress</h3>
               <p>
-                Someone threatening to share a nude or intimate image or video unless paid.
+                Someone threatening to share a nude or intimate image or video unless you pay or do what they want.
               </p>
               <p>
                 <strong>

@@ -2,7 +2,7 @@
 // that a person understood the page in five seconds or chose correctly unaided.
 export const firstClicks = [
   // Red-team 18 Dec (L2): "Something has happened" is now a choice between these two routes.
-  [/child is being threatened or blackmailed.*Help with threats and blackmail/i, "/emergency#child-threatened"],
+  [/child is being threatened or blackmailed.*Help with threats/i, "/emergency#child-threatened"],
   [/scammed.*The first hour/i, "/first-hour"],
   [/A first phone.*iPhone or Android.*Start the first-phone plan/i, "/start"],
   [/An AI rule.*homework.*AI and schoolwork guide/i, "/guides/ai-and-schoolwork"],

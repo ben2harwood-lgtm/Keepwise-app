@@ -230,7 +230,7 @@ export default function FirstHourPage() {
               </p>
               <h3 className={styles.legend}>A private or intimate image or video has been shared</h3>
               <p>
-                Don&apos;t pay, and don&apos;t forward it. If the person in it is under 18, use the routes on the <Link href="/emergency">emergency signpost</Link>. For adults, <a href="https://stopncii.org/">StopNCII</a> can help stop an image or video being shared on many platforms.
+                Don&apos;t pay, and don&apos;t forward it. If the person in it was under 18 when it was taken, or someone is making threats, use the routes on the <Link href="/emergency">emergency signpost</Link>. If they were 18 or over when it was taken, <a href="https://stopncii.org/">StopNCII</a> can help stop an image or video being shared on many platforms.
               </p>
             </div>
           </section>
@@ -282,7 +282,7 @@ export default function FirstHourPage() {
               <li>{"We can't say if you will get money back."}</li>
               <li>Your bank decides.</li>
               <li>You can ask them to look again.</li>
-              <li>Tell one person you trust. If you&apos;re under 18, tell a trusted adult.</li>
+              <li>{"Tell one person you trust. If you're under 18, tell a trusted adult."}</li>
               <li>Feeling very low? Samaritans, any time: 116 123.</li>
             </ul>
             <p>These numbers come from the full page above, last checked 6 December 2026.</p>

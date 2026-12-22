@@ -1,6 +1,10 @@
 /* Red-team 18 Dec (L2): the blackmail block, tap-to-call numbers and the situation list. */
 .crisis {
-  padding: var(--kw-space-5, 24px) 0;
+  padding-block: var(--kw-space-5, 24px);
+}
+
+.crisis h4 {
+  margin: 24px 0 8px;
 }
 
 /* Numbers and links in running text stay inline (WCAG 2.2 SC 2.5.8 inline exception), so tap areas on

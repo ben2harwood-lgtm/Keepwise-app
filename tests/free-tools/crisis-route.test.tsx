@@ -125,7 +125,7 @@ describe("/emergency: the blackmail card's child and adult routes", () => {
 
   it("gives everyone 999, crisis support, 'don't pay', the details to keep and 101 before either age heading", () => {
     const words = text(card());
-    const order = ["call 999 now", "116 123", "Stop replying. Don't pay.", "Before you block them", "Then block them.", "police on 101 now", "If you're under 18, or anyone pictured was under 18 when it was taken", "Report Remove", "If you and everyone pictured were 18 or over when it was taken"].map((s) => words.indexOf(s));
+    const order = ["call 999 now", "116 123", "Stop replying. Don't pay, and don't send any more images or videos.", "Before you block them", "Then block them.", "police on 101 now", "If you're under 18, or anyone pictured was under 18 when it was taken", "Report Remove", "If you and everyone pictured were 18 or over when it was taken"].map((s) => words.indexOf(s));
     expect(order.every((i) => i >= 0)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
   });
