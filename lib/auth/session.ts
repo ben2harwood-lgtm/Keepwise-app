@@ -65,7 +65,7 @@ function createAuthClient(url: string, key: string, signal?: AbortSignal): Supab
     global: { fetch: (input, init) => {
       const deadline = signal ?? AbortSignal.timeout(AUTH_REQUEST_TIMEOUT_MS);
       const requestSignal = init?.signal ? AbortSignal.any([deadline, init.signal]) : deadline;
-      return fetch(input, { ...init, cache: "no-store", signal: requestSignal });
+      return fetch(input, { ...init, cache: "no-store", redirect: "manual", signal: requestSignal });
     } },
   });
 }

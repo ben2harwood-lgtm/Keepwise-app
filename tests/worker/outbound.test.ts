@@ -20,6 +20,9 @@ const lapsed = token({ exp: now + 3600, amr: [{ method: "otp", timestamp: now - 
 const ENTRY = `
 import { renewSession } from "./lib/auth/renewal";
 import { stripeConfig, stripeRequest } from "./lib/billing/fulfilment";
+import { getDb } from "./lib/db";
+import { getAuthClient } from "./lib/auth/session";
+import { resendSender } from "./lib/notices/provider";
 export default { async fetch(request) {
   const settle = async work => { try { return { value: await work() }; } catch (error) { return { error: String(error?.message ?? error) }; } };
   switch (new URL(request.url).pathname) {
@@ -27,6 +30,11 @@ export default { async fetch(request) {
     case "/stripe-read": return Response.json(await settle(() => stripeRequest(stripeConfig(), "/v1/prices/price_madeup")));
     case "/stripe-write": return Response.json(await settle(() => stripeRequest(stripeConfig(), "/v1/refunds", new URLSearchParams({ a: "b" }), "once")));
     case "/stripe-delete": return Response.json(await settle(() => stripeRequest(stripeConfig(), "/v1/subscriptions/sub_madeup", undefined, undefined, fetch, "DELETE")));
+    case "/database": return Response.json(await settle(async () => { const { data, error } = await getDb().from("users").select("id"); return { data, failed: !!error }; }));
+    case "/sign-out-everywhere": return Response.json(await settle(async () => ({ failed: !!(await getDb().auth.admin.signOut("madeup", "global")).error })));
+    case "/sign-in-email": return Response.json(await settle(async () => ({ failed: !!(await getAuthClient().auth.signInWithOtp({ email: "adult@example.test" })).error })));
+    case "/email": return Response.json(await settle(() => resendSender({ from: "a@example.test", apiKey: "madeup" })
+      .send({ to: "adult@example.test", subject: "Made up", text: "Made up", html: "<p>Made up</p>", idempotencyKey: "once" })));
     case "/refused": return Response.json(await settle(() => fetch("https://provider.example/", { redirect: "error" }).then(r => r.status)));
   }
   return new Response(null, { status: 404 });
@@ -54,7 +62,7 @@ beforeAll(async () => {
   const compatibilityFlags = JSON.parse(config.match(/"compatibility_flags":\s*(\[[^\]]*\])/)![1]) as string[];
   worker = new Miniflare(convertV4MiniflareOptions({
     modules: true, script: outputFiles[0].text, compatibilityDate, compatibilityFlags,
-    bindings: { NODE_ENV: "production", SUPABASE_URL: "https://provider.example", SUPABASE_ANON_KEY: "madeup",
+    bindings: { NODE_ENV: "production", APP_URL: "https://site.example", SUPABASE_URL: "https://provider.example", SUPABASE_ANON_KEY: "madeup", SUPABASE_SERVICE_ROLE_KEY: "madeup",
       BILLING_MODE: "test", STRIPE_SECRET_KEY: KEY, STRIPE_WEBHOOK_SECRET: `whsec_${"a".repeat(32)}`,
       STRIPE_PRICE_SYSTEM: "price_madeup" },
     outboundService: (request: WorkerRequest) => {
@@ -66,7 +74,7 @@ beforeAll(async () => {
 }, 60_000);
 it("no server code asks for a setting Cloudflare refuses", () => {
   // lib/events.ts runs only in the browser, which accepts it.
-  const files = ["lib", "app", "workers", "features"].flatMap(dir => readdirSync(path.join(__dirname, "../..", dir), { recursive: true, encoding: "utf8" })
+  const files = ["lib", "app", "workers", "features", "components"].flatMap(dir => readdirSync(path.join(__dirname, "../..", dir), { recursive: true, encoding: "utf8" })
     .filter(file => /\.(ts|tsx|mjs)$/.test(file)).map(file => `${dir}/${file}`));
   const using = [...files, "middleware.ts"].filter(file => /redirect:\s*["']error["']/.test(readFileSync(path.join(__dirname, "../..", file), "utf8")));
   expect(using).toEqual(["lib/events.ts"]);
@@ -102,11 +110,25 @@ it.each([["/stripe-read", "GET"], ["/stripe-write", "POST"], ["/stripe-delete", 
   expect(calls[0]).toMatchObject({ method, url: expect.stringMatching(/^https:\/\/api\.stripe\.com\/v1\//) });
 });
 
+it("reaches the database, the sign-in service and the email sender", async () => {
+  answer = request => request.url.includes("/rest/") ? WorkerResponse.json([{ id: "a" }])
+    : request.url.includes("resend") ? WorkerResponse.json({ id: "sent" }) : WorkerResponse.json({});
+  expect((await ask("/database")).value).toEqual({ data: [{ id: "a" }], failed: false });
+  expect(await ask("/sign-out-everywhere")).toEqual({ value: { failed: false } });
+  expect(await ask("/sign-in-email")).toEqual({ value: { failed: false } });
+  expect((await ask("/email")).value).toEqual({ id: "sent" });
+  expect(calls).toHaveLength(4);
+});
+
 it.each([301, 302, 303, 307, 308])("never follows a %s with a key or token, and treats it as a failure", async status => {
   answer = () => new WorkerResponse(null, { status, headers: { location: "https://elsewhere.example/" } });
   // Not "ended": a provider that moves us on must not sign the adult out.
   expect((await ask("/renew")).value).toEqual({ status: "unavailable" });
   for (const route of ["/stripe-read", "/stripe-write", "/stripe-delete"]) expect((await ask(route)).error).toBe("stripe_unavailable");
-  expect(calls).toHaveLength(4);
+  expect((await ask("/database")).value).toMatchObject({ failed: true });
+  expect((await ask("/sign-out-everywhere")).value).toEqual({ failed: true });
+  expect((await ask("/sign-in-email")).value).toEqual({ failed: true });
+  expect((await ask("/email")).error).toBe(`send_failed:status_${status}`);
+  expect(calls).toHaveLength(8);
   expect(calls.filter(call => call.url.includes("elsewhere"))).toEqual([]);
 });
