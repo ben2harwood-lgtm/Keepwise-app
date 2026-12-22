@@ -4,7 +4,7 @@ import { shouldServe } from "../../../../lib/launch";
 import { requireLibraryAccess } from "../../../../lib/guard";
 import { getCapability } from "../../../../features/_shell";
 import { MemberFrame } from "../../../../lib/member/ui";
-import { journeys, choiceDestination, agreementRoute } from "./journeys";
+import { journeys, choiceDestination, agreementRoute, CLOSED_CAPABILITIES } from "./journeys";
 import styles from "../../activities.module.css";
 
 export const metadata = { title: "What is worrying your family?" };
@@ -23,7 +23,7 @@ export default async function FamilyWorriesPage() {
       </li>)}</ul>
     </nav>
     {journeys.map((journey) => {
-      const registered = journey.capability && getCapability(journey.capability.slug, preview);
+      const registered = journey.capability && !CLOSED_CAPABILITIES.includes(journey.capability.slug) && getCapability(journey.capability.slug, preview);
       const capability = journey.capability && shouldServe(`/library/x/${journey.capability.slug}`, process.env.LAUNCH_ALL) ? registered : undefined;
       return <section key={journey.id} id={`worry-${journey.id}`} aria-labelledby={`title-${journey.id}`} className={`card ${styles.journey}`}>
         <h2 id={`title-${journey.id}`}>{journey.title}</h2>

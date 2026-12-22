@@ -63,6 +63,19 @@ it("uses actual registered availability and a usable fallback for every unavaila
   expect(mocks.capability).toHaveBeenCalledWith("ai-companion-boundaries", true);
 });
 
+it("never links Help by situation, even with every capability open: its worries go to /emergency", async () => {
+  vi.stubEnv("LAUNCH_ALL", "1");
+  mocks.capability.mockReturnValue({ manifest: {}, Screen: () => null });
+  const html = renderToStaticMarkup(await FamilyWorriesPage());
+  expect(html).not.toContain("situation-help");
+  expect(journeys.some((row) => row.capability?.slug === "situation-help")).toBe(false);
+  for (const id of [8, 17]) {
+    const section = html.slice(html.indexOf(`id="worry-${id}"`), html.indexOf(`id="worry-${id + 1}"`));
+    expect(section).toContain('href="/emergency"');
+    expect(section).not.toContain("extra practice tool is unavailable");
+  }
+});
+
 it("serves ordinary entitled navigation separately from preview-only features and legacy guides", async () => {
   const normal = renderToStaticMarkup(await FamilyWorriesPage());
   expect(renderToStaticMarkup(await ToolsPage())).toContain('href="/library/tools/family-worries"');

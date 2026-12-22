@@ -10,6 +10,11 @@ const tool = (slug: string) => `/library/tools/${slug}`;
 export const agreementRoute = (id: number) => `/library?agreement=${id === 1 ? "shorts" : "bedtime"}`;
 const agreement = agreementRoute(1);
 const help = "/emergency";
+/**
+ * Help by situation (/library/x/situation-help) stays off on 3 January. Its worries (8 and 17) link only to /emergency
+ * through their own choices, and no journey may name it as a capability (tests/ult/fin-r4-family-journeys).
+ */
+export const CLOSED_CAPABILITIES: readonly string[] = ["situation-help"];
 export const journeys: readonly Journey[] = [
   { id: 1, title: "Shorts swallows the evening", task: "Ask what they came to watch and what else they want time for. Identify the device, profile and account together.", choices: [
     { label: "We can find a limit on this account", action: "Use the YouTube guide to check what this account supports. Choose one stopping point together, then put it in a seven-day agreement.", href: app("youtube"), next: "Check the YouTube account guide" },
@@ -42,7 +47,7 @@ export const journeys: readonly Journey[] = [
   { id: 8, title: "Is the message real, and what if we already paid?", task: "Use a fictional message saying a relative needs a payment. Choose the stage; this page does not decide whether a message is genuine.", choices: [
     { label: "Check before I act", action: "Choose an independent callback route already known to the family, rather than the number or link in the message. If you cannot establish who asked, leave the request uncertain and defer the payment.", href: guide("scams-money-muling"), next: "Read the request-checking guide" },
     { label: "I already acted", routeGroup: "money", action: "Use the existing situation navigator to distinguish a message report from money involved and choose the region. Find the payment provider independently; no recovery outcome is promised.", href: help, next: "Open official reporting routes" },
-  ], capability: { slug: "situation-help", label: "Choose region and message or money routes" }, review: "Recheck through the official provider. The urgent-voice rehearsal remains excluded." },
+  ], review: "Recheck through the official provider. The urgent-voice rehearsal remains excluded." },
   { id: 9, title: "Leaving the class chat could mean being excluded", task: "Choose your role. Keep one friend reachable through a channel you already use.", choices: [
     { label: "I am in the chat", action: "Choose muting or leaving in the app guide, agree when a reply can wait and decide how to reach one friend. Check what read receipts reveal and ask before adding anyone to another group.", href: app("whatsapp"), next: "Find group and privacy controls" },
     { label: "I am a witness or need an adult", action: "", href: help, next: "Find support and reporting choices" },
@@ -79,7 +84,7 @@ export const journeys: readonly Journey[] = [
   { id: 17, title: "The phone is lost or the account is locked", task: "From a second device, choose the situation. Make a paper fallback containing only the provider name, official help route and which adult owns the recovery channel. No passwords or recovery codes.", choices: [
     { label: "Lost phone or tablet", routeGroup: "device", action: "Find the device maker’s official locate or lock guidance through the existing navigator. Identify the account owner before taking an action. This page cannot locate, lock or recover a device.", href: help, next: "Open official help" },
     { label: "Locked account or unfamiliar activity", routeGroup: "account", action: "Choose the account provider’s recovery or security route in the existing navigator. If unavailable, independently open that provider’s official help on the second device. Do not sign in during a fictional rehearsal.", href: help, next: "Open official help" },
-  ], capability: { slug: "situation-help", label: "Choose the official account or device route" }, review: "Recheck the paper route after an account or device change. Recovery is not guaranteed." },
+  ], review: "Recheck the paper route after an account or device change. Recovery is not guaranteed." },
   { id: 18, title: "They saw violent or explicit material. What do I say?", task: "", choices: [
     { label: "It happened to me", action: "", href: help, next: "Find free official help" },
     { label: "I am worried about someone", action: "", href: help, next: "Find official support" },

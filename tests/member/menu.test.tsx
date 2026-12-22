@@ -47,6 +47,8 @@ describe("member side menu", () => {
     const open = memberMenu(everything);
     expect(open.top.map(i => i.id)).toEqual(["happened", "account"]);
     expect(open.sections.find(s => s.id === "check")!.items[0].id).toBe("happened");
+    // Help by situation stays off on 3 January: no item could ever open it.
+    expect(JSON.stringify(ALL_MENU_ITEMS)).not.toContain("situation-help");
   });
 
   it("marks only the page itself as current, never a part of a page", () => {
