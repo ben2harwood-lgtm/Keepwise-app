@@ -27,6 +27,36 @@ describe("help for a shared picture, and for bullying", () => {
     expect([...PICTURE_HELP_LINES, ...BULLYING_HELP_LINES].filter((line) => !approved.includes(line))).toEqual([]);
   });
 
+  it("keeps the words sent for the outside check", async () => {
+    // A changed line needs a new draft, a new check and Ben's sign-off. Only then update this snapshot.
+    const { PICTURE_HELP_LINES, BULLYING_HELP_LINES } = await import("../../lib/safety/picture-help");
+    expect([...PICTURE_HELP_LINES, ...BULLYING_HELP_LINES]).toMatchInlineSnapshot(`
+      [
+        "If other children are sharing it, talk to your child first. If they agree, tell the school's safeguarding or child-protection lead today. If they aren't safe, you may need to tell the school even if they say no. Don't send anyone the picture or video.",
+        "Call the police on 101 now if there are threats or pressure, or an adult is involved. Call them too if the picture is nude or sexual, or you're not sure, and your child is under 13 or it was passed on without their agreement. You don't need to look at the picture to find out. Don't wait for the school. If anyone is in immediate danger or someone is threatening violence, call 999 now.",
+        "Report Remove can't delete copies on other people's phones or in encrypted chats such as WhatsApp.",
+        "It is not your child's fault. If you're under 18, tell a trusted adult. Childline (under-19s): 0800 1111.",
+        "Not a nude or sexual picture? Write down what happened, then report it in the app. Talk to your child before you tell the school. See what to do first about cyberbullying.",
+        "Your child is being bullied online",
+        "Someone is sharing a picture of your child",
+        "If there are threats of violence, or someone is in danger now, call 999.",
+        "Is your child talking about hurting themselves, or are you worried they might? Go to the help for a child at risk of self-harm first.",
+        "Call the police on 101 if your child has been hurt, if there are other threats, if frightening messages keep coming, or if your child is targeted because of their race, religion, disability, sexuality or being transgender.",
+        "Is someone pushing your child for money, or for nude or sexual pictures? Don't pay or send anything. Go to the blackmail help at the top of this page now.",
+        "If an adult is doing this, it may be abuse. Don't speak to that person about it. Call the police on 101.",
+        "Tell your child you're glad they told you, and that it isn't their fault. Ask what they'd like to happen. Don't promise to keep it secret. If they aren't safe, you may need to tell someone even if they don't want you to.",
+        "Is there a nude or sexual picture or video of anyone under 18? Don't save, screenshot, copy, download or forward it, or ask your child to resend it. Go to the help for that instead.",
+        "For anything else, write down what happened, when, on which app and the usernames involved before you block anyone. Don't reply, and don't delete the messages. Then report it in the app and block them.",
+        "If other pupils are involved, talk to the class teacher, form tutor or head of year. If you think your child isn't safe, ask for the school's safeguarding or child-protection lead today.",
+        "Your child can talk to Childline free, any time, on 0800 1111. Adults can call the NSPCC on 0808 800 5000, 10am to 4pm, Monday to Friday.",
+        "Cyberbullying: what to do first",
+        "CEOP is for online child sexual abuse and grooming, not bullying, fake accounts or hacking. For bullying, use the bullying card above. For the others, use the harmful content card below.",
+        "Fake accounts or harmful material. For bullying, use the bullying card above.",
+        "Peer-on-peer abuse or image-sharing among classmates. For bullying, use the bullying card above.",
+      ]
+    `);
+  });
+
   it("shows nothing new while it is held", async () => {
     const { PICTURE_HELP_LINES, BULLYING_HELP_LINES } = await import("../../lib/safety/picture-help");
     const held = await load(true);
@@ -66,6 +96,9 @@ describe("help for a shared picture, and for bullying", () => {
     expect(hrefs).toEqual(["tel:999", "#distress", "tel:101", "#child-threatened", "tel:101", "#image-shared", "tel:08001111", "tel:08088005000", "/guides/cyberbullying"]);
     for (const href of hrefs.filter((h: string) => h.startsWith("#"))) expect(page.querySelector(href)).toBeTruthy();
     expect(getGuide("cyberbullying")!.title).toBe(B.GUIDE);
+    for (const [id, line] of [["grooming", B.CEOP_SCOPE], ["platform", B.HARM_KINDS], ["school", B.SCHOOL_KINDS]]) {
+      expect(text(page.querySelector(`#${id}`))).toContain(line);
+    }
 
     // The list opens both cards, and no other card still sends bullying to the wrong place.
     expect(page.querySelector('nav a[href="#bullying"]')).toBeTruthy();
