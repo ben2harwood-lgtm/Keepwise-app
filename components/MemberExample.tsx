@@ -1,5 +1,5 @@
 import React from "react";
-import { claims } from "../content/claims/register.json";
+import { claims } from "../lib/trust/claims-slim.generated.json";
 import { isOfferedPlan } from "../lib/pricing";
 
 export function MemberExample() {

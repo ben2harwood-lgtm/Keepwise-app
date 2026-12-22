@@ -3,6 +3,7 @@ import { dashboardApprovals } from "./lib/household/approval.mjs";
 import { contentTrace } from "./scripts/content/legacy-trace.mjs";
 import { runContentCommand } from "./scripts/validate-content.mjs";
 import { generateCapabilityIndex } from "./features/_shell/generate-index.mjs";
+import { generateClaimsSlim } from "./scripts/generate-claims-slim.mjs";
 
 const launchAll = process.env.LAUNCH_ALL === "1";
 const release = process.env.KEEPWISE_RELEASE ?? "";
@@ -101,6 +102,7 @@ export default async function nextConfig(phase) {
   }
   if (phase === "phase-production-build" || phase === "phase-development-server") {
     runContentCommand(["--compile"]);
+    generateClaimsSlim();
     await generateCapabilityIndex(undefined, launchAll);
   }
   if (phase !== "phase-production-build") return baseConfig;

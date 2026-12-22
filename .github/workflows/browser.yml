@@ -1,0 +1,64 @@
+name: Browser checks
+
+# The slow part of the 10/10 gate (scripts/gate/README.md), once per change: it starts when a pull request is marked
+# ready for review. "Axe, Lighthouse, screenshots" is a required check on ultimate. GitHub counts a SKIPPED job as
+# passed, so this workflow has no trigger that could skip it: until it runs on the latest commit the check is missing,
+# and a missing check blocks the merge. Pushing again needs a new run: convert to draft, then mark ready.
+# tests/gate/browser-workflow.test.ts holds these rules.
+on:
+  pull_request:
+    types: [ready_for_review]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: browser-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  pages:
+    uses: ./.github/workflows/browser-pages.yml
+    with:
+      base_sha: ${{ github.event.pull_request.base.sha }}
+
+  result:
+    name: Axe, Lighthouse, screenshots
+    needs: pages
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: { pattern: browser-report-*, path: reports }
+      - name: Post the result on the PR
+        if: github.event.pull_request.head.repo.full_name == github.repository
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+          RESULT: ${{ needs.pages.result }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          marker='<!-- keepwise-gate -->'
+          { echo "$marker"; echo "## 10/10 gate, browser checks: $RESULT"; echo; echo "Commit $SHA."; echo
+            cat reports/*/report.md 2>/dev/null | head -c 60000 || true; echo
+            echo "Screenshots (375 and 1280, light and dark, 200% zoom) are in the **browser-report** artifacts of [this run]($RUN_URL)."; } > comment.md
+          id=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments?per_page=100" --jq "[.[] | select(.body | startswith(\"$marker\"))][0].id // empty")
+          if [ -n "$id" ]; then gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -F body=@comment.md >/dev/null
+          else gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -F body=@comment.md >/dev/null; fi
+      - name: Pass only if every part ran and passed
+        env:
+          RESULT: ${{ needs.pages.result }}
+          BASE: ${{ github.event.pull_request.base.ref }}
+        # A stacked pull request was only compared with its parent branch, and its result would still count after its
+        # base is changed to ultimate. So it can't pass until it targets ultimate and is marked ready again.
+        run: |
+          echo "pages $RESULT, base $BASE"
+          test "$RESULT" = success
+          test "$BASE" = ultimate
