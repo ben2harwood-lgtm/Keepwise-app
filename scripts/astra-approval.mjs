@@ -12,7 +12,8 @@
  *     FAILED: D1.4
  *     NOT CHECKED: D1.6
  * Only a line under PASSED, and under neither of the others, has passed. PASSED holds numbers only, a list ends at an empty
- * line, and an empty list says "none". The text sent has "### Page D1: /guides" (or several pages, with "; " between them), then "[D1.1] the exact words". Every original
+ * line, and an empty list says "none". The text sent has "### Page D1: /guides", or several pages with "; " between them, then
+ * "[D1.1] the exact words". Every original
  * file, and every job in it with verdicts, needs a record. A Claude review never counts as Astra's.
  *
  * docs/astra/<name>.json ties those line numbers to claims. Each entry fixes the claim's id, pages, scope and exact words in
@@ -63,7 +64,7 @@ export const BEN_READS = [
 const clean = (text) => String(text ?? "").normalize("NFKC").replace(/[\u00ad\u200b-\u200f\u2060\ufeff]/g, "").replace(/\s+/g, " ").trim();
 const ENTITIES = { quot: "\"", apos: "'", lsquo: "\u2018", rsquo: "\u2019", ldquo: "\u201c", rdquo: "\u201d", ndash: "\u2013", mdash: "\u2014", hellip: "\u2026", pound: "\u00a3", nbsp: " ", ensp: " ", emsp: " ", thinsp: " ", zwnj: "", zwj: "", shy: "", lt: "<", gt: ">", amp: "&" };
 /** As a page shows it: no tags, and "9&#57;9" reads as 999. */
-const rendered = (text) => String(text ?? "").replace(/<(?:br|\/?p|\/?li|\/?h\d)\b[^>]*>/gi, " ").replace(/<\/?[a-z][^>]*>/gi, "")
+const rendered = (text) => String(text ?? "").replace(/<\/?(?:br|div|h\d|li|ol|p|ul)\b[^>]*>/gi, " ").replace(/<\/?(?:a|b|em|i|span|strong|sub|sup|u)\b[^>]*>/gi, "")
   .replace(/&(?:#(\d+)|#x([\da-f]+)|([a-z]+));/gi, (all, n, hex, name) => name ? ENTITIES[name] ?? all : String.fromCodePoint(n ? +n : parseInt(hex, 16)));
 const shown = (text) => clean(rendered(text));
 const letters = (text) => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
