@@ -4,7 +4,7 @@ The links under each course at `/library/courses` come from `lib/member/sources.
 
 | Course | What the sources support |
 |---|---|
-| Starting Secondary School | Schools set their own phone rules and publish them. England and Northern Ireland: phone-free by default. Scotland: each school decides. Wales: draft guidance only, final version due in 2027. Charge devices in a shared place and agree a family plan. |
+| Starting Secondary School | Schools have their own phone rules, so ask for them. England and Northern Ireland: phone-free by default (for Northern Ireland, this is in the PDF on the linked page). Scotland: limits at least during lessons, and schools can go further. Wales: draft guidance only, final version due in 2027. Charge devices in a shared place and agree a family plan. |
 | Understanding Gaming | Take an interest and play together. Know who they talk to. Agree a stopping point, such as a number of rounds or the end of one. Set spending limits. In-game currency can hide what an item costs. No source covers having to buy a whole pack; that example is our own arithmetic. |
 | Group Chats and Messaging | Know who is in a group and who can add your child. Muting and leaving are ordinary choices. Messages can be saved and shared. Check minimum ages. |
 | Screen Routines | Agree rules as a family, with adults following them too. Keep screens out of bedrooms. What the time is spent on matters. The sleep studies show a link, not a cause. |
@@ -12,7 +12,7 @@ The links under each course at `/library/courses` come from `lib/member/sources.
 | AI Companions | They can use names, reply warmly and remember details. They aren't people. Some message first or make it hard to leave. Many aren’t meant for under-18s. Keep private details out. Take worries to a trusted adult. |
 | Scams, Deepfakes and Persuasive Content | Rushing you is a tactic. Don't share a one-time code. Call back on a number you know. Fakes can look real. Stop and check whether something is real. |
 | Conversations Without the Lecture | Talk often, in ordinary moments. Ask them to show you what they enjoy. Listen first. Thank them for telling you. |
-| More Independence, Less Guesswork | Review rules as children grow. At 13, a child can choose to update their Google Account. Supervision stays until then, and stopping it needs a parent’s approval until 18. |
+| More Independence, Less Guesswork | Review rules as children grow. At 13, a child can choose to update their Google Account. Updating doesn’t have to end supervision. Stopping it needs a parent’s approval until 18. |
 | Getting More from Technology | Making things is a good use of a device. What they do matters more than minutes. Keep personal details private. |
 
 ## Lines nothing supports, with a suggested correction
@@ -34,7 +34,7 @@ These are our own opinions written as facts. The words on the pages have not cha
 
 1. **AI Companions, 1: age limits are missing.** Its CEOP source says many of these apps aren't meant for under-18s and can show sexual content. Add, PENDING: "Many AI companion apps aren’t meant for under-18s, and some can show sexual or harmful content. Check the age limit first."
 2. **Group Chats, 3: a child could show a nude picture.** The lesson suggests saying "Show me what you want help with and we’ll work out what you need." Change to, PENDING: "Tell me what you want help with and we’ll work out what you need." This is a reviewer's judgement, not a sourced line.
-3. **Social Media, 1 and More Independence, 2: the under-16 rules are missing.** HELD by launch rule 4, though some guides mention them already. If the rule is lifted: "From 26 May 2027, if Parliament approves, the UK minimum age for accounts on the big social media apps rises to 16. Ofcom will publish the list in May." Source: https://www.gov.uk/government/news/childhood-first-government-raises-social-media-age-to-16-from-may-2027 . Two of the linked pages already mention it.
+3. **Social Media, 1 and More Independence, 2: the under-16 rules are missing.** HELD by launch rule 4, though some guides mention them already. If the rule is lifted: "From 26 May 2027, if Parliament approves, the UK minimum age for accounts on the big social media apps rises to 16. Ofcom will publish the list in May." Source: https://www.gov.uk/government/news/childhood-first-government-raises-social-media-age-to-16-from-may-2027 . At least five of the linked pages already mention it.
 
 ## Partly supported
 
