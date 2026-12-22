@@ -106,6 +106,14 @@ public class StoreRulesPlugin extends Plugin {
         });
     }
 
+    /** A5: a widget tap opens a fixed bundled page (WidgetData.page). Like Home, it replaces a queued lock screen. */
+    void openFromWidget(String page) {
+        getActivity().runOnUiThread(() -> {
+            supersedeQueuedLock();
+            view().loadUrl(local(page));
+        });
+    }
+
     // A4: whether the website has a saved household plan for offline use. Only a yes or no, never a URL or data.
     private static final String PLAN_SAVED = "kw.planSaved";
 

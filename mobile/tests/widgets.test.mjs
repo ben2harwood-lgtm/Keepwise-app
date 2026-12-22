@@ -1,0 +1,136 @@
+// A5 Home Screen widgets (Android first): what the widgets may hold, where a tap goes, and the home's hand-over.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync } from "node:fs";
+import vm from "node:vm";
+import { setImmediate as settle } from "node:timers/promises";
+import { createRequire } from "node:module";
+
+const read = file => readFileSync(new URL("../" + file, import.meta.url), "utf8");
+const java = name => read(`android/app/src/main/java/uk/keepwise/app/${name}.java`);
+const res = path => read(`android/app/src/main/res/${path}`);
+const logic = createRequire(import.meta.url)("../www/logic.js");
+
+function home(saved, Widgets) {
+  const pending = new Map();
+  const elements = {};
+  const radios = ["off", "monthly", "quarterly"].map(value => ({ value, addEventListener(name, fn) { this[name] = fn; } }));
+  const notes = {
+    addListener() {},
+    requestPermissions: async () => ({ display: "granted" }),
+    checkPermissions: async () => ({ display: "granted" }),
+    getPending: async () => ({ notifications: [...pending.values()] }),
+    async cancel({ notifications }) { notifications.forEach(n => pending.delete(n.id)); },
+    async schedule({ notifications }) { notifications.forEach(n => pending.set(n.id, n)); },
+  };
+  const context = vm.createContext({
+    Capacitor: { Plugins: { LocalNotifications: notes, Widgets } },
+    navigator: { onLine: false }, location: { hash: "" },
+    localStorage: { getItem: () => saved, setItem(key, value) { saved = value; }, removeItem() { saved = null; } },
+    addEventListener() {},
+    document: {
+      addEventListener() {}, visibilityState: "visible",
+      getElementById(id) { return elements[id] ??= { addEventListener() {}, setAttribute(k, v) { this[k] = v; } }; },
+      querySelectorAll(selector) { return selector === "[data-site]" ? [] : radios; },
+    },
+  });
+  context.window = context;
+  for (const file of ["logic.js", "app.js"]) vm.runInContext(read("www/" + file), context);
+  return {
+    choose(value) {
+      radios.forEach(r => { r.checked = r.value === value; });
+      radios.find(r => r.checked).change();
+    },
+  };
+}
+
+test("the home hands the widgets only the reminder choice, once it is confirmed", async () => {
+  const sent = [];
+  const app = home("off", { update: async data => { sent.push(JSON.stringify(data)); } });
+  await settle();
+  assert.deepEqual(sent, ['{"checkIn":"off"}']);
+  app.choose("quarterly");
+  await settle();
+  assert.equal(sent.at(-1), '{"checkIn":"quarterly"}');
+  app.choose("off");
+  await settle();
+  assert.equal(sent.at(-1), '{"checkIn":"off"}');
+});
+
+test("without the widget bridge (iPhone, a browser) or when it fails, the home carries on", async () => {
+  home("monthly", undefined);
+  home("monthly", { update: async () => { throw new Error("refused"); } });
+  home("monthly", { update() { throw new Error("refused"); } });
+  await settle();
+});
+
+test("Java counts the same days as the home ring (logic.js reminderProgress)", () => {
+  const test = read("android/app/src/test/java/uk/keepwise/app/WidgetDataTest.java");
+  const cases = [...test.matchAll(/assertEquals\((\d+), WidgetData\.daysUntil\("(\w+)", at\((\d+), (\d+), (\d+), (\d+), (\d+)\)\)\)/g)];
+  assert.ok(cases.length >= 10);
+  for (const [, days, choice, y, m, d, h, min] of cases) {
+    const now = new Date(+y, +m - 1, +d, +h, +min);
+    assert.equal(logic.reminderProgress(choice, now).days, +days, `${choice} ${now}`);
+  }
+});
+
+test("taps are explicit, immutable and go to fixed bundled pages", () => {
+  const widgets = java("Widgets");
+  assert.match(widgets, /new Intent\(context, MainActivity\.class\)/);
+  assert.match(widgets, /PendingIntent\.FLAG_IMMUTABLE/);
+  assert.doesNotMatch(widgets, /FLAG_MUTABLE|ACTION_CALL|tel:|http/);
+  assert.match(java("WidgetData"), /"emergency\.html"[\s\S]*"check-in\.html"[\s\S]*"lock\.html#card"/);
+  assert.match(widgets, /WidgetData\.page\(intent\.getStringExtra\(WidgetData\.EXTRA\)\)/);
+  assert.match(java("MainActivity"), /setIntent\(intent\);\s*openShared\(intent\);\s*openWidget\(intent\);/);
+  assert.match(java("StoreRulesPlugin"), /void openFromWidget\(String page\) \{[\s\S]*?supersedeQueuedLock\(\);\s*view\(\)\.loadUrl\(local\(page\)\);/);
+});
+
+test("widgets stay on the Home Screen, read no network and add no permissions", () => {
+  const manifest = read("android/app/src/main/AndroidManifest.xml");
+  const permissions = [...manifest.matchAll(/uses-permission android:name="([^"]+)"/g)].map(m => m[1]);
+  assert.deepEqual(permissions.sort(), [
+    "android.permission.ACCESS_NETWORK_STATE", "android.permission.INTERNET", "android.permission.POST_NOTIFICATIONS",
+    "android.permission.SCHEDULE_EXACT_ALARM", "android.permission.USE_BIOMETRIC",
+  ]);
+  for (const name of ["ContactWidget", "CheckInWidget", "CodeWordWidget"]) assert.match(manifest, new RegExp(`android:name="\\.${name}"`));
+  const infos = readdirSync(new URL("../android/app/src/main/res/xml/", import.meta.url)).filter(f => f.startsWith("widget_"));
+  assert.deepEqual(infos.sort(), ["widget_check_in.xml", "widget_code_word.xml", "widget_contact.xml"]);
+  for (const info of infos) {
+    assert.match(res("xml/" + info), /android:widgetCategory="home_screen"/);
+    assert.doesNotMatch(res("xml/" + info), /keyguard/);
+  }
+  for (const name of ["Widgets", "WidgetData", "WidgetsPlugin", "ContactWidget", "CheckInWidget", "CodeWordWidget"]) {
+    assert.doesNotMatch(java(name), /java\.net|HttpURLConnection|URL\(|WebView\b(?!\(\))|loadUrl/, name);
+  }
+});
+
+test("the code word widget has no word to show, and Who to contact shows no names or numbers", () => {
+  assert.match(java("CodeWordWidget"), /R\.string\.widget_code_word/);
+  assert.match(java("ContactWidget"), /R\.string\.widget_contact/);
+  // The label layout's only text is the fixed title from strings.xml.
+  const label = res("layout/widget_label.xml");
+  assert.equal([...label.matchAll(/<TextView/g)].length, 1);
+  assert.doesNotMatch(java("Widgets").split("static RemoteViews label")[1].split("static RemoteViews checkInViews")[0],
+    /getString\((?!text\))|prefs|checkIn/);
+  // The plugin takes one checked value and only from the bundled pages.
+  const plugin = java("WidgetsPlugin");
+  assert.match(plugin, /WidgetData\.checkIn\(keys, data\.opt\(WidgetData\.KEY\)\)/);
+  assert.match(plugin, /page\.startsWith\(getBridge\(\)\.getLocalUrl\(\) \+ "\/"\)/);
+});
+
+test("widget lines are the home screen's own, with their claims", () => {
+  const { claims } = JSON.parse(read("../content/claims/register.json"));
+  const strings = res("values/strings.xml");
+  const wording = name => strings.match(new RegExp(`name="${name}">([^<]+)<`))[1];
+  for (const [name, id] of [["widget_check_in", "CLM-4170"], ["widget_code_word", "CLM-8805"]]) {
+    const claim = claims.find(c => c.id === id);
+    assert.equal(claim.wording, wording(name), id);
+    assert.ok(claim.sources.includes("mobile/android/app/src/main/res/values/strings.xml"), id);
+  }
+  const index = read("www/index.html");
+  assert.match(index, /<a class="button--urgent" href="emergency\.html">Who to contact<\/a>/);
+  assert.equal(wording("widget_contact"), "Who to contact");
+  for (const name of ["widget_check_in", "widget_code_word", "widget_day", "widget_days"]) {
+    assert.ok((index + read("www/lock-settings.js") + read("www/app.js")).includes(wording(name)), name);
+  }
+});

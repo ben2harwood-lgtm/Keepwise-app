@@ -19,6 +19,7 @@ The sharing rows describe the enabled flow. The checker stays off in store build
 | Emergency contacts that work with no connection, with tap-to-call | yes | yes | `www/emergency.html` |
 | Home screen that opens instantly and offline | yes | yes | `www/index.html` |
 | Household plan opens with no connection (A4, off until the site sets `KEEPWISE_APP_OFFLINE=1`; see `docs/KW161.md`) | yes | yes | `lib/pwa/worker.js`, `components/household/SavedOnPhone.tsx`; native `openEmergency`, `setPlanSaved`, `planSaved`; and A3's `householdUnlocked` (true only while the lock is on and passed) |
+| Home Screen widgets (A5): Who to contact, Next family check-in, Your family code word card. Home Screen only; they hold only the reminder choice and show no names, numbers or code word | not yet | yes | `Widgets.java`, `WidgetData.java`, `WidgetsPlugin.java` (`Widgets.update({ checkIn })` from `www/app.js`, bundled pages only) |
 | Share a screenshot or photo into the checker | `CheckThis` accepts one image | `SEND image/*` | `SharedImageInbox`, `ShareImage.java` |
 
 ## Household lock (A3, Tier 2, held for review)
