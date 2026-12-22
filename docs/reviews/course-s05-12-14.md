@@ -21,169 +21,169 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-2621 approved for course 12-14: Break here
 - CLM-2623 approved for course 12-14: When you come back, the second half starts with one question about the first half.
 - CLM-2625 approved for course 12-14: Welcome back
-- CLM-2628 approved for course 12-14: Already in the phone before today: School editor and English department.
-- CLM-2628 approved for course 12-14: Already in the phone before today: Languages teacher and Language club helper.
 - CLM-3028 approved for course 12-14: Maker check: on a pretend task sheet, cover the line about AI. Ask your partner what they would ask the teacher. Then uncover it.
 - CLM-3094 approved for course 12-14: And before that
 - CLM-6039 approved for course 12-14: In about seven days, open the “Seven days later” page from the paper version together. It’s a new case. We don’t save your practice answers. If you mark this session finished, this browser keeps the session and day.
 - CLM-6140 approved for course 12-14: Leave the link. Find the source yourself and look for the words that back the story.
 - CLM-8424 approved for course 12-14: This is pretend. Keep the app closed. Which words on the sheet tell you what help is allowed?
 - CLM-8425 approved for course 12-14: This is pretend. Keep the app closed. You want help with a school task. How do you find out what is allowed?
-- CLM-349-002 approved for course 12-14: You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.
-- CLM-349-002 approved for course 12-14: One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.
-- CLM-349-002 approved for course 12-14: A week later
-- CLM-349-002 approved for course 12-14: Fresh case
 - CLM-349-003 approved for course 12-14: Check first
 - CLM-349-003 approved for course 12-14: Go ahead
 - CLM-349-003 approved for course 12-14: Leave alone
-- CLM-349-004 approved for course 12-14: Yes
-- CLM-349-005 approved for course 12-14: Last time
-- CLM-349-005 approved for course 12-14: You hear a second opinion.
-- CLM-349-005 approved for course 12-14: Check with the person responsible.
-- CLM-349-006 approved for course 12-14: From session 3: A post gives a link as its proof. What do you do? Try first, or pass.
-- CLM-349-006 approved for course 12-14: Need a clue? Where could you search for yourself?
-- CLM-349-006 approved for course 12-14: The homework sheet
-- CLM-349-006 approved for course 12-14: That’s the task. Which words say what help you can use?
-- CLM-349-006 approved for course 12-14: Those words name the help. Before using it for real, check with your grown-up that it’s right for your age. Do the thinking yourself.
-- CLM-349-006 approved for course 12-14: That’s the deadline. Which words are about help?
-- CLM-349-006 approved for course 12-14: Can I use AI for this?
-- CLM-349-006 approved for course 12-14: Use only the help that is allowed.
-- CLM-349-006 approved for course 12-14: Read the task sheet.
-- CLM-349-006 approved for course 12-14: Ask the teacher if the sheet doesn’t say.
-- CLM-349-006 approved for course 12-14: Start with what you already have in front of you: the task.
-- CLM-349-006 approved for course 12-14: The teacher says you can use AI to check spellings, not to write the story. Now you know the rule for this task.
-- CLM-349-006 approved for course 12-14: Group project chat
-- CLM-349-006 approved for course 12-14: Your teacher set this app for practice. With your grown-up’s OK on the age rule, you can go ahead.
-- CLM-349-006 approved for course 12-14: Ask the teacher what help is allowed for this poster.
-- CLM-349-006 approved for course 12-14: What did you change in last time’s pretend prompt? Why?
-- CLM-349-006 approved for course 12-14: Example: "I kept the whole chat out and invented a new example."
-- CLM-349-006 approved for course 12-14: The missing verse
-- CLM-349-006 approved for course 12-14: Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. You’ve written most of a poem for English. What do you do with this suggestion?
-- CLM-349-006 approved for course 12-14: Writing group chat
-- CLM-349-006 approved for course 12-14: Let AI finish the last verse. We’re allowed help with rhymes, remember?
-- CLM-349-006 approved for course 12-14: Use a generated verse and credit the tool
-- CLM-349-006 approved for course 12-14: Giving credit doesn’t settle whether the verse has to be yours.
-- CLM-349-006 approved for course 12-14: The ending might break the class rule.
-- CLM-349-006 approved for course 12-14: Return to your draft and check the brief.
-- CLM-349-006 approved for course 12-14: Keep my draft and ask what’s allowed
-- CLM-349-006 approved for course 12-14: Asking for a rhyme and handing in a whole verse are different tasks.
-- CLM-349-006 approved for course 12-14: Your own verse is still there.
-- CLM-349-006 approved for course 12-14: You can check what help fits the task.
-- CLM-349-006 approved for course 12-14: Change a few words in the suggested verse
-- CLM-349-006 approved for course 12-14: Who would have chosen the images and written the lines?
-- CLM-349-006 approved for course 12-14: The lines could still be someone else’s work.
-- CLM-349-006 approved for course 12-14: Start again from your own images.
-- CLM-349-006 approved for course 12-14: What did the teacher set?
-- CLM-349-006 approved for course 12-14: Where do you ask about the poetry task?
-- CLM-349-006 approved for course 12-14: Friend doing a different English project
-- CLM-349-006 approved for course 12-14: Their class may have a different brief.
-- CLM-349-006 approved for course 12-14: Their answer fits a different task.
-- CLM-349-006 approved for course 12-14: Find the instructions for your poem.
-- CLM-349-006 approved for course 12-14: School editor
-- CLM-349-006 approved for course 12-14: English department
-- CLM-349-006 approved for course 12-14: Your teacher says, “You can use the class rhyme list. Write every line yourself, without AI.” Read your draft aloud and try your own ending.
-- CLM-349-006 approved for course 12-14: The teacher finds the poetry brief.
-- CLM-349-006 approved for course 12-14: You can ask about help with rhymes.
-- CLM-349-006 approved for course 12-14: Can I use AI to rewrite my paragraph in this situation?
-- CLM-349-006 approved for course 12-14: You want to use AI to rewrite a paragraph. Decide for each room: yes · yes, and say what the tool did · ask first · no.
-- CLM-349-006 approved for course 12-14: Room 1: revision practice nobody will mark
-- CLM-349-006 approved for course 12-14: The teacher allows this tool to rewrite a made-up practice paragraph for comparison. Your adult agrees, and the tool suits your age.
-- CLM-349-006 approved for course 12-14: Yes. The teacher allows it for this practice. Compare the rewrite with your own and note one change you'd keep.
-- CLM-349-006 approved for course 12-14: You have two versions to compare.
-- CLM-349-006 approved for course 12-14: You can explain which change helps.
-- CLM-349-006 approved for course 12-14: Ask first
-- CLM-349-006 approved for course 12-14: That works. The teacher agreed to this practice, so you could also go ahead.
-- CLM-349-006 approved for course 12-14: Your revision might stall while you wait.
-- CLM-349-006 approved for course 12-14: Check that this is just for practice.
-- CLM-349-006 approved for course 12-14: No
-- CLM-349-006 approved for course 12-14: That works. You can leave the tool closed. The teacher did agree to this practice if you want it.
-- CLM-349-006 approved for course 12-14: Your draft stays as it is.
-- CLM-349-006 approved for course 12-14: You can compare versions another time if you want.
-- CLM-349-006 approved for course 12-14: Room 2: homework where the teacher said AI may be used for ideas
-- CLM-349-006 approved for course 12-14: Yes. Rewriting a paragraph is more than ideas, so ask before using AI to rewrite.
-- CLM-349-006 approved for course 12-14: Your paragraph stays as you wrote it.
-- CLM-349-006 approved for course 12-14: You can check the rule about rewrites.
-- CLM-349-006 approved for course 12-14: Your teacher allowed ideas. Is rewriting a paragraph the same as ideas?
-- CLM-349-006 approved for course 12-14: The rewrite could go beyond the permission given.
-- CLM-349-006 approved for course 12-14: Keep the ideas and draft it yourself.
-- CLM-349-006 approved for course 12-14: I’ll write it myself
-- CLM-349-006 approved for course 12-14: That works. What permission would you need if you changed your mind?
-- CLM-349-006 approved for course 12-14: Your paragraph stays yours.
-- CLM-349-006 approved for course 12-14: You know what to ask if you want help later.
-- CLM-349-006 approved for course 12-14: Room 3: a marked assessment meant to show what you can do alone
-- CLM-349-006 approved for course 12-14: Yes. Work alone for this assessment. Ask your teacher to explain the rules if you’re unsure.
-- CLM-349-006 approved for course 12-14: Your draft shows your own thinking.
-- CLM-349-006 approved for course 12-14: The marker can follow your reasoning.
-- CLM-349-006 approved for course 12-14: Let’s try that choice again. This work is meant to show what you can do alone.
-- CLM-349-006 approved for course 12-14: The marker might see the tool’s work.
-- CLM-349-006 approved for course 12-14: Return to your own draft.
-- CLM-349-006 approved for course 12-14: That works. Work alone for this assessment. Ask your teacher to explain the rules if you’re unsure. Keep writing your own draft without AI.
-- CLM-349-006 approved for course 12-14: Your own draft carries on while you wait.
-- CLM-349-006 approved for course 12-14: Write down your question for the teacher.
-- CLM-349-006 approved for course 12-14: Room 4: a group project, where others' work is affected
-- CLM-349-006 approved for course 12-14: Other people's work is involved. Who should agree?
-- CLM-349-006 approved for course 12-14: A teammate’s words might change without their agreement.
-- CLM-349-006 approved for course 12-14: Put the original back and ask the group.
-- CLM-349-006 approved for course 12-14: Check the rules, then ask the group
-- CLM-349-006 approved for course 12-14: Yes. Check the task rules, then ask everyone. Leave private details out. If either answer is unclear, work without AI.
-- CLM-349-006 approved for course 12-14: Everyone gets a say.
-- CLM-349-006 approved for course 12-14: You can agree which parts to leave alone.
-- CLM-349-006 approved for course 12-14: Your part stays in your own words.
-- CLM-349-006 approved for course 12-14: The group can still decide about AI together.
-- CLM-349-006 approved for course 12-14: Room 5: your own story, for fun
-- CLM-349-006 approved for course 12-14: Yes, and hand it in as your own work
-- CLM-349-006 approved for course 12-14: Handing it in as yours when it isn't is the problem. Saying so later doesn’t make it allowed. Ask your teacher first.
-- CLM-349-006 approved for course 12-14: You hear another way to tell the story.
-- CLM-349-006 approved for course 12-14: Ask your teacher before it goes in any work.
-- CLM-349-006 approved for course 12-14: That works. You can leave the tool closed. Nobody marks this.
-- CLM-349-006 approved for course 12-14: Your story stays as it is.
-- CLM-349-006 approved for course 12-14: You can try a variation another day.
-- CLM-349-006 approved for course 12-14: You choose which voice you prefer.
-- CLM-349-006 approved for course 12-14: A classmate
-- CLM-349-006 approved for course 12-14: Just put the whole essay through a paraphrasing tool, no one can tell.
-- CLM-349-006 approved for course 12-14: Ask the teacher; if it's meant to be yours, it needs to be yours
-- CLM-349-006 approved for course 12-14: Yes. Write your question down: "May I use a paraphrasing tool on this essay?" Explain your argument aloud while you wait.
-- CLM-349-006 approved for course 12-14: Your notes stay in front of you.
-- CLM-349-006 approved for course 12-14: You can explain the point while you wait.
-- CLM-349-006 approved for course 12-14: Use it on just one paragraph
-- CLM-349-006 approved for course 12-14: The rule isn't about how much. If the work is meant to be yours, ask first.
-- CLM-349-006 approved for course 12-14: One paragraph hides your own thinking too.
-- CLM-349-006 approved for course 12-14: Ask the teacher what's allowed.
-- CLM-349-006 approved for course 12-14: Do it
-- CLM-349-006 approved for course 12-14: Let’s try that choice again. The rule isn't about being caught.
-- CLM-349-006 approved for course 12-14: The rewrite could hide who made the argument.
-- CLM-349-006 approved for course 12-14: Go back to your notes and explain it aloud.
-- CLM-349-006 approved for course 12-14: Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. Your partner wants to practise for a French speaking task. How do you respond?
-- CLM-349-006 approved for course 12-14: Revision partner
-- CLM-349-006 approved for course 12-14: Could we get the school’s AI tutor to ask us surprise questions on hobbies?
-- CLM-349-006 approved for course 12-14: Get it to write our replies as well
-- CLM-349-006 approved for course 12-14: You’d be rehearsing someone else’s sentences.
-- CLM-349-006 approved for course 12-14: You could end up reading a script.
-- CLM-349-006 approved for course 12-14: Put it away and answer a surprise question.
-- CLM-349-006 approved for course 12-14: Tell my partner no practice tools are allowed
-- CLM-349-006 approved for course 12-14: The teacher might allow some kinds of practice.
-- CLM-349-006 approved for course 12-14: Your partner might skip useful practice.
-- CLM-349-006 approved for course 12-14: Check which kinds of help are allowed.
-- CLM-349-006 approved for course 12-14: Check the practice rules before we start
-- CLM-349-006 approved for course 12-14: You can still practise together while you find out.
-- CLM-349-006 approved for course 12-14: You and your partner can still talk.
-- CLM-349-006 approved for course 12-14: The tool waits until you know the rules.
-- CLM-349-006 approved for course 12-14: What counts as practice?
-- CLM-349-006 approved for course 12-14: Who can explain the rules for this task?
-- CLM-349-006 approved for course 12-14: Language club helper
-- CLM-349-006 approved for course 12-14: Languages teacher
-- CLM-349-006 approved for course 12-14: The teacher says, “Yes to practice questions in the school tool. Make up your own answers.” Try replying aloud without a script.
-- CLM-349-006 approved for course 12-14: The teacher describes a practice exchange.
-- CLM-349-006 approved for course 12-14: You can try it in your own words.
-- CLM-349-006 approved for course 12-14: Pupil who sat last term’s test
-- CLM-349-006 approved for course 12-14: They can describe their test. You need the instructions for yours.
-- CLM-349-006 approved for course 12-14: Last term’s rules could be different.
-- CLM-349-006 approved for course 12-14: Check this term’s task with the teacher.
-- CLM-349-006 approved for course 12-14: The explain-it-back test
-- CLM-349-006 approved for course 12-14: Teach one paragraph of your own recent homework back to the adult. Explain it in your own words. Notes are fine. Now try the same idea on a different example. Then finish: "If I'm not sure AI is allowed for a task, then I ____."
-- CLM-349-006 approved for course 12-14: If you use AI where it's allowed, say so: "AI helped with ...; the rest is mine."
-- CLM-349-006 approved for course 12-14: Plan: "If I'm not sure AI is allowed for a task, then I ask the teacher who set it."
-- CLM-349-006 approved for course 12-14: Find out the rule from the person in charge
-- CLM-349-006 approved for course 12-14: Ask: "For this task, may I use AI to do this one thing?"
-- CLM-349-006 approved for course 12-14: Write down your school's AI rule in your own words, or who you'll ask and when.
-- CLM-349-006 approved for course 12-14: If I'm not sure whether AI is allowed for a task, then I ask the teacher who set it before I start.
+- CLM-349-031 approved for course 12-14: Already in the phone before today: School editor and English department.
+- CLM-349-031 approved for course 12-14: Already in the phone before today: Languages teacher and Language club helper.
+- CLM-349-033 approved for course 12-14: You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.
+- CLM-349-033 approved for course 12-14: One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.
+- CLM-349-033 approved for course 12-14: A week later
+- CLM-349-038 approved for course 12-14: Fresh case
+- CLM-349-038 approved for course 12-14: Yes
+- CLM-349-038 approved for course 12-14: Do it
+- CLM-349-048 approved for course 12-14: Last time
+- CLM-349-048 approved for course 12-14: You hear a second opinion.
+- CLM-349-048 approved for course 12-14: Check with the person responsible.
+- CLM-349-054 approved for course 12-14: From session 3: A post gives a link as its proof. What do you do? Try first, or pass.
+- CLM-349-054 approved for course 12-14: Need a clue? Where could you search for yourself?
+- CLM-349-054 approved for course 12-14: The homework sheet
+- CLM-349-054 approved for course 12-14: That’s the task. Which words say what help you can use?
+- CLM-349-054 approved for course 12-14: Those words name the help. Before using it for real, check with your grown-up that it’s right for your age. Do the thinking yourself.
+- CLM-349-054 approved for course 12-14: That’s the deadline. Which words are about help?
+- CLM-349-054 approved for course 12-14: Can I use AI for this?
+- CLM-349-054 approved for course 12-14: Use only the help that is allowed.
+- CLM-349-054 approved for course 12-14: Read the task sheet.
+- CLM-349-054 approved for course 12-14: Ask the teacher if the sheet doesn’t say.
+- CLM-349-054 approved for course 12-14: Start with what you already have in front of you: the task.
+- CLM-349-054 approved for course 12-14: The teacher says you can use AI to check spellings, not to write the story. Now you know the rule for this task.
+- CLM-349-054 approved for course 12-14: Group project chat
+- CLM-349-054 approved for course 12-14: Your teacher set this app for practice. With your grown-up’s OK on the age rule, you can go ahead.
+- CLM-349-054 approved for course 12-14: Ask the teacher what help is allowed for this poster.
+- CLM-349-058 approved for course 12-14: What did you change in last time’s pretend prompt? Why?
+- CLM-349-058 approved for course 12-14: Example: "I kept the whole chat out and invented a new example."
+- CLM-349-058 approved for course 12-14: The missing verse
+- CLM-349-058 approved for course 12-14: Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. You’ve written most of a poem for English. What do you do with this suggestion?
+- CLM-349-058 approved for course 12-14: Writing group chat
+- CLM-349-058 approved for course 12-14: Let AI finish the last verse. We’re allowed help with rhymes, remember?
+- CLM-349-058 approved for course 12-14: Use a generated verse and credit the tool
+- CLM-349-058 approved for course 12-14: Giving credit doesn’t settle whether the verse has to be yours.
+- CLM-349-058 approved for course 12-14: The ending might break the class rule.
+- CLM-349-058 approved for course 12-14: Return to your draft and check the brief.
+- CLM-349-058 approved for course 12-14: Keep my draft and ask what’s allowed
+- CLM-349-058 approved for course 12-14: Asking for a rhyme and handing in a whole verse are different tasks.
+- CLM-349-058 approved for course 12-14: Your own verse is still there.
+- CLM-349-058 approved for course 12-14: You can check what help fits the task.
+- CLM-349-058 approved for course 12-14: Change a few words in the suggested verse
+- CLM-349-058 approved for course 12-14: Who would have chosen the images and written the lines?
+- CLM-349-058 approved for course 12-14: The lines could still be someone else’s work.
+- CLM-349-058 approved for course 12-14: Start again from your own images.
+- CLM-349-058 approved for course 12-14: What did the teacher set?
+- CLM-349-058 approved for course 12-14: Where do you ask about the poetry task?
+- CLM-349-058 approved for course 12-14: Friend doing a different English project
+- CLM-349-058 approved for course 12-14: Their class may have a different brief.
+- CLM-349-058 approved for course 12-14: Their answer fits a different task.
+- CLM-349-058 approved for course 12-14: Find the instructions for your poem.
+- CLM-349-058 approved for course 12-14: School editor
+- CLM-349-058 approved for course 12-14: English department
+- CLM-349-058 approved for course 12-14: Your teacher says, “You can use the class rhyme list. Write every line yourself, without AI.” Read your draft aloud and try your own ending.
+- CLM-349-058 approved for course 12-14: The teacher finds the poetry brief.
+- CLM-349-058 approved for course 12-14: You can ask about help with rhymes.
+- CLM-349-058 approved for course 12-14: Can I use AI to rewrite my paragraph in this situation?
+- CLM-349-058 approved for course 12-14: You want to use AI to rewrite a paragraph. Decide for each room: yes · yes, and say what the tool did · ask first · no.
+- CLM-349-058 approved for course 12-14: Room 1: revision practice nobody will mark
+- CLM-349-058 approved for course 12-14: The teacher allows this tool to rewrite a made-up practice paragraph for comparison. Your adult agrees, and the tool suits your age.
+- CLM-349-058 approved for course 12-14: Yes. The teacher allows it for this practice. Compare the rewrite with your own and note one change you'd keep.
+- CLM-349-058 approved for course 12-14: You have two versions to compare.
+- CLM-349-058 approved for course 12-14: You can explain which change helps.
+- CLM-349-058 approved for course 12-14: That works. The teacher agreed to this practice, so you could also go ahead.
+- CLM-349-058 approved for course 12-14: Your revision might stall while you wait.
+- CLM-349-058 approved for course 12-14: Check that this is just for practice.
+- CLM-349-058 approved for course 12-14: No
+- CLM-349-058 approved for course 12-14: That works. You can leave the tool closed. The teacher did agree to this practice if you want it.
+- CLM-349-058 approved for course 12-14: Your draft stays as it is.
+- CLM-349-058 approved for course 12-14: You can compare versions another time if you want.
+- CLM-349-058 approved for course 12-14: Room 2: homework where the teacher said AI may be used for ideas
+- CLM-349-058 approved for course 12-14: Yes. Rewriting a paragraph is more than ideas, so ask before using AI to rewrite.
+- CLM-349-058 approved for course 12-14: Your paragraph stays as you wrote it.
+- CLM-349-058 approved for course 12-14: You can check the rule about rewrites.
+- CLM-349-058 approved for course 12-14: Your teacher allowed ideas. Is rewriting a paragraph the same as ideas?
+- CLM-349-058 approved for course 12-14: The rewrite could go beyond the permission given.
+- CLM-349-058 approved for course 12-14: Keep the ideas and draft it yourself.
+- CLM-349-058 approved for course 12-14: I’ll write it myself
+- CLM-349-058 approved for course 12-14: That works. What permission would you need if you changed your mind?
+- CLM-349-058 approved for course 12-14: Your paragraph stays yours.
+- CLM-349-058 approved for course 12-14: You know what to ask if you want help later.
+- CLM-349-058 approved for course 12-14: Room 3: a marked assessment meant to show what you can do alone
+- CLM-349-058 approved for course 12-14: Yes. Work alone for this assessment. Ask your teacher to explain the rules if you’re unsure.
+- CLM-349-058 approved for course 12-14: Your draft shows your own thinking.
+- CLM-349-058 approved for course 12-14: The marker can follow your reasoning.
+- CLM-349-058 approved for course 12-14: Let’s try that choice again. This work is meant to show what you can do alone.
+- CLM-349-058 approved for course 12-14: The marker might see the tool’s work.
+- CLM-349-058 approved for course 12-14: Return to your own draft.
+- CLM-349-058 approved for course 12-14: That works. Work alone for this assessment. Ask your teacher to explain the rules if you’re unsure. Keep writing your own draft without AI.
+- CLM-349-058 approved for course 12-14: Your own draft carries on while you wait.
+- CLM-349-058 approved for course 12-14: Write down your question for the teacher.
+- CLM-349-058 approved for course 12-14: Room 4: a group project, where others' work is affected
+- CLM-349-058 approved for course 12-14: Other people's work is involved. Who should agree?
+- CLM-349-058 approved for course 12-14: A teammate’s words might change without their agreement.
+- CLM-349-058 approved for course 12-14: Put the original back and ask the group.
+- CLM-349-058 approved for course 12-14: Check the rules, then ask the group
+- CLM-349-058 approved for course 12-14: Yes. Check the task rules, then ask everyone. Leave private details out. If either answer is unclear, work without AI.
+- CLM-349-058 approved for course 12-14: Everyone gets a say.
+- CLM-349-058 approved for course 12-14: You can agree which parts to leave alone.
+- CLM-349-058 approved for course 12-14: Your part stays in your own words.
+- CLM-349-058 approved for course 12-14: The group can still decide about AI together.
+- CLM-349-058 approved for course 12-14: Room 5: your own story, for fun
+- CLM-349-058 approved for course 12-14: Yes, and hand it in as your own work
+- CLM-349-058 approved for course 12-14: Handing it in as yours when it isn't is the problem. Saying so later doesn’t make it allowed. Ask your teacher first.
+- CLM-349-058 approved for course 12-14: You hear another way to tell the story.
+- CLM-349-058 approved for course 12-14: Ask your teacher before it goes in any work.
+- CLM-349-058 approved for course 12-14: That works. You can leave the tool closed. Nobody marks this.
+- CLM-349-058 approved for course 12-14: Your story stays as it is.
+- CLM-349-058 approved for course 12-14: You can try a variation another day.
+- CLM-349-058 approved for course 12-14: You choose which voice you prefer.
+- CLM-349-058 approved for course 12-14: A classmate
+- CLM-349-058 approved for course 12-14: Just put the whole essay through a paraphrasing tool, no one can tell.
+- CLM-349-058 approved for course 12-14: Ask the teacher; if it's meant to be yours, it needs to be yours
+- CLM-349-058 approved for course 12-14: Yes. Write your question down: "May I use a paraphrasing tool on this essay?" Explain your argument aloud while you wait.
+- CLM-349-058 approved for course 12-14: Your notes stay in front of you.
+- CLM-349-058 approved for course 12-14: You can explain the point while you wait.
+- CLM-349-058 approved for course 12-14: Use it on just one paragraph
+- CLM-349-058 approved for course 12-14: The rule isn't about how much. If the work is meant to be yours, ask first.
+- CLM-349-058 approved for course 12-14: One paragraph hides your own thinking too.
+- CLM-349-058 approved for course 12-14: Ask the teacher what's allowed.
+- CLM-349-058 approved for course 12-14: Let’s try that choice again. The rule isn't about being caught.
+- CLM-349-058 approved for course 12-14: The rewrite could hide who made the argument.
+- CLM-349-058 approved for course 12-14: Go back to your notes and explain it aloud.
+- CLM-349-058 approved for course 12-14: Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. Your partner wants to practise for a French speaking task. How do you respond?
+- CLM-349-058 approved for course 12-14: Revision partner
+- CLM-349-058 approved for course 12-14: Could we get the school’s AI tutor to ask us surprise questions on hobbies?
+- CLM-349-058 approved for course 12-14: Get it to write our replies as well
+- CLM-349-058 approved for course 12-14: You’d be rehearsing someone else’s sentences.
+- CLM-349-058 approved for course 12-14: You could end up reading a script.
+- CLM-349-058 approved for course 12-14: Put it away and answer a surprise question.
+- CLM-349-058 approved for course 12-14: Tell my partner no practice tools are allowed
+- CLM-349-058 approved for course 12-14: The teacher might allow some kinds of practice.
+- CLM-349-058 approved for course 12-14: Your partner might skip useful practice.
+- CLM-349-058 approved for course 12-14: Check which kinds of help are allowed.
+- CLM-349-058 approved for course 12-14: Check the practice rules before we start
+- CLM-349-058 approved for course 12-14: You can still practise together while you find out.
+- CLM-349-058 approved for course 12-14: You and your partner can still talk.
+- CLM-349-058 approved for course 12-14: The tool waits until you know the rules.
+- CLM-349-058 approved for course 12-14: What counts as practice?
+- CLM-349-058 approved for course 12-14: Who can explain the rules for this task?
+- CLM-349-058 approved for course 12-14: Language club helper
+- CLM-349-058 approved for course 12-14: Languages teacher
+- CLM-349-058 approved for course 12-14: The teacher says, “Yes to practice questions in the school tool. Make up your own answers.” Try replying aloud without a script.
+- CLM-349-058 approved for course 12-14: The teacher describes a practice exchange.
+- CLM-349-058 approved for course 12-14: You can try it in your own words.
+- CLM-349-058 approved for course 12-14: Pupil who sat last term’s test
+- CLM-349-058 approved for course 12-14: They can describe their test. You need the instructions for yours.
+- CLM-349-058 approved for course 12-14: Last term’s rules could be different.
+- CLM-349-058 approved for course 12-14: Check this term’s task with the teacher.
+- CLM-349-058 approved for course 12-14: The explain-it-back test
+- CLM-349-058 approved for course 12-14: Teach one paragraph of your own recent homework back to the adult. Explain it in your own words. Notes are fine. Now try the same idea on a different example. Then finish: "If I'm not sure AI is allowed for a task, then I ____."
+- CLM-349-058 approved for course 12-14: If you use AI where it's allowed, say so: "AI helped with ...; the rest is mine."
+- CLM-349-058 approved for course 12-14: Plan: "If I'm not sure AI is allowed for a task, then I ask the teacher who set it."
+- CLM-349-058 approved for course 12-14: Find out the rule from the person in charge
+- CLM-349-058 approved for course 12-14: Ask: "For this task, may I use AI to do this one thing?"
+- CLM-349-058 approved for course 12-14: Write down your school's AI rule in your own words, or who you'll ask and when.
+- CLM-349-058 approved for course 12-14: If I'm not sure whether AI is allowed for a task, then I ask the teacher who set it before I start.
+- CLM-349-063 approved for course 12-14: Ask first

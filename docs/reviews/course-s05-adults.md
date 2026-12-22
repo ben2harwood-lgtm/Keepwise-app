@@ -34,10 +34,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-2625 approved for course adults: Welcome back
 - CLM-2628 approved for course adults: Already in the phone before today: School librarian and Class teacher.
 - CLM-2628 approved for course adults: Already in the phone before today: Music teacher and Choir organiser.
-- CLM-2628 approved for course adults: Already in the phone before today: School editor and English department.
-- CLM-2628 approved for course adults: Already in the phone before today: Languages teacher and Language club helper.
-- CLM-2628 approved for course adults: Already in the phone before today: Design technician and Design course leader.
-- CLM-2628 approved for course adults: Already in the phone before today: Business tutor and Business class rep.
 - CLM-8454 approved for course adults: Already used help you’re unsure about? Stop. Keep your own draft and the record of help. Tell your teacher now, even if you handed it in. Don’t change a submitted assessment yourself.
 - CLM-2975 approved for course adults: Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead.
 - CLM-3028 approved for course adults: Maker check: on a pretend task sheet, cover the line about AI. Ask your partner what they would ask the teacher. Then uncover it.
@@ -49,286 +45,10 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-8425 approved for course adults: This is pretend. Keep the app closed. You want help with a school task. How do you find out what is allowed?
 - CLM-8442 approved for course adults: For this practice task your teacher and adult have agreed a tool for your age. Use made-up details. Your sheet says to try the seven times table in the class app. You already know the twos.
 - CLM-8443 approved for course adults: On a fictional practice course your teacher and adult agreed a tool for your age and this task. You used it for spelling and grammar on a made-up paragraph. The course requires a declaration. What goes on the cover sheet?
-- CLM-349-002 approved for course adults: Pause and try another way.
-- CLM-349-002 approved for course adults: Explain what made the difference.
-- CLM-349-002 approved for course adults: You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.
-- CLM-349-002 approved for course adults: One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.
-- CLM-349-002 approved for course adults: A week later
-- CLM-349-002 approved for course adults: Fresh case
-- CLM-349-002 approved for course adults: Pay
-- CLM-349-002 approved for course adults: Leave the offer and start from your notes.
 - CLM-349-003 approved for course adults: Check first
 - CLM-349-003 approved for course adults: Go ahead
 - CLM-349-003 approved for course adults: Leave alone
-- CLM-349-004 approved for course adults: Yes
-- CLM-349-005 approved for course adults: Last time
-- CLM-349-005 approved for course adults: You hear a second opinion.
-- CLM-349-005 approved for course adults: Check with the person responsible.
 - CLM-349-006 approved for course adults: My rule: for coursework I ask my teacher which awarding body and rules cover the task. Where JCQ rules apply, I submit only my own work. For allowed use, I hand in the tool name, date, prompts and replies in a fixed form such as screenshots, explain how I used them, and include my original if AI changed my work. I identify any AI text I used directly, and check and cite the original sources myself.
-- CLM-349-006 approved for course adults: Last time you had an AI prompt. What did you leave out? Why?
-- CLM-349-006 approved for course adults: Example: "Where I live stays out, because the app could pass it on."
-- CLM-349-006 approved for course adults: From session 3: A post gives a link as its proof. What do you do? Try first, or pass.
-- CLM-349-006 approved for course adults: Need a clue? Where could you search for yourself?
-- CLM-349-006 approved for course adults: The map project
-- CLM-349-006 approved for course adults: Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. Your grown-up is about to open an AI tool for your map project. What do you say?
-- CLM-349-006 approved for course adults: Homework group
-- CLM-349-006 approved for course adults: We can get AI to write all the labels for our maps. Everyone’s doing it.
-- CLM-349-006 approved for course adults: “Let it write the labels.”
-- CLM-349-006 approved for course adults: Do you know what help the teacher agreed to?
-- CLM-349-006 approved for course adults: The map would show the tool’s words.
-- CLM-349-006 approved for course adults: Cover the labels and explain one symbol.
-- CLM-349-006 approved for course adults: “Let it write half of them.”
-- CLM-349-006 approved for course adults: Who decides how much help is allowed?
-- CLM-349-006 approved for course adults: Half the symbols might stay a mystery.
-- CLM-349-006 approved for course adults: Pick one and try your own words.
-- CLM-349-006 approved for course adults: “Let’s wait before we use it.”
-- CLM-349-006 approved for course adults: You can ask what the rules are for this particular project.
-- CLM-349-006 approved for course adults: The map stays on the table.
-- CLM-349-006 approved for course adults: You can check what help is allowed.
-- CLM-349-006 approved for course adults: Who sets the rules for the map?
-- CLM-349-006 approved for course adults: Where should your grown-up send the question about labels?
-- CLM-349-006 approved for course adults: Class teacher
-- CLM-349-006 approved for course adults: The teacher says, “You can use AI to explain map symbols. Write your own labels.” Try explaining one symbol to your grown-up first.
-- CLM-349-006 approved for course adults: The teacher looks at the map task.
-- CLM-349-006 approved for course adults: You can ask which parts to do yourself.
-- CLM-349-006 approved for course adults: The homework group chat
-- CLM-349-006 approved for course adults: Other families may be wondering too. Who set the task?
-- CLM-349-006 approved for course adults: Two families give different answers.
-- CLM-349-006 approved for course adults: Ask whoever set the map task.
-- CLM-349-006 approved for course adults: School librarian
-- CLM-349-006 approved for course adults: The bubbles use your own words.
-- CLM-349-006 approved for course adults: The tool supplies your dialogue.
-- CLM-349-006 approved for course adults: The rules are still unclear.
-- CLM-349-006 approved for course adults: A helper that explains
-- CLM-349-006 approved for course adults: AI can help us learn, like a helper that explains. But homework is for our brain to do the work.
-- CLM-349-006 approved for course adults: So the rule is: try it yourself first. If your teacher allows explanations for this task and your grown-up agrees the tool is right for your age, you could ask for a clue. A book or a person can help too.
-- CLM-349-006 approved for course adults: 1. "Write my story about a dragon for me."
-- CLM-349-006 approved for course adults: OK to ask AI
-- CLM-349-006 approved for course adults: Then whose story would it be?
-- CLM-349-006 approved for course adults: The dragon flies off before you choose its adventure.
-- CLM-349-006 approved for course adults: Start again with your own first line.
-- CLM-349-006 approved for course adults: Ask a grown-up first
-- CLM-349-006 approved for course adults: A grown-up would say the story needs to be yours.
-- CLM-349-006 approved for course adults: Your grown-up hands you the pencil.
-- CLM-349-006 approved for course adults: Tell them what your dragon does first.
-- CLM-349-006 approved for course adults: Not OK
-- CLM-349-006 approved for course adults: Yes. If AI writes it, the story isn't yours.
-- CLM-349-006 approved for course adults: You decide where the dragon lands.
-- CLM-349-006 approved for course adults: The first line is yours.
-- CLM-349-006 approved for course adults: 2. "I wrote my dragon story. Can you tell me two spelling mistakes?"
-- CLM-349-006 approved for course adults: For this practice your teacher allows spelling clues in the class tool, and your adult agrees. Use made-up details.
-- CLM-349-006 approved for course adults: That works. The teacher has already allowed spelling clues, and you did the writing, so you could also go ahead.
-- CLM-349-006 approved for course adults: Your grown-up wonders who will make the changes.
-- CLM-349-006 approved for course adults: Show how you would fix one word.
-- CLM-349-006 approved for course adults: Yes. You did the writing. Check each suggestion and make your own changes.
-- CLM-349-006 approved for course adults: Two words stand out.
-- CLM-349-006 approved for course adults: You try spelling them again yourself.
-- CLM-349-006 approved for course adults: You wrote it yourself. Finding your own spelling mistakes helps you learn.
-- CLM-349-006 approved for course adults: Two slips might stay in the story.
-- CLM-349-006 approved for course adults: Ask for clues and fix them yourself.
-- CLM-349-006 approved for course adults: 3. "What does 'habitat' mean? Explain it simply."
-- CLM-349-006 approved for course adults: Your teacher allows simple word explanations in this class tool, and your adult agrees. Try your own example and check it with your teacher.
-- CLM-349-006 approved for course adults: Yes. That's the helper explaining.
-- CLM-349-006 approved for course adults: You picture an animal’s home.
-- CLM-349-006 approved for course adults: You can give your own example.
-- CLM-349-006 approved for course adults: That works. Your teacher allows simple word explanations here, so you could also go ahead.
-- CLM-349-006 approved for course adults: Your grown-up asks for an example.
-- CLM-349-006 approved for course adults: Try naming a place an animal lives.
-- CLM-349-006 approved for course adults: I’ll use my book instead
-- CLM-349-006 approved for course adults: That works. What did the teacher allow? You can leave the tool closed.
-- CLM-349-006 approved for course adults: You find the meaning another way.
-- CLM-349-006 approved for course adults: The times tables app
-- CLM-349-006 approved for course adults: Read the worked answers first
-- CLM-349-006 approved for course adults: When would you try the sums yourself?
-- CLM-349-006 approved for course adults: You recognise the answers.
-- CLM-349-006 approved for course adults: Cover them and try again.
-- CLM-349-006 approved for course adults: Use the app to practise the table I know best
-- CLM-349-006 approved for course adults: Which table was set?
-- CLM-349-006 approved for course adults: The twos get another turn.
-- CLM-349-006 approved for course adults: Find the sevens.
-- CLM-349-006 approved for course adults: Open the class app and try the sums
-- CLM-349-006 approved for course adults: Try the sevens yourself before checking.
-- CLM-349-006 approved for course adults: You try seven times three.
-- CLM-349-006 approved for course adults: You can check your answer in the app.
-- CLM-349-006 approved for course adults: What did the teacher ask you to practise? Show how you would start.
-- CLM-349-006 approved for course adults: The homework sheet
-- CLM-349-006 approved for course adults: That’s the task. Which words say what help you can use?
-- CLM-349-006 approved for course adults: Those words name the help. Before using it for real, check with your grown-up that it’s right for your age. Do the thinking yourself.
-- CLM-349-006 approved for course adults: That’s the deadline. Which words are about help?
-- CLM-349-006 approved for course adults: Can I use AI for this?
-- CLM-349-006 approved for course adults: Use only the help that is allowed.
-- CLM-349-006 approved for course adults: Read the task sheet.
-- CLM-349-006 approved for course adults: Ask the teacher if the sheet doesn’t say.
-- CLM-349-006 approved for course adults: Start with what you already have in front of you: the task.
-- CLM-349-006 approved for course adults: The teacher says you can use AI to check spellings, not to write the story. Now you know the rule for this task.
-- CLM-349-006 approved for course adults: Group project chat
-- CLM-349-006 approved for course adults: Your teacher set this app for practice. With your grown-up’s OK on the age rule, you can go ahead.
-- CLM-349-006 approved for course adults: Ask the teacher what help is allowed for this poster.
-- CLM-349-006 approved for course adults: Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. Your grown-up has an idea for your music homework. What do you say?
-- CLM-349-006 approved for course adults: A suggestion at home
-- CLM-349-006 approved for course adults: How about we get AI to quiz us on the names of the instruments?
-- CLM-349-006 approved for course adults: “Let’s find out if that’s allowed.”
-- CLM-349-006 approved for course adults: The rule for a quiz might be different from the rule for written work.
-- CLM-349-006 approved for course adults: The quiz waits.
-- CLM-349-006 approved for course adults: You can check the music rule together.
-- CLM-349-006 approved for course adults: “Start the quiz now.”
-- CLM-349-006 approved for course adults: Do we know what the music teacher has agreed to?
-- CLM-349-006 approved for course adults: You might see the answers too soon.
-- CLM-349-006 approved for course adults: Pause and find out who should answer.
-- CLM-349-006 approved for course adults: “AI is banned for all homework.”
-- CLM-349-006 approved for course adults: Some teachers allow help with practice. Who could tell you?
-- CLM-349-006 approved for course adults: You might miss a chance to practise.
-- CLM-349-006 approved for course adults: Check what the music teacher allows.
-- CLM-349-006 approved for course adults: Where will you ask about the quiz?
-- CLM-349-006 approved for course adults: Pick a contact for your grown-up.
-- CLM-349-006 approved for course adults: Choir organiser
-- CLM-349-006 approved for course adults: Music teacher
-- CLM-349-006 approved for course adults: The teacher says, “Practice questions are fine. Give your own answers.” Try naming an instrument and explaining how it makes a sound.
-- CLM-349-006 approved for course adults: The teacher describes a practice round.
-- CLM-349-006 approved for course adults: You get to give the answers.
-- CLM-349-006 approved for course adults: The AI tool’s help chat
-- CLM-349-006 approved for course adults: The tool can explain how it works. Who decides what’s allowed for music?
-- CLM-349-006 approved for course adults: The tool offers to start straight away.
-- CLM-349-006 approved for course adults: Check with the person who set the task.
-- CLM-349-006 approved for course adults: Our home rule
-- CLM-349-006 approved for course adults: Say it in your own words: "At home, AI can help me ____. It doesn't ____." Then finish: "If I'm not sure AI is allowed, then I ____."
-- CLM-349-006 approved for course adults: Plan: "If I'm not sure AI is allowed, then I ask my teacher before I use it."
-- CLM-349-006 approved for course adults: Try first, then check what help is allowed
-- CLM-349-006 approved for course adults: Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Role-play asking what help a made-up task allows. If the instructions are unclear, work without AI until you can ask. Try a different made-up case before looking at the answer.
-- CLM-349-006 approved for course adults: If I'm not sure whether AI is allowed, then I ask my teacher before I use it.
-- CLM-349-006 approved for course adults: What did you change in last time’s pretend prompt? Why?
-- CLM-349-006 approved for course adults: Example: "I kept the whole chat out and invented a new example."
-- CLM-349-006 approved for course adults: The missing verse
-- CLM-349-006 approved for course adults: Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. You’ve written most of a poem for English. What do you do with this suggestion?
-- CLM-349-006 approved for course adults: Writing group chat
-- CLM-349-006 approved for course adults: Let AI finish the last verse. We’re allowed help with rhymes, remember?
-- CLM-349-006 approved for course adults: Use a generated verse and credit the tool
-- CLM-349-006 approved for course adults: Giving credit doesn’t settle whether the verse has to be yours.
-- CLM-349-006 approved for course adults: The ending might break the class rule.
-- CLM-349-006 approved for course adults: Return to your draft and check the brief.
-- CLM-349-006 approved for course adults: Keep my draft and ask what’s allowed
-- CLM-349-006 approved for course adults: Asking for a rhyme and handing in a whole verse are different tasks.
-- CLM-349-006 approved for course adults: Your own verse is still there.
-- CLM-349-006 approved for course adults: You can check what help fits the task.
-- CLM-349-006 approved for course adults: Change a few words in the suggested verse
-- CLM-349-006 approved for course adults: Who would have chosen the images and written the lines?
-- CLM-349-006 approved for course adults: The lines could still be someone else’s work.
-- CLM-349-006 approved for course adults: Start again from your own images.
-- CLM-349-006 approved for course adults: What did the teacher set?
-- CLM-349-006 approved for course adults: Where do you ask about the poetry task?
-- CLM-349-006 approved for course adults: Friend doing a different English project
-- CLM-349-006 approved for course adults: Their class may have a different brief.
-- CLM-349-006 approved for course adults: Their answer fits a different task.
-- CLM-349-006 approved for course adults: Find the instructions for your poem.
-- CLM-349-006 approved for course adults: School editor
-- CLM-349-006 approved for course adults: English department
-- CLM-349-006 approved for course adults: Your teacher says, “You can use the class rhyme list. Write every line yourself, without AI.” Read your draft aloud and try your own ending.
-- CLM-349-006 approved for course adults: The teacher finds the poetry brief.
-- CLM-349-006 approved for course adults: You can ask about help with rhymes.
-- CLM-349-006 approved for course adults: Same action, different room
-- CLM-349-006 approved for course adults: Can I use AI to rewrite my paragraph in this situation?
-- CLM-349-006 approved for course adults: You want to use AI to rewrite a paragraph. Decide for each room: yes · yes, and say what the tool did · ask first · no.
-- CLM-349-006 approved for course adults: Room 1: revision practice nobody will mark
-- CLM-349-006 approved for course adults: The teacher allows this tool to rewrite a made-up practice paragraph for comparison. Your adult agrees, and the tool suits your age.
-- CLM-349-006 approved for course adults: Yes. The teacher allows it for this practice. Compare the rewrite with your own and note one change you'd keep.
-- CLM-349-006 approved for course adults: You have two versions to compare.
-- CLM-349-006 approved for course adults: You can explain which change helps.
-- CLM-349-006 approved for course adults: Ask first
-- CLM-349-006 approved for course adults: That works. The teacher agreed to this practice, so you could also go ahead.
-- CLM-349-006 approved for course adults: Your revision might stall while you wait.
-- CLM-349-006 approved for course adults: Check that this is just for practice.
-- CLM-349-006 approved for course adults: No
-- CLM-349-006 approved for course adults: That works. You can leave the tool closed. The teacher did agree to this practice if you want it.
-- CLM-349-006 approved for course adults: Your draft stays as it is.
-- CLM-349-006 approved for course adults: You can compare versions another time if you want.
-- CLM-349-006 approved for course adults: Room 2: homework where the teacher said AI may be used for ideas
-- CLM-349-006 approved for course adults: Yes. Rewriting a paragraph is more than ideas, so ask before using AI to rewrite.
-- CLM-349-006 approved for course adults: Your paragraph stays as you wrote it.
-- CLM-349-006 approved for course adults: You can check the rule about rewrites.
-- CLM-349-006 approved for course adults: Your teacher allowed ideas. Is rewriting a paragraph the same as ideas?
-- CLM-349-006 approved for course adults: The rewrite could go beyond the permission given.
-- CLM-349-006 approved for course adults: Keep the ideas and draft it yourself.
-- CLM-349-006 approved for course adults: I’ll write it myself
-- CLM-349-006 approved for course adults: That works. What permission would you need if you changed your mind?
-- CLM-349-006 approved for course adults: Your paragraph stays yours.
-- CLM-349-006 approved for course adults: You know what to ask if you want help later.
-- CLM-349-006 approved for course adults: Room 3: a marked assessment meant to show what you can do alone
-- CLM-349-006 approved for course adults: Yes. Work alone for this assessment. Ask your teacher to explain the rules if you’re unsure.
-- CLM-349-006 approved for course adults: Your draft shows your own thinking.
-- CLM-349-006 approved for course adults: The marker can follow your reasoning.
-- CLM-349-006 approved for course adults: Let’s try that choice again. This work is meant to show what you can do alone.
-- CLM-349-006 approved for course adults: The marker might see the tool’s work.
-- CLM-349-006 approved for course adults: Return to your own draft.
-- CLM-349-006 approved for course adults: That works. Work alone for this assessment. Ask your teacher to explain the rules if you’re unsure. Keep writing your own draft without AI.
-- CLM-349-006 approved for course adults: Your own draft carries on while you wait.
-- CLM-349-006 approved for course adults: Write down your question for the teacher.
-- CLM-349-006 approved for course adults: Room 4: a group project, where others' work is affected
-- CLM-349-006 approved for course adults: Other people's work is involved. Who should agree?
-- CLM-349-006 approved for course adults: A teammate’s words might change without their agreement.
-- CLM-349-006 approved for course adults: Put the original back and ask the group.
-- CLM-349-006 approved for course adults: Check the rules, then ask the group
-- CLM-349-006 approved for course adults: Yes. Check the task rules, then ask everyone. Leave private details out. If either answer is unclear, work without AI.
-- CLM-349-006 approved for course adults: Everyone gets a say.
-- CLM-349-006 approved for course adults: You can agree which parts to leave alone.
-- CLM-349-006 approved for course adults: Your part stays in your own words.
-- CLM-349-006 approved for course adults: The group can still decide about AI together.
-- CLM-349-006 approved for course adults: Room 5: your own story, for fun
-- CLM-349-006 approved for course adults: Yes, and hand it in as your own work
-- CLM-349-006 approved for course adults: Handing it in as yours when it isn't is the problem. Saying so later doesn’t make it allowed. Ask your teacher first.
-- CLM-349-006 approved for course adults: You hear another way to tell the story.
-- CLM-349-006 approved for course adults: Ask your teacher before it goes in any work.
-- CLM-349-006 approved for course adults: That works. You can leave the tool closed. Nobody marks this.
-- CLM-349-006 approved for course adults: Your story stays as it is.
-- CLM-349-006 approved for course adults: You can try a variation another day.
-- CLM-349-006 approved for course adults: You choose which voice you prefer.
-- CLM-349-006 approved for course adults: A classmate
-- CLM-349-006 approved for course adults: Just put the whole essay through a paraphrasing tool, no one can tell.
-- CLM-349-006 approved for course adults: Ask the teacher; if it's meant to be yours, it needs to be yours
-- CLM-349-006 approved for course adults: Yes. Write your question down: "May I use a paraphrasing tool on this essay?" Explain your argument aloud while you wait.
-- CLM-349-006 approved for course adults: Your notes stay in front of you.
-- CLM-349-006 approved for course adults: You can explain the point while you wait.
-- CLM-349-006 approved for course adults: Use it on just one paragraph
-- CLM-349-006 approved for course adults: The rule isn't about how much. If the work is meant to be yours, ask first.
-- CLM-349-006 approved for course adults: One paragraph hides your own thinking too.
-- CLM-349-006 approved for course adults: Ask the teacher what's allowed.
-- CLM-349-006 approved for course adults: Do it
-- CLM-349-006 approved for course adults: Let’s try that choice again. The rule isn't about being caught.
-- CLM-349-006 approved for course adults: The rewrite could hide who made the argument.
-- CLM-349-006 approved for course adults: Go back to your notes and explain it aloud.
-- CLM-349-006 approved for course adults: Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. Your partner wants to practise for a French speaking task. How do you respond?
-- CLM-349-006 approved for course adults: Revision partner
-- CLM-349-006 approved for course adults: Could we get the school’s AI tutor to ask us surprise questions on hobbies?
-- CLM-349-006 approved for course adults: Get it to write our replies as well
-- CLM-349-006 approved for course adults: You’d be rehearsing someone else’s sentences.
-- CLM-349-006 approved for course adults: You could end up reading a script.
-- CLM-349-006 approved for course adults: Put it away and answer a surprise question.
-- CLM-349-006 approved for course adults: Tell my partner no practice tools are allowed
-- CLM-349-006 approved for course adults: The teacher might allow some kinds of practice.
-- CLM-349-006 approved for course adults: Your partner might skip useful practice.
-- CLM-349-006 approved for course adults: Check which kinds of help are allowed.
-- CLM-349-006 approved for course adults: Check the practice rules before we start
-- CLM-349-006 approved for course adults: You can still practise together while you find out.
-- CLM-349-006 approved for course adults: You and your partner can still talk.
-- CLM-349-006 approved for course adults: The tool waits until you know the rules.
-- CLM-349-006 approved for course adults: What counts as practice?
-- CLM-349-006 approved for course adults: Who can explain the rules for this task?
-- CLM-349-006 approved for course adults: Language club helper
-- CLM-349-006 approved for course adults: Languages teacher
-- CLM-349-006 approved for course adults: The teacher says, “Yes to practice questions in the school tool. Make up your own answers.” Try replying aloud without a script.
-- CLM-349-006 approved for course adults: The teacher describes a practice exchange.
-- CLM-349-006 approved for course adults: You can try it in your own words.
-- CLM-349-006 approved for course adults: Pupil who sat last term’s test
-- CLM-349-006 approved for course adults: They can describe their test. You need the instructions for yours.
-- CLM-349-006 approved for course adults: Last term’s rules could be different.
-- CLM-349-006 approved for course adults: Check this term’s task with the teacher.
-- CLM-349-006 approved for course adults: The explain-it-back test
-- CLM-349-006 approved for course adults: Teach one paragraph of your own recent homework back to the adult. Explain it in your own words. Notes are fine. Now try the same idea on a different example. Then finish: "If I'm not sure AI is allowed for a task, then I ____."
-- CLM-349-006 approved for course adults: If you use AI where it's allowed, say so: "AI helped with ...; the rest is mine."
-- CLM-349-006 approved for course adults: Plan: "If I'm not sure AI is allowed for a task, then I ask the teacher who set it."
-- CLM-349-006 approved for course adults: Find out the rule from the person in charge
-- CLM-349-006 approved for course adults: Ask: "For this task, may I use AI to do this one thing?"
-- CLM-349-006 approved for course adults: Write down your school's AI rule in your own words, or who you'll ask and when.
-- CLM-349-006 approved for course adults: If I'm not sure whether AI is allowed for a task, then I ask the teacher who set it before I start.
 - CLM-349-006 approved for course adults: What would you change in last time’s personal statement prompt? Why?
 - CLM-349-006 approved for course adults: Example: "I kept the whole draft out, including the referee’s details."
 - CLM-349-006 approved for course adults: The assessed prototype
@@ -454,3 +174,283 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-006 approved for course adults: Before using AI on coursework
 - CLM-349-006 approved for course adults: For Qualifications Scotland assessments, check your subject rules first. Tell your teacher about any permitted AI use and explain how you used it. Check the answer for mistakes and bias. Use reliable published sources. Don’t list the chatbot as a source.
 - CLM-349-006 approved for course adults: If a coursework task doesn't mention AI, then I ask the teacher before I use it.
+- CLM-349-031 approved for course adults: Already in the phone before today: School editor and English department.
+- CLM-349-031 approved for course adults: Already in the phone before today: Languages teacher and Language club helper.
+- CLM-349-032 approved for course adults: Already in the phone before today: Design technician and Design course leader.
+- CLM-349-032 approved for course adults: Already in the phone before today: Business tutor and Business class rep.
+- CLM-349-033 approved for course adults: Pause and try another way.
+- CLM-349-033 approved for course adults: Explain what made the difference.
+- CLM-349-033 approved for course adults: You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.
+- CLM-349-033 approved for course adults: One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.
+- CLM-349-033 approved for course adults: A week later
+- CLM-349-038 approved for course adults: Fresh case
+- CLM-349-038 approved for course adults: Yes
+- CLM-349-038 approved for course adults: Do it
+- CLM-349-039 approved for course adults: Pay
+- CLM-349-039 approved for course adults: Leave the offer and start from your notes.
+- CLM-349-048 approved for course adults: Last time
+- CLM-349-048 approved for course adults: You hear a second opinion.
+- CLM-349-048 approved for course adults: Check with the person responsible.
+- CLM-349-054 approved for course adults: Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Role-play asking what help a made-up task allows. If the instructions are unclear, work without AI until you can ask. Try a different made-up case before looking at the answer.
+- CLM-349-054 approved for course adults: From session 3: A post gives a link as its proof. What do you do? Try first, or pass.
+- CLM-349-054 approved for course adults: Need a clue? Where could you search for yourself?
+- CLM-349-054 approved for course adults: The homework sheet
+- CLM-349-054 approved for course adults: That’s the task. Which words say what help you can use?
+- CLM-349-054 approved for course adults: Those words name the help. Before using it for real, check with your grown-up that it’s right for your age. Do the thinking yourself.
+- CLM-349-054 approved for course adults: That’s the deadline. Which words are about help?
+- CLM-349-054 approved for course adults: Can I use AI for this?
+- CLM-349-054 approved for course adults: Use only the help that is allowed.
+- CLM-349-054 approved for course adults: Read the task sheet.
+- CLM-349-054 approved for course adults: Ask the teacher if the sheet doesn’t say.
+- CLM-349-054 approved for course adults: Start with what you already have in front of you: the task.
+- CLM-349-054 approved for course adults: The teacher says you can use AI to check spellings, not to write the story. Now you know the rule for this task.
+- CLM-349-054 approved for course adults: Group project chat
+- CLM-349-054 approved for course adults: Your teacher set this app for practice. With your grown-up’s OK on the age rule, you can go ahead.
+- CLM-349-054 approved for course adults: Ask the teacher what help is allowed for this poster.
+- CLM-349-057 approved for course adults: So the rule is: try it yourself first. If your teacher allows explanations for this task and your grown-up agrees the tool is right for your age, you could ask for a clue. A book or a person can help too.
+- CLM-349-057 approved for course adults: Last time you had an AI prompt. What did you leave out? Why?
+- CLM-349-057 approved for course adults: Example: "Where I live stays out, because the app could pass it on."
+- CLM-349-057 approved for course adults: The map project
+- CLM-349-057 approved for course adults: Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. Your grown-up is about to open an AI tool for your map project. What do you say?
+- CLM-349-057 approved for course adults: Homework group
+- CLM-349-057 approved for course adults: We can get AI to write all the labels for our maps. Everyone’s doing it.
+- CLM-349-057 approved for course adults: “Let it write the labels.”
+- CLM-349-057 approved for course adults: Do you know what help the teacher agreed to?
+- CLM-349-057 approved for course adults: The map would show the tool’s words.
+- CLM-349-057 approved for course adults: Cover the labels and explain one symbol.
+- CLM-349-057 approved for course adults: “Let it write half of them.”
+- CLM-349-057 approved for course adults: Who decides how much help is allowed?
+- CLM-349-057 approved for course adults: Half the symbols might stay a mystery.
+- CLM-349-057 approved for course adults: Pick one and try your own words.
+- CLM-349-057 approved for course adults: “Let’s wait before we use it.”
+- CLM-349-057 approved for course adults: You can ask what the rules are for this particular project.
+- CLM-349-057 approved for course adults: The map stays on the table.
+- CLM-349-057 approved for course adults: You can check what help is allowed.
+- CLM-349-057 approved for course adults: Who sets the rules for the map?
+- CLM-349-057 approved for course adults: Where should your grown-up send the question about labels?
+- CLM-349-057 approved for course adults: Class teacher
+- CLM-349-057 approved for course adults: The teacher says, “You can use AI to explain map symbols. Write your own labels.” Try explaining one symbol to your grown-up first.
+- CLM-349-057 approved for course adults: The teacher looks at the map task.
+- CLM-349-057 approved for course adults: You can ask which parts to do yourself.
+- CLM-349-057 approved for course adults: The homework group chat
+- CLM-349-057 approved for course adults: Other families may be wondering too. Who set the task?
+- CLM-349-057 approved for course adults: Two families give different answers.
+- CLM-349-057 approved for course adults: Ask whoever set the map task.
+- CLM-349-057 approved for course adults: School librarian
+- CLM-349-057 approved for course adults: The bubbles use your own words.
+- CLM-349-057 approved for course adults: The tool supplies your dialogue.
+- CLM-349-057 approved for course adults: The rules are still unclear.
+- CLM-349-057 approved for course adults: A helper that explains
+- CLM-349-057 approved for course adults: AI can help us learn, like a helper that explains. But homework is for our brain to do the work.
+- CLM-349-057 approved for course adults: 1. "Write my story about a dragon for me."
+- CLM-349-057 approved for course adults: OK to ask AI
+- CLM-349-057 approved for course adults: Then whose story would it be?
+- CLM-349-057 approved for course adults: The dragon flies off before you choose its adventure.
+- CLM-349-057 approved for course adults: Start again with your own first line.
+- CLM-349-057 approved for course adults: Ask a grown-up first
+- CLM-349-057 approved for course adults: A grown-up would say the story needs to be yours.
+- CLM-349-057 approved for course adults: Your grown-up hands you the pencil.
+- CLM-349-057 approved for course adults: Tell them what your dragon does first.
+- CLM-349-057 approved for course adults: Not OK
+- CLM-349-057 approved for course adults: Yes. If AI writes it, the story isn't yours.
+- CLM-349-057 approved for course adults: You decide where the dragon lands.
+- CLM-349-057 approved for course adults: The first line is yours.
+- CLM-349-057 approved for course adults: 2. "I wrote my dragon story. Can you tell me two spelling mistakes?"
+- CLM-349-057 approved for course adults: For this practice your teacher allows spelling clues in the class tool, and your adult agrees. Use made-up details.
+- CLM-349-057 approved for course adults: That works. The teacher has already allowed spelling clues, and you did the writing, so you could also go ahead.
+- CLM-349-057 approved for course adults: Your grown-up wonders who will make the changes.
+- CLM-349-057 approved for course adults: Show how you would fix one word.
+- CLM-349-057 approved for course adults: Yes. You did the writing. Check each suggestion and make your own changes.
+- CLM-349-057 approved for course adults: Two words stand out.
+- CLM-349-057 approved for course adults: You try spelling them again yourself.
+- CLM-349-057 approved for course adults: You wrote it yourself. Finding your own spelling mistakes helps you learn.
+- CLM-349-057 approved for course adults: Two slips might stay in the story.
+- CLM-349-057 approved for course adults: Ask for clues and fix them yourself.
+- CLM-349-057 approved for course adults: 3. "What does 'habitat' mean? Explain it simply."
+- CLM-349-057 approved for course adults: Your teacher allows simple word explanations in this class tool, and your adult agrees. Try your own example and check it with your teacher.
+- CLM-349-057 approved for course adults: Yes. That's the helper explaining.
+- CLM-349-057 approved for course adults: You picture an animal’s home.
+- CLM-349-057 approved for course adults: You can give your own example.
+- CLM-349-057 approved for course adults: That works. Your teacher allows simple word explanations here, so you could also go ahead.
+- CLM-349-057 approved for course adults: Your grown-up asks for an example.
+- CLM-349-057 approved for course adults: Try naming a place an animal lives.
+- CLM-349-057 approved for course adults: I’ll use my book instead
+- CLM-349-057 approved for course adults: That works. What did the teacher allow? You can leave the tool closed.
+- CLM-349-057 approved for course adults: You find the meaning another way.
+- CLM-349-057 approved for course adults: The times tables app
+- CLM-349-057 approved for course adults: Read the worked answers first
+- CLM-349-057 approved for course adults: When would you try the sums yourself?
+- CLM-349-057 approved for course adults: You recognise the answers.
+- CLM-349-057 approved for course adults: Cover them and try again.
+- CLM-349-057 approved for course adults: Use the app to practise the table I know best
+- CLM-349-057 approved for course adults: Which table was set?
+- CLM-349-057 approved for course adults: The twos get another turn.
+- CLM-349-057 approved for course adults: Find the sevens.
+- CLM-349-057 approved for course adults: Open the class app and try the sums
+- CLM-349-057 approved for course adults: Try the sevens yourself before checking.
+- CLM-349-057 approved for course adults: You try seven times three.
+- CLM-349-057 approved for course adults: You can check your answer in the app.
+- CLM-349-057 approved for course adults: What did the teacher ask you to practise? Show how you would start.
+- CLM-349-057 approved for course adults: Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. Your grown-up has an idea for your music homework. What do you say?
+- CLM-349-057 approved for course adults: A suggestion at home
+- CLM-349-057 approved for course adults: How about we get AI to quiz us on the names of the instruments?
+- CLM-349-057 approved for course adults: “Let’s find out if that’s allowed.”
+- CLM-349-057 approved for course adults: The rule for a quiz might be different from the rule for written work.
+- CLM-349-057 approved for course adults: The quiz waits.
+- CLM-349-057 approved for course adults: You can check the music rule together.
+- CLM-349-057 approved for course adults: “Start the quiz now.”
+- CLM-349-057 approved for course adults: Do we know what the music teacher has agreed to?
+- CLM-349-057 approved for course adults: You might see the answers too soon.
+- CLM-349-057 approved for course adults: Pause and find out who should answer.
+- CLM-349-057 approved for course adults: “AI is banned for all homework.”
+- CLM-349-057 approved for course adults: Some teachers allow help with practice. Who could tell you?
+- CLM-349-057 approved for course adults: You might miss a chance to practise.
+- CLM-349-057 approved for course adults: Check what the music teacher allows.
+- CLM-349-057 approved for course adults: Where will you ask about the quiz?
+- CLM-349-057 approved for course adults: Pick a contact for your grown-up.
+- CLM-349-057 approved for course adults: Choir organiser
+- CLM-349-057 approved for course adults: Music teacher
+- CLM-349-057 approved for course adults: The teacher says, “Practice questions are fine. Give your own answers.” Try naming an instrument and explaining how it makes a sound.
+- CLM-349-057 approved for course adults: The teacher describes a practice round.
+- CLM-349-057 approved for course adults: You get to give the answers.
+- CLM-349-057 approved for course adults: The AI tool’s help chat
+- CLM-349-057 approved for course adults: The tool can explain how it works. Who decides what’s allowed for music?
+- CLM-349-057 approved for course adults: The tool offers to start straight away.
+- CLM-349-057 approved for course adults: Check with the person who set the task.
+- CLM-349-057 approved for course adults: Our home rule
+- CLM-349-057 approved for course adults: Say it in your own words: "At home, AI can help me ____. It doesn't ____." Then finish: "If I'm not sure AI is allowed, then I ____."
+- CLM-349-057 approved for course adults: Plan: "If I'm not sure AI is allowed, then I ask my teacher before I use it."
+- CLM-349-057 approved for course adults: Try first, then check what help is allowed
+- CLM-349-057 approved for course adults: If I'm not sure whether AI is allowed, then I ask my teacher before I use it.
+- CLM-349-058 approved for course adults: What did you change in last time’s pretend prompt? Why?
+- CLM-349-058 approved for course adults: Example: "I kept the whole chat out and invented a new example."
+- CLM-349-058 approved for course adults: The missing verse
+- CLM-349-058 approved for course adults: Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. You’ve written most of a poem for English. What do you do with this suggestion?
+- CLM-349-058 approved for course adults: Writing group chat
+- CLM-349-058 approved for course adults: Let AI finish the last verse. We’re allowed help with rhymes, remember?
+- CLM-349-058 approved for course adults: Use a generated verse and credit the tool
+- CLM-349-058 approved for course adults: Giving credit doesn’t settle whether the verse has to be yours.
+- CLM-349-058 approved for course adults: The ending might break the class rule.
+- CLM-349-058 approved for course adults: Return to your draft and check the brief.
+- CLM-349-058 approved for course adults: Keep my draft and ask what’s allowed
+- CLM-349-058 approved for course adults: Asking for a rhyme and handing in a whole verse are different tasks.
+- CLM-349-058 approved for course adults: Your own verse is still there.
+- CLM-349-058 approved for course adults: You can check what help fits the task.
+- CLM-349-058 approved for course adults: Change a few words in the suggested verse
+- CLM-349-058 approved for course adults: Who would have chosen the images and written the lines?
+- CLM-349-058 approved for course adults: The lines could still be someone else’s work.
+- CLM-349-058 approved for course adults: Start again from your own images.
+- CLM-349-058 approved for course adults: What did the teacher set?
+- CLM-349-058 approved for course adults: Where do you ask about the poetry task?
+- CLM-349-058 approved for course adults: Friend doing a different English project
+- CLM-349-058 approved for course adults: Their class may have a different brief.
+- CLM-349-058 approved for course adults: Their answer fits a different task.
+- CLM-349-058 approved for course adults: Find the instructions for your poem.
+- CLM-349-058 approved for course adults: School editor
+- CLM-349-058 approved for course adults: English department
+- CLM-349-058 approved for course adults: Your teacher says, “You can use the class rhyme list. Write every line yourself, without AI.” Read your draft aloud and try your own ending.
+- CLM-349-058 approved for course adults: The teacher finds the poetry brief.
+- CLM-349-058 approved for course adults: You can ask about help with rhymes.
+- CLM-349-058 approved for course adults: Same action, different room
+- CLM-349-058 approved for course adults: Can I use AI to rewrite my paragraph in this situation?
+- CLM-349-058 approved for course adults: You want to use AI to rewrite a paragraph. Decide for each room: yes · yes, and say what the tool did · ask first · no.
+- CLM-349-058 approved for course adults: Room 1: revision practice nobody will mark
+- CLM-349-058 approved for course adults: The teacher allows this tool to rewrite a made-up practice paragraph for comparison. Your adult agrees, and the tool suits your age.
+- CLM-349-058 approved for course adults: Yes. The teacher allows it for this practice. Compare the rewrite with your own and note one change you'd keep.
+- CLM-349-058 approved for course adults: You have two versions to compare.
+- CLM-349-058 approved for course adults: You can explain which change helps.
+- CLM-349-058 approved for course adults: That works. The teacher agreed to this practice, so you could also go ahead.
+- CLM-349-058 approved for course adults: Your revision might stall while you wait.
+- CLM-349-058 approved for course adults: Check that this is just for practice.
+- CLM-349-058 approved for course adults: No
+- CLM-349-058 approved for course adults: That works. You can leave the tool closed. The teacher did agree to this practice if you want it.
+- CLM-349-058 approved for course adults: Your draft stays as it is.
+- CLM-349-058 approved for course adults: You can compare versions another time if you want.
+- CLM-349-058 approved for course adults: Room 2: homework where the teacher said AI may be used for ideas
+- CLM-349-058 approved for course adults: Yes. Rewriting a paragraph is more than ideas, so ask before using AI to rewrite.
+- CLM-349-058 approved for course adults: Your paragraph stays as you wrote it.
+- CLM-349-058 approved for course adults: You can check the rule about rewrites.
+- CLM-349-058 approved for course adults: Your teacher allowed ideas. Is rewriting a paragraph the same as ideas?
+- CLM-349-058 approved for course adults: The rewrite could go beyond the permission given.
+- CLM-349-058 approved for course adults: Keep the ideas and draft it yourself.
+- CLM-349-058 approved for course adults: I’ll write it myself
+- CLM-349-058 approved for course adults: That works. What permission would you need if you changed your mind?
+- CLM-349-058 approved for course adults: Your paragraph stays yours.
+- CLM-349-058 approved for course adults: You know what to ask if you want help later.
+- CLM-349-058 approved for course adults: Room 3: a marked assessment meant to show what you can do alone
+- CLM-349-058 approved for course adults: Yes. Work alone for this assessment. Ask your teacher to explain the rules if you’re unsure.
+- CLM-349-058 approved for course adults: Your draft shows your own thinking.
+- CLM-349-058 approved for course adults: The marker can follow your reasoning.
+- CLM-349-058 approved for course adults: Let’s try that choice again. This work is meant to show what you can do alone.
+- CLM-349-058 approved for course adults: The marker might see the tool’s work.
+- CLM-349-058 approved for course adults: Return to your own draft.
+- CLM-349-058 approved for course adults: That works. Work alone for this assessment. Ask your teacher to explain the rules if you’re unsure. Keep writing your own draft without AI.
+- CLM-349-058 approved for course adults: Your own draft carries on while you wait.
+- CLM-349-058 approved for course adults: Write down your question for the teacher.
+- CLM-349-058 approved for course adults: Room 4: a group project, where others' work is affected
+- CLM-349-058 approved for course adults: Other people's work is involved. Who should agree?
+- CLM-349-058 approved for course adults: A teammate’s words might change without their agreement.
+- CLM-349-058 approved for course adults: Put the original back and ask the group.
+- CLM-349-058 approved for course adults: Check the rules, then ask the group
+- CLM-349-058 approved for course adults: Yes. Check the task rules, then ask everyone. Leave private details out. If either answer is unclear, work without AI.
+- CLM-349-058 approved for course adults: Everyone gets a say.
+- CLM-349-058 approved for course adults: You can agree which parts to leave alone.
+- CLM-349-058 approved for course adults: Your part stays in your own words.
+- CLM-349-058 approved for course adults: The group can still decide about AI together.
+- CLM-349-058 approved for course adults: Room 5: your own story, for fun
+- CLM-349-058 approved for course adults: Yes, and hand it in as your own work
+- CLM-349-058 approved for course adults: Handing it in as yours when it isn't is the problem. Saying so later doesn’t make it allowed. Ask your teacher first.
+- CLM-349-058 approved for course adults: You hear another way to tell the story.
+- CLM-349-058 approved for course adults: Ask your teacher before it goes in any work.
+- CLM-349-058 approved for course adults: That works. You can leave the tool closed. Nobody marks this.
+- CLM-349-058 approved for course adults: Your story stays as it is.
+- CLM-349-058 approved for course adults: You can try a variation another day.
+- CLM-349-058 approved for course adults: You choose which voice you prefer.
+- CLM-349-058 approved for course adults: A classmate
+- CLM-349-058 approved for course adults: Just put the whole essay through a paraphrasing tool, no one can tell.
+- CLM-349-058 approved for course adults: Ask the teacher; if it's meant to be yours, it needs to be yours
+- CLM-349-058 approved for course adults: Yes. Write your question down: "May I use a paraphrasing tool on this essay?" Explain your argument aloud while you wait.
+- CLM-349-058 approved for course adults: Your notes stay in front of you.
+- CLM-349-058 approved for course adults: You can explain the point while you wait.
+- CLM-349-058 approved for course adults: Use it on just one paragraph
+- CLM-349-058 approved for course adults: The rule isn't about how much. If the work is meant to be yours, ask first.
+- CLM-349-058 approved for course adults: One paragraph hides your own thinking too.
+- CLM-349-058 approved for course adults: Ask the teacher what's allowed.
+- CLM-349-058 approved for course adults: Let’s try that choice again. The rule isn't about being caught.
+- CLM-349-058 approved for course adults: The rewrite could hide who made the argument.
+- CLM-349-058 approved for course adults: Go back to your notes and explain it aloud.
+- CLM-349-058 approved for course adults: Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. Your partner wants to practise for a French speaking task. How do you respond?
+- CLM-349-058 approved for course adults: Revision partner
+- CLM-349-058 approved for course adults: Could we get the school’s AI tutor to ask us surprise questions on hobbies?
+- CLM-349-058 approved for course adults: Get it to write our replies as well
+- CLM-349-058 approved for course adults: You’d be rehearsing someone else’s sentences.
+- CLM-349-058 approved for course adults: You could end up reading a script.
+- CLM-349-058 approved for course adults: Put it away and answer a surprise question.
+- CLM-349-058 approved for course adults: Tell my partner no practice tools are allowed
+- CLM-349-058 approved for course adults: The teacher might allow some kinds of practice.
+- CLM-349-058 approved for course adults: Your partner might skip useful practice.
+- CLM-349-058 approved for course adults: Check which kinds of help are allowed.
+- CLM-349-058 approved for course adults: Check the practice rules before we start
+- CLM-349-058 approved for course adults: You can still practise together while you find out.
+- CLM-349-058 approved for course adults: You and your partner can still talk.
+- CLM-349-058 approved for course adults: The tool waits until you know the rules.
+- CLM-349-058 approved for course adults: What counts as practice?
+- CLM-349-058 approved for course adults: Who can explain the rules for this task?
+- CLM-349-058 approved for course adults: Language club helper
+- CLM-349-058 approved for course adults: Languages teacher
+- CLM-349-058 approved for course adults: The teacher says, “Yes to practice questions in the school tool. Make up your own answers.” Try replying aloud without a script.
+- CLM-349-058 approved for course adults: The teacher describes a practice exchange.
+- CLM-349-058 approved for course adults: You can try it in your own words.
+- CLM-349-058 approved for course adults: Pupil who sat last term’s test
+- CLM-349-058 approved for course adults: They can describe their test. You need the instructions for yours.
+- CLM-349-058 approved for course adults: Last term’s rules could be different.
+- CLM-349-058 approved for course adults: Check this term’s task with the teacher.
+- CLM-349-058 approved for course adults: The explain-it-back test
+- CLM-349-058 approved for course adults: Teach one paragraph of your own recent homework back to the adult. Explain it in your own words. Notes are fine. Now try the same idea on a different example. Then finish: "If I'm not sure AI is allowed for a task, then I ____."
+- CLM-349-058 approved for course adults: If you use AI where it's allowed, say so: "AI helped with ...; the rest is mine."
+- CLM-349-058 approved for course adults: Plan: "If I'm not sure AI is allowed for a task, then I ask the teacher who set it."
+- CLM-349-058 approved for course adults: Find out the rule from the person in charge
+- CLM-349-058 approved for course adults: Ask: "For this task, may I use AI to do this one thing?"
+- CLM-349-058 approved for course adults: Write down your school's AI rule in your own words, or who you'll ask and when.
+- CLM-349-058 approved for course adults: If I'm not sure whether AI is allowed for a task, then I ask the teacher who set it before I start.
+- CLM-349-063 approved for course adults: Ask first

@@ -15,8 +15,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-2621 approved for course 12-14: Break here
 - CLM-2623 approved for course 12-14: When you come back, the second half starts with one question about the first half.
 - CLM-2625 approved for course 12-14: Welcome back
-- CLM-2628 approved for course 12-14: Already in the phone before today: A cast member who was at the last rehearsal and Lantern Players director.
-- CLM-2628 approved for course 12-14: Already in the phone before today: Pebble Branch librarian and A friend who goes to the library.
 - CLM-3094 approved for course 12-14: And before that
 - CLM-3095 approved for course 12-14: Maker check: on a pretend notice, cover the date. Show your partner what changes. Put it back and say where you’d look for the first copy.
 - CLM-8465 approved for course 12-14: Three results
@@ -74,17 +72,10 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-8427 approved for course 12-14: Which words show this message has been passed along before it reached you?
 - CLM-8428 approved for course 12-14: A video says it shows snow in your town today. How would you check before you share it?
 - CLM-8429 approved for course 12-14: Three posts appear in the class chat. What would you do with each one?
-- CLM-349-002 approved for course 12-14: You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.
-- CLM-349-002 approved for course 12-14: One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.
-- CLM-349-002 approved for course 12-14: A week later
-- CLM-349-002 approved for course 12-14: Teach it back
-- CLM-349-002 approved for course 12-14: Your if-then plan
-- CLM-349-002 approved for course 12-14: Fresh case
 - CLM-349-003 approved for course 12-14: Before we start
 - CLM-349-003 approved for course 12-14: Check first
 - CLM-349-003 approved for course 12-14: Go ahead
 - CLM-349-003 approved for course 12-14: Leave alone
-- CLM-349-003 approved for course 12-14: Hold it
 - CLM-349-004 approved for course 12-14: A post
 - CLM-349-008 approved for course 12-14: From session 5: Before you use AI for schoolwork, what do you check? Try first, or pass.
 - CLM-349-008 approved for course 12-14: Need a clue? Who sets the rule for this task?
@@ -111,126 +102,135 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-008 approved for course 12-14: An unknown account asks you to repost a clip and cut off the date.
 - CLM-349-008 approved for course 12-14: Cutting the date hides where it came from. Leave it and tell an adult.
 - CLM-349-008 approved for course 12-14: In a week, try your if-then plan on a new made-up message. Use your notes. Say it, point, write or pass.
-- CLM-349-008 approved for course 12-14: Last time we saw a picture. How did you decide what to believe? Why?
-- CLM-349-008 approved for course 12-14: Example: "Where it came from. Who made it, and when."
 - CLM-349-008 approved for course 12-14: The rehearsal room
-- CLM-349-008 approved for course 12-14: You’re about to tell the cast where to meet. A screenshot lands in the group. What do you send?
-- CLM-349-008 approved for course 12-14: Drama chat screenshot
-- CLM-349-008 approved for course 12-14: Rehearsal has moved to the gym today. From the Lantern Players noticeboard.
-- CLM-349-008 approved for course 12-14: Wait before announcing a change
-- CLM-349-008 approved for course 12-14: You need the date and the group named in the first notice.
-- CLM-349-008 approved for course 12-14: The cast keeps the original plan for now.
-- CLM-349-008 approved for course 12-14: You have time to check the room.
-- CLM-349-008 approved for course 12-14: Tell everyone to head to the gym
-- CLM-349-008 approved for course 12-14: The screenshot doesn’t show which day “today” means.
-- CLM-349-008 approved for course 12-14: The cast could arrive at an empty gym.
-- CLM-349-008 approved for course 12-14: Hold the update and check today’s list.
-- CLM-349-008 approved for course 12-14: Count how many friends have the screenshot
-- CLM-349-008 approved for course 12-14: They could all have copies of the same post.
-- CLM-349-008 approved for course 12-14: You find lots of copies of one notice.
-- CLM-349-008 approved for course 12-14: Look for a date instead.
-- CLM-349-008 approved for course 12-14: When did it first go up?
-- CLM-349-008 approved for course 12-14: Who can find the original notice?
-- CLM-349-008 approved for course 12-14: Last person to share the screenshot
-- CLM-349-008 approved for course 12-14: They can tell you when they received it. Who posted it first?
-- CLM-349-008 approved for course 12-14: Another screenshot lands without a date.
-- CLM-349-008 approved for course 12-14: Ask the person running rehearsals.
-- CLM-349-008 approved for course 12-14: A cast member who was at the last rehearsal
-- CLM-349-008 approved for course 12-14: Asking can help. They know what happened then, not what the director posted today. Who runs rehearsals?
-- CLM-349-008 approved for course 12-14: Lantern Players director
-- CLM-349-008 approved for course 12-14: The director finds last Tuesday’s post about a dress rehearsal. Today’s cast list still says studio. Tell the cast the confirmed room in the usual group, and keep the full list private.
-- CLM-349-008 approved for course 12-14: The director checks the rehearsal list.
-- CLM-349-008 approved for course 12-14: You can compare the two dates.
-- CLM-349-008 approved for course 12-14: You didn’t go by how many people had the screenshot. You asked who posted it first and when.
-- CLM-349-008 approved for course 12-14: That is the rule: trace it back. A new caption on old footage is an easy trick to pull.
-- CLM-349-008 approved for course 12-14: A queue at the station
-- CLM-349-008 approved for course 12-14: Group chat
-- CLM-349-008 approved for course 12-14: Huge queue at Hexley station RIGHT NOW. (with a video)
-- CLM-349-008 approved for course 12-14: Decide first. Then follow the trail.
-- CLM-349-008 approved for course 12-14: Ignore it
-- CLM-349-008 approved for course 12-14: That works. You can scroll past. If you pass anything on, check the original first.
-- CLM-349-008 approved for course 12-14: The clip goes no further from you.
-- CLM-349-008 approved for course 12-14: If friends ask, you can trace it then.
-- CLM-349-008 approved for course 12-14: Forward it
-- CLM-349-008 approved for course 12-14: Let’s try that choice again. Someone might change trains over an old clip. Hold it and find where the video first appeared.
-- CLM-349-008 approved for course 12-14: Someone might change trains over an old clip.
-- CLM-349-008 approved for course 12-14: Hold it and find the earliest upload.
-- CLM-349-008 approved for course 12-14: Trace it back first
-- CLM-349-008 approved for course 12-14: Good. Here's the trail.
-- CLM-349-008 approved for course 12-14: You find another caption for the same queue.
-- CLM-349-008 approved for course 12-14: Now you can compare the places.
-- CLM-349-008 approved for course 12-14: The trail
-- CLM-349-008 approved for course 12-14: First upload
-- CLM-349-008 approved for course 12-14: Four years ago.
-- CLM-349-008 approved for course 12-14: Original caption
-- CLM-349-008 approved for course 12-14: Queue for a concert in a different city.
-- CLM-349-008 approved for course 12-14: A fake video
-- CLM-349-008 approved for course 12-14: This copy was online four years ago. Its caption names another city. We haven’t checked where it was filmed or whether anyone edited it.
-- CLM-349-008 approved for course 12-14: A genuine recording could get dismissed.
-- CLM-349-008 approved for course 12-14: Match the earlier date and city.
-- CLM-349-008 approved for course 12-14: Old video, new story
-- CLM-349-008 approved for course 12-14: Yes. An older video with a new caption. Sharing it could worry a lot of people.
-- CLM-349-008 approved for course 12-14: The old clip isn’t passed on as new.
-- CLM-349-008 approved for course 12-14: The local warning stops here.
-- CLM-349-008 approved for course 12-14: Old video, but share it in case it helps
-- CLM-349-008 approved for course 12-14: Let’s try that choice again. This copy was online four years ago. Its caption names another city. We haven’t checked where it was filmed or whether anyone edited it. Sharing it as new could worry people.
-- CLM-349-008 approved for course 12-14: The old queue video spreads as a warning.
-- CLM-349-008 approved for course 12-14: Government confirms schools shut all week. (over a real storm photo)
-- CLM-349-008 approved for course 12-14: Check the council or school site
-- CLM-349-008 approved for course 12-14: Yes. The picture doesn’t tell us if school is closed. The council or school notice does.
-- CLM-349-008 approved for course 12-14: The photo stays separate from the decision.
-- CLM-349-008 approved for course 12-14: You can check whether school is open.
-- CLM-349-008 approved for course 12-14: Ask the person who sent it where it came from
-- CLM-349-008 approved for course 12-14: That's a fair question, but they may have only seen it too. Check the council or school site.
-- CLM-349-008 approved for course 12-14: Your friend says they got it from a group.
-- CLM-349-008 approved for course 12-14: The official site hasn't been looked at.
-- CLM-349-008 approved for course 12-14: Share it: the photo is real
-- CLM-349-008 approved for course 12-14: Let’s try that choice again. Even a real photo wouldn’t make the caption true. Look for a decision from the school.
-- CLM-349-008 approved for course 12-14: A storm photo could become a closure notice.
-- CLM-349-008 approved for course 12-14: Look for a decision from the school.
-- CLM-349-008 approved for course 12-14: Calibration case
-- CLM-349-008 approved for course 12-14: A local news outlet's own account
-- CLM-349-008 approved for course 12-14: Live: fire engine on the high street now. (also reported on its website)
-- CLM-349-008 approved for course 12-14: Share it so others know
-- CLM-349-008 approved for course 12-14: Believing it is fine. You don't need to pass it on, because people can follow the outlet themselves.
-- CLM-349-008 approved for course 12-14: The post spreads wider than the outlet's own.
-- CLM-349-008 approved for course 12-14: You can show where the news came from.
-- CLM-349-008 approved for course 12-14: That works. You leave it unshared. How many separate reports have you seen? One. You can take note without passing it on.
-- CLM-349-008 approved for course 12-14: You leave it unshared.
-- CLM-349-008 approved for course 12-14: You can take note without passing it on.
-- CLM-349-008 approved for course 12-14: Fine to believe, no need to forward
-- CLM-349-008 approved for course 12-14: Yes. The outlet reports a fire engine. Its website repeats the same report, so it isn’t a second check, and we don’t know who saw it. A named local outlet’s own report is reasonable to believe for now, and you don’t need to pass it on.
-- CLM-349-008 approved for course 12-14: Pretend a week has passed. A clip shows boxes of graphic novels being unpacked. Your friends want to head over after school. What do you do?
-- CLM-349-008 approved for course 12-14: Readers’ group repost
-- CLM-349-008 approved for course 12-14: Free comic swap at Pebble Branch this afternoon! Bring a book.
-- CLM-349-008 approved for course 12-14: Tell everyone the boxes prove it’s today
-- CLM-349-008 approved for course 12-14: A box of books doesn’t tell you when the swap runs.
-- CLM-349-008 approved for course 12-14: People could make a wasted trip.
-- CLM-349-008 approved for course 12-14: Check the event date in the first post.
-- CLM-349-008 approved for course 12-14: Hold off making plans until I find the first post
-- CLM-349-008 approved for course 12-14: You want the branch, date and time together.
-- CLM-349-008 approved for course 12-14: Your plans stay open.
-- CLM-349-008 approved for course 12-14: You can check the swap time first.
-- CLM-349-008 approved for course 12-14: Say it’s an old video
-- CLM-349-008 approved for course 12-14: You don’t have a date for the recording yet.
-- CLM-349-008 approved for course 12-14: Someone might miss the swap.
-- CLM-349-008 approved for course 12-14: Look for the original before ruling it out.
-- CLM-349-008 approved for course 12-14: Where did the clip start?
-- CLM-349-008 approved for course 12-14: Who can show you the first upload?
-- CLM-349-008 approved for course 12-14: Pebble Branch librarian
-- CLM-349-008 approved for course 12-14: The librarian shows you the branch’s original post from this morning. It names your branch and gives today’s swap time as four. Point people to that official post or give the checked facts. Leave the clip out unless you have permission.
-- CLM-349-008 approved for course 12-14: The librarian checks the branch notice.
-- CLM-349-008 approved for course 12-14: You can ask about today’s swap.
-- CLM-349-008 approved for course 12-14: Reader who added the music
-- CLM-349-008 approved for course 12-14: They made a version of the clip. Who announced the event?
-- CLM-349-008 approved for course 12-14: The reader remembers the music alone.
-- CLM-349-008 approved for course 12-14: Ask the branch about the event.
-- CLM-349-008 approved for course 12-14: A friend who goes to the library
-- CLM-349-008 approved for course 12-14: Asking can help. A friend may know the branch but not today's event. Who announced it?
-- CLM-349-008 approved for course 12-14: Your friend hasn't seen the post.
-- CLM-349-008 approved for course 12-14: Explain to your adult how you would trace a video back. Say, point to or write your steps before you see ours.
-- CLM-349-008 approved for course 12-14: Example: "Find the first time it appeared, read what it said then, and check where it was."
-- CLM-349-008 approved for course 12-14, adults: Adult, ask one question: "What would change your mind?"
-- CLM-349-008 approved for course 12-14: What if a clip worries you? What if it’s ordinary news?
-- CLM-349-008 approved for course 12-14: Trace it back
-- CLM-349-008 approved for course 12-14: A new caption on old footage is an easy trick to pull.
+- CLM-349-031 approved for course 12-14: Already in the phone before today: A cast member who was at the last rehearsal and Lantern Players director.
+- CLM-349-031 approved for course 12-14: Already in the phone before today: Pebble Branch librarian and A friend who goes to the library.
+- CLM-349-033 approved for course 12-14: You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.
+- CLM-349-033 approved for course 12-14: One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.
+- CLM-349-033 approved for course 12-14: A week later
+- CLM-349-033 approved for course 12-14: Teach it back
+- CLM-349-033 approved for course 12-14: Your if-then plan
+- CLM-349-038 approved for course 12-14: Fresh case
+- CLM-349-063 approved for course 12-14: Hold it
+- CLM-349-067 approved for course 12-14: Ignore it
+- CLM-349-068 approved for course 12-14: Yes. The outlet reports a fire engine. Its website repeats the same report, so it isn’t a second check, and we don’t know who saw it. A named local outlet’s own report is reasonable to believe for now, and you don’t need to pass it on.
+- CLM-349-068 approved for course 12-14: Last time we saw a picture. How did you decide what to believe? Why?
+- CLM-349-068 approved for course 12-14: Example: "Where it came from. Who made it, and when."
+- CLM-349-068 approved for course 12-14: You’re about to tell the cast where to meet. A screenshot lands in the group. What do you send?
+- CLM-349-068 approved for course 12-14: Drama chat screenshot
+- CLM-349-068 approved for course 12-14: Rehearsal has moved to the gym today. From the Lantern Players noticeboard.
+- CLM-349-068 approved for course 12-14: Wait before announcing a change
+- CLM-349-068 approved for course 12-14: You need the date and the group named in the first notice.
+- CLM-349-068 approved for course 12-14: The cast keeps the original plan for now.
+- CLM-349-068 approved for course 12-14: You have time to check the room.
+- CLM-349-068 approved for course 12-14: Tell everyone to head to the gym
+- CLM-349-068 approved for course 12-14: The screenshot doesn’t show which day “today” means.
+- CLM-349-068 approved for course 12-14: The cast could arrive at an empty gym.
+- CLM-349-068 approved for course 12-14: Hold the update and check today’s list.
+- CLM-349-068 approved for course 12-14: Count how many friends have the screenshot
+- CLM-349-068 approved for course 12-14: They could all have copies of the same post.
+- CLM-349-068 approved for course 12-14: You find lots of copies of one notice.
+- CLM-349-068 approved for course 12-14: Look for a date instead.
+- CLM-349-068 approved for course 12-14: When did it first go up?
+- CLM-349-068 approved for course 12-14: Who can find the original notice?
+- CLM-349-068 approved for course 12-14: Last person to share the screenshot
+- CLM-349-068 approved for course 12-14: They can tell you when they received it. Who posted it first?
+- CLM-349-068 approved for course 12-14: Another screenshot lands without a date.
+- CLM-349-068 approved for course 12-14: Ask the person running rehearsals.
+- CLM-349-068 approved for course 12-14: A cast member who was at the last rehearsal
+- CLM-349-068 approved for course 12-14: Asking can help. They know what happened then, not what the director posted today. Who runs rehearsals?
+- CLM-349-068 approved for course 12-14: Lantern Players director
+- CLM-349-068 approved for course 12-14: The director finds last Tuesday’s post about a dress rehearsal. Today’s cast list still says studio. Tell the cast the confirmed room in the usual group, and keep the full list private.
+- CLM-349-068 approved for course 12-14: The director checks the rehearsal list.
+- CLM-349-068 approved for course 12-14: You can compare the two dates.
+- CLM-349-068 approved for course 12-14: You didn’t go by how many people had the screenshot. You asked who posted it first and when.
+- CLM-349-068 approved for course 12-14: That is the rule: trace it back. A new caption on old footage is an easy trick to pull.
+- CLM-349-068 approved for course 12-14: A queue at the station
+- CLM-349-068 approved for course 12-14: Group chat
+- CLM-349-068 approved for course 12-14: Huge queue at Hexley station RIGHT NOW. (with a video)
+- CLM-349-068 approved for course 12-14: Decide first. Then follow the trail.
+- CLM-349-068 approved for course 12-14: That works. You can scroll past. If you pass anything on, check the original first.
+- CLM-349-068 approved for course 12-14: If friends ask, you can trace it then.
+- CLM-349-068 approved for course 12-14: Forward it
+- CLM-349-068 approved for course 12-14: Let’s try that choice again. Someone might change trains over an old clip. Hold it and find where the video first appeared.
+- CLM-349-068 approved for course 12-14: Someone might change trains over an old clip.
+- CLM-349-068 approved for course 12-14: Hold it and find the earliest upload.
+- CLM-349-068 approved for course 12-14: Trace it back first
+- CLM-349-068 approved for course 12-14: Good. Here's the trail.
+- CLM-349-068 approved for course 12-14: You find another caption for the same queue.
+- CLM-349-068 approved for course 12-14: Now you can compare the places.
+- CLM-349-068 approved for course 12-14: The trail
+- CLM-349-068 approved for course 12-14: First upload
+- CLM-349-068 approved for course 12-14: Four years ago.
+- CLM-349-068 approved for course 12-14: Original caption
+- CLM-349-068 approved for course 12-14: Queue for a concert in a different city.
+- CLM-349-068 approved for course 12-14: A fake video
+- CLM-349-068 approved for course 12-14: This copy was online four years ago. Its caption names another city. We haven’t checked where it was filmed or whether anyone edited it.
+- CLM-349-068 approved for course 12-14: A genuine recording could get dismissed.
+- CLM-349-068 approved for course 12-14: Match the earlier date and city.
+- CLM-349-068 approved for course 12-14: Old video, new story
+- CLM-349-068 approved for course 12-14: Yes. An older video with a new caption. Sharing it could worry a lot of people.
+- CLM-349-068 approved for course 12-14: The old clip isn’t passed on as new.
+- CLM-349-068 approved for course 12-14: The local warning stops here.
+- CLM-349-068 approved for course 12-14: Old video, but share it in case it helps
+- CLM-349-068 approved for course 12-14: Let’s try that choice again. This copy was online four years ago. Its caption names another city. We haven’t checked where it was filmed or whether anyone edited it. Sharing it as new could worry people.
+- CLM-349-068 approved for course 12-14: The old queue video spreads as a warning.
+- CLM-349-068 approved for course 12-14: Government confirms schools shut all week. (over a real storm photo)
+- CLM-349-068 approved for course 12-14: Check the council or school site
+- CLM-349-068 approved for course 12-14: Yes. The picture doesn’t tell us if school is closed. The council or school notice does.
+- CLM-349-068 approved for course 12-14: The photo stays separate from the decision.
+- CLM-349-068 approved for course 12-14: You can check whether school is open.
+- CLM-349-068 approved for course 12-14: Ask the person who sent it where it came from
+- CLM-349-068 approved for course 12-14: That's a fair question, but they may have only seen it too. Check the council or school site.
+- CLM-349-068 approved for course 12-14: Your friend says they got it from a group.
+- CLM-349-068 approved for course 12-14: The official site hasn't been looked at.
+- CLM-349-068 approved for course 12-14: Share it: the photo is real
+- CLM-349-068 approved for course 12-14: Let’s try that choice again. Even a real photo wouldn’t make the caption true. Look for a decision from the school.
+- CLM-349-068 approved for course 12-14: A storm photo could become a closure notice.
+- CLM-349-068 approved for course 12-14: Look for a decision from the school.
+- CLM-349-068 approved for course 12-14: Calibration case
+- CLM-349-068 approved for course 12-14: A local news outlet's own account
+- CLM-349-068 approved for course 12-14: Live: fire engine on the high street now. (also reported on its website)
+- CLM-349-068 approved for course 12-14: Share it so others know
+- CLM-349-068 approved for course 12-14: Believing it is fine. You don't need to pass it on, because people can follow the outlet themselves.
+- CLM-349-068 approved for course 12-14: The post spreads wider than the outlet's own.
+- CLM-349-068 approved for course 12-14: You can show where the news came from.
+- CLM-349-068 approved for course 12-14: That works. You leave it unshared. How many separate reports have you seen? One. You can take note without passing it on.
+- CLM-349-068 approved for course 12-14: You leave it unshared.
+- CLM-349-068 approved for course 12-14: You can take note without passing it on.
+- CLM-349-068 approved for course 12-14: Fine to believe, no need to forward
+- CLM-349-068 approved for course 12-14: Pretend a week has passed. A clip shows boxes of graphic novels being unpacked. Your friends want to head over after school. What do you do?
+- CLM-349-068 approved for course 12-14: Readers’ group repost
+- CLM-349-068 approved for course 12-14: Free comic swap at Pebble Branch this afternoon! Bring a book.
+- CLM-349-068 approved for course 12-14: Tell everyone the boxes prove it’s today
+- CLM-349-068 approved for course 12-14: A box of books doesn’t tell you when the swap runs.
+- CLM-349-068 approved for course 12-14: People could make a wasted trip.
+- CLM-349-068 approved for course 12-14: Check the event date in the first post.
+- CLM-349-068 approved for course 12-14: Hold off making plans until I find the first post
+- CLM-349-068 approved for course 12-14: You want the branch, date and time together.
+- CLM-349-068 approved for course 12-14: Your plans stay open.
+- CLM-349-068 approved for course 12-14: You can check the swap time first.
+- CLM-349-068 approved for course 12-14: Say it’s an old video
+- CLM-349-068 approved for course 12-14: You don’t have a date for the recording yet.
+- CLM-349-068 approved for course 12-14: Someone might miss the swap.
+- CLM-349-068 approved for course 12-14: Look for the original before ruling it out.
+- CLM-349-068 approved for course 12-14: Where did the clip start?
+- CLM-349-068 approved for course 12-14: Who can show you the first upload?
+- CLM-349-068 approved for course 12-14: Pebble Branch librarian
+- CLM-349-068 approved for course 12-14: The librarian shows you the branch’s original post from this morning. It names your branch and gives today’s swap time as four. Point people to that official post or give the checked facts. Leave the clip out unless you have permission.
+- CLM-349-068 approved for course 12-14: The librarian checks the branch notice.
+- CLM-349-068 approved for course 12-14: You can ask about today’s swap.
+- CLM-349-068 approved for course 12-14: Reader who added the music
+- CLM-349-068 approved for course 12-14: They made a version of the clip. Who announced the event?
+- CLM-349-068 approved for course 12-14: The reader remembers the music alone.
+- CLM-349-068 approved for course 12-14: Ask the branch about the event.
+- CLM-349-068 approved for course 12-14: A friend who goes to the library
+- CLM-349-068 approved for course 12-14: Asking can help. A friend may know the branch but not today's event. Who announced it?
+- CLM-349-068 approved for course 12-14: Your friend hasn't seen the post.
+- CLM-349-068 approved for course 12-14: Explain to your adult how you would trace a video back. Say, point to or write your steps before you see ours.
+- CLM-349-068 approved for course 12-14: Example: "Find the first time it appeared, read what it said then, and check where it was."
+- CLM-349-068 approved for course 12-14, adults: Adult, ask one question: "What would change your mind?"
+- CLM-349-068 approved for course 12-14: What if a clip worries you? What if it’s ordinary news?
+- CLM-349-068 approved for course 12-14: Trace it back
+- CLM-349-068 approved for course 12-14: A new caption on old footage is an easy trick to pull.
+- CLM-349-069 approved for course 12-14: The clip goes no further from you.

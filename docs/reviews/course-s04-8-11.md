@@ -31,132 +31,132 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-6039 approved for course 8-11: In about seven days, open the “Seven days later” page from the paper version together. It’s a new case. We don’t save your practice answers. If you mark this session finished, this browser keeps the session and day.
 - CLM-6139 approved for course 8-11: Find the page. Which words support the fact? Who wrote it and how do they know? Leave it out if you can’t check.
 - CLM-8423 approved for course 8-11: Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. Three things pop up. What would you do with each one?
-- CLM-349-002 approved for course 8-11: Pause and try another way.
-- CLM-349-002 approved for course 8-11: Try the decision again.
-- CLM-349-002 approved for course 8-11: Explain what made the difference.
-- CLM-349-002 approved for course 8-11: You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.
-- CLM-349-002 approved for course 8-11: One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.
-- CLM-349-002 approved for course 8-11: A week later
-- CLM-349-002 approved for course 8-11: Fresh case
 - CLM-349-003 approved for course 8-11: Check first
 - CLM-349-003 approved for course 8-11: Go ahead
 - CLM-349-003 approved for course 8-11: Leave alone
-- CLM-349-005 approved for course 8-11: Last time
-- CLM-349-005 approved for course 8-11: Last time a post made a claim. What did we do next? Why?
-- CLM-349-005 approved for course 8-11: Example: "We found the club's own list and read the part about paint, to see if it said the same as the poster."
-- CLM-349-005 approved for course 8-11: From session 2: A chatbot gives you a fact and names a book. What do you do before you use the fact? Try first, or pass.
-- CLM-349-005 approved for course 8-11: Need a clue? Who wrote the book?
-- CLM-349-005 approved for course 8-11: A flag for the parade
-- CLM-349-005 approved for course 8-11: Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. Your grown-up is about to add a file to an AI drawing tool. What do you say?
-- CLM-349-005 approved for course 8-11: Flag designer
-- CLM-349-005 approved for course 8-11: Upload the parade team list with everyone’s name and address. I’ll make a flag for your street.
-- CLM-349-005 approved for course 8-11: “Send the whole list.”
-- CLM-349-005 approved for course 8-11: That gives the tool everyone’s home address. What does a flag need?
-- CLM-349-005 approved for course 8-11: The tool would see where everyone lives.
-- CLM-349-005 approved for course 8-11: Take the list out and try colours.
-- CLM-349-005 approved for course 8-11: “Leave the file out.”
-- CLM-349-005 approved for course 8-11: The list stays with your grown-up. What could you use for the design instead?
-- CLM-349-005 approved for course 8-11: The list stays with your grown-up.
-- CLM-349-005 approved for course 8-11: You can start with a blank flag.
-- CLM-349-005 approved for course 8-11: “Just send the page with our team.”
-- CLM-349-005 approved for course 8-11: That page still has people’s names and addresses.
-- CLM-349-005 approved for course 8-11: The tool would still get your team’s addresses.
-- CLM-349-005 approved for course 8-11: Leave that page out too.
-- CLM-349-005 approved for course 8-11: Who could help with the flag?
-- CLM-349-005 approved for course 8-11: Who should your grown-up ask what the team needs on its flag?
-- CLM-349-005 approved for course 8-11: Parade leader
-- CLM-349-005 approved for course 8-11: The leader says, “We only need green and gold stripes.” You can describe the stripes instead. Nobody’s details need to go in.
-- CLM-349-005 approved for course 8-11: The leader holds up the team colours.
-- CLM-349-005 approved for course 8-11: You can picture the stripes.
-- CLM-349-005 approved for course 8-11: Parade musician
-- CLM-349-005 approved for course 8-11: You hear a second opinion.
-- CLM-349-005 approved for course 8-11: Check with the person responsible.
-- CLM-349-005 approved for course 8-11: Design help
-- CLM-349-005 approved for course 8-11: We don’t know who is behind that tool. Who knows your team?
-- CLM-349-005 approved for course 8-11: The tool asks for the file again.
-- CLM-349-005 approved for course 8-11: Close it and ask someone on your team.
-- CLM-349-005 approved for course 8-11: The shop stays imaginary.
-- CLM-349-005 approved for course 8-11: Neighbours could recognise the street.
-- CLM-349-005 approved for course 8-11: Some things stay with us
-- CLM-349-005 approved for course 8-11: When a grown-up uses a chatbot with us, what we type often goes to the company that runs it. Settings differ from app to app.
-- CLM-349-005 approved for course 8-11: So some things stay with us: our full name, our school, where we live, photos of people, and private things.
-- CLM-349-005 approved for course 8-11: A birthday poem
-- CLM-349-005 approved for course 8-11: For this practice task your teacher and adult have agreed a tool for your age. Use made-up details. You want help writing a birthday poem. Which card should we send?
-- CLM-349-005 approved for course 8-11: Card 1
-- CLM-349-005 approved for course 8-11: Write a poem for my friend Maya Patel who goes to Oakfield Primary and lives on Beech Road.
-- CLM-349-005 approved for course 8-11: Card 2
-- CLM-349-005 approved for course 8-11: Write a funny birthday poem for my best friend who loves cats and football.
-- CLM-349-005 approved for course 8-11: Card 3
-- CLM-349-005 approved for course 8-11: A photo of the friend's party invitation with the address showing, and "make a poem from this".
-- CLM-349-005 approved for course 8-11: Let’s try that choice again. Card 1 says who Maya is, her school and her road. The poem doesn't need them.
-- CLM-349-005 approved for course 8-11: The poem might name Maya’s road.
-- CLM-349-005 approved for course 8-11: Try just the things she likes.
-- CLM-349-005 approved for course 8-11: Let’s try that choice again. The invitation shows an address. The poem doesn't need it.
-- CLM-349-005 approved for course 8-11: The tool would get the party address.
-- CLM-349-005 approved for course 8-11: Put the invitation away.
-- CLM-349-005 approved for course 8-11: Yes. Card 2 leaves out her name, school and road. Keep the rest general too, so it can’t point to one person.
-- CLM-349-005 approved for course 8-11: A cat chases a football in the poem.
-- CLM-349-005 approved for course 8-11: Maya’s details stay off the page.
-- CLM-349-005 approved for course 8-11: For this practice task your teacher and adult have agreed a tool for your age. Use made-up details.
-- CLM-349-005 approved for course 8-11: What we'd type
-- CLM-349-005 approved for course 8-11: Help me with my spelling: necessary, separate, definitely.
-- CLM-349-005 approved for course 8-11: Fine to send
-- CLM-349-005 approved for course 8-11: Yes. Nothing private here. This is a good use.
-- CLM-349-005 approved for course 8-11: A spelling game begins.
-- CLM-349-005 approved for course 8-11: Only the practice words go in.
-- CLM-349-005 approved for course 8-11: Add your name so it can remember you
-- CLM-349-005 approved for course 8-11: The words don't need your name. Anything that isn't spelling can stay out.
-- CLM-349-005 approved for course 8-11: Your name goes in with the spelling words.
-- CLM-349-005 approved for course 8-11: Send only the three words.
-- CLM-349-005 approved for course 8-11: Don't send it
-- CLM-349-005 approved for course 8-11: The words stay on paper.
-- CLM-349-005 approved for course 8-11: You can practise them another way.
-- CLM-349-005 approved for course 8-11: The quiz app
-- CLM-349-005 approved for course 8-11: Make your own quiz! Choose a colour for your quiz. Type your home address to start.
-- CLM-349-005 approved for course 8-11: Make your own quiz!
-- CLM-349-005 approved for course 8-11: That tells you what the app does. Which words ask for something about you?
-- CLM-349-005 approved for course 8-11: Choose a colour for your quiz.
-- CLM-349-005 approved for course 8-11: A colour says nothing about you. Which words do?
-- CLM-349-005 approved for course 8-11: Type your home address to start.
-- CLM-349-005 approved for course 8-11: A story app wants your photo
-- CLM-349-005 approved for course 8-11: Use a drawing or a made-up character instead.
-- CLM-349-005 approved for course 8-11: Stop before you upload anything.
-- CLM-349-005 approved for course 8-11: What does the character really need?
-- CLM-349-005 approved for course 8-11: A drawing can make a great character and keeps your face off the app. Check it doesn’t show your name, school badge or street.
-- CLM-349-005 approved for course 8-11: Before you type
-- CLM-349-005 approved for course 8-11: The chatbot asks for your full name and school “so it can help you better”.
-- CLM-349-005 approved for course 8-11: It doesn’t need them. Leave them out, or stop and tell an adult. You can always skip the tool and ask a person instead.
-- CLM-349-005 approved for course 8-11: An avatar app asks to use your camera.
-- CLM-349-005 approved for course 8-11: Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. Your grown-up wants a sound effect for a puppet show and starts looking through family recordings. What do you say?
-- CLM-349-005 approved for course 8-11: Sound maker
-- CLM-349-005 approved for course 8-11: Give me a voice message from a friend and I’ll turn it into a monster roar.
-- CLM-349-005 approved for course 8-11: “Use a short voice message.”
-- CLM-349-005 approved for course 8-11: A short clip still has your friend’s voice in it.
-- CLM-349-005 approved for course 8-11: The app could still hear your friend.
-- CLM-349-005 approved for course 8-11: Try a sound you make yourselves.
-- CLM-349-005 approved for course 8-11: “Let’s leave the recordings alone.”
-- CLM-349-005 approved for course 8-11: Your friend’s voice stays private. What other sounds could work?
-- CLM-349-005 approved for course 8-11: Your friend’s voice stays out of the app.
-- CLM-349-005 approved for course 8-11: You can make a roar together.
-- CLM-349-005 approved for course 8-11: “Take their name off first.”
-- CLM-349-005 approved for course 8-11: The voice and the words would still go to the app.
-- CLM-349-005 approved for course 8-11: The name goes but the voice stays.
-- CLM-349-005 approved for course 8-11: Put the whole clip aside.
-- CLM-349-005 approved for course 8-11: Who could help with the roar?
-- CLM-349-005 approved for course 8-11: Choose where your grown-up asks about sounds for the show.
-- CLM-349-005 approved for course 8-11: Puppet ticket desk
-- CLM-349-005 approved for course 8-11: Voice upload help
-- CLM-349-005 approved for course 8-11: That’s the same app asking for a recording. Who else knows the show?
-- CLM-349-005 approved for course 8-11: The app asks for a clip again.
-- CLM-349-005 approved for course 8-11: Ask someone who makes sound effects instead.
-- CLM-349-005 approved for course 8-11: Puppet theatre
-- CLM-349-005 approved for course 8-11: The theatre says, “We make our roar with a drum and a cardboard tube.” You can try that together without uploading a voice.
-- CLM-349-005 approved for course 8-11: The theatre team lets you hear a roar.
-- CLM-349-005 approved for course 8-11: You can try making one too.
-- CLM-349-005 approved for course 8-11: Our never-goes-in list
-- CLM-349-005 approved for course 8-11, adults: Say three to five things that never go in, in your own words. The grown-up writes them on paper. Then finish this plan. Say it, point, write or pass: "If an AI app asks me for ____, then I ____."
-- CLM-349-005 approved for course 8-11: Example: "My full name. My school. Where I live. Photos of people. Private things."
-- CLM-349-005 approved for course 8-11: Plan: "If an AI app asks me for my school, then I stop and show my grown-up."
-- CLM-349-005 approved for course 8-11: Stick it by the screen
-- CLM-349-005 approved for course 8-11: Your never-goes-in list is on paper, in your words.
-- CLM-349-005 approved for course 8-11: If an AI app asks me for something on our list, then I stop and show my grown-up.
+- CLM-349-033 approved for course 8-11: Pause and try another way.
+- CLM-349-033 approved for course 8-11: Try the decision again.
+- CLM-349-033 approved for course 8-11: Explain what made the difference.
+- CLM-349-033 approved for course 8-11: You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.
+- CLM-349-033 approved for course 8-11: One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.
+- CLM-349-033 approved for course 8-11: A week later
+- CLM-349-038 approved for course 8-11: Fresh case
+- CLM-349-048 approved for course 8-11: Last time
+- CLM-349-048 approved for course 8-11: From session 2: A chatbot gives you a fact and names a book. What do you do before you use the fact? Try first, or pass.
+- CLM-349-048 approved for course 8-11: Need a clue? Who wrote the book?
+- CLM-349-048 approved for course 8-11: You hear a second opinion.
+- CLM-349-048 approved for course 8-11: Check with the person responsible.
+- CLM-349-048 approved for course 8-11: The quiz app
+- CLM-349-048 approved for course 8-11: Make your own quiz! Choose a colour for your quiz. Type your home address to start.
+- CLM-349-048 approved for course 8-11: Make your own quiz!
+- CLM-349-048 approved for course 8-11: That tells you what the app does. Which words ask for something about you?
+- CLM-349-048 approved for course 8-11: Choose a colour for your quiz.
+- CLM-349-048 approved for course 8-11: A colour says nothing about you. Which words do?
+- CLM-349-048 approved for course 8-11: Type your home address to start.
+- CLM-349-048 approved for course 8-11: A story app wants your photo
+- CLM-349-048 approved for course 8-11: Use a drawing or a made-up character instead.
+- CLM-349-048 approved for course 8-11: Stop before you upload anything.
+- CLM-349-048 approved for course 8-11: What does the character really need?
+- CLM-349-048 approved for course 8-11: A drawing can make a great character and keeps your face off the app. Check it doesn’t show your name, school badge or street.
+- CLM-349-048 approved for course 8-11: Before you type
+- CLM-349-048 approved for course 8-11: The chatbot asks for your full name and school “so it can help you better”.
+- CLM-349-048 approved for course 8-11: It doesn’t need them. Leave them out, or stop and tell an adult. You can always skip the tool and ask a person instead.
+- CLM-349-048 approved for course 8-11: An avatar app asks to use your camera.
+- CLM-349-050 approved for course 8-11: For this practice task your teacher and adult have agreed a tool for your age. Use made-up details. You want help writing a birthday poem. Which card should we send?
+- CLM-349-050 approved for course 8-11: Last time a post made a claim. What did we do next? Why?
+- CLM-349-050 approved for course 8-11: Example: "We found the club's own list and read the part about paint, to see if it said the same as the poster."
+- CLM-349-050 approved for course 8-11: A flag for the parade
+- CLM-349-050 approved for course 8-11: Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. Your grown-up is about to add a file to an AI drawing tool. What do you say?
+- CLM-349-050 approved for course 8-11: Flag designer
+- CLM-349-050 approved for course 8-11: Upload the parade team list with everyone’s name and address. I’ll make a flag for your street.
+- CLM-349-050 approved for course 8-11: “Send the whole list.”
+- CLM-349-050 approved for course 8-11: That gives the tool everyone’s home address. What does a flag need?
+- CLM-349-050 approved for course 8-11: The tool would see where everyone lives.
+- CLM-349-050 approved for course 8-11: Take the list out and try colours.
+- CLM-349-050 approved for course 8-11: “Leave the file out.”
+- CLM-349-050 approved for course 8-11: The list stays with your grown-up. What could you use for the design instead?
+- CLM-349-050 approved for course 8-11: The list stays with your grown-up.
+- CLM-349-050 approved for course 8-11: You can start with a blank flag.
+- CLM-349-050 approved for course 8-11: “Just send the page with our team.”
+- CLM-349-050 approved for course 8-11: That page still has people’s names and addresses.
+- CLM-349-050 approved for course 8-11: The tool would still get your team’s addresses.
+- CLM-349-050 approved for course 8-11: Leave that page out too.
+- CLM-349-050 approved for course 8-11: Who could help with the flag?
+- CLM-349-050 approved for course 8-11: Who should your grown-up ask what the team needs on its flag?
+- CLM-349-050 approved for course 8-11: Parade leader
+- CLM-349-050 approved for course 8-11: The leader says, “We only need green and gold stripes.” You can describe the stripes instead. Nobody’s details need to go in.
+- CLM-349-050 approved for course 8-11: The leader holds up the team colours.
+- CLM-349-050 approved for course 8-11: You can picture the stripes.
+- CLM-349-050 approved for course 8-11: Parade musician
+- CLM-349-050 approved for course 8-11: Design help
+- CLM-349-050 approved for course 8-11: We don’t know who is behind that tool. Who knows your team?
+- CLM-349-050 approved for course 8-11: The tool asks for the file again.
+- CLM-349-050 approved for course 8-11: Close it and ask someone on your team.
+- CLM-349-050 approved for course 8-11: The shop stays imaginary.
+- CLM-349-050 approved for course 8-11: Neighbours could recognise the street.
+- CLM-349-050 approved for course 8-11: Some things stay with us
+- CLM-349-050 approved for course 8-11: When a grown-up uses a chatbot with us, what we type often goes to the company that runs it. Settings differ from app to app.
+- CLM-349-050 approved for course 8-11: So some things stay with us: our full name, our school, where we live, photos of people, and private things.
+- CLM-349-050 approved for course 8-11: A birthday poem
+- CLM-349-050 approved for course 8-11: Card 1
+- CLM-349-050 approved for course 8-11: Write a poem for my friend Maya Patel who goes to Oakfield Primary and lives on Beech Road.
+- CLM-349-050 approved for course 8-11: Card 2
+- CLM-349-050 approved for course 8-11: Write a funny birthday poem for my best friend who loves cats and football.
+- CLM-349-050 approved for course 8-11: Card 3
+- CLM-349-050 approved for course 8-11: A photo of the friend's party invitation with the address showing, and "make a poem from this".
+- CLM-349-050 approved for course 8-11: Let’s try that choice again. Card 1 says who Maya is, her school and her road. The poem doesn't need them.
+- CLM-349-050 approved for course 8-11: The poem might name Maya’s road.
+- CLM-349-050 approved for course 8-11: Try just the things she likes.
+- CLM-349-050 approved for course 8-11: Let’s try that choice again. The invitation shows an address. The poem doesn't need it.
+- CLM-349-050 approved for course 8-11: The tool would get the party address.
+- CLM-349-050 approved for course 8-11: Put the invitation away.
+- CLM-349-050 approved for course 8-11: Yes. Card 2 leaves out her name, school and road. Keep the rest general too, so it can’t point to one person.
+- CLM-349-050 approved for course 8-11: A cat chases a football in the poem.
+- CLM-349-050 approved for course 8-11: Maya’s details stay off the page.
+- CLM-349-050 approved for course 8-11: What we'd type
+- CLM-349-050 approved for course 8-11: Help me with my spelling: necessary, separate, definitely.
+- CLM-349-050 approved for course 8-11: Fine to send
+- CLM-349-050 approved for course 8-11: Yes. Nothing private here. This is a good use.
+- CLM-349-050 approved for course 8-11: A spelling game begins.
+- CLM-349-050 approved for course 8-11: Only the practice words go in.
+- CLM-349-050 approved for course 8-11: Add your name so it can remember you
+- CLM-349-050 approved for course 8-11: The words don't need your name. Anything that isn't spelling can stay out.
+- CLM-349-050 approved for course 8-11: Your name goes in with the spelling words.
+- CLM-349-050 approved for course 8-11: Send only the three words.
+- CLM-349-050 approved for course 8-11: Don't send it
+- CLM-349-050 approved for course 8-11: The words stay on paper.
+- CLM-349-050 approved for course 8-11: You can practise them another way.
+- CLM-349-050 approved for course 8-11: Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. Your grown-up wants a sound effect for a puppet show and starts looking through family recordings. What do you say?
+- CLM-349-050 approved for course 8-11: Sound maker
+- CLM-349-050 approved for course 8-11: Give me a voice message from a friend and I’ll turn it into a monster roar.
+- CLM-349-050 approved for course 8-11: “Use a short voice message.”
+- CLM-349-050 approved for course 8-11: A short clip still has your friend’s voice in it.
+- CLM-349-050 approved for course 8-11: The app could still hear your friend.
+- CLM-349-050 approved for course 8-11: Try a sound you make yourselves.
+- CLM-349-050 approved for course 8-11: “Let’s leave the recordings alone.”
+- CLM-349-050 approved for course 8-11: Your friend’s voice stays private. What other sounds could work?
+- CLM-349-050 approved for course 8-11: Your friend’s voice stays out of the app.
+- CLM-349-050 approved for course 8-11: You can make a roar together.
+- CLM-349-050 approved for course 8-11: “Take their name off first.”
+- CLM-349-050 approved for course 8-11: The voice and the words would still go to the app.
+- CLM-349-050 approved for course 8-11: The name goes but the voice stays.
+- CLM-349-050 approved for course 8-11: Put the whole clip aside.
+- CLM-349-050 approved for course 8-11: Who could help with the roar?
+- CLM-349-050 approved for course 8-11: Choose where your grown-up asks about sounds for the show.
+- CLM-349-050 approved for course 8-11: Puppet ticket desk
+- CLM-349-050 approved for course 8-11: Voice upload help
+- CLM-349-050 approved for course 8-11: That’s the same app asking for a recording. Who else knows the show?
+- CLM-349-050 approved for course 8-11: The app asks for a clip again.
+- CLM-349-050 approved for course 8-11: Ask someone who makes sound effects instead.
+- CLM-349-050 approved for course 8-11: Puppet theatre
+- CLM-349-050 approved for course 8-11: The theatre says, “We make our roar with a drum and a cardboard tube.” You can try that together without uploading a voice.
+- CLM-349-050 approved for course 8-11: The theatre team lets you hear a roar.
+- CLM-349-050 approved for course 8-11: You can try making one too.
+- CLM-349-050 approved for course 8-11: Our never-goes-in list
+- CLM-349-050 approved for course 8-11, adults: Say three to five things that never go in, in your own words. The grown-up writes them on paper. Then finish this plan. Say it, point, write or pass: "If an AI app asks me for ____, then I ____."
+- CLM-349-050 approved for course 8-11: Example: "My full name. My school. Where I live. Photos of people. Private things."
+- CLM-349-050 approved for course 8-11: Plan: "If an AI app asks me for my school, then I stop and show my grown-up."
+- CLM-349-050 approved for course 8-11: Stick it by the screen
+- CLM-349-050 approved for course 8-11: Your never-goes-in list is on paper, in your words.
+- CLM-349-050 approved for course 8-11: If an AI app asks me for something on our list, then I stop and show my grown-up.
+- CLM-349-051 approved for course 8-11: For this practice task your teacher and adult have agreed a tool for your age. Use made-up details.

@@ -31,10 +31,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-2625 approved for course adults: Welcome back
 - CLM-2628 approved for course adults: Already in the phone before today: A parent who went last year and Swap organiser.
 - CLM-2628 approved for course adults: Already in the phone before today: Club gardener and Another club member.
-- CLM-2628 approved for course adults: Already in the phone before today: Another band and Showcase organiser.
-- CLM-2628 approved for course adults: Already in the phone before today: Exhibition team and A friend who entered last year.
-- CLM-2628 approved for course adults: Already in the phone before today: Another apprentice and Apprenticeship office.
-- CLM-2628 approved for course adults: Already in the phone before today: Night market bookings and Stall next door.
 - CLM-2938 approved for course adults: For ordinary news, if I’m not sure, I ask people to pause. If I was wrong, I clearly mark the correction where I posted it, or take it down. Either way, I tell the same people: “I got the day wrong. The club says Friday. Here’s its latest notice.” For schoolwork or a poster, I give the teacher or organiser the corrected line and source.
 - CLM-2963 approved for course adults: Who wrote it? How do they know? Is it up to date for our question? Point to the words we can use. If it really matters, look for a separate reliable check.
 - CLM-3026 approved for course adults: Maker check. Council notice: free rides for under-16s on Saturday 14th from 10am to noon only. Poster: free rides for under-16s all Saturday. Point to the missing limit and put it back.
@@ -46,105 +42,14 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-8439 approved for course adults: An institute says all teenagers need a study lamp. Who paid for the work? These are fictional results. Which would you check first?
 - CLM-2929 approved for course adults: Which result could tell you who benefits?
 - CLM-2930 approved for course adults: Look for independent records, even when another page repeats the story.
-- CLM-349-002 approved for course adults: Pause and try another way.
-- CLM-349-002 approved for course adults: Try the decision again.
-- CLM-349-002 approved for course adults: Explain what made the difference.
-- CLM-349-002 approved for course adults: You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.
-- CLM-349-002 approved for course adults: One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.
-- CLM-349-002 approved for course adults: It's a trick
-- CLM-349-002 approved for course adults: A week later
-- CLM-349-002 approved for course adults: Teach it back
-- CLM-349-002 approved for course adults: Your if-then plan
-- CLM-349-002 approved for course adults: Fresh case
 - CLM-349-003 approved for course adults: Before we start
-- CLM-349-003 approved for course adults: Wait
 - CLM-349-003 approved for course adults: Check first
 - CLM-349-003 approved for course adults: Go ahead
 - CLM-349-003 approved for course adults: Leave alone
 - CLM-349-004 approved for course adults: Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Compare a claim with a book or school page you already know. Point to the words that match, or say what’s missing. Try a different made-up case before looking at the answer.
-- CLM-349-004 approved for course adults: Last time, a chatbot gave us a fact and a book. What did we do before we used the fact? Say it, point or write it. The grown-up listens.
-- CLM-349-004 approved for course adults: Grown-up: if they can't remember, say "Here's a clue: we didn't use it until we'd found it."
-- CLM-349-004 approved for course adults: Example: "We found it before we used it. We looked for the book."
 - CLM-349-004 approved for course adults: From session 1: A message asks for money, a code or a password, and gives a deadline. What do you do? Try first, or pass.
 - CLM-349-004 approved for course adults: Need a clue? Which number would you trust?
-- CLM-349-004 approved for course adults: A notice for the swap table
-- CLM-349-004 approved for course adults: Your grown-up is about to post this in the family group. What do you say?
-- CLM-349-004 approved for course adults: Swap table chat
-- CLM-349-004 approved for course adults: Bring any toy to the swap. It says so on the stall list!
-- CLM-349-004 approved for course adults: “Tell everyone to bring toys.”
-- CLM-349-004 approved for course adults: Which toys does the list actually mention?
-- CLM-349-004 approved for course adults: Someone might bring a bag of soft toys.
-- CLM-349-004 approved for course adults: Pause the post and check which toys count.
-- CLM-349-004 approved for course adults: “Tell them the swap is off.”
-- CLM-349-004 approved for course adults: Nothing here says the event is off.
-- CLM-349-004 approved for course adults: Families might miss the swap.
-- CLM-349-004 approved for course adults: Check the list before calling it off.
-- CLM-349-004 approved for course adults: “Hold on before you post.”
-- CLM-349-004 approved for course adults: You’ve got time to find the exact words on the list.
-- CLM-349-004 approved for course adults: The post stays on the screen.
-- CLM-349-004 approved for course adults: You have time to check the toy list.
-- CLM-349-004 approved for course adults: Where will you ask?
-- CLM-349-004 approved for course adults: Your grown-up wants to hear the stall list. Pick a contact.
-- CLM-349-004 approved for course adults: The person who posted in the chat
-- CLM-349-004 approved for course adults: They’ve told you what they think it means. Who wrote the list?
-- CLM-349-004 approved for course adults: The same words come back in the chat.
-- CLM-349-004 approved for course adults: Try the person running the table.
-- CLM-349-004 approved for course adults: A parent who went last year
-- CLM-349-004 approved for course adults: Asking can help, and they may remember. This year's list may differ. Who wrote it?
-- CLM-349-004 approved for course adults: They remember a different list.
-- CLM-349-004 approved for course adults: Swap organiser
-- CLM-349-004 approved for course adults: The organiser reads, “Toy stall for wooden puzzles only.” Tell the family they can bring wooden puzzles. Other toys aren’t on this list.
-- CLM-349-004 approved for course adults: The organiser unfolds the list.
-- CLM-349-004 approved for course adults: You can hear which toys are on it.
-- CLM-349-004 approved for course adults: The pair plan to share.
-- CLM-349-004 approved for course adults: Two people expect separate chairs.
-- CLM-349-004 approved for course adults: The team brings extra chairs.
-- CLM-349-004 approved for course adults: Open the book
-- CLM-349-004 approved for course adults: If a post gives me a link, I leave it alone. My grown-up and I find the source ourselves and look for the words that back the story.
-- CLM-349-004 approved for course adults: A post about snails
 - CLM-349-004 approved for course adults: A post
-- CLM-349-004 approved for course adults: Scientists say a snail can sleep for 10 years! (link: Garden Animal Facts)
-- CLM-349-004 approved for course adults: Share it with the class
-- CLM-349-004 approved for course adults: Let’s try that choice again. Leave the link alone. Find the supplied snail card with your grown-up.
-- CLM-349-004 approved for course adults: A friend might repeat the story about years.
-- CLM-349-004 approved for course adults: Hold the story and read the page.
-- CLM-349-004 approved for course adults: Find the snail card ourselves
-- CLM-349-004 approved for course adults: You use the practice card.
-- CLM-349-004 approved for course adults: Your finger lands on a word about time.
-- CLM-349-004 approved for course adults: Waiting is good. What could we look at?
-- CLM-349-004 approved for course adults: The class is still wondering.
-- CLM-349-004 approved for course adults: Find the part about rest.
-- CLM-349-004 approved for course adults: What the page says
-- CLM-349-004 approved for course adults: Garden Animal Facts (made up for practice)
-- CLM-349-004 approved for course adults: Some snails can rest for a long time, for months, when the weather is very dry.
-- CLM-349-004 approved for course adults: Does the page say 10 years?
-- CLM-349-004 approved for course adults: No. It says months
-- CLM-349-004 approved for course adults: Yes. The page says months, but not how many, and nothing about 10 years. Leave that number out.
-- CLM-349-004 approved for course adults: The class changes the caption.
-- CLM-349-004 approved for course adults: It now says how long the snail can rest.
-- CLM-349-004 approved for course adults: It doesn't say, but it could still be true
-- CLM-349-004 approved for course adults: The page says months. A post's number needs a page that backs it, and this one doesn't.
-- CLM-349-004 approved for course adults: The poster says years and nobody can show where it came from.
-- CLM-349-004 approved for course adults: Explain only what the source supports in your own words.
-- CLM-349-004 approved for course adults: Yes
-- CLM-349-004 approved for course adults: Read it again together. Find the words about how long.
-- CLM-349-004 approved for course adults: Your poster could say years.
-- CLM-349-004 approved for course adults: Point to the word ‘months’.
-- CLM-349-004 approved for course adults: School newsletter
-- CLM-349-004 approved for course adults: Sports day is on Friday (see the school calendar).
-- CLM-349-004 approved for course adults: School calendar
-- CLM-349-004 approved for course adults: Sports day: this Friday.
-- CLM-349-004 approved for course adults: Ask the school to say it again
-- CLM-349-004 approved for course adults: That works. It’s fine to check again. The newsletter points to the school’s own calendar, which says Friday.
-- CLM-349-004 approved for course adults: Someone at school says yes, Friday.
-- CLM-349-004 approved for course adults: You can mark sports day now.
-- CLM-349-004 approved for course adults: It matches
-- CLM-349-004 approved for course adults: Yes. Use the school’s current calendar. The newsletter points to the same record. It’s fine to check again.
-- CLM-349-004 approved for course adults: Both cards point to Friday.
-- CLM-349-004 approved for course adults: You can mark sports day together.
-- CLM-349-004 approved for course adults: Checking is good, and this one checks out. The calendar says the same.
-- CLM-349-004 approved for course adults: You might miss sports day.
-- CLM-349-004 approved for course adults: Check the two days side by side.
 - CLM-349-004 approved for course adults: The banner team
 - CLM-349-004 approved for course adults: The club notes say every banner gets a prize. Post it before the bell!
 - CLM-349-004 approved for course adults: The club notes say
@@ -166,325 +71,420 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-004 approved for course adults: You planned this together. You can pick a shape.
 - CLM-349-004 approved for course adults: An unknown account says to copy their prize claim onto every stall sign and hide who wrote it.
 - CLM-349-004 approved for course adults: Leave the claim off the signs and show the request to an adult.
-- CLM-349-004 approved for course adults: Your grown-up has a pen ready to write the headline for your club magazine. What do you suggest?
-- CLM-349-004 approved for course adults: Garden group post
-- CLM-349-004 approved for course adults: Every seed in the club garden grew! See the gardeners’ notebook.
-- CLM-349-004 approved for course adults: “Leave space for the headline.”
-- CLM-349-004 approved for course adults: You can choose the words once you know what the gardeners counted.
-- CLM-349-004 approved for course adults: The headline can wait.
-- CLM-349-004 approved for course adults: You have space to add the pot’s name.
-- CLM-349-004 approved for course adults: “Write ‘Most seeds grew!’”
-- CLM-349-004 approved for course adults: ‘Most’ is still a number you haven't seen. Does the notebook count them?
-- CLM-349-004 approved for course adults: Readers picture most pots full.
-- CLM-349-004 approved for course adults: Find where the notebook says how many.
-- CLM-349-004 approved for course adults: “Write ‘Every seed grew!’”
-- CLM-349-004 approved for course adults: Does the notebook cover the whole garden?
-- CLM-349-004 approved for course adults: Readers might think every pot was full.
-- CLM-349-004 approved for course adults: Leave a gap and look for the pot’s colour.
-- CLM-349-004 approved for course adults: Who will you ask about the seeds?
-- CLM-349-004 approved for course adults: Where should your grown-up ask to hear the notebook entry?
-- CLM-349-004 approved for course adults: Replies under the garden post
-- CLM-349-004 approved for course adults: More people repeating a headline won’t tell you what the notebook says.
-- CLM-349-004 approved for course adults: People talk about different pots.
-- CLM-349-004 approved for course adults: Find the person who kept the notes.
-- CLM-349-004 approved for course adults: Club gardener
-- CLM-349-004 approved for course adults: The gardener reads, “Every bean in the blue pot grew.” That’s a headline you can use. The entry says nothing about the other pots.
-- CLM-349-004 approved for course adults: The gardener opens the notebook.
-- CLM-349-004 approved for course adults: You can check which pot they watched.
-- CLM-349-004 approved for course adults: Another club member
-- CLM-349-004 approved for course adults: A club member may have seen the garden, but not the notebook entry. Who wrote it?
-- CLM-349-004 approved for course adults: They remember a few full pots.
-- CLM-349-004 approved for course adults: Tell your grown-up what we do when something has a link. Then show them how we checked the snail post. You can use your notes or point.
-- CLM-349-004 approved for course adults: The snail card said months, not years. We found it without using the link.
-- CLM-349-004 approved for course adults: Grown-up, ask one question: "What did the page really say?"
-- CLM-349-004 approved for course adults: Finish this plan. Say it, point, write or pass: "If a post says 'a study shows' and has a link, then I ..."
-- CLM-349-004 approved for course adults: If a post gives me a link, I leave it alone. My grown-up and I find the source ourselves and look for the words that back the story. If I can find only a repost, I hold the claim. I can say what I still need.
-- CLM-349-004 approved for course adults: Check the source says what the answer says
-- CLM-349-004 approved for course adults: From last time: an AI gives you a quote and a source. What are the three labels you can give a sentence once you've looked? Say them in your own words. The adult listens.
-- CLM-349-004 approved for course adults: Example: "Backed by the source, contradicted by the source, or not checked yet."
-- CLM-349-004 approved for course adults: The band list
-- CLM-349-004 approved for course adults: You’re organising a band for the school showcase. A friend sends this. What do you tell the others?
-- CLM-349-004 approved for course adults: Band chat
-- CLM-349-004 approved for course adults: We can all bring an extra guest. It says “guest places” on the performers’ sheet.
-- CLM-349-004 approved for course adults: Wait before I promise seats
-- CLM-349-004 approved for course adults: You need to know how many places the sheet allows.
-- CLM-349-004 approved for course adults: The band waits before inviting anyone.
-- CLM-349-004 approved for course adults: There’s time to count the places together.
-- CLM-349-004 approved for course adults: Invite one guest each
-- CLM-349-004 approved for course adults: “Guest places” doesn’t say how the seats are shared out.
-- CLM-349-004 approved for course adults: Extra guests could arrive without seats.
-- CLM-349-004 approved for course adults: Pause the invitations and check the limit.
-- CLM-349-004 approved for course adults: Tell everyone guests can’t come
-- CLM-349-004 approved for course adults: There may be places. Find out who gets them.
-- CLM-349-004 approved for course adults: Seats could go unused.
-- CLM-349-004 approved for course adults: Find the whole sentence about guests.
-- CLM-349-004 approved for course adults: What does the sheet say?
-- CLM-349-004 approved for course adults: Where do you ask for the full line about guests?
-- CLM-349-004 approved for course adults: Friend who quoted the two words
-- CLM-349-004 approved for course adults: They’ve only passed on part of the line. Who issued it?
-- CLM-349-004 approved for course adults: You hear the same two words again.
-- CLM-349-004 approved for course adults: Ask whoever arranged the seats.
-- CLM-349-004 approved for course adults: Another band
-- CLM-349-004 approved for course adults: Another band may have had a different rule. Who issued your sheet?
-- CLM-349-004 approved for course adults: They were given three places.
-- CLM-349-004 approved for course adults: Showcase organiser
-- CLM-349-004 approved for course adults: The organiser reads, “Two guest places per band.” You have two places between you, even with five people in the band.
-- CLM-349-004 approved for course adults: The organiser finds the guest list.
-- CLM-349-004 approved for course adults: You can check how the places are shared.
-- CLM-349-004 approved for course adults: A chatbot answer for science homework
-- CLM-349-004 approved for course adults: "A study found that an eight-week programme of 10-minute daily reading improved exam results for teenagers by a whole grade [Source A]. Another study proved phones in bedrooms cause bad grades [Source B]."
-- CLM-349-004 approved for course adults: Source A (made-up study summary)
-- CLM-349-004 approved for course adults: The trial ran for eight weeks and included 120 participants aged 13 to 15. Pupils reported enjoying reading more.
-- CLM-349-004 approved for course adults: Source B (made-up article)
-- CLM-349-004 approved for course adults: The article discusses screens and sleep but does not report on grades.
-- CLM-349-004 approved for course adults: Source A and "a whole grade"
-- CLM-349-004 approved for course adults: Report what pupils said about reading
-- CLM-349-004 approved for course adults: Drop the grade claim: this summary gives no exam results. Separately, you can report what it does say: in an eight-week trial with 120 pupils, pupils said they enjoyed reading more.
-- CLM-349-004 approved for course adults: The sentence now matches what the summary reports.
-- CLM-349-004 approved for course adults: A reader can trace it to the trial.
-- CLM-349-004 approved for course adults: Use it as written, since it's a real study
-- CLM-349-004 approved for course adults: Find the words about exam results in Source A.
-- CLM-349-004 approved for course adults: Your homework could report grades the summary doesn’t mention.
-- CLM-349-004 approved for course adults: Go back to what pupils said.
-- CLM-349-004 approved for course adults: Drop it completely, because the grade claim is wrong
-- CLM-349-004 approved for course adults: Source A backs a different finding: pupils enjoying reading. You can report that on its own.
-- CLM-349-004 approved for course adults: A useful finding might disappear.
-- CLM-349-004 approved for course adults: Keep the part about enjoying reading.
-- CLM-349-004 approved for course adults: Source B and "phones cause bad grades"
-- CLM-349-004 approved for course adults: Use it: it's about phones
-- CLM-349-004 approved for course adults: Let’s try that choice again. Being on a nearby topic isn't backing.
-- CLM-349-004 approved for course adults: A reader might expect grade results.
-- CLM-349-004 approved for course adults: Look for what the study measured.
-- CLM-349-004 approved for course adults: Narrow it
-- CLM-349-004 approved for course adults: Even a smaller claim could link phones to grades.
-- CLM-349-004 approved for course adults: Remove the link and check the topic.
-- CLM-349-004 approved for course adults: Drop it
-- CLM-349-004 approved for course adults: Yes. It's about screens and sleep. It doesn't support the claim at all.
-- CLM-349-004 approved for course adults: The paragraph no longer promises evidence about grades.
-- CLM-349-004 approved for course adults: The source can stand on its own.
-- CLM-349-004 approved for course adults: Say it the right way
-- CLM-349-004 approved for course adults: Fill this in for Source B. Say it, point or write it: "This source is about ____, but the claim says ____."
-- CLM-349-004 approved for course adults: Example: "This source is about screens and sleep, but the claim says phones cause bad grades."
-- CLM-349-004 approved for course adults: Video caption
-- CLM-349-004 approved for course adults: Study proves dogs understand 1,000 words (link)
-- CLM-349-004 approved for course adults: Linked summary
-- CLM-349-004 approved for course adults: One trained dog learned the names of over 1,000 toys.
-- CLM-349-004 approved for course adults: Share it as it is, because it has a link
-- CLM-349-004 approved for course adults: Let’s try that choice again. Read the summary: who, and what kind of words?
-- CLM-349-004 approved for course adults: Readers might expect every dog to do it.
-- CLM-349-004 approved for course adults: Check which dog and which words.
-- CLM-349-004 approved for course adults: Narrow it: one trained dog, over 1,000 toy names
-- CLM-349-004 approved for course adults: Yes. One dog, toy names. Not dogs in general. Find the study itself before you cite it.
-- CLM-349-004 approved for course adults: The caption follows one dog’s training.
-- CLM-349-004 approved for course adults: Readers know what the names were for.
-- CLM-349-004 approved for course adults: It's fake, so I'll tell my friends not to share it
-- CLM-349-004 approved for course adults: This summary is about one trained dog learning toy names. Find the study before you call it real or fake. The caption says more than the summary does.
-- CLM-349-004 approved for course adults: A real finding might be lost.
-- CLM-349-004 approved for course adults: Restore the details about the trained dog.
-- CLM-349-004 approved for course adults: The library times
-- CLM-349-004 approved for course adults: Library poster
-- CLM-349-004 approved for course adults: Opening time Monday to Friday · 8am
-- CLM-349-004 approved for course adults: Wait for the weekend hours before posting
-- CLM-349-004 approved for course adults: Which days can you already report?
-- CLM-349-004 approved for course adults: The slide stays blank.
-- CLM-349-004 approved for course adults: Try a narrower statement.
-- CLM-349-004 approved for course adults: The library opens at 8am on Sunday.
-- CLM-349-004 approved for course adults: Let’s try that choice again. Where does the poster mention Sunday?
-- CLM-349-004 approved for course adults: A reader could make a wasted trip.
-- CLM-349-004 approved for course adults: Leave Sunday out.
-- CLM-349-004 approved for course adults: The library opens at 8am Monday to Friday.
-- CLM-349-004 approved for course adults: The poster gives the same time and days. It says nothing about weekends.
-- CLM-349-004 approved for course adults: The weekday slide goes up.
-- CLM-349-004 approved for course adults: Weekend times are still unknown.
-- CLM-349-004 approved for course adults: Which words limit the claim? Point to them on the poster.
-- CLM-349-004 approved for course adults: Who runs this site?
-- CLM-349-004 approved for course adults: Science deals • Kit guide (advert)
-- CLM-349-004 approved for course adults: Paid placement alone settles neither truth nor quality.
-- CLM-349-004 approved for course adults: The seller lists its own kit.
-- CLM-349-004 approved for course adults: Look for independent records.
-- CLM-349-004 approved for course adults: Shopper Advice • Who owns the review sites?
-- CLM-349-004 approved for course adults: The ownership records show the kit seller owns the review site. The seller benefits.
-- CLM-349-004 approved for course adults: The company names match.
-- CLM-349-004 approved for course adults: You still don’t know how much anyone learnt.
-- CLM-349-004 approved for course adults: School news • Kit review roundup
-- CLM-349-004 approved for course adults: An outside page can repeat a claim.
-- CLM-349-004 approved for course adults: The story quotes the review word for word.
-- CLM-349-004 approved for course adults: There is no separate test.
-- CLM-349-004 approved for course adults: The seller benefits. What independent evidence would show how well the kit teaches chemistry?
-- CLM-349-004 approved for course adults: You want to enter your comic in a local exhibition. What do you do with this advice?
-- CLM-349-004 approved for course adults: Drawing club post
-- CLM-349-004 approved for course adults: They take black and white comics too. Look at the entry form under “Colour”.
-- CLM-349-004 approved for course adults: Hold off changing the pages until I know the rule
-- CLM-349-004 approved for course adults: The heading tells you where to look. You still need the line beneath it.
-- CLM-349-004 approved for course adults: Your pages stay as you drew them.
-- CLM-349-004 approved for course adults: You can read the entry rules first.
-- CLM-349-004 approved for course adults: Start colouring all the pages in, just in case they need it
-- CLM-349-004 approved for course adults: That could take hours. Does the form require colour?
-- CLM-349-004 approved for course adults: Hours of drawing might need doing twice.
-- CLM-349-004 approved for course adults: Keep your pages and check the full rule.
-- CLM-349-004 approved for course adults: Send it in because the heading matches
-- CLM-349-004 approved for course adults: The heading alone doesn’t say which entries count.
-- CLM-349-004 approved for course adults: A heading could hide a condition.
-- CLM-349-004 approved for course adults: Pause the entry and read the next line.
-- CLM-349-004 approved for course adults: Which entries count?
-- CLM-349-004 approved for course adults: Choose who to ask for the exact wording.
-- CLM-349-004 approved for course adults: Another account sharing the drawing club post
-- CLM-349-004 approved for course adults: A second share gives you the same claim again.
-- CLM-349-004 approved for course adults: Another copy shows just the heading.
-- CLM-349-004 approved for course adults: Go back to the exhibition team.
-- CLM-349-004 approved for course adults: Exhibition team
-- CLM-349-004 approved for course adults: They read, “Colour or black and white artwork welcome.” Your comic fits the rule as it is.
-- CLM-349-004 approved for course adults: The team finds the entry form.
-- CLM-349-004 approved for course adults: You can ask about black and white pages.
-- CLM-349-004 approved for course adults: A friend who entered last year
-- CLM-349-004 approved for course adults: A friend can say what happened last year. Rules can change. Who has this year's form?
-- CLM-349-004 approved for course adults: Your friend remembers a colour rule.
-- CLM-349-004 approved for course adults: Example: "I drop both claims about grades. Source A says pupils enjoyed reading more. That’s a different finding. Source B talks about screens and sleep. For a narrower claim, try the dog example: how many dogs did the summary cover?"
-- CLM-349-004 approved for course adults: Adult, ask one question: "How do you know when nothing is left?"
-- CLM-349-004 approved for course adults: Finish this plan. Say it, point, write or pass: "If a source is on the same topic but doesn't say what the claim says, then I ..."
-- CLM-349-004 approved for course adults: Example: "If a source is on the same topic but doesn't say it, then I narrow the claim to what it does say, or drop it." If I can find only a repost, I hold the claim. I can say what I still need.
-- CLM-349-004 approved for course adults: Narrow the claim to what the source says. If nothing's left, drop it.
-- CLM-349-004 approved for course adults: From last time: an AI hands you a reference. What do you do before it goes in your work, and what if you can't find it? Say it, point or write it. The adult listens.
-- CLM-349-004 approved for course adults: Example: "I find it and read it. If I can't find it, I leave it out."
-- CLM-349-004 approved for course adults: The tools allowance
-- CLM-349-004 approved for course adults: You’re about to spend £90 on tools for your apprenticeship. What do you do?
-- CLM-349-004 approved for course adults: Trainee forum
-- CLM-349-004 approved for course adults: Buy the kit yourself and claim it back. The starter handbook has a whole page on equipment costs.
-- CLM-349-004 approved for course adults: Wait before spending my own money
-- CLM-349-004 approved for course adults: Find the sentence that covers buying your own tools.
-- CLM-349-004 approved for course adults: Your money stays put.
-- CLM-349-004 approved for course adults: You can check which kits the scheme covers.
-- CLM-349-004 approved for course adults: Buy the kit and keep my receipt
-- CLM-349-004 approved for course adults: A receipt proves what you spent. Will this purchase qualify?
-- CLM-349-004 approved for course adults: You could be left with the bill.
-- CLM-349-004 approved for course adults: Pause the purchase and check the ordering rules.
-- CLM-349-004 approved for course adults: Assume I have to pay for everything
-- CLM-349-004 approved for course adults: The page may offer help on specific terms.
-- CLM-349-004 approved for course adults: You might pay for kit the office supplies.
-- CLM-349-004 approved for course adults: Ask how to order it first.
-- CLM-349-004 approved for course adults: Whose terms apply?
-- CLM-349-004 approved for course adults: Who can read you the rule for your intake?
-- CLM-349-004 approved for course adults: Kit shop recommended in the thread
-- CLM-349-004 approved for course adults: The seller can price the tools. Your training provider sets the terms.
-- CLM-349-004 approved for course adults: The shop can sell you a kit but can’t confirm your allowance.
-- CLM-349-004 approved for course adults: Check with the scheme instead.
-- CLM-349-004 approved for course adults: Apprenticeship office
-- CLM-349-004 approved for course adults: The office reads, “We pay suppliers directly for approved kits. We cannot refund personal purchases.” Order through the office instead.
-- CLM-349-004 approved for course adults: The office finds the approved list.
-- CLM-349-004 approved for course adults: You can ask who places the order.
-- CLM-349-004 approved for course adults: Another apprentice
-- CLM-349-004 approved for course adults: Another apprentice can tell you what happened to them. Intakes can differ. Who sets the rule for yours?
-- CLM-349-004 approved for course adults: They paid for their own kit in a different year.
-- CLM-349-004 approved for course adults: A coursework paragraph with three references
-- CLM-349-004 approved for course adults: "School uniform improves exam results [1]. A 2019 survey found most parents support uniform [2]. Uniform also reduces bullying, according to the Standards Board [3]."
-- CLM-349-004 approved for course adults: All three references are made up for practice, and so is the Standards Board. Rule on each before any hint.
-- CLM-349-004 approved for course adults: [1] Study summary (made up)
-- CLM-349-004 approved for course adults: Pupils at schools that introduced uniform reported feeling more part of the school. Exam results were not measured.
-- CLM-349-004 approved for course adults: [2] Survey page (made up)
-- CLM-349-004 approved for course adults: A made-up school asked 40 of its parents. 28 said they preferred a uniform. The page gives no year.
-- CLM-349-004 approved for course adults: [3] News article (made up)
-- CLM-349-004 approved for course adults: An article about a school's Standards Board report. The Standards Board is a made-up regulator. The article mentions the school's uniform and, separately, its anti-bullying work, without linking them.
-- CLM-349-004 approved for course adults: "Uniform improves exam results" [1]
-- CLM-349-004 approved for course adults: Doesn't back the exam claim
-- CLM-349-004 approved for course adults: Yes. It measured belonging, not results, so the exam claim goes. If belonging fits your essay, that's a different sentence: "In one study, pupils reported feeling more part of the school after uniform was introduced."
-- CLM-349-004 approved for course adults: The exam claim comes out of the draft.
-- CLM-349-004 approved for course adults: You can consider the finding about belonging separately.
-- CLM-349-004 approved for course adults: Backs it
-- CLM-349-004 approved for course adults: Look for exam results in [1].
-- CLM-349-004 approved for course adults: A reader might expect exam data.
-- CLM-349-004 approved for course adults: Replace the claim with what pupils reported.
-- CLM-349-004 approved for course adults: Backs it a bit: it says pupils felt better
-- CLM-349-004 approved for course adults: Feeling better isn't exam results. Look at what [1] measured.
-- CLM-349-004 approved for course adults: The draft leans on feelings to claim results.
-- CLM-349-004 approved for course adults: Say what the study measured, and nothing more.
-- CLM-349-004 approved for course adults: "A 2019 survey found most parents support uniform" [2]
-- CLM-349-004 approved for course adults: Look for the year, and for how many parents were asked. What does [2] give?
-- CLM-349-004 approved for course adults: The survey might appear to speak for every parent.
-- CLM-349-004 approved for course adults: Limit the sentence to those who replied.
-- CLM-349-004 approved for course adults: Doesn't back it at all
-- CLM-349-004 approved for course adults: It backs part of it: 28 of the 40 parents asked preferred uniform. Keep what the page says.
-- CLM-349-004 approved for course adults: A genuine finding might disappear from the essay.
-- CLM-349-004 approved for course adults: Keep what the respondents said.
-- CLM-349-004 approved for course adults: Backs a narrower claim
-- CLM-349-004 approved for course adults: Yes: "In one survey of 40 parents at one school, 28 preferred uniform." The page gives no year, so drop "2019", and it doesn't speak for "most parents" everywhere.
-- CLM-349-004 approved for course adults: Your sentence sticks to the respondents.
-- CLM-349-004 approved for course adults: The missing year stays out.
-- CLM-349-004 approved for course adults: "Uniform reduces bullying, according to the Standards Board" [3]
-- CLM-349-004 approved for course adults: Backs part of it, so keep the sentence
-- CLM-349-004 approved for course adults: Both topics are in the article, but nothing joins them. Each part needs its own sentence.
-- CLM-349-004 approved for course adults: The essay joins two facts the article keeps apart.
-- CLM-349-004 approved for course adults: Say each thing on its own.
-- CLM-349-004 approved for course adults: Doesn't back it
-- CLM-349-004 approved for course adults: Yes. The article mentions both but never links them. Drop it.
-- CLM-349-004 approved for course adults: The paragraph no longer joins unrelated findings.
-- CLM-349-004 approved for course adults: Each statement can stand on its own evidence.
-- CLM-349-004 approved for course adults: Backs it: both are in the article
-- CLM-349-004 approved for course adults: Let’s try that choice again. Being in the same article isn't the same as one causing the other.
-- CLM-349-004 approved for course adults: Readers might infer a link the author never made.
-- CLM-349-004 approved for course adults: Separate the two topics.
-- CLM-349-004 approved for course adults: Explain it to the adult
-- CLM-349-004 approved for course adults: In one sentence, tell the adult why [3] doesn't count.
-- CLM-349-004 approved for course adults: Example: "The article talks about uniform and about bullying, but it never says one affects the other."
-- CLM-349-004 approved for course adults: The new bus route
-- CLM-349-004 approved for course adults: Council timetable
-- CLM-349-004 approved for course adults: Route 14 · from 3 March
-- CLM-349-004 approved for course adults: The council timetable lists Route 14 from 3 March.
-- CLM-349-004 approved for course adults: That is the published start date. To say buses actually ran, we’d need a record from the day.
-- CLM-349-004 approved for course adults: Your report cites the timetable.
-- CLM-349-004 approved for course adults: The first journey remains unconfirmed.
-- CLM-349-004 approved for course adults: The council ran its first Route 14 bus on 3 March.
-- CLM-349-004 approved for course adults: Let’s try that choice again. Where are the operator and actual journey recorded?
-- CLM-349-004 approved for course adults: Readers may assume a bus ran.
-- CLM-349-004 approved for course adults: Report only what was scheduled.
-- CLM-349-004 approved for course adults: Leave out the date until we can interview a driver
-- CLM-349-004 approved for course adults: Which date can you give with a qualification?
-- CLM-349-004 approved for course adults: The timetable goes unused.
-- CLM-349-004 approved for course adults: Separate the plan from the journey.
-- CLM-349-004 approved for course adults: What would you need to print ‘the first bus ran’? Try again with an operator log showing the first departure on 4 March.
-- CLM-349-004 approved for course adults: Who is behind the institute?
-- CLM-349-004 approved for course adults: Institute • About our work
-- CLM-349-004 approved for course adults: The institute describes its aims. What could confirm who paid?
-- CLM-349-004 approved for course adults: The page lists its aims.
-- CLM-349-004 approved for course adults: There are no accounts here.
-- CLM-349-004 approved for course adults: Education news • Study lamp report
-- CLM-349-004 approved for course adults: The report quotes the institute alone.
-- CLM-349-004 approved for course adults: The quotation matches.
-- CLM-349-004 approved for course adults: Find an independent record.
-- CLM-349-004 approved for course adults: Research directory • Institute profile
-- CLM-349-004 approved for course adults: Linked accounts list the lamp seller’s grant.
-- CLM-349-004 approved for course adults: The grant says nothing about results.
-- CLM-349-004 approved for course adults: You’re deciding whether to sell your handmade badges at a night market. Should you budget for a table?
-- CLM-349-004 approved for course adults: Stallholders’ chat
-- CLM-349-004 approved for course adults: Your pitch fee covers a folding table. Check the equipment section of the booking terms.
-- CLM-349-004 approved for course adults: Spend the table money on more stock
-- CLM-349-004 approved for course adults: The section might list equipment you can hire separately.
-- CLM-349-004 approved for course adults: You might run short if hire costs extra.
-- CLM-349-004 approved for course adults: Keep the money aside until you check.
-- CLM-349-004 approved for course adults: Leave the table cost open for now
-- CLM-349-004 approved for course adults: You need the part that says what comes with your pitch.
-- CLM-349-004 approved for course adults: Your budget still has room for hire.
-- CLM-349-004 approved for course adults: You can check what the pitch includes.
-- CLM-349-004 approved for course adults: Book a table elsewhere straight away
-- CLM-349-004 approved for course adults: You could end up paying twice.
-- CLM-349-004 approved for course adults: Check your booking before hiring elsewhere.
-- CLM-349-004 approved for course adults: What comes with the pitch?
-- CLM-349-004 approved for course adults: Where can you get the exact terms for your booking?
-- CLM-349-004 approved for course adults: Seller who went to last year’s event
-- CLM-349-004 approved for course adults: Their booking may have had different terms.
-- CLM-349-004 approved for course adults: Last year’s deal might have changed.
-- CLM-349-004 approved for course adults: Check this year’s confirmation with the organiser.
-- CLM-349-004 approved for course adults: Stall next door
-- CLM-349-004 approved for course adults: Asking can help. A neighbour has their own pitch terms. Who holds yours?
-- CLM-349-004 approved for course adults: The neighbour has a different pitch.
-- CLM-349-004 approved for course adults: Night market bookings
-- CLM-349-004 approved for course adults: They read, “One folding table included with every indoor pitch.” Your confirmation says indoor, so you can take table hire off your budget.
-- CLM-349-004 approved for course adults: The team finds your pitch details.
-- CLM-349-004 approved for course adults: You can ask which terms apply indoors.
-- CLM-349-004 approved for course adults: Explain to the adult why [3] doesn't count even though both topics are in the article. You can use your notes.
-- CLM-349-004 approved for course adults: Example: "Being in the same article isn't the same as one thing causing the other. The article never links them."
-- CLM-349-004 approved for course adults: Adult, ask one question: "What would the article need to say?"
-- CLM-349-004 approved for course adults: Finish this plan. Say it, point, write or pass: "If a reference mentions two things but never links them, then I ..."
-- CLM-349-004 approved for course adults: Example: "If a reference mentions two things but never links them, then I write each on its own, and I don't join them." If I can find only a repost, I hold the claim. I can say what I still need.
-- CLM-349-004 approved for course adults: Your check before a reference goes in
-- CLM-349-004 approved for course adults: I read the part of the source that matters, and write only what it actually says.
-- CLM-349-030 approved for course adults: A source can exist and still not back the claim
+- CLM-349-031 approved for course adults: Already in the phone before today: Another band and Showcase organiser.
+- CLM-349-031 approved for course adults: Already in the phone before today: Exhibition team and A friend who entered last year.
+- CLM-349-032 approved for course adults: Already in the phone before today: Another apprentice and Apprenticeship office.
+- CLM-349-032 approved for course adults: Already in the phone before today: Night market bookings and Stall next door.
+- CLM-349-033 approved for course adults: Pause and try another way.
+- CLM-349-033 approved for course adults: Try the decision again.
+- CLM-349-033 approved for course adults: Explain what made the difference.
+- CLM-349-033 approved for course adults: You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.
+- CLM-349-033 approved for course adults: One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.
+- CLM-349-033 approved for course adults: A week later
+- CLM-349-033 approved for course adults: Teach it back
+- CLM-349-033 approved for course adults: Your if-then plan
+- CLM-349-035 approved for course adults: It's a trick
+- CLM-349-038 approved for course adults: Fresh case
+- CLM-349-038 approved for course adults: Yes
+- CLM-349-041 approved for course adults: Wait
+- CLM-349-045 approved for course adults: If a post gives me a link, I leave it alone. My grown-up and I find the source ourselves and look for the words that back the story. If I can find only a repost, I hold the claim. I can say what I still need.
+- CLM-349-045 approved for course adults: Last time, a chatbot gave us a fact and a book. What did we do before we used the fact? Say it, point or write it. The grown-up listens.
+- CLM-349-045 approved for course adults: Grown-up: if they can't remember, say "Here's a clue: we didn't use it until we'd found it."
+- CLM-349-045 approved for course adults: Example: "We found it before we used it. We looked for the book."
+- CLM-349-045 approved for course adults: A notice for the swap table
+- CLM-349-045 approved for course adults: Your grown-up is about to post this in the family group. What do you say?
+- CLM-349-045 approved for course adults: Swap table chat
+- CLM-349-045 approved for course adults: Bring any toy to the swap. It says so on the stall list!
+- CLM-349-045 approved for course adults: “Tell everyone to bring toys.”
+- CLM-349-045 approved for course adults: Which toys does the list actually mention?
+- CLM-349-045 approved for course adults: Someone might bring a bag of soft toys.
+- CLM-349-045 approved for course adults: Pause the post and check which toys count.
+- CLM-349-045 approved for course adults: “Tell them the swap is off.”
+- CLM-349-045 approved for course adults: Nothing here says the event is off.
+- CLM-349-045 approved for course adults: Families might miss the swap.
+- CLM-349-045 approved for course adults: Check the list before calling it off.
+- CLM-349-045 approved for course adults: “Hold on before you post.”
+- CLM-349-045 approved for course adults: You’ve got time to find the exact words on the list.
+- CLM-349-045 approved for course adults: The post stays on the screen.
+- CLM-349-045 approved for course adults: You have time to check the toy list.
+- CLM-349-045 approved for course adults: Where will you ask?
+- CLM-349-045 approved for course adults: Your grown-up wants to hear the stall list. Pick a contact.
+- CLM-349-045 approved for course adults: The person who posted in the chat
+- CLM-349-045 approved for course adults: They’ve told you what they think it means. Who wrote the list?
+- CLM-349-045 approved for course adults: The same words come back in the chat.
+- CLM-349-045 approved for course adults: Try the person running the table.
+- CLM-349-045 approved for course adults: A parent who went last year
+- CLM-349-045 approved for course adults: Asking can help, and they may remember. This year's list may differ. Who wrote it?
+- CLM-349-045 approved for course adults: They remember a different list.
+- CLM-349-045 approved for course adults: Swap organiser
+- CLM-349-045 approved for course adults: The organiser reads, “Toy stall for wooden puzzles only.” Tell the family they can bring wooden puzzles. Other toys aren’t on this list.
+- CLM-349-045 approved for course adults: The organiser unfolds the list.
+- CLM-349-045 approved for course adults: You can hear which toys are on it.
+- CLM-349-045 approved for course adults: The pair plan to share.
+- CLM-349-045 approved for course adults: Two people expect separate chairs.
+- CLM-349-045 approved for course adults: The team brings extra chairs.
+- CLM-349-045 approved for course adults: Open the book
+- CLM-349-045 approved for course adults: If a post gives me a link, I leave it alone. My grown-up and I find the source ourselves and look for the words that back the story.
+- CLM-349-045 approved for course adults: A post about snails
+- CLM-349-045 approved for course adults: Scientists say a snail can sleep for 10 years! (link: Garden Animal Facts)
+- CLM-349-045 approved for course adults: Share it with the class
+- CLM-349-045 approved for course adults: Let’s try that choice again. Leave the link alone. Find the supplied snail card with your grown-up.
+- CLM-349-045 approved for course adults: A friend might repeat the story about years.
+- CLM-349-045 approved for course adults: Hold the story and read the page.
+- CLM-349-045 approved for course adults: Find the snail card ourselves
+- CLM-349-045 approved for course adults: You use the practice card.
+- CLM-349-045 approved for course adults: Your finger lands on a word about time.
+- CLM-349-045 approved for course adults: Waiting is good. What could we look at?
+- CLM-349-045 approved for course adults: The class is still wondering.
+- CLM-349-045 approved for course adults: Find the part about rest.
+- CLM-349-045 approved for course adults: What the page says
+- CLM-349-045 approved for course adults: Garden Animal Facts (made up for practice)
+- CLM-349-045 approved for course adults: Some snails can rest for a long time, for months, when the weather is very dry.
+- CLM-349-045 approved for course adults: Does the page say 10 years?
+- CLM-349-045 approved for course adults: No. It says months
+- CLM-349-045 approved for course adults: Yes. The page says months, but not how many, and nothing about 10 years. Leave that number out.
+- CLM-349-045 approved for course adults: The class changes the caption.
+- CLM-349-045 approved for course adults: It now says how long the snail can rest.
+- CLM-349-045 approved for course adults: It doesn't say, but it could still be true
+- CLM-349-045 approved for course adults: The page says months. A post's number needs a page that backs it, and this one doesn't.
+- CLM-349-045 approved for course adults: The poster says years and nobody can show where it came from.
+- CLM-349-045 approved for course adults: Explain only what the source supports in your own words.
+- CLM-349-045 approved for course adults: Read it again together. Find the words about how long.
+- CLM-349-045 approved for course adults: Your poster could say years.
+- CLM-349-045 approved for course adults: Point to the word ‘months’.
+- CLM-349-045 approved for course adults: School newsletter
+- CLM-349-045 approved for course adults: Sports day is on Friday (see the school calendar).
+- CLM-349-045 approved for course adults: School calendar
+- CLM-349-045 approved for course adults: Sports day: this Friday.
+- CLM-349-045 approved for course adults: Ask the school to say it again
+- CLM-349-045 approved for course adults: That works. It’s fine to check again. The newsletter points to the school’s own calendar, which says Friday.
+- CLM-349-045 approved for course adults: Someone at school says yes, Friday.
+- CLM-349-045 approved for course adults: You can mark sports day now.
+- CLM-349-045 approved for course adults: It matches
+- CLM-349-045 approved for course adults: Yes. Use the school’s current calendar. The newsletter points to the same record. It’s fine to check again.
+- CLM-349-045 approved for course adults: Both cards point to Friday.
+- CLM-349-045 approved for course adults: You can mark sports day together.
+- CLM-349-045 approved for course adults: Checking is good, and this one checks out. The calendar says the same.
+- CLM-349-045 approved for course adults: You might miss sports day.
+- CLM-349-045 approved for course adults: Check the two days side by side.
+- CLM-349-045 approved for course adults: Your grown-up has a pen ready to write the headline for your club magazine. What do you suggest?
+- CLM-349-045 approved for course adults: Garden group post
+- CLM-349-045 approved for course adults: Every seed in the club garden grew! See the gardeners’ notebook.
+- CLM-349-045 approved for course adults: “Leave space for the headline.”
+- CLM-349-045 approved for course adults: You can choose the words once you know what the gardeners counted.
+- CLM-349-045 approved for course adults: The headline can wait.
+- CLM-349-045 approved for course adults: You have space to add the pot’s name.
+- CLM-349-045 approved for course adults: “Write ‘Most seeds grew!’”
+- CLM-349-045 approved for course adults: ‘Most’ is still a number you haven't seen. Does the notebook count them?
+- CLM-349-045 approved for course adults: Readers picture most pots full.
+- CLM-349-045 approved for course adults: Find where the notebook says how many.
+- CLM-349-045 approved for course adults: “Write ‘Every seed grew!’”
+- CLM-349-045 approved for course adults: Does the notebook cover the whole garden?
+- CLM-349-045 approved for course adults: Readers might think every pot was full.
+- CLM-349-045 approved for course adults: Leave a gap and look for the pot’s colour.
+- CLM-349-045 approved for course adults: Who will you ask about the seeds?
+- CLM-349-045 approved for course adults: Where should your grown-up ask to hear the notebook entry?
+- CLM-349-045 approved for course adults: Replies under the garden post
+- CLM-349-045 approved for course adults: More people repeating a headline won’t tell you what the notebook says.
+- CLM-349-045 approved for course adults: People talk about different pots.
+- CLM-349-045 approved for course adults: Find the person who kept the notes.
+- CLM-349-045 approved for course adults: Club gardener
+- CLM-349-045 approved for course adults: The gardener reads, “Every bean in the blue pot grew.” That’s a headline you can use. The entry says nothing about the other pots.
+- CLM-349-045 approved for course adults: The gardener opens the notebook.
+- CLM-349-045 approved for course adults: You can check which pot they watched.
+- CLM-349-045 approved for course adults: Another club member
+- CLM-349-045 approved for course adults: A club member may have seen the garden, but not the notebook entry. Who wrote it?
+- CLM-349-045 approved for course adults: They remember a few full pots.
+- CLM-349-045 approved for course adults: Tell your grown-up what we do when something has a link. Then show them how we checked the snail post. You can use your notes or point.
+- CLM-349-045 approved for course adults: The snail card said months, not years. We found it without using the link.
+- CLM-349-045 approved for course adults: Grown-up, ask one question: "What did the page really say?"
+- CLM-349-045 approved for course adults: Finish this plan. Say it, point, write or pass: "If a post says 'a study shows' and has a link, then I ..."
+- CLM-349-045 approved for course adults: Check the source says what the answer says
+- CLM-349-046 approved for course adults: From last time: an AI gives you a quote and a source. What are the three labels you can give a sentence once you've looked? Say them in your own words. The adult listens.
+- CLM-349-046 approved for course adults: Example: "Backed by the source, contradicted by the source, or not checked yet."
+- CLM-349-046 approved for course adults: The band list
+- CLM-349-046 approved for course adults: You’re organising a band for the school showcase. A friend sends this. What do you tell the others?
+- CLM-349-046 approved for course adults: Band chat
+- CLM-349-046 approved for course adults: We can all bring an extra guest. It says “guest places” on the performers’ sheet.
+- CLM-349-046 approved for course adults: Wait before I promise seats
+- CLM-349-046 approved for course adults: You need to know how many places the sheet allows.
+- CLM-349-046 approved for course adults: The band waits before inviting anyone.
+- CLM-349-046 approved for course adults: There’s time to count the places together.
+- CLM-349-046 approved for course adults: Invite one guest each
+- CLM-349-046 approved for course adults: “Guest places” doesn’t say how the seats are shared out.
+- CLM-349-046 approved for course adults: Extra guests could arrive without seats.
+- CLM-349-046 approved for course adults: Pause the invitations and check the limit.
+- CLM-349-046 approved for course adults: Tell everyone guests can’t come
+- CLM-349-046 approved for course adults: There may be places. Find out who gets them.
+- CLM-349-046 approved for course adults: Seats could go unused.
+- CLM-349-046 approved for course adults: Find the whole sentence about guests.
+- CLM-349-046 approved for course adults: What does the sheet say?
+- CLM-349-046 approved for course adults: Where do you ask for the full line about guests?
+- CLM-349-046 approved for course adults: Friend who quoted the two words
+- CLM-349-046 approved for course adults: They’ve only passed on part of the line. Who issued it?
+- CLM-349-046 approved for course adults: You hear the same two words again.
+- CLM-349-046 approved for course adults: Ask whoever arranged the seats.
+- CLM-349-046 approved for course adults: Another band
+- CLM-349-046 approved for course adults: Another band may have had a different rule. Who issued your sheet?
+- CLM-349-046 approved for course adults: They were given three places.
+- CLM-349-046 approved for course adults: Showcase organiser
+- CLM-349-046 approved for course adults: The organiser reads, “Two guest places per band.” You have two places between you, even with five people in the band.
+- CLM-349-046 approved for course adults: The organiser finds the guest list.
+- CLM-349-046 approved for course adults: You can check how the places are shared.
+- CLM-349-046 approved for course adults: A chatbot answer for science homework
+- CLM-349-046 approved for course adults: "A study found that an eight-week programme of 10-minute daily reading improved exam results for teenagers by a whole grade [Source A]. Another study proved phones in bedrooms cause bad grades [Source B]."
+- CLM-349-046 approved for course adults: Source A (made-up study summary)
+- CLM-349-046 approved for course adults: The trial ran for eight weeks and included 120 participants aged 13 to 15. Pupils reported enjoying reading more.
+- CLM-349-046 approved for course adults: Source B (made-up article)
+- CLM-349-046 approved for course adults: The article discusses screens and sleep but does not report on grades.
+- CLM-349-046 approved for course adults: Source A and "a whole grade"
+- CLM-349-046 approved for course adults: Report what pupils said about reading
+- CLM-349-046 approved for course adults: Drop the grade claim: this summary gives no exam results. Separately, you can report what it does say: in an eight-week trial with 120 pupils, pupils said they enjoyed reading more.
+- CLM-349-046 approved for course adults: The sentence now matches what the summary reports.
+- CLM-349-046 approved for course adults: A reader can trace it to the trial.
+- CLM-349-046 approved for course adults: Use it as written, since it's a real study
+- CLM-349-046 approved for course adults: Find the words about exam results in Source A.
+- CLM-349-046 approved for course adults: Your homework could report grades the summary doesn’t mention.
+- CLM-349-046 approved for course adults: Go back to what pupils said.
+- CLM-349-046 approved for course adults: Drop it completely, because the grade claim is wrong
+- CLM-349-046 approved for course adults: Source A backs a different finding: pupils enjoying reading. You can report that on its own.
+- CLM-349-046 approved for course adults: A useful finding might disappear.
+- CLM-349-046 approved for course adults: Keep the part about enjoying reading.
+- CLM-349-046 approved for course adults: Source B and "phones cause bad grades"
+- CLM-349-046 approved for course adults: Use it: it's about phones
+- CLM-349-046 approved for course adults: Let’s try that choice again. Being on a nearby topic isn't backing.
+- CLM-349-046 approved for course adults: A reader might expect grade results.
+- CLM-349-046 approved for course adults: Look for what the study measured.
+- CLM-349-046 approved for course adults: Narrow it
+- CLM-349-046 approved for course adults: Even a smaller claim could link phones to grades.
+- CLM-349-046 approved for course adults: Remove the link and check the topic.
+- CLM-349-046 approved for course adults: Drop it
+- CLM-349-046 approved for course adults: Yes. It's about screens and sleep. It doesn't support the claim at all.
+- CLM-349-046 approved for course adults: The paragraph no longer promises evidence about grades.
+- CLM-349-046 approved for course adults: The source can stand on its own.
+- CLM-349-046 approved for course adults: Say it the right way
+- CLM-349-046 approved for course adults: Fill this in for Source B. Say it, point or write it: "This source is about ____, but the claim says ____."
+- CLM-349-046 approved for course adults: Example: "This source is about screens and sleep, but the claim says phones cause bad grades."
+- CLM-349-046 approved for course adults: Video caption
+- CLM-349-046 approved for course adults: Study proves dogs understand 1,000 words (link)
+- CLM-349-046 approved for course adults: Linked summary
+- CLM-349-046 approved for course adults: One trained dog learned the names of over 1,000 toys.
+- CLM-349-046 approved for course adults: Share it as it is, because it has a link
+- CLM-349-046 approved for course adults: Let’s try that choice again. Read the summary: who, and what kind of words?
+- CLM-349-046 approved for course adults: Readers might expect every dog to do it.
+- CLM-349-046 approved for course adults: Check which dog and which words.
+- CLM-349-046 approved for course adults: Narrow it: one trained dog, over 1,000 toy names
+- CLM-349-046 approved for course adults: Yes. One dog, toy names. Not dogs in general. Find the study itself before you cite it.
+- CLM-349-046 approved for course adults: The caption follows one dog’s training.
+- CLM-349-046 approved for course adults: Readers know what the names were for.
+- CLM-349-046 approved for course adults: It's fake, so I'll tell my friends not to share it
+- CLM-349-046 approved for course adults: This summary is about one trained dog learning toy names. Find the study before you call it real or fake. The caption says more than the summary does.
+- CLM-349-046 approved for course adults: A real finding might be lost.
+- CLM-349-046 approved for course adults: Restore the details about the trained dog.
+- CLM-349-046 approved for course adults: The library times
+- CLM-349-046 approved for course adults: Library poster
+- CLM-349-046 approved for course adults: Opening time Monday to Friday · 8am
+- CLM-349-046 approved for course adults: Wait for the weekend hours before posting
+- CLM-349-046 approved for course adults: Which days can you already report?
+- CLM-349-046 approved for course adults: The slide stays blank.
+- CLM-349-046 approved for course adults: Try a narrower statement.
+- CLM-349-046 approved for course adults: The library opens at 8am on Sunday.
+- CLM-349-046 approved for course adults: Let’s try that choice again. Where does the poster mention Sunday?
+- CLM-349-046 approved for course adults: A reader could make a wasted trip.
+- CLM-349-046 approved for course adults: Leave Sunday out.
+- CLM-349-046 approved for course adults: The library opens at 8am Monday to Friday.
+- CLM-349-046 approved for course adults: The poster gives the same time and days. It says nothing about weekends.
+- CLM-349-046 approved for course adults: The weekday slide goes up.
+- CLM-349-046 approved for course adults: Weekend times are still unknown.
+- CLM-349-046 approved for course adults: Which words limit the claim? Point to them on the poster.
+- CLM-349-046 approved for course adults: Who runs this site?
+- CLM-349-046 approved for course adults: Science deals • Kit guide (advert)
+- CLM-349-046 approved for course adults: Paid placement alone settles neither truth nor quality.
+- CLM-349-046 approved for course adults: The seller lists its own kit.
+- CLM-349-046 approved for course adults: Look for independent records.
+- CLM-349-046 approved for course adults: Shopper Advice • Who owns the review sites?
+- CLM-349-046 approved for course adults: The ownership records show the kit seller owns the review site. The seller benefits.
+- CLM-349-046 approved for course adults: The company names match.
+- CLM-349-046 approved for course adults: You still don’t know how much anyone learnt.
+- CLM-349-046 approved for course adults: School news • Kit review roundup
+- CLM-349-046 approved for course adults: An outside page can repeat a claim.
+- CLM-349-046 approved for course adults: The story quotes the review word for word.
+- CLM-349-046 approved for course adults: There is no separate test.
+- CLM-349-046 approved for course adults: The seller benefits. What independent evidence would show how well the kit teaches chemistry?
+- CLM-349-046 approved for course adults: You want to enter your comic in a local exhibition. What do you do with this advice?
+- CLM-349-046 approved for course adults: Drawing club post
+- CLM-349-046 approved for course adults: They take black and white comics too. Look at the entry form under “Colour”.
+- CLM-349-046 approved for course adults: Hold off changing the pages until I know the rule
+- CLM-349-046 approved for course adults: The heading tells you where to look. You still need the line beneath it.
+- CLM-349-046 approved for course adults: Your pages stay as you drew them.
+- CLM-349-046 approved for course adults: You can read the entry rules first.
+- CLM-349-046 approved for course adults: Start colouring all the pages in, just in case they need it
+- CLM-349-046 approved for course adults: That could take hours. Does the form require colour?
+- CLM-349-046 approved for course adults: Hours of drawing might need doing twice.
+- CLM-349-046 approved for course adults: Keep your pages and check the full rule.
+- CLM-349-046 approved for course adults: Send it in because the heading matches
+- CLM-349-046 approved for course adults: The heading alone doesn’t say which entries count.
+- CLM-349-046 approved for course adults: A heading could hide a condition.
+- CLM-349-046 approved for course adults: Pause the entry and read the next line.
+- CLM-349-046 approved for course adults: Which entries count?
+- CLM-349-046 approved for course adults: Choose who to ask for the exact wording.
+- CLM-349-046 approved for course adults: Another account sharing the drawing club post
+- CLM-349-046 approved for course adults: A second share gives you the same claim again.
+- CLM-349-046 approved for course adults: Another copy shows just the heading.
+- CLM-349-046 approved for course adults: Go back to the exhibition team.
+- CLM-349-046 approved for course adults: Exhibition team
+- CLM-349-046 approved for course adults: They read, “Colour or black and white artwork welcome.” Your comic fits the rule as it is.
+- CLM-349-046 approved for course adults: The team finds the entry form.
+- CLM-349-046 approved for course adults: You can ask about black and white pages.
+- CLM-349-046 approved for course adults: A friend who entered last year
+- CLM-349-046 approved for course adults: A friend can say what happened last year. Rules can change. Who has this year's form?
+- CLM-349-046 approved for course adults: Your friend remembers a colour rule.
+- CLM-349-046 approved for course adults: Example: "I drop both claims about grades. Source A says pupils enjoyed reading more. That’s a different finding. Source B talks about screens and sleep. For a narrower claim, try the dog example: how many dogs did the summary cover?"
+- CLM-349-046 approved for course adults: Adult, ask one question: "How do you know when nothing is left?"
+- CLM-349-046 approved for course adults: Finish this plan. Say it, point, write or pass: "If a source is on the same topic but doesn't say what the claim says, then I ..."
+- CLM-349-046 approved for course adults: Example: "If a source is on the same topic but doesn't say it, then I narrow the claim to what it does say, or drop it." If I can find only a repost, I hold the claim. I can say what I still need.
+- CLM-349-046 approved for course adults: Narrow the claim to what the source says. If nothing's left, drop it.
+- CLM-349-047 approved for course adults: From last time: an AI hands you a reference. What do you do before it goes in your work, and what if you can't find it? Say it, point or write it. The adult listens.
+- CLM-349-047 approved for course adults: Example: "I find it and read it. If I can't find it, I leave it out."
+- CLM-349-047 approved for course adults: The tools allowance
+- CLM-349-047 approved for course adults: You’re about to spend £90 on tools for your apprenticeship. What do you do?
+- CLM-349-047 approved for course adults: Trainee forum
+- CLM-349-047 approved for course adults: Buy the kit yourself and claim it back. The starter handbook has a whole page on equipment costs.
+- CLM-349-047 approved for course adults: Wait before spending my own money
+- CLM-349-047 approved for course adults: Find the sentence that covers buying your own tools.
+- CLM-349-047 approved for course adults: Your money stays put.
+- CLM-349-047 approved for course adults: You can check which kits the scheme covers.
+- CLM-349-047 approved for course adults: Buy the kit and keep my receipt
+- CLM-349-047 approved for course adults: A receipt proves what you spent. Will this purchase qualify?
+- CLM-349-047 approved for course adults: You could be left with the bill.
+- CLM-349-047 approved for course adults: Pause the purchase and check the ordering rules.
+- CLM-349-047 approved for course adults: Assume I have to pay for everything
+- CLM-349-047 approved for course adults: The page may offer help on specific terms.
+- CLM-349-047 approved for course adults: You might pay for kit the office supplies.
+- CLM-349-047 approved for course adults: Ask how to order it first.
+- CLM-349-047 approved for course adults: Whose terms apply?
+- CLM-349-047 approved for course adults: Who can read you the rule for your intake?
+- CLM-349-047 approved for course adults: Kit shop recommended in the thread
+- CLM-349-047 approved for course adults: The seller can price the tools. Your training provider sets the terms.
+- CLM-349-047 approved for course adults: The shop can sell you a kit but can’t confirm your allowance.
+- CLM-349-047 approved for course adults: Check with the scheme instead.
+- CLM-349-047 approved for course adults: Apprenticeship office
+- CLM-349-047 approved for course adults: The office reads, “We pay suppliers directly for approved kits. We cannot refund personal purchases.” Order through the office instead.
+- CLM-349-047 approved for course adults: The office finds the approved list.
+- CLM-349-047 approved for course adults: You can ask who places the order.
+- CLM-349-047 approved for course adults: Another apprentice
+- CLM-349-047 approved for course adults: Another apprentice can tell you what happened to them. Intakes can differ. Who sets the rule for yours?
+- CLM-349-047 approved for course adults: They paid for their own kit in a different year.
+- CLM-349-047 approved for course adults: A coursework paragraph with three references
+- CLM-349-047 approved for course adults: "School uniform improves exam results [1]. A 2019 survey found most parents support uniform [2]. Uniform also reduces bullying, according to the Standards Board [3]."
+- CLM-349-047 approved for course adults: All three references are made up for practice, and so is the Standards Board. Rule on each before any hint.
+- CLM-349-047 approved for course adults: [1] Study summary (made up)
+- CLM-349-047 approved for course adults: Pupils at schools that introduced uniform reported feeling more part of the school. Exam results were not measured.
+- CLM-349-047 approved for course adults: [2] Survey page (made up)
+- CLM-349-047 approved for course adults: A made-up school asked 40 of its parents. 28 said they preferred a uniform. The page gives no year.
+- CLM-349-047 approved for course adults: [3] News article (made up)
+- CLM-349-047 approved for course adults: An article about a school's Standards Board report. The Standards Board is a made-up regulator. The article mentions the school's uniform and, separately, its anti-bullying work, without linking them.
+- CLM-349-047 approved for course adults: "Uniform improves exam results" [1]
+- CLM-349-047 approved for course adults: Doesn't back the exam claim
+- CLM-349-047 approved for course adults: Yes. It measured belonging, not results, so the exam claim goes. If belonging fits your essay, that's a different sentence: "In one study, pupils reported feeling more part of the school after uniform was introduced."
+- CLM-349-047 approved for course adults: The exam claim comes out of the draft.
+- CLM-349-047 approved for course adults: You can consider the finding about belonging separately.
+- CLM-349-047 approved for course adults: Backs it
+- CLM-349-047 approved for course adults: Look for exam results in [1].
+- CLM-349-047 approved for course adults: A reader might expect exam data.
+- CLM-349-047 approved for course adults: Replace the claim with what pupils reported.
+- CLM-349-047 approved for course adults: Backs it a bit: it says pupils felt better
+- CLM-349-047 approved for course adults: Feeling better isn't exam results. Look at what [1] measured.
+- CLM-349-047 approved for course adults: The draft leans on feelings to claim results.
+- CLM-349-047 approved for course adults: Say what the study measured, and nothing more.
+- CLM-349-047 approved for course adults: "A 2019 survey found most parents support uniform" [2]
+- CLM-349-047 approved for course adults: Look for the year, and for how many parents were asked. What does [2] give?
+- CLM-349-047 approved for course adults: The survey might appear to speak for every parent.
+- CLM-349-047 approved for course adults: Limit the sentence to those who replied.
+- CLM-349-047 approved for course adults: Doesn't back it at all
+- CLM-349-047 approved for course adults: It backs part of it: 28 of the 40 parents asked preferred uniform. Keep what the page says.
+- CLM-349-047 approved for course adults: A genuine finding might disappear from the essay.
+- CLM-349-047 approved for course adults: Keep what the respondents said.
+- CLM-349-047 approved for course adults: Backs a narrower claim
+- CLM-349-047 approved for course adults: Yes: "In one survey of 40 parents at one school, 28 preferred uniform." The page gives no year, so drop "2019", and it doesn't speak for "most parents" everywhere.
+- CLM-349-047 approved for course adults: Your sentence sticks to the respondents.
+- CLM-349-047 approved for course adults: The missing year stays out.
+- CLM-349-047 approved for course adults: "Uniform reduces bullying, according to the Standards Board" [3]
+- CLM-349-047 approved for course adults: Backs part of it, so keep the sentence
+- CLM-349-047 approved for course adults: Both topics are in the article, but nothing joins them. Each part needs its own sentence.
+- CLM-349-047 approved for course adults: The essay joins two facts the article keeps apart.
+- CLM-349-047 approved for course adults: Say each thing on its own.
+- CLM-349-047 approved for course adults: Doesn't back it
+- CLM-349-047 approved for course adults: Yes. The article mentions both but never links them. Drop it.
+- CLM-349-047 approved for course adults: The paragraph no longer joins unrelated findings.
+- CLM-349-047 approved for course adults: Each statement can stand on its own evidence.
+- CLM-349-047 approved for course adults: Backs it: both are in the article
+- CLM-349-047 approved for course adults: Let’s try that choice again. Being in the same article isn't the same as one causing the other.
+- CLM-349-047 approved for course adults: Readers might infer a link the author never made.
+- CLM-349-047 approved for course adults: Separate the two topics.
+- CLM-349-047 approved for course adults: Explain it to the adult
+- CLM-349-047 approved for course adults: In one sentence, tell the adult why [3] doesn't count.
+- CLM-349-047 approved for course adults: Example: "The article talks about uniform and about bullying, but it never says one affects the other."
+- CLM-349-047 approved for course adults: The new bus route
+- CLM-349-047 approved for course adults: Council timetable
+- CLM-349-047 approved for course adults: Route 14 · from 3 March
+- CLM-349-047 approved for course adults: The council timetable lists Route 14 from 3 March.
+- CLM-349-047 approved for course adults: That is the published start date. To say buses actually ran, we’d need a record from the day.
+- CLM-349-047 approved for course adults: Your report cites the timetable.
+- CLM-349-047 approved for course adults: The first journey remains unconfirmed.
+- CLM-349-047 approved for course adults: The council ran its first Route 14 bus on 3 March.
+- CLM-349-047 approved for course adults: Let’s try that choice again. Where are the operator and actual journey recorded?
+- CLM-349-047 approved for course adults: Readers may assume a bus ran.
+- CLM-349-047 approved for course adults: Report only what was scheduled.
+- CLM-349-047 approved for course adults: Leave out the date until we can interview a driver
+- CLM-349-047 approved for course adults: Which date can you give with a qualification?
+- CLM-349-047 approved for course adults: The timetable goes unused.
+- CLM-349-047 approved for course adults: Separate the plan from the journey.
+- CLM-349-047 approved for course adults: What would you need to print ‘the first bus ran’? Try again with an operator log showing the first departure on 4 March.
+- CLM-349-047 approved for course adults: Who is behind the institute?
+- CLM-349-047 approved for course adults: Institute • About our work
+- CLM-349-047 approved for course adults: The institute describes its aims. What could confirm who paid?
+- CLM-349-047 approved for course adults: The page lists its aims.
+- CLM-349-047 approved for course adults: There are no accounts here.
+- CLM-349-047 approved for course adults: Education news • Study lamp report
+- CLM-349-047 approved for course adults: The report quotes the institute alone.
+- CLM-349-047 approved for course adults: The quotation matches.
+- CLM-349-047 approved for course adults: Find an independent record.
+- CLM-349-047 approved for course adults: Research directory • Institute profile
+- CLM-349-047 approved for course adults: Linked accounts list the lamp seller’s grant.
+- CLM-349-047 approved for course adults: The grant says nothing about results.
+- CLM-349-047 approved for course adults: You’re deciding whether to sell your handmade badges at a night market. Should you budget for a table?
+- CLM-349-047 approved for course adults: Stallholders’ chat
+- CLM-349-047 approved for course adults: Your pitch fee covers a folding table. Check the equipment section of the booking terms.
+- CLM-349-047 approved for course adults: Spend the table money on more stock
+- CLM-349-047 approved for course adults: The section might list equipment you can hire separately.
+- CLM-349-047 approved for course adults: You might run short if hire costs extra.
+- CLM-349-047 approved for course adults: Keep the money aside until you check.
+- CLM-349-047 approved for course adults: Leave the table cost open for now
+- CLM-349-047 approved for course adults: You need the part that says what comes with your pitch.
+- CLM-349-047 approved for course adults: Your budget still has room for hire.
+- CLM-349-047 approved for course adults: You can check what the pitch includes.
+- CLM-349-047 approved for course adults: Book a table elsewhere straight away
+- CLM-349-047 approved for course adults: You could end up paying twice.
+- CLM-349-047 approved for course adults: Check your booking before hiring elsewhere.
+- CLM-349-047 approved for course adults: What comes with the pitch?
+- CLM-349-047 approved for course adults: Where can you get the exact terms for your booking?
+- CLM-349-047 approved for course adults: Seller who went to last year’s event
+- CLM-349-047 approved for course adults: Their booking may have had different terms.
+- CLM-349-047 approved for course adults: Last year’s deal might have changed.
+- CLM-349-047 approved for course adults: Check this year’s confirmation with the organiser.
+- CLM-349-047 approved for course adults: Stall next door
+- CLM-349-047 approved for course adults: Asking can help. A neighbour has their own pitch terms. Who holds yours?
+- CLM-349-047 approved for course adults: The neighbour has a different pitch.
+- CLM-349-047 approved for course adults: Night market bookings
+- CLM-349-047 approved for course adults: They read, “One folding table included with every indoor pitch.” Your confirmation says indoor, so you can take table hire off your budget.
+- CLM-349-047 approved for course adults: The team finds your pitch details.
+- CLM-349-047 approved for course adults: You can ask which terms apply indoors.
+- CLM-349-047 approved for course adults: Explain to the adult why [3] doesn't count even though both topics are in the article. You can use your notes.
+- CLM-349-047 approved for course adults: Example: "Being in the same article isn't the same as one thing causing the other. The article never links them."
+- CLM-349-047 approved for course adults: Adult, ask one question: "What would the article need to say?"
+- CLM-349-047 approved for course adults: Finish this plan. Say it, point, write or pass: "If a reference mentions two things but never links them, then I ..."
+- CLM-349-047 approved for course adults: Example: "If a reference mentions two things but never links them, then I write each on its own, and I don't join them." If I can find only a repost, I hold the claim. I can say what I still need.
+- CLM-349-047 approved for course adults: Your check before a reference goes in
+- CLM-349-047 approved for course adults: I read the part of the source that matters, and write only what it actually says.
+- CLM-349-034 approved for course adults: A source can exist and still not back the claim

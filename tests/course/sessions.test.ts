@@ -20,7 +20,12 @@ describe("every course session", () => {
     const scenes = Object.values(ALL).flatMap(routes => routes.flatMap(route =>
       route.steps.flatMap(step => step.kind === "contacts" && !step.standalone ? [step.known] : [])
     ));
-    expect(claims.find(claim => claim.id === "CLM-2628")).toMatchObject({ status: "pending-ben", scenes });
+    // CLM-2628 holds the scenes. Scenes reviewed for only some ages sit in claims split from it, one set of ages each (22 Dec 2026).
+    const held = claims.filter(claim => claim.id === "CLM-2628" || String(claim.evidence ?? "").startsWith("Lines from CLM-2628 "));
+    expect(claims.find(claim => claim.id === "CLM-2628")?.scenes?.length).toBeGreaterThan(0);
+    for (const claim of held) expect(claim.status).toBe("pending-ben");
+    const words = held.flatMap(claim => [claim.wording, ...(claim.lines ?? []), ...(claim.scenes ?? [])]);
+    for (const scene of scenes) expect(words, scene).toContain(scene);
   });
 
   it.each(COURSE_SESSIONS)("puts the scene immediately before each neutral contact list in script $number", ({ number, id }) => {

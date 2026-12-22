@@ -29,36 +29,36 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-6324 approved for course 8-11, 12-14: Already sent it? Stop replying. Tell a trusted adult now, and the club or school.
 - CLM-6358 approved for course 12-14, 15-18: Already shared it? If it was a bank code, call your bank now on the number on your card. Otherwise, open that app or site yourself on a device you trust. Change the password if you can still sign in, or start account recovery if you can’t. Sign out other sessions. For a school or college login, tell their IT team now.
 - CLM-349-011 approved for course 8-11, 12-14, 15-18: Keep real details off this sheet: names, contact details, codes and your check word. You can tell someone you trust about a worry at any time. You can say your plan or point. Anyone who gets a printout or saved file may see it. If collection changes, stay with staff. They use the contacts they hold. Leave only when they confirm who may collect you. No answer? Stay with staff while they follow the plan. If you feel uneasy, tell another adult. You don’t have to go alone. When ___ happens, I’ll ___. Choose a person and day privately. Who else could help if they’re busy? Leave names off this sheet.
-- CLM-349-011 approved for course 8-11: Let’s try that choice again. Your school name tells a stranger where you are each day. It can stay private too.
-- CLM-349-011 approved for course 8-11: You don’t need to look. How could you get help now?
-- CLM-349-011 approved for course 8-11: Add a photo of you outside your front door for the class book.
-- CLM-349-011 approved for course 8-11, 12-14: What if you’d already uploaded the photo, timetable or ID? Tell a trusted adult and school now. Ask for help removing it and checking who could see it.
-- CLM-349-011 approved for course 8-11, 12-14: can reply. If who collects me changes, I show my teacher or group leader and stay with them. I only leave when staff confirm who can collect me. If nobody answers, I stay with staff.
 - CLM-349-011 approved for course 8-11, 12-14, 15-18: Pick a person and a day privately. If they’re busy, try another trusted adult. Use pretend details. Point, write, say it or pass. Try a different made-up case before looking at the answer.
-- CLM-349-011 approved for course 12-14: What changes if it says ‘Come to a different room on your own.’?
-- CLM-349-011 approved for course 12-14: A different room
-- CLM-349-011 approved for course 12-14: You’re with your group. A message says ‘Come to a different room on your own.’
-- CLM-349-011 approved for course 12-14: Stay with staff and your group. Only go when staff confirm the change. If you feel uncomfortable, tell another adult. You don’t have to go alone.
-- CLM-349-011 approved for course 12-14: Leave the link and get help if worried
-- CLM-349-011 approved for course 12-14: Let’s try that choice again. An ID and a timetable together tell a stranger a lot about you. What could you ask first?
-- CLM-349-011 approved for course 12-14: That works. Leave the offer alone. Show a trusted adult or your school what it asked for. If it looks deceptive, report it in the app. Already uploaded either item? Tell a trusted adult and school now. For ID, tell whoever issued it and ask your bank to watch for anything unusual. Help now has the rest.
-- CLM-349-011 approved for course 12-14: A trusted adult knows about the offer.
-- CLM-349-011 approved for course 12-14: Change of plan: after rehearsal, leave by the back gate on your own. Someone will meet you there.
-- CLM-349-011 approved for course 12-14: Stay with staff and your group. Only leave when staff confirm the change. If you feel uncomfortable, tell another adult.
-- CLM-349-011 approved for course 12-14: Go to the back gate, since rehearsal’s over
-- CLM-349-011 approved for course 12-14: Let’s try that choice again. A change to where you go and who meets you needs a check first. Who can confirm it?
-- CLM-349-011 approved for course 12-14: Reply to ask who will meet me
-- CLM-349-011 approved for course 12-14: send nothing. Hang up, and ring the person on a trusted number from another phone, or after waiting at least 10 to 15 minutes. No answer? Check face to face or ask another trusted person.
-- CLM-349-011 approved for course 12-14: leave the link and tell a trusted adult if I’m worried.
-- CLM-349-011 approved for course 15-18: Both stay private, and you contacted the college through a number you found yourself. Use another phone if you can, or wait at least 10 to 15 minutes before you call.
-- CLM-349-011 approved for course 15-18: Don’t wait. Tell your bank now. If it arrives, don’t spend, withdraw or send it on, even “back”. Who else would you tell?
-- CLM-349-011 approved for course 15-18: Let’s try that choice again. Sending money on can mean your account is used to move someone else's money. What could you do first?
-- CLM-349-011 approved for course 15-18: The funds could reach a stranger.
-- CLM-349-011 approved for course 15-18: Don't send it. Tell my bank and an adult
-- CLM-349-011 approved for course 15-18: You kept the money still and told people who can check. Let the bank investigate, and don’t agree to move money for anyone. Good to know: dial 159 to reach your own bank. It covers most UK current accounts.
-- CLM-349-011 approved for course 15-18: Leave the link alone. Call payroll on the usual work number and report the message. Ask them to check where your wages are going. If the destination changed without your agreement, ask payroll to stop the payment or contact its bank immediately if it has gone. If you gave bank details or money is missing, tell your bank now too.
-- CLM-349-011 approved for course 15-18: Let’s try that choice again. The link came with the message, and the deadline adds pressure. How else could you check with work?
-- CLM-349-011 approved for course 15-18: hang up and ring the organisation on a number I find myself, from another phone, or after waiting at least 10 to 15 minutes.
-- CLM-349-011 approved for course 15-18: can reply. If collection changes, I stay with staff. They use the contacts they hold. I leave only when they confirm who may collect me. No answer? I stay with staff while they follow the plan.
-- CLM-349-011 approved for course 15-18: If money arrives from a stranger and they want it sent on
-- CLM-349-011 approved for course 15-18: don’t spend, withdraw or send it on, even “back”. Tell my bank now and an adult I trust.
+- CLM-349-085 approved for course 8-11: Let’s try that choice again. Your school name tells a stranger where you are each day. It can stay private too.
+- CLM-349-085 approved for course 8-11: You don’t need to look. How could you get help now?
+- CLM-349-085 approved for course 8-11: Add a photo of you outside your front door for the class book.
+- CLM-349-088 approved for course 8-11, 12-14: can reply. If who collects me changes, I show my teacher or group leader and stay with them. I only leave when staff confirm who can collect me. If nobody answers, I stay with staff.
+- CLM-349-088 approved for course 8-11, 12-14: What if you’d already uploaded the photo, timetable or ID? Tell a trusted adult and school now. Ask for help removing it and checking who could see it.
+- CLM-349-090 approved for course 12-14: That works. Leave the offer alone. Show a trusted adult or your school what it asked for. If it looks deceptive, report it in the app. Already uploaded either item? Tell a trusted adult and school now. For ID, tell whoever issued it and ask your bank to watch for anything unusual. Help now has the rest.
+- CLM-349-090 approved for course 12-14: What changes if it says ‘Come to a different room on your own.’?
+- CLM-349-090 approved for course 12-14: A different room
+- CLM-349-090 approved for course 12-14: You’re with your group. A message says ‘Come to a different room on your own.’
+- CLM-349-090 approved for course 12-14: Stay with staff and your group. Only go when staff confirm the change. If you feel uncomfortable, tell another adult. You don’t have to go alone.
+- CLM-349-090 approved for course 12-14: Leave the link and get help if worried
+- CLM-349-090 approved for course 12-14: Let’s try that choice again. An ID and a timetable together tell a stranger a lot about you. What could you ask first?
+- CLM-349-090 approved for course 12-14: A trusted adult knows about the offer.
+- CLM-349-090 approved for course 12-14: Change of plan: after rehearsal, leave by the back gate on your own. Someone will meet you there.
+- CLM-349-090 approved for course 12-14: Stay with staff and your group. Only leave when staff confirm the change. If you feel uncomfortable, tell another adult.
+- CLM-349-090 approved for course 12-14: Go to the back gate, since rehearsal’s over
+- CLM-349-090 approved for course 12-14: Let’s try that choice again. A change to where you go and who meets you needs a check first. Who can confirm it?
+- CLM-349-090 approved for course 12-14: Reply to ask who will meet me
+- CLM-349-090 approved for course 12-14: send nothing. Hang up, and ring the person on a trusted number from another phone, or after waiting at least 10 to 15 minutes. No answer? Check face to face or ask another trusted person.
+- CLM-349-090 approved for course 12-14: leave the link and tell a trusted adult if I’m worried.
+- CLM-349-092 approved for course 15-18: Leave the link alone. Call payroll on the usual work number and report the message. Ask them to check where your wages are going. If the destination changed without your agreement, ask payroll to stop the payment or contact its bank immediately if it has gone. If you gave bank details or money is missing, tell your bank now too.
+- CLM-349-092 approved for course 15-18: Both stay private, and you contacted the college through a number you found yourself. Use another phone if you can, or wait at least 10 to 15 minutes before you call.
+- CLM-349-092 approved for course 15-18: Don’t wait. Tell your bank now. If it arrives, don’t spend, withdraw or send it on, even “back”. Who else would you tell?
+- CLM-349-092 approved for course 15-18: Let’s try that choice again. Sending money on can mean your account is used to move someone else's money. What could you do first?
+- CLM-349-092 approved for course 15-18: The funds could reach a stranger.
+- CLM-349-092 approved for course 15-18: Don't send it. Tell my bank and an adult
+- CLM-349-092 approved for course 15-18: You kept the money still and told people who can check. Let the bank investigate, and don’t agree to move money for anyone. Good to know: dial 159 to reach your own bank. It covers most UK current accounts.
+- CLM-349-092 approved for course 15-18: Let’s try that choice again. The link came with the message, and the deadline adds pressure. How else could you check with work?
+- CLM-349-092 approved for course 15-18: hang up and ring the organisation on a number I find myself, from another phone, or after waiting at least 10 to 15 minutes.
+- CLM-349-092 approved for course 15-18: can reply. If collection changes, I stay with staff. They use the contacts they hold. I leave only when they confirm who may collect me. No answer? I stay with staff while they follow the plan.
+- CLM-349-092 approved for course 15-18: If money arrives from a stranger and they want it sent on
+- CLM-349-092 approved for course 15-18: don’t spend, withdraw or send it on, even “back”. Tell my bank now and an adult I trust.

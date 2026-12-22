@@ -20,8 +20,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-2621 approved for course 15-18: Break here
 - CLM-2623 approved for course 15-18: When you come back, the second half starts with one question about the first half.
 - CLM-2625 approved for course 15-18: Welcome back
-- CLM-2628 approved for course 15-18: Already in the phone before today: The flat next door and Flat owner.
-- CLM-2628 approved for course 15-18: Already in the phone before today: Training centre bookings and A classmate on the daytime course.
 - CLM-3094 approved for course 15-18: And before that
 - CLM-6039 approved for course 15-18: In about seven days, open the “Seven days later” page from the paper version together. It’s a new case. We don’t save your practice answers. If you mark this session finished, this browser keeps the session and day.
 - CLM-6207 approved for course 15-18: When and where it first appeared. Look for the earliest copy and who posted it.
@@ -32,33 +30,12 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-8430 approved for course 15-18: Which words try to stop you asking anyone for help?
 - CLM-8431 approved for course 15-18: A message worries you and you can’t tell if it’s real. What do you do?
 - CLM-8432 approved for course 15-18: What would you do with each of these?
-- CLM-349-002 approved for course 15-18: You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.
-- CLM-349-002 approved for course 15-18: One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.
-- CLM-349-002 approved for course 15-18: A week later
-- CLM-349-002 approved for course 15-18: Your if-then plan
 - CLM-349-003 approved for course 15-18: Before we start
 - CLM-349-003 approved for course 15-18: Check first
 - CLM-349-003 approved for course 15-18: Go ahead
 - CLM-349-003 approved for course 15-18: Leave alone
-- CLM-349-007 approved for course 15-18: Your friend isn't sure either.
 - CLM-349-008 approved for course 15-18: Warning signs
 - CLM-349-008 approved for course 15-18: What you just did
-- CLM-349-010 approved for course 15-18: From session 7: A clip looks new. What do you check first? Try first, or pass.
-- CLM-349-010 approved for course 15-18: Need a clue? Think about time and place.
-- CLM-349-010 approved for course 15-18: You can say ‘Looking forward to it’ or leave it for later.
-- CLM-349-010 approved for course 15-18: A worrying message
-- CLM-349-010 approved for course 15-18: Your game account will close
-- CLM-349-010 approved for course 15-18: That’s the worry it wants you to feel. Which words keep you from asking?
-- CLM-349-010 approved for course 15-18: unless you sign in here,
-- CLM-349-010 approved for course 15-18: Ask them in person or on a number you already have.
-- CLM-349-010 approved for course 15-18: Don’t reply.
-- CLM-349-010 approved for course 15-18: Who can help without using this message?
-- CLM-349-010 approved for course 15-18: Your grown-up opens the game app the usual way. The account is fine.
-- CLM-349-010 approved for course 15-18: Four messages
-- CLM-349-010 approved for course 15-18: Grandma, about the lunch you planned together: “See you at Sunday lunch!”
-- CLM-349-010 approved for course 15-18: A new number: “It’s Dad, new phone. Send me the code that just came.”
-- CLM-349-010 approved for course 15-18: Never send the code. Check on Dad separately.
-- CLM-349-010 approved for course 15-18: In a week, think privately about who else could help if your first choice was unavailable.
 - CLM-349-010 approved for course 15-18: Last time you read a message for what it asks. If money had already moved, what would you do first? Say it in your own words.
 - CLM-349-010 approved for course 15-18: The spare key
 - CLM-349-010 approved for course 15-18: You’re finishing a paid pet-sitting job. The owner is away and you’ve had two different instructions for returning the key. What do you do?
@@ -165,4 +142,27 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-010 approved for course 15-18: Example: "If someone asks me and I can't tell, then I say 'let's check together' and we use a number or app we already have."
 - CLM-349-010 approved for course 15-18: When someone asks me
 - CLM-349-010 approved for course 15-18: I say: "Let's check together."
-- CLM-349-030 approved for course 15-18: When you can’t tell
+- CLM-349-032 approved for course 15-18: Already in the phone before today: The flat next door and Flat owner.
+- CLM-349-032 approved for course 15-18: Already in the phone before today: Training centre bookings and A classmate on the daytime course.
+- CLM-349-033 approved for course 15-18: You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.
+- CLM-349-033 approved for course 15-18: One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.
+- CLM-349-033 approved for course 15-18: A week later
+- CLM-349-033 approved for course 15-18: Your if-then plan
+- CLM-349-063 approved for course 15-18: Your friend isn't sure either.
+- CLM-349-078 approved for course 15-18: From session 7: A clip looks new. What do you check first? Try first, or pass.
+- CLM-349-078 approved for course 15-18: Need a clue? Think about time and place.
+- CLM-349-078 approved for course 15-18: You can say ‘Looking forward to it’ or leave it for later.
+- CLM-349-078 approved for course 15-18: A worrying message
+- CLM-349-078 approved for course 15-18: Your game account will close
+- CLM-349-078 approved for course 15-18: That’s the worry it wants you to feel. Which words keep you from asking?
+- CLM-349-078 approved for course 15-18: unless you sign in here,
+- CLM-349-078 approved for course 15-18: Ask them in person or on a number you already have.
+- CLM-349-078 approved for course 15-18: Don’t reply.
+- CLM-349-078 approved for course 15-18: Who can help without using this message?
+- CLM-349-078 approved for course 15-18: Your grown-up opens the game app the usual way. The account is fine.
+- CLM-349-078 approved for course 15-18: Four messages
+- CLM-349-078 approved for course 15-18: Grandma, about the lunch you planned together: “See you at Sunday lunch!”
+- CLM-349-078 approved for course 15-18: A new number: “It’s Dad, new phone. Send me the code that just came.”
+- CLM-349-078 approved for course 15-18: Never send the code. Check on Dad separately.
+- CLM-349-078 approved for course 15-18: In a week, think privately about who else could help if your first choice was unavailable.
+- CLM-349-077 approved for course 15-18: When you can’t tell

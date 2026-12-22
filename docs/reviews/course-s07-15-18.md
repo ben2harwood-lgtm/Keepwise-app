@@ -19,8 +19,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-2621 approved for course 15-18: Break here
 - CLM-2623 approved for course 15-18: When you come back, the second half starts with one question about the first half.
 - CLM-2625 approved for course 15-18: Welcome back
-- CLM-2628 approved for course 15-18: Already in the phone before today: A friend who works at the theatre café and Mallow Stage staffing office.
-- CLM-2628 approved for course 15-18: Already in the phone before today: Record fair office and Another trader in the thread.
 - CLM-3094 approved for course 15-18: And before that
 - CLM-3095 approved for course 15-18: Maker check: on a pretend notice, cover the date. Show your partner what changes. Put it back and say where you’d look for the first copy.
 - CLM-8465 approved for course 15-18: Three results
@@ -80,11 +78,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-8429 approved for course 15-18: Three posts appear in the class chat. What would you do with each one?
 - CLM-2915 approved for course 15-18: A news account posts a clip of station repairs. Which result could confirm today’s work? These are fictional results. Which would you check first?
 - CLM-2916 approved for course 15-18: Your usual station app and a reporter at the station both confirm platform 2 is closed today. You’re planning tomorrow’s trip.
-- CLM-349-002 approved for course 15-18: You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.
-- CLM-349-002 approved for course 15-18: One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.
-- CLM-349-002 approved for course 15-18: A week later
-- CLM-349-002 approved for course 15-18: Teach it back
-- CLM-349-002 approved for course 15-18: Your if-then plan
 - CLM-349-003 approved for course 15-18: Before we start
 - CLM-349-003 approved for course 15-18: Check first
 - CLM-349-003 approved for course 15-18: Go ahead
@@ -114,131 +107,138 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-008 approved for course 15-18: An unknown account asks you to repost a clip and cut off the date.
 - CLM-349-008 approved for course 15-18: Cutting the date hides where it came from. Leave it and tell an adult.
 - CLM-349-008 approved for course 15-18: In a week, try your if-then plan on a new made-up message. Use your notes. Say it, point, write or pass.
-- CLM-349-008 approved for course 15-18: The clip goes no further from you.
-- CLM-349-008 approved for course 15-18: Which check changed your view of the picture last time? Why?
-- CLM-349-008 approved for course 15-18: Example: "Find where it came from first: who made it and when."
-- CLM-349-008 approved for course 15-18: The job advert
-- CLM-349-008 approved for course 15-18: You’d have to give up a regular shift to attend an open interview. A cropped advert is circulating. What do you do?
-- CLM-349-008 approved for course 15-18: Local vacancies feed
-- CLM-349-008 approved for course 15-18: Walk-in interviews this Saturday for paid floor staff at Mallow Stage. Original advert by the theatre.
-- CLM-349-008 approved for course 15-18: Give up my shift and go along to the open interview
-- CLM-349-008 approved for course 15-18: Let’s try that choice again. You’d lose pay if the interviews have already happened. Keep the shift while you check the listing.
-- CLM-349-008 approved for course 15-18: You might lose work for a job already filled.
-- CLM-349-008 approved for course 15-18: Keep the shift while you check the listing.
-- CLM-349-008 approved for course 15-18: Ask how many people plan to go
-- CLM-349-008 approved for course 15-18: Other applicants may be relying on the same crop.
-- CLM-349-008 approved for course 15-18: A crowd could turn up for an old advert.
-- CLM-349-008 approved for course 15-18: Look for the original date.
-- CLM-349-008 approved for course 15-18: Keep my shift while I trace the advert
-- CLM-349-008 approved for course 15-18: A repost can make an old opening look current.
-- CLM-349-008 approved for course 15-18: Your shift stays in the diary.
-- CLM-349-008 approved for course 15-18: You can check when the vacancy opened.
-- CLM-349-008 approved for course 15-18: Which Saturday?
-- CLM-349-008 approved for course 15-18: Who can find the first advert with its full date?
-- CLM-349-008 approved for course 15-18: Vacancies feed tip line
-- CLM-349-008 approved for course 15-18: They can date the repost. You need the employer’s original date.
-- CLM-349-008 approved for course 15-18: The feed repeats the advert without a closing date.
-- CLM-349-008 approved for course 15-18: Try the theatre directly.
-- CLM-349-008 approved for course 15-18: Mallow Stage staffing office
-- CLM-349-008 approved for course 15-18: The office opens its original advert. It was for last summer’s festival and the posts are filled. Keep your shift.
-- CLM-349-008 approved for course 15-18: The office searches its vacancy records.
-- CLM-349-008 approved for course 15-18: You can check whether applications are open.
-- CLM-349-008 approved for course 15-18: A friend who works at the theatre café
-- CLM-349-008 approved for course 15-18: Asking can help. They may know, but they don’t run hiring. Who posted the first advert?
-- CLM-349-008 approved for course 15-18: Your friend hasn’t heard of interviews.
-- CLM-349-008 approved for course 15-18: You kept your shift until you knew which Saturday the advert meant. That is tracing it back: the first post and its date.
-- CLM-349-008 approved for course 15-18: Next case: a clip with subtitles. Work it out before any hint.
-- CLM-349-008 approved for course 15-18: "Head teacher bans phones forever"
-- CLM-349-008 approved for course 15-18: A clip of a real-looking interview has subtitles saying a (made-up) head teacher "banned phones forever". What do you do?
-- CLM-349-008 approved for course 15-18: Search panel
-- CLM-349-008 approved for course 15-18: First appearance: the school's own channel, two days earlier.
-- CLM-349-008 approved for course 15-18: The school's full interview, own captions
-- CLM-349-008 approved for course 15-18: "Phones stay in lockers during lessons."
-- CLM-349-008 approved for course 15-18: Leave it and carry on scrolling
-- CLM-349-008 approved for course 15-18: That works. You can scroll past. If you pass anything on, check the original first. If friends are sharing it, you could point them to the full interview.
-- CLM-349-008 approved for course 15-18: The full interview is there if friends ask.
-- CLM-349-008 approved for course 15-18: Share the subtitled clip with my group chat so people can see it
-- CLM-349-008 approved for course 15-18: Let’s try that choice again. The subtitles don't match what was said.
-- CLM-349-008 approved for course 15-18: A classroom rule might sound like a wider ban.
-- CLM-349-008 approved for course 15-18: Compare the subtitles with the full interview.
-- CLM-349-008 approved for course 15-18: Don't share it; point friends to the school's own interview
-- CLM-349-008 approved for course 15-18: Yes. The first upload is the school's own, and it says phones stay in lockers during lessons. Point friends to it or explain the locker rule. Don't upload a copy.
-- CLM-349-008 approved for course 15-18: Your group hears the rule in context.
-- CLM-349-008 approved for course 15-18: They can check the original wording.
-- CLM-349-008 approved for course 15-18: Then the harder part
-- CLM-349-008 approved for course 15-18: You realise you shared a different wrong post last week. People can make mistakes. What can you put right now?
-- CLM-349-008 approved for course 15-18: Correct it and tell the same people
-- CLM-349-008 approved for course 15-18: Yes. Clearly mark the correction where you posted it, or take it down. Either way, tell the same people what’s right and where that came from.
-- CLM-349-008 approved for course 15-18: The correction sits where the post was.
-- CLM-349-008 approved for course 15-18: Readers can follow the correction to its source.
-- CLM-349-008 approved for course 15-18: Delete it quietly so no one makes a fuss
-- CLM-349-008 approved for course 15-18: Taking it down helps, but others saw it. Say what was wrong as well.
-- CLM-349-008 approved for course 15-18: The post vanishes and the people who saw it still believe it.
-- CLM-349-008 approved for course 15-18: Tell the same audience what changed.
-- CLM-349-008 approved for course 15-18: Leave it: nobody noticed it, so it doesn't matter now
-- CLM-349-008 approved for course 15-18: Others may still believe it. Take it down and tell the same audience what changed.
-- CLM-349-008 approved for course 15-18: Someone could rely on the post later.
-- CLM-349-008 approved for course 15-18: Take it down and tell the same audience what changed.
-- CLM-349-008 approved for course 15-18: A station update
-- CLM-349-008 approved for course 15-18: Local channel • Account history
-- CLM-349-008 approved for course 15-18: We have little history here. Check the clip against a dated report from someone at the scene.
-- CLM-349-008 approved for course 15-18: The channel changed names five weeks ago.
-- CLM-349-008 approved for course 15-18: That alone cannot settle this story.
-- CLM-349-008 approved for course 15-18: Town paper • Station diary
-- CLM-349-008 approved for course 15-18: A reporter at the scene today and the station’s dated works log both confirm repairs today.
-- CLM-349-008 approved for course 15-18: The two records agree.
-- CLM-349-008 approved for course 15-18: You can use the current report to plan.
-- CLM-349-008 approved for course 15-18: Established daily • Station video
-- CLM-349-008 approved for course 15-18: Even a long-running account can repost old footage.
-- CLM-349-008 approved for course 15-18: The daily credits last year’s clip.
-- CLM-349-008 approved for course 15-18: Check the date of the work.
-- CLM-349-008 approved for course 15-18: Which evidence changes your plan? What if the paper only repeated the clip?
-- CLM-349-008 approved for course 15-18: Today’s platform
-- CLM-349-008 approved for course 15-18: Use today’s report and check tomorrow’s service separately
-- CLM-349-008 approved for course 15-18: The independent records agree for today alone.
-- CLM-349-008 approved for course 15-18: You keep today’s update.
-- CLM-349-008 approved for course 15-18: You can check again tomorrow.
-- CLM-349-008 approved for course 15-18: Assume it will still be closed tomorrow
-- CLM-349-008 approved for course 15-18: Which day is covered?
-- CLM-349-008 approved for course 15-18: You change tomorrow’s route.
-- CLM-349-008 approved for course 15-18: Look for tomorrow’s timetable.
-- CLM-349-008 approved for course 15-18: Reject both because old clips circulate
-- CLM-349-008 approved for course 15-18: What did each source check?
-- CLM-349-008 approved for course 15-18: Two current records go unused.
-- CLM-349-008 approved for course 15-18: Compare the dates again.
-- CLM-349-008 approved for course 15-18: What could you say confidently to a friend travelling today?
-- CLM-349-008 approved for course 15-18: Friends stay home.
-- CLM-349-008 approved for course 15-18: Pretend a week has passed. You’ve paid for a pitch at a record fair. You’re about to book a van when a cropped map appears. What’s your move?
-- CLM-349-008 approved for course 15-18: Vinyl sellers’ thread
-- CLM-349-008 approved for course 15-18: All traders now unload at West Quay instead of the main gate. Map from the fair organisers.
-- CLM-349-008 approved for course 15-18: Use the main gate because it’s on my first invoice
-- CLM-349-008 approved for course 15-18: The organisers might have issued an update since then.
-- CLM-349-008 approved for course 15-18: An old invoice might send the driver to the wrong gate.
-- CLM-349-008 approved for course 15-18: Check today’s instructions.
-- CLM-349-008 approved for course 15-18: Hold the booking until I find the map in context
-- CLM-349-008 approved for course 15-18: The full notice should tell you which fair and which traders it covers.
-- CLM-349-008 approved for course 15-18: The driver waits for a confirmed entrance.
-- CLM-349-008 approved for course 15-18: You have time to check the map heading.
-- CLM-349-008 approved for course 15-18: Tell the driver to use West Quay
-- CLM-349-008 approved for course 15-18: Let’s try that choice again. The map might belong to another event. Check the full map before booking.
-- CLM-349-008 approved for course 15-18: The driver could follow a map for another event.
-- CLM-349-008 approved for course 15-18: Check the full map before booking.
-- CLM-349-008 approved for course 15-18: What did the organisers post?
-- CLM-349-008 approved for course 15-18: Which contact can trace the map to its first publication?
-- CLM-349-008 approved for course 15-18: Driver who shared the crop
-- CLM-349-008 approved for course 15-18: The driver has the same partial map.
-- CLM-349-008 approved for course 15-18: You get another copy with the heading missing.
-- CLM-349-008 approved for course 15-18: Ask the fair office for the full map.
-- CLM-349-008 approved for course 15-18: Another trader in the thread
-- CLM-349-008 approved for course 15-18: Asking can help. They may have the same crop. Who made the map?
-- CLM-349-008 approved for course 15-18: They have the cropped map too.
-- CLM-349-008 approved for course 15-18: Record fair office
-- CLM-349-008 approved for course 15-18: The office shows you this morning’s full update for your fair. West Quay is for all traders, including your pitch. Use that address for the booking.
-- CLM-349-008 approved for course 15-18: The office opens today’s plan.
-- CLM-349-008 approved for course 15-18: You can check which entrance traders should use.
-- CLM-349-008 approved for course 15-18: Explain to your adult how you would trace a post back, and what you would do if you had shared a wrong one. Use your own words.
-- CLM-349-008 approved for course 15-18: Example: "Find the first post and its date. If I shared something wrong, I mark the correction clearly or take the post down. Either way, I tell the same people what changed and show the source."
-- CLM-349-008 approved for course 15-18, adults: Adult, ask one question: "What would you check first?"
-- CLM-349-008 approved for course 15-18: Write or say: "If I've shared something and then find it was wrong, then I ..."
-- CLM-349-008 approved for course 15-18: Example: "If I find I shared something wrong, then I mark the correction clearly or take the post down. Either way, I tell the same people what changed and show the source."
-- CLM-349-008 approved for course 15-18: When I'm the one who shared something wrong
+- CLM-349-032 approved for course 15-18: Already in the phone before today: A friend who works at the theatre café and Mallow Stage staffing office.
+- CLM-349-032 approved for course 15-18: Already in the phone before today: Record fair office and Another trader in the thread.
+- CLM-349-033 approved for course 15-18: You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.
+- CLM-349-033 approved for course 15-18: One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.
+- CLM-349-033 approved for course 15-18: A week later
+- CLM-349-033 approved for course 15-18: Teach it back
+- CLM-349-033 approved for course 15-18: Your if-then plan
+- CLM-349-069 approved for course 15-18: The clip goes no further from you.
+- CLM-349-070 approved for course 15-18: Yes. The first upload is the school's own, and it says phones stay in lockers during lessons. Point friends to it or explain the locker rule. Don't upload a copy.
+- CLM-349-070 approved for course 15-18: Which check changed your view of the picture last time? Why?
+- CLM-349-070 approved for course 15-18: Example: "Find where it came from first: who made it and when."
+- CLM-349-070 approved for course 15-18: The job advert
+- CLM-349-070 approved for course 15-18: You’d have to give up a regular shift to attend an open interview. A cropped advert is circulating. What do you do?
+- CLM-349-070 approved for course 15-18: Local vacancies feed
+- CLM-349-070 approved for course 15-18: Walk-in interviews this Saturday for paid floor staff at Mallow Stage. Original advert by the theatre.
+- CLM-349-070 approved for course 15-18: Give up my shift and go along to the open interview
+- CLM-349-070 approved for course 15-18: Let’s try that choice again. You’d lose pay if the interviews have already happened. Keep the shift while you check the listing.
+- CLM-349-070 approved for course 15-18: You might lose work for a job already filled.
+- CLM-349-070 approved for course 15-18: Keep the shift while you check the listing.
+- CLM-349-070 approved for course 15-18: Ask how many people plan to go
+- CLM-349-070 approved for course 15-18: Other applicants may be relying on the same crop.
+- CLM-349-070 approved for course 15-18: A crowd could turn up for an old advert.
+- CLM-349-070 approved for course 15-18: Look for the original date.
+- CLM-349-070 approved for course 15-18: Keep my shift while I trace the advert
+- CLM-349-070 approved for course 15-18: A repost can make an old opening look current.
+- CLM-349-070 approved for course 15-18: Your shift stays in the diary.
+- CLM-349-070 approved for course 15-18: You can check when the vacancy opened.
+- CLM-349-070 approved for course 15-18: Which Saturday?
+- CLM-349-070 approved for course 15-18: Who can find the first advert with its full date?
+- CLM-349-070 approved for course 15-18: Vacancies feed tip line
+- CLM-349-070 approved for course 15-18: They can date the repost. You need the employer’s original date.
+- CLM-349-070 approved for course 15-18: The feed repeats the advert without a closing date.
+- CLM-349-070 approved for course 15-18: Try the theatre directly.
+- CLM-349-070 approved for course 15-18: Mallow Stage staffing office
+- CLM-349-070 approved for course 15-18: The office opens its original advert. It was for last summer’s festival and the posts are filled. Keep your shift.
+- CLM-349-070 approved for course 15-18: The office searches its vacancy records.
+- CLM-349-070 approved for course 15-18: You can check whether applications are open.
+- CLM-349-070 approved for course 15-18: A friend who works at the theatre café
+- CLM-349-070 approved for course 15-18: Asking can help. They may know, but they don’t run hiring. Who posted the first advert?
+- CLM-349-070 approved for course 15-18: Your friend hasn’t heard of interviews.
+- CLM-349-070 approved for course 15-18: You kept your shift until you knew which Saturday the advert meant. That is tracing it back: the first post and its date.
+- CLM-349-070 approved for course 15-18: Next case: a clip with subtitles. Work it out before any hint.
+- CLM-349-070 approved for course 15-18: "Head teacher bans phones forever"
+- CLM-349-070 approved for course 15-18: A clip of a real-looking interview has subtitles saying a (made-up) head teacher "banned phones forever". What do you do?
+- CLM-349-070 approved for course 15-18: Search panel
+- CLM-349-070 approved for course 15-18: First appearance: the school's own channel, two days earlier.
+- CLM-349-070 approved for course 15-18: The school's full interview, own captions
+- CLM-349-070 approved for course 15-18: "Phones stay in lockers during lessons."
+- CLM-349-070 approved for course 15-18: Leave it and carry on scrolling
+- CLM-349-070 approved for course 15-18: That works. You can scroll past. If you pass anything on, check the original first. If friends are sharing it, you could point them to the full interview.
+- CLM-349-070 approved for course 15-18: The full interview is there if friends ask.
+- CLM-349-070 approved for course 15-18: Share the subtitled clip with my group chat so people can see it
+- CLM-349-070 approved for course 15-18: Let’s try that choice again. The subtitles don't match what was said.
+- CLM-349-070 approved for course 15-18: A classroom rule might sound like a wider ban.
+- CLM-349-070 approved for course 15-18: Compare the subtitles with the full interview.
+- CLM-349-070 approved for course 15-18: Don't share it; point friends to the school's own interview
+- CLM-349-070 approved for course 15-18: Your group hears the rule in context.
+- CLM-349-070 approved for course 15-18: They can check the original wording.
+- CLM-349-070 approved for course 15-18: Then the harder part
+- CLM-349-070 approved for course 15-18: You realise you shared a different wrong post last week. People can make mistakes. What can you put right now?
+- CLM-349-070 approved for course 15-18: Correct it and tell the same people
+- CLM-349-070 approved for course 15-18: Yes. Clearly mark the correction where you posted it, or take it down. Either way, tell the same people what’s right and where that came from.
+- CLM-349-070 approved for course 15-18: The correction sits where the post was.
+- CLM-349-070 approved for course 15-18: Readers can follow the correction to its source.
+- CLM-349-070 approved for course 15-18: Delete it quietly so no one makes a fuss
+- CLM-349-070 approved for course 15-18: Taking it down helps, but others saw it. Say what was wrong as well.
+- CLM-349-070 approved for course 15-18: The post vanishes and the people who saw it still believe it.
+- CLM-349-070 approved for course 15-18: Tell the same audience what changed.
+- CLM-349-070 approved for course 15-18: Leave it: nobody noticed it, so it doesn't matter now
+- CLM-349-070 approved for course 15-18: Others may still believe it. Take it down and tell the same audience what changed.
+- CLM-349-070 approved for course 15-18: Someone could rely on the post later.
+- CLM-349-070 approved for course 15-18: Take it down and tell the same audience what changed.
+- CLM-349-070 approved for course 15-18: A station update
+- CLM-349-070 approved for course 15-18: Local channel • Account history
+- CLM-349-070 approved for course 15-18: We have little history here. Check the clip against a dated report from someone at the scene.
+- CLM-349-070 approved for course 15-18: The channel changed names five weeks ago.
+- CLM-349-070 approved for course 15-18: That alone cannot settle this story.
+- CLM-349-070 approved for course 15-18: Town paper • Station diary
+- CLM-349-070 approved for course 15-18: A reporter at the scene today and the station’s dated works log both confirm repairs today.
+- CLM-349-070 approved for course 15-18: The two records agree.
+- CLM-349-070 approved for course 15-18: You can use the current report to plan.
+- CLM-349-070 approved for course 15-18: Established daily • Station video
+- CLM-349-070 approved for course 15-18: Even a long-running account can repost old footage.
+- CLM-349-070 approved for course 15-18: The daily credits last year’s clip.
+- CLM-349-070 approved for course 15-18: Check the date of the work.
+- CLM-349-070 approved for course 15-18: Which evidence changes your plan? What if the paper only repeated the clip?
+- CLM-349-070 approved for course 15-18: Today’s platform
+- CLM-349-070 approved for course 15-18: Use today’s report and check tomorrow’s service separately
+- CLM-349-070 approved for course 15-18: The independent records agree for today alone.
+- CLM-349-070 approved for course 15-18: You keep today’s update.
+- CLM-349-070 approved for course 15-18: You can check again tomorrow.
+- CLM-349-070 approved for course 15-18: Assume it will still be closed tomorrow
+- CLM-349-070 approved for course 15-18: Which day is covered?
+- CLM-349-070 approved for course 15-18: You change tomorrow’s route.
+- CLM-349-070 approved for course 15-18: Look for tomorrow’s timetable.
+- CLM-349-070 approved for course 15-18: Reject both because old clips circulate
+- CLM-349-070 approved for course 15-18: What did each source check?
+- CLM-349-070 approved for course 15-18: Two current records go unused.
+- CLM-349-070 approved for course 15-18: Compare the dates again.
+- CLM-349-070 approved for course 15-18: What could you say confidently to a friend travelling today?
+- CLM-349-070 approved for course 15-18: Friends stay home.
+- CLM-349-070 approved for course 15-18: Pretend a week has passed. You’ve paid for a pitch at a record fair. You’re about to book a van when a cropped map appears. What’s your move?
+- CLM-349-070 approved for course 15-18: Vinyl sellers’ thread
+- CLM-349-070 approved for course 15-18: All traders now unload at West Quay instead of the main gate. Map from the fair organisers.
+- CLM-349-070 approved for course 15-18: Use the main gate because it’s on my first invoice
+- CLM-349-070 approved for course 15-18: The organisers might have issued an update since then.
+- CLM-349-070 approved for course 15-18: An old invoice might send the driver to the wrong gate.
+- CLM-349-070 approved for course 15-18: Check today’s instructions.
+- CLM-349-070 approved for course 15-18: Hold the booking until I find the map in context
+- CLM-349-070 approved for course 15-18: The full notice should tell you which fair and which traders it covers.
+- CLM-349-070 approved for course 15-18: The driver waits for a confirmed entrance.
+- CLM-349-070 approved for course 15-18: You have time to check the map heading.
+- CLM-349-070 approved for course 15-18: Tell the driver to use West Quay
+- CLM-349-070 approved for course 15-18: Let’s try that choice again. The map might belong to another event. Check the full map before booking.
+- CLM-349-070 approved for course 15-18: The driver could follow a map for another event.
+- CLM-349-070 approved for course 15-18: Check the full map before booking.
+- CLM-349-070 approved for course 15-18: What did the organisers post?
+- CLM-349-070 approved for course 15-18: Which contact can trace the map to its first publication?
+- CLM-349-070 approved for course 15-18: Driver who shared the crop
+- CLM-349-070 approved for course 15-18: The driver has the same partial map.
+- CLM-349-070 approved for course 15-18: You get another copy with the heading missing.
+- CLM-349-070 approved for course 15-18: Ask the fair office for the full map.
+- CLM-349-070 approved for course 15-18: Another trader in the thread
+- CLM-349-070 approved for course 15-18: Asking can help. They may have the same crop. Who made the map?
+- CLM-349-070 approved for course 15-18: They have the cropped map too.
+- CLM-349-070 approved for course 15-18: Record fair office
+- CLM-349-070 approved for course 15-18: The office shows you this morning’s full update for your fair. West Quay is for all traders, including your pitch. Use that address for the booking.
+- CLM-349-070 approved for course 15-18: The office opens today’s plan.
+- CLM-349-070 approved for course 15-18: You can check which entrance traders should use.
+- CLM-349-070 approved for course 15-18: Explain to your adult how you would trace a post back, and what you would do if you had shared a wrong one. Use your own words.
+- CLM-349-070 approved for course 15-18: Example: "Find the first post and its date. If I shared something wrong, I mark the correction clearly or take the post down. Either way, I tell the same people what changed and show the source."
+- CLM-349-070 approved for course 15-18, adults: Adult, ask one question: "What would you check first?"
+- CLM-349-070 approved for course 15-18: Write or say: "If I've shared something and then find it was wrong, then I ..."
+- CLM-349-070 approved for course 15-18: Example: "If I find I shared something wrong, then I mark the correction clearly or take the post down. Either way, I tell the same people what changed and show the source."
+- CLM-349-070 approved for course 15-18: When I'm the one who shared something wrong

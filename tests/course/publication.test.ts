@@ -43,7 +43,8 @@ it("matches registered core and full drafts in both directions and keeps all pen
     expect(session.player).not.toContain("Try another message");
     if ([3,6,9].includes(i+1)) expect(session.paper).toContain("Try five mixed cases");
   }
-  expect(claims.filter(c => c.sources.includes("components/course/exemplar-steps.ts"))).toHaveLength(20);
+  // The 20 exemplar claims. This PR's per-age course claims (CLM-349-NNN) can also cite the file for one of their lines.
+  expect(claims.filter(c => c.sources.includes("components/course/exemplar-steps.ts") && !c.id.startsWith("CLM-349-"))).toHaveLength(20);
   for (const c of claims.filter(c => c.owner === "KW-EDU-Course")) expect(c.status).toBe("pending-ben");
   expect(readFileSync("scripts/study/study.env","utf8")).toMatch(/^NEXT_PUBLIC_COURSE_FULL=1$/m);
 },30000);

@@ -32,120 +32,120 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-2628 approved for course 8-11: Before today, your grown-up's phone already had Kit at 07700 900411. The voice note came from 07700 900412.
 - CLM-3144 approved for course 8-11: Maker check: on a pretend message, add a deadline such as ‘in the next ten minutes’. Show your partner what changes. Put it back and say what you’d do instead.
 - CLM-6039 approved for course 8-11, adults: In about seven days, open the “Seven days later” page from the paper version together. It’s a new case. We don’t save your practice answers. If you mark this session finished, this browser keeps the session and day.
-- CLM-349-002 approved for course 8-11: A message on the tablet
-- CLM-349-002 approved for course 8-11: Your grown-up reaches for the phone. What do you say?
-- CLM-349-002 approved for course 8-11: Grandma (new phone)
-- CLM-349-002 approved for course 8-11: Wait, leave the code alone
-- CLM-349-002 approved for course 8-11: The code stays private. How could we find out if Grandma sent this?
-- CLM-349-002 approved for course 8-11: Mum puts the phone down.
-- CLM-349-002 approved for course 8-11: You have time to talk it over.
-- CLM-349-002 approved for course 8-11: Not sure
-- CLM-349-002 approved for course 8-11: Not sure is a good place to start. What could we do that doesn't need the code?
-- CLM-349-002 approved for course 8-11: The phone lights up again.
-- CLM-349-002 approved for course 8-11: Ask your grown-up to pause with you.
-- CLM-349-002 approved for course 8-11: Read Grandma the code
-- CLM-349-002 approved for course 8-11: Let’s try that choice again. A sign-in code is like a key to Mum's account.
-- CLM-349-002 approved for course 8-11: The sender could get into Mum’s account.
-- CLM-349-002 approved for course 8-11: Go back and leave the code on Mum’s phone.
-- CLM-349-002 approved for course 8-11: How will you reach Grandma?
-- CLM-349-002 approved for course 8-11: Pick a number on this pretend phone.
-- CLM-349-002 approved for course 8-11: Grandma · 07700 900301
-- CLM-349-002 approved for course 8-11: Call Grandma on 07700 900301
-- CLM-349-002 approved for course 8-11: Grandma answers on the number you saved before today. What will you ask her?
-- CLM-349-002 approved for course 8-11: You hear Grandma pick up.
-- CLM-349-002 approved for course 8-11: She waits for you to speak.
-- CLM-349-002 approved for course 8-11: Grandma · 07700 900302
-- CLM-349-002 approved for course 8-11: Call Grandma on 07700 900302
-- CLM-349-002 approved for course 8-11: The same chat lights up.
-- CLM-349-002 approved for course 8-11: Leave it and look for Grandma in your contacts.
-- CLM-349-002 approved for course 8-11: Granddad · 07700 900303
-- CLM-349-002 approved for course 8-11: Granddad might know, but let's call Grandma herself first.
-- CLM-349-002 approved for course 8-11: Granddad hasn’t seen the message.
-- CLM-349-002 approved for course 8-11: Try Grandma herself.
-- CLM-349-002 approved for course 8-11: Aunt Jo · 01632 960040
-- CLM-349-002 approved for course 8-11: Aunt Jo hasn’t heard from Grandma today. Who could tell you if Grandma sent it?
-- CLM-349-002 approved for course 8-11: Aunt Jo says she hasn’t spoken to Grandma.
-- CLM-349-002 approved for course 8-11: Look for Grandma’s own number.
-- CLM-349-002 approved for course 8-11: The sender answers again.
-- CLM-349-002 approved for course 8-11: Pause and try another way.
-- CLM-349-002 approved for course 8-11: You find several similar names.
-- CLM-349-002 approved for course 8-11: Try the decision again.
-- CLM-349-002 approved for course 8-11: The walker can check the request.
-- CLM-349-002 approved for course 8-11: Explain what made the difference.
-- CLM-349-002 approved for course 8-11: What will you say?
-- CLM-349-002 approved for course 8-11, adults: Grandma picks up. Child, say or point to what you'll say first. The grown-up listens.
-- CLM-349-002 approved for course 8-11: Example: "Hi Grandma, did you just send me a message?"
-- CLM-349-002 approved for course 8-11, adults: Grown-up, play Grandma: "No, love, I haven't got a new phone!"
-- CLM-349-002 approved for course 8-11: Four things to look out for
-- CLM-349-002 approved for course 8-11: Some computer tools can copy how a voice sounds from a short recording. So if a message sounds like Grandma, that doesn't tell us it is Grandma.
-- CLM-349-002 approved for course 8-11: What tells us to be careful is what it asks us to do. Look out for these four things.
-- CLM-349-002 approved for course 8-11: Swap roles. Help your grown-up decide
-- CLM-349-002 approved for course 8-11, adults: Adult, read this made-up message and say, “Oh, poor thing, I’ll just send it...” Child, tell your adult what to do. Either of you can press Stop.
-- CLM-349-002 approved for course 8-11: Unknown number
-- CLM-349-002 approved for course 8-11: Mum, it's me, phone broke, this is my new number. Can you send £20 for the bus? Don't ring, I'm on the bus.
-- CLM-349-002 approved for course 8-11: Let them send it
-- CLM-349-002 approved for course 8-11: Let’s try that choice again. What do they want you to send? What do they ask you not to do?
-- CLM-349-002 approved for course 8-11: The fare could go to someone else.
-- CLM-349-002 approved for course 8-11: Go back and ask your grown-up to pause.
-- CLM-349-002 approved for course 8-11: Wait, let’s check first
-- CLM-349-002 approved for course 8-11: The money stays put.
-- CLM-349-002 approved for course 8-11: You and your grown-up can check the bus story.
-- CLM-349-002 approved for course 8-11: Ask another grown-up what they think
-- CLM-349-002 approved for course 8-11, adults: Asking another grown-up can help. To check with your child, which number did you already have?
-- CLM-349-002 approved for course 8-11: Another grown-up reads the message too.
-- CLM-349-002 approved for course 8-11, adults: You can still ring your child on their saved number.
-- CLM-349-002 approved for course 8-11: You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.
-- CLM-349-002 approved for course 8-11: One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.
-- CLM-349-002 approved for course 8-11: A message from Auntie Jo
-- CLM-349-002 approved for course 8-11, adults: Child, read this made-up message or ask your adult to read it. Choose first, then ask “What would you do?” Adult, explain what helped you decide.
-- CLM-349-002 approved for course 8-11: Auntie Jo
-- CLM-349-002 approved for course 8-11: Happy birthday! Hope you enjoy your cake. Love, Auntie Jo.
-- CLM-349-002 approved for course 8-11: Check with Jo another way first
-- CLM-349-002 approved for course 8-11: That works. You can check another way, or just say thanks. Keep family words and codes out of the chat.
-- CLM-349-002 approved for course 8-11: Jo laughs and says it's just a birthday wish.
-- CLM-349-002 approved for course 8-11: You can say thanks together.
-- CLM-349-002 approved for course 8-11: It's a trick
-- CLM-349-002 approved for course 8-11: It’s OK to take a moment. Read it together. What, if anything, does Jo want you to send?
-- CLM-349-002 approved for course 8-11: Jo might think you missed her wish.
-- CLM-349-002 approved for course 8-11: Read it again. Does Jo want anything from you?
-- CLM-349-002 approved for course 8-11: It's fine, say thank you
-- CLM-349-002 approved for course 8-11: Auntie Jo gets your thanks.
-- CLM-349-002 approved for course 8-11: You smile about the birthday message together.
-- CLM-349-002 approved for course 8-11: A week later
-- CLM-349-002 approved for course 8-11: Your grown-up recognises the voice and opens the camera. What do you say?
-- CLM-349-002 approved for course 8-11: Voice note from Kit, the costume maker
-- CLM-349-002 approved for course 8-11: “Wait, put the camera down.”
-- CLM-349-002 approved for course 8-11: Your grown-up stops. How could they find out whether Kit called?
-- CLM-349-002 approved for course 8-11: The camera goes back on the table.
-- CLM-349-002 approved for course 8-11: The voucher stays in your hand.
-- CLM-349-002 approved for course 8-11: “Send the picture to Kit.”
-- CLM-349-002 approved for course 8-11: Let’s try that choice again. The picture could let someone else spend the voucher.
-- CLM-349-002 approved for course 8-11: Someone else could use the picture at the shop.
-- CLM-349-002 approved for course 8-11: Put the voucher away and try again.
-- CLM-349-002 approved for course 8-11: “Ask for another voice note.”
-- CLM-349-002 approved for course 8-11: A second recording could sound familiar too.
-- CLM-349-002 approved for course 8-11: Another familiar voice asks for the photo.
-- CLM-349-002 approved for course 8-11: Put the camera down while you check.
-- CLM-349-002 approved for course 8-11: Who could you ring?
-- CLM-349-002 approved for course 8-11: Which number should your grown-up use to ask Kit about the voucher?
-- CLM-349-002 approved for course 8-11: Kit · 07700 900412
-- CLM-349-002 approved for course 8-11: The caller asks for the picture again.
-- CLM-349-002 approved for course 8-11: Hang up and find Kit in the contacts.
-- CLM-349-002 approved for course 8-11: Kit · 07700 900411
-- CLM-349-002 approved for course 8-11: Kit answers, “I bought the fabric yesterday. I didn't ask for a photo.” Your grown-up keeps the voucher private.
-- CLM-349-002 approved for course 8-11: Kit picks up at the other end.
-- CLM-349-002 approved for course 8-11: You ask about the fabric.
-- CLM-349-002 approved for course 8-11: Costume shop · 01632 960043
-- CLM-349-002 approved for course 8-11: The shop can tell you about the voucher, but only Kit knows whether Kit sent the note. Which number would reach Kit?
-- CLM-349-002 approved for course 8-11: The shop confirms the voucher is valid.
-- CLM-349-002 approved for course 8-11: You still don’t know who sent the note.
-- CLM-349-002 approved for course 8-11: Teach it back
-- CLM-349-002 approved for course 8-11, adults: Use your notes if you want. Teach your grown-up the four things to look out for, and the one thing we do. Your grown-up asks one question.
-- CLM-349-002 approved for course 8-11, adults: Grown-up, ask: "What would you do if I got a message like that?" Give your child time. A pause is fine.
-- CLM-349-002 approved for course 8-11: Your if-then plan
-- CLM-349-002 approved for course 8-11, adults: Finish this plan. Say it, point, write or pass: "If a message asks for money, a code or a password, then I ..." Your grown-up says it back.
-- CLM-349-002 approved for course 8-11: Example: "If a message asks for money, a code or a password, then I leave it alone and tell a grown-up. We call back on a number we already have."
-- CLM-349-002 approved for course 8-11: Make your callback card
-- CLM-349-002 approved for course 8-11: Pick a person and a day next week. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead. Try a different made-up case before looking at the answer.
-- CLM-349-002 approved for course 8-11: Use pretend contacts only. Leave out real names, numbers and your check word.
-- CLM-349-002 approved for course 8-11: Print a blank card
+- CLM-349-033 approved for course 8-11: Pause and try another way.
+- CLM-349-033 approved for course 8-11: Try the decision again.
+- CLM-349-033 approved for course 8-11: Explain what made the difference.
+- CLM-349-033 approved for course 8-11: You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.
+- CLM-349-033 approved for course 8-11: One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.
+- CLM-349-033 approved for course 8-11: A week later
+- CLM-349-033 approved for course 8-11: Teach it back
+- CLM-349-033 approved for course 8-11: Your if-then plan
+- CLM-349-033 approved for course 8-11: Make your callback card
+- CLM-349-033 approved for course 8-11: Pick a person and a day next week. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead. Try a different made-up case before looking at the answer.
+- CLM-349-033 approved for course 8-11: Use pretend contacts only. Leave out real names, numbers and your check word.
+- CLM-349-033 approved for course 8-11: Print a blank card
+- CLM-349-035 approved for course 8-11: A message on the tablet
+- CLM-349-035 approved for course 8-11: Your grown-up reaches for the phone. What do you say?
+- CLM-349-035 approved for course 8-11: Grandma (new phone)
+- CLM-349-035 approved for course 8-11: Wait, leave the code alone
+- CLM-349-035 approved for course 8-11: The code stays private. How could we find out if Grandma sent this?
+- CLM-349-035 approved for course 8-11: Mum puts the phone down.
+- CLM-349-035 approved for course 8-11: You have time to talk it over.
+- CLM-349-035 approved for course 8-11: Not sure
+- CLM-349-035 approved for course 8-11: Not sure is a good place to start. What could we do that doesn't need the code?
+- CLM-349-035 approved for course 8-11: The phone lights up again.
+- CLM-349-035 approved for course 8-11: Ask your grown-up to pause with you.
+- CLM-349-035 approved for course 8-11: Read Grandma the code
+- CLM-349-035 approved for course 8-11: Let’s try that choice again. A sign-in code is like a key to Mum's account.
+- CLM-349-035 approved for course 8-11: The sender could get into Mum’s account.
+- CLM-349-035 approved for course 8-11: Go back and leave the code on Mum’s phone.
+- CLM-349-035 approved for course 8-11: How will you reach Grandma?
+- CLM-349-035 approved for course 8-11: Pick a number on this pretend phone.
+- CLM-349-035 approved for course 8-11: Grandma · 07700 900301
+- CLM-349-035 approved for course 8-11: Call Grandma on 07700 900301
+- CLM-349-035 approved for course 8-11: Grandma answers on the number you saved before today. What will you ask her?
+- CLM-349-035 approved for course 8-11: You hear Grandma pick up.
+- CLM-349-035 approved for course 8-11: She waits for you to speak.
+- CLM-349-035 approved for course 8-11: Grandma · 07700 900302
+- CLM-349-035 approved for course 8-11: Call Grandma on 07700 900302
+- CLM-349-035 approved for course 8-11: The same chat lights up.
+- CLM-349-035 approved for course 8-11: Leave it and look for Grandma in your contacts.
+- CLM-349-035 approved for course 8-11: Granddad · 07700 900303
+- CLM-349-035 approved for course 8-11: Granddad might know, but let's call Grandma herself first.
+- CLM-349-035 approved for course 8-11: Granddad hasn’t seen the message.
+- CLM-349-035 approved for course 8-11: Try Grandma herself.
+- CLM-349-035 approved for course 8-11: Aunt Jo · 01632 960040
+- CLM-349-035 approved for course 8-11: Aunt Jo hasn’t heard from Grandma today. Who could tell you if Grandma sent it?
+- CLM-349-035 approved for course 8-11: Aunt Jo says she hasn’t spoken to Grandma.
+- CLM-349-035 approved for course 8-11: Look for Grandma’s own number.
+- CLM-349-035 approved for course 8-11: The sender answers again.
+- CLM-349-035 approved for course 8-11: You find several similar names.
+- CLM-349-035 approved for course 8-11: The walker can check the request.
+- CLM-349-035 approved for course 8-11: What will you say?
+- CLM-349-035 approved for course 8-11, adults: Grandma picks up. Child, say or point to what you'll say first. The grown-up listens.
+- CLM-349-035 approved for course 8-11: Example: "Hi Grandma, did you just send me a message?"
+- CLM-349-035 approved for course 8-11, adults: Grown-up, play Grandma: "No, love, I haven't got a new phone!"
+- CLM-349-035 approved for course 8-11: Some computer tools can copy how a voice sounds from a short recording. So if a message sounds like Grandma, that doesn't tell us it is Grandma.
+- CLM-349-035 approved for course 8-11: What tells us to be careful is what it asks us to do. Look out for these four things.
+- CLM-349-035 approved for course 8-11: Swap roles. Help your grown-up decide
+- CLM-349-035 approved for course 8-11, adults: Adult, read this made-up message and say, “Oh, poor thing, I’ll just send it...” Child, tell your adult what to do. Either of you can press Stop.
+- CLM-349-035 approved for course 8-11: Mum, it's me, phone broke, this is my new number. Can you send £20 for the bus? Don't ring, I'm on the bus.
+- CLM-349-035 approved for course 8-11: Let them send it
+- CLM-349-035 approved for course 8-11: Let’s try that choice again. What do they want you to send? What do they ask you not to do?
+- CLM-349-035 approved for course 8-11: The fare could go to someone else.
+- CLM-349-035 approved for course 8-11: Go back and ask your grown-up to pause.
+- CLM-349-035 approved for course 8-11: Wait, let’s check first
+- CLM-349-035 approved for course 8-11: The money stays put.
+- CLM-349-035 approved for course 8-11: You and your grown-up can check the bus story.
+- CLM-349-035 approved for course 8-11: Ask another grown-up what they think
+- CLM-349-035 approved for course 8-11, adults: Asking another grown-up can help. To check with your child, which number did you already have?
+- CLM-349-035 approved for course 8-11: Another grown-up reads the message too.
+- CLM-349-035 approved for course 8-11, adults: You can still ring your child on their saved number.
+- CLM-349-035 approved for course 8-11: A message from Auntie Jo
+- CLM-349-035 approved for course 8-11, adults: Child, read this made-up message or ask your adult to read it. Choose first, then ask “What would you do?” Adult, explain what helped you decide.
+- CLM-349-035 approved for course 8-11: Auntie Jo
+- CLM-349-035 approved for course 8-11: Happy birthday! Hope you enjoy your cake. Love, Auntie Jo.
+- CLM-349-035 approved for course 8-11: Check with Jo another way first
+- CLM-349-035 approved for course 8-11: That works. You can check another way, or just say thanks. Keep family words and codes out of the chat.
+- CLM-349-035 approved for course 8-11: Jo laughs and says it's just a birthday wish.
+- CLM-349-035 approved for course 8-11: You can say thanks together.
+- CLM-349-035 approved for course 8-11: It's a trick
+- CLM-349-035 approved for course 8-11: It’s OK to take a moment. Read it together. What, if anything, does Jo want you to send?
+- CLM-349-035 approved for course 8-11: Jo might think you missed her wish.
+- CLM-349-035 approved for course 8-11: Read it again. Does Jo want anything from you?
+- CLM-349-035 approved for course 8-11: It's fine, say thank you
+- CLM-349-035 approved for course 8-11: Auntie Jo gets your thanks.
+- CLM-349-035 approved for course 8-11: You smile about the birthday message together.
+- CLM-349-035 approved for course 8-11: Your grown-up recognises the voice and opens the camera. What do you say?
+- CLM-349-035 approved for course 8-11: Voice note from Kit, the costume maker
+- CLM-349-035 approved for course 8-11: “Wait, put the camera down.”
+- CLM-349-035 approved for course 8-11: Your grown-up stops. How could they find out whether Kit called?
+- CLM-349-035 approved for course 8-11: The camera goes back on the table.
+- CLM-349-035 approved for course 8-11: The voucher stays in your hand.
+- CLM-349-035 approved for course 8-11: “Send the picture to Kit.”
+- CLM-349-035 approved for course 8-11: Let’s try that choice again. The picture could let someone else spend the voucher.
+- CLM-349-035 approved for course 8-11: Someone else could use the picture at the shop.
+- CLM-349-035 approved for course 8-11: Put the voucher away and try again.
+- CLM-349-035 approved for course 8-11: “Ask for another voice note.”
+- CLM-349-035 approved for course 8-11: A second recording could sound familiar too.
+- CLM-349-035 approved for course 8-11: Another familiar voice asks for the photo.
+- CLM-349-035 approved for course 8-11: Put the camera down while you check.
+- CLM-349-035 approved for course 8-11: Who could you ring?
+- CLM-349-035 approved for course 8-11: Which number should your grown-up use to ask Kit about the voucher?
+- CLM-349-035 approved for course 8-11: Kit · 07700 900412
+- CLM-349-035 approved for course 8-11: The caller asks for the picture again.
+- CLM-349-035 approved for course 8-11: Hang up and find Kit in the contacts.
+- CLM-349-035 approved for course 8-11: Kit · 07700 900411
+- CLM-349-035 approved for course 8-11: Kit answers, “I bought the fabric yesterday. I didn't ask for a photo.” Your grown-up keeps the voucher private.
+- CLM-349-035 approved for course 8-11: Kit picks up at the other end.
+- CLM-349-035 approved for course 8-11: You ask about the fabric.
+- CLM-349-035 approved for course 8-11: Costume shop · 01632 960043
+- CLM-349-035 approved for course 8-11: The shop can tell you about the voucher, but only Kit knows whether Kit sent the note. Which number would reach Kit?
+- CLM-349-035 approved for course 8-11: The shop confirms the voucher is valid.
+- CLM-349-035 approved for course 8-11: You still don’t know who sent the note.
+- CLM-349-035 approved for course 8-11, adults: Use your notes if you want. Teach your grown-up the four things to look out for, and the one thing we do. Your grown-up asks one question.
+- CLM-349-035 approved for course 8-11, adults: Grown-up, ask: "What would you do if I got a message like that?" Give your child time. A pause is fine.
+- CLM-349-035 approved for course 8-11, adults: Finish this plan. Say it, point, write or pass: "If a message asks for money, a code or a password, then I ..." Your grown-up says it back.
+- CLM-349-035 approved for course 8-11: Example: "If a message asks for money, a code or a password, then I leave it alone and tell a grown-up. We call back on a number we already have."
+- CLM-349-036 approved for course 8-11: Four things to look out for
+- CLM-349-036 approved for course 8-11: Unknown number

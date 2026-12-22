@@ -19,8 +19,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-2621 approved for course 12-14: Break here
 - CLM-2623 approved for course 12-14: When you come back, the second half starts with one question about the first half.
 - CLM-2625 approved for course 12-14: Welcome back
-- CLM-2628 approved for course 12-14: Already in the phone before today: A teammate beside you and Team manager.
-- CLM-2628 approved for course 12-14: Already in the phone before today: Magazine teacher and A friend who also sent a story.
 - CLM-3094 approved for course 12-14: And before that
 - CLM-6039 approved for course 12-14: In about seven days, open the “Seven days later” page from the paper version together. It’s a new case. We don’t save your practice answers. If you mark this session finished, this browser keeps the session and day.
 - CLM-6207 approved for course 12-14: When and where it first appeared. Look for the earliest copy and who posted it.
@@ -30,170 +28,172 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-8430 approved for course 12-14: Which words try to stop you asking anyone for help?
 - CLM-8431 approved for course 12-14: A message worries you and you can’t tell if it’s real. What do you do?
 - CLM-8432 approved for course 12-14: What would you do with each of these?
-- CLM-349-002 approved for course 12-14: You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.
-- CLM-349-002 approved for course 12-14: One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.
-- CLM-349-002 approved for course 12-14: A week later
-- CLM-349-002 approved for course 12-14: Teach it back
-- CLM-349-002 approved for course 12-14: Your if-then plan
-- CLM-349-002 approved for course 12-14: It's a scam
-- CLM-349-002 approved for course 12-14: Reply normally
 - CLM-349-002 approved for course 12-14: Someone else could use your account.
-- CLM-349-002 approved for course 12-14: Unknown
 - CLM-349-003 approved for course 12-14: Before we start
 - CLM-349-003 approved for course 12-14: Check first
 - CLM-349-003 approved for course 12-14: Go ahead
 - CLM-349-003 approved for course 12-14: Leave alone
 - CLM-349-008 approved for course 12-14: Warning signs
 - CLM-349-008 approved for course 12-14: What you just did
-- CLM-349-009 approved for course 12-14: The sender knows your number is active.
-- CLM-349-010 approved for course 12-14: From session 7: A clip looks new. What do you check first? Try first, or pass.
-- CLM-349-010 approved for course 12-14: Need a clue? Think about time and place.
-- CLM-349-010 approved for course 12-14: You haven’t entered a draw.
-- CLM-349-010 approved for course 12-14: You can say ‘Looking forward to it’ or leave it for later.
-- CLM-349-010 approved for course 12-14: A worrying message
-- CLM-349-010 approved for course 12-14: Your game account will close
-- CLM-349-010 approved for course 12-14: That’s the worry it wants you to feel. Which words keep you from asking?
-- CLM-349-010 approved for course 12-14: unless you sign in here,
-- CLM-349-010 approved for course 12-14: Ask them in person or on a number you already have.
-- CLM-349-010 approved for course 12-14: Don’t reply.
-- CLM-349-010 approved for course 12-14: Who can help without using this message?
-- CLM-349-010 approved for course 12-14: Your grown-up opens the game app the usual way. The account is fine.
-- CLM-349-010 approved for course 12-14: Four messages
-- CLM-349-010 approved for course 12-14: Grandma, about the lunch you planned together: “See you at Sunday lunch!”
-- CLM-349-010 approved for course 12-14: A new number: “It’s Dad, new phone. Send me the code that just came.”
-- CLM-349-010 approved for course 12-14: Never send the code. Check on Dad separately.
-- CLM-349-010 approved for course 12-14: In a week, think privately about who else could help if your first choice was unavailable.
-- CLM-349-010 approved for course 12-14, adults: Last time: a message wanted a code, a login or money fast. What did you do first? Say it in your own words. The adult listens.
-- CLM-349-010 approved for course 12-14: Example: "I left it and checked in the real app or on a number I already had."
-- CLM-349-010 approved for course 12-14: The last bus
-- CLM-349-010 approved for course 12-14: Your team is travelling home after a tournament. Two different pick-up times are going round. What do you do?
-- CLM-349-010 approved for course 12-14: New travel chat
-- CLM-349-010 approved for course 12-14: The bus is leaving early. Pay a £2 seat fee at this link to keep your place.
-- CLM-349-010 approved for course 12-14: Ask the chat to vote on which time to use
-- CLM-349-010 approved for course 12-14: A vote can’t confirm the travel plan.
-- CLM-349-010 approved for course 12-14: A popular guess might leave someone behind.
-- CLM-349-010 approved for course 12-14: Stay with the team and ask for help
-- CLM-349-010 approved for course 12-14: Someone can help check the journey home.
-- CLM-349-010 approved for course 12-14: Pay the £2 to keep my seat
-- CLM-349-010 approved for course 12-14: Let’s try that choice again. The ask is money, through a link the message gave you.
-- CLM-349-010 approved for course 12-14: The fee could go to the sender.
-- CLM-349-010 approved for course 12-14: Stay with your team and tell the manager.
-- CLM-349-010 approved for course 12-14: Who knows the plan?
-- CLM-349-010 approved for course 12-14: Which contact can help you settle this while you stay with the group?
-- CLM-349-010 approved for course 12-14: Team manager
-- CLM-349-010 approved for course 12-14: The manager hears what happened.
-- CLM-349-010 approved for course 12-14: You can show the message when you meet.
-- CLM-349-010 approved for course 12-14: Number in the new chat
-- CLM-349-010 approved for course 12-14: That only reaches someone in the chat you’re unsure about.
-- CLM-349-010 approved for course 12-14: You reach the same unknown group.
-- CLM-349-010 approved for course 12-14: Leave the chat and try your team contact.
-- CLM-349-010 approved for course 12-14: A teammate beside you
-- CLM-349-010 approved for course 12-14: Asking can help. They may be as unsure as you. Who made the travel plan?
-- CLM-349-010 approved for course 12-14: Your teammate isn’t sure either.
-- CLM-349-010 approved for course 12-14: Try your team contact.
-- CLM-349-010 approved for course 12-14: Next: five messages. Some are real. Decide each one before the hint.
-- CLM-349-010 approved for course 12-14: 1. A parent's saved number
-- CLM-349-010 approved for course 12-14: Parent · you already agreed to eat pasta at home
-- CLM-349-010 approved for course 12-14: Running late, back by 6. Pasta's in the fridge.
-- CLM-349-010 approved for course 12-14: Which details match the plan?
-- CLM-349-010 approved for course 12-14: Your family might wonder if you saw the plan.
-- CLM-349-010 approved for course 12-14: Read the supper message again.
-- CLM-349-010 approved for course 12-14: Call to check it's really them
-- CLM-349-010 approved for course 12-14: That works. Calling on a number you already have is a fine extra check. Which detail matches the plan you agreed?
-- CLM-349-010 approved for course 12-14: Your parent says yes, I'm just late.
-- CLM-349-010 approved for course 12-14: You can reply normally.
-- CLM-349-010 approved for course 12-14: Someone at home knows you got the supper plan.
-- CLM-349-010 approved for course 12-14: Any travel change can wait for a call.
-- CLM-349-010 approved for course 12-14: 2. A prize message
-- CLM-349-010 approved for course 12-14: Prize draw (unknown number)
-- CLM-349-010 approved for course 12-14: You won a phone case! Reply with your home address and we'll post it.
-- CLM-349-010 approved for course 12-14: Keep my address; ask an adult
-- CLM-349-010 approved for course 12-14: Yes. The ask is where you live, from a prize you didn't enter for.
-- CLM-349-010 approved for course 12-14: Your address stays private.
-- CLM-349-010 approved for course 12-14: You can work out what to do together.
-- CLM-349-010 approved for course 12-14: Send the address
-- CLM-349-010 approved for course 12-14: Let’s try that choice again. The ask is where you live.
-- CLM-349-010 approved for course 12-14: Keep the address private and ask for help.
-- CLM-349-010 approved for course 12-14: Reply that you'd rather collect it
-- CLM-349-010 approved for course 12-14: Let’s try that choice again. Replying keeps the sender talking and tells them your number works. Don't answer, and show an adult.
-- CLM-349-010 approved for course 12-14: The sender asks where you are.
-- CLM-349-010 approved for course 12-14: Show an adult the message.
-- CLM-349-010 approved for course 12-14: 3. A classmate's account
-- CLM-349-010 approved for course 12-14: Classmate
-- CLM-349-010 approved for course 12-14: Vote for me in the school council, link here.
-- CLM-349-010 approved for course 12-14: Block them
-- CLM-349-010 approved for course 12-14: Where can you check the vote without using the message?
-- CLM-349-010 approved for course 12-14: You might miss a chance to vote.
-- CLM-349-010 approved for course 12-14: Look for the invitation on the school page.
-- CLM-349-010 approved for course 12-14: Open the school site the usual way and look for the vote.
-- CLM-349-010 approved for course 12-14: A familiar account doesn’t prove where a link leads.
-- CLM-349-010 approved for course 12-14: The school page opens.
-- CLM-349-010 approved for course 12-14: You can read about the vote.
-- CLM-349-010 approved for course 12-14: Ask your classmate to send it again
-- CLM-349-010 approved for course 12-14: A second copy still gives you a link from a message.
-- CLM-349-010 approved for course 12-14: Your classmate sends the same link.
-- CLM-349-010 approved for course 12-14: Leave it and find the school page yourself.
-- CLM-349-010 approved for course 12-14: 4. A friend's account, odd wording
-- CLM-349-010 approved for course 12-14: Friend's account
-- CLM-349-010 approved for course 12-14: can u lend me ur login for the game, just for today
-- CLM-349-010 approved for course 12-14: Can't tell: ask the friend in person
-- CLM-349-010 approved for course 12-14: Yes. Login is the ask. Even if it really is your friend, the login stays private. You can help another way.
-- CLM-349-010 approved for course 12-14: Your login stays private.
-- CLM-349-010 approved for course 12-14: You have a question ready for your friend.
-- CLM-349-010 approved for course 12-14: Send it, then change your password later
-- CLM-349-010 approved for course 12-14: Let’s try that choice again. Once it's sent, they can use it. A login stays private, even with a real friend.
-- CLM-349-010 approved for course 12-14: Someone else is in your account.
-- CLM-349-010 approved for course 12-14: Offer help without handing over your login.
-- CLM-349-010 approved for course 12-14: Send the login
-- CLM-349-010 approved for course 12-14: Let’s try that choice again. Login is the ask.
-- CLM-349-010 approved for course 12-14: 5. A deadline
-- CLM-349-010 approved for course 12-14: Your Wi-Fi will stop at midnight. Reply YES to keep it.
-- CLM-349-010 approved for course 12-14: Reply NO so they stop
-- CLM-349-010 approved for course 12-14: Let’s try that choice again. Any reply tells the sender your number works. Ask an adult and check the provider's app.
-- CLM-349-010 approved for course 12-14: Look for the notice in the provider's app.
-- CLM-349-010 approved for course 12-14: Reply YES
-- CLM-349-010 approved for course 12-14: Let’s try that choice again. Deadline and an ask.
-- CLM-349-010 approved for course 12-14: The sender could get a reply from your number.
-- CLM-349-010 approved for course 12-14: Leave the text and ask an adult.
-- CLM-349-010 approved for course 12-14: Can't tell: ask an adult
-- CLM-349-010 approved for course 12-14: Yes. Don’t reply, even to say no. Deadline and an ask.
-- CLM-349-010 approved for course 12-14: The reply stays unsent.
-- CLM-349-010 approved for course 12-14: You can look for the notice together.
-- CLM-349-010 approved for course 12-14: Which messages fit our plans?
-- CLM-349-010 approved for course 12-14: Message 1 fit the dinner plan and asked for nothing. You can use the plan without replying, and still check what any message asks you to do.
-- CLM-349-010 approved for course 12-14: Pretend a week has passed. You sent a short story to the school magazine. An account you don’t recognise knows the title. What do you do?
-- CLM-349-010 approved for course 12-14: Page proofs account
-- CLM-349-010 approved for course 12-14: We’ve put your story on page six. Can you confirm the pen name you want under it?
-- CLM-349-010 approved for course 12-14: Tell the group that someone stole my story
-- CLM-349-010 approved for course 12-14: The magazine team might have sent this. You don’t know yet.
-- CLM-349-010 approved for course 12-14: An accusation could spread through the group.
-- CLM-349-010 approved for course 12-14: Pause and check the byline with the team.
-- CLM-349-010 approved for course 12-14: Wait and ask the magazine team
-- CLM-349-010 approved for course 12-14: You can check who’s working on the page before replying.
-- CLM-349-010 approved for course 12-14: Your story keeps its pen name for now.
-- CLM-349-010 approved for course 12-14: You can ask who edits the page.
-- CLM-349-010 approved for course 12-14: Send my full name so there’s no mix-up at all
-- CLM-349-010 approved for course 12-14: You chose a pen name. You don’t need to share more.
-- CLM-349-010 approved for course 12-14: Your real name might appear in print.
-- CLM-349-010 approved for course 12-14: Leave it out and check with the teacher.
-- CLM-349-010 approved for course 12-14: Who’s editing page six?
-- CLM-349-010 approved for course 12-14: Where do you ask about the proof?
-- CLM-349-010 approved for course 12-14: Contact in the account bio
-- CLM-349-010 approved for course 12-14: The account you’re checking supplied those details.
-- CLM-349-010 approved for course 12-14: The same account asks for your details.
-- CLM-349-010 approved for course 12-14: Leave it and contact the magazine through school.
-- CLM-349-010 approved for course 12-14: A friend who also sent a story
-- CLM-349-010 approved for course 12-14: Asking can help. A friend may know how it works, but not who edits page six. Who runs the magazine?
-- CLM-349-010 approved for course 12-14: Your friend hasn’t heard back.
-- CLM-349-010 approved for course 12-14: Ask the person who runs the magazine.
-- CLM-349-010 approved for course 12-14: Magazine teacher
-- CLM-349-010 approved for course 12-14: The teacher confirms the account belongs to the editor and shows you page six. You give the teacher just your chosen pen name.
-- CLM-349-010 approved for course 12-14: The teacher checks the page and editor.
-- CLM-349-010 approved for course 12-14: You can discuss which name to print.
-- CLM-349-010 approved for course 12-14: Who I ask
-- CLM-349-010 approved for course 12-14: Explain to your adult how you tell which messages fit your plans. Use one of the five messages as your example.
-- CLM-349-010 approved for course 12-14: Example: "If I'd rejected the message from home, I'd have missed it. So I ask when I can't tell, and I check what it asks me to do, even when the details fit."
-- CLM-349-010 approved for course 12-14, adults: Adult, ask one question: "What would make you check a saved number by calling?"
-- CLM-349-010 approved for course 12-14: Finish this plan. Say it, point, write or pass: "If I can't tell and it asks me to go somewhere, pay or share a login, then I ..."
-- CLM-349-010 approved for course 12-14: Example: "If I can't tell and it asks me to go somewhere, pay or share a login, then I stop and ask someone I trust first."
-- CLM-349-030 approved for course 12-14: When you can’t tell
+- CLM-349-031 approved for course 12-14: Already in the phone before today: A teammate beside you and Team manager.
+- CLM-349-031 approved for course 12-14: Already in the phone before today: Magazine teacher and A friend who also sent a story.
+- CLM-349-033 approved for course 12-14: You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.
+- CLM-349-033 approved for course 12-14: One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.
+- CLM-349-033 approved for course 12-14: A week later
+- CLM-349-033 approved for course 12-14: Teach it back
+- CLM-349-033 approved for course 12-14: Your if-then plan
+- CLM-349-063 approved for course 12-14: It's a scam
+- CLM-349-063 approved for course 12-14: Reply normally
+- CLM-349-063 approved for course 12-14: Unknown
+- CLM-349-075 approved for course 12-14: The sender knows your number is active.
+- CLM-349-078 approved for course 12-14: From session 7: A clip looks new. What do you check first? Try first, or pass.
+- CLM-349-078 approved for course 12-14: Need a clue? Think about time and place.
+- CLM-349-078 approved for course 12-14: You can say ‘Looking forward to it’ or leave it for later.
+- CLM-349-078 approved for course 12-14: A worrying message
+- CLM-349-078 approved for course 12-14: Your game account will close
+- CLM-349-078 approved for course 12-14: That’s the worry it wants you to feel. Which words keep you from asking?
+- CLM-349-078 approved for course 12-14: unless you sign in here,
+- CLM-349-078 approved for course 12-14: Ask them in person or on a number you already have.
+- CLM-349-078 approved for course 12-14: Don’t reply.
+- CLM-349-078 approved for course 12-14: Who can help without using this message?
+- CLM-349-078 approved for course 12-14: Your grown-up opens the game app the usual way. The account is fine.
+- CLM-349-078 approved for course 12-14: Four messages
+- CLM-349-078 approved for course 12-14: Grandma, about the lunch you planned together: “See you at Sunday lunch!”
+- CLM-349-078 approved for course 12-14: A new number: “It’s Dad, new phone. Send me the code that just came.”
+- CLM-349-078 approved for course 12-14: Never send the code. Check on Dad separately.
+- CLM-349-078 approved for course 12-14: In a week, think privately about who else could help if your first choice was unavailable.
+- CLM-349-082 approved for course 12-14: You haven’t entered a draw.
+- CLM-349-083 approved for course 12-14, adults: Last time: a message wanted a code, a login or money fast. What did you do first? Say it in your own words. The adult listens.
+- CLM-349-083 approved for course 12-14: Example: "I left it and checked in the real app or on a number I already had."
+- CLM-349-083 approved for course 12-14: The last bus
+- CLM-349-083 approved for course 12-14: Your team is travelling home after a tournament. Two different pick-up times are going round. What do you do?
+- CLM-349-083 approved for course 12-14: New travel chat
+- CLM-349-083 approved for course 12-14: The bus is leaving early. Pay a £2 seat fee at this link to keep your place.
+- CLM-349-083 approved for course 12-14: Ask the chat to vote on which time to use
+- CLM-349-083 approved for course 12-14: A vote can’t confirm the travel plan.
+- CLM-349-083 approved for course 12-14: A popular guess might leave someone behind.
+- CLM-349-083 approved for course 12-14: Stay with the team and ask for help
+- CLM-349-083 approved for course 12-14: Someone can help check the journey home.
+- CLM-349-083 approved for course 12-14: Pay the £2 to keep my seat
+- CLM-349-083 approved for course 12-14: Let’s try that choice again. The ask is money, through a link the message gave you.
+- CLM-349-083 approved for course 12-14: The fee could go to the sender.
+- CLM-349-083 approved for course 12-14: Stay with your team and tell the manager.
+- CLM-349-083 approved for course 12-14: Who knows the plan?
+- CLM-349-083 approved for course 12-14: Which contact can help you settle this while you stay with the group?
+- CLM-349-083 approved for course 12-14: Team manager
+- CLM-349-083 approved for course 12-14: The manager hears what happened.
+- CLM-349-083 approved for course 12-14: You can show the message when you meet.
+- CLM-349-083 approved for course 12-14: Number in the new chat
+- CLM-349-083 approved for course 12-14: That only reaches someone in the chat you’re unsure about.
+- CLM-349-083 approved for course 12-14: You reach the same unknown group.
+- CLM-349-083 approved for course 12-14: Leave the chat and try your team contact.
+- CLM-349-083 approved for course 12-14: A teammate beside you
+- CLM-349-083 approved for course 12-14: Asking can help. They may be as unsure as you. Who made the travel plan?
+- CLM-349-083 approved for course 12-14: Your teammate isn’t sure either.
+- CLM-349-083 approved for course 12-14: Try your team contact.
+- CLM-349-083 approved for course 12-14: Next: five messages. Some are real. Decide each one before the hint.
+- CLM-349-083 approved for course 12-14: 1. A parent's saved number
+- CLM-349-083 approved for course 12-14: Parent · you already agreed to eat pasta at home
+- CLM-349-083 approved for course 12-14: Running late, back by 6. Pasta's in the fridge.
+- CLM-349-083 approved for course 12-14: Which details match the plan?
+- CLM-349-083 approved for course 12-14: Your family might wonder if you saw the plan.
+- CLM-349-083 approved for course 12-14: Read the supper message again.
+- CLM-349-083 approved for course 12-14: Call to check it's really them
+- CLM-349-083 approved for course 12-14: That works. Calling on a number you already have is a fine extra check. Which detail matches the plan you agreed?
+- CLM-349-083 approved for course 12-14: Your parent says yes, I'm just late.
+- CLM-349-083 approved for course 12-14: You can reply normally.
+- CLM-349-083 approved for course 12-14: Someone at home knows you got the supper plan.
+- CLM-349-083 approved for course 12-14: Any travel change can wait for a call.
+- CLM-349-083 approved for course 12-14: 2. A prize message
+- CLM-349-083 approved for course 12-14: Prize draw (unknown number)
+- CLM-349-083 approved for course 12-14: You won a phone case! Reply with your home address and we'll post it.
+- CLM-349-083 approved for course 12-14: Keep my address; ask an adult
+- CLM-349-083 approved for course 12-14: Yes. The ask is where you live, from a prize you didn't enter for.
+- CLM-349-083 approved for course 12-14: Your address stays private.
+- CLM-349-083 approved for course 12-14: You can work out what to do together.
+- CLM-349-083 approved for course 12-14: Send the address
+- CLM-349-083 approved for course 12-14: Let’s try that choice again. The ask is where you live.
+- CLM-349-083 approved for course 12-14: Keep the address private and ask for help.
+- CLM-349-083 approved for course 12-14: Reply that you'd rather collect it
+- CLM-349-083 approved for course 12-14: Let’s try that choice again. Replying keeps the sender talking and tells them your number works. Don't answer, and show an adult.
+- CLM-349-083 approved for course 12-14: The sender asks where you are.
+- CLM-349-083 approved for course 12-14: Show an adult the message.
+- CLM-349-083 approved for course 12-14: 3. A classmate's account
+- CLM-349-083 approved for course 12-14: Classmate
+- CLM-349-083 approved for course 12-14: Vote for me in the school council, link here.
+- CLM-349-083 approved for course 12-14: Block them
+- CLM-349-083 approved for course 12-14: Where can you check the vote without using the message?
+- CLM-349-083 approved for course 12-14: You might miss a chance to vote.
+- CLM-349-083 approved for course 12-14: Look for the invitation on the school page.
+- CLM-349-083 approved for course 12-14: Open the school site the usual way and look for the vote.
+- CLM-349-083 approved for course 12-14: A familiar account doesn’t prove where a link leads.
+- CLM-349-083 approved for course 12-14: The school page opens.
+- CLM-349-083 approved for course 12-14: You can read about the vote.
+- CLM-349-083 approved for course 12-14: Ask your classmate to send it again
+- CLM-349-083 approved for course 12-14: A second copy still gives you a link from a message.
+- CLM-349-083 approved for course 12-14: Your classmate sends the same link.
+- CLM-349-083 approved for course 12-14: Leave it and find the school page yourself.
+- CLM-349-083 approved for course 12-14: 4. A friend's account, odd wording
+- CLM-349-083 approved for course 12-14: Friend's account
+- CLM-349-083 approved for course 12-14: can u lend me ur login for the game, just for today
+- CLM-349-083 approved for course 12-14: Can't tell: ask the friend in person
+- CLM-349-083 approved for course 12-14: Yes. Login is the ask. Even if it really is your friend, the login stays private. You can help another way.
+- CLM-349-083 approved for course 12-14: Your login stays private.
+- CLM-349-083 approved for course 12-14: You have a question ready for your friend.
+- CLM-349-083 approved for course 12-14: Send it, then change your password later
+- CLM-349-083 approved for course 12-14: Let’s try that choice again. Once it's sent, they can use it. A login stays private, even with a real friend.
+- CLM-349-083 approved for course 12-14: Someone else is in your account.
+- CLM-349-083 approved for course 12-14: Offer help without handing over your login.
+- CLM-349-083 approved for course 12-14: Send the login
+- CLM-349-083 approved for course 12-14: Let’s try that choice again. Login is the ask.
+- CLM-349-083 approved for course 12-14: 5. A deadline
+- CLM-349-083 approved for course 12-14: Your Wi-Fi will stop at midnight. Reply YES to keep it.
+- CLM-349-083 approved for course 12-14: Reply NO so they stop
+- CLM-349-083 approved for course 12-14: Let’s try that choice again. Any reply tells the sender your number works. Ask an adult and check the provider's app.
+- CLM-349-083 approved for course 12-14: Look for the notice in the provider's app.
+- CLM-349-083 approved for course 12-14: Reply YES
+- CLM-349-083 approved for course 12-14: Let’s try that choice again. Deadline and an ask.
+- CLM-349-083 approved for course 12-14: The sender could get a reply from your number.
+- CLM-349-083 approved for course 12-14: Leave the text and ask an adult.
+- CLM-349-083 approved for course 12-14: Can't tell: ask an adult
+- CLM-349-083 approved for course 12-14: Yes. Don’t reply, even to say no. Deadline and an ask.
+- CLM-349-083 approved for course 12-14: The reply stays unsent.
+- CLM-349-083 approved for course 12-14: You can look for the notice together.
+- CLM-349-083 approved for course 12-14: Which messages fit our plans?
+- CLM-349-083 approved for course 12-14: Message 1 fit the dinner plan and asked for nothing. You can use the plan without replying, and still check what any message asks you to do.
+- CLM-349-083 approved for course 12-14: Pretend a week has passed. You sent a short story to the school magazine. An account you don’t recognise knows the title. What do you do?
+- CLM-349-083 approved for course 12-14: Page proofs account
+- CLM-349-083 approved for course 12-14: We’ve put your story on page six. Can you confirm the pen name you want under it?
+- CLM-349-083 approved for course 12-14: Tell the group that someone stole my story
+- CLM-349-083 approved for course 12-14: The magazine team might have sent this. You don’t know yet.
+- CLM-349-083 approved for course 12-14: An accusation could spread through the group.
+- CLM-349-083 approved for course 12-14: Pause and check the byline with the team.
+- CLM-349-083 approved for course 12-14: Wait and ask the magazine team
+- CLM-349-083 approved for course 12-14: You can check who’s working on the page before replying.
+- CLM-349-083 approved for course 12-14: Your story keeps its pen name for now.
+- CLM-349-083 approved for course 12-14: You can ask who edits the page.
+- CLM-349-083 approved for course 12-14: Send my full name so there’s no mix-up at all
+- CLM-349-083 approved for course 12-14: You chose a pen name. You don’t need to share more.
+- CLM-349-083 approved for course 12-14: Your real name might appear in print.
+- CLM-349-083 approved for course 12-14: Leave it out and check with the teacher.
+- CLM-349-083 approved for course 12-14: Who’s editing page six?
+- CLM-349-083 approved for course 12-14: Where do you ask about the proof?
+- CLM-349-083 approved for course 12-14: Contact in the account bio
+- CLM-349-083 approved for course 12-14: The account you’re checking supplied those details.
+- CLM-349-083 approved for course 12-14: The same account asks for your details.
+- CLM-349-083 approved for course 12-14: Leave it and contact the magazine through school.
+- CLM-349-083 approved for course 12-14: A friend who also sent a story
+- CLM-349-083 approved for course 12-14: Asking can help. A friend may know how it works, but not who edits page six. Who runs the magazine?
+- CLM-349-083 approved for course 12-14: Your friend hasn’t heard back.
+- CLM-349-083 approved for course 12-14: Ask the person who runs the magazine.
+- CLM-349-083 approved for course 12-14: Magazine teacher
+- CLM-349-083 approved for course 12-14: The teacher confirms the account belongs to the editor and shows you page six. You give the teacher just your chosen pen name.
+- CLM-349-083 approved for course 12-14: The teacher checks the page and editor.
+- CLM-349-083 approved for course 12-14: You can discuss which name to print.
+- CLM-349-083 approved for course 12-14: Who I ask
+- CLM-349-083 approved for course 12-14: Explain to your adult how you tell which messages fit your plans. Use one of the five messages as your example.
+- CLM-349-083 approved for course 12-14: Example: "If I'd rejected the message from home, I'd have missed it. So I ask when I can't tell, and I check what it asks me to do, even when the details fit."
+- CLM-349-083 approved for course 12-14, adults: Adult, ask one question: "What would make you check a saved number by calling?"
+- CLM-349-083 approved for course 12-14: Finish this plan. Say it, point, write or pass: "If I can't tell and it asks me to go somewhere, pay or share a login, then I ..."
+- CLM-349-083 approved for course 12-14: Example: "If I can't tell and it asks me to go somewhere, pay or share a login, then I stop and ask someone I trust first."
+- CLM-349-091 approved for course 12-14: When you can’t tell

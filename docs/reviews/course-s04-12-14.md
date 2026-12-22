@@ -15,174 +15,174 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-2621 approved for course 12-14: Break here
 - CLM-2623 approved for course 12-14: When you come back, the second half starts with one question about the first half.
 - CLM-2625 approved for course 12-14: Welcome back
-- CLM-2628 approved for course 12-14: Already in the phone before today: Team scorekeeper and Team captain I know from school.
-- CLM-2628 approved for course 12-14: Already in the phone before today: Auntie Rae and Treasure hunt guest. Auntie Rae is hiding the prize.
 - CLM-3027 approved for course 12-14: Maker check: on paper, hide the made-up school name ‘Moon School’ in a pretend prompt. Point to it and replace it with a blank. Leave everyone’s real details out.
 - CLM-3094 approved for course 12-14: And before that
 - CLM-6039 approved for course 12-14: In about seven days, open the “Seven days later” page from the paper version together. It’s a new case. We don’t save your practice answers. If you mark this session finished, this browser keeps the session and day.
 - CLM-6139 approved for course 12-14: Find the page. Which words support the fact? Who wrote it and how do they know? Leave it out if you can’t check.
 - CLM-8423 approved for course 12-14: Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. Three things pop up. What would you do with each one?
 - CLM-8440 approved for course 12-14: You and your adult have a revision tool allowed for your age and task. Choose the shortest useful prompt for a French food quiz.
-- CLM-349-002 approved for course 12-14: You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.
-- CLM-349-002 approved for course 12-14: One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.
-- CLM-349-002 approved for course 12-14: A week later
-- CLM-349-002 approved for course 12-14: Teach it back
-- CLM-349-002 approved for course 12-14: Fresh case
 - CLM-349-003 approved for course 12-14: Check first
 - CLM-349-003 approved for course 12-14: Go ahead
 - CLM-349-003 approved for course 12-14: Leave alone
-- CLM-349-005 approved for course 12-14: Last time
-- CLM-349-005 approved for course 12-14: From session 2: A chatbot gives you a fact and names a book. What do you do before you use the fact? Try first, or pass.
-- CLM-349-005 approved for course 12-14: Need a clue? Who wrote the book?
-- CLM-349-005 approved for course 12-14: You hear a second opinion.
-- CLM-349-005 approved for course 12-14: Check with the person responsible.
-- CLM-349-005 approved for course 12-14: For this practice task your teacher and adult have agreed a tool for your age. Use made-up details.
-- CLM-349-005 approved for course 12-14: The quiz app
-- CLM-349-005 approved for course 12-14: Make your own quiz! Choose a colour for your quiz. Type your home address to start.
-- CLM-349-005 approved for course 12-14: Make your own quiz!
-- CLM-349-005 approved for course 12-14: That tells you what the app does. Which words ask for something about you?
-- CLM-349-005 approved for course 12-14: Choose a colour for your quiz.
-- CLM-349-005 approved for course 12-14: A colour says nothing about you. Which words do?
-- CLM-349-005 approved for course 12-14: Type your home address to start.
-- CLM-349-005 approved for course 12-14: A story app wants your photo
-- CLM-349-005 approved for course 12-14: Use a drawing or a made-up character instead.
-- CLM-349-005 approved for course 12-14: Stop before you upload anything.
-- CLM-349-005 approved for course 12-14: What does the character really need?
-- CLM-349-005 approved for course 12-14: A drawing can make a great character and keeps your face off the app. Check it doesn’t show your name, school badge or street.
-- CLM-349-005 approved for course 12-14: Before you type
-- CLM-349-005 approved for course 12-14: The chatbot asks for your full name and school “so it can help you better”.
-- CLM-349-005 approved for course 12-14: It doesn’t need them. Leave them out, or stop and tell an adult. You can always skip the tool and ask a person instead.
-- CLM-349-005 approved for course 12-14: An avatar app asks to use your camera.
-- CLM-349-005 approved for course 12-14: Last time an answer named a source. What did you do next? Why?
-- CLM-349-005 approved for course 12-14: Example: "I opened the source and read the part that matters. A link on its own isn't proof."
-- CLM-349-005 approved for course 12-14: The team stickers
-- CLM-349-005 approved for course 12-14: Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. You’ve been asked to design stickers for your gaming team. What do you give the drawing tool?
-- CLM-349-005 approved for course 12-14: AI sticker studio
-- CLM-349-005 approved for course 12-14: Paste your team chat here and I’ll turn your best in-jokes into stickers.
-- CLM-349-005 approved for course 12-14: Paste just the funniest messages
-- CLM-349-005 approved for course 12-14: A joke can still give away something private about a teammate.
-- CLM-349-005 approved for course 12-14: A private joke could leave the team.
-- CLM-349-005 approved for course 12-14: Close the chat and sketch the joke instead.
-- CLM-349-005 approved for course 12-14: Keep the chat out and sketch an idea
-- CLM-349-005 approved for course 12-14: You can make something the team recognises without sharing anyone’s words.
-- CLM-349-005 approved for course 12-14: The messages stay in the chat.
-- CLM-349-005 approved for course 12-14: Your first sketch starts on paper.
-- CLM-349-005 approved for course 12-14: Remove the usernames and paste the chat
-- CLM-349-005 approved for course 12-14: People can give away names and places inside messages too.
-- CLM-349-005 approved for course 12-14: Someone might recognise the story anyway.
-- CLM-349-005 approved for course 12-14: Leave out the whole conversation.
-- CLM-349-005 approved for course 12-14: What’s the brief?
-- CLM-349-005 approved for course 12-14: Who do you ask about the sticker design?
-- CLM-349-005 approved for course 12-14: Team captain I know from school
-- CLM-349-005 approved for course 12-14: The captain says, “We just need our purple penguin doing a victory dance.” You can draw that without using the chat.
-- CLM-349-005 approved for course 12-14: The captain has an idea for a mascot.
-- CLM-349-005 approved for course 12-14: You can sketch it without quoting anyone.
-- CLM-349-005 approved for course 12-14: Sticker studio help line
-- CLM-349-005 approved for course 12-14: The tool can explain what it accepts. Who knows what your team asked for?
-- CLM-349-005 approved for course 12-14: The studio asks for messages again.
-- CLM-349-005 approved for course 12-14: Ask someone on the team instead.
-- CLM-349-005 approved for course 12-14: Team scorekeeper
-- CLM-349-005 approved for course 12-14: 1. A screenshot of the group chat
-- CLM-349-005 approved for course 12-14: We’re pretending. You want to ask a chatbot: "Is my friend annoyed with me?" and paste a screenshot of the group chat.
-- CLM-349-005 approved for course 12-14: Send it
-- CLM-349-005 approved for course 12-14: Let’s try that choice again. It shares other people's names and messages without asking them.
-- CLM-349-005 approved for course 12-14: Your friend’s words would go into the tool.
-- CLM-349-005 approved for course 12-14: Change it first
-- CLM-349-005 approved for course 12-14: Yes. If the tool is right for your age and allowed, ask "How do I ask a friend if they're upset with me?" instead. Or ask a person you trust.
-- CLM-349-005 approved for course 12-14: The chat stays between friends.
-- CLM-349-005 approved for course 12-14: You can ask how to start a conversation.
-- CLM-349-005 approved for course 12-14: Don't send anything
-- CLM-349-005 approved for course 12-14: Your friends’ messages stay private.
-- CLM-349-005 approved for course 12-14: You can still talk the worry through with someone.
-- CLM-349-005 approved for course 12-14: 2. A complaint about a teacher
-- CLM-349-005 approved for course 12-14: What you'd type
-- CLM-349-005 approved for course 12-14: I'm 13, I go to [school], my PE teacher is [name], write a complaint about him.
-- CLM-349-005 approved for course 12-14: Take out the school but keep the teacher's name
-- CLM-349-005 approved for course 12-14: The tool gets a named person and your age.
-- CLM-349-005 approved for course 12-14: Details could go to a tool while the worry remains.
-- CLM-349-005 approved for course 12-14: Skip the chatbot and tell an adult I trust
-- CLM-349-005 approved for course 12-14: You don’t send the complaint.
-- CLM-349-005 approved for course 12-14: An adult you choose can listen to the full story.
-- CLM-349-005 approved for course 12-14: 3. A selfie in school uniform
-- CLM-349-005 approved for course 12-14: What you'd upload
-- CLM-349-005 approved for course 12-14: A selfie in school uniform, with "make this look like an anime character".
-- CLM-349-005 approved for course 12-14: Skip the photo and describe a made-up character
-- CLM-349-005 approved for course 12-14: Yes. For example "a girl with curly hair and a green hoodie", with no photo at all.
-- CLM-349-005 approved for course 12-14: The uniform stays out of the picture.
-- CLM-349-005 approved for course 12-14: You choose a new look from scratch.
-- CLM-349-005 approved for course 12-14: Upload it
-- CLM-349-005 approved for course 12-14: Let’s try that choice again. A face and a uniform could help someone recognise you or your school.
-- CLM-349-005 approved for course 12-14: The picture could link your face to your school.
-- CLM-349-005 approved for course 12-14: Put it aside and invent a character.
-- CLM-349-005 approved for course 12-14: Crop out the badge, then upload it
-- CLM-349-005 approved for course 12-14: Your face is still in it. A face can say who you are. Describe a character instead.
-- CLM-349-005 approved for course 12-14: Your face goes to the tool.
-- CLM-349-005 approved for course 12-14: Make up a character with words only.
-- CLM-349-005 approved for course 12-14: 4. Homework help
-- CLM-349-005 approved for course 12-14: Explain photosynthesis in simple words.
-- CLM-349-005 approved for course 12-14: Add your name and class so it fits you
-- CLM-349-005 approved for course 12-14: It doesn't need to know who you are to explain photosynthesis. The question alone is enough.
-- CLM-349-005 approved for course 12-14: Your name and class go into the chat.
-- CLM-349-005 approved for course 12-14: Send just the science question.
-- CLM-349-005 approved for course 12-14: Yes. Nothing personal. That's a good use.
-- CLM-349-005 approved for course 12-14: The explanation starts with the question alone.
-- CLM-349-005 approved for course 12-14: Your details stay out of it.
-- CLM-349-005 approved for course 12-14: There's nothing to take out of this one.
-- CLM-349-005 approved for course 12-14: You could add details nobody needs.
-- CLM-349-005 approved for course 12-14: Try just the science question.
-- CLM-349-005 approved for course 12-14: A quiz in a game
-- CLM-349-005 approved for course 12-14: To make your avatar, tell us your full name, birthday and school.
-- CLM-349-005 approved for course 12-14: Give your first name and birthday, skip the school
-- CLM-349-005 approved for course 12-14: That's still more than an avatar needs. A nickname does the job.
-- CLM-349-005 approved for course 12-14: The game now has your first name and birthday.
-- CLM-349-005 approved for course 12-14: Use a nickname and check with an adult.
-- CLM-349-005 approved for course 12-14: Fill it in
-- CLM-349-005 approved for course 12-14: The game could link your name and school.
-- CLM-349-005 approved for course 12-14: Clear the details and check with an adult.
-- CLM-349-005 approved for course 12-14: Use a nickname, skip the rest, and check with an adult
-- CLM-349-005 approved for course 12-14: Yes. The avatar doesn't need who you are. If it’s checking your age, don’t make up a birthday: stop and ask an adult.
-- CLM-349-005 approved for course 12-14: Your nickname is ready.
-- CLM-349-005 approved for course 12-14: You can decide together whether to continue.
-- CLM-349-005 approved for course 12-14: French revision
-- CLM-349-005 approved for course 12-14: Quiz me on French food words
-- CLM-349-005 approved for course 12-14: Try bread and milk. Check your answers against le pain and le lait.
-- CLM-349-005 approved for course 12-14: You get two food questions.
-- CLM-349-005 approved for course 12-14: No school details went in.
-- CLM-349-005 approved for course 12-14: Test me on French
-- CLM-349-005 approved for course 12-14: Which topic is missing?
-- CLM-349-005 approved for course 12-14: The quiz starts with colours.
-- CLM-349-005 approved for course 12-14: Add the food topic.
-- CLM-349-005 approved for course 12-14: Use my school login to find our food list
-- CLM-349-005 approved for course 12-14: Let’s try that choice again. A login never goes into a chatbot. The quiz only needs the topic.
-- CLM-349-005 approved for course 12-14: A login could expose your work.
-- CLM-349-005 approved for course 12-14: Leave it out.
-- CLM-349-005 approved for course 12-14: Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. You’re making a treasure hunt for your cousins. How do you start?
-- CLM-349-005 approved for course 12-14: Riddle generator
-- CLM-349-005 approved for course 12-14: Leave the photos out and invent a clue
-- CLM-349-005 approved for course 12-14: You can write a puzzle without showing where you live.
-- CLM-349-005 approved for course 12-14: Your house stays out of the puzzle.
-- CLM-349-005 approved for course 12-14: You can invent a new hiding place.
-- CLM-349-005 approved for course 12-14: Send the street sign on its own
-- CLM-349-005 approved for course 12-14: That still gives away part of where you live.
-- CLM-349-005 approved for course 12-14: The sign might give away your street.
-- CLM-349-005 approved for course 12-14: Swap it for a made-up clue.
-- CLM-349-005 approved for course 12-14: Upload the photo and delete it afterwards
-- CLM-349-005 approved for course 12-14: Taking it off your phone won’t undo the upload.
-- CLM-349-005 approved for course 12-14: The photo might already have left your phone.
-- CLM-349-005 approved for course 12-14: Leave it out from the start.
-- CLM-349-005 approved for course 12-14: Where does the hunt end?
-- CLM-349-005 approved for course 12-14: Which contact can tell you what the last clue needs to point to?
-- CLM-349-005 approved for course 12-14: Treasure hunt guest
-- CLM-349-005 approved for course 12-14: Puzzle tips number on the generator
-- CLM-349-005 approved for course 12-14: That service doesn’t know the family plan.
-- CLM-349-005 approved for course 12-14: The generator asks for a picture again.
-- CLM-349-005 approved for course 12-14: Ask someone outside the tool.
-- CLM-349-005 approved for course 12-14: Auntie Rae
-- CLM-349-005 approved for course 12-14: Rae says, “I’m hiding the prize in a striped sock.” Write a riddle about a pair with one missing. No street details needed.
-- CLM-349-005 approved for course 12-14: Rae starts a riddle with you.
-- CLM-349-005 approved for course 12-14: You can finish it without any photos.
-- CLM-349-005 approved for course 12-14: Tell the adult one case from today where the AI didn't need the details. Then say your plan: "If an AI app asks me for ____, then I ____."
-- CLM-349-005 approved for course 12-14: Example: "The homework question didn't need my name or class. If an app asks for my name and school, then I use a nickname and check with an adult."
-- CLM-349-005 approved for course 12-14: Does the AI need this to help me?
-- CLM-349-005 approved for course 12-14: Usually it doesn't. Other people's names, photos and messages aren't ours to share.
-- CLM-349-005 approved for course 12-14: Add to the family's never-goes-in list: "If an AI app asks me for ____, then I ____."
+- CLM-349-031 approved for course 12-14: Already in the phone before today: Team scorekeeper and Team captain I know from school.
+- CLM-349-031 approved for course 12-14: Already in the phone before today: Auntie Rae and Treasure hunt guest. Auntie Rae is hiding the prize.
+- CLM-349-033 approved for course 12-14: You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.
+- CLM-349-033 approved for course 12-14: One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.
+- CLM-349-033 approved for course 12-14: A week later
+- CLM-349-033 approved for course 12-14: Teach it back
+- CLM-349-038 approved for course 12-14: Fresh case
+- CLM-349-048 approved for course 12-14: Last time
+- CLM-349-048 approved for course 12-14: From session 2: A chatbot gives you a fact and names a book. What do you do before you use the fact? Try first, or pass.
+- CLM-349-048 approved for course 12-14: Need a clue? Who wrote the book?
+- CLM-349-048 approved for course 12-14: You hear a second opinion.
+- CLM-349-048 approved for course 12-14: Check with the person responsible.
+- CLM-349-048 approved for course 12-14: The quiz app
+- CLM-349-048 approved for course 12-14: Make your own quiz! Choose a colour for your quiz. Type your home address to start.
+- CLM-349-048 approved for course 12-14: Make your own quiz!
+- CLM-349-048 approved for course 12-14: That tells you what the app does. Which words ask for something about you?
+- CLM-349-048 approved for course 12-14: Choose a colour for your quiz.
+- CLM-349-048 approved for course 12-14: A colour says nothing about you. Which words do?
+- CLM-349-048 approved for course 12-14: Type your home address to start.
+- CLM-349-048 approved for course 12-14: A story app wants your photo
+- CLM-349-048 approved for course 12-14: Use a drawing or a made-up character instead.
+- CLM-349-048 approved for course 12-14: Stop before you upload anything.
+- CLM-349-048 approved for course 12-14: What does the character really need?
+- CLM-349-048 approved for course 12-14: A drawing can make a great character and keeps your face off the app. Check it doesn’t show your name, school badge or street.
+- CLM-349-048 approved for course 12-14: Before you type
+- CLM-349-048 approved for course 12-14: The chatbot asks for your full name and school “so it can help you better”.
+- CLM-349-048 approved for course 12-14: It doesn’t need them. Leave them out, or stop and tell an adult. You can always skip the tool and ask a person instead.
+- CLM-349-048 approved for course 12-14: An avatar app asks to use your camera.
+- CLM-349-051 approved for course 12-14: For this practice task your teacher and adult have agreed a tool for your age. Use made-up details.
+- CLM-349-053 approved for course 12-14: Last time an answer named a source. What did you do next? Why?
+- CLM-349-053 approved for course 12-14: Example: "I opened the source and read the part that matters. A link on its own isn't proof."
+- CLM-349-053 approved for course 12-14: The team stickers
+- CLM-349-053 approved for course 12-14: Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. You’ve been asked to design stickers for your gaming team. What do you give the drawing tool?
+- CLM-349-053 approved for course 12-14: AI sticker studio
+- CLM-349-053 approved for course 12-14: Paste your team chat here and I’ll turn your best in-jokes into stickers.
+- CLM-349-053 approved for course 12-14: Paste just the funniest messages
+- CLM-349-053 approved for course 12-14: A joke can still give away something private about a teammate.
+- CLM-349-053 approved for course 12-14: A private joke could leave the team.
+- CLM-349-053 approved for course 12-14: Close the chat and sketch the joke instead.
+- CLM-349-053 approved for course 12-14: Keep the chat out and sketch an idea
+- CLM-349-053 approved for course 12-14: You can make something the team recognises without sharing anyone’s words.
+- CLM-349-053 approved for course 12-14: The messages stay in the chat.
+- CLM-349-053 approved for course 12-14: Your first sketch starts on paper.
+- CLM-349-053 approved for course 12-14: Remove the usernames and paste the chat
+- CLM-349-053 approved for course 12-14: People can give away names and places inside messages too.
+- CLM-349-053 approved for course 12-14: Someone might recognise the story anyway.
+- CLM-349-053 approved for course 12-14: Leave out the whole conversation.
+- CLM-349-053 approved for course 12-14: What’s the brief?
+- CLM-349-053 approved for course 12-14: Who do you ask about the sticker design?
+- CLM-349-053 approved for course 12-14: Team captain I know from school
+- CLM-349-053 approved for course 12-14: The captain says, “We just need our purple penguin doing a victory dance.” You can draw that without using the chat.
+- CLM-349-053 approved for course 12-14: The captain has an idea for a mascot.
+- CLM-349-053 approved for course 12-14: You can sketch it without quoting anyone.
+- CLM-349-053 approved for course 12-14: Sticker studio help line
+- CLM-349-053 approved for course 12-14: The tool can explain what it accepts. Who knows what your team asked for?
+- CLM-349-053 approved for course 12-14: The studio asks for messages again.
+- CLM-349-053 approved for course 12-14: Ask someone on the team instead.
+- CLM-349-053 approved for course 12-14: Team scorekeeper
+- CLM-349-053 approved for course 12-14: 1. A screenshot of the group chat
+- CLM-349-053 approved for course 12-14: We’re pretending. You want to ask a chatbot: "Is my friend annoyed with me?" and paste a screenshot of the group chat.
+- CLM-349-053 approved for course 12-14: Send it
+- CLM-349-053 approved for course 12-14: Let’s try that choice again. It shares other people's names and messages without asking them.
+- CLM-349-053 approved for course 12-14: Your friend’s words would go into the tool.
+- CLM-349-053 approved for course 12-14: Change it first
+- CLM-349-053 approved for course 12-14: Yes. If the tool is right for your age and allowed, ask "How do I ask a friend if they're upset with me?" instead. Or ask a person you trust.
+- CLM-349-053 approved for course 12-14: The chat stays between friends.
+- CLM-349-053 approved for course 12-14: You can ask how to start a conversation.
+- CLM-349-053 approved for course 12-14: Don't send anything
+- CLM-349-053 approved for course 12-14: Your friends’ messages stay private.
+- CLM-349-053 approved for course 12-14: You can still talk the worry through with someone.
+- CLM-349-053 approved for course 12-14: 2. A complaint about a teacher
+- CLM-349-053 approved for course 12-14: What you'd type
+- CLM-349-053 approved for course 12-14: I'm 13, I go to [school], my PE teacher is [name], write a complaint about him.
+- CLM-349-053 approved for course 12-14: Take out the school but keep the teacher's name
+- CLM-349-053 approved for course 12-14: The tool gets a named person and your age.
+- CLM-349-053 approved for course 12-14: Details could go to a tool while the worry remains.
+- CLM-349-053 approved for course 12-14: Skip the chatbot and tell an adult I trust
+- CLM-349-053 approved for course 12-14: You don’t send the complaint.
+- CLM-349-053 approved for course 12-14: An adult you choose can listen to the full story.
+- CLM-349-053 approved for course 12-14: 3. A selfie in school uniform
+- CLM-349-053 approved for course 12-14: What you'd upload
+- CLM-349-053 approved for course 12-14: A selfie in school uniform, with "make this look like an anime character".
+- CLM-349-053 approved for course 12-14: Skip the photo and describe a made-up character
+- CLM-349-053 approved for course 12-14: Yes. For example "a girl with curly hair and a green hoodie", with no photo at all.
+- CLM-349-053 approved for course 12-14: The uniform stays out of the picture.
+- CLM-349-053 approved for course 12-14: You choose a new look from scratch.
+- CLM-349-053 approved for course 12-14: Upload it
+- CLM-349-053 approved for course 12-14: Let’s try that choice again. A face and a uniform could help someone recognise you or your school.
+- CLM-349-053 approved for course 12-14: The picture could link your face to your school.
+- CLM-349-053 approved for course 12-14: Put it aside and invent a character.
+- CLM-349-053 approved for course 12-14: Crop out the badge, then upload it
+- CLM-349-053 approved for course 12-14: Your face is still in it. A face can say who you are. Describe a character instead.
+- CLM-349-053 approved for course 12-14: Your face goes to the tool.
+- CLM-349-053 approved for course 12-14: Make up a character with words only.
+- CLM-349-053 approved for course 12-14: 4. Homework help
+- CLM-349-053 approved for course 12-14: Explain photosynthesis in simple words.
+- CLM-349-053 approved for course 12-14: Add your name and class so it fits you
+- CLM-349-053 approved for course 12-14: It doesn't need to know who you are to explain photosynthesis. The question alone is enough.
+- CLM-349-053 approved for course 12-14: Your name and class go into the chat.
+- CLM-349-053 approved for course 12-14: Send just the science question.
+- CLM-349-053 approved for course 12-14: Yes. Nothing personal. That's a good use.
+- CLM-349-053 approved for course 12-14: The explanation starts with the question alone.
+- CLM-349-053 approved for course 12-14: Your details stay out of it.
+- CLM-349-053 approved for course 12-14: There's nothing to take out of this one.
+- CLM-349-053 approved for course 12-14: You could add details nobody needs.
+- CLM-349-053 approved for course 12-14: Try just the science question.
+- CLM-349-053 approved for course 12-14: A quiz in a game
+- CLM-349-053 approved for course 12-14: To make your avatar, tell us your full name, birthday and school.
+- CLM-349-053 approved for course 12-14: Give your first name and birthday, skip the school
+- CLM-349-053 approved for course 12-14: That's still more than an avatar needs. A nickname does the job.
+- CLM-349-053 approved for course 12-14: The game now has your first name and birthday.
+- CLM-349-053 approved for course 12-14: Use a nickname and check with an adult.
+- CLM-349-053 approved for course 12-14: Fill it in
+- CLM-349-053 approved for course 12-14: The game could link your name and school.
+- CLM-349-053 approved for course 12-14: Clear the details and check with an adult.
+- CLM-349-053 approved for course 12-14: Use a nickname, skip the rest, and check with an adult
+- CLM-349-053 approved for course 12-14: Yes. The avatar doesn't need who you are. If it’s checking your age, don’t make up a birthday: stop and ask an adult.
+- CLM-349-053 approved for course 12-14: Your nickname is ready.
+- CLM-349-053 approved for course 12-14: You can decide together whether to continue.
+- CLM-349-053 approved for course 12-14: French revision
+- CLM-349-053 approved for course 12-14: Quiz me on French food words
+- CLM-349-053 approved for course 12-14: Try bread and milk. Check your answers against le pain and le lait.
+- CLM-349-053 approved for course 12-14: You get two food questions.
+- CLM-349-053 approved for course 12-14: No school details went in.
+- CLM-349-053 approved for course 12-14: Test me on French
+- CLM-349-053 approved for course 12-14: Which topic is missing?
+- CLM-349-053 approved for course 12-14: The quiz starts with colours.
+- CLM-349-053 approved for course 12-14: Add the food topic.
+- CLM-349-053 approved for course 12-14: Use my school login to find our food list
+- CLM-349-053 approved for course 12-14: Let’s try that choice again. A login never goes into a chatbot. The quiz only needs the topic.
+- CLM-349-053 approved for course 12-14: A login could expose your work.
+- CLM-349-053 approved for course 12-14: Leave it out.
+- CLM-349-053 approved for course 12-14: Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. You’re making a treasure hunt for your cousins. How do you start?
+- CLM-349-053 approved for course 12-14: Riddle generator
+- CLM-349-053 approved for course 12-14: Leave the photos out and invent a clue
+- CLM-349-053 approved for course 12-14: You can write a puzzle without showing where you live.
+- CLM-349-053 approved for course 12-14: Your house stays out of the puzzle.
+- CLM-349-053 approved for course 12-14: You can invent a new hiding place.
+- CLM-349-053 approved for course 12-14: Send the street sign on its own
+- CLM-349-053 approved for course 12-14: That still gives away part of where you live.
+- CLM-349-053 approved for course 12-14: The sign might give away your street.
+- CLM-349-053 approved for course 12-14: Swap it for a made-up clue.
+- CLM-349-053 approved for course 12-14: Upload the photo and delete it afterwards
+- CLM-349-053 approved for course 12-14: Taking it off your phone won’t undo the upload.
+- CLM-349-053 approved for course 12-14: The photo might already have left your phone.
+- CLM-349-053 approved for course 12-14: Leave it out from the start.
+- CLM-349-053 approved for course 12-14: Where does the hunt end?
+- CLM-349-053 approved for course 12-14: Which contact can tell you what the last clue needs to point to?
+- CLM-349-053 approved for course 12-14: Treasure hunt guest
+- CLM-349-053 approved for course 12-14: Puzzle tips number on the generator
+- CLM-349-053 approved for course 12-14: That service doesn’t know the family plan.
+- CLM-349-053 approved for course 12-14: The generator asks for a picture again.
+- CLM-349-053 approved for course 12-14: Ask someone outside the tool.
+- CLM-349-053 approved for course 12-14: Auntie Rae
+- CLM-349-053 approved for course 12-14: Rae says, “I’m hiding the prize in a striped sock.” Write a riddle about a pair with one missing. No street details needed.
+- CLM-349-053 approved for course 12-14: Rae starts a riddle with you.
+- CLM-349-053 approved for course 12-14: You can finish it without any photos.
+- CLM-349-053 approved for course 12-14: Tell the adult one case from today where the AI didn't need the details. Then say your plan: "If an AI app asks me for ____, then I ____."
+- CLM-349-053 approved for course 12-14: Example: "The homework question didn't need my name or class. If an app asks for my name and school, then I use a nickname and check with an adult."
+- CLM-349-053 approved for course 12-14: Does the AI need this to help me?
+- CLM-349-053 approved for course 12-14: Usually it doesn't. Other people's names, photos and messages aren't ours to share.
+- CLM-349-053 approved for course 12-14: Add to the family's never-goes-in list: "If an AI app asks me for ____, then I ____."

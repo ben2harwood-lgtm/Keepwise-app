@@ -20,47 +20,13 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-2621 approved for course 12-14: Break here
 - CLM-2623 approved for course 12-14: When you come back, the second half starts with one question about the first half.
 - CLM-2625 approved for course 12-14: Welcome back
-- CLM-2628 approved for course 12-14: Already in the phone before today: Wall owner and Zali.
-- CLM-2628 approved for course 12-14: Already in the phone before today: Pip and Team referee.
 - CLM-3094 approved for course 12-14: And before that
 - CLM-6039 approved for course 12-14: In about seven days, open the “Seven days later” page from the paper version together. It’s a new case. We don’t save your practice answers. If you mark this session finished, this browser keeps the session and day.
 - CLM-8445 approved for course 12-14: Which caption conflicts with this earlier copy? Point to the record before explaining.
-- CLM-349-002 approved for course 12-14: You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.
-- CLM-349-002 approved for course 12-14: One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.
-- CLM-349-002 approved for course 12-14: A week later
-- CLM-349-002 approved for course 12-14: Fresh case
 - CLM-349-003 approved for course 12-14: Check first
 - CLM-349-003 approved for course 12-14: Go ahead
 - CLM-349-003 approved for course 12-14: Leave alone
-- CLM-349-003 approved for course 12-14: Hold it
-- CLM-349-005 approved for course 12-14: Last time
-- CLM-349-005 approved for course 12-14: You hear a second opinion.
-- CLM-349-005 approved for course 12-14: Check with the person responsible.
 - CLM-349-007 approved for course 12-14: Zali says, “I drew the octopus over a photo to show my idea. We haven’t painted anything.” Call it a design sketch. Keep it in drafts until the teacher or organiser checks we can use the original and the edit here. Ask how to credit the makers. Check everyone shown agrees.
-- CLM-349-007 approved for course 12-14: Example: "For this task, may I use AI to do this one thing?"
-- CLM-349-007 approved for course 12-14: From session 4: An AI app asks for something private. What do you do? Try first, or pass.
-- CLM-349-007 approved for course 12-14: Need a clue? What could go in its place?
-- CLM-349-007 approved for course 12-14: A picture for the show
-- CLM-349-007 approved for course 12-14: Look at these lights. It’s our stage. Share it this second!
-- CLM-349-007 approved for course 12-14: Look at these lights.
-- CLM-349-007 approved for course 12-14: That tells you where to look. Which words rush the decision?
-- CLM-349-007 approved for course 12-14: Share it this second!
-- CLM-349-007 approved for course 12-14: That leaves no time to ask who took the picture. Hold it while you check.
-- CLM-349-007 approved for course 12-14: It’s our stage.
-- CLM-349-007 approved for course 12-14: That names a place. Which words give you a deadline?
-- CLM-349-007 approved for course 12-14: Two moons over the stage
-- CLM-349-007 approved for course 12-14: Ask the photographer for the original.
-- CLM-349-007 approved for course 12-14: Compare the two pictures before choosing a label.
-- CLM-349-007 approved for course 12-14: Hold the photo back.
-- CLM-349-007 approved for course 12-14: What could tell you whether the photo changed?
-- CLM-349-007 approved for course 12-14: The original shows one moon. The photographer added the other for fun. Ask before using it and label it as an edit.
-- CLM-349-007 approved for course 12-14: Pictures for the programme
-- CLM-349-007 approved for course 12-14: An unknown sender asks you to remove the artist’s name and say you drew the cover.
-- CLM-349-007 approved for course 12-14: Keep the artist’s name in place and show the request to an adult.
-- CLM-349-007 approved for course 12-14: Three people send the same photo of a broken stage. Can you tell everyone the show is off?
-- CLM-349-007 approved for course 12-14: Three copies can come from one photo. Ask the organiser on a number you already have.
-- CLM-349-007 approved for course 12-14: The artist sitting with you sends the drawing you just watched them finish. Do you like the new colours?
-- CLM-349-007 approved for course 12-14: You saw the drawing being made. It’s fine to tell the artist what you like.
 - CLM-349-007 approved for course 12-14: Last time you had a school task. What decided how you could use AI? Why?
 - CLM-349-007 approved for course 12-14: The school mural
 - CLM-349-007 approved for course 12-14: You run the art club feed. A picture shows a huge octopus painted across the school roof. How do you caption it?
@@ -90,7 +56,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-007 approved for course 12-14: Wall owner
 - CLM-349-007 approved for course 12-14: The four checks
 - CLM-349-007 approved for course 12-14: 1. A famous footballer "announces" a transfer
-- CLM-349-007 approved for course 12-14: Trail
 - CLM-349-007 approved for course 12-14: From an account with an odd name. No sports news outlet has it.
 - CLM-349-007 approved for course 12-14: Forward
 - CLM-349-007 approved for course 12-14: Let’s try that choice again. No trustworthy first source yet.
@@ -131,14 +96,11 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-007 approved for course 12-14: Look for the first post instead.
 - CLM-349-007 approved for course 12-14: 4. A clip that looks strange
 - CLM-349-007 approved for course 12-14: Odd lighting, jerky. First posted by a named news outlet's own account, which says its reporter filmed it at the scene today.
-- CLM-349-007 approved for course 12-14: Elsewhere
 - CLM-349-007 approved for course 12-14: Two other news outlets report the same event today, with their own reporters' footage.
 - CLM-349-007 approved for course 12-14: Ask a friend what they think
 - CLM-349-007 approved for course 12-14: A friend's guess is a guess. The trail already shows a named first source and independent reports.
-- CLM-349-007 approved for course 12-14: Your friend isn't sure either.
 - CLM-349-007 approved for course 12-14: Look at the first source and the other outlets.
 - CLM-349-007 approved for course 12-14: Hold it: it looks fake
-- CLM-349-007 approved for course 12-14: How it looks doesn't settle it. What does the trail show?
 - CLM-349-007 approved for course 12-14: A real report might get dismissed.
 - CLM-349-007 approved for course 12-14: Compare the other crews’ footage.
 - CLM-349-007 approved for course 12-14: The reports support today’s event
@@ -205,4 +167,42 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-007 approved for course 12-14: If I have only a repost, I leave it unshared.
 - CLM-349-007 approved for course 12-14: Provenance, not pixels
 - CLM-349-007 approved for course 12-14: How it looks doesn't settle it. Where it came from helps, but it can’t prove a file wasn’t changed. Say what’s still unknown.
-- CLM-349-007 approved for course 12-14: If a surprising post arrives, then I hold it and check somewhere else.
+- CLM-349-031 approved for course 12-14: Already in the phone before today: Wall owner and Zali.
+- CLM-349-031 approved for course 12-14: Already in the phone before today: Pip and Team referee.
+- CLM-349-033 approved for course 12-14: You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.
+- CLM-349-033 approved for course 12-14: One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.
+- CLM-349-033 approved for course 12-14: A week later
+- CLM-349-038 approved for course 12-14: Fresh case
+- CLM-349-038 approved for course 12-14: Example: "For this task, may I use AI to do this one thing?"
+- CLM-349-048 approved for course 12-14: Last time
+- CLM-349-048 approved for course 12-14: You hear a second opinion.
+- CLM-349-048 approved for course 12-14: Check with the person responsible.
+- CLM-349-059 approved for course 12-14: From session 4: An AI app asks for something private. What do you do? Try first, or pass.
+- CLM-349-059 approved for course 12-14: Need a clue? What could go in its place?
+- CLM-349-059 approved for course 12-14: A picture for the show
+- CLM-349-059 approved for course 12-14: Look at these lights. It’s our stage. Share it this second!
+- CLM-349-059 approved for course 12-14: Look at these lights.
+- CLM-349-059 approved for course 12-14: That tells you where to look. Which words rush the decision?
+- CLM-349-059 approved for course 12-14: Share it this second!
+- CLM-349-059 approved for course 12-14: That leaves no time to ask who took the picture. Hold it while you check.
+- CLM-349-059 approved for course 12-14: It’s our stage.
+- CLM-349-059 approved for course 12-14: That names a place. Which words give you a deadline?
+- CLM-349-059 approved for course 12-14: Two moons over the stage
+- CLM-349-059 approved for course 12-14: Ask the photographer for the original.
+- CLM-349-059 approved for course 12-14: Compare the two pictures before choosing a label.
+- CLM-349-059 approved for course 12-14: Hold the photo back.
+- CLM-349-059 approved for course 12-14: What could tell you whether the photo changed?
+- CLM-349-059 approved for course 12-14: The original shows one moon. The photographer added the other for fun. Ask before using it and label it as an edit.
+- CLM-349-059 approved for course 12-14: Pictures for the programme
+- CLM-349-059 approved for course 12-14: An unknown sender asks you to remove the artist’s name and say you drew the cover.
+- CLM-349-059 approved for course 12-14: Keep the artist’s name in place and show the request to an adult.
+- CLM-349-059 approved for course 12-14: Three people send the same photo of a broken stage. Can you tell everyone the show is off?
+- CLM-349-059 approved for course 12-14: Three copies can come from one photo. Ask the organiser on a number you already have.
+- CLM-349-059 approved for course 12-14: The artist sitting with you sends the drawing you just watched them finish. Do you like the new colours?
+- CLM-349-059 approved for course 12-14: You saw the drawing being made. It’s fine to tell the artist what you like.
+- CLM-349-059 approved for course 12-14: Trail
+- CLM-349-063 approved for course 12-14: If a surprising post arrives, then I hold it and check somewhere else.
+- CLM-349-063 approved for course 12-14: Elsewhere
+- CLM-349-063 approved for course 12-14: Your friend isn't sure either.
+- CLM-349-063 approved for course 12-14: How it looks doesn't settle it. What does the trail show?
+- CLM-349-063 approved for course 12-14: Hold it

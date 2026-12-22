@@ -33,39 +33,39 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-6372 approved for course 15-18: Already filled it in? Call the bank now on the number on the card or statement, even if nothing has left the account. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Ask them to block any card at risk.
 - CLM-6373 approved for course 12-14: Already paid, approved it or entered card details? Call your bank or card provider now on the number on your card or statement. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Ask them to stop the payment and block the card.
 - CLM-349-010 approved for course 15-18: Yes. A number you already have. Can someone see or control their screen? Disconnect that device from the internet now. If they typed in details, approved anything or someone could see their bank screen, call the bank straight away from another phone. Only opened the link, entered nothing, downloaded nothing and installed nothing? Close it and watch for anything unusual. Anyone can be caught out, so keep it kind.
-- CLM-349-010 approved for course 8-11: We missed you off the order. Send a picture of your club card and we’ll add you.
-- CLM-349-010 approved for course 8-11: Strangers could see the card details.
-- CLM-349-010 approved for course 8-11: The leader says, “I don’t know who set up that group. I’ll ask at the club.” You can leave the question open and keep the card private. If you already sent a picture of your club card, tell the club leader now.
-- CLM-349-010 approved for course 8-11: The stranger says yes.
-- CLM-349-010 approved for course 8-11: You didn’t know who wrote the message, and you didn’t guess. You asked someone you trust. That is the rule.
-- CLM-349-010 approved for course 8-11: Ask an adult to check who’s there before opening
-- CLM-349-010 approved for course 8-11: Yes. Keep the door locked and let your grown-up check. If you’re ever home alone, don’t open it: call a trusted adult. A familiar name or number on screen doesn’t prove who sent this.
-- CLM-349-010 approved for course 8-11, 12-14, 15-18: Your game account will close unless you sign in here, and don’t tell anyone.
-- CLM-349-010 approved for course 8-11, 12-14, 15-18: and don’t tell anyone.
-- CLM-349-010 approved for course 8-11, 12-14, 15-18: A secret is a tell. That’s the moment to ask someone you trust.
-- CLM-349-010 approved for course 8-11, 12-14, 15-18: That’s the ask. Which words try to keep it secret?
-- CLM-349-010 approved for course 8-11, 12-14, 15-18: Pick someone you trust.
-- CLM-349-010 approved for course 8-11, 12-14, 15-18: Gran’s usual number: “Change of plan. Uncle Ray will collect you from school today.”
-- CLM-349-010 approved for course 8-11, 12-14, 15-18: Show your teacher or group leader. Stay with them. They use the contact details they hold. Only leave when staff confirm who can collect you. If nobody answers, stay with staff while they follow the collection plan.
-- CLM-349-010 approved for course 8-11, 12-14, 15-18: A player you don’t know in a game says: keep our chats a secret.
-- CLM-349-010 approved for course 8-11, 12-14, 15-18: Don’t reply, and don’t go to meet them. Tell an adult you trust now, even if you already replied or sent something. Together, use Report, then Block. If they can’t help, tell another adult.
-- CLM-349-010 approved for course 8-11: “Ask them to send a picture of the light.”
-- CLM-349-010 approved for course 8-11: Ask someone you trust about the offer.
-- CLM-349-010 approved for course 8-11: Think of someone outside home, like a teacher. You can keep their name to yourself.
-- CLM-349-010 approved for course 8-11, 12-14: You choose who you trust. If they can’t help, tell another trusted adult. You can also call Childline on 0800 1111.
-- CLM-349-010 approved for course 8-11: Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Practise asking for help with the pretend game message. If they can’t help, try another trusted adult. Try a different made-up case before looking at the answer.
-- CLM-349-010 approved for course 12-14: Stay together and check with the manager.
-- CLM-349-010 approved for course 12-14: You don’t have to work out who wrote it on your own.
-- CLM-349-010 approved for course 12-14: You stay together in the hall.
-- CLM-349-010 approved for course 12-14: The manager says, “Stay together in the hall. I’ll come in and take everyone to the bus. There’s no seat fee.” Show the manager the message when they arrive.
-- CLM-349-010 approved for course 12-14: You didn’t pay and you didn’t guess. You asked someone you already knew. That is the rule: when you can’t tell, ask someone you trust, on a channel you already have.
-- CLM-349-010 approved for course 12-14: It fits what we agreed and asks for nothing private. I can reply, wait or check separately. A familiar name or number on screen doesn’t prove who sent this. So if it asked you to go somewhere, meet someone or change who collects you, you’d stay where you are and get your teacher or a trusted adult to check.
-- CLM-349-010 approved for course 12-14: A stranger could learn where you live.
-- CLM-349-010 approved for course 12-14: If you can't tell, ask someone you trust, on a channel you already have. Asking someone you trust is a good move when you can’t tell. You never have to reply. If money, a login or private details have gone, get help now.
-- CLM-349-010 approved for course 12-14: Think of someone outside home, like a teacher. You can keep their name to yourself. What if they can’t help?
-- CLM-349-010 approved for course 12-14: Ask someone you trust
-- CLM-349-010 approved for course 12-14: Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Use the pretend vote to practise finding the school site. If you can’t find it, leave the link alone. Try a different made-up case before looking at the answer.
 - CLM-349-010 approved for course 15-18: Example: "Tell my bank now, on the number on my card, and tell them everything."
 - CLM-349-010 approved for course 15-18: "Tap it and fill in the form, then tell the bank afterwards if it was wrong"
 - CLM-349-010 approved for course 15-18: Think of someone outside home, like a teacher. You can keep their name to yourself. What could you say if someone asks for help?
 - CLM-349-010 approved for course 15-18: Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Use a pretend message. Try a different made-up case before looking at the answer.
+- CLM-349-078 approved for course 8-11, 12-14, 15-18: Show your teacher or group leader. Stay with them. They use the contact details they hold. Only leave when staff confirm who can collect you. If nobody answers, stay with staff while they follow the collection plan.
+- CLM-349-078 approved for course 8-11, 12-14, 15-18: Your game account will close unless you sign in here, and don’t tell anyone.
+- CLM-349-078 approved for course 8-11, 12-14, 15-18: and don’t tell anyone.
+- CLM-349-078 approved for course 8-11, 12-14, 15-18: A secret is a tell. That’s the moment to ask someone you trust.
+- CLM-349-078 approved for course 8-11, 12-14, 15-18: That’s the ask. Which words try to keep it secret?
+- CLM-349-078 approved for course 8-11, 12-14, 15-18: Pick someone you trust.
+- CLM-349-078 approved for course 8-11, 12-14, 15-18: Gran’s usual number: “Change of plan. Uncle Ray will collect you from school today.”
+- CLM-349-078 approved for course 8-11, 12-14, 15-18: A player you don’t know in a game says: keep our chats a secret.
+- CLM-349-078 approved for course 8-11, 12-14, 15-18: Don’t reply, and don’t go to meet them. Tell an adult you trust now, even if you already replied or sent something. Together, use Report, then Block. If they can’t help, tell another adult.
+- CLM-349-080 approved for course 8-11: Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Practise asking for help with the pretend game message. If they can’t help, try another trusted adult. Try a different made-up case before looking at the answer.
+- CLM-349-080 approved for course 8-11: We missed you off the order. Send a picture of your club card and we’ll add you.
+- CLM-349-080 approved for course 8-11: Strangers could see the card details.
+- CLM-349-080 approved for course 8-11: The leader says, “I don’t know who set up that group. I’ll ask at the club.” You can leave the question open and keep the card private. If you already sent a picture of your club card, tell the club leader now.
+- CLM-349-080 approved for course 8-11: The stranger says yes.
+- CLM-349-080 approved for course 8-11: You didn’t know who wrote the message, and you didn’t guess. You asked someone you trust. That is the rule.
+- CLM-349-080 approved for course 8-11: Ask an adult to check who’s there before opening
+- CLM-349-080 approved for course 8-11: Yes. Keep the door locked and let your grown-up check. If you’re ever home alone, don’t open it: call a trusted adult. A familiar name or number on screen doesn’t prove who sent this.
+- CLM-349-080 approved for course 8-11: “Ask them to send a picture of the light.”
+- CLM-349-080 approved for course 8-11: Ask someone you trust about the offer.
+- CLM-349-080 approved for course 8-11: Think of someone outside home, like a teacher. You can keep their name to yourself.
+- CLM-349-082 approved for course 8-11, 12-14: You choose who you trust. If they can’t help, tell another trusted adult. You can also call Childline on 0800 1111.
+- CLM-349-083 approved for course 12-14: It fits what we agreed and asks for nothing private. I can reply, wait or check separately. A familiar name or number on screen doesn’t prove who sent this. So if it asked you to go somewhere, meet someone or change who collects you, you’d stay where you are and get your teacher or a trusted adult to check.
+- CLM-349-083 approved for course 12-14: Stay together and check with the manager.
+- CLM-349-083 approved for course 12-14: You don’t have to work out who wrote it on your own.
+- CLM-349-083 approved for course 12-14: You stay together in the hall.
+- CLM-349-083 approved for course 12-14: The manager says, “Stay together in the hall. I’ll come in and take everyone to the bus. There’s no seat fee.” Show the manager the message when they arrive.
+- CLM-349-083 approved for course 12-14: You didn’t pay and you didn’t guess. You asked someone you already knew. That is the rule: when you can’t tell, ask someone you trust, on a channel you already have.
+- CLM-349-083 approved for course 12-14: A stranger could learn where you live.
+- CLM-349-083 approved for course 12-14: If you can't tell, ask someone you trust, on a channel you already have. Asking someone you trust is a good move when you can’t tell. You never have to reply. If money, a login or private details have gone, get help now.
+- CLM-349-083 approved for course 12-14: Think of someone outside home, like a teacher. You can keep their name to yourself. What if they can’t help?
+- CLM-349-083 approved for course 12-14: Ask someone you trust
+- CLM-349-083 approved for course 12-14: Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Use the pretend vote to practise finding the school site. If you can’t find it, leave the link alone. Try a different made-up case before looking at the answer.

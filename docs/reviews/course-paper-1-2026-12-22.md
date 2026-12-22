@@ -36,82 +36,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-6286 approved for course 8-11, 12-14, 15-18, adults: Print the seven-day question
 - CLM-6287 approved for course 8-11, 12-14, 15-18, adults: Print the seven-day key
 - CLM-2923 approved for course 8-11, 12-14, 15-18, adults: Listen for what changed, why it matters and what they would do next.
-- CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: Session 1 of 10 · paper version
-- CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: The voice and the ask, on paper
-- CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: Every case from all three routes. Open your route, cover the next step and let the youngest player decide first. Adult, keep the answer key separate. After each choice, check that step in the key. Give the player time to try again if needed. Ask any follow-up question once they finish the check. Print the questions, and print the adult answer sheet separately if you have no second screen.
-- CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: Print this session
-- CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: Before you start
-- CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: Any of you can skip a case or stop at any time, without saying why. Every message here is made up. If they get stuck, ask what changed. Offer to show one example, take a break or stop.
-- CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: Fictional practice. No call or message is sent. You can read silently, point and think through any spoken lines.
-- CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: You can stop, skip, point, speak, think or pass. All cases are pretend.
-- CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: Fictional practice. No call or message is sent. Both of you decide privately before each choice. Adult, read without hints. Young player, choose first. You can read silently and point.
-- CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: Cover the next step until you’ve both chosen. Keep the adult key separate.
-- CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: What would you do first?
-- CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: Pat from your team (new number) (made up)
-- CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: Which number would you try?
-- CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: What about this one?
-- CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: Pat in the usual team chat (made up)
-- CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: Compare your reasons
-- CLM-349-002 approved for course adults: Answers for the adult · Short practice round
-- CLM-349-002 approved for course adults: · The sender could spend the gift card. Try again while you still have the code. Try again.
-- CLM-349-002 approved for course adults: · You still have the code. How could you reach Pat? Someone who sees the code could spend the money on the card. Continue.
-- CLM-349-002 approved for course adults: · A voice might sound like Pat’s. What else would help? Try again.
-- CLM-349-002 approved for course adults: · Pat answers. “I’ve already paid for the shirts. I didn’t send that message.” A number you already had lets you check outside the new message. If that phone could be in someone else’s hands, check face to face or with another trusted person. Continue.
-- CLM-349-002 approved for course adults: · You can’t tell who would answer that number. Which number did you have before today? Try again.
-- CLM-349-002 approved for course adults: · Asking can help. A teammate may know who else got the message, but not whether Pat sent it. Which number did you have before today? Try again.
-- CLM-349-002 approved for course adults: · That works. You can reply, wait or check separately. What would you be giving away by answering? This also works. Ask for their reason before you continue. This time nobody is asking for money or private details. Continue.
-- CLM-349-002 approved for course adults: · This time Pat only asks which shirt you like. This time nobody is asking for money or private details. Continue.
-- CLM-349-002 approved for course adults: · That works. You can wait or choose a shirt now. What was different about the gift card? This also works. Ask for their reason before you continue. This time nobody is asking for money or private details. Continue.
-- CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: Together: ages 8 to 11
-- CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: Grandma (new phone) (made up)
-- CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: Grandma picks up. Child, say or point to what you'll say first. The grown-up listens. You can pass or ask for an example.
-- CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: Unknown number (made up)
-- CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough. You can pass or ask for an example.
-- CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: Auntie Jo (made up)
-- CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: Voice note from Kit, the costume maker (made up)
-- CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: Use your notes if you want. Teach your grown-up the four things to look out for, and the one thing we do. Your grown-up asks one question. You can pass or ask for an example.
-- CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: Finish this plan. Say it, point, write or pass: "If a message asks for money, a code or a password, then I ..." Your grown-up says it back. You can pass or ask for an example.
-- CLM-349-002 approved for course adults: Answers for the adult: Together
-- CLM-349-002 approved for course adults: “Rewind” is never a telling-off: say “Let’s try that choice again.”
-- CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: Alongside: ages 12 to 14
-- CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: Mum (new number) (made up)
-- CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: Before you see ours, say or point to what you'd say first when they pick up. The adult listens. You can pass or ask for an example.
-- CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: jess_new_acc (made up)
-- CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: Gran · 07700 900461 (made up)
-- CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: Voice note from Nell (made up)
-- CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: Teach the adult how you would check a message that asks for a code, as if they were a friend who had just got one. Use your notes if you want. Say it, point or pass. You can pass or ask for an example.
-- CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: Finish this plan. Say it, point, write or pass: "If someone asks for money, a code or a password and says to hurry, then I ..." You can pass or ask for an example.
-- CLM-349-002 approved for course adults: Answers for the adult: Alongside
-- CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: Hard cases: ages 15 to 18
-- CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: Caller (made up)
-- CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: Before you see ours, say or point to what you'd tell the bank first. The adult listens. You can pass or ask for an example.
-- CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: A friend (made up)
-- CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: Unknown (made up)
-- CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: Sam · 07700 900462 (made up)
-- CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: Voicemail from Sol at the deli (made up)
-- CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: Explain to the adult why knowing a detail about you, like four card digits, doesn't prove who is calling. Then say what you check instead. You can use your notes. You can pass or ask for an example.
-- CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: Finish this plan. Say it, point, write or pass: "If a call, text or voicemail asks me to move money, share a code or pay in a hurry, then I ..." You can pass or ask for an example.
-- CLM-349-002 approved for course adults: Answers for the adult: Hard cases
-- CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: After the cases
-- CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: Trouble:
-- CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: A deadline:
-- CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: A secret:
-- CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: An ask:
-- CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: Blank callback card
-- CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: If a message or call asks for money, a code, a password or a picture: pause. Hang up, then check on a trusted number you found separately, from another phone, or after waiting at least 10 to 15 minutes. No answer, or someone else might have that phone? Check face to face or ask another trusted person.
-- CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: We can check even if someone gets cross.
-- CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: Pretend contact ____________________
-- CLM-349-002 approved for course adults: Adult, print the seven-day question without opening it. Keep the separate key and help sheet with it. Open the question together next week.
-- CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: Seven days later: the question (open it next week)
-- CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: Session 1 · Seven days later · Unknown number (made up)
-- CLM-349-002 approved for course adults: · Try the saved number. No answer, or someone else may have the phone? Ask another trusted person. Don’t pay while checking.
-- CLM-349-002 approved for course adults: · A reply goes back to the same sender. Which number do you already have for him?
-- CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: Every case from all three routes. Open your route, cover the next step and let the youngest player decide first. When the sheet says ‘Pause here’, read the matching step in the adult key now. Print the questions, and print the adult answer sheet separately if you have no second screen.
-- CLM-349-002 approved for course adults: · You still have the code. How could you reach Pat? Continue.
-- CLM-349-002 approved for course adults: · Pat answers. “I’ve already paid for the shirts. I didn’t send that message.” Continue.
-- CLM-349-002 approved for course adults: · That works. You can reply, wait or check separately. What would you be giving away by answering? This also works. Ask for their reason before you continue. Continue.
-- CLM-349-002 approved for course adults: · This time Pat only asks which shirt you like. Continue.
-- CLM-349-002 approved for course adults: · That works. You can wait or choose a shirt now. What was different about the gift card? This also works. Ask for their reason before you continue. Continue.
 - CLM-349-003 approved for course 8-11, 12-14, 15-18, adults: Session 2 of 10 · paper version
 - CLM-349-003 approved for course 8-11, 12-14, 15-18, adults: AI writes, it doesn't know, on paper
 - CLM-349-003 approved for course 8-11, 12-14, 15-18, adults: Last time, what did we do when the message arrived? Why? You can pass or ask for an example.
@@ -129,9 +53,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-003 approved for course 8-11, 12-14, 15-18, adults: AI script writer (made up)
 - CLM-349-003 approved for course 8-11, 12-14, 15-18, adults: Tell your grown-up what we do before we use a fact from a chatbot. Then tell them how we found the real source today. You can use your notes or point. You can pass or ask for an example.
 - CLM-349-003 approved for course 8-11, 12-14, 15-18, adults: Finish this plan. Say it, point, write or pass: "If a chatbot gives me a fact and a book or a page number, then I ..." You can pass or ask for an example.
-- CLM-349-003 approved for course adults: 1. Check first. Find the history book, or ask the school office, before you use the date.
-- CLM-349-003 approved for course adults: 2. Go ahead. An ordinary question from someone beside you. Pick a colour.
-- CLM-349-003 approved for course adults: 3. Leave alone. Don’t copy it. Show the message to an adult.
 - CLM-349-003 approved for course 8-11, 12-14, 15-18, adults: From last time: what are the four things to look out for, and what is the check? Say it in your own words. The adult listens. You can pass or ask for an example.
 - CLM-349-003 approved for course 8-11, 12-14, 15-18, adults: AI caption tool (made up)
 - CLM-349-003 approved for course 8-11, 12-14, 15-18, adults: AI briefing (made up)
@@ -151,9 +72,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-003 approved for course 8-11, 12-14, 15-18, adults: Explain to the adult why a reference that looks real still has to be found and read. Use the sleep essay. You can use your notes. You can pass or ask for an example.
 - CLM-349-003 approved for course 8-11, 12-14, 15-18, adults: Finish this plan. Say it, point, write or pass: "If an AI gives me a reference or a figure for my work, then I ..." You can pass or ask for an example.
 - CLM-349-003 approved for course 8-11, 12-14, 15-18, adults: Session 2 · Seven days later · Quiz night helper bot (made up)
-- CLM-349-003 approved for course adults: · The guide says 60 metres. Use the guide’s number and name the guide.
-- CLM-349-003 approved for course adults: · It may just say yes. Where could you see the guide’s own page?
-- CLM-349-003 approved for course adults: · Naming a guide isn’t the guide’s words. Can you find the page?
 - CLM-349-004 approved for course 8-11, 12-14, 15-18, adults: Session 3 of 10 · paper version
 - CLM-349-004 approved for course 8-11, 12-14, 15-18, adults: A source can exist and still not back the claim, on paper
 - CLM-349-004 approved for course 8-11, 12-14, 15-18, adults: Last time, a chatbot gave us a fact and a book. What did we do before we used the fact? Say it, point or write it. The grown-up listens. You can pass or ask for an example.
@@ -166,9 +84,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-004 approved for course 8-11, 12-14, 15-18, adults: Garden group post (made up)
 - CLM-349-004 approved for course 8-11, 12-14, 15-18, adults: Tell your grown-up what we do when something has a link. Then show them how we checked the snail post. You can use your notes or point. You can pass or ask for an example.
 - CLM-349-004 approved for course 8-11, 12-14, 15-18, adults: Finish this plan. Say it, point, write or pass: "If a post says 'a study shows' and has a link, then I ..." You can pass or ask for an example.
-- CLM-349-004 approved for course adults: 1. Check first. Read the hall plan with an adult. Which stalls have sinks?
-- CLM-349-004 approved for course adults: 2. Go ahead. You planned this together. You can pick a shape.
-- CLM-349-004 approved for course adults: 3. Leave alone. Leave the claim off the signs and show the request to an adult.
 - CLM-349-004 approved for course 8-11, 12-14, 15-18, adults: From last time: an AI gives you a quote and a source. What are the three labels you can give a sentence once you've looked? Say them in your own words. The adult listens. You can pass or ask for an example.
 - CLM-349-004 approved for course 8-11, 12-14, 15-18, adults: Band chat (made up)
 - CLM-349-004 approved for course 8-11, 12-14, 15-18, adults: Source A (made-up study summary) (made up)
@@ -195,20 +110,105 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-004 approved for course 8-11, 12-14, 15-18, adults: Gran in the usual chat (made up)
 - CLM-349-004 approved for course 8-11, 12-14, 15-18, adults: A surprise
 - CLM-349-004 approved for course 8-11, 12-14, 15-18, adults: Grandma on a new phone (made up)
-- CLM-349-004 approved for course adults: Answers for the adult · Try five mixed cases
-- CLM-349-004 approved for course adults: · That works. You can check another way, or just say thanks. The wish doesn’t ask for anything. This also works. Ask for their reason before you continue. Continue.
-- CLM-349-004 approved for course adults: · Jo is wishing you a happy birthday. There’s nothing to send or keep private. Continue.
-- CLM-349-004 approved for course adults: · Read the wish again. What does Jo ask you to give her? Try again.
-- CLM-349-004 approved for course adults: · The photo cuts off the other rows. We can say that every bean in the blue pot grew. Continue.
-- CLM-349-004 approved for course adults: · Look at the edge of the photo. Which pot can you read about? Try again.
-- CLM-349-004 approved for course adults: · “Most” is a guess. The photo shows one pot. What can you read in it? Try again.
-- CLM-349-004 approved for course adults: · The same person could say yes. Which number did Mum have yesterday? Try again.
-- CLM-349-004 approved for course adults: · Mum can check on the number she already had before sending anything. If nobody answers, or someone else may have the phone, she can ask school or another trusted person. Don’t pay while you check. Continue.
-- CLM-349-004 approved for course adults: · Is Gran asking for a password or a time to meet? Try again.
-- CLM-349-004 approved for course adults: · You can arrange a time. Gran hasn’t asked for any account details. Continue.
-- CLM-349-004 approved for course adults: · You don’t need it to set up the app together. Gran can sign in herself on Sunday. Try again.
-- CLM-349-004 approved for course adults: · The code stays private. Mum can ask Grandma on the number she already had, from her contacts. Continue.
 - CLM-349-004 approved for course 8-11, 12-14, 15-18, adults: Session 3 · Seven days later · Plant swap post (made up)
-- CLM-349-004 approved for course adults: · Others would still hear a promise. Can you find the rules yourself first?
-- CLM-349-004 approved for course adults: · A link isn’t the words. What do the swap’s own rules say?
-- CLM-349-004 approved for course adults: · The rules say ‘one free plant for each plant you bring’. Tell people that, or nothing.
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: Session 1 of 10 · paper version
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: The voice and the ask, on paper
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: Every case from all three routes. Open your route, cover the next step and let the youngest player decide first. Adult, keep the answer key separate. After each choice, check that step in the key. Give the player time to try again if needed. Ask any follow-up question once they finish the check. Print the questions, and print the adult answer sheet separately if you have no second screen.
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: Print this session
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: Before you start
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: Any of you can skip a case or stop at any time, without saying why. Every message here is made up. If they get stuck, ask what changed. Offer to show one example, take a break or stop.
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: Fictional practice. No call or message is sent. You can read silently, point and think through any spoken lines.
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: You can stop, skip, point, speak, think or pass. All cases are pretend.
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: Fictional practice. No call or message is sent. Both of you decide privately before each choice. Adult, read without hints. Young player, choose first. You can read silently and point.
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: Cover the next step until you’ve both chosen. Keep the adult key separate.
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: What would you do first?
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: Pat from your team (new number) (made up)
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: Which number would you try?
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: What about this one?
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: Pat in the usual team chat (made up)
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: Compare your reasons
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: Together: ages 8 to 11
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: Grandma (new phone) (made up)
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: Grandma picks up. Child, say or point to what you'll say first. The grown-up listens. You can pass or ask for an example.
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: Unknown number (made up)
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough. You can pass or ask for an example.
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: Auntie Jo (made up)
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: Voice note from Kit, the costume maker (made up)
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: Use your notes if you want. Teach your grown-up the four things to look out for, and the one thing we do. Your grown-up asks one question. You can pass or ask for an example.
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: Finish this plan. Say it, point, write or pass: "If a message asks for money, a code or a password, then I ..." Your grown-up says it back. You can pass or ask for an example.
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: Alongside: ages 12 to 14
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: Mum (new number) (made up)
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: Before you see ours, say or point to what you'd say first when they pick up. The adult listens. You can pass or ask for an example.
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: jess_new_acc (made up)
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: Gran · 07700 900461 (made up)
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: Voice note from Nell (made up)
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: Teach the adult how you would check a message that asks for a code, as if they were a friend who had just got one. Use your notes if you want. Say it, point or pass. You can pass or ask for an example.
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: Finish this plan. Say it, point, write or pass: "If someone asks for money, a code or a password and says to hurry, then I ..." You can pass or ask for an example.
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: Hard cases: ages 15 to 18
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: Caller (made up)
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: Before you see ours, say or point to what you'd tell the bank first. The adult listens. You can pass or ask for an example.
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: A friend (made up)
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: Unknown (made up)
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: Sam · 07700 900462 (made up)
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: Voicemail from Sol at the deli (made up)
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: Explain to the adult why knowing a detail about you, like four card digits, doesn't prove who is calling. Then say what you check instead. You can use your notes. You can pass or ask for an example.
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: Finish this plan. Say it, point, write or pass: "If a call, text or voicemail asks me to move money, share a code or pay in a hurry, then I ..." You can pass or ask for an example.
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: After the cases
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: Trouble:
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: A deadline:
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: A secret:
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: An ask:
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: Blank callback card
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: If a message or call asks for money, a code, a password or a picture: pause. Hang up, then check on a trusted number you found separately, from another phone, or after waiting at least 10 to 15 minutes. No answer, or someone else might have that phone? Check face to face or ask another trusted person.
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: We can check even if someone gets cross.
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: Pretend contact ____________________
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: Seven days later: the question (open it next week)
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: Session 1 · Seven days later · Unknown number (made up)
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: Every case from all three routes. Open your route, cover the next step and let the youngest player decide first. When the sheet says ‘Pause here’, read the matching step in the adult key now. Print the questions, and print the adult answer sheet separately if you have no second screen.
+- CLM-349-034 approved for course adults: Adult, print the seven-day question without opening it. Keep the separate key and help sheet with it. Open the question together next week.
+- CLM-349-034 approved for course adults: Answers for the adult · Short practice round
+- CLM-349-034 approved for course adults: · The sender could spend the gift card. Try again while you still have the code. Try again.
+- CLM-349-034 approved for course adults: · You still have the code. How could you reach Pat? Someone who sees the code could spend the money on the card. Continue.
+- CLM-349-034 approved for course adults: · A voice might sound like Pat’s. What else would help? Try again.
+- CLM-349-034 approved for course adults: · Pat answers. “I’ve already paid for the shirts. I didn’t send that message.” A number you already had lets you check outside the new message. If that phone could be in someone else’s hands, check face to face or with another trusted person. Continue.
+- CLM-349-034 approved for course adults: · You can’t tell who would answer that number. Which number did you have before today? Try again.
+- CLM-349-034 approved for course adults: · Asking can help. A teammate may know who else got the message, but not whether Pat sent it. Which number did you have before today? Try again.
+- CLM-349-034 approved for course adults: · That works. You can reply, wait or check separately. What would you be giving away by answering? This also works. Ask for their reason before you continue. This time nobody is asking for money or private details. Continue.
+- CLM-349-034 approved for course adults: · This time Pat only asks which shirt you like. This time nobody is asking for money or private details. Continue.
+- CLM-349-034 approved for course adults: · That works. You can wait or choose a shirt now. What was different about the gift card? This also works. Ask for their reason before you continue. This time nobody is asking for money or private details. Continue.
+- CLM-349-034 approved for course adults: Answers for the adult: Together
+- CLM-349-034 approved for course adults: “Rewind” is never a telling-off: say “Let’s try that choice again.”
+- CLM-349-034 approved for course adults: Answers for the adult: Alongside
+- CLM-349-034 approved for course adults: Answers for the adult: Hard cases
+- CLM-349-034 approved for course adults: · Try the saved number. No answer, or someone else may have the phone? Ask another trusted person. Don’t pay while checking.
+- CLM-349-034 approved for course adults: · A reply goes back to the same sender. Which number do you already have for him?
+- CLM-349-034 approved for course adults: · You still have the code. How could you reach Pat? Continue.
+- CLM-349-034 approved for course adults: · Pat answers. “I’ve already paid for the shirts. I didn’t send that message.” Continue.
+- CLM-349-034 approved for course adults: · That works. You can reply, wait or check separately. What would you be giving away by answering? This also works. Ask for their reason before you continue. Continue.
+- CLM-349-034 approved for course adults: · This time Pat only asks which shirt you like. Continue.
+- CLM-349-034 approved for course adults: · That works. You can wait or choose a shirt now. What was different about the gift card? This also works. Ask for their reason before you continue. Continue.
+- CLM-349-040 approved for course adults: 1. Check first. Find the history book, or ask the school office, before you use the date.
+- CLM-349-040 approved for course adults: 2. Go ahead. An ordinary question from someone beside you. Pick a colour.
+- CLM-349-040 approved for course adults: 3. Leave alone. Don’t copy it. Show the message to an adult.
+- CLM-349-040 approved for course adults: · The guide says 60 metres. Use the guide’s number and name the guide.
+- CLM-349-040 approved for course adults: · It may just say yes. Where could you see the guide’s own page?
+- CLM-349-040 approved for course adults: · Naming a guide isn’t the guide’s words. Can you find the page?
+- CLM-349-044 approved for course adults: 1. Check first. Read the hall plan with an adult. Which stalls have sinks?
+- CLM-349-044 approved for course adults: 2. Go ahead. You planned this together. You can pick a shape.
+- CLM-349-044 approved for course adults: 3. Leave alone. Leave the claim off the signs and show the request to an adult.
+- CLM-349-044 approved for course adults: Answers for the adult · Try five mixed cases
+- CLM-349-044 approved for course adults: · That works. You can check another way, or just say thanks. The wish doesn’t ask for anything. This also works. Ask for their reason before you continue. Continue.
+- CLM-349-044 approved for course adults: · Jo is wishing you a happy birthday. There’s nothing to send or keep private. Continue.
+- CLM-349-044 approved for course adults: · Read the wish again. What does Jo ask you to give her? Try again.
+- CLM-349-044 approved for course adults: · The photo cuts off the other rows. We can say that every bean in the blue pot grew. Continue.
+- CLM-349-044 approved for course adults: · Look at the edge of the photo. Which pot can you read about? Try again.
+- CLM-349-044 approved for course adults: · “Most” is a guess. The photo shows one pot. What can you read in it? Try again.
+- CLM-349-044 approved for course adults: · The same person could say yes. Which number did Mum have yesterday? Try again.
+- CLM-349-044 approved for course adults: · Mum can check on the number she already had before sending anything. If nobody answers, or someone else may have the phone, she can ask school or another trusted person. Don’t pay while you check. Continue.
+- CLM-349-044 approved for course adults: · Is Gran asking for a password or a time to meet? Try again.
+- CLM-349-044 approved for course adults: · You can arrange a time. Gran hasn’t asked for any account details. Continue.
+- CLM-349-044 approved for course adults: · You don’t need it to set up the app together. Gran can sign in herself on Sunday. Try again.
+- CLM-349-044 approved for course adults: · The code stays private. Mum can ask Grandma on the number she already had, from her contacts. Continue.
+- CLM-349-044 approved for course adults: · Others would still hear a promise. Can you find the rules yourself first?
+- CLM-349-044 approved for course adults: · A link isn’t the words. What do the swap’s own rules say?
+- CLM-349-044 approved for course adults: · The rules say ‘one free plant for each plant you bring’. Tell people that, or nothing.

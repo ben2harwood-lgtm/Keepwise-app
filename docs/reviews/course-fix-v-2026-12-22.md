@@ -8,5 +8,5 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 
 - CLM-3012 approved for course 8-11: Shared a key photo or gate code? Tell a grown-up you trust straight away so they can check who can get in.
 - CLM-6303 approved for course 8-11: A game, school or app login? Tell a grown-up you trust now. On a device you trust, change the password if you can still sign in, or start account recovery if you can’t. For a school login, tell school now.
-- CLM-349-010 approved for course 8-11: Show a grown-up you trust what you saw.
-- CLM-349-010 approved for course 8-11: Step away and tell a grown-up you trust.
+- CLM-349-081 approved for course 8-11: Show a grown-up you trust what you saw.
+- CLM-349-081 approved for course 8-11: Step away and tell a grown-up you trust.

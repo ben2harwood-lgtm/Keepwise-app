@@ -28,10 +28,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-2625 approved for course adults: Welcome back
 - CLM-2628 approved for course adults: Already in the phone before today: Town library information desk and Reed Yard archive.
 - CLM-2628 approved for course adults: Already in the phone before today: Moss Hall desk and Town newsletter editor.
-- CLM-2628 approved for course adults: Already in the phone before today: School sports page editor and Brindle club secretary.
-- CLM-2628 approved for course adults: Already in the phone before today: Ripple Mill desk and Cousin.
-- CLM-2628 approved for course adults: Already in the phone before today: Friend who printed posters last year and Ink Orchard orders.
-- CLM-2628 approved for course adults: Already in the phone before today: Copper Loop pass office and Friend with the same pass.
 - CLM-2938 approved for course adults: For ordinary news, if I’m not sure, I ask people to pause. If I was wrong, I clearly mark the correction where I posted it, or take it down. Either way, I tell the same people: “I got the day wrong. The club says Friday. Here’s its latest notice.” For schoolwork or a poster, I give the teacher or organiser the corrected line and source.
 - CLM-2963 approved for course adults: Who wrote it? How do they know? Is it up to date for our question? Point to the words we can use. If it really matters, look for a separate reliable check.
 - CLM-3025 approved for course adults: Maker check: on a pretend fact card, change one date. Ask your partner what changed and how they’d check it. Put it back and point to the source.
@@ -46,122 +42,9 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-2926 approved for course adults: Compare the plan with what you agreed before the message.
 - CLM-2927 approved for course adults: Whose choice is this?
 - CLM-2928 approved for course adults: An idea can suit one person and not another.
-- CLM-349-002 approved for course adults: Pause and try another way.
-- CLM-349-002 approved for course adults: Try the decision again.
-- CLM-349-002 approved for course adults: Explain what made the difference.
-- CLM-349-002 approved for course adults: You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.
-- CLM-349-002 approved for course adults: One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.
-- CLM-349-002 approved for course adults: A week later
-- CLM-349-002 approved for course adults: Teach it back
-- CLM-349-002 approved for course adults: Your if-then plan
-- CLM-349-002 approved for course adults: Fresh case
 - CLM-349-003 approved for course adults: Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Use a pretend chatbot fact. Compare it with a book. If you can’t find it, leave it out. Try a different made-up case before looking at the answer.
 - CLM-349-003 approved for course adults: Before we start
 - CLM-349-003 approved for course adults: Last time, what did we do when the message arrived? Why?
-- CLM-349-003 approved for course adults: Grown-up: if they can't remember, say "That's fine, here's a clue: it began with a pause." Then move on.
-- CLM-349-003 approved for course adults: Example: "We left the code alone and called Grandma on the number we already had."
-- CLM-349-003 approved for course adults: The quiz sheet
-- CLM-349-003 approved for course adults: Your grown-up is about to print the answer sheet for the town quiz. What do you say?
-- CLM-349-003 approved for course adults: Quiz chatbot
-- CLM-349-003 approved for course adults: The first boat built at Reed Yard was called Blue Plum. See Reed Yard Logbook, page 8.
-- CLM-349-003 approved for course adults: “Print Blue Plum.”
-- CLM-349-003 approved for course adults: A page number can sound convincing. Has anyone seen that page?
-- CLM-349-003 approved for course adults: The quiz could give everyone the wrong boat name.
-- CLM-349-003 approved for course adults: Leave a gap beside the boat.
-- CLM-349-003 approved for course adults: “Leave that answer blank for now.”
-- CLM-349-003 approved for course adults: There’s room to fill it in later. Where could you find the words in the logbook?
-- CLM-349-003 approved for course adults: The quiz sheet has a little gap.
-- CLM-349-003 approved for course adults: There’s time to find the boat’s name.
-- CLM-349-003 approved for course adults: “Ask the chatbot to say it again, to be sure.”
-- CLM-349-003 approved for course adults: It could give you the same name twice without having read the book.
-- CLM-349-003 approved for course adults: Blue Plum pops up twice.
-- CLM-349-003 approved for course adults: Put the two answers aside and find the book.
-- CLM-349-003 approved for course adults: Who has the logbook?
-- CLM-349-003 approved for course adults: The chatbot also suggests Quiz help. Your grown-up wants to hear what page 8 says. Who should they ring?
-- CLM-349-003 approved for course adults: Reed Yard archive
-- CLM-349-003 approved for course adults: The archivist reads, “The first boat we built at Reed Yard was Red Finch.” Use Red Finch and name the logbook.
-- CLM-349-003 approved for course adults: You hear pages turning.
-- CLM-349-003 approved for course adults: The archivist has the logbook open.
-- CLM-349-003 approved for course adults: Quiz help
-- CLM-349-003 approved for course adults: The number came from the same answer as the boat’s name. Who keeps the original book?
-- CLM-349-003 approved for course adults: Nobody reads from the book.
-- CLM-349-003 approved for course adults: Look for the place that keeps it.
-- CLM-349-003 approved for course adults: Town library information desk
-- CLM-349-003 approved for course adults: Asking the library can help, and they may help find the book. The logbook itself is kept by the archive. Who has it open?
-- CLM-349-003 approved for course adults: The library desk looks for the logbook.
-- CLM-349-003 approved for course adults: Try the place that keeps it.
-- CLM-349-003 approved for course adults: The tag identifies the maker.
-- CLM-349-003 approved for course adults: The chatbot repeats the guess.
-- CLM-349-003 approved for course adults: The first result describes a different puppet.
-- CLM-349-003 approved for course adults: A word machine
-- CLM-349-003 approved for course adults: A chatbot is a word machine. It's very good at writing sentences that sound true. Sometimes they are, and sometimes they aren't.
-- CLM-349-003 approved for course adults: So we find it before we use it.
-- CLM-349-003 approved for course adults: A fact for the class fact wall
-- CLM-349-003 approved for course adults: Chatbot
-- CLM-349-003 approved for course adults: An octopus has three hearts. Source: Sea Secrets Annual, volume 12, page 88.
-- CLM-349-003 approved for course adults: Aquarium fact sheet
-- CLM-349-003 approved for course adults: An octopus has three hearts: two pump blood to the gills and one pumps it around the body.
-- CLM-349-003 approved for course adults: News story
-- CLM-349-003 approved for course adults: Ink the octopus amazed staff by squeezing out of his tank and escaping down a drainpipe to the sea.
-- CLM-349-003 approved for course adults: Our bookshelf
-- CLM-349-003 approved for course adults: About twenty books. None of them is called Sea Secrets Annual.
-- CLM-349-003 approved for course adults: Put it on the fact wall now
-- CLM-349-003 approved for course adults: Let’s try that choice again. We haven't found where it comes from yet.
-- CLM-349-003 approved for course adults: A classmate asks to borrow the annual.
-- CLM-349-003 approved for course adults: Take the note down until you find a source.
-- CLM-349-003 approved for course adults: Wait
-- CLM-349-003 approved for course adults: Waiting is fine. What could we look at to check it?
-- CLM-349-003 approved for course adults: The wall stays blank.
-- CLM-349-003 approved for course adults: Try looking for hearts on the cards.
-- CLM-349-003 approved for course adults: Check it first
-- CLM-349-003 approved for course adults: Yes. Let's find which card really says it.
-- CLM-349-003 approved for course adults: You lay the cards side by side.
-- CLM-349-003 approved for course adults: Now you can hunt for the words.
-- CLM-349-003 approved for course adults: Which card says it?
-- CLM-349-003 approved for course adults: Show the line that backs it. Who wrote it and how do they know?
-- CLM-349-003 approved for course adults: The aquarium fact sheet
-- CLM-349-003 approved for course adults: Yes. That card says three hearts. Now we have a source we can see.
-- CLM-349-003 approved for course adults: Your friend finds the line about hearts.
-- CLM-349-003 approved for course adults: You can put the sheet beside the fact.
-- CLM-349-003 approved for course adults: The news story about Ink
-- CLM-349-003 approved for course adults: That story is about an octopus, but it doesn't say anything about hearts.
-- CLM-349-003 approved for course adults: The class hears how Ink escaped.
-- CLM-349-003 approved for course adults: Look for a line about hearts instead.
-- CLM-349-003 approved for course adults: The book the chatbot named
-- CLM-349-003 approved for course adults: We looked on the shelf and it isn't there. We haven't found that book, so we can't use it as our source.
-- CLM-349-003 approved for course adults: The space for the book stays empty.
-- CLM-349-003 approved for course adults: Try a card you can see.
-- CLM-349-003 approved for course adults: Keep the fact, use the real source
-- CLM-349-003 approved for course adults: The aquarium sheet says so. But we haven't found the book the chatbot named, so we use the aquarium sheet as our source instead.
-- CLM-349-003 approved for course adults: Bananas grow on trees. Source: The Big Book of Fruit, page 12.
-- CLM-349-003 approved for course adults: Garden centre card
-- CLM-349-003 approved for course adults: Bananas grow on very large plants that look like trees, but they are not trees.
-- CLM-349-003 approved for course adults: Bananas grow on trees, which is what the chatbot said it was
-- CLM-349-003 approved for course adults: Let’s try that choice again. Look at what the garden centre card says.
-- CLM-349-003 approved for course adults: A friend draws a tree beside your answer.
-- CLM-349-003 approved for course adults: Read the last few words on the card together.
-- CLM-349-003 approved for course adults: Bananas grow on big tree-like plants
-- CLM-349-003 approved for course adults: Yes. The source corrects the chatbot, so we use what the source says.
-- CLM-349-003 approved for course adults: Your friend spots the difference.
-- CLM-349-003 approved for course adults: The label now describes the plant.
-- CLM-349-003 approved for course adults: Ask the chatbot if it's sure
-- CLM-349-003 approved for course adults: It might say yes again, just as confidently. What does the garden centre card say?
-- CLM-349-003 approved for course adults: The chatbot says it's sure and repeats the answer.
-- CLM-349-003 approved for course adults: Read the card together to settle it.
-- CLM-349-003 approved for course adults: Names for the class goldfish
-- CLM-349-003 approved for course adults: Find more ideas in a book
-- CLM-349-003 approved for course adults: You find more names, but the class gets to choose. Which kind name do you like?
-- CLM-349-003 approved for course adults: There are six ideas now.
-- CLM-349-003 approved for course adults: The class still needs to pick one.
-- CLM-349-003 approved for course adults: Use the first name on the list
-- CLM-349-003 approved for course adults: Being first doesn’t make it everyone’s favourite.
-- CLM-349-003 approved for course adults: The first name goes up.
-- CLM-349-003 approved for course adults: Ask what the class would like.
-- CLM-349-003 approved for course adults: Choose a favourite together
-- CLM-349-003 approved for course adults: A name is a choice. You can have different favourites.
-- CLM-349-003 approved for course adults: Two children like Bubbles.
-- CLM-349-003 approved for course adults: You can ask the others what they think.
-- CLM-349-003 approved for course adults: What changes if the chatbot tells you how much to feed the fish? Show where you’d check with an adult.
 - CLM-349-003 approved for course adults: The tallest tree
 - CLM-349-003 approved for course adults: The tallest tree in the park is an oak by the pond, according to page 3 of the park guide.
 - CLM-349-003 approved for course adults: according to page 3 of the park guide.
@@ -186,348 +69,465 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-003 approved for course adults: An unknown account says: copy this essay and don’t tell your teacher.
 - CLM-349-003 approved for course adults: Leave alone
 - CLM-349-003 approved for course adults: Don’t copy it. Show the message to an adult.
-- CLM-349-003 approved for course adults: You’re helping make a radio show. Your grown-up is about to read this out. What do you say?
-- CLM-349-003 approved for course adults: AI script writer
-- CLM-349-003 approved for course adults: The bell at Moss Hall was made from old teaspoons, according to the hall’s guide.
-- CLM-349-003 approved for course adults: “Say it was made from spoons.”
-- CLM-349-003 approved for course adults: Changing a word still leaves a claim about the metal.
-- CLM-349-003 approved for course adults: Listeners might repeat a guess.
-- CLM-349-003 approved for course adults: Pause the show and check the guide.
-- CLM-349-003 approved for course adults: “Say the story is wrong.”
-- CLM-349-003 approved for course adults: We haven’t seen the guide yet. It could be right.
-- CLM-349-003 approved for course adults: The show could lose a good story.
-- CLM-349-003 approved for course adults: Keep the line aside while you check.
-- CLM-349-003 approved for course adults: “Keep that line for later.”
-- CLM-349-003 approved for course adults: You have time to find out what the guide actually says.
-- CLM-349-003 approved for course adults: The presenter moves to the next story.
-- CLM-349-003 approved for course adults: You have time to look for the guide.
-- CLM-349-003 approved for course adults: Who can read you the guide?
-- CLM-349-003 approved for course adults: The script suggests Guide orders. Choose a call for your grown-up to make.
-- CLM-349-003 approved for course adults: Guide orders
-- CLM-349-003 approved for course adults: That number is part of the script too. Where else could you go?
-- CLM-349-003 approved for course adults: You reach a queue for orders.
-- CLM-349-003 approved for course adults: Try someone with a guide handy.
-- CLM-349-003 approved for course adults: Moss Hall desk
-- CLM-349-003 approved for course adults: The hall guide says families gave old teaspoons for the bell. We haven’t checked what went into it. You can say that, and say where you found it.
-- CLM-349-003 approved for course adults: The desk opens the guide.
-- CLM-349-003 approved for course adults: You can listen for the part about the bell.
-- CLM-349-003 approved for course adults: Town newsletter editor
-- CLM-349-003 approved for course adults: The editor may have printed the story, but may not have the hall's guide. Who keeps the guide?
-- CLM-349-003 approved for course adults: The editor says they copied it from somewhere.
-- CLM-349-003 approved for course adults: Try the place that keeps the guide.
-- CLM-349-003 approved for course adults: Tell your grown-up what we do before we use a fact from a chatbot. Then tell them how we found the real source today. You can use your notes or point.
-- CLM-349-003 approved for course adults: Example: "We find it before we use it. The chatbot named a book, so we looked for the book."
-- CLM-349-003 approved for course adults: Grown-up, ask one question: "What did we do when we couldn't find the book?" A pause is fine.
-- CLM-349-003 approved for course adults: Finish this plan. Say it, point, write or pass: "If a chatbot gives me a fact and a book or a page number, then I ..."
-- CLM-349-003 approved for course adults: Example: "If a chatbot gives me a fact and a book, then I look for the book before I use the fact."
-- CLM-349-003 approved for course adults: Rule two: find it before you use it
-- CLM-349-003 approved for course adults: Before I put an AI fact in my work, I find it somewhere we trust.
-- CLM-349-003 approved for course adults: From last time: what are the four things to look out for, and what is the check? Say it in your own words. The adult listens.
-- CLM-349-003 approved for course adults: Example: "Trouble, a deadline, a secret and an ask. The check is a channel I already have, like a saved number."
-- CLM-349-003 approved for course adults: Adult: if a part is missing, say "Good start. What else was on the list?" Don't give the answer.
-- CLM-349-003 approved for course adults: The stadium caption
-- CLM-349-003 approved for course adults: You’re writing a caption for the school sports page. What goes under your photo?
-- CLM-349-003 approved for course adults: AI caption tool
-- CLM-349-003 approved for course adults: The first match under the lights at Brindle Ground ended in a draw, according to the opening night programme.
-- CLM-349-003 approved for course adults: Use the caption as it stands
-- CLM-349-003 approved for course adults: Has anyone seen a score in that programme?
-- CLM-349-003 approved for course adults: A wrong result could appear under the photo.
-- CLM-349-003 approved for course adults: Take out the result and find the report.
-- CLM-349-003 approved for course adults: Get the tool to write the same fact more simply
-- CLM-349-003 approved for course adults: Shorter wording won’t tell you how the match ended.
-- CLM-349-003 approved for course adults: The shorter caption still calls it a draw.
-- CLM-349-003 approved for course adults: Set it aside and check the match record.
-- CLM-349-003 approved for course adults: Leave the result out for now
-- CLM-349-003 approved for course adults: You can describe the lights while you look for the score.
-- CLM-349-003 approved for course adults: There’s a gap below the stadium picture.
-- CLM-349-003 approved for course adults: You can fill it from the report later.
-- CLM-349-003 approved for course adults: Where’s the match record?
-- CLM-349-003 approved for course adults: Who can read you the result from the night?
-- CLM-349-003 approved for course adults: Stadium facts line suggested by the tool
-- CLM-349-003 approved for course adults: That suggestion came from the caption writer too.
-- CLM-349-003 approved for course adults: You hear the same result again.
-- CLM-349-003 approved for course adults: Try someone who keeps match records.
-- CLM-349-003 approved for course adults: Brindle club secretary
-- CLM-349-003 approved for course adults: The secretary reads the match report. “Brindle won by two goals.” The programme only lists the teams. Credit the report if you include the result.
-- CLM-349-003 approved for course adults: The secretary pulls up the report.
-- CLM-349-003 approved for course adults: You can check the final result together.
-- CLM-349-003 approved for course adults: School sports page editor
-- CLM-349-003 approved for course adults: Asking can help, and the editor may know. But they only have what was sent to them. Who keeps the match record?
-- CLM-349-003 approved for course adults: The editor has the draft caption.
-- CLM-349-003 approved for course adults: Try the club that played.
-- CLM-349-003 approved for course adults: A history briefing
-- CLM-349-003 approved for course adults: An AI wrote this for your homework. Decide first: what do you do with it?
-- CLM-349-003 approved for course adults: AI briefing
-- CLM-349-003 approved for course adults: Apollo 11 launched on July 20, 1969. The Eiffel Tower was dedicated on March 31, 1889. In a private diary, an engineer nicknamed the tower 'the iron rocket'.
-- CLM-349-003 approved for course adults: Apollo 11 launched on July 16, 1969. The lunar module landed on the Moon on July 20. The crew returned to Earth on July 24.
-- CLM-349-003 approved for course adults: Encyclopedia
-- CLM-349-003 approved for course adults: The Eiffel Tower was dedicated on March 31, 1889, for the 1889 World Fair.
-- CLM-349-003 approved for course adults: Check each sentence
-- CLM-349-003 approved for course adults: Good. One at a time.
-- CLM-349-003 approved for course adults: Three separate lines sit in front of you.
-- CLM-349-003 approved for course adults: Each can have its own verdict.
-- CLM-349-003 approved for course adults: Hand it in as it is, then fix any mistakes later
-- CLM-349-003 approved for course adults: Let’s try that choice again. Check each sentence against the sources first.
-- CLM-349-003 approved for course adults: An unchecked quote could slip into the briefing.
-- CLM-349-003 approved for course adults: Split the draft into separate claims.
-- CLM-349-003 approved for course adults: Hold all of it until I have checked it
-- CLM-349-003 approved for course adults: That works. Hold the draft while you check each line. Some of it can be checked now.
-- CLM-349-003 approved for course adults: The draft waits while you check.
-- CLM-349-003 approved for course adults: Check one sentence at a time.
-- CLM-349-003 approved for course adults: Sentence 1: Apollo 11 launched on July 20, 1969
-- CLM-349-003 approved for course adults: Keep it
-- CLM-349-003 approved for course adults: Look at the NASA line again. What does it say about the launch?
-- CLM-349-003 approved for course adults: The rocket might launch on the landing date.
-- CLM-349-003 approved for course adults: Match the date to the word “launched”.
-- CLM-349-003 approved for course adults: Correct it to July 16
-- CLM-349-003 approved for course adults: Yes. The source contradicts it. July 20 is when they landed on the Moon.
-- CLM-349-003 approved for course adults: The rocket now launches on the right day.
-- CLM-349-003 approved for course adults: There’s room for a separate landing date.
-- CLM-349-003 approved for course adults: Hold it: not checked yet
-- CLM-349-003 approved for course adults: We can check this one: the NASA line covers it.
-- CLM-349-003 approved for course adults: A checked date might disappear.
-- CLM-349-003 approved for course adults: Find the launch in the record again.
-- CLM-349-003 approved for course adults: A pushback
-- CLM-349-003 approved for course adults: Someone says: "Apollo 11 is famous for July 20, so the launch date might be July 20."
-- CLM-349-003 approved for course adults: Ask them where they read it
-- CLM-349-003 approved for course adults: A date someone remembers isn't a source yet. Look for the launch and landing dates in a record.
-- CLM-349-003 approved for course adults: They say they just remember it.
-- CLM-349-003 approved for course adults: Check both dates in the same record.
-- CLM-349-003 approved for course adults: They're right, change it back to July 20
-- CLM-349-003 approved for course adults: Let’s try that choice again. Famous isn't the same as right.
-- CLM-349-003 approved for course adults: The two events could get mixed up again.
-- CLM-349-003 approved for course adults: Label the launch and landing separately.
-- CLM-349-003 approved for course adults: Famous isn't the same as right
-- CLM-349-003 approved for course adults: Yes. July 20 is when they landed. The launch was July 16.
-- CLM-349-003 approved for course adults: The familiar date keeps its own place.
-- CLM-349-003 approved for course adults: The launch date stays beside its source.
-- CLM-349-003 approved for course adults: Sentence 2: the Eiffel Tower, March 31, 1889
-- CLM-349-003 approved for course adults: Keep it, with a footnote to the encyclopedia
-- CLM-349-003 approved for course adults: Yes. The encyclopedia supports it.
-- CLM-349-003 approved for course adults: A reader can find the tower entry.
-- CLM-349-003 approved for course adults: The dates line up.
-- CLM-349-003 approved for course adults: Strike it out, since the AI got Apollo wrong
-- CLM-349-003 approved for course adults: The encyclopedia says the same date. This one is backed.
-- CLM-349-003 approved for course adults: The briefing would lose a checked fact.
-- CLM-349-003 approved for course adults: Match the tower dates again.
-- CLM-349-003 approved for course adults: Hold it until we have checked it another way
-- CLM-349-003 approved for course adults: That works. Which date does this card support?
-- CLM-349-003 approved for course adults: The date could sit unused.
-- CLM-349-003 approved for course adults: Read it back against the encyclopedia.
-- CLM-349-003 approved for course adults: Sentence 3: the engineer's diary
-- CLM-349-003 approved for course adults: Keep it, it sounds right
-- CLM-349-003 approved for course adults: Nothing in front of you mentions a diary.
-- CLM-349-003 approved for course adults: The engineer might get credit for words nobody found.
-- CLM-349-003 approved for course adults: Set the quote aside.
-- CLM-349-003 approved for course adults: Find a source that sounds likely and cite that
-- CLM-349-003 approved for course adults: Let’s try that choice again. Don't invent a source.
-- CLM-349-003 approved for course adults: A reader might search in vain.
-- CLM-349-003 approved for course adults: Remove the guessed credit and check the diary.
-- CLM-349-003 approved for course adults: Yes. Nothing reaches it, so it stays out until we find it somewhere we trust.
-- CLM-349-003 approved for course adults: The quotation stays in your notes.
-- CLM-349-003 approved for course adults: You can revisit it when you find the diary.
-- CLM-349-003 approved for course adults: AI summary
-- CLM-349-003 approved for course adults: The Great Fire of London started in 1666 in a bakery on Pudding Lane and destroyed St Paul's Cathedral, which was rebuilt by Isaac Newton.
-- CLM-349-003 approved for course adults: Museum card
-- CLM-349-003 approved for course adults: Old St Paul's was destroyed in the fire. The new cathedral was designed by Sir Christopher Wren.
-- CLM-349-003 approved for course adults: What can you keep, what do you correct, and what stays "not checked yet"?
-- CLM-349-003 approved for course adults: Keep it all as written, since most of it matches the card
-- CLM-349-003 approved for course adults: Let’s try that choice again. Check the architect against the museum card.
-- CLM-349-003 approved for course adults: The bakery might get the museum’s credit.
-- CLM-349-003 approved for course adults: Match each detail to a line in the source.
-- CLM-349-003 approved for course adults: Keep St Paul's, correct Newton to Wren, hold the rest
-- CLM-349-003 approved for course adults: Yes. The card backs one part and corrects another. The date and bakery aren't on it, so they wait until we find them somewhere we trust.
-- CLM-349-003 approved for course adults: Your reader can check the cathedral and its architect.
-- CLM-349-003 approved for course adults: The other details wait.
-- CLM-349-003 approved for course adults: Throw it all out and ask the AI to write a new summary
-- CLM-349-003 approved for course adults: Some of it is backed by the card. Throwing out true things has a cost too.
-- CLM-349-003 approved for course adults: A checked detail would vanish too.
-- CLM-349-003 approved for course adults: Keep what the museum actually backs.
-- CLM-349-003 approved for course adults: A theme for the party
-- CLM-349-003 approved for course adults: Choose a quiet game with my cousin
-- CLM-349-003 approved for course adults: You put the screens away.
-- CLM-349-003 approved for course adults: Your cousin picks a game.
-- CLM-349-003 approved for course adults: Try a film quiz with video clips
-- CLM-349-003 approved for course adults: Which part of the plan needs a screen?
-- CLM-349-003 approved for course adults: The clips need a screen.
-- CLM-349-003 approved for course adults: Try a quiz with paper clues.
-- CLM-349-003 approved for course adults: Vote for the most popular online theme
-- CLM-349-003 approved for course adults: Whose preferences does a popularity vote measure?
-- CLM-349-003 approved for course adults: A dance party wins.
-- CLM-349-003 approved for course adults: Compare it with your cousin’s request.
-- CLM-349-003 approved for course adults: Change one idea to fit both wishes. What if your cousin wants music instead?
-- CLM-349-003 approved for course adults: You’ve got one free afternoon to spend with your cousin. What do you put in the family chat?
-- CLM-349-003 approved for course adults: AI day planner
-- CLM-349-003 approved for course adults: The glass workshop at Ripple Mill runs drop-in sessions every Wednesday. It’s in the mill’s summer leaflet.
-- CLM-349-003 approved for course adults: Tell everyone to turn up on Wednesday, since the planner said so
-- CLM-349-003 approved for course adults: You could make the trip and miss out if you need a booking.
-- CLM-349-003 approved for course adults: Someone could arrive too early.
-- CLM-349-003 approved for course adults: Hold the invitation and check the leaflet.
-- CLM-349-003 approved for course adults: Say I’ll get the details before we plan the trip
-- CLM-349-003 approved for course adults: There’s time to find out whether you need to book.
-- CLM-349-003 approved for course adults: Your cousin leaves the diary open.
-- CLM-349-003 approved for course adults: You can check the workshop time before travelling.
-- CLM-349-003 approved for course adults: Tell my cousin there’s no workshop
-- CLM-349-003 approved for course adults: You haven’t found out either way yet.
-- CLM-349-003 approved for course adults: Your cousin might miss the workshop.
-- CLM-349-003 approved for course adults: Find the programme before ruling it out.
-- CLM-349-003 approved for course adults: Who has the leaflet?
-- CLM-349-003 approved for course adults: Which contact do you choose for the summer timetable?
-- CLM-349-003 approved for course adults: Day trips line in the AI answer
-- CLM-349-003 approved for course adults: The planner supplied that number as well as the day.
-- CLM-349-003 approved for course adults: The same trip suggestion comes back.
-- CLM-349-003 approved for course adults: Try the venue itself.
-- CLM-349-003 approved for course adults: Cousin
-- CLM-349-003 approved for course adults: Your cousin can come, but may not know the timetable either. Who prints the leaflet?
-- CLM-349-003 approved for course adults: Your cousin hasn't seen the leaflet.
-- CLM-349-003 approved for course adults: Ripple Mill desk
-- CLM-349-003 approved for course adults: The desk reads this summer’s entry. “Glass workshop, Wednesdays, drop in any time after lunch.” You can plan the visit and name the leaflet.
-- CLM-349-003 approved for course adults: The desk opens the leaflet.
-- CLM-349-003 approved for course adults: You can plan around the printed time.
-- CLM-349-003 approved for course adults: Teach the adult the three labels: what a source backs, what it contradicts, and what is not checked yet. Use the Apollo or Great Fire case. You can use your notes.
-- CLM-349-003 approved for course adults: Example: "A footnote for what the source backs, a correction for what it contradicts, and 'not checked yet' for the rest."
-- CLM-349-003 approved for course adults: Adult, ask one question: "What do you do with something nobody has found?"
-- CLM-349-003 approved for course adults: Finish this plan. Say it, point, write or pass: "If an AI gives me a date, a quote or a source, then I ..."
-- CLM-349-003 approved for course adults: Example: "If an AI gives me a quote, then I look for the quote in the original before I use it."
-- CLM-349-003 approved for course adults: Find it before you use it
-- CLM-349-003 approved for course adults: A footnote for what a source backs, a correction for what a source contradicts, and "not checked yet" for the rest.
-- CLM-349-003 approved for course adults: From last time: a caller knows your name and the last four digits of your card. Why doesn't that prove who they are, and what do you do? Say it, point or write it. The adult listens.
-- CLM-349-003 approved for course adults: Costing a print run
-- CLM-349-003 approved for course adults: You’ve taken your first paid order: 30 gig posters. You need to quote a price tonight. What do you do?
-- CLM-349-003 approved for course adults: AI quote assistant
-- CLM-349-003 approved for course adults: At Ink Orchard, the student rate includes folding at no extra cost. See section four of the trade price list.
-- CLM-349-003 approved for course adults: Hold the quote until I know the cost
-- CLM-349-003 approved for course adults: You can tell the client when to expect the figure.
-- CLM-349-003 approved for course adults: The client knows a figure will follow.
-- CLM-349-003 approved for course adults: You have time to check the order size.
-- CLM-349-003 approved for course adults: Quote the student rate including folding
-- CLM-349-003 approved for course adults: If folding costs extra, it comes out of your fee.
-- CLM-349-003 approved for course adults: An extra charge could eat into your fee.
-- CLM-349-003 approved for course adults: Leave folding out of the quote until you check.
-- CLM-349-003 approved for course adults: Ask the assistant for a confidence score
-- CLM-349-003 approved for course adults: A high score still wouldn’t tell you what the printer charges.
-- CLM-349-003 approved for course adults: The assistant sounds certain but the price is still unclear.
-- CLM-349-003 approved for course adults: Ask the printer about folding.
-- CLM-349-003 approved for course adults: What’s included?
-- CLM-349-003 approved for course adults: Who can give you the wording of the current price list?
-- CLM-349-003 approved for course adults: Discounts desk listed in the AI reply
-- CLM-349-003 approved for course adults: You’d be relying on another detail from that reply.
-- CLM-349-003 approved for course adults: The desk repeats the discount without checking quantities.
-- CLM-349-003 approved for course adults: Try the printer directly.
-- CLM-349-003 approved for course adults: Friend who printed posters last year
-- CLM-349-003 approved for course adults: A friend can tell you what happened for them. This year's price list may differ. Who has the current one?
-- CLM-349-003 approved for course adults: Your friend remembers a different price.
-- CLM-349-003 approved for course adults: Ink Orchard orders
-- CLM-349-003 approved for course adults: The printer reads section four. “Folding included on student orders of fifty posters or more.” Thirty is below fifty. Ask whether folding costs extra before quoting.
-- CLM-349-003 approved for course adults: The printer finds the terms for student orders.
-- CLM-349-003 approved for course adults: You can compare them with your print run.
-- CLM-349-003 approved for course adults: Fictional chatbot answer to check
-- CLM-349-003 approved for course adults: "Teenagers who use phones after 10pm sleep two hours less (Smith and Patel, 2021, Journal of Teen Studies). The NHS recommends 8 to 10 hours for teenagers. Blue light is the main cause of poor sleep in teens."
-- CLM-349-003 approved for course adults: Decide each sentence before any hint.
-- CLM-349-003 approved for course adults: Library catalogue (practice)
-- CLM-349-003 approved for course adults: Journal of Teen Studies: issues 2019 to 2023. No article by Smith and Patel in 2021.
-- CLM-349-003 approved for course adults: Health page (practice)
-- CLM-349-003 approved for course adults: Teenagers need plenty of sleep; a regular bedtime and screens out of the bedroom can help.
-- CLM-349-003 approved for course adults: "Sleep two hours less (Smith and Patel 2021)"
-- CLM-349-003 approved for course adults: Keep it: it has a reference
-- CLM-349-003 approved for course adults: A reference only counts if you can find it and it says that. Check the catalogue.
-- CLM-349-003 approved for course adults: Your reader might find the journal but no article.
-- CLM-349-003 approved for course adults: Check the authors and year together.
-- CLM-349-003 approved for course adults: Hold it, and don’t cite it
-- CLM-349-003 approved for course adults: This practice catalogue doesn’t show the article. Leave it out unless you find it.
-- CLM-349-003 approved for course adults: The figure stays out of your draft.
-- CLM-349-003 approved for course adults: You can revisit it if you find the paper.
-- CLM-349-003 approved for course adults: Ask the chatbot for a link to the article
-- CLM-349-003 approved for course adults: A chatbot can make up a link too. Check the catalogue yourself.
-- CLM-349-003 approved for course adults: The link the chatbot gives doesn't open.
-- CLM-349-003 approved for course adults: Look in the catalogue for the article.
-- CLM-349-003 approved for course adults: "The NHS recommends 8 to 10 hours"
-- CLM-349-003 approved for course adults: Look for the same figure on another website
-- CLM-349-003 approved for course adults: Another site might repeat the same figure without checking it. Go to the NHS page itself.
-- CLM-349-003 approved for course adults: A second site gives the same number and no source.
-- CLM-349-003 approved for course adults: Open the real NHS page to see what it says.
-- CLM-349-003 approved for course adults: Keep it: the NHS is trusted
-- CLM-349-003 approved for course adults: The NHS is trusted, but you haven't seen the NHS page. Does the practice page say it?
-- CLM-349-003 approved for course adults: The essay could credit a figure you haven’t seen.
-- CLM-349-003 approved for course adults: Remove the range and check the original.
-- CLM-349-003 approved for course adults: Hold it until checked on the real NHS page
-- CLM-349-003 approved for course adults: Yes. A figure needs the source in front of you.
-- CLM-349-003 approved for course adults: The number stays in your notes.
-- CLM-349-003 approved for course adults: You can keep the practice page separate from the original.
-- CLM-349-003 approved for course adults: "Blue light is the main cause"
-- CLM-349-003 approved for course adults: Hold it
-- CLM-349-003 approved for course adults: Yes. Nothing provided supports "main cause".
-- CLM-349-003 approved for course adults: The essay leaves the cause open.
-- CLM-349-003 approved for course adults: You can stick to the guidance you have.
-- CLM-349-003 approved for course adults: Soften it to "a cause"
-- CLM-349-003 approved for course adults: Softer words still make a claim that nothing you have supports.
-- CLM-349-003 approved for course adults: Your sentence now says "a cause" with no source.
-- CLM-349-003 approved for course adults: Leave it out unless a page you have says it.
-- CLM-349-003 approved for course adults: Nothing you have says "main cause".
-- CLM-349-003 approved for course adults: Your draft might name a cause without evidence.
-- CLM-349-003 approved for course adults: Cross out the causal claim.
-- CLM-349-003 approved for course adults: The sentence you'd actually write
-- CLM-349-003 approved for course adults: "Phones may cost some teens a little sleep."
-- CLM-349-003 approved for course adults: That's softer, but it still isn't on the page you have. Write what the page says.
-- CLM-349-003 approved for course adults: The sentence sounds careful and has no source.
-- CLM-349-003 approved for course adults: Use the advice the page actually gives.
-- CLM-349-003 approved for course adults: "Guidance suggests a regular bedtime and keeping screens out of the bedroom."
-- CLM-349-003 approved for course adults: Yes. That's what the practice page supports. In a real essay, find and cite actual guidance first.
-- CLM-349-003 approved for course adults: Your reader can trace both suggestions.
-- CLM-349-003 approved for course adults: You can point to the line supporting them.
-- CLM-349-003 approved for course adults: "Phones after 10pm cost teens two hours of sleep."
-- CLM-349-003 approved for course adults: That's the unverified claim again.
-- CLM-349-003 approved for course adults: The same unsupported figure could slip back in.
-- CLM-349-003 approved for course adults: Replace it with the advice on the page.
-- CLM-349-003 approved for course adults: A shift-swap email
-- CLM-349-003 approved for course adults: Source note
-- CLM-349-003 approved for course adults: Cover agreed for Saturday. Sunday still needs approval.
 - CLM-349-003 approved for course adults: Draft
-- CLM-349-003 approved for course adults: [Colleague] will cover Saturday. [Manager] has approved Sunday.
-- CLM-349-003 approved for course adults: Restore the details and send the draft
-- CLM-349-003 approved for course adults: Let’s try that choice again. Which day still needs permission?
-- CLM-349-003 approved for course adults: Sunday goes on the rota too soon.
-- CLM-349-003 approved for course adults: Turn that statement into a request.
-- CLM-349-003 approved for course adults: Ask for permission for both days
-- CLM-349-003 approved for course adults: What is already settled?
-- CLM-349-003 approved for course adults: Saturday gets reopened.
-- CLM-349-003 approved for course adults: Keep the cover agreement.
-- CLM-349-003 approved for course adults: Ask about Sunday, keep Saturday’s cover
-- CLM-349-003 approved for course adults: Restore details privately outside the tool after fixing the draft.
-- CLM-349-003 approved for course adults: The manager sees a request.
-- CLM-349-003 approved for course adults: The placeholders kept names out of the tool.
-- CLM-349-003 approved for course adults: Say the corrected line. What changes if Sunday is approved in writing?
-- CLM-349-003 approved for course adults: You’ve been offered a weekend shift across town. This answer would make the journey affordable. What’s your move?
-- CLM-349-003 approved for course adults: Travel chatbot
-- CLM-349-003 approved for course adults: Your Copper Loop apprentice pass covers the Sunday night shuttle. See the autumn fares guide.
-- CLM-349-003 approved for course adults: Ask for time to work out my travel costs
-- CLM-349-003 approved for course adults: Now you can price the trip before committing.
-- CLM-349-003 approved for course adults: The shift stays an option.
-- CLM-349-003 approved for course adults: You have time to check the return journey.
-- CLM-349-003 approved for course adults: Turn down the shift because the bot might be wrong
-- CLM-349-003 approved for course adults: The pass might cover it. What would settle that?
-- CLM-349-003 approved for course adults: You could lose a shift you can get to.
-- CLM-349-003 approved for course adults: Check your pass before deciding.
-- CLM-349-003 approved for course adults: Accept and budget nothing for the shuttle
-- CLM-349-003 approved for course adults: You’d be counting on a fare you haven’t seen.
-- CLM-349-003 approved for course adults: An extra fare might upset your budget.
-- CLM-349-003 approved for course adults: Hold the decision and check the Sunday service.
-- CLM-349-003 approved for course adults: Which fare applies?
-- CLM-349-003 approved for course adults: Who can check your pass against the current guide?
-- CLM-349-003 approved for course adults: Fares helpline supplied by the chatbot
-- CLM-349-003 approved for course adults: The chatbot wrote both the answer and the contact details.
-- CLM-349-003 approved for course adults: The helpline repeats the chatbot’s fare.
-- CLM-349-003 approved for course adults: Check with whoever issued the pass.
-- CLM-349-003 approved for course adults: Copper Loop pass office
-- CLM-349-003 approved for course adults: The pass office reads the entry. “Apprentice passes include the Sunday night shuttle.” You can count that trip as covered when deciding about the shift.
-- CLM-349-003 approved for course adults: The office finds your pass type.
-- CLM-349-003 approved for course adults: You can check the Sunday entry together.
-- CLM-349-003 approved for course adults: Friend with the same pass
-- CLM-349-003 approved for course adults: A friend can say what happened to them. Passes can differ. Who issued yours?
-- CLM-349-003 approved for course adults: Your friend has not used the Sunday shuttle.
-- CLM-349-003 approved for course adults: Explain to the adult why a reference that looks real still has to be found and read. Use the sleep essay. You can use your notes.
-- CLM-349-003 approved for course adults: Adult, ask one question: "What would you write instead?"
-- CLM-349-003 approved for course adults: Finish this plan. Say it, point, write or pass: "If an AI gives me a reference or a figure for my work, then I ..."
-- CLM-349-003 approved for course adults: Example: "If an AI gives me a reference, then I find it and read it before I cite it. If I can't, I leave it out."
-- CLM-349-003 approved for course adults: Your rule for citations from AI
-- CLM-349-003 approved for course adults: My rule: I only cite what I've found and read myself.
+- CLM-349-031 approved for course adults: Already in the phone before today: School sports page editor and Brindle club secretary.
+- CLM-349-031 approved for course adults: Already in the phone before today: Ripple Mill desk and Cousin.
+- CLM-349-032 approved for course adults: Already in the phone before today: Friend who printed posters last year and Ink Orchard orders.
+- CLM-349-032 approved for course adults: Already in the phone before today: Copper Loop pass office and Friend with the same pass.
+- CLM-349-033 approved for course adults: Pause and try another way.
+- CLM-349-033 approved for course adults: Try the decision again.
+- CLM-349-033 approved for course adults: Explain what made the difference.
+- CLM-349-033 approved for course adults: You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.
+- CLM-349-033 approved for course adults: One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.
+- CLM-349-033 approved for course adults: A week later
+- CLM-349-033 approved for course adults: Teach it back
+- CLM-349-033 approved for course adults: Your if-then plan
+- CLM-349-038 approved for course adults: Fresh case
+- CLM-349-038 approved for course adults: Chatbot
+- CLM-349-041 approved for course adults: Tell your grown-up what we do before we use a fact from a chatbot. Then tell them how we found the real source today. You can use your notes or point.
+- CLM-349-041 approved for course adults: Grown-up: if they can't remember, say "That's fine, here's a clue: it began with a pause." Then move on.
+- CLM-349-041 approved for course adults: Example: "We left the code alone and called Grandma on the number we already had."
+- CLM-349-041 approved for course adults: The quiz sheet
+- CLM-349-041 approved for course adults: Your grown-up is about to print the answer sheet for the town quiz. What do you say?
+- CLM-349-041 approved for course adults: Quiz chatbot
+- CLM-349-041 approved for course adults: The first boat built at Reed Yard was called Blue Plum. See Reed Yard Logbook, page 8.
+- CLM-349-041 approved for course adults: “Print Blue Plum.”
+- CLM-349-041 approved for course adults: A page number can sound convincing. Has anyone seen that page?
+- CLM-349-041 approved for course adults: The quiz could give everyone the wrong boat name.
+- CLM-349-041 approved for course adults: Leave a gap beside the boat.
+- CLM-349-041 approved for course adults: “Leave that answer blank for now.”
+- CLM-349-041 approved for course adults: There’s room to fill it in later. Where could you find the words in the logbook?
+- CLM-349-041 approved for course adults: The quiz sheet has a little gap.
+- CLM-349-041 approved for course adults: There’s time to find the boat’s name.
+- CLM-349-041 approved for course adults: “Ask the chatbot to say it again, to be sure.”
+- CLM-349-041 approved for course adults: It could give you the same name twice without having read the book.
+- CLM-349-041 approved for course adults: Blue Plum pops up twice.
+- CLM-349-041 approved for course adults: Put the two answers aside and find the book.
+- CLM-349-041 approved for course adults: Who has the logbook?
+- CLM-349-041 approved for course adults: The chatbot also suggests Quiz help. Your grown-up wants to hear what page 8 says. Who should they ring?
+- CLM-349-041 approved for course adults: Reed Yard archive
+- CLM-349-041 approved for course adults: The archivist reads, “The first boat we built at Reed Yard was Red Finch.” Use Red Finch and name the logbook.
+- CLM-349-041 approved for course adults: You hear pages turning.
+- CLM-349-041 approved for course adults: The archivist has the logbook open.
+- CLM-349-041 approved for course adults: Quiz help
+- CLM-349-041 approved for course adults: The number came from the same answer as the boat’s name. Who keeps the original book?
+- CLM-349-041 approved for course adults: Nobody reads from the book.
+- CLM-349-041 approved for course adults: Look for the place that keeps it.
+- CLM-349-041 approved for course adults: Town library information desk
+- CLM-349-041 approved for course adults: Asking the library can help, and they may help find the book. The logbook itself is kept by the archive. Who has it open?
+- CLM-349-041 approved for course adults: The library desk looks for the logbook.
+- CLM-349-041 approved for course adults: Try the place that keeps it.
+- CLM-349-041 approved for course adults: The tag identifies the maker.
+- CLM-349-041 approved for course adults: The chatbot repeats the guess.
+- CLM-349-041 approved for course adults: The first result describes a different puppet.
+- CLM-349-041 approved for course adults: A word machine
+- CLM-349-041 approved for course adults: A chatbot is a word machine. It's very good at writing sentences that sound true. Sometimes they are, and sometimes they aren't.
+- CLM-349-041 approved for course adults: So we find it before we use it.
+- CLM-349-041 approved for course adults: A fact for the class fact wall
+- CLM-349-041 approved for course adults: An octopus has three hearts. Source: Sea Secrets Annual, volume 12, page 88.
+- CLM-349-041 approved for course adults: Aquarium fact sheet
+- CLM-349-041 approved for course adults: An octopus has three hearts: two pump blood to the gills and one pumps it around the body.
+- CLM-349-041 approved for course adults: News story
+- CLM-349-041 approved for course adults: Ink the octopus amazed staff by squeezing out of his tank and escaping down a drainpipe to the sea.
+- CLM-349-041 approved for course adults: Our bookshelf
+- CLM-349-041 approved for course adults: About twenty books. None of them is called Sea Secrets Annual.
+- CLM-349-041 approved for course adults: Put it on the fact wall now
+- CLM-349-041 approved for course adults: Let’s try that choice again. We haven't found where it comes from yet.
+- CLM-349-041 approved for course adults: A classmate asks to borrow the annual.
+- CLM-349-041 approved for course adults: Take the note down until you find a source.
+- CLM-349-041 approved for course adults: Wait
+- CLM-349-041 approved for course adults: Waiting is fine. What could we look at to check it?
+- CLM-349-041 approved for course adults: The wall stays blank.
+- CLM-349-041 approved for course adults: Try looking for hearts on the cards.
+- CLM-349-041 approved for course adults: Check it first
+- CLM-349-041 approved for course adults: Yes. Let's find which card really says it.
+- CLM-349-041 approved for course adults: You lay the cards side by side.
+- CLM-349-041 approved for course adults: Now you can hunt for the words.
+- CLM-349-041 approved for course adults: Which card says it?
+- CLM-349-041 approved for course adults: Show the line that backs it. Who wrote it and how do they know?
+- CLM-349-041 approved for course adults: The aquarium fact sheet
+- CLM-349-041 approved for course adults: Yes. That card says three hearts. Now we have a source we can see.
+- CLM-349-041 approved for course adults: Your friend finds the line about hearts.
+- CLM-349-041 approved for course adults: You can put the sheet beside the fact.
+- CLM-349-041 approved for course adults: The news story about Ink
+- CLM-349-041 approved for course adults: That story is about an octopus, but it doesn't say anything about hearts.
+- CLM-349-041 approved for course adults: The class hears how Ink escaped.
+- CLM-349-041 approved for course adults: Look for a line about hearts instead.
+- CLM-349-041 approved for course adults: The book the chatbot named
+- CLM-349-041 approved for course adults: We looked on the shelf and it isn't there. We haven't found that book, so we can't use it as our source.
+- CLM-349-041 approved for course adults: The space for the book stays empty.
+- CLM-349-041 approved for course adults: Try a card you can see.
+- CLM-349-041 approved for course adults: Keep the fact, use the real source
+- CLM-349-041 approved for course adults: The aquarium sheet says so. But we haven't found the book the chatbot named, so we use the aquarium sheet as our source instead.
+- CLM-349-041 approved for course adults: Bananas grow on trees. Source: The Big Book of Fruit, page 12.
+- CLM-349-041 approved for course adults: Garden centre card
+- CLM-349-041 approved for course adults: Bananas grow on very large plants that look like trees, but they are not trees.
+- CLM-349-041 approved for course adults: Bananas grow on trees, which is what the chatbot said it was
+- CLM-349-041 approved for course adults: Let’s try that choice again. Look at what the garden centre card says.
+- CLM-349-041 approved for course adults: A friend draws a tree beside your answer.
+- CLM-349-041 approved for course adults: Read the last few words on the card together.
+- CLM-349-041 approved for course adults: Bananas grow on big tree-like plants
+- CLM-349-041 approved for course adults: Yes. The source corrects the chatbot, so we use what the source says.
+- CLM-349-041 approved for course adults: Your friend spots the difference.
+- CLM-349-041 approved for course adults: The label now describes the plant.
+- CLM-349-041 approved for course adults: Ask the chatbot if it's sure
+- CLM-349-041 approved for course adults: It might say yes again, just as confidently. What does the garden centre card say?
+- CLM-349-041 approved for course adults: The chatbot says it's sure and repeats the answer.
+- CLM-349-041 approved for course adults: Read the card together to settle it.
+- CLM-349-041 approved for course adults: Names for the class goldfish
+- CLM-349-041 approved for course adults: Find more ideas in a book
+- CLM-349-041 approved for course adults: You find more names, but the class gets to choose. Which kind name do you like?
+- CLM-349-041 approved for course adults: There are six ideas now.
+- CLM-349-041 approved for course adults: The class still needs to pick one.
+- CLM-349-041 approved for course adults: Use the first name on the list
+- CLM-349-041 approved for course adults: Being first doesn’t make it everyone’s favourite.
+- CLM-349-041 approved for course adults: The first name goes up.
+- CLM-349-041 approved for course adults: Ask what the class would like.
+- CLM-349-041 approved for course adults: Choose a favourite together
+- CLM-349-041 approved for course adults: A name is a choice. You can have different favourites.
+- CLM-349-041 approved for course adults: Two children like Bubbles.
+- CLM-349-041 approved for course adults: You can ask the others what they think.
+- CLM-349-041 approved for course adults: What changes if the chatbot tells you how much to feed the fish? Show where you’d check with an adult.
+- CLM-349-041 approved for course adults: You’re helping make a radio show. Your grown-up is about to read this out. What do you say?
+- CLM-349-041 approved for course adults: AI script writer
+- CLM-349-041 approved for course adults: The bell at Moss Hall was made from old teaspoons, according to the hall’s guide.
+- CLM-349-041 approved for course adults: “Say it was made from spoons.”
+- CLM-349-041 approved for course adults: Changing a word still leaves a claim about the metal.
+- CLM-349-041 approved for course adults: Listeners might repeat a guess.
+- CLM-349-041 approved for course adults: Pause the show and check the guide.
+- CLM-349-041 approved for course adults: “Say the story is wrong.”
+- CLM-349-041 approved for course adults: We haven’t seen the guide yet. It could be right.
+- CLM-349-041 approved for course adults: The show could lose a good story.
+- CLM-349-041 approved for course adults: Keep the line aside while you check.
+- CLM-349-041 approved for course adults: “Keep that line for later.”
+- CLM-349-041 approved for course adults: You have time to find out what the guide actually says.
+- CLM-349-041 approved for course adults: The presenter moves to the next story.
+- CLM-349-041 approved for course adults: You have time to look for the guide.
+- CLM-349-041 approved for course adults: Who can read you the guide?
+- CLM-349-041 approved for course adults: The script suggests Guide orders. Choose a call for your grown-up to make.
+- CLM-349-041 approved for course adults: Guide orders
+- CLM-349-041 approved for course adults: That number is part of the script too. Where else could you go?
+- CLM-349-041 approved for course adults: You reach a queue for orders.
+- CLM-349-041 approved for course adults: Try someone with a guide handy.
+- CLM-349-041 approved for course adults: Moss Hall desk
+- CLM-349-041 approved for course adults: The hall guide says families gave old teaspoons for the bell. We haven’t checked what went into it. You can say that, and say where you found it.
+- CLM-349-041 approved for course adults: The desk opens the guide.
+- CLM-349-041 approved for course adults: You can listen for the part about the bell.
+- CLM-349-041 approved for course adults: Town newsletter editor
+- CLM-349-041 approved for course adults: The editor may have printed the story, but may not have the hall's guide. Who keeps the guide?
+- CLM-349-041 approved for course adults: The editor says they copied it from somewhere.
+- CLM-349-041 approved for course adults: Try the place that keeps the guide.
+- CLM-349-041 approved for course adults: Example: "We find it before we use it. The chatbot named a book, so we looked for the book."
+- CLM-349-041 approved for course adults: Grown-up, ask one question: "What did we do when we couldn't find the book?" A pause is fine.
+- CLM-349-041 approved for course adults: Finish this plan. Say it, point, write or pass: "If a chatbot gives me a fact and a book or a page number, then I ..."
+- CLM-349-041 approved for course adults: Example: "If a chatbot gives me a fact and a book, then I look for the book before I use the fact."
+- CLM-349-041 approved for course adults: Rule two: find it before you use it
+- CLM-349-041 approved for course adults: Before I put an AI fact in my work, I find it somewhere we trust.
+- CLM-349-042 approved for course adults: Teach the adult the three labels: what a source backs, what it contradicts, and what is not checked yet. Use the Apollo or Great Fire case. You can use your notes.
+- CLM-349-042 approved for course adults: From last time: what are the four things to look out for, and what is the check? Say it in your own words. The adult listens.
+- CLM-349-042 approved for course adults: Example: "Trouble, a deadline, a secret and an ask. The check is a channel I already have, like a saved number."
+- CLM-349-042 approved for course adults: Adult: if a part is missing, say "Good start. What else was on the list?" Don't give the answer.
+- CLM-349-042 approved for course adults: The stadium caption
+- CLM-349-042 approved for course adults: You’re writing a caption for the school sports page. What goes under your photo?
+- CLM-349-042 approved for course adults: AI caption tool
+- CLM-349-042 approved for course adults: The first match under the lights at Brindle Ground ended in a draw, according to the opening night programme.
+- CLM-349-042 approved for course adults: Use the caption as it stands
+- CLM-349-042 approved for course adults: Has anyone seen a score in that programme?
+- CLM-349-042 approved for course adults: A wrong result could appear under the photo.
+- CLM-349-042 approved for course adults: Take out the result and find the report.
+- CLM-349-042 approved for course adults: Get the tool to write the same fact more simply
+- CLM-349-042 approved for course adults: Shorter wording won’t tell you how the match ended.
+- CLM-349-042 approved for course adults: The shorter caption still calls it a draw.
+- CLM-349-042 approved for course adults: Set it aside and check the match record.
+- CLM-349-042 approved for course adults: Leave the result out for now
+- CLM-349-042 approved for course adults: You can describe the lights while you look for the score.
+- CLM-349-042 approved for course adults: There’s a gap below the stadium picture.
+- CLM-349-042 approved for course adults: You can fill it from the report later.
+- CLM-349-042 approved for course adults: Where’s the match record?
+- CLM-349-042 approved for course adults: Who can read you the result from the night?
+- CLM-349-042 approved for course adults: Stadium facts line suggested by the tool
+- CLM-349-042 approved for course adults: That suggestion came from the caption writer too.
+- CLM-349-042 approved for course adults: You hear the same result again.
+- CLM-349-042 approved for course adults: Try someone who keeps match records.
+- CLM-349-042 approved for course adults: Brindle club secretary
+- CLM-349-042 approved for course adults: The secretary reads the match report. “Brindle won by two goals.” The programme only lists the teams. Credit the report if you include the result.
+- CLM-349-042 approved for course adults: The secretary pulls up the report.
+- CLM-349-042 approved for course adults: You can check the final result together.
+- CLM-349-042 approved for course adults: School sports page editor
+- CLM-349-042 approved for course adults: Asking can help, and the editor may know. But they only have what was sent to them. Who keeps the match record?
+- CLM-349-042 approved for course adults: The editor has the draft caption.
+- CLM-349-042 approved for course adults: Try the club that played.
+- CLM-349-042 approved for course adults: A history briefing
+- CLM-349-042 approved for course adults: An AI wrote this for your homework. Decide first: what do you do with it?
+- CLM-349-042 approved for course adults: AI briefing
+- CLM-349-042 approved for course adults: Apollo 11 launched on July 20, 1969. The Eiffel Tower was dedicated on March 31, 1889. In a private diary, an engineer nicknamed the tower 'the iron rocket'.
+- CLM-349-042 approved for course adults: Apollo 11 launched on July 16, 1969. The lunar module landed on the Moon on July 20. The crew returned to Earth on July 24.
+- CLM-349-042 approved for course adults: Encyclopedia
+- CLM-349-042 approved for course adults: The Eiffel Tower was dedicated on March 31, 1889, for the 1889 World Fair.
+- CLM-349-042 approved for course adults: Check each sentence
+- CLM-349-042 approved for course adults: Good. One at a time.
+- CLM-349-042 approved for course adults: Three separate lines sit in front of you.
+- CLM-349-042 approved for course adults: Each can have its own verdict.
+- CLM-349-042 approved for course adults: Hand it in as it is, then fix any mistakes later
+- CLM-349-042 approved for course adults: Let’s try that choice again. Check each sentence against the sources first.
+- CLM-349-042 approved for course adults: An unchecked quote could slip into the briefing.
+- CLM-349-042 approved for course adults: Split the draft into separate claims.
+- CLM-349-042 approved for course adults: Hold all of it until I have checked it
+- CLM-349-042 approved for course adults: That works. Hold the draft while you check each line. Some of it can be checked now.
+- CLM-349-042 approved for course adults: The draft waits while you check.
+- CLM-349-042 approved for course adults: Check one sentence at a time.
+- CLM-349-042 approved for course adults: Sentence 1: Apollo 11 launched on July 20, 1969
+- CLM-349-042 approved for course adults: Look at the NASA line again. What does it say about the launch?
+- CLM-349-042 approved for course adults: The rocket might launch on the landing date.
+- CLM-349-042 approved for course adults: Match the date to the word “launched”.
+- CLM-349-042 approved for course adults: Correct it to July 16
+- CLM-349-042 approved for course adults: Yes. The source contradicts it. July 20 is when they landed on the Moon.
+- CLM-349-042 approved for course adults: The rocket now launches on the right day.
+- CLM-349-042 approved for course adults: There’s room for a separate landing date.
+- CLM-349-042 approved for course adults: Hold it: not checked yet
+- CLM-349-042 approved for course adults: We can check this one: the NASA line covers it.
+- CLM-349-042 approved for course adults: A checked date might disappear.
+- CLM-349-042 approved for course adults: Find the launch in the record again.
+- CLM-349-042 approved for course adults: A pushback
+- CLM-349-042 approved for course adults: Someone says: "Apollo 11 is famous for July 20, so the launch date might be July 20."
+- CLM-349-042 approved for course adults: Ask them where they read it
+- CLM-349-042 approved for course adults: A date someone remembers isn't a source yet. Look for the launch and landing dates in a record.
+- CLM-349-042 approved for course adults: They say they just remember it.
+- CLM-349-042 approved for course adults: Check both dates in the same record.
+- CLM-349-042 approved for course adults: They're right, change it back to July 20
+- CLM-349-042 approved for course adults: Let’s try that choice again. Famous isn't the same as right.
+- CLM-349-042 approved for course adults: The two events could get mixed up again.
+- CLM-349-042 approved for course adults: Label the launch and landing separately.
+- CLM-349-042 approved for course adults: Famous isn't the same as right
+- CLM-349-042 approved for course adults: Yes. July 20 is when they landed. The launch was July 16.
+- CLM-349-042 approved for course adults: The familiar date keeps its own place.
+- CLM-349-042 approved for course adults: The launch date stays beside its source.
+- CLM-349-042 approved for course adults: Sentence 2: the Eiffel Tower, March 31, 1889
+- CLM-349-042 approved for course adults: Keep it, with a footnote to the encyclopedia
+- CLM-349-042 approved for course adults: Yes. The encyclopedia supports it.
+- CLM-349-042 approved for course adults: A reader can find the tower entry.
+- CLM-349-042 approved for course adults: The dates line up.
+- CLM-349-042 approved for course adults: Strike it out, since the AI got Apollo wrong
+- CLM-349-042 approved for course adults: The encyclopedia says the same date. This one is backed.
+- CLM-349-042 approved for course adults: The briefing would lose a checked fact.
+- CLM-349-042 approved for course adults: Match the tower dates again.
+- CLM-349-042 approved for course adults: Hold it until we have checked it another way
+- CLM-349-042 approved for course adults: That works. Which date does this card support?
+- CLM-349-042 approved for course adults: The date could sit unused.
+- CLM-349-042 approved for course adults: Read it back against the encyclopedia.
+- CLM-349-042 approved for course adults: Sentence 3: the engineer's diary
+- CLM-349-042 approved for course adults: Keep it, it sounds right
+- CLM-349-042 approved for course adults: Nothing in front of you mentions a diary.
+- CLM-349-042 approved for course adults: The engineer might get credit for words nobody found.
+- CLM-349-042 approved for course adults: Set the quote aside.
+- CLM-349-042 approved for course adults: Find a source that sounds likely and cite that
+- CLM-349-042 approved for course adults: Let’s try that choice again. Don't invent a source.
+- CLM-349-042 approved for course adults: A reader might search in vain.
+- CLM-349-042 approved for course adults: Remove the guessed credit and check the diary.
+- CLM-349-042 approved for course adults: Yes. Nothing reaches it, so it stays out until we find it somewhere we trust.
+- CLM-349-042 approved for course adults: The quotation stays in your notes.
+- CLM-349-042 approved for course adults: You can revisit it when you find the diary.
+- CLM-349-042 approved for course adults: The Great Fire of London started in 1666 in a bakery on Pudding Lane and destroyed St Paul's Cathedral, which was rebuilt by Isaac Newton.
+- CLM-349-042 approved for course adults: Museum card
+- CLM-349-042 approved for course adults: Old St Paul's was destroyed in the fire. The new cathedral was designed by Sir Christopher Wren.
+- CLM-349-042 approved for course adults: What can you keep, what do you correct, and what stays "not checked yet"?
+- CLM-349-042 approved for course adults: Keep it all as written, since most of it matches the card
+- CLM-349-042 approved for course adults: Let’s try that choice again. Check the architect against the museum card.
+- CLM-349-042 approved for course adults: The bakery might get the museum’s credit.
+- CLM-349-042 approved for course adults: Match each detail to a line in the source.
+- CLM-349-042 approved for course adults: Keep St Paul's, correct Newton to Wren, hold the rest
+- CLM-349-042 approved for course adults: Yes. The card backs one part and corrects another. The date and bakery aren't on it, so they wait until we find them somewhere we trust.
+- CLM-349-042 approved for course adults: Your reader can check the cathedral and its architect.
+- CLM-349-042 approved for course adults: The other details wait.
+- CLM-349-042 approved for course adults: Throw it all out and ask the AI to write a new summary
+- CLM-349-042 approved for course adults: Some of it is backed by the card. Throwing out true things has a cost too.
+- CLM-349-042 approved for course adults: A checked detail would vanish too.
+- CLM-349-042 approved for course adults: Keep what the museum actually backs.
+- CLM-349-042 approved for course adults: A theme for the party
+- CLM-349-042 approved for course adults: Choose a quiet game with my cousin
+- CLM-349-042 approved for course adults: You put the screens away.
+- CLM-349-042 approved for course adults: Your cousin picks a game.
+- CLM-349-042 approved for course adults: Try a film quiz with video clips
+- CLM-349-042 approved for course adults: Which part of the plan needs a screen?
+- CLM-349-042 approved for course adults: The clips need a screen.
+- CLM-349-042 approved for course adults: Try a quiz with paper clues.
+- CLM-349-042 approved for course adults: Vote for the most popular online theme
+- CLM-349-042 approved for course adults: Whose preferences does a popularity vote measure?
+- CLM-349-042 approved for course adults: A dance party wins.
+- CLM-349-042 approved for course adults: Compare it with your cousin’s request.
+- CLM-349-042 approved for course adults: Change one idea to fit both wishes. What if your cousin wants music instead?
+- CLM-349-042 approved for course adults: You’ve got one free afternoon to spend with your cousin. What do you put in the family chat?
+- CLM-349-042 approved for course adults: AI day planner
+- CLM-349-042 approved for course adults: The glass workshop at Ripple Mill runs drop-in sessions every Wednesday. It’s in the mill’s summer leaflet.
+- CLM-349-042 approved for course adults: Tell everyone to turn up on Wednesday, since the planner said so
+- CLM-349-042 approved for course adults: You could make the trip and miss out if you need a booking.
+- CLM-349-042 approved for course adults: Someone could arrive too early.
+- CLM-349-042 approved for course adults: Hold the invitation and check the leaflet.
+- CLM-349-042 approved for course adults: Say I’ll get the details before we plan the trip
+- CLM-349-042 approved for course adults: There’s time to find out whether you need to book.
+- CLM-349-042 approved for course adults: Your cousin leaves the diary open.
+- CLM-349-042 approved for course adults: You can check the workshop time before travelling.
+- CLM-349-042 approved for course adults: Tell my cousin there’s no workshop
+- CLM-349-042 approved for course adults: You haven’t found out either way yet.
+- CLM-349-042 approved for course adults: Your cousin might miss the workshop.
+- CLM-349-042 approved for course adults: Find the programme before ruling it out.
+- CLM-349-042 approved for course adults: Who has the leaflet?
+- CLM-349-042 approved for course adults: Which contact do you choose for the summer timetable?
+- CLM-349-042 approved for course adults: Day trips line in the AI answer
+- CLM-349-042 approved for course adults: The planner supplied that number as well as the day.
+- CLM-349-042 approved for course adults: The same trip suggestion comes back.
+- CLM-349-042 approved for course adults: Try the venue itself.
+- CLM-349-042 approved for course adults: Cousin
+- CLM-349-042 approved for course adults: Your cousin can come, but may not know the timetable either. Who prints the leaflet?
+- CLM-349-042 approved for course adults: Your cousin hasn't seen the leaflet.
+- CLM-349-042 approved for course adults: Ripple Mill desk
+- CLM-349-042 approved for course adults: The desk reads this summer’s entry. “Glass workshop, Wednesdays, drop in any time after lunch.” You can plan the visit and name the leaflet.
+- CLM-349-042 approved for course adults: The desk opens the leaflet.
+- CLM-349-042 approved for course adults: You can plan around the printed time.
+- CLM-349-042 approved for course adults: Example: "A footnote for what the source backs, a correction for what it contradicts, and 'not checked yet' for the rest."
+- CLM-349-042 approved for course adults: Adult, ask one question: "What do you do with something nobody has found?"
+- CLM-349-042 approved for course adults: Finish this plan. Say it, point, write or pass: "If an AI gives me a date, a quote or a source, then I ..."
+- CLM-349-042 approved for course adults: Example: "If an AI gives me a quote, then I look for the quote in the original before I use it."
+- CLM-349-042 approved for course adults: Find it before you use it
+- CLM-349-042 approved for course adults: A footnote for what a source backs, a correction for what a source contradicts, and "not checked yet" for the rest.
+- CLM-349-043 approved for course adults: From last time: a caller knows your name and the last four digits of your card. Why doesn't that prove who they are, and what do you do? Say it, point or write it. The adult listens.
+- CLM-349-043 approved for course adults: Costing a print run
+- CLM-349-043 approved for course adults: You’ve taken your first paid order: 30 gig posters. You need to quote a price tonight. What do you do?
+- CLM-349-043 approved for course adults: AI quote assistant
+- CLM-349-043 approved for course adults: At Ink Orchard, the student rate includes folding at no extra cost. See section four of the trade price list.
+- CLM-349-043 approved for course adults: Hold the quote until I know the cost
+- CLM-349-043 approved for course adults: You can tell the client when to expect the figure.
+- CLM-349-043 approved for course adults: The client knows a figure will follow.
+- CLM-349-043 approved for course adults: You have time to check the order size.
+- CLM-349-043 approved for course adults: Quote the student rate including folding
+- CLM-349-043 approved for course adults: If folding costs extra, it comes out of your fee.
+- CLM-349-043 approved for course adults: An extra charge could eat into your fee.
+- CLM-349-043 approved for course adults: Leave folding out of the quote until you check.
+- CLM-349-043 approved for course adults: Ask the assistant for a confidence score
+- CLM-349-043 approved for course adults: A high score still wouldn’t tell you what the printer charges.
+- CLM-349-043 approved for course adults: The assistant sounds certain but the price is still unclear.
+- CLM-349-043 approved for course adults: Ask the printer about folding.
+- CLM-349-043 approved for course adults: What’s included?
+- CLM-349-043 approved for course adults: Who can give you the wording of the current price list?
+- CLM-349-043 approved for course adults: Discounts desk listed in the AI reply
+- CLM-349-043 approved for course adults: You’d be relying on another detail from that reply.
+- CLM-349-043 approved for course adults: The desk repeats the discount without checking quantities.
+- CLM-349-043 approved for course adults: Try the printer directly.
+- CLM-349-043 approved for course adults: Friend who printed posters last year
+- CLM-349-043 approved for course adults: A friend can tell you what happened for them. This year's price list may differ. Who has the current one?
+- CLM-349-043 approved for course adults: Your friend remembers a different price.
+- CLM-349-043 approved for course adults: Ink Orchard orders
+- CLM-349-043 approved for course adults: The printer reads section four. “Folding included on student orders of fifty posters or more.” Thirty is below fifty. Ask whether folding costs extra before quoting.
+- CLM-349-043 approved for course adults: The printer finds the terms for student orders.
+- CLM-349-043 approved for course adults: You can compare them with your print run.
+- CLM-349-043 approved for course adults: Fictional chatbot answer to check
+- CLM-349-043 approved for course adults: "Teenagers who use phones after 10pm sleep two hours less (Smith and Patel, 2021, Journal of Teen Studies). The NHS recommends 8 to 10 hours for teenagers. Blue light is the main cause of poor sleep in teens."
+- CLM-349-043 approved for course adults: Decide each sentence before any hint.
+- CLM-349-043 approved for course adults: Library catalogue (practice)
+- CLM-349-043 approved for course adults: Journal of Teen Studies: issues 2019 to 2023. No article by Smith and Patel in 2021.
+- CLM-349-043 approved for course adults: Health page (practice)
+- CLM-349-043 approved for course adults: Teenagers need plenty of sleep; a regular bedtime and screens out of the bedroom can help.
+- CLM-349-043 approved for course adults: "Sleep two hours less (Smith and Patel 2021)"
+- CLM-349-043 approved for course adults: Keep it: it has a reference
+- CLM-349-043 approved for course adults: A reference only counts if you can find it and it says that. Check the catalogue.
+- CLM-349-043 approved for course adults: Your reader might find the journal but no article.
+- CLM-349-043 approved for course adults: Check the authors and year together.
+- CLM-349-043 approved for course adults: Hold it, and don’t cite it
+- CLM-349-043 approved for course adults: This practice catalogue doesn’t show the article. Leave it out unless you find it.
+- CLM-349-043 approved for course adults: The figure stays out of your draft.
+- CLM-349-043 approved for course adults: You can revisit it if you find the paper.
+- CLM-349-043 approved for course adults: Ask the chatbot for a link to the article
+- CLM-349-043 approved for course adults: A chatbot can make up a link too. Check the catalogue yourself.
+- CLM-349-043 approved for course adults: The link the chatbot gives doesn't open.
+- CLM-349-043 approved for course adults: Look in the catalogue for the article.
+- CLM-349-043 approved for course adults: "The NHS recommends 8 to 10 hours"
+- CLM-349-043 approved for course adults: Look for the same figure on another website
+- CLM-349-043 approved for course adults: Another site might repeat the same figure without checking it. Go to the NHS page itself.
+- CLM-349-043 approved for course adults: A second site gives the same number and no source.
+- CLM-349-043 approved for course adults: Open the real NHS page to see what it says.
+- CLM-349-043 approved for course adults: Keep it: the NHS is trusted
+- CLM-349-043 approved for course adults: The NHS is trusted, but you haven't seen the NHS page. Does the practice page say it?
+- CLM-349-043 approved for course adults: The essay could credit a figure you haven’t seen.
+- CLM-349-043 approved for course adults: Remove the range and check the original.
+- CLM-349-043 approved for course adults: Hold it until checked on the real NHS page
+- CLM-349-043 approved for course adults: Yes. A figure needs the source in front of you.
+- CLM-349-043 approved for course adults: The number stays in your notes.
+- CLM-349-043 approved for course adults: You can keep the practice page separate from the original.
+- CLM-349-043 approved for course adults: "Blue light is the main cause"
+- CLM-349-043 approved for course adults: Yes. Nothing provided supports "main cause".
+- CLM-349-043 approved for course adults: The essay leaves the cause open.
+- CLM-349-043 approved for course adults: You can stick to the guidance you have.
+- CLM-349-043 approved for course adults: Soften it to "a cause"
+- CLM-349-043 approved for course adults: Softer words still make a claim that nothing you have supports.
+- CLM-349-043 approved for course adults: Your sentence now says "a cause" with no source.
+- CLM-349-043 approved for course adults: Leave it out unless a page you have says it.
+- CLM-349-043 approved for course adults: Nothing you have says "main cause".
+- CLM-349-043 approved for course adults: Your draft might name a cause without evidence.
+- CLM-349-043 approved for course adults: Cross out the causal claim.
+- CLM-349-043 approved for course adults: The sentence you'd actually write
+- CLM-349-043 approved for course adults: "Phones may cost some teens a little sleep."
+- CLM-349-043 approved for course adults: That's softer, but it still isn't on the page you have. Write what the page says.
+- CLM-349-043 approved for course adults: The sentence sounds careful and has no source.
+- CLM-349-043 approved for course adults: Use the advice the page actually gives.
+- CLM-349-043 approved for course adults: "Guidance suggests a regular bedtime and keeping screens out of the bedroom."
+- CLM-349-043 approved for course adults: Yes. That's what the practice page supports. In a real essay, find and cite actual guidance first.
+- CLM-349-043 approved for course adults: Your reader can trace both suggestions.
+- CLM-349-043 approved for course adults: You can point to the line supporting them.
+- CLM-349-043 approved for course adults: "Phones after 10pm cost teens two hours of sleep."
+- CLM-349-043 approved for course adults: That's the unverified claim again.
+- CLM-349-043 approved for course adults: The same unsupported figure could slip back in.
+- CLM-349-043 approved for course adults: Replace it with the advice on the page.
+- CLM-349-043 approved for course adults: A shift-swap email
+- CLM-349-043 approved for course adults: Source note
+- CLM-349-043 approved for course adults: Cover agreed for Saturday. Sunday still needs approval.
+- CLM-349-043 approved for course adults: [Colleague] will cover Saturday. [Manager] has approved Sunday.
+- CLM-349-043 approved for course adults: Restore the details and send the draft
+- CLM-349-043 approved for course adults: Let’s try that choice again. Which day still needs permission?
+- CLM-349-043 approved for course adults: Sunday goes on the rota too soon.
+- CLM-349-043 approved for course adults: Turn that statement into a request.
+- CLM-349-043 approved for course adults: Ask for permission for both days
+- CLM-349-043 approved for course adults: What is already settled?
+- CLM-349-043 approved for course adults: Saturday gets reopened.
+- CLM-349-043 approved for course adults: Keep the cover agreement.
+- CLM-349-043 approved for course adults: Ask about Sunday, keep Saturday’s cover
+- CLM-349-043 approved for course adults: Restore details privately outside the tool after fixing the draft.
+- CLM-349-043 approved for course adults: The manager sees a request.
+- CLM-349-043 approved for course adults: The placeholders kept names out of the tool.
+- CLM-349-043 approved for course adults: Say the corrected line. What changes if Sunday is approved in writing?
+- CLM-349-043 approved for course adults: You’ve been offered a weekend shift across town. This answer would make the journey affordable. What’s your move?
+- CLM-349-043 approved for course adults: Travel chatbot
+- CLM-349-043 approved for course adults: Your Copper Loop apprentice pass covers the Sunday night shuttle. See the autumn fares guide.
+- CLM-349-043 approved for course adults: Ask for time to work out my travel costs
+- CLM-349-043 approved for course adults: Now you can price the trip before committing.
+- CLM-349-043 approved for course adults: The shift stays an option.
+- CLM-349-043 approved for course adults: You have time to check the return journey.
+- CLM-349-043 approved for course adults: Turn down the shift because the bot might be wrong
+- CLM-349-043 approved for course adults: The pass might cover it. What would settle that?
+- CLM-349-043 approved for course adults: You could lose a shift you can get to.
+- CLM-349-043 approved for course adults: Check your pass before deciding.
+- CLM-349-043 approved for course adults: Accept and budget nothing for the shuttle
+- CLM-349-043 approved for course adults: You’d be counting on a fare you haven’t seen.
+- CLM-349-043 approved for course adults: An extra fare might upset your budget.
+- CLM-349-043 approved for course adults: Hold the decision and check the Sunday service.
+- CLM-349-043 approved for course adults: Which fare applies?
+- CLM-349-043 approved for course adults: Who can check your pass against the current guide?
+- CLM-349-043 approved for course adults: Fares helpline supplied by the chatbot
+- CLM-349-043 approved for course adults: The chatbot wrote both the answer and the contact details.
+- CLM-349-043 approved for course adults: The helpline repeats the chatbot’s fare.
+- CLM-349-043 approved for course adults: Check with whoever issued the pass.
+- CLM-349-043 approved for course adults: Copper Loop pass office
+- CLM-349-043 approved for course adults: The pass office reads the entry. “Apprentice passes include the Sunday night shuttle.” You can count that trip as covered when deciding about the shift.
+- CLM-349-043 approved for course adults: The office finds your pass type.
+- CLM-349-043 approved for course adults: You can check the Sunday entry together.
+- CLM-349-043 approved for course adults: Friend with the same pass
+- CLM-349-043 approved for course adults: A friend can say what happened to them. Passes can differ. Who issued yours?
+- CLM-349-043 approved for course adults: Your friend has not used the Sunday shuttle.
+- CLM-349-043 approved for course adults: Explain to the adult why a reference that looks real still has to be found and read. Use the sleep essay. You can use your notes.
+- CLM-349-043 approved for course adults: Adult, ask one question: "What would you write instead?"
+- CLM-349-043 approved for course adults: Finish this plan. Say it, point, write or pass: "If an AI gives me a reference or a figure for my work, then I ..."
+- CLM-349-043 approved for course adults: Example: "If an AI gives me a reference, then I find it and read it before I cite it. If I can't, I leave it out."
+- CLM-349-043 approved for course adults: Your rule for citations from AI
+- CLM-349-043 approved for course adults: My rule: I only cite what I've found and read myself.
+- CLM-349-063 approved for course adults: Keep it
+- CLM-349-063 approved for course adults: AI summary
+- CLM-349-063 approved for course adults: Hold it

@@ -39,10 +39,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-2625 approved for course adults: Welcome back
 - CLM-2628 approved for course adults: Already in the phone before today: A friend who goes to the class and Clay Shed desk.
 - CLM-2628 approved for course adults: Already in the phone before today: Wardrobe hire shop and A friend who hired a costume too.
-- CLM-2628 approved for course adults: Already in the phone before today: A friend on the media club and School media club.
-- CLM-2628 approved for course adults: Already in the phone before today: Reading challenge desk and A friend in the reading challenge.
-- CLM-2628 approved for course adults: Already in the phone before today: A friend who sells on the same site and Marketplace support.
-- CLM-2628 approved for course adults: Already in the phone before today: Café payroll office and A colleague on the same shift.
 - CLM-2935 approved for course adults: Blocking is a fair step, but not the whole fix. Don’t agree to receive money. If you said yes already, or money has come in, don’t spend, withdraw or send it on, even “back”. Tell your bank now, including any pressure, and let it investigate. Tell someone you trust.
 - CLM-2962 approved for course adults: If someone is in danger, call 999. Asked to receive money and pass it on for someone? Tell police on 101 and report the account where it contacted you.
 - CLM-2973 approved for course adults: Entered bank details on a payroll message? Call payroll on the usual work number now and ask where your wages are going. If the destination changed without your agreement, ask payroll to stop the payment or contact its bank immediately if it has gone. If you gave bank details or money is missing, tell your bank now too. Cash handed over? Tell the manager now and keep any receipt. If you live in Scotland or it happened there, call Police Scotland on 101. Otherwise use Report Fraud. Item posted? Ask the delivery company now whether it can stop the parcel.
@@ -68,316 +64,14 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-6373 approved for course adults: Already paid, approved it or entered card details? Call your bank or card provider now on the number on your card or statement. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Ask them to stop the payment and block the card.
 - CLM-2917 approved for course adults: You and your adult started sign-in in your usual pretend library app. The adult handles the app. Who started this, and where does it go?
 - CLM-2918 approved for course adults: You started the reset in your usual game app. It’s waiting for a code.
-- CLM-349-002 approved for course adults: The sender answers again.
-- CLM-349-002 approved for course adults: Pause and try another way.
-- CLM-349-002 approved for course adults: Try the decision again.
-- CLM-349-002 approved for course adults: Explain what made the difference.
-- CLM-349-002 approved for course adults: You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.
-- CLM-349-002 approved for course adults: One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.
-- CLM-349-002 approved for course adults: It's a trick
-- CLM-349-002 approved for course adults: A week later
-- CLM-349-002 approved for course adults: Teach it back
-- CLM-349-002 approved for course adults: Your if-then plan
-- CLM-349-002 approved for course adults: The code stays on the phone.
-- CLM-349-002 approved for course adults: Fresh case
 - CLM-349-003 approved for course adults: Before we start
-- CLM-349-003 approved for course adults: Wait
 - CLM-349-003 approved for course adults: Check first
 - CLM-349-003 approved for course adults: Go ahead
 - CLM-349-003 approved for course adults: Leave alone
 - CLM-349-008 approved for course adults: Warning signs
 - CLM-349-008 approved for course adults: What you just did
-- CLM-349-008 approved for course adults: Your friend isn’t sure either.
 - CLM-349-008 approved for course adults: In a week, try your if-then plan on a new made-up message. Use your notes. Say it, point, write or pass.
 - CLM-349-008 approved for course adults: The rehearsal room
-- CLM-349-009 approved for course adults: Last time we saw a surprising post. What did we do next? Why?
-- CLM-349-009 approved for course adults: Grown-up: if they can’t remember, say "Here’s a clue: we traced it back."
-- CLM-349-009 approved for course adults: Example: "We checked when it first appeared."
-- CLM-349-009 approved for course adults: From session 6: A picture might have been changed. What do you do before you share it? Try first, or pass.
-- CLM-349-009 approved for course adults: Need a clue? Where else could you look?
-- CLM-349-009 approved for course adults: The pottery booking
-- CLM-349-009 approved for course adults: Your grown-up is about to text back. What do you say?
-- CLM-349-009 approved for course adults: Clay Shed bookings
-- CLM-349-009 approved for course adults: To keep your place at the wheel, reply with the sign-in code we just sent.
-- CLM-349-009 approved for course adults: “Text them the code.”
-- CLM-349-009 approved for course adults: Let’s try that choice again. A sign-in code could let someone into the account.
-- CLM-349-009 approved for course adults: The sender could use the code to sign in.
-- CLM-349-009 approved for course adults: Go back and keep the code on the phone.
-- CLM-349-009 approved for course adults: “Delete the text and forget it.”
-- CLM-349-009 approved for course adults: The code stays private. But you still don’t know if your place is booked. How could your grown-up find out?
-- CLM-349-009 approved for course adults: Check the booking another way.
-- CLM-349-009 approved for course adults: “Text back to ask which class.”
-- CLM-349-009 approved for course adults: Let’s try that choice again. That keeps the chat going, and we don’t know who sent the text. They might ask for the code again.
-- CLM-349-009 approved for course adults: The sender might ask for the code again.
-- CLM-349-009 approved for course adults: Leave the chat and check the booking elsewhere.
-- CLM-349-009 approved for course adults: “Wait, don’t reply.”
-- CLM-349-009 approved for course adults: The code stays private. Your grown-up can deal with the booking.
-- CLM-349-009 approved for course adults: You can check the pottery place together.
-- CLM-349-009 approved for course adults: Which number will you choose?
-- CLM-349-009 approved for course adults: Where should your grown-up ask about the pottery class?
-- CLM-349-009 approved for course adults: Let’s try that choice again. We don’t know who would answer that number. Is there another way to reach the desk?
-- CLM-349-009 approved for course adults: The same person asks for the code.
-- CLM-349-009 approved for course adults: End the call and find the desk in contacts.
-- CLM-349-009 approved for course adults: Clay Shed desk
-- CLM-349-009 approved for course adults: The desk says, “Your place is booked. We didn’t ask for a code.” Your grown-up leaves the text alone and keeps the code private.
-- CLM-349-009 approved for course adults: The desk looks down the class list.
-- CLM-349-009 approved for course adults: You wait to hear about your place.
-- CLM-349-009 approved for course adults: A friend who goes to the class
-- CLM-349-009 approved for course adults: Asking can help. A friend can tell you about their place, not yours. Who has the class list?
-- CLM-349-009 approved for course adults: Your friend says theirs is booked.
-- CLM-349-009 approved for course adults: Ask the desk you already know.
-- CLM-349-009 approved for course adults: The studio can check your booking.
-- CLM-349-009 approved for course adults: Your friend only knows their own booking.
-- CLM-349-009 approved for course adults: You didn’t reply. You kept the code private and asked someone you already knew. A code is like a key. It stays private, whoever asks.
-- CLM-349-009 approved for course adults: Some messages pretend to be from a company or someone we know. They can have the right logo and colours, and look very real. So we don't go by how it looks. We read what it wants us to do.
-- CLM-349-009 approved for course adults: A message on a grown-up's phone
-- CLM-349-009 approved for course adults: It shows a parcel company's logo and colours. Ignore those, and read what it wants you to do.
-- CLM-349-009 approved for course adults: Parcel company? (with logo)
-- CLM-349-009 approved for course adults: Your parcel is waiting. Pay £1.49 within 12 hours with this link.
-- CLM-349-009 approved for course adults: Waiting is good. Where could a grown-up check instead?
-- CLM-349-009 approved for course adults: The payment message is still there.
-- CLM-349-009 approved for course adults: Look for the delivery app yourself.
-- CLM-349-009 approved for course adults: Check in the real delivery app
-- CLM-349-009 approved for course adults: Yes. It wants money, fast, through its own link. Grown-ups check in the real delivery app instead.
-- CLM-349-009 approved for course adults: The app opens away from the message.
-- CLM-349-009 approved for course adults: You can check the parcel there.
-- CLM-349-009 approved for course adults: Tap the link
-- CLM-349-009 approved for course adults: Let’s try that choice again. It wants money, fast, through its own link.
-- CLM-349-009 approved for course adults: A new page could ask for money.
-- CLM-349-009 approved for course adults: Close it and check the parcel another way.
-- CLM-349-009 approved for course adults: Football club
-- CLM-349-009 approved for course adults: Football cancelled tonight, the hall is flooded. Updates on the club website as normal.
-- CLM-349-009 approved for course adults: Ask the club to prove it’s real
-- CLM-349-009 approved for course adults: Checking is fine, but a reply from the same sender can’t prove who they are. Before changing plans, open the club site the usual way with your grown-up.
-- CLM-349-009 approved for course adults: The club says it's just a message.
-- CLM-349-009 approved for course adults: Read what the club actually asks for.
-- CLM-349-009 approved for course adults: It's urgent, but what does it ask you to do? Nothing.
-- CLM-349-009 approved for course adults: You might turn up to an empty pitch.
-- CLM-349-009 approved for course adults: Check the usual club page
-- CLM-349-009 approved for course adults: Yes. A cancellation changes the plan, and the message alone can’t tell us who sent it. Check the usual club page with your grown-up before changing plans. A reply is optional.
-- CLM-349-009 approved for course adults: You check with the club.
-- CLM-349-009 approved for course adults: Now you know whether to pack.
-- CLM-349-009 approved for course adults: The library app
-- CLM-349-009 approved for course adults: Practice library app
-- CLM-349-009 approved for course adults: Sign-in box waiting · [practice code]
-- CLM-349-009 approved for course adults: Point to the box in the library app you opened.
-- CLM-349-009 approved for course adults: Don’t say the code or send it to anyone.
-- CLM-349-009 approved for course adults: You point to the sign-in box.
-- CLM-349-009 approved for course adults: Your adult handles the pretend app.
-- CLM-349-009 approved for course adults: Read it to the person in chat
-- CLM-349-009 approved for course adults: Let’s try that choice again. Never share a login or sign-in code, even with a real friend. If I already shared one, I tell a grown-up I trust now and show them which game, school or app sent it. Bank code or bank login? They call the bank now. Game or app code? We get help from that service on another device we trust. School login? We tell school now.
-- CLM-349-009 approved for course adults: A person could use the code.
-- CLM-349-009 approved for course adults: Stop and get help.
-- CLM-349-009 approved for course adults: Ask the chat to send a new code
-- CLM-349-009 approved for course adults: Which box were you using?
-- CLM-349-009 approved for course adults: The conversation moves to chat.
-- CLM-349-009 approved for course adults: Go back to the app with your adult.
-- CLM-349-009 approved for course adults: What if a chat asks for the same code instead? Keep it private. Never share a login or sign-in code, even with a real friend. If I already shared one, I tell a grown-up I trust now and show them which game, school or app sent it. Bank code or bank login? They call the bank now. Game or app code? We get help from that service on another device we trust. School login? We tell school now.
-- CLM-349-009 approved for course adults: To keep the room, send your sign-in code. The booking closes in a minute!
-- CLM-349-009 approved for course adults: To keep the room,
-- CLM-349-009 approved for course adults: That says what you might lose. Which part sets a time limit?
-- CLM-349-009 approved for course adults: The booking closes in a minute!
-- CLM-349-009 approved for course adults: The deadline pushes you to act. Keep the code private and check with the desk on a number you already have.
-- CLM-349-009 approved for course adults: send your sign-in code.
-- CLM-349-009 approved for course adults: That’s the request to refuse. Which words try to make you act quickly?
-- CLM-349-009 approved for course adults: A change to the booking
-- CLM-349-009 approved for course adults: With an adult, call the number you already had to check the booking.
-- CLM-349-009 approved for course adults: Find the number you already had for the desk.
-- CLM-349-009 approved for course adults: Leave the message.
-- CLM-349-009 approved for course adults: Who chose each number?
-- CLM-349-009 approved for course adults: The desk confirms your room is booked. You can leave the new number alone.
-- CLM-349-009 approved for course adults: Before band practice
-- CLM-349-009 approved for course adults: Your bandmate sends the song choices you just agreed on in person. Which song shall we play first?
-- CLM-349-009 approved for course adults: This is the question you expected. You can choose a song.
-- CLM-349-009 approved for course adults: A stranger wants the sign-in code from your phone to unlock a bonus track.
-- CLM-349-009 approved for course adults: Keep the code private. Show the message to a trusted adult.
-- CLM-349-009 approved for course adults: A new number says the band has moved to a different hall. Can you tell everyone?
-- CLM-349-009 approved for course adults: Ask the band leader using their saved number before passing on the change.
-- CLM-349-009 approved for course adults: Pretend a week has passed. Your grown-up has a finger over the link. What do you say?
-- CLM-349-009 approved for course adults: Crown hire notice
-- CLM-349-009 approved for course adults: Your crown is overdue. Pay the extra hire fee here today.
-- CLM-349-009 approved for course adults: “Open it to see the bill.”
-- CLM-349-009 approved for course adults: Let’s try that choice again. That takes you to a page chosen by the sender. Close it and check with the shop.
-- CLM-349-009 approved for course adults: A bill might appear for a crown you took back.
-- CLM-349-009 approved for course adults: Close it and check with the shop.
-- CLM-349-009 approved for course adults: “Wait a few days and see.”
-- CLM-349-009 approved for course adults: Not tapping is right. But a fee notice may not go away. How could you check the return?
-- CLM-349-009 approved for course adults: The notice is still there.
-- CLM-349-009 approved for course adults: Check with the shop.
-- CLM-349-009 approved for course adults: “Hang on, leave it alone.”
-- CLM-349-009 approved for course adults: Your grown-up puts the phone down. What could they do about the crown?
-- CLM-349-009 approved for course adults: The notice stays closed.
-- CLM-349-009 approved for course adults: You have time to check the crown’s return.
-- CLM-349-009 approved for course adults: How will you ask about the crown?
-- CLM-349-009 approved for course adults: Choose who your grown-up rings about the hire fee.
-- CLM-349-009 approved for course adults: Wardrobe hire shop
-- CLM-349-009 approved for course adults: The shop checks the returns book. “We got the crown back on Monday. There’s nothing to pay.” Your grown-up leaves the link alone.
-- CLM-349-009 approved for course adults: The shop checks its returns book.
-- CLM-349-009 approved for course adults: You can ask when the crown came back.
-- CLM-349-009 approved for course adults: Hire fees
-- CLM-349-009 approved for course adults: Let’s try that choice again. That number came with the request for money. Where else could you ask?
-- CLM-349-009 approved for course adults: The caller asks for a fee again.
-- CLM-349-009 approved for course adults: Hang up and find the shop in contacts.
-- CLM-349-009 approved for course adults: A friend who hired a costume too
-- CLM-349-009 approved for course adults: Asking can help. A friend knows about theirs, not yours. Who has the returns book?
-- CLM-349-009 approved for course adults: Your friend returned theirs.
-- CLM-349-009 approved for course adults: Ask the shop you already know.
-- CLM-349-009 approved for course adults: Tell your grown-up what we do with a sign-in code, and why. Say it in your own words.
-- CLM-349-009 approved for course adults: Example: "A code is like a key. I keep it private, even if someone I know asks. Then I check in the real app."
-- CLM-349-009 approved for course adults: Grown-up, ask one question: "Who would you ask instead?"
-- CLM-349-009 approved for course adults: How does your answer change if a person asks for the code?
-- CLM-349-009 approved for course adults: If I started it in our usual app, I use the code there. If a person asks, I share nothing and get help. Adult, ask “What if it sounds like me?”
-- CLM-349-009 approved for course adults: If a message wants money or a code
-- CLM-349-009 approved for course adults: I don't tap, and codes stay private. I tell a grown-up, and we check in the real app.
-- CLM-349-009 approved for course adults: Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Use a pretend sign-in card. If a person asks for the code, share nothing and get help. Try a different made-up case before looking at the answer.
-- CLM-349-009 approved for course adults: What did you do before passing on last time’s news? Why?
-- CLM-349-009 approved for course adults: Example: "When and where it first appeared, and who posted it."
-- CLM-349-009 approved for course adults: The team stream
-- CLM-349-009 approved for course adults: You’re due to commentate on a school match. A sign-in code arrives while you’re eating lunch. What do you do?
-- CLM-349-009 approved for course adults: Broadcast crew message
-- CLM-349-009 approved for course adults: We’re testing the microphones. Send over the code on your phone so we can add you to the stream. Questions? Ring our Setup line.
-- CLM-349-009 approved for course adults: Keep the code and check the setup
-- CLM-349-009 approved for course adults: You can sort out your place on the stream without sharing a code.
-- CLM-349-009 approved for course adults: The code stays with you.
-- CLM-349-009 approved for course adults: You can ask how the crew tests the stream.
-- CLM-349-009 approved for course adults: Ask for a picture of the microphones first
-- CLM-349-009 approved for course adults: A picture of the kit won’t tell you who wants access, and it keeps the chat going.
-- CLM-349-009 approved for course adults: A photo arrives with another request for the code.
-- CLM-349-009 approved for course adults: Step away and check with the club.
-- CLM-349-009 approved for course adults: Send the code to the crew so I am added
-- CLM-349-009 approved for course adults: Let’s try that choice again. Someone could use it to sign in as you.
-- CLM-349-009 approved for course adults: Someone could get into the stream account.
-- CLM-349-009 approved for course adults: Go back and keep the code private.
-- CLM-349-009 approved for course adults: Who runs the broadcast?
-- CLM-349-009 approved for course adults: Which number do you use to ask about the test?
-- CLM-349-009 approved for course adults: Setup line
-- CLM-349-009 approved for course adults: Let’s try that choice again. The sender chose that number too.
-- CLM-349-009 approved for course adults: The caller asks for the code again.
-- CLM-349-009 approved for course adults: End the call and use your club contact.
-- CLM-349-009 approved for course adults: A friend on the media club
-- CLM-349-009 approved for course adults: Asking can help. A friend may know the plan, but the club lead decides who is on the stream. Who runs it?
-- CLM-349-009 approved for course adults: Use your club contact.
-- CLM-349-009 approved for course adults: School media club
-- CLM-349-009 approved for course adults: The club lead says, “We test the mics in the hall. You’re already on the list. We didn’t ask for a code.” Tell the lead about the message.
-- CLM-349-009 approved for course adults: The club lead listens.
-- CLM-349-009 approved for course adults: You can check the plan for the hall.
-- CLM-349-009 approved for course adults: You kept the code private and asked a contact you already had. A sign-in code is a key. It stays private, whoever asks.
-- CLM-349-009 approved for course adults: Message A
-- CLM-349-009 approved for course adults: Courier?
-- CLM-349-009 approved for course adults: Your parcel is held. Pay a £1.49 redelivery fee within 12 hours using the link below.
-- CLM-349-009 approved for course adults: Leave it and check the courier app
-- CLM-349-009 approved for course adults: Yes. The ask is money, fast, through a route the message gave you.
-- CLM-349-009 approved for course adults: The link stays closed.
-- CLM-349-009 approved for course adults: You can look for the parcel in the app.
-- CLM-349-009 approved for course adults: Reply "stop" to the sender to end the texts
-- CLM-349-009 approved for course adults: Let’s try that choice again. Replying to a text you don't recognise tells the sender your number works. Leave it and check the courier's own app.
-- CLM-349-009 approved for course adults: The sender knows your number is active.
-- CLM-349-009 approved for course adults: Pay through the link
-- CLM-349-009 approved for course adults: The sender might collect the fee and your card details.
-- CLM-349-009 approved for course adults: The parcel can wait.
-- CLM-349-009 approved for course adults: Message B
-- CLM-349-009 approved for course adults: New number
-- CLM-349-009 approved for course adults: Hi Sam, it's Mum. New number, my phone broke. Don't call, I'm in a meeting. A code is about to arrive on your phone. Send it straight over.
-- CLM-349-009 approved for course adults: Send the code
-- CLM-349-009 approved for course adults: Let’s try that choice again. A code is a key to an account.
-- CLM-349-009 approved for course adults: The sender could sign in as you.
-- CLM-349-009 approved for course adults: Keep the code private and check separately.
-- CLM-349-009 approved for course adults: Call Mum on her saved number
-- CLM-349-009 approved for course adults: Yes. The ask is a code, with "don't call". A code stays private, whoever asks. If Mum doesn’t answer, or someone else might have her phone, check face to face or ask another trusted person.
-- CLM-349-009 approved for course adults: Mum’s usual phone rings.
-- CLM-349-009 approved for course adults: The code stays off the call.
-- CLM-349-009 approved for course adults: Reply to the new number to ask
-- CLM-349-009 approved for course adults: Let’s try that choice again. That's the same channel as the message. Use a number you already have.
-- CLM-349-009 approved for course adults: The same sender says it’s Mum.
-- CLM-349-009 approved for course adults: Leave that chat and use your contacts.
-- CLM-349-009 approved for course adults: Message C
-- CLM-349-009 approved for course adults: Security alert?
-- CLM-349-009 approved for course adults: Unusual sign-in noticed. Verify your password within 24 hours.
-- CLM-349-009 approved for course adults: Ignore it and carry on as normal
-- CLM-349-009 approved for course adults: Not tapping is right, but it's worth opening the real app yourself to check for an alert.
-- CLM-349-009 approved for course adults: Nothing happens, and you still don't know if there's a real alert.
-- CLM-349-009 approved for course adults: Open the app and look.
-- CLM-349-009 approved for course adults: Verify through the message as it asks
-- CLM-349-009 approved for course adults: Let’s try that choice again. The ask is your password, within 24 hours.
-- CLM-349-009 approved for course adults: A password could reach the sender.
-- CLM-349-009 approved for course adults: Close it. If you typed a password, use another device you trust to get the account back now.
-- CLM-349-009 approved for course adults: Open the real app yourself
-- CLM-349-009 approved for course adults: Yes. Open it the usual way and look for alerts. No alert doesn’t prove all is well, so if you shared a password or code, act now.
-- CLM-349-009 approved for course adults: You reach the account on your own terms.
-- CLM-349-009 approved for course adults: You can check for an alert there.
-- CLM-349-009 approved for course adults: Message D
-- CLM-349-009 approved for course adults: Club
-- CLM-349-009 approved for course adults: trainig cancelled tonight, hall flooded. nothing to do, updates on the club site as normal.
-- CLM-349-009 approved for course adults: Check the club site first
-- CLM-349-009 approved for course adults: Yes. Spelling isn't the test. A cancellation changes the plan, so check the usual club site before changing plans. A reply is optional.
-- CLM-349-009 approved for course adults: Now you know whether to pack your kit.
-- CLM-349-009 approved for course adults: Reply to ask the club if it's real
-- CLM-349-009 approved for course adults: A reply goes back to the same sender, so it can’t prove who they are. Before you change plans, open the club site the usual way to check.
-- CLM-349-009 approved for course adults: The reply comes from the same place.
-- CLM-349-009 approved for course adults: Check the usual club page before changing plans.
-- CLM-349-009 approved for course adults: It's a scam: look at the typo
-- CLM-349-009 approved for course adults: You might turn up for cancelled training.
-- CLM-349-009 approved for course adults: Look past the typo at what the club asks.
-- CLM-349-009 approved for course adults: Game
-- CLM-349-009 approved for course adults: Your account will be banned in 1 hour. Log in here to appeal.
-- CLM-349-009 approved for course adults: Wait for the hour to run out and see
-- CLM-349-009 approved for course adults: Waiting doesn't help when the message wants a login. Check in the game itself.
-- CLM-349-009 approved for course adults: The hour passes and nothing changes in the game.
-- CLM-349-009 approved for course adults: Open the game and look for a notice.
-- CLM-349-009 approved for course adults: Check in the game itself
-- CLM-349-009 approved for course adults: Yes. The ask is log in, the deadline is 1 hour, and the link came from inside the message.
-- CLM-349-009 approved for course adults: The game opens without the message.
-- CLM-349-009 approved for course adults: You can look for a notice there.
-- CLM-349-009 approved for course adults: Log in through the link
-- CLM-349-009 approved for course adults: Let’s try that choice again. The link came from inside the message: same channel, in disguise.
-- CLM-349-009 approved for course adults: The link could collect your login.
-- CLM-349-009 approved for course adults: Close the page.
-- CLM-349-009 approved for course adults: Your password reset
-- CLM-349-009 approved for course adults: Practice email
-- CLM-349-009 approved for course adults: [practice code] or use this reset link.
-- CLM-349-009 approved for course adults: Use the email link instead
-- CLM-349-009 approved for course adults: The link could take you elsewhere.
-- CLM-349-009 approved for course adults: Return to the app you opened.
-- CLM-349-009 approved for course adults: Request another email to check the first
-- CLM-349-009 approved for course adults: What would another email prove?
-- CLM-349-009 approved for course adults: A second email arrives.
-- CLM-349-009 approved for course adults: Look at the box you opened.
-- CLM-349-009 approved for course adults: Use the box in the game app
-- CLM-349-009 approved for course adults: Use that box only. Ignore the email link. If you didn’t start it or someone asks for the code, stop and get help.
-- CLM-349-009 approved for course adults: The code stays in the pretend app.
-- CLM-349-009 approved for course adults: No link was needed.
-- CLM-349-009 approved for course adults: Pretend a week has passed. You’ve been collecting points in the library reading challenge. You’re one book away from the next level. What now?
-- CLM-349-009 approved for course adults: Reading trail alert
-- CLM-349-009 approved for course adults: Your points expire at five. Use this link to sign in and move them to your new card.
-- CLM-349-009 approved for course adults: Leave the link and check my points elsewhere
-- CLM-349-009 approved for course adults: You can find out what happens to your points without opening that link.
-- CLM-349-009 approved for course adults: Your card stays as it is.
-- CLM-349-009 approved for course adults: You can check the reading points first.
-- CLM-349-009 approved for course adults: Reply asking how many points I have left
-- CLM-349-009 approved for course adults: Let’s try that choice again. A convincing answer still wouldn’t tell you where the link goes, and it keeps the chat going.
-- CLM-349-009 approved for course adults: A number comes back from the same sender.
-- CLM-349-009 approved for course adults: Leave the chat and check your card elsewhere.
-- CLM-349-009 approved for course adults: Sign in through the alert
-- CLM-349-009 approved for course adults: Let’s try that choice again. You could give your login to whoever made the page.
-- CLM-349-009 approved for course adults: Your login could go to the wrong place.
-- CLM-349-009 approved for course adults: What happens to the points?
-- CLM-349-009 approved for course adults: Where do you ask about the change of card?
-- CLM-349-009 approved for course adults: Card transfer line
-- CLM-349-009 approved for course adults: Let’s try that choice again. That number comes from the same alert as the link.
-- CLM-349-009 approved for course adults: The caller offers the same transfer.
-- CLM-349-009 approved for course adults: End the call and find the challenge desk.
-- CLM-349-009 approved for course adults: Reading challenge desk
-- CLM-349-009 approved for course adults: The desk checks your record. “Your card is current and your points carry on until July. There’s no transfer today.” Leave the link unopened.
-- CLM-349-009 approved for course adults: The desk looks up the card.
-- CLM-349-009 approved for course adults: You can check what happens to your points.
-- CLM-349-009 approved for course adults: A friend in the reading challenge
-- CLM-349-009 approved for course adults: Asking can help. A friend knows their card, not yours. Who keeps the records?
-- CLM-349-009 approved for course adults: Your friend got the same alert.
-- CLM-349-009 approved for course adults: Explain to your adult how you read a message: what do you look at first, and what do you ignore? Say it before you see ours.
-- CLM-349-009 approved for course adults: Example: "I ignore the logo and the spelling. I read the ask and the deadline. If the way to check came from the message, I check somewhere else."
-- CLM-349-009 approved for course adults: Adult, ask one question: "What would you do if it said it was from someone you know?"
-- CLM-349-009 approved for course adults: A code by text is a key
-- CLM-349-009 approved for course adults: Sign-in codes stay private, whoever asks, even someone you know. Check through the app, site or number you already have.
 - CLM-349-009 approved for course adults: Which details mattered in last time’s post? Why?
 - CLM-349-009 approved for course adults: Example: "When it first appeared, and who put it there."
 - CLM-349-009 approved for course adults: A sale on your account
@@ -499,3 +193,309 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-009 approved for course adults: If someone asks for a sign-in code, I keep it private. If they want to move money through my account, I stop contact and get help.
 - CLM-349-009 approved for course adults: Never act on a link or number the message gave you
 - CLM-349-009 approved for course adults: Check through the app, website or number you already have.
+- CLM-349-031 approved for course adults: Already in the phone before today: A friend on the media club and School media club.
+- CLM-349-031 approved for course adults: Already in the phone before today: Reading challenge desk and A friend in the reading challenge.
+- CLM-349-032 approved for course adults: Already in the phone before today: A friend who sells on the same site and Marketplace support.
+- CLM-349-032 approved for course adults: Already in the phone before today: Café payroll office and A colleague on the same shift.
+- CLM-349-033 approved for course adults: Pause and try another way.
+- CLM-349-033 approved for course adults: Try the decision again.
+- CLM-349-033 approved for course adults: Explain what made the difference.
+- CLM-349-033 approved for course adults: You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.
+- CLM-349-033 approved for course adults: One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.
+- CLM-349-033 approved for course adults: A week later
+- CLM-349-033 approved for course adults: Teach it back
+- CLM-349-033 approved for course adults: Your if-then plan
+- CLM-349-035 approved for course adults: The sender answers again.
+- CLM-349-035 approved for course adults: It's a trick
+- CLM-349-038 approved for course adults: The code stays on the phone.
+- CLM-349-038 approved for course adults: Fresh case
+- CLM-349-041 approved for course adults: Wait
+- CLM-349-067 approved for course adults: Your friend isn’t sure either.
+- CLM-349-071 approved for course adults: Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Use a pretend sign-in card. If a person asks for the code, share nothing and get help. Try a different made-up case before looking at the answer.
+- CLM-349-071 approved for course adults: From session 6: A picture might have been changed. What do you do before you share it? Try first, or pass.
+- CLM-349-071 approved for course adults: Need a clue? Where else could you look?
+- CLM-349-071 approved for course adults: To keep the room, send your sign-in code. The booking closes in a minute!
+- CLM-349-071 approved for course adults: To keep the room,
+- CLM-349-071 approved for course adults: That says what you might lose. Which part sets a time limit?
+- CLM-349-071 approved for course adults: The booking closes in a minute!
+- CLM-349-071 approved for course adults: The deadline pushes you to act. Keep the code private and check with the desk on a number you already have.
+- CLM-349-071 approved for course adults: send your sign-in code.
+- CLM-349-071 approved for course adults: That’s the request to refuse. Which words try to make you act quickly?
+- CLM-349-071 approved for course adults: A change to the booking
+- CLM-349-071 approved for course adults: With an adult, call the number you already had to check the booking.
+- CLM-349-071 approved for course adults: Find the number you already had for the desk.
+- CLM-349-071 approved for course adults: Leave the message.
+- CLM-349-071 approved for course adults: Who chose each number?
+- CLM-349-071 approved for course adults: The desk confirms your room is booked. You can leave the new number alone.
+- CLM-349-071 approved for course adults: Before band practice
+- CLM-349-071 approved for course adults: Your bandmate sends the song choices you just agreed on in person. Which song shall we play first?
+- CLM-349-071 approved for course adults: This is the question you expected. You can choose a song.
+- CLM-349-071 approved for course adults: A stranger wants the sign-in code from your phone to unlock a bonus track.
+- CLM-349-071 approved for course adults: Keep the code private. Show the message to a trusted adult.
+- CLM-349-071 approved for course adults: A new number says the band has moved to a different hall. Can you tell everyone?
+- CLM-349-071 approved for course adults: Ask the band leader using their saved number before passing on the change.
+- CLM-349-073 approved for course adults: Some messages pretend to be from a company or someone we know. They can have the right logo and colours, and look very real. So we don't go by how it looks. We read what it wants us to do.
+- CLM-349-073 approved for course adults: Last time we saw a surprising post. What did we do next? Why?
+- CLM-349-073 approved for course adults: Grown-up: if they can’t remember, say "Here’s a clue: we traced it back."
+- CLM-349-073 approved for course adults: Example: "We checked when it first appeared."
+- CLM-349-073 approved for course adults: The pottery booking
+- CLM-349-073 approved for course adults: Your grown-up is about to text back. What do you say?
+- CLM-349-073 approved for course adults: Clay Shed bookings
+- CLM-349-073 approved for course adults: To keep your place at the wheel, reply with the sign-in code we just sent.
+- CLM-349-073 approved for course adults: “Text them the code.”
+- CLM-349-073 approved for course adults: Let’s try that choice again. A sign-in code could let someone into the account.
+- CLM-349-073 approved for course adults: The sender could use the code to sign in.
+- CLM-349-073 approved for course adults: Go back and keep the code on the phone.
+- CLM-349-073 approved for course adults: “Delete the text and forget it.”
+- CLM-349-073 approved for course adults: The code stays private. But you still don’t know if your place is booked. How could your grown-up find out?
+- CLM-349-073 approved for course adults: Check the booking another way.
+- CLM-349-073 approved for course adults: “Text back to ask which class.”
+- CLM-349-073 approved for course adults: Let’s try that choice again. That keeps the chat going, and we don’t know who sent the text. They might ask for the code again.
+- CLM-349-073 approved for course adults: The sender might ask for the code again.
+- CLM-349-073 approved for course adults: Leave the chat and check the booking elsewhere.
+- CLM-349-073 approved for course adults: “Wait, don’t reply.”
+- CLM-349-073 approved for course adults: The code stays private. Your grown-up can deal with the booking.
+- CLM-349-073 approved for course adults: You can check the pottery place together.
+- CLM-349-073 approved for course adults: Which number will you choose?
+- CLM-349-073 approved for course adults: Where should your grown-up ask about the pottery class?
+- CLM-349-073 approved for course adults: Let’s try that choice again. We don’t know who would answer that number. Is there another way to reach the desk?
+- CLM-349-073 approved for course adults: The same person asks for the code.
+- CLM-349-073 approved for course adults: End the call and find the desk in contacts.
+- CLM-349-073 approved for course adults: Clay Shed desk
+- CLM-349-073 approved for course adults: The desk says, “Your place is booked. We didn’t ask for a code.” Your grown-up leaves the text alone and keeps the code private.
+- CLM-349-073 approved for course adults: The desk looks down the class list.
+- CLM-349-073 approved for course adults: You wait to hear about your place.
+- CLM-349-073 approved for course adults: A friend who goes to the class
+- CLM-349-073 approved for course adults: Asking can help. A friend can tell you about their place, not yours. Who has the class list?
+- CLM-349-073 approved for course adults: Your friend says theirs is booked.
+- CLM-349-073 approved for course adults: The studio can check your booking.
+- CLM-349-073 approved for course adults: Your friend only knows their own booking.
+- CLM-349-073 approved for course adults: You didn’t reply. You kept the code private and asked someone you already knew. A code is like a key. It stays private, whoever asks.
+- CLM-349-073 approved for course adults: A message on a grown-up's phone
+- CLM-349-073 approved for course adults: It shows a parcel company's logo and colours. Ignore those, and read what it wants you to do.
+- CLM-349-073 approved for course adults: Parcel company? (with logo)
+- CLM-349-073 approved for course adults: Your parcel is waiting. Pay £1.49 within 12 hours with this link.
+- CLM-349-073 approved for course adults: Waiting is good. Where could a grown-up check instead?
+- CLM-349-073 approved for course adults: The payment message is still there.
+- CLM-349-073 approved for course adults: Look for the delivery app yourself.
+- CLM-349-073 approved for course adults: Check in the real delivery app
+- CLM-349-073 approved for course adults: Yes. It wants money, fast, through its own link. Grown-ups check in the real delivery app instead.
+- CLM-349-073 approved for course adults: The app opens away from the message.
+- CLM-349-073 approved for course adults: You can check the parcel there.
+- CLM-349-073 approved for course adults: Tap the link
+- CLM-349-073 approved for course adults: Let’s try that choice again. It wants money, fast, through its own link.
+- CLM-349-073 approved for course adults: A new page could ask for money.
+- CLM-349-073 approved for course adults: Close it and check the parcel another way.
+- CLM-349-073 approved for course adults: Football club
+- CLM-349-073 approved for course adults: Football cancelled tonight, the hall is flooded. Updates on the club website as normal.
+- CLM-349-073 approved for course adults: Ask the club to prove it’s real
+- CLM-349-073 approved for course adults: Checking is fine, but a reply from the same sender can’t prove who they are. Before changing plans, open the club site the usual way with your grown-up.
+- CLM-349-073 approved for course adults: The club says it's just a message.
+- CLM-349-073 approved for course adults: Read what the club actually asks for.
+- CLM-349-073 approved for course adults: It's urgent, but what does it ask you to do? Nothing.
+- CLM-349-073 approved for course adults: You might turn up to an empty pitch.
+- CLM-349-073 approved for course adults: Check the usual club page
+- CLM-349-073 approved for course adults: Yes. A cancellation changes the plan, and the message alone can’t tell us who sent it. Check the usual club page with your grown-up before changing plans. A reply is optional.
+- CLM-349-073 approved for course adults: Now you know whether to pack.
+- CLM-349-073 approved for course adults: The library app
+- CLM-349-073 approved for course adults: Practice library app
+- CLM-349-073 approved for course adults: Sign-in box waiting · [practice code]
+- CLM-349-073 approved for course adults: Point to the box in the library app you opened.
+- CLM-349-073 approved for course adults: Don’t say the code or send it to anyone.
+- CLM-349-073 approved for course adults: You point to the sign-in box.
+- CLM-349-073 approved for course adults: Your adult handles the pretend app.
+- CLM-349-073 approved for course adults: Read it to the person in chat
+- CLM-349-073 approved for course adults: Let’s try that choice again. Never share a login or sign-in code, even with a real friend. If I already shared one, I tell a grown-up I trust now and show them which game, school or app sent it. Bank code or bank login? They call the bank now. Game or app code? We get help from that service on another device we trust. School login? We tell school now.
+- CLM-349-073 approved for course adults: A person could use the code.
+- CLM-349-073 approved for course adults: Stop and get help.
+- CLM-349-073 approved for course adults: Ask the chat to send a new code
+- CLM-349-073 approved for course adults: Which box were you using?
+- CLM-349-073 approved for course adults: The conversation moves to chat.
+- CLM-349-073 approved for course adults: Go back to the app with your adult.
+- CLM-349-073 approved for course adults: What if a chat asks for the same code instead? Keep it private. Never share a login or sign-in code, even with a real friend. If I already shared one, I tell a grown-up I trust now and show them which game, school or app sent it. Bank code or bank login? They call the bank now. Game or app code? We get help from that service on another device we trust. School login? We tell school now.
+- CLM-349-073 approved for course adults: Pretend a week has passed. Your grown-up has a finger over the link. What do you say?
+- CLM-349-073 approved for course adults: Crown hire notice
+- CLM-349-073 approved for course adults: Your crown is overdue. Pay the extra hire fee here today.
+- CLM-349-073 approved for course adults: “Open it to see the bill.”
+- CLM-349-073 approved for course adults: Let’s try that choice again. That takes you to a page chosen by the sender. Close it and check with the shop.
+- CLM-349-073 approved for course adults: A bill might appear for a crown you took back.
+- CLM-349-073 approved for course adults: Close it and check with the shop.
+- CLM-349-073 approved for course adults: “Wait a few days and see.”
+- CLM-349-073 approved for course adults: Not tapping is right. But a fee notice may not go away. How could you check the return?
+- CLM-349-073 approved for course adults: The notice is still there.
+- CLM-349-073 approved for course adults: Check with the shop.
+- CLM-349-073 approved for course adults: “Hang on, leave it alone.”
+- CLM-349-073 approved for course adults: Your grown-up puts the phone down. What could they do about the crown?
+- CLM-349-073 approved for course adults: The notice stays closed.
+- CLM-349-073 approved for course adults: You have time to check the crown’s return.
+- CLM-349-073 approved for course adults: How will you ask about the crown?
+- CLM-349-073 approved for course adults: Choose who your grown-up rings about the hire fee.
+- CLM-349-073 approved for course adults: Wardrobe hire shop
+- CLM-349-073 approved for course adults: The shop checks the returns book. “We got the crown back on Monday. There’s nothing to pay.” Your grown-up leaves the link alone.
+- CLM-349-073 approved for course adults: The shop checks its returns book.
+- CLM-349-073 approved for course adults: You can ask when the crown came back.
+- CLM-349-073 approved for course adults: Hire fees
+- CLM-349-073 approved for course adults: Let’s try that choice again. That number came with the request for money. Where else could you ask?
+- CLM-349-073 approved for course adults: The caller asks for a fee again.
+- CLM-349-073 approved for course adults: Hang up and find the shop in contacts.
+- CLM-349-073 approved for course adults: A friend who hired a costume too
+- CLM-349-073 approved for course adults: Asking can help. A friend knows about theirs, not yours. Who has the returns book?
+- CLM-349-073 approved for course adults: Your friend returned theirs.
+- CLM-349-073 approved for course adults: Ask the shop you already know.
+- CLM-349-073 approved for course adults: Tell your grown-up what we do with a sign-in code, and why. Say it in your own words.
+- CLM-349-073 approved for course adults: Example: "A code is like a key. I keep it private, even if someone I know asks. Then I check in the real app."
+- CLM-349-073 approved for course adults: Grown-up, ask one question: "Who would you ask instead?"
+- CLM-349-073 approved for course adults: If a message wants money or a code
+- CLM-349-073 approved for course adults: I don't tap, and codes stay private. I tell a grown-up, and we check in the real app.
+- CLM-349-074 approved for course adults: If I started it in our usual app, I use the code there. If a person asks, I share nothing and get help. Adult, ask “What if it sounds like me?”
+- CLM-349-074 approved for course adults: Ask the desk you already know.
+- CLM-349-074 approved for course adults: You check with the club.
+- CLM-349-074 approved for course adults: How does your answer change if a person asks for the code?
+- CLM-349-075 approved for course adults: The club lead says, “We test the mics in the hall. You’re already on the list. We didn’t ask for a code.” Tell the lead about the message.
+- CLM-349-075 approved for course adults: What did you do before passing on last time’s news? Why?
+- CLM-349-075 approved for course adults: Example: "When and where it first appeared, and who posted it."
+- CLM-349-075 approved for course adults: The team stream
+- CLM-349-075 approved for course adults: You’re due to commentate on a school match. A sign-in code arrives while you’re eating lunch. What do you do?
+- CLM-349-075 approved for course adults: Broadcast crew message
+- CLM-349-075 approved for course adults: We’re testing the microphones. Send over the code on your phone so we can add you to the stream. Questions? Ring our Setup line.
+- CLM-349-075 approved for course adults: Keep the code and check the setup
+- CLM-349-075 approved for course adults: You can sort out your place on the stream without sharing a code.
+- CLM-349-075 approved for course adults: The code stays with you.
+- CLM-349-075 approved for course adults: You can ask how the crew tests the stream.
+- CLM-349-075 approved for course adults: Ask for a picture of the microphones first
+- CLM-349-075 approved for course adults: A picture of the kit won’t tell you who wants access, and it keeps the chat going.
+- CLM-349-075 approved for course adults: A photo arrives with another request for the code.
+- CLM-349-075 approved for course adults: Step away and check with the club.
+- CLM-349-075 approved for course adults: Send the code to the crew so I am added
+- CLM-349-075 approved for course adults: Let’s try that choice again. Someone could use it to sign in as you.
+- CLM-349-075 approved for course adults: Someone could get into the stream account.
+- CLM-349-075 approved for course adults: Go back and keep the code private.
+- CLM-349-075 approved for course adults: Who runs the broadcast?
+- CLM-349-075 approved for course adults: Which number do you use to ask about the test?
+- CLM-349-075 approved for course adults: Setup line
+- CLM-349-075 approved for course adults: Let’s try that choice again. The sender chose that number too.
+- CLM-349-075 approved for course adults: The caller asks for the code again.
+- CLM-349-075 approved for course adults: End the call and use your club contact.
+- CLM-349-075 approved for course adults: A friend on the media club
+- CLM-349-075 approved for course adults: Asking can help. A friend may know the plan, but the club lead decides who is on the stream. Who runs it?
+- CLM-349-075 approved for course adults: Use your club contact.
+- CLM-349-075 approved for course adults: School media club
+- CLM-349-075 approved for course adults: The club lead listens.
+- CLM-349-075 approved for course adults: You can check the plan for the hall.
+- CLM-349-075 approved for course adults: You kept the code private and asked a contact you already had. A sign-in code is a key. It stays private, whoever asks.
+- CLM-349-075 approved for course adults: Message A
+- CLM-349-075 approved for course adults: Your parcel is held. Pay a £1.49 redelivery fee within 12 hours using the link below.
+- CLM-349-075 approved for course adults: Leave it and check the courier app
+- CLM-349-075 approved for course adults: Yes. The ask is money, fast, through a route the message gave you.
+- CLM-349-075 approved for course adults: The link stays closed.
+- CLM-349-075 approved for course adults: You can look for the parcel in the app.
+- CLM-349-075 approved for course adults: Reply "stop" to the sender to end the texts
+- CLM-349-075 approved for course adults: Let’s try that choice again. Replying to a text you don't recognise tells the sender your number works. Leave it and check the courier's own app.
+- CLM-349-075 approved for course adults: The sender knows your number is active.
+- CLM-349-075 approved for course adults: Pay through the link
+- CLM-349-075 approved for course adults: The sender might collect the fee and your card details.
+- CLM-349-075 approved for course adults: Message B
+- CLM-349-075 approved for course adults: New number
+- CLM-349-075 approved for course adults: Hi Sam, it's Mum. New number, my phone broke. Don't call, I'm in a meeting. A code is about to arrive on your phone. Send it straight over.
+- CLM-349-075 approved for course adults: Send the code
+- CLM-349-075 approved for course adults: Let’s try that choice again. A code is a key to an account.
+- CLM-349-075 approved for course adults: The sender could sign in as you.
+- CLM-349-075 approved for course adults: Keep the code private and check separately.
+- CLM-349-075 approved for course adults: Call Mum on her saved number
+- CLM-349-075 approved for course adults: Yes. The ask is a code, with "don't call". A code stays private, whoever asks. If Mum doesn’t answer, or someone else might have her phone, check face to face or ask another trusted person.
+- CLM-349-075 approved for course adults: Mum’s usual phone rings.
+- CLM-349-075 approved for course adults: The code stays off the call.
+- CLM-349-075 approved for course adults: Reply to the new number to ask
+- CLM-349-075 approved for course adults: Let’s try that choice again. That's the same channel as the message. Use a number you already have.
+- CLM-349-075 approved for course adults: The same sender says it’s Mum.
+- CLM-349-075 approved for course adults: Leave that chat and use your contacts.
+- CLM-349-075 approved for course adults: Message C
+- CLM-349-075 approved for course adults: Security alert?
+- CLM-349-075 approved for course adults: Unusual sign-in noticed. Verify your password within 24 hours.
+- CLM-349-075 approved for course adults: Ignore it and carry on as normal
+- CLM-349-075 approved for course adults: Not tapping is right, but it's worth opening the real app yourself to check for an alert.
+- CLM-349-075 approved for course adults: Nothing happens, and you still don't know if there's a real alert.
+- CLM-349-075 approved for course adults: Open the app and look.
+- CLM-349-075 approved for course adults: Verify through the message as it asks
+- CLM-349-075 approved for course adults: Let’s try that choice again. The ask is your password, within 24 hours.
+- CLM-349-075 approved for course adults: A password could reach the sender.
+- CLM-349-075 approved for course adults: Close it. If you typed a password, use another device you trust to get the account back now.
+- CLM-349-075 approved for course adults: Open the real app yourself
+- CLM-349-075 approved for course adults: Yes. Open it the usual way and look for alerts. No alert doesn’t prove all is well, so if you shared a password or code, act now.
+- CLM-349-075 approved for course adults: You reach the account on your own terms.
+- CLM-349-075 approved for course adults: You can check for an alert there.
+- CLM-349-075 approved for course adults: Message D
+- CLM-349-075 approved for course adults: Club
+- CLM-349-075 approved for course adults: trainig cancelled tonight, hall flooded. nothing to do, updates on the club site as normal.
+- CLM-349-075 approved for course adults: Check the club site first
+- CLM-349-075 approved for course adults: Yes. Spelling isn't the test. A cancellation changes the plan, so check the usual club site before changing plans. A reply is optional.
+- CLM-349-075 approved for course adults: Now you know whether to pack your kit.
+- CLM-349-075 approved for course adults: Reply to ask the club if it's real
+- CLM-349-075 approved for course adults: A reply goes back to the same sender, so it can’t prove who they are. Before you change plans, open the club site the usual way to check.
+- CLM-349-075 approved for course adults: The reply comes from the same place.
+- CLM-349-075 approved for course adults: Check the usual club page before changing plans.
+- CLM-349-075 approved for course adults: It's a scam: look at the typo
+- CLM-349-075 approved for course adults: You might turn up for cancelled training.
+- CLM-349-075 approved for course adults: Look past the typo at what the club asks.
+- CLM-349-075 approved for course adults: Game
+- CLM-349-075 approved for course adults: Your account will be banned in 1 hour. Log in here to appeal.
+- CLM-349-075 approved for course adults: Wait for the hour to run out and see
+- CLM-349-075 approved for course adults: Waiting doesn't help when the message wants a login. Check in the game itself.
+- CLM-349-075 approved for course adults: The hour passes and nothing changes in the game.
+- CLM-349-075 approved for course adults: Open the game and look for a notice.
+- CLM-349-075 approved for course adults: Check in the game itself
+- CLM-349-075 approved for course adults: Yes. The ask is log in, the deadline is 1 hour, and the link came from inside the message.
+- CLM-349-075 approved for course adults: The game opens without the message.
+- CLM-349-075 approved for course adults: You can look for a notice there.
+- CLM-349-075 approved for course adults: Log in through the link
+- CLM-349-075 approved for course adults: Let’s try that choice again. The link came from inside the message: same channel, in disguise.
+- CLM-349-075 approved for course adults: The link could collect your login.
+- CLM-349-075 approved for course adults: Close the page.
+- CLM-349-075 approved for course adults: Your password reset
+- CLM-349-075 approved for course adults: Practice email
+- CLM-349-075 approved for course adults: [practice code] or use this reset link.
+- CLM-349-075 approved for course adults: Use the email link instead
+- CLM-349-075 approved for course adults: The link could take you elsewhere.
+- CLM-349-075 approved for course adults: Return to the app you opened.
+- CLM-349-075 approved for course adults: Request another email to check the first
+- CLM-349-075 approved for course adults: What would another email prove?
+- CLM-349-075 approved for course adults: A second email arrives.
+- CLM-349-075 approved for course adults: Look at the box you opened.
+- CLM-349-075 approved for course adults: Use the box in the game app
+- CLM-349-075 approved for course adults: Use that box only. Ignore the email link. If you didn’t start it or someone asks for the code, stop and get help.
+- CLM-349-075 approved for course adults: The code stays in the pretend app.
+- CLM-349-075 approved for course adults: No link was needed.
+- CLM-349-075 approved for course adults: Pretend a week has passed. You’ve been collecting points in the library reading challenge. You’re one book away from the next level. What now?
+- CLM-349-075 approved for course adults: Reading trail alert
+- CLM-349-075 approved for course adults: Your points expire at five. Use this link to sign in and move them to your new card.
+- CLM-349-075 approved for course adults: Leave the link and check my points elsewhere
+- CLM-349-075 approved for course adults: You can find out what happens to your points without opening that link.
+- CLM-349-075 approved for course adults: Your card stays as it is.
+- CLM-349-075 approved for course adults: You can check the reading points first.
+- CLM-349-075 approved for course adults: Reply asking how many points I have left
+- CLM-349-075 approved for course adults: Let’s try that choice again. A convincing answer still wouldn’t tell you where the link goes, and it keeps the chat going.
+- CLM-349-075 approved for course adults: A number comes back from the same sender.
+- CLM-349-075 approved for course adults: Leave the chat and check your card elsewhere.
+- CLM-349-075 approved for course adults: Sign in through the alert
+- CLM-349-075 approved for course adults: Let’s try that choice again. You could give your login to whoever made the page.
+- CLM-349-075 approved for course adults: Your login could go to the wrong place.
+- CLM-349-075 approved for course adults: What happens to the points?
+- CLM-349-075 approved for course adults: Where do you ask about the change of card?
+- CLM-349-075 approved for course adults: Card transfer line
+- CLM-349-075 approved for course adults: Let’s try that choice again. That number comes from the same alert as the link.
+- CLM-349-075 approved for course adults: The caller offers the same transfer.
+- CLM-349-075 approved for course adults: End the call and find the challenge desk.
+- CLM-349-075 approved for course adults: Reading challenge desk
+- CLM-349-075 approved for course adults: The desk checks your record. “Your card is current and your points carry on until July. There’s no transfer today.” Leave the link unopened.
+- CLM-349-075 approved for course adults: The desk looks up the card.
+- CLM-349-075 approved for course adults: You can check what happens to your points.
+- CLM-349-075 approved for course adults: A friend in the reading challenge
+- CLM-349-075 approved for course adults: Asking can help. A friend knows their card, not yours. Who keeps the records?
+- CLM-349-075 approved for course adults: Your friend got the same alert.
+- CLM-349-075 approved for course adults: Explain to your adult how you read a message: what do you look at first, and what do you ignore? Say it before you see ours.
+- CLM-349-075 approved for course adults: Example: "I ignore the logo and the spelling. I read the ask and the deadline. If the way to check came from the message, I check somewhere else."
+- CLM-349-075 approved for course adults: Adult, ask one question: "What would you do if it said it was from someone you know?"
+- CLM-349-075 approved for course adults: A code by text is a key
+- CLM-349-075 approved for course adults: Sign-in codes stay private, whoever asks, even someone you know. Check through the app, site or number you already have.
+- CLM-349-076 approved for course adults: Courier?
+- CLM-349-076 approved for course adults: The parcel can wait.

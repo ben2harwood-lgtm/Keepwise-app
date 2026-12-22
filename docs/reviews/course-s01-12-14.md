@@ -22,19 +22,8 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-2621 approved for course 12-14: Break here
 - CLM-2623 approved for course 12-14: When you come back, the second half starts with one question about the first half.
 - CLM-2625 approved for course 12-14: Welcome back
-- CLM-2628 approved for course 12-14: Your phone already had Dad at 07700 900321 and Mum at 07700 900322 before today. The voice note came from 07700 900323, a new number for Mum.
-- CLM-2628 approved for course 12-14: Before today, your phone already had Nell at 07700 900431. The recording came from 07700 900432.
 - CLM-3144 approved for course 12-14: Maker check: on a pretend message, add a deadline such as ‘in the next ten minutes’. Show your partner what changes. Put it back and say what you’d do instead.
 - CLM-6039 approved for course 12-14: In about seven days, open the “Seven days later” page from the paper version together. It’s a new case. We don’t save your practice answers. If you mark this session finished, this browser keeps the session and day.
-- CLM-349-002 approved for course 12-14: You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.
-- CLM-349-002 approved for course 12-14: One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.
-- CLM-349-002 approved for course 12-14: A week later
-- CLM-349-002 approved for course 12-14: Teach it back
-- CLM-349-002 approved for course 12-14: Your if-then plan
-- CLM-349-002 approved for course 12-14: Make your callback card
-- CLM-349-002 approved for course 12-14: Pick a person and a day next week. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead. Try a different made-up case before looking at the answer.
-- CLM-349-002 approved for course 12-14: Use pretend contacts only. Leave out real names, numbers and your check word.
-- CLM-349-002 approved for course 12-14: Print a blank card
 - CLM-349-002 approved for course 12-14: A voice note
 - CLM-349-002 approved for course 12-14: Decide first. We'll talk about it after.
 - CLM-349-002 approved for course 12-14: Mum (new number)
@@ -48,7 +37,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-002 approved for course 12-14: The voice note still needs checking.
 - CLM-349-002 approved for course 12-14: Leave the code and check another way
 - CLM-349-002 approved for course 12-14: Good. Now, how would you check?
-- CLM-349-002 approved for course 12-14: The code stays on the phone.
 - CLM-349-002 approved for course 12-14: You have time to check the voice note.
 - CLM-349-002 approved for course 12-14: Find who to call
 - CLM-349-002 approved for course 12-14: Dad · 07700 900321
@@ -69,7 +57,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-002 approved for course 12-14: Pick a family contact instead.
 - CLM-349-002 approved for course 12-14: Unknown caller · 07700 900323
 - CLM-349-002 approved for course 12-14: End the call and find a number you recognise.
-- CLM-349-002 approved for course 12-14: Say your first sentence
 - CLM-349-002 approved for course 12-14: Before you see ours, say or point to what you'd say first when they pick up. The adult listens.
 - CLM-349-002 approved for course 12-14: Example: "Hi, it's me. Did you just send me a voice note asking for a code?"
 - CLM-349-002 approved for course 12-14, adults: Adult, if Mum was called, play Mum: "What? No, I'm at work, I'm fine!"
@@ -78,7 +65,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-002 approved for course 12-14: The move
 - CLM-349-002 approved for course 12-14: Some computer tools can copy how a voice sounds from a short recording, and an account can wear anyone's name and photo. So the question isn't "does this sound like her?" It's "what is it asking me to do?"
 - CLM-349-002 approved for course 12-14: The check is a channel you already have: a saved number, or face to face.
-- CLM-349-002 approved for course 12-14: Fresh case
 - CLM-349-002 approved for course 12-14: jess_new_acc
 - CLM-349-002 approved for course 12-14: hey it's me, new account, old one got hacked. can you send money, it's urgent, don't message my old account
 - CLM-349-002 approved for course 12-14: Ask Jess in person, or call her saved number
@@ -95,11 +81,9 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-002 approved for course 12-14: Your phone has had Gran saved as 07700 900461 for years. This message came from 07700 900461.
 - CLM-349-002 approved for course 12-14: Gran · 07700 900461
 - CLM-349-002 approved for course 12-14: Can you help me set up the photo app on Sunday?
-- CLM-349-002 approved for course 12-14: It's a scam
 - CLM-349-002 approved for course 12-14: This asks about Sunday. You can reply, wait or check with Gran separately. Keep passwords and codes private. What does Gran want you to send?
 - CLM-349-002 approved for course 12-14: Gran might think you’re busy.
 - CLM-349-002 approved for course 12-14: Read again to see what she wants to arrange.
-- CLM-349-002 approved for course 12-14: Reply normally
 - CLM-349-002 approved for course 12-14: Yes. It fits what you know about Gran and asks for nothing private. You can reply, wait or check separately. Plenty of messages are just ordinary.
 - CLM-349-002 approved for course 12-14: Gran can plan for Sunday.
 - CLM-349-002 approved for course 12-14: You’ve arranged a time to help.
@@ -140,3 +124,19 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-002 approved for course 12-14, adults: Adult, ask one question: "What if they say there's no time?" Let them answer in their own words.
 - CLM-349-002 approved for course 12-14: Finish this plan. Say it, point, write or pass: "If someone asks for money, a code or a password and says to hurry, then I ..."
 - CLM-349-002 approved for course 12-14: Example: "If someone asks for money, a code or a password and says to hurry, then I stop and call them back on a number I already have."
+- CLM-349-031 approved for course 12-14: Your phone already had Dad at 07700 900321 and Mum at 07700 900322 before today. The voice note came from 07700 900323, a new number for Mum.
+- CLM-349-031 approved for course 12-14: Before today, your phone already had Nell at 07700 900431. The recording came from 07700 900432.
+- CLM-349-033 approved for course 12-14: You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.
+- CLM-349-033 approved for course 12-14: One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.
+- CLM-349-033 approved for course 12-14: A week later
+- CLM-349-033 approved for course 12-14: Teach it back
+- CLM-349-033 approved for course 12-14: Your if-then plan
+- CLM-349-033 approved for course 12-14: Make your callback card
+- CLM-349-033 approved for course 12-14: Pick a person and a day next week. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead. Try a different made-up case before looking at the answer.
+- CLM-349-033 approved for course 12-14: Use pretend contacts only. Leave out real names, numbers and your check word.
+- CLM-349-033 approved for course 12-14: Print a blank card
+- CLM-349-038 approved for course 12-14: The code stays on the phone.
+- CLM-349-038 approved for course 12-14: Fresh case
+- CLM-349-063 approved for course 12-14: Say your first sentence
+- CLM-349-063 approved for course 12-14: It's a scam
+- CLM-349-063 approved for course 12-14: Reply normally

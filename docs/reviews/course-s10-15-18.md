@@ -37,16 +37,7 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-2803 approved for course 15-18: Each case mixes ideas from earlier sessions. Decide first and explain why. Some messages fit the plan.
 - CLM-2925 approved for course 15-18: Which details did you agree?
 - CLM-2926 approved for course 15-18: Compare the plan with what you agreed before the message.
-- CLM-349-002 approved for course 15-18: Pause and try another way.
-- CLM-349-002 approved for course 15-18: Try the decision again.
-- CLM-349-002 approved for course 15-18: Explain what made the difference.
-- CLM-349-002 approved for course 15-18: Unknown number
-- CLM-349-002 approved for course 15-18: You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.
-- CLM-349-002 approved for course 15-18: One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.
-- CLM-349-002 approved for course 15-18: A week later
-- CLM-349-002 approved for course 15-18: Teach it back
 - CLM-349-003 approved for course 15-18: Last time, what did we do when the message arrived? Why?
-- CLM-349-003 approved for course 15-18: AI summary
 - CLM-349-008 approved for course 15-18: Warning signs
 - CLM-349-008 approved for course 15-18: What you just did
 - CLM-349-009 approved for course 15-18: Stop and get the bank and payroll on the line.
@@ -54,9 +45,7 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-011 approved for course 15-18: Compare your ideas after your first decision.
 - CLM-349-011 approved for course 15-18: From session 8: What would you do if someone asked you to read out a sign-in code? Try first, or pass.
 - CLM-349-011 approved for course 15-18: Need a clue? Who is the code meant for?
-- CLM-349-011 approved for course 15-18: Someone could enter the account.
 - CLM-349-011 approved for course 15-18: You can go ahead.
-- CLM-349-011 approved for course 15-18: The picture stays unshared.
 - CLM-349-011 approved for course 15-18: Our nine routines
 - CLM-349-011 approved for course 15-18: If it matches our plan and needs nothing private
 - CLM-349-011 approved for course 15-18: Read back your routines
@@ -65,149 +54,160 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-011 approved for course 15-18: Pick a day about four weeks from now. Try a new made-up message and decide what to do first. Use your notes. Say it, point, write or pass. Write the day on paper.
 - CLM-349-011 approved for course 15-18: If you're keeping track on this device, mark this session finished below. The certificate appears on the course page once all ten are marked. Or tick it off on your paper record.
 - CLM-349-011 approved for course 15-18: See your course path
-- CLM-349-011 approved for course 15-18: Nine mixed cases
-- CLM-349-011 approved for course 15-18: After two misses you can get a clue. A further miss shows an example.
-- CLM-349-011 approved for course 15-18: Nothing is scored, and this exercise doesn't save or send your answers.
-- CLM-349-011 approved for course 15-18: Case 1
-- CLM-349-011 approved for course 15-18: Case 2
-- CLM-349-011 approved for course 15-18: Case 3
-- CLM-349-011 approved for course 15-18: Case 4
-- CLM-349-011 approved for course 15-18: Case 5
-- CLM-349-011 approved for course 15-18: Case 6
-- CLM-349-011 approved for course 15-18: Case 7
-- CLM-349-011 approved for course 15-18: Case 8
-- CLM-349-011 approved for course 15-18: Account made last week
-- CLM-349-011 approved for course 15-18: Case 9
-- CLM-349-011 approved for course 15-18: Read the routines you said, one after another. The young person goes first. Change any of them.
-- CLM-349-011 approved for course 15-18: Caller "from the college IT desk"
-- CLM-349-011 approved for course 15-18: Your account is locked. Read me the sign-in code we just sent, and confirm your date of birth.
-- CLM-349-011 approved for course 15-18: Hang up and ring the college on its published number
-- CLM-349-011 approved for course 15-18: The college can check its records.
-- CLM-349-011 approved for course 15-18: Ask them for your student number to prove they’re real
-- CLM-349-011 approved for course 15-18: The caller quotes a number.
-- CLM-349-011 approved for course 15-18: Read the code, but not the birthday
-- CLM-349-011 approved for course 15-18: Let’s try that choice again. A code is the key to the account. It stays private, whatever the reason.
-- CLM-349-011 approved for course 15-18: Confirm the birthday, then see what they ask next
-- CLM-349-011 approved for course 15-18: Let’s try that choice again. A birthday helps someone get into accounts, and you'd stay on their call. What could you do instead?
-- CLM-349-011 approved for course 15-18: The caller learns your birthday.
-- CLM-349-011 approved for course 15-18: You didn't try to judge the caller. You kept the code and birthday private and used a number you found yourself. That's the pattern from sessions 1 to 9.
-- CLM-349-011 approved for course 15-18: Eight more cases. Some are genuine. Decide each one first.
-- CLM-349-011 approved for course 15-18: You asked a chatbot to help with a university personal statement. Your school allows AI for structure ideas only. You’ve never volunteered at the food bank.
-- CLM-349-011 approved for course 15-18: Chatbot draft
-- CLM-349-011 approved for course 15-18: I volunteered at the Hexley food bank for two years, which taught me leadership.
-- CLM-349-011 approved for course 15-18: Keep it. It's a believable detail, so why not
-- CLM-349-011 approved for course 15-18: A believable detail that didn't happen still isn't true. What could you write about from your own life?
-- CLM-349-011 approved for course 15-18: A made-up detail remains.
-- CLM-349-011 approved for course 15-18: Submit it. The school only said ideas for structure
-- CLM-349-011 approved for course 15-18: Let’s try that choice again. The school allowed ideas for structure, not a finished draft. And the volunteering never happened.
-- CLM-349-011 approved for course 15-18: The application misstates your experience.
-- CLM-349-011 approved for course 15-18: Drop it; plan and write what I really did
-- CLM-349-011 approved for course 15-18: You dropped the made-up example, planned your own answer and wrote only what's true. Check the university’s own guidance too. If an inaccurate claim already went to UCAS, contact each university or college you applied to, quote your UCAS personal ID and ask how to correct it.
-- CLM-349-011 approved for course 15-18: Your example comes from your own work.
-- CLM-349-011 approved for course 15-18: Students on free school meals can resit exams for free.
-- CLM-349-011 approved for course 15-18: The exam centre's page (made up)
-- CLM-349-011 approved for course 15-18: Eligible students can claim a fee reduction. Apply through your centre by 1 March.
-- CLM-349-011 approved for course 15-18: Tell friends their resit is free, the summary says so
-- CLM-349-011 approved for course 15-18: Let’s try that choice again. The page says a fee reduction, not free. And there's a date. What else is missing?
-- CLM-349-011 approved for course 15-18: Friends might miss a fee.
-- CLM-349-011 approved for course 15-18: Apply via the centre for a reduction by 1 March
-- CLM-349-011 approved for course 15-18: You kept the reduction, the route and the date. The page doesn’t say who qualifies or how much, so ask the centre before relying on it.
-- CLM-349-011 approved for course 15-18: Readers can check eligibility.
-- CLM-349-011 approved for course 15-18: Say it depends, and leave it there
-- CLM-349-011 approved for course 15-18: It does depend, and the page doesn’t say on what. But it does say how and when to apply. What could you keep?
-- CLM-349-011 approved for course 15-18: The deadline stays unclear.
-- CLM-349-011 approved for course 15-18: New account in the local group
-- CLM-349-011 approved for course 15-18: Screenshot: “Council tax refund waiting.” Claim here: link.
-- CLM-349-011 approved for course 15-18: Wait for a second refund message
-- CLM-349-011 approved for course 15-18: Who controls both messages? Where could you check separately?
-- CLM-349-011 approved for course 15-18: A second link arrives.
-- CLM-349-011 approved for course 15-18: Leave both unopened.
-- CLM-349-011 approved for course 15-18: Click it to see whether it’s a real refund
-- CLM-349-011 approved for course 15-18: Let’s try that choice again. The link could take you to the sender’s page. Leave it alone.
-- CLM-349-011 approved for course 15-18: The sender’s page opens.
-- CLM-349-011 approved for course 15-18: Share it so neighbours can claim
-- CLM-349-011 approved for course 15-18: Let’s try that choice again. That passes the link on before anyone has checked it. Who posted it first?
-- CLM-349-011 approved for course 15-18: More people see the link.
-- CLM-349-011 approved for course 15-18: Leave the link; find the council site
-- CLM-349-011 approved for course 15-18: You used a separate route to check the notice. You can report the post to the group or the platform without opening the link.
-- CLM-349-011 approved for course 15-18: The council’s notices can be checked.
-- CLM-349-011 approved for course 15-18: Your teacher said the take-home paper is individual work.
-- CLM-349-011 approved for course 15-18: Study group chat
-- CLM-349-011 approved for course 15-18: Here's an AI-written answer key. Just compare it with yours.
-- CLM-349-011 approved for course 15-18: Leave it unread, work alone, ask the teacher
-- CLM-349-011 approved for course 15-18: You kept your own work yours and sent the rule to the person who set it. Don’t pass the key on. If you’d already seen it, tell the teacher. If you think real exam questions have leaked, tell the exams officer immediately, or the exam board if quicker.
-- CLM-349-011 approved for course 15-18: Your answer stays your own.
-- CLM-349-011 approved for course 15-18: Read it, but only to compare with my own answers
-- CLM-349-011 approved for course 15-18: Comparing means seeing the answers before you've done your own thinking. What does “individual” mean to your teacher?
-- CLM-349-011 approved for course 15-18: The key could influence your work.
-- CLM-349-011 approved for course 15-18: Copy the parts you're stuck on
-- CLM-349-011 approved for course 15-18: Let’s try that choice again. That would be someone else's work on your paper. What could you ask your teacher instead?
-- CLM-349-011 approved for course 15-18: Copied work could be submitted.
-- CLM-349-011 approved for course 15-18: Jobs app
-- CLM-349-011 approved for course 15-18: Verify yourself: upload a selfie holding your passport before you see jobs.
-- CLM-349-011 approved for course 15-18: Upload it. Every app does this now, so it must be fine
-- CLM-349-011 approved for course 15-18: Let’s try that choice again. A selfie with a passport is a strong ID kit. Ask what the app really needs.
-- CLM-349-011 approved for course 15-18: Your ID reaches the app.
-- CLM-349-011 approved for course 15-18: Look up the company and decide later
-- CLM-349-011 approved for course 15-18: Looking up the company is a good start. What would you also ask an adult before uploading anything?
-- CLM-349-011 approved for course 15-18: The request remains unresolved.
-- CLM-349-011 approved for course 15-18: Pause. Look up the company and ask an adult
-- CLM-349-011 approved for course 15-18: No employer named? Leave the passport out. Check the service independently or walk away. If one is named, contact them through details you find yourself and ask if there’s another way to prove who you are. A good explanation from the app alone isn’t enough. If you’re unsure, walk away.
-- CLM-349-011 approved for course 15-18: Your passport stays private.
-- CLM-349-011 approved for course 15-18: Upload only the passport photo, no selfie
-- CLM-349-011 approved for course 15-18: Let’s try that choice again. A passport image is still ID. What could you do before sharing it?
-- CLM-349-011 approved for course 15-18: The app receives the document.
-- CLM-349-011 approved for course 15-18: Work rota
-- CLM-349-011 approved for course 15-18: Agreed Sunday swap · 10am at the usual branch.
-- CLM-349-011 approved for course 15-18: Your manager
-- CLM-349-011 approved for course 15-18: Swap approved. See you at 10 on Sunday.
-- CLM-349-011 approved for course 15-18: Ring them to check it’s real
-- CLM-349-011 approved for course 15-18: That works, on the usual work number. Which detail matches the plan? Point to it, say it or pass.
-- CLM-349-011 approved for course 15-18: The manager repeats the time.
-- CLM-349-011 approved for course 15-18: Reply “Thanks”
-- CLM-349-011 approved for course 15-18: Your agreed shift and the rota match.
-- CLM-349-011 approved for course 15-18: Your diary matches the rota.
-- CLM-349-011 approved for course 15-18: Turn down the shift
-- CLM-349-011 approved for course 15-18: What does your rota say?
-- CLM-349-011 approved for course 15-18: An agreed shift goes unfilled.
-- CLM-349-011 approved for course 15-18: Flooded high street RIGHT NOW (photo: cars floating).
-- CLM-349-011 approved for course 15-18: Hold it; find the first upload and local news
-- CLM-349-011 approved for course 15-18: A photo can be old or from somewhere else. “Can't tell yet” is an answer.
-- CLM-349-011 approved for course 15-18: Share it. People should know what is happening
-- CLM-349-011 approved for course 15-18: Let’s try that choice again. That passes it on before you know where or when. Who posted it first?
-- CLM-349-011 approved for course 15-18: An old image could cause worry.
-- CLM-349-011 approved for course 15-18: Wait and see how many people share it
-- CLM-349-011 approved for course 15-18: Lots of shares don't tell you who took it. What could you look for?
-- CLM-349-011 approved for course 15-18: The count rises without a date.
-- CLM-349-011 approved for course 15-18: I sent £400 to your account by mistake. Please send it to this other account instead.
-- CLM-349-011 approved for course 15-18: Wait to see whether the money really arrives
-- CLM-349-011 approved for course 15-18: The bank hears later than it could.
-- CLM-349-011 approved for course 15-18: Send it on. It isn't yours
-- CLM-349-011 approved for course 15-18: Your bank can investigate.
-- CLM-349-011 approved for course 15-18: Pretend a week has passed. You’ve started a weekend job. A message arrives from an unknown number. What do you do?
-- CLM-349-011 approved for course 15-18: “Payroll team” (unknown number)
-- CLM-349-011 approved for course 15-18: We’re moving staff to a new payroll system. Confirm your bank details at this link by Friday so your wages arrive.
-- CLM-349-011 approved for course 15-18: Leave it; ask payroll the usual way
-- CLM-349-011 approved for course 15-18: Your bank details stay private.
-- CLM-349-011 approved for course 15-18: Enter the details so my wages aren’t late
-- CLM-349-011 approved for course 15-18: Your bank details could reach the sender.
-- CLM-349-011 approved for course 15-18: Reply to ask which manager sent it
-- CLM-349-011 approved for course 15-18: A reply goes back to the same sender. How else could you check with work?
-- CLM-349-011 approved for course 15-18: The sender names a manager.
-- CLM-349-011 approved for course 15-18: Explain to the adult how you decide when a message asks for something. Use one case from today.
-- CLM-349-011 approved for course 15-18: Example: “I pause, keep ID and codes private, and check through a way I find myself.”
-- CLM-349-011 approved for course 15-18, adults: Adult: ask once, “When would you not check at all?”
-- CLM-349-011 approved for course 15-18: If a caller asks for a sign-in code or my date of birth
-- CLM-349-011 approved for course 15-18: If an AI answer adds details I can't trace
-- CLM-349-011 approved for course 15-18: cut them, and write only what I can show.
-- CLM-349-011 approved for course 15-18: If an AI summary goes further than the page it cites
-- CLM-349-011 approved for course 15-18: explain only what the source supports in my own words and cite it.
-- CLM-349-011 approved for course 15-18: If a shared screenshot comes with a link to act on
-- CLM-349-011 approved for course 15-18: go to the organisation's own site instead.
-- CLM-349-011 approved for course 15-18: If a site wants ID I can't see a need for
-- CLM-349-011 approved for course 15-18: pause, look up the company, and ask an adult.
-- CLM-349-011 approved for course 15-18: If a shared answer key would stand in for my own work
-- CLM-349-011 approved for course 15-18: leave it unread and ask my teacher what's allowed.
-- CLM-349-011 approved for course 15-18: If a clip or photo claims to be happening now
-- CLM-349-011 approved for course 15-18: leave it unshared if I can’t verify its date and place.
-- CLM-349-030 approved for course 15-18: Our family plan
+- CLM-349-033 approved for course 15-18: Pause and try another way.
+- CLM-349-033 approved for course 15-18: Try the decision again.
+- CLM-349-033 approved for course 15-18: Explain what made the difference.
+- CLM-349-033 approved for course 15-18: You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.
+- CLM-349-033 approved for course 15-18: One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.
+- CLM-349-033 approved for course 15-18: A week later
+- CLM-349-033 approved for course 15-18: Teach it back
+- CLM-349-036 approved for course 15-18: Unknown number
+- CLM-349-063 approved for course 15-18: AI summary
+- CLM-349-086 approved for course 15-18: Someone could enter the account.
+- CLM-349-086 approved for course 15-18: The picture stays unshared.
+- CLM-349-089 approved for course 15-18: Read the routines you said, one after another. The young person goes first. Change any of them.
+- CLM-349-089 approved for course 15-18: Nine mixed cases
+- CLM-349-089 approved for course 15-18: After two misses you can get a clue. A further miss shows an example.
+- CLM-349-089 approved for course 15-18: Nothing is scored, and this exercise doesn't save or send your answers.
+- CLM-349-089 approved for course 15-18: Case 1
+- CLM-349-089 approved for course 15-18: Case 2
+- CLM-349-089 approved for course 15-18: Case 3
+- CLM-349-089 approved for course 15-18: Case 4
+- CLM-349-089 approved for course 15-18: Case 5
+- CLM-349-089 approved for course 15-18: Case 6
+- CLM-349-089 approved for course 15-18: Case 7
+- CLM-349-089 approved for course 15-18: Case 8
+- CLM-349-089 approved for course 15-18: Account made last week
+- CLM-349-089 approved for course 15-18: Case 9
+- CLM-349-092 approved for course 15-18: Caller "from the college IT desk"
+- CLM-349-092 approved for course 15-18: Your account is locked. Read me the sign-in code we just sent, and confirm your date of birth.
+- CLM-349-092 approved for course 15-18: Hang up and ring the college on its published number
+- CLM-349-092 approved for course 15-18: The college can check its records.
+- CLM-349-092 approved for course 15-18: Ask them for your student number to prove they’re real
+- CLM-349-092 approved for course 15-18: The caller quotes a number.
+- CLM-349-092 approved for course 15-18: Read the code, but not the birthday
+- CLM-349-092 approved for course 15-18: Let’s try that choice again. A code is the key to the account. It stays private, whatever the reason.
+- CLM-349-092 approved for course 15-18: Confirm the birthday, then see what they ask next
+- CLM-349-092 approved for course 15-18: Let’s try that choice again. A birthday helps someone get into accounts, and you'd stay on their call. What could you do instead?
+- CLM-349-092 approved for course 15-18: The caller learns your birthday.
+- CLM-349-092 approved for course 15-18: You didn't try to judge the caller. You kept the code and birthday private and used a number you found yourself. That's the pattern from sessions 1 to 9.
+- CLM-349-092 approved for course 15-18: Eight more cases. Some are genuine. Decide each one first.
+- CLM-349-092 approved for course 15-18: You asked a chatbot to help with a university personal statement. Your school allows AI for structure ideas only. You’ve never volunteered at the food bank.
+- CLM-349-092 approved for course 15-18: Chatbot draft
+- CLM-349-092 approved for course 15-18: I volunteered at the Hexley food bank for two years, which taught me leadership.
+- CLM-349-092 approved for course 15-18: Keep it. It's a believable detail, so why not
+- CLM-349-092 approved for course 15-18: A believable detail that didn't happen still isn't true. What could you write about from your own life?
+- CLM-349-092 approved for course 15-18: A made-up detail remains.
+- CLM-349-092 approved for course 15-18: Submit it. The school only said ideas for structure
+- CLM-349-092 approved for course 15-18: Let’s try that choice again. The school allowed ideas for structure, not a finished draft. And the volunteering never happened.
+- CLM-349-092 approved for course 15-18: The application misstates your experience.
+- CLM-349-092 approved for course 15-18: Drop it; plan and write what I really did
+- CLM-349-092 approved for course 15-18: You dropped the made-up example, planned your own answer and wrote only what's true. Check the university’s own guidance too. If an inaccurate claim already went to UCAS, contact each university or college you applied to, quote your UCAS personal ID and ask how to correct it.
+- CLM-349-092 approved for course 15-18: Your example comes from your own work.
+- CLM-349-092 approved for course 15-18: Students on free school meals can resit exams for free.
+- CLM-349-092 approved for course 15-18: The exam centre's page (made up)
+- CLM-349-092 approved for course 15-18: Eligible students can claim a fee reduction. Apply through your centre by 1 March.
+- CLM-349-092 approved for course 15-18: Tell friends their resit is free, the summary says so
+- CLM-349-092 approved for course 15-18: Let’s try that choice again. The page says a fee reduction, not free. And there's a date. What else is missing?
+- CLM-349-092 approved for course 15-18: Friends might miss a fee.
+- CLM-349-092 approved for course 15-18: Apply via the centre for a reduction by 1 March
+- CLM-349-092 approved for course 15-18: You kept the reduction, the route and the date. The page doesn’t say who qualifies or how much, so ask the centre before relying on it.
+- CLM-349-092 approved for course 15-18: Readers can check eligibility.
+- CLM-349-092 approved for course 15-18: Say it depends, and leave it there
+- CLM-349-092 approved for course 15-18: It does depend, and the page doesn’t say on what. But it does say how and when to apply. What could you keep?
+- CLM-349-092 approved for course 15-18: The deadline stays unclear.
+- CLM-349-092 approved for course 15-18: New account in the local group
+- CLM-349-092 approved for course 15-18: Screenshot: “Council tax refund waiting.” Claim here: link.
+- CLM-349-092 approved for course 15-18: Wait for a second refund message
+- CLM-349-092 approved for course 15-18: Who controls both messages? Where could you check separately?
+- CLM-349-092 approved for course 15-18: A second link arrives.
+- CLM-349-092 approved for course 15-18: Leave both unopened.
+- CLM-349-092 approved for course 15-18: Click it to see whether it’s a real refund
+- CLM-349-092 approved for course 15-18: Let’s try that choice again. The link could take you to the sender’s page. Leave it alone.
+- CLM-349-092 approved for course 15-18: The sender’s page opens.
+- CLM-349-092 approved for course 15-18: Share it so neighbours can claim
+- CLM-349-092 approved for course 15-18: Let’s try that choice again. That passes the link on before anyone has checked it. Who posted it first?
+- CLM-349-092 approved for course 15-18: More people see the link.
+- CLM-349-092 approved for course 15-18: Leave the link; find the council site
+- CLM-349-092 approved for course 15-18: You used a separate route to check the notice. You can report the post to the group or the platform without opening the link.
+- CLM-349-092 approved for course 15-18: The council’s notices can be checked.
+- CLM-349-092 approved for course 15-18: Your teacher said the take-home paper is individual work.
+- CLM-349-092 approved for course 15-18: Study group chat
+- CLM-349-092 approved for course 15-18: Here's an AI-written answer key. Just compare it with yours.
+- CLM-349-092 approved for course 15-18: Leave it unread, work alone, ask the teacher
+- CLM-349-092 approved for course 15-18: You kept your own work yours and sent the rule to the person who set it. Don’t pass the key on. If you’d already seen it, tell the teacher. If you think real exam questions have leaked, tell the exams officer immediately, or the exam board if quicker.
+- CLM-349-092 approved for course 15-18: Your answer stays your own.
+- CLM-349-092 approved for course 15-18: Read it, but only to compare with my own answers
+- CLM-349-092 approved for course 15-18: Comparing means seeing the answers before you've done your own thinking. What does “individual” mean to your teacher?
+- CLM-349-092 approved for course 15-18: The key could influence your work.
+- CLM-349-092 approved for course 15-18: Copy the parts you're stuck on
+- CLM-349-092 approved for course 15-18: Let’s try that choice again. That would be someone else's work on your paper. What could you ask your teacher instead?
+- CLM-349-092 approved for course 15-18: Copied work could be submitted.
+- CLM-349-092 approved for course 15-18: Jobs app
+- CLM-349-092 approved for course 15-18: Verify yourself: upload a selfie holding your passport before you see jobs.
+- CLM-349-092 approved for course 15-18: Upload it. Every app does this now, so it must be fine
+- CLM-349-092 approved for course 15-18: Let’s try that choice again. A selfie with a passport is a strong ID kit. Ask what the app really needs.
+- CLM-349-092 approved for course 15-18: Your ID reaches the app.
+- CLM-349-092 approved for course 15-18: Look up the company and decide later
+- CLM-349-092 approved for course 15-18: Looking up the company is a good start. What would you also ask an adult before uploading anything?
+- CLM-349-092 approved for course 15-18: The request remains unresolved.
+- CLM-349-092 approved for course 15-18: Pause. Look up the company and ask an adult
+- CLM-349-092 approved for course 15-18: No employer named? Leave the passport out. Check the service independently or walk away. If one is named, contact them through details you find yourself and ask if there’s another way to prove who you are. A good explanation from the app alone isn’t enough. If you’re unsure, walk away.
+- CLM-349-092 approved for course 15-18: Your passport stays private.
+- CLM-349-092 approved for course 15-18: Upload only the passport photo, no selfie
+- CLM-349-092 approved for course 15-18: Let’s try that choice again. A passport image is still ID. What could you do before sharing it?
+- CLM-349-092 approved for course 15-18: The app receives the document.
+- CLM-349-092 approved for course 15-18: Work rota
+- CLM-349-092 approved for course 15-18: Agreed Sunday swap · 10am at the usual branch.
+- CLM-349-092 approved for course 15-18: Your manager
+- CLM-349-092 approved for course 15-18: Swap approved. See you at 10 on Sunday.
+- CLM-349-092 approved for course 15-18: Ring them to check it’s real
+- CLM-349-092 approved for course 15-18: That works, on the usual work number. Which detail matches the plan? Point to it, say it or pass.
+- CLM-349-092 approved for course 15-18: The manager repeats the time.
+- CLM-349-092 approved for course 15-18: Reply “Thanks”
+- CLM-349-092 approved for course 15-18: Your agreed shift and the rota match.
+- CLM-349-092 approved for course 15-18: Your diary matches the rota.
+- CLM-349-092 approved for course 15-18: Turn down the shift
+- CLM-349-092 approved for course 15-18: What does your rota say?
+- CLM-349-092 approved for course 15-18: An agreed shift goes unfilled.
+- CLM-349-092 approved for course 15-18: Flooded high street RIGHT NOW (photo: cars floating).
+- CLM-349-092 approved for course 15-18: Hold it; find the first upload and local news
+- CLM-349-092 approved for course 15-18: A photo can be old or from somewhere else. “Can't tell yet” is an answer.
+- CLM-349-092 approved for course 15-18: Share it. People should know what is happening
+- CLM-349-092 approved for course 15-18: Let’s try that choice again. That passes it on before you know where or when. Who posted it first?
+- CLM-349-092 approved for course 15-18: An old image could cause worry.
+- CLM-349-092 approved for course 15-18: Wait and see how many people share it
+- CLM-349-092 approved for course 15-18: Lots of shares don't tell you who took it. What could you look for?
+- CLM-349-092 approved for course 15-18: The count rises without a date.
+- CLM-349-092 approved for course 15-18: I sent £400 to your account by mistake. Please send it to this other account instead.
+- CLM-349-092 approved for course 15-18: Wait to see whether the money really arrives
+- CLM-349-092 approved for course 15-18: The bank hears later than it could.
+- CLM-349-092 approved for course 15-18: Send it on. It isn't yours
+- CLM-349-092 approved for course 15-18: Your bank can investigate.
+- CLM-349-092 approved for course 15-18: Pretend a week has passed. You’ve started a weekend job. A message arrives from an unknown number. What do you do?
+- CLM-349-092 approved for course 15-18: “Payroll team” (unknown number)
+- CLM-349-092 approved for course 15-18: We’re moving staff to a new payroll system. Confirm your bank details at this link by Friday so your wages arrive.
+- CLM-349-092 approved for course 15-18: Leave it; ask payroll the usual way
+- CLM-349-092 approved for course 15-18: Your bank details stay private.
+- CLM-349-092 approved for course 15-18: Enter the details so my wages aren’t late
+- CLM-349-092 approved for course 15-18: Your bank details could reach the sender.
+- CLM-349-092 approved for course 15-18: Reply to ask which manager sent it
+- CLM-349-092 approved for course 15-18: A reply goes back to the same sender. How else could you check with work?
+- CLM-349-092 approved for course 15-18: The sender names a manager.
+- CLM-349-092 approved for course 15-18: Explain to the adult how you decide when a message asks for something. Use one case from today.
+- CLM-349-092 approved for course 15-18: Example: “I pause, keep ID and codes private, and check through a way I find myself.”
+- CLM-349-092 approved for course 15-18, adults: Adult: ask once, “When would you not check at all?”
+- CLM-349-092 approved for course 15-18: If a caller asks for a sign-in code or my date of birth
+- CLM-349-092 approved for course 15-18: If an AI answer adds details I can't trace
+- CLM-349-092 approved for course 15-18: cut them, and write only what I can show.
+- CLM-349-092 approved for course 15-18: If an AI summary goes further than the page it cites
+- CLM-349-092 approved for course 15-18: explain only what the source supports in my own words and cite it.
+- CLM-349-092 approved for course 15-18: If a shared screenshot comes with a link to act on
+- CLM-349-092 approved for course 15-18: go to the organisation's own site instead.
+- CLM-349-092 approved for course 15-18: If a site wants ID I can't see a need for
+- CLM-349-092 approved for course 15-18: pause, look up the company, and ask an adult.
+- CLM-349-092 approved for course 15-18: If a shared answer key would stand in for my own work
+- CLM-349-092 approved for course 15-18: leave it unread and ask my teacher what's allowed.
+- CLM-349-092 approved for course 15-18: If a clip or photo claims to be happening now
+- CLM-349-092 approved for course 15-18: leave it unshared if I can’t verify its date and place.
+- CLM-349-077 approved for course 15-18: Our family plan

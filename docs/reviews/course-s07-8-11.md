@@ -34,123 +34,15 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-8428 approved for course 8-11: A video says it shows snow in your town today. How would you check before you share it?
 - CLM-8429 approved for course 8-11: Three posts appear in the class chat. What would you do with each one?
 - CLM-2914 approved for course 8-11: Which notice will you use for your class, Class 4?
-- CLM-349-002 approved for course 8-11: Pause and try another way.
-- CLM-349-002 approved for course 8-11: Try the decision again.
-- CLM-349-002 approved for course 8-11: Explain what made the difference.
-- CLM-349-002 approved for course 8-11: You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.
-- CLM-349-002 approved for course 8-11: One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.
-- CLM-349-002 approved for course 8-11: A week later
-- CLM-349-002 approved for course 8-11: Teach it back
-- CLM-349-002 approved for course 8-11: Your if-then plan
-- CLM-349-002 approved for course 8-11: Fresh case
 - CLM-349-003 approved for course 8-11: Before we start
 - CLM-349-003 approved for course 8-11: Check first
 - CLM-349-003 approved for course 8-11: Go ahead
 - CLM-349-003 approved for course 8-11: Leave alone
 - CLM-349-004 approved for course 8-11: A post
-- CLM-349-007 approved for course 8-11: Sports day
-- CLM-349-007 approved for course 8-11: Clue card
-- CLM-349-008 approved for course 8-11: Last time we saw a picture. What could we tell about it? Why?
-- CLM-349-008 approved for course 8-11, adults: Grown-up: if they can’t remember, say "Here’s a clue: we didn’t pass it on."
-- CLM-349-008 approved for course 8-11: Example: "We held it and asked who shared it first."
 - CLM-349-008 approved for course 8-11: From session 5: Before you use AI for schoolwork, what do you check? Try first, or pass.
 - CLM-349-008 approved for course 8-11: Need a clue? Who sets the rule for this task?
 - CLM-349-008 approved for course 8-11: Warning signs
-- CLM-349-008 approved for course 8-11: The missing banner
-- CLM-349-008 approved for course 8-11: Your grown-up is about to pass this on to the street group. What do you say?
-- CLM-349-008 approved for course 8-11: A forwarded appeal
-- CLM-349-008 approved for course 8-11: Help find our missing rainbow banner before tonight’s fair! Picture from the hall committee.
-- CLM-349-008 approved for course 8-11: “Ask the neighbours to search.”
-- CLM-349-008 approved for course 8-11: That is kind. It might send people out for nothing. When did the committee need help?
-- CLM-349-008 approved for course 8-11: Neighbours might search all afternoon.
-- CLM-349-008 approved for course 8-11: Hold the request and look for an update.
-- CLM-349-008 approved for course 8-11: “Add a photo of the hall so people can help.”
-- CLM-349-008 approved for course 8-11: Let’s try that choice again. More people would see an appeal that might be old. First find out when it was written.
-- CLM-349-008 approved for course 8-11: The appeal reaches even more people.
-- CLM-349-008 approved for course 8-11: Look for the date first.
-- CLM-349-008 approved for course 8-11: “Wait before you send it on.”
-- CLM-349-008 approved for course 8-11: You can find out when the appeal began.
-- CLM-349-008 approved for course 8-11: Nobody has started searching yet.
-- CLM-349-008 approved for course 8-11: You can check the date together.
-- CLM-349-008 approved for course 8-11: Where did the appeal start?
-- CLM-349-008 approved for course 8-11: Who should your grown-up ask for the first notice?
-- CLM-349-008 approved for course 8-11: The last person to forward it
-- CLM-349-008 approved for course 8-11: They may only know when they got their copy.
-- CLM-349-008 approved for course 8-11: Another copy arrives without a date.
-- CLM-349-008 approved for course 8-11: Try the people who look after the hall.
-- CLM-349-008 approved for course 8-11: Hall committee
-- CLM-349-008 approved for course 8-11: The committee finds last June’s appeal and the update that evening, “Banner found!” There’s no search to pass on today.
-- CLM-349-008 approved for course 8-11: The committee looks through its notices.
-- CLM-349-008 approved for course 8-11: You can ask what happened to the banner.
-- CLM-349-008 approved for course 8-11: A neighbour who also got the appeal
-- CLM-349-008 approved for course 8-11: Asking can help, and they may know something. But they got a copy like yours. Who looks after the hall?
-- CLM-349-008 approved for course 8-11: The neighbour has the same picture.
-- CLM-349-008 approved for course 8-11: The forwarding date hides the original.
-- CLM-349-008 approved for course 8-11: Two posts repeat one notice.
-- CLM-349-008 approved for course 8-11: The theatre lists the latest time.
 - CLM-349-008 approved for course 8-11: What you just did
-- CLM-349-008 approved for course 8-11: You didn’t pass it on. You asked when it first appeared. That is the rule: trace it back before you share it on.
-- CLM-349-008 approved for course 8-11: Sometimes a real picture gets a wrong label. Like a photo of snow from years ago, shared today saying "look outside!".
-- CLM-349-008 approved for course 8-11: The park
-- CLM-349-008 approved for course 8-11: Look! Our town park is flooded TODAY! (with a photo)
-- CLM-349-008 approved for course 8-11: Look for when the photo first appeared
-- CLM-349-008 approved for course 8-11: Yes. Let's look at the clue.
-- CLM-349-008 approved for course 8-11: You keep the picnic basket handy.
-- CLM-349-008 approved for course 8-11: There’s time to look for the photo.
-- CLM-349-008 approved for course 8-11: Share it with the street group
-- CLM-349-008 approved for course 8-11: Let’s try that choice again. Someone might cancel a trip to the park. Pause and check when the photo appeared.
-- CLM-349-008 approved for course 8-11: Someone might cancel a trip to the park.
-- CLM-349-008 approved for course 8-11: Pause and check when the photo appeared.
-- CLM-349-008 approved for course 8-11: Ask the person who posted it if it’s from today
-- CLM-349-008 approved for course 8-11: Asking can help. They may only know when they saw it. Where could you find the first time it appeared?
-- CLM-349-008 approved for course 8-11: They say yes, it’s today.
-- CLM-349-008 approved for course 8-11: Look for the picture in the paper.
-- CLM-349-008 approved for course 8-11: The clue
-- CLM-349-008 approved for course 8-11: The same photo in a local newspaper from three years ago.
-- CLM-349-008 approved for course 8-11: Real photo, but the newspaper must be wrong
-- CLM-349-008 approved for course 8-11: The clue card shows an earlier date for the same photo. Go with what the trail shows.
-- CLM-349-008 approved for course 8-11: You doubt the oldest record.
-- CLM-349-008 approved for course 8-11: Compare the dates before deciding.
-- CLM-349-008 approved for course 8-11: It's a fake photo
-- CLM-349-008 approved for course 8-11: We found an older copy, so it can’t show what’s happening today. We still don’t know if it was changed.
-- CLM-349-008 approved for course 8-11: A real photo might get thrown out.
-- CLM-349-008 approved for course 8-11: Older photo, not from today
-- CLM-349-008 approved for course 8-11: Yes. An earlier printing shows the picture is at least three years old, so it can’t show today. It may have been taken even earlier. We still don’t know if it was changed. Check today’s park update before changing plans.
-- CLM-349-008 approved for course 8-11: The photo matches but the dates differ.
-- CLM-349-008 approved for course 8-11: You leave today’s caption off.
-- CLM-349-008 approved for course 8-11: The school’s own page · today at 7am
-- CLM-349-008 approved for course 8-11: Snow day! School closed today. (with a photo of the playground)
-- CLM-349-008 approved for course 8-11: Wait a day and see if others say it too
-- CLM-349-008 approved for course 8-11: Waiting costs you here: the school posted it itself, today.
-- CLM-349-008 approved for course 8-11: You wait and school is closed.
-- CLM-349-008 approved for course 8-11: Look at the school's own page and the date.
-- CLM-349-008 approved for course 8-11: This one's right
-- CLM-349-008 approved for course 8-11: Yes. The school posted it itself, today. Not every surprising post is old.
-- CLM-349-008 approved for course 8-11: You show your family today’s school notice.
-- CLM-349-008 approved for course 8-11: You can change your plans together.
-- CLM-349-008 approved for course 8-11: It’s an old photo
-- CLM-349-008 approved for course 8-11: The update is dated today. We don’t need to know when the photograph was taken to check the closure.
-- CLM-349-008 approved for course 8-11: You might set off for school anyway.
-- CLM-349-008 approved for course 8-11: Look again at the date beside the school name.
-- CLM-349-008 approved for course 8-11: Class 4 calendar · Monday
-- CLM-349-008 approved for course 8-11: Sports day on Wednesday.
-- CLM-349-008 approved for course 8-11: Class 4 update · Tuesday
-- CLM-349-008 approved for course 8-11: Sports day moved to Friday. Bring kit.
-- CLM-349-008 approved for course 8-11: Class 5 update · Thursday
-- CLM-349-008 approved for course 8-11: School trip Friday.
-- CLM-349-008 approved for course 8-11: Use Tuesday’s Class 4 update
-- CLM-349-008 approved for course 8-11: This is the school’s latest update for our sports day. Pack the kit for Friday.
-- CLM-349-008 approved for course 8-11: You spot the change.
-- CLM-349-008 approved for course 8-11: Your kit is ready.
-- CLM-349-008 approved for course 8-11: Use Class 5’s Friday notice
-- CLM-349-008 approved for course 8-11: Which class has the trip?
-- CLM-349-008 approved for course 8-11: You pack for a trip.
-- CLM-349-008 approved for course 8-11: Look for your own class.
-- CLM-349-008 approved for course 8-11: Stick with Monday’s calendar
-- CLM-349-008 approved for course 8-11: What changed on Tuesday?
-- CLM-349-008 approved for course 8-11: You pack on Wednesday.
-- CLM-349-008 approved for course 8-11: Compare the two Class 4 notices.
-- CLM-349-008 approved for course 8-11: Which two details helped? What if Tuesday’s notice was for Class 5?
 - CLM-349-008 approved for course 8-11: The forwarded post
 - CLM-349-008 approved for course 8-11: Forwarded many times. School is shut tomorrow! Tell everyone!
 - CLM-349-008 approved for course 8-11: School is shut tomorrow!
@@ -171,39 +63,147 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-008 approved for course 8-11: Check the council or the park’s own page before believing it.
 - CLM-349-008 approved for course 8-11: An unknown account asks you to repost a clip and cut off the date.
 - CLM-349-008 approved for course 8-11: Cutting the date hides where it came from. Leave it and tell an adult.
-- CLM-349-008 approved for course 8-11: Pretend a week has passed. Your grown-up wants to put this clip on the village page. What do you say?
-- CLM-349-008 approved for course 8-11: A video in a walking group
-- CLM-349-008 approved for course 8-11: Look at the new rope bridge over our stream! Film by Pine Path Walks.
-- CLM-349-008 approved for course 8-11: “Post it with our village name.”
-- CLM-349-008 approved for course 8-11: Let’s try that choice again. Nothing shows the bridge is in your village. Taking the place name off and checking the first clip comes first.
-- CLM-349-008 approved for course 8-11: People might look for a bridge in your village.
-- CLM-349-008 approved for course 8-11: Remove the place name and check the first clip.
-- CLM-349-008 approved for course 8-11: “Let’s leave it off the page for now.”
-- CLM-349-008 approved for course 8-11: You can look for the original caption before you decide.
-- CLM-349-008 approved for course 8-11: The bridge stays off the village page.
-- CLM-349-008 approved for course 8-11: You can check where the bridge stands.
-- CLM-349-008 approved for course 8-11: “Say the bridge is made up.”
-- CLM-349-008 approved for course 8-11: The clip could show a real bridge. You don’t know yet.
-- CLM-349-008 approved for course 8-11: A real bridge might get called a trick.
-- CLM-349-008 approved for course 8-11: Look for a place in the first caption.
-- CLM-349-008 approved for course 8-11: Who knows where it was filmed?
-- CLM-349-008 approved for course 8-11: Where should your grown-up ask for the first post?
-- CLM-349-008 approved for course 8-11: Pine Path Walks
-- CLM-349-008 approved for course 8-11: Pine Path Walks sends the original, “Opening day at Fern Gorge.” That’s in another county. Leave it off the village page.
-- CLM-349-008 approved for course 8-11: The walkers pull up their first post.
-- CLM-349-008 approved for course 8-11: You can read the place name together.
-- CLM-349-008 approved for course 8-11: Comments under the shared clip
-- CLM-349-008 approved for course 8-11: The comments are about this copy. Who filmed it?
-- CLM-349-008 approved for course 8-11: People guess different places.
-- CLM-349-008 approved for course 8-11: Look for the walkers who made the clip.
-- CLM-349-008 approved for course 8-11: A friend who walks that way
-- CLM-349-008 approved for course 8-11: Asking can help. A friend may know the stream, but not who filmed this clip. Who made it?
-- CLM-349-008 approved for course 8-11: Your friend isn’t sure either.
-- CLM-349-008 approved for course 8-11: Tell your grown-up how we checked the park photo. Say what we looked for and what we found.
-- CLM-349-008 approved for course 8-11: Example: "We looked for when the photo first appeared. It was in the paper three years ago."
-- CLM-349-008 approved for course 8-11, adults: Grown-up, ask one question: "What would you have told the group?"
-- CLM-349-008 approved for course 8-11: Finish this plan. Say it, point, write or pass: "If something surprising comes and I want to share it, then I ..."
-- CLM-349-008 approved for course 8-11: Example: "If something surprising comes, then I check when it first appeared before I share it."
-- CLM-349-008 approved for course 8-11: Trace it back before sharing it on
-- CLM-349-008 approved for course 8-11: Before I share something surprising, I check when it first appeared.
 - CLM-349-008 approved for course 8-11: In a week, try your if-then plan on a new made-up message. Use your notes. Say it, point, write or pass.
+- CLM-349-033 approved for course 8-11: Pause and try another way.
+- CLM-349-033 approved for course 8-11: Try the decision again.
+- CLM-349-033 approved for course 8-11: Explain what made the difference.
+- CLM-349-033 approved for course 8-11: You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.
+- CLM-349-033 approved for course 8-11: One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.
+- CLM-349-033 approved for course 8-11: A week later
+- CLM-349-033 approved for course 8-11: Teach it back
+- CLM-349-033 approved for course 8-11: Your if-then plan
+- CLM-349-038 approved for course 8-11: Fresh case
+- CLM-349-059 approved for course 8-11: Clue card
+- CLM-349-061 approved for course 8-11: Sports day
+- CLM-349-066 approved for course 8-11: Yes. An earlier printing shows the picture is at least three years old, so it can’t show today. It may have been taken even earlier. We still don’t know if it was changed. Check today’s park update before changing plans.
+- CLM-349-066 approved for course 8-11: Last time we saw a picture. What could we tell about it? Why?
+- CLM-349-066 approved for course 8-11, adults: Grown-up: if they can’t remember, say "Here’s a clue: we didn’t pass it on."
+- CLM-349-066 approved for course 8-11: Example: "We held it and asked who shared it first."
+- CLM-349-066 approved for course 8-11: The missing banner
+- CLM-349-066 approved for course 8-11: Your grown-up is about to pass this on to the street group. What do you say?
+- CLM-349-066 approved for course 8-11: A forwarded appeal
+- CLM-349-066 approved for course 8-11: Help find our missing rainbow banner before tonight’s fair! Picture from the hall committee.
+- CLM-349-066 approved for course 8-11: “Ask the neighbours to search.”
+- CLM-349-066 approved for course 8-11: That is kind. It might send people out for nothing. When did the committee need help?
+- CLM-349-066 approved for course 8-11: Neighbours might search all afternoon.
+- CLM-349-066 approved for course 8-11: Hold the request and look for an update.
+- CLM-349-066 approved for course 8-11: “Add a photo of the hall so people can help.”
+- CLM-349-066 approved for course 8-11: Let’s try that choice again. More people would see an appeal that might be old. First find out when it was written.
+- CLM-349-066 approved for course 8-11: The appeal reaches even more people.
+- CLM-349-066 approved for course 8-11: Look for the date first.
+- CLM-349-066 approved for course 8-11: “Wait before you send it on.”
+- CLM-349-066 approved for course 8-11: You can find out when the appeal began.
+- CLM-349-066 approved for course 8-11: Nobody has started searching yet.
+- CLM-349-066 approved for course 8-11: You can check the date together.
+- CLM-349-066 approved for course 8-11: Where did the appeal start?
+- CLM-349-066 approved for course 8-11: Who should your grown-up ask for the first notice?
+- CLM-349-066 approved for course 8-11: The last person to forward it
+- CLM-349-066 approved for course 8-11: They may only know when they got their copy.
+- CLM-349-066 approved for course 8-11: Another copy arrives without a date.
+- CLM-349-066 approved for course 8-11: Try the people who look after the hall.
+- CLM-349-066 approved for course 8-11: Hall committee
+- CLM-349-066 approved for course 8-11: The committee finds last June’s appeal and the update that evening, “Banner found!” There’s no search to pass on today.
+- CLM-349-066 approved for course 8-11: The committee looks through its notices.
+- CLM-349-066 approved for course 8-11: You can ask what happened to the banner.
+- CLM-349-066 approved for course 8-11: A neighbour who also got the appeal
+- CLM-349-066 approved for course 8-11: Asking can help, and they may know something. But they got a copy like yours. Who looks after the hall?
+- CLM-349-066 approved for course 8-11: The neighbour has the same picture.
+- CLM-349-066 approved for course 8-11: The forwarding date hides the original.
+- CLM-349-066 approved for course 8-11: Two posts repeat one notice.
+- CLM-349-066 approved for course 8-11: The theatre lists the latest time.
+- CLM-349-066 approved for course 8-11: You didn’t pass it on. You asked when it first appeared. That is the rule: trace it back before you share it on.
+- CLM-349-066 approved for course 8-11: Sometimes a real picture gets a wrong label. Like a photo of snow from years ago, shared today saying "look outside!".
+- CLM-349-066 approved for course 8-11: The park
+- CLM-349-066 approved for course 8-11: Look! Our town park is flooded TODAY! (with a photo)
+- CLM-349-066 approved for course 8-11: Look for when the photo first appeared
+- CLM-349-066 approved for course 8-11: Yes. Let's look at the clue.
+- CLM-349-066 approved for course 8-11: You keep the picnic basket handy.
+- CLM-349-066 approved for course 8-11: There’s time to look for the photo.
+- CLM-349-066 approved for course 8-11: Share it with the street group
+- CLM-349-066 approved for course 8-11: Let’s try that choice again. Someone might cancel a trip to the park. Pause and check when the photo appeared.
+- CLM-349-066 approved for course 8-11: Someone might cancel a trip to the park.
+- CLM-349-066 approved for course 8-11: Pause and check when the photo appeared.
+- CLM-349-066 approved for course 8-11: Ask the person who posted it if it’s from today
+- CLM-349-066 approved for course 8-11: Asking can help. They may only know when they saw it. Where could you find the first time it appeared?
+- CLM-349-066 approved for course 8-11: They say yes, it’s today.
+- CLM-349-066 approved for course 8-11: Look for the picture in the paper.
+- CLM-349-066 approved for course 8-11: The clue
+- CLM-349-066 approved for course 8-11: The same photo in a local newspaper from three years ago.
+- CLM-349-066 approved for course 8-11: Real photo, but the newspaper must be wrong
+- CLM-349-066 approved for course 8-11: The clue card shows an earlier date for the same photo. Go with what the trail shows.
+- CLM-349-066 approved for course 8-11: You doubt the oldest record.
+- CLM-349-066 approved for course 8-11: Compare the dates before deciding.
+- CLM-349-066 approved for course 8-11: It's a fake photo
+- CLM-349-066 approved for course 8-11: We found an older copy, so it can’t show what’s happening today. We still don’t know if it was changed.
+- CLM-349-066 approved for course 8-11: A real photo might get thrown out.
+- CLM-349-066 approved for course 8-11: Older photo, not from today
+- CLM-349-066 approved for course 8-11: The photo matches but the dates differ.
+- CLM-349-066 approved for course 8-11: You leave today’s caption off.
+- CLM-349-066 approved for course 8-11: The school’s own page · today at 7am
+- CLM-349-066 approved for course 8-11: Snow day! School closed today. (with a photo of the playground)
+- CLM-349-066 approved for course 8-11: Wait a day and see if others say it too
+- CLM-349-066 approved for course 8-11: Waiting costs you here: the school posted it itself, today.
+- CLM-349-066 approved for course 8-11: You wait and school is closed.
+- CLM-349-066 approved for course 8-11: Look at the school's own page and the date.
+- CLM-349-066 approved for course 8-11: This one's right
+- CLM-349-066 approved for course 8-11: Yes. The school posted it itself, today. Not every surprising post is old.
+- CLM-349-066 approved for course 8-11: You show your family today’s school notice.
+- CLM-349-066 approved for course 8-11: You can change your plans together.
+- CLM-349-066 approved for course 8-11: It’s an old photo
+- CLM-349-066 approved for course 8-11: The update is dated today. We don’t need to know when the photograph was taken to check the closure.
+- CLM-349-066 approved for course 8-11: You might set off for school anyway.
+- CLM-349-066 approved for course 8-11: Look again at the date beside the school name.
+- CLM-349-066 approved for course 8-11: Class 4 calendar · Monday
+- CLM-349-066 approved for course 8-11: Sports day on Wednesday.
+- CLM-349-066 approved for course 8-11: Class 4 update · Tuesday
+- CLM-349-066 approved for course 8-11: Sports day moved to Friday. Bring kit.
+- CLM-349-066 approved for course 8-11: Class 5 update · Thursday
+- CLM-349-066 approved for course 8-11: School trip Friday.
+- CLM-349-066 approved for course 8-11: Use Tuesday’s Class 4 update
+- CLM-349-066 approved for course 8-11: This is the school’s latest update for our sports day. Pack the kit for Friday.
+- CLM-349-066 approved for course 8-11: You spot the change.
+- CLM-349-066 approved for course 8-11: Your kit is ready.
+- CLM-349-066 approved for course 8-11: Use Class 5’s Friday notice
+- CLM-349-066 approved for course 8-11: Which class has the trip?
+- CLM-349-066 approved for course 8-11: You pack for a trip.
+- CLM-349-066 approved for course 8-11: Look for your own class.
+- CLM-349-066 approved for course 8-11: Stick with Monday’s calendar
+- CLM-349-066 approved for course 8-11: What changed on Tuesday?
+- CLM-349-066 approved for course 8-11: You pack on Wednesday.
+- CLM-349-066 approved for course 8-11: Compare the two Class 4 notices.
+- CLM-349-066 approved for course 8-11: Which two details helped? What if Tuesday’s notice was for Class 5?
+- CLM-349-066 approved for course 8-11: Pretend a week has passed. Your grown-up wants to put this clip on the village page. What do you say?
+- CLM-349-066 approved for course 8-11: A video in a walking group
+- CLM-349-066 approved for course 8-11: Look at the new rope bridge over our stream! Film by Pine Path Walks.
+- CLM-349-066 approved for course 8-11: “Post it with our village name.”
+- CLM-349-066 approved for course 8-11: Let’s try that choice again. Nothing shows the bridge is in your village. Taking the place name off and checking the first clip comes first.
+- CLM-349-066 approved for course 8-11: People might look for a bridge in your village.
+- CLM-349-066 approved for course 8-11: Remove the place name and check the first clip.
+- CLM-349-066 approved for course 8-11: “Let’s leave it off the page for now.”
+- CLM-349-066 approved for course 8-11: You can look for the original caption before you decide.
+- CLM-349-066 approved for course 8-11: The bridge stays off the village page.
+- CLM-349-066 approved for course 8-11: You can check where the bridge stands.
+- CLM-349-066 approved for course 8-11: “Say the bridge is made up.”
+- CLM-349-066 approved for course 8-11: The clip could show a real bridge. You don’t know yet.
+- CLM-349-066 approved for course 8-11: A real bridge might get called a trick.
+- CLM-349-066 approved for course 8-11: Look for a place in the first caption.
+- CLM-349-066 approved for course 8-11: Who knows where it was filmed?
+- CLM-349-066 approved for course 8-11: Where should your grown-up ask for the first post?
+- CLM-349-066 approved for course 8-11: Pine Path Walks
+- CLM-349-066 approved for course 8-11: Pine Path Walks sends the original, “Opening day at Fern Gorge.” That’s in another county. Leave it off the village page.
+- CLM-349-066 approved for course 8-11: The walkers pull up their first post.
+- CLM-349-066 approved for course 8-11: You can read the place name together.
+- CLM-349-066 approved for course 8-11: Comments under the shared clip
+- CLM-349-066 approved for course 8-11: The comments are about this copy. Who filmed it?
+- CLM-349-066 approved for course 8-11: People guess different places.
+- CLM-349-066 approved for course 8-11: Look for the walkers who made the clip.
+- CLM-349-066 approved for course 8-11: A friend who walks that way
+- CLM-349-066 approved for course 8-11: Asking can help. A friend may know the stream, but not who filmed this clip. Who made it?
+- CLM-349-066 approved for course 8-11: Tell your grown-up how we checked the park photo. Say what we looked for and what we found.
+- CLM-349-066 approved for course 8-11: Example: "We looked for when the photo first appeared. It was in the paper three years ago."
+- CLM-349-066 approved for course 8-11, adults: Grown-up, ask one question: "What would you have told the group?"
+- CLM-349-066 approved for course 8-11: Finish this plan. Say it, point, write or pass: "If something surprising comes and I want to share it, then I ..."
+- CLM-349-066 approved for course 8-11: Example: "If something surprising comes, then I check when it first appeared before I share it."
+- CLM-349-066 approved for course 8-11: Trace it back before sharing it on
+- CLM-349-066 approved for course 8-11: Before I share something surprising, I check when it first appeared.
+- CLM-349-067 approved for course 8-11: Your friend isn’t sure either.
