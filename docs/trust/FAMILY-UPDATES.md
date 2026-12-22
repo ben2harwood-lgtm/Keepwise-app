@@ -27,6 +27,12 @@ It shows on `/library/whats-changing`, and unread ones show on the family dashbo
 It then shows on the next deploy. If a word, its date, who it is shown to or a source changes later,
 it closes until he approves it again. Updating only `checkedOn` and `reviewBy` keeps it open.
 
+## Held entries
+
+An entry with `hold` never shows, even when its wording is approved and the other notices are open. CHG-001 (the under-16
+rules) is held by launch rule 4 and FIN-C19. Approving its wording doesn't lift that: Ben has to lift the rule itself.
+Then take `hold` out, and update the test that names CHG-001.
+
 ## First release
 
 Release this with the screens' claim (`KW-CHANGES/screen`) still pending, and approve it in a later release. A version

@@ -34,6 +34,7 @@ export function status(entry, { claims, rechecks, today, watched = () => true })
   const claim = claims.find((c) => c.owner === `KW-CHANGES/${entry.id}`);
   const days = Math.round((Date.parse(entry.reviewBy) - Date.parse(today)) / 86_400_000);
   if (entry.withdrawnOn) return { state: "withdrawn", needs: "" };
+  if (entry.hold) return { state: "held", needs: `its hold lifted: ${entry.hold}` };
   if (days < 0) return { state: "hidden", needs: `its review day was ${entry.reviewBy}: check the sources again` };
   if (!entry.reviewedBy || entry.reviewedBy === entry.checkedBy) return { state: "waiting", needs: "a second reader of the sources" };
   const covers = claim?.wording === entry.title && [entry.changed, entry.means, entry.todo].every((line) => claim.lines?.includes(line));

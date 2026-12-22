@@ -33,6 +33,8 @@ export interface ChangeEntry {
   /** Someone other than checkedBy who read the sources. */
   reviewedBy: string;
   withdrawnOn?: string;
+  /** Why it may not show, even once its wording is approved. Take it out only when whoever set the rule lifts it. */
+  hold?: string;
 }
 
 /** What the browser gets. The same for every member, so it says nothing about a household. */

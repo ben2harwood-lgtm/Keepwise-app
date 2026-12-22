@@ -19,7 +19,7 @@ export function publishedChanges(today: string, {
   return entries.filter((raw): raw is ChangeEntry => {
     if (entryProblems(raw).length) return false;
     const entry = raw as ChangeEntry;
-    return !entry.withdrawnOn && entry.publishedOn <= today && today <= entry.reviewBy
+    return !entry.withdrawnOn && !entry.hold && entry.publishedOn <= today && today <= entry.reviewBy
       && entry.reviewedBy.trim() !== "" && entry.reviewedBy !== entry.checkedBy && approved(entry);
   }).sort((a, b) => b.publishedOn.localeCompare(a.publishedOn) || a.id.localeCompare(b.id))
     .map(({ id, kind, state, date, title, changed, means, todo, link, affects, sources }) => ({

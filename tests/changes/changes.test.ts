@@ -60,6 +60,7 @@ describe("the change log", () => {
     ["a future change that isn't marked as planned", { date: "2027-01-10" }],
     ["a plan still showing on its own day", { state: "planned", date: "2027-01-10", reviewBy: "2027-01-10" }],
     ["no place for a second reader's name", { reviewedBy: undefined }],
+    ["a hold with no reason", { hold: "" }],
     ["an outside link as the action", { link: { href: "https://example.org", label: "Go" } }],
   ])("refuses %s", (_, change) => {
     expect(entryProblems({ ...entry, ...change })).not.toEqual([]);
@@ -84,6 +85,14 @@ describe("what members are shown", () => {
     expect(show({ reviewedBy: "" })).toEqual([]);
     expect(show({ reviewedBy: "Writer" })).toEqual([]);
     expect(show({ withdrawnOn: day })).toEqual([]);
+  });
+
+  it("keeps the under-16 rules hidden while launch rule 4 stands, even with every wording approved", () => {
+    const ids = publishedChanges(day, { rechecks: [], approved: yes }).map(({ id }) => id);
+    expect(ids).toEqual(["CHG-002", "CHG-003", "CHG-004"]);
+    expect(show({ hold: "A rule says so." })).toEqual([]);
+    // Any other entry about the same rules needs the same hold.
+    for (const e of entries) if (e.kind === "law" && /under.16|social media/i.test(changeLines(e).join(" "))) expect(e.hold, e.id).toMatch(/Launch rule 4/);
   });
 
   it("says when an official page behind it has changed since", () => {
@@ -161,6 +170,7 @@ describe("the notices report", () => {
     expect(at({}, day, { claims: claims.slice(1) })).toBe("waiting");
     expect(at({ means: "Something new." })).toBe("waiting");
     expect(at({ withdrawnOn: day })).toBe("withdrawn");
+    expect(at({ hold: "A rule says so." })).toBe("held");
   });
   it("only guesses things that are on the household map", async () => {
     const { usesFor } = await import("../../scripts/changes/notices.mjs");
