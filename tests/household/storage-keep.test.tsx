@@ -1,0 +1,123 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+
+const store = new Map<string, string>();
+const localStorage = { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, String(v)),
+  removeItem: (k: string) => void store.delete(k), clear: () => store.clear() };
+vi.stubGlobal("window", { localStorage });
+
+const session = vi.hoisted(() => vi.fn());
+const jar = vi.hoisted(() => new Map<string, string>());
+const set = vi.hoisted(() => vi.fn((name: string, value: string, options: { maxAge: number }) => {
+  if (options.maxAge === 0) jar.delete(name); else jar.set(name, value);
+}));
+const account = vi.hoisted(() => ({ current: null as null | { owner: string; kept?: boolean } }));
+vi.mock("../../lib/auth/session", () => ({ getAdultSession: session }));
+vi.mock("../../lib/pwa/app-offline", () => ({ appOfflineEnabled: () => false }));
+vi.mock("next/headers", () => ({ cookies: async () => ({
+  has: (name: string) => jar.has(name), get: (name: string) => jar.has(name) ? { value: jar.get(name)! } : undefined, set,
+}) }));
+vi.mock("../../lib/household/browser-privacy", () => ({
+  currentAccount: () => { if (!account.current) throw new Error("Sign in first"); return account.current; },
+  checkMember: () => { if (!account.current) throw new Error("Sign in first"); return account.current; },
+}));
+
+import { PLAN_KEPT_COOKIE, planKeptTag } from "../../lib/household/plan-kept-cookie";
+import { forgetPlanKept, markPlanKept } from "../../lib/household/plan-kept";
+import { browserSession } from "../../lib/household/browser-session";
+import { clearSession } from "../../lib/auth/policy";
+import { BACKUP_AT_KEY, lastBackup, recordBackup, safariTab, serverRemembersPlan } from "../../lib/household/storage-keep";
+import { StorageNotice, storageView } from "../../components/household/StorageNotice";
+import { SESSION_COOKIE } from "../../lib/auth/renewal";
+
+const IPHONE_SAFARI = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Mobile/15E148 Safari/604.1";
+const MAC_SAFARI = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Safari/605.1.15";
+const IPHONE_CHROME = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/131.0.6778.73 Mobile/15E148 Safari/604.1";
+const IPHONE_FIREFOX = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) FxiOS/133.0 Mobile/15E148 Safari/605.1.15";
+const DESKTOP_CHROME = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
+const ANDROID_CHROME = "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36";
+const MAC_EDGE = MAC_SAFARI.replace("Safari/605.1.15", "Safari/605.1.15 Edg/131.0.0.0");
+
+const user = { id: "adult-a", email: "a@example.test", hasPaidPurchase: true, isCurrent: true, isAdmin: false };
+beforeEach(() => {
+  jar.clear(); set.mockClear(); account.current = null; window.localStorage.clear();
+  session.mockResolvedValue({ status: "authenticated", user, expiresAt: Date.now() / 1000 + 1800 });
+});
+afterEach(() => { vi.unstubAllEnvs(); });
+
+describe("which browsers get the Safari note", () => {
+  it.each([[IPHONE_SAFARI, true], [MAC_SAFARI, true], [IPHONE_CHROME, false], [IPHONE_FIREFOX, false],
+    [DESKTOP_CHROME, false], [ANDROID_CHROME, false], [MAC_EDGE, false], [IPHONE_SAFARI + " KeepWiseApp/1 (ios)", false]])(
+    "%s", (ua, safari) => expect(safariTab(ua, false)).toBe(safari));
+  it("never in a Home Screen web app", () => expect(safariTab(IPHONE_SAFARI, true)).toBe(false));
+});
+
+describe("what the notice shows", () => {
+  it("says the plan has gone only when the browser is empty and the server remembers a plan here", () => {
+    expect(storageView(false, true, false, null)).toEqual({ kind: "gone" });
+    expect(storageView(false, false, true, null)).toEqual({ kind: "none" });
+    // Unreadable choices are not an empty browser: never invite a restore over them.
+    expect(storageView(null, true, true, null)).toEqual({ kind: "none" });
+    expect(storageView(true, true, false, null)).toEqual({ kind: "none" });
+    expect(storageView(true, true, true, "2026-12-20")).toEqual({ kind: "safari", on: "2026-12-20" });
+  });
+  it("renders nothing before the storage wording is approved", () => {
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,child");
+    expect(renderToStaticMarkup(<StorageNotice baseSchema={{} as never} markKept={markPlanKept} />)).toBe("");
+  });
+});
+
+describe("backup date", () => {
+  it("belongs to the adult who downloaded it", () => {
+    account.current = { owner: "owner-a" };
+    expect(lastBackup()).toBeNull();
+    recordBackup("2026-12-22");
+    expect(lastBackup()).toBe("2026-12-22");
+    account.current = { owner: "owner-b" };
+    expect(lastBackup()).toBeNull();
+    window.localStorage.setItem(BACKUP_AT_KEY, "not json");
+    expect(lastBackup()).toBeNull();
+  });
+  it("is unknown when signed out", () => {
+    recordBackup("2026-12-22");
+    expect(window.localStorage.getItem(BACKUP_AT_KEY)).toBeNull();
+    expect(serverRemembersPlan()).toBe(false);
+  });
+});
+
+describe("the plan-kept cookie", () => {
+  it("is never set before the privacy notice describes it", async () => {
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,child");
+    expect(await markPlanKept()).toBe(false);
+    expect(set).not.toHaveBeenCalled();
+  });
+  it("holds only a one-way digest tied to the adult, and is reported back as a yes or no", async () => {
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,child,storage");
+    expect(await markPlanKept()).toBe(true);
+    const value = jar.get(PLAN_KEPT_COOKIE)!;
+    expect(value).toBe(planKeptTag("adult-a"));
+    expect(value).not.toContain("adult-a");
+    expect(set.mock.calls[0][2]).toMatchObject({ httpOnly: true, sameSite: "lax", maxAge: 365 * 24 * 60 * 60 });
+    jar.set(SESSION_COOKIE, "h.e30.s");
+    expect(await browserSession()).toMatchObject({ kept: true });
+    jar.set(PLAN_KEPT_COOKIE, planKeptTag("adult-b"));
+    expect(await browserSession()).toMatchObject({ kept: false });
+    const answer = await browserSession();
+    expect(JSON.stringify(answer)).not.toContain(planKeptTag("adult-b"));
+  });
+  it("is not set when signed out", async () => {
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "storage");
+    session.mockResolvedValue({ status: "absent" });
+    expect(await markPlanKept()).toBe(false);
+    expect(jar.has(PLAN_KEPT_COOKIE)).toBe(false);
+  });
+  it("goes when the adult clears everything or signs out", async () => {
+    jar.set(PLAN_KEPT_COOKIE, planKeptTag("adult-a"));
+    await forgetPlanKept();
+    expect(jar.has(PLAN_KEPT_COOKIE)).toBe(false);
+    const cookies = new Map<string, number>();
+    clearSession({ cookies: { set: (name, _value, options) => cookies.set(name, options.maxAge) } });
+    expect(cookies.get(PLAN_KEPT_COOKIE)).toBe(0);
+  });
+});

@@ -1,5 +1,6 @@
 import { randomBytes, timingSafeEqual } from "node:crypto";
 import { KEEP_COOKIE, KEPT_COOKIE, RENEW_COOKIE, SESSION_COOKIE, tokenTime } from "./renewal";
+import { PLAN_KEPT_COOKIE } from "../household/plan-kept-cookie";
 
 export { SESSION_COOKIE };
 export const FLOW_COOKIE = "kw_auth_flow";
@@ -61,6 +62,8 @@ export function clearSession(response: CookieJar): void {
   response.cookies.set(SESSION_COOKIE, "", cookieOptions(0));
   response.cookies.set(RENEW_COOKIE, "", cookieOptions(0));
   response.cookies.set(KEPT_COOKIE, "", cookieOptions(0));
+  // Signing out clears the plan in this browser, so there is nothing left to restore here.
+  response.cookies.set(PLAN_KEPT_COOKIE, "", cookieOptions(0));
 }
 /** Forget an unfinished sign-in request. */
 export function clearFlow(response: CookieJar): void {

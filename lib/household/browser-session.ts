@@ -8,6 +8,7 @@ import { getAdultSession } from "../auth/session";
 import { hasLibraryAccess } from "../access";
 import { appOfflineEnabled } from "../pwa/app-offline";
 import { OFFLINE_KEPT_WINDOW_MS, OFFLINE_WINDOW_MS } from "./offline-window";
+import { PLAN_KEPT_COOKIE, planKeptTag } from "./plan-kept-cookie";
 
 /** No browser choices, email or account id cross this boundary. Never treat a failed check as sign-out. */
 export async function browserSession() {
@@ -33,5 +34,7 @@ export async function browserSession() {
   const longest = keep > 0 ? Math.min(keep, OFFLINE_KEPT_WINDOW_MS) : Math.min(expires - now, OFFLINE_WINDOW_MS);
   // Nothing is kept for offline opening while its switch is off, or before Ben has approved what adults are told.
   const offline = member && appOfflineEnabled() ? Math.max(0, Math.min(longest, (Number.isNaN(ends) ? 0 : ends) - now)) : 0;
-  return { owner: tag("browser"), backup: tag("household-download"), expires, member, offline };
+  // Whether this browser held a saved plan for this adult (lib/household/plan-kept-cookie.ts). Only a yes or no leaves.
+  const kept = jar.get(PLAN_KEPT_COOKIE)?.value === planKeptTag(session.user.id);
+  return { owner: tag("browser"), backup: tag("household-download"), expires, member, offline, kept };
 }

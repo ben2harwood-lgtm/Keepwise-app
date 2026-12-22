@@ -12,6 +12,7 @@ import { checkMember, verifyAccount } from "../lib/household/browser-privacy";
 import { MAX_DOWNLOAD_BYTES, openBackup } from "../lib/household/backup";
 import { emptyBackup, parseBackupFile, type MemberBackup } from "../lib/member/state";
 import { MEMBER_CHANGE_EVENT, downloadBackup, readBackup, restoreBackup, updateMember } from "../lib/member/browser";
+import { recordBackup } from "../lib/household/storage-keep";
 import { PairingNote } from "./FirstPhonePlan";
 import { CONVERSATION_STAGES, isTicked, keysFor, recheckFor, tickLine } from "./FirstPhoneWalkthrough";
 
@@ -29,9 +30,11 @@ function stepCount(progress: MemberBackup["progress"]) {
   return plans.reduce((count, plan) => count + Object.keys(plan.completed).length, 0);
 }
 
-export function MemberHousehold({ schema, facts, courses, tools }: {
+export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
   schema: MemberSchema; facts: FactSet;
   courses: (Pick<Course, "id" | "title"> & { lessons: { title: string }[] })[]; tools: Pick<Tool, "id" | "title">[];
+  /** The server action forgetPlanKept (lib/household/plan-kept.ts): after "Clear everything", no note that the plan has gone. */
+  forgetKept?: () => Promise<void>;
 }) {
   const [backup, setBackup] = useState<MemberBackup>(() => emptyBackup(schema));
   const [pendingBackup, setPendingBackup] = useState<MemberBackup | null>(null);
@@ -84,6 +87,7 @@ export function MemberHousehold({ schema, facts, courses, tools }: {
     try {
       const current = readBackup(schema);
       await downloadBackup(current, schema);
+      recordBackup(new Date().toISOString().slice(0, 10));
       setBackup(current);
       setMessage("Download prepared from your saved choices.");
     } catch { setMessage("Could not download valid saved choices. Nothing was changed."); }
@@ -115,6 +119,8 @@ export function MemberHousehold({ schema, facts, courses, tools }: {
         });
       } else {
         restoreBackup(emptyBackup(schema), schema);
+        // Cleared on purpose: no note later saying the plan has gone.
+        void forgetKept?.().catch(() => undefined);
       }
       setPendingBackup(null);
       if (scope === "all" && !forgetCourseProgress()) {
@@ -169,7 +175,7 @@ export function MemberHousehold({ schema, facts, courses, tools }: {
       <p>{Object.keys(backup.member.practice).length ? "Fictional openings are saved for your next visit." : "No fictional openings chosen yet."} <Link href="/library/practice" prefetch={false}>Open practice</Link></p>
       <p><Link prefetch={false} href="/library/whats-changing">Match source consultations to your saved first-phone choices</Link></p>
     </section>
-    <section className="no-print"><h2>Download and restore</h2>
+    <section className="no-print" id="backup"><h2>Download and restore</h2>
       <p>A download includes first-phone answers, dated set-up ticks, completed lessons, tool choices and fictional branch choices. Restoring replaces those saved choices in this browser. Keep your download somewhere private. Signing out hides saved choices and tries to clear them from this browser. Files you have downloaded stay on your device. Only this account can restore a new household download here.</p>
       {schema.sliceReaders && <p>{slices.length > 0
         ? `The download also includes saved choices for ${slices.map((slug) => slug.replace(/-/g, " ")).join(", ")}.`

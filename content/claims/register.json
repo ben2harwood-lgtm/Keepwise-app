@@ -40459,6 +40459,184 @@
       "fixedParts": []
     },
     {
+      "id": "CLM-3877",
+      "wording": "Your saved household plan is no longer in this browser.",
+      "sources": [
+        "components/household/StorageNotice.tsx"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "WebKit: webkit.org/?p=10218 (Safari 13.1) deletes script-writable storage \"after seven days of Safari use without user interaction on the site\"; Home Screen web apps \"have their own counter of days of use\". Check note: /mnt/project-files/dashboard/safari-storage-check-2026-12-22.md.",
+      "scope": "Safari storage notes for signed-in members; shown only once the whole \"storage\" group is approved. Adult-held.",
+      "owner": "KW-352/storage",
+      "status": "pending-ben",
+      "withdrawWhen": "WebKit changes the seven-day rule, the cookie changes, or the wording or behaviour changes.",
+      "fixedParts": []
+    },
+    {
+      "id": "CLM-3878",
+      "wording": "Safari deletes what a website keeps in the browser after seven days of using Safari without visiting that site. Clearing website data does the same.",
+      "sources": [
+        "components/household/StorageNotice.tsx"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "WebKit: webkit.org/?p=10218 (Safari 13.1) deletes script-writable storage \"after seven days of Safari use without user interaction on the site\"; Home Screen web apps \"have their own counter of days of use\". Check note: /mnt/project-files/dashboard/safari-storage-check-2026-12-22.md.",
+      "scope": "Safari storage notes for signed-in members; shown only once the whole \"storage\" group is approved. Adult-held.",
+      "owner": "KW-352/storage",
+      "status": "pending-ben",
+      "withdrawWhen": "WebKit changes the seven-day rule, the cookie changes, or the wording or behaviour changes.",
+      "fixedParts": []
+    },
+    {
+      "id": "CLM-3879",
+      "wording": "If you downloaded a backup, you can restore it under Download and restore.",
+      "sources": [
+        "components/household/StorageNotice.tsx"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "WebKit: webkit.org/?p=10218 (Safari 13.1) deletes script-writable storage \"after seven days of Safari use without user interaction on the site\"; Home Screen web apps \"have their own counter of days of use\". Check note: /mnt/project-files/dashboard/safari-storage-check-2026-12-22.md.",
+      "scope": "Safari storage notes for signed-in members; shown only once the whole \"storage\" group is approved. Adult-held.",
+      "owner": "KW-352/storage",
+      "status": "pending-ben",
+      "withdrawWhen": "WebKit changes the seven-day rule, the cookie changes, or the wording or behaviour changes.",
+      "fixedParts": []
+    },
+    {
+      "id": "CLM-3880",
+      "wording": "Go to Download and restore",
+      "sources": [
+        "components/household/StorageNotice.tsx"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "WebKit: webkit.org/?p=10218 (Safari 13.1) deletes script-writable storage \"after seven days of Safari use without user interaction on the site\"; Home Screen web apps \"have their own counter of days of use\". Check note: /mnt/project-files/dashboard/safari-storage-check-2026-12-22.md.",
+      "scope": "Safari storage notes for signed-in members; shown only once the whole \"storage\" group is approved. Adult-held.",
+      "owner": "KW-352/storage",
+      "status": "pending-ben",
+      "withdrawWhen": "WebKit changes the seven-day rule, the cookie changes, or the wording or behaviour changes.",
+      "fixedParts": []
+    },
+    {
+      "id": "CLM-3881",
+      "wording": "In Safari, your saved plan can be deleted if you don’t open KeepWise for a week of using Safari. A downloaded backup keeps a copy.",
+      "sources": [
+        "components/household/StorageNotice.tsx"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "WebKit: webkit.org/?p=10218 (Safari 13.1) deletes script-writable storage \"after seven days of Safari use without user interaction on the site\"; Home Screen web apps \"have their own counter of days of use\". Check note: /mnt/project-files/dashboard/safari-storage-check-2026-12-22.md.",
+      "scope": "Safari storage notes for signed-in members; shown only once the whole \"storage\" group is approved. Adult-held.",
+      "owner": "KW-352/storage",
+      "status": "pending-ben",
+      "withdrawWhen": "WebKit changes the seven-day rule, the cookie changes, or the wording or behaviour changes.",
+      "fixedParts": []
+    },
+    {
+      "id": "CLM-3882",
+      "wording": "Your last backup download here was on",
+      "sources": [
+        "components/household/StorageNotice.tsx"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "WebKit: webkit.org/?p=10218 (Safari 13.1) deletes script-writable storage \"after seven days of Safari use without user interaction on the site\"; Home Screen web apps \"have their own counter of days of use\". Check note: /mnt/project-files/dashboard/safari-storage-check-2026-12-22.md.",
+      "scope": "Safari storage notes for signed-in members; shown only once the whole \"storage\" group is approved. Adult-held.",
+      "owner": "KW-352/storage",
+      "status": "pending-ben",
+      "withdrawWhen": "WebKit changes the seven-day rule, the cookie changes, or the wording or behaviour changes.",
+      "fixedParts": []
+    },
+    {
+      "id": "CLM-3883",
+      "wording": "No backup has been downloaded in this browser yet.",
+      "sources": [
+        "components/household/StorageNotice.tsx"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "WebKit: webkit.org/?p=10218 (Safari 13.1) deletes script-writable storage \"after seven days of Safari use without user interaction on the site\"; Home Screen web apps \"have their own counter of days of use\". Check note: /mnt/project-files/dashboard/safari-storage-check-2026-12-22.md.",
+      "scope": "Safari storage notes for signed-in members; shown only once the whole \"storage\" group is approved. Adult-held.",
+      "owner": "KW-352/storage",
+      "status": "pending-ben",
+      "withdrawWhen": "WebKit changes the seven-day rule, the cookie changes, or the wording or behaviour changes.",
+      "fixedParts": []
+    },
+    {
+      "id": "CLM-3884",
+      "wording": "A KeepWise icon on your Home Screen keeps its own count of days, so opening KeepWise from there should avoid this.",
+      "sources": [
+        "components/household/StorageNotice.tsx"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "WebKit: webkit.org/?p=10218 (Safari 13.1) deletes script-writable storage \"after seven days of Safari use without user interaction on the site\"; Home Screen web apps \"have their own counter of days of use\". Check note: /mnt/project-files/dashboard/safari-storage-check-2026-12-22.md.",
+      "scope": "Safari storage notes for signed-in members; shown only once the whole \"storage\" group is approved. Adult-held.",
+      "owner": "KW-352/storage",
+      "status": "pending-ben",
+      "withdrawWhen": "WebKit changes the seven-day rule, the cookie changes, or the wording or behaviour changes.",
+      "fixedParts": []
+    },
+    {
+      "id": "CLM-3885",
+      "wording": "Safari deletes what a website keeps in the browser after seven days of using Safari without visiting that site, so a plan saved in Safari can disappear if you don’t open KeepWise for a while. If you download a backup, you can restore it.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "WebKit: webkit.org/?p=10218 (Safari 13.1) deletes script-writable storage \"after seven days of Safari use without user interaction on the site\"; Home Screen web apps \"have their own counter of days of use\". Check note: /mnt/project-files/dashboard/safari-storage-check-2026-12-22.md.",
+      "scope": "Safari storage notes for signed-in members; shown only once the whole \"storage\" group is approved. Adult-held.",
+      "owner": "KW-352/storage",
+      "status": "pending-ben",
+      "withdrawWhen": "WebKit changes the seven-day rule, the cookie changes, or the wording or behaviour changes.",
+      "fixedParts": []
+    },
+    {
+      "id": "CLM-3886",
+      "wording": "Once you save a plan, one more cookie remembers for up to a year that this browser holds a saved plan for your account, so we can tell you if it disappears. It holds no part of the plan. Signing out or clearing everything saved removes it.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "WebKit: webkit.org/?p=10218 (Safari 13.1) deletes script-writable storage \"after seven days of Safari use without user interaction on the site\"; Home Screen web apps \"have their own counter of days of use\". Check note: /mnt/project-files/dashboard/safari-storage-check-2026-12-22.md. Cookie: lib/household/plan-kept-cookie.ts (server-set, HttpOnly, one-way digest, 365 days; cleared by sign-out and Clear everything).",
+      "scope": "Safari storage notes for signed-in members; shown only once the whole \"storage\" group is approved. Adult-held.",
+      "owner": "KW-352/storage",
+      "status": "pending-ben",
+      "withdrawWhen": "WebKit changes the seven-day rule, the cookie changes, or the wording or behaviour changes.",
+      "fixedParts": []
+    },
+    {
       "id": "CLM-7600",
       "wording": "Rechecks and set-aside steps that come back in the next seven days, from the dates in your plan.",
       "sources": [
