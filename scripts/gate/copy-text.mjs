@@ -14,10 +14,19 @@ const SKIP_CALLS = new Set(["cn", "clsx", "classNames", "require", "import", "fe
   "getItem", "setItem", "removeItem", "querySelector", "querySelectorAll", "get", "set", "has", "startsWith", "endsWith",
   "includes", "split", "replace", "match", "test", "matchMedia", "addEventListener", "removeEventListener", "describe", "it", "expect"]);
 
+/** Tags that sit inside a sentence. With `whole`, their words stay part of it instead of leaving a gap. */
+const INLINE = new Set(["a", "Link", "abbr", "b", "code", "em", "i", "kbd", "mark", "q", "s", "small", "span", "strong", "sub", "sup", "u", "time"]);
+
+/** Stands for a block tag between two runs of words. */
+const BREAK = "\u2029";
+
 const prose = (s) => /[A-Za-z]/.test(s) && /\s/.test(s.trim()) && !/^(?:https?:|\/|#|\.|@)\S*$/.test(s.trim());
 
-/** @returns {{ text: string, line: number }[]} */
-export function copyBlocks(file, source) {
+/**
+ * `whole` joins the words of inline tags, so a sentence with a link in it is one block, and leaves out developer text.
+ * @returns {{ text: string, line: number }[]}
+ */
+export function copyBlocks(file, source, { whole = false } = {}) {
   if (/\.(md|mdx)$/.test(file)) {
     const body = source.replace(/^---\n[\s\S]*?\n---\n/, (m) => m.replace(/[^\n]/g, " ")).replace(/```[\s\S]*?```/g, (m) => m.replace(/[^\n]/g, " "));
     return [{ text: body, line: 1 }];
@@ -37,6 +46,8 @@ export function copyBlocks(file, source) {
 
   const skipped = (node) => {
     for (let p = node.parent; p; p = p.parent) {
+      if (whole && (ts.isNewExpression(p) && /Error$/.test(p.expression.getText(sf)) || ts.isTaggedTemplateExpression(p)
+        || ts.isCallExpression(p) && /^console\./.test(p.expression.getText(sf)))) return true;
       if (ts.isImportDeclaration(p) || ts.isExportDeclaration(p)) return true;
       if (ts.isJsxAttribute(p)) return SKIP_ATTRS.has(p.name.getText(sf)) || /^(data-|aria-(?!label|description))/.test(p.name.getText(sf));
       if (ts.isCallExpression(p)) {
@@ -51,8 +62,20 @@ export function copyBlocks(file, source) {
     return false;
   };
 
+  const inline = (node) => whole && ts.isJsxElement(node) && INLINE.has(node.openingElement.tagName.getText(sf));
+  const flat = (node) => node.children.map((child) => {
+    if (ts.isJsxText(child)) return child.text;
+    if (ts.isJsxExpression(child) && child.expression && (ts.isStringLiteral(child.expression) || ts.isNoSubstitutionTemplateLiteral(child.expression))) return child.expression.text;
+    if (ts.isJsxExpression(child) && child.expression) return " … ";
+    return inline(child) ? flat(child) : BREAK;
+  }).join("");
+
   const visit = (node) => {
-    if (ts.isJsxElement(node) || ts.isJsxFragment(node)) {
+    if (whole && (ts.isJsxElement(node) || ts.isJsxFragment(node))) {
+      // An inline tag inside another element was already read as part of it.
+      const inside = inline(node) && (ts.isJsxElement(node.parent) || ts.isJsxFragment(node.parent));
+      if (!inside) for (const text of flat(node).split(BREAK)) if (/[A-Za-z]/.test(text)) blocks.push({ text, line: lineOf(node) });
+    } else if (ts.isJsxElement(node) || ts.isJsxFragment(node)) {
       const parts = [];
       for (const child of node.children) {
         if (ts.isJsxText(child)) parts.push(child.text);
