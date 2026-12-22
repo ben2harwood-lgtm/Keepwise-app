@@ -276,6 +276,6 @@ describe("what to do next", () => {
     expect(nextForFamily(two, today, { ...rules, stage: "stopped" })).toBeUndefined();
     expect(renderToStaticMarkup(<NextLineView step={step("copies")} index={1} today={today} />)).toContain("by 31 March 2027");
     expect(renderToStaticMarkup(<NextLineView step={step("copies")} index={0} today="2027-04-02" />)).toContain("Still worth doing");
-    expect(renderToStaticMarkup(<NextLineView step={step("start")} index={0} today={today} />)).toContain("Planned start of the rules (check the date)");
+    expect(renderToStaticMarkup(<NextLineView step={step("start")} index={0} today={today} />)).toContain("Planned start of the rules (check the date)</a>, on 26 May 2027");
   });
 });

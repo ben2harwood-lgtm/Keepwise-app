@@ -20,7 +20,7 @@ export function NextLineView({ step, index, today }: { step: PlanStep; index: nu
   return <section className={`kw-glass ${styles.line}`} aria-labelledby="age-plan-next">
     <h2 id="age-plan-next">Social media at 16</h2>
     <p>Next: <NextLink href={`/library/x/${PLAN_SLICE}#child-${index + 1}`}>{title}</NextLink>
-      {late ? ". Still worth doing." : `, ${step.when === "planned" ? "planned for" : step.when} ${formatDay(step.day)}`}</p>
+      {late ? ". Still worth doing." : `, ${step.when !== "planned" ? step.when : title === step.title ? "planned for" : "on"} ${formatDay(step.day)}`}</p>
   </section>;
 }
 
