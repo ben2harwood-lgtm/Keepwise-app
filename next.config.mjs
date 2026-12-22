@@ -90,6 +90,9 @@ const baseConfig = {
     // A runtime switch must never widen an ordinary build. All-routes QA still needs the flag at runtime.
     ...(launchAll ? {} : { LAUNCH_ALL: "" }),
   },
+  // Server actions imported by client components build in their own webpack layer, which gave the Worker a second
+  // copy of supabase-js. Left external, the Cloudflare bundler resolves it once for every route.
+  serverExternalPackages: ["@supabase/supabase-js"],
   // Screenshot reading (Check Anything) runs only in the browser: keep the OCR engine out of the server worker bundle.
   turbopack: { resolveAlias: { "tesseract.js": { browser: "tesseract.js", default: "./features/check-anything/ui/no-ocr-on-server.js" } } },
   // Next 16 no longer runs ESLint during `next build`; lint stays advisory.
