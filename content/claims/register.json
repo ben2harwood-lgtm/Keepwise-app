@@ -20598,7 +20598,7 @@
       "withdrawWhen": "Deletion, or what signing out clears, changes, or Ben withdraws sign-off."
     },
     {
-      "id": "CLM-5543",
+      "id": "CLM-399-001",
       "wording": "If another phone or tablet has no connection, the KeepWise app on it can still open your saved plan for up to 7 days after the app was last online. That device’s own lock comes first, and the plan closes soon after the app reconnects.",
       "sources": [
         "lib/household/offline-copy.ts"
@@ -20616,7 +20616,7 @@
       "withdrawWhen": "How long or when the app opens a plan offline changes, or Ben withdraws sign-off."
     },
     {
-      "id": "CLM-5544",
+      "id": "CLM-399-002",
       "wording": "In the KeepWise app on a phone or tablet, your saved plan can open with no connection, but only after the device’s own lock. To allow this, the app keeps a copy of up to three plan pages and the files they need, a note that a plan is saved, a scrambled reference to your account, when it last checked your sign-in, when the plan was last opened offline and when this ends. None of that is sent to us. It ends 7 days after that check if you ticked “Keep me signed in”, or within an hour if you didn’t, and never later than 30 days after your last emailed link or code, or the end of your membership. If you use “Sign out everywhere”, delete your account or lose your membership on another device while the phone or tablet has no connection, the plan can still open on it until then or until the app reconnects. Signing out in the app stops it at once.",
       "sources": [
         "lib/household/offline-copy.ts"
