@@ -304,7 +304,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-011 approved for course adults: Pick a person and a day privately. If they’re busy, try another trusted adult. Use pretend details. Point, write, say it or pass. Try a different made-up case before looking at the answer.
 - CLM-349-011 approved for course adults: Pick a day about four weeks from now. Try a new made-up message and decide what to do first. Use your notes. Say it, point, write or pass. Write the day on paper.
 - CLM-349-011 approved for course adults: If you're keeping track on this device, mark this session finished below. The certificate appears on the course page once all ten are marked. Or tick it off on your paper record.
-- CLM-349-011 approved for course adults: Update the Family Pact
 - CLM-349-011 approved for course adults: See your course path
 - CLM-349-011 approved for course adults: Nine mixed cases
 - CLM-349-011 approved for course adults: After two misses you can get a clue. A further miss shows an example.

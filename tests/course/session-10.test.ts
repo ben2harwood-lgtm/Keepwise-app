@@ -143,8 +143,10 @@ describe("session 10 capstone", () => {
     expect(paper).toContain("Break here");
   });
 
-  it("keeps the certificate wording and reaches the pact and course path", () => {
-    expect(source).toContain("/family-pact");
+  it("keeps the certificate wording and links only to pages that are open", () => {
+    // The Family Pact page is closed, so the course must not link to it (academy reviewer, 22 Dec 2026).
+    expect(source).not.toContain("/family-pact");
+    expect(source).toContain('href: "/course"');
     expect(readFileSync("components/course/Certificate.tsx", "utf8")).toContain("records completion, not a score");
   });
 });

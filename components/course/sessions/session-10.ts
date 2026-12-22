@@ -34,7 +34,6 @@ const FINISH: Step[] = [
       "If you're keeping track on this device, mark this session finished below. The certificate appears on the course page once all ten are marked. Or tick it off on your paper record.",
     ],
     links: [
-      { label: "Update the Family Pact", href: "/family-pact" },
       { label: "See your course path", href: "/course" },
     ],
   },
@@ -313,7 +312,6 @@ export const ROUTES: readonly Route[] = [
           "If you're keeping track on this device, mark this session finished below. The certificate appears on the course page once all ten are marked. Or tick it off on your paper record.",
         ],
         links: [
-          { label: "Update the Family Pact", href: "/family-pact" },
           { label: "See your course path", href: "/course" },
         ],
       },
@@ -481,7 +479,6 @@ export const ROUTES: readonly Route[] = [
           "If you're keeping track on this device, mark this session finished below. The certificate appears on the course page once all ten are marked. Or tick it off on your paper record.",
         ],
         links: [
-          { label: "Update the Family Pact", href: "/family-pact" },
           { label: "See your course path", href: "/course" },
         ],
       },
@@ -639,7 +636,6 @@ export const ROUTES: readonly Route[] = [
           "If you're keeping track on this device, mark this session finished below. The certificate appears on the course page once all ten are marked. Or tick it off on your paper record.",
         ],
         links: [
-          { label: "Update the Family Pact", href: "/family-pact" },
           { label: "See your course path", href: "/course" },
         ],
       },
