@@ -73,6 +73,7 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 
 | PR / branch | Lane | Builder | Tier | What |
 | --- | --- | --- | --- | --- |
+| `astra/kw-research-fix-ai` (PR 358) | Research library | Codex | 2 | Final AI research fixes. Separate family suggestions from findings and keep the Guess relative increase unscaled. Pending Ben. |
 | `claude/kw-appcards` (PR 313) | KW-APPCARDS | Codex (repair) | 2 | Keep policy numbers in source comparisons and prevent dry confirmations from writing state |
 | `astra/kw-app-a1` | Team 13 Store apps | Codex | 1 | A1 bundled glass shell, local fonts and offline visual checks. Checker and charging stay closed. |
 | PR 321 (`claude/project-thread-4d1yly`) | S1 Auth / Team 13 Store apps | Codex | 2 | Round 1 repair. Reserve reviewer attempts atomically before comparing codes. Independent review required. |
@@ -133,6 +134,7 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 | `claude/first-phone-check-promise-1` | Team 8 Content | Astra | 1 | Show what each free first-phone step can confirm and where there is no check |
 | `claude/first-phone-progress-key-1` | Team 8 Content / Team 3 Household | Astra | 2 | Separate first-phone ticks by child and platform, with migration and backup recovery |
 | `claude/project-thread-4d1yly` | Team 13 Store apps | Claude (Opus, cloud) | 2 | iPhone and Android apps: Capacitor shell, share-to-check, reminders, offline emergency page, CI builds |
+| `claude/kw-yearly-recheck` | Team 3 Household / Team 12 Notices and email | Claude | 2 | [Yearly re-check bundle](YEARLY-RECHECK.md), dark behind `KEEPWISE_YEARLY_RECHECK`: in-app card and optional opt-in email. Claims CLM-1700 to CLM-1715 pending Ben |
 | this PR | Coordination | Claude | 1 | Point this file at the new repo |
 | next | S4 / build thread | Claude | 2 | R0 free-site terms and privacy (old PR 25; Codex passed; waits for Ben's wording approval) |
 | next | Styling thread | Claude | 1 | Narrow-screen clipping fixes (old PR 23) |

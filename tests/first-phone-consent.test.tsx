@@ -10,7 +10,7 @@ import * as progress from "../lib/first-phone/progress";
 import { BrowserPrivacy } from "../app/account/BrowserPrivacy";
 import { forgetTemporaryAnswers, readAnswers, setAnswers } from "../lib/first-phone/browser";
 import { RecheckReminder } from "../components/notices/RecheckReminder";
-import { claims } from "../content/claims/register.json";
+import { claims } from "../lib/trust/claims-slim.generated.json";
 import { checkRenderedClaims } from "../scripts/gate/rendered-claims.mjs";
 
 const push = vi.hoisted(() => vi.fn());

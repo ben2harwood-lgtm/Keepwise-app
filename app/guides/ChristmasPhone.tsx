@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
-import { claims } from "../../content/claims/register.json";
+import { claims } from "../../lib/trust/claims-slim.generated.json";
 import { publicFacts } from "../../lib/first-phone/plan";
 import { formatDay } from "../../lib/first-phone/assemble";
 import { PrintButton } from "../checklist/PrintButton";

@@ -4,7 +4,7 @@ import { expect, it } from "vitest";
 import TrustPage from "../../app/trust/page";
 import PeoplePage from "../../app/trust/people/page";
 import ReportPage from "../../app/trust/report/page";
-import { claims } from "../../content/claims/register.json";
+import { claims } from "../../lib/trust/claims-slim.generated.json";
 
 const render = () => renderToStaticMarkup(<TrustPage />);
 
@@ -26,7 +26,7 @@ for (const id of ["CLM-009", "CLM-011"]) {
     { approvedOn: "2026-02-30" },
     { approvedOn: "2999-01-01" },
     { endsOn: "2026-01-01" },
-    { evidence: " " },
+    { complete: false },
     { wording: "Different wording." },
     { surfaces: ["/elsewhere"] },
     { sources: ["another/page.tsx"] },
