@@ -12,6 +12,8 @@ export const sources = {
   "pub-bing-request": { label: "Ask Bing to block results in Europe", publisher: "Microsoft", href: "https://www.bing.com/webmaster/tools/eu-privacy-request", supports: "UK residents can ask, a parent can ask for a child, and there's no promise of removal." },
   "pub-192": { label: "192.com removal form", publisher: "192.com", href: "https://www.192.com/c01/new-request/", supports: "Removal for yourself or immediate family; confirm by email; one form for each address." },
   "pub-open-register": { label: "Opt out of the open register", publisher: "GOV.UK", href: "https://www.gov.uk/electoral-register/opt-out-of-the-open-register", supports: "Anyone can opt out and it doesn't affect the right to vote." },
+  "pub-anonymous-registration": { label: "Register to vote anonymously", publisher: "GOV.UK", href: "https://www.gov.uk/government/publications/register-to-vote-anonymously-paper-form", supports: "For people worried about their safety; keeps a name and address off the register; Northern Ireland has its own rules." },
+  "pub-domestic-abuse": { label: "Domestic abuse: how to get help", publisher: "GOV.UK", href: "https://www.gov.uk/guidance/domestic-abuse-how-to-get-help", supports: "Helplines for each UK nation, and calling 999 in immediate danger." },
   "pub-ico-erasure": { label: "Your right to get your data deleted", publisher: "Information Commissioner’s Office", href: "https://ico.org.uk/for-the-public/your-right-to-get-your-data-deleted/", supports: "How to ask, one calendar month to answer, when it can be longer or refused, and how to complain." },
   "pub-ico-children-rights": { label: "What rights children have", publisher: "Information Commissioner’s Office", href: "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/children-and-the-uk-gdpr/what-data-protection-rights-do-children-have/", supports: "The right belongs to the child, and when a parent can use it for them." },
   "pub-ico-school-photos": { label: "Photos in schools", publisher: "Information Commissioner’s Office", href: "https://ico.org.uk/for-the-public/schools/photos/", supports: "Photos taken by schools and by other parents; asking the account owner first." },
@@ -87,8 +89,6 @@ export interface Route {
   /** What the route can't do. */
   limits: string[];
   letter?: LetterId;
-  /** The law sets a date to chase. */
-  oneMonth?: boolean;
   sources: SourceId[];
 }
 
@@ -109,7 +109,7 @@ export const routes: Route[] = [
       { text: "Ask them first. It’s usually the quickest way, and most people don’t mind." },
       { text: "Ask them to check who can see their other posts too." },
     ],
-    limits: ["If the account is private and it’s a personal post, data protection law probably doesn’t apply. You’re relying on a friendly yes."],
+    limits: ["If the account is private and it’s a personal post, data protection law probably doesn’t apply. You’re relying on a friendly yes.", "If the post is public, the law may apply. The ICO suggests asking the person, allowing a month, then complaining to it, though it may do no more than contact them."],
     letter: "friend", sources: ["pub-ico-school-photos"],
   },
   {
@@ -128,6 +128,7 @@ export const routes: Route[] = [
     steps: [
       { text: "On 192.com, fill in the removal form for yourself or your immediate family. Use a separate form for each address, and click the link it emails you.", source: "pub-192" },
       { text: "Opt out of the open register, which anyone can buy. You’ll stay on the full register, and it won’t affect your right to vote.", source: "pub-open-register" },
+      { text: "If being on the register could put you at risk, you may be able to register anonymously instead. Your name and address then stay off both versions.", source: "pub-anonymous-registration" },
       { text: "For any other site, look for its own removal page. If there isn’t one, send the request below." },
       { text: "Ask Google to remove results that show your address, phone number or email.", source: "pub-google-personal-info" },
     ],
@@ -135,7 +136,7 @@ export const routes: Route[] = [
       "Opting out doesn’t remove copies that companies already have.",
       "In Northern Ireland, the open register is called the edited register, and the Electoral Office for Northern Ireland runs it.",
     ],
-    letter: "company", oneMonth: true, sources: ["pub-192", "pub-open-register", "pub-google-personal-info", "pub-ico-erasure"],
+    letter: "company", sources: ["pub-192", "pub-open-register", "pub-anonymous-registration", "pub-google-personal-info", "pub-ico-erasure"],
   },
   {
     id: "account", label: "An old account or profile", title: "An old account or profile",
@@ -145,15 +146,15 @@ export const routes: Route[] = [
       { text: "Leave out passwords. The company may ask for proof of who you are, so send only what it needs." },
     ],
     limits: ["A company can refuse in some cases, but it has to tell you why."],
-    letter: "company", oneMonth: true, sources: ["pub-ico-erasure", "pub-ico-children-rights"],
+    letter: "company", sources: ["pub-ico-erasure", "pub-ico-children-rights"],
   },
   {
     id: "search", label: "Something in search results", title: "Something in search results",
     steps: [
       { text: "Ask the website to remove it first. Search engines only hide a result. The page itself stays up." },
-      { text: "For a picture of someone under 18, use Google’s form. A child, parent or relative can ask.", source: "pub-google-images-under-18" },
+      { text: "For a picture of someone under 18, use Google’s form. A child, parent or relative can ask. It needs the address of the picture itself, not the page it’s on.", source: "pub-google-images-under-18" },
       { text: "Adults can use Google’s “Results about you” to look for their own contact details, where it’s available.", source: "pub-google-results-about-you" },
-      { text: "Bing has its own form. A parent can fill it in for a child.", source: "pub-bing-request" },
+      { text: "Bing has its own form. A parent can fill it in for a child. It asks for full names and proof, and covers searches for a name.", source: "pub-bing-request" },
       { text: "If the page has already gone, ask Google to refresh the result.", source: "pub-google-refresh" },
       { text: "Old copies can stay on the Internet Archive, which takes requests by email.", source: "pub-internet-archive" },
     ],

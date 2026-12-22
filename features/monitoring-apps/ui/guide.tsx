@@ -26,11 +26,12 @@ export default function MonitoringApps({ today, initialNeed = null }: { today: s
         <input type="radio" name={group} checked={need === id} onChange={() => setNeed(id)} /><span>{NEEDS[id]}</span>
       </label>)}</div>
     </fieldset>
-    <div role="status">{need && <>
+    <p role="status" className="visually-hidden">{need && `Showing what each app does for: ${NEEDS[need]}.`}</p>
+    {need && <>
       <h2>{NEEDS[need]}</h2>
       <ul>{tools.map((tool) => <li key={tool.id}><strong>{tool.name}</strong> <Status answer={tool.needs[need]} /> {tool.needs[need].text}</li>)}</ul>
       {need === "messages" && <p className={styles.note}>Reading a child’s messages also means reading their friends’ messages. If you’re thinking about it, talk to your child first and say why you’re worried.</p>}
-    </>}</div>
+    </>}
 
     <h2>Tell your child first</h2>
     <p>We suggest you never hide it. Children who find out they’ve been watched in secret may stop telling you things. Action for Children suggests telling your child what you check and why. It says to look without their agreement only if you think they’re at risk of harm.</p>

@@ -126,6 +126,16 @@ describe("cleaning up", () => {
     expect(html).toContain(line);
     expect(html.indexOf(line)).toBeLessThan(html.indexOf("1. Search for your family"));
   });
+  it("warns anyone hiding from an abuser before the first search", () => {
+    const warning = html.indexOf("someone who has hurt or frightened you");
+    expect(warning).toBeGreaterThan(0);
+    expect(warning).toBeLessThan(html.indexOf("1. Search for your family"));
+    expect(html).toContain(clean.sources["pub-domestic-abuse"].href);
+  });
+  it("gives the age rule for Scotland and for the other nations", () => {
+    expect(html).toContain("In Scotland, a child aged 12 or over");
+    expect(html).toContain("In England, Wales and Northern Ireland, there’s no set age.");
+  });
   it("sends and saves nothing", () => {
     for (const file of ["ui/steps.tsx", "ui/index.tsx", "routes.ts"]) {
       expect(readFileSync(`features/clean-up-whats-public/${file}`, "utf8")).not.toMatch(/fetch\(|localStorage|sessionStorage|indexedDB|useMember|mailto:/);

@@ -63,14 +63,14 @@ export default function AiAppsCompared({ today, initialAge = null }: { today: st
       <ul>{app.know.map((text) => <li key={text}>{text}</li>)}</ul>
       {app.start && <p><a href={sources[app.start.source].href} rel="noreferrer">{app.start.text}</a></p>}
       {app.rating
-        ? <p className={styles.rating}>Common Sense Media, a US non-profit, rated {app.rating.of} “{app.rating.level}” risk on {formatDay(app.rating.date)}. {app.rating.note}{" "}
+        ? <p className={styles.rating}>Common Sense Media, a US non-profit, rated {app.rating.of} “{app.rating.level}” risk. The page is dated {formatDay(app.rating.date)}. {app.rating.note}{" "}
           <a href={ratingUrl(app.rating.slug)} rel="noreferrer">Read its reasons for {app.rating.of}</a></p>
         : <p className={styles.rating}>We found no Common Sense Media rating for {app.name}.</p>}
       <SourceLinks ids={app.sources} sources={sources} />
     </details>)}
 
     <h2>About the ratings</h2>
-    <p>The risk ratings are Common Sense Media’s, not ours. They come from its own tests, and an app may have changed since. We show the date so you can judge how current each one is.</p>
+    <p>The risk ratings are Common Sense Media’s, not ours. They come from its own tests in the US, and an app may have changed since. We show the date so you can judge how current each one is.</p>
     <SourceLinks ids={["ai-common-sense"]} sources={sources} label="Where the ratings come from" />
 
     <h2>Not in this list</h2>

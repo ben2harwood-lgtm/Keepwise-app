@@ -8,7 +8,7 @@ export const checkedOn = "2026-12-22";
 
 export const sources = {
   "mon-apple-screen-time": { label: "Parental controls on your child’s iPhone and iPad", publisher: "Apple", href: "https://support.apple.com/en-gb/105121", supports: "Approving apps and websites, time limits and who a child can communicate with." },
-  "mon-apple-communication": { label: "Communication Safety", publisher: "Apple", href: "https://support.apple.com/en-gb/105069", supports: "Blurs nudity and warns the child, on the device, with nothing sent to Apple; on by default for under-18s." },
+  "mon-apple-communication": { label: "Communication Safety", publisher: "Apple", href: "https://support.apple.com/en-gb/105069", supports: "Blurs nudity and warns the child, on the device, with checking done on the device; on by default for under-18s." },
   "mon-apple-location": { label: "Share your location with your family group", publisher: "Apple", href: "https://support.apple.com/en-gb/105107", supports: "Each family member chooses whether to share and can stop at any time." },
   "mon-google-supervision": { label: "Add and manage supervision", publisher: "Google", href: "https://support.google.com/families/answer/9055704?hl=en-GB", supports: "What a parent can and can't do with Family Link, and how a child over 13 can stop supervision." },
   "mon-google-faq": { label: "Family Link questions", publisher: "Google", href: "https://families.google/intl/en_uk/familylink/faq/", supports: "What doesn't apply when a child uses an iPhone or a web browser." },
@@ -16,9 +16,9 @@ export const sources = {
   "mon-ms-time": { label: "Set screen time limits", publisher: "Microsoft", href: "https://support.microsoft.com/en-gb/family-safety/set-screen-time-limits-across-devices", supports: "Limits for Windows, Xbox and Android devices connected to the family group." },
   "mon-ms-block-apps": { label: "Block or unblock apps", publisher: "Microsoft", href: "https://support.microsoft.com/en-gb/family-safety/block-or-unblock-apps-with-microsoft-family-safety", supports: "Blocking apps, repeated for each app, device and family member." },
   "mon-ms-setup": { label: "Set up Family Safety", publisher: "Microsoft", href: "https://support.microsoft.com/en-gb/family-safety/set-up-microsoft-family-safety", supports: "Starting a family group, connecting devices and blocking sites." },
-  "mon-qustodio-features": { label: "Features", publisher: "Qustodio", href: "https://www.qustodio.com/en/features/", supports: "Web, app, time, location and message features, and which need the paid plan." },
-  "mon-qustodio-android-messages": { label: "Calls and messages: Android", publisher: "Qustodio", href: "https://help.qustodio.com/hc/en-us/articles/360005217117", supports: "How calls and SMS monitoring works on Android." },
-  "mon-qustodio-ios-messages": { label: "Calls and messages: iPhone", publisher: "Qustodio", href: "https://help.qustodio.com/hc/en-us/articles/360005220738", supports: "iPhone calls and SMS monitoring needs a Windows or Mac computer." },
+  "mon-qustodio-features": { label: "Features", publisher: "Qustodio", href: "https://www.qustodio.com/en/features/", supports: "Web, app, time, location and message features. Seeing iPhone texts needs a Windows or Mac computer." },
+  "mon-qustodio-android-messages": { label: "Can I read my child’s messages?", publisher: "Qustodio", href: "https://help.qustodio.com/hc/en-us/articles/360005217117", supports: "What messages Qustodio can and can't show." },
+  "mon-qustodio-ios-messages": { label: "Questions about iPhone and iPad", publisher: "Qustodio", href: "https://help.qustodio.com/hc/en-us/articles/360005220738", supports: "How it works on an iPhone or iPad, including sending traffic through its servers." },
   "mon-qustodio-alerts": { label: "Smart alerts on iPhone", publisher: "Qustodio", href: "https://www.qustodio.com/en/blog/smart-alerts-ios/", supports: "Alerts on iPhone work through Qustodio's keyboard and cover what the child types." },
   "mon-qustodio-child-view": { label: "What your child can see", publisher: "Qustodio", href: "https://help.qustodio.com/hc/en-us/articles/27037395098642-What-can-my-child-see-and-do-with-Qustodio", supports: "What the child sees in the Kids app and when something is blocked." },
   "mon-qustodio-hide": { label: "Hiding Qustodio", publisher: "Qustodio", href: "https://help.qustodio.com/hc/en-us/articles/360005216477-How-can-I-hide-Qustodio-on-my-devices", supports: "It can be hidden on Windows and Mac but not on phones; Qustodio suggests talking it through." },
@@ -87,7 +87,7 @@ export const tools: Tool[] = [
       apps: { status: "part", text: "On supervised devices. App controls don’t apply on an iPhone." },
       web: { status: "part", text: "Filters for Chrome, Google Search and Google Play. Chrome limits don’t apply on an iPhone." },
       location: { status: "part", text: "For their Android device only." },
-      messages: { status: "no", text: "Google says you can’t read emails or messages, or listen to calls." },
+      messages: { status: "no", text: "Google says you can’t read emails or messages, or listen to calls. You can manage their contacts." },
     },
     misses: [
       "If you add it to an account your child already has, you can’t see their screen, past searches, Chrome history or YouTube watch history.",
@@ -130,7 +130,7 @@ export const tools: Tool[] = [
       "Seeing texts on an iPhone needs a Windows or Mac computer as well.",
       "On an iPhone, internet traffic goes through Qustodio’s servers. Some networks won’t allow that, and the timeline can show activity your child didn’t start.",
     ],
-    child: "Your child can see their time left and is told when something is blocked. It can be hidden on a computer but not on a phone or tablet, and Qustodio suggests sitting down together to agree the rules.",
+    child: "Your child can see their time left. They usually see a message if something is blocked. It can be hidden on a computer but not on a phone or tablet, and Qustodio suggests sitting down together to agree the rules.",
     uk: "We didn’t find a page that says so outright. Check with Qustodio before you pay.",
     start: { text: "Qustodio’s list of features", source: "mon-qustodio-features" },
     sources: ["mon-qustodio-features", "mon-qustodio-android-messages", "mon-qustodio-ios-messages", "mon-qustodio-alerts", "mon-qustodio-child-view", "mon-qustodio-hide"],
@@ -164,7 +164,7 @@ export const tools: Tool[] = [
     },
     misses: [
       "Anyone in the group can pause their location. The rest of the group sees that it’s paused.",
-      "Turning sharing off doesn’t delete the location history already collected.",
+      "Turning sharing off doesn’t delete the location history already collected. A check-in, SOS or detected crash can still share where someone is.",
       "Check the privacy settings together, because there are choices about ads and how data is used.",
     ],
     child: "Everyone in the group uses the same app, and each person controls their own sharing.",

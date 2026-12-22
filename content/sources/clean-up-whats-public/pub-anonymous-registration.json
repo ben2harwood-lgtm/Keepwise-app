@@ -1,0 +1,28 @@
+{
+  "id": "pub-anonymous-registration",
+  "version": 1,
+  "status": "draft",
+  "url": "https://www.gov.uk/government/publications/register-to-vote-anonymously-paper-form",
+  "supportingSection": "For people worried about their safety; keeps a name and address off the register; Northern Ireland has its own rules.",
+  "claims": [
+    "clean-up-whats-public"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "131b06743b719cd470566b5c99fbf70321b43808992ac0f792e101c61716e50a",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

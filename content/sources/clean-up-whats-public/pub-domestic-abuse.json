@@ -1,0 +1,28 @@
+{
+  "id": "pub-domestic-abuse",
+  "version": 1,
+  "status": "draft",
+  "url": "https://www.gov.uk/guidance/domestic-abuse-how-to-get-help",
+  "supportingSection": "Helplines for each UK nation, and calling 999 in immediate danger.",
+  "claims": [
+    "clean-up-whats-public"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "2fbfcd4c24b24b2b4aa30aa1a6fe50e124f67b7471c84b3476cc2ac20d54bfc0",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

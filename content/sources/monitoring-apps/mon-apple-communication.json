@@ -3,7 +3,7 @@
   "version": 1,
   "status": "draft",
   "url": "https://support.apple.com/en-gb/105069",
-  "supportingSection": "Blurs nudity and warns the child, on the device, with nothing sent to Apple; on by default for under-18s.",
+  "supportingSection": "Blurs nudity and warns the child, on the device, with checking done on the device; on by default for under-18s.",
   "claims": [
     "monitoring-apps"
   ],
@@ -21,7 +21,7 @@
   ],
   "reviewBy": "2027-02-05",
   "review": null,
-  "contentHash": "46b2bb4d3d9a22142c7ff10458b9f9837007926abf28a9843646a01dad9b2356",
+  "contentHash": "fdcafa7e4a0f4bfc92f0100f68552c8d4837c9a953e75870c4b1d7430bc1747f",
   "replacement": null,
   "withdrawalReason": null,
   "licence": "Official source linked; summaries are original wording."

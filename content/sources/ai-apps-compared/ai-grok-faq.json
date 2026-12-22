@@ -3,7 +3,7 @@
   "version": 1,
   "status": "draft",
   "url": "https://spacexsi.com/legal/faq",
-  "supportingSection": "Age rules. No linked parent account is described.",
+  "supportingSection": "Age rules, and that parents should use the app's data controls to choose suitable features. No linked parent account is described.",
   "claims": [
     "ai-apps-compared"
   ],
@@ -21,7 +21,7 @@
   ],
   "reviewBy": "2027-02-05",
   "review": null,
-  "contentHash": "6aadea8685990e924e26864c200f7fd94d3a6789e559ace425300a690b2a9d88",
+  "contentHash": "d36746244e5ba5f6fa7af0a1070d9ff30b0ffe832c4d6f6045437886a7c4e2af",
   "replacement": null,
   "withdrawalReason": null,
   "licence": "Official source linked; summaries are original wording."

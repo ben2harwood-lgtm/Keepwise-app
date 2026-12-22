@@ -3,7 +3,7 @@
   "version": 1,
   "status": "draft",
   "url": "https://help.qustodio.com/hc/en-us/articles/360005217117",
-  "supportingSection": "How calls and SMS monitoring works on Android.",
+  "supportingSection": "What messages Qustodio can and can't show.",
   "claims": [
     "monitoring-apps"
   ],
@@ -21,7 +21,7 @@
   ],
   "reviewBy": "2027-02-05",
   "review": null,
-  "contentHash": "fe66f2c923dfd955effd877d9f1c9002ef945d78535b3a9a03e8dbdbe32b72b6",
+  "contentHash": "a167d4a88326c7b0854d68d89c7366bb6c4df422c094b3c473a6bf6f5cad09dc",
   "replacement": null,
   "withdrawalReason": null,
   "licence": "Official source linked; summaries are original wording."

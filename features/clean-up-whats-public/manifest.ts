@@ -17,7 +17,7 @@ export const manifest = {
   ],
   sourceIds: [
     "pub-google-images-under-18", "pub-google-personal-info", "pub-google-results-about-you", "pub-google-refresh",
-    "pub-bing-request", "pub-192", "pub-open-register", "pub-ico-erasure", "pub-ico-children-rights", "pub-ico-school-photos",
+    "pub-bing-request", "pub-192", "pub-open-register", "pub-anonymous-registration", "pub-domestic-abuse", "pub-ico-erasure", "pub-ico-children-rights", "pub-ico-school-photos",
     "pub-dfe-photos", "pub-facebook-photo", "pub-instagram-parents", "pub-youtube-privacy", "pub-tiktok-privacy", "pub-internet-archive",
   ],
   reviewStatus: "draft",

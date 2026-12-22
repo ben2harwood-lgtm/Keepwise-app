@@ -45,6 +45,10 @@ export default function CleanUp({ today, initialFound = [], initialSent = "" }: 
   return <div ref={root} className={styles.guide}>
     <p className={styles.note}>There’s nowhere here to type a name or anything you find. Your ticks and date aren’t sent or saved, and they clear when you leave this page.</p>
     <p className={styles.urgent}>Is it a nude or sexual picture or video, or is someone threatening you or your child? Don’t search for it. <a href="/emergency">See who can help now</a>. Never screenshot, save or forward a nude or sexual image or video of anyone under 18, even as evidence.</p>
+    <div className={styles.urgent}>
+      <p><strong>Are you keeping your address or whereabouts from someone who has hurt or frightened you?</strong> Get advice before you ask anyone to remove anything. A request can show them you’ve been looking, and a reply could give away your details. If they may be able to see this device or your accounts, use a different one.</p>
+      <p><a href={sources["pub-domestic-abuse"].href} rel="noreferrer">Domestic abuse: how to get help</a> lists a helpline for each UK nation. In immediate danger, call 999.</p>
+    </div>
     <CheckedOn checkedOn={checkedOn} today={today} />
 
     <h2>1. Search for your family</h2>
@@ -66,7 +70,7 @@ export default function CleanUp({ today, initialFound = [], initialSent = "" }: 
         <input type="checkbox" checked={found.includes(id)} onChange={() => setFound((list) => flip(list, id))} /><span>{label}</span>
       </label>)}</div>
     </fieldset>
-    <p role="status">{chosen.length ? `${chosen.length === 1 ? "The steps are" : `Steps for ${chosen.length} things are`} below.` : "Found nothing you mind? Then you’re done. Look again in six months or so."}</p>
+    <p role="status" className={chosen.length ? undefined : "no-print"}>{chosen.length ? `${chosen.length === 1 ? "The steps are" : `Steps for ${chosen.length} things are`} below.` : "Found nothing you mind? Then you’re done. Look again in six months or so."}</p>
 
     {chosen.map((route) => <article key={route.id} className={styles.card}>
       <h3>{route.title}</h3>
@@ -78,7 +82,7 @@ export default function CleanUp({ today, initialFound = [], initialSent = "" }: 
 
     <h2>3. Keep a note, and chase it</h2>
     <p>Write down the web address, who you asked and the date. Keep it somewhere private.</p>
-    <p>If you asked a company to delete information, it normally has one calendar month to answer. It can take up to two more months if the request is complicated, but it has to tell you.</p>
+    <p>If you asked a company to delete information, it normally has one calendar month to answer. It can take up to two more months if the request is complicated, but it has to tell you. If it asks for proof of who you are, the month starts once it has that.</p>
     <div className={own.date}>
       <label htmlFor={`${group}-sent`}>When did you send it?</label>
       <input id={`${group}-sent`} type="date" max={today} value={sent} style={memberInput} onChange={(event) => setSent(event.target.value)} />
@@ -89,7 +93,7 @@ export default function CleanUp({ today, initialFound = [], initialSent = "" }: 
     <p>If a company still doesn’t answer, or you disagree with its reason, you can complain to it. After that, you can complain to the Information Commissioner’s Office for free.</p>
 
     <h2>Whose choice is it?</h2>
-    <p>These rights belong to your child, even when you’re the one asking. You can ask for them if they’re too young to understand, if they want you to, or if it’s clearly best for them. Around 12 is often used as a guide for when a child can decide for themselves, so check with them first.</p>
+    <p>These rights belong to your child, even when you’re the one asking. You can ask for them if they’re too young to understand, if they want you to, or if it’s clearly best for them. In Scotland, a child aged 12 or over is usually thought old enough to decide for themselves. In England, Wales and Northern Ireland, there’s no set age. It depends on how much your child understands. Whatever their age, talk to them first.</p>
     <SourceLinks ids={["pub-ico-erasure", "pub-ico-children-rights"]} sources={sources} />
 
     <h2>Stop it coming back</h2>
