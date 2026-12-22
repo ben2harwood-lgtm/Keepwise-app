@@ -288,6 +288,44 @@ await Promise.all([
     ok('picture: nothing sent, no errors', !w.sent.length && !w.errs.length, w.errs.join('|').slice(0, 300));
     await w.c.close();
   }),
+  run('phone and spending', async () => {
+    const w = await world();
+    const p = await w.open(P, '2027-01-11T10:00:00Z', 'phone is lost');
+    const shot = (name) => process.env.SHOTS && p.screenshot({ path: `${process.env.SHOTS}/${name}.png`, fullPage: true });
+    const step = (name) => p.getByRole('button', { name }).and(p.locator(':visible')).first().click();
+    const pick = (box, name) => p.locator(box).getByLabel(name).check();
+    const wide = () => p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    await pick('#phone-lock', /mark the phone as lost/);
+    await shot('phone-1');
+    await p.locator('#phone-lock').getByRole('button', { name: "I've called the network" }).click();
+    await step(/Protect your money/);
+    await pick('#phone-money', /Yes, or I'm not sure/);
+    ok('phone: the bank comes next', await p.locator('#next-phone').innerText() === 'Call the bank');
+    await shot('phone-2');
+    await step(/^Step 4: Report it/);
+    await pick('#phone-report', 'Stolen');
+    await pick('#phone-report', /Yes, or I'll check/);
+    await shot('phone-4');
+    ok('phone: no sideways scroll', await wide() <= 0);
+    await p.getByRole('button', { name: 'Choose a different problem' }).and(p.locator(':visible')).click();
+    await choose(p, 'spent money without asking');
+    ok('focus follows to the new problem', await p.evaluate(() => document.activeElement.id) === 'next-spending');
+    await shot('spending-1');
+    for (const box of await p.locator('#spending-stop input').all()) await box.check();
+    await step(/Ask for the money back/);
+    await pick('#spending-refund', /Google Play/);
+    await shot('spending-2');
+    await p.getByRole('button', { name: "I've asked for a refund" }).click();
+    await step(/Follow it up/);
+    ok('spending: uses the published day', (await p.locator('#spending-answer').innerText()).includes('Friday 15 January 2027'));
+    await pick('#spending-answer', 'They said no');
+    await shot('spending-3');
+    await p.locator('#spending-answer').getByRole('button', { name: "I've asked again" }).click();
+    ok('spending: asking again starts a new wait', (await p.locator('#spending-answer').innerText()).includes('Monday 18 January 2027'));
+    ok('spending: no sideways scroll', await wide() <= 0);
+    ok('phone and spending: nothing sent, no errors', !w.sent.length && !w.errs.length, w.errs.join('|').slice(0, 300));
+    await w.c.close();
+  }),
   run('half typed', async () => { const w = await world(); const p = await w.open(), q = await w.open(); await bank(p); await p.getByRole('button', { name: /Report it/ }).first().click(); await p.getByLabel('Scotland').check(); const ref = p.locator('#money-report input[type=text]'); await ref.fill('CR 999'); ok('beside the form', (await p.locator('#money-report').innerText()).includes('Not added yet')); await keep(p); ok('says it is not kept', (await txt(p)).includes("isn't kept or printed yet")); await q.waitForTimeout(200); await q.getByRole('button', { name: 'Open the kept record' }).click(); await q.getByRole('button', { name: /Secure your accounts/ }).first().click(); await q.locator('#money-secure input').first().check(); await p.waitForTimeout(200); ok('another tab leaves it there', await ref.inputValue() === 'CR 999'); await p.getByRole('button', { name: 'Go to step 4' }).click(); await p.getByRole('button', { name: /I've reported it/ }).click(); await p.waitForFunction(() => !document.querySelector('#keep-money').innerText.includes("isn't kept or printed yet")); ok('then kept', (await raw(p)).includes('CR 999') && !(await txt(p)).includes("isn't kept or printed yet")); await w.c.close(); }),
 ]);
 console.log(out.join('\n'));

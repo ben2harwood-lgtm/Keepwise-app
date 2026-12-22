@@ -1,7 +1,6 @@
 "use client";
 
-import Link from "next/link";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState, type ReactNode } from "react";
 import { keptProblems } from "../browser";
 import { PROBLEMS, type Problem } from "../key";
 import { APPROVED, START } from "../words";
@@ -9,7 +8,9 @@ import { account } from "./account";
 import { bullying } from "./bullying";
 import { Path } from "./frame";
 import { money } from "./money";
+import { phone } from "./phone";
 import { picture } from "./picture";
+import { spending } from "./spending";
 import styles from "./path.module.css";
 
 export function SomethingHappened({ start = null, day }: { start?: Problem | null; day?: string }) {
@@ -17,8 +18,7 @@ export function SomethingHappened({ start = null, day }: { start?: Problem | nul
   const [visited, setVisited] = useState<readonly Problem[]>(start ? [start] : []);
   const [kept, setKept] = useState<readonly Problem[]>([]);
   const question = useRef<HTMLHeadingElement>(null);
-  const headings = { money: useRef<HTMLHeadingElement>(null), account: useRef<HTMLHeadingElement>(null), bullying: useRef<HTMLHeadingElement>(null),
-    picture: useRef<HTMLHeadingElement>(null) };
+  const heading = useRef<HTMLHeadingElement>(null);
   const moved = useRef(false);
   const marks = useRef(new Map<string, Problem | null>());
 
@@ -48,17 +48,21 @@ export function SomethingHappened({ start = null, day }: { start?: Problem | nul
   useEffect(() => {
     if (problem === null) setKept(keptProblems());
     if (!moved.current) return;
-    const heading = problem ? headings[problem].current : question.current;
-    heading?.focus({ preventScroll: true });
-    heading?.closest("section, div")?.scrollIntoView?.({ block: "start" });
+    const target = problem ? heading.current : question.current;
+    target?.focus({ preventScroll: true });
+    target?.closest("section, div")?.scrollIntoView?.({ block: "start" });
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only a new choice moves the reader
   }, [problem]);
 
-  const paths = {
-    money: <Path plan={money} day={day} headingRef={headings.money} />,
-    account: <Path plan={account} day={day} headingRef={headings.account} />,
-    bullying: <Path plan={bullying} day={day} headingRef={headings.bullying} />,
-    picture: <Path plan={picture} day={day} headingRef={headings.picture} />,
+  // Only the open path holds the heading, so focus always goes to the one on show.
+  const shared = (id: Problem) => ({ day, headingRef: id === problem ? heading : undefined });
+  const paths: Record<Problem, () => ReactNode> = {
+    money: () => <Path plan={money} {...shared("money")} />,
+    phone: () => <Path plan={phone} {...shared("phone")} />,
+    account: () => <Path plan={account} {...shared("account")} />,
+    bullying: () => <Path plan={bullying} {...shared("bullying")} />,
+    picture: () => <Path plan={picture} {...shared("picture")} />,
+    spending: () => <Path plan={spending} {...shared("spending")} />,
   };
 
   return <>
@@ -73,12 +77,11 @@ export function SomethingHappened({ start = null, day }: { start?: Problem | nul
         </button>)}
       </section>
       <p>{START.intimate} {START.worried} <a href="/emergency">Emergency signpost</a></p>
-      <p>{START.lost} <Link href="/guides/hacked-account-or-lost-phone">Lost phone guide</Link></p>
     </div>}
     {/* A path stays mounted once opened, so nothing typed is lost by looking at another. */}
     {visited.map((id) => <div key={id} hidden={problem !== id}>
       <button type="button" className={`button button-secondary ${styles.back}`} onClick={() => choose(null)}>{START.other}</button>
-      {paths[id]}
+      {paths[id]()}
     </div>)}
   </>;
 }

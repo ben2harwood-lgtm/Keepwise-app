@@ -1,0 +1,107 @@
+import type { SpendingContact, SpendingNextId, SpendingRecord, SpendingStep } from "./logic/spending";
+
+/** New wording, not yet read by Ben. */
+export const SPENDING = {
+  notThis: "Did someone push your child to spend, ask for gift cards or threaten them? Use the emergency signpost instead.",
+  notChild: "Nobody at home made the payment? Go back and choose “Someone got into an account”.",
+  calm: "This happens to a lot of families. Many games make it hard to see that the money is real.",
+  ask: "Ask your child to show you how it happened. You'll need the account it was bought on.",
+  noPromise: "We can't tell you whether you'll get the money back. The shop decides. Ask soon, because some have time limits.",
+  say: "Say that a child made the payments without your permission, how old they are, and that you've now turned on limits.",
+  list: "Ask about each payment. Have the dates and amounts from the order history or your bank app.",
+  notBank: "Ask the shop before you ask your bank to take the money back. A bank dispute can stop the shop giving a refund, and can get the game account closed.",
+  authorised: "Banks can treat these payments as ones you agreed to, for example if you gave your child the device with your card saved on it. You can still ask the bank to look at it.",
+  again: "Reply to the answer, or contact the shop's support team. Say why you disagree, and ask for a person to look at it. You can contact the company that makes the game too.",
+  advice: "For free advice on your rights:",
+  settings: "Settings for each device are in our guides.",
+  suggested: "The shop hasn't given a day, so we've suggested a week. Change it if they tell you one.",
+  published: "That's the longest this shop says it normally takes.",
+} as const;
+export const ADVICE_LINES = [
+  ["England and Wales: Citizens Advice", "0808 223 1133", "Monday to Friday, 9am to 5pm"],
+  ["Scotland: Advice Direct Scotland", "0808 800 9060", "Monday to Friday, 9am to 5pm"],
+  ["Northern Ireland: Consumerline", "0300 123 6262", "Monday to Thursday 9am to 5pm, Friday 9am to 4pm"],
+] as const;
+
+export const STOP_WORDS: Record<SpendingRecord["stop"][number], string> = {
+  card: "Take your card or PayPal off the account, or set the spending limit to zero.",
+  approval: "Turn on a password or your approval for every purchase, and change the password if your child knows it.",
+};
+export const SHOP_WORDS: Record<NonNullable<SpendingRecord["shop"]>, string> = {
+  apple: "Apple, on an iPhone or iPad", google: "Google Play, on an Android phone or tablet", playstation: "PlayStation", xbox: "Xbox",
+  nintendo: "Nintendo", roblox: "Roblox, on its website", epic: "Epic Games or Fortnite, on a computer", other: "Somewhere else, or I'm not sure",
+};
+export const SHOP_HELP: Record<NonNullable<SpendingRecord["shop"]>, { text: string; link: string; url: string } | { text: string }> = {
+  apple: {
+    text: "Sign in with the account it was bought on, choose “I'd like to”, then “Request a refund”. If you run Family Sharing, you can ask for the whole family. Apple says to wait 24 to 48 hours for an update.",
+    link: "Apple: Report a Problem", url: "https://reportaproblem.apple.com/",
+  },
+  google: {
+    text: "Ask within 48 hours if you can. After that, Google says to contact the company that makes the game. Google says you'll usually hear within one day, but it can take up to four.",
+    link: "Google Play: request a refund", url: "https://support.google.com/googleplay/answer/15574897?hl=en-GB",
+  },
+  playstation: {
+    text: "PlayStation's rules say game money and items can't usually be refunded once they've been delivered, and money added to a wallet can't be cancelled. Ask anyway, and explain that a child bought them.",
+    link: "PlayStation: refund request", url: "https://www.playstation.com/en-gb/support/store/ps-store-refund-request/",
+  },
+  xbox: {
+    text: "Sign in with the account it was bought on and ask for a refund for each payment.",
+    link: "Xbox: request a refund", url: "https://support.xbox.com/en-GB/help/subscriptions-billing/buy-games-apps/refund-orders",
+  },
+  nintendo: {
+    text: "Nintendo says it can't refund purchases made by mistake. You can still contact its support team and explain that a child bought it.",
+    link: "Nintendo: refunds", url: "https://www.nintendo.com/en-gb/Support/Purchases-Subscriptions/Refund-Request-for-Downloaded-Game-or-DLC-Wrong-Game-Didn-t-Like-Game-Accidental-Purchase--1379023.html",
+  },
+  roblox: {
+    text: "Contact Roblox before you ask your bank. If the Robux came through an app shop or a console, ask that shop instead. Roblox says it can close an account that has payments the card holder didn't agree to.",
+    link: "Roblox: unauthorised charges", url: "https://en.help.roblox.com/hc/en-us/articles/203312650",
+  },
+  epic: {
+    text: "Send a support ticket. Epic says it can only help with payments less than 90 days old. If it was bought on a phone or console, ask that shop instead.",
+    link: "Epic Games: charges you don't recognise", url: "https://www.epicgames.com/help/c-34254770/c-Fortnite_BillingSupport/a14086779?lang=en-US",
+  },
+  other: { text: "Look for the receipt in your email, or the name on your bank statement. Ask that company for a refund on its own website." },
+};
+export const SPENDING_OUTCOME_WORDS = { none: "No answer yet", all: "All of it is coming back", part: "Only some of it", refused: "They said no" } as const;
+export const SPENDING_TALK_WORDS: Record<SpendingRecord["talk"][number], string> = {
+  listened: "I've asked what happened and listened before saying what comes next.",
+  agreed: "We've agreed together what happens before anything is bought.",
+};
+
+const done = "Marked complete by you";
+export const SPENDING_STEP_WORDS: Record<SpendingStep, { title: string; done: string }> = {
+  stop: { title: "Stop more being spent", done },
+  refund: { title: "Ask for the money back", done },
+  answer: { title: "Follow it up", done },
+  child: { title: "Talk with your child", done },
+  after: { title: "Look again later", done },
+};
+export const SPENDING_NEXT: Record<SpendingNextId, { title: string; text: string }> = {
+  stop: { title: "Stop more being spent", text: "Two quick changes, so it can't happen again tonight." },
+  shop: { title: "Find where it was bought", text: "It's often the app shop or console, not the game. Your answer shows how to ask." },
+  refund: { title: "Ask for the money back", text: "Step 2 shows where." },
+  child: { title: "Talk with your child", text: "A calm talk works better than a long ban." },
+  "wait-answer": { title: "Wait for an answer", text: "You should hear by the day below." },
+  "chase-answer": { title: "Ask what's happening", text: "The day below has passed. Check your email, then ask. Put the answer, or a new day, in step 3." },
+  again: { title: "Ask them to look again", text: "You don't have to accept the first answer. Step 3 shows how." },
+  "check-in": { title: "Look again", text: "See step 5 for what to check." },
+  finished: { title: "Nothing left to do", text: "Every step is marked complete by you." },
+};
+export const SPENDING_CONTACT_WORDS: Record<SpendingContact, { save: string; saved: string }> = {
+  refund: { save: "I've asked for a refund", saved: "Asked for a refund" },
+  again: { save: "I've asked again", saved: "Asked again" },
+};
+export const SPENDING_CHECK_INS = {
+  week: "Look at the order history and your bank app. Check that no more has been spent and any refund has arrived.",
+  month: "Look once more, and ask your child how the new rule is working.",
+} as const;
+export const SPENDING_SOURCES = [
+  ["Apple: request a refund", "https://support.apple.com/118223"],
+  ["Google Play: request a refund", "https://support.google.com/googleplay/answer/15574897?hl=en-GB"],
+  ["PlayStation Store: cancellation policy", "https://playstation.com/en-gb/legal/playstation-store-cancellation-policy"],
+  ["Nintendo: refunds", "https://www.nintendo.com/en-gb/Support/Purchases-Subscriptions/Refund-Request-for-Downloaded-Game-or-DLC-Wrong-Game-Didn-t-Like-Game-Accidental-Purchase--1379023.html"],
+  ["Roblox: unauthorised charges", "https://en.help.roblox.com/hc/en-us/articles/203312650"],
+  ["GOV.UK: children's apps and online games", "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/432443/Children_s_apps_and_online_games.pdf"],
+  ["Financial Ombudsman Service: a decision about a child's payments", "https://www.financial-ombudsman.org.uk/decision/DRN-3162148.pdf"],
+  ["GOV.UK: consumer advice", "https://www.gov.uk/consumer-advice"],
+] as const;

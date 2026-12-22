@@ -8,6 +8,7 @@ import { changed, emptyRecord, type PathRecord } from "../../features/something-
 import { makeContact, refProblem } from "../../features/something-happened/logic/shared";
 import { APPROVED, NEW } from "../../features/something-happened/words";
 import * as accountWords from "../../features/something-happened/words-account";
+import * as phoneWords from "../../features/something-happened/words-phone";
 import * as pictureWords from "../../features/something-happened/words-picture";
 import * as bullyingWords from "../../features/something-happened/words-bullying";
 
@@ -163,6 +164,9 @@ describe("wording", () => {
     const fake = plain(read("content/guides/deepfake-of-your-child.mdx").replace(/\*\*/g, "").replace(/\[([^\]]*)\]\([^)]*\)/g, "$1"));
     const emergency = plain(read("app/emergency/page.tsx").replace(/\\"/g, '"'));
     expect(`${emergency} ${fake}`).toContain(line);
+  });
+  it.each(Object.entries(phoneWords.PHONE_COPIED))("phone: %s matches the live page or guide word for word", (_, line) => {
+    expect(`${urgent} ${plain(read("content/guides/hacked-account-or-lost-phone.mdx").replace(/\*\*/g, ""))}`).toContain(line);
   });
   it("never asks anyone to look for, open or keep the picture in that path", () => {
     expect(JSON.stringify(pictureWords).replace(pictureWords.PICTURE_COPIED.warning, "")).not.toMatch(/screenshot|download|take a photo/i);

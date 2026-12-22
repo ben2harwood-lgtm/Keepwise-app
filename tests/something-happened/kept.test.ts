@@ -7,6 +7,7 @@ import { INCIDENT_KEYS, incidentKey, PROBLEMS } from "../../features/something-h
 import { emptyAccount, parseAccount } from "../../features/something-happened/logic/account";
 import { emptyBullying, parseBullying } from "../../features/something-happened/logic/bullying";
 import { emptyRecord, parseRecord, type PathRecord } from "../../features/something-happened/logic/record";
+import { openProblem } from "../../features/something-happened/open";
 import { beginSignOut, openBrowser } from "../../lib/household/browser-privacy";
 import { readBackup, restoreBackup } from "../../lib/member/browser";
 import { emptyBackup } from "../../lib/member/state";
@@ -148,6 +149,15 @@ describe("one record for each problem", () => {
     expect(openRecord(account, "2027-01-12")).toEqual({ state: "none" });
     expect(deleteRecords(["money"])).toBe(true);
     expect(keptProblems()).toEqual(["bullying"]);
+  });
+  it("tells the dashboard only that something is open, and the soonest day", () => {
+    expect(openProblem("2027-01-12")).toBeNull();
+    keepRecord(account, { ...emptyAccount, startedOn: "2027-01-11", money: "no", email: "done", access: "in", lock: ["password", "signout"],
+      others: ["details", "same", "twostep", "devices"], warned: true, noReport: true }, null, false, "2027-01-11");
+    expect(openProblem("2027-01-12")).toEqual({ on: "2027-01-18" });
+    expect(openProblem("2027-01-19")).toEqual({ on: null });
+    keepRecord(bullying, emptyBullying, null, false, "2027-01-12");
+    expect(openProblem("2027-01-12")).toEqual({ on: null });
   });
   it("sweeps each on its own date, and clears them all at sign-out or from Household", async () => {
     const keepAll = () => {

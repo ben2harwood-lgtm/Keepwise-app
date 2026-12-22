@@ -1,0 +1,81 @@
+import { describe, expect, it } from "vitest";
+import { emptyPhone, nextPhone, parsePhone, phoneDone, type PhoneRecord } from "../../features/something-happened/logic/phone";
+import {
+  answerDate, changedSpending, emptySpending, nextSpending, parseSpending, spendingDone, type SpendingRecord,
+} from "../../features/something-happened/logic/spending";
+
+const on = (day: string) => ({ on: day, ref: "" });
+const today = "2027-01-11";
+
+describe("a lost or stolen phone", () => {
+  const id = (record: PhoneRecord, day = today) => nextPhone(record, day).id;
+  const safe: PhoneRecord = {
+    ...emptyPhone, startedOn: today, locked: true, open: "no", kind: "lost", contacts: { network: on(today) }, accounts: ["email", "banking", "messages"],
+    insured: "no",
+  };
+  it("locks it, calls the network, then asks about money", () => {
+    expect(id(emptyPhone)).toBe("lock");
+    expect(id({ ...emptyPhone, locked: true })).toBe("network");
+    expect(id({ ...safe, open: null })).toBe("open");
+  });
+  it("puts the bank first as soon as someone could be inside the phone", () => {
+    expect(id({ ...emptyPhone, open: "yes" })).toBe("bank");
+    expect(phoneDone({ ...safe, open: "yes" }, "money")).toBe(false);
+  });
+  it("goes on to accounts, the police only if stolen, and the insurer", () => {
+    expect(id({ ...safe, accounts: [] })).toBe("accounts");
+    expect(id({ ...safe, kind: null })).toBe("kind");
+    expect(id({ ...safe, kind: "stolen" })).toBe("police");
+    expect(id({ ...safe, insured: null })).toBe("insured");
+    expect(id({ ...safe, insured: "yes" })).toBe("insurer");
+  });
+  it("looks again in a week and a month, and ends at once if the phone is back", () => {
+    expect(nextPhone(safe, today)).toEqual({ id: "check-in", step: "after", on: "2027-01-18" });
+    expect(id({ ...safe, checkIns: ["week", "month"] })).toBe("finished");
+    expect(id({ ...emptyPhone, found: true })).toBe("finished");
+  });
+  it("refuses a record with a phone number in it", () => {
+    expect(parsePhone(safe)).toEqual(safe);
+    expect(parsePhone({ ...safe, number: "07700 900000" })).toBeNull();
+  });
+});
+
+describe("a child has spent money without asking", () => {
+  const id = (record: SpendingRecord, day = today) => nextSpending(record, day).id;
+  const asked: SpendingRecord = {
+    ...emptySpending, startedOn: today, stop: ["card", "approval"], shop: "apple", contacts: { refund: on(today) }, talk: ["listened", "agreed"],
+  };
+  it("stops more being spent before anything else, then finds the shop", () => {
+    expect(id(emptySpending)).toBe("stop");
+    expect(id({ ...asked, shop: null, contacts: {} })).toBe("shop");
+    expect(id({ ...asked, contacts: {} })).toBe("refund");
+  });
+  it("uses the shop's own day, then a published one, then a week that it says is ours", () => {
+    expect(answerDate(asked)).toEqual({ on: "2027-01-13", from: "published" });
+    expect(answerDate({ ...asked, shop: "google" })?.on).toBe("2027-01-15");
+    expect(answerDate({ ...asked, shop: "xbox" })).toEqual({ on: "2027-01-18", from: "us" });
+    expect(answerDate({ ...asked, answerOn: "2027-01-20" })).toEqual({ on: "2027-01-20", from: "shop" });
+  });
+  it("waits, chases, and offers a second try after a no", () => {
+    expect(id(asked, "2027-01-13")).toBe("wait-answer");
+    expect(id(asked, "2027-01-14")).toBe("chase-answer");
+    const no: SpendingRecord = { ...asked, outcome: "refused" };
+    expect(id(no)).toBe("again");
+    const again = changedSpending(no, { contacts: { ...no.contacts, again: on("2027-01-14") } });
+    expect(again).toMatchObject({ outcome: null, answerOn: null });
+    expect(answerDate(again)).toEqual({ on: "2027-01-21", from: "us" });
+    expect(id({ ...again, checkIns: ["week"] }, "2027-01-20")).toBe("wait-answer");
+    // A second no doesn't trap them: they can end it.
+    expect(id({ ...again, outcome: "refused", settled: true })).toBe("check-in");
+  });
+  it("lets an adult leave the money and still talk with the child", () => {
+    const left: SpendingRecord = { ...asked, contacts: {}, settled: true, talk: [] };
+    expect(id(left)).toBe("child");
+    expect(spendingDone(left, "answer")).toBe(true);
+    expect(id({ ...left, talk: ["listened", "agreed"], checkIns: ["week", "month"] })).toBe("finished");
+  });
+  it("refuses a record with an amount in it", () => {
+    expect(parseSpending(asked)).toEqual(asked);
+    expect(parseSpending({ ...asked, amount: 180 })).toBeNull();
+  });
+});
