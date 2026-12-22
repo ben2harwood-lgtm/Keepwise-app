@@ -102,14 +102,34 @@ describe("on the household page", () => {
     expect(page).toContain(YEARLY.minutes);
     expect(page.match(/check-in/gi)!.length).toBeLessThanOrEqual(3);
   });
-  it("agrees with the household page when only an age group is due, outside the yearly weeks", () => {
+  it("asks a child's age group on its own as one question, on both pages, without opening a check-in", () => {
     // A child added in October: their age group comes round before the yearly check-in does.
     const late = { ...onTime(family(), "2028-10-01").map };
     const added = { ...late, people: late.people.map(p => p.role === "child" ? { ...p, bandOn: "2027-10-10" } : p) };
     const page = text(renderToStaticMarkup(<Glance map={added} viewer={null} today="2028-10-09" />));
-    expect(page).toContain("Family check-in About 15 min");
+    expect(page).toMatch(/Is [^?]+ still age [^?]+\?/);
+    expect(page).toContain(YEARLY.ageGroup);
+    expect(page).not.toContain("Family check-in About 15 min");
     expect(page).toContain(words(YEARLY.next)); // The next one, on its own date.
-    expect(text(show(added, "2028-10-09"))).toContain("Four steps.");
+    const card = text(show(added, "2028-10-09"));
+    expect(card).toContain("Yes, still right");
+    expect(card).not.toContain("Four steps.");
+    expect(show(added, "2028-10-09")).not.toContain("checkbox");
+  });
+  it("looks finished once it's finished, even with the age group unanswered", () => {
+    const band = { ...map, people: map.people.map(p => p.role === "child" ? { ...p, bandOn: addDays(due, -365) } : p) };
+    const done = finishCheckIn(band, due);
+    const card = show(done, due);
+    expect(card).not.toContain("checkbox");
+    expect(text(card)).toContain("Yes, still right");
+    expect(text(renderToStaticMarkup(<Glance map={done} viewer={null} today={due} />))).not.toContain("About 15 min");
+  });
+  it("says an overdue check-in is due, not a date in the past", () => {
+    for (const [day, line] of [[due, YEARLY.due], [addDays(made, 100), YEARLY.usualDue]] as const) {
+      const page = text(renderToStaticMarkup(<Glance map={day === due ? map : family()} viewer={null} today={day} />));
+      expect(page).toContain(line);
+      expect(page).not.toContain("Next family check-in");
+    }
   });
   it("changes nothing at all until its wording is approved", () => {
     vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times");
@@ -119,7 +139,7 @@ describe("on the household page", () => {
     expect(html).not.toContain("checkbox");
     const page = renderToStaticMarkup(<Glance map={map} viewer={null} today={due} />);
     expect(text(page)).toContain("About 15 min");
-    for (const line of [YEARLY.heading, YEARLY.next, YEARLY.minutes]) expect(html + page).not.toContain(line);
+    for (const line of [YEARLY.heading, YEARLY.next, YEARLY.minutes, YEARLY.ageGroup]) expect(html + page).not.toContain(line);
   });
 });
 

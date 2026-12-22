@@ -44066,6 +44066,26 @@
         "Talk about your family agreement again",
         "Open the agreement maker"
       ]
+    },
+    {
+      "id": "CLM-416-009",
+      "wording": "One question · About 1 min",
+      "sources": [
+        "lib/household/yearly-copy.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/plan.ts yearlyCheckIn, lib/household/check-in-ticks.ts and tests/household/yearly-check-in.test.tsx.",
+      "scope": "Member dashboard and household page. Fixed words and local plan dates only.",
+      "owner": "KW-352/yearly-check-in",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Time for your family check-in"
+      ]
     }
   ]
 }

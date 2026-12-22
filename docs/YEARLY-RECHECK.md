@@ -17,6 +17,12 @@ The four usual steps, then: look over the whole plan; check each child's phone a
 map); talk about the family agreement again (only with a child). Links show only for pages this release serves. A child's change of
 age group or a new phone needs nothing here: step 1 already asks, and the plan follows the map.
 
+## Finishing, and age groups on their own
+
+"We've done our check-in" always finishes it, answered or not, and takes the adult to the top of the card, where it says so.
+A child's age group that still needs an answer is then one question on the closed card and on Today. It no longer opens the
+whole check-in. When a check-in is due, the dashboard card says so instead of showing a past date.
+
 ## Ticks
 
 Every check-in then has a tick on each step, so a parent can open a link and come back. Kept in this browser only

@@ -83,6 +83,19 @@ try {
     const kept = JSON.parse(await page.evaluate(k => localStorage.getItem(k), TICKS));
     assert.deepEqual(Object.keys(kept).sort(), ["day", "done", "open", "since", "v"]);
     assert.doesNotMatch(await page.evaluate(() => localStorage.getItem("member:slices:v2")), /"changed"|"phones"/);
+    // Finishing with the age group unanswered still finishes, and says so on screen with the focus there.
+    const before = await page.evaluate(() => localStorage.getItem("member:slices:v2"));
+    await card.getByRole("button", { name: "We’ve done our check-in" }).click();
+    const recorded = card.getByText(/^Check-in recorded\./);
+    await recorded.waitFor();
+    await page.waitForFunction(() => document.activeElement?.id === "check-in");
+    const box = await recorded.boundingBox();
+    assert.ok(box.y >= 0 && box.y + box.height <= page.viewportSize().height, "the message is on screen");
+    assert.equal(await card.getByRole("checkbox").count(), 0);
+    await picture("finished", card);
+    await page.evaluate(([k, v]) => localStorage.setItem(k, v), ["member:slices:v2", before]);
+    await page.reload();
+    await card.getByRole("checkbox").first().waitFor();
     // The child's age group is asked in the same visit.
     await card.getByRole("button", { name: "Yes, still right" }).click();
     await card.getByRole("button", { name: "Yes, still right" }).waitFor({ state: "detached" });
