@@ -77,7 +77,7 @@ export const LINK_COPY: Record<string, (link: LinkResult) => string> = {
 };
 
 export const SIGNAL_COPY: Record<SignalId, string> = {
-  "gift-card-or-crypto": "Mentions gift cards or crypto. Genuine organisations don't ask to be paid this way.",
+  "gift-card-or-crypto": "Mentions gift cards or crypto. Scammers often ask to be paid this way.",
   "family-new-number": "Sounds like someone you know on a new number. Call them on the number you've always had.",
   pressure: "Tries to rush you. Taking a few minutes to check is always fine.",
   secrecy: "Asks you to keep it quiet. Someone genuine won't mind you checking.",
@@ -95,12 +95,12 @@ export const SIGNAL_COPY: Record<SignalId, string> = {
   "too-good-to-be-true": "Offers money, a reward or easy earnings that sound too good to be true.",
   "asks-to-click": "Asks you to tap a link, reply or call a number it gives. Use the website, app or number you already know instead.",
   "moves-to-private-chat": "Asks to carry on in a private chat app, a common step in job and investment scams.",
-  "authority-story": "Says it's from the police, a fraud team or tech support. On a call with them? Hang up, and use a different phone for your bank if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Contact the organisation on a number you find yourself.",
-  "payment-alert": "Asks about a payment or charge you may not know about. Check it in your banking app or on the back of your card, not through this message.",
+  "authority-story": "Says it's from the police, a fraud team or tech support. On a call with them? Hang up, and use a different phone for your bank if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Then, using a different phone if you can, contact the organisation on a number from a card, bill or statement, or its own website that you type in yourself. Don't use a number from a search advert. If they said they were the police, call 101.",
+  "payment-alert": "Asks about a payment or charge you may not know about. Check it in your banking app, or call the number on the back of your card, not through this message.",
   "job-offer": "Offers work out of the blue, a common start to job scams.",
-  "famous-name": `Uses a famous name or a "mentor" to sell an investment. Famous people don't endorse these.`,
+  "famous-name": `Uses a famous name or a "mentor" to sell an investment. Scammers often fake these.`,
   "asks-for-images": "Asks for private pictures or videos. Never send them, and tell an adult you trust. You won't be in trouble.",
-  "adult-approach": "This looks like the way adults who want to harm young people start: secrecy, pictures, meeting up or gifts. You have done nothing wrong.",
+  "adult-approach": "This looks like the way someone who wants to harm young people starts: secrecy, pictures, meeting up or gifts. It could be a stranger, someone you know or someone your own age. You have done nothing wrong.",
   romance: "Sounds like a romance scam: someone you haven't met says they love you or need your trust, then asks for money, often for travel or a fee.",
   "image-threat": "Threatens to share pictures or videos. Don't pay or reply. Tell an adult you trust and report it: you won't be in trouble.",
   "reads-like-scam": "The way this message is written is very like scam messages we've learned from, even though no single phrase gave it away. Check it with the person or organisation, using a number or app you already know.",
@@ -505,6 +505,7 @@ export function MessageResult({ outcome, text, headingRef }: {
         </>
       )}
 
+      {outcome.signals.some((s) => s.id === "image-threat") && <SextortionRoutes />}
       <NextSteps actions={outcome.actions} family={outcome.signals.some((s) => s.id === "family-new-number")} />
       {outcome.signals.some((s) => s.id === "adult-approach") && <TrustedAdult />}
       <AskSomeone verdict={outcome.verdict} />
@@ -546,7 +547,9 @@ export function CallResult({ verdict }: { verdict: Exclude<ReturnType<typeof cal
         ? "This sounds like the kind of call scammers make. It might still be genuine, so check another way before you do anything."
         : copy.line}</p>
       <h4 className={styles.h3}>What to do now</h4>
-      <ol className={styles.steps}>
+      <ol className={styles.steps} data-call-steps>
+        {/* 999 first, as on /first-hour and /emergency (PR 374). */}
+        <li>If someone is in danger right now, call <strong>999</strong>.</li>
         <li>Do not move money or share a code while you check.</li>
         <li>Your bank and the police will never ask you to move money to a &quot;safe account&quot;.</li>
         {/* PR 374's approved call-back lines, word for word (CLM-8309, CLM-8322), as in CALL_NEXT_STEP. */}
@@ -599,6 +602,41 @@ function AskSomeone({ verdict }: { verdict: Verdict }) {
   );
 }
 
+/**
+ * Shown when a message threatens to share someone's pictures or videos. The final blackmail block (v3), word for word,
+ * as Ben signed it off on 22 Dec 2026 for /emergency, the offline page and this checker: 999 first, then stop and don't
+ * pay, then details and block, then 101, then the routes by age when the picture was taken (CLM-390-009 to CLM-390-021,
+ * CLM-390-007, CLM-390-008; tests/check-anything/sextortion-routes.test.tsx).
+ * Display only: which messages get it is decided by the "image-threat" signal, unchanged.
+ */
+export function SextortionRoutes() {
+  return (
+    <>
+      <h3 className={styles.h3}>Sextortion or blackmail in progress</h3>
+      <p>{"Someone threatening to share a nude or intimate image or video unless you pay or do what they want."}</p>
+      <ul className={styles.report} data-sextortion-routes>
+        <li><strong>If anyone is in immediate danger, call <a href="tel:999">999</a> now. If someone is threatening violence, call <a href="tel:999">999</a> now.</strong></li>
+        <li>{"If anyone has harmed themselves or might, call 999 now. If you or your child are struggling to cope, call Samaritans free, any time, on 116 123. It is not your fault, or your child's."}</li>
+        <li><strong>Stop replying. Don&apos;t pay, and don&apos;t send any more images or videos.</strong> Paying tends to invite more demands.</li>
+        <li>{"Before you block them, write down their usernames, what they said and any payment details, because blocking can hide the chat. Don't delete the chat, and never screenshot a nude or sexual image or video. Then block them."}</li>
+        <li>If there is no immediate danger, report the blackmail to police on <a href="tel:101">101</a> now. You can report the threat even if you have never seen the image or video. If you&apos;ve already blocked them or deleted the chat, still report it.</li>
+      </ul>
+      <h4 className={styles.h3} data-sextortion-under-18>{"If you're under 18, or anyone pictured was under 18 when it was taken"}</h4>
+      <ul className={styles.report}>
+        <li>{"Do not save, screenshot, copy, download, forward, or ask a child to resend a nude or sexual image or video of an under-18. If you already have it, in a message or on your device, ask the police straight away what to do with it, and don't keep it longer than they tell you to."}</li>
+        <li>{"If you're under 18, tell a trusted adult. Childline (under-19s): 0800 1111."}</li>
+        <li>For suspected online child sexual abuse or grooming, you can also report to <a href="https://www.ceop.police.uk/ceop-reporting/">CEOP</a>.</li>
+        <li><a href="https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/">Report Remove</a> (Childline + Internet Watch Foundation) can help under-18s remove a sexual image or video of themselves that is online. <a href="https://takeitdown.ncmec.org/">Take It Down</a> can help the person pictured stop a sexual image or video spreading on platforms that take part, if they were under 18 when it was taken. That includes one they&apos;re worried will be shared.</li>
+      </ul>
+      <h4 className={styles.h3} data-sextortion-adult>{"If you're 18 or over, and everyone pictured was 18 or over when it was taken"}</h4>
+      <ul className={styles.report}>
+        <li>{"The Revenge Porn Helpline supports adults anywhere in the UK: 0345 6000 459, 10am to 4pm, Monday to Friday. It closes on bank holidays and for longer at Christmas, so check its website for holiday hours. Don't wait for it to open before you call the police."}</li>
+        <li>{"StopNCII can help stop an intimate image or video of you being shared on platforms that take part, even if it is only a threat so far. You need to already have a copy (don't ask the blackmailer for one), and to have been 18 or over when it was taken. If you were under 18 when it was taken, use Take It Down instead."}</li>
+      </ul>
+    </>
+  );
+}
+
 function TrustedAdult() {
   return (
     <>
@@ -607,10 +645,10 @@ function TrustedAdult() {
         <li>If someone is in danger right now, call <strong>999</strong>.</li>
         <li>You are not in trouble, and it is not your fault. Don&apos;t reply, and don&apos;t meet them.</li>
         <li>Tell a parent, carer, teacher or another adult you trust, today. Show them this message.</li>
-        <li>Keep the messages. Don&apos;t delete them.</li>
-        <li>Do not save, screenshot, copy, download, forward, or ask a child to resend a nude or sexual image of an under-18.</li>
+        <li>{"Keep the messages, but don't save, screenshot or forward any picture or video in them."} Don&apos;t delete them.</li>
+        <li>Do not save, screenshot, copy, download, forward, or ask a child to resend a nude or sexual image or video of an under-18.</li>
         <li>Childline is free and private, any time: <strong>0800 1111</strong>. It won&apos;t show on a phone bill.</li>
-        <li>Report it to the police&apos;s child protection team at <a href="https://www.ceop.police.uk/safety-centre/">CEOP</a>.</li>
+        <li>Report online child sexual abuse or grooming to <a href="https://www.ceop.police.uk/ceop-reporting/">CEOP</a> (part of the National Crime Agency).</li>
       </ul>
     </>
   );
