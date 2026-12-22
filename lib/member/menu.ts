@@ -34,7 +34,7 @@ const HOUSEHOLD = "/library/household";
 /** The capability page a member opens, as app/library/x/[feature] serves it. */
 export const capabilityHref = (slug: string) => `/library/x/${slug}`;
 
-/** Something's happened sits at the top beside Your account, and first in Check, only while it is open. */
+/** Something's happened sits once, at the top beside Your account, only while it is open (not again under Check). */
 export const HAPPENED: MenuItem = { id: "happened", label: "Something’s happened", href: capabilityHref("something-happened"), feature: "something-happened" };
 export const ACCOUNT: MenuItem = { id: "account", label: "Your account", href: "/account" };
 export const TODAY: MenuItem = { id: "today", label: "Today", href: "/library" };
@@ -57,7 +57,6 @@ export const MENU_SECTIONS: readonly MenuSection[] = [
     { id: "monitor", label: "Honest guide to monitoring apps", href: capabilityHref("monitoring-apps"), feature: "monitoring-apps" },
   ] },
   { id: "check", title: "Check", items: [
-    HAPPENED,
     { id: "official", label: "Find official help", href: "/emergency" },
     // Opens the dashboard's Find a guide or tool row, already open (components/household/FindRow.tsx). Words: CLM-3976.
     { id: "find", label: "Find a guide or tool", href: "/library#find-a-guide", group: "search", needs: "map" },

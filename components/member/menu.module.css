@@ -259,3 +259,80 @@
     transition: background var(--kw-duration, 0.18s) var(--kw-ease, ease);
   }
 }
+
+/* Wide screens: the whole rail fits a 1280 x 800 window with nothing to scroll (17 links when every launch item is open).
+   The phone panel keeps the 44px rows. Where a short window still needs a scroll, the rail says so: a fade at the
+   bottom edge while more is below (scroll-driven, so it goes once the end is reached) and a visible scroll bar. */
+@media (min-width: 961px) {
+  .rail {
+    padding: 6px 8px 8px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--kw-color-border-strong, var(--kw-color-border)) transparent;
+    scrollbar-gutter: stable;
+  }
+
+  .rail .top {
+    gap: 2px;
+    padding-bottom: 4px;
+    margin-bottom: 2px;
+  }
+
+  .shell {
+    grid-template-columns: 248px minmax(0, 1fr);
+  }
+
+  .rail .today,
+  .rail .item,
+  .rail .account,
+  .rail .happened {
+    min-height: 30px;
+    padding: 3px 8px 3px 12px;
+    font-size: 14px;
+    line-height: 1.25;
+  }
+
+  .rail .today {
+    min-height: 34px;
+  }
+
+  .rail .item {
+    padding-left: 44px;
+  }
+
+  .rail .section {
+    margin-top: 4px;
+  }
+
+  .rail .heading {
+    padding: 2px 12px;
+    font-size: 14px;
+  }
+
+  .rail .heading .icon,
+  .rail .icon {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (min-width: 961px) {
+    .rail {
+      mask-image: linear-gradient(to bottom, #000 calc(100% - var(--rail-fade, 0px)), transparent);
+      animation: rail-more linear both;
+      animation-timeline: scroll(self);
+    }
+  }
+}
+
+@keyframes rail-more {
+  from { --rail-fade: 40px; }
+  95% { --rail-fade: 40px; }
+  to { --rail-fade: 0px; }
+}
+
+@property --rail-fade {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}

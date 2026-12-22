@@ -41,7 +41,7 @@ describe("member side menu", () => {
     expect(JSON.stringify(all)).not.toMatch(/coming soon/i);
   });
 
-  it("puts Something's happened at the top and first in Check only while it is open", () => {
+  it("puts Something's happened once, at the top, only while it is open", () => {
     const shut = memberMenu({ ...everything, featureOpen: () => false });
     expect(shut.top.map(i => i.id)).toEqual(["account"]);
     expect(shut.sections.find(s => s.id === "check")!.items.map(i => i.id)).toEqual(["official", "find"]);
@@ -50,7 +50,9 @@ describe("member side menu", () => {
     expect(noSearch.sections.find(s => s.id === "check")!.items.map(i => i.id)).toEqual(["official"]);
     const open = memberMenu(everything);
     expect(open.top.map(i => i.id)).toEqual(["happened", "account"]);
-    expect(open.sections.find(s => s.id === "check")!.items[0].id).toBe("happened");
+    // Listed once: never again under Check.
+    expect(open.sections.flatMap(s => s.items).map(i => i.id)).not.toContain("happened");
+    expect(open.sections.find(s => s.id === "check")!.items.map(i => i.id)).toEqual(["official", "find", "clean"]);
     // Find official help is always there, whatever the household and whatever else is closed: one tap on the rail,
     // two on a phone (the menu button, then the link). Something's happened sits at the top only while it is open.
     for (const home of [{ known: false, map: false, child: false }, { known: true, map: false, child: false }, anyHome])
