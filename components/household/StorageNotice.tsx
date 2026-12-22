@@ -63,7 +63,7 @@ export function StorageNotice({ baseSchema, markKept: mark, restoreHref = "/libr
     };
     update();
     // Another tab may save or restore a plan while this one shows a note: never leave a stale "gone" up.
-    const other = (event: StorageEvent) => { if (event.key === null || event.key.startsWith("member:") || event.key.includes("keepwise")) update(); };
+    const other = () => update();
     window.addEventListener(MEMBER_CHANGE_EVENT, update);
     window.addEventListener("storage", other);
     return () => { window.removeEventListener(MEMBER_CHANGE_EVENT, update); window.removeEventListener("storage", other); };

@@ -13,6 +13,7 @@ import { MAX_DOWNLOAD_BYTES, openBackup } from "../lib/household/backup";
 import { emptyBackup, parseBackupFile, type MemberBackup } from "../lib/member/state";
 import { MEMBER_CHANGE_EVENT, downloadBackup, readBackup, restoreBackup, updateMember } from "../lib/member/browser";
 import { recordBackup } from "../lib/household/storage-keep";
+import { approved } from "../lib/household/copy";
 import { PairingNote } from "./FirstPhonePlan";
 import { CONVERSATION_STAGES, isTicked, keysFor, recheckFor, tickLine } from "./FirstPhoneWalkthrough";
 
@@ -30,6 +31,11 @@ function stepCount(progress: MemberBackup["progress"]) {
   return plans.reduce((count, plan) => count + Object.keys(plan.completed).length, 0);
 }
 
+/** True only when every saved choice reads as empty. Unreadable storage is not empty. */
+function savedNothing(schema: MemberSchema): boolean {
+  try { return JSON.stringify(readBackup(schema)) === JSON.stringify(emptyBackup(schema)); } catch { return false; }
+}
+
 export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
   schema: MemberSchema; facts: FactSet;
   courses: (Pick<Course, "id" | "title"> & { lessons: { title: string }[] })[]; tools: Pick<Tool, "id" | "title">[];
@@ -38,6 +44,9 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
 }) {
   const [backup, setBackup] = useState<MemberBackup>(() => emptyBackup(schema));
   const [pendingBackup, setPendingBackup] = useState<MemberBackup | null>(null);
+  // Whether this browser had no saved choices when the preview opened, and whether we have asked again since.
+  const [emptyAtPreview, setEmptyAtPreview] = useState(false);
+  const [overwriteAsked, setOverwriteAsked] = useState(false);
   const [ready, setReady] = useState(false);
   const [message, setMessage] = useState("");
   const [scope, setScope] = useState<ClearScope | null>(null);
@@ -230,6 +239,8 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
             if (!parsed) { setMessage("Choose a household download made with this account. Older files without an account link cannot be restored here."); return; }
             if (schema.sliceReaders) {
               setPendingBackup(parsed);
+              setEmptyAtPreview(savedNothing(schema));
+              setOverwriteAsked(false);
               setMessage("Download ready to preview.");
             } else if (!await refusedWhileSharing() && sequence === selection.current) applyBackup(parsed);
           } catch { if (sequence === selection.current) setMessage("Could not restore the file. Check that browser storage is available."); }
@@ -244,6 +255,15 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
         <button type="button" style={memberButton} className="button button-primary" onClick={async () => {
           const sequence = selection.current;
           if (await refusedWhileSharing() || sequence !== selection.current) return;
+          // A note may have said the plan had gone (Safari's seven-day rule). If choices are back, from another tab or
+          // window, ask once more before replacing them.
+          if (approved("storage") && emptyAtPreview && !overwriteAsked) {
+            if (!savedNothing(schema)) {
+              setOverwriteAsked(true);
+              setMessage("This browser has saved choices again since this preview opened. Restoring replaces them. Press Replace saved choices again to go ahead.");
+              return;
+            }
+          }
           try { applyBackup(pendingBackup); }
           catch { setMessage("Could not restore the file. Check that browser storage is available."); }
         }}>Replace saved choices</button>{" "}

@@ -40637,6 +40637,23 @@
       "fixedParts": []
     },
     {
+      "id": "CLM-3887",
+      "wording": "This browser has saved choices again since this preview opened. Restoring replaces them. Press Replace saved choices again to go ahead.",
+      "sources": [
+        "components/MemberHousehold.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Shown only when the browser had no saved choices when the restore preview opened and has some now (another tab or window), so a restore never replaces newer choices without a second press. Opus review 22 Dec.",
+      "scope": "Safari storage notes for signed-in members; shown only once the whole \"storage\" group is approved. Adult-held.",
+      "owner": "KW-352/storage",
+      "status": "pending-ben",
+      "withdrawWhen": "WebKit changes the seven-day rule, the cookie changes, or the wording or behaviour changes.",
+      "fixedParts": []
+    },
+    {
       "id": "CLM-7600",
       "wording": "Rechecks and set-aside steps that come back in the next seven days, from the dates in your plan.",
       "sources": [
