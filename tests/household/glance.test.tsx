@@ -125,19 +125,44 @@ describe("Today's first step, step links and slots (22 Dec)", () => {
     expect(page).toMatch(new RegExp("Do one thing now It takes about \\d+ minutes?\\. Everything else waits in your plan\\. " + first[1].replace(/[.?*+()]/g, "\\$&")));
   });
 
-  it("lets the set-up concern choose the first step in this tab, without saving it", () => {
+  it("lets the set-up concern choose the step after the code word in this tab, without saving it", () => {
     // As set-up leaves it: you and one child, with the suggested app confirmed.
     const made = updatePerson(startMap({ adults: [], children: ["11-12"], older: [] }, day), "p2", { devices: ["iphone"], apps: ["roblox"] });
     const map = setFamilyTime(made, "weekend", "21:30");
-    const before = steps(html(map))[0][1];
-    expect(before).toBe("Choose who you would check with");
+    const before = steps(html(map)).map(([, t]) => t);
+    expect(before.slice(0, 2)).toEqual(["Agree a family code word and the callback rule", "Choose who you would check with"]);
     rememberConcern("apps", "p2");
-    const after = steps(html(map))[0][1];
-    expect(after).not.toBe(before);
-    expect(after).toMatch(/your child|Roblox|phone/i);
-    expect(home(map, true)).toContain("Do one thing now It takes about");
-    expect(home(map, true).indexOf(after)).toBeLessThan(home(map, true).indexOf("This week"));
+    const after = steps(html(map)).map(([, t]) => t);
+    // The code word still leads, whatever this tab remembers; the concern picks the next step.
+    expect(after[0]).toBe(before[0]);
+    expect(after[1]).not.toBe(before[1]);
+    expect(after[1]).toMatch(/your child|Roblox|phone/i);
+    expect(home(map, true)).toContain("Do one thing now It takes about 10 minutes. Everything else waits in your plan. Agree a family code word");
+    expect(home(map, true).indexOf(after[1])).toBeGreaterThan(home(map, true).indexOf("This week"));
     expect(JSON.stringify(map)).not.toMatch(/apps"?:"?concern|scams/);
+  });
+
+  it("names the same day-one steps everywhere for a new home with one child: phone time, then the code word", () => {
+    const fresh = updatePerson(startMap({ adults: [], children: ["11-12"], older: [] }, day), "p2", { devices: ["iphone"] });
+    for (const concern of [null, "scams", "apps", "ai"] as const) {
+      rememberConcern(concern, concern ? "p2" : undefined);
+      const list = steps(html(fresh)).map(([, t]) => t);
+      expect(list.slice(0, 2)).toEqual(["Agree tonight's phone time", "Agree a family code word and the callback rule"]);
+      const page = home(fresh, true);
+      expect(page).toMatch(/Do one thing now It takes about 5 minutes\. Everything else waits in your plan\. Agree tonight's phone time/);
+      // The household page's This week then starts with the code word.
+      expect(page.slice(page.indexOf("This week")).indexOf("Agree a family code word")).toBeGreaterThan(0);
+      expect(page.slice(page.indexOf("This week"), page.indexOf("Agree a family code word", page.indexOf("This week")))).not.toMatch(/Choose who/);
+    }
+  });
+
+  it("leads with the code word in both places in a home without children", () => {
+    const adults = startMap({ adults: ["partner"], children: [], older: [] }, day);
+    for (const concern of [null, "apps", "ai"] as const) {
+      rememberConcern(concern, concern ? "p1" : undefined);
+      expect(steps(html(adults))[0][1]).toBe("Agree a family code word and the callback rule");
+      expect(home(adults, true)).toMatch(/Do one thing now It takes about 10 minutes\. Everything else waits in your plan\. Agree a family code word/);
+    }
   });
 
   it("opens the step itself on the household page", () => {

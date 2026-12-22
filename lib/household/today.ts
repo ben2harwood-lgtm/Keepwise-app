@@ -4,6 +4,8 @@
  *
  * - In a home with children where no phone time is agreed for tonight, the first step is the one the picture on
  *   Today already asks for: agree tonight's phone time (the Routines section on the household page).
+ * - Then the family code word, whenever it is still to do (every home of two or more people). It is the same step in
+ *   every home and on every page, whatever this tab remembers, and it matches the Family code word tile.
  * - Then the plan's step that fits the concern chosen at set-up, while this tab still remembers it (it is held in
  *   memory only and never saved: the set-up says so). Otherwise the first step that is answered on the map, so it
  *   can be finished on the spot, or else the plan's first step.
@@ -18,6 +20,8 @@ export type TodayStep = { kind: "times"; minutes: number } | { kind: "action"; a
 export const TIMES_STEP = { title: "Agree tonight’s phone time", minutes: 5, href: "#routines" } as const;
 /** Rows "This week" shows on Today (the approved picture: three). */
 export const TODAY_STEPS = 3;
+/** The family code word step (lib/household/plan.ts householdActions). */
+const CODE_WORD_KEY = "codeword";
 
 let remembered: { concern: FirstConcern; person: PersonId } | null = null;
 /** Set-up's concern, for this tab's memory only. Cleared on reload; never written to storage or sent. */
@@ -44,18 +48,25 @@ function fitsConcern(action: PlannedAction, { concern, person }: NonNullable<typ
   return kind === "ai" || kind === "aiadult";
 }
 
-/** The plan step that leads: the concern's step, else the first answer step, else the first step. */
-export function firstAction(plan: Plan, concern = setupConcern()): PlannedAction | undefined {
-  const week = plan.thisWeek;
+/** The plan step that fits the set-up concern, else the first answer step, else the first step. */
+function nextAction(week: readonly PlannedAction[], concern: typeof remembered): PlannedAction | undefined {
   const byConcern = concern ? week.filter((a) => fitsConcern(a, concern))
     .sort((a, b) => Number(b.key.endsWith(":" + concern.person)) - Number(a.key.endsWith(":" + concern.person)))[0] : undefined;
   return byConcern ?? week.find((a) => a.answer) ?? week[0];
 }
 
-/** thisWeek with the leading step moved to the front. Same steps, only the order changes. */
+/** The plan step that leads: the family code word while it is to do, else nextAction. */
+export function firstAction(plan: Plan, concern = setupConcern()): PlannedAction | undefined {
+  return plan.thisWeek.find((a) => a.key === CODE_WORD_KEY) ?? nextAction(plan.thisWeek, concern);
+}
+
+/** thisWeek with the leading step, then the concern's (or answer) step, at the front. Same steps, only the order changes. */
 export function orderedWeek(plan: Plan, concern = setupConcern()): PlannedAction[] {
   const first = firstAction(plan, concern);
-  return first ? [first, ...plan.thisWeek.filter((a) => a !== first)] : [];
+  if (!first) return [];
+  const rest = plan.thisWeek.filter((a) => a !== first);
+  const second = first.key === CODE_WORD_KEY ? nextAction(rest, concern) : undefined;
+  return second ? [first, second, ...rest.filter((a) => a !== second)] : [first, ...rest];
 }
 
 /** The steps in Today's order, at most TODAY_STEPS. */
