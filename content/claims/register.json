@@ -47985,6 +47985,1332 @@
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",
       "withdrawWhen": "The purchase standings change."
+    },
+    {
+      "id": "CLM-9900",
+      "wording": "We last checked these facts on",
+      "lines": [
+        "That’s a while ago, so check the company’s own page before you rely on them.",
+        "Apps change often, so the company’s own page always comes first."
+      ],
+      "sources": ["features/_kit/checked.tsx"],
+      "surfaces": ["/library/x/ai-apps-compared", "/library/x/clean-up-whats-public", "/library/x/monitoring-apps"],
+      "kind": "sources",
+      "evidence": "The date is the checkedOn value in each guide. The page says the facts may be old once that date is more than 45 days ago (FRESH_DAYS). See tests/fact-guides/fact-guides.test.tsx.",
+      "scope": "The date line on all three guides. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "A named page changes or is taken down, or a recheck finds a line no longer matches it."
+    },
+    {
+      "id": "CLM-9901",
+      "wording": "We read what each company says.",
+      "lines": [
+        "We haven’t tested the apps ourselves.",
+        "“None found” means we didn’t find it on the pages we read.",
+        "The app may still have it."
+      ],
+      "sources": ["features/ai-apps-compared/manifest.ts", "features/monitoring-apps/manifest.ts"],
+      "surfaces": ["/library/x/ai-apps-compared", "/library/x/monitoring-apps"],
+      "kind": "boundary",
+      "evidence": "Our own description of how the two guides were made. Each company's pages were read and no app was tested.",
+      "scope": "Limits panel under the two guides that compare apps. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "The page or this advice changes."
+    },
+    {
+      "id": "CLM-9902",
+      "wording": "See which AI apps let you link your account to your child’s, limit how it’s used, or get an alert.",
+      "lines": [
+        "Schools and workplaces can have their own versions of these apps, with different rules."
+      ],
+      "sources": ["features/ai-apps-compared/manifest.ts"],
+      "surfaces": ["/library/x/ai-apps-compared"],
+      "kind": "boundary",
+      "evidence": "The guide shows whether a parent can link an account, limit it or get alerts for each of eight apps. Schools' versions are not covered.",
+      "scope": "Opening line and Limits panel. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "The page or this advice changes."
+    },
+    {
+      "id": "CLM-9903",
+      "wording": "At this age, none of these apps allow your child to have an account.",
+      "lines": [
+        "The companies’ rules allow",
+        "at this age",
+        "Being allowed doesn’t mean it’s right for your child.",
+        "Will it alert you?"
+      ],
+      "sources": ["features/ai-apps-compared/ui/compare.tsx"],
+      "surfaces": ["/library/x/ai-apps-compared"],
+      "kind": "sources",
+      "evidence": "Child safety. Worked out from each app's youngest age in features/ai-apps-compared/apps.ts, which comes from the company's own terms or help pages. See tests/fact-guides/fact-guides.test.tsx.",
+      "scope": "The answer after an age is chosen, and the label above each app’s answer about alerts. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "A named page changes or is taken down, or a recheck finds a line no longer matches it."
+    },
+    {
+      "id": "CLM-9904",
+      "wording": "These are the companies’ own rules.",
+      "lines": [
+        "Please don’t set up an account with an older birthday, because that can switch off the settings made for children.",
+        "Use it together.",
+        "If they’re curious, sign in to your own account and do the typing yourself, with your child beside you.",
+        "Leave out their name, school and photos.",
+        "Your account is set up for an adult, so it can show things that aren’t right for a child.",
+        "Try the question yourself first, and sign out afterwards.",
+        "Check what they already have.",
+        "Some apps have AI built in, such as Snapchat, Instagram and WhatsApp.",
+        "Snapchat and Instagram are for 13 and over, and so is WhatsApp unless you manage the account.",
+        "Ask your child to show you what they use.",
+        "If anything worries you, don’t delete it yet.",
+        "See who can help now.",
+        "Make new apps need your OK.",
+        "Follow our guide for an iPhone, an Android phone or an iPad or Fire tablet.",
+        "This won’t block AI websites, so check the web settings too.",
+        "In Google Family Link, choose your child, then Controls, then Google Chrome and Web.",
+        "Ask their school.",
+        "It may use an AI tool made for schools, with its own rules."
+      ],
+      "sources": ["features/ai-apps-compared/ui/compare.tsx"],
+      "surfaces": ["/library/x/ai-apps-compared"],
+      "kind": "boundary",
+      "evidence": "Emergency, child safety. Links to /emergency. Read on 22 December 2026: OpenAI, “Is ChatGPT safe for all ages?” (https://help.openai.com/en/articles/8313401-is-chatgpt-safe-for-all-ages); Google, “Chrome and your child’s Google Account” (https://support.google.com/families/answer/7087030?hl=en). The rest is our advice. Snapchat, Instagram and WhatsApp ages match our own guides to each app.",
+      "scope": "The under-13 answer, “What to do instead”. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "The page or this advice changes."
+    },
+    {
+      "id": "CLM-9905",
+      "wording": "We read the map saved in this browser.",
+      "lines": [
+        "The apps on your household map come first.",
+        "This page doesn’t send it anywhere."
+      ],
+      "sources": ["features/ai-apps-compared/ui/compare.tsx", "features/monitoring-apps/ui/guide.tsx"],
+      "surfaces": ["/library/x/ai-apps-compared", "/library/x/monitoring-apps"],
+      "kind": "privacy",
+      "evidence": "features/_kit/family-map.ts reads the household map kept in this browser and never writes to it or sends it. Links that depend on it don't load early.",
+      "scope": "Shown only when the household map changes the order, the age or the set-up guides. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "The page starts to save or send what a parent enters or what the map holds."
+    },
+    {
+      "id": "CLM-9906",
+      "wording": "isn’t allowed at the age you chose.",
+      "lines": [
+        "For ages",
+        "and over.",
+        "Can you link to it?",
+        "Can you limit it?",
+        "How old is your child?",
+        "No app here shows a parent everything.",
+        "Asking your child to show you how they use it will usually tell you more."
+      ],
+      "sources": ["features/ai-apps-compared/ui/compare.tsx"],
+      "surfaces": ["/library/x/ai-apps-compared"],
+      "kind": "sources",
+      "evidence": "Labels and short introductions around the facts in features/ai-apps-compared/apps.ts.",
+      "scope": "Age question and app cards. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "A named page changes or is taken down, or a recheck finds a line no longer matches it."
+    },
+    {
+      "id": "CLM-9907",
+      "wording": "Common Sense Media, a US non-profit, rated",
+      "lines": [
+        "The page is dated",
+        "We found no Common Sense Media rating for",
+        "The risk ratings are Common Sense Media’s, not ours.",
+        "They come from its own tests.",
+        "It’s a US organisation, so what it tested may differ from the UK version, and an app may have changed since.",
+        "We show the date so you can judge how current each one is."
+      ],
+      "sources": ["features/ai-apps-compared/ui/compare.tsx"],
+      "surfaces": ["/library/x/ai-apps-compared"],
+      "kind": "sources",
+      "evidence": "Read on 22 December 2026: Common Sense Media, “AI risk assessments” (https://institute.commonsensemedia.org/risk-assessments). Each rating shows Common Sense Media's own level and date, and links to its page. The ratings are never ours.",
+      "scope": "App cards and “About the ratings”. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "A named page changes or is taken down, or a recheck finds a line no longer matches it."
+    },
+    {
+      "id": "CLM-9908",
+      "wording": "We couldn’t read Perplexity’s own terms when we checked, so we’ve left it out.",
+      "lines": [
+        "There are many other AI apps, including ones made to feel like a friend or partner.",
+        "Our guide to AI companions covers those."
+      ],
+      "sources": ["features/ai-apps-compared/ui/compare.tsx"],
+      "surfaces": ["/library/x/ai-apps-compared"],
+      "kind": "boundary",
+      "evidence": "Perplexity's terms page showed a bot check on 22 December 2026, so it was not read. The AI companions guide is content/guides/ai-companions.mdx.",
+      "scope": "“Not in this list”. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "The page or this advice changes."
+    },
+    {
+      "id": "CLM-9909",
+      "wording": "Ask your child which AI apps they use, and what for.",
+      "lines": [
+        "Many apps have AI built in, so ask about Snapchat, Instagram and school tools too.",
+        "Pick the one they use most and set up its controls together, using the link in its details.",
+        "Next: agree your family’s rules for AI."
+      ],
+      "sources": ["features/ai-apps-compared/ui/compare.tsx"],
+      "surfaces": ["/library/x/ai-apps-compared"],
+      "kind": "boundary",
+      "evidence": "Our advice. The link goes to content/guides/ai-chatbots.mdx.",
+      "scope": "“Three things to do this week”. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "The page or this advice changes."
+    },
+    {
+      "id": "CLM-9910",
+      "wording": "Agree what stays out of any AI chat: full names, addresses, school, photos and passwords.",
+      "sources": ["features/ai-apps-compared/ui/compare.tsx"],
+      "surfaces": ["/library/x/ai-apps-compared"],
+      "kind": "boundary",
+      "evidence": "Child safety. Our advice on what to leave out of a chat. It matches step 1 of content/guides/ai-chatbots.mdx.",
+      "scope": "“Three things to do this week”. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "The page or this advice changes."
+    },
+    {
+      "id": "CLM-9911",
+      "wording": "If a chat has worried you or your child,",
+      "lines": [
+        "If a chat has worried you or your child, see who can help now."
+      ],
+      "sources": ["features/ai-apps-compared/ui/compare.tsx"],
+      "surfaces": ["/library/x/ai-apps-compared"],
+      "kind": "boundary",
+      "evidence": "Emergency, child safety. Links to /emergency.",
+      "scope": "End of the guide. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "The page or this advice changes."
+    },
+    {
+      "id": "CLM-9912",
+      "wording": "Under-18s need a parent’s permission.",
+      "lines": [
+        "13 and over.",
+        "You or your teen can send the invitation.",
+        "Each teen can link to one parent.",
+        "Either of you can unlink, and you’re told if your teen does.",
+        "You can set quiet hours when ChatGPT won’t open, and turn off things like voice, memory and making images.",
+        "You can’t read your teen’s chats or see what they’re doing in the app.",
+        "OpenAI says it gives under-18s a teen version.",
+        "It goes by the age they gave, an age check, or its own estimate of their age.",
+        "Is ChatGPT safe for all ages?"
+      ],
+      "sources": ["features/ai-apps-compared/apps.ts"],
+      "surfaces": ["/library/x/ai-apps-compared"],
+      "kind": "sources",
+      "evidence": "Read on 22 December 2026: OpenAI, “Is ChatGPT safe for all ages?” (https://help.openai.com/en/articles/8313401-is-chatgpt-safe-for-all-ages); OpenAI, “Managing parental controls in ChatGPT” (https://help.openai.com/en/articles/12315553-managing-parental-controls-in-chatgpt); OpenAI, “ChatGPT for Teens” (https://help.openai.com/en/articles/20001421-chatgpt-for-teens).",
+      "scope": "ChatGPT card. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "A named page changes or is taken down, or a recheck finds a line no longer matches it."
+    },
+    {
+      "id": "CLM-9913",
+      "wording": "Yes, but don’t rely on it",
+      "lines": [
+        "OpenAI may tell you in a few serious situations, such as signs of serious self-harm.",
+        "It says this isn’t live monitoring and may not catch everything.",
+        "In tests published in October 2026, Common Sense Media got no alerts on newly linked accounts, even when testers talked openly about suicide.",
+        "Don’t rely on alerts alone."
+      ],
+      "sources": ["features/ai-apps-compared/apps.ts"],
+      "surfaces": ["/library/x/ai-apps-compared"],
+      "kind": "sources",
+      "evidence": "Child safety. Read on 22 December 2026: OpenAI, “Managing parental controls in ChatGPT” (https://help.openai.com/en/articles/12315553-managing-parental-controls-in-chatgpt); Common Sense Media, “ChatGPT for Teens risk assessment” (https://institute.commonsensemedia.org/risk-assessments/chatgpt-teens).",
+      "scope": "ChatGPT card, alerts. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "A named page changes or is taken down, or a recheck finds a line no longer matches it."
+    },
+    {
+      "id": "CLM-9914",
+      "wording": "13 and over, the youngest age to run your own Google Account in the UK.",
+      "lines": [
+        "In the UK, Gemini Apps aren’t available to a child’s account that you supervise with Family Link.",
+        "In some other countries, parents can switch Gemini on.",
+        "Supervising the account with Family Link keeps Gemini Apps off for that account.",
+        "We found no UK setting that allows some use.",
+        "The email Google sends when a child first uses Gemini applies where supervised accounts can use it, which isn’t the UK.",
+        "Google’s page about Gemini and Family Link"
+      ],
+      "sources": ["features/ai-apps-compared/apps.ts"],
+      "surfaces": ["/library/x/ai-apps-compared"],
+      "kind": "sources",
+      "evidence": "Read on 22 December 2026: Google, “Guide your child’s Gemini Apps experience” (https://support.google.com/families/answer/16109150?hl=en-GB); Google, “Age requirements on Google Accounts” (https://support.google.com/accounts/answer/1350409?hl=en-GB).",
+      "scope": "Gemini card. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "A named page changes or is taken down, or a recheck finds a line no longer matches it."
+    },
+    {
+      "id": "CLM-9915",
+      "wording": "Some of the Gemini website works without signing in, so an account setting may not cover it.",
+      "lines": [
+        "Google adds extra filters for under-18s who are signed in, and says they’re not perfect."
+      ],
+      "sources": ["features/ai-apps-compared/apps.ts"],
+      "surfaces": ["/library/x/ai-apps-compared"],
+      "kind": "sources",
+      "evidence": "Child safety. Read on 22 December 2026: Google, “What you need to use Gemini Apps” (https://support.google.com/gemini/answer/13278668?hl=en-GB); Google, “Guide your child’s Gemini Apps experience” (https://support.google.com/families/answer/16109150?hl=en-GB).",
+      "scope": "Gemini card, what the controls miss. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "A named page changes or is taken down, or a recheck finds a line no longer matches it."
+    },
+    {
+      "id": "CLM-9916",
+      "wording": "This works through a Microsoft family group, using Microsoft Family Safety.",
+      "lines": [
+        "Microsoft says you may be able to block Copilot, set time limits and choose features such as images, voice and AI companions, using Family Safety or the device’s own settings.",
+        "To block it fully, Microsoft says to block the Copilot app, block other browsers, and add copilot.microsoft.com to the blocked sites.",
+        "You repeat app blocks for each app, device and child.",
+        "For young people, Microsoft says Copilot doesn’t personalise answers from past chats or show personalised ads."
+      ],
+      "sources": ["features/ai-apps-compared/apps.ts"],
+      "surfaces": ["/library/x/ai-apps-compared"],
+      "kind": "sources",
+      "evidence": "Read on 22 December 2026: Microsoft, “Copilot for young people” (https://support.microsoft.com/en-gb/privacy/microsoft-copilot/young-people); Microsoft, “Block or unblock apps with Family Safety” (https://support.microsoft.com/en-gb/family-safety/block-or-unblock-apps-with-microsoft-family-safety).",
+      "scope": "Copilot card. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "A named page changes or is taken down, or a recheck finds a line no longer matches it."
+    },
+    {
+      "id": "CLM-9917",
+      "wording": "The pages we read don’t mention alerts, or seeing what your child talks to Copilot about.",
+      "sources": ["features/ai-apps-compared/apps.ts"],
+      "surfaces": ["/library/x/ai-apps-compared"],
+      "kind": "sources",
+      "evidence": "Child safety. Read on 22 December 2026: Microsoft, “Copilot for young people” (https://support.microsoft.com/en-gb/privacy/microsoft-copilot/young-people); Microsoft, “Block or unblock apps with Family Safety” (https://support.microsoft.com/en-gb/family-safety/block-or-unblock-apps-with-microsoft-family-safety).",
+      "scope": "Copilot card, alerts. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "A named page changes or is taken down, or a recheck finds a line no longer matches it."
+    },
+    {
+      "id": "CLM-9918",
+      "wording": "This works through supervision on Instagram, Facebook, Messenger or the Meta AI app.",
+      "lines": [
+        "You can see the topics your teen asked Meta AI about in the past seven days, not the conversations.",
+        "Supervision lets you set time limits and breaks.",
+        "On Instagram and in the Meta AI app, there’s also a stricter content setting that limits what Meta AI will talk about.",
+        "You need to have supervision set up with your teen first.",
+        "In January 2026, Meta said it was pausing teens’ access to its AI characters.",
+        "Meta’s guide to what parents can see",
+        "This came before the parent tools described here."
+      ],
+      "sources": ["features/ai-apps-compared/apps.ts"],
+      "surfaces": ["/library/x/ai-apps-compared"],
+      "kind": "sources",
+      "evidence": "Read on 22 December 2026: Meta, “Meta AI terms” (https://www.facebook.com/legal/ai-terms); Meta, “What parents can see about Meta AI” (https://about.fb.com/news/2026/04/helping-parents-understand-conversations-their-teens-are-having-with-ai/); Meta, “Meta’s approach to teens and AI” (https://about.fb.com/news/2025/10/teen-ai-safety-approach/).",
+      "scope": "Meta AI card. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "A named page changes or is taken down, or a recheck finds a line no longer matches it."
+    },
+    {
+      "id": "CLM-9919",
+      "wording": "You’re told if a chat on Instagram suggests a risk of suicide or self-harm.",
+      "lines": [
+        "Yes, on Instagram",
+        "In October 2026, Meta said it was rolling this out on Facebook and Messenger too, so you may not have it yet.",
+        "Meta says a person checks each one first.",
+        "The page doesn’t mention alerts for chats in the Meta AI app.",
+        "These pages don’t mention Meta AI inside WhatsApp, so don’t assume the tools work there."
+      ],
+      "sources": ["features/ai-apps-compared/apps.ts"],
+      "surfaces": ["/library/x/ai-apps-compared"],
+      "kind": "sources",
+      "evidence": "Child safety. Read on 22 December 2026: Meta, “Alerts to parents about distress” (https://about.fb.com/news/2026/07/keeping-parents-informed-teens-distress-conversations-meta-ai/); Meta, “What parents can see about Meta AI” (https://about.fb.com/news/2026/04/helping-parents-understand-conversations-their-teens-are-having-with-ai/).",
+      "scope": "Meta AI card, alerts and WhatsApp. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "A named page changes or is taken down, or a recheck finds a line no longer matches it."
+    },
+    {
+      "id": "CLM-9920",
+      "wording": "13 and over, the same as Snapchat.",
+      "lines": [
+        "This works through Family Centre in Snapchat.",
+        "You can switch My AI off in Family Centre.",
+        "It then won’t reply to your teen.",
+        "It’s all or nothing.",
+        "We found no time limit or topic setting for My AI.",
+        "Snapchat’s steps for turning off My AI",
+        "This is more than two years old.",
+        "Limit my teen’s access to My AI"
+      ],
+      "sources": ["features/ai-apps-compared/apps.ts"],
+      "surfaces": ["/library/x/ai-apps-compared"],
+      "kind": "sources",
+      "evidence": "Read on 22 December 2026: Snap, “Snap terms of service” (https://www.snap.com/terms?lang=en-GB); Snap, “Limit my teen’s access to My AI” (https://help.snapchat.com/hc/en-gb/articles/22628526282772-How-do-I-limit-my-teen-s-access-to-My-AI).",
+      "scope": "My AI card. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "A named page changes or is taken down, or a recheck finds a line no longer matches it."
+    },
+    {
+      "id": "CLM-9921",
+      "wording": "The pages we read don’t mention alerts about My AI chats.",
+      "sources": ["features/ai-apps-compared/apps.ts"],
+      "surfaces": ["/library/x/ai-apps-compared"],
+      "kind": "sources",
+      "evidence": "Child safety. Read on 22 December 2026: Snap, “Limit my teen’s access to My AI” (https://help.snapchat.com/hc/en-gb/articles/22628526282772-How-do-I-limit-my-teen-s-access-to-My-AI).",
+      "scope": "My AI card, alerts. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "A named page changes or is taken down, or a recheck finds a line no longer matches it."
+    },
+    {
+      "id": "CLM-9922",
+      "wording": "16 and over in the UK.",
+      "lines": [
+        "Your teen has to invite you.",
+        "You then see how long they spend in the app, not their messages.",
+        "Parental Insights doesn’t let you set limits.",
+        "Either of you can end the link.",
+        "This came before the change for under-18s."
+      ],
+      "sources": ["features/ai-apps-compared/apps.ts"],
+      "surfaces": ["/library/x/ai-apps-compared"],
+      "kind": "sources",
+      "evidence": "Read on 22 December 2026: Character.AI, “Character.AI terms of service” (https://character.ai/tos); Character.AI, “Parental Insights questions” (https://support.character.ai/hc/en-us/articles/53815551510939-Parental-Insights-FAQ); Character.AI, “Changes for under-18s” (https://blog.character.ai/an-update-on-changes-to-our-under-18-experience/).",
+      "scope": "Character.AI card. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "A named page changes or is taken down, or a recheck finds a line no longer matches it."
+    },
+    {
+      "id": "CLM-9923",
+      "wording": "You get a weekly summary of time spent.",
+      "lines": [
+        "The page we read doesn’t mention alerts about chats.",
+        "The company has been removing open-ended chat for under-18s.",
+        "It began in the US and said other countries would follow.",
+        "We couldn’t confirm where the UK has got to."
+      ],
+      "sources": ["features/ai-apps-compared/apps.ts"],
+      "surfaces": ["/library/x/ai-apps-compared"],
+      "kind": "sources",
+      "evidence": "Child safety. Read on 22 December 2026: Character.AI, “Parental Insights questions” (https://support.character.ai/hc/en-us/articles/53815551510939-Parental-Insights-FAQ); Character.AI, “Changes for under-18s” (https://blog.character.ai/an-update-on-changes-to-our-under-18-experience/).",
+      "scope": "Character.AI card, alerts and open-ended chat. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "A named page changes or is taken down, or a recheck finds a line no longer matches it."
+    },
+    {
+      "id": "CLM-9924",
+      "wording": "Ages 13 to 17 need a parent’s permission.",
+      "lines": [
+        "13 and over.",
+        "The terms and questions we read don’t describe a linked parent account."
+      ],
+      "sources": ["features/ai-apps-compared/apps.ts"],
+      "surfaces": ["/library/x/ai-apps-compared"],
+      "kind": "sources",
+      "evidence": "Read on 22 December 2026: SpaceXSI, “Grok terms of service” (https://spacexsi.com/legal/terms-of-service); SpaceXSI, “Grok questions” (https://spacexsi.com/legal/faq).",
+      "scope": "Grok card. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "A named page changes or is taken down, or a recheck finds a line no longer matches it."
+    },
+    {
+      "id": "CLM-9925",
+      "wording": "Internet Matters describes a Kids Mode in Grok’s settings that you can lock with a PIN.",
+      "lines": [
+        "The company pages we read don’t mention it, so check it’s there.",
+        "When Common Sense Media tested it for its January 2026 review, harmful answers still got through with it on.",
+        "The pages we read don’t mention alerts.",
+        "The company’s terms say that if someone picks certain features or types suggestive or coarse language, Grok’s replies may include coarse language, crude humour, sexual situations or violence."
+      ],
+      "sources": ["features/ai-apps-compared/apps.ts"],
+      "surfaces": ["/library/x/ai-apps-compared"],
+      "kind": "sources",
+      "evidence": "Child safety. Read on 22 December 2026: SpaceXSI, “Grok terms of service” (https://spacexsi.com/legal/terms-of-service); SpaceXSI, “Grok questions” (https://spacexsi.com/legal/faq); Internet Matters, “Grok parental controls” (https://www.internetmatters.org/parental-controls/entertainment-search-engines/grok/); Common Sense Media, “Grok risk assessment” (https://institute.commonsensemedia.org/risk-assessments/grok).",
+      "scope": "Grok card, Kids Mode, alerts and harmful content. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "A named page changes or is taken down, or a recheck finds a line no longer matches it."
+    },
+    {
+      "id": "CLM-9926",
+      "wording": "It’s for adults, and the page we read describes no accounts for under-18s.",
+      "lines": [
+        "18 and over only.",
+        "We found no setting for parents.",
+        "You could use your device’s own app limits.",
+        "If your child has an account, they’re under the age the company allows.",
+        "It was assessed as an assistant for adults."
+      ],
+      "sources": ["features/ai-apps-compared/apps.ts"],
+      "surfaces": ["/library/x/ai-apps-compared"],
+      "kind": "sources",
+      "evidence": "Read on 22 December 2026: Anthropic, “Minimum age for Claude” (https://support.claude.com/en/articles/13117299-minimum-age-requirement-access-restriction).",
+      "scope": "Claude card. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "A named page changes or is taken down, or a recheck finds a line no longer matches it."
+    },
+    {
+      "id": "CLM-9927",
+      "wording": "The page we read doesn’t mention alerts to parents.",
+      "sources": ["features/ai-apps-compared/apps.ts"],
+      "surfaces": ["/library/x/ai-apps-compared"],
+      "kind": "sources",
+      "evidence": "Child safety. Read on 22 December 2026: Anthropic, “Minimum age for Claude” (https://support.claude.com/en/articles/13117299-minimum-age-requirement-access-restriction).",
+      "scope": "Claude card, alerts. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "A named page changes or is taken down, or a recheck finds a line no longer matches it."
+    },
+    {
+      "id": "CLM-9928",
+      "wording": "Clean up what’s public about your family",
+      "lines": [
+        "Search for what strangers can find about your family, then ask for it to be taken down using ready-made messages.",
+        "You do the searching and the sending.",
+        "KeepWise never contacts anyone for you."
+      ],
+      "sources": ["features/clean-up-whats-public/manifest.ts"],
+      "surfaces": ["/library/x/clean-up-whats-public"],
+      "kind": "boundary",
+      "evidence": "The page holds searches and ready-made messages. It has no way to send anything. See tests/fact-guides/fact-guides.test.tsx.",
+      "scope": "Title, opening line and Limits panel. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "The page or this advice changes."
+    },
+    {
+      "id": "CLM-9929",
+      "wording": "We can’t see what you find, and we can’t promise that anyone will remove it.",
+      "lines": [
+        "This is general information for UK families, not legal advice."
+      ],
+      "sources": ["features/clean-up-whats-public/manifest.ts"],
+      "surfaces": ["/library/x/clean-up-whats-public"],
+      "kind": "boundary",
+      "evidence": "The page keeps nothing the parent finds, and each site decides for itself. Not legal advice.",
+      "scope": "Limits panel. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "The page or this advice changes."
+    },
+    {
+      "id": "CLM-9930",
+      "wording": "There’s nowhere here to type a name or anything you find.",
+      "lines": [
+        "Your ticks and date aren’t sent or saved, and they clear when you leave this page."
+      ],
+      "sources": ["features/clean-up-whats-public/ui/steps.tsx"],
+      "surfaces": ["/library/x/clean-up-whats-public"],
+      "kind": "privacy",
+      "evidence": "Ticks and the date are held in the open page only (React state in features/clean-up-whats-public/ui/steps.tsx). There is no free-text box, and nothing is saved or sent.",
+      "scope": "First box on the page. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "The page starts to save or send what a parent enters or what the map holds."
+    },
+    {
+      "id": "CLM-9931",
+      "wording": "Is it a nude or sexual picture or video, or is someone threatening you or your child?",
+      "lines": [
+        "Don’t search for it.",
+        "See who can help now."
+      ],
+      "sources": ["features/clean-up-whats-public/ui/steps.tsx"],
+      "surfaces": ["/library/x/clean-up-whats-public"],
+      "kind": "boundary",
+      "evidence": "Emergency, child safety. Links to /emergency. The box ends “Never screenshot, save or forward a nude or sexual image or video of anyone under 18, even as evidence.” That sentence also shows on /first-hour, which is already open, so it can't be pending here.",
+      "scope": "First red box. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "The page or this advice changes."
+    },
+    {
+      "id": "CLM-9932",
+      "wording": "Are you keeping your address or whereabouts from someone who has hurt or frightened you?",
+      "lines": [
+        "Otherwise, get advice before you ask anyone to remove anything.",
+        "A request can show them you’ve been looking, and a reply could give away your details.",
+        "If they may be able to see this device or your accounts, use a different one.",
+        "Domestic abuse: how to get help lists helplines for England, Scotland and Northern Ireland.",
+        "In Wales, use the Live Fear Free helpline’s own page instead."
+      ],
+      "sources": ["features/clean-up-whats-public/ui/steps.tsx"],
+      "surfaces": ["/library/x/clean-up-whats-public"],
+      "kind": "boundary",
+      "evidence": "Emergency, child safety. Read on 22 December 2026: GOV.UK, “Domestic abuse: how to get help” (https://www.gov.uk/guidance/domestic-abuse-how-to-get-help); Welsh Government, “Live Fear Free helpline” (https://www.gov.wales/live-fear-free/contact-live-fear-free). Wales has its own link because the GOV.UK page showed the wrong Wales number that day. The box also says “In immediate danger, call 999.” That sentence is already on open pages such as /terms, so it can't be pending here.",
+      "scope": "Second red box, for a parent hiding from someone. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "The page or this advice changes."
+    },
+    {
+      "id": "CLM-9933",
+      "wording": "Use a private window, so the searches aren’t kept in this device’s history.",
+      "lines": [
+        "The search engine still gets what you type, so don’t put your child’s full name, school and address in the same search.",
+        "These ticks clear when you leave this page.",
+        "If you’ll be coming back to it, print it or write down where you got to.",
+        "Keep that somewhere private.",
+        "If someone you’re worried about could find it, don’t print it."
+      ],
+      "sources": ["features/clean-up-whats-public/ui/steps.tsx"],
+      "surfaces": ["/library/x/clean-up-whats-public"],
+      "kind": "boundary",
+      "evidence": "Child safety. Our advice on private searching and keeping notes away from someone who might look.",
+      "scope": "Step 1. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "The page or this advice changes."
+    },
+    {
+      "id": "CLM-9934",
+      "wording": "Their first name and surname, inside quotation marks",
+      "lines": [
+        "Their name and your town",
+        "Their name and a club, team or school",
+        "Any username they use for games or social media",
+        "Your own phone number, then your own email address",
+        "Your house number, street and postcode",
+        "Your own social media, looked at while signed out"
+      ],
+      "sources": ["features/clean-up-whats-public/routes.ts"],
+      "surfaces": ["/library/x/clean-up-whats-public"],
+      "kind": "boundary",
+      "evidence": "Our list of searches to try, with made-up examples.",
+      "scope": "Step 1, the list to tick. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "The page or this advice changes."
+    },
+    {
+      "id": "CLM-9935",
+      "wording": "Look at the pictures tab as well as the main results.",
+      "lines": [
+        "Don’t upload a photo of your child to a picture search or face search site, because that hands them another copy.",
+        "If your child is old enough, do this with them.",
+        "It’s their information, and they’ll know which usernames to try."
+      ],
+      "sources": ["features/clean-up-whats-public/ui/steps.tsx"],
+      "surfaces": ["/library/x/clean-up-whats-public"],
+      "kind": "boundary",
+      "evidence": "Child safety. Our advice. A picture search site receives the photo that is uploaded.",
+      "scope": "Step 1, after the list. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "The page or this advice changes."
+    },
+    {
+      "id": "CLM-9936",
+      "wording": "What would you like taken down?",
+      "lines": [
+        "The steps are",
+        "Found nothing you mind?",
+        "Then you’re done.",
+        "Look again in six months or so."
+      ],
+      "sources": ["features/clean-up-whats-public/ui/steps.tsx"],
+      "surfaces": ["/library/x/clean-up-whats-public"],
+      "kind": "boundary",
+      "evidence": "Labels and the message shown when nothing is ticked.",
+      "scope": "Step 2. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "The page or this advice changes."
+    },
+    {
+      "id": "CLM-9937",
+      "wording": "A photo or details on a school or club’s page",
+      "lines": [
+        "Send the message below to the school office, or the person who runs the club’s page.",
+        "Ask to see your photo choices, and change them if they’re out of date.",
+        "If the school relied on your consent, you can withdraw it at any time.",
+        "Once it’s gone, ask Google to refresh the old result.",
+        "A school may still be able to use some photos, for example on an ID card.",
+        "It should explain why."
+      ],
+      "sources": ["features/clean-up-whats-public/routes.ts"],
+      "surfaces": ["/library/x/clean-up-whats-public"],
+      "kind": "sources",
+      "evidence": "Read on 22 December 2026: Department for Education, “Photos and videos in schools” (https://www.gov.uk/guidance/data-protection-in-schools/taking-and-using-photos-and-videos-and-using-cctv-in-schools); Information Commissioner’s Office, “Photos in schools” (https://ico.org.uk/for-the-public/schools/photos/); Google, “Refresh old Google results” (https://support.google.com/websearch/answer/6349986?hl=en-GB).",
+      "scope": "Steps for a school or club's page. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "A named page changes or is taken down, or a recheck finds a line no longer matches it."
+    },
+    {
+      "id": "CLM-9938",
+      "wording": "There's a photo or video of my child, [first name, class or group], at [web address, or where you saw it].",
+      "lines": [
+        "Hello,",
+        "Please take it down and tell me when that's done.",
+        "I'd also like to change our photo choices, so that you don't use pictures of [first name] on [your website / social media / printed material] from now on.",
+        "If you need to keep using any picture, please tell me which one and why."
+      ],
+      "sources": ["features/clean-up-whats-public/routes.ts"],
+      "surfaces": ["/library/x/clean-up-whats-public"],
+      "kind": "boundary",
+      "evidence": "Our ready-made message. The parent fills in the square brackets and sends it. Read on 22 December 2026: Department for Education, “Photos and videos in schools” (https://www.gov.uk/guidance/data-protection-in-schools/taking-and-using-photos-and-videos-and-using-cctv-in-schools).",
+      "scope": "Message to a school or club. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "The page or this advice changes."
+    },
+    {
+      "id": "CLM-9939",
+      "wording": "It’s usually the quickest way, and most people don’t mind.",
+      "lines": [
+        "Ask them first.",
+        "Ask them to check who can see their other posts too.",
+        "If the account is private and it’s a personal post, data protection law probably doesn’t apply.",
+        "You’re relying on a friendly yes.",
+        "If the post is public, the law may apply.",
+        "The ICO suggests asking the person, allowing a month, then complaining to it, though it may do no more than contact them."
+      ],
+      "sources": ["features/clean-up-whats-public/routes.ts"],
+      "surfaces": ["/library/x/clean-up-whats-public"],
+      "kind": "sources",
+      "evidence": "Read on 22 December 2026: Information Commissioner’s Office, “Photos in schools” (https://ico.org.uk/for-the-public/schools/photos/).",
+      "scope": "Steps for a relative or friend's photo. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "A named page changes or is taken down, or a recheck finds a line no longer matches it."
+    },
+    {
+      "id": "CLM-9940",
+      "wording": "We're trying to keep pictures of [child's first name] off public pages, so would you mind taking it down?",
+      "lines": [
+        "Hi [name], lovely photo!",
+        "I'd love a copy for us to keep.",
+        "Next time, could you check with us first?",
+        "Thanks so much x"
+      ],
+      "sources": ["features/clean-up-whats-public/routes.ts"],
+      "surfaces": ["/library/x/clean-up-whats-public"],
+      "kind": "boundary",
+      "evidence": "Our ready-made message. The parent fills in the square brackets and sends it.",
+      "scope": "Message to family or a friend. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "The page or this advice changes."
+    },
+    {
+      "id": "CLM-9941",
+      "wording": "A post by someone you can’t ask, or who said no",
+      "lines": [
+        "Facebook has a page for photos of your child.",
+        "If they’re 13 or over, they may need to report it themselves.",
+        "Instagram’s tips for parents explain how to report an image of your child.",
+        "YouTube takes privacy complaints about videos.",
+        "TikTok has a privacy report form.",
+        "Each app decides by its own rules, and your child usually has to be recognisable in the picture.",
+        "Ask Facebook to remove a photo of your child"
+      ],
+      "sources": ["features/clean-up-whats-public/routes.ts"],
+      "surfaces": ["/library/x/clean-up-whats-public"],
+      "kind": "sources",
+      "evidence": "Read on 22 December 2026: Meta, “Ask Facebook to remove a photo of your child” (https://www.facebook.com/help/428478523862899); Meta, “Instagram’s tips for parents” (https://help.instagram.com/154475974694511); Google, “YouTube privacy complaints” (https://support.google.com/youtube/answer/142443?hl=en-GB); TikTok, “TikTok privacy report” (https://www.tiktok.com/legal/report/privacy).",
+      "scope": "Steps for a post on a social media app. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "A named page changes or is taken down, or a recheck finds a line no longer matches it."
+    },
+    {
+      "id": "CLM-9942",
+      "wording": "On 192.com, fill in the removal form for yourself or your immediate family.",
+      "lines": [
+        "Use a separate form for each address, and click the link it emails you.",
+        "Opt out of the open register, which anyone can buy.",
+        "You’ll stay on the full register, and it won’t affect your right to vote.",
+        "For any other site, look for its own removal page.",
+        "If there isn’t one, send the request below.",
+        "Ask Google to remove results that show your address, phone number or email.",
+        "Opting out doesn’t remove copies that companies already have.",
+        "In Northern Ireland, the open register is called the edited register, and the Electoral Office for Northern Ireland runs it."
+      ],
+      "sources": ["features/clean-up-whats-public/routes.ts"],
+      "surfaces": ["/library/x/clean-up-whats-public"],
+      "kind": "sources",
+      "evidence": "Read on 22 December 2026: 192.com, “192.com removal form” (https://www.192.com/c01/new-request/); GOV.UK, “Opt out of the open register” (https://www.gov.uk/electoral-register/opt-out-of-the-open-register); Google, “Remove personal details from Google” (https://support.google.com/websearch/answer/9673730?hl=en-GB).",
+      "scope": "Steps for an address or phone number. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "A named page changes or is taken down, or a recheck finds a line no longer matches it."
+    },
+    {
+      "id": "CLM-9943",
+      "wording": "If being on the register could put you at risk, you may be able to register anonymously instead.",
+      "lines": [
+        "Your name and address then stay off both versions.",
+        "You’ll need to send evidence, and Northern Ireland has its own process."
+      ],
+      "sources": ["features/clean-up-whats-public/routes.ts"],
+      "surfaces": ["/library/x/clean-up-whats-public"],
+      "kind": "sources",
+      "evidence": "Child safety. Read on 22 December 2026: GOV.UK, “Register to vote anonymously” (https://www.gov.uk/government/publications/register-to-vote-anonymously-paper-form).",
+      "scope": "Steps for an address, when being listed is a risk. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "A named page changes or is taken down, or a recheck finds a line no longer matches it."
+    },
+    {
+      "id": "CLM-9944",
+      "wording": "If you can still sign in, delete the account from its own settings.",
+      "lines": [
+        "Save anything you want to keep first.",
+        "If you can’t get in, send the company the request below.",
+        "Leave out passwords.",
+        "The company may ask for proof of who you are, so send only what it needs.",
+        "A company can refuse in some cases, but it has to tell you why."
+      ],
+      "sources": ["features/clean-up-whats-public/routes.ts"],
+      "surfaces": ["/library/x/clean-up-whats-public"],
+      "kind": "sources",
+      "evidence": "Read on 22 December 2026: Information Commissioner’s Office, “Your right to get your data deleted” (https://ico.org.uk/for-the-public/your-right-to-get-your-data-deleted/).",
+      "scope": "Steps for an old account. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "A named page changes or is taken down, or a recheck finds a line no longer matches it."
+    },
+    {
+      "id": "CLM-9945",
+      "wording": "Please delete the personal information you hold about [me / my child, first name].",
+      "lines": [
+        "Hello,",
+        "You can find it at [web address or account username].",
+        "I'm asking under the right to erasure in UK data protection law.",
+        "[For a child: I'm their parent, and I'm asking on their behalf because (they've asked me to / they're too young to do this themselves).]",
+        "Please reply within one calendar month to say what you've deleted.",
+        "If you're refusing any part of this, please tell me why."
+      ],
+      "sources": ["features/clean-up-whats-public/routes.ts"],
+      "surfaces": ["/library/x/clean-up-whats-public"],
+      "kind": "boundary",
+      "evidence": "Our ready-made request. Read on 22 December 2026: Information Commissioner’s Office, “Your right to get your data deleted” (https://ico.org.uk/for-the-public/your-right-to-get-your-data-deleted/); Information Commissioner’s Office, “What rights children have” (https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/children-and-the-uk-gdpr/what-data-protection-rights-do-children-have/).",
+      "scope": "Request to a website or company. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "The page or this advice changes."
+    },
+    {
+      "id": "CLM-9946",
+      "wording": "Ask the website to remove it first.",
+      "lines": [
+        "Search engines only hide a result.",
+        "The page itself stays up.",
+        "For a picture of someone under 18, use Google’s form.",
+        "A child, parent or relative can ask.",
+        "It needs the address of the picture itself, not the page it’s on.",
+        "Adults can use Google’s “Results about you” to look for their own contact details, where it’s available.",
+        "Bing has its own form.",
+        "A parent can fill it in for a child.",
+        "It asks for full names and proof, and covers searches for a name.",
+        "If the page has already gone, ask Google to refresh the result.",
+        "Old copies can stay on the Internet Archive, which takes requests by email.",
+        "Search engines can say no, for example if a page is news or of public interest.",
+        "Ask the Internet Archive to remove a page"
+      ],
+      "sources": ["features/clean-up-whats-public/routes.ts"],
+      "surfaces": ["/library/x/clean-up-whats-public"],
+      "kind": "sources",
+      "evidence": "Read on 22 December 2026: Google, “Remove pictures of under-18s from Google” (https://support.google.com/websearch/answer/10949130?hl=en-GB); Google, “Results about you” (https://support.google.com/websearch/answer/12719076?hl=en-GB); Microsoft, “Ask Bing to block results in Europe” (https://www.bing.com/webmaster/tools/eu-privacy-request); Google, “Refresh old Google results” (https://support.google.com/websearch/answer/6349986?hl=en-GB); Internet Archive, “Ask the Internet Archive to remove a page” (https://help.archive.org/help/how-do-i-request-to-remove-something-from-archive-org/).",
+      "scope": "Steps for search results. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "A named page changes or is taken down, or a recheck finds a line no longer matches it."
+    },
+    {
+      "id": "CLM-9947",
+      "wording": "Fill in the parts in square brackets before you send it.",
+      "lines": [
+        "Copied.",
+        "Your browser didn’t allow copying, so we’ve selected the text for you to copy."
+      ],
+      "sources": ["features/clean-up-whats-public/ui/steps.tsx"],
+      "surfaces": ["/library/x/clean-up-whats-public"],
+      "kind": "boundary",
+      "evidence": "Shown after pressing “Copy this message”, when copying works and when it doesn't.",
+      "scope": "Under each ready-made message. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "The page or this advice changes."
+    },
+    {
+      "id": "CLM-9948",
+      "wording": "These rights belong to your child, even when you’re the one asking.",
+      "lines": [
+        "Whose choice is it?",
+        "You can ask for them if they’re too young to understand, if they want you to, or if it’s clearly best for them.",
+        "In Scotland, a child aged 12 or over is usually thought old enough to decide for themselves.",
+        "In England, Wales and Northern Ireland, there’s no set age.",
+        "It depends on how much your child understands.",
+        "Whatever their age, talk to them first."
+      ],
+      "sources": ["features/clean-up-whats-public/ui/steps.tsx"],
+      "surfaces": ["/library/x/clean-up-whats-public"],
+      "kind": "sources",
+      "evidence": "Read on 22 December 2026: Information Commissioner’s Office, “What rights children have” (https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/children-and-the-uk-gdpr/what-data-protection-rights-do-children-have/); Information Commissioner’s Office, “Your right to get your data deleted” (https://ico.org.uk/for-the-public/your-right-to-get-your-data-deleted/).",
+      "scope": "“Whose choice is it?”. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "A named page changes or is taken down, or a recheck finds a line no longer matches it."
+    },
+    {
+      "id": "CLM-9949",
+      "wording": "Set your own accounts to friends only, and check old profile and cover photos.",
+      "lines": [
+        "Those are often public.",
+        "Tell the school and clubs your photo choices at the start of each year.",
+        "Ask your child before you post about them."
+      ],
+      "sources": ["features/clean-up-whats-public/ui/steps.tsx"],
+      "surfaces": ["/library/x/clean-up-whats-public"],
+      "kind": "boundary",
+      "evidence": "Our advice.",
+      "scope": "Step 3. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "The page or this advice changes."
+    },
+    {
+      "id": "CLM-9950",
+      "wording": "If you asked a company to delete information, it normally has one calendar month to answer.",
+      "lines": [
+        "It can take up to two more months if the request is complicated, but it has to tell you.",
+        "If it asks for proof of who you are, the month starts once it has that.",
+        "If a company still doesn’t answer, or you disagree with its reason, you can complain to it.",
+        "After that, you can complain to the Information Commissioner’s Office for free."
+      ],
+      "sources": ["features/clean-up-whats-public/ui/steps.tsx"],
+      "surfaces": ["/library/x/clean-up-whats-public"],
+      "kind": "sources",
+      "evidence": "Read on 22 December 2026: Information Commissioner’s Office, “Your right to get your data deleted” (https://ico.org.uk/for-the-public/your-right-to-get-your-data-deleted/).",
+      "scope": "Step 4, how long an answer takes. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "A named page changes or is taken down, or a recheck finds a line no longer matches it."
+    },
+    {
+      "id": "CLM-9951",
+      "wording": "I wrote to you on [date] asking you to delete personal information about [me / my child, first name].",
+      "lines": [
+        "Hello,",
+        "You can find it at [web address or account username].",
+        "I haven't had an answer.",
+        "Please reply within 14 days.",
+        "If I don't hear from you, I may complain to the Information Commissioner's Office."
+      ],
+      "sources": ["features/clean-up-whats-public/routes.ts"],
+      "surfaces": ["/library/x/clean-up-whats-public"],
+      "kind": "boundary",
+      "evidence": "Our ready-made reminder. Read on 22 December 2026: Information Commissioner’s Office, “Your right to get your data deleted” (https://ico.org.uk/for-the-public/your-right-to-get-your-data-deleted/). The 14 days is our suggestion, not a legal limit.",
+      "scope": "Message to send if nobody answers. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "The page or this advice changes."
+    },
+    {
+      "id": "CLM-9952",
+      "wording": "Write down the web address, who you asked and the date.",
+      "lines": [
+        "Keep it somewhere private.",
+        "If someone you’re worried about can see your calendar, keep the date somewhere private instead."
+      ],
+      "sources": ["features/clean-up-whats-public/ui/steps.tsx"],
+      "surfaces": ["/library/x/clean-up-whats-public"],
+      "kind": "boundary",
+      "evidence": "Child safety. Our advice for anyone who might be watched, on keeping the note and the date private.",
+      "scope": "Step 4 and the last step. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "The page or this advice changes."
+    },
+    {
+      "id": "CLM-9953",
+      "wording": "If you asked a company to delete something, put in the date you sent it and add the reminder to your calendar before you leave.",
+      "lines": [
+        "This page won’t remember it.",
+        "Set an alert on it if you want one.",
+        "When did you send your request?",
+        "They should answer by about"
+      ],
+      "sources": ["features/clean-up-whats-public/ui/steps.tsx"],
+      "surfaces": ["/library/x/clean-up-whats-public"],
+      "kind": "boundary",
+      "evidence": "The date is one calendar month after the day entered (oneMonthAfter in routes.ts). The page saves nothing, and the calendar file is made on the device.",
+      "scope": "Last step, the calendar reminder. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "The page or this advice changes."
+    },
+    {
+      "id": "CLM-9954",
+      "wording": "Find out what each app can show you, what it misses, and whether it works in the UK, before you pay for one.",
+      "lines": [
+        "We don’t earn anything from these companies, and the order isn’t a ranking."
+      ],
+      "sources": ["features/monitoring-apps/manifest.ts"],
+      "surfaces": ["/library/x/monitoring-apps"],
+      "kind": "boundary",
+      "evidence": "No money or free product was received from any company named. Tools are listed in a fixed order, except that ones matching the household map come first.",
+      "scope": "Opening line and Limits panel. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "The page or this advice changes."
+    },
+    {
+      "id": "CLM-9955",
+      "wording": "No app shows you everything, and none replaces your child being able to come to you.",
+      "lines": [
+        "The controls already on the phone are free, so start there.",
+        "These set-up guides match your household map:",
+        "Our guides show you how to set them up:",
+        "Next: set up the free controls on your child’s device."
+      ],
+      "sources": ["features/monitoring-apps/ui/guide.tsx"],
+      "surfaces": ["/library/x/monitoring-apps"],
+      "kind": "boundary",
+      "evidence": "The free controls are Apple Screen Time, Google Family Link and Microsoft Family Safety. The links go to our own set-up guides in content/guides.",
+      "scope": "Opening and last line. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "The page or this advice changes."
+    },
+    {
+      "id": "CLM-9956",
+      "wording": "What do you want help with?",
+      "lines": [
+        "Showing what each app does for:",
+        "Free controls for a device on your household map",
+        "Does it work in the UK?"
+      ],
+      "sources": ["features/monitoring-apps/ui/guide.tsx"],
+      "surfaces": ["/library/x/monitoring-apps"],
+      "kind": "boundary",
+      "evidence": "Labels around the facts in features/monitoring-apps/tools.ts.",
+      "scope": "Question and tool cards. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "The page or this advice changes."
+    },
+    {
+      "id": "CLM-9957",
+      "wording": "Reading a child’s messages also means reading their friends’ messages.",
+      "lines": [
+        "If you’re thinking about it, talk to your child first and say why you’re worried."
+      ],
+      "sources": ["features/monitoring-apps/ui/guide.tsx"],
+      "surfaces": ["/library/x/monitoring-apps"],
+      "kind": "boundary",
+      "evidence": "Child safety. Our advice, shown when a parent chooses “Read messages, or be warned about them”.",
+      "scope": "Under the answers about messages. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "The page or this advice changes."
+    },
+    {
+      "id": "CLM-9958",
+      "wording": "We suggest you never hide it.",
+      "lines": [
+        "Children who find out they’ve been watched in secret may stop telling you things.",
+        "Action for Children suggests telling your child what you check and why.",
+        "It says to look without their agreement only if you think they’re at risk of harm.",
+        "The UK’s data protection regulator says apps should make it obvious to a child when a parent is monitoring them.",
+        "“I’d like to put this on your phone.",
+        "Here’s what I’ll be able to see, and what I won’t.",
+        "Is there anything you’d want to stay private?",
+        "We’ll look at it again in three months.”"
+      ],
+      "sources": ["features/monitoring-apps/ui/guide.tsx"],
+      "surfaces": ["/library/x/monitoring-apps"],
+      "kind": "sources",
+      "evidence": "Child safety. Read on 22 December 2026: Action for Children, “Checking or tracking your child’s phone” (https://parents.actionforchildren.org.uk/home-family-life/technology/checking-tracking-your-childs-phone/); Information Commissioner’s Office, “Children’s code: parental controls” (https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/childrens-code-guidance-and-resources/age-appropriate-design-a-code-of-practice-for-online-services/11-parental-controls/). The words to say are our suggestion.",
+      "scope": "“Tell your child first”. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "A named page changes or is taken down, or a recheck finds a line no longer matches it."
+    },
+    {
+      "id": "CLM-9959",
+      "wording": "Start with the free controls already on the device.",
+      "lines": [
+        "Tell your child what’s switched on, in words they understand.",
+        "Choose the controls together.",
+        "Agree what you’ll look at, what stays private, and when you’ll loosen things.",
+        "Internet Matters says heavy monitoring rarely works at this age.",
+        "Agreeing a few rules, such as sharing location on nights out, is more realistic."
+      ],
+      "sources": ["features/monitoring-apps/tools.ts"],
+      "surfaces": ["/library/x/monitoring-apps"],
+      "kind": "sources",
+      "evidence": "Child safety. Read on 22 December 2026: Internet Matters, “Monitoring apps: a parent’s guide” (https://www.internetmatters.org/resources/monitoring-apps-for-kids-a-parents-guide/). The advice for under 13 is ours.",
+      "scope": "“What fits their age”. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "A named page changes or is taken down, or a recheck finds a line no longer matches it."
+    },
+    {
+      "id": "CLM-9960",
+      "wording": "Built in to iPhones, iPads and Macs",
+      "lines": [
+        "Set limits for apps and for time on the device.",
+        "Approve apps before they’re used.",
+        "Choose which websites they can open.",
+        "Through Find My.",
+        "Each person chooses whether to share, and can stop at any time.",
+        "It needs a Child Account in Family Sharing, and an Apple device for your child.",
+        "Yes.",
+        "Apple’s UK support pages cover it.",
+        "Parental controls on your child’s iPhone and iPad"
+      ],
+      "sources": ["features/monitoring-apps/tools.ts"],
+      "surfaces": ["/library/x/monitoring-apps"],
+      "kind": "sources",
+      "evidence": "Read on 22 December 2026: Apple, “Parental controls on your child’s iPhone and iPad” (https://support.apple.com/en-gb/105121); Apple, “Share your location with your family group” (https://support.apple.com/en-gb/105107).",
+      "scope": "Apple Screen Time card. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "A named page changes or is taken down, or a recheck finds a line no longer matches it."
+    },
+    {
+      "id": "CLM-9961",
+      "wording": "You choose who they can communicate with.",
+      "lines": [
+        "Communication Safety blurs nude pictures and videos and warns your child, but the pages we read don’t say you can read messages.",
+        "Communication Safety works in Messages, AirDrop, FaceTime and some other apps, not everywhere.",
+        "Communication Safety talks to your child directly, on their device.",
+        "Apple says it isn’t told what was found."
+      ],
+      "sources": ["features/monitoring-apps/tools.ts"],
+      "surfaces": ["/library/x/monitoring-apps"],
+      "kind": "sources",
+      "evidence": "Child safety. Read on 22 December 2026: Apple, “Communication Safety” (https://support.apple.com/en-gb/105069); Apple, “Parental controls on your child’s iPhone and iPad” (https://support.apple.com/en-gb/105121).",
+      "scope": "Apple Screen Time card, messages and nude pictures. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "A named page changes or is taken down, or a recheck finds a line no longer matches it."
+    },
+    {
+      "id": "CLM-9962",
+      "wording": "From Google, for Android phones, tablets and Chromebooks.",
+      "lines": [
+        "Fire tablets have Amazon’s own controls",
+        "On supervised devices.",
+        "Time limits don’t apply on an iPhone.",
+        "App controls don’t apply on an iPhone.",
+        "Filters for Chrome, Google Search and Google Play.",
+        "Chrome limits don’t apply on an iPhone.",
+        "For their Android device only.",
+        "Google says you can’t read emails or messages, or listen to calls.",
+        "You can manage who they call and text in some apps.",
+        "If you add it to an account your child already has, you can’t see their screen, past searches, Chrome history or YouTube watch history.",
+        "If your child uses an iPhone, most of the controls don’t reach it.",
+        "From 13, your child can ask to stop.",
+        "Until they’re 18, a parent has to approve that.",
+        "You’re both told when it stops.",
+        "Yes.",
+        "Google’s UK pages cover it."
+      ],
+      "sources": ["features/monitoring-apps/tools.ts"],
+      "surfaces": ["/library/x/monitoring-apps"],
+      "kind": "sources",
+      "evidence": "Read on 22 December 2026: Google, “Add and manage supervision” (https://support.google.com/families/answer/9055704?hl=en-GB); Google, “Family Link questions” (https://families.google/intl/en_uk/familylink/faq/).",
+      "scope": "Google Family Link card. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "A named page changes or is taken down, or a recheck finds a line no longer matches it."
+    },
+    {
+      "id": "CLM-9963",
+      "wording": "From Microsoft, for Windows, Xbox and Android",
+      "lines": [
+        "For connected Windows, Xbox and Android devices.",
+        "Phone limits only work on Android.",
+        "You repeat the steps for each app, each device and each child.",
+        "Works in Microsoft Edge.",
+        "Other browsers need blocking separately.",
+        "The UK set-up page we read doesn’t mention location.",
+        "The pages we read cover apps, websites, searches and time, not messages.",
+        "Website and search reports only come from Microsoft Edge, and only while your child is signed in.",
+        "Activity in other browsers isn’t reported.",
+        "Your child joins your family group with their own Microsoft account.",
+        "Yes.",
+        "Microsoft’s UK support pages cover it."
+      ],
+      "sources": ["features/monitoring-apps/tools.ts"],
+      "surfaces": ["/library/x/monitoring-apps"],
+      "kind": "sources",
+      "evidence": "Read on 22 December 2026: Microsoft, “Set up Family Safety” (https://support.microsoft.com/en-gb/family-safety/set-up-microsoft-family-safety); Microsoft, “Set screen time limits” (https://support.microsoft.com/en-gb/family-safety/set-screen-time-limits-across-devices); Microsoft, “Block or unblock apps” (https://support.microsoft.com/en-gb/family-safety/block-or-unblock-apps-with-microsoft-family-safety); Microsoft, “Activity reporting” (https://support.microsoft.com/en-gb/family-safety/view-device-and-app-use-with-family-safety-activity-reporting).",
+      "scope": "Microsoft Family Safety card. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "A named page changes or is taken down, or a recheck finds a line no longer matches it."
+    },
+    {
+      "id": "CLM-9964",
+      "wording": "A separate app, with free and paid plans",
+      "lines": [
+        "Daily limits and set times without screens.",
+        "Block apps or limit time in them.",
+        "Filter and block websites.",
+        "See where your child’s phone is.",
+        "Seeing texts on an iPhone needs a Windows or Mac computer as well.",
+        "On an iPhone, internet traffic goes through Qustodio’s servers.",
+        "Some networks won’t allow that, and the timeline can show activity your child didn’t start.",
+        "Your child can see their time left.",
+        "They usually see a message if something is blocked.",
+        "It can be hidden on a computer but not on a phone or tablet, and Qustodio suggests sitting down together to agree the rules.",
+        "We didn’t find a page that says so outright.",
+        "Check with Qustodio before you pay.",
+        "Can I read my child’s messages?"
+      ],
+      "sources": ["features/monitoring-apps/tools.ts"],
+      "surfaces": ["/library/x/monitoring-apps"],
+      "kind": "sources",
+      "evidence": "Read on 22 December 2026: Qustodio, “Features” (https://www.qustodio.com/en/features/); Qustodio, “Questions about iPhone and iPad” (https://help.qustodio.com/hc/en-us/articles/360005220738); Qustodio, “What your child can see” (https://help.qustodio.com/hc/en-us/articles/27037395098642-What-can-my-child-see-and-do-with-Qustodio); Qustodio, “Hiding Qustodio” (https://help.qustodio.com/hc/en-us/articles/360005216477-How-can-I-hide-Qustodio-on-my-devices).",
+      "scope": "Qustodio card. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "A named page changes or is taken down, or a recheck finds a line no longer matches it."
+    },
+    {
+      "id": "CLM-9965",
+      "wording": "The paid plan can show text messages, and send alerts about worrying messages in some apps.",
+      "lines": [
+        "It doesn’t show you every message.",
+        "On an iPhone, alerts work through Qustodio’s own keyboard and pick up what your child types, not what others send them."
+      ],
+      "sources": ["features/monitoring-apps/tools.ts"],
+      "surfaces": ["/library/x/monitoring-apps"],
+      "kind": "sources",
+      "evidence": "Child safety. Read on 22 December 2026: Qustodio, “Can I read my child’s messages?” (https://help.qustodio.com/hc/en-us/articles/360005217117); Qustodio, “Smart alerts on iPhone” (https://www.qustodio.com/en/blog/smart-alerts-ios/).",
+      "scope": "Qustodio card, messages and alerts. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "A named page changes or is taken down, or a recheck finds a line no longer matches it."
+    },
+    {
+      "id": "CLM-9966",
+      "wording": "On Windows, Android, iPhone and iPad.",
+      "lines": [
+        "A separate, paid app",
+        "On Android and Windows, not on iPhone or iPad.",
+        "On phones, Norton suggests using its own browser.",
+        "An approximate location for your child’s device.",
+        "Norton says text message supervision is currently switched off.",
+        "It doesn’t work on a Mac.",
+        "It reports videos watched on the YouTube website, not in the YouTube app.",
+        "The pages we read don’t explain what your child sees day to day, so tell them yourself.",
+        "Yes.",
+        "It’s sold on Norton’s UK site."
+      ],
+      "sources": ["features/monitoring-apps/tools.ts"],
+      "surfaces": ["/library/x/monitoring-apps"],
+      "kind": "sources",
+      "evidence": "Read on 22 December 2026: Norton, “Norton Family UK” (https://uk.norton.com/products/norton-family); Norton, “Features of Norton Family” (https://support.norton.com/sp/en/us/home/current/solutions/v40429063).",
+      "scope": "Norton Family card. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "A named page changes or is taken down, or a recheck finds a line no longer matches it."
+    },
+    {
+      "id": "CLM-9967",
+      "wording": "A location-sharing app for families, with free and paid plans",
+      "lines": [
+        "It’s for sharing location, not for limiting screen time.",
+        "We found nothing about blocking apps.",
+        "We found nothing about filtering websites.",
+        "This is its main job.",
+        "It can also show trips and driving.",
+        "We found nothing about seeing messages in other apps.",
+        "Anyone in the group can pause their location.",
+        "The rest of the group sees that it’s paused.",
+        "Turning sharing off doesn’t delete the location history already collected.",
+        "A check-in, SOS or detected crash can still share where someone is.",
+        "Check the privacy settings together, because there are choices about ads and how data is used.",
+        "Everyone in the group uses the same app, and each person controls their own sharing.",
+        "Yes.",
+        "It has a UK site."
+      ],
+      "sources": ["features/monitoring-apps/tools.ts"],
+      "surfaces": ["/library/x/monitoring-apps"],
+      "kind": "sources",
+      "evidence": "Read on 22 December 2026: Life360, “Life360 UK” (https://www.life360.com/en-gb); Life360, “What members control” (https://intl.life360.com/trust-safety/members-control); Life360, “Share My Location” (https://support.life360.com/hc/en-us/articles/23053695148823-Share-My-Location).",
+      "scope": "Life360 card. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "A named page changes or is taken down, or a recheck finds a line no longer matches it."
+    },
+    {
+      "id": "CLM-9968",
+      "wording": "Its own help page says it’s only available in the United States, Australia and South Africa, so it isn’t an option in the UK for now.",
+      "lines": [
+        "You may see Bark recommended.",
+        "We haven’t looked into",
+        "That isn’t a judgement on them."
+      ],
+      "sources": ["features/monitoring-apps/ui/guide.tsx"],
+      "surfaces": ["/library/x/monitoring-apps"],
+      "kind": "sources",
+      "evidence": "Read on 22 December 2026: Bark, “International availability” (https://support.bark.us/en/articles/13461020-international-availability). The apps named as not looked into are in NOT_CHECKED in tools.ts.",
+      "scope": "“Others you may see”. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "A named page changes or is taken down, or a recheck finds a line no longer matches it."
+    },
+    {
+      "id": "CLM-9969",
+      "wording": "Does it do what you need on your child’s exact phone or tablet?",
+      "lines": [
+        "Many features work on Android but not on an iPhone.",
+        "Have you tried the free controls that came with the device first?",
+        "What does the company collect about your child, where does it go, and how do you delete it?",
+        "How do you cancel, and does the free trial turn into a paid plan?"
+      ],
+      "sources": ["features/monitoring-apps/tools.ts"],
+      "surfaces": ["/library/x/monitoring-apps"],
+      "kind": "boundary",
+      "evidence": "Our questions to ask before paying. No price is shown.",
+      "scope": "“Before you pay for one”. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "The page or this advice changes."
+    },
+    {
+      "id": "CLM-9970",
+      "wording": "An app won’t be quick enough.",
+      "lines": [
+        "If you’re here because something has already happened, or your child may be in danger, see who can help now."
+      ],
+      "sources": ["features/monitoring-apps/ui/guide.tsx"],
+      "surfaces": ["/library/x/monitoring-apps"],
+      "kind": "boundary",
+      "evidence": "Emergency, child safety. Links to /emergency.",
+      "scope": "Red box at the end. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "The page or this advice changes."
     }
   ]
 }
