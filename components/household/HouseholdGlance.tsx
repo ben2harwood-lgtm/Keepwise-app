@@ -9,7 +9,7 @@ import { allActions, buildPlan, checkInState, nextReview, type Pillar } from "..
 import { TIMES_STEP, stepId, todaySteps } from "../../lib/household/today";
 import { modeLabel, modeOf, nightOf } from "../../lib/household/routine";
 import { DEVICE_STATE_WORDS, deviceStatuses, uncoveredDevices } from "../../lib/household/device-status";
-import { personLabel, type HouseholdMap, type PersonId } from "../../lib/household/state";
+import { personLabel, type HouseholdMap, type Person, type PersonId } from "../../lib/household/state";
 import { approved } from "../../lib/household/copy";
 import { AgeUpCards } from "./AgeUp";
 import { ACADEMY_SLICE, EMPTY_ACADEMY, readAcademyProgress, type AcademyProgress } from "../../lib/academy/progress";
@@ -149,10 +149,12 @@ export function Glance({ map, viewer, today, childCard = false, academy = EMPTY_
     return person ? personLabel(map, person, viewer) : null;
   };
   const devices = map.people.reduce((n, p) => n + p.devices.length, 0);
-  // Only devices a plan step checks: a device no step covers (an adult's phone, a laptop, a second phone) can never be
-  // marked done, so counting it left "1 to check" after every step was done.
-  const toCheck = map.people.reduce((n, p) =>
-    n + deviceStatuses(plan, p).filter(d => d.state === "due" || d.state === "not-checked").length, 0);
+  // A device no step covers (an adult's phone, a laptop, a second phone) can never be marked done, so the approved count
+  // says "1 to check" for ever. With design.checkedDevicesOnly on, it counts only devices a step checks and their tiles
+  // drop "No check recorded" for the others, together. Off: both exactly as approved.
+  const uncovered = (p: Person) => design.checkedDevicesOnly ? [] : uncoveredDevices(plan, p);
+  const toCheck = map.people.reduce((n, p) => n + uncovered(p).length +
+    deviceStatuses(plan, p).filter(d => d.state === "due" || d.state === "not-checked").length, 0);
   const tiles = shownTiles();
   // The singular summary words (CLM-3977) wait for their own group: until then the line reads as before.
   const plural = approved("plurals");
@@ -264,7 +266,7 @@ export function Glance({ map, viewer, today, childCard = false, academy = EMPTY_
                 {d.state === "checked" && d.marked && " " + shortDay(d.marked)}
                 {d.state === "checked" && d.nextLook && " · Review " + shortDay(d.nextLook)}
               </p>)}
-              {uncoveredDevices(plan, person).map(device => <p key={device} className={styles.device} data-state="not-checked">
+              {uncovered(person).map(device => <p key={device} className={styles.device} data-state="not-checked">
                 <span className={styles.dot} aria-hidden="true" />{DEVICES[device]} · No check recorded
               </p>)}
               {rules && person.spend && <p className={styles.device} data-spend={person.spend}>Spending · {SPEND_RULES[person.spend]}</p>}

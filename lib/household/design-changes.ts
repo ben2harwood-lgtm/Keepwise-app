@@ -16,6 +16,10 @@
  * - holidayStartsFromTerm: on switching to Holidays with no holiday time stored, store the school-night time as the
  *   holiday time (the family can change it), so Today shows a time straight away instead of "Agree tonight's phone
  *   time" to a family that has already agreed one. Off: the holiday time stays unset until the family chooses it.
+ * - checkedDevicesOnly: Your household's "N to check" counts only devices a plan step checks, and the person tiles drop
+ *   "No check recorded" for devices no step covers (an adult's phone, a computer), together. Off: an adult's phone
+ *   counts as one to check for ever, as approved (the launch review: "1 to check" after every step is done).
  */
-export const DESIGN_CHANGES = { ageUpDueOnly: false, phoneTimesNeedChildren: false, timesStepCounts: false, eveningBesideTimes: false, holidayStartsFromTerm: false } as const;
+export const DESIGN_CHANGES = { ageUpDueOnly: false, phoneTimesNeedChildren: false, timesStepCounts: false, eveningBesideTimes: false, holidayStartsFromTerm: false,
+  checkedDevicesOnly: false } as const;
 export type DesignChanges = { readonly [K in keyof typeof DESIGN_CHANGES]: boolean };
