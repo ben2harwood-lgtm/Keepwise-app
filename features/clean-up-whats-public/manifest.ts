@@ -24,5 +24,5 @@ export const manifest = {
   release: "enabled", // PREVIEW ONLY: never merge
   dependencies: [],
   supportOwner: "Household programme",
-  searchTerms: ["digital footprint", "remove photo", "delete from Google", "right to erasure", "192.com", "open register", "school photos", "people search"],
+  searchTerms: ["digital footprint", "remove photo", "delete from Google", "right to erasure", "192.com", "open register", "school photos", "people search", "delete account", "data broker", "my name online", "old photos"],
 } satisfies CapabilityManifest;

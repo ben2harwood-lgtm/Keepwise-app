@@ -26,5 +26,5 @@ export const manifest = {
   release: "enabled", // PREVIEW ONLY: never merge
   dependencies: [],
   supportOwner: "Household programme",
-  searchTerms: ["parental control app", "tracking", "spy app", "Family Link", "Screen Time", "Qustodio", "Norton Family", "Life360", "Bark", "location sharing"],
+  searchTerms: ["parental control app", "tracking", "spy app", "Family Link", "Screen Time", "Qustodio", "Norton Family", "Life360", "Bark", "location sharing", "monitoring", "read messages"],
 } satisfies CapabilityManifest;

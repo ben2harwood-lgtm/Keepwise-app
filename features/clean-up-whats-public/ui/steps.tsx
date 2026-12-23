@@ -53,6 +53,7 @@ export default function CleanUp({ today, initialFound = [], initialSent = "" }: 
 
     <h2>1. Search for your family</h2>
     <p>Use a private window, so the searches aren’t kept in this device’s history. The search engine still gets what you type, so don’t put your child’s full name, school and address in the same search.</p>
+    <p>These ticks clear when you leave this page. If you’ll be coming back to it, print it or write down where you got to. Keep that somewhere private. If someone you’re worried about could find it, don’t print it.</p>
     <fieldset className={`kw-glass ${styles.picker}`}>
       <legend>Tick each one as you go</legend>
       <div className={own.searches}>{SEARCHES.map(({ id, text, example }) => <label key={id} className={styles.option}>
@@ -80,30 +81,32 @@ export default function CleanUp({ today, initialFound = [], initialSent = "" }: 
       <SourceLinks ids={route.sources} sources={sources} />
     </article>)}
 
-    <h2>3. Keep a note, and chase it</h2>
-    <p>Write down the web address, who you asked and the date. Keep it somewhere private.</p>
-    <p>If you asked a company to delete information, it normally has one calendar month to answer. It can take up to two more months if the request is complicated, but it has to tell you. If it asks for proof of who you are, the month starts once it has that.</p>
-    <div className={own.date}>
-      <label htmlFor={`${group}-sent`}>When did you send it?</label>
-      <input id={`${group}-sent`} type="date" max={today} value={sent} style={memberInput} onChange={(event) => setSent(event.target.value)} />
-    </div>
-    <div role="status">{due && <p className={styles.summary}>They should answer by about <time dateTime={due}>{formatDay(due)}</time>.</p>}</div>
-    {due && <CalendarReminderButton date={due} kind="recheck" style={memberButton} />}
-    <Letter id="chase" />
-    <p>If a company still doesn’t answer, or you disagree with its reason, you can complain to it. After that, you can complain to the Information Commissioner’s Office for free.</p>
-
-    <h2>Whose choice is it?</h2>
+    <h3>Whose choice is it?</h3>
     <p>These rights belong to your child, even when you’re the one asking. You can ask for them if they’re too young to understand, if they want you to, or if it’s clearly best for them. In Scotland, a child aged 12 or over is usually thought old enough to decide for themselves. In England, Wales and Northern Ireland, there’s no set age. It depends on how much your child understands. Whatever their age, talk to them first.</p>
     <SourceLinks ids={["pub-ico-erasure", "pub-ico-children-rights"]} sources={sources} />
 
-    <h2>Stop it coming back</h2>
+    <h2>3. Stop it coming back</h2>
     <ul>
       <li>Set your own accounts to friends only, and check old profile and cover photos. Those are often public.</li>
       <li>Tell the school and clubs your photo choices at the start of each year.</li>
       <li>Ask your child before you post about them.</li>
     </ul>
+    <h2>4. Keep a note, and set a reminder</h2>
+    <p>Write down the web address, who you asked and the date. Keep it somewhere private.</p>
+    <p>If you asked a company to delete information, it normally has one calendar month to answer. It can take up to two more months if the request is complicated, but it has to tell you. If it asks for proof of who you are, the month starts once it has that.</p>
+    <Letter id="chase" />
+    <p>If a company still doesn’t answer, or you disagree with its reason, you can complain to it. After that, you can complain to the Information Commissioner’s Office for free.</p>
     <div className={`${styles.actions} no-print`}>
       <button type="button" className="button button-secondary" style={memberButton} onClick={() => printOpen(root.current)}>Print these steps</button>
     </div>
+    <h3>Last step: your reminder</h3>
+    <p>If you asked a company to delete something, put in the date you sent it and add the reminder to your calendar before you leave. This page won’t remember it. Set an alert on it if you want one.</p>
+    <p>If someone you’re worried about can see your calendar, keep the date somewhere private instead.</p>
+    <div className={own.date}>
+      <label htmlFor={`${group}-sent`}>When did you send your request?</label>
+      <input id={`${group}-sent`} type="date" max={today} value={sent} style={memberInput} onChange={(event) => setSent(event.target.value)} />
+    </div>
+    <div role="status">{due && <p className={styles.summary}>They should answer by about <time dateTime={due}>{formatDay(due)}</time>.</p>}</div>
+    {due && <CalendarReminderButton date={due} kind="recheck" className="button button-primary" style={memberButton} />}
   </div>;
 }

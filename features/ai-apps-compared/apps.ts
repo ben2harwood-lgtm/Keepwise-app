@@ -14,12 +14,13 @@ export const sources = {
   "ai-chatgpt-teens": { label: "ChatGPT for Teens", publisher: "OpenAI", href: "https://help.openai.com/en/articles/20001421-chatgpt-for-teens", supports: "The teen version applies automatically to accounts OpenAI believes belong to under-18s." },
   "ai-gemini-families": { label: "Guide your child’s Gemini Apps experience", publisher: "Google", href: "https://support.google.com/families/answer/16109150?hl=en-GB", supports: "Gemini Apps aren't available to supervised accounts in the UK." },
   "ai-gemini-signed-out": { label: "What you need to use Gemini Apps", publisher: "Google", href: "https://support.google.com/gemini/answer/13278668?hl=en-GB", supports: "Some features of the Gemini web app work without signing in." },
+  "ai-family-link-web": { label: "Chrome and your child’s Google Account", publisher: "Google", href: "https://support.google.com/families/answer/7087030?hl=en", supports: "In Family Link, choose the child, then Controls, then Google Chrome and Web, to allow or block sites." },
   "ai-google-account-age": { label: "Age requirements on Google Accounts", publisher: "Google", href: "https://support.google.com/accounts/answer/1350409?hl=en-GB", supports: "13 is the youngest age to manage your own Google Account in the UK." },
   "ai-copilot-young-people": { label: "Copilot for young people", publisher: "Microsoft", href: "https://support.microsoft.com/en-gb/privacy/microsoft-copilot/young-people", supports: "Minimum age of 13, differences for young people, and what parents can block or limit." },
   "ai-family-safety-block-apps": { label: "Block or unblock apps with Family Safety", publisher: "Microsoft", href: "https://support.microsoft.com/en-gb/family-safety/block-or-unblock-apps-with-microsoft-family-safety", supports: "How to block an app, and that it's repeated for each app and device." },
   "ai-meta-terms": { label: "Meta AI terms", publisher: "Meta", href: "https://www.facebook.com/legal/ai-terms", supports: "Nobody under 13 may use Meta's AIs." },
   "ai-meta-parent-insights": { label: "What parents can see about Meta AI", publisher: "Meta", href: "https://about.fb.com/news/2026/04/helping-parents-understand-conversations-their-teens-are-having-with-ai/", supports: "Parents who supervise a Teen Account see topics from the past seven days, not conversations; extended to the Meta AI app in October 2026." },
-  "ai-meta-parent-alerts": { label: "Alerts to parents about distress", publisher: "Meta", href: "https://about.fb.com/news/2026/07/keeping-parents-informed-teens-distress-conversations-meta-ai/", supports: "Supervising parents are told if a chat on Instagram, Facebook or Messenger suggests a risk of suicide or self-harm." },
+  "ai-meta-parent-alerts": { label: "Alerts to parents about distress", publisher: "Meta", href: "https://about.fb.com/news/2026/07/keeping-parents-informed-teens-distress-conversations-meta-ai/", supports: "Supervising parents are told if a chat on Instagram suggests a risk of suicide or self-harm; rolling out on Facebook and Messenger from October 2026." },
   "ai-meta-characters": { label: "Meta’s approach to teens and AI", publisher: "Meta", href: "https://about.fb.com/news/2025/10/teen-ai-safety-approach/", supports: "Meta said in January 2026 that it would pause teens' access to AI characters." },
   "ai-snapchat-terms": { label: "Snap terms of service", publisher: "Snap", href: "https://www.snap.com/terms?lang=en-GB", supports: "The services, My AI included, aren't directed to under-13s." },
   "ai-snapchat-my-ai": { label: "Limit my teen’s access to My AI", publisher: "Snap", href: "https://help.snapchat.com/hc/en-gb/articles/22628526282772-How-do-I-limit-my-teen-s-access-to-My-AI", supports: "A parent can disable My AI from Family Centre." },
@@ -37,7 +38,12 @@ export const sources = {
 export type SourceId = keyof typeof sources;
 
 export const STATUS_LABELS = { yes: "Yes", part: "Partly", none: "None found" } as const;
-export interface Answer { status: keyof typeof STATUS_LABELS; text: string }
+export interface Answer {
+  status: keyof typeof STATUS_LABELS;
+  text: string;
+  /** Replaces the one-word answer where that word alone would mislead. */
+  short?: string;
+}
 
 export interface AiApp {
   id: string;
@@ -63,7 +69,7 @@ export const apps: AiApp[] = [
     age: "13 and over. Under-18s need a parent’s permission.",
     link: { status: "yes", text: "You or your teen can send the invitation. Each teen can link to one parent. Either of you can unlink, and you’re told if your teen does." },
     limit: { status: "yes", text: "You can set quiet hours when ChatGPT won’t open, and turn off things like voice, memory and making images." },
-    alert: { status: "yes", text: "OpenAI may tell you in a few serious situations, such as signs of serious self-harm. It says this isn’t live monitoring and may not catch everything. In tests published in October 2026, Common Sense Media got no alerts on newly linked accounts, even when testers talked openly about suicide. Don’t rely on alerts alone." },
+    alert: { status: "part", short: "Yes, but don’t rely on it", text: "OpenAI may tell you in a few serious situations, such as signs of serious self-harm. It says this isn’t live monitoring and may not catch everything. In tests published in October 2026, Common Sense Media got no alerts on newly linked accounts, even when testers talked openly about suicide. Don’t rely on alerts alone." },
     know: [
       "You can’t read your teen’s chats or see what they’re doing in the app.",
       "OpenAI says it gives under-18s a teen version. It goes by the age they gave, an age check, or its own estimate of their age.",
@@ -105,7 +111,7 @@ export const apps: AiApp[] = [
     age: "13 and over.",
     link: { status: "yes", text: "This works through supervision on Instagram, Facebook, Messenger or the Meta AI app. You can see the topics your teen asked Meta AI about in the past seven days, not the conversations." },
     limit: { status: "part", text: "Supervision lets you set time limits and breaks. On Instagram and in the Meta AI app, there’s also a stricter content setting that limits what Meta AI will talk about." },
-    alert: { status: "yes", text: "You’re told if a chat on Instagram, Facebook or Messenger suggests a risk of suicide or self-harm. Meta says a person checks each one first. The page doesn’t mention alerts for chats in the Meta AI app." },
+    alert: { status: "part", short: "Yes, on Instagram", text: "You’re told if a chat on Instagram suggests a risk of suicide or self-harm. In October 2026, Meta said it was rolling this out on Facebook and Messenger too, so you may not have it yet. Meta says a person checks each one first. The page doesn’t mention alerts for chats in the Meta AI app." },
     know: [
       "You need to have supervision set up with your teen first.",
       "These pages don’t mention Meta AI inside WhatsApp, so don’t assume the tools work there.",

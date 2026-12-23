@@ -1,7 +1,8 @@
 import React from "react";
+import { getMemberSchema } from "../../../lib/member/content";
 import { londonToday } from "../../_kit/checked";
-import MonitoringApps from "./guide";
+import MonitoringForFamily from "./guide";
 
 export default function MonitoringAppsScreen() {
-  return <MonitoringApps today={londonToday()} />;
+  return <MonitoringForFamily today={londonToday()} baseSchema={getMemberSchema()} />;
 }
