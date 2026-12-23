@@ -9,6 +9,8 @@ import { chromium } from "playwright-core";
 const origin = "https://fictional-household.test";
 const { outputFiles } = await build({
   bundle: true, outdir: "out", write: false, loader: { ".module.css": "local-css" },
+  // The design pictures are served files, not modules (public/images).
+  external: ["/images/*", "/fonts/*"],
   define: { "process.env.NODE_ENV": '"production"', "process.env.KEEPWISE_RELEASE": '"r1"',
     "process.env.KEEPWISE_DASHBOARD_COPY": '"dashboard,times,child"' },
   banner: { js: "var process = { env: {} };" },
@@ -73,9 +75,9 @@ try {
   await page.goto(home);
   await page.getByText("Create a map to set phone times").waitFor();
   await seed(3);
-  await page.getByText(/Phone times now: .*19:00/).waitFor();
+  await page.getByText(/7 pm\. ?Phones away\./).waitFor();
   await page.clock.fastForward(61000);
-  await page.getByText(/Phone times now: .*21:00/).waitFor();
+  await page.getByText(/9 pm\. ?Phones away\./).waitFor();
   assert.doesNotMatch(await page.locator("main").innerText(), /22:30/);
   assert.doesNotMatch(await page.evaluate(() => JSON.stringify(window.backup())), /trusted|routine/);
   assert.match(await page.evaluate(() => localStorage.getItem("member:slices:v2")), /trusted/);

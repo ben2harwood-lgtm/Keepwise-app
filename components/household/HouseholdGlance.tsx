@@ -42,8 +42,8 @@ function SavedGlance({ baseSchema, childCard }: { baseSchema: MemberSchema; chil
   const slices = member.state.version === 2 ? member.state.slices : {};
   const academy = (slices[ACADEMY_SLICE] === undefined ? null : readAcademyProgress(slices[ACADEMY_SLICE])) ?? EMPTY_ACADEMY;
   if (display.view === "map") return <Glance map={display.map} viewer={display.viewer} childCard={childCard} today={today} academy={academy} />;
-  return <section className={`kw-glass ${styles.glance}`} data-household-entry aria-busy={!here.loaded || !member.ready}>
-    <h2>Your household</h2>
+  return <section className={`kw-glass ${styles.glance}`} data-household-entry aria-busy={!here.loaded || !member.ready} aria-labelledby="household-entry">
+    <h2 id="household-entry">Your household</h2>
     {display.view === "empty" ? <>
       <p>Start with one person, choose a concern and add their devices. You can add other people later.</p>
       <NextLink href={home}>{approved("times") ? "Create a map to set phone times" : "Open your household"}</NextLink>
