@@ -542,7 +542,7 @@ export function PersonCard({ map, person, open, editing, onEdit, save, today, on
     </div>
     {editing && removing && <div className={`${styles.row} ${styles.noPrint}`} role="group" aria-labelledby={`remove-${person.id}`}
       onKeyDown={(event) => { if (event.key === "Escape") { event.preventDefault(); event.stopPropagation(); keepPerson(); } }}>
-      <p id={`remove-${person.id}`} ref={question} tabIndex={-1} style={{ margin: 0 }}>Remove {label} from the map? Their done steps go too.</p>
+      <p id={`remove-${person.id}`} ref={question} tabIndex={-1} style={{ margin: 0 }}>Remove {label} from the map? Their done steps and programme progress go too, and anyone who checks with them or gets back in through them goes back to Not answered yet.</p>
       <button type="button" className={`button button-primary ${styles.button}`} onClick={remove}>Remove from the map</button>
       <button type="button" className={`button button-secondary ${styles.button}`} onClick={keepPerson}>Keep it</button>
     </div>}

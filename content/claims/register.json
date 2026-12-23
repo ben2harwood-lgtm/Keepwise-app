@@ -26521,7 +26521,7 @@
     },
     {
       "id": "CLM-3989",
-      "wording": "from the map? Their done steps go too.",
+      "wording": "from the map? Their done steps and programme progress go too, and anyone who checks with them or gets back in through them goes back to Not answered yet.",
       "sources": [
         "components/household/MapHome.tsx"
       ],

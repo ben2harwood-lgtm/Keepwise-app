@@ -60,7 +60,7 @@ describe("Remove from the map asks first once remove-confirm is open (flow revie
     button(await card(), "Remove from the map")!.props.onClick();
     expect(save).not.toHaveBeenCalled();
     let shown = await card();
-    expect(shown.map((n) => text(n.props.children))).toContain("Remove Your child from the map? Their done steps go too.");
+    expect(shown.map((n) => text(n.props.children))).toContain("Remove Your child from the map? Their done steps and programme progress go too, and anyone who checks with them or gets back in through them goes back to Not answered yet.");
     button(shown, "Keep it")!.props.onClick();
     expect(save).not.toHaveBeenCalled();
     expect(button(await card(), "Keep it")).toBeUndefined();
