@@ -71,4 +71,17 @@ describe("adding a person with a quick double press (testers, 23 Dec)", () => {
     button(page(), "Add an older relative").props.onClick({ detail: 1 });
     expect(map.people.map((p) => p.role)).toEqual(["you", "child", "adult", "older"]);
   });
+
+  it("asks for the new child's AI tools in the add form, with the editor's own AI tools control", () => {
+    hooks.cursor = 0;
+    const close = vi.fn();
+    const form = () => { hooks.cursor = 0; return nodes(AddChild({ map, today: day, save, close })); };
+    const group = (all: ReactElement[], label: string) => all.find((n) => n.props.label === label)!;
+    expect(group(form(), "AI tools")).toBeDefined();
+    group(form(), "AI tools").props.onToggle("chatgpt");
+    form().find((n) => n.type === "select")!.props.onChange({ target: { value: "11-12" } });
+    button(form(), "Add this child").props.onClick();
+    expect(close).toHaveBeenCalled();
+    expect(map.people.at(-1)).toMatchObject({ role: "child", ageBand: "11-12", ai: ["chatgpt"] });
+  });
 });

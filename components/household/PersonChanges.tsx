@@ -1,8 +1,8 @@
 "use client";
 import React, { useState } from "react";
 import {
-  AGE_BANDS, AGE_BAND_LABELS, APPS, APP_LABELS, DEVICES, PHONE_CHOICES, isMobile, keys,
-  type AgeBand, type AppKey, type DeviceId, type Mobile, type NewPhone,
+  AGE_BANDS, AGE_BAND_LABELS, AI_TOOLS, APPS, APP_LABELS, DEVICES, PHONE_CHOICES, isMobile, keys,
+  type AgeBand, type AiToolId, type AppKey, type DeviceId, type Mobile, type NewPhone,
 } from "../../lib/household/catalogue";
 import {
   addPerson, nextPersonId, replacePhone, toggleIn, updatePerson,
@@ -13,14 +13,15 @@ import styles from "./household.module.css";
 
 type Props = { map: HouseholdMap; today: string; save: (map: HouseholdMap) => boolean; close: () => void };
 
-/** Keep the choices local until an age band is chosen and the adult adds this child. */
+/** Keep the choices (devices, apps and AI tools) local until an age band is chosen and the adult adds this child. */
 export function AddChild({ map, today, save, close }: Props) {
   const [age, setAge] = useState<AgeBand | "">("");
   const [devices, setDevices] = useState<DeviceId[]>([]);
   const [apps, setApps] = useState<AppKey[]>([]);
+  const [ai, setAi] = useState<AiToolId[]>([]);
   function add() {
     const id = nextPersonId(map);
-    if (age && id && save(updatePerson(addPerson(map, "child", today, age), id, { devices, apps }))) close();
+    if (age && id && save(updatePerson(addPerson(map, "child", today, age), id, { devices, apps, ai }))) close();
   }
   return <fieldset className={`${styles.fieldset} ${styles.noPrint}`}>
     <legend>Start a separate plan for this child</legend>
@@ -32,6 +33,8 @@ export function AddChild({ map, today, save, close }: Props) {
     </label>
     <Chips label="Devices" options={keys(DEVICES)} labels={DEVICES} selected={devices} onToggle={d => setDevices(toggleIn(devices, d))} />
     <Chips label="Apps and games" options={keys(APPS)} labels={APP_LABELS} selected={apps} onToggle={a => setApps(toggleIn(apps, a))} />
+    {/* The editor's own AI tools control, so a new child's AI tools don't wait for Edit. */}
+    <Chips label="AI tools" options={keys(AI_TOOLS)} labels={AI_TOOLS} selected={ai} onToggle={t => setAi(toggleIn(ai, t))} />
     <div className={styles.row}>
       <button type="button" className={`button button-primary ${styles.button}`} disabled={!age || !nextPersonId(map)} onClick={add}>Add this child</button>
       <button type="button" className={`button button-secondary ${styles.button}`} onClick={close}>Cancel</button>
