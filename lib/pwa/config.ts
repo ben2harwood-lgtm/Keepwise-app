@@ -10,11 +10,3 @@ export const APP_OFFLINE_PAGES = ["/library/household", "/library/family-agreeme
 export function pwaEnabled() {
   return process.env.KEEPWISE_PWA === "1" && !isPreviewSite() && !isStudyBuild() && process.env.LAUNCH_ALL !== "1";
 }
-
-/**
- * Store app offline household plan (A4, Tier 2, off by default). Separate from the web flag so the apps can
- * have it without the installable website. Preview builds may use it so test apps can be walked.
- */
-export function appOfflineEnabled() {
-  return process.env.KEEPWISE_APP_OFFLINE === "1" && !isStudyBuild() && process.env.LAUNCH_ALL !== "1";
-}

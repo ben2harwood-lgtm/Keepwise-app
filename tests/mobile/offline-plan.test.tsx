@@ -15,6 +15,10 @@ vi.mock("@/lib/household/browser-privacy", () => ({
 vi.mock("../../lib/household/browser-privacy", () => ({
   checkMember: () => { if (!page.open) throw new Error("Sign in first"); return { owner: "a" }; },
 }));
+// These tests are about the switch once it works. tests/mobile/offline-notice.test.tsx covers the approval it needs.
+vi.mock("@/lib/household/offline-copy", async original => ({
+  ...await original<typeof import("../../lib/household/offline-copy")>(), offlineNoticeApproved: () => true,
+}));
 // Run mount effects during render and show their state on the next render.
 vi.mock("react", async original => ({
   ...await original<typeof import("react")>(),

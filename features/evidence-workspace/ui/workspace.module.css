@@ -3,14 +3,14 @@
   gap: 0.9rem;
   padding: clamp(0.9rem, 4vw, 1.35rem);
   margin-block: 1rem;
-  border: 1px solid var(--kw-color-border-strong);
-  border-radius: 0.75rem;
+  border: 1px solid var(--kw-glass-border);
+  border-radius: var(--kw-radius-lg);
   overflow-wrap: anywhere;
 }
 
 .panel fieldset { min-inline-size: 0; padding: 0.75rem; }
+.panel select, .panel summary { color: inherit; }
 .panel select, .panel button, .panel summary {
-  color: inherit;
   max-inline-size: 100%;
   min-block-size: 44px;
 }
@@ -23,7 +23,14 @@
 .panel :is(select, button, input, summary, a):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .source { padding-block: 0.55rem; border-block-end: 1px solid var(--kw-color-border-strong); }
 .check { display: flex; gap: 0.6rem; align-items: baseline; min-block-size: 44px; padding-block: 0.4rem; }
-.check input { flex: none; }
+.check {
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.check input { flex: none; inline-size: auto; width: auto; margin: 0; padding: 0; accent-color: var(--kw-color-accent); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--kw-space-2); }
 .posters { display: flex; align-items: start; flex-wrap: wrap; gap: 0.8rem; }
 .poster { margin: 0 0 0.6rem; max-inline-size: 13rem; }
 .art {

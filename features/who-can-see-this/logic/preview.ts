@@ -2,6 +2,7 @@ export const sharingChoices = [
   { id: "public", label: "Public" },
   { id: "link", label: "Anyone with the link" },
   { id: "named", label: "Named recipients only" },
+  { id: "folder", label: "Club organiser named, file saved in a folder shared with the backup helper" },
 ] as const;
 
 export const namedRecipients = [
@@ -19,14 +20,23 @@ const viewers = [
   { id: "visitor", label: "Signed-out visitor", context: "Has no link", hasLink: false, intended: false },
 ] as const;
 
+/** In the folder example the organiser is named on the file and the helper gets access through the folder. */
+function opens(sharing: Sharing, recipient: Recipient, viewer: typeof viewers[number]) {
+  switch (sharing) {
+    case "public": return true;
+    case "link": return viewer.hasLink;
+    case "named": return viewer.id === recipient;
+    case "folder": return viewer.id === "organiser" || viewer.id === "helper";
+  }
+}
+
 export function previewAudience(sharing: Sharing, recipient: Recipient) {
   return viewers.map((viewer) => {
-    const canOpen = sharing === "public" || (sharing === "link" && viewer.hasLink)
-      || (sharing === "named" && viewer.id === recipient);
+    const canOpen = opens(sharing, recipient, viewer);
     return {
       id: viewer.id,
       label: viewer.label,
-      context: viewer.context,
+      context: sharing === "folder" && viewer.id === "helper" ? "Has no link, but can open the shared folder" : viewer.context,
       canOpen,
       mismatch: canOpen === viewer.intended ? null : canOpen ? "Unexpected access" : "Intended viewer blocked",
     };

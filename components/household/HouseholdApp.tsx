@@ -19,6 +19,7 @@ import { FirstRun } from "./FirstRun";
 import { ViewerProvider } from "./viewer";
 import { ChildCard } from "./ChildCard";
 import { MapHome } from "./MapHome";
+import { SHEET, sheetLines } from "../../lib/household/carer";
 import styles from "./household.module.css";
 
 export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, childCard = false }: { baseSchema: MemberSchema; syncOn?: boolean; syncPaused?: boolean; corrections?: boolean; childCard?: boolean }) {
@@ -166,7 +167,8 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, 
         {choosing && <p role="alert">{choosing}</p>}
       </section>
       : display.view === "map" ? <ViewerProvider viewer={display.viewer} flags={{ syncOn, shared, pausedHere, unknownHere, clearedHere, corrections, childCard }}>
-      <MapHome map={display.map} today={today} justMade={justMade} save={save} clear={clear} onOpen={child => setCard({child, viewer:display.viewer})} />
+      <MapHome map={display.map} today={today} justMade={justMade} save={save} clear={clear} onOpen={child => setCard({child, viewer:display.viewer})}
+        sheet={sheetLines(schema.tools.find(t => t.id === SHEET)?.fields, member.state.tools[SHEET])} />
     </ViewerProvider>
       : display.view === "cleared" ? <section className={styles.glass} aria-labelledby="cleared-here">
         {/* Never the first questions while this browser still shares: a new map would be merged over everyone's. */}

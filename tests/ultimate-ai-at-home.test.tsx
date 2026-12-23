@@ -9,9 +9,9 @@ import { claims, claimChecks } from "../features/ai-at-home/exercises";
 import AiAtHome from "../features/ai-at-home/ui";
 
 describe("H7 AI at home preview", () => {
-  it("registers draft only and keeps the restricted source course out of the loader", () => {
+  it("stays withdrawn (focused release) and keeps the restricted source course out of the loader", () => {
     expect(parseCapabilityManifest(manifest)).toEqual(manifest);
-    expect(manifest).toMatchObject({ id: "KW085", slug: "ai-at-home", release: "dark", reviewStatus: "draft" });
+    expect(manifest).toMatchObject({ id: "KW085", slug: "ai-at-home", release: "dark", reviewStatus: "withdrawn" });
     expect(manifest.sourceIds).toEqual(Object.keys(sources));
     expect(getCourse("recognising-pressure-and-manipulation")).toBeUndefined();
     expect(renderToStaticMarkup(<AiAtHome />)).not.toContain("Recognising Pressure and Manipulation");

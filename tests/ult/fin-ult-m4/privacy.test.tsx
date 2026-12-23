@@ -6,6 +6,7 @@ import { BrowserPrivacy } from "../../../app/account/BrowserPrivacy";
 import { STORAGE_KEY } from "../../../lib/first-phone/choices";
 import { PROGRESS_KEY } from "../../../lib/first-phone/progress";
 
+vi.mock("next/headers", () => ({ headers: async () => new Headers() }));
 vi.mock("react", async original => ({
   ...await original<typeof import("react")>(),
   useState: vi.fn((initial: unknown) => [initial, vi.fn()]),

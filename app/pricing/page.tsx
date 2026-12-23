@@ -55,7 +55,7 @@ function Membership({ plus = false, development = false, now, canBuy }: {
       {!plus && <p>If you pay monthly today (UK time), your plan renews automatically on {firstRenewalDate(now, "month")} at {monthPrice} a month unless you cancel. {MONTHLY_REMINDERS}</p>}
       <p>{paymentTerms}{compare && ` ${comparison.rights}`}</p>
       <PurchaseNotes surface="/pricing" />
-      {canBuy && <BuyBox withFree={false} choices={choices} />}
+      {canBuy && <BuyBox sales withFree={false} choices={choices} />}
     </article>
   );
 }

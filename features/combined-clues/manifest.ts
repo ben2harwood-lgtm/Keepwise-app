@@ -12,7 +12,8 @@ export const manifest = {
   evidenceMethod: "Match only deliberately selected fictional clues to two written explanations.",
   limitations: ["The exercise uses fixed examples. Captions, photos, locations and posting histories from outside the exercise stay out."],
   sourceIds: [],
-  reviewStatus: "draft",
+  // Withdrawn 21 Dec 2026 (focused release): replaced by creator-studio (held).
+  reviewStatus: "withdrawn",
   release: "dark",
   dependencies: [],
   supportOwner: "Privacy education",

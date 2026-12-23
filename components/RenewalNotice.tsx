@@ -6,11 +6,12 @@ import { getDb } from "../lib/db";
 import { RENEWAL_PATH } from "../lib/launch";
 import { endDateWords, renewalOpen } from "../lib/membership";
 import { foundingEnds, giftCoversAccess } from "../lib/billing/founding";
-import { salesShown } from "../lib/release";
+import { salesOpen } from "../lib/sales-open";
 
 /** Member pages link to the account for changes. Only a confirmed one-off purchase can use checkout. */
 export async function renewalNotice(user: AccessUser | null) {
   if (!user) return null;
+  const sales = await salesOpen();
   let state: MembershipState;
   if (user.viaHousehold) {
     state = membershipState(user, null);
@@ -31,14 +32,14 @@ export async function renewalNotice(user: AccessUser | null) {
     if (founding && !giftCoversAccess(user.accessEndsAt, founding)) return <p data-membership-end>Your free Founding Families year runs until {endDateWords(founding)}. It ends by itself and never charges you.</p>;
     return <p data-membership-end>
       Your gift covers library access until {endDateWords(user.accessEndsAt)}. It does not renew.
-      {salesShown() && renewalOpen(user.accessEndsAt) && <span data-kw-buy> <Link prefetch={false} href="/checkout/system">Buy a membership</Link></span>}
+      {sales && renewalOpen(user.accessEndsAt) && <span data-kw-buy> <Link prefetch={false} href="/checkout/system">Buy a membership</Link></span>}
     </p>;
   }
   if (!state.message) return null;
   return <p data-membership-end data-membership={renewalMarker(state)} data-membership-state={state.kind}>
     {state.kind === "active" && state.source === "automatic" && <><strong>Household membership</strong> </>}{state.message}
-    {state.control && (state.control.value !== "resume" || salesShown()) && <> <Link prefetch={false} href="/account">{state.kind === "past_due" ? "End now" : state.control.label}</Link></>}
-    {salesShown() && "canRenew" in state && state.canRenew &&
+    {state.control && (state.kind === "past_due" || state.control.value !== "resume" || sales) && <> <Link prefetch={false} href="/account">{state.kind === "past_due" ? "End now" : state.control.label}</Link></>}
+    {sales && "canRenew" in state && state.canRenew &&
       <span data-kw-buy> <Link href={RENEWAL_PATH}>Renew the membership</Link></span>}
   </p>;
 }

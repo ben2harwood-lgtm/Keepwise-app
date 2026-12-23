@@ -110,6 +110,16 @@ export const FREE_PLACES = {
 } as const;
 export type FreePlace = keyof typeof FREE_PLACES;
 
+/**
+ * Whether a child also spends time in another home (wave 3, two homes). A fixed choice, never an address or a name.
+ * Absent means one home; only "two" is ever stored.
+ */
+export const HOMES = {
+  one: "One home",
+  two: "Also spends time in another home",
+} as const;
+export type Homes = keyof typeof HOMES;
+
 /** Things the whole household shares, recorded once rather than per person. */
 export const SHARED = {
   router: "Home broadband router",
@@ -165,3 +175,36 @@ export const ACCOUNTS = {
 export type AccountId = keyof typeof ACCOUNTS;
 
 export const keys = <T extends object>(record: T) => Object.keys(record) as (keyof T & string)[];
+
+/**
+ * School rules a parent records for each child (wave 3, school link). Fixed choices only: never the school's name,
+ * a teacher or a policy's wording. What the family understands the rule to be, not anything KeepWise checked.
+ */
+export const SCHOOL_AI = {
+  yes: "Allowed",
+  rules: "Allowed with the school’s rules",
+  no: "Not allowed",
+  unsure: "Not sure yet",
+} as const;
+export type SchoolAi = keyof typeof SCHOOL_AI;
+export const SCHOOL_DEVICE_HOME = {
+  yes: "Yes, it comes home",
+  no: "No, it stays at school",
+  none: "No school device",
+} as const;
+export type SchoolDeviceHome = keyof typeof SCHOOL_DEVICE_HOME;
+
+/**
+ * The in-app spending rule a parent records for each child (wave 3). An allowance is one of four fixed monthly bands,
+ * never an amount typed in. What the family agreed, never what a store or bank reported.
+ */
+export const SPEND_RULES = {
+  none: "No in-app spending",
+  ask: "Ask first every time",
+  up5: "Monthly allowance up to £5",
+  up10: "Monthly allowance up to £10",
+  up20: "Monthly allowance up to £20",
+  over20: "Monthly allowance over £20",
+  unsure: "Not decided yet",
+} as const;
+export type SpendRule = keyof typeof SPEND_RULES;

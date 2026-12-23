@@ -2,7 +2,6 @@ import React from "react";
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { MDXRemote } from "next-mdx-remote/rsc";
 import * as mdx from "../../components/Mdx";
 import { claims } from "../../content/claims/register.json";
 import { checkRenderedClaims } from "../../scripts/gate/rendered-claims.mjs";
@@ -23,11 +22,10 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-// Resolve the async server component before React's synchronous static render.
+// Render the precompiled body without the wrapper's "doc" class, as before.
 async function renderGuide(guide: Guide) {
   vi.stubGlobal("React", React);
-  const remote = mdx.Mdx({ source: guide.body }).props.children;
-  const body = await MDXRemote(remote.props);
+  const body = mdx.Mdx({ source: guide.body }).props.children;
   vi.spyOn(mdx, "Mdx").mockReturnValueOnce(<div>{body}</div>);
   return renderToStaticMarkup(<GuidePage guide={guide} />);
 }

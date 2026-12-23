@@ -4,6 +4,7 @@ import { contentTrace } from "./scripts/content/legacy-trace.mjs";
 import { runContentCommand } from "./scripts/validate-content.mjs";
 import { generateCapabilityIndex } from "./features/_shell/generate-index.mjs";
 import { generateClaimsSlim } from "./scripts/generate-claims-slim.mjs";
+import { generateMdx } from "./scripts/generate-mdx.mjs";
 
 const launchAll = process.env.LAUNCH_ALL === "1";
 const release = process.env.KEEPWISE_RELEASE ?? "";
@@ -89,7 +90,6 @@ const baseConfig = {
     // A runtime switch must never widen an ordinary build. All-routes QA still needs the flag at runtime.
     ...(launchAll ? {} : { LAUNCH_ALL: "" }),
   },
-  transpilePackages: ["next-mdx-remote"],
   // Screenshot reading (Check Anything) runs only in the browser: keep the OCR engine out of the server worker bundle.
   turbopack: { resolveAlias: { "tesseract.js": { browser: "tesseract.js", default: "./features/check-anything/ui/no-ocr-on-server.js" } } },
   // Next 16 no longer runs ESLint during `next build`; lint stays advisory.
@@ -109,6 +109,8 @@ export default async function nextConfig(phase) {
     runContentCommand(["--compile"]);
     generateClaimsSlim();
     await generateCapabilityIndex(undefined, launchAll);
+    // MDX is compiled here, not in the Worker. Like lib/content's cache, dev picks up MDX edits on restart.
+    await generateMdx();
   }
   if (phase !== "phase-production-build") return baseConfig;
   const { published, excluded } = contentTrace();
@@ -117,6 +119,8 @@ export default async function nextConfig(phase) {
     // Include runtime filesystem reads without tracing the raw authoring tree.
     outputFileTracingIncludes: {
       "/skins/**": ["./brand-design/**"],
+      // Precompiled MDX and parsed frontmatter, read at run time like the MDX files (scripts/generate-mdx.mjs).
+      "/**": ["./lib/mdx.generated.json", "./lib/frontmatter.generated.json"],
       "/library/**": [...published, ...["app-guides", "conversations", "courses.generated", "tools"].map((file) => `./lib/member/data/${file}.json`)],
     },
     outputFileTracingExcludes: { "/**": [...excluded, "./lib/member/data/courses.json", "./evaluation/**", "./features/**/fixtures/**"] },

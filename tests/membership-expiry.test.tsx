@@ -18,6 +18,7 @@ import { stripePriceId } from "../lib/billing/fulfilment";
 import { purchaseStanding } from "../lib/billing/standing";
 import { shouldServe } from "../lib/launch";
 import { LibraryLockedView } from "../components/LibraryLocked";
+import { salesShown } from "../lib/release";
 import CheckoutPage from "../app/checkout/[tier]/page";
 
 const DAY = 86_400_000;
@@ -250,7 +251,7 @@ describe("KW-A8D page words", () => {
   });
 
   it("an ended membership is told plainly, with the end date and a renewal link, and no buy box", () => {
-    const html = renderToStaticMarkup(<LibraryLockedView email="adult@example.test" standing="ended" endsAt="2027-05-01T12:00:00.000Z" />);
+    const html = renderToStaticMarkup(<LibraryLockedView sales={salesShown()} email="adult@example.test" standing="ended" endsAt="2027-05-01T12:00:00.000Z" />);
     expect(text(html)).toContain("This account's membership has ended.");
     expect(text(html)).toContain("It ended on 1 May 2027.");
     expect(html).toContain('href="/checkout/stay-current"');

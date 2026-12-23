@@ -9,6 +9,7 @@ import { memberSubscription, setRenewal } from "../../../../lib/billing/membersh
 import { upgradeToPlus } from "../../../../lib/billing/upgrade";
 import { START_NOW_FIELD } from "../../../../lib/checkout";
 import { isMembersNoCheckout } from "../../../../lib/release";
+import { holdingOn } from "../../../../lib/holding";
 import { isStoreApp } from "../../../../lib/store-app";
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -22,8 +23,8 @@ export async function POST(request: Request): Promise<Response> {
   if ((action === "upgrade" || action === "resume") && isStoreApp(request.headers.get("user-agent"))) {
     return new Response("Please use the KeepWise website to make this change.", { status: 403, headers: AUTH_HEADERS });
   }
-  // Members, no checkout (r0m): nothing may start or restart a charge. Cancelling and refunds stay open.
-  if ((action === "upgrade" || action === "resume") && isMembersNoCheckout()) return new Response("Not found", { status: 404, headers: AUTH_HEADERS });
+  // Members, no checkout (r0m) or the quiet opening: nothing may start or restart a charge. Cancelling and refunds stay open.
+  if ((action === "upgrade" || action === "resume") && (isMembersNoCheckout() || holdingOn(request.headers.get("host")))) return new Response("Not found", { status: 404, headers: AUTH_HEADERS });
   const keys = [...form.keys()];
   const shapeOk = form.getAll("action").length === 1 && (["cancel", "resume", "end-now"].includes(action)
     ? keys.length === 1

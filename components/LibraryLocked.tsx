@@ -9,7 +9,7 @@ import { lockedMembership, type Standing, type StandingDetails } from "../lib/bi
 import { StandingNote } from "./StandingNote";
 import { endDateWords } from "../lib/membership";
 import { RENEWAL_PATH } from "../lib/launch";
-import { salesShown } from "../lib/release";
+import { salesOpen } from "../lib/sales-open";
 import { confirmationWaitingFor, latestPurchaseCopyFor } from "../lib/notices/waiting";
 import { ConfirmationDownload, ConfirmationGate } from "./notices/ConfirmationGate";
 
@@ -39,7 +39,7 @@ export async function LibraryLocked({ returned = false }: { returned?: boolean }
   }
   // A refunded buyer keeps their record of the purchase.
   const record = user && standing === "refunded" ? await latestPurchaseCopyFor(user.id) : null;
-  return <LibraryLockedView record={record?.invoice ?? null} email={user?.email ?? null} returned={returned} {...details} />;
+  return <LibraryLockedView sales={await salesOpen()} record={record?.invoice ?? null} email={user?.email ?? null} returned={returned} {...details} />;
 }
 
 /**
@@ -47,11 +47,10 @@ export async function LibraryLocked({ returned = false }: { returned?: boolean }
  * server for the signed-in adult, so a pending payment reads as pending in any browser (KW-A9).
  * The buy box shows only when nothing is under way.
  */
-export function LibraryLockedView({ email, returned = false, standing = "none", state, payment, endsAt = null, record = null }:
-  Partial<StandingDetails> & { email: string | null; returned?: boolean; endsAt?: string | null; record?: string | null }) {
+export function LibraryLockedView({ email, sales, returned = false, standing = "none", state, payment, endsAt = null, record = null }:
+  Partial<StandingDetails> & { email: string | null; sales: boolean; returned?: boolean; endsAt?: string | null; record?: string | null }) {
   const shown: Standing = !email ? "none" : standing === "none" && returned ? "confirming" : standing;
-  // r0m (members, no checkout): nothing here may offer a purchase. Invitees are pointed to their Founding Families code instead.
-  const sales = salesShown();
+  // r0m (members, no checkout) and the quiet opening: nothing here may offer a purchase. Invitees are pointed to their Founding Families code instead.
   return (
     <main data-membership-state={email && shown === "none" ? "unpaid" : undefined}>
       <section className="page-hero">
@@ -79,7 +78,7 @@ export function LibraryLockedView({ email, returned = false, standing = "none", 
           )}
           {shown === "none" && <BuyBox sales={sales}><PurchaseNotes surface="/library" /></BuyBox>}
           {shown === "ended" && sales && <p data-kw-buy><Link className="button button-primary" href={RENEWAL_PATH}>Renew the membership</Link></p>}
-          {shown === "ended" && !sales && <p>Your free year has ended. Membership can’t be bought here at the moment.</p>}
+          {shown === "ended" && !sales && <p>Membership can’t be bought here at the moment.</p>}
           {email && shown === "none" && <p><Link prefetch={false} href="/account">{sales ? "Purchase details and account controls" : "Account controls"}</Link></p>}
         </div>
       </section>

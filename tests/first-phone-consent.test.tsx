@@ -35,7 +35,7 @@ it("makes a plan without writing answers across visits", () => {
 
 it("offers an unchecked, shared-browser warning before keeping a plan", () => {
   const plan = assemblePlan(publicFacts, { ...choices, apps: [] });
-  const html = renderToStaticMarkup(<FirstPhonePlanView plan={plan} isMember={false} onKeep={vi.fn()} />);
+  const html = renderToStaticMarkup(<FirstPhonePlanView sales plan={plan} isMember={false} onKeep={vi.fn()} />);
   expect(html).toContain("Keep my answers on this device");
   expect(html).toContain("Anyone using this browser");
   expect(html).toContain('type="checkbox"');
@@ -109,7 +109,7 @@ it.each([
   vi.mocked(useState).mockReturnValueOnce([assemblePlan(publicFacts, choices), setPlan]);
   vi.mocked(useEffect).mockImplementationOnce(effect => { effect(); });
   vi.setSystemTime(new Date(before));
-  const [, input] = FirstPhonePlan({ facts: publicFacts, isMember: false }).props.children;
+  const [, input] = FirstPhonePlan({ facts: publicFacts, isMember: false, sales: true }).props.children;
   expect(setPlan).toHaveBeenCalledWith(assemblePlan(publicFacts, choices, savedDay));
 
   vi.setSystemTime(new Date(after));
@@ -124,7 +124,7 @@ it("resets persistence when loading a file and clears temporary answers from the
   const data = browser();
   const plan = assemblePlan(publicFacts, choices);
   vi.mocked(useState).mockReturnValueOnce([plan, vi.fn()]);
-  const [view, input] = FirstPhonePlan({ facts: publicFacts, isMember: false }).props.children;
+  const [view, input] = FirstPhonePlan({ facts: publicFacts, isMember: false, sales: true }).props.children;
   view.props.onKeep(true);
   expect(JSON.parse(data.get(STORAGE_KEY)!)).toEqual({ keep: true, choices });
   const replacement = { ...choices, childPhone: "android" };

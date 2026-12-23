@@ -12,7 +12,8 @@ export const manifest = {
   evidenceMethod: "Matches opted-in first-phone choices in this browser and groups repeated notices.",
   limitations: ["Briefings are shown here on request."],
   sourceIds: [],
-  reviewStatus: "draft",
+  // Withdrawn 21 Dec 2026 (focused release): replaced by household-changes (#household-briefing).
+  reviewStatus: "withdrawn",
   release: "dark",
   dependencies: [],
   supportOwner: "KeepWise",

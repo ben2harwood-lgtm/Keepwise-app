@@ -83,7 +83,7 @@ describe("household journeys", () => {
     CompleteButton({ map, action, today: later, save: next => { map = reload(next); } })!.props.onClick();
     expect(map.marks["bedtime:p2"]).toBe(later + "/1@p1");
     const print = (day: string) => renderToStaticMarkup(<MapHome map={map} today={day} justMade={false} save={() => true} clear={() => {}} />);
-    expect(print(later)).toContain("Downtime checked on 11 December 2026");
+    expect(print(later)).toContain("Bedtime schedule checked on 11 December 2026");
     map = markDone(map, "phone:p2", 1, later);
     map = reload(replacePhone(map, "p2", "android-phone", "2026-12-12"));
     const before = buildPlan(map, "2026-12-30");

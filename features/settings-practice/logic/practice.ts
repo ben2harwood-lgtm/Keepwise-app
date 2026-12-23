@@ -1,10 +1,9 @@
 import { createSimulationPlayer } from "../../academy/sim/logic/player";
 
-export const illustrationVersion = 1;
 export const practiceGraph = {
   startNodeId: "choose-setting",
   maxDepth: 1,
-  exitNodeIds: ["approval", "no-approval"],
+  exitNodeIds: ["approval", "no-approval", "ask-first"],
   nodes: [
     {
       id: "choose-setting",
@@ -25,6 +24,12 @@ export const practiceGraph = {
           nextNodeId: "no-approval",
           feedback: "The example has no adult approval step for this purchase.",
         },
+        {
+          id: "ask",
+          text: "Ask the family member why they want it first",
+          nextNodeId: "ask-first",
+          feedback: "The conversation helps, but it does not change the setting.",
+        },
       ],
     },
     {
@@ -40,6 +45,14 @@ export const practiceGraph = {
       prompt: "Purchase could continue",
       outcome: "completed",
       feedback: "The example purchase could go ahead without an adult reviewing it.",
+      assetIds: [],
+      choices: [],
+    },
+    {
+      id: "ask-first",
+      prompt: "Purchase could still continue",
+      outcome: "inconclusive",
+      feedback: "Talking first is useful, but the setting has not changed. The add-on could still be bought without an adult reviewing it.",
       assetIds: [],
       choices: [],
     },

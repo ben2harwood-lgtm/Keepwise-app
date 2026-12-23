@@ -1,0 +1,120 @@
+import { readFileSync } from "node:fs";
+import { NextRequest } from "next/server";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { HOLDING_COPY, holdingHtml } from "../lib/holding";
+import { middleware } from "../middleware";
+
+const visit = (path: string, headers: Record<string, string> = {}, method = "GET", origin = "https://keepwise.uk") =>
+  middleware(new NextRequest(origin + path, { method, headers: { host: new URL(origin).host, ...headers } }));
+const kind = async (response: Response) => response.headers.get("x-middleware-next") === "1" ? "site"
+  : response.status === 404 ? "closed" : (await response.text()).includes("KeepWise is opening soon") ? "holding" : response.status;
+
+beforeEach(() => {
+  for (const key of ["KEEPWISE_PREVIEW", "KEEPWISE_STUDY", "LAUNCH_ALL"]) vi.stubEnv(key, "");
+  vi.stubEnv("KEEPWISE_RELEASE", "r0m"); vi.stubEnv("KEEPWISE_HOLDING", "1");
+});
+afterEach(() => vi.unstubAllEnvs());
+
+describe("the quiet opening", () => {
+  it.each(["/", "/what-you-get", "/guides", "/topics/scams", "/library", "/start", "/no-such-page"])("shows a visitor the holding page at %s", async (path) => {
+    const response = await visit(path);
+    expect(response.headers.get("cache-control")).toBe("no-store");
+    expect(response.headers.get("vary")).toContain("Cookie");
+    expect(response.headers.get("content-security-policy")).toContain("default-src 'none'");
+    expect(response.headers.get("x-frame-options")).toBe("DENY");
+    expect(await kind(response)).toBe("holding");
+  });
+  it.each(["/sign-in", "/privacy", "/terms", "/trust", "/account/delete", "/account", "/emergency", "/first-hour", "/code-word",
+    "/guides/deepfake-of-your-child", "/emails/unsubscribe", "/founding", "/api/billing/webhook", "/icon.svg",
+    "/fonts/manrope-var.woff2"])("keeps %s open", async (path) => {
+    const response = await visit(path);
+    expect(await kind(response)).toBe("site");
+    expect(response.headers.get("x-robots-tag")).toContain("noindex");
+  });
+  it.each([["the iPhone app", { "user-agent": "Safari KeepWiseApp/1 (ios)" }], ["the Android app", { "user-agent": "KeepWiseApp/1 (android)" }],
+    ["a signed-in adult", { cookie: "kw_adult_session=a.b.c" }]])("shows %s the real site", async (_, headers) => {
+    expect(await kind(await visit("/", headers))).toBe("site");
+    expect(await kind(await visit("/what-you-get", headers))).toBe("site");
+  });
+  it("lets no cache keep a hidden page shown to the app or a member", async () => {
+    const known: Record<string, string>[] = [{ "user-agent": "KeepWiseApp/1 (ios)" }, { cookie: "kw_adult_session=a.b.c" }];
+    for (const headers of known) {
+      for (const path of ["/", "/guides", "/topics/scams", "/what-you-get", "/library"]) {
+        expect((await visit(path, headers)).headers.get("cache-control"), path).toBe("no-store");
+      }
+      for (const path of ["/privacy", "/emergency", "/fonts/manrope-var.woff2"]) {
+        expect((await visit(path, headers)).headers.get("cache-control"), path).toBeNull();
+      }
+    }
+    vi.stubEnv("KEEPWISE_HOLDING", "off");
+    expect((await visit("/")).headers.get("cache-control")).toBeNull();
+  });
+  it("judges a request that arrives without its host by the Worker's own address", async () => {
+    vi.stubEnv("KEEPWISE_HOLDING", "");
+    const bare = () => middleware(new NextRequest("https://internal.invalid/"));
+    expect(await kind(await bare())).toBe("site");
+    vi.stubEnv("APP_URL", "https://keepwise.uk");
+    expect(await kind(await bare())).toBe("holding");
+  });
+  it.each(["r0", "r0m", "r1"])("sells nothing to anyone in %s", async (release) => {
+    vi.stubEnv("KEEPWISE_RELEASE", release);
+    for (const path of ["/pricing", "/checkout/system", "/gift", "/api/billing/checkout", "/api/billing/gift"]) {
+      expect(await kind(await visit(path, { cookie: "kw_adult_session=a.b.c" }))).toBe("closed");
+      expect(["closed", "holding"]).toContain(await kind(await visit(path)));
+    }
+    expect(await kind(await visit("/api/billing/checkout", {}, "POST"))).toBe("closed");
+  });
+  it.each(["off", " OFF "])("opens keepwise.uk only for the setting %j", async (value) => {
+    vi.stubEnv("KEEPWISE_HOLDING", value);
+    const response = await visit("/");
+    expect(await kind(response)).toBe("site");
+    expect(response.headers.get("x-robots-tag")).toBeNull();
+  });
+  it.each(["", "0", "false", "of", "open"])("stays closed on keepwise.uk when the setting is %j", async (value) => {
+    vi.stubEnv("KEEPWISE_HOLDING", value);
+    for (const host of ["keepwise.uk", "KEEPWISE.UK:443", "keepwise.uk."]) expect(await kind(await visit("/", { host }))).toBe("holding");
+    expect(await kind(await visit("/", {}, "GET", "http://localhost:3000"))).toBe("site"); // Test builds need no setting.
+  });
+  it("keeps a renewed sign-in on the real site, and signing in, signing out and leaving open", async () => {
+    vi.stubEnv("KEEPWISE_RELEASE", "r1");
+    expect(await kind(await visit("/plan", { cookie: "kw_adult_renew=0.x" }))).toBe("site");
+    for (const path of ["/auth/request", "/auth/sign-out", "/auth/sign-out-everywhere", "/auth/delete-account",
+      "/api/account/membership", "/api/account/refund", "/api/ops/notices", "/api/ops/retention"]) {
+      expect(await kind(await visit(path, {}, "POST"))).toBe("site");
+    }
+  });
+  it("never replaces the preview site", async () => {
+    vi.stubEnv("KEEPWISE_RELEASE", ""); vi.stubEnv("KEEPWISE_PREVIEW", "1");
+    expect(await kind(await visit("/"))).toBe("site");
+  });
+  it("offers sign-in only where the release has it", () => {
+    expect(holdingHtml()).toContain('href="/sign-in"');
+    vi.stubEnv("KEEPWISE_RELEASE", "r0");
+    expect(holdingHtml()).not.toContain('href="/sign-in"');
+  });
+  it("shows only the words Ben approved, and loads nothing from elsewhere", () => {
+    const register = JSON.parse(readFileSync("content/claims/register.json", "utf8"));
+    const rows = (Array.isArray(register) ? register : register.claims) as { id: string; wording: string; status: string; approvedBy?: string }[];
+    for (const { id, wording } of Object.values(HOLDING_COPY)) {
+      expect(rows.find(row => row.id === id)).toMatchObject({ wording, status: "approved", approvedBy: "Ben" });
+    }
+    const words = holdingHtml().replace(/<head>[\s\S]*<\/head>/, "").replace(/<[^>]+>/g, "|").split("|").map(s => s.trim()).filter(Boolean);
+    expect(words).toEqual(["KeepWise", HOLDING_COPY.heading.wording, HOLDING_COPY.text.wording, ...HOLDING_COPY.links.wording.split(" · ")]);
+    expect(holdingHtml()).not.toMatch(/<script|https?:\/\/(?!www\.w3\.org)/);
+  });
+});
+
+describe("one address", () => {
+  it.each(["GET", "POST"])("forwards www to keepwise.uk for %s, keeping the path", async (method) => {
+    for (const holding of ["1", ""]) {
+      vi.stubEnv("KEEPWISE_HOLDING", holding);
+      const response = await visit("/sign-in?next=%2Faccount", {}, method, "https://www.keepwise.uk");
+      expect(response.status).toBe(308);
+      expect(response.headers.get("location")).toBe("https://keepwise.uk/sign-in?next=%2Faccount");
+    }
+  });
+  it("can't be used to forward somewhere else", async () => {
+    const response = await visit("//example.com/x", {}, "GET", "https://www.keepwise.uk");
+    expect(new URL(response.headers.get("location")!).host).toBe("keepwise.uk");
+  });
+});

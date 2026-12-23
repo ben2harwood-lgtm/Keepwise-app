@@ -3,6 +3,11 @@ import { runInNewContext } from "node:vm";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { GET as script } from "../../app/kw-offline.js/route";
 
+// These tests are about the switch once it works. tests/mobile/offline-notice.test.tsx covers the approval it needs.
+vi.mock("../../lib/household/offline-copy", async original => ({
+  ...await original<typeof import("../../lib/household/offline-copy")>(), offlineNoticeApproved: () => true,
+}));
+
 const origin = "https://family.test";
 const household = "/library/household";
 const pack = "/library/first-phone/pack";
