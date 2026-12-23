@@ -171,7 +171,14 @@ export function Glance({ map, viewer, today, childCard = false, academy = EMPTY_
   const rules = approved("w3-school");
   const kids = map.people.some(p => p.role === "child");
   const spendingTool = servedPath(SPENDING_TOOL);
-  const phoneTimes = approved("times") && (kids || !design.phoneTimesNeedChildren) && (school || weekend);
+  // With Holidays on, the holiday time the picture shows (CLM-3990) waits for its own group. Closed: as before.
+  const holiday = approved("holiday-times") && mode === "holiday" ? agreed(map.times?.holiday) : null;
+  const phoneTimes = approved("times") && (kids || !design.phoneTimesNeedChildren) && (school || weekend || holiday);
+  const awayBy = [
+    school && `${spokenTime(school)} on school nights`,
+    weekend && `${spokenTime(weekend)} at weekends`,
+    holiday && `${spokenTime(holiday)} on holiday nights`,
+  ].filter(Boolean);
   return <div className={styles.stack} data-household-entry>
     {problemHref && <p className={`kw-glass ${styles.problem}`}>
       <NextLink href={problemHref}>Carry on where you left off</NextLink> · {shortDay(problem!.on ?? today)}
@@ -280,10 +287,8 @@ export function Glance({ map, viewer, today, childCard = false, academy = EMPTY_
     <div className={styles.bottom}>
       {phoneTimes ? <section className={styles.agreement} aria-labelledby="agreement-heading">
         <h2 id="agreement-heading" className={styles.eyebrow}>Our phone times</h2>
-        <p className={styles.paper}>Phones away by {[
-          school && `${spokenTime(school)} on school nights`,
-          weekend && `${spokenTime(weekend)} at weekends`,
-        ].filter(Boolean).join(" and ")}.</p>
+        <p className={styles.paper}>Phones away by {awayBy.length > 2
+          ? `${awayBy.slice(0, -1).join(", ")} and ${awayBy[awayBy.length - 1]}` : awayBy.join(" and ")}.</p>
         {evening && <div className={styles.eveningLinks}>{evening}</div>}
       </section> : <EveningPanel links={evening} />}
       <section className={`kw-glass ${styles.review}`} aria-labelledby="review-heading">

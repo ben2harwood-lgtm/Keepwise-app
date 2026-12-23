@@ -26539,6 +26539,22 @@
       ]
     },
     {
+      "id": "CLM-3990",
+      "wording": "on holiday nights",
+      "sources": [
+        "components/household/HouseholdGlance.tsx"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/HouseholdGlance.tsx: in Our phone times, after the approved \"Phones away by … on school nights and … at weekends\" (CLM-5308), only while Holidays are on (map.mode holiday) and a holiday time is agreed: \"Phones away by 9 pm on school nights, 10 pm at weekends and 10 pm on holiday nights.\" The picture above already shows that time as tonight's. Shown only when the holiday-times group is open; closed, the sentence reads as before. tests/household/holiday-times.test.tsx.",
+      "scope": "Member dashboard. Local adult reports and dates only.",
+      "owner": "KW-352/holiday-times",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
       "id": "CLM-3896",
       "wording": "Carry on where you left off",
       "sources": [
