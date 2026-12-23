@@ -529,6 +529,21 @@ it("holds the two deletion disclosures pending approval and renders the register
 });
 
 describe("companies nobody has checked", () => {
+  it("opens the free site's notice on its own checks, and keeps sign-in in draft until its checks are done", async () => {
+    fixture();
+    vi.resetModules();
+    const { PRIVACY_VERIFICATION: record } = await import("../lib/privacy-verification");
+    const later = { transfers: { ...record.transfers }, emailSenderRetentionDays: record.emailSenderRetentionDays,
+      databaseRetentionDays: record.databaseRetentionDays, accountRetention: record.accountRetention, paymentRecordRetention: record.paymentRecordRetention };
+    try {
+      Object.assign(record, { emailSenderRetentionDays: null, databaseRetentionDays: null, accountRetention: null, paymentRecordRetention: null,
+        transfers: { ...record.transfers, databaseAndSignIn: null, emailSender: null, stripe: null } });
+      expect((await notices()).privacy).toContain("not yet in force");
+      vi.stubEnv("KEEPWISE_RELEASE", "r0");
+      expect((await notices()).privacy).not.toContain("Draft");
+    } finally { Object.assign(record, later); }
+  });
+
   it.each(["NEXT_PUBLIC_DATA_PROVIDER", "NEXT_PUBLIC_EMAIL_SENDER"])("keeps the sign-in notice in draft and unnamed when %s is another company or missing", async key => {
     for (const value of ["Other Company", ""]) {
       fixture();

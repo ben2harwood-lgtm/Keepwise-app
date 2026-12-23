@@ -24476,9 +24476,9 @@
     },
     {
       "id": "CLM-8618",
-      "wording": "We can see records of requests that look like misuse, including internet addresses, for up to",
+      "wording": "We can see records of visits to the site, which can include internet addresses, for up to",
       "lines": [
-        "We can see records of requests that look like misuse, including internet addresses, for up to 31 days."
+        "We can see records of visits to the site, which can include internet addresses, for up to 31 days."
       ],
       "sources": [
         "app/privacy/page.tsx"
@@ -24487,7 +24487,7 @@
         "/privacy"
       ],
       "kind": "privacy",
-      "evidence": "cloudflareRetentionDays. Cloudflare's Security Events page: 31 days on every plan. Outside check, then Ben, due before merge.",
+      "evidence": "cloudflareRetentionDays. Cloudflare's Security Analytics covers all requests for 31 days on Free, Pro and Business. Outside check, then Ben, due before merge.",
       "scope": "The opening privacy notice and terms.",
       "owner": "KW-PRIVACY-OPENING",
       "status": "pending-ben",
@@ -24651,7 +24651,7 @@
     },
     {
       "id": "CLM-8628",
-      "wording": "We record your current choices and when you opted in. We send optional emails only with your consent. You can choose quarterly check-in reminders when available. To stop them, use the unsubscribe link or your email settings. We also record whether each one was sent, delivered or failed. Deleting your account removes these records.",
+      "wording": "We record your email choices and when you opted in. We send optional emails only with your consent. You can choose quarterly check-in reminders when available. To stop them, use the unsubscribe link or your email settings. We also record whether each one was sent, delivered or failed. Deleting your account removes these records.",
       "sources": [
         "app/privacy/page.tsx"
       ],

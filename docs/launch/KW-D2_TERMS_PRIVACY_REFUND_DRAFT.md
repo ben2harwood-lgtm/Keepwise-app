@@ -199,7 +199,7 @@ without storing who you are.]
 
 **Why we hold it and the legal basis.** We use your details to run your account and keep the site secure (legitimate interests). We use your account details to provide your membership under our contract with you. We keep payment records to track charges and refunds. We use email records to check reported delivery and work out cancellation deadlines. We send no marketing emails.
 
-**Who else handles it for us.** [HOSTING PROVIDER] runs the site for us, so it handles these details. We can see records of requests that look like misuse, including internet addresses, for up to [HOSTING DAYS] days. [HOSTING PROVIDER] keeps its own records for as long as it needs them to run and protect its service. [HOSTING TRANSFER]
+**Who else handles it for us.** [HOSTING PROVIDER] runs the site for us, so it handles these details. We can see records of visits to the site, which can include internet addresses, for up to [HOSTING DAYS] days. [HOSTING PROVIDER] keeps its own records for as long as it needs them to run and protect its service. [HOSTING TRANSFER]
 
 - [DATABASE AND SIGN-IN PROVIDER] holds your account and makes your sign-in codes. [ACCOUNT TRANSFER] After your account is deleted, copies in its backups and logs go within [DATABASE DAYS] days.
 - [EMAIL SENDER] sends our sign-in codes and other automatic emails. It keeps each email, and a record of whether it arrived, for up to [EMAIL DAYS] days. [EMAIL TRANSFER]

@@ -111,7 +111,7 @@ export default async function PrivacyPage() {
 
 function HostingDetails({ checked }: { checked: boolean }) {
   if (!checked) return <p>We have not yet confirmed who handles request details, how long they are kept or whether they are handled outside the UK.</p>;
-  return <p>{legal.hostingProvider} runs the site for us, so it handles these details. We can see records of requests that look like misuse, including internet addresses, for up to {PRIVACY_VERIFICATION.cloudflareRetentionDays} days. {legal.hostingProvider} keeps its own records for as long as it needs them to run and protect its service. {PRIVACY_VERIFICATION.transfers.cloudflare}</p>;
+  return <p>{legal.hostingProvider} runs the site for us, so it handles these details. We can see records of visits to the site, which can include internet addresses, for up to {PRIVACY_VERIFICATION.cloudflareRetentionDays} days. {legal.hostingProvider} keeps its own records for as long as it needs them to run and protect its service. {PRIVACY_VERIFICATION.transfers.cloudflare}</p>;
 }
 
 function FirstPhonePrivacy({ accounts = false }: { accounts?: boolean }) {
@@ -207,7 +207,7 @@ function AccountPrivacy({ checked, membership, course, email }: { checked: boole
           <p>For membership notices, we record the message reference and any reports of sending, delivery or failure. We use these to retry failed notices and calculate cancellation and refund deadlines. Deleting your account removes your email choices and linked delivery history. The date we gave you cancellation information can stay on the payment record.</p>
         </> : <>
           <p>We email you a code to sign in.</p>
-          <p>We record your current choices and when you opted in. We send optional emails only with your consent. You can choose quarterly check-in reminders when available. To stop them, use the unsubscribe link or your email settings. We also record whether each one was sent, delivered or failed. Deleting your account removes these records.</p>
+          <p>We record your email choices and when you opted in. We send optional emails only with your consent. You can choose quarterly check-in reminders when available. To stop them, use the unsubscribe link or your email settings. We also record whether each one was sent, delivered or failed. Deleting your account removes these records.</p>
         </>}
         {foundingDisclosed() && <p>If you join as a Founding Family, we also email you for feedback and to tell you before your free year ends.</p>}
       </section>
