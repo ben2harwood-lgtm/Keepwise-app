@@ -120,6 +120,40 @@ describe("small accessibility fixes", () => {
     expect(start.attrs.get("tabindex")).toBe("-1");
   });
 
+  it("keeps the skip link's target when a page's <main> arrives late, is swapped or is missing", async () => {
+    const { watchMainTarget } = await import("../components/SkipLink");
+    const newMain = () => {
+      const attrs = new Map<string, string>();
+      return { id: "", hasAttribute: (k: string) => attrs.has(k), setAttribute: (k: string, v: string) => attrs.set(k, v), attrs };
+    };
+    let main: ReturnType<typeof newMain> | null = null;
+    let changed = () => {};
+    let watching = false;
+    vi.stubGlobal("document", { body: {}, getElementById: (id: string) => (main?.id === id ? main : null), querySelector: () => main });
+    vi.stubGlobal("MutationObserver", class {
+      constructor(callback: () => void) { changed = callback; }
+      observe() { watching = true; }
+      disconnect() { watching = false; }
+    });
+    try {
+      const seen: (string | null)[] = [];
+      const stop = watchMainTarget((id) => seen.push(id));
+      expect(seen).toEqual([null]);
+      for (let i = 0; i < 2; i++) { // The first <main> arrives, then React swaps it for a new one.
+        main = newMain();
+        changed();
+        expect(watching).toBe(true);
+        expect(main.id).toBe("main-content");
+        expect(main.attrs.get("tabindex")).toBe("-1");
+      }
+      main = null;
+      changed();
+      expect(seen).toEqual([null, "main-content", "main-content", null]);
+      stop();
+      expect(watching).toBe(false);
+    } finally { vi.unstubAllGlobals(); }
+  });
+
   it("names each of the makers' other pages in the /plan sources by what it is", async () => {
     const { FirstPhonePlanView } = await import("../components/FirstPhonePlan");
     const { assemblePlan } = await import("../lib/first-phone/assemble");
