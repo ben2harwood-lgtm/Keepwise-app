@@ -29,7 +29,7 @@ Checker off.
 | Apple 4.2 minimum functionality | Low to medium with the full offering. A web view of a website is the classic rejection. | Ship the native features first (Face ID lock, widgets, offline pages, local reminders). Reviewer note lists them. Never submit the bare shell. |
 | Apple 3.1.1 in-app purchase | **High.** The app opens member courses and the member library, which are paid for on the website. 3.1.1 says unlocking "access to premium content" must use in-app purchase. The free-companion exception, 3.1.3(f), names only paid web tools "for VoIP, Cloud Storage, Email Services, or Web Hosting", with no "such as", so KeepWise does not fit it. No other part of 3.1.3 fits (section 2a). | **Decided 22 Dec (Ben, card): Plan B1.** The membership goes on sale as an Apple in-app subscription on iPhone and iPad (brief A7, built by the bridge, critical). The iPhone app follows in early February; Android and the website launch in late January. The 6 Jan early submission is dropped. |
 | Apple 5.1.1(v) account deletion | Required because the app lets people sign in to an account. | In-app route to `/account/delete` (built). Verify on devices with a test account. |
-| Apple 2.1 reviewer access | Reviewers can't read an inbox for sign-in codes. | PR 321 (merged) gives one synthetic reviewer account with a fixed, expiring code. Create it a day before submission and paste it in App Review Information. |
+| Apple 2.1 reviewer access | Reviewers can't read an inbox for sign-in codes. | PR 321 (merged) gives one synthetic reviewer account with a fixed, expiring code. Create it a day before submission and paste it in App Review Information. Apple also needs a second account that has a membership (A7, see 2b). |
 | Apple 2.3 accurate metadata | Listing must match the build. | LISTING.md drops any section whose feature isn't live. |
 | Apple Kids category, Play Families policy | Content is about children but the app is for adults. Choosing Kids or a child audience brings strict ads, data and parental-gate rules. | Apple: not Kids category, no "Made for Kids". Play target audience: 18 and over only; "not designed for children"; accounts are adult-only (privacy notice says so). |
 | Age rating | Emergency and guide pages name sextortion, grooming and self-harm services. | Answer honestly: mature or suggestive themes and medical or treatment information, infrequent. Expect Apple 13+, Play PEGI 12 or Teen. |
@@ -126,7 +126,7 @@ temporary content", so:
 Google Play (App access, "All or some functionality is restricted"), and the base for Apple's notes:
 
 > KeepWise is a free companion to the KeepWise household plan. Families set up and pay for their plan on keepwise.uk; the app has no purchase offers or purchase links.
-> Native features: Face ID, fingerprint or passcode lock on the household plan and family code word; Home Screen widgets; offline "Who to contact" page with tap-to-call; local check-in reminders; offline reading of the plan and course lessons.
+> Native features: Face ID, fingerprint or passcode lock on the household plan and family code word; Home Screen widgets (Google Play note only; never in Apple's note); offline "Who to contact" page with tap-to-call; local check-in reminders; offline reading of the plan and course lessons. (Include each only if it is in the submitted build: widgets are Android only for now.)
 > "Who to contact" never needs unlocking and works without a connection. Calls, texts and websites need service.
 > Demo sign-in: [reviewer email] and code [ten digits], valid until [date]. The account can be deleted in the app under Account, Delete my account; it is recreated on the next sign-in.
 
@@ -134,7 +134,14 @@ Apple (App Review Information), with the A7 in-app subscription: replace the fir
 says the KeepWise membership can be bought in the app as an auto-renewing subscription, and that members who
 joined on keepwise.uk can sign in to use what they already have (Apple 3.1.3(b)). Draft it with the A7 purchase
 screen; it goes to Ben with the prices and the purchase-screen wording, and replaces CLM-5413 for Apple. The
-Apple demo account has no web-paid membership, so the purchase screen shows and can be used in the sandbox.
+Apple submission needs **two demo accounts**, both listed in App Review Information: one with no membership, so
+the purchase screen shows and can be used in the sandbox, and one with a membership, so the reviewer can open
+member content (a member never sees the purchase screen). Name in the note which account does what. Today there is one
+reviewer sign-in (`lib/auth/reviewer.ts`), with no membership: A7 must add the second one, re-grant its
+membership whenever it is recreated after a deletion, and accept sandbox purchases only from reviewer accounts and a
+named list of internal test accounts (the TestFlight testers in step 12 and the test iPhone in step 13). Apple reviews
+purchases in the sandbox even on the production build, so the server must accept them from the reviewer accounts
+during review. Check both before every submission.
 
 ## 4. Privacy answers (pre-filled, provisional)
 
@@ -236,7 +243,8 @@ Google Play Data safety:
 - Encrypted in transit: yes.
 - Deletion: yes, in the app and at https://keepwise.uk/account/delete. That page already says a running
   membership must end first (deletion can be scheduled for the end of the paid period) and that minimal payment
-  records are kept six years. Before submitting the URL, the page must show the name "KeepWise" in its visible text
+  records are kept six years. With A7, that page's "must end first" wording has to change for Apple payers, who also
+  get "delete now" (new wording goes to Ben). Before submitting the URL, the page must show the name "KeepWise" in its visible text
   (Google requires the app or developer name); the membership thread owns that page.
 - Not collected: location and diagnostics (both unless the provider record says otherwise), contacts, photos,
   messages, web browsing, health, advertising ID. The course-resume number (A6) stays on the phone, so it isn't collected.
@@ -279,21 +287,54 @@ then re-attest, and ship a new iOS build with a matching manifest, before sharin
 3. Back online: Who to contact numbers tap to the dialer (cancel the call). Help tab opens it from any screen.
 4. Reminders: allow notifications, choose Every month, set the phone clock forward, the reminder fires and
    opens the check-in. Switch to Off: nothing more fires.
-5. Learn tab: Courses, Guides and Research switch; open a guide; open a course session; back works.
+5. Learn tab: Courses, Guides and Research switch. Courses shows Member courses, and the family course sessions
+   only if the course is released; open a guide; open a session if shown; open a research card; back works.
 6. Sign in with the reviewer account: Plan tab opens the dashboard; Account shows no purchase offers, upgrade or buy buttons (iPhone and iPad: none except the A7 purchase screen), and (once hidden in app mode) no past-payment amounts; the renewal terms line and receipts still read;
    pricing, gift and checkout addresses are refused (both platforms).
 7. Face ID or fingerprint (A3): the plan and code word ask to unlock; cancel keeps them locked; Who to contact
    still opens; background the app for 5 minutes, it locks again.
 8. Offline plan (A4): open the plan, go offline, reopen the app: the plan reads with the "Saved on this phone" note.
-9. Widgets (A5): add all three; Who to contact buttons open the confirm-and-call sheet; the code word widget never
+9. Android only (A5; there are no iPhone widgets): add all three widgets; Who to contact buttons open the confirm-and-call sheet; the code word widget never
    shows the word; check-in shows the right days.
-10. Delete my account: offline note when offline; online, the deletion flow completes and signs out.
+10. Delete my account: offline note when offline; online, the deletion flow completes and signs out. With an
+    Apple subscription (A7), the page offers both "delete now" and deletion at the end of the paid period (our
+    choice: Apple requires that deletion can be started in the app and that people are told how billing and
+    cancellation work), with the warning that Apple billing must be cancelled in Apple's settings
+    shown first. Test both. A web member today gets scheduled deletion only; a "delete now" choice for them is a
+    pending follow-up in the membership thread. Test it once it lands.
 11. Light and dark mode, largest text size, VoiceOver or TalkBack on home and Who to contact: everything reads
     and nothing overlaps.
 12. iPhone and iPad only (A7, sandbox Apple account): buy each subscription from the purchase screen; access opens;
    Restore purchases on a second device opens it there; cancel in Apple's subscription settings, and access stays
    to the end of the period; let a sandbox subscription expire, and access ends; a member who paid on the web sees
    no purchase screen; a refund (sandbox) ends access.
+13. iPhone only: saved choices survive Safari's 7-day storage rule. In Safari, WebKit deletes a site's
+   browser storage (localStorage, IndexedDB) after seven days of Safari use with no interaction on that site,
+   and members' household choices, ticked steps and progress live only there. Apple documents no such rule for
+   apps. WebKit says tracking prevention is on by default in WKWebView apps, and its 2020 post says Home Screen
+   web apps keep their own day counter. WebKit also exempted app-bound domains from this deletion in 2020
+   (bug 210674), and keepwise.uk is our app-bound domain, so keep it in WKAppBoundDomains. A pass is likely,
+   but nobody at Apple has confirmed it, so test it. Our worst case: someone who opens the app every day but
+   uses only the bundled home (Who to contact). That home is not keepwise.uk, so keepwise.uk sees no
+   interaction.
+   a. Soak test (the real proof): on a TestFlight build, once sign-in is live on keepwise.uk (latest Fri 8 Jan),
+      sign in on the test iPhone and save household choices, tick two steps and finish one course session; note
+      them (day 1). On days 2 to 10 open the app and use only the bundled home (tap Who to contact, read it,
+      close). Never open Plan, Learn or any keepwise.uk page. On day 11 open Plan, Learn and the household page;
+      if the sign-in has run out, sign in again with the same account. Don't sign out, delete the app or use
+      another account during the soak: those clear the saved data on purpose and would look like a failure.
+      Pass: everything is still there. Must finish before the App Store submission (about 25 Jan).
+   b. Safari control, same phone, same days: on day 1 save choices at keepwise.uk in Safari and close the tab.
+      On days 2 to 10 use Safari only on other sites, tapping something each day. On day 11 check keepwise.uk.
+      If Safari lost them, the rule was live and (a) counts. If Safari kept them, (a) proves nothing: repeat
+      both, or tell the coordinator.
+   c. Quick clock check (rough only): run it only after (a) and (b) are recorded, with freshly saved choices in
+      the app and in Safari. Turn off automatic date and time, then move the clock forward one day at a time for
+      8 days, opening only the bundled home each day, and doing the same in Safari as a control. Use the result
+      only if the Safari control lost its data; otherwise the clock change didn't trigger the rule. Set the
+      clock back afterwards.
+   If the app loses data in (a) or (c), stop the iPhone submission and tell the coordinator. The fixes are Ben's
+   choice: a server copy of the plan (Tier 2, privacy notice change), or the app's own on-device backup.
 
 ## 7. Critical path: Android and web late January, iPhone early February
 
@@ -318,7 +359,7 @@ threads (quiet opening, membership) may need it earlier; ask them before moving 
 | As soon as Apple verifies | Ben: Paid Applications Agreement, bank and tax forms, Small Business Program | Subscriptions can't be tested in the sandbox until the agreement is active |
 | Fri 1 Jan | Signing set up (step 3), first TestFlight and Play internal builds | Needs steps 1 and 2 done |
 | Tue 5 Jan | Latest day for Ben's sign-in setup | Later than this squeezes the device test |
-| Fri 8 Jan | Sign-in live on keepwise.uk; reviewer account; privacy record filled; deletion verified | Without it Android can't be device-tested or reviewed |
+| Fri 8 Jan | Sign-in live on keepwise.uk; reviewer account; privacy record filled; deletion verified; start the iPhone storage soak (section 6 step 13a, 11 days) | Without it Android can't be device-tested or reviewed |
 | Mon 11 Jan | Android device test passed; A5 widgets merged | Needs Ben's Android phone |
 | Wed 13 Jan | Android screenshots, listing claims approved | |
 | Mid Jan | A7 built and checked by Gemini and Dot; Ben approves iPhone prices and purchase-screen wording; TestFlight external build | A7 is critical (payments) and is 2 to 3 weeks of work |
