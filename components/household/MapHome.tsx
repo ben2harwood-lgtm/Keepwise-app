@@ -14,7 +14,7 @@ import {
   undoDone, updatePerson, type HouseholdMap, type Link, type Person,
 } from "../../lib/household/state";
 import { ActionState, CompleteButton, withdrawn } from "./ActionState";
-import { AddChild, PhoneChange } from "./PersonChanges";
+import { AddChild, PhoneChange, type AddSomeone } from "./PersonChanges";
 import { CheckIn } from "./CheckIn";
 import { AgeUpCards, BandReview } from "./AgeUp";
 import { Routines } from "./Routines";
@@ -49,6 +49,15 @@ export function MapHome({ map, today, justMade, save, clear, onOpen, sheet = [] 
   // child form closing below), so the second press of a double press lands on whichever add button is now under it.
   const added = useRef(0);
   const repeated = (event: React.MouseEvent) => event.detail > 1 || Date.now() - added.current < REPEAT_MS;
+  /** Add an adult or an older relative and open them for editing; false for the second press of a double press. */
+  const addSomeone = (event: Pick<React.MouseEvent, "detail">, role: "adult" | "older"): boolean => {
+    if (repeated(event as React.MouseEvent)) return false;
+    const next = addPerson(map, role, today);
+    if (!save(next)) return false;
+    added.current = Date.now();
+    setEditing(next.people[next.people.length - 1].id);
+    return true;
+  };
   const [editing, setEditing] = useState<Person["id"] | null>(null);
   const [firstDone, setFirstDone] = useState(false);
   const [clearing, setClearing] = useState(false);
@@ -222,7 +231,7 @@ export function MapHome({ map, today, justMade, save, clear, onOpen, sheet = [] 
       <ul className={styles.map}>
         {map.people.map((person) => <li key={person.k ?? person.id} className={`${styles.glass} ${styles.person}`}>
           <PersonCard map={map} person={person} open={openFor(person.id)} editing={editing === person.id} onConfirmed={startReview}
-            onEdit={() => setEditing(editing === person.id ? null : person.id)} save={save} today={today} />
+            onEdit={() => setEditing(editing === person.id ? null : person.id)} save={save} today={today} onAdd={addSomeone} />
         </li>)}
       </ul>
       <div className={`${styles.actions} ${styles.noPrint}`}>
@@ -230,8 +239,7 @@ export function MapHome({ map, today, justMade, save, clear, onOpen, sheet = [] 
           disabled={!nextPersonId(map) || adding} onClick={(event) => {
             if (repeated(event)) return;
             if (role === "child") { setEditing(null); setAdding(true); return; }
-            const next = addPerson(map, role, today);
-            if (save(next)) { added.current = Date.now(); setEditing(next.people[next.people.length - 1].id); }
+            addSomeone(event, role);
           }}>
           {role === "adult" ? "Add an adult" : role === "child" ? "Add a child" : "Add an older relative"}
         </button>)}
@@ -455,8 +463,9 @@ function PlanList({ title, items, map, today, save }: { title: string; items: Pl
   </div>;
 }
 
-export function PersonCard({ map, person, open, editing, onEdit, save, today, onConfirmed }: {
+export function PersonCard({ map, person, open, editing, onEdit, save, today, onConfirmed, onAdd }: {
   map: HouseholdMap; person: Person; open: number; editing: boolean; onEdit: () => void; save: Save; today: string; onConfirmed?: (id: Person["id"]) => void;
+  onAdd?: AddSomeone;
 }) {
   const viewing = useViewer(map);
   const label = viewing.label(person);
@@ -495,7 +504,7 @@ export function PersonCard({ map, person, open, editing, onEdit, save, today, on
       {person.account !== "none" && <p className={styles.line}>{recoveryWords(map, person.recovery, viewing.label)}</p>}
       <p className={styles.line}>Checks with: {checks}</p>
       {approved("w3-two-homes") && person.homes === "two" && <p className={styles.line}>{HOMES.two}</p>}
-      <PhoneChange map={map} person={person} today={today} save={save} />
+      <PhoneChange map={map} person={person} today={today} save={save} onAdd={onAdd} />
       {bandDue && <div className={styles.row}>
         <span className={`${styles.tag} ${styles.tagDue}`}>Still age {AGE_BAND_LABELS[person.ageBand!]}?</span>
         <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => { if (save(confirmBand(map, person.id, today))) onConfirmed?.(person.id); }}>Yes, still right</button>

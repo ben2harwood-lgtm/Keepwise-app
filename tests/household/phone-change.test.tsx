@@ -40,7 +40,7 @@ describe("Got a new phone? for someone different (flow review, 23 Dec)", () => {
   const render = (id: string) => { hooks.cursor = 0; return nodes(PhoneChange({ map, person: map.people.find((p) => p.id === id)!, today: day, save })); };
   const button = (all: ReactElement[], label: string) => all.find((n) => n.type === "button" && text(n.props.children) === label);
   const choose = (id: string) => {
-    button(render(id), "Got a new phone?")!.props.onClick();
+    button(render(id), "Got a new phone?")!.props.onClick({ detail: 1 });
     render(id).find((n) => n.type === "input" && n.props.type === "radio" && !n.props.checked)!.props.onChange();
     return render(id);
   };
@@ -49,12 +49,28 @@ describe("Got a new phone? for someone different (flow review, 23 Dec)", () => {
     const shown = choose("p2");
     expect(shown.some((n) => n.type === AddChild)).toBe(false);
     for (const label of ["Add a child", "Add an adult", "Add an older relative"]) expect(button(shown, label), label).toBeDefined();
-    button(shown, "Add an adult")!.props.onClick();
+    button(shown, "Add an adult")!.props.onClick({ detail: 1 });
     expect(map.people.map((p) => p.role)).toEqual(["you", "adult", "child", "adult"]);
     // Add a child opens the same child form as before.
     const again = choose("p2");
-    button(again, "Add a child")!.props.onClick();
+    button(again, "Add a child")!.props.onClick({ detail: 1 });
     expect(render("p2").some((n) => n.type === AddChild)).toBe(true);
+  });
+
+  it("hands Add an adult and Add an older relative to the map, which opens the new person, and ignores a double press", () => {
+    const onAdd = vi.fn(() => true);
+    const render2 = () => { hooks.cursor = 0; return nodes(PhoneChange({ map, person: map.people.find((p) => p.id === "p2")!, today: day, save, onAdd })); };
+    button(render2(), "Got a new phone?")!.props.onClick({ detail: 1 });
+    render2().find((n) => n.type === "input" && n.props.type === "radio" && !n.props.checked)!.props.onChange();
+    const shown = render2();
+    button(shown, "Add an older relative")!.props.onClick({ detail: 1 });
+    expect(onAdd).toHaveBeenCalledWith(expect.objectContaining({ detail: 1 }), "older");
+    expect(save).not.toHaveBeenCalled();
+    // The second press of a double press, on the same spot: ignored, and the phone question doesn't open again.
+    button(shown, "Add an older relative")!.props.onClick({ detail: 2 });
+    button(render2(), "Got a new phone?")!.props.onClick({ detail: 2 });
+    expect(onAdd).toHaveBeenCalledTimes(1);
+    expect(render2().some((n) => n.type === "fieldset")).toBe(false);
   });
 
   it("on a child, still opens the separate plan for another child, as before", () => {

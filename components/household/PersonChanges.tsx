@@ -43,7 +43,10 @@ export function AddChild({ map, today, save, close, design = DESIGN_CHANGES }: P
   </fieldset>;
 }
 
-export function PhoneChange({ map, person, today, save }: Omit<Props, "close"> & { person: Person }) {
+/** The map's own add (MapHome): adds an adult or older relative, opens them for editing, and ignores a double press. */
+export type AddSomeone = (event: Pick<React.MouseEvent, "detail">, role: "adult" | "older") => boolean;
+
+export function PhoneChange({ map, person, today, save, onAdd }: Omit<Props, "close"> & { person: Person; onAdd?: AddSomeone }) {
   const [open, setOpen] = useState(false);
   const [different, setDifferent] = useState(false);
   const phones = person.devices.filter(isMobile);
@@ -58,7 +61,7 @@ export function PhoneChange({ map, person, today, save }: Omit<Props, "close"> &
   }
   return <div className={styles.noPrint}>
     <button type="button" className={`button button-secondary ${styles.button}`} aria-expanded={open}
-      onClick={() => open ? close() : setOpen(true)}>Got a new phone?</button>
+      onClick={(event) => { if (event.detail > 1) return; if (open) close(); else setOpen(true); }}>Got a new phone?</button>
     {open && <fieldset className={styles.fieldset}>
       <legend>Who is the phone for?</legend>
       <div className={styles.row}>
@@ -68,9 +71,11 @@ export function PhoneChange({ map, person, today, save }: Omit<Props, "close"> &
       {different ? child ? <AddChild map={map} today={today} save={save} close={close} />
         : <div className={styles.row}>
           {(["adult", "child", "older"] as const).map((role) => <button key={role} type="button" className={`button button-secondary ${styles.button}`}
-            disabled={!nextPersonId(map)} onClick={() => {
+            disabled={!nextPersonId(map)} onClick={(event) => {
+              // The second press of a double press lands here, or on Got a new phone? once this closes: ignored.
+              if (event.detail > 1) return;
               if (role === "child") setChild(true);
-              else if (save(addPerson(map, role, today))) close();
+              else if (onAdd ? onAdd(event, role) : save(addPerson(map, role, today))) close();
             }}>{role === "adult" ? "Add an adult" : role === "child" ? "Add a child" : "Add an older relative"}</button>)}
         </div> : <>
         {phones.length > 1 && <label className={styles.field}>Phone to replace

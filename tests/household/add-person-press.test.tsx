@@ -73,6 +73,21 @@ describe("adding a person with a quick double press (testers, 23 Dec)", () => {
     expect(map.people.map((p) => p.role)).toEqual(["you", "child", "adult", "older"]);
   });
 
+  it("opens the person added from Got a new phone? for editing, and adds one for a quick double press", async () => {
+    map = addPerson(map, "adult", day);
+    const { PersonCard } = await import("../../components/household/MapHome");
+    const card = (id: string) => page().find((n) => n.type === PersonCard && n.props.person.id === id)!;
+    expect(card("p3").props.onAdd({ detail: 1 }, "adult")).toBe(true);
+    expect(map.people.map((p) => p.role)).toEqual(["you", "child", "adult", "adult"]);
+    const added = map.people.at(-1)!.id;
+    expect(card(added).props.editing).toBe(true);
+    // A second press moments later (touch) or as a double click: no second person.
+    vi.advanceTimersByTime(150);
+    expect(card("p3").props.onAdd({ detail: 1 }, "adult")).toBe(false);
+    expect(card("p3").props.onAdd({ detail: 2 }, "older")).toBe(false);
+    expect(map.people).toHaveLength(4);
+  });
+
   it("leaves AI tools out of the add form while addChildAiTools is off, as approved", () => {
     expect(DESIGN_CHANGES.addChildAiTools).toBe(false);
     const form = () => { hooks.cursor = 0; return nodes(AddChild({ map, today: day, save, close: () => {} })); };
