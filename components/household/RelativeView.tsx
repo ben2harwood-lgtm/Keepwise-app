@@ -50,7 +50,9 @@ export function RelativeView({ map, person, practice, today, save, onClose }: {
     </div>
     <dl className={styles.relativeNumbers} aria-label="Numbers to write in by hand">
       {["I check with", "Or", "Or"].map((label, i) => <div key={i}><dt>{label}</dt><dd>
-        {i === 0 && (person.checksWith === "unsure" ? "Not answered yet" : person.checksWith === "outside" ? "Someone outside the household" : null)}
+        {/* On paper the line stays blank for a name and number written by hand. */}
+        {i === 0 && (person.checksWith === "unsure" || person.checksWith === "outside") && <span className={styles.noPrint}>
+          {person.checksWith === "unsure" ? "Not answered yet" : "Someone outside the household"}</span>}
         <span className="visually-hidden">Write a name and number here</span>
       </dd></div>)}
     </dl>
