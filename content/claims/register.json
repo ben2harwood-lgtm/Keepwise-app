@@ -44084,7 +44084,7 @@
       "sources": ["app/account/page.tsx"],
       "surfaces": ["/account"],
       "kind": "outcome",
-      "evidence": "Shown after a refund request for a payment from an earlier membership is accepted by Stripe. See app/api/account/membership/route.ts and tests/rejoin.test.tsx.",
+      "evidence": "Shown after a refund request for a payment from an earlier membership is accepted by Stripe. See app/api/account/membership/route.ts and tests/rejoin.test.tsx. Hidden until approved: the general line about checking your account shows instead.",
       "scope": "Adults who bought again after a membership ended. Renumber to the real pull request.",
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",

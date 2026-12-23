@@ -1,4 +1,5 @@
 import React from "react";
+import { claimSignedOff } from "../../lib/trust/claims";
 import styles from "../member.module.css";
 import Link from "next/link";
 import { headers } from "next/headers";
@@ -174,7 +175,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
   // Informational only: these promise no outcome, so they need no confirmation from our records.
   const progressNotes: Record<string, string> = {
     upgrading: "We are checking your upgrade payment. Reload your account in a moment. You do not need to pay again.",
-    "past-refund": "We have requested your refund. Refunds usually take 5 to 10 working days to arrive.",
+    ...(claimSignedOff("CLM-400-006") && { "past-refund": "We have requested your refund. Refunds usually take 5 to 10 working days to arrive." }),
     "plus-refund": "We have requested your Family Plus refund. Reload your account to check your Family access.",
   };
   const unconfirmed = result && Object.prototype.hasOwnProperty.call(messages, result) && !confirmed;
@@ -188,7 +189,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
     </div>
     {confirmed && <p role="status">{messages[result]}</p>}
     {result && Object.prototype.hasOwnProperty.call(progressNotes, result) && <p role="status">{progressNotes[result]}</p>}
-    {(unavailable || result === "held" || unconfirmed || (result === "ended" && !progress)) && <p role="status">We could not confirm this yet, so we can’t say it is done. If you asked to cancel or for a refund and we have your request, we keep trying and email you. Reload your account in a few minutes to check before you try again.</p>}
+    {(unavailable || result === "held" || (result === "past-refund" && !progressNotes[result]) || unconfirmed || (result === "ended" && !progress)) && <p role="status">We could not confirm this yet, so we can’t say it is done. If you asked to cancel or for a refund and we have your request, we keep trying and email you. Reload your account in a few minutes to check before you try again.</p>}
     <div className={styles.actions}>
       <p><Link prefetch={false} href="/library">{state.kind === "waiting" && state.source !== "covered" ? "Check your confirmation" : "Open your membership"}</Link></p>
       {SUBSCRIPTION_BILLING_READY && sales && <p data-kw-buy><Link prefetch={false} href="/gift">Give a membership or use a gift code</Link></p>}
