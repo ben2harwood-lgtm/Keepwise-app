@@ -13,7 +13,8 @@ import { getMemberSchema } from "../../lib/member/content";
 
 const access = vi.hoisted(() => vi.fn(async () => true));
 vi.mock("../../lib/guard", () => ({ canAccessLibrary: access }));
-vi.mock("next/navigation", () => ({ usePathname: () => "/library/courses" }));
+const at = vi.hoisted(() => ({ pathname: "/library/courses" }));
+vi.mock("next/navigation", () => ({ usePathname: () => at.pathname }));
 
 afterEach(() => { vi.unstubAllEnvs(); access.mockClear(); });
 
@@ -79,6 +80,38 @@ describe("member side menu", () => {
     expect(currentItem("/library", "/library/")).toBe(true);
     expect(currentItem("/library", "/library/courses")).toBe(false);
     expect(currentItem("/library/household#routines", "/library/household")).toBe(false);
+  });
+
+  it("marks the right item on every menu target and member page, and never Today away from Today (Ben's Mac, 23 Dec)", () => {
+    const pathOf = (href: string) => href.split(/[?#]/, 1)[0];
+    // Every page a menu item opens, the pages its hash links sit on, and other member pages the menu doesn't list.
+    const pages = [...new Set([...ALL_MENU_ITEMS.map(i => pathOf(i.href)), "/library/x/something-happened", "/library/household",
+      "/library/programmes", "/library/first-phone", "/library/tools", "/library/courses/ai-fakes", "/library/x/browser-check"])];
+    expect(pages).toEqual(expect.arrayContaining(["/library", "/library/x/something-happened", "/library/household"]));
+    // With Something's happened in the menu, and without it (switched off, or not served in this build).
+    const withHappened = memberMenu(everything);
+    const without = memberMenu({ ...everything, featureOpen: slug => slug !== "something-happened" });
+    for (const menu of [withHappened, without]) for (const page of pages) for (const pathname of [page, page + "/"]) {
+      at.pathname = pathname;
+      const html = renderToStaticMarkup(<MemberMenu menu={menu} baseSchema={getMemberSchema()} />);
+      const marked = [...html.matchAll(/<a [^>]*>/g)].map(([tag]) => tag)
+        .filter(tag => tag.includes('aria-current="page"')).map(tag => tag.match(/data-item="([^"]+)"/)![1]);
+      // Before the household is read, items for a family with a map or a child wait (as on a first load).
+      const shown = forHousehold(menu, { known: false, map: false, child: false });
+      const expected = [...shown.top, ...(shown.today ? [shown.today] : []), ...shown.sections.flatMap(s => s.items)]
+        .filter(i => !i.href.includes("#") && pathOf(i.href) === page).map(i => i.id);
+      // The rail and the phone panel mark the same item, once each.
+      expect(marked, pathname).toEqual([...expected, ...expected]);
+      if (page !== "/library") expect(marked, pathname).not.toContain("today");
+    }
+    // Something's happened: its own item when the menu has it, none when it doesn't.
+    for (const [menu, want] of [[withHappened, ["happened"]], [without, []]] as const)
+      expect(ALL_MENU_ITEMS.filter(i => [...menu.top, menu.today].includes(i) || menu.sections.some(s => s.items.includes(i)))
+        .filter(i => currentItem(i.href, "/library/x/something-happened")).map(i => i.id)).toEqual(want);
+    // Hash links open part of a page: never the current page, on that page or anywhere else.
+    for (const item of ALL_MENU_ITEMS.filter(i => i.href.includes("#"))) for (const page of pages)
+      expect(currentItem(item.href, page), `${item.id} on ${page}`).toBe(false);
+    at.pathname = "/library/courses";
   });
 
   it("never links to a switched-off feature, a closed group or a page that isn't served (release r1, as built)", () => {
