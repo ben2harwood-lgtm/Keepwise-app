@@ -4,7 +4,7 @@ import { expect, it } from "vitest";
 import { claims } from "../../content/claims/register.json";
 import { dashboardApprovals } from "../../lib/household/approval.mjs";
 
-it("keeps the whole relative's view closed until the relative group is approved, and points to /emergency meanwhile", () => {
+it("opens the relative's view only with every line in the relative group approved, and points to /emergency otherwise", () => {
   const home = readFileSync("components/household/MapHome.tsx", "utf8");
   expect(home).toContain('const relativeOpen = approved("relative");');
   expect(home).toContain("if (showing && relativeOpen) return <RelativeView");
@@ -12,10 +12,12 @@ it("keeps the whole relative's view closed until the relative group is approved,
   expect(home).toContain('relativeOpen && <section className={`${styles.glass} ${styles.noPrint}`} aria-labelledby="relative-views">');
   const rows = claims.filter((c) => c.owner === "KW-352/relative");
   expect(rows.map((c) => c.id)).toEqual(Array.from({ length: 15 }, (_, i) => `CLM-${3635 + i}`));
-  const signed = claims.map((c) => c.owner === "KW-352/relative"
-    ? { ...c, status: "approved", approvedBy: "Ben", approvedOn: "2026-12-22", editor: "fixture", editedOn: "2026-12-22" } : c);
-  expect(dashboardApprovals(undefined, "2026-12-22").split(",")).not.toContain("relative");
-  expect(dashboardApprovals(signed, "2026-12-22").split(",")).toContain("relative");
+  // Ben approved all 15 on 22 Dec 2026 (CLM-3635 on its own card, CLM-3636..3649 on the 122-line card): the view is open.
+  expect(rows.every((c) => c.status === "approved" && c.approvedBy === "Ben" && c.editor === "Ben" && c.approvedOn === "2026-12-22")).toBe(true);
+  expect(dashboardApprovals(undefined, "2026-12-22").split(",")).toContain("relative");
+  // One row back to pending closes the whole view again.
+  const one = claims.map((c) => c.id === "CLM-3644" ? { ...c, status: "pending-ben" } : c);
+  expect(dashboardApprovals(one, "2026-12-22").split(",")).not.toContain("relative");
 });
 
 it("puts 999 first and uses the approved bank and landline wording", () => {

@@ -42604,7 +42604,11 @@
       "evidence": "components/household/RelativeView.tsx (and MapHome.tsx for the entry section); the view opens only when every row in the relative group is approved (lib/household/approval.mjs). Emergency lines reuse Ben's approved /first-hour and /emergency wording where it exists.",
       "scope": "Relative's large-type view and printout on the household map. Adult-held.",
       "owner": "KW-352/relative",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Large-type view",
@@ -42625,7 +42629,11 @@
       "evidence": "components/household/RelativeView.tsx (and MapHome.tsx for the entry section); the view opens only when every row in the relative group is approved (lib/household/approval.mjs). Emergency lines reuse Ben's approved /first-hour and /emergency wording where it exists.",
       "scope": "Relative's large-type view and printout on the household map. Adult-held.",
       "owner": "KW-352/relative",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Back to the map",
@@ -42645,7 +42653,11 @@
       "evidence": "components/household/RelativeView.tsx (and MapHome.tsx for the entry section); the view opens only when every row in the relative group is approved (lib/household/approval.mjs). Emergency lines reuse Ben's approved /first-hour and /emergency wording where it exists.",
       "scope": "Relative's large-type view and printout on the household map. Adult-held.",
       "owner": "KW-352/relative",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Large-type view for",
@@ -42666,7 +42678,11 @@
       "evidence": "components/household/RelativeView.tsx (and MapHome.tsx for the entry section); the view opens only when every row in the relative group is approved (lib/household/approval.mjs). Emergency lines reuse Ben's approved /first-hour and /emergency wording where it exists.",
       "scope": "Relative's large-type view and printout on the household map. Adult-held.",
       "owner": "KW-352/relative",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -42682,7 +42698,11 @@
       "evidence": "components/household/RelativeView.tsx (and MapHome.tsx for the entry section); the view opens only when every row in the relative group is approved (lib/household/approval.mjs). Emergency lines reuse Ben's approved /first-hour and /emergency wording where it exists.",
       "scope": "Relative's large-type view and printout on the household map. Adult-held.",
       "owner": "KW-352/relative",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": []
     },
@@ -42699,7 +42719,11 @@
       "evidence": "components/household/RelativeView.tsx (and MapHome.tsx for the entry section); the view opens only when every row in the relative group is approved (lib/household/approval.mjs). Emergency lines reuse Ben's approved /first-hour and /emergency wording where it exists.",
       "scope": "Relative's large-type view and printout on the household map. Adult-held.",
       "owner": "KW-352/relative",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Stop."
@@ -42718,7 +42742,11 @@
       "evidence": "components/household/RelativeView.tsx (and MapHome.tsx for the entry section); the view opens only when every row in the relative group is approved (lib/household/approval.mjs). Emergency lines reuse Ben's approved /first-hour and /emergency wording where it exists.",
       "scope": "Relative's large-type view and printout on the household map. Adult-held.",
       "owner": "KW-352/relative",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Hang up, or don’t reply."
@@ -42737,7 +42765,11 @@
       "evidence": "components/household/RelativeView.tsx (and MapHome.tsx for the entry section); the view opens only when every row in the relative group is approved (lib/household/approval.mjs). Emergency lines reuse Ben's approved /first-hour and /emergency wording where it exists.",
       "scope": "Relative's large-type view and printout on the household map. Adult-held.",
       "owner": "KW-352/relative",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Call back on a number you already know."
@@ -42756,7 +42788,11 @@
       "evidence": "components/household/RelativeView.tsx (and MapHome.tsx for the entry section); the view opens only when every row in the relative group is approved (lib/household/approval.mjs). Emergency lines reuse Ben's approved /first-hour and /emergency wording where it exists.",
       "scope": "Relative's large-type view and printout on the household map. Adult-held.",
       "owner": "KW-352/relative",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Not sure? Ask first."
@@ -42775,7 +42811,11 @@
       "evidence": "components/household/RelativeView.tsx (and MapHome.tsx for the entry section); the view opens only when every row in the relative group is approved (lib/household/approval.mjs). Emergency lines reuse Ben's approved /first-hour and /emergency wording where it exists.",
       "scope": "Relative's large-type view and printout on the household map. Adult-held.",
       "owner": "KW-352/relative",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Practised together on"
@@ -42794,7 +42834,11 @@
       "evidence": "components/household/RelativeView.tsx (and MapHome.tsx for the entry section); the view opens only when every row in the relative group is approved (lib/household/approval.mjs). Emergency lines reuse Ben's approved /first-hour and /emergency wording where it exists.",
       "scope": "Relative's large-type view and printout on the household map. Adult-held.",
       "owner": "KW-352/relative",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "I check with",
@@ -42815,7 +42859,11 @@
       "evidence": "components/household/RelativeView.tsx (and MapHome.tsx for the entry section); the view opens only when every row in the relative group is approved (lib/household/approval.mjs). Emergency lines reuse Ben's approved /first-hour and /emergency wording where it exists.",
       "scope": "Relative's large-type view and printout on the household map. Adult-held.",
       "owner": "KW-352/relative",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": []
     },
@@ -42832,7 +42880,11 @@
       "evidence": "components/household/RelativeView.tsx (and MapHome.tsx for the entry section); the view opens only when every row in the relative group is approved (lib/household/approval.mjs). Emergency lines reuse Ben's approved /first-hour and /emergency wording where it exists.",
       "scope": "Relative's large-type view and printout on the household map. Adult-held.",
       "owner": "KW-352/relative",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -42848,7 +42900,11 @@
       "evidence": "components/household/RelativeView.tsx (and MapHome.tsx for the entry section); the view opens only when every row in the relative group is approved (lib/household/approval.mjs). Emergency lines reuse Ben's approved /first-hour and /emergency wording where it exists.",
       "scope": "Relative's large-type view and printout on the household map. Adult-held.",
       "owner": "KW-352/relative",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
