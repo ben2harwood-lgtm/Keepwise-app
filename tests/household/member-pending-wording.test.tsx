@@ -1,8 +1,24 @@
 /**
- * The rendered-claims gate (scripts/gate/rendered-claims.mjs) checks signed-out pages only. This renders the member
- * pages that this branch changed, with today's open groups exactly as an ordinary build has them (lib/household/
- * approval.mjs), for several fictional households, and checks that no wording still waiting for Ben shows:
- * the dashboard (/library), the household page (/library/household) and the library layout (the side menu).
+ * What this file checks (the rendered-claims gate, scripts/gate/rendered-claims.mjs, checks signed-out pages only):
+ *
+ * 1. With today's open groups exactly as an ordinary build has them (lib/household/approval.mjs), none of these member
+ *    pages shows the words of a row still waiting for Ben: the dashboard (/library), the household page
+ *    (/library/household, HouseholdPageBody, HouseholdApp, MemberHousehold, and MapHome just made and later), the
+ *    library layout (the side menu), the top of /library/courses and /library/platforms. Each is rendered for a home
+ *    with no map and four fictional homes. "Waiting" means a pending row whose owner is KW-352/..., or that names
+ *    /library or /library/household as a surface. A row matches on its whole wording, or on a fixed part of five
+ *    words or more; words that are also approved wording, or that the page showed before this branch (BEFORE), are
+ *    not counted.
+ * 2. Closed groups leave the household page as before (old labels, no folds); with household-page, times-step and
+ *    plurals open, their new words show.
+ * 3. Keep a copy lists saved parts by the names a parent knows.
+ * 4. The member frame and the top of Learn: the old link row while the menu is closed, the programmes link with it open.
+ * 5. Today's calmer-evening panel and foot list stay as approved with the menu open, until design switch
+ *    eveningBesideTimes is on (lib/household/design-changes.ts).
+ * 6. The household page's "Do one thing now" uses only approved wording: its step is the first step of Today's
+ *    approved "This week" (dashboard group), and no pending row's words show in it (as in 1, and for the groups this
+ *    branch added, any fixed part of two words or more). The day-one order
+ *    (the code word second, 307cd6cd) is intended and not checked against the older order.
  */
 import React from "react";
 import { readFileSync } from "node:fs";
@@ -13,6 +29,7 @@ import { dashboardApprovals } from "../../lib/household/approval.mjs";
 import { HouseholdApp } from "../../components/household/HouseholdApp";
 import { HouseholdPageBody } from "../../components/household/HouseholdPageBody";
 import { MapHome } from "../../components/household/MapHome";
+import { Glance } from "../../components/household/HouseholdGlance";
 import { ViewerProvider } from "../../components/household/viewer";
 import { RecheckView, type RecheckViewProps } from "../../components/recheck/YearlyRecheckCard";
 import { MemberHousehold } from "../../components/MemberHousehold";
@@ -248,5 +265,50 @@ describe("the member frame and the top of Learn (22 Dec)", () => {
     expect(html).toMatch(/^.*Suggested next lesson Make the first-week plan Their First Phone/);
     expect(html.indexOf("Suggested next lesson")).toBeLessThan(html.indexOf("Choose a course"));
     expect(await coursesPage()).toContain('href="/library/courses/their-first-phone#lesson-1"');
+  });
+});
+
+describe("the household page's Do one thing now (today's open groups)", () => {
+  /** The first-action section's HTML, nested sections included. */
+  const section = (html: string) => {
+    const start = html.lastIndexOf("<section", html.indexOf('aria-labelledby="first-action"'));
+    if (start < 0) return "";
+    let depth = 0;
+    for (const m of html.slice(start).matchAll(/<section\b|<\/section>/g)) {
+      depth += m[0] === "</section>" ? -1 : 1;
+      if (depth === 0) return html.slice(start, start + m.index! + m[0].length);
+    }
+    return html.slice(start);
+  };
+  // Every pending row of a member-page owner (its whole wording, or a fixed part of five words or more, as above), and
+  // for the groups this branch added, every fixed part of two words or more, unless the same words are approved.
+  const NEW = ["menu", "search", "household-page", "problem-line", "times-step", "plurals"].map((g) => "KW-352/" + g);
+  const waiting = claims.filter((c) => c.status === "pending-ben" && c.owner.startsWith("KW-352/"))
+    .flatMap((c) => [...words(c), ...(NEW.includes(c.owner) ? ((c as { fixedParts?: string[] }).fixedParts ?? []) : [])
+      .map((w) => normalise(visibleText(w))).filter((w) => w.split(" ").length >= 2)].map((w) => [c.id, w] as const))
+    .filter(([, w]) => !approvedText.includes(w));
+  const firstStep = (map: HouseholdMap) => {
+    const today = renderToStaticMarkup(<Glance map={map} viewer={null} today={day} />);
+    const m = today.match(/<li><a href="[^"]+">.*?<b>([^<]+)<\/b>/);
+    return m ? normalise(m[1]) : null;
+  };
+
+  it("shows Today's approved first step and nothing waiting for Ben", () => {
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", OPEN);
+    expect(OPEN.split(",")).toContain("dashboard");
+    let seen = 0;
+    for (const [name, map] of Object.entries(homes)) {
+      const html = renderToStaticMarkup(<ViewerProvider viewer={null}><MapHome map={map} today={day} justMade save={() => true} clear={noop} /></ViewerProvider>);
+      const raw = section(html);
+      const first = normalise(raw);
+      if (!first) continue;
+      seen++;
+      expect(first, name).toMatch(/^Do one thing now It takes about \d+ minutes?\. Everything else waits in your plan\./);
+      expect(waiting.filter(([, w]) => first.includes(w)).map(([id, w]) => `${id} ${w}`), name).toEqual([]);
+      // The step: an action card's heading, or the phone-time link when no action leads.
+      const step = normalise(raw.match(/<h3[^>]*>([^<]+)<\/h3>/)?.[1] ?? raw.match(/<a href="#routines"[^>]*>([^<]+)<\/a>/)?.[1] ?? "");
+      expect(step, name).toBe(firstStep(map));
+    }
+    expect(seen).toBeGreaterThan(2);
   });
 });
