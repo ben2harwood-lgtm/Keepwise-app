@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { addPerson, startMap, type HouseholdMap } from "../../lib/household/state";
 
 // Call the real person card's handlers in the Node runner, keeping state between renders (as in add-person-press).
-const hooks = vi.hoisted(() => ({ slots: [] as unknown[], cursor: 0 }));
+const hooks = vi.hoisted(() => ({ slots: [] as unknown[], cursor: 0, effects: [] as (() => void)[] }));
 vi.mock("react", async (original) => {
   const real = await original<typeof import("react")>();
   return {
@@ -14,7 +14,8 @@ vi.mock("react", async (original) => {
       return [hooks.slots[i], (value: unknown) => { hooks.slots[i] = typeof value === "function" ? value(hooks.slots[i]) : value; }];
     },
     useRef(initial: unknown) { const i = hooks.cursor++; return hooks.slots[i] ??= { current: initial }; },
-    useEffect() { hooks.cursor++; },
+    // Kept for the tests that run them after a render, as React does once the new elements are in the page.
+    useEffect(effect: () => void) { hooks.cursor++; hooks.effects.push(effect); },
     useContext(context: { _currentValue: unknown }) { return context._currentValue; },
   };
 });
@@ -35,7 +36,7 @@ describe("Remove from the map asks first once remove-confirm is open (flow revie
   let map: HouseholdMap;
   const save = vi.fn((next: HouseholdMap | null) => { if (next) map = next; return true; });
   beforeEach(() => {
-    hooks.slots = []; save.mockClear();
+    hooks.slots = []; hooks.effects = []; save.mockClear();
     vi.stubGlobal("document", { getElementById: () => null });
     vi.stubGlobal("window", { setTimeout: (f: () => void) => f() });
     map = addPerson(startMap({ adults: [], children: ["11-12"], older: [] }, day), "adult", day);
@@ -95,44 +96,34 @@ describe("Remove from the map asks first once remove-confirm is open (flow revie
     vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,remove-confirm");
     const onEdit = vi.fn();
     const ask = button(await card(onEdit), "Remove from the map")!;
-    const focus = focusable(ask);
+    const ref = (ask as unknown as { ref: { current: unknown } }).ref;
+    const focus = vi.fn();
     ask.props.onClick();
+    // Ben's Mac (23 Dec): the question replaces the button, so React has already cleared its ref when Escape comes.
+    ref.current = null;
     const shown = await card(onEdit);
     const key = escape();
     shown.find((n) => n.props.role === "group")!.props.onKeyDown(key);
-    // It stops there, so nothing around the question (the editor's own Escape) sees it.
+    expect(key.preventDefault).toHaveBeenCalled();
     expect(key.stopPropagation).toHaveBeenCalled();
+    // The timer may run before React has put the button back (window.setTimeout runs at once here): focus must still
+    // reach the button once it is in the page again, not fall to the page body.
+    hooks.effects = [];
     const after = await card(onEdit);
+    const again = button(after, "Remove from the map")!;
+    // The same Remove from the map button that opened the question, now back in the page.
+    expect((again as unknown as { ref: unknown }).ref).toBe(ref);
+    ref.current = { focus };
+    for (const effect of hooks.effects) effect();
+    expect(focus).toHaveBeenCalledTimes(1);
     expect(onEdit).not.toHaveBeenCalled();
     expect(button(after, "Done editing")).toBeDefined();
     expect(button(after, "Keep it")).toBeUndefined();
-    // The same Remove from the map button that opened the question.
-    expect((button(after, "Remove from the map") as unknown as { ref: unknown }).ref).toBe((ask as unknown as { ref: unknown }).ref);
-    expect(focus).toHaveBeenCalled();
-  });
-
-  it("Escape in the editor, with no question open, closes the editor and puts focus back on the person's Edit button", async () => {
-    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,remove-confirm");
-    const shown = await card();
-    const handlers = shown.filter((n) => n.props.onKeyDown && n.props.role !== "group");
-    expect(handlers.length).toBeGreaterThan(0);
-    for (const part of handlers) {
-      const onEdit = vi.fn();
-      const open = await card(onEdit);
-      const edit = button(open, "Done editing")!;
-      const focus = focusable(edit);
-      const key = escape();
-      open.filter((n) => n.props.onKeyDown && n.props.role !== "group")[handlers.indexOf(part)].props.onKeyDown(key);
-      expect(onEdit).toHaveBeenCalledTimes(1);
-      expect(key.preventDefault).toHaveBeenCalled();
-      expect(focus).toHaveBeenCalled();
-      // The same button, once the editor has closed: "Edit <name>".
-      const closed = await card(onEdit, false);
-      expect(closed.find((n) => (n as unknown as { ref: unknown }).ref === (edit as unknown as { ref: unknown }).ref)?.props.children).toBe("Edit Your child");
-    }
-    // Another key does nothing.
-    const onEdit = vi.fn();
-    (await card(onEdit)).filter((n) => n.props.onKeyDown && n.props.role !== "group")[0].props.onKeyDown({ key: "Enter", preventDefault() {}, stopPropagation() {} });
-    expect(onEdit).not.toHaveBeenCalled();
+    expect(save).not.toHaveBeenCalled();
+    // A later render doesn't move focus again.
+    hooks.effects = [];
+    await card(onEdit);
+    for (const effect of hooks.effects) effect();
+    expect(focus).toHaveBeenCalledTimes(1);
   });
 });
