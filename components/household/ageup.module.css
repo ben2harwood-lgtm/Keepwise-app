@@ -33,7 +33,10 @@
 }
 .card[data-threshold="16"] { background: var(--kw-mist-100); }
 .card[data-threshold="18"] { background: var(--kw-art-cream); }
-.card h3 { margin: 0; font-family: var(--kw-font-display); font-weight: 400; font-size: var(--kw-text-title-3); line-height: 1.15; color: var(--kw-color-text-strong); }
+/* The pale cards stay pale in dark mode, so their text and links keep fixed dark inks (5.3:1 or more). */
+.card, .card h3, .card a { color: var(--kw-ink-900); }
+.card .who { color: var(--kw-ink-500); }
+.card h3 { margin: 0; font-family: var(--kw-font-display); font-weight: 400; font-size: var(--kw-text-title-3); line-height: 1.15; color: var(--kw-ink-900); }
 .number {
   display: grid;
   place-items: center;
