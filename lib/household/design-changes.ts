@@ -16,8 +16,8 @@
  * - holidayStartsFromTerm: on switching to Holidays with no holiday time stored, store the school-night time as the
  *   holiday time (the family can change it), so Today shows a time straight away instead of "Agree tonight's phone
  *   time" to a family that has already agreed one. Off: the holiday time stays unset until the family chooses it.
- * - checkedDevicesOnly: Your household's "N to check" counts only devices a plan step checks, and the person tiles drop
- *   "No check recorded" for devices no step covers (an adult's phone, a computer), together. Off: an adult's phone
+ * - checkedDevicesOnly: Your household's "N to check" counts only devices a plan step checks, and the person tiles list
+ *   devices no step covers (an adult's phone, a computer) by name alone, without "No check recorded", together. Off: an adult's phone
  *   counts as one to check for ever, as approved (the launch review: "1 to check" after every step is done).
  * - answeredCounts: a map question answered (who someone checks with, their main account, how they get back in) counts
  *   as done in This week's "X of Y things done", so answering moves the count from 0 of 8 to 1 of 8. Off: as approved,

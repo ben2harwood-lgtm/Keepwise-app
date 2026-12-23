@@ -150,10 +150,10 @@ export function Glance({ map, viewer, today, childCard = false, academy = EMPTY_
   };
   const devices = map.people.reduce((n, p) => n + p.devices.length, 0);
   // A device no step covers (an adult's phone, a laptop, a second phone) can never be marked done, so the approved count
-  // says "1 to check" for ever. With design.checkedDevicesOnly on, it counts only devices a step checks and their tiles
-  // drop "No check recorded" for the others, together. Off: both exactly as approved.
-  const uncovered = (p: Person) => design.checkedDevicesOnly ? [] : uncoveredDevices(plan, p);
-  const toCheck = map.people.reduce((n, p) => n + uncovered(p).length +
+  // says "1 to check" for ever. With design.checkedDevicesOnly on, it counts only devices a step checks, and the tiles
+  // still list the others by name alone, without "No check recorded", together. Off: both exactly as approved.
+  const uncovered = (p: Person) => uncoveredDevices(plan, p);
+  const toCheck = map.people.reduce((n, p) => n + (design.checkedDevicesOnly ? 0 : uncovered(p).length) +
     deviceStatuses(plan, p).filter(d => d.state === "due" || d.state === "not-checked").length, 0);
   const tiles = shownTiles();
   // The singular summary words (CLM-3977) wait for their own group: until then the line reads as before.
@@ -266,9 +266,13 @@ export function Glance({ map, viewer, today, childCard = false, academy = EMPTY_
                 {d.state === "checked" && d.marked && " " + shortDay(d.marked)}
                 {d.state === "checked" && d.nextLook && " · Review " + shortDay(d.nextLook)}
               </p>)}
-              {uncovered(person).map(device => <p key={device} className={styles.device} data-state="not-checked">
-                <span className={styles.dot} aria-hidden="true" />{DEVICES[device]} · No check recorded
-              </p>)}
+              {uncovered(person).map(device => design.checkedDevicesOnly
+                ? <p key={device} className={styles.device} data-state="no-step">
+                  <span className={styles.dot} aria-hidden="true" />{DEVICES[device]}
+                </p>
+                : <p key={device} className={styles.device} data-state="not-checked">
+                  <span className={styles.dot} aria-hidden="true" />{DEVICES[device]} · No check recorded
+                </p>)}
               {rules && person.spend && <p className={styles.device} data-spend={person.spend}>Spending · {SPEND_RULES[person.spend]}</p>}
             </div>
           </li>;

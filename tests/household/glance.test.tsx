@@ -60,11 +60,17 @@ describe("family dashboard", () => {
     expect(page(adult, true)).toMatch(/(\d+) of \1 things done/);
     expect(summary(adult, true)).toBe("2 people · 1 devices · 0 to check");
     expect(page(adult, true)).not.toContain("No check recorded");
+    // The adult's phone stays on their tile, by name alone, so the tiles still add up to "1 devices".
+    const tiles = (map: HouseholdMap, on: boolean) => renderToStaticMarkup(<Glance map={map} viewer={null} today={day}
+      design={{ ...DESIGN_CHANGES, checkedDevicesOnly: on }} />).match(/<li[^>]*>.*?<\/li>/g)!.map(text).map(t => t.trim());
+    expect(tiles(adult, true)).toContain("P Partner iPhone");
+    expect(tiles(adult, false)).toContain("P Partner iPhone · No check recorded");
     // A child's phone still counts until its check is marked done; the adult's phone and computer never do.
     const both = updatePerson(updatePerson(family(), "p2", { devices: ["android-phone", "windows"] }), "p3", { devices: ["iphone"] });
     expect(summary(both, true)).toBe("4 people · 3 devices · 1 to check");
     expect(summary(allDone(both), true)).toBe("4 people · 3 devices · 0 to check");
     expect(page(allDone(both), true)).not.toContain("No check recorded");
+    expect(page(allDone(both), true)).toMatch(/Partner Android phone Windows computer /);
     // Off (the approved panel): every device without a step counts, and its tile says No check recorded, as before.
     expect(DESIGN_CHANGES.checkedDevicesOnly).toBe(false);
     expect(summary(adult, false)).toBe("2 people · 1 devices · 1 to check");
