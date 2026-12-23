@@ -1,5 +1,6 @@
 import { searchMetadata } from "@/lib/search";
 import React from "react";
+import Link from "next/link";
 import type { Metadata } from "next";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
@@ -27,6 +28,12 @@ export default function StartPage() {
             </h1>
             <p className="fp-lede">
               Answer four questions about age band, phones and apps. No names, no birthdays, no school.
+            </p>
+            {/* Red-team 18 Dec (L2): a parent in a crisis can land here first. */}
+            <p className="fp-urgent">
+              <Link href="/emergency#child-threatened" prefetch={false}>
+                <strong>Is your child being threatened or blackmailed right now?</strong> Go straight to help with threats and blackmail.
+              </Link>
             </p>
           </div>
         </section>
