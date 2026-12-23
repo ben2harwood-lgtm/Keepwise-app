@@ -22,7 +22,7 @@ export function openLesson(index: number, setIndex: (index: number) => void) {
   try { window.history.replaceState(window.history.state, "", `#lesson-${index + 1}`); } catch { /* The place is only lost on reload. */ }
 }
 
-export function MemberCourse({ course, schema, toolHref }: { course: Course; schema: MemberSchema; toolHref: string }) {
+export function MemberCourse({ course, schema, toolHref }: { course: Course; schema: MemberSchema; toolHref: string | null }) {
   const [index, setLesson] = useState(0);
   const setIndex = (next: number) => openLesson(next, setLesson);
   const { state, ready, update, message } = useMember(schema);
@@ -38,7 +38,7 @@ export function MemberCourse({ course, schema, toolHref }: { course: Course; sch
   return <MemberCourseView course={course} toolHref={toolHref} index={index} setIndex={setIndex} state={state} ready={ready} update={update} message={message} />;
 }
 export function MemberCourseView({ course, toolHref, index, setIndex, state, ready, update, message }: {
-  course: Course; toolHref: string; index: number; setIndex: (index: number) => void; state: MemberState;
+  course: Course; toolHref: string | null; index: number; setIndex: (index: number) => void; state: MemberState;
   ready: boolean; update: (change: (current: MemberState) => MemberState) => void; message: string;
 }) {
   const lesson = course.lessons[index];
@@ -72,7 +72,7 @@ export function MemberCourseView({ course, toolHref, index, setIndex, state, rea
       </div>
     </article>
     <p role="status">{message}</p>
-    <p><a href={toolHref}>Open the linked tool</a> · <a href="/library/household#keep-a-copy">Download or restore your choices</a></p>
+    <p>{toolHref && <><a href={toolHref}>Open the linked tool</a> · </>}<a href="/library/household#keep-a-copy">Download or restore your choices</a></p>
     <h2>Sources</h2><ul>{course.sources.map((source) => <li key={source.title}>
       {source.url ? <a href={source.url} rel="noreferrer">{source.title}</a> : <>{source.title} ({source.file})</>}
     </li>)}</ul>
