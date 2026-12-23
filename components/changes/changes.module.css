@@ -10,12 +10,13 @@
 .change dt:not(:first-child) { margin-top: var(--kw-space-3); }
 .change dd { margin: 0; }
 .meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--kw-space-2) var(--kw-space-3); color: var(--kw-color-text-muted); font-size: var(--kw-text-small); }
-.kind { padding: var(--kw-space-1) var(--kw-space-3); border-radius: var(--kw-radius-pill); background: var(--kw-sage-100); color: var(--kw-color-text-strong); font-weight: 700; }
+/* The pale fills stay pale in dark mode, so their text stays dark ink. */
+.kind { padding: var(--kw-space-1) var(--kw-space-3); border-radius: var(--kw-radius-pill); background: var(--kw-sage-100); color: var(--kw-ink-900); font-weight: 700; }
 .why { color: var(--kw-color-text-strong); }
-.recheck { padding: var(--kw-space-3); border-radius: var(--kw-radius-md); background: var(--kw-sand-100); color: var(--kw-color-text-strong); }
+.recheck { padding: var(--kw-space-3); border-radius: var(--kw-radius-md); background: var(--kw-sand-100); color: var(--kw-ink-900); }
 .link { display: inline-flex; align-items: center; min-height: var(--kw-tap); font-weight: 700; }
 .answers { display: flex; flex-wrap: wrap; gap: var(--kw-space-3); }
-.answers [aria-pressed="true"] { background: var(--kw-sage-100); color: var(--kw-color-text-strong); box-shadow: inset 0 0 0 2px currentColor; }
+.answers [aria-pressed="true"] { background: var(--kw-sage-100); color: var(--kw-ink-900); box-shadow: inset 0 0 0 2px currentColor; }
 .answers [aria-pressed="true"]::before { content: "✓" / ""; }
 .foot { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--kw-space-3); }
 .foot summary, .others > summary { min-height: var(--kw-tap); padding-block: var(--kw-space-3); cursor: pointer; font-weight: 700; }
