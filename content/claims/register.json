@@ -15658,6 +15658,1066 @@
       "withdrawWhen": "The wording, the provider, the screening rules, the caps or what is stored changes."
     },
     {
+      "id": "CLM-3151",
+      "wording": "In the Family Link app, choose your child, then Screen time, then Time limits to set a daily limit, a weekly schedule and app limits.",
+      "sources": ["29_Masterclass_Scripts.md"],
+      "surfaces": ["Parent masterclass scripts (recorded, not yet published)"],
+      "kind": "sources",
+      "evidence": "Read 2026-12-18. Google Families Help answer 7101025 (support.google.com/families/answer/7101025). The page shows no date except a 2026 footer. It names Screen time, Time limits, Daily limit, Weekly schedule and App limits. Read through a page-summary tool.",
+      "scope": "Masterclass scripts. App layout can change.",
+      "owner": "KW-EDU-M1",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes, or a re-read finds it no longer matches."
+    },
+    {
+      "id": "CLM-3152",
+      "wording": "Snapchat's Family Centre shows your teen's friends, who they chat with and their time on the app, and it does not show what their private chats say.",
+      "sources": ["29_Masterclass_Scripts.md"],
+      "surfaces": ["Parent masterclass scripts (recorded, not yet published)"],
+      "kind": "sources",
+      "evidence": "Read 2026-12-18. Snapchat UK parents page (parents.snapchat.com/en-GB/parental-controls). No date shown on the page. It lists friends, who they chat with, time on Snapchat by feature and location if the teen shares it, and says Family Centre does not show private conversation content. Read through a page-summary tool.",
+      "scope": "Masterclass ages 13 to 14.",
+      "owner": "KW-EDU-M1",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes, or a re-read finds it no longer matches."
+    },
+    {
+      "id": "CLM-3153",
+      "wording": "Most of these apps set a minimum age of 13 in their own terms.",
+      "sources": ["29_Masterclass_Scripts.md"],
+      "surfaces": ["Parent masterclass scripts (recorded, not yet published)"],
+      "kind": "sources",
+      "evidence": "NOT re-read this round. Carried from KeepWise platform pages (content/platforms/*.mdx, June 2026) and the earlier masterclass draft. Ben to approve or soften before any recording.",
+      "scope": "Masterclass scripts; a general statement, hedged with 'most'.",
+      "owner": "KW-EDU-M1",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes, or a re-read finds it no longer matches."
+    },
+    {
+      "id": "CLM-3154",
+      "wording": "Research on parents and teenagers suggests that what you know about your child's life depends more on what they choose to tell you than on how closely you watch.",
+      "sources": ["29_Masterclass_Scripts.md"],
+      "surfaces": ["Parent masterclass scripts (recorded, not yet published)"],
+      "kind": "sources",
+      "evidence": "The earlier draft cited Kerr and Stattin (2000, Developmental Psychology). The builder tried to open the PubMed record on 2026-12-18 and could not (cookie wall), so the paper was NOT read. The wording is hedged ('suggests'). Needs an opened source before approval.",
+      "scope": "Masterclass scripts, all bands.",
+      "owner": "KW-EDU-M1",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes, or a re-read finds it no longer matches."
+    },
+    {
+      "id": "CLM-3155",
+      "wording": "A helper can sound very sure and still be wrong.",
+      "sources": ["29_Masterclass_Scripts.md"],
+      "surfaces": ["Parent masterclass scripts (recorded, not yet published)"],
+      "kind": "sources",
+      "evidence": "General statement about AI chatbots and voice helpers. No single source opened; Ben to decide whether to approve it as common knowledge or attach a source.",
+      "scope": "Masterclass ages 5 to 10.",
+      "owner": "KW-EDU-M1",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes, or a re-read finds it no longer matches."
+    },
+    {
+      "id": "CLM-3156",
+      "wording": "Teenagers tend to care a great deal what friends think, so a rule they helped write is easier to keep than one handed down.",
+      "sources": ["29_Masterclass_Scripts.md"],
+      "surfaces": ["Parent masterclass scripts (recorded, not yet published)"],
+      "kind": "sources",
+      "evidence": "General statement from adolescent-development reading cited in the earlier draft. No source opened on 2026-12-18. Hedged with 'tend to'. Needs an opened source before approval.",
+      "scope": "Masterclass ages 13 to 14.",
+      "owner": "KW-EDU-M1",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes, or a re-read finds it no longer matches."
+    },
+    {
+      "id": "CLM-3157",
+      "wording": "It can be a crime, and the account is in your name.",
+      "sources": ["29_Masterclass_Scripts.md"],
+      "surfaces": ["Parent masterclass scripts (recorded, not yet published)"],
+      "kind": "sources",
+      "evidence": "Legal statement about letting someone move money through your bank account for a fee (money muling). Not opened against UK police, Cifas or gov.uk text. Hedged with 'can'. Needs an opened source before approval.",
+      "scope": "Masterclass ages 15 to 18.",
+      "owner": "KW-EDU-M1",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The wording, the source page or its advice changes, or a re-read finds it no longer matches."
+    },
+    {
+      "id": "CLM-3158",
+      "wording": "Banks can often act faster when told quickly.",
+      "sources": ["29_Masterclass_Scripts.md"],
+      "surfaces": ["Parent masterclass scripts (recorded, not yet published)"],
+      "kind": "sources",
+      "evidence": "Carried from the earlier draft. No source opened. Hedged with 'often'. Needs an opened source before approval.",
+      "scope": "Masterclass ages 17 to 18.",
+      "owner": "KW-EDU-M1",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The wording, the source page or its advice changes, or a re-read finds it no longer matches."
+    },
+    {
+      "id": "CLM-3159",
+      "wording": "Apple's current help page starts here: Settings, then Family, then your child's name.",
+      "sources": ["28_Platform_Video_Scripts.md"],
+      "surfaces": ["Platform video scripts (recorded, not yet published)"],
+      "kind": "sources",
+      "evidence": "Read 2026-12-18. support.apple.com/en-gb/108806, page published 28 October 2026: 'Open the Settings app, tap Family, then tap your child's name, then Screen Time.' Read through a page-summary tool.",
+      "scope": "Apple Screen Time video script. iOS version differences apply.",
+      "owner": "KW-EDU-M1",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes, or a re-read finds it no longer matches."
+    },
+    {
+      "id": "CLM-3160",
+      "wording": "To set it up, you and your teen need to be friends on Snapchat first.",
+      "sources": ["28_Platform_Video_Scripts.md"],
+      "surfaces": ["Platform video scripts (recorded, not yet published)"],
+      "kind": "sources",
+      "evidence": "Read 2026-12-18. parents.snapchat.com/en-GB/parental-controls: the teen must be a Snapchat friend first, then accepts an invitation from Family Centre. No date on the page.",
+      "scope": "Snapchat video script.",
+      "owner": "KW-EDU-M1",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes, or a re-read finds it no longer matches."
+    },
+    {
+      "id": "CLM-3161",
+      "wording": "Roblox now uses an age check to unlock some chat features, and it may look different on your screen.",
+      "sources": ["28_Platform_Video_Scripts.md"],
+      "surfaces": ["Platform video scripts (recorded, not yet published)"],
+      "kind": "sources",
+      "evidence": "NOT re-read this round. Carried from the June 2026 draft, which said a video-selfie age check applied from January 2026. Reworded to a hedged general line. Re-read about.roblox.com/age-estimation before recording.",
+      "scope": "Roblox video script.",
+      "owner": "KW-EDU-M1",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes, or a re-read finds it no longer matches."
+    },
+    {
+      "id": "CLM-9441",
+      "wording": "If there is no immediate danger, call the police on 101.",
+      "sources": ["29_Masterclass_Scripts.md"],
+      "surfaces": ["Parent masterclass scripts (recorded, not yet published)"],
+      "kind": "boundary",
+      "evidence": "Brings the old line 'For anything live and frightening, call 999' back to the approved /emergency routing on ultimate (app/emergency/page.tsx, sextortion card): 999 for immediate danger or threatened violence, 101 when there is no immediate danger. The 999 sentence before it is word for word the approved /emergency line. Fixes clash 5 in the 21 Dec emergency-wording sign-off list.",
+      "scope": "Masterclass ages 13 to 14, Part 3 hard moments.",
+      "owner": "KW-EDU-M1",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The wording, the /emergency routing or the ruled callback order changes."
+    },
+    {
+      "id": "CLM-9442",
+      "wording": "If a call says it is your bank and sounds urgent, hang up.",
+      "sources": ["29_Masterclass_Scripts.md"],
+      "surfaces": ["Parent masterclass scripts (recorded, not yet published)"],
+      "kind": "boundary",
+      "evidence": "Aligned 22 Dec 2026 to the approved 21 Dec emergency wording (PR 374). The bank lines that follow are word for word approved claims CLM-8309, CLM-8322 and CLM-8310 (and CLM-8305 for money sent or details shared); the landline wait appears only where a scammer phoned. The old 'wait five minutes' line is gone.",
+      "scope": "Masterclass ages 15 to 16, Part 3 scams section.",
+      "owner": "KW-EDU-M1",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The wording, the /emergency routing or the ruled callback order changes."
+    },
+    {
+      "id": "CLM-9614",
+      "wording": "Then use the police's fraud reporting service.",
+      "sources": ["29_Masterclass_Scripts.md"],
+      "surfaces": ["Parent masterclass scripts (recorded, not yet published)"],
+      "kind": "boundary",
+      "evidence": "Withdrawn 22 Dec 2026 after review: the scripts now name the routes by nation, using the reporting line on /emergency (PR 374) word for word: Then report it: Report Fraud (formerly Action Fraud) · 0300 123 2040 (England, Wales, Northern Ireland). In Scotland, report to Police Scotland on 101. That line renders on /emergency, so it is not held again here as a pending claim.",
+      "scope": "Masterclass ages 15 to 16, Part 3 scams section, and ages 17 to 18, 'If you have paid or shared your details'.",
+      "owner": "KW-EDU-M1",
+      "status": "withdrawn",
+      "withdrawWhen": "The wording, the /emergency routing or the ruled callback order changes."
+    },
+    {
+      "id": "CLM-9615",
+      "wording": "Call your bank on the number on your card or statement, or dial 159 yourself. 159 will never call you.",
+      "sources": ["29_Masterclass_Scripts.md"],
+      "surfaces": ["Parent masterclass scripts (recorded, not yet published)"],
+      "kind": "boundary",
+      "evidence": "Two sentences taken word for word from approved claims CLM-8309 and CLM-8310 (21 Dec 2026, PR 374) for a short recap line. Replaces '159 connects you to many UK banks if you get an unexpected call about money'.",
+      "scope": "Masterclass ages 15 to 16, one-page recap, point 4.",
+      "owner": "KW-EDU-M1",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the /emergency routing or the ruled callback order changes."
+    },
+    {
+      "id": "CLM-9616",
+      "wording": "159 connects you to your own bank and covers most UK current accounts. 159 will never call you.",
+      "sources": ["29_Masterclass_Scripts.md"],
+      "surfaces": ["Parent masterclass scripts (recorded, not yet published)"],
+      "kind": "boundary",
+      "evidence": "Two sentences taken word for word from approved claim CLM-8310 (21 Dec 2026, PR 374) for a short recap line. Replaces '159 connects you to many UK banks if you get an unexpected call about money'.",
+      "scope": "Masterclass ages 17 to 18, one-page recap, point 4.",
+      "owner": "KW-EDU-M1",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the /emergency routing or the ruled callback order changes."
+    },
+    {
+      "id": "CLM-9446",
+      "wording": "Hanging up, then ringing a number you already have from a different phone if you can, breaks the scammer's hold.",
+      "sources": ["29_Masterclass_Scripts.md"],
+      "surfaces": ["Parent masterclass scripts (recorded, not yet published)"],
+      "kind": "boundary",
+      "evidence": "Aligned 22 Dec 2026 to the approved 21 Dec emergency wording (PR 374). Reworded 22 Dec 2026 after review so the call back is from a different phone if you can. The bank lines that follow are word for word approved claims CLM-8309, CLM-8322 and CLM-8310 (and CLM-8305 for money sent or details shared); the landline wait appears only where a scammer phoned. The old 'wait five minutes' line is gone.",
+      "scope": "Masterclass ages 15 to 16, Recall 3.1 answer explanation.",
+      "owner": "KW-EDU-M1",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The wording, the /emergency routing or the ruled callback order changes."
+    },
+    {
+      "id": "CLM-9448",
+      "wording": "If an unexpected call about money makes you worry, hang up.",
+      "sources": ["29_Masterclass_Scripts.md"],
+      "surfaces": ["Parent masterclass scripts (recorded, not yet published)"],
+      "kind": "boundary",
+      "evidence": "Aligned 22 Dec 2026 to the approved 21 Dec emergency wording (PR 374). The bank lines that follow are word for word approved claims CLM-8309, CLM-8322 and CLM-8310 (and CLM-8305 for money sent or details shared); the landline wait appears only where a scammer phoned. The old 'wait five minutes' line is gone.",
+      "scope": "Masterclass ages 17 to 18, Part 2 money basics.",
+      "owner": "KW-EDU-M1",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The wording, the /emergency routing or the ruled callback order changes."
+    },
+    {
+      "id": "CLM-2101",
+      "wording": "Is your child being threatened or blackmailed right now?",
+      "sources": ["app/start/page.tsx"],
+      "surfaces": ["/start"],
+      "kind": "boundary",
+      "evidence": "Red-team report 2026-12-18 finding L2. Links to /emergency#child-threatened.",
+      "scope": "/start hero notice. Signposting only.",
+      "owner": "Crisis route (red-team fix)",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The guidance, service coverage, contact details, opening hours or links change, or the safeguarding editor asks for a change."
+    },
+    {
+      "id": "CLM-2112",
+      "wording": "Only if no image or video is visible, and never an image or video of anyone under 18:",
+      "sources": ["app/first-hour/page.tsx"],
+      "surfaces": ["/first-hour"],
+      "kind": "boundary",
+      "evidence": "Red-team report 2026-12-18 finding F2: put the image condition first. Keeps the stricter existing rule (no image at all) and the IMAGE_WARNING callout above it.",
+      "scope": "/first-hour step 4 evidence advice.",
+      "owner": "Crisis route (red-team fix)",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The guidance, service coverage, contact details, opening hours or links change, or the safeguarding editor asks for a change."
+    },
+    {
+      "id": "CLM-324-001",
+      "wording": "<h2>Sextortion or blackmail in progress</h2>\n      <p>Someone threatening to share a nude or intimate image or video unless you pay or do what they want.</p>\n      <p><strong>If anyone is in immediate danger, call <a href=\"tel:999\" aria-label=\"999 emergency services\">999</a> now. If someone is threatening violence, call <a href=\"tel:999\" aria-label=\"999 emergency services\">999</a> now.</strong></p>\n      <p>If anyone has harmed themselves or might, call <a href=\"tel:999\" aria-label=\"999 emergency services\">999</a> now. If you or your child are struggling to cope, call Samaritans free, any time, on <a href=\"tel:116123\" aria-label=\"116 123 Samaritans\">116 123</a>. It is not your fault, or your child's.</p>\n      <p><strong>Stop replying. Don't pay, and don't send any more images or videos.</strong> Paying tends to invite more demands.</p>\n      <p>Before you block them, write down their usernames, what they said and any payment details, because blocking can hide the chat. Don't delete the chat, and never screenshot a nude or sexual image or video. Then block them.</p>\n      <p>If there is no immediate danger, report the blackmail to police on <a href=\"tel:101\" aria-label=\"101 police\">101</a> now. You can report the threat even if you have never seen the image or video. If you've already blocked them or deleted the chat, still report it.</p>\n      <h3>If you're under 18, or anyone pictured was under 18 when it was taken</h3>\n      <p>Do not save, screenshot, copy, download, forward, or ask a child to resend a nude or sexual image or video of an under-18. If you already have it, in a message or on your device, ask the police straight away what to do with it, and don't keep it longer than they tell you to.</p>\n      <p>If you're under 18, tell a trusted adult. <a href=\"https://www.childline.org.uk/\">Childline</a> (under-19s): <a href=\"tel:08001111\" aria-label=\"0800 1111 Childline\">0800 1111</a>.</p>\n      <p>For suspected online child sexual abuse or grooming, you can also report to <a href=\"https://www.ceop.police.uk/ceop-reporting/\">CEOP</a>.</p>\n      <p><a href=\"https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/\">Report Remove</a> (Childline + Internet Watch Foundation) can help under-18s remove a sexual image or video of themselves that is online. <a href=\"https://takeitdown.ncmec.org/\">Take It Down</a> can help the person pictured stop a sexual image or video spreading on platforms that take part, if they were under 18 when it was taken. That includes one they're worried will be shared.</p>\n      <h3>If you're 18 or over, and everyone pictured was 18 or over when it was taken</h3>\n      <p>The Revenge Porn Helpline supports adults anywhere in the UK: <a href=\"tel:03456000459\" aria-label=\"0345 6000 459 Revenge Porn Helpline\">0345 6000 459</a>, 10am to 4pm, Monday to Friday. It closes on bank holidays and for longer at Christmas, so <a href=\"https://revengepornhelpline.org.uk/\">check its website</a> for holiday hours. Don't wait for it to open before you call the police.</p>\n      <p><a href=\"https://stopncii.org/\">StopNCII</a> can help stop an intimate image or video of you being shared on platforms that take part, even if it is only a threat so far. You need to already have a copy (don't ask the blackmailer for one), and to have been 18 or over when it was taken. If you were under 18 when it was taken, use <a href=\"https://takeitdown.ncmec.org/\">Take It Down</a> instead.</p>",
+      "sources": [
+        "mobile/www/emergency.html"
+      ],
+      "surfaces": [
+        "iOS and Android offline emergency page"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces CLM-8503. Every sentence is approved wording (CLM-8503 and CLM-324-002 to 008). \"Stop all contact. Don't pay. Paying tends to invite more demands.\" moves above both age headings, so adults see it too.",
+      "scope": "Offline emergency page, blackmail card.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The guidance, service coverage, contact details, opening hours or links change."
+    },
+    {
+      "id": "CLM-324-002",
+      "wording": "If you're under 18, or anyone pictured was under 18 when it was taken",
+      "sources": [
+        "app/emergency/page.tsx"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Read 22 Dec 2026 through a summarising fetch tool: https://revengepornhelpline.org.uk/ https://nationalcrimeagency.gov.uk/what-we-do/crime-threats/kidnap-and-extortion/sextortion https://www.reportfraud.police.uk/sextortion/ https://stopncii.org/faq/ https://takeitdown.ncmec.org/ https://www.scotland.police.uk/advice/internet-safety/sextortion https://www.psni.police.uk/safety-and-support/helping-you/sextortion/support-for-victims Also https://www.met.police.uk/advice/advice-and-information/online-safety/online-safety/sextortion/sextortion-reporting-it-to-us/ (evidence is not needed before reporting; never screenshot if anyone may be under 18; police advise on images already held) and https://iwf.org.uk/resources/sextortion/under-18s/ (trusted adult, Childline).",
+      "scope": "Emergency signpost, blackmail card, by the age of the person pictured.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The guidance, service coverage, contact details, opening hours or links change."
+    },
+    {
+      "id": "CLM-324-003",
+      "wording": "If you're 18 or over, and everyone pictured was 18 or over when it was taken",
+      "sources": [
+        "app/emergency/page.tsx"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Read 22 Dec 2026 through a summarising fetch tool: https://revengepornhelpline.org.uk/ https://nationalcrimeagency.gov.uk/what-we-do/crime-threats/kidnap-and-extortion/sextortion https://www.reportfraud.police.uk/sextortion/ https://stopncii.org/faq/ https://takeitdown.ncmec.org/ https://www.scotland.police.uk/advice/internet-safety/sextortion https://www.psni.police.uk/safety-and-support/helping-you/sextortion/support-for-victims Also https://www.met.police.uk/advice/advice-and-information/online-safety/online-safety/sextortion/sextortion-reporting-it-to-us/ (evidence is not needed before reporting; never screenshot if anyone may be under 18; police advise on images already held) and https://iwf.org.uk/resources/sextortion/under-18s/ (trusted adult, Childline).",
+      "scope": "Emergency signpost, blackmail card, by the age of the person pictured.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The guidance, service coverage, contact details, opening hours or links change."
+    },
+    {
+      "id": "CLM-324-004",
+      "wording": "Before you block them, write down their usernames, what they said and any payment details, because blocking can hide the chat. Don't delete the chat, and never screenshot a nude or sexual image or video. Then block them.",
+      "sources": [
+        "app/emergency/page.tsx"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Read 22 Dec 2026 through a summarising fetch tool: https://revengepornhelpline.org.uk/ https://nationalcrimeagency.gov.uk/what-we-do/crime-threats/kidnap-and-extortion/sextortion https://www.reportfraud.police.uk/sextortion/ https://stopncii.org/faq/ https://takeitdown.ncmec.org/ https://www.scotland.police.uk/advice/internet-safety/sextortion https://www.psni.police.uk/safety-and-support/helping-you/sextortion/support-for-victims Also https://www.met.police.uk/advice/advice-and-information/online-safety/online-safety/sextortion/sextortion-reporting-it-to-us/ (evidence is not needed before reporting; never screenshot if anyone may be under 18; police advise on images already held) and https://iwf.org.uk/resources/sextortion/under-18s/ (trusted adult, Childline).",
+      "scope": "Emergency signpost, blackmail card, by the age of the person pictured.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The guidance, service coverage, contact details, opening hours or links change."
+    },
+    {
+      "id": "CLM-324-005",
+      "wording": "If you already have it, in a message or on your device, ask the police straight away what to do with it, and don't keep it longer than they tell you to.",
+      "sources": [
+        "app/emergency/page.tsx"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Read 22 Dec 2026 through a summarising fetch tool: https://revengepornhelpline.org.uk/ https://nationalcrimeagency.gov.uk/what-we-do/crime-threats/kidnap-and-extortion/sextortion https://www.reportfraud.police.uk/sextortion/ https://stopncii.org/faq/ https://takeitdown.ncmec.org/ https://www.scotland.police.uk/advice/internet-safety/sextortion https://www.psni.police.uk/safety-and-support/helping-you/sextortion/support-for-victims Also https://www.met.police.uk/advice/advice-and-information/online-safety/online-safety/sextortion/sextortion-reporting-it-to-us/ (evidence is not needed before reporting; never screenshot if anyone may be under 18; police advise on images already held) and https://iwf.org.uk/resources/sextortion/under-18s/ (trusted adult, Childline).",
+      "scope": "Emergency signpost, blackmail card, by the age of the person pictured.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The guidance, service coverage, contact details, opening hours or links change."
+    },
+    {
+      "id": "CLM-324-006",
+      "wording": "If anyone has harmed themselves or might, call 999 now. If you or your child are struggling to cope, call Samaritans free, any time, on 116 123.",
+      "sources": [
+        "app/emergency/page.tsx"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Read 22 Dec 2026 through a summarising fetch tool: https://revengepornhelpline.org.uk/ https://nationalcrimeagency.gov.uk/what-we-do/crime-threats/kidnap-and-extortion/sextortion https://www.reportfraud.police.uk/sextortion/ https://stopncii.org/faq/ https://takeitdown.ncmec.org/ https://www.scotland.police.uk/advice/internet-safety/sextortion https://www.psni.police.uk/safety-and-support/helping-you/sextortion/support-for-victims Also https://www.met.police.uk/advice/advice-and-information/online-safety/online-safety/sextortion/sextortion-reporting-it-to-us/ (evidence is not needed before reporting; never screenshot if anyone may be under 18; police advise on images already held) and https://iwf.org.uk/resources/sextortion/under-18s/ (trusted adult, Childline).",
+      "scope": "Emergency signpost, blackmail card, by the age of the person pictured.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The guidance, service coverage, contact details, opening hours or links change."
+    },
+    {
+      "id": "CLM-324-007",
+      "wording": "The Revenge Porn Helpline supports adults anywhere in the UK: 0345 6000 459, 10am to 4pm, Monday to Friday. It closes on bank holidays and for longer at Christmas, so check its website for holiday hours. Don't wait for it to open before you call the police.",
+      "sources": [
+        "app/emergency/page.tsx"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Read 22 Dec 2026 through a summarising fetch tool: https://revengepornhelpline.org.uk/ https://nationalcrimeagency.gov.uk/what-we-do/crime-threats/kidnap-and-extortion/sextortion https://www.reportfraud.police.uk/sextortion/ https://stopncii.org/faq/ https://takeitdown.ncmec.org/ https://www.scotland.police.uk/advice/internet-safety/sextortion https://www.psni.police.uk/safety-and-support/helping-you/sextortion/support-for-victims Same words as the scam checker's adult lines (CLM-390-002 to 008).",
+      "scope": "Emergency signpost, blackmail card, by the age of the person pictured.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The guidance, service coverage, contact details, opening hours or links change."
+    },
+    {
+      "id": "CLM-324-008",
+      "wording": "StopNCII can help stop an intimate image or video of you being shared on platforms that take part, even if it is only a threat so far. You need to already have a copy (don't ask the blackmailer for one), and to have been 18 or over when it was taken. If you were under 18 when it was taken, use Take It Down instead.",
+      "sources": [
+        "app/emergency/page.tsx"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Read 22 Dec 2026 through a summarising fetch tool: https://revengepornhelpline.org.uk/ https://nationalcrimeagency.gov.uk/what-we-do/crime-threats/kidnap-and-extortion/sextortion https://www.reportfraud.police.uk/sextortion/ https://stopncii.org/faq/ https://takeitdown.ncmec.org/ https://www.scotland.police.uk/advice/internet-safety/sextortion https://www.psni.police.uk/safety-and-support/helping-you/sextortion/support-for-victims Same words as the scam checker's adult lines (CLM-390-002 to 008).",
+      "scope": "Emergency signpost, blackmail card, by the age of the person pictured.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The guidance, service coverage, contact details, opening hours or links change."
+    },
+    {
+      "id": "CLM-324-014",
+      "wording": "Stop talking to them.",
+      "sources": [
+        "app/first-hour/ImmediateSteps.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Same advice as the page's full steps, in shorter words. Gemini checked it 22 Dec 2026; line 17 of the help pages list Ben signed off.",
+      "scope": "/first-hour (easy-read, step 1)",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The guidance, service coverage, contact details, opening hours or links change."
+    },
+    {
+      "id": "CLM-324-015",
+      "wording": "Do not send more money.",
+      "sources": [
+        "app/first-hour/ImmediateSteps.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Same advice as the page's full steps, in shorter words. Gemini checked it 22 Dec 2026; line 18 of the help pages list Ben signed off.",
+      "scope": "/first-hour (easy-read, step 1)",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The guidance, service coverage, contact details, opening hours or links change."
+    },
+    {
+      "id": "CLM-324-016",
+      "wording": "Do not argue.",
+      "sources": [
+        "app/first-hour/ImmediateSteps.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Same advice as the page's full steps, in shorter words. Gemini checked it 22 Dec 2026; line 19 of the help pages list Ben signed off.",
+      "scope": "/first-hour (easy-read, step 1)",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The guidance, service coverage, contact details, opening hours or links change."
+    },
+    {
+      "id": "CLM-324-017",
+      "wording": "If they ring back, hang up.",
+      "sources": [
+        "app/first-hour/ImmediateSteps.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Same advice as the page's full steps, in shorter words. Gemini checked it 22 Dec 2026; line 20 of the help pages list Ben signed off.",
+      "scope": "/first-hour (easy-read, step 1)",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The guidance, service coverage, contact details, opening hours or links change."
+    },
+    {
+      "id": "CLM-324-018",
+      "wording": "Say what happened.",
+      "sources": [
+        "app/first-hour/ImmediateSteps.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Same advice as the page's full steps, in shorter words. Gemini checked it 22 Dec 2026; line 21 of the help pages list Ben signed off.",
+      "scope": "/first-hour (easy-read, step 2)",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The guidance, service coverage, contact details, opening hours or links change."
+    },
+    {
+      "id": "CLM-324-019",
+      "wording": "Ask them to try to stop the payment.",
+      "sources": [
+        "app/first-hour/ImmediateSteps.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Same advice as the page's full steps, in shorter words. Gemini checked it 22 Dec 2026; line 22 of the help pages list Ben signed off.",
+      "scope": "/first-hour (easy-read, step 2)",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The guidance, service coverage, contact details, opening hours or links change."
+    },
+    {
+      "id": "CLM-324-020",
+      "wording": "Write down who you spoke to.",
+      "sources": [
+        "app/first-hour/ImmediateSteps.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Same advice as the page's full steps, in shorter words. Gemini checked it 22 Dec 2026; line 23 of the help pages list Ben signed off.",
+      "scope": "/first-hour (easy-read, step 2)",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The guidance, service coverage, contact details, opening hours or links change."
+    },
+    {
+      "id": "CLM-324-021",
+      "wording": "Change your email password first.",
+      "sources": [
+        "app/first-hour/ImmediateSteps.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Same advice as the page's full steps, in shorter words. Gemini checked it 22 Dec 2026; line 24 of the help pages list Ben signed off.",
+      "scope": "/first-hour (easy-read, step 3)",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The guidance, service coverage, contact details, opening hours or links change."
+    },
+    {
+      "id": "CLM-324-022",
+      "wording": "Then your bank password.",
+      "sources": [
+        "app/first-hour/ImmediateSteps.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Same advice as the page's full steps, in shorter words. Gemini checked it 22 Dec 2026; line 25 of the help pages list Ben signed off.",
+      "scope": "/first-hour (easy-read, step 3)",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The guidance, service coverage, contact details, opening hours or links change."
+    },
+    {
+      "id": "CLM-324-023",
+      "wording": "Turn on 2-step checks if you can.",
+      "sources": [
+        "app/first-hour/ImmediateSteps.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Same advice as the page's full steps, in shorter words. Gemini checked it 22 Dec 2026; line 26 of the help pages list Ben signed off.",
+      "scope": "/first-hour (easy-read, step 3)",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The guidance, service coverage, contact details, opening hours or links change."
+    },
+    {
+      "id": "CLM-324-024",
+      "wording": "Never screenshot, save or send a nude or sexual picture or video of anyone under 18. Not even as proof.",
+      "sources": [
+        "app/first-hour/page.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Same advice as the page's full steps, in shorter words. Gemini checked it 22 Dec 2026; line 27 of the help pages list Ben signed off.",
+      "scope": "/first-hour (easy-read, step 4)",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The guidance, service coverage, contact details, opening hours or links change."
+    },
+    {
+      "id": "CLM-324-025",
+      "wording": "Write down the time and the phone number.",
+      "sources": [
+        "app/first-hour/page.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Same advice as the page's full steps, in shorter words. Gemini checked it 22 Dec 2026; line 28 of the help pages list Ben signed off.",
+      "scope": "/first-hour (easy-read, step 4)",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The guidance, service coverage, contact details, opening hours or links change."
+    },
+    {
+      "id": "CLM-324-026",
+      "wording": "Keep your emails and receipts.",
+      "sources": [
+        "app/first-hour/page.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Same advice as the page's full steps, in shorter words. Gemini checked it 22 Dec 2026; line 29 of the help pages list Ben signed off.",
+      "scope": "/first-hour (easy-read, step 4)",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The guidance, service coverage, contact details, opening hours or links change."
+    },
+    {
+      "id": "CLM-324-027",
+      "wording": "Scotland: phone Police Scotland on 101.",
+      "sources": [
+        "app/first-hour/page.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Same advice as the page's full steps, in shorter words. Gemini checked it 22 Dec 2026; line 30 of the help pages list Ben signed off.",
+      "scope": "/first-hour (easy-read, step 5)",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The guidance, service coverage, contact details, opening hours or links change."
+    },
+    {
+      "id": "CLM-324-028",
+      "wording": "Forward scam texts to 7726. It is free.",
+      "sources": [
+        "app/first-hour/page.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Same advice as the page's full steps, in shorter words. Gemini checked it 22 Dec 2026; line 31 of the help pages list Ben signed off.",
+      "scope": "/first-hour (easy-read, step 5)",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The guidance, service coverage, contact details, opening hours or links change."
+    },
+    {
+      "id": "CLM-324-029",
+      "wording": "Your bank decides.",
+      "sources": [
+        "app/first-hour/page.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Same advice as the page's full steps, in shorter words. Gemini checked it 22 Dec 2026; line 32 of the help pages list Ben signed off.",
+      "scope": "/first-hour (easy-read, after the steps)",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The guidance, service coverage, contact details, opening hours or links change."
+    },
+    {
+      "id": "CLM-324-030",
+      "wording": "You can ask them to look again.",
+      "sources": [
+        "app/first-hour/page.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Same advice as the page's full steps, in shorter words. Gemini checked it 22 Dec 2026; line 33 of the help pages list Ben signed off.",
+      "scope": "/first-hour (easy-read, after the steps)",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The guidance, service coverage, contact details, opening hours or links change."
+    },
+    {
+      "id": "CLM-324-031",
+      "wording": "Feeling very low? Samaritans, any time: 116 123.",
+      "sources": [
+        "app/first-hour/page.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Same advice as the page's full steps, in shorter words. Gemini checked it 22 Dec 2026; line 34 of the help pages list Ben signed off.",
+      "scope": "/first-hour (easy-read, after the steps)",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The guidance, service coverage, contact details, opening hours or links change."
+    },
+    {
+      "id": "CLM-324-043",
+      "wording": "Something else? Find your situation",
+      "sources": [
+        "app/emergency/page.tsx"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Signposting or support wording with no new fact. Line B of the page Ben signed off on 22 Dec 2026.",
+      "scope": "Help pages for blackmail and the first hour after a scam.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The steps or services it points to change."
+    },
+    {
+      "id": "CLM-324-046",
+      "wording": "Go straight to help with threats and blackmail.",
+      "sources": [
+        "app/start/page.tsx"
+      ],
+      "surfaces": [
+        "/start"
+      ],
+      "kind": "boundary",
+      "evidence": "Signposting or support wording with no new fact. Line E of the page Ben signed off on 22 Dec 2026.",
+      "scope": "Help pages for blackmail and the first hour after a scam.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The steps or services it points to change."
+    },
+    {
+      "id": "CLM-324-047",
+      "wording": "Short steps, in this order. Do one at a time. It is not your fault.",
+      "sources": [
+        "app/first-hour/page.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Signposting or support wording with no new fact. Line F of the page Ben signed off on 22 Dec 2026.",
+      "scope": "Help pages for blackmail and the first hour after a scam.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The steps or services it points to change."
+    },
+    {
+      "id": "CLM-324-048",
+      "wording": "Tell one person you trust. If you're under 18, tell a trusted adult.",
+      "sources": [
+        "app/first-hour/page.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Signposting or support wording with no new fact. Line G of the page Ben signed off on 22 Dec 2026.",
+      "scope": "Help pages for blackmail and the first hour after a scam.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The steps or services it points to change."
+    },
+    {
+      "id": "CLM-324-052",
+      "wording": "Stop replying. Don't pay, and don't send any more images or videos.",
+      "sources": [
+        "app/emergency/page.tsx"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Read 22 Dec 2026 through a summarising fetch tool: https://revengepornhelpline.org.uk/ https://nationalcrimeagency.gov.uk/what-we-do/crime-threats/kidnap-and-extortion/sextortion https://www.reportfraud.police.uk/sextortion/ https://stopncii.org/faq/ https://takeitdown.ncmec.org/ https://www.scotland.police.uk/advice/internet-safety/sextortion https://www.psni.police.uk/safety-and-support/helping-you/sextortion/support-for-victims Also https://www.met.police.uk/advice/advice-and-information/online-safety/online-safety/sextortion/sextortion-reporting-it-to-us/ (evidence is not needed before reporting; never screenshot if anyone may be under 18; police advise on images already held) and https://iwf.org.uk/resources/sextortion/under-18s/ (trusted adult, Childline).",
+      "scope": "Emergency signpost, blackmail card, by the age of the person pictured.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The guidance, service coverage, contact details, opening hours or links change."
+    },
+    {
+      "id": "CLM-324-053",
+      "wording": "If you've already blocked them or deleted the chat, still report it.",
+      "sources": [
+        "app/emergency/page.tsx"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Read 22 Dec 2026 through a summarising fetch tool: https://revengepornhelpline.org.uk/ https://nationalcrimeagency.gov.uk/what-we-do/crime-threats/kidnap-and-extortion/sextortion https://www.reportfraud.police.uk/sextortion/ https://stopncii.org/faq/ https://takeitdown.ncmec.org/ https://www.scotland.police.uk/advice/internet-safety/sextortion https://www.psni.police.uk/safety-and-support/helping-you/sextortion/support-for-victims Also https://www.met.police.uk/advice/advice-and-information/online-safety/online-safety/sextortion/sextortion-reporting-it-to-us/ (evidence is not needed before reporting; never screenshot if anyone may be under 18; police advise on images already held) and https://iwf.org.uk/resources/sextortion/under-18s/ (trusted adult, Childline).",
+      "scope": "Emergency signpost, blackmail card, by the age of the person pictured.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The guidance, service coverage, contact details, opening hours or links change."
+    },
+    {
+      "id": "CLM-324-054",
+      "wording": "It is not your fault, or your child's.",
+      "sources": [
+        "app/emergency/page.tsx"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Read 22 Dec 2026 through a summarising fetch tool: https://revengepornhelpline.org.uk/ https://nationalcrimeagency.gov.uk/what-we-do/crime-threats/kidnap-and-extortion/sextortion https://www.reportfraud.police.uk/sextortion/ https://stopncii.org/faq/ https://takeitdown.ncmec.org/ https://www.scotland.police.uk/advice/internet-safety/sextortion https://www.psni.police.uk/safety-and-support/helping-you/sextortion/support-for-victims Also https://www.met.police.uk/advice/advice-and-information/online-safety/online-safety/sextortion/sextortion-reporting-it-to-us/ (evidence is not needed before reporting; never screenshot if anyone may be under 18; police advise on images already held) and https://iwf.org.uk/resources/sextortion/under-18s/ (trusted adult, Childline).",
+      "scope": "Emergency signpost, blackmail card, by the age of the person pictured.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The guidance, service coverage, contact details, opening hours or links change."
+    },
+    {
+      "id": "CLM-324-055",
+      "wording": "If you're under 18, tell a trusted adult.",
+      "sources": [
+        "app/emergency/page.tsx"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Read 22 Dec 2026 through a summarising fetch tool: https://revengepornhelpline.org.uk/ https://nationalcrimeagency.gov.uk/what-we-do/crime-threats/kidnap-and-extortion/sextortion https://www.reportfraud.police.uk/sextortion/ https://stopncii.org/faq/ https://takeitdown.ncmec.org/ https://www.scotland.police.uk/advice/internet-safety/sextortion https://www.psni.police.uk/safety-and-support/helping-you/sextortion/support-for-victims Also https://www.met.police.uk/advice/advice-and-information/online-safety/online-safety/sextortion/sextortion-reporting-it-to-us/ (evidence is not needed before reporting; never screenshot if anyone may be under 18; police advise on images already held) and https://iwf.org.uk/resources/sextortion/under-18s/ (trusted adult, Childline).",
+      "scope": "Emergency signpost, blackmail card, by the age of the person pictured.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The guidance, service coverage, contact details, opening hours or links change."
+    },
+    {
+      "id": "CLM-324-056",
+      "wording": "Someone threatening to share a nude or intimate image or video unless you pay or do what they want.",
+      "sources": [
+        "app/emergency/page.tsx"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Read 22 Dec 2026 through a summarising fetch tool: https://revengepornhelpline.org.uk/ https://nationalcrimeagency.gov.uk/what-we-do/crime-threats/kidnap-and-extortion/sextortion https://www.reportfraud.police.uk/sextortion/ https://stopncii.org/faq/ https://takeitdown.ncmec.org/ https://www.scotland.police.uk/advice/internet-safety/sextortion https://www.psni.police.uk/safety-and-support/helping-you/sextortion/support-for-victims Also https://www.met.police.uk/advice/advice-and-information/online-safety/online-safety/sextortion/sextortion-reporting-it-to-us/ (evidence is not needed before reporting; never screenshot if anyone may be under 18; police advise on images already held) and https://iwf.org.uk/resources/sextortion/under-18s/ (trusted adult, Childline).",
+      "scope": "Emergency signpost, blackmail card, by the age of the person pictured.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The guidance, service coverage, contact details, opening hours or links change."
+    },
+    {
+      "id": "CLM-324-057",
+      "wording": "Don't pay, and don't save, screenshot or forward it.",
+      "sources": [
+        "app/first-hour/page.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Read 22 Dec 2026 through a summarising fetch tool: https://revengepornhelpline.org.uk/ https://nationalcrimeagency.gov.uk/what-we-do/crime-threats/kidnap-and-extortion/sextortion https://www.reportfraud.police.uk/sextortion/ https://stopncii.org/faq/ https://takeitdown.ncmec.org/ https://www.scotland.police.uk/advice/internet-safety/sextortion https://www.psni.police.uk/safety-and-support/helping-you/sextortion/support-for-victims Also https://www.met.police.uk/advice/advice-and-information/online-safety/online-safety/sextortion/sextortion-reporting-it-to-us/ (evidence is not needed before reporting; never screenshot if anyone may be under 18; police advise on images already held) and https://iwf.org.uk/resources/sextortion/under-18s/ (trusted adult, Childline).",
+      "scope": "First hour page, shared image or video, by age when it was taken.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The guidance, service coverage, contact details, opening hours or links change."
+    },
+    {
+      "id": "CLM-324-058",
+      "wording": "If you're under 18, anyone in it was under 18 when it was taken, or someone is making threats, use the routes on the",
+      "sources": [
+        "app/first-hour/page.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Read 22 Dec 2026 through a summarising fetch tool: https://revengepornhelpline.org.uk/ https://nationalcrimeagency.gov.uk/what-we-do/crime-threats/kidnap-and-extortion/sextortion https://www.reportfraud.police.uk/sextortion/ https://stopncii.org/faq/ https://takeitdown.ncmec.org/ https://www.scotland.police.uk/advice/internet-safety/sextortion https://www.psni.police.uk/safety-and-support/helping-you/sextortion/support-for-victims Also https://www.met.police.uk/advice/advice-and-information/online-safety/online-safety/sextortion/sextortion-reporting-it-to-us/ (evidence is not needed before reporting; never screenshot if anyone may be under 18; police advise on images already held) and https://iwf.org.uk/resources/sextortion/under-18s/ (trusted adult, Childline).",
+      "scope": "First hour page, shared image or video, by age when it was taken.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The guidance, service coverage, contact details, opening hours or links change."
+    },
+    {
+      "id": "CLM-324-059",
+      "wording": "If you're 18 or over and everyone in it was 18 or over when it was taken, report it to police on",
+      "sources": [
+        "app/first-hour/page.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Read 22 Dec 2026 through a summarising fetch tool: https://revengepornhelpline.org.uk/ https://nationalcrimeagency.gov.uk/what-we-do/crime-threats/kidnap-and-extortion/sextortion https://www.reportfraud.police.uk/sextortion/ https://stopncii.org/faq/ https://takeitdown.ncmec.org/ https://www.scotland.police.uk/advice/internet-safety/sextortion https://www.psni.police.uk/safety-and-support/helping-you/sextortion/support-for-victims Also https://www.met.police.uk/advice/advice-and-information/online-safety/online-safety/sextortion/sextortion-reporting-it-to-us/ (evidence is not needed before reporting; never screenshot if anyone may be under 18; police advise on images already held) and https://iwf.org.uk/resources/sextortion/under-18s/ (trusted adult, Childline).",
+      "scope": "First hour page, shared image or video, by age when it was taken.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The guidance, service coverage, contact details, opening hours or links change."
+    },
+    {
+      "id": "CLM-324-060",
+      "wording": "if the person pictured already has a copy, they can also use",
+      "sources": [
+        "app/first-hour/page.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Read 22 Dec 2026 through a summarising fetch tool: https://revengepornhelpline.org.uk/ https://nationalcrimeagency.gov.uk/what-we-do/crime-threats/kidnap-and-extortion/sextortion https://www.reportfraud.police.uk/sextortion/ https://stopncii.org/faq/ https://takeitdown.ncmec.org/ https://www.scotland.police.uk/advice/internet-safety/sextortion https://www.psni.police.uk/safety-and-support/helping-you/sextortion/support-for-victims Also https://www.met.police.uk/advice/advice-and-information/online-safety/online-safety/sextortion/sextortion-reporting-it-to-us/ (evidence is not needed before reporting; never screenshot if anyone may be under 18; police advise on images already held) and https://iwf.org.uk/resources/sextortion/under-18s/ (trusted adult, Childline).",
+      "scope": "First hour page, shared image or video, by age when it was taken.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The guidance, service coverage, contact details, opening hours or links change."
+    },
+    {
+      "id": "CLM-324-061",
+      "wording": "to help stop it spreading on platforms that take part.",
+      "sources": [
+        "app/first-hour/page.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Read 22 Dec 2026 through a summarising fetch tool: https://revengepornhelpline.org.uk/ https://nationalcrimeagency.gov.uk/what-we-do/crime-threats/kidnap-and-extortion/sextortion https://www.reportfraud.police.uk/sextortion/ https://stopncii.org/faq/ https://takeitdown.ncmec.org/ https://www.scotland.police.uk/advice/internet-safety/sextortion https://www.psni.police.uk/safety-and-support/helping-you/sextortion/support-for-victims Also https://www.met.police.uk/advice/advice-and-information/online-safety/online-safety/sextortion/sextortion-reporting-it-to-us/ (evidence is not needed before reporting; never screenshot if anyone may be under 18; police advise on images already held) and https://iwf.org.uk/resources/sextortion/under-18s/ (trusted adult, Childline).",
+      "scope": "First hour page, shared image or video, by age when it was taken.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The guidance, service coverage, contact details, opening hours or links change."
+    },
+    {
+      "id": "CLM-3051",
+      "wording": "England, Wales and Northern Ireland: Report Fraud. Phone 0300 123 2040.",
+      "sources": ["app/first-hour/page.tsx"],
+      "surfaces": ["/first-hour"],
+      "kind": "boundary",
+      "evidence": "Easy-read repeat of the reporting routes already on the full /first-hour page (checked 6 Dec 2026 against Report Fraud and Police Scotland per that page's own source line). Not re-opened in this build; reviewer to re-check https://www.reportfraud.police.uk/ and https://www.scotland.police.uk/ before approval. The 159 line in easy-read is the same fact as CLM-2451 (K2 range); reuse that entry's approval rather than a second one.",
+      "scope": "Easy-read section of /first-hour. Phone numbers only, no outcome promised.",
+      "owner": "F1 education-rigour builder",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-3053",
+      "wording": "Did you let them control your phone or computer? Did you install an app they asked you to use? If either happened, disconnect that device from the internet now: turn off its Wi-Fi and mobile data, or unplug its network cable.",
+      "sources": ["app/first-hour/precautions.tsx"],
+      "surfaces": ["/first-hour"],
+      "kind": "boundary",
+      "evidence": "Step 1 disconnects a device after remote access. The easy-read instruction also covers an app installed at the caller's request, as described in step 3.",
+      "scope": "Easy-read first-hour instructions on screen and in print.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-3055",
+      "wording": "If you installed an app they asked you to use, remove it.",
+      "sources": ["app/first-hour/precautions.tsx"],
+      "surfaces": ["/first-hour"],
+      "kind": "boundary",
+      "evidence": "Step 3 tells the reader to remove the app they were asked to install.",
+      "scope": "Easy-read first-hour instructions on screen and in print.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-3056",
+      "wording": "If they controlled your device or you installed their app, do both of these things.",
+      "sources": ["app/first-hour/precautions.tsx"],
+      "surfaces": ["/first-hour"],
+      "kind": "boundary",
+      "evidence": "Steps 1 and 3 cover remote control and apps installed at the caller's request.",
+      "scope": "Easy-read first-hour instructions on screen and in print.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-3057",
+      "wording": "Do not use online banking on that device until it has been checked.",
+      "sources": ["app/first-hour/precautions.tsx"],
+      "surfaces": ["/first-hour"],
+      "kind": "boundary",
+      "evidence": "Step 3 advises against online banking on the affected device until it has been checked.",
+      "scope": "Easy-read first-hour instructions on screen and in print.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-3058",
+      "wording": "Use another device you trust to change your passwords.",
+      "sources": ["app/first-hour/precautions.tsx"],
+      "surfaces": ["/first-hour"],
+      "kind": "boundary",
+      "evidence": "Steps 1 and 3 cover compromised devices. The lost phone section uses another trusted device for account recovery. This applies that precaution to password changes.",
+      "scope": "Easy-read first-hour instructions on screen and in print.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
       "id": "CLM-4179",
       "wording": "I can only answer questions about KeepWise’s guides.",
       "sources": ["lib/ask/copy.ts"],
@@ -23548,9 +24608,7 @@
       "evidence": "Replaces CLM-900. England and Wales: Protection of Children Act 1978 s.7(2), (4), (5) (https://www.legislation.gov.uk/ukpga/1978/37); Scotland: Civic Government (Scotland) Act 1982 s.52(8)(a), (c), (d) (https://www.legislation.gov.uk/ukpga/1982/45/section/52); Northern Ireland: Protection of Children (Northern Ireland) Order 1978 art. 2(2) (https://www.legislation.gov.uk/nisi/1978/1047/article/2) — an indecent photograph includes an indecent film/video-recording, a copy, a photograph comprised in a film, and electronic data capable of conversion into a photograph. Checked 21 Dec 2026.",
       "scope": "UK handling warning for under-18 sexual images and videos.",
       "owner": "Team 6 Free tools",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
+      "status": "withdrawn",
       "withdrawWhen": "The law or official guidance changes."
     },
     {
@@ -23620,9 +24678,7 @@
       "evidence": "England and Wales: Protection of Children Act 1978 s.7(2), (4), (5) (https://www.legislation.gov.uk/ukpga/1978/37); Scotland: Civic Government (Scotland) Act 1982 s.52(8)(a), (c), (d) (https://www.legislation.gov.uk/ukpga/1982/45/section/52); Northern Ireland: Protection of Children (Northern Ireland) Order 1978 art. 2(2) (https://www.legislation.gov.uk/nisi/1978/1047/article/2) — an indecent photograph includes an indecent film/video-recording, a copy, a photograph comprised in a film, and electronic data capable of conversion into a photograph. Checked 21 Dec 2026.",
       "scope": "UK handling warning for under-18 sexual images and videos.",
       "owner": "Team 6 Free tools",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
+      "status": "withdrawn",
       "withdrawWhen": "The law or official guidance changes."
     },
     {
@@ -23656,9 +24712,7 @@
       "evidence": "StopNCII: free hash-based tool for intimate images and videos of adults (18+ when taken and 18+ now) across participating platforms. https://stopncii.org/ Checked 21 Dec 2026.",
       "scope": "Adult (18+) intimate image and video hashing route via StopNCII.",
       "owner": "Team 6 Free tools",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
+      "status": "withdrawn",
       "withdrawWhen": "The law or official guidance changes."
     },
     {
@@ -23674,9 +24728,7 @@
       "evidence": "England and Wales: Protection of Children Act 1978 s.7(2), (4), (5) (https://www.legislation.gov.uk/ukpga/1978/37); Scotland: Civic Government (Scotland) Act 1982 s.52(8)(a), (c), (d) (https://www.legislation.gov.uk/ukpga/1982/45/section/52); Northern Ireland: Protection of Children (Northern Ireland) Order 1978 art. 2(2) (https://www.legislation.gov.uk/nisi/1978/1047/article/2) — an indecent photograph includes an indecent film/video-recording, a copy, a photograph comprised in a film, and electronic data capable of conversion into a photograph. Checked 21 Dec 2026.",
       "scope": "UK sextortion card description, any age.",
       "owner": "Team 6 Free tools",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
+      "status": "withdrawn",
       "withdrawWhen": "The law or official guidance changes."
     },
     {
@@ -44014,6 +45066,212 @@
       "owner": "Team 13 Store apps",
       "status": "pending-ben",
       "withdrawWhen": "The course no longer has 10 sessions, or the resume card is removed."
+    },
+    {
+      "id": "CLM-417-001",
+      "wording": "Add the apps your child uses. If we have a guide, it will appear here at the top.",
+      "sources": [
+        "components/GuideFinder.tsx"
+      ],
+      "surfaces": [
+        "/library/platforms"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/member/guide-list.ts and tests/guide-finder.test.tsx. Names come from the guides in the catalogue; a child’s apps come from the household map saved in this browser.",
+      "scope": "Member page listing the app and device guides. It says which guides exist, not that an app suits a child.",
+      "owner": "KW-352/app-guides",
+      "status": "pending-ben",
+      "withdrawWhen": "A guide is added or removed, or the page’s behaviour changes.",
+      "fixedParts": [
+        "Add your child’s apps"
+      ]
+    },
+    {
+      "id": "CLM-417-002",
+      "wording": "What your children use",
+      "sources": [
+        "components/GuideFinder.tsx"
+      ],
+      "surfaces": [
+        "/library/platforms"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/member/guide-list.ts and tests/guide-finder.test.tsx. Names come from the guides in the catalogue; a child’s apps come from the household map saved in this browser.",
+      "scope": "Member page listing the app and device guides. It says which guides exist, not that an app suits a child.",
+      "owner": "KW-352/app-guides",
+      "status": "pending-ben",
+      "withdrawWhen": "A guide is added or removed, or the page’s behaviour changes.",
+      "fixedParts": [
+        "Change what they use"
+      ]
+    },
+    {
+      "id": "CLM-417-003",
+      "wording": "No guide yet for ",
+      "sources": [
+        "components/GuideFinder.tsx"
+      ],
+      "surfaces": [
+        "/library/platforms"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/member/guide-list.ts and tests/guide-finder.test.tsx. Names come from the guides in the catalogue; a child’s apps come from the household map saved in this browser.",
+      "scope": "Member page listing the app and device guides. It says which guides exist, not that an app suits a child.",
+      "owner": "KW-352/app-guides",
+      "status": "pending-ben",
+      "withdrawWhen": "A guide is added or removed, or the page’s behaviour changes.",
+      "fixedParts": [
+        "What to check"
+      ]
+    },
+    {
+      "id": "CLM-417-004",
+      "wording": "1 result found",
+      "sources": [
+        "components/GuideFinder.tsx"
+      ],
+      "surfaces": [
+        "/library/platforms"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/member/guide-list.ts and tests/guide-finder.test.tsx. Names come from the guides in the catalogue; a child’s apps come from the household map saved in this browser.",
+      "scope": "Member page listing the app and device guides. It says which guides exist, not that an app suits a child.",
+      "owner": "KW-352/app-guides",
+      "status": "pending-ben",
+      "withdrawWhen": "A guide is added or removed, or the page’s behaviour changes.",
+      "fixedParts": [
+        "Find an app or device",
+        " results found"
+      ]
+    },
+    {
+      "id": "CLM-417-005",
+      "wording": "No guides matched your search.",
+      "sources": [
+        "components/GuideFinder.tsx"
+      ],
+      "surfaces": [
+        "/library/platforms"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/member/guide-list.ts and tests/guide-finder.test.tsx. Names come from the guides in the catalogue; a child’s apps come from the household map saved in this browser.",
+      "scope": "Member page listing the app and device guides. It says which guides exist, not that an app suits a child.",
+      "owner": "KW-352/app-guides",
+      "status": "pending-ben",
+      "withdrawWhen": "A guide is added or removed, or the page’s behaviour changes.",
+      "fixedParts": [
+        " Try just the app or device name, or browse all guides.",
+        "Browse all guides"
+      ]
+    },
+    {
+      "id": "CLM-417-006",
+      "wording": "Check who can contact your child or see their posts or location. Find out how to block and report someone. Check the app’s age rules, what your child might see and whether they can spend money in it.",
+      "sources": [
+        "components/GuideFinder.tsx"
+      ],
+      "surfaces": [
+        "/library/platforms"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/member/guide-list.ts and tests/guide-finder.test.tsx. Names come from the guides in the catalogue; a child’s apps come from the household map saved in this browser.",
+      "scope": "Member page listing the app and device guides. It says which guides exist, not that an app suits a child.",
+      "owner": "KW-352/app-guides",
+      "status": "pending-ben",
+      "withdrawWhen": "A guide is added or removed, or the page’s behaviour changes."
+    },
+    {
+      "id": "CLM-417-007",
+      "wording": "School, photos, files and location",
+      "sources": [
+        "lib/member/guide-list.ts"
+      ],
+      "surfaces": [
+        "/library/platforms"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/member/guide-list.ts and tests/guide-finder.test.tsx. Names come from the guides in the catalogue; a child’s apps come from the household map saved in this browser.",
+      "scope": "Member page listing the app and device guides. It says which guides exist, not that an app suits a child.",
+      "owner": "KW-352/app-guides",
+      "status": "pending-ben",
+      "withdrawWhen": "A guide is added or removed, or the page’s behaviour changes.",
+      "fixedParts": [
+        "Chat and social",
+        "Games and consoles",
+        "Video and music",
+        "Devices and home Wi-Fi"
+      ]
+    },
+    {
+      "id": "CLM-417-008",
+      "wording": "Android phone and tablet",
+      "sources": [
+        "lib/member/guide-list.ts"
+      ],
+      "surfaces": [
+        "/library/platforms"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/member/guide-list.ts and tests/guide-finder.test.tsx. Names come from the guides in the catalogue; a child’s apps come from the household map saved in this browser.",
+      "scope": "Member page listing the app and device guides. It says which guides exist, not that an app suits a child.",
+      "owner": "KW-352/app-guides",
+      "status": "pending-ben",
+      "withdrawWhen": "A guide is added or removed, or the page’s behaviour changes.",
+      "fixedParts": [
+        "Home Wi-Fi and router",
+        "Windows computer",
+        "Amazon Fire tablet",
+        "Smart speakers",
+        "Smartwatches",
+        "Other AI apps",
+        "AI companions",
+        "Which tablet do they use?",
+        "Kindle e-reader (Amazon’s help)"
+      ]
+    },
+    {
+      "id": "CLM-417-009",
+      "wording": "Console setup overview",
+      "sources": [
+        "lib/member/guide-list.ts"
+      ],
+      "surfaces": [
+        "/library/platforms"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/member/guide-list.ts and tests/guide-finder.test.tsx. Names come from the guides in the catalogue; a child’s apps come from the household map saved in this browser.",
+      "scope": "Member page listing the app and device guides. It says which guides exist, not that an app suits a child.",
+      "owner": "KW-352/app-guides",
+      "status": "pending-ben",
+      "withdrawWhen": "A guide is added or removed, or the page’s behaviour changes.",
+      "fixedParts": [
+        "EA account settings",
+        "Ubisoft Connect account settings",
+        "Supercell games",
+        "Which service do they play on?",
+        "Epic Games account (Epic’s help)"
+      ]
+    },
+    {
+      "id": "CLM-417-010",
+      "wording": "Google Maps location sharing",
+      "sources": [
+        "lib/member/guide-list.ts"
+      ],
+      "surfaces": [
+        "/library/platforms"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/member/guide-list.ts and tests/guide-finder.test.tsx. Names come from the guides in the catalogue; a child’s apps come from the household map saved in this browser.",
+      "scope": "Member page listing the app and device guides. It says which guides exist, not that an app suits a child.",
+      "owner": "KW-352/app-guides",
+      "status": "pending-ben",
+      "withdrawWhen": "A guide is added or removed, or the page’s behaviour changes.",
+      "fixedParts": [
+        "School laptops and tablets",
+        "YouTube supervised accounts",
+        "Microsoft Teams for school"
+      ]
     }
   ]
 }
