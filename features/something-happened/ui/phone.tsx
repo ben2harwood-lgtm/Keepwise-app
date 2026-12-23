@@ -13,7 +13,7 @@ import {
   ACCOUNT_TICKS, INSURED_WORDS, KIND_WORDS, OPEN_WORDS, PHONE, PHONE_CHECK_INS, PHONE_CONTACT_WORDS as CONTACT_WORDS, PHONE_COPIED as COPIED,
   PHONE_NEXT, PHONE_PEOPLE, PHONE_SOURCES, PHONE_STEP_WORDS,
 } from "../words-phone";
-import { Call, CheckIns, Choice, ContactForm, Tick, type Part } from "./parts";
+import { Call, CheckIns, Choice, ContactForm, P, Tick, type Part } from "./parts";
 import { checkInRow, contactRows, type Plan, type Row } from "./plan";
 import styles from "./path.module.css";
 
@@ -23,24 +23,24 @@ function Lock(part: PhonePart) {
   const { record, change } = part;
   return <>
     <Choice legend="Whose phone is it?" options={PEOPLE} words={PHONE_PEOPLE} value={record.who} onChange={(who) => change({ who })} />
-    {record.who === "child" && <p>{PHONE.child}</p>}
-    <p>{PHONE.other}</p>
+    {record.who === "child" && <P>{PHONE.child}</P>}
+    <P>{PHONE.other}</P>
     <Tick checked={record.locked} onChange={() => change({ locked: !record.locked })}>{COPIED.lock}</Tick>
-    <p>{PHONE.android}</p>
-    <p>{PHONE.keepListed}</p>
-    <p className={styles.warning}>{COPIED.map}</p>
+    <P>{PHONE.android}</P>
+    <P>{PHONE.keepListed}</P>
+    <P className={styles.warning}>{COPIED.map}</P>
     <h4>Then call the network</h4>
-    <p>{PHONE.bankFirst}</p>
-    <p className={styles.lead}>{COPIED.network}</p>
-    <p>{PHONE.within}</p>
-    <p>{PHONE.imei}</p>
-    <p>{PHONE.sim}</p>
+    <P>{PHONE.bankFirst}</P>
+    <P className={styles.lead}>{COPIED.network}</P>
+    <P>{PHONE.within}</P>
+    <P>{PHONE.imei}</P>
+    <P>{PHONE.sim}</P>
     <ContactForm id="network" words={CONTACT_WORDS.network} part={part} />
   </>;
 }
 
 const callBank = <>
-  <p className={styles.lead}>{APPROVED.callBank}</p>
+  <P className={styles.lead}>{APPROVED.callBank}</P>
   <Call number="159" />
 </>;
 
@@ -50,40 +50,40 @@ function Money(part: PhonePart) {
     <Choice legend="Was it lost or stolen?" options={KINDS} words={KIND_WORDS} value={record.kind} onChange={(kind) => change({ kind })} />
     <Choice legend="Was it taken unlocked, or could someone know the passcode?" options={YES_NO} words={OPEN_WORDS} value={record.open}
       onChange={(open) => change({ open })} />
-    <p>{PHONE.bankToo}</p>
+    <P>{PHONE.bankToo}</P>
     {bankFirst(record) && <>
       {callBank}
-      <p>{PHONE.bank}</p>
-      <p>{APPROVED.about159}</p>
+      <P>{PHONE.bank}</P>
+      <P>{APPROVED.about159}</P>
       <ContactForm id="bank" words={CONTACT_WORDS.bank} part={part} />
     </>}
-    <p>{PHONE.found}</p>
+    <P>{PHONE.found}</P>
   </>;
 }
 
 function Accounts({ record, change }: PhonePart) {
   return <>
-    <p>{COPIED.passwords}</p>
-    <p>{PHONE.codes}</p>
-    <p>Tick each one when it’s done, or if it doesn’t apply.</p>
+    <P>{COPIED.passwords}</P>
+    <P>{PHONE.codes}</P>
+    <P>Tick each one when it’s done, or if it doesn’t apply.</P>
     {ACCOUNTS.map((id) => <Tick key={id} checked={record.accounts.includes(id)}
       onChange={() => change({ accounts: toggled(record.accounts, id) })}>{ACCOUNT_TICKS[id]}</Tick>)}
   </>;
 }
 
-const callPolice = <><p className={styles.lead}>{PHONE.police}</p><Call number="101" /></>;
+const callPolice = <><P className={styles.lead}>{PHONE.police}</P><Call number="101" /></>;
 
 function Report(part: PhonePart) {
   const { record, change } = part;
   return <>
-    {record.kind === null && <p>Say in step 2 whether it was lost or stolen, to see whether to tell the police.</p>}
+    {record.kind === null && <P>Say in step 2 whether it was lost or stolen, to see whether to tell the police.</P>}
     {record.kind === "stolen" && <>
       {callPolice}
       <ContactForm id="police" words={CONTACT_WORDS.police} part={part} />
     </>}
     <Choice legend="Is it insured?" options={YES_NO} words={INSURED_WORDS} value={record.insured} onChange={(insured) => change({ insured })} />
     {record.insured === "yes" && <>
-      <p>{PHONE.insurer}</p>
+      <P>{PHONE.insurer}</P>
       <ContactForm id="insurer" words={CONTACT_WORDS.insurer} part={part} />
     </>}
   </>;
@@ -93,9 +93,9 @@ function After({ record, change, today }: PhonePart) {
   return <>
     <CheckIns ids={LOOK_BACK} words={PHONE_CHECK_INS} dateFor={(id) => checkInOn(record.startedOn, id)} ticked={record.checkIns} today={today}
       onToggle={(id) => change({ checkIns: toggled(record.checkIns, id) })} />
-    <p>{COPIED.erase}</p>
+    <P>{COPIED.erase}</P>
     <Tick checked={record.found} onChange={() => change({ found: !record.found })}>The phone is back.</Tick>
-    {record.found && <p>{PHONE.backAgain}</p>}
+    {record.found && <P>{PHONE.backAgain}</P>}
   </>;
 }
 
@@ -113,7 +113,7 @@ export const phone: Plan<PhoneRecord, PhoneStep, PhoneNextId> = {
   problem: "phone", parse: parsePhone, empty: emptyPhone, changed: changedPhone, danger: APPROVED.danger, notThis: PHONE.notThis,
   begin: (startedOn) => ({ startedOn }),
   steps: PHONE_STEPS, stepWords: PHONE_STEP_WORDS, done: phoneDone, next: nextPhone, nextWords: PHONE_NEXT,
-  actions: { bank: callBank, police: callPolice, lock: <p>{COPIED.lock}</p>, network: <p>{PHONE.within}</p> },
+  actions: { bank: callBank, police: callPolice, lock: <P>{COPIED.lock}</P>, network: <P>{PHONE.within}</P> },
   bodies: { lock: Lock, money: Money, accounts: Accounts, report: Report, after: After },
   contactSteps: { network: "lock", bank: "money", police: "report", insurer: "report" },
   rows, sources: PHONE_SOURCES,

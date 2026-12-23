@@ -53,3 +53,8 @@
   margin: 0 0 var(--kw-space-2);
   font-size: var(--kw-text-title-3);
 }
+
+/* At the largest text sizes a long word in the title still fits a phone instead of breaking. */
+:global(.page-title):has(~ .panel) {
+  font-size: min(var(--kw-text-display-xl), 14vw);
+}

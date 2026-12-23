@@ -5,7 +5,7 @@ import { todayLocal } from "../../../lib/first-phone/progress";
 import { longDay } from "../logic/days";
 import { NEW, START } from "../words";
 import { KeepPanel, useCanPrint, useKept } from "./keep";
-import type { Part } from "./parts";
+import { P, type Part } from "./parts";
 import type { Plan } from "./plan";
 import styles from "./path.module.css";
 
@@ -72,27 +72,27 @@ export function Path<R extends object, Step extends string, Id extends string>({
   const offer = started && kept.state === "off";
 
   return <div className={styles.path}>
-    <p className={styles.urgent}>{plan.danger}</p>
-    <p>{plan.notThis} <a href="/emergency">Emergency signpost</a></p>
+    <P className={styles.urgent}>{plan.danger}</P>
+    <P>{plan.notThis} <a href="/emergency">Emergency signpost</a></P>
 
     <section className={`card ${styles.next}`} aria-labelledby={`next-${problem}`}>
-      <p className={styles.kicker}>Do this next</p>
+      <P className={styles.kicker}>Do this next</P>
       <h2 id={`next-${problem}`} ref={heading} tabIndex={-1}>{words.title}</h2>
-      <p>{words.text}</p>
-      {next.on && <p className={styles.nextDate}><time dateTime={next.on}>{longDay(next.on)}</time></p>}
+      <P>{words.text}</P>
+      {next.on && <P className={styles.nextDate}><time dateTime={next.on}>{longDay(next.on)}</time></P>}
       {plan.actions?.[next.id]}
-      {next.then && <p><strong>Then: {plan.nextWords[next.then.id].title}</strong>{next.then.on && <> · <time dateTime={next.then.on}>{longDay(next.then.on)}</time></>}</p>}
+      {next.then && <P><strong>Then: {plan.nextWords[next.then.id].title}</strong>{next.then.on && <> · <time dateTime={next.then.on}>{longDay(next.then.on)}</time></>}</P>}
       {open !== next.step && !finished && <button type="button" className="button button-primary" onClick={() => go(next.step)}>
         Open step {steps.indexOf(next.step) + 1}
       </button>}
     </section>
 
-    {kept.state === "on" && <p className={styles.privacy}>
+    {kept.state === "on" && <P className={styles.privacy}>
       {kept.behind ? <strong>{NEW.notKept}</strong> : START.kept + "."} {toKeep(undefined, keepTitle)}
-    </p>}
-    {(kept.state === "elsewhere" || kept.state === "unreadable") && <p>{toKeep(undefined, keepTitle)}</p>}
+    </P>}
+    {(kept.state === "elsewhere" || kept.state === "unreadable") && <P>{toKeep(undefined, keepTitle)}</P>}
     {/* Offered as soon as there is something to lose. The panel says who could see it before anything is kept. */}
-    {offer && <p>{NEW.keepSoon} {toKeep("button button-secondary", keepTitle)}</p>}
+    {offer && <P>{NEW.keepSoon} {toKeep("button button-secondary", keepTitle)}</P>}
 
     <ol className={styles.steps}>
       {steps.map((id, index) => {
@@ -111,7 +111,7 @@ export function Path<R extends object, Step extends string, Id extends string>({
           <div id={`${problem}-${id}`} className={styles.body} hidden={!isOpen}>
             <Body key={clears} record={record} change={change} today={today} typing={typing} copy={copy} />
             {/* Beside whatever is being typed, so it never pushes the first step down. */}
-            {isOpen && kept.state !== "on" && <p className={styles.privacy}>{kept.state === "unavailable" ? NEW.notSaved : NEW.notKeptYet}</p>}
+            {isOpen && kept.state !== "on" && <P className={styles.privacy}>{kept.state === "unavailable" ? NEW.notSaved : NEW.notKeptYet}</P>}
           </div>
         </li>;
       })}
@@ -127,7 +127,7 @@ export function Path<R extends object, Step extends string, Id extends string>({
 
     <details className={styles.sources}>
       <summary>Where this comes from</summary>
-      <p>{plan.sourceNote}</p>
+      <P>{plan.sourceNote}</P>
       <ul>{plan.sources.map(([label, url]) => <li key={url}><a href={url} target="_blank" rel="noopener noreferrer">{label}</a></li>)}</ul>
     </details>
   </div>;
@@ -143,7 +143,7 @@ function PrintedCopy<R, Step extends string, Id extends string>({ plan, record, 
   ];
   return <section className={styles.copy}>
     <h2>Dates and references</h2>
-    <p>Printed {today && longDay(today)}. {NEW.printKeep}</p>
+    <P>Printed {today && longDay(today)}. {NEW.printKeep}</P>
     <dl>{rows.map(([label, value]) => value ? <div key={label}><dt>{label}</dt><dd>{value}</dd></div> : null)}</dl>
   </section>;
 }

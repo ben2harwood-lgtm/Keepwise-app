@@ -23,6 +23,8 @@ export type BullyingRecord = {
   /** Whether anyone from the child's school may be involved. "yes" covers not sure. */
   school: (typeof YES_NO)[number] | null;
   nation: (typeof FOUR_NATIONS)[number] | null;
+  /** Where the adult lives, if it isn't where the school is. */
+  home: (typeof FOUR_NATIONS)[number] | null;
   contacts: Partial<Record<BullyingContact, Contact>>;
   /** The day agreed with the school to look at it again. */
   reviewOn: string | null;
@@ -37,7 +39,7 @@ export type BullyingRecord = {
 };
 
 export const emptyBullying: BullyingRecord = {
-  startedOn: null, talk: [], keep: [], crime: null, app: [], school: null, nation: null, contacts: {}, reviewOn: null, answerOn: null,
+  startedOn: null, talk: [], keep: [], crime: null, app: [], school: null, nation: null, home: null, contacts: {}, reviewOn: null, answerOn: null,
   finalAnswer: false, stopped: null, settled: false, checkIns: [],
 };
 
@@ -54,7 +56,7 @@ export function parseBullying(value: unknown): BullyingRecord | null {
   const record = readRecord<BullyingRecord>(value, {
     startedOn: nullable(validDay), talk: uniqueTextList(oneOf(TALK), TALK.length), keep: uniqueTextList(oneOf(KEEP), KEEP.length),
     crime: nullable(oneOf(YES_NO)), app: uniqueTextList(oneOf(APP), APP.length), school: nullable(oneOf(YES_NO)),
-    nation: nullable(oneOf(FOUR_NATIONS)),
+    nation: nullable(oneOf(FOUR_NATIONS)), home: nullable(oneOf(FOUR_NATIONS)),
     contacts: (contacts) => readRecord<BullyingRecord["contacts"]>(contacts, {
       police: validContact, school: validContact, complaint: validContact, further: validContact,
     }, CONTACTS) !== null,

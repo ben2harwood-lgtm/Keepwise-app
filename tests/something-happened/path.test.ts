@@ -180,8 +180,8 @@ describe("wording", () => {
   });
   it("says to leave a sexual picture alone whatever else is happening, and never to confront someone making threats", () => {
     const ui = read("features/something-happened/ui/picture.tsx");
-    expect(ui).toMatch(/record\.kind === "sexual" && <>\s*<p>\{COPIED\.alone\}/);
-    expect(ui).toMatch(/kind === "sexual" && <><p><strong>\{PICTURE\.dontOpen\}/);
+    expect(ui).toMatch(/record\.kind === "sexual" && <>\s*<P>\{COPIED\.alone\}/);
+    expect(ui).toMatch(/kind === "sexual" && <><P><strong>\{PICTURE\.dontOpen\}/);
     for (const id of ["week", "month"] as const) expect(pictureWords.PICTURE_CHECK_INS[id]).toContain("the school");
     expect(ui).toContain('record.pressure === "no" ? PICTURE.ask : PICTURE.dontContact');
   });

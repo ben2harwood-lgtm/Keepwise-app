@@ -8,6 +8,7 @@ import { account } from "./account";
 import { bullying } from "./bullying";
 import { Path } from "./frame";
 import { money } from "./money";
+import { P } from "./parts";
 import { phone } from "./phone";
 import { picture } from "./picture";
 import { spending } from "./spending";
@@ -67,7 +68,7 @@ export function SomethingHappened({ start = null, day }: { start?: Problem | nul
 
   return <>
     {problem === null && <div className={styles.path}>
-      <p className={styles.urgent}>{APPROVED.danger}</p>
+      <P className={styles.urgent}>{APPROVED.danger}</P>
       <section className={styles.start}>
         <h2 ref={question} tabIndex={-1}>{START.question}</h2>
         {/* Whatever was kept comes first, so coming back is one tap. */}
@@ -77,7 +78,7 @@ export function SomethingHappened({ start = null, day }: { start?: Problem | nul
           {kept.includes(id) && <small>{START.kept}</small>}
         </button>)}
       </section>
-      <p>{START.intimate} {START.worried} <a href="/emergency">Emergency signpost</a></p>
+      <P>{START.intimate} {START.worried} <a href="/emergency">Emergency signpost</a></P>
     </div>}
     {/* A path stays mounted once opened, so nothing typed is lost by looking at another. */}
     {visited.map((id) => <div key={id} hidden={problem !== id}>

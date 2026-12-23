@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import React, { Children, cloneElement, isValidElement, useEffect, useId, useRef, useState, type ReactElement, type ReactNode } from "react";
 import { validDay } from "../../../contracts/primitives";
 import { CalendarReminderButton } from "../../calendar-reminders/ui/button";
 import { longDay } from "../logic/days";
@@ -12,6 +12,26 @@ import styles from "./path.module.css";
 export type Part<R> = {
   record: R; change: (next: Partial<R>) => void; today: string; typing: (id: string, unsaved: boolean) => void; copy: number;
 };
+
+const NUMBER = /\b(999|101|111|159|116 123|0\d(?: ?\d){8,9})\b/;
+
+/** Turns every phone number in the words into a link that dials it. The words themselves never change. */
+export function numbers(node: ReactNode): ReactNode {
+  return Children.map(node, (child) => {
+    if (typeof child === "string") {
+      return child.split(NUMBER).map((part, index) => index % 2
+        ? <a key={index} className={styles.tel} href={`tel:${part.replace(/ /g, "")}`}>{part}</a> : part);
+    }
+    if (!isValidElement(child) || child.type !== "strong") return child;
+    const strong = child as ReactElement<{ children?: ReactNode }>;
+    return cloneElement(strong, undefined, numbers(strong.props.children));
+  });
+}
+
+/** A paragraph whose phone numbers can be tapped. Use it for every paragraph in the paths. */
+export function P({ children, ...rest }: React.HTMLAttributes<HTMLParagraphElement>) {
+  return <p {...rest}>{numbers(children)}</p>;
+}
 
 export function Choice<T extends string>({ legend, options, words, value, onChange }: {
   legend: string; options: readonly T[]; words: Record<T, string>; value: T | null; onChange: (value: T) => void;
@@ -62,8 +82,8 @@ export function ContactForm<C extends string>({ id, words, reference = true, par
   }, [id, unsaved, typing]);
 
   if (saved && !editing) return <div className={styles.saved}>
-    <p><strong>{words.saved}</strong> {longDay(saved.on)}
-      {reference && <><br />{saved.ref ? <>Reference: <span className={styles.ref}>{saved.ref}</span></> : "No reference yet"}</>}</p>
+    <P><strong>{words.saved}</strong> {longDay(saved.on)}
+      {reference && <><br />{saved.ref ? <>Reference: <span className={styles.ref}>{saved.ref}</span></> : "No reference yet"}</>}</P>
     <button ref={editButton} type="button" className="button button-secondary" onClick={() => { setOn(saved.on); setRef(saved.ref); setEditing(true); }}>
       Change<span className="visually-hidden"> · {words.saved}</span>
     </button>
@@ -92,8 +112,8 @@ export function ContactForm<C extends string>({ id, words, reference = true, par
         onChange={(event) => setRef(event.target.value)} aria-invalid={error ? true : undefined} aria-describedby={error ? errorId : undefined} />
     </label>}
     <button className="button button-primary">{saved ? "Save the change" : words.save}</button>
-    {(reference || unsaved) && <p className={styles.hint}>{reference && NEW.dontWrite}{unsaved && <> <strong>{NEW.notYet}</strong></>}</p>}
-    <p id={errorId} role="alert" className={styles.error}>{error}</p>
+    {(reference || unsaved) && <P className={styles.hint}>{reference && NEW.dontWrite}{unsaved && <> <strong>{NEW.notYet}</strong></>}</P>}
+    <P id={errorId} role="alert" className={styles.error}>{error}</P>
   </form>;
 }
 
@@ -125,16 +145,16 @@ export function DateField({ label, value, max, min, onChange }: {
           onChange(passedOn.current);
         }} />
     </label>
-    <p id={errorId} role="alert" className={styles.error}>
+    <P id={errorId} role="alert" className={styles.error}>
       {wrong && (max ? `Choose a date from ${longDay(min)} to today.` : `Choose ${longDay(min)} or later.`)}
-    </p>
+    </P>
   </div>;
 }
 
 export function Due({ label, on, context }: { label: string; on: string | null; context: string }) {
   if (!on) return null;
   return <div className={styles.due}>
-    <p>{label}<br /><strong><time dateTime={on}>{longDay(on)}</time></strong></p>
+    <P>{label}<br /><strong><time dateTime={on}>{longDay(on)}</time></strong></P>
     <CalendarReminderButton date={on} context={context} />
   </div>;
 }
@@ -157,7 +177,7 @@ export function CheckIns<T extends CheckIn>({ ids, words, dateFor, ticked, today
 }
 
 export function Call({ number }: { number: "101" | "159" }) {
-  return <p><a className="button button-primary" href={`tel:${number}`}>Call {number}</a></p>;
+  return <P><a className="button button-primary" href={`tel:${number}`}>Call {number}</a></P>;
 }
 
 export function Outside({ href, children }: { href: string; children: ReactNode }) {
