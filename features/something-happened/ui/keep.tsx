@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { isStoreApp } from "../../../lib/store-app";
+import { printPage } from "../../../lib/files/output";
 import { deleteRecords, keepRecord, openRecord, type Slot } from "../browser";
 import { incidentKey, type Problem } from "../key";
 import { longDay } from "../logic/days";
@@ -143,7 +144,7 @@ export function KeepPanel<Step extends string>({ problem, keepNote, kept, starte
     </>}
 
     {started && prints && <>
-      <button type="button" className="button button-secondary" onClick={() => window.print()}>Print a copy</button>
+      <button type="button" className="button button-secondary" data-kw-print onClick={() => void printPage()}>Print a copy</button>
       <p>{NEW.printed}</p>
     </>}
     {stored && !asking && <button ref={askButton} type="button" className="button button-secondary" onClick={() => setAsking(true)}>Delete this record</button>}
