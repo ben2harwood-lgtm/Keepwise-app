@@ -10,9 +10,8 @@ import type { ChangeEntry, FamilyChange } from "./types";
 export const CHANGES_PAGE = "/library/whats-changing";
 const { heading, ...rest } = COPY;
 /** The screens' own words, as one claim. */
-export const screenApproved = () => true || claimCovers("KW-CHANGES/screen", heading, Object.values(rest)); // PREVIEW ONLY: never merge
-const entryApproved = (entry: ChangeEntry) => true || claimCovers( // PREVIEW ONLY: never merge
-  `KW-CHANGES/${entry.id}`, entry.title, changeLines(entry));
+export const screenApproved = () => claimCovers("KW-CHANGES/screen", heading, Object.values(rest));
+const entryApproved = (entry: ChangeEntry) => claimCovers(`KW-CHANGES/${entry.id}`, entry.title, changeLines(entry));
 
 export function publishedChanges(today: string, {
   entries = log.entries as unknown[], rechecks = getRechecks(), approved = entryApproved,

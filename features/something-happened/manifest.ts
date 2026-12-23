@@ -15,9 +15,9 @@ export const manifest = {
     "KeepWise can’t contact your bank, the police or a school for you, and can’t see what they decide.",
     "Bank dates are the latest the published rules normally allow. Your bank may tell you a different date. There’s no set date for a school, a shop or an online service to answer, so ask for one.",
   ],
-  sourceIds: ["preview-only"], // PREVIEW ONLY: never merge (enabled needs a source id; this one has none)
-  reviewStatus: "published", // PREVIEW ONLY: never merge
-  release: "enabled", // PREVIEW ONLY: never merge
+  sourceIds: [],
+  reviewStatus: "draft",
+  release: "dark",
   dependencies: [],
   supportOwner: "KeepWise",
 } satisfies CapabilityManifest;
