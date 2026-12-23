@@ -13,7 +13,10 @@ export const SEARCH_WORDS = {
   local: "Search stays in this browser tab.",
   shown: " shown",
   results: "Search results",
-  /** When nothing typed matched (CLM-3983, group search): Find official help still shows below it. */
+  /**
+   * When nothing typed matched (CLM-3983, group search): shown under Find official help, never above it. A worry
+   * (search.ts isWorrying) always counts as a match, so it never shows this line.
+   */
   nothing: "Nothing matched your search.",
 } as const;
 
@@ -36,6 +39,7 @@ export function SearchView({ entries, query, kind, onQuery, onKind }: {
 }) {
   const input = useRef<HTMLInputElement>(null);
   const { results, matched } = searchOutcome(entries, query, kind);
+  const status = <p role="status" className={styles.status}>{searchStatus(!!query.trim(), results.length, matched)}</p>;
   return <section role="search" aria-label="Search the library" className={styles.search}>
     <div className={styles.fields}>
       <p className={styles.field}><label htmlFor="library-search-input">Search guides, lessons and tools</label>
@@ -53,7 +57,8 @@ export function SearchView({ entries, query, kind, onQuery, onKind }: {
         onQuery("");
         input.current?.focus();
       }}>Clear search</button></p>}
-    <p role="status" className={styles.status}>{searchStatus(!!query.trim(), results.length, matched)}</p>
+    {/* Nothing matched: Find official help comes first and the status line follows it, never "nothing matched" above help. */}
+    {matched && status}
     {query.trim() && !results.length && <p><a href={EMERGENCY.href}>{EMERGENCY.title}</a></p>}
     {results.length > 0 && <ul aria-label={SEARCH_WORDS.results} className={styles.results}>
       {results.map(({ id, title, kind: category, href, context }) => <li key={id} className="kw-glass">
@@ -61,6 +66,7 @@ export function SearchView({ entries, query, kind, onQuery, onKind }: {
         {category !== "help" && <span className={styles.kind}>{labels[category]}{context && <> in {context}</>}</span>}
       </li>)}
     </ul>}
+    {!matched && status}
   </section>;
 }
 

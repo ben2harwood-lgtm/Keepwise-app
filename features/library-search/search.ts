@@ -1,3 +1,5 @@
+import { everydayWords, oneEditApart, worryThemes } from "./worry";
+
 export type SearchKind = "guide" | "lesson" | "tool";
 
 export type SearchEntry = {
@@ -127,18 +129,6 @@ function read(entry: SearchEntry) {
   return row;
 }
 
-/** True when one missed, added, changed or swapped letter turns one word into the other. */
-function oneEditApart(a: string, b: string): boolean {
-  if (a === b || Math.abs(a.length - b.length) > 1) return false;
-  let i = 0;
-  while (a[i] === b[i]) i++;
-  if (a.length === b.length) {
-    return a.slice(i + 1) === b.slice(i + 1) || (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
-  }
-  const [short, long] = a.length < b.length ? [a, b] : [b, a];
-  return short.slice(i) === long.slice(i + 1);
-}
-
 /** Short words must match whole ("qr", "ai", "ban" is not "bank"); longer ones may be the start of a word. */
 const hits = (word: string, token: string) => word === token || (token.length >= 4 && word.startsWith(token));
 
@@ -164,10 +154,23 @@ function result({ id, kind, title, href, context }: SearchEntry): SearchResult {
   return context === undefined ? { id, kind, title, href } : { id, kind, title, href, context };
 }
 
+/** The help-word groups the typed words match, in order. */
+function groupsFor(readingsTyped: readonly string[][]): HelpGroup[] {
+  return GROUPS.filter((_, index) => GROUP_WORDS[index].some((phrase) => phrase.length > 0
+    && phrase.every((word) => readingsTyped.some((forms) => sameWord(forms, word)))));
+}
+
+/**
+ * True when a named help-word group matched. The placement plan's catch-all words ("help", "photo", "asking") and
+ * spending still lead where they did, but on their own they don't make a search a worry ("homework help ai").
+ */
+function helpLeadsToOfficial(readingsTyped: readonly string[][]): boolean {
+  return groupsFor(readingsTyped).some((group) => group.name !== "official" && group.official !== false);
+}
+
 /** The help pages for what was typed, in order, before any guide, lesson or tool. */
 function helpFor(readingsTyped: readonly string[][], entries: readonly SearchEntry[]): SearchResult[] {
-  const matched = GROUPS.filter((_, index) => GROUP_WORDS[index].some((phrase) => phrase.length > 0
-    && phrase.every((word) => readingsTyped.some((forms) => sameWord(forms, word)))));
+  const matched = groupsFor(readingsTyped);
   if (!matched.length) return [];
   const official = matched.some((group) => group.official !== false);
   const pages = matched.flatMap((group) => group.official === false ? group.pages : [...group.pages, EMERGENCY.href]);
@@ -193,33 +196,52 @@ export function searchLibrary(entries: readonly SearchEntry[], query: string, ki
 
 /**
  * The same search, and whether anything matched: false when the only result is Find official help because nothing
- * typed matched a page or a help word, so the page can say so instead of counting "1 shown".
+ * typed matched a page, a help word or a worry, so the page can say so instead of counting "1 shown". A worry always
+ * counts as a match: Find official help is the answer, never a fallback.
  */
 export function searchOutcome(entries: readonly SearchEntry[], query: string, kind?: SearchKind): { results: SearchResult[]; matched: boolean } {
-  const results = rankedSearch(entries, query, kind);
+  const { results } = rankedSearch(entries, query, kind);
   return { results: results === NOTHING ? [EMERGENCY] : results, matched: results !== NOTHING };
+}
+
+/**
+ * True when the words read as a worry: a help word that leads to Find official help, abuse at home, an eating worry,
+ * or one of the worry themes (worry.ts). Such a search opens with Find official help (or the approved guide or
+ * first-hour page for its group, with Find official help next) and never says nothing matched.
+ */
+export function isWorrying(entries: readonly SearchEntry[], query: string): boolean {
+  return rankedSearch(entries, query).worry;
 }
 
 /** Find official help alone because nothing matched (one shared array, compared by identity, never changed). */
 const NOTHING: SearchResult[] = [EMERGENCY];
 
-function rankedSearch(entries: readonly SearchEntry[], query: string, kind?: SearchKind): SearchResult[] {
-  const typed = [...new Set(words(query.slice(0, MAX_QUERY_CHARS)))];
-  if (!typed.length) return [];
-  if (typed.some((word) => HOME_ALONE.has(word))) return [EMERGENCY];
-  if (typed.some((word) => EATING.has(word) && !EATING_EVERYDAY.has(word))) return [EMERGENCY];
+function rankedSearch(entries: readonly SearchEntry[], query: string, kind?: SearchKind): { results: SearchResult[]; worry: boolean } {
+  const inOrder = words(query.slice(0, MAX_QUERY_CHARS));
+  const typed = [...new Set(inOrder)];
+  if (!typed.length) return { results: [], worry: false };
+  if (typed.some((word) => HOME_ALONE.has(word))) return { results: [EMERGENCY], worry: true };
+  if (typed.some((word) => EATING.has(word) && !EATING_EVERYDAY.has(word))) return { results: [EMERGENCY], worry: true };
   if (typed.some((word) => EATING_EVERYDAY.has(word))
-    && typed.every((word) => STOP.has(word) || EATING.has(word) || NOT_EATING.has(word))) return [EMERGENCY];
+    && typed.every((word) => STOP.has(word) || EATING.has(word) || NOT_EATING.has(word))) return { results: [EMERGENCY], worry: true };
   const harm = typed.filter((word) => HOME_HARM.has(word));
   const adult = typed.filter((word) => HOME_ADULT.has(word));
   if (harm.length && adult.length
-    && (harm.some((word) => !FEAR.has(word)) || adult.some((word) => !PRONOUN.has(word)))) return [EMERGENCY];
+    && (harm.some((word) => !FEAR.has(word)) || adult.some((word) => !PRONOUN.has(word)))) return { results: [EMERGENCY], worry: true };
   const tokens = typed.filter((word) => !STOP.has(word)).slice(0, 12);
 
   const vocabulary = new Set([...HELP_VOCABULARY, ...entries.flatMap((entry) => read(entry).all)]);
   // Help words are read from everything typed, so "left out" and "wants to meet" still match.
-  const help = helpFor(typed.map((token) => readings(token, vocabulary)), entries);
-  if (!tokens.length) return help.length ? help : NOTHING;
+  // Worry themes read the words in the order typed, repeats and all ("her ex tracks her location").
+  const themes = worryThemes(inOrder, (word) => vocabulary.has(word));
+  // A help word used in an everyday way ("meet her friends in town", "family sharing") is left out, unless a worry shows.
+  const plain = themes.length ? new Set<string>() : everydayWords(inOrder);
+  const readingsTyped = typed.filter((token) => !plain.has(token)).map((token) => readings(token, vocabulary));
+  let help = helpFor(readingsTyped, entries);
+  // A worry with no help word of its own ("some guy keeps messaging her on snap") opens with Find official help.
+  if (themes.length && !help.some(({ href }) => href === EMERGENCY.href)) help = [EMERGENCY, ...help];
+  const worry = themes.length > 0 || helpLeadsToOfficial(readingsTyped);
+  if (!tokens.length) return { results: help.length ? help : NOTHING, worry };
 
   const wanted = tokens.map((token) => ({ forms: readings(token, vocabulary), weight: COMMON.has(token) && tokens.length > 1 ? 0.5 : 1 }));
   const phrase = tokens.join(" ");
@@ -243,8 +265,8 @@ function rankedSearch(entries: readonly SearchEntry[], query: string, kind?: Sea
     || a.entry.title.localeCompare(b.entry.title, "en-GB"));
   // Nothing found, or fewer than half the words: show Find official help first, never a list of unrelated tools.
   const lead = help.length ? help : best * 2 < tokens.length ? [EMERGENCY] : [];
-  if (!help.length && !matches.length) return NOTHING;
-  return [...lead, ...matches.slice(0, RESULT_LIMIT - lead.length).map(({ entry }) => result(entry))];
+  if (!help.length && !matches.length) return { results: NOTHING, worry };
+  return { results: [...lead, ...matches.slice(0, RESULT_LIMIT - lead.length).map(({ entry }) => result(entry))], worry };
 }
 
 /** For the dashboard: a parent's words in, the ranked results out. Pure: nothing is sent or kept. */
