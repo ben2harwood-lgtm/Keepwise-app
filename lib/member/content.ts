@@ -23,7 +23,11 @@ export function getTools(): Tool[] { return [...(tools as Tool[])]; }
 export function getConversations(): Conversation[] {
   return (conversations as (Conversation & { source: string })[]).map(({ source: _draft, ...item }) => item);
 }
-export function getAddedGuides(): Guide[] { return [...(appGuides as Guide[])]; }
+/** The prepared file stays exactly as delivered. Its two Amazon links used another address for the same help pages. */
+export function getAddedGuides(): Guide[] {
+  return (appGuides as Guide[]).map((guide) => ({ ...guide, source: { ...guide.source,
+    url: guide.source.url.replace("https://digprjsurvey.amazon.co.uk/csad/help/node/", "https://www.amazon.co.uk/gp/help/customer/display.html?nodeId=") } }));
+}
 
 export function getMemberSchema(): MemberSchema {
   return {

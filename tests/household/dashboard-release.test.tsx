@@ -52,8 +52,9 @@ it("requires a complete register, Ben and a dated editor for every section", () 
   expect(dashboardApprovals(undefined,"2026-12-21")).toBe("dashboard,times,child");
   const signed = rows.map(c => c.status === "withdrawn" ? c : ({...c,status:"approved",approvedBy:"Ben",approvedOn:"2026-12-11",editor:"fixture",editedOn:"2026-12-10"}));
   const W3 = "w3-birthday,w3-school,w3-carer,w3-two-homes,w3-due,w3-lesson,w3-look-closer";
-  // 22 Dec: the household page's folds and labels, the times step, the problem line and the singular summary words.
-  const LATER = "household-page,problem-line,times-step,plurals";
+  // 22 Dec: the household page's folds and labels, the times step, the problem line and the singular summary words,
+  // then PR 417's short app guides page.
+  const LATER = "household-page,problem-line,times-step,plurals,app-guides";
   expect(dashboardApprovals(signed,"2026-12-11")).toBe(`dashboard,times,child,provider,directory,${W3},notice,sharing-details,storage,relative,yearly-check-in,menu,search,${LATER}`);
   // The wave 3 features open only with the privacy notice lines that describe them, never before.
   const noNotice = signed.map(c => c.owner === "KW-352/notice" && c.id === "CLM-7824" ? {...c,status:"pending-ben"} : c);

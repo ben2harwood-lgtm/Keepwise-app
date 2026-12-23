@@ -1,5 +1,5 @@
 /** Next inlines this list from the reviewed register at build time. Default closed outside Next. */
-export type CopyGroup = "dashboard" | "times" | "child" | "provider" | "directory" | "w3-birthday" | "w3-school"
+export type CopyGroup = "dashboard" | "app-guides" | "times" | "child" | "provider" | "directory" | "w3-birthday" | "w3-school"
   | "w3-carer" | "w3-two-homes" | "w3-due" | "w3-lesson" | "w3-look-closer" | "notice" | "sharing-details" | "menu"
   | "storage" | "relative" | "yearly-check-in" | "search" | "household-page" | "problem-line" | "times-step" | "plurals";
 export function approved(group: CopyGroup) {
