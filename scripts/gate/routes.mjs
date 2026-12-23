@@ -74,12 +74,13 @@ export function routeEntryFiles(pageFile, root = ROOT) {
   return files;
 }
 
-let compilerOptions;
+const compilerOptions = new Map(); // By root, because "@/" paths resolve inside it.
 function options(root) {
-  if (compilerOptions) return compilerOptions;
-  const cfg = ts.readConfigFile(join(root, "tsconfig.json"), ts.sys.readFile);
-  compilerOptions = ts.parseJsonConfigFileContent(cfg.config, ts.sys, root).options;
-  return compilerOptions;
+  if (!compilerOptions.has(root)) {
+    const cfg = ts.readConfigFile(join(root, "tsconfig.json"), ts.sys.readFile);
+    compilerOptions.set(root, ts.parseJsonConfigFileContent(cfg.config, ts.sys, root).options);
+  }
+  return compilerOptions.get(root);
 }
 
 /** Repo-relative files reachable by import from `entries` (node_modules excluded). */
