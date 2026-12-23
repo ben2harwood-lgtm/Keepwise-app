@@ -266,7 +266,7 @@ export function readLogEntry(value: unknown): LogEntry | null {
   if ((what === "own") !== (match[4] !== undefined)) return null;
   return { day: match[1], what, key: match[3], ...(match[4] ? { person: match[4] as PersonId } : {}) };
 }
-const writeLog = ({ day, what, key, person }: LogEntry) => `${day} ${what} ${key}${person ? ` ${person}` : ""}`;
+export const writeLog = ({ day, what, key, person }: LogEntry) => `${day} ${what} ${key}${person ? ` ${person}` : ""}`;
 
 /** The slice reader for "household-marks". Keys follow the fixed action grammar; values the mark grammar. */
 export function readHouseholdMarks(value: unknown): StoredMarks | null {

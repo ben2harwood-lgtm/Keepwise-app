@@ -79,4 +79,21 @@ describe("one edit of a person (Done editing)", () => {
     undone = stored(keepEditMarks(start, undone, updatePerson(undone, "p3", { ai: [] })));
     expect(done(undone)).not.toContain("codeword");
   });
+
+  it("never brings back a step undone during the edit when its app is then switched off and on (review, 23 Dec)", () => {
+    const start = child();
+    let map = start;
+    const toggle = (change: Parameters<typeof updatePerson>[2]) => { map = stored(keepEditMarks(start, map, updatePerson(map, "p3", change))); };
+    // Undo, from the plan list, while the child's card is still open for editing.
+    map = stored(undoDone(map, "app:p3:roblox"));
+    toggle({ apps: [] });
+    toggle({ apps: ["roblox"] });
+    expect(done(map)).not.toContain("app:p3:roblox");
+    expect(done(map)).toEqual(["codeword", "phone:p3"]);
+    // The same for a phone: undone, switched off and on again.
+    map = stored(undoDone(map, "phone:p3"));
+    toggle({ devices: [] });
+    toggle({ devices: ["iphone"] });
+    expect(done(map)).toEqual(["codeword"]);
+  });
 });

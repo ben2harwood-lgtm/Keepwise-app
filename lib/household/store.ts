@@ -6,7 +6,7 @@
 import { EMPTY, PROGRAMMES_SLICE, readProgrammes, withoutPerson } from "../programmes/state";
 import type { MemberSliceValue } from "../member/types";
 import { allActions } from "./plan";
-import { MARKS_SLICE, SLICE, checkSubject, prune, readHouseholdMap, splitHousehold, type HouseholdMap } from "./state";
+import { MARKS_SLICE, SLICE, checkSubject, prune, readHouseholdMap, readLogEntry, readMark, splitHousehold, writeLog, type HouseholdMap } from "./state";
 
 type Slices = Record<string, Exclude<MemberSliceValue, null>>;
 
@@ -44,13 +44,24 @@ function liveKeys(map: HouseholdMap): Set<string> {
  * One edit of a person, taken as a whole: a mark that an earlier change in the same edit dropped (an app or device
  * switched off, so its action left the plan) comes back once the item is switched on again and what the action is
  * about is the same as when the edit began. `start` is the map when the edit began, `current` the map now and `next`
- * the change about to be saved. A mark the adult changed themselves (Undo, a new owner) is never brought back.
+ * the change about to be saved. A mark the adult changed themselves (Undo, a new owner) is never brought back, even
+ * once its item has been switched off and on again later in the same edit: the record (map.log) shows the change, since
+ * switching an item off leaves the record alone.
  */
 export function keepEditMarks(start: HouseholdMap, current: HouseholdMap, next: HouseholdMap): HouseholdMap {
   let marks: HouseholdMap["marks"] | null = null;
   let liveNow: Set<string> | null = null, liveNext: Set<string> | null = null;
+  const before = new Set(start.log ?? []);
+  const now = new Set(current.log ?? []);
+  const changedByAdult = (key: string, value: unknown) => {
+    const day = readMark(value)?.done?.day;
+    const tick = day && writeLog({ day, what: "done", key });
+    if (tick && before.has(tick) && !now.has(tick)) return true; // undone
+    return [...now].some((entry) => !before.has(entry) && readLogEntry(entry)?.key === key); // a new owner, set aside
+  };
   for (const [key, value] of Object.entries(start.marks)) {
     if (next.marks[key] === value || next.marks[key] !== current.marks[key]) continue;
+    if (changedByAdult(key, value)) continue;
     const subject = checkSubject(start, key);
     if (subject !== checkSubject(next, key)) continue;
     liveNext ??= liveKeys(next);
