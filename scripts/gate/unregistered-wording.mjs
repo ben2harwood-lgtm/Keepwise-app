@@ -22,6 +22,8 @@ import { claimText } from "../approved-wording.mjs";
 
 /** Folders shown to readers that pages load by name, so imports don't lead to them. */
 export const CONTENT_DIRS = ["content/evidence", "lib/member/data", "content/guides", "content/playbooks", "content/platforms", "content/agebands", "content/currency", "content/research/library"];
+/** Folders that show only on a page of their own. They count once that page is on the launch list. */
+const SHOWN_ON = { "content/research/library": "/research" };
 /** Data the app imports that isn't page copy: the register itself, generated indexes and check settings. */
 const NOT_COPY = /^(content\/claims\/|scripts\/|lib\/member\/data\/provenance\.json)|\.generated\.|\.(css|scss|d\.ts)$/;
 
@@ -82,10 +84,17 @@ const walk = (dir) => !existsSync(dir) ? [] : readdirSync(dir, { withFileTypes: 
 const tree = (root, dir) => walk(join(root, dir)).map((f) => f.slice(root.length + 1).replaceAll("\\", "/"));
 const copyFiles = (files) => [...files].filter((f) => /\.(tsx?|jsx?|mjs|json|mdx?)$/.test(f) && !NOT_COPY.test(f)).sort();
 
+const launchCheck = async (root) => (await import(pathToFileURL(join(root, "lib/launch.ts")).href)).isLaunchPath;
+
 export async function launchPages(root = ROOT) {
-  const { isLaunchPath } = await import(pathToFileURL(join(root, "lib/launch.ts")).href);
+  const isLaunchPath = await launchCheck(root);
   return pageFiles(root).filter((page) => isLaunchPath(routeFromPageFile(page).replace(/\[[^\]]+\]/g, "x")));
 }
+
+const contentDirs = async (root) => {
+  const isLaunchPath = await launchCheck(root);
+  return CONTENT_DIRS.filter((dir) => !SHOWN_ON[dir] || isLaunchPath(SHOWN_ON[dir]));
+};
 
 /** Every file whose words can show on these pages. */
 export function filesFor(pages, root = ROOT) {
@@ -96,7 +105,7 @@ export function filesFor(pages, root = ROOT) {
 /** Every file whose words can show at launch: the pages, the content they load by name, and HTML sent by a route. */
 export async function launchFiles(root = ROOT) {
   const html = tree(root, "app").filter((f) => /\/route\.tsx?$/.test(f) && readFileSync(join(root, f), "utf8").includes("text/html"));
-  return copyFiles(new Set([...filesFor(await launchPages(root), root), ...html, ...CONTENT_DIRS.flatMap((dir) => tree(root, dir))]));
+  return copyFiles(new Set([...filesFor(await launchPages(root), root), ...html, ...(await contentDirs(root)).flatMap((dir) => tree(root, dir))]));
 }
 
 /** Every sentence in these files, keyed by its normalised words. */
@@ -127,7 +136,10 @@ export async function compare(ref, root = ROOT) {
   return withBase(ref, async (base) => {
     const shown = await launchFiles(base);
     const before = new Set(await launchPages(base));
-    const opened = new Set(filesFor(pages.filter((page) => !before.has(page)), root).filter((f) => !shown.includes(f)));
+    const dirsBefore = await contentDirs(base);
+    const openedDirs = (await contentDirs(root)).filter((dir) => !dirsBefore.includes(dir));
+    const opened = new Set([...filesFor(pages.filter((page) => !before.has(page)), root), ...copyFiles(openedDirs.flatMap((dir) => tree(root, dir)))]
+      .filter((f) => !shown.includes(f)));
     const there = sentencesIn(shown, base);
     const anywhere = sentencesIn(copyFiles(["app", "components", "features", "lib", "content"].flatMap((dir) => tree(base, dir))), base);
     // Only a claim that was removed or reworded can turn an old registered sentence into an unregistered one, so ask
