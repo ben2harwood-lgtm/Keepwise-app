@@ -455,7 +455,7 @@ function PlanList({ title, items, map, today, save }: { title: string; items: Pl
   </div>;
 }
 
-function PersonCard({ map, person, open, editing, onEdit, save, today, onConfirmed }: {
+export function PersonCard({ map, person, open, editing, onEdit, save, today, onConfirmed }: {
   map: HouseholdMap; person: Person; open: number; editing: boolean; onEdit: () => void; save: Save; today: string; onConfirmed?: (id: Person["id"]) => void;
 }) {
   const viewing = useViewer(map);
@@ -464,6 +464,14 @@ function PersonCard({ map, person, open, editing, onEdit, save, today, onConfirm
   useEffect(() => {
     if (editing) fields.current?.querySelector<HTMLElement>("select,button")?.focus();
   }, [editing]);
+  // Remove asks first (CLM-3989) once its group (remove-confirm) is open. Closed: one press removes, as before.
+  const [removing, setRemoving] = useState(false);
+  const question = useRef<HTMLParagraphElement>(null);
+  const askButton = useRef<HTMLButtonElement>(null);
+  useEffect(() => { if (!editing) setRemoving(false); }, [editing]);
+  useEffect(() => { if (removing) question.current?.focus(); }, [removing]);
+  const remove = () => { if (save(removePerson(map, person.id))) document.getElementById("the-map")?.focus(); };
+  const keepPerson = () => { setRemoving(false); window.setTimeout(() => askButton.current?.focus(), 0); };
   // The map as this edit began: switching an app or device off and on again within one edit keeps its ticks.
   const started = useRef<HouseholdMap | null>(null);
   if (!editing) started.current = null;
@@ -520,9 +528,14 @@ function PersonCard({ map, person, open, editing, onEdit, save, today, onConfirm
       {!editing && <NextLink className={`${styles.small} ${styles.tapLink}`} href={`/library/programmes#person=${person.id}`}>
         Start a programme{viewing.me(person) ? "" : <span className="visually-hidden"> for {label}</span>}
       </NextLink>}
-      {editing && person.role !== "you" && !viewing.me(person) && <button type="button" className={`button button-secondary ${styles.button}`}
-        onClick={() => { if (save(removePerson(map, person.id))) document.getElementById("the-map")?.focus(); }}>Remove from the map</button>}
+      {editing && person.role !== "you" && !viewing.me(person) && !removing && <button type="button" ref={askButton} className={`button button-secondary ${styles.button}`}
+        onClick={() => { if (approved("remove-confirm")) setRemoving(true); else remove(); }}>Remove from the map</button>}
     </div>
+    {editing && removing && <div className={`${styles.row} ${styles.noPrint}`} role="group" aria-labelledby={`remove-${person.id}`}>
+      <p id={`remove-${person.id}`} ref={question} tabIndex={-1} style={{ margin: 0 }}>Remove {label} from the map? Their done steps go too.</p>
+      <button type="button" className={`button button-primary ${styles.button}`} onClick={remove}>Remove from the map</button>
+      <button type="button" className={`button button-secondary ${styles.button}`} onClick={keepPerson}>Keep it</button>
+    </div>}
   </>;
 }
 

@@ -26520,6 +26520,25 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
+      "id": "CLM-3989",
+      "wording": "from the map? Their done steps go too.",
+      "sources": [
+        "components/household/MapHome.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/MapHome.tsx (PersonCard): \"Remove\", then the person's map label, then this wording, shown after the first press of Remove from the map while editing a person. removePerson (lib/household/state.ts) takes the person and their done marks with them. The buttons reuse the page's own words, \"Remove from the map\" and \"Keep it\". Shown only when the remove-confirm group is open; closed, one press removes as before. tests/household/remove-confirm.test.tsx.",
+      "scope": "Member household page. Adult-held; local record only.",
+      "owner": "KW-352/remove-confirm",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Remove"
+      ]
+    },
+    {
       "id": "CLM-3896",
       "wording": "Carry on where you left off",
       "sources": [
