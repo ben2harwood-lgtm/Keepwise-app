@@ -3,6 +3,12 @@ import assert from "node:assert/strict";
 import { build } from "esbuild";
 import { chromium } from "playwright-core";
 
+async function a4Pages(page) {
+  // Chromium emits a /Page object per sheet and a separate /Pages tree.
+  const pdf = await page.pdf({ format: "A4", preferCSSPageSize: true });
+  return pdf.toString("latin1").match(/\/Type\s*\/Page\b/g)?.length ?? 0;
+}
+
 const browser = await chromium.launch({
   executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE,
   args: process.argv.slice(2),
@@ -29,31 +35,45 @@ try {
     await page.addScriptTag({ content: js });
     await page.locator("header nav").waitFor();
     const firstHour = route === "/first-hour";
-    // Seven steps plus the other incidents, or eight emergency contacts.
+    // Seven steps, other incidents and easy-read, or eight emergency contacts.
     const sections = page.locator(firstHour ? "main section[id], section[aria-labelledby=other]" : "main article");
     const banner = page.locator(firstHour ? '[aria-label="Urgent help"]' : ".emergency-band");
     const urgentText = await banner.innerText();
     const screenText = await sections.allInnerTexts();
-    assert.equal(screenText.length, 8, route);
+    if (firstHour) {
+      const ids = await sections.evaluateAll(nodes => nodes.map(node => node.id || node.getAttribute("aria-labelledby")));
+      assert.deepEqual(ids, ["stop", "bank", "secure", "evidence", "report", "rules", "family", "other", "easy-read"]);
+      assert.match(screenText.at(-1), /^Short steps, in this order\..*1\. Stop all contact.*5\. Report it/s);
+    } else {
+      assert.equal(screenText.length, 8, route);
+    }
 
     await page.emulateMedia({ media: "print" });
     const text = await page.locator("body").innerText();
     assert.ok(text.startsWith(urgentText), route);
     assert.match(text, /^If [^\n]+call 999/, route);
-    assert.match(text, firstHour ? /Stop all contact.*Call your bank.*159/s : /Sextortion or blackmail.*101 now/s);
+    assert.match(text, firstHour ? /Stop all contact.*Call your bank.*159/s : /Sextortion or blackmail in progress.*Stop replying\. Don't pay, and don't send any more images or videos\..*101 now/s);
     assert.match(text, /Last checked/);
     if (firstHour) {
-      assert.match(text, /Never screenshot, save or forward a nude or sexual image or video of anyone under 18.*Screenshot the messages/s);
+      assert.match(text, /Never screenshot, save or forward a nude or sexual image or video of anyone under 18.*Only if no image or video is visible, and never an image or video of anyone under 18: screenshot the messages/s);
     }
     assert.doesNotMatch(text, /nothing to (buy|sell)|everything here is free/i);
     const chrome = page.locator("header, nav, button, footer a, [data-kw-buy]");
     assert.equal(await chrome.filter({ visible: true }).count(), 0, route);
     assert.deepEqual(await sections.filter({ visible: true }).allInnerTexts(), screenText, route);
 
-    // Chromium emits a /Page object per sheet and a separate /Pages tree.
-    const pdf = await page.pdf({ format: "A4", preferCSSPageSize: true });
-    const count = pdf.toString("latin1").match(/\/Type\s*\/Page\b/g)?.length ?? 0;
-    assert.ok(count >= 1 && count <= 2, `${route} printed ${count} pages`);
+    const count = await a4Pages(page);
+    let originalPages = count;
+    if (firstHour) {
+      const easyRead = page.locator("main #easy-read");
+      assert.equal(await easyRead.evaluate(node => getComputedStyle(node).breakBefore), "page");
+      // Keep the original two-sheet limit, including sources, and require the
+      // large-print version to start on an additional sheet.
+      await page.addStyleTag({ content: "#easy-read { display: none !important; }" });
+      originalPages = await a4Pages(page);
+      assert.ok(count > originalPages, `${route} missing separate easy-read pages`);
+    }
+    assert.ok(originalPages >= 1 && originalPages <= 2, `${route} original printed ${originalPages} pages`);
     console.log(`${route}: ${count} A4 pages`);
   }
 } finally {

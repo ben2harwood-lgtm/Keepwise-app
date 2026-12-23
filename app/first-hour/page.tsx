@@ -5,6 +5,9 @@ import type { Metadata } from "next";
 import { brand } from "../../lib/brand";
 import { PrintButton } from "../../components/free-tools/PrintButton";
 import { WhatNext } from "../../components/free-tools/WhatNext";
+import { EasyRead, EasyReadLink } from "../../components/free-tools/LearningExtras";
+import { ImmediateSteps } from "./ImmediateSteps";
+import { precautions } from "./precautions";
 import styles from "../../components/free-tools/FreeTools.module.css";
 
 export const metadata: Metadata = {
@@ -33,6 +36,9 @@ const STEPS = [
   { id: "family", title: "Tell your family" },
 ] as const;
 
+const REMOVE_APP = "If you installed an app because someone asked you to, remove it. Don't use online banking on that device until it has been checked.";
+/** The first sentence is the easy-read version's title and link. */
+const EASY_READ = "Short steps, in this order. Do one at a time. It is not your fault.";
 const IMAGE_WARNING = "Never screenshot, save or forward a nude or sexual image or video of anyone under 18, even as evidence.";
 
 /** Changed 21 December 2026. Each line is registered word for word in content/claims/register.json. */
@@ -94,6 +100,9 @@ export default function FirstHourPage() {
               <Link href="/guides/hacked-account-or-lost-phone" prefetch={false}>Lost phone or hacked account? Start here.</Link>
             </p>
             <p className={`${styles.lede} ${styles.screenOnly}`}>
+              <EasyReadLink intro={EASY_READ} />
+            </p>
+            <p className={`${styles.lede} ${styles.screenOnly}`}>
               Take a breath. You are far from alone, and it is not your fault: in 2025, people and businesses in the UK lost £576.4 million to scams that tricked them into sending money. Work through these steps in order. Most take a few minutes.
             </p>
             <nav aria-label="Steps on this page" className={styles.screenOnly}>
@@ -137,7 +146,7 @@ export default function FirstHourPage() {
               <li>{COPY.CODE}</li>
               <li>Your email can reset everything else, so do it first. Then banking, then anything that uses the same password.</li>
               <li>Turn on 2-step verification wherever you can.</li>
-              <li>If you installed an app because someone asked you to, remove it. Don&apos;t use online banking on that device until it has been checked.</li>
+              <li>{REMOVE_APP}</li>
               <li>{COPY.CARD}</li>
             </ul>
           </Step>
@@ -150,7 +159,8 @@ export default function FirstHourPage() {
             </div>
             <p className={styles.doFirst}>Don&apos;t delete other evidence yet. Write down what happened while it&apos;s fresh.</p>
             <ul>
-              <li><strong>Only if no image or video is visible:</strong> Screenshot the messages, the profile and any website address.</li>
+              {/* Red-team F2: the condition comes first so a stressed reader sees it before "screenshot". */}
+              <li><strong>Only if no image or video is visible, and never an image or video of anyone under 18:</strong> screenshot the messages, the profile and any website address.</li>
               <li>Note the number that called you, the time, and the account details you paid.</li>
               <li>Keep emails, receipts and bank statements together.</li>
             </ul>
@@ -221,11 +231,45 @@ export default function FirstHourPage() {
                 From another device you trust, try to lock the phone. Open Find My for an iPhone or Find Hub for Android and mark the phone as lost. Call your mobile network to block the SIM even if you couldn&apos;t lock the phone. If it was stolen, report it to the police on <span className={styles.number}>101</span>. Then change your email and banking passwords.
               </p>
               <h3 className={styles.legend}>A private or intimate image or video has been shared</h3>
+              <p>{"Don't pay, and don't save, screenshot or forward it."}</p>
               <p>
-                Don&apos;t pay, and don&apos;t forward it. If the person in it is under 18, use the routes on the <Link href="/emergency">emergency signpost</Link>. For adults, <a href="https://stopncii.org/">StopNCII</a> can help stop an image or video being shared on many platforms.
+                {"If you're under 18, anyone in it was under 18 when it was taken, or someone is making threats, use the routes on the"} <Link href="/emergency">emergency signpost</Link>.
+              </p>
+              <p>
+                {"If you're 18 or over and everyone in it was 18 or over when it was taken, report it to police on"} <span className={styles.number}>101</span> and contact the <a href="https://revengepornhelpline.org.uk/">Revenge Porn Helpline</a> (<span className={styles.number}>0345 6000 459</span>); if the person pictured already has a copy, they can also use <a href="https://stopncii.org/">StopNCII</a> to help stop it spreading on platforms that take part.
               </p>
             </div>
           </section>
+
+          <EasyRead printable intro={EASY_READ}>
+            {/* 999 comes first, in the urgent band's own words. Steps 1 and 2 reuse the approved 21 Dec lines word for word. */}
+            <p><strong>If someone is in danger, or a crime is happening right now, call 999.</strong></p>
+            <ImmediateSteps
+              titles={[STEPS[0].title, STEPS[1].title, STEPS[2].title]}
+              disconnect={precautions.disconnect}
+              bank={<><li>{COPY.CALL_BANK}</li><li>{COPY.LANDLINE}</li><li>{COPY.ABOUT_159}</li></>}
+              beforePasswords={precautions.beforePasswords}
+            />
+            <h3>4. {STEPS[3].title}</h3>
+            <ul>
+              <li>Never screenshot, save or send a nude or sexual picture or video of anyone under 18. Not even as proof.</li>
+              <li>Write down the time and the phone number.</li>
+              <li>Keep your emails and receipts.</li>
+            </ul>
+            <h3>5. {STEPS[4].title}</h3>
+            <ul>
+              <li>England, Wales and Northern Ireland: Report Fraud. Phone 0300 123 2040.</li>
+              <li>Scotland: phone Police Scotland on 101.</li>
+              <li>Forward scam texts to 7726. It is free.</li>
+            </ul>
+            <ul className={styles.easyReadAfter}>
+              <li>We can&apos;t tell you whether you&apos;ll get money back.</li>
+              <li>Your bank decides.</li>
+              <li>You can ask them to look again.</li>
+              <li>{"Tell one person you trust. If you're under 18, tell a trusted adult."}</li>
+              <li>Feeling very low? Samaritans, any time: 116 123.</li>
+            </ul>
+          </EasyRead>
 
           <section aria-labelledby="sources">
             <div className={`${styles.actions} ${styles.screenOnly}`}>

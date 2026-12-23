@@ -462,6 +462,28 @@ export function checkInState(map: HouseholdMap, today: string): CheckInState {
   return { last, dueOn, due: dueOn <= today, count: map.checkIns.length };
 }
 
+/** Same month and day `years` later. 29 February becomes 28 February in a year without one. */
+export function anniversary(day: string, years: number): string {
+  const [y, m, d] = day.split("-").map(Number);
+  const last = new Date(Date.UTC(y + years, m, 0)).getUTCDate();
+  return `${String(y + years).padStart(4, "0")}-${String(m).padStart(2, "0")}-${String(Math.min(d, last)).padStart(2, "0")}`;
+}
+
+/** The yearly check-in can come this many days before the plan's anniversary, so a quarter that ends just short of it still counts. */
+export const YEARLY_LEAD_DAYS = 45;
+
+/**
+ * Is a check-in done on `day` the fuller, yearly one? True for the first check-in around each anniversary of the plan.
+ * Worked out from the dates the plan already keeps, so there is never a second date and every adult sees the same.
+ */
+export function yearlyCheckIn(map: Pick<HouseholdMap, "madeOn" | "checkIns">, day: string): boolean {
+  const from = (years: number) => addDays(anniversary(map.madeOn, years), -YEARLY_LEAD_DAYS);
+  let years = Math.max(0, Number(day.slice(0, 4)) - Number(map.madeOn.slice(0, 4)) + 1);
+  while (years > 0 && from(years) > day) years -= 1;
+  const last = map.checkIns.at(-1);
+  return years > 0 && (last === undefined || last < from(years));
+}
+
 export function bandsToConfirm(map: HouseholdMap, today: string): Person[] {
   return map.people.filter((p) => p.role === "child" && p.bandOn !== undefined && addDays(p.bandOn, BAND_DAYS) <= today);
 }
