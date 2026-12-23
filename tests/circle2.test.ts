@@ -70,11 +70,11 @@ describe("switch", () => {
     await expect(Page()).rejects.toThrow(/404/);
     vi.stubEnv("NODE_ENV", "production");
     await expect(Page()).rejects.toThrow(/404/);
-    const status = async (path: string) => (await middleware(new NextRequest(new URL(path, origin)))).status;
-    expect(await status("/circle")).toBe(404);
+    const status = (path: string) => middleware(new NextRequest(new URL(path, origin))).status;
+    expect(status("/circle")).toBe(404);
     vi.stubEnv("NODE_ENV", "test");
-    expect(await status("/circle")).toBe(200);
-    for (const path of ["/circle/plan", "/circle2", "/api/circle"]) expect(await status(path), path).toBe(404);
+    expect(status("/circle")).toBe(200);
+    for (const path of ["/circle/plan", "/circle2", "/api/circle"]) expect(status(path), path).toBe(404);
   });
 
   it("stays out of the launch list, sitemap and robots", async () => {
