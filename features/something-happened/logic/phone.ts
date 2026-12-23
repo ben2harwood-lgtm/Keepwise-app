@@ -56,12 +56,13 @@ export const callsBank = (record: PhoneRecord) => bankFirst(record) || record.ca
 export function nextPhone(record: PhoneRecord, today: string): PhoneNext {
   const { contacts } = record;
   const at = (id: PhoneNextId, step: PhoneStep, on: string | null = null): PhoneNext => ({ id, step, on });
-  if (record.found && !bankFirst(record)) return at("finished", "after");
+  // A phone that comes back may come back without the card.
+  if (record.found && !bankFirst(record) && (!callsBank(record) || contacts.bank)) return at("finished", "after");
   // Locking is quick and also stops the phone being used to pay. If someone may be inside it, the bank comes before the network's queue.
   if (!record.locked && !record.found) return at("lock", "lock");
   if (callsBank(record) && !contacts.bank) return at("bank", "money");
   if ((record.kind === null || record.open === null) && !record.found) return at("open", "money");
-  if (!bankFirst(record) && record.card === null) return at("card", "money");
+  if (!bankFirst(record) && record.card === null && !contacts.bank) return at("card", "money");
   if (!contacts.network && !record.found) return at("network", "lock");
   if (record.accounts.length < ACCOUNTS.length) return at("accounts", "accounts");
   // It may have been used while it was gone, so a phone that comes back still needs the two steps above.
@@ -81,7 +82,7 @@ export function phoneDone(record: PhoneRecord, step: PhoneStep): boolean {
     case "accounts": return record.accounts.length === ACCOUNTS.length;
     case "report": return (record.kind === "lost" || (record.kind === "stolen" && contacts.police !== undefined))
       && (record.insured === "no" || (record.insured === "yes" && contacts.insurer !== undefined));
-    case "after": return (record.found && (!bankFirst(record) || (phoneDone(record, "money") && phoneDone(record, "accounts"))))
+    case "after": return (record.found && (!callsBank(record) || (!bankFirst(record) && contacts.bank !== undefined) || (phoneDone(record, "money") && phoneDone(record, "accounts"))))
       || LOOK_BACK.every((id) => record.checkIns.includes(id));
   }
 }

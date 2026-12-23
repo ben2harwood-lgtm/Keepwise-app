@@ -5,7 +5,7 @@ import Link from "next/link";
 import { LOOK_BACK } from "../logic/account";
 import { checkInOn, toggled } from "../logic/shared";
 import {
-  answerDate, changedSpending, CONTACTS, emptySpending, nextSpending, OUTCOMES, parseSpending, SHOPS, spendingDone, SPENDING_STEPS, STOP, TALK,
+  answerDate, changedSpending, CONTACTS, emptySpending, nextSpending, OUTCOMES, parseSpending, SHOPS, spendingAnswered, spendingDone, SPENDING_STEPS, STOP, TALK,
   type SpendingNextId, type SpendingRecord, type SpendingStep,
 } from "../logic/spending";
 import { APPROVED } from "../words";
@@ -103,7 +103,7 @@ function rows(record: SpendingRecord, today: string): Row[] {
 export const spending: Plan<SpendingRecord, SpendingStep, SpendingNextId> = {
   problem: "spending", parse: parseSpending, empty: emptySpending, changed: changedSpending, danger: APPROVED.danger, notThis: SPENDING.notThis,
   begin: (startedOn) => ({ startedOn }),
-  steps: SPENDING_STEPS, stepWords: SPENDING_STEP_WORDS, done: spendingDone, next: nextSpending, nextWords: SPENDING_NEXT,
+  steps: SPENDING_STEPS, stepWords: SPENDING_STEP_WORDS, done: spendingDone, answered: spendingAnswered, next: nextSpending, nextWords: SPENDING_NEXT,
   bodies: { stop: Stop, refund: Refund, answer: Answer, child: Child, after: After },
   contactSteps: { refund: "refund", again: "answer" },
   rows, sources: SPENDING_SOURCES,

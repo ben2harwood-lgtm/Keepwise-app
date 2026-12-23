@@ -29,6 +29,13 @@ describe("a lost or stolen phone", () => {
     expect(phoneDone(called, "money") && !phoneAnswered(called, "money")).toBe(true);
     // Answers alone finish it, so the page doesn't say the adult marked it.
     expect(phoneDone(safe, "money") && phoneAnswered(safe, "money")).toBe(true);
+    // The phone coming back doesn't mean the card did.
+    const back: PhoneRecord = { ...safe, card: "yes", found: true };
+    expect(id(back)).toBe("bank");
+    expect(phoneDone(back, "after")).toBe(false);
+    expect(id({ ...called, found: true })).toBe("finished");
+    expect(phoneDone({ ...called, found: true }, "after")).toBe(true);
+    expect(id({ ...called, card: null, accounts: [] })).toBe("accounts");
     // A lost, locked phone that comes back needs nothing more, as before.
     expect(id({ ...safe, card: null, found: true })).toBe("finished");
   });

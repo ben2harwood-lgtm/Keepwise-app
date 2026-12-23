@@ -143,4 +143,5 @@ export function bullyingDone(record: BullyingRecord, step: BullyingStep): boolea
   }
 }
 
-export const bullyingAnswered = (record: BullyingRecord, step: BullyingStep) => step === "crime" && !record.contacts.police;
+export const bullyingAnswered = (record: BullyingRecord, step: BullyingStep) =>
+  (step === "crime" && !record.contacts.police) || (step === "school" && record.stopped === "yes");

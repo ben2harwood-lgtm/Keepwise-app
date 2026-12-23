@@ -89,3 +89,5 @@ export function spendingDone(record: SpendingRecord, step: SpendingStep): boolea
     case "after": return LOOK_BACK.every((id) => record.checkIns.includes(id));
   }
 }
+
+export const spendingAnswered = (record: SpendingRecord, step: SpendingStep) => step === "answer" && !record.settled;

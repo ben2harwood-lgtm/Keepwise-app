@@ -103,4 +103,5 @@ export function accountDone(record: AccountRecord, step: AccountStep): boolean {
   }
 }
 
-export const accountAnswered = (record: AccountRecord, step: AccountStep) => step === "money" && !record.contacts.bank;
+export const accountAnswered = (record: AccountRecord, step: AccountStep) =>
+  (step === "money" && !record.contacts.bank) || (step === "access" && record.access === "lost");
