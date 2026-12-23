@@ -569,7 +569,7 @@ try {
     await page.goto(origin + "/");
     const preview = page.getByRole("region", { name: "Start with your free first-phone plan" });
     await preview.getByText(/Child aged 11 to 12 · iPhone · Your phone: Android phone/).waitFor();
-    await preview.getByText("Fictional member example").waitFor();
+    assert.equal(await preview.getByText("Fictional member example").count(), 0, "no sample household in the bridge");
     await button("Add these choices to my plan").waitFor();
     assert.equal(await readSlices(), null, "preview alone does not create a map");
     await shot("6-preview");
