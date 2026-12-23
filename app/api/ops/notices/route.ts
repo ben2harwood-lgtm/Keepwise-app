@@ -5,9 +5,7 @@ import { getDb } from "../../../../lib/db";
 import { funnelEnabled } from "../../../../lib/funnel";
 import { alertOwner } from "../../../../lib/notices/owner-alert";
 import { recoverCancellations } from "../../../../lib/notices/cancellation-recovery";
-import { remainingBudget, runNotices } from "../../../../lib/notices/job";
-import { sendDrillReminders, type ReminderReport } from "../../../../lib/circle/reminders";
-import { circle2Enabled } from "../../../../lib/circle/entitlement";
+import { runNotices } from "../../../../lib/notices/job";
 import { senderFromEnv } from "../../../../lib/notices/provider";
 
 export const runtime = "nodejs";
@@ -66,19 +64,7 @@ export async function POST(request: Request) {
     if (alert === true && mode === "send" && !only) {
       try { alerted = await alertOwner(db, sender, report, new Date()); } catch { alerted = "failed"; console.error("owner_alert_failed"); }
     }
-    // KW-CIRCLE2: Circle practice reminders go last, on the daily send run only, inside what is left of the cap.
-    // Dark: circle2Enabled() is never true in production or while CIRCLE_PHASE2 is off. A failure here never fails the notices.
-    let circle: ReminderReport | { error: "unavailable" } | undefined;
-    if (mode === "send" && !only && circle2Enabled()) {
-      try {
-        const sent = Object.values(report.sent).reduce((a, b) => a + b, 0);
-        // Resend usage is counted from the ledger; any other sender only from this run.
-        const left = await remainingBudget(db, sender, { now: new Date() });
-        const limit = sender?.name === "resend" ? left : Math.max(0, left - sent);
-        circle = await sendDrillReminders(db, sender, origin, { limit });
-      } catch { circle = { error: "unavailable" }; console.error("circle_reminders_failed"); }
-    }
-    return Response.json({ ...report, ...(alert === true ? { alerted } : {}), ...(circle ? { circle } : {}) },
+    return Response.json(alert === true ? { ...report, alerted } : report,
       { status: alerted === "failed" ? 502 : 200, headers: AUTH_HEADERS });
   } catch {
     return Response.json({ error: "unavailable" }, { status: 503, headers: AUTH_HEADERS });
