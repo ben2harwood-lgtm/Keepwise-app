@@ -16,6 +16,7 @@ import { getAdultSession } from "../../../lib/auth/session";
 import { ownEndsAt } from "../../../lib/access";
 import { offer, concernLinks, paymentTerms } from "../../../lib/offer";
 import { stripeConfig, stripePriceId } from "../../../lib/billing/fulfilment";
+import { claimSignedOff } from "../../../lib/trust/claims";
 import { purchaseDetails, standingWords, type StandingDetails } from "../../../lib/billing/standing";
 import { RefundedHelp } from "../../../components/StandingNote";
 import { accessOpen, endDateWords, renewalOpen, RENEWAL_WINDOW_DAYS } from "../../../lib/membership";
@@ -160,9 +161,9 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
                 approval before checkout can open. A configured payment link alone
                 cannot enable payment or grant access.
               </p>}
-              <p className="fine">
+              {claimSignedOff("CLM-400-005") && <p className="fine">
                 Please don’t add your child’s name, school, messages or accounts when you pay. We don’t need them.
-              </p>
+              </p>}
               {available && params.tier === "system" && <section className="card" data-key-info data-kw-buy aria-labelledby="key-info-heading"
                 style={{ marginBlock: 24, padding: 20 }}>
                 <h3 id="key-info-heading">Key information before you pay</h3>

@@ -10,6 +10,8 @@ vi.mock("../lib/billing/standing", async importOriginal => {
   const real = await importOriginal<typeof import("../lib/billing/standing")>();
   return { ...real, purchaseDetails: vi.fn(real.purchaseDetails) };
 });
+const signed = vi.hoisted(() => ({ yes: true }));
+vi.mock("../lib/trust/claims", async original => ({ ...await original<typeof import("../lib/trust/claims")>(), claimSignedOff: () => signed.yes }));
 import { purchaseDetails, purchaseStanding, STANDING_WORDS } from "../lib/billing/standing";
 import { LibraryLockedView } from "../components/LibraryLocked";
 import { salesShown } from "../lib/release";
@@ -116,6 +118,16 @@ describe("KW-A9 locked library: pending and confirming are told apart, with no b
     expect(text(html)).toContain("If you have just paid, wait a moment and reload this page. Please don’t pay again.");
     expect(text(html)).not.toContain("We are confirming");
     expect(html).not.toContain("data-buy-box"); expect(html).not.toContain('href="/checkout/');
+  });
+  it("shows no new line until it is signed off, whatever the address says", () => {
+    signed.yes = false;
+    try {
+      for (const over of [{ returned: true }, { standing: "confirming" as const }, { standing: "waiting" as const }]) {
+        const page = text(renderToStaticMarkup(<LibraryLockedView sales={salesShown()} email="adult@example.test" {...over} />));
+        for (const line of ["We haven’t confirmed", "If you have just paid", "If you left without paying", "We are confirming your membership."]) expect(page).not.toContain(line);
+        expect(page).toContain("This is part of the household membership.");
+      }
+    } finally { signed.yes = true; }
   });
   it("refunded offers no checkout; a signed-out visitor never sees a standing", () => {
     expect(renderToStaticMarkup(<LibraryLockedView sales={salesShown()} email="adult@example.test" standing="refunded" />)).not.toContain("data-buy-box");

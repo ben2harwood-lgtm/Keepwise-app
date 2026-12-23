@@ -26,6 +26,8 @@ function table(name: string) {
 vi.mock("../lib/db", () => ({ getDb: () => ({ from: table, rpc: async (name: string, args: { adult?: string }) => {
   now.reads.push(`${name}:${args.adult}`); return { data: [], error: null };
 } }) }));
+const signed = vi.hoisted(() => ({ yes: true }));
+vi.mock("../lib/trust/claims", async original => ({ ...await original<typeof import("../lib/trust/claims")>(), claimSignedOff: () => signed.yes }));
 import { LibraryLocked } from "../components/LibraryLocked";
 
 const signIn = (id: string | null) => { now.session = id ? { status: "authenticated", user: { id, email: `${id}@example.test`, hasPaidPurchase: false, isCurrent: false, isAdmin: false } } : { status: "absent", user: null }; };

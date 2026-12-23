@@ -6,6 +6,7 @@ import { getCurrentUser } from "../lib/access";
 import { offer } from "../lib/offer";
 import { unpaidMessage } from "../lib/billing/membership-state";
 import { lockedMembership, type Standing, type StandingDetails } from "../lib/billing/standing";
+import { claimSignedOff } from "../lib/trust/claims";
 import { StandingNote } from "./StandingNote";
 import { RefreshWhileConfirming } from "./RefreshWhileConfirming";
 import { endDateWords } from "../lib/membership";
@@ -57,7 +58,8 @@ export function LibraryLockedView({ email, sales, returned = false, standing = "
   Partial<StandingDetails> & { email: string | null; sales: boolean; returned?: boolean; endsAt?: string | null; record?: string | null }) {
   const shown: Standing = !email ? "none" : standing;
   // Back from the payment page, but nothing shows a payment on this account: say so, and don't offer a second one straight away.
-  const unproved = Boolean(email) && shown === "none" && returned;
+  // Each new line stays off the page until it is signed off. An old return link opens this even while checkout is closed.
+  const unproved = Boolean(email) && shown === "none" && returned && ["CLM-400-007", "CLM-400-008", "CLM-400-009"].every(claimSignedOff);
   const paying = shown === "confirming" || shown === "pending" || shown === "waiting";
   // r0m (members, no checkout) and the quiet opening: nothing here may offer a purchase. Invitees are pointed to their Founding Families code instead.
   return (
@@ -65,7 +67,8 @@ export function LibraryLockedView({ email, sales, returned = false, standing = "
       <section className="page-hero">
         <div className="container narrow">
           <p className="eyebrow">{paying || unproved ? "Your membership" : "Members only"}</p>
-          <h1 className="page-title">{shown === "waiting" ? "We are confirming your membership." : paying ? "We are confirming your payment." : unproved ? "We haven’t confirmed a payment for this account." : "This is part of the household membership."}</h1>
+          <h1 className="page-title">{shown === "waiting" && claimSignedOff("CLM-400-004") ? "We are confirming your membership."
+            : paying && shown !== "waiting" && claimSignedOff("CLM-400-003") ? "We are confirming your payment." : unproved ? "We haven’t confirmed a payment for this account." : "This is part of the household membership."}</h1>
           {shown === "none" && !unproved && sales && <p className="page-lede">{offer.whatItIs}</p>}
           {!email ? (
             <p>Already a member? <Link prefetch={false} href="/sign-in?next=/library">Sign in with your email</Link>.</p>
