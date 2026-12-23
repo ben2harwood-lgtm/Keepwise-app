@@ -16,6 +16,7 @@ import { ACADEMY_SLICE, EMPTY_ACADEMY, readAcademyProgress, type AcademyProgress
 import { LearnRow } from "./LearnRow";
 import { servedPath } from "../../lib/release";
 import { useSharingHere } from "../../lib/sync/viewer";
+import { sharingHeld } from "../../lib/sync/held";
 import { householdDisplay, useLocalDay } from "./display";
 import { SPENDING_TOOL } from "./SchoolLink";
 import { FindRow } from "./FindRow";
@@ -84,6 +85,8 @@ function SavedGlance({ baseSchema, childCard, problem, updates, search, evening 
       <NextLink href={home}>{approved("times") ? "Create a map to set phone times" : "Open your household"}</NextLink>
     </> : <NextLink href={home}>{display.view === "error"
       ? "We couldn’t read the saved plan. Open Household to restore it."
+      // While the page is still checking, or while sharing is held off, nothing about sharing may show.
+      : display.view === "checking" || sharingHeld() ? "Open your household"
       : "Open Household to finish setting up sharing"}</NextLink>}
   </section><EveningPanel links={evening} /></>;
 }
