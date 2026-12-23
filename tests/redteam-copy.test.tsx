@@ -25,6 +25,8 @@ describe("/sample", () => {
     const html = renderToStaticMarkup(SamplePage());
     expect(html).toContain('href="/guides/first-android"');
     expect(html).toContain('href="/guides/first-iphone"');
+    // Ben approved this whole sentence (CLM-413-007), so it is shown whole or not at all.
+    expect(text(html).replace(/ ([.])/g, "$1")).toContain("For the full set-up, read our guide to a first Android phone or our first iPhone guide if your child has an iPhone.");
     const plan = buildFirstPhonePlan({ ageBand: "11-12", childPhone: "android", parentPhone: "iphone", apps: [] }, "2026-11-14");
     const limits = [...plan.pairing.cannot, ...plan.pairing.notSaid.map((n) => n.text), ...plan.steps.flatMap((step) => [...step.limit])];
     for (const line of limits) expect(html, line).toContain(renderToStaticMarkup(<>{line}</>));

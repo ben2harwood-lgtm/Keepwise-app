@@ -169,7 +169,9 @@ describe("copy", () => {
   });
 
   it("reused wording is unchanged from the page it comes from", () => {
-    for (const { text, from } of Object.values(reusedCopy)) expect(readFileSync(from, "utf8"), from).toContain(text);
+    // A page may wrap a phone number in its own link component, such as <Tel n="999" />. Read that as the number itself.
+    const source = (from: string) => readFileSync(from, "utf8").replace(/<Tel n="([^"]+)" \/>/g, "$1");
+    for (const { text, from } of Object.values(reusedCopy)) expect(source(from), from).toContain(text);
   });
 
   it("passes the content lint, names no price and matches the question limit", () => {

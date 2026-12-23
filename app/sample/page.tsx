@@ -12,6 +12,7 @@ export const metadata = { ...searchMetadata("/sample"), title: "Fictional First 
 export default function SamplePage() {
   const plan = buildFirstPhonePlan({ ageBand: "11-12", childPhone: "android", parentPhone: "iphone", apps: [] }, "2026-11-14");
   // The free set-up guides for the child's phone, and the iPhone one for a family whose child has an iPhone instead.
+  // Ben approved one sentence that names both guides (CLM-413-007), so it shows only while both are served.
   const guides = [
     { href: servedPath("/guides/first-android"), label: "our guide to a first Android phone" },
     { href: servedPath("/guides/first-iphone"), label: "our first iPhone guide if your child has an iPhone" },
@@ -23,7 +24,7 @@ export default function SamplePage() {
     {[...plan.pairing.where, ...plan.pairing.can, ...plan.pairing.cannot].map(line => <p key={line}>{line}</p>)}
     {plan.pairing.stepsNote && <p>{plan.pairing.stepsNote}</p>}
     {plan.pairing.notSaid.map(item => <p key={item.text}>{item.text} <a href={item.link.url}>{item.link.label}</a></p>)}
-    {guides.length > 0 && <p>For the full set-up, read {guides.map(({ href, label }, i) => <React.Fragment key={href}>{i > 0 && " or "}<Link href={href}>{label}</Link></React.Fragment>)}.</p>}
+    {guides.length === 2 && <p>For the full set-up, read {guides.map(({ href, label }, i) => <React.Fragment key={href}>{i > 0 && " or "}<Link href={href}>{label}</Link></React.Fragment>)}.</p>}
     <p><a href={plan.pairing.source}>Maker’s instructions</a> · Last checked {plan.pairing.lastChecked}</p>
     {plan.steps.map((step, index) => <article className="card" key={step.id} style={{ marginBottom: 24 }}>
       <h2>{index + 1}. {step.title}</h2><p>{step.whatItIsFor}</p>
