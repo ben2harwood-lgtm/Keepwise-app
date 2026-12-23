@@ -2,10 +2,11 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { approvedWording, approvedWordingProblems, record } from "../../scripts/approved-wording.mjs";
-import { checkRegister } from "../../scripts/claims-check.mjs";
+import { checkRegister, repeatedFields } from "../../scripts/claims-check.mjs";
 
 const ROOT = join(__dirname, "../..");
-const register = JSON.parse(readFileSync(join(ROOT, "content/claims/register.json"), "utf8"));
+const text = readFileSync(join(ROOT, "content/claims/register.json"), "utf8");
+const register = JSON.parse(text);
 const base = register.claims[0];
 
 describe("FIN-CLAIMS register (KW148)", () => {
@@ -32,6 +33,13 @@ describe("FIN-CLAIMS register (KW148)", () => {
     expect(checkRegister({ claims: [{ ...base, kind: "testing" }] }).join()).toMatch(/build, participants, task and result/);
     expect(checkRegister({ claims: [{ ...base, status: "approved", approvedBy: "Ben", approvedOn: "2026-01-01", endsOn: "2026-02-01" }] }, { today: "2026-12-05" }).join()).toMatch(/expired/);
     expect(checkRegister({ claims: [base, base] }).join()).toMatch(/duplicate/);
+  });
+
+  it("fails when a merge folds two claims into one, which would lose the first", () => {
+    expect(repeatedFields(text)).toEqual([]);
+    expect(repeatedFields('{"claims":[{"id":"CLM-1","wording":"a \\"id\\": {b}","id" : "CLM-2"},{"id":"CLM-3","testing":{"id":"x"}}]}')).toEqual([
+      expect.stringMatching(/^line 1: "id" appears twice/),
+    ]);
   });
 
   it("keeps every approval tied to the exact words Ben approved", () => {

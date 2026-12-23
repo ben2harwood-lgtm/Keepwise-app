@@ -16,6 +16,25 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const STATUSES = new Set(["pending-ben", "approved", "withdrawn"]);
 const KINDS = new Set(["privacy", "boundary", "sources", "access", "testing", "comparison", "outcome"]);
 
+/**
+ * JSON.parse keeps only the last of two fields with one name, so a bad merge can fold two claims into one and lose the
+ * first without a word. This reads the text itself. @returns {string[]} problems
+ */
+export function repeatedFields(text) {
+  const problems = [];
+  const open = [];
+  for (const { 0: token, index } of text.matchAll(/"(?:[^"\\]|\\.)*"|[{}]/g)) {
+    if (token === "{") open.push(new Set());
+    else if (token === "}") open.pop();
+    else if (/^\s*:/.test(text.slice(index + token.length, index + token.length + 20))) {
+      const fields = open.at(-1);
+      if (fields.has(token)) problems.push(`line ${text.slice(0, index).split("\n").length}: ${token} appears twice in one claim. Two claims may have been joined by a merge`);
+      fields.add(token);
+    }
+  }
+  return problems;
+}
+
 /** @returns {string[]} problems */
 export function checkRegister(register, { root = ROOT, today = new Date().toISOString().slice(0, 10) } = {}) {
   const problems = [];
@@ -61,8 +80,9 @@ export function checkRegister(register, { root = ROOT, today = new Date().toISOS
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
-  const register = JSON.parse(readFileSync(join(ROOT, "content/claims/register.json"), "utf8"));
-  const problems = [...checkRegister(register), ...approvedWordingProblems(register, approvedWording())];
+  const text = readFileSync(join(ROOT, "content/claims/register.json"), "utf8");
+  const register = JSON.parse(text);
+  const problems = [...repeatedFields(text), ...checkRegister(register), ...approvedWordingProblems(register, approvedWording())];
   if (problems.length) {
     console.error(`Claims register FAILED:\n${problems.map((p) => `  ✖ ${p}`).join("\n")}`);
     process.exitCode = 1;
