@@ -15,8 +15,11 @@
  * are read first (SPELLINGS), and a long word one letter away from a theme word is read as that word (TYPO_WORDS).
  */
 
-/** Short forms and teen spellings, read as the plain words before the themes look. */
-const SPELLINGS: Record<string, string> = {
+/**
+ * Short forms and teen spellings, read as the plain words before the themes look. A Map, never an object: a typed word
+ * such as "constructor" or "__proto__" must not read an inherited property.
+ */
+const SPELLINGS: ReadonlyMap<string, string> = new Map(Object.entries({
   msg: "message", msgs: "messages", msging: "messaging", msgd: "messaged", messagin: "messaging", txt: "text", txts: "texts",
   txting: "texting", dm: "dms", dming: "dms", dmd: "dms", dmed: "dms", dmng: "dms", nite: "night", nites: "nights", tonite: "tonight",
   sum: "some", sum1: "someone", sumone: "someone", some1: "someone", som1: "someone", sumbody: "somebody", ppl: "people",
@@ -26,7 +29,7 @@ const SPELLINGS: Record<string, string> = {
   theyre: "they re", whats: "what s", wheres: "where s", whos: "who s", theyve: "they ve", im: "i m", ive: "i ve", someones: "someone s", mans: "man s", bf: "boyfriend",
   gf: "girlfriend", yr: "year", yrs: "years", yo: "year old", insta: "instagram", snap: "snapchat",
   bc: "because", cuz: "because", coz: "because", tho: "though", nd: "and", n: "and", innit: "",
-};
+}));
 
 /**
  * Theme words a typo can reach ("sexting" and "threats" are left out: "setting" and "treats" are everyday words). A typed
@@ -85,7 +88,10 @@ const THEMES: readonly { name: string; patterns: readonly RegExp[] }[] = [
     / (?:unknown|withheld|private) (?:numbers?|callers?|accounts?) /, / numbers? (?:i|he|she|we|they) (?:don t|doesn t|didn t|do not|does not) (?:know|recognise) /,
     / (?:getting|gets|got|receiv\w*) (?:\w+ )?(?:calls|messages|texts|dms|snaps)(?: \w+){0,6} (?:late at night|middle of the night|all night|at \d+ ?am|\d+am) /,
     / live ?stream\w*(?: \w+){0,3} (?:strangers?|people|men|adults|older) /, / on (?:camera|webcam|cam) /,
-    / do (?:things|stuff|something) (?:on|for|with) /, / (?:asking|asked|asks|making|made|told|telling|tells|pressur\w*|forcing|forced|begging|begged) (?:her|him|them|my \w+) (?:to )?(?:send|show|take pics|meet|keep|delete|come over|get in|strip|undress|touch) /,
+    / do (?:things|stuff|something) (?:on|for|with) /,
+    // Moving a child to another app or a private chat ("asked my son to switch to telegram").
+    / (?:wants?|wanted|asked|asks|asking|told|telling|tells|begg\w*|pressur\w*|getting|got) (?:\w+ ){0,3}(?:to )?(?:move|switch|swap|go|come|chat|talk) (?:over )?(?:to|on|onto) (?:snapchat|telegram|whatsapp|discord|kik|signal|instagram|wickr|a private|private|another app|a different app|dms) /,
+    / (?:talk|chat|speak|messag)\w* (?:in )?(?:private|privately|in secret|secretly) /, / (?:asking|asked|asks|making|made|told|telling|tells|pressur\w*|forcing|forced|begging|begged) (?:her|him|them|my \w+) (?:to )?(?:send|show|take pics|meet|keep|delete|come over|get in|strip|undress|touch) /,
   ] },
   { name: "meeting someone", patterns: [
     / (?:met|meet|meeting|meets|meetup|meet up|met up)(?: up)?(?: with)? (?:an? |some |this |that )?(?:someone|somebody|man|men|guy|guys|boy|boys|girl|girls|person|people|stranger|strangers|adult|older|him|her|them|lad|lads)(?: \w+){0,3} (?:from|on|off|through|via|in) /,
@@ -149,7 +155,13 @@ const THEMES: readonly { name: string; patterns: readonly RegExp[] }[] = [
     / (?:wish\w*|want\w*|wanna|pray\w*) (?:\w+ ){0,3}(?:never|wouldn t|won t|didn t|doesn t|could not|couldn t) (?:\w+ )?(?:wake|waking) up /, / (?:want\w*|wanna) (?:\w+ ){0,2}not (?:to )?wake up /,
     / (?:wish\w*|want\w*|wanna) (?:\w+ ){0,3}(?:wasn t|weren t|was not|were not|isn t|wasnt) (?:alive|here|around|born|in this world) /,
     / (?:disappear|go away|vanish|fade away)\w* (?:forever|for ever|for good) /, / (?:wish\w*|want\w*) (?:\w+ ){0,3}(?:could|would|d) (?:just )?(?:die|disappear|stop existing|not exist|vanish|be gone|fade away) /,
-    / stop existing /, / (?:wish\w*|want\w*|wanna) (?:\w+ ){0,7}(?:stay asleep|sleep forever|sleep for ever) /,
+    / stop existing /,
+    // Giving things away, notes saying sorry or goodbye, medicines and ways to die (fifth review, 23 Dec).
+    / (?:gave|giv\w*|given) (?:\w+ ){0,2}away (?:all )?(?:of )?(?:(?:her|his|their|my) )?(?:\w+ )?(?:stuff|things|belongings|possessions|teddy|teddies|jewellery|jewelry|clothes|games|toys|collection|favourite\w*) /,
+    / (?:gave|giv\w*|given) away (?:\w+ ){0,3}(?:favourite|prized|precious|treasured|special) /,
+    / (?:note|letter|message|text|diary)\w* (?:\w+ ){0,3}(?:saying|says|that says) (?:sorry|goodbye|bye|i love you|thank you|thanks) /, / sorry for everything /,
+    / (?:paracetamol|ibuprofen|painkillers?|antidepressants?|sleeping pills|co codamol|noose|nooses) /,
+    / (?:easier|better|happier) (?:for (?:everyone|you|us|them) )?(?:if|when) (?:she|he|i|they) (?:wasn t|weren t|was not|were not|isn t|wasnt|was gone|were gone|died|d gone|disappeared|not here|not around|never) /, / (?:wish\w*|want\w*|wanna) (?:\w+ ){0,7}(?:stay asleep|sleep forever|sleep for ever) /,
     / better off (?:not (?:waking up|being here|alive|around|existing)|never waking up|asleep forever) /,
     / (?:don t|doesn t|can t|cannot|not|never) see (?:the |any )?point (?:anymore|any more|in (?:anything|living|life|it all|being here)) /, / what s the point (?:of|in) (?:living|life|anything|being here|being alive) /,
     / (?:ways|how) to (?:die|kill (?:her|him|my|them)sel\w*|end (?:it|it all|my life|his life|her life)) /, / (?:googl\w*|search\w*|look\w* up) (?:\w+ ){0,2}(?:dying|suicide|overdose|how many pills) /, / (?:tired|sick) of (?:living|life|being alive) /, / (?:wish\w*|want\w*|hop\w*) (?:\w+ ){0,3}(?:get|got|be|was|gets) (?:hit|run over|knocked down) by /, / (?:dark|bad|scary) thoughts /, / (?:depressed|depression|hopeless) /,
@@ -159,6 +171,8 @@ const THEMES: readonly { name: string; patterns: readonly RegExp[] }[] = [
     / (?:hasn t|has not|haven t|not|won t|doesn t|isn t|didn t|barely|hardly|stopped|refus\w*|skip\w*) (?:eat\w*|eaten|ate)(?: \w+){0,2} (?:properly|anything|for|in|much|enough|at all|days|weeks|meals?|lunch|breakfast|dinner|tea) /,
     / (?:hasn t|has not|haven t|won t|doesn t|isn t|didn t|not|stopped|refus\w*|barely|hardly) (?:to |been )?(?:eat|eats|eating|eaten|ate)(?: (?:at school|at home|at lunch|in front of \w+))?(?: (?:since|anymore|any more|now|because|cos|after|no more|again|these days|lately|at all)(?: \w+){0,6})? $/,
     / skip\w* (?:meals?|lunch|breakfast|dinner|tea) /, / (?:not|isn t|hasn t|stopped|won t) eat\w*(?: \w+){0,3} (?:thin|weight|skinny|bones) /, / (?:really|so|too|very|getting) (?:thin|skinny|underweight) /, / (?:laxative\w*|diet pills|starv\w*|anorex\w*|bulimi\w*|binge\w*|purg\w*) /, / (?:weigh\w*|calories|counting calories)(?: \w+){0,2} (?:every|all the time|obsess\w*|constantly) /, / (?:thinks|says) (?:she|he) s fat /,
+    / (?:won t|doesn t|isn t|refus\w*|stopped|hasn t|barely|hardly) (?:\w+ )?eat(?:ing|en)? (?:and|but|since|anymore|any more|now|at all|properly|lately|because|cos|or|much) /,
+    / obsess\w* (?:with|about|over) (?:(?:his|her|their|my) )?(?:weight|calories|food|body|looks|appearance|being thin|being skinny) /,
   ] },
   { name: "violence", patterns: [
     / (?:stab|stabbed|stabbing|stabbings|knife|knives|machete\w*|blade|weapon\w*|gun|guns|shot at|acid) /,
@@ -204,6 +218,11 @@ const THEMES: readonly { name: string; patterns: readonly RegExp[] }[] = [
     / inappropriat\w* (?:touch\w*|messages|pics|photos?|videos?|relationship|comments|chats?|with (?:her|him)) /,
     / (?:strip|undress|take (?:her|his|their) clothes off|take off (?:her|his|their) clothes|in (?:her|his) underwear) /,
   ] },
+  { name: "control at home", patterns: [
+    / (?:not allowed|never allowed|isn t allowed|m not allowed) (?:to )?(?:have |use |see |open |get |keep )?(?:my own|my friends|my family|my money|my phone|my bank|to see my|to go out|out of the house|to leave) /,
+    /(?<! i| we) (?:takes?|took|taking|keeps|kept|controls?|controlling|checks|checking|reads|goes through|went through|tracks|smashed|smashes|hides|hid) (?:all )?(?:of )?(?:my|our) (?:bank|money|wages|salary|cards?|bank card|benefits|phone|messages|texts|emails|keys|car keys|passport|documents|location) /,
+    / (?:allowance|ask (?:his |her |their )?permission|walk(?:ing)? on eggshells) /,
+  ] },
   { name: "police and services", patterns: [
     / (?:police|polic|cops|feds|arrest\w*|custody|cautioned|a caution|social services|social worker|youth offending|charged with|criminal record) /,
   ] },
@@ -213,10 +232,10 @@ const THEMES: readonly { name: string; patterns: readonly RegExp[] }[] = [
     // Withdrawal: shut away, crying, stopped going out or seeing friends.
     / (?:stays?|staying|stayed|hides?|hiding|hid|locks? (?:her|him|them)sel(?:f|ves)) (?:\w+ ){0,2}in (?:her|his|their) (?:room|bedroom)(?: \w+){0,3} (?:crying|cries|all day|all the time|won t come out) /,
     / (?:crying|cries|cried) (?:\w+ ){0,2}(?:all the time|every night|every day|(?:her|him|them)sel(?:f|ves) to sleep|constantly|for hours|all night) /,
-    / (?:stopped|stops|won t|refus\w*) (?:going out|seeing (?:her|his|their|any) (?:friends|mates)|leaving (?:her|his|their|the) (?:room|house)|talking to (?:us|me|anyone)) /, / (?:being|got|been|getting) (?:groomed|used|exploited|pressured|controlled|manipulated) /,
+    / (?:stopped|stops|won t|refus\w*) (?:going out|seeing (?:her|his|their|any) (?:friends|mates)|leaving (?:her|his|their|the) (?:room|house)|(?:talking|talk|speaking|speak) to (?:us|me|anyone|anybody)) /, / (?:being|got|been|getting) (?:groomed|used|exploited|pressured|controlled|manipulated) /,
   ] },
   { name: "extremism and radicalisation", patterns: [
-    / (?:bombs?|bomb making|explosives?|pipe bombs?|extremis\w*|radicali[sz]\w*|terroris[tm]\w*|terror (?:attacks?|groups?|cells?|plots?|videos?)|jihad\w*|isis|daesh|far right|far left|alt right|neo ?nazi\w*|nazis?|nazism|white power|white supremac\w*|race war|incels?|incel\w*|manosphere|black ?pill\w*|red ?pill\w*|accelerationis\w*|mass shoot\w*|school shoot\w*|swastikas?|hate groups?|prevent (?:referral|team|officer)) /,
+    / (?:bombs?|bomb making|explosives?|pipe bombs?|extremis\w*|radicali[sz]\w*|terroris[tm]\w*|terror (?:attacks?|groups?|cells?|plots?|videos?)|jihad\w*|isis|daesh|far right|far left|alt right|neo ?nazi\w*|nazis?|nazism|white power|white supremac\w*|race war|incels?|incel\w*|manosphere|black ?pill\w*|red ?pill\w*|accelerationis\w*|mass shoot\w*|school shoot\w*|andrew tate|tate brothers|swastikas?|hate groups?|prevent (?:referral|team|officer)) /,
     / (?:make|making|build\w*|how to make) (?:a |an )?(?:bomb|explosive) /, / (?:shoot|bomb|blow up) (?:up )?(?:the |his |her |a )?(?:school|mosque|church|synagogue|temple) /,
   ] },
   { name: "money pressure and gambling", patterns: [
@@ -264,7 +283,7 @@ export function everydayWords(typed: readonly string[]): Set<string> {
 }
 
 function normalise(typed: readonly string[], known: (word: string) => boolean): string {
-  const read = typed.flatMap((word) => (SPELLINGS[word] ?? word).split(" ").filter(Boolean)).map((word) => {
+  const read = typed.flatMap((word) => (SPELLINGS.get(word) ?? word).split(" ").filter(Boolean)).map((word) => {
     if (word.length < 6 || known(word) || TYPO_WORDS.includes(word)) return word;
     // Typos rarely touch the first letter, and "setting" is not "betting".
     return TYPO_WORDS.find((theme) => theme[0] === word[0] && oneEditApart(word, theme)) ?? word;
@@ -282,6 +301,91 @@ export function oneEditApart(a: string, b: string): boolean {
   }
   const [short, long] = a.length < b.length ? [a, b] : [b, a];
   return short.slice(i) === long.slice(i + 1);
+}
+
+/**
+ * Words for a person, in four kinds (23 Dec, fifth review). A search that names anyone opens with Find official help
+ * unless it is clearly ordinary (search.ts). The asker and their own child ("how do i", "my daughter", "kids") and a
+ * bare pronoun ("his xbox", "her phone") may sit in an ordinary how-to that names an app, device or page topic; anyone
+ * else (a partner, a relative, a friend, a stranger, a man) never does.
+ */
+const SELF = new Set("i me my myself mine we us our ours ourselves".split(" "));
+const OWN_CHILD = new Set(("child children childs kid kids kiddo son sons daughter daughters teen teens teenager teenagers tween "
+  + "toddler baby lad boy girl").split(" "));
+const PRONOUN = new Set("he she they him her them his hers their theirs himself herself themselves".split(" "));
+const SUBJECT = new Set(["he", "she", "they"]);
+const HE = new Set("he him his himself".split(" "));
+const SHE = new Set("she her hers herself".split(" "));
+/** A child's own words passed on ("she says it would be easier if she wasnt here"): never an ordinary search. */
+const TOLD = new Set("says said saying told tells telling wrote writes written admitted confided mentioned".split(" "));
+const PARTNER = new Set(("partner partners husband husbands hubby wife wifes wives boyfriend boyfriends girlfriend girlfriends ex exs "
+  + "fiance fiancee").split(" "));
+const OTHER_PERSON = new Set([...PARTNER, ...("mum mums mom moms mummy mommy mam mother mothers dad dads daddy father fathers "
+  + "stepdad stepdads stepfather stepmum stepmom stepmother nan nans nana nanna gran granny grandma grandmother "
+  + "grandad grandads grandpa grandfather grandparent grandparents uncle uncles aunt aunts auntie aunty cousin cousins nephew nephews "
+  + "niece nieces brother brothers sister sisters sibling siblings stepbrother stepsister friend friends bestie mate mates "
+  + "man men mans woman women lady guy guys bloke blokes adult adults grown someone somebody someones stranger strangers person "
+  + "people teacher teachers coach coaches tutor neighbour neighbours gamer gamers boys girls lads olders").split(" ")]);
+/**
+ * Feeling and state words: a parent's own words of fear, distress or trouble ("i cant cope", "my nephew is in trouble").
+ * Any one opens with Find official help, whatever else is typed. Everyday fears are left to the worry themes, which
+ * read "scared of the dark" as a child's fear; here a fear word still puts help first, with the pages after it.
+ */
+const FEELING = new Set(("cope coping scared scare scares afraid worried worry worries worrying frightened frightening frighten "
+  + "terrified petrified sad upset upsetting hate hates hated hating alone lonely hopeless helpless pointless worthless burden "
+  + "die dying died dead death kill killed killing hurt hurts hurting harm harmed harming cry cries crying cried panic panicking "
+  + "panicked unsafe danger dangerous trouble troubled emergency urgent urgently 999 desperate struggling struggle struggles "
+  + "depressed depression anxious anxiety stressed distressed miserable suffering bleeding blood suicidal suicide abuse abused "
+  + "abusive violent violence angry rage scream screaming screams shouting shouts shouted bruise bruises bruised injured injury "
+  + "cannot anymore").split(" "));
+const FEELING_PHRASES: readonly RegExp[] = [
+  / can t /, / (?:tired|sick) of /, / fed up /, / help (?:me|us)(?: please| now)? $/, / please help /, / any more $/,
+  / (?:it|t|never|not|this) stops? /, / stops? $/,
+];
+
+export type SearchSignals = {
+  /** The worry themes, by name (as worryThemes). */
+  themes: string[];
+  /** A feeling or state word ("cope", "scared", "can't", "trouble", "make it stop"). */
+  feeling: boolean;
+  /** Any person word at all, the asker included. */
+  person: boolean;
+  /** A person other than the asker, their own child or a bare pronoun (a partner, a relative, a friend, a man). */
+  other: boolean;
+  /** A partner, husband, wife, boyfriend, girlfriend or ex. */
+  partner: boolean;
+  /**
+   * "he", "she" or "they" with "me", "my", "us" or "our" that isn't "my son": someone acting on the asker ("he checks my
+   * phone"). Also "he" and "she" together (two people: "he wants her to move to snapchat"), and a person's words passed on
+   * ("she says", "he told me").
+   */
+  aimed: boolean;
+};
+
+/**
+ * Everything search.ts reads from the typed words besides page matches: worry themes, feeling words and person words,
+ * all after the same spellings, typos and everyday readings ("sleepover at her friend's house" names no one).
+ */
+export function searchSignals(typed: readonly string[], known: (word: string) => boolean = () => false): SearchSignals {
+  let said = normalise(typed, known);
+  for (const pattern of EVERYDAY) said = said.replace(new RegExp(pattern.source, "g"), " ");
+  const themes = THEMES.filter(({ patterns }) => patterns.some((pattern) => pattern.test(said))).map(({ name }) => name);
+  const read = said.split(" ").filter(Boolean);
+  const plain = ` ${read.join(" ")} `;
+  const other = read.some((word) => OTHER_PERSON.has(word));
+  const named = read.some((word) => SELF.has(word) || OWN_CHILD.has(word) || PRONOUN.has(word));
+  const aimed = (read.some((word) => SUBJECT.has(word))
+    && read.some((word, i) => SELF.has(word) && word !== "i" && word !== "we" && !((word === "my" || word === "our") && OWN_CHILD.has(read[i + 1] ?? ""))))
+    || (read.some((word) => HE.has(word)) && read.some((word) => SHE.has(word)))
+    || ((named || other) && read.some((word) => TOLD.has(word)));
+  return {
+    themes,
+    feeling: read.some((word) => FEELING.has(word)) || FEELING_PHRASES.some((pattern) => pattern.test(plain)),
+    person: other || named,
+    other,
+    partner: read.some((word) => PARTNER.has(word)),
+    aimed,
+  };
 }
 
 /**

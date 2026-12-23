@@ -29,7 +29,7 @@ type Sources = {
  * From the placement plan (dashboard/placement/place.js, each open feature's search words).
  */
 const EVERYDAY: Record<string, string> = {
-  "/guides/hacked-account-or-lost-phone": "hacked hack locked password stolen lost police",
+  "/guides/hacked-account-or-lost-phone": "hacked hack locked password stolen lost police two factor 2fa authentication",
   "/guides/cyberbullying": "bully bullying bullied bullies abuse picked on left out nasty messages",
   "/guides/deepfake-of-your-child": "deepfake deepfakes blackmail sextortion nude nudes naked photo picture image threat police fake ai",
   "/guides/nudify-apps": "blackmail sextortion nude nudes naked photo picture image threat nudify undress",
@@ -38,6 +38,7 @@ const EVERYDAY: Record<string, string> = {
   // Our rules on paper, until the carer brief opens (then TWO_HOMES below)
   "/library/tools/caregiver-sheet": "babysitter childminder nanny grandparent sitter carer carer sheet sleepover rules print rules on paper",
   "/library/tools/new-app-decision": "new app",
+  "/library/platforms/amazon-kids": "kindle fire amazon",
   // The four existing pages that stay as they are
   "/library/practice": "practise practice conversation what do i say argument talk refuse scary scared afraid fear fears dark nightmares upset",
   "/library/tools/gaming-spending": "robux v-bucks roblox fortnite in-app spent spend purchase purchases buying buy bought money pocket money cost loot box",
@@ -46,8 +47,8 @@ const EVERYDAY: Record<string, string> = {
   // Family code word
   "/code-word": "codeword voice clone fake call impersonate family password phrase code word",
   // Where a family starts with a first phone (the household plan builder closed; these are where it led).
-  "/plan": "first phone where do i start start plan four questions",
-  "/library/first-phone": "first phone where do i start start set up setup steps",
+  "/plan": "first phone smartphone where do i start start plan four questions",
+  "/library/first-phone": "first phone smartphone where do i start start set up setup steps",
   // Your account, the real account page: membership, renewal and the emails choices it links to.
   "/account": "account my account membership cancel cancel membership subscription renew renewal billing receipt",
   "/library/emails": "email emails unsubscribe reminder reminders",

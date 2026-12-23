@@ -15,7 +15,7 @@ export const SEARCH_WORDS = {
   results: "Search results",
   /**
    * When nothing typed matched (CLM-3983, group search): shown under Find official help, never above it. A worry
-   * (search.ts isWorrying) always counts as a match, so it never shows this line.
+   * (search.ts isWorrying), a person or a feeling word always counts as a match, so it never shows this line.
    */
   nothing: "Nothing matched your search.",
 } as const;

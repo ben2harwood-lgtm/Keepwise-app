@@ -1,4 +1,4 @@
-import { everydayWords, oneEditApart, worryThemes } from "../../lib/search/worry";
+import { everydayWords, oneEditApart, searchSignals } from "../../lib/search/worry";
 
 export type SearchKind = "guide" | "lesson" | "tool";
 
@@ -107,11 +107,23 @@ const COMMON = new Set(["phone", "phones", "video", "videos", "chat", "group", "
 const PHRASE_FILLER = new Set(["a", "to", "or", "about", "the"]);
 const CHILD_WORDS = new Set(["child", "children", "kid", "kids", "son", "daughter", "girl", "boy", "teen", "teenager"]);
 /**
- * Words for a person. A search that names one and matches no tool or guide by its title, terms or chosen words (beyond these
- * and STOP) opens with Find official help, never "nothing matched": the safety net for worries no rule foresaw.
+ * Too common to make a search ordinary on their own (23 Dec, fifth review): "he checks my phone" matched the hacked
+ * guide through "phone" alone. A search is ordinary only through a distinctive word: an app, game, device or platform
+ * name, or a page's own topic word.
  */
-const PERSON_WORDS = new Set(("son sons daughter daughters child children kid kids he she they him her them man men adult adults "
-  + "someone somebody stranger strangers boy boys girl girls lad lads teen teenager grown").split(" "));
+const GENERIC = new Set(("phone phones mobile mobiles money cash message messages messaging text texts texting help helping helps "
+  + "friend friends mate mates school schools home house talk talks talking chat chats chatting online internet app apps video videos "
+  + "photo photos picture pictures pic pics image images group groups people person life family time day days night nights week "
+  + "weeks year years old settings setting set matter way ways use using used make making made find see look looking away off get "
+  + "turn more").split(" "));
+/** Devices and platforms named only in a page's description ("an iPhone or iPad", "Android and Chromebooks"). */
+const DEVICES = new Set(("iphone iphones ipad ipads ipod android tablet tablets laptop laptops chromebook chromebooks computer pc mac "
+  + "macbook console consoles router wifi broadband smartphone smartwatch kindle alexa tv television telly switch xbox playstation "
+  + "ps4 ps5 nintendo browser chrome safari google microsoft apple samsung").split(" "));
+/** The placement plan's catch-all help words: they lead an unclear search, but not an ordinary one ("homework help with ai"). */
+const CATCH_ALL = new Set(["help", "photo", "photos", "picture", "pictures", "image", "images", "pic", "pics", "asking"]);
+/** Help groups whose own guide or page comes before Find official help when nothing else worrying is typed (22 Dec). */
+const OWN_FIRST = new Set(["bullying", "hacked", "scam"]);
 
 function words(text: string): string[] {
   return text.normalize("NFKD").replace(/\p{M}/gu, "").toLocaleLowerCase("en-GB").match(/[\p{L}\p{N}]+/gu) ?? [];
@@ -124,14 +136,18 @@ function stem(word: string): string {
   return cut.length > 3 ? cut : word.replace(/s$/, "");
 }
 
-const haystacks = new WeakMap<SearchEntry, { title: string; all: string[]; chosen: string[]; terms: string }>();
+const haystacks = new WeakMap<SearchEntry, { title: string; all: string[]; chosen: string[]; terms: string; distinct: string[] }>();
 function read(entry: SearchEntry) {
   let row = haystacks.get(entry);
   if (!row) {
     const title = words(entry.title);
     const chosen = words(entry.keywords ?? "");
     const terms = [...entry.terms.flatMap(words), ...chosen];
-    row = { title: title.join(" "), all: [...title, ...terms, ...words(entry.context ?? "")], chosen, terms: ` ${terms.join(" ")} ` };
+    const all = [...title, ...terms, ...words(entry.context ?? "")];
+    // Distinctive words: the title, the chosen words, short tags ("screen-time", "spending") and devices it names.
+    const tags = entry.terms.map(words).filter((tag) => tag.length <= 3).flat();
+    const distinct = [...new Set([...title, ...chosen, ...tags, ...all.filter((word) => DEVICES.has(word))])];
+    row = { title: title.join(" "), all, chosen, terms: ` ${terms.join(" ")} `, distinct };
     haystacks.set(entry, row);
   }
   return row;
@@ -195,9 +211,11 @@ function helpFor(readingsTyped: readonly string[][], entries: readonly SearchEnt
 }
 
 /**
- * Query to ranked results, in the browser. Help pages come first for any help word, whatever the filter says.
- * A search that finds nothing shows Find official help first, then says so: never an empty page. A weak match with no
- * worry and no person named shows its best pages.
+ * Query to ranked results, in the browser. Find official help comes first by default (23 Dec): only a clearly ordinary
+ * search (a distinctive match, and no worry, feeling word or person beyond the asker, their child or a bare pronoun)
+ * shows its own pages first. Pure bullying, hacked and scam words keep their guide first, Find official help next.
+ * Help pages stay first whatever the filter says. A search that finds nothing shows Find official help first, then
+ * says so only when it names no one and shows no feeling or worry: never an empty page.
  */
 export function searchLibrary(entries: readonly SearchEntry[], query: string, kind?: SearchKind): SearchResult[] {
   return searchOutcome(entries, query, kind).results;
@@ -205,8 +223,9 @@ export function searchLibrary(entries: readonly SearchEntry[], query: string, ki
 
 /**
  * The same search, and whether anything matched: false when the only result is Find official help because nothing
- * typed matched a page, a help word or a worry, so the page can say so instead of counting "1 shown". A worry always
- * counts as a match: Find official help is the answer, never a fallback.
+ * typed matched a page, a help word or a worry, and no person or feeling word was typed, so the page can say so instead
+ * of counting "1 shown". A worry, a person or a feeling always counts as a match: Find official help is the answer,
+ * never a fallback.
  */
 export function searchOutcome(entries: readonly SearchEntry[], query: string, kind?: SearchKind): { results: SearchResult[]; matched: boolean } {
   const { results } = rankedSearch(entries, query, kind);
@@ -243,35 +262,34 @@ function rankedSearch(entries: readonly SearchEntry[], query: string, kind?: Sea
 
   const vocabulary = new Set([...HELP_VOCABULARY, ...entries.flatMap((entry) => read(entry).all)]);
   // Help words are read from everything typed, so "left out" and "wants to meet" still match.
-  // Worry themes read the words in the order typed, repeats and all ("her ex tracks her location").
-  const themes = worryThemes(whole, (word) => vocabulary.has(word));
+  // Worry themes, feeling words and person words read the words in the order typed, repeats and all ("her ex tracks her location").
+  const signals = searchSignals(whole, (word) => vocabulary.has(word));
+  const { themes } = signals;
   // A help word used in an everyday way ("meet her friends in town", "family sharing") is left out, unless a worry shows.
   const plain = themes.length ? new Set<string>() : everydayWords(inOrder);
-  const readingsTyped = typed.filter((token) => !plain.has(token)).map((token) => readings(token, vocabulary));
-  let help = helpFor(readingsTyped, entries);
+  const kept = typed.filter((token) => !plain.has(token));
+  const readingsTyped = kept.map((token) => readings(token, vocabulary));
+  const help = helpFor(readingsTyped, entries);
   if (helpOnly) return { results: [EMERGENCY, ...help.filter(({ href }) => href !== EMERGENCY.href)], worry: true };
-  // A worry theme opens with Find official help, ahead of any guide or the first hour: "he is being bullied for money"
-  // opens with it, then the bullying guide. Only pure bullying, hacked and scam words keep their guide first (22 Dec).
-  if (themes.length) help = [EMERGENCY, ...help.filter(({ href }) => href !== EMERGENCY.href)];
   const worry = themes.length > 0 || helpLeadsToOfficial(readingsTyped);
-  const person = typed.some((word) => PERSON_WORDS.has(word));
-  if (!tokens.length) return { results: help.length ? help : person ? [EMERGENCY] : NOTHING, worry };
+  // Help groups beyond the catch-all words ("help", "photo") and spending.
+  const beyond = groupsFor(kept.filter((token) => !CATCH_ALL.has(token)).map((token) => readings(token, vocabulary)));
+  const serious = groupsFor(readingsTyped).filter((group) => group.official !== false
+    && (group.name !== "official" || beyond.includes(group)));
 
   const wanted = tokens.map((token) => ({ token, forms: readings(token, vocabulary), weight: COMMON.has(token) && tokens.length > 1 ? 0.5 : 1 }));
-  // The safety net: a strong match is a word other than a person word in a page's title, terms or chosen words.
-  const strongWanted = wanted.filter(({ token }) => !PERSON_WORDS.has(token));
-  let strong = false;
+  // A distinctive match: a typed word, not generic, in a page's title, chosen words, tags or named devices.
+  const distinctWanted = wanted.filter(({ token }) => !GENERIC.has(token));
+  let distinct = false;
   const phrase = tokens.join(" ");
   const said = typed.join(" ");
   const shown = new Set(help.map(({ href }) => href));
   const matches = entries.flatMap((entry) => {
-    const { title, all, chosen, terms } = read(entry);
+    const { title, all, chosen, terms, distinct: own } = read(entry);
     const found = wanted.filter(({ forms }) => forms.some((form) => all.some((word) => hits(word, form))));
-    const picked = wanted.filter(({ forms }) => forms.some((form) => chosen.some((word) => hits(word, form)))).length;
     if (!found.length) return [];
-    const titleWords = title.split(" ");
-    const named = [...titleWords, ...terms.trim().split(" ")];
-    strong ||= strongWanted.some(({ forms }) => forms.some((form) => named.some((word) => hits(word, form))));
+    const picked = wanted.filter(({ forms }) => forms.some((form) => chosen.some((word) => hits(word, form)))).length;
+    distinct ||= distinctWanted.some(({ forms }) => forms.some((form) => own.some((word) => hits(word, form))));
     if (shown.has(entry.href) || (kind && entry.kind !== kind)) return [];
     const inTitle = title.split(" ");
     const titled = wanted.filter(({ forms }) => forms.some((form) => inTitle.some((word) => hits(word, form)))).length;
@@ -281,12 +299,29 @@ function rankedSearch(entries: readonly SearchEntry[], query: string, kind?: Sea
   });
   matches.sort((a, b) => b.score - a.score || b.rank - a.rank || b.titled - a.titled
     || a.entry.title.localeCompare(b.entry.title, "en-GB"));
-  // A person named with no strong match opens with Find official help (the safety net). Otherwise, with no worry and
-  // no help word, even a weak match shows its best pages ("how to block youtube shorts"); nothing at all says so.
-  const net = !help.length && person && !strong;
-  const lead = help.length ? help : net ? [EMERGENCY] : [];
-  if (!help.length && !matches.length) return { results: net ? [EMERGENCY] : NOTHING, worry };
-  return { results: [...lead, ...matches.slice(0, RESULT_LIMIT - lead.length).map(({ entry }) => result(entry))], worry };
+  const pages = (room: number) => matches.slice(0, Math.max(0, room)).map(({ entry }) => result(entry));
+
+  // Help first is the default (23 Dec, fifth review). A search is ordinary only when it matches a page through a
+  // distinctive word and has no worry theme, no help word beyond the catch-all ones, no feeling word, and no person but
+  // the asker, their own child or a bare pronoun (see searchSignals). An ordinary search shows its pages; a catch-all
+  // help word ("homework help with ai") puts Find official help second.
+  const ordinary = distinct && !themes.length && !serious.length && !signals.feeling && !signals.other && !signals.aimed;
+  if (ordinary) {
+    const own = help.filter(({ href }) => href !== EMERGENCY.href);
+    const list = [...own, ...pages(RESULT_LIMIT - own.length - 1)];
+    if (help.length > own.length) list.splice(Math.min(1, list.length), 0, EMERGENCY);
+    return { results: list, worry };
+  }
+  // Pure bullying, hacked and scam words keep their guide or the first hour first, Find official help next (22 Dec),
+  // unless a worry theme, a feeling word, a partner or someone acting on the asker shows ("he hacked my phone").
+  const ownFirst = serious.length > 0 && serious.every((group) => OWN_FIRST.has(group.name))
+    && !themes.length && !signals.feeling && !signals.partner && !signals.aimed;
+  if (ownFirst) return { results: [...help, ...pages(RESULT_LIMIT - help.length)], worry };
+  // Anything else opens with Find official help, then the help pages and the best matching pages, and never says
+  // nothing matched. Only an ordinary-looking search that matches nothing at all (no person, feeling or worry) does.
+  const rest = help.filter(({ href }) => href !== EMERGENCY.href);
+  if (!help.length && !matches.length && !worry && !signals.person && !signals.feeling) return { results: NOTHING, worry };
+  return { results: [EMERGENCY, ...rest, ...pages(RESULT_LIMIT - 1 - rest.length)], worry };
 }
 
 /** For the dashboard: a parent's words in, the ranked results out. Pure: nothing is sent or kept. */
