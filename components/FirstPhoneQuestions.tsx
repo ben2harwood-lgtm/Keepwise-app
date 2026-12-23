@@ -121,7 +121,7 @@ export function FirstPhoneQuestionsView({
 }: {
   state: QuestionsState;
   onAction: (action: QuestionsAction) => void;
-  onFinish: (choices: FirstPhoneChoices) => void;
+  onFinish: (choices: FirstPhoneChoices, press?: { detail: number }) => void;
   problem?: string | null;
 }) {
   const { step } = state;
@@ -201,7 +201,7 @@ export function FirstPhoneQuestionsView({
             type="button"
             className="button button-primary"
             disabled={!choices}
-            onClick={() => choices && onFinish(choices)}
+            onClick={(event) => choices && onFinish(choices, event)}
           >
             See my plan
           </button>
@@ -267,5 +267,8 @@ export function FirstPhoneQuestions() {
     router.push("/plan");
   }
 
-  return <FirstPhoneQuestionsView state={state} onAction={act} onFinish={(choices) => { if (!settling.current) finish(choices); }} />;
+  // Only the second press of a double press on the last answer is dropped (it lands on See my plan as the screen
+  // changes). A separate press, however soon, opens the plan.
+  return <FirstPhoneQuestionsView state={state} onAction={act}
+    onFinish={(choices, press) => { if (!(settling.current && (press?.detail ?? 1) > 1)) finish(choices); }} />;
 }
