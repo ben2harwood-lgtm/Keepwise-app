@@ -1,6 +1,5 @@
 "use client";
-import React, { useEffect, useMemo, useState, type ReactNode } from "react";
-import { openProblem } from "../../features/something-happened/open"; // PREVIEW ONLY: never merge
+import React, { useMemo, type ReactNode } from "react";
 import NextLink from "next/link";
 import { sliceReaders } from "../../features/_shell/generated-state";
 import { useMember } from "../../lib/member/browser";
@@ -76,10 +75,8 @@ function SavedGlance({ baseSchema, childCard, problem, updates, search, evening 
   const today = useLocalDay();
   const slices = member.state.version === 2 ? member.state.slices : {};
   const academy = (slices[ACADEMY_SLICE] === undefined ? null : readAcademyProgress(slices[ACADEMY_SLICE])) ?? EMPTY_ACADEMY;
-  const [kept, setKept] = useState<TodaySlots["problem"]>(null); // PREVIEW ONLY: never merge
-  useEffect(() => { setKept(openProblem(today)); }, [today]); // PREVIEW ONLY: never merge (the "Carry on" slot reads this browser's kept problems; Glance shows it only while /library/x/something-happened is served and problem-line is open)
   if (display.view === "map") return <Glance map={display.map} viewer={display.viewer} childCard={childCard} today={today} academy={academy}
-    lessons={member.state.lessons} problem={problem ?? kept} updates={updates} search={search} evening={evening} />; // PREVIEW ONLY: never merge (problem ?? kept)
+    lessons={member.state.lessons} problem={problem} updates={updates} search={search} evening={evening} />;
   return <><section className={`kw-glass ${styles.glance}`} data-household-entry aria-busy={!here.loaded || !member.ready} aria-labelledby="household-entry">
     <h2 id="household-entry">Your household</h2>
     {display.view === "empty" ? <>
