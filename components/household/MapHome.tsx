@@ -348,6 +348,16 @@ function AnswerSelect({ map, person, field, save }: { map: HouseholdMap; person:
 
 type ActionProps = { map: HouseholdMap; action: PlannedAction; today: string; save: Apply };
 
+/** Opens Routines on this page, unfolding it if the page is folded (the hash may not change). */
+function toRoutines(e: React.MouseEvent<HTMLAnchorElement>) {
+  const target = document.getElementById("routines");
+  if (!target) return;
+  e.preventDefault();
+  revealFolds(target);
+  target.focus({ preventScroll: true });
+  target.scrollIntoView({ block: "start" });
+}
+
 function BedtimeRule({ map, action, save }: Omit<ActionProps, "today">) {
   const person = map.people.find(p => p.id === action.people[0])!;
   const { charge } = person;
@@ -374,7 +384,9 @@ function BedtimeRule({ map, action, save }: Omit<ActionProps, "today">) {
     </div>
     {away && away !== "not-decided" && charge && charge !== "not-decided"
       ? <div>Phone away at {time} on school nights, charging in {place}</div>
-      : <div>Phone away on school nights · {time}<br />Overnight charging place · {place}</div>}
+      // With household-wide times (group times) the time is set once, in Routines on this page: while it is unset, the
+      // row's own words link there, so a parent can answer it (flow review, 23 Dec). No new words.
+      : <div>{familyTimes && !away ? <a href="#routines" onClick={toRoutines}>Phone away on school nights</a> : "Phone away on school nights"} · {time}<br />Overnight charging place · {place}</div>}
     <strong>{action.status === "done" ? `Downtime checked on ${formatDay(action.doneOn!)}` : "Downtime still to check"}</strong>
   </div>;
 }
