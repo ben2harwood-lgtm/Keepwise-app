@@ -52,7 +52,7 @@ it("renders every numbered concern, fixed keyboard-operable choices, return link
 it("uses actual registered availability and a usable fallback for every unavailable tool", async () => {
   const unavailable = renderToStaticMarkup(await FamilyWorriesPage());
   expect(unavailable).not.toContain('href="/library/x/');
-  expect(unavailable).toContain("extra practice tool is unavailable");
+  expect(unavailable).not.toContain("extra practice tool is unavailable");
   for (const row of journeys.filter((row) => row.capability)) {
     expect(mocks.capability).toHaveBeenCalledWith(row.capability!.slug, false);
     expect(row.choices.some((choice) => choice.href === "/emergency" || choice.action.length > 0)).toBe(true);
@@ -177,7 +177,8 @@ it("hands each bedtime choice to the sibling's exact scoped agreement route", as
 
 it("makes the primary companion choice deliver eligible practice or accurately named support", async () => {
   const fallback = rowMarkup(renderToStaticMarkup(await FamilyWorriesPage()), 7);
-  expect(fallback).toContain("Official human support (practice unavailable)");
+  expect(fallback).toContain("Official human support");
+  expect(fallback).not.toContain("practice unavailable");
   expect(fallback).not.toContain("Adult fictional companion practice");
   expect(fallback).toContain('href="/emergency"');
   vi.stubEnv("LAUNCH_ALL", "1");
@@ -291,4 +292,21 @@ it("uses distinct existing specialist destinations with the generic official sig
     expect(row).toContain("UK non-emergency: 101");
     expect(row).toContain("ages 13 and over");
   }
+});
+
+it("shows parents no internal or editorial note, and names a practice tool only where its link is shown", async () => {
+  const notes = /editorial|remains? (held|excluded|required)|safeguarding review|before release|unavailable here|practice unavailable|(voice|secrecy) rehearsal|held pile-on/i;
+  const text = (html: string) => html.replace(/<[^>]+>/g, " ");
+  const closed = renderToStaticMarkup(await FamilyWorriesPage());
+  expect(text(closed)).not.toMatch(notes);
+  // Game coins: no "Use the cost lab" while the cost lab has no link here, and the same for the earnings practice.
+  expect(rowMarkup(closed, 11)).not.toContain("cost lab");
+  expect(rowMarkup(closed, 11)).toContain("Write item coins, bundles needed, pounds charged and leftover coins on paper.");
+  expect(rowMarkup(closed, 16)).not.toContain("earnings practice");
+  vi.stubEnv("LAUNCH_ALL", "1");
+  mocks.capability.mockImplementation((slug) => ({ manifest: { slug }, Screen: () => null }));
+  const open = renderToStaticMarkup(await FamilyWorriesPage());
+  expect(text(open)).not.toMatch(notes);
+  expect(rowMarkup(open, 11)).toContain("Use the cost lab for fictional bundles");
+  expect(rowMarkup(open, 11)).toContain('href="/library/x/real-cost-lab"');
 });
