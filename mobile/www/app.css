@@ -329,6 +329,6 @@ details p:last-child { margin-bottom: 0; }
    rule still scroll to the card's title, and the outline marks it. */
 details:target::details-content { content-visibility: visible; display: block; }
 details:target > summary { outline: 3px solid currentColor; outline-offset: -3px; }
-details:target > summary::after { transform: rotate(-45deg); }
+@supports selector(::details-content) { details:target > summary::after { transform: rotate(-45deg); } }
 /* The apps draw behind the status bar, so a jump stops below it. */
 details[id] { scroll-margin-top: calc(8px + env(safe-area-inset-top)); }
