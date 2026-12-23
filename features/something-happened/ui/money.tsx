@@ -8,7 +8,7 @@ import { CHECK_INS, NATIONS, PEOPLE, toggled } from "../logic/shared";
 import {
   APPROVED, CONTACT_WORDS, NATION_WORDS, NEW, NEXT_WORDS, OUTCOME_WORDS, PAYMENT_WORDS, PEOPLE_WORDS, SOURCES, STEP_WORDS, SUPPORT,
 } from "../words";
-import { Call, CheckIns, Choice, ContactForm, DateField, Due, Tick, type Part } from "./parts";
+import { Call, CheckIns, Choice, ContactForm, DateField, Due, P, Tick, type Part } from "./parts";
 import { checkInRow, contactRows, dated, type Plan, type Row } from "./plan";
 import styles from "./path.module.css";
 
@@ -16,19 +16,19 @@ type MoneyPart = Part<PathRecord>;
 
 /** The call button never appears without the lines about a watched screen and a held landline. */
 const callBank = <>
-  <p>{APPROVED.screen}</p>
-  <p className={styles.lead}>{APPROVED.stop}</p>
-  <p className={styles.lead}>{APPROVED.callBank}</p>
+  <P>{APPROVED.screen}</P>
+  <P className={styles.lead}>{APPROVED.stop}</P>
+  <P className={styles.lead}>{APPROVED.callBank}</P>
   <Call number="159" />
-  <p>{APPROVED.landline}</p>
+  <P>{APPROVED.landline}</P>
 </>;
 
 function Bank(part: MoneyPart) {
   return <>
     {part.record.contacts.bank && callBank}
-    <p>{APPROVED.about159}</p>
-    <p>{APPROVED.askBank}</p>
-    <p>{NEW.giftCard}</p>
+    <P>{APPROVED.about159}</P>
+    <P>{APPROVED.askBank}</P>
+    <P>{NEW.giftCard}</P>
     <h4>When you’ve called</h4>
     <ContactForm id="bank" words={CONTACT_WORDS.bank} part={part} />
   </>;
@@ -36,7 +36,7 @@ function Bank(part: MoneyPart) {
 
 function Secure({ record, change }: MoneyPart) {
   return <>
-    <p>Tick each one when it’s done, or if it doesn’t apply.</p>
+    <P>Tick each one when it’s done, or if it doesn’t apply.</P>
     {SECURE.map((id) => <Tick key={id} checked={record.secure.includes(id)}
       onChange={() => change({ secure: toggled(record.secure, id) })}>{APPROVED[id]}</Tick>)}
   </>;
@@ -46,9 +46,9 @@ const KEEP_WORDS = { messages: APPROVED.keepMessages, numbers: APPROVED.keepNumb
 
 function Keep({ record, change }: MoneyPart) {
   return <>
-    <p className={styles.warning}><strong>{APPROVED.image}</strong> Go to the <a href="/emergency">emergency signpost</a> instead.</p>
-    <p>{APPROVED.keepFirst}</p>
-    <p>Keep these yourself, not on this page. Tick each one when it’s done, or if it doesn’t apply.</p>
+    <P className={styles.warning}><strong>{APPROVED.image}</strong> Go to the <a href="/emergency">emergency signpost</a> instead.</P>
+    <P>{APPROVED.keepFirst}</P>
+    <P>Keep these yourself, not on this page. Tick each one when it’s done, or if it doesn’t apply.</P>
     {KEEP.map((id) => <Tick key={id} checked={record.keep.includes(id)}
       onChange={() => change({ keep: toggled(record.keep, id) })}>{KEEP_WORDS[id]}</Tick>)}
   </>;
@@ -57,13 +57,13 @@ function Keep({ record, change }: MoneyPart) {
 function Report(part: MoneyPart) {
   const { record, change } = part;
   return <>
-    <p>{APPROVED.reportWhy}</p>
+    <P>{APPROVED.reportWhy}</P>
     <Choice legend="Where do you live?" options={NATIONS} words={NATION_WORDS} value={record.nation}
       onChange={(nation) => change({ nation })} />
-    {record.nation === "scotland" && <p className={styles.lead}>Call Police Scotland on <a href="tel:101">101</a>.</p>}
-    {record.nation && record.nation !== "scotland" && <p className={styles.lead}>
-      <a href="https://www.reportfraud.police.uk/" target="_blank" rel="noopener noreferrer">Report Fraud</a> online, or call <a href="tel:03001232040">0300 123 2040</a>.
-    </p>}
+    {record.nation === "scotland" && <P className={styles.lead}>Call Police Scotland on 101.</P>}
+    {record.nation && record.nation !== "scotland" && <P className={styles.lead}>
+      <a href="https://www.reportfraud.police.uk/" target="_blank" rel="noopener noreferrer">Report Fraud</a> online, or call 0300 123 2040.
+    </P>}
     {record.nation && <ContactForm id="report" words={CONTACT_WORDS.report} part={part} />}
   </>;
 }
@@ -76,20 +76,20 @@ function Chase(part: MoneyPart) {
   const refused = outcome === "part" || outcome === "refused";
   const complaintDue = complaintDate(record);
   return <>
-    <p>{APPROVED.refund}</p>
-    <p className={styles.warning}>{APPROVED.second}</p>
+    <P>{APPROVED.refund}</P>
+    <P className={styles.warning}>{APPROVED.second}</P>
     <Choice legend="How was the money paid?" options={PAYMENTS} words={PAYMENT_WORDS} value={payment}
       onChange={(next) => change({ payment: next })} />
     {payment === "transfer" && <>
-      <p>{NEW.transfer} {NEW.pause}</p>
-      <p>{NEW.covers}</p>
-      <p>{NEW.deductions}</p>
-      <p>{NEW.thirteen}</p>
+      <P>{NEW.transfer} {NEW.pause}</P>
+      <P>{NEW.covers}</P>
+      <P>{NEW.deductions}</P>
+      <P>{NEW.thirteen}</P>
     </>}
-    {payment === "not-agreed" && <p>{NEW.notAgreed}</p>}
-    {payment === "card" && <><p>{APPROVED.cardPayment}</p><p>{NEW.cardTime}</p></>}
-    {(payment === "other" || payment === "transfer-outside") && <p>{NEW.noFixed}</p>}
-    {payment && !claim && <p>Add the date you called the bank in step 1 to see your dates.</p>}
+    {payment === "not-agreed" && <P>{NEW.notAgreed}</P>}
+    {payment === "card" && <><P>{APPROVED.cardPayment}</P><P>{NEW.cardTime}</P></>}
+    {(payment === "other" || payment === "transfer-outside") && <P>{NEW.noFixed}</P>}
+    {payment && !claim && <P>Add the date you called the bank in step 1 to see your dates.</P>}
     {payment && claim && <>
       <DateField key={`promised-${copy}`} label="If the bank gave you a date, put it here" value={record.promisedOn} min={claim.on}
         onChange={(promisedOn) => change({ promisedOn })} />
@@ -100,13 +100,13 @@ function Chase(part: MoneyPart) {
     </>}
     {refused && <>
       <h4>If you disagree with the bank</h4>
-      <p>{NEW.complaint}</p>
+      <P>{NEW.complaint}</P>
       <ContactForm id="complaint" words={CONTACT_WORDS.complaint} part={part} />
       {contacts.complaint && <>
         <Due label="The bank should reply by" on={complaintDue} context="Answer to your complaint" />
         <DateField key={`final-${copy}`} label="Date on the bank’s final answer, once you have it" value={record.finalOn} min={contacts.complaint.on} max={today}
           onChange={(finalOn) => change({ finalOn })} />
-        <p>{NEW.ombudsman} <a href="https://www.financial-ombudsman.org.uk/" target="_blank" rel="noopener noreferrer">Financial Ombudsman Service</a></p>
+        <P>{NEW.ombudsman} <a href="https://www.financial-ombudsman.org.uk/" target="_blank" rel="noopener noreferrer">Financial Ombudsman Service</a></P>
         <Due label="Ask the ombudsman before" on={ombudsmanDate(record)} context="Ombudsman" />
         <ContactForm id="ombudsman" words={CONTACT_WORDS.ombudsman} part={part} />
       </>}
@@ -126,15 +126,15 @@ const CHECK_IN_WORDS = {
 function After({ record, change, today }: MoneyPart) {
   const { who, nation } = record;
   return <>
-    <p>{APPROVED.tell}</p>
-    <p>{APPROVED.low}</p>
-    <p>{APPROVED.crisis}</p>
+    <P>{APPROVED.tell}</P>
+    <P>{APPROVED.low}</P>
+    <P>{APPROVED.crisis}</P>
     <Choice legend="Who did it happen to?" options={PEOPLE} words={PEOPLE_WORDS} value={who} onChange={(next) => change({ who: next })} />
-    {(who === "child" || who === "adult") && <p className={styles.warning}><strong>{APPROVED.lifeAtRisk}</strong></p>}
+    {(who === "child" || who === "adult") && <P className={styles.warning}><strong>{APPROVED.lifeAtRisk}</strong></P>}
     {who && <CheckIns ids={CHECK_INS} words={CHECK_IN_WORDS[who]} dateFor={(id) => checkInDate(record, id)} ticked={record.checkIns} today={today}
       onToggle={(id) => change({ checkIns: toggled(record.checkIns, id) })} />}
-    {who === "child" && <p>{NEW.childTalk}</p>}
-    {nation && <p>{SUPPORT[nation]}</p>}
+    {who === "child" && <P>{NEW.childTalk}</P>}
+    {nation && <P>{SUPPORT[nation]}</P>}
   </>;
 }
 

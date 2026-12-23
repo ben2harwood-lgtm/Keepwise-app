@@ -26,6 +26,8 @@ export type Plan<R, Step extends string, Id extends string> = Slot<R> & {
   /** Which step holds each contact form, so a half-typed one can be found again. */
   contactSteps: Record<string, Step>;
   done: (record: R, step: Step) => boolean;
+  /** Done by answering questions alone, so it never says the adult marked it. */
+  answered?: (record: R, step: Step) => boolean;
   next: (record: R, today: string) => Next<Id | "finished", Step>;
   nextWords: Record<Id | "finished", Words>;
   /** What to press or read at once, shown in the top card. Its step repeats it once that is done. */

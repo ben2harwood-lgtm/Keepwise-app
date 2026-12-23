@@ -16,6 +16,8 @@ export type PhoneRecord = {
   /** Taken unlocked, or someone may know the passcode. "yes" covers not sure. */
   open: (typeof YES_NO)[number] | null;
   kind: (typeof KINDS)[number] | null;
+  /** Whether a bank card was with it. "yes" covers not sure. */
+  card: (typeof YES_NO)[number] | null;
   contacts: Partial<Record<PhoneContact, Contact>>;
   accounts: (typeof ACCOUNTS)[number][];
   insured: (typeof YES_NO)[number] | null;
@@ -24,14 +26,14 @@ export type PhoneRecord = {
 };
 
 export const emptyPhone: PhoneRecord = {
-  startedOn: null, who: null, locked: false, open: null, kind: null, contacts: {}, accounts: [], insured: null, found: false, checkIns: [],
+  startedOn: null, who: null, locked: false, open: null, kind: null, card: null, contacts: {}, accounts: [], insured: null, found: false, checkIns: [],
 };
 
 export const changedPhone = (record: PhoneRecord, next: Partial<PhoneRecord>): PhoneRecord => ({ ...record, ...next });
 
 export function parsePhone(value: unknown): PhoneRecord | null {
   return readRecord<PhoneRecord>(value, {
-    startedOn: nullable(validDay), who: nullable(oneOf(PEOPLE)), locked: boolean, open: nullable(oneOf(YES_NO)), kind: nullable(oneOf(KINDS)),
+    startedOn: nullable(validDay), who: nullable(oneOf(PEOPLE)), locked: boolean, open: nullable(oneOf(YES_NO)), kind: nullable(oneOf(KINDS)), card: nullable(oneOf(YES_NO)),
     contacts: (contacts) => readRecord<PhoneRecord["contacts"]>(contacts, {
       network: validContact, bank: validContact, police: validContact, insurer: validContact,
     }, CONTACTS) !== null,
@@ -43,20 +45,24 @@ export function parsePhone(value: unknown): PhoneRecord | null {
 export const PHONE_STEPS = ["lock", "money", "accounts", "report", "after"] as const;
 export type PhoneStep = (typeof PHONE_STEPS)[number];
 export type PhoneNextId =
-  | "lock" | "network" | "open" | "bank" | "accounts" | "police" | "insured" | "insurer" | "check-in" | "finished";
+  | "lock" | "network" | "open" | "card" | "bank" | "accounts" | "police" | "insured" | "insurer" | "check-in" | "finished";
 export type PhoneNext = Next<PhoneNextId, PhoneStep>;
 
 /** Someone may be able to get in, or it was stolen. Police advice is to call the bank after any theft, locked or not. */
 export const bankFirst = (record: PhoneRecord) => record.open === "yes" || record.kind === "stolen";
+/** A card that was with it needs the call too, even if nobody can get into the phone. */
+export const callsBank = (record: PhoneRecord) => bankFirst(record) || record.card === "yes";
 
 export function nextPhone(record: PhoneRecord, today: string): PhoneNext {
   const { contacts } = record;
   const at = (id: PhoneNextId, step: PhoneStep, on: string | null = null): PhoneNext => ({ id, step, on });
-  if (record.found && !bankFirst(record)) return at("finished", "after");
+  // A phone that comes back may come back without the card.
+  if (record.found && !bankFirst(record) && (!callsBank(record) || contacts.bank)) return at("finished", "after");
   // Locking is quick and also stops the phone being used to pay. If someone may be inside it, the bank comes before the network's queue.
   if (!record.locked && !record.found) return at("lock", "lock");
-  if (bankFirst(record) && !contacts.bank) return at("bank", "money");
+  if (callsBank(record) && !contacts.bank) return at("bank", "money");
   if ((record.kind === null || record.open === null) && !record.found) return at("open", "money");
+  if (!bankFirst(record) && record.card === null && !contacts.bank) return at("card", "money");
   if (!contacts.network && !record.found) return at("network", "lock");
   if (record.accounts.length < ACCOUNTS.length) return at("accounts", "accounts");
   // It may have been used while it was gone, so a phone that comes back still needs the two steps above.
@@ -72,11 +78,16 @@ export function phoneDone(record: PhoneRecord, step: PhoneStep): boolean {
   const { contacts } = record;
   switch (step) {
     case "lock": return record.locked && contacts.network !== undefined;
-    case "money": return contacts.bank !== undefined || (record.open === "no" && record.kind === "lost");
+    case "money": return contacts.bank !== undefined || (record.open === "no" && record.kind === "lost" && record.card === "no");
     case "accounts": return record.accounts.length === ACCOUNTS.length;
     case "report": return (record.kind === "lost" || (record.kind === "stolen" && contacts.police !== undefined))
       && (record.insured === "no" || (record.insured === "yes" && contacts.insurer !== undefined));
-    case "after": return (record.found && (!bankFirst(record) || (phoneDone(record, "money") && phoneDone(record, "accounts"))))
+    case "after": return (record.found && (!callsBank(record) || (!bankFirst(record) && contacts.bank !== undefined) || (phoneDone(record, "money") && phoneDone(record, "accounts"))))
       || LOOK_BACK.every((id) => record.checkIns.includes(id));
   }
+}
+
+/** Lost, locked and no card with it, or lost and not insured. */
+export function phoneAnswered({ contacts }: PhoneRecord, step: PhoneStep): boolean {
+  return (step === "money" && !contacts.bank) || (step === "report" && !contacts.police && !contacts.insurer);
 }

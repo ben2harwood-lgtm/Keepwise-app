@@ -112,3 +112,6 @@ export function pictureDone(record: PictureRecord, step: PictureStep): boolean {
     case "after": return record.checkIns.length === CHECK_INS.length;
   }
 }
+
+export const pictureAnswered = (record: PictureRecord, step: PictureStep) =>
+  (step === "what" && !record.contacts.police) || (step === "school" && record.school === "no");

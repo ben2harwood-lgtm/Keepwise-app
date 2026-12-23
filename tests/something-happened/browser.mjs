@@ -186,7 +186,7 @@ await Promise.all([
     await p.getByLabel("Yes, or I'm not sure").first().check();
     ok('the police come first', await p.locator('#next-bullying').innerText() === 'Tell the police');
     await shot('bullying-2');
-    ok('the number is in the step too', await p.locator('#bullying-crime a[href="tel:101"]').isVisible());
+    ok('the number is in the step too', await p.locator('#bullying-crime a.button[href="tel:101"]').isVisible());
     await p.getByLabel('No, none of these').check();
     await step(/Keep what you'll need/);
     ok('the image warning is the first thing in the step', (await p.locator('#bullying-keep').innerText()).startsWith('Never screenshot, save or forward a nude'));
@@ -207,6 +207,13 @@ await Promise.all([
     ok('names who comes next in Wales', (await p.locator('#bullying-school').innerText()).includes('ask your local council'));
     await shot('bullying-5b');
     await step(/Look after your child/);
+    const home = p.locator('#bullying-after').getByRole('group', { name: 'Where do you live?' });
+    ok('bullying: starts from where the school is', await home.getByLabel('Wales').isChecked());
+    await home.getByLabel('Northern Ireland').check();
+    ok('bullying: another nation changes the helpline', (await p.locator('#bullying-after').innerText()).includes('Parentline NI'));
+    await home.getByLabel('Scotland').check();
+    ok('bullying: a wrong nation can be put right', (await p.locator('#bullying-after').innerText()).includes('Children First') && !(await p.locator('#bullying-after').innerText()).includes('Parentline NI'));
+    ok('bullying: and leaves the school where it is', await p.locator('#bullying-school').getByLabel('Wales').isChecked());
     await shot('bullying-6');
     ok('no sideways scroll in bullying', !(await wide()));
     ok('nothing about bullying kept yet', await keys() === '');
@@ -316,6 +323,15 @@ await Promise.all([
     await shot('phone-1');
     ok('phone: asks if anyone could get in', await p.locator('#next-phone').innerText() === 'Could someone use it?');
     await step(/Protect your money/);
+    const money = p.locator('#phone-money'), stepTwo = p.getByRole('button', { name: /Protect your money/ });
+    await pick('#phone-money', 'Lost, as far as I know');
+    await pick('#phone-money', /No, it was locked/);
+    ok('phone: answering never marks the money step complete', !/by you/.test(await stepTwo.innerText()) && await p.locator('#next-phone').innerText() === 'Was a bank card with it?');
+    await shot('phone-2-card');
+    await money.getByRole('group', { name: 'Was a bank card with it?' }).getByLabel("Yes, or I'm not sure").check();
+    ok('phone: a card with it means calling the bank', await p.locator('#next-phone').innerText() === 'Call the bank' && await money.getByRole('button', { name: "I've called the bank" }).isVisible());
+    await money.getByRole('group', { name: 'Was a bank card with it?' }).getByLabel('No', { exact: true }).check();
+    ok('phone: says it was answered, not marked', (await stepTwo.innerText()).includes('Answered by you') && await p.locator('#next-phone').innerText() === 'Call the mobile network');
     await pick('#phone-money', 'Stolen');
     ok('phone: the bank comes next', await p.locator('#next-phone').innerText() === 'Call the bank');
     await shot('phone-2');

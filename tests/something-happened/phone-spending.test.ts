@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { emptyPhone, nextPhone, parsePhone, phoneDone, type PhoneRecord } from "../../features/something-happened/logic/phone";
+import { emptyPhone, nextPhone, parsePhone, phoneAnswered, phoneDone, type PhoneRecord } from "../../features/something-happened/logic/phone";
 import {
   answerDate, changedSpending, emptySpending, nextSpending, parseSpending, spendingDone, type SpendingRecord,
 } from "../../features/something-happened/logic/spending";
@@ -10,14 +10,34 @@ const today = "2027-01-11";
 describe("a lost or stolen phone", () => {
   const id = (record: PhoneRecord, day = today) => nextPhone(record, day).id;
   const safe: PhoneRecord = {
-    ...emptyPhone, startedOn: today, locked: true, open: "no", kind: "lost", contacts: { network: on(today) }, accounts: ["email", "device", "banking", "messages"],
+    ...emptyPhone, startedOn: today, locked: true, open: "no", kind: "lost", card: "no", contacts: { network: on(today) }, accounts: ["email", "device", "banking", "messages"],
     insured: "no",
   };
   it("locks it, asks if anyone could get in, then calls the network", () => {
     expect(id(emptyPhone)).toBe("lock");
     expect(id({ ...emptyPhone, locked: true })).toBe("open");
     expect(id({ ...emptyPhone, locked: true, open: "no" })).toBe("open");
-    expect(id({ ...emptyPhone, locked: true, open: "no", kind: "lost" })).toBe("network");
+    expect(id({ ...emptyPhone, locked: true, open: "no", kind: "lost" })).toBe("card");
+    expect(id({ ...emptyPhone, locked: true, open: "no", kind: "lost", card: "no" })).toBe("network");
+  });
+  it("never finishes the money step until it knows about a bank card, and calls the bank if there was one", () => {
+    expect(phoneDone({ ...safe, card: null }, "money")).toBe(false);
+    expect(id({ ...safe, card: null })).toBe("card");
+    expect(id({ ...safe, card: "yes" })).toBe("bank");
+    expect(phoneDone({ ...safe, card: "yes" }, "money")).toBe(false);
+    const called: PhoneRecord = { ...safe, card: "yes", contacts: { ...safe.contacts, bank: on(today) } };
+    expect(phoneDone(called, "money") && !phoneAnswered(called, "money")).toBe(true);
+    // Answers alone finish it, so the page doesn't say the adult marked it.
+    expect(phoneDone(safe, "money") && phoneAnswered(safe, "money")).toBe(true);
+    // The phone coming back doesn't mean the card did.
+    const back: PhoneRecord = { ...safe, card: "yes", found: true };
+    expect(id(back)).toBe("bank");
+    expect(phoneDone(back, "after")).toBe(false);
+    expect(id({ ...called, found: true })).toBe("finished");
+    expect(phoneDone({ ...called, found: true }, "after")).toBe(true);
+    expect(id({ ...called, card: null, accounts: [] })).toBe("accounts");
+    // A lost, locked phone that comes back needs nothing more, as before.
+    expect(id({ ...safe, card: null, found: true })).toBe("finished");
   });
   it("puts the bank first as soon as someone could be inside the phone", () => {
     expect(id({ ...emptyPhone, open: "yes" })).toBe("lock");

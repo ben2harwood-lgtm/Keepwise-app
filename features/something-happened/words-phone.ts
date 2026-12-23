@@ -21,7 +21,7 @@ export const PHONE = {
   bankFirst: "Was it stolen or unlocked, or could someone know the passcode? Do step 2 first, then come back.",
   bankToo: "If a bank card was with it, call the bank even if the phone was locked.",
   codes: "If a site sends a code to the lost phone, choose another way to sign in, or wait for the new SIM.",
-  bank: "Ask the bank to freeze the cards on the phone, and to check for payments you don't recognise.",
+  bank: "Ask the bank to freeze the cards on the phone and any card that was with it, and to check for payments you don't recognise.",
   found: "Apple never contacts you to say your phone has been found. A message or call that says so, or asks for your passcode, is a scam.",
   child: "Is it a child's phone? Tell them it isn't their fault. If someone took it, ask whether they were hurt or threatened, and tell the police that too.",
   backAgain: "If someone else had it, still call the bank and change your passwords. Tell the network, the police if you reported it, and your insurer if you made a claim. Keep the new passwords.",
@@ -30,6 +30,7 @@ export const PHONE = {
 } as const;
 
 export const OPEN_WORDS = { yes: "Yes, or I'm not sure", no: "No, it was locked and nobody knows the passcode" } as const;
+export const CARD_WORDS = { yes: "Yes, or I'm not sure", no: "No" } as const;
 export const KIND_WORDS = { lost: "Lost, as far as I know", stolen: "Stolen" } as const;
 export const ACCOUNT_TICKS: Record<PhoneRecord["accounts"][number], string> = {
   email: "Change the email password first, because email can reset everything else.",
@@ -52,6 +53,7 @@ export const PHONE_NEXT: Record<PhoneNextId, { title: string; text: string }> = 
   lock: { title: "Lock the phone", text: "Do it from another device. If it doesn't work after a few minutes, tick it and carry on." },
   network: { title: "Call the mobile network", text: "Find the number on its website or a bill." },
   open: { title: "Could someone use it?", text: "Two quick questions in step 2, so we know who to call." },
+  card: { title: "Was a bank card with it?", text: "Answer in step 2. If it was, call the bank even if the phone was locked." },
   bank: { title: "Call the bank", text: "Do this now, before any other call." },
   accounts: { title: "Protect your accounts", text: "Start with email." },
   police: { title: "Tell the police", text: "You may need the crime reference number for insurance." },

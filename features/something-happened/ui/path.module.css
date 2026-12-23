@@ -10,6 +10,8 @@
 
 .path p { margin: 0; }
 .path a:not(:global(.button)) { color: var(--kw-color-link); }
+/* The padding makes a number easier to tap without moving the lines around it. */
+.path a.tel:not(:global(.button)) { padding-block: 0.3em; color: inherit; font-weight: 700; text-decoration: underline; white-space: nowrap; }
 
 /* The shared calendar button hides its context with a class the site never defines. */
 .path :global(.sr-only) {
