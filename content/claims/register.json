@@ -48444,6 +48444,230 @@
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",
       "withdrawWhen": "The purchase, renewal, gift or email behaviour it describes changes."
+    },
+    {
+      "id": "CLM-415-002",
+      "wording": "Does the data protection law stop me taking photographs of my children at school?",
+      "sources": [
+        "lib/member/sources.ts"
+      ],
+      "surfaces": [
+        "/library/courses/privacy-photos-and-digital-footprints"
+      ],
+      "kind": "boundary",
+      "evidence": "Title of the source at https://ico.org.uk/for-the-public/schools/photos/, checked on 23 December 2026.",
+      "scope": "Source link under a member course. It names the page and claims nothing more.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The page changes its title, moves or is withdrawn."
+    },
+    {
+      "id": "CLM-415-003",
+      "wording": "Mobile phones: guidance for Scotland’s schools - updated 2026",
+      "sources": [
+        "lib/member/sources.ts"
+      ],
+      "surfaces": [
+        "/library/courses/starting-secondary-school"
+      ],
+      "kind": "boundary",
+      "evidence": "Title of the source at https://www.gov.scot/publications/guidance-mobile-phones-scotlands-schools-update-2026/, checked on 23 December 2026.",
+      "scope": "Source link under a member course. It names the page and claims nothing more.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The page changes its title, moves or is withdrawn."
+    },
+    {
+      "id": "CLM-415-004",
+      "wording": "Developing a mobile phone policy: draft guidance for schools",
+      "sources": [
+        "lib/member/sources.ts"
+      ],
+      "surfaces": [
+        "/library/courses/starting-secondary-school"
+      ],
+      "kind": "boundary",
+      "evidence": "Title of the source at https://www.gov.wales/developing-mobile-phone-policy-draft-guidance-schools, checked on 23 December 2026.",
+      "scope": "Source link under a member course. It names the page and claims nothing more.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The page changes its title, moves or is withdrawn."
+    },
+    {
+      "id": "CLM-415-005",
+      "wording": "Circular 2026/16 - Guidance on the use of mobile phones in schools and EOTAS centres in Northern Ireland",
+      "sources": [
+        "lib/member/sources.ts"
+      ],
+      "surfaces": [
+        "/library/courses/starting-secondary-school"
+      ],
+      "kind": "boundary",
+      "evidence": "Title of the source at https://www.education-ni.gov.uk/publications/circular-202616-guidance-use-mobile-phones-schools-and-eotas-centres-northern-ireland, checked on 23 December 2026.",
+      "scope": "Source link under a member course. It names the page and claims nothing more.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The page changes its title, moves or is withdrawn."
+    },
+    {
+      "id": "CLM-415-006",
+      "wording": "Moving to secondary school: Tips for navigating online risk and harm",
+      "sources": [
+        "lib/member/sources.ts"
+      ],
+      "surfaces": [
+        "/library/courses/starting-secondary-school"
+      ],
+      "kind": "boundary",
+      "evidence": "Title of the source at https://www.internetmatters.org/wp-content/uploads/2026/08/Back-to-school-parent-guide-year-6-transition-simplified.pdf, checked on 23 December 2026.",
+      "scope": "Source link under a member course. It names the page and claims nothing more.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The page changes its title, moves or is withdrawn."
+    },
+    {
+      "id": "CLM-415-007",
+      "wording": "A family guide to talking about screen time",
+      "sources": [
+        "lib/member/sources.ts"
+      ],
+      "surfaces": [
+        "/library/courses/screen-routines"
+      ],
+      "kind": "boundary",
+      "evidence": "Title of the source at https://hwb.gov.wales/keeping-safe-online/resources/a-family-guide-to-talking-about-screen-time, checked on 23 December 2026.",
+      "scope": "Source link under a member course. It names the page and claims nothing more.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The page changes its title, moves or is withdrawn."
+    },
+    {
+      "id": "CLM-415-008",
+      "wording": "Association Between Portable Screen-Based Media Device Access or Use and Sleep Outcomes: A Systematic Review and Meta-analysis",
+      "sources": [
+        "lib/member/sources.ts"
+      ],
+      "surfaces": [
+        "/library/courses/screen-routines"
+      ],
+      "kind": "boundary",
+      "evidence": "Title of the source at https://pmc.ncbi.nlm.nih.gov/articles/PMC5380441/, checked on 23 December 2026.",
+      "scope": "Source link under a member course. It names the page and claims nothing more.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The page changes its title, moves or is withdrawn."
+    },
+    {
+      "id": "CLM-415-009",
+      "wording": "Social media safety for children: what parents can do now",
+      "sources": [
+        "lib/member/sources.ts"
+      ],
+      "surfaces": [
+        "/library/courses/social-media-and-online-pressure"
+      ],
+      "kind": "boundary",
+      "evidence": "Title of the source at https://www.internetmatters.org/resources/helping-your-child-use-social-media-safely/, checked on 23 December 2026. It is the browser title; the page's own heading differs.",
+      "scope": "Source link under a member course. It names the page and claims nothing more.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The page changes its title, moves or is withdrawn."
+    },
+    {
+      "id": "CLM-415-010",
+      "wording": "Artificial Intimacy: Understanding the emergence of AI companions in the digital age",
+      "sources": [
+        "lib/member/sources.ts"
+      ],
+      "surfaces": [
+        "/library/courses/ai-companions"
+      ],
+      "kind": "boundary",
+      "evidence": "Title of the source at https://www.ofcom.org.uk/siteassets/resources/documents/research-and-data/data/open-data/online-safety/artificial-intimacy-discussion-paper.pdf, checked on 23 December 2026.",
+      "scope": "Source link under a member course. It names the page and claims nothing more.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The page changes its title, moves or is withdrawn."
+    },
+    {
+      "id": "CLM-415-011",
+      "wording": "CEOP Education, written for ages 11 to 18",
+      "sources": [
+        "lib/member/sources.ts"
+      ],
+      "surfaces": [
+        "/library/courses/ai-companions"
+      ],
+      "kind": "boundary",
+      "evidence": "Our own description of the publisher of https://www.ceopeducation.co.uk/11_18/lets-talk-about/relationships/ai-companion-apps/. The page sits in the site's 11 to 18 section.",
+      "scope": "Source link under a member course. It names the page and claims nothing more.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The page changes its title, moves or is withdrawn."
+    },
+    {
+      "id": "CLM-415-012",
+      "wording": "A family guide to talking about misinformation and deepfakes",
+      "sources": [
+        "lib/member/sources.ts"
+      ],
+      "surfaces": [
+        "/library/courses/scams-deepfakes-and-persuasive-content"
+      ],
+      "kind": "boundary",
+      "evidence": "Title of the source at https://hwb.gov.wales/keeping-safe-online/resources/a-family-guide-to-talking-about-misinformation-and-deepfakes, checked on 23 December 2026.",
+      "scope": "Source link under a member course. It names the page and claims nothing more.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The page changes its title, moves or is withdrawn."
+    },
+    {
+      "id": "CLM-415-013",
+      "wording": "Supporting children at different ages with their use of technology",
+      "sources": [
+        "lib/member/sources.ts"
+      ],
+      "surfaces": [
+        "/library/courses/more-independence-less-guesswork"
+      ],
+      "kind": "boundary",
+      "evidence": "Title of the source at https://www.nspcc.org.uk/keeping-children-safe/online-safety/access-to-technology-for-different-ages/, checked on 23 December 2026.",
+      "scope": "Source link under a member course. It names the page and claims nothing more.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The page changes its title, moves or is withdrawn."
+    },
+    {
+      "id": "CLM-415-014",
+      "wording": "How Google Accounts work when children turn 13 (or the applicable age in your country)",
+      "sources": [
+        "lib/member/sources.ts"
+      ],
+      "surfaces": [
+        "/library/courses/more-independence-less-guesswork"
+      ],
+      "kind": "boundary",
+      "evidence": "Title of the source at https://support.google.com/families/answer/7106787, checked on 23 December 2026.",
+      "scope": "Source link under a member course. It names the page and claims nothing more.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The page changes its title, moves or is withdrawn."
+    },
+    {
+      "id": "CLM-415-015",
+      "wording": "Families and screen time: Current advice and emerging research",
+      "sources": [
+        "lib/member/sources.ts"
+      ],
+      "surfaces": [
+        "/library/courses/getting-more-from-technology"
+      ],
+      "kind": "boundary",
+      "evidence": "Title of the source at https://eprints.lse.ac.uk/66927/1/Policy%20Brief%2017-%20Families%20%20Screen%20Time.pdf, checked on 23 December 2026.",
+      "scope": "Source link under a member course. It names the page and claims nothing more.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The page changes its title, moves or is withdrawn."
     }
   ]
 }
