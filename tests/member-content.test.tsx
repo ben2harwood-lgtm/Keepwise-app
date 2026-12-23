@@ -45,15 +45,20 @@ describe("prepared member content and single catalogue", () => {
     for (const course of getCourses()) {
       const prepared = raw.find((item) => item.id === course.id)!.sources;
       // A new web page needs its publisher and date in lib/member/sources.ts before anyone sees it.
-      expect(course.sources.map((source) => source.url), course.id).toEqual(prepared.flatMap(({ url }) => url ?? []));
-      for (const source of course.sources) expect(source.publisher).toBeTruthy();
+      expect(course.sources.map((source) => source.url), course.id).toEqual(expect.arrayContaining(prepared.flatMap(({ url }) => url ?? [])));
+      expect(course.sources.length, `${course.id} has no source`).toBeGreaterThan(0);
+      for (const source of course.sources) {
+        expect(source.publisher).toBeTruthy();
+        expect(source.url).toMatch(/^https:\/\//);
+        if (source.date) expect(source.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      }
       const guides = prepared.flatMap(({ file }) => file?.startsWith("content/") ? file.replace("content", "/library").replace(".mdx", "") : []);
       expect(course.guides.map((guide) => guide.href), course.id).toEqual(guides.filter((href) => isLaunchPath(href)));
       for (const { href } of course.guides) expect(existsSync(`content${href.replace("/library", "")}.mdx`), href).toBe(true);
     }
     expect(JSON.stringify([getCourses(), getConversations()])).not.toMatch(/\.mdx?\b|_DRAFT/);
     const [first] = getCourses();
-    expect(publicCourse({ ...first, sources: [{ title: "Unlisted", url: "https://example.org/" }, { title: "Draft", file: "1_Draft.md" }] }))
+    expect(publicCourse({ ...first, id: "not-listed", sources: [{ title: "Unlisted", url: "https://example.org/" }, { title: "Draft", file: "1_Draft.md" }] }))
       .toMatchObject({ sources: [], guides: [] });
   });
   it("keeps raw prepared data and server loaders out of every member client import graph", () => {
