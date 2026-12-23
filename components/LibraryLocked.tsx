@@ -57,10 +57,10 @@ export async function LibraryLocked({ returned = false }: { returned?: boolean }
 export function LibraryLockedView({ email, sales, returned = false, standing = "none", state, payment, endsAt = null, record = null }:
   Partial<StandingDetails> & { email: string | null; sales: boolean; returned?: boolean; endsAt?: string | null; record?: string | null }) {
   // Back from the payment page, but nothing shows a payment on this account: say so, and don't offer a second one straight away.
-  // Each new line stays off the page until it is signed off. Until then, a return while sales are open keeps the earlier
+  // These four lines go on together or not at all. Until they are signed off, a return while sales are open keeps the earlier
   // message, which also warns against paying again. While they are closed, nobody can have just paid.
   const back = Boolean(email) && standing === "none" && returned;
-  const signedOff = ["CLM-400-007", "CLM-400-008", "CLM-400-009"].every(id => claimSignedOff(id));
+  const signedOff = ["CLM-400-003", "CLM-400-007", "CLM-400-008", "CLM-400-009"].every(id => claimSignedOff(id));
   const unproved = back && signedOff;
   const shown: Standing = !email ? "none" : back && !signedOff && sales ? "confirming" : standing;
   const paying = shown === "confirming" || shown === "pending" || shown === "waiting";
@@ -71,7 +71,7 @@ export function LibraryLockedView({ email, sales, returned = false, standing = "
         <div className="container narrow">
           <p className="eyebrow">{paying || unproved ? "Your membership" : "Members only"}</p>
           <h1 className="page-title">{shown === "waiting" && claimSignedOff("CLM-400-004") ? "We are confirming your membership."
-            : paying && shown !== "waiting" && claimSignedOff("CLM-400-003") ? "We are confirming your payment." : unproved ? "We haven’t confirmed a payment for this account." : "This is part of the household membership."}</h1>
+            : paying && shown !== "waiting" && signedOff ? "We are confirming your payment." : unproved ? "We haven’t confirmed a payment for this account." : "This is part of the household membership."}</h1>
           {shown === "none" && !unproved && sales && <p className="page-lede">{offer.whatItIs}</p>}
           {!email ? (
             <p>Already a member? <Link prefetch={false} href="/sign-in?next=/library">Sign in with your email</Link>.</p>
