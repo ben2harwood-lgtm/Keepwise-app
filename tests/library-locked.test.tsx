@@ -3,6 +3,8 @@ import { describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 
 vi.mock("../lib/access", () => ({ getCurrentUser: vi.fn(async () => null) }));
+const signed = vi.hoisted(() => ({ yes: true }));
+vi.mock("../lib/trust/claims", async original => ({ ...await original<typeof import("../lib/trust/claims")>(), claimSignedOff: () => signed.yes }));
 import { LibraryLockedView } from "../components/LibraryLocked";
 import { salesShown } from "../lib/release";
 import { offer } from "../lib/offer";

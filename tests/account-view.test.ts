@@ -35,6 +35,7 @@ import PlanPage from "../app/plan/page";
 import PricingPage from "../app/pricing/page";
 import LibraryHubPage from "../app/library/page";
 import { confirmationFor, DEFAULT_WINDOWS } from "../lib/notices/job";
+import { claimSignedOff } from "../lib/trust/claims";
 import AccountPage from "../app/account/page";
 import ReceiptPage from "../app/account/receipt/page";
 
@@ -1018,6 +1019,13 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     expect(html).not.toContain("Nothing more is charged.");
     expect(html).not.toContain("It renews on");
     expect(html).not.toContain("each yearly renewal");
+  });
+  it("a refund link for an earlier membership shows only signed-off words", async () => {
+    const html = renderToStaticMarkup(await AccountPage({ searchParams: Promise.resolve({ result: "past-refund" }) }));
+    const line = "We have requested your refund. Refunds usually take";
+    // Until the register has Ben's approval, the general line stands in for the new one.
+    expect(html.includes(line)).toBe(claimSignedOff("CLM-400-006"));
+    expect(html.includes("We could not confirm this yet")).toBe(!claimSignedOff("CLM-400-006"));
   });
   it("does not confirm an end just because the URL says so", async () => {
     vi.mocked(memberSubscription).mockResolvedValueOnce(sub());
