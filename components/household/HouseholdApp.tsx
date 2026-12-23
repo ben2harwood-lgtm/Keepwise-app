@@ -11,6 +11,7 @@ import { useMember } from "../../lib/member/browser";
 import type { MemberSchema } from "../../lib/member/types";
 import { OUTSIDE_VIEWER, SLICE, isPersonId, type HouseholdMap, type Person, type PersonId } from "../../lib/household/state";
 import { RELATIONS } from "../../lib/household/catalogue";
+import { saveTicks } from "../../lib/household/check-in-ticks";
 import { storeHousehold } from "../../lib/household/store";
 import { markClearedHere, recheckSharing, retryLeave, setViewer, sharingHint, stopSharing, type StopResult } from "../../lib/sync/client";
 import { useSharingHere } from "../../lib/sync/viewer";
@@ -62,6 +63,9 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, 
     try { await setViewer(value === "maker" ? null : value === "outside" ? OUTSIDE_VIEWER : value); setChoosing(null); }
     catch { setChoosing("That couldn’t be saved. Reload and try again, or choose on the Sharing page."); }
   }
+  // Check-in ticks go with the map, however it was removed (here, "Clear everything" below, or the Sharing page).
+  const noMap = member.ready && !member.readError && !(member.state.version === 2 && member.state.slices[SLICE] !== undefined);
+  useEffect(() => { if (noMap) saveTicks(null); }, [noMap]);
   const [cleared, setCleared] = useState<string | null>(null);
   // A browser that stopped sharing but couldn't tell the household (offline): its id, to try again.
   const [unlisted, setUnlisted] = useState<string | null>(null);
