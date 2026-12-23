@@ -14,7 +14,6 @@ import { HouseholdApp } from "../../components/household/HouseholdApp";
 import { HouseholdPageBody } from "../../components/household/HouseholdPageBody";
 import { MapHome } from "../../components/household/MapHome";
 import { ViewerProvider } from "../../components/household/viewer";
-import { RecheckView, type RecheckViewProps } from "../../components/recheck/YearlyRecheckCard";
 import { MemberHousehold } from "../../components/MemberHousehold";
 import { sliceReaders } from "../../features/_shell/generated-state";
 import { apps, pairings, steps } from "../../lib/first-phone/facts";
@@ -56,8 +55,6 @@ const schema = { ...getMemberSchema(), sliceReaders };
 const stateFor = (map: HouseholdMap | null) => ({ state: { ...emptyMember(), version: 2 as const, slices: map ? storeHousehold({}, map) : {} },
   ready: true, readError: false, message: "", update: vi.fn() });
 const noop = () => {};
-const recheck = (over: Partial<RecheckViewProps>) => <RecheckView map={homes.family} record={null} today="2028-01-15" changed={[]} email={null}
-  emailOn={false} pending={false} note="" emailNote="" actions={{ done: noop, stop: noop, resume: noop, toggleEmail: noop, saveEmail: noop }} {...over} />;
 
 /** /library/courses for a member whose household has a child with a phone. */
 async function coursesPage() {
@@ -83,16 +80,14 @@ async function memberPages(groups: string) {
     const hub = await Hub({});
     out.push(renderToStaticMarkup(await (hub.type as (p: unknown) => Promise<React.ReactElement>)(hub.props)));
     out.push(renderToStaticMarkup(await Household()));
-    out.push(renderToStaticMarkup(<HouseholdPageBody baseSchema={schema} syncOn={false} syncPaused={false} corrections={false} childCard
-      recheck={null} facts={{ apps, pairings, steps }} courses={[]} tools={[]} />));
+    out.push(renderToStaticMarkup(<HouseholdPageBody baseSchema={schema} site="off" corrections={false} childCard
+      facts={{ apps, pairings, steps }} courses={[]} tools={[]} />));
     out.push(renderToStaticMarkup(<HouseholdApp baseSchema={schema} childCard />));
     out.push(renderToStaticMarkup(<MemberHousehold schema={schema} facts={{ apps, pairings, steps }} courses={[]} tools={[]} />));
     if (map) for (const justMade of [true, false]) out.push(renderToStaticMarkup(<ViewerProvider viewer={null}>
       <MapHome map={map} today={day} justMade={justMade} save={() => true} clear={noop} /></ViewerProvider>));
   }
-  // The yearly re-check shows on the page only once its own data loads (yearlyRecheckData; Household() above covers
-  // that). With household-page open, render it folded, due and not yet due, to show its new hint.
-  if (groups.split(",").includes("household-page")) for (const today of ["2028-01-15", day]) out.push(renderToStaticMarkup(recheck({ today, folded: true })));
+  // The separate yearly re-check card is gone (PR 416, one date): the family check-in carries it.
   out.push(renderToStaticMarkup(<Layout><p>Page</p></Layout>));
   // The top of Learn (the next lesson card, the programmes link) and the member frame every library page shares.
   out.push(await coursesPage());
