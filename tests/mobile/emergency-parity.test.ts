@@ -33,7 +33,7 @@ for (const article of articles) {
         "If anyone is in immediate danger or someone is threatening violence, call 999 now.",
         "If anyone is in immediate danger, call 999 now. If someone is threatening violence, call 999 now.",
       );
-      expect(card.querySelectorAll('a[href^="tel:"]').map(text)).toEqual(["999", "999", "101"]);
+      expect(card.querySelectorAll('a[href^="tel:"]').map(text)).toEqual(["999", "999", "999", "116 123", "101", "0800 1111", "0345 6000 459"]);
     }
     if (title === "A scam, fraud, or money lost") {
       // Disconnect, then the bank (money sent or received), then the fraud report.

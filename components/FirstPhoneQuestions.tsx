@@ -2,7 +2,8 @@
 
 import { useRouter } from "next/navigation";
 import { readAnswers, setAnswers } from "../lib/first-phone/browser";
-import React, { useEffect, useReducer, useRef } from "react";
+import React, { useEffect, useReducer, useRef, useState } from "react";
+import { OFFLINE_QUESTIONS } from "./OfflineNote";
 import {
   AGE_BANDS,
   AGE_BAND_LABELS,
@@ -238,14 +239,22 @@ export function FirstPhoneQuestions() {
     document.getElementById("fp-question")?.focus();
   }, [state.step]);
 
+  const [problem, setProblem] = useState<string | null>(null);
+
   function finish(choices: FirstPhoneChoices) {
     try {
       setAnswers(choices);
     } catch {
       // The answers are still available in memory when storage is blocked.
     }
+    // /plan needs a connection to open; offline, stay here rather than land on the browser's error page.
+    if (typeof navigator !== "undefined" && navigator.onLine === false) {
+      setProblem(OFFLINE_QUESTIONS);
+      return;
+    }
+    setProblem(null);
     router.push("/plan");
   }
 
-  return <FirstPhoneQuestionsView state={state} onAction={dispatch} onFinish={finish} />;
+  return <FirstPhoneQuestionsView state={state} onAction={dispatch} onFinish={finish} problem={problem} />;
 }

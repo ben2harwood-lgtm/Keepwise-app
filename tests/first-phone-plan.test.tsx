@@ -1,3 +1,4 @@
+import { OfflineNote } from "../components/OfflineNote";
 import React, { Children, isValidElement, type ReactElement, type ReactNode } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { readFileSync, readdirSync, statSync } from "node:fs";
@@ -411,7 +412,8 @@ describe("KW-A2 the plan function", () => {
       expect(plan.title).toBe("Before you hand it over");
       expect(plan.choices).toEqual(choices);
       expect(plan.pairing.id, where).toBe(`${choices.parentPhone}-${choices.childPhone}`);
-      expect(plan.steps, where).toEqual(steps[choices.childPhone]);
+      const hide = choices.childPhone === "iphone" && choices.parentPhone !== "iphone";
+      expect(plan.steps, where).toEqual(steps[choices.childPhone].map((s) => hide && s.checkOnParentAppleDevice ? { ...s, checkHidden: true } : s));
       expect(plan.apps.map((a) => a.id), where).toEqual(choices.apps);
       for (const line of plan.apps) {
         const fact = apps.find((a) => a.id === line.id)!;
@@ -462,7 +464,8 @@ describe("KW-A2 the plan function", () => {
     for (const phone of CHILD_PHONES) {
       expect(publicFacts.steps[phone]).toHaveLength(10);
       for (const step of publicFacts.steps[phone]) {
-        expect(Object.keys(step).sort()).toEqual(["checkQuestion", "id", "lastChecked", "minutes", "otherSources", "source", "title", "whatItIsFor"]);
+        const flag = step.id in PARENT_DEVICE_CHECKS ? ["checkOnParentAppleDevice"] : [];
+        expect(Object.keys(step).sort()).toEqual([...flag, "checkQuestion", "id", "lastChecked", "minutes", "otherSources", "source", "title", "whatItIsFor"].sort());
       }
     }
     const sent = JSON.stringify(publicFacts);
@@ -484,6 +487,7 @@ describe("KW-A2 the plan function", () => {
 function elements(node: ReactNode): ReactElement[] {
   return Children.toArray(node).flatMap((child) => {
     if (!isValidElement<{ children?: ReactNode }>(child)) return [];
+    if (child.type === OfflineNote) return []; // a hook-using client note; rendered by renderToStaticMarkup instead
     if (typeof child.type === "function") {
       return elements((child.type as (props: unknown) => ReactNode)(child.props));
     }
@@ -573,6 +577,16 @@ describe("KW-A2 /start: four questions, one screen each", () => {
     expect(choicesFrom(restored)).toEqual(good);
     expect(PARENT_PHONE_LABELS.none).toBe("I don't have a smartphone");
     expect(CHILD_PHONE_LABELS.android).toBe("Android (Samsung, Pixel and most others)");
+  });
+});
+
+/** iPhone steps whose check is run on the parent's own Apple device (lib/first-phone/facts.ts). */
+const PARENT_DEVICE_CHECKS = { "iphone-family-group": 1, "iphone-approvals": 1, "iphone-contacts": 1, "iphone-location": 1 };
+
+describe("flagged checks", () => {
+  it("flags exactly the iPhone checks run on the parent's own Apple device", () => {
+    expect(steps.iphone.filter((s) => s.checkOnParentAppleDevice).map((s) => s.id)).toEqual(Object.keys(PARENT_DEVICE_CHECKS));
+    expect(steps.android.some((s) => s.checkOnParentAppleDevice)).toBe(false);
   });
 });
 
@@ -673,7 +687,8 @@ describe("KW-A2 /plan", () => {
       const maker = childPhone === "iphone" ? "Apple" : "Google";
       const noCheck = `There is no check for this step in the ${maker} guidance we used.`;
       for (const render of [visitor, member]) {
-        const page = text(render({ ...good, childPhone }));
+        // A parent on the same maker's phone, so every check is shown (a parent without an iPhone is tested below).
+        const page = text(render({ ...good, childPhone, parentPhone: childPhone }));
         expect(page.split(noCheck)).toHaveLength(2);
         for (const step of steps[childPhone]) {
           if (step.check.includes("give no check for this step")) {
@@ -685,6 +700,24 @@ describe("KW-A2 /plan", () => {
           expect(page, step.id).toContain(`${step.whatItIsFor} ${step.checkQuestion ?? noCheck} About ${step.minutes} minutes`);
         }
       }
+    }
+  });
+
+  // Flow review, 23 Dec 2026: the plan tells these parents Apple's steps are written for a parent's own iPhone, iPad or
+  // Mac, so it doesn't then ask them checks run on one. Those steps show no check line at all, never a false "no check".
+  it.each(["android", "none"] as const)("a %s parent of an iPhone child sees no check that needs their own Apple device", (parentPhone) => {
+    for (const render of [visitor, member]) {
+      const page = text(render({ ...good, childPhone: "iphone", parentPhone }));
+      for (const step of steps.iphone) {
+        if (step.id in PARENT_DEVICE_CHECKS) {
+          expect(page, step.id).not.toContain(step.checkQuestion!);
+          expect(page, step.id).toContain(`${step.whatItIsFor} About ${step.minutes} minutes`);
+        } else {
+          expect(page, step.id).toContain(`${step.whatItIsFor} ${step.checkQuestion ?? "There is no check for this step in the Apple guidance we used."} About`);
+        }
+      }
+      expect(page).not.toMatch(/on your Apple device|reach you in Messages|your Family Sharing group\?/);
+      expect(page.split("There is no check for this step in the Apple guidance we used.")).toHaveLength(2);
     }
   });
 

@@ -36,7 +36,8 @@ it.each(["r0", "r1"])("suppresses unchecked marketing copy in %s", release => {
     const html = renderToStaticMarkup(page());
     expect(html).toContain('href="/code-word"');
     expect(html.match(/Device checks|Mac companion|Age tracks and co-play|matched to each child|sessions children want to finish|A family course in short sessions/gi)).toBeNull();
-    expect(html.includes("Course planned for February")).toBe(release === "r1");
+    expect(html.includes("Course: AI, Fakes and What to Trust")).toBe(release === "r1");
+    expect(html).not.toContain("planned for February");
     expect(html.match(/href="\/(?:course|library\/(?:academy|x\/))/g)).toBeNull();
   }
 });

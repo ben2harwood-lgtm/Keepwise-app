@@ -56,6 +56,10 @@ export interface Step {
   whatItIsFor: string;
   /** Public question the check can answer, or null when the source gives no check. */
   checkQuestion: string | null;
+  /** The check is run on the parent's own Apple device (assemble.ts hides it for a parent not on an iPhone). */
+  checkOnParentAppleDevice?: true;
+  /** Set by assemblePlan only: this plan shows no check line for the step. */
+  checkHidden?: true;
   /** Members only (KW-A3). On iPhone the version 27 names and route come first, then one "On older iPhone software:" line. */
   how: string[];
   /** Members only (KW-A3). */
@@ -491,6 +495,7 @@ const iphoneSteps: Step[] = [
       "You may be asked to confirm you are an adult. In the UK that is by a credit card in your name, a passport, a driving licence, a PASS proof-of-age card or a selfie. Debit cards are not accepted.",
     ],
     checkQuestion: "Does your child's name appear in your Family Sharing group?", // B1-iPhone
+    checkOnParentAppleDevice: true,
     // B1-iPhone check
     check: "Open Settings > Family on your phone. Your child's name should be listed, and tapping it shows their status. Apple says that if the name is missing, the child is not signed in with their own account or is not in the group.",
     help: [
@@ -578,6 +583,7 @@ const iphoneSteps: Step[] = [
       "Apple's two pages disagree on redemption codes. One says no request is sent. The troubleshooting page says a request is sent.",
     ],
     checkQuestion: "Does a request for a new free app reach you in Messages?", // B3-iPhone
+    checkOnParentAppleDevice: true,
     // B3-iPhone check
     check: "On your child's phone, try to get a free app your child has never had. A request should arrive in Messages on your device.",
     help: [
@@ -717,6 +723,7 @@ const iphoneSteps: Step[] = [
       "Under 13, contact management is on by default. From 13 it becomes optional.",
     ],
     checkQuestion: "Does a message from someone outside your child's contacts stay hidden until you approve it?", // B6-iPhone
+    checkOnParentAppleDevice: true,
     // B6-iPhone check
     check: "Have someone who is not in your child's contacts send a message. Your child should not see it until you approve, and the request should reach you.",
     // B6-iPhone troubleshooting: no dedicated page found; the old-layout page is the one given
@@ -753,6 +760,7 @@ const iphoneSteps: Step[] = [
       "If your child is not sharing, the family cannot see where they are. They can still make a missing phone play a sound, lock it or erase it.",
     ],
     checkQuestion: "Does your child appear in Find My on your Apple device once sharing is on?", // B7-iPhone
+    checkOnParentAppleDevice: true,
     // B7-iPhone check
     check: "Open Find My on your Apple device. Your child should appear once sharing is on.",
     // B7-iPhone troubleshooting: no dedicated family-location page found, so this is the step's own page

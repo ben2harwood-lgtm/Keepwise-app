@@ -1,3 +1,56 @@
+/* Red-team 18 Dec (L2): the blackmail block, tap-to-call numbers and the situation list. */
+.crisis {
+  padding-block: var(--kw-space-5, 24px);
+}
+
+.crisis h4 {
+  margin: 24px 0 8px;
+}
+
+/* Numbers and links in running text stay inline (WCAG 2.2 SC 2.5.8 inline exception), so tap areas on
+   wrapped lines never overlap and focus rings sit tight around the words. */
+.tel {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* The situation list puts one link on each line, so each gets a full 44px tap height. */
+.jump a {
+  display: inline-block;
+  min-height: 44px;
+}
+
+.tel:focus-visible,
+.crisis a:focus-visible,
+.jump a:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+}
+
+.jump {
+  padding-bottom: var(--kw-space-4, 16px);
+}
+
+.jumpTitle {
+  margin: 0 0 4px;
+  font-size: 1.125rem;
+}
+
+.jump ul {
+  margin: 0;
+  padding-left: 1.25em;
+}
+
+.jump li {
+  margin: 0;
+}
+
+.jump a {
+  margin: 0;
+  padding: 10px 0;
+  box-sizing: border-box;
+}
+
 @media print {
   /* The global print rules hide the emergency band and footer on other pages. */
   div.urgent,
@@ -26,7 +79,7 @@
 
   .sheet {
     color: black;
-    font: 11.5pt/1.25 Arial, sans-serif;
+    font: 11pt/1.15 Arial, sans-serif;
   }
 
   .sheet h1 {
@@ -36,25 +89,38 @@
   }
 
   .sheet article {
-    margin-top: 8pt;
+    margin-top: 5pt;
     padding: 0;
     border: 0;
     background: white;
-    break-inside: avoid;
+    break-inside: auto;
   }
 
   .sheet article h3 {
     margin: 0;
     color: black;
     font: bold 13pt/1.2 Arial, sans-serif;
+    break-after: avoid;
   }
 
   .sheet p {
     max-width: none;
-    margin: 3pt 0 0;
+    margin: 2pt 0 0;
     color: black !important;
     font: inherit;
     letter-spacing: normal;
+    break-inside: avoid;
+  }
+
+  .sheet article h4 {
+    margin: 4pt 0 0;
+    color: black;
+    font: bold 11pt/1.2 Arial, sans-serif;
+    break-after: avoid;
+  }
+
+  .jump {
+    display: none !important;
   }
 
   .sheet a[href^="https://"]::after {
@@ -64,7 +130,7 @@
   }
 
   .sources p {
-    margin: 10pt 0 0;
+    margin: 6pt 0 0;
     font: 9pt/1.2 Arial, sans-serif;
     break-inside: avoid;
   }

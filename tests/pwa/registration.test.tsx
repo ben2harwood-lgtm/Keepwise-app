@@ -12,6 +12,7 @@ vi.mock("react", async original => ({
   },
 }));
 vi.mock("../../components/Analytics", () => ({ Analytics: () => null }));
+vi.mock("../../components/SkipLink", () => ({ SkipLink: () => null }));
 
 function unmount() {
   for (const cleanup of page.cleanup.splice(0)) cleanup();
