@@ -38,13 +38,16 @@ function addressObservations(result: AddressResult): string[] {
     ...(result.expected ? [`Expected host: ${result.expected}`] : []),
     ...(result.relationship ? [hostRelationships[result.relationship]] : []),
     // A matching host is never read as a sign the site is genuine (CLM-3888, pending). Kept here, not in the
-    // sealed address logic, so the scam checker's pinned files stay as ultimate has them.
+    // sealed address logic, so the scam checker's pinned files stay as ultimate has them. Shown with no approval group
+    // of its own: the tool stays dark (manifest.ts) until Ben approves it, and tests/claims/kw-tools-dark.test.ts fails
+    // if this tool is released while any KW-tools/link-and-qr row is pending.
     ...(result.relationship === "exact" ? [EXACT_HOST_LIMIT] : []),
     ...(result.invalidExpected ? ["Enter just the expected host, for example club.example."] : []),
     ...result.notes.map((note) => addressNotes[note]),
   ];
 }
 
+/** CLM-3888, pending-ben: ungated, so the tool must stay dark until it is approved (see above). */
 export const EXACT_HOST_LIMIT = "That doesn't show who runs the site.";
 
 function qrObservations(result: QrPayload): string[] {
