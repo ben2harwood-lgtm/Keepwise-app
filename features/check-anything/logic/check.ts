@@ -9,7 +9,7 @@ import { disguiseCount, mixedScriptWords, readAsWritten } from "./normalise";
 import { meetingShare, negated, sentenceAround } from "./signals";
 import { featuresFor } from "../model/features";
 import { scoreFeatures, type ScamModel } from "../model/score";
-import { broadPictureThreat, EVERYDAY_CODE, findSignals, SELF_SUBJECT, type Signal } from "./signals";
+import { EVERYDAY_CODE, findSignals, SELF_SUBJECT, type Signal } from "./signals";
 
 /**
  * "Check anything" for message text and links. Runs entirely in the caller's memory: no storage, no network,
@@ -201,14 +201,6 @@ export function checkText(input: string, release: RequestCheckRelease, options: 
       if (raise === "warning") verdict = "check-first";
       else if (verdict === "nothing-matched") verdict = "second-look";
     }
-  }
-
-  // Picture threats the shapes in imageThreat() don't name: a message already worth a warning or a second look that
-  // names pictures or intimate content beside a threat or an audience gets the picture-threat cue, and a warning.
-  if ((verdict === "check-first" || verdict === "second-look") && typeof text === "string" && text.length <= 16_000
-    && !signals.some((signal) => signal.id === "image-threat") && broadPictureThreat(text)) {
-    signals = [...signals, { id: "image-threat", level: "warning", start: 0, end: 0 }];
-    verdict = "check-first";
   }
 
   // KW155: a screenshot read only in part never gives "nothing matched".

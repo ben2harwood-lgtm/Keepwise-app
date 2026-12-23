@@ -7,9 +7,8 @@ import { CALL_QUESTIONS, callVerdict, type Answer, type CallQuestionId } from "@
 import type { LinkResult } from "@/features/check-anything/logic/links";
 import type { SignalId } from "@/features/check-anything/logic/signals";
 import { checkMode, checkModel, checkReader, checkRelease } from "@/features/check-anything/release";
-import { CALL_NEXT_STEP, MESSAGE_NEXT_STEP, showsSextortionRoutes } from "@/features/check-anything/ui/next-step";
+import { CALL_NEXT_STEP, MESSAGE_NEXT_STEP } from "@/features/check-anything/ui/next-step";
 import { readScreenshot, type ScreenshotRead } from "@/features/check-anything/ui/read-screenshot";
-import { SAFETY_LINE, SAFETY_LINE_HREF } from "@/features/check-anything/ui/safety-line";
 import { clearShareMarker, SHARE_IMAGE_EVENT, shareImageKey, sharedImage } from "@/features/check-anything/ui/share-image";
 import styles from "./check-anything.module.css";
 
@@ -470,8 +469,6 @@ export function MessageResult({ outcome, text, headingRef }: {
   return (
     <section className={`${styles.result} ${styles[outcome.verdict]}`} aria-live="polite" data-verdict={outcome.verdict}>
       <h2 ref={headingRef} tabIndex={-1} className={styles.verdict}>{title}</h2>
-      {/* Straight under the verdict, so it shows without scrolling on a phone. Left out where the full block shows. */}
-      {!showsSextortionRoutes(outcome) && <SafetyLine />}
       <VerdictSummary
         looked={messageScope(outcome)}
         limit={outcome.links.length ? "Who sent the message or who runs the site." : "Who sent the message."}
@@ -508,7 +505,7 @@ export function MessageResult({ outcome, text, headingRef }: {
         </>
       )}
 
-      {showsSextortionRoutes(outcome) && <SextortionRoutes />}
+      {outcome.signals.some((s) => s.id === "image-threat") && <SextortionRoutes />}
       <NextSteps actions={outcome.actions} family={outcome.signals.some((s) => s.id === "family-new-number")} />
       {outcome.signals.some((s) => s.id === "adult-approach") && <TrustedAdult />}
       <AskSomeone verdict={outcome.verdict} />
@@ -553,8 +550,6 @@ export function CallResult({ verdict }: { verdict: Exclude<ReturnType<typeof cal
       <ol className={styles.steps} data-call-steps>
         {/* 999 first, as on /first-hour and /emergency (PR 374). */}
         <li>If someone is in danger right now, call <strong>999</strong>.</li>
-        {/* Right after the 999 line, never above it. */}
-        <li><SafetyLine inline /></li>
         <li>Do not move money or share a code while you check.</li>
         <li>Your bank and the police will never ask you to move money to a &quot;safe account&quot;.</li>
         {/* PR 374's approved call-back lines, word for word (CLM-8309, CLM-8322), as in CALL_NEXT_STEP. */}
@@ -571,13 +566,6 @@ export function CallResult({ verdict }: { verdict: Exclude<ReturnType<typeof cal
       <p className={styles.limits}>Nothing was recorded or listened to. These questions can&apos;t tell who called or whether it was genuine.</p>
     </section>
   );
-}
-
-/** One link to the blackmail help (features/check-anything/ui/safety-line.ts). */
-export function SafetyLine({ inline = false }: { inline?: boolean }) {
-  const link = <a href={SAFETY_LINE_HREF}>{SAFETY_LINE}</a>;
-  return inline ? <span className={styles.safetyLine} data-safety-line>{link}</span>
-    : <p className={styles.safetyLine} data-safety-line>{link}</p>;
 }
 
 function AskSomeone({ verdict }: { verdict: Verdict }) {

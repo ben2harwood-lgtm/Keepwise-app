@@ -48798,24 +48798,6 @@
       "withdrawWhen": "JCQ changes its AI guidance, or 18 Dec 2027, whichever is first."
     },
     {
-      "id": "CLM-99999-001",
-      "wording": "[Placeholder] Help if someone is threatening to share your pictures or videos",
-      "sources": [
-        "features/check-anything/ui/safety-line.ts"
-      ],
-      "surfaces": [
-        "/library/check"
-      ],
-      "kind": "boundary",
-      "evidence": "Draft safety line on every checker result without the full sextortion routes block, linking to /emergency. See tests/check-anything/safety-line.test.tsx.",
-      "scope": "One link to the blackmail help on checker results. Placeholder wording until the drafted line replaces it; renumber at PR time.",
-      "owner": "Team 5 Check anything",
-      "status": "pending-ben",
-      "approvedBy": null,
-      "approvedOn": null,
-      "withdrawWhen": "The drafted safety line replaces the placeholder, or the line or its link target changes."
-    },
-    {
       "id": "CLM-416-001",
       "wording": "Yearly family check-in",
       "sources": [

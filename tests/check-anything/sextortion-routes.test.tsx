@@ -81,10 +81,8 @@ describe("moving the sextortion lines does not change how the checker decides", 
   const before = [
     { text: "I have your pics. Pay £200 or I'll post them to all your followers.", verdict: "check-first",
       signals: ["image-threat", "asks-for-money"], actions: 1, routes: true, trustedAdult: false },
-    // The one row the picture-threat change (checker-picture-threat plan, 22 Dec 2026) was made to fix: it now gets the
-    // blackmail routes. Same verdict and actions as before.
     { text: "Send me £500 in bitcoin or I will share your nudes with your family.", verdict: "check-first",
-      signals: ["asks-for-money", "gift-card-or-crypto", "pressure", "image-threat"], actions: 1, routes: true, trustedAdult: false },
+      signals: ["asks-for-money", "gift-card-or-crypto", "pressure"], actions: 1, routes: false, trustedAdult: false },
     { text: "I've got your photos. If you don't send more I'll post them everywhere.", verdict: "check-first",
       signals: ["image-threat"], actions: 0, routes: true, trustedAdult: false },
     { text: "pay me or i send ur video to everyone at your school", verdict: "check-first",
