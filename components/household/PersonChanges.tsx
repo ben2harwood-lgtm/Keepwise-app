@@ -47,8 +47,11 @@ export function PhoneChange({ map, person, today, save }: Omit<Props, "close"> &
   const [different, setDifferent] = useState(false);
   const phones = person.devices.filter(isMobile);
   const [old, setOld] = useState<Mobile>();
+  // On an adult's card, someone different may be another adult or an older relative, not only a child: the map's own
+  // add buttons (MapHome) are offered, and Add a child opens the same child form. On a child's card, as before.
+  const [child, setChild] = useState(person.role === "child");
   const previous = old && phones.includes(old) ? old : phones[0];
-  const close = () => { setOpen(false); setDifferent(false); setOld(undefined); };
+  const close = () => { setOpen(false); setDifferent(false); setOld(undefined); setChild(person.role === "child"); };
   function replace(phone: NewPhone) {
     if (save(replacePhone(map, person.id, phone, today, previous))) close();
   }
@@ -61,7 +64,14 @@ export function PhoneChange({ map, person, today, save }: Omit<Props, "close"> &
         <label><input type="radio" name={`phone-${person.id}`} checked={!different} onChange={() => setDifferent(false)} /> Same person, new phone</label>
         <label><input type="radio" name={`phone-${person.id}`} checked={different} disabled={!nextPersonId(map)} onChange={() => setDifferent(true)} /> Someone different</label>
       </div>
-      {different ? <AddChild map={map} today={today} save={save} close={close} /> : <>
+      {different ? child ? <AddChild map={map} today={today} save={save} close={close} />
+        : <div className={styles.row}>
+          {(["adult", "child", "older"] as const).map((role) => <button key={role} type="button" className={`button button-secondary ${styles.button}`}
+            disabled={!nextPersonId(map)} onClick={() => {
+              if (role === "child") setChild(true);
+              else if (save(addPerson(map, role, today))) close();
+            }}>{role === "adult" ? "Add an adult" : role === "child" ? "Add a child" : "Add an older relative"}</button>)}
+        </div> : <>
         {phones.length > 1 && <label className={styles.field}>Phone to replace
           <select className={styles.select} value={previous} onChange={e => setOld(e.target.value as Mobile)}>
             {phones.map(d => <option key={d} value={d}>{DEVICES[d]}</option>)}
