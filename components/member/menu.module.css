@@ -318,7 +318,7 @@
 @supports (animation-timeline: scroll()) {
   @media (min-width: 961px) {
     .rail {
-      mask-image: linear-gradient(to bottom, #000 calc(100% - var(--rail-fade, 0px)), transparent);
+      mask-image: linear-gradient(to bottom, currentColor calc(100% - var(--rail-fade, 0px)), transparent); /* Only the alpha counts. */
       animation: rail-more linear both;
       animation-timeline: scroll(self);
     }
