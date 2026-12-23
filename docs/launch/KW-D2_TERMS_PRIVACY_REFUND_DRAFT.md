@@ -115,7 +115,7 @@ only if you ask for it. We send no marketing emails.
 
 **8. Your answers and progress.** You can choose to keep your first-phone answers for later. Your answers, plan and progress are held in your
 browser on the device you used, not on our servers. [Confirm at build: while household sharing is served (or paused), the page adds after "servers": ", unless you choose to share your household plan with other adults in your household: then it is locked on your device and shared through our servers, as our privacy notice explains, and later changes to the household map are sent automatically while sharing is on", and the next sentence starts "Otherwise they".] They do not move to your other devices and we cannot recover them.
-If you clear your browser's data they are gone, so print or download your plan if you want to keep it.
+If you clear your browser's data they are gone, so print or download your plan if you want to keep it. Signing out, or another account signing in, also deletes them from this browser.
 
 **9. What [NAME] is not.** It is not monitoring software, not emergency help, not legal, medical or safeguarding advice,
 and not a guarantee about any child, phone or app. Phones and apps change. Each instruction shows the date it was last
@@ -170,7 +170,7 @@ You can use the free pages without giving us an email address. We can’t give y
 **What stays on your device.** Your browser makes your first-phone plan from your answers. We do not receive your answers or plan.
 New answers, including those loaded from a file, disappear when you reload or close this tab unless you tick “Keep my answers on this device”.
 This is optional and off by default. Anyone using this browser can see saved answers. They stay until you replace them, untick the box,
-choose “Clear my answers from this device” on the plan or clear this site’s data. Downloads are separate.
+choose “Clear my answers from this device” on the plan or clear this site’s data. Downloads are separate. Signing out, or another account signing in, also deletes them from this browser, so download a copy first if you want to keep them.
 
 Your progress in the library, including which family course sessions you chose to mark finished, and anything you note in the household planner are kept in your browser on your device. They are not sent to
 us and we cannot see them. [Confirm at build: while household sharing is served (or paused), the page adds ", with one exception: if you share your household plan, it is sent to us locked, and while sharing is on every later change you make to the household map is sent automatically", and a full "If you share your household plan" section follows.] Clearing this site's data in your browser removes what is kept there. [Confirm at build: once Founding Families invitations have opened, the page adds:
@@ -199,10 +199,10 @@ without storing who you are.]
 
 **Why we hold it and the legal basis.** We use your details to run your account and keep the site secure (legitimate interests). We use your account details to provide your membership under our contract with you. We keep payment records to track charges and refunds. We use email records to check reported delivery and work out cancellation deadlines. We send no marketing emails.
 
-**Who else handles it for us.** [HOSTING PROVIDER] runs the site for us, so it handles these details. It keeps them for up to [HOSTING DAYS] days, to spot misuse and attacks. [HOSTING TRANSFER]
+**Who else handles it for us.** [HOSTING PROVIDER] runs the site for us, so it handles these details. We can see records of requests that look like misuse, including internet addresses, for up to [HOSTING DAYS] days. [HOSTING PROVIDER] keeps its own records for as long as it needs them to run and protect its service. [HOSTING TRANSFER]
 
 - [DATABASE AND SIGN-IN PROVIDER] holds your account and makes your sign-in codes. [ACCOUNT TRANSFER] After your account is deleted, copies in its backups and logs go within [DATABASE DAYS] days.
-- [EMAIL SENDER] sends our emails. It keeps each email, and a record of whether it arrived, for up to [EMAIL DAYS] days. [EMAIL TRANSFER]
+- [EMAIL SENDER] sends our sign-in codes and other automatic emails. It keeps each email, and a record of whether it arrived, for up to [EMAIL DAYS] days. [EMAIL TRANSFER]
 - Stripe takes payments. [PAYMENT TRANSFER]
 
 **How long we keep it.** When we delete your account, we also remove Plus interest requests, quiz responses and enquiries matching your account email address. If you schedule deletion, we keep your request until you cancel it or we delete your account after your membership ends and billing is settled. Your account: until you ask us to delete it, which you can do at any time. We plan to also delete

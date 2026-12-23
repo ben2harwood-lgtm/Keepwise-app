@@ -9,7 +9,7 @@ import { hasSubscription } from "./billing/membership-account";
 import { checkoutOpenNow, liveCheckoutAllowed } from "./checkout";
 import { getDb } from "./db";
 import { senderSettings } from "./notices/provider";
-import { PRIVACY_VERIFICATION, VERIFIED_HOST, verificationComplete, type NoticeScope } from "./privacy-verification";
+import { PRIVACY_VERIFICATION, VERIFIED_DATABASE, VERIFIED_EMAIL_SENDER, VERIFIED_HOST, verificationComplete, type NoticeScope } from "./privacy-verification";
 import { syncLive as sharingLive, syncDisclosed } from "./sync/switch";
 
 const detail = (value: string | undefined) => value?.trim() || "to be confirmed";
@@ -97,7 +97,9 @@ export async function noticeDetails() {
  * Without a scope, every check is needed.
  */
 export function privacyChecked(scope?: NoticeScope): boolean {
-  return legal.hostingProvider === VERIFIED_HOST && verificationComplete(PRIVACY_VERIFICATION, scope);
+  // The free site's notice names neither the database nor the email sender.
+  const named = scope === "site" || (legal.dataProvider === VERIFIED_DATABASE && legal.emailSender === VERIFIED_EMAIL_SENDER);
+  return named && legal.hostingProvider === VERIFIED_HOST && verificationComplete(PRIVACY_VERIFICATION, scope);
 }
 
 /** The privacy notice leaves Draft only with seller details, the ICO registration and every provider check it needs recorded. */

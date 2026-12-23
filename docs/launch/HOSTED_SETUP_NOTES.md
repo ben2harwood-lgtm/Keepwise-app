@@ -110,8 +110,8 @@ The email must link to that address with two things added, exactly:
 | `NEXT_PUBLIC_ICO_NUMBER` | ICO registration number in the company's name. The privacy notice stays in draft without it. |
 | `NEXT_PUBLIC_VAT_LINE` | Optional VAT wording; omitted when empty. |
 | `NEXT_PUBLIC_HOSTING_PROVIDER` | Privacy notice hosting name; defaults to Cloudflare (Ben's choice); set it only to override. |
-| `NEXT_PUBLIC_DATA_PROVIDER` | Privacy notice database/sign-in name; defaults to our database and sign-in provider. |
-| `NEXT_PUBLIC_EMAIL_SENDER` | Privacy notice sender name; defaults to our email sender. |
+| `NEXT_PUBLIC_DATA_PROVIDER` | Privacy notice database/sign-in name. Must be `Supabase`, the company checked in `lib/privacy-verification.ts`, or the notice stays in draft. |
+| `NEXT_PUBLIC_EMAIL_SENDER` | Privacy notice sender name. Must be `Resend`, for the same reason. |
 | `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` | Page-count analytics; disabled while /api/events is outside the launch list. |
 | `LAUNCH_ALL` | `1` switches the off-list pages back on. Leave unset. |
 | `LIBRARY_PREVIEW` | `1` opens the members' pages without payment, outside production only (never on a hosted build). Leave unset. |

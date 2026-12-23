@@ -24476,9 +24476,9 @@
     },
     {
       "id": "CLM-8618",
-      "wording": "days, to spot misuse and attacks.",
+      "wording": "We can see records of requests that look like misuse, including internet addresses, for up to",
       "lines": [
-        "It keeps them for up to 31 days, to spot misuse and attacks."
+        "We can see records of requests that look like misuse, including internet addresses, for up to 31 days."
       ],
       "sources": [
         "app/privacy/page.tsx"
@@ -24487,7 +24487,7 @@
         "/privacy"
       ],
       "kind": "privacy",
-      "evidence": "The number is cloudflareRetentionDays. Cloudflare's security events page gives 31 days on every plan, with internet addresses. Outside check, then Ben, due before merge.",
+      "evidence": "cloudflareRetentionDays. Cloudflare's Security Events page: 31 days on every plan. Outside check, then Ben, due before merge.",
       "scope": "The opening privacy notice and terms.",
       "owner": "KW-PRIVACY-OPENING",
       "status": "pending-ben",
@@ -24593,6 +24593,92 @@
       ],
       "kind": "access",
       "evidence": "app/account/delete/page.tsx. Outside check, then Ben, due before merge.",
+      "scope": "The opening privacy notice and terms.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8625",
+      "wording": "keeps its own records for as long as it needs them to run and protect its service.",
+      "lines": [
+        "Cloudflare keeps its own records for as long as it needs them to run and protect its service."
+      ],
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "UK GDPR article 13(2)(a) allows how the period is decided. Cloudflare publishes no number of days. Outside check, then Ben, due before merge.",
+      "scope": "The opening privacy notice and terms.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8626",
+      "wording": "Signing out, or another account signing in, also deletes them from this browser, so download a copy first if you want to keep them.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/household/browser-privacy.ts clearSavedChoices. Outside check, then Ben, due before merge.",
+      "scope": "The opening privacy notice and terms.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8627",
+      "wording": "Signing out, or another account signing in, also deletes them from this browser.",
+      "sources": [
+        "app/terms/page.tsx"
+      ],
+      "surfaces": [
+        "/terms"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/browser-privacy.ts clearSavedChoices. Outside check, then Ben, due before merge.",
+      "scope": "The opening privacy notice and terms.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8628",
+      "wording": "We record your current choices and when you opted in. We send optional emails only with your consent. You can choose quarterly check-in reminders when available. To stop them, use the unsubscribe link or your email settings. We also record whether each one was sent, delivered or failed. Deleting your account removes these records.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "app/library/emails/page.tsx is open to any signed-in adult; notice_choices and notice_sends. Outside check, then Ben, due before merge.",
+      "scope": "The opening privacy notice and terms.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8629",
+      "wording": "sends our sign-in codes and other automatic emails.",
+      "lines": [
+        "Resend sends our sign-in codes and other automatic emails."
+      ],
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "The name comes from NEXT_PUBLIC_EMAIL_SENDER and must be the checked company. Outside check, then Ben, due before merge.",
       "scope": "The opening privacy notice and terms.",
       "owner": "KW-PRIVACY-OPENING",
       "status": "pending-ben",

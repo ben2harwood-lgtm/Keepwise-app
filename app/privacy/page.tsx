@@ -111,11 +111,11 @@ export default async function PrivacyPage() {
 
 function HostingDetails({ checked }: { checked: boolean }) {
   if (!checked) return <p>We have not yet confirmed who handles request details, how long they are kept or whether they are handled outside the UK.</p>;
-  return <p>{legal.hostingProvider} runs the site for us, so it handles these details. It keeps them for up to {PRIVACY_VERIFICATION.cloudflareRetentionDays} days, to spot misuse and attacks. {PRIVACY_VERIFICATION.transfers.cloudflare}</p>;
+  return <p>{legal.hostingProvider} runs the site for us, so it handles these details. We can see records of requests that look like misuse, including internet addresses, for up to {PRIVACY_VERIFICATION.cloudflareRetentionDays} days. {legal.hostingProvider} keeps its own records for as long as it needs them to run and protect its service. {PRIVACY_VERIFICATION.transfers.cloudflare}</p>;
 }
 
-function FirstPhonePrivacy() {
-  return <p>Your browser makes your first-phone plan from your answers. We do not receive your answers or plan. New answers, including those loaded from a file, disappear when you reload or close this tab unless you tick “Keep my answers on this device”. This is optional and off by default. Anyone using this browser can see saved answers. They stay until you replace them, untick the box, choose “Clear my answers from this device” on the plan or clear this site’s data. Downloads are separate.</p>;
+function FirstPhonePrivacy({ accounts = false }: { accounts?: boolean }) {
+  return <p>Your browser makes your first-phone plan from your answers. We do not receive your answers or plan. New answers, including those loaded from a file, disappear when you reload or close this tab unless you tick “Keep my answers on this device”. This is optional and off by default. Anyone using this browser can see saved answers. They stay until you replace them, untick the box, choose “Clear my answers from this device” on the plan or clear this site’s data. Downloads are separate.{accounts && " Signing out, or another account signing in, also deletes them from this browser, so download a copy first if you want to keep them."}</p>;
 }
 
 function FreePrivacy({ checked }: { checked: boolean }) {
@@ -158,7 +158,7 @@ function AccountPrivacy({ checked, membership, course, email }: { checked: boole
       </section>}
       <section>
         <h2>What stays on your device.</h2>
-        <FirstPhonePrivacy />
+        <FirstPhonePrivacy accounts />
         <p>Your progress in the library{course && ", including which family course sessions you chose to mark finished,"} and anything you note in the household planner are kept in your browser on your device. They are not sent to us and we cannot see them{syncLive() ? ", with one exception: if you share your household plan, it is sent to us locked, and while sharing is on every later change you make to the household map is sent automatically, so check before you change something like a recovery contact (see below)" : ""}. Clearing this site&apos;s data in your browser removes what is kept there.</p>
         {toolsNotice() && <>
           <p>That includes your household map and what you save in the member tools: plan steps and who does them, agreements and dates, checklists, which recovery option and storage place you chose, and your format and support preferences. They are tied to the account signed in on this browser and removed when you sign out or another account signs in.</p>
@@ -205,7 +205,10 @@ function AccountPrivacy({ checked, membership, course, email }: { checked: boole
           <p>We use your email address for sign-in codes, subscription confirmations, renewal reminders and notices about your cancellation rights. We send no marketing emails.</p>
           <p>We record your current choices and when you opted in. We send optional emails only with your consent. You can choose quarterly check-in reminders when available. Weekly scam radar sign-up is closed. To stop either email, use its unsubscribe link or your email settings.</p>
           <p>For membership notices, we record the message reference and any reports of sending, delivery or failure. We use these to retry failed notices and calculate cancellation and refund deadlines. Deleting your account removes your email choices and linked delivery history. The date we gave you cancellation information can stay on the payment record.</p>
-        </> : <p>We email you a code to sign in.</p>}
+        </> : <>
+          <p>We email you a code to sign in.</p>
+          <p>We record your current choices and when you opted in. We send optional emails only with your consent. You can choose quarterly check-in reminders when available. To stop them, use the unsubscribe link or your email settings. We also record whether each one was sent, delivered or failed. Deleting your account removes these records.</p>
+        </>}
         {foundingDisclosed() && <p>If you join as a Founding Family, we also email you for feedback and to tell you before your free year ends.</p>}
       </section>
       <section>
@@ -221,7 +224,7 @@ function AccountPrivacy({ checked, membership, course, email }: { checked: boole
         <HostingDetails checked={checked} />
         {checked ? <ul>
           <li>{legal.dataProvider} holds your account{syncLive() && ", the locked household plan and the sharing details above"} and makes your sign-in codes. {PRIVACY_VERIFICATION.transfers.databaseAndSignIn} After your account is deleted, copies in its backups and logs go within {PRIVACY_VERIFICATION.databaseRetentionDays} days.</li>
-          <li>{legal.emailSender} sends our emails. It keeps each email, and a record of whether it arrived, for up to {PRIVACY_VERIFICATION.emailSenderRetentionDays} days. {PRIVACY_VERIFICATION.transfers.emailSender}</li>
+          <li>{legal.emailSender} sends our sign-in codes and other automatic emails. It keeps each email, and a record of whether it arrived, for up to {PRIVACY_VERIFICATION.emailSenderRetentionDays} days. {PRIVACY_VERIFICATION.transfers.emailSender}</li>
           {membership && <li>Stripe takes payments. {PRIVACY_VERIFICATION.transfers.stripe}</li>}
         </ul> :
           <p>Provisional until checked: We are checking which companies handle your information{syncLive() && ", including the locked household plan and the sharing details above"}, where they process it and what safeguards apply.</p>}

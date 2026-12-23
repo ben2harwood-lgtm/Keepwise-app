@@ -18,7 +18,7 @@ non-negative safe integer. A complete part alone does not approve the notice or 
 | `cloudflareLogsOff` | Evidence that request logging and all log exports are off | Live site settings for Workers Logs, Logpush and other exports |
 | `cloudflareExtrasOff` | Evidence that Cloudflare adds no analytics script and sets no cookie of its own | Web Analytics and bot settings, then a real page's scripts and cookies |
 | `cloudflareRetentionTerms` | Which terms cover how long Cloudflare keeps request data | Applicable Cloudflare contract and request data retention terms |
-| `cloudflareRetentionDays` | Maximum number of days Cloudflare keeps request data | The same retention terms, checked against the notice |
+| `cloudflareRetentionDays` | How many days back our account can show request records with internet addresses | Security Events and Security Analytics for the site |
 | `transfers.cloudflare` | Where site request data goes and what safeguards apply | Cloudflare processing terms, subprocessors and site settings |
 | `transfers.supportInbox` | Where support emails are kept and what safeguards apply | The inbox account's data centre and signed processing agreement |
 | `supportEmailRetention` | How support messages are deleted 24 months after the last one | A dated reminder or inbox rule, and who does it |
@@ -28,10 +28,10 @@ non-negative safe integer. A complete part alone does not approve the notice or 
 | Field | What it means | Where to check |
 | --- | --- | --- |
 | `transfers.databaseAndSignIn` | Where account and sign-in data goes and what safeguards apply | Database and sign-in service regions and processing agreements |
-| `databaseRetentionDays` | Longest a deleted account stays in the provider's backups and logs | The plan's backup and log periods |
+| `databaseRetentionDays` | Longest a deleted account stays in the provider's backups and logs | The plan's backup and log periods, and sign-in audit logs are not also written to the database |
 | `transfers.emailSender` | Where email data goes and what safeguards apply | Sending service settings, processing terms and subprocessors |
 | `emailSenderRetentionDays` | Longest the sender keeps an email and its delivery record | The plan's retention period |
-| `accountRetention` | How automatic account deletion follows the notice's retention rule | Live job schedule, erase settings and run history checked against the notice |
+| `accountRetention` | How automatic account deletion follows the notice's retention rule | Live job schedule, erase settings and run history. While the job is off, record that, and check the notice says it is not running yet |
 
 ## Payments
 

@@ -11,9 +11,9 @@ export type PrivacyVerification = {
   cloudflareLogsOff: string | null;
   /** Live Cloudflare dashboard and a real page: no analytics script is added, and no bot or security cookie is set. */
   cloudflareExtrasOff: string | null;
-  /** Cloudflare's terms on how long it keeps request data, matching the notice's retention line. */
+  /** Cloudflare's terms on how long it keeps request data, matching the notice's two retention lines. */
   cloudflareRetentionTerms: string | null;
-  /** Maximum request-data retention in days, checked against the terms above. */
+  /** How far back our own Cloudflare account can show request records with internet addresses, in days. */
   cloudflareRetentionDays: number | null;
   /** How support messages are deleted from the inbox 24 months after the last one: who does it and how often. */
   supportEmailRetention: string | null;
@@ -23,7 +23,7 @@ export type PrivacyVerification = {
   databaseRetentionDays: number | null;
   /** Public wording for each provider, as whole sentences: destinations and safeguards, or UK only. No private evidence here. */
   transfers: { cloudflare: string | null; supportInbox: string | null; stripe: string | null; databaseAndSignIn: string | null; emailSender: string | null };
-  /** How accounts are removed 24 months after a membership ends (the scheduled job), and payment records after six years. */
+  /** How accounts are removed 24 months after a membership ends: the live job or, while it is off, that the notice says so. Payment records after six years. */
   accountRetention: string | null;
   paymentRecordRetention: string | null;
 };
@@ -59,6 +59,9 @@ export const SCOPE_FIELDS = {
 
 // These checks only cover Cloudflare. A new host needs its own reviewed evidence.
 export const VERIFIED_HOST = "Cloudflare";
+// The sign-in checks only cover these two, so a notice naming any other company stays in draft.
+export const VERIFIED_DATABASE = "Supabase";
+export const VERIFIED_EMAIL_SENDER = "Resend";
 
 function read(record: PrivacyVerification, field: string): unknown {
   const [name, provider] = field.split(".");

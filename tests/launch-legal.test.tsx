@@ -46,6 +46,8 @@ const fixture = () => {
     "RETENTION_ERASE", "SUPPORT_EMAIL"]) vi.stubEnv(key, "");
   configureTestSales();
   vi.stubEnv("NEXT_PUBLIC_HOSTING_PROVIDER", "Cloudflare");
+  vi.stubEnv("NEXT_PUBLIC_DATA_PROVIDER", "Supabase");
+  vi.stubEnv("NEXT_PUBLIC_EMAIL_SENDER", "Resend");
   verified.value = true;
   vi.stubEnv("NEXT_PUBLIC_BRAND_NAME", "Fixture Brand");
 };
@@ -80,12 +82,12 @@ describe("legal notices by release", () => {
     vi.stubEnv("PLUS_ON_SALE", "1");
     vi.stubEnv("SUPPORT_EMAIL", "  notices@fixture.example  ");
     vi.stubEnv("NEXT_PUBLIC_HOSTING_PROVIDER", "Fixture Hosting");
-    vi.stubEnv("NEXT_PUBLIC_DATA_PROVIDER", "Fixture Data");
-    vi.stubEnv("NEXT_PUBLIC_EMAIL_SENDER", "Fixture Mail");
+    vi.stubEnv("NEXT_PUBLIC_DATA_PROVIDER", "Supabase");
+    vi.stubEnv("NEXT_PUBLIC_EMAIL_SENDER", "Resend");
     const { terms, privacy } = await notices();
     for (const html of [terms, privacy]) {
       expect(html).toContain("notices@fixture.example");
-      expect(html).not.toMatch(/support@fixture|Stripe|Cloudflare|Fixture (Hosting|Data|Mail)|adequacy|United States|six years|log exports|request logs/i);
+      expect(html).not.toMatch(/support@fixture|Stripe|Cloudflare|Fixture Hosting|Supabase|Resend|adequacy|United States|six years|log exports|request logs/i);
       expect(html).not.toMatch(/Nothing on .* is for a child to use|family course|certificate|Mark session finished/);
     }
     expect(privacy).toContain('id="children"');
@@ -374,8 +376,8 @@ describe("launch legal settings and copy", () => {
     onTestFinished(() => vi.doUnmock("../lib/checkout"));
     vi.stubEnv("PLUS_ON_SALE", "1");
     vi.stubEnv("KEEPWISE_STUDY", "1"); // The full draft includes the study-only family course.
-    vi.stubEnv("NEXT_PUBLIC_DATA_PROVIDER", "Fixture Data");
-    vi.stubEnv("NEXT_PUBLIC_EMAIL_SENDER", "Fixture Mail");
+    vi.stubEnv("NEXT_PUBLIC_DATA_PROVIDER", "Supabase");
+    vi.stubEnv("NEXT_PUBLIC_EMAIL_SENDER", "Resend");
     const { legalReady, canSell } = await import("../lib/legal");
     expect(legalReady()).toBe(true); expect(canSell()).toBe(true);
     const { gbpPence, expectedPence } = await import("../lib/pricing");
@@ -396,16 +398,16 @@ describe("launch legal settings and copy", () => {
         "[NAME]": "Fixture Brand", "Keepwise": "Fixture Brand", "[LEGAL NAME]": "Fixture Seller Ltd", "[ADDRESS]": "1 Example Street, Test Town",
         "[COMPANY NUMBER]": "TEST0001", "[REGISTERED IN]": "Scotland", "[REGISTERED OFFICE]": "2 Example Lane, Test City",
         "[EMAIL]": "support@fixture.example", "[ICO NUMBER]": "FIXTURE-ICO", "[VAT LINE]": "Fixture VAT wording",
-        "[HOSTING PROVIDER]": "Cloudflare", "[DATABASE AND SIGN-IN PROVIDER]": "Fixture Data",
+        "[HOSTING PROVIDER]": "Cloudflare", "[DATABASE AND SIGN-IN PROVIDER]": "Supabase",
         "[ACCOUNT TRANSFER]": "UK Addendum", "[EMAIL TRANSFER]": "UK Addendum for the mail provider", "[PAYMENT TRANSFER]": "UK Addendum",
-        "[EMAIL SENDER]": "Fixture Mail", "[HOSTING DAYS]": "14", "[EMAIL DAYS]": "30", "[DATABASE DAYS]": "7", "[INBOX TRANSFER]": "UK Addendum for the inbox.",
+        "[EMAIL SENDER]": "Resend", "[HOSTING DAYS]": "14", "[EMAIL DAYS]": "30", "[DATABASE DAYS]": "7", "[INBOX TRANSFER]": "UK Addendum for the inbox.",
         "[HOSTING TRANSFER]": "United States under the UK Extension to the EU-US Data Privacy Framework.", "£99": gbpPence(expectedPence("family-year")), "£11": gbpPence(expectedPence("family-month")), "£199": gbpPence(expectedPence("plus-year")),
       })) expected = expected.split(key).join(value);
       expect(text(html)).toContain(expected.replace(/\s+/g, " ").trim());
     }
   });
 
-  it("defaults to England and Wales and Cloudflare, uses generic names for the other providers, and omits optional VAT without blocking readiness", async () => {
+  it("defaults to England and Wales and Cloudflare, stays in draft while the other companies are unnamed, and omits optional VAT without blocking readiness", async () => {
     fixture();
     vi.stubEnv("NEXT_PUBLIC_REGISTERED_IN", undefined);
     for (const key of ["NEXT_PUBLIC_VAT_LINE", "NEXT_PUBLIC_HOSTING_PROVIDER", "NEXT_PUBLIC_DATA_PROVIDER", "NEXT_PUBLIC_EMAIL_SENDER"]) vi.stubEnv(key, "");
@@ -415,7 +417,8 @@ describe("launch legal settings and copy", () => {
     const html = text(renderToStaticMarkup(await Page()));
     expect(html).toContain("registered in England and Wales under company number TEST0001");
     expect(html).not.toContain("VAT");
-    for (const name of ["Cloudflare", "our database and sign-in provider", "our email sender"]) expect(html).toContain(name);
+    expect(html).toContain("not yet in force");
+    for (const name of ["our database and sign-in provider", "our email sender"]) expect(html).not.toContain(name);
     expect(html).not.toMatch(/visits|counted|TO CONFIRM|\[Confirm/);
   });
 
@@ -523,6 +526,22 @@ it("holds the two deletion disclosures pending approval and renders the register
   onTestFinished(() => vi.doUnmock("../lib/trust/claims-slim.generated.json"));
   const approved = text((await notices()).privacy);
   for (const c of copy) expect(approved).toContain(c.wording);
+});
+
+describe("companies nobody has checked", () => {
+  it.each(["NEXT_PUBLIC_DATA_PROVIDER", "NEXT_PUBLIC_EMAIL_SENDER"])("keeps the sign-in notice in draft and unnamed when %s is another company or missing", async key => {
+    for (const value of ["Other Company", ""]) {
+      fixture();
+      vi.stubEnv(key, value);
+      vi.resetModules();
+      const { privacy } = await notices();
+      expect(privacy).toContain("not yet in force");
+      expect(privacy).not.toMatch(/Other Company|our email sender|our database and sign-in provider/);
+      // The free site's notice names neither, so it isn't held.
+      vi.stubEnv("KEEPWISE_RELEASE", "r0");
+      expect((await notices()).privacy).not.toContain("Draft privacy notice");
+    }
+  });
 });
 
 describe("what the notice says about complaints and messages", () => {
