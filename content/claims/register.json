@@ -44108,7 +44108,7 @@
     },
     {
       "id": "CLM-3981",
-      "wording": "Your emails",
+      "wording": "First-phone set-up steps",
       "sources": [
         "features/library-search/index-source.ts"
       ],
@@ -44124,8 +44124,8 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Your first-phone plan",
-        "First-phone set-up steps",
         "Step-by-step programmes",
+        "Your emails",
         "Your account"
       ]
     },

@@ -84,7 +84,7 @@ it("requires a complete register, Ben and a dated editor for every section", () 
   expect(rows.filter(c => c.owner === "KW-352/household-page").map(c => c.id)).toEqual([...Array.from({length:13}, (_, i) => "CLM-" + (3931 + i)), "CLM-3979", "CLM-3980"]);
   expect(dashboardApprovals(pend("CLM-3980"),"2026-12-11")).not.toContain("household-page");
   expect(rows.filter(c => c.owner === "KW-352/search").map(c => [c.id, c.wording, c.status])).toEqual([["CLM-3976", "Find a guide or tool", "pending-ben"],
-    ["CLM-3981", "Your emails", "pending-ben"]]);
+    ["CLM-3981", "First-phone set-up steps", "pending-ben"]]);
   // Search's page names (CLM-3981) keep it closed too, and it never opens before the menu, whose names it lists.
   expect(dashboardApprovals(pend("CLM-3981"),"2026-12-11")).not.toContain("search");
   expect(dashboardApprovals(pend("CLM-3956"),"2026-12-11")).not.toMatch(/menu|search/);
