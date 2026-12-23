@@ -26534,6 +26534,9 @@
       "owner": "KW-352/remove-confirm",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "lines": [
+        "Remove … from the map?"
+      ],
       "fixedParts": [
         "Remove"
       ]
