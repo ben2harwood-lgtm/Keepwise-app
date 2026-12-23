@@ -43,7 +43,7 @@ export const availability = {
   programmes: { access: "member", status: "now", href: "/library/programmes" },
   householdRadar: { access: "member", status: "planned" },
   pact: { access: "free", status: "planned" },
-  course: { access: "member", status: "planned", when: "Course planned for February" },
+  course: { access: "member", status: "planned" },
 } as const satisfies Record<string, Availability>;
 
 export const PILLARS: Record<Pillar, { n: string; title: string; promise: string }> = {

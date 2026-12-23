@@ -49,7 +49,9 @@ describe("feature status labels", () => {
     vi.stubEnv("KEEPWISE_PREVIEW", "");
     for (const html of detailPages()) {
       expect(html).toContain(">Planned<");
-      expect(html).toContain("Course planned for February");
+      // The launch plan puts the course in spring at the earliest, so its label names no month.
+      expect(html).toMatch(/AI, Fakes and What to Trust[\s\S]*?>Planned</);
+      expect(html).not.toMatch(/planned for (January|February|March)/i);
     }
   });
 
