@@ -36,7 +36,8 @@ try {
     await page.locator("header nav").waitFor();
     const firstHour = route === "/first-hour";
     // Seven steps, other incidents and easy-read, or eight emergency contacts.
-    const sections = page.locator(firstHour ? "main section[id], section[aria-labelledby=other]" : "main article");
+    // The abuse at home card (held in lib/safety/home-abuse-help.ts) is for the screen only.
+    const sections = page.locator(firstHour ? "main section[id], section[aria-labelledby=other]" : "main article:not(.no-print)");
     // The bullying card (held in lib/safety/picture-help.ts) adds a ninth contact and, only while it shows, a third sheet.
     // Two sheets is possible at 11pt with every step kept, but only with almost no space between lines and paragraphs,
     // and repeated web addresses removed. A small edit could then push it over. We chose a third sheet that is easy to
@@ -59,6 +60,7 @@ try {
     assert.match(text, /^If [^\n]+call 999/, route);
     assert.match(text, firstHour ? /Stop all contact.*Call your bank.*159/s : /Sextortion or blackmail in progress.*Stop replying\. Don't pay, and don't send any more images or videos\..*101 now/s);
     assert.match(text, /Last checked/);
+    assert.doesNotMatch(text, /Afraid of someone at home/, route);
     if (firstHour) {
       assert.match(text, /Never screenshot, save or forward a nude or sexual image or video of anyone under 18.*Only if no image or video is visible, and never an image or video of anyone under 18: screenshot the messages/s);
     }

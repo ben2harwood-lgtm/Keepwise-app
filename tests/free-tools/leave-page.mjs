@@ -1,0 +1,61 @@
+// Run with node tests/free-tools/leave-page.mjs. In a real browser: once someone leaves, the screen clears at once and
+// Back doesn't return to the help page, however they jumped around it first. Every page is answered here, so no site is opened.
+import assert from "node:assert/strict";
+import { build } from "esbuild";
+import { chromium } from "playwright-core";
+
+const { outputFiles } = await build({
+  bundle: true, write: false, define: { "process.env.NODE_ENV": '"production"' },
+  stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `
+    import React from "react";
+    import { createRoot } from "react-dom/client";
+    import { LeavePage } from "./components/free-tools/LeavePage";
+    createRoot(document.getElementById("root")).render(<>
+      <a href="#other">Other help</a> <a href="#card">This help</a>
+      <p id="other" style={{ marginTop: 3000 }}>Other card</p>
+      <div id="card" style={{ marginTop: 3000 }}><LeavePage>Leave</LeavePage></div>
+    </>);
+  ` },
+});
+const site = "https://site.test";
+const help = `<!doctype html><html lang="en-GB"><body><div id="root"></div><script>${outputFiles[0].text.replaceAll("</script", "<\\/script")}</script></body></html>`;
+
+const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE, args: process.argv.slice(2) });
+try {
+  for (const app of [false, true]) {
+    const page = await browser.newPage({ viewport: { width: 390, height: 700 } });
+    let release;
+    const slow = new Promise((resolve) => { release = resolve; });
+    const exit = app ? `${site}/` : "https://www.bbc.co.uk/weather";
+    await page.route("**/*", async (route) => {
+      const url = route.request().url();
+      if (url === exit) await slow;
+      await route.fulfill({ contentType: "text/html", body: url === `${site}/help` ? help : "<p>Another page</p>" });
+    });
+    await page.goto(`${site}/before`);
+    await page.goto(`${site}/help`);
+    if (app) await page.evaluate(() => document.documentElement.setAttribute("data-app", "1"));
+
+    await page.evaluate(() => history.replaceState({ router: "kept" }, ""));
+    await page.getByText("Other help").click();
+    assert.equal(new URL(page.url()).hash, "#other");
+    await page.getByText("This help").click();
+    assert.equal(new URL(page.url()).hash, "#card");
+    assert.ok(await page.evaluate(() => scrollY > 3000), "the jump link moves down the page");
+    assert.deepEqual(await page.evaluate(() => history.state), { router: "kept" }, "Next can still come Back to this page");
+
+    // Asked from inside the page, because the browser can't be questioned while the next page is loading.
+    const display = page.waitForEvent("console", (message) => message.text().startsWith("display:"));
+    await page.evaluate(() => window.addEventListener("click", () => console.log(`display:${getComputedStyle(document.documentElement).display}`)));
+    await page.getByText("Leave", { exact: true }).click({ noWaitAfter: true });
+    assert.equal((await display).text(), "display:none", "clears before the next page loads");
+    release();
+    await page.waitForURL(exit);
+    await page.goBack();
+    assert.equal(page.url(), `${site}/before`);
+    await page.close();
+  }
+  console.log("Leave button: clears the screen, and Back skips the help page");
+} finally {
+  await browser.close();
+}

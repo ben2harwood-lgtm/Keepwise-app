@@ -4,6 +4,8 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { brand } from "../../lib/brand";
 import { BULLYING_HELP, PICTURE_HELP, pictureHelpHeld } from "../../lib/safety/picture-help";
+import { HOME_ABUSE_HELP, homeAbuseHelpHeld } from "../../lib/safety/home-abuse-help";
+import { LeavePage } from "../../components/free-tools/LeavePage";
 import { WhatNext } from "../../components/free-tools/WhatNext";
 import styles from "./print.module.css";
 
@@ -77,7 +79,7 @@ const ADULT_LINKS: Record<string, string> = {
 
 /** One of the lines above, word for word, with its phone numbers and official sites made tappable. */
 function Tappable({ line }: { line: string }) {
-  return line.split(/\b(999|101|111|116 123|0345 6000 459|0808 808 8000|0800 1111|0808 800 5000|85258|check its website|StopNCII|Take It Down)\b/).map((part, i) => {
+  return line.split(/\b(999|101|111|116 123|0345 6000 459|0808 808 8000|0800 1111|0808 800 5000|0808 2000 247|0800 027 1234|0808 80 10 800|0808 802 1414|0808 801 0327|85258|check its website|StopNCII|Take It Down)\b/).map((part, i) => {
     if (i % 2 === 0) return part;
     // Shout only takes texts, so its number opens a text and never a call.
     if (part === "85258") return <a key={i} className={styles.tel} href="sms:85258?body=SHOUT">{part}</a>;
@@ -186,6 +188,7 @@ export default function EmergencyPage() {
               {SITUATIONS.map((s) => (
                 <li key={s.id}><a href={`#${s.id}`}>{s.id === "image-shared" && !pictureHelpHeld() ? PICTURE_HELP.TITLE : s.label}</a></li>
               ))}
+              {!homeAbuseHelpHeld() && <li><a href="#more-help">{HOME_ABUSE_HELP.TITLE}</a></li>}
             </ul>
           </nav>
 
@@ -357,6 +360,29 @@ export default function EmergencyPage() {
                 Gateway team at your Health and Social Care Trust).
               </p>
             </article>
+
+            {/* Not printed: its button and its line about browser history only make sense on a screen, and a sheet at home can be seen. */}
+            {/* The id can show in the address bar and the browser history, so it doesn't say what the card is about. */}
+            {!homeAbuseHelpHeld() && (
+              <article id="more-help" className="emergency-card no-print">
+                <h3>{HOME_ABUSE_HELP.TITLE}</h3>
+                <p>
+                  <LeavePage className="button button-secondary">{HOME_ABUSE_HELP.LEAVE}</LeavePage>
+                </p>
+                <p><strong><Tappable line={HOME_ABUSE_HELP.DANGER.lead} /></strong> {HOME_ABUSE_HELP.DANGER.rest}</p>
+                <p>{HOME_ABUSE_HELP.SILENT}</p>
+                <p>{HOME_ABUSE_HELP.ADDRESS}</p>
+                <p>{HOME_ABUSE_HELP.ANY_TIME}</p>
+                <ul>
+                  {[HOME_ABUSE_HELP.ENGLAND, HOME_ABUSE_HELP.SCOTLAND, HOME_ABUSE_HELP.WALES, HOME_ABUSE_HELP.NI].map((line) => (
+                    <li key={line}><Tappable line={line} /></li>
+                  ))}
+                </ul>
+                <p><Tappable line={HOME_ABUSE_HELP.MEN} /></p>
+                <p><Tappable line={HOME_ABUSE_HELP.UNDER_18} /></p>
+                <p>{HOME_ABUSE_HELP.TRACES}</p>
+              </article>
+            )}
           </div>
         </section>
 
