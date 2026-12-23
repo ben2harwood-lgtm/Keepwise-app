@@ -11,6 +11,8 @@ vi.mock("../lib/billing/standing", async original => ({
   ...await original<typeof import("../lib/billing/standing")>(), lockedMembership: async () => ({ standing: found.standing }),
 }));
 vi.mock("../lib/notices/waiting", () => ({ confirmationWaitingFor: async () => found.waiting, latestPurchaseCopyFor: async () => null }));
+const signed = vi.hoisted(() => ({ yes: true }));
+vi.mock("../lib/trust/claims", async original => ({ ...await original<typeof import("../lib/trust/claims")>(), claimSignedOff: () => signed.yes }));
 import { LibraryLocked } from "../components/LibraryLocked";
 
 const adult = { id: "adult-1", email: "adult@example.test", hasPaidPurchase: false, isCurrent: false, isAdmin: false };
