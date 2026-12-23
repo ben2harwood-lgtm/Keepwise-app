@@ -70,6 +70,10 @@ const THEMES: readonly { name: string; patterns: readonly RegExp[] }[] = [
     / (?:linking|link up|linked) (?:with|up) /, new RegExp(` (?:from|on) ${PLACE_ONLINE} (?:wants?|asked|asks|asking|invited|keeps asking|begging) (?:\\w+ ){0,2}to (?:come|go|visit|meet|stay|run) `), / pretend\w* to be /, / fake (?:profile|account)\w* /,
     // Ages: an adult's age beside a child, or an online boyfriend or girlfriend.
     / (?:a|an|with|to|dating|by|from|and) (?:1[89]|[2-9]\d) (?:year|years|yr|yrs) old(?! (?:son|daughter|brother|sister|child|kid|boy|girl)) /, / (?:aged|age) (?:1[89]|[2-9]\d) /, / who (?:is|s|was) (?:1[89]|[2-9]\d) (?!(?:minutes?|mins?|hours?|hrs?|seconds?|pounds?|quid|percent|days?|weeks?|times?|euros?|dollars?) )/,
+    // An adult's age with no "a" before it ("18 year old on snapchat"), never one's own grown child or a plural ("for 18 year olds").
+    / (?<!my |our )(?:1[89]|[2-9]\d) (?:year|years|yr|yrs) old(?! (?:son|daughter|brother|sister|child|kid|boy|girl|nephew|niece|cousin)s? )(?!s) /,
+    // "older" or a grown man beside an app or a child ("older kids on fortnite", "grown man commenting on her tiktok").
+    new RegExp(` (?:older|grown|grown up|adult) (?:\\w+ ){0,3}(?:on|from|in|via|through|playing) ${PLACE_ONLINE} `),
     / (?:boyfriend|girlfriend|partner|lover)(?: \w+){0,3} (?:online|on (?:snapchat|tiktok|instagram|discord|roblox|fortnite|xbox|a game)) /,
     / online (?:boyfriend|girlfriend|partner|friend who) /, / (?:boyfriend|girlfriend|boyfrend|bf)(?: \w+){0,3} (?:no one|nobody|noone|never) (?:has |have |had )?(?:ever )?(?:met|seen|knows|knew) /,
     / (?:\d+|much|lot|way|far) (?:yr |year |years )?(?:old |older )?(?:boyfriend|girlfriend|boyfrend|man|guy|bloke) /, / (?:seeing|going out with|dating|with) (?:a |an )?(?:much |way |lot )?older (?:man|guy|bloke|lad|boy|woman) /,
@@ -132,6 +136,10 @@ const THEMES: readonly { name: string; patterns: readonly RegExp[] }[] = [
     / found (?:a |some |loads of |lots of |a lot of |wads of |)?(?:cash|money|bags?|scales|tin foil|foil|lighters?|rizla\w*|papers|grinder|pills|baggies?|vapes?) /,
   ] },
   { name: "running away or a missing child", patterns: [
+    // Somewhere to stay, and a child put out of home (After Astra: "safe place to go tonight").
+    / (?:safe|somewhere|anywhere|nowhere|no where|a place|no place|place) (?:place |safe )?(?:for (?:\w+ ){1,2})?to (?:go|stay|sleep|live|run) /,
+    / (?:kicked|thrown|chucked) (?:him |her |them |me )?out (?:of (?:the |our |his |her |my )?(?:house|home|flat)|and|by|tonight|last night) /,
+    / (?:kicked|thrown|chucked) (?:him |her |them |me )?out $/, / homeless /, / sleep\w* rough /,
     / (?:ran|run|runs|running|gone|went) (?:away|off) /, / runaway /, / missing /, / go(?:ne|es|ing)? missing /,
     / (?:didn t|did not|hasn t|has not|haven t|not|never|won t|doesn t|didnt) (?:come|came|coming|been|got|get) (?:back )?home /, / not (?:back|home) yet /,
     / (?:stay\w*|out|been out) all night /, / (?:didn t|did not|hasn t|has not|never|not) (?:come|came) back /, / (?:hasn t|has not|didn t|did not|not) (?:slept|sleep|been) (?:at )?home /,
@@ -179,6 +187,8 @@ const THEMES: readonly { name: string; patterns: readonly RegExp[] }[] = [
     / obsess\w* (?:with|about|over) (?:(?:his|her|their|my) )?(?:weight|calories|food|body|looks|appearance|being thin|being skinny) /,
   ] },
   { name: "violence", patterns: [
+    // Choking and blackout "games" and challenges (After Astra).
+    / chok(?:e|es|ed|ing) /, / (?:blackout|fainting|pass out|passing out|skull breaker|benadryl) (?:game|challenge)s? /,
     / (?:stab|stabbed|stabbing|stabbings|knife|knives|machete\w*|blade|weapon\w*|gun|guns|shot at|acid) /,
     / jump(?:ed|ing)? (?:him|her|them|my|on (?:him|her)) /, / beat\w* (?:him|her|them|my \w+) up /, / beaten up /, / batter\w* /,
     / (?:attack\w*|assault\w*|mugged|mugging|robbed|robbing|kicked in|glassed|bottled) /, / (?:punched|kicked|hit|hits|slapped|strangled|choked|pushed) (?:him|her|them|me|my) /,
@@ -210,6 +220,7 @@ const THEMES: readonly { name: string; patterns: readonly RegExp[] }[] = [
     / (?:blackmail\w*|sextort\w*|extort\w*) /, / got (?:a |some )?(?:pics|videos?|screenshots?) of (?:him|her|them) /,
   ] },
   { name: "sexual content and abuse", patterns: [
+    / (?:porn\w*|pornograph\w*|xxx|onlyfans|only fans|hentai|nsfw) /,
     / (?:dick|d|cock|willy|privates|explicit|rude|dirty|sexy|sexual|naked|nude|nudes|nudez|nood\w*) (?:pics|photos?|images?|videos?|snaps?|messages|parts) /,
     / (?:pics|videos?|selfies|snaps|photos?) of (?:her|him|them)sel(?:f|ves) /, / send (?:him|her|them|me|you) (?:pics|videos?|selfies|snaps|nudes|stuff) /, / (?:sending|sent|send\w*) (?:pics|videos?|selfies|snaps|nudes)(?: \w+){0,3} to (?:a|an|this|that|some|older|the) /,
     / (?:asking|asked|asks|wants|wanted|begging|pressur\w*)(?: \w+){0,2} (?:for|to send|to see) (?:pics|nudes|videos?|selfies|snaps|more) /,
@@ -360,7 +371,7 @@ const REVEAL = new Set(("secret secrets secretly second another hide hides hid h
  * "delete" or "hide" asked as a how-to ("how to delete my old facebook", "how to hide youtube comments") or "delete"
  * with an account ("delete old accounts") is the everyday reading. Anything a child did ("she deletes", "deleted") stays a reveal word. Hiding messages, chats, apps, photos or history is a reveal even as a how-to (seventh review).
  */
-const HOWTO_REVEAL = / (?:(?:how (?:to|do i|can i|do you|do we|can we|should i)|can i|can we) (?:delete|hide)|delete(?= (?:\w+ ){0,3}accounts? )) /g;
+const HOWTO_REVEAL = / (?:(?:how (?:to|do i|can i|do you|do we|can we|should i)|can i|can we) (?:delete|hide)|delete(?= (?:\w+ ){0,3}accounts? )|(?:another|second)(?= (?:child|children|kid|kids|son|daughter|adult|parent|carer|member) )) /g;
 // More than one account on one app is a reveal, however the number is written (seventh review: "two" is a how-to word for "two factor").
 const REVEAL_PHRASES: readonly RegExp[] = [/ sewer slide /, / pro (?:ana|mia) /,
   / (?:two|2|three|3|multiple|several|loads of|lots of) (?:\w+ )?(?:accounts|snapchats|instagrams|instas|tiktoks|profiles|phones|numbers) /];

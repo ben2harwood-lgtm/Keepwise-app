@@ -247,7 +247,10 @@ function LibrarySection({
   );
 }
 
-/** The menu's change to Today's foot (menu group open and design switch eveningBesideTimes on). */
+/**
+ * The menu's change to Today's foot (menu group open and design switch eveningBesideTimes on). Before it opens, the menu
+ * needs four foot links it lacks: your plan, set-up steps, printable pack, household tools (EVENING_FOOT_LINKS_NOT_IN_MENU).
+ */
 const eveningMoved = () => approved("menu") && DESIGN_CHANGES.eveningBesideTimes;
 
 function EveningLinks() {

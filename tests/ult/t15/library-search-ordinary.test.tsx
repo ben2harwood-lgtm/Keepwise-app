@@ -72,11 +72,11 @@ const FRESH_EVERYDAY = [
 
 /**
  * Everyday phrases that now open with Find official help, with the page that must still follow. Allowed: "end" is left
- * off the how-to list (it has worrying readings), and "which phone is best" matches no page through a distinctive word.
+ * off the how-to list (it has worrying readings). "which phone is best for a 10 year old" leads with its page since
+ * After Astra (the first-phone steps answer "best phone" and "which phone").
  */
 const HELP_THEN_PAGES: Readonly<Record<string, string>> = {
   "is whatsapp end to end encrypted": "/library/platforms/whatsapp",
-  "which phone is best for a 10 year old": "/library/first-phone",
 };
 
 vi.stubEnv("KEEPWISE_RELEASE", "r1");

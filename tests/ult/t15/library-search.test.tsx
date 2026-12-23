@@ -123,11 +123,17 @@ describe("Something's happened is listed only when it's open", () => {
     expect(links(query)).not.toContain(SOMETHING_HAPPENED);
   });
 
-  // Bullying and a hacked account or lost phone: the guide, then Find official help, then Something's happened (22 Dec).
-  it.each(["bullying", "hacked", "lost phone"])("is third for %s, after Find official help, only when open", (query) => {
-    expect(links(query, opened)[1]).toBe("/emergency");
-    expect(links(query, opened)[2]).toBe(SOMETHING_HAPPENED);
+  // After Astra (PLAN.md): open, Something's happened leads for a hacked account or a lost or stolen phone, with Find
+  // official help second; for bullying Find official help leads and Something's happened is second. Closed: the guide,
+  // then Find official help (22 Dec).
+  it.each(["hacked", "lost phone", "stolen phone"])("is first for %s, with Find official help second, only when open", (query) => {
+    expect(links(query, opened).slice(0, 3)).toEqual([SOMETHING_HAPPENED, "/emergency", "/guides/hacked-account-or-lost-phone"]);
     expect(links(query)).not.toContain(SOMETHING_HAPPENED);
+    expect(links(query).slice(0, 2)).toEqual(["/guides/hacked-account-or-lost-phone", "/emergency"]);
+  });
+  it("is second for bullying, after Find official help, only when open", () => {
+    expect(links("bullying", opened).slice(0, 3)).toEqual(["/emergency", SOMETHING_HAPPENED, "/guides/cyberbullying"]);
+    expect(links("bullying").slice(0, 2)).toEqual(["/guides/cyberbullying", "/emergency"]);
   });
 });
 
@@ -151,10 +157,12 @@ describe("the placement plan's search phrases, on the real index", () => {
     ["stolen phone", "/guides/hacked-account-or-lost-phone"],
     ["hacked", "/guides/hacked-account-or-lost-phone"],
   ])("opens %s with %s, with Find official help in reach", (query, first) => {
-    // Scams: the first hour, then Something's happened. Bullying, a hacked account or a lost phone: the guide, then
-    // Find official help (the emergency thread's order), then Something's happened.
-    const second = first === "/first-hour" ? SOMETHING_HAPPENED : "/emergency";
-    expect(links(query, opened).slice(0, 2)).toEqual([first, second]);
+    // Scams: the first hour, then Something's happened. Open (After Astra, PLAN.md): a hacked account or a lost phone
+    // leads with Something's happened, then Find official help; bullying with Find official help, then Something's
+    // happened. Closed: the guide, then Find official help (the emergency thread's order).
+    const open = first === "/first-hour" ? [first, SOMETHING_HAPPENED]
+      : first === "/guides/cyberbullying" ? ["/emergency", SOMETHING_HAPPENED] : [SOMETHING_HAPPENED, "/emergency"];
+    expect(links(query, opened).slice(0, 2)).toEqual(open);
     expect(links(query)[0]).toBe(first);
     expect(links(query).slice(0, 3)).toContain("/emergency");
     if (first !== "/first-hour") expect(links(query).slice(0, 2)).toEqual([first, "/emergency"]);
@@ -162,7 +170,7 @@ describe("the placement plan's search phrases, on the real index", () => {
 
   it.each(["my daughter is being bullied", "bullied group chat", "someone shared a picture of my son"])("keeps help ahead of everything for %s", (query) => {
     const help = links(query, opened);
-    expect(help.slice(0, 2)).toEqual(query.includes("being bullied") ? ["/guides/cyberbullying", "/emergency"] : ["/emergency", SOMETHING_HAPPENED]);
+    expect(help.slice(0, 2)).toEqual(["/emergency", SOMETHING_HAPPENED]);
     expect(help.slice(0, 3)).toContain("/emergency");
   });
 
@@ -213,7 +221,10 @@ describe("the child-picture draft's search words", () => {
   ])("opens %s with %s, above every guide, lesson and tool", (query, first) => {
     for (const entries of [index, opened]) {
       const found = searchLibrary(entries, query);
-      expect(found[0].href).toBe(first);
+      // Open, Something's happened leads for a hacked account or lost phone and Find official help for bullying (After Astra).
+      const lead = entries === opened && first === "/guides/hacked-account-or-lost-phone" ? SOMETHING_HAPPENED
+        : entries === opened && first === "/guides/cyberbullying" ? "/emergency" : first;
+      expect(found[0].href).toBe(lead);
       expect(found.some(({ kind }) => kind === "help")).toBe(true);
       const firstOther = found.findIndex(({ href }) => !HELP.has(href));
       expect(found.slice(0, firstOther === -1 ? found.length : firstOther).map(({ href }) => href)).toContain("/emergency");
@@ -284,7 +295,7 @@ describe("only what's open on 3 January", () => {
   const ALLOWED = [/^\/emergency$/, /^\/first-hour$/, /^\/code-word$/, /^\/library\/practice$/, /^\/guides\/[a-z\d-]+$/,
     /^\/library\/platforms\/[a-z\d-]+$/, /^\/library\/courses\/[a-z\d-]+$/,
     // The member menu's open launch features (menuPages): parts of the household page and the open list pages.
-    /^\/library\/household#(routines|carer-brief|keep-a-copy|check-in)$/, /^\/library\/(whats-changing|courses|programmes|platforms)$/,
+    /^\/library\/household(#(routines|carer-brief|keep-a-copy|check-in))?$/, /^\/library\/(whats-changing|courses|programmes|platforms)$/,
     // The pages kept from before (PLAN.md, "Older pages that already work"), without the screen routine (Phone times does its job).
     /^\/library\/tools\/(new-app-decision|first-device-decision|caregiver-sheet|gaming-spending|ai-homework-agreement|independence-review)$/,
     /^\/(plan|account|library\/first-phone|library\/emails)$/];
@@ -522,9 +533,9 @@ describe("what the search index may hold (dashboard/placement/PLAN.md, 23 Dec)",
    */
   const MAY_HOLD = [/^\/library\/platforms(\/[a-z\d-]+)?$/, /^\/library\/courses(\/[a-z\d-]+)?$/, /^\/library\/practice$/,
     /^\/library\/programmes$/, /^\/library\/first-phone$/, /^\/plan$/, /^\/code-word$/, /^\/account$/, /^\/library\/emails$/,
-    /^\/library\/whats-changing$/, /^\/library\/household#(routines|carer-brief|keep-a-copy|check-in)$/,
+    /^\/library\/whats-changing$/, /^\/library\/household(#(routines|carer-brief|keep-a-copy|check-in))?$/,
     /^\/library\/tools\/(gaming-spending|ai-homework-agreement|independence-review|new-app-decision|first-device-decision|caregiver-sheet)$/,
-    /^\/guides\/(cyberbullying|hacked-account-or-lost-phone|nudify-apps|deepfake-of-your-child|ai-chatbots)$/,
+    /^\/guides\/(cyberbullying|hacked-account-or-lost-phone|nudify-apps|deepfake-of-your-child|ai-chatbots|smartwatches|smart-speakers|mac-screen-time|hi-mum-texts|parcel-texts)$/,
     /^\/library\/x\/(something-happened|ai-apps-compared|monitoring-apps|clean-up-whats-public)$/];
 
   it("lists only open launch features, kept pages and help pages", () => {

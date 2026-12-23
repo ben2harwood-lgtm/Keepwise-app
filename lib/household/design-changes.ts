@@ -14,5 +14,13 @@
  *   the "Make room for a calmer evening" panel and its sentence) and drop the list of links at the foot of Today, which
  *   the menu holds (the menu review). Off: opening the menu leaves both panels exactly as approved on 20 December.
  */
+/**
+ * eveningBesideTimes drops Today's foot list of nine links, saying the menu holds them. Four of the nine have no place in
+ * the menu yet (lib/member/menu.ts): your plan, set-up steps, your printable pack and browse household tools. Give each a
+ * place in the menu before this switch opens. tests/household/evening-foot-links.test.ts fails if the switch is on while
+ * any of them is missing from the menu.
+ */
+export const EVENING_FOOT_LINKS_NOT_IN_MENU = ["/plan", "/library/first-phone", "/library/first-phone/pack", "/library/tools"] as const;
+
 export const DESIGN_CHANGES = { ageUpDueOnly: false, phoneTimesNeedChildren: false, timesStepCounts: false, eveningBesideTimes: false } as const;
 export type DesignChanges = { readonly [K in keyof typeof DESIGN_CHANGES]: boolean };
