@@ -44204,8 +44204,8 @@
         "/library/*"
       ],
       "kind": "boundary",
-      "evidence": "features/library-search/ui/search.tsx (SEARCH_WORDS.nothing, searchStatus), features/library-search/search.ts (searchOutcome, isWorrying), features/library-search/worry.ts, components/household/FindRow.tsx; tests/ult/t15/library-search.test.tsx, tests/ult/t15/library-search-worry.test.tsx, tests/ult/t15/library-search-safety-net.test.tsx.",
-      "scope": "Member dashboard search row and the library search, group search (closed). Shown in place of \"1 shown\" when nothing typed matched a page, a help word or a worry theme (features/library-search/worry.ts), and no person was named (a search naming a child, he, she, someone or a stranger that matches no page by title, terms or chosen words opens with Find official help instead, 23 Dec); it shows under the Find official help link, never above it, and never for a worry. While this waits, the count stays as before. Launch review 23 Dec.",
+      "evidence": "features/library-search/ui/search.tsx (SEARCH_WORDS.nothing, searchStatus), features/library-search/search.ts (searchOutcome, isWorrying), lib/search/worry.ts, components/household/FindRow.tsx; tests/ult/t15/library-search.test.tsx, tests/ult/t15/library-search-worry.test.tsx, tests/ult/t15/library-search-safety-net.test.tsx.",
+      "scope": "Member dashboard search row and the library search, group search (closed). Shown in place of \"1 shown\" when nothing typed matched a page, a help word or a worry theme (lib/search/worry.ts), and no person was named (a search naming a child, he, she, someone or a stranger that matches no page by title, terms or chosen words opens with Find official help instead, 23 Dec); it shows under the Find official help link, never above it, and never for a worry. While this waits, the count stays as before. Launch review 23 Dec.",
       "owner": "KW-352/search",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."

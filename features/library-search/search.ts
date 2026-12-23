@@ -196,7 +196,8 @@ function helpFor(readingsTyped: readonly string[][], entries: readonly SearchEnt
 
 /**
  * Query to ranked results, in the browser. Help pages come first for any help word, whatever the filter says.
- * A search that finds nothing, or barely anything, shows Find official help first: never an empty page.
+ * A search that finds nothing shows Find official help first, then says so: never an empty page. A weak match with no
+ * worry and no person named shows its best pages.
  */
 export function searchLibrary(entries: readonly SearchEntry[], query: string, kind?: SearchKind): SearchResult[] {
   return searchOutcome(entries, query, kind).results;
@@ -230,14 +231,14 @@ function rankedSearch(entries: readonly SearchEntry[], query: string, kind?: Sea
   if (!typed.length) return { results: [], worry: false };
   // Worry words are read from everything typed, not only the first MAX_QUERY_CHARS.
   const whole = words(query.slice(0, MAX_WORRY_SCAN_CHARS));
-  if (whole.some((word) => HOME_ALONE.has(word))) return { results: [EMERGENCY], worry: true };
-  if (whole.some((word) => EATING.has(word) && !EATING_EVERYDAY.has(word))) return { results: [EMERGENCY], worry: true };
-  if (typed.some((word) => EATING_EVERYDAY.has(word))
-    && typed.every((word) => STOP.has(word) || EATING.has(word) || NOT_EATING.has(word))) return { results: [EMERGENCY], worry: true };
+  // Abuse at home, stalking and eating worries open with Find official help and no tools. A guide a help word
+  // matched still follows it ("he gets hit by bullies at school" shows the bullying guide next), never hidden.
   const harm = whole.filter((word) => HOME_HARM.has(word));
   const adult = whole.filter((word) => HOME_ADULT.has(word));
-  if (harm.length && adult.length
-    && (harm.some((word) => !FEAR.has(word)) || adult.some((word) => !PRONOUN.has(word)))) return { results: [EMERGENCY], worry: true };
+  const helpOnly = whole.some((word) => HOME_ALONE.has(word))
+    || whole.some((word) => EATING.has(word) && !EATING_EVERYDAY.has(word))
+    || (whole.some((word) => EATING_EVERYDAY.has(word)) && whole.every((word) => STOP.has(word) || EATING.has(word) || NOT_EATING.has(word)))
+    || (harm.length > 0 && adult.length > 0 && (harm.some((word) => !FEAR.has(word)) || adult.some((word) => !PRONOUN.has(word))));
   const tokens = typed.filter((word) => !STOP.has(word)).slice(0, 12);
 
   const vocabulary = new Set([...HELP_VOCABULARY, ...entries.flatMap((entry) => read(entry).all)]);
@@ -248,6 +249,7 @@ function rankedSearch(entries: readonly SearchEntry[], query: string, kind?: Sea
   const plain = themes.length ? new Set<string>() : everydayWords(inOrder);
   const readingsTyped = typed.filter((token) => !plain.has(token)).map((token) => readings(token, vocabulary));
   let help = helpFor(readingsTyped, entries);
+  if (helpOnly) return { results: [EMERGENCY, ...help.filter(({ href }) => href !== EMERGENCY.href)], worry: true };
   // A worry theme opens with Find official help, ahead of any guide or the first hour: "he is being bullied for money"
   // opens with it, then the bullying guide. Only pure bullying, hacked and scam words keep their guide first (22 Dec).
   if (themes.length) help = [EMERGENCY, ...help.filter(({ href }) => href !== EMERGENCY.href)];
@@ -262,13 +264,11 @@ function rankedSearch(entries: readonly SearchEntry[], query: string, kind?: Sea
   const phrase = tokens.join(" ");
   const said = typed.join(" ");
   const shown = new Set(help.map(({ href }) => href));
-  let best = 0;
   const matches = entries.flatMap((entry) => {
     const { title, all, chosen, terms } = read(entry);
     const found = wanted.filter(({ forms }) => forms.some((form) => all.some((word) => hits(word, form))));
     const picked = wanted.filter(({ forms }) => forms.some((form) => chosen.some((word) => hits(word, form)))).length;
     if (!found.length) return [];
-    best = Math.max(best, found.length);
     const titleWords = title.split(" ");
     const named = [...titleWords, ...terms.trim().split(" ")];
     strong ||= strongWanted.some(({ forms }) => forms.some((form) => named.some((word) => hits(word, form))));
@@ -281,9 +281,10 @@ function rankedSearch(entries: readonly SearchEntry[], query: string, kind?: Sea
   });
   matches.sort((a, b) => b.score - a.score || b.rank - a.rank || b.titled - a.titled
     || a.entry.title.localeCompare(b.entry.title, "en-GB"));
-  // Nothing found, or fewer than half the words: show Find official help first, never a list of unrelated tools.
+  // A person named with no strong match opens with Find official help (the safety net). Otherwise, with no worry and
+  // no help word, even a weak match shows its best pages ("how to block youtube shorts"); nothing at all says so.
   const net = !help.length && person && !strong;
-  const lead = help.length ? help : net || best * 2 < tokens.length ? [EMERGENCY] : [];
+  const lead = help.length ? help : net ? [EMERGENCY] : [];
   if (!help.length && !matches.length) return { results: net ? [EMERGENCY] : NOTHING, worry };
   return { results: [...lead, ...matches.slice(0, RESULT_LIMIT - lead.length).map(({ entry }) => result(entry))], worry };
 }

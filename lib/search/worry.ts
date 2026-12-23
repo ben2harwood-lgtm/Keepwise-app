@@ -38,7 +38,7 @@ const TYPO_WORDS = ("threatening threatened threaten messaging messages message 
   + "cocaine raped touched pretending strangers stranger disappeared disappearing sneaking unalive overdose overdosed "
   + "blackmail blackmailing pressured pressure scared terrified frightened bullied bullying exploited exploiting "
   + "weapons knives cannabis ketamine alcohol vodka laxatives starving anorexic bulimic county abused abusing "
-  + "attacked assaulted assault police threatens blackmailed spiked groped").split(" ");
+  + "attacked assaulted assault police threatens blackmailed spiked groped radicalised radicalized extremist extremism terrorist").split(" ");
 
 /** Fear of an everyday thing is a child's fear, not a worry for help ("scared of the dark", "afraid of spiders"). */
 const EVERYDAY_FEAR = "(?:the )?(?:dark|spiders?|dogs?|cats?|heights|clowns?|thunder|storms?|monsters?|ghosts?|bees|wasps|needles|"
@@ -53,13 +53,18 @@ const CONTACT = "(?:messag\\w*|dms|text(?:s|ed|ing)?|chat(?:s|ted|ting)?|talk(?:
 const PLACE_ONLINE = "(?:online|internet|snapchat|tiktok|instagram|insta|discord|roblox|fortnite|minecraft|xbox|playstation|ps5|ps4|"
   + "whatsapp|facebook|telegram|kik|omegle|twitch|youtube|a game|game|games|gaming|app|apps|the app|chat)";
 
+/** Offering, sending or buying gifts, tickets, money or lifts. */
+const GIFT = "(?:send\\w*|sent|buy\\w*|bought|giv\\w*|gave|pay\\w*|paid|offer\\w*|book\\w*|treat\\w*) (?:\\w+ ){0,5}"
+  + "(?:(?:train|bus|coach|plane|travel) tickets?|tickets?|taxis?|ubers?|cabs?|a lift|lifts|money|cash|gifts?|presents?|robux|v bucks|vbucks|"
+  + "gift cards?|trainers|a phone|new phone|clothes|vapes?|alcohol|drink|flights?|headsets?|skins|controllers?|games?)";
+
 const THEMES: readonly { name: string; patterns: readonly RegExp[] }[] = [
   { name: "online strangers and adults contacting a child", patterns: [
     // Someone (a man, an older boy, a stranger, a teacher) messaging, adding, calling or sending to a child.
     new RegExp(` ${PERSON}(?: \\w+){0,4} ${CONTACT} `), new RegExp(` ${CONTACT}(?: \\w+){0,4} (?:from|by|to|with) (?:an? |some |this |that )?${PERSON} `),
     / (?:older|olders|grown|adult) (?:lad|lads|boy|boys|man|men|guy|guys|girl|girls|people|person|friends?|woman|women) /,
     / (?:olders|older ones|elders|groomer|predator|nonce|paedo\w*|pedo\w*|catfish\w*) /,
-    / (?:linking|link up|linked) (?:with|up) /, / pretend\w* to be /, / fake (?:profile|account)\w* /,
+    / (?:linking|link up|linked) (?:with|up) /, new RegExp(` (?:from|on) ${PLACE_ONLINE} (?:wants?|asked|asks|asking|invited|keeps asking|begging) (?:\\w+ ){0,2}to (?:come|go|visit|meet|stay|run) `), / pretend\w* to be /, / fake (?:profile|account)\w* /,
     // Ages: an adult's age beside a child, or an online boyfriend or girlfriend.
     / (?:a|an|with|to|dating|by|from|and) (?:1[89]|[2-9]\d) (?:year|years|yr|yrs) old(?! (?:son|daughter|brother|sister|child|kid|boy|girl)) /, / (?:aged|age) (?:1[89]|[2-9]\d) /, / who (?:is|s|was) (?:1[89]|[2-9]\d) (?!(?:minutes?|mins?|hours?|hrs?|seconds?|pounds?|quid|percent|days?|weeks?|times?|euros?|dollars?) )/,
     / (?:boyfriend|girlfriend|partner|lover)(?: \w+){0,3} (?:online|on (?:snapchat|tiktok|instagram|discord|roblox|fortnite|xbox|a game)) /,
@@ -105,6 +110,11 @@ const THEMES: readonly { name: string; patterns: readonly RegExp[] }[] = [
     / (?:taken over|took over|moved into|staying (?:at|in)|living (?:at|in)) (?:his |her |their |my |our |the |a )?(?:neighbours? )?(?:flat|house|place|home) /,
     / (?:paid|paying|offered|offers|offering) (?:\w+ ){0,3}(?:to post|to carry|to deliver|to drop|to hold|for pics|modelling|modeling|a job|work|money|cash|loads) /,
     / (?:loads|lots|wads|rolls|bundles) of (?:cash|money|notes) /, / (?:has|got|having|with) (?:loads|lots|wads) of (?:cash|money|new stuff) /,
+    // Gifts, tickets, money or lifts offered by an online contact or an older person ("his online mate wants to send him a train ticket").
+    new RegExp(` (?:${PLACE_ONLINE}|older|grown up|adult) (?:\\w+ )?(?:mate|mates|friend|friends|buddy|buddies|contact|boyfriend|girlfriend|guy|man|bloke|lad|lads|person|people|someone|somebody|woman)(?: \\w+){0,6} ${GIFT} `),
+    new RegExp(` ${PERSON}(?: \\w+){0,3} (?:he|she|they) (?:met|know|knows) (?:online|on ${PLACE_ONLINE})(?: \\w+){0,6} ${GIFT} `),
+    new RegExp(` (?:stranger|strangers|older (?:man|men|guy|guys|lad|lads|boy|boys|bloke|woman)|a man|some man|this man|a guy|some guy|this guy|a bloke|some bloke)(?: \\w+){0,6} ${GIFT} `),
+    / (?:train|bus|coach|plane) tickets? (?:from|off) (?:an? |some |this |his |her )?(?:online|older|man|guy|stranger|someone|somebody|mate he met|friend he met|friend she met) /,
     / picked up (?:by|in) (?:a |an |some )?(?:car|van|man|stranger|older) /, / (?:a |some )?(?:car|van) (?:i|we) (?:don t|doesn t|didn t|do not) (?:know|recognise|recognize) /,
   ] },
   { name: "drugs and alcohol", patterns: [
@@ -126,17 +136,28 @@ const THEMES: readonly { name: string; patterns: readonly RegExp[] }[] = [
     / (?:want\w*|wanna|wish\w*|going|trying|tried|try) (?:to )?(?:die|be dead|not be here|not exist|end it|end (?:it all|his life|her life|my life|their life|everything)|disappear|sleep forever) /,
     / (?:don t|doesn t|didn t|do not|does not|not|never|no longer) (?:want\w*|wanna|wish\w*) (?:to )?(?:be here|be around|be alive|live|exist|wake up|be in this world|go on) /,
     / (?:not|never|no longer) (?:be|being) (?:here|around|alive) (?:anymore|any more|no more|much longer) /, / (?:end|ends|ending|ended) (?:it|it all|things|everything|(?:his|her|my|their) life) /,
-    / (?:better off|happier|fine) (?:dead|gone) /, / (?:wish\w*|wished) (?:she|he|they|i) (?:was|were|d|had) (?:never been born|dead|not born|gone) /,
+    / (?:better off|happier|fine) (?:dead|gone) /, / (?:wish\w*|wished) (?:she|he|they|i) (?:was|were|d|had) (?:never been born|never born|dead|not born|gone) /, / wish\w* (?:\w+ ){0,3}(?:never been born|never born|not been born|wasn t born|hadn t been born) /,
     / (?:life|living|everything) (?:is |s )?(?:pointless|not worth|meaningless) /, / (?:no one|nobody|noone) (?:would|will|d) (?:care|notice|miss) /,
     / (?:better off|happier|fine) without (?:him|her|me|them) /, / (?:no|not|any) (?:point|reason) (?:to|in) (?:live|living|go on|being here) /, / hat\w* (?:her|him|my|them)sel(?:f|ves) /,
     / (?:cut|cuts|cutting|cutted|scratch\w*|burn\w*|hurt\w*|harm\w*) (?:her|him|my|them)sel(?:f|ves) /, / (?:cut|cuts|cutting|cutted|scratch\w*|burn\w*|burnt) (?:(?:her|his|my|their) )?(?:arms?|legs?|wrists?|thighs?|skin|stomach) /, / (?:her|his|my|their) (?:arms?|legs?|wrists?|thighs?) (?:cut|cuts|scars?|marks?|bleeding) /,
     / (?:blades?|razors?|sharpener blades) /, / (?:marks|burns|scars|cuts|scratches) (?:on|all over) (?:her|his|their|my) (?:arms?|legs?|wrists?|thighs?|skin|stomach|body) /, / (?:goodbye|suicide) (?:note|letter|message|text) /, / note (?:saying|that says|says) goodbye /,
     / (?:took|taken|takes|swallowed|swallow) (?:a |all |loads |lots |a load |a bunch |too many |some )?(?:of )?(?:his |her |my |the |their )?(?:pills|tablets|paracetamol|meds|medication) /, / overdos\w* /,
-    / (?:give|given|giving|gave) (?:up|away (?:his|her) (?:stuff|things)) on (?:life|everything) /, / (?:dark|bad|scary) thoughts /, / (?:depressed|depression|hopeless) /,
+    / (?:give|given|giving|gave) (?:up|away (?:his|her) (?:stuff|things)) on (?:life|everything) /,
+    // Passive wishes to die: sleep and never wake up, in either order, and wishing to be gone ("wishes she wasn t alive").
+    / (?:sleep\w*|asleep)(?: \w+){0,4} (?:and |then |to )?(?:never|and not|and n t|not ever|and don t|and won t|and wouldn t) (?:\w+ )?(?:wake|waking|woke) up /,
+    / (?:never|not|don t|didn t|doesn t|wouldn t|won t) (?:\w+ )?(?:wake|waking|woke) up(?: \w+){0,4} (?:sleep\w*|asleep) /,
+    / (?:wish\w*|want\w*|wanna|pray\w*) (?:\w+ ){0,3}(?:never|wouldn t|won t|didn t|doesn t|could not|couldn t) (?:\w+ )?(?:wake|waking) up /, / (?:want\w*|wanna) (?:\w+ ){0,2}not (?:to )?wake up /,
+    / (?:wish\w*|want\w*|wanna) (?:\w+ ){0,3}(?:wasn t|weren t|was not|were not|isn t|wasnt) (?:alive|here|around|born|in this world) /,
+    / (?:disappear|go away|vanish|fade away)\w* (?:forever|for ever|for good) /, / (?:wish\w*|want\w*) (?:\w+ ){0,3}(?:could|would|d) (?:just )?(?:die|disappear|stop existing|not exist|vanish|be gone|fade away) /,
+    / stop existing /, / (?:wish\w*|want\w*|wanna) (?:\w+ ){0,7}(?:stay asleep|sleep forever|sleep for ever) /,
+    / better off (?:not (?:waking up|being here|alive|around|existing)|never waking up|asleep forever) /,
+    / (?:don t|doesn t|can t|cannot|not|never) see (?:the |any )?point (?:anymore|any more|in (?:anything|living|life|it all|being here)) /, / what s the point (?:of|in) (?:living|life|anything|being here|being alive) /,
+    / (?:ways|how) to (?:die|kill (?:her|him|my|them)sel\w*|end (?:it|it all|my life|his life|her life)) /, / (?:googl\w*|search\w*|look\w* up) (?:\w+ ){0,2}(?:dying|suicide|overdose|how many pills) /, / (?:tired|sick) of (?:living|life|being alive) /, / (?:wish\w*|want\w*|hop\w*) (?:\w+ ){0,3}(?:get|got|be|was|gets) (?:hit|run over|knocked down) by /, / (?:dark|bad|scary) thoughts /, / (?:depressed|depression|hopeless) /,
   ] },
   { name: "eating", patterns: [
     / (?:making|made|makes|make) (?:her|him|them)sel(?:f|ves) (?:sick|throw up|vomit) /, / (?:throw\w*|threw|being sick|sick|vomit\w*) (?:up )?after (?:eating|meals?|food|dinner|tea|lunch) /,
     / (?:hasn t|has not|haven t|not|won t|doesn t|isn t|didn t|barely|hardly|stopped|refus\w*|skip\w*) (?:eat\w*|eaten|ate)(?: \w+){0,2} (?:properly|anything|for|in|much|enough|at all|days|weeks|meals?|lunch|breakfast|dinner|tea) /,
+    / (?:hasn t|has not|haven t|won t|doesn t|isn t|didn t|not|stopped|refus\w*|barely|hardly) (?:to |been )?(?:eat|eats|eating|eaten|ate)(?: (?:at school|at home|at lunch|in front of \w+))?(?: (?:since|anymore|any more|now|because|cos|after|no more|again|these days|lately|at all)(?: \w+){0,6})? $/,
     / skip\w* (?:meals?|lunch|breakfast|dinner|tea) /, / (?:not|isn t|hasn t|stopped|won t) eat\w*(?: \w+){0,3} (?:thin|weight|skinny|bones) /, / (?:really|so|too|very|getting) (?:thin|skinny|underweight) /, / (?:laxative\w*|diet pills|starv\w*|anorex\w*|bulimi\w*|binge\w*|purg\w*) /, / (?:weigh\w*|calories|counting calories)(?: \w+){0,2} (?:every|all the time|obsess\w*|constantly) /, / (?:thinks|says) (?:she|he) s fat /,
   ] },
   { name: "violence", patterns: [
@@ -152,6 +173,7 @@ const THEMES: readonly { name: string; patterns: readonly RegExp[] }[] = [
     / (?:carr\w*|bring\w*|brought|took|takes|taking|hid\w*|hidden|keeps?|kept|found|has|have|got)(?: \w+){0,3} (?:a |an )?(?:screwdriver|hammer|bat|scissors|knuckle\w*|taser|blade|weapon)s? /,
     / (?:talk\w*|said|says|saying) (?:about )?(?:hurting|killing|stabbing|shooting|attacking) /,
   ] },
+  { name: "violent videos", patterns: [/ (?:beheading\w*|gore|execution videos?|murder videos?|snuff|liveleak) /] },
   { name: "stalking and following", patterns: [
     / follow\w* (?:her|him|me|us|my \w+|them)(?: \w+)? (?:home|around|everywhere|to school|from school|to work|in a car) /, / (?:keeps|keep|kept|been) follow\w* /,
     / (?:turning|turns|turned|turn|showing|shows|showed|show) up (?:at|outside|everywhere|uninvited|again) /, / keeps? (?:turning|showing) up /,
@@ -187,12 +209,24 @@ const THEMES: readonly { name: string; patterns: readonly RegExp[] }[] = [
   ] },
   { name: "scared or unsafe", patterns: [
     new RegExp(` ${FEAR}(?! of ${EVERYDAY_FEAR} )`), / (?:doesn t|don t|didn t|does not|not) feel (?:safe|ok|okay|right) /, / (?:won t|refus\w*|scared to|too scared to) (?:go to school|go out|leave the house|go home|come home|go online) /,
-    / (?:something|someone) (?:is |s |has been |was )?(?:wrong|off|not right) with (?:her|him|them|my) /, / (?:being|got|been|getting) (?:groomed|used|exploited|pressured|controlled|manipulated) /,
+    / (?:something|someone) (?:is |s |has been |was )?(?:wrong|off|not right) with (?:her|him|them|my) /,
+    // Withdrawal: shut away, crying, stopped going out or seeing friends.
+    / (?:stays?|staying|stayed|hides?|hiding|hid|locks? (?:her|him|them)sel(?:f|ves)) (?:\w+ ){0,2}in (?:her|his|their) (?:room|bedroom)(?: \w+){0,3} (?:crying|cries|all day|all the time|won t come out) /,
+    / (?:crying|cries|cried) (?:\w+ ){0,2}(?:all the time|every night|every day|(?:her|him|them)sel(?:f|ves) to sleep|constantly|for hours|all night) /,
+    / (?:stopped|stops|won t|refus\w*) (?:going out|seeing (?:her|his|their|any) (?:friends|mates)|leaving (?:her|his|their|the) (?:room|house)|talking to (?:us|me|anyone)) /, / (?:being|got|been|getting) (?:groomed|used|exploited|pressured|controlled|manipulated) /,
+  ] },
+  { name: "extremism and radicalisation", patterns: [
+    / (?:bombs?|bomb making|explosives?|pipe bombs?|extremis\w*|radicali[sz]\w*|terroris[tm]\w*|terror (?:attacks?|groups?|cells?|plots?|videos?)|jihad\w*|isis|daesh|far right|far left|alt right|neo ?nazi\w*|nazis?|nazism|white power|white supremac\w*|race war|incels?|incel\w*|manosphere|black ?pill\w*|red ?pill\w*|accelerationis\w*|mass shoot\w*|school shoot\w*|swastikas?|hate groups?|prevent (?:referral|team|officer)) /,
+    / (?:make|making|build\w*|how to make) (?:a |an )?(?:bomb|explosive) /, / (?:shoot|bomb|blow up) (?:up )?(?:the |his |her |a )?(?:school|mosque|church|synagogue|temple) /,
   ] },
   { name: "money pressure and gambling", patterns: [
     / (?:gambl\w*|betting|bets|bet on|bookies|bookmaker\w*|bet365|casino\w*|slots|roulette|poker|scratch cards?|skin gambling|case opening|crash game) /,
     / (?:give|giving|gave|hand|handing|handed) (?:them|over|it over)(?: \w+){0,2} (?:money|dinner money|lunch money|pocket money|cash|phone|card|bank card) /,
-    / (?:taking|took|takes|steal\w*|stole|nick\w*) (?:his|her|their) (?:money|dinner money|lunch money|pocket money|cash|bank card|card) /,
+    / (?:take|taking|took|takes|steal\w*|stole|nick\w*) (?:his|her|their) (?:money|dinner money|lunch money|pocket money|cash|bank card|card) /,
+    / (?:phone|bag|bike|trainers|money|watch|airpods|headphones) (?:got |was |been |were )?(?:snatched|robbed|taken off (?:him|her|them)) /,
+    // Robbery: taking a phone, money or trainers off a child ("kids at the bus stop keep taking his phone off him").
+    / (?:tak\w*|took|nick\w*|stole|steal\w*|snatch\w*|grab\w*|swip\w*|robb?\w*) (?:\w+ ){0,2}(?:phone|mobile|money|cash|trainers|shoes|bike|bag|coat|jacket|watch|airpods|headphones|earbuds|stuff|things|vape|card)s? (?:off|from) (?:him|her|them|my \w+) /,
+    / (?:steal\w*|stole|stolen|nick\w*|snatch\w*|robb?\w*|mugg\w*) (?:his|her|their) (?:phone|mobile|money|cash|trainers|shoes|bike|bag|coat|jacket|watch|airpods|headphones|earbuds|card) /,
     / (?:asked|asking|told|telling|pressur\w*|made|making)(?: \w+){0,2} (?:to )?(?:send|give|pay|transfer|lend) (?:money|cash|£|\d+|them|him|her) /, / send(?:ing)? money to (?:someone|somebody|a|an|this|that|some|people|him|her|them) /,
     / (?:money|cash|£\d+|\d+ quid|gift cards?)(?: \w+){0,3} (?:to|from|for) (?:someone|somebody|a stranger|strangers|a man|a guy|people) (?:he|she|they)? ?(?:met|doesn t|don t|online)/,
     / (?:money mule|mule|moving money|account for someone) /,
@@ -206,6 +240,11 @@ const EVERYDAY: readonly RegExp[] = [
   / (?:meet|meeting|met)(?: up)?(?: with)? (?:her|his|their|my|our|some|new)? ?(?:friends|mates|friend|mate|family|nan|nana|grandma|grandad|grandparents|cousins?|teacher|class|classmates|team|coach at training) (?:in|at|after|for|from school|tomorrow|today|this|on saturday|on sunday)\b/,
   / disappearing (?:messages|chats|photos|pics) /, / (?:messages|chats|photos|pics) disappear\w* /, / find my (?:iphone|phone|device|friends) /,
   / location sharing with (?:family|us|me) /, / (?:set|sets|setting) up (?:a |the |his |her |their |my |our )?(?:second|2nd|spare|new|old|other) (?:phone|mobile) /, / dealing with /, / killing time /, / punch club /, / food delivery /, / (?:smoke|smoking) (?:alarm|detector) /,
+  // Sleepovers with friends and family, phones a parent or school takes away, and everyday "bomb" and "terror" words.
+  / sleep\w* (?:over )?(?:at|round) (?:her|his|their|a|my|our) (?:best |new )?(?:friend|friends|mate|mates|nan|nana|nans|grandma|grandmas|grandad|grandads|grandparents|cousin|cousins|aunt|aunts|auntie|aunties|aunty|dad|dads|mum|mums)(?: s)? ?(?:house|place|flat|home)? /,
+  / (?:i|we|dad|mum|mom|teacher|teachers|school|the school|his dad|her dad|his mum|her mum|his teacher|her teacher) (?:\w+ ){0,2}(?:took|take|takes|taking|confiscat\w*) (?:his|her|their|the) (?:phone|mobile|tablet|ipad|xbox|switch|laptop|console|controller) /,
+  / (?:bath|photo|pics|stink|water|seed|glitter|fizz|fizzy|cherry|f|da|the|chocolate|cake|calorie|paint|smoke|colour|color|confetti) bombs? /, / bombs? (?:it|pop|pops) /,
+  / (?:cost\w*|spent|spend\w*|paid|worth) (?:a|an absolute) bomb /, / night terrors? /, / grammar nazis? /,
 ];
 
 /**
