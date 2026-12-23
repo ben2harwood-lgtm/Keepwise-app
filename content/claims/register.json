@@ -45066,6 +45066,212 @@
       "owner": "Team 13 Store apps",
       "status": "pending-ben",
       "withdrawWhen": "The course no longer has 10 sessions, or the resume card is removed."
+    },
+    {
+      "id": "CLM-417-001",
+      "wording": "Add the apps your child uses. If we have a guide, it will appear here at the top.",
+      "sources": [
+        "components/GuideFinder.tsx"
+      ],
+      "surfaces": [
+        "/library/platforms"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/member/guide-list.ts and tests/guide-finder.test.tsx. Names come from the guides in the catalogue; a child’s apps come from the household map saved in this browser.",
+      "scope": "Member page listing the app and device guides. It says which guides exist, not that an app suits a child.",
+      "owner": "KW-352/app-guides",
+      "status": "pending-ben",
+      "withdrawWhen": "A guide is added or removed, or the page’s behaviour changes.",
+      "fixedParts": [
+        "Add your child’s apps"
+      ]
+    },
+    {
+      "id": "CLM-417-002",
+      "wording": "What your children use",
+      "sources": [
+        "components/GuideFinder.tsx"
+      ],
+      "surfaces": [
+        "/library/platforms"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/member/guide-list.ts and tests/guide-finder.test.tsx. Names come from the guides in the catalogue; a child’s apps come from the household map saved in this browser.",
+      "scope": "Member page listing the app and device guides. It says which guides exist, not that an app suits a child.",
+      "owner": "KW-352/app-guides",
+      "status": "pending-ben",
+      "withdrawWhen": "A guide is added or removed, or the page’s behaviour changes.",
+      "fixedParts": [
+        "Change what they use"
+      ]
+    },
+    {
+      "id": "CLM-417-003",
+      "wording": "No guide yet for ",
+      "sources": [
+        "components/GuideFinder.tsx"
+      ],
+      "surfaces": [
+        "/library/platforms"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/member/guide-list.ts and tests/guide-finder.test.tsx. Names come from the guides in the catalogue; a child’s apps come from the household map saved in this browser.",
+      "scope": "Member page listing the app and device guides. It says which guides exist, not that an app suits a child.",
+      "owner": "KW-352/app-guides",
+      "status": "pending-ben",
+      "withdrawWhen": "A guide is added or removed, or the page’s behaviour changes.",
+      "fixedParts": [
+        "What to check"
+      ]
+    },
+    {
+      "id": "CLM-417-004",
+      "wording": "1 result found",
+      "sources": [
+        "components/GuideFinder.tsx"
+      ],
+      "surfaces": [
+        "/library/platforms"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/member/guide-list.ts and tests/guide-finder.test.tsx. Names come from the guides in the catalogue; a child’s apps come from the household map saved in this browser.",
+      "scope": "Member page listing the app and device guides. It says which guides exist, not that an app suits a child.",
+      "owner": "KW-352/app-guides",
+      "status": "pending-ben",
+      "withdrawWhen": "A guide is added or removed, or the page’s behaviour changes.",
+      "fixedParts": [
+        "Find an app or device",
+        " results found"
+      ]
+    },
+    {
+      "id": "CLM-417-005",
+      "wording": "No guides matched your search.",
+      "sources": [
+        "components/GuideFinder.tsx"
+      ],
+      "surfaces": [
+        "/library/platforms"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/member/guide-list.ts and tests/guide-finder.test.tsx. Names come from the guides in the catalogue; a child’s apps come from the household map saved in this browser.",
+      "scope": "Member page listing the app and device guides. It says which guides exist, not that an app suits a child.",
+      "owner": "KW-352/app-guides",
+      "status": "pending-ben",
+      "withdrawWhen": "A guide is added or removed, or the page’s behaviour changes.",
+      "fixedParts": [
+        " Try just the app or device name, or browse all guides.",
+        "Browse all guides"
+      ]
+    },
+    {
+      "id": "CLM-417-006",
+      "wording": "Check who can contact your child or see their posts or location. Find out how to block and report someone. Check the app’s age rules, what your child might see and whether they can spend money in it.",
+      "sources": [
+        "components/GuideFinder.tsx"
+      ],
+      "surfaces": [
+        "/library/platforms"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/member/guide-list.ts and tests/guide-finder.test.tsx. Names come from the guides in the catalogue; a child’s apps come from the household map saved in this browser.",
+      "scope": "Member page listing the app and device guides. It says which guides exist, not that an app suits a child.",
+      "owner": "KW-352/app-guides",
+      "status": "pending-ben",
+      "withdrawWhen": "A guide is added or removed, or the page’s behaviour changes."
+    },
+    {
+      "id": "CLM-417-007",
+      "wording": "School, photos, files and location",
+      "sources": [
+        "lib/member/guide-list.ts"
+      ],
+      "surfaces": [
+        "/library/platforms"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/member/guide-list.ts and tests/guide-finder.test.tsx. Names come from the guides in the catalogue; a child’s apps come from the household map saved in this browser.",
+      "scope": "Member page listing the app and device guides. It says which guides exist, not that an app suits a child.",
+      "owner": "KW-352/app-guides",
+      "status": "pending-ben",
+      "withdrawWhen": "A guide is added or removed, or the page’s behaviour changes.",
+      "fixedParts": [
+        "Chat and social",
+        "Games and consoles",
+        "Video and music",
+        "Devices and home Wi-Fi"
+      ]
+    },
+    {
+      "id": "CLM-417-008",
+      "wording": "Android phone and tablet",
+      "sources": [
+        "lib/member/guide-list.ts"
+      ],
+      "surfaces": [
+        "/library/platforms"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/member/guide-list.ts and tests/guide-finder.test.tsx. Names come from the guides in the catalogue; a child’s apps come from the household map saved in this browser.",
+      "scope": "Member page listing the app and device guides. It says which guides exist, not that an app suits a child.",
+      "owner": "KW-352/app-guides",
+      "status": "pending-ben",
+      "withdrawWhen": "A guide is added or removed, or the page’s behaviour changes.",
+      "fixedParts": [
+        "Home Wi-Fi and router",
+        "Windows computer",
+        "Amazon Fire tablet",
+        "Smart speakers",
+        "Smartwatches",
+        "Other AI apps",
+        "AI companions",
+        "Which tablet do they use?",
+        "Kindle e-reader (Amazon’s help)"
+      ]
+    },
+    {
+      "id": "CLM-417-009",
+      "wording": "Console setup overview",
+      "sources": [
+        "lib/member/guide-list.ts"
+      ],
+      "surfaces": [
+        "/library/platforms"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/member/guide-list.ts and tests/guide-finder.test.tsx. Names come from the guides in the catalogue; a child’s apps come from the household map saved in this browser.",
+      "scope": "Member page listing the app and device guides. It says which guides exist, not that an app suits a child.",
+      "owner": "KW-352/app-guides",
+      "status": "pending-ben",
+      "withdrawWhen": "A guide is added or removed, or the page’s behaviour changes.",
+      "fixedParts": [
+        "EA account settings",
+        "Ubisoft Connect account settings",
+        "Supercell games",
+        "Which service do they play on?",
+        "Epic Games account (Epic’s help)"
+      ]
+    },
+    {
+      "id": "CLM-417-010",
+      "wording": "Google Maps location sharing",
+      "sources": [
+        "lib/member/guide-list.ts"
+      ],
+      "surfaces": [
+        "/library/platforms"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/member/guide-list.ts and tests/guide-finder.test.tsx. Names come from the guides in the catalogue; a child’s apps come from the household map saved in this browser.",
+      "scope": "Member page listing the app and device guides. It says which guides exist, not that an app suits a child.",
+      "owner": "KW-352/app-guides",
+      "status": "pending-ben",
+      "withdrawWhen": "A guide is added or removed, or the page’s behaviour changes.",
+      "fixedParts": [
+        "School laptops and tablets",
+        "YouTube supervised accounts",
+        "Microsoft Teams for school"
+      ]
     }
   ]
 }
