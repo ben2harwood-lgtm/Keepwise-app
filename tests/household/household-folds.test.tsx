@@ -101,6 +101,27 @@ describe("Keep a copy and Clear everything", () => {
   });
 });
 
+describe("links to Keep a copy (testers, 23 Dec)", () => {
+  const schema = { ...getMemberSchema(), sliceReaders };
+  const saved = () => renderToStaticMarkup(<MemberHousehold schema={schema} facts={{ apps, pairings, steps }} courses={[]} tools={[]} />);
+
+  it("find the download and restore section with the page's groups closed and open, once", () => {
+    for (const copy of ["dashboard,times,child", "dashboard,times,child,household-page"]) {
+      vi.stubEnv("KEEPWISE_DASHBOARD_COPY", copy);
+      const out = saved();
+      expect(out.match(/id="keep-a-copy"/g), copy).toHaveLength(1);
+      expect(out, copy).toMatch(/id="keep-a-copy"[^>]*>(<summary[\s\S]*?)?[\s\S]*?<h2>Download and restore<\/h2>/);
+    }
+  });
+
+  it("from a lesson and from practice point at that section, not the top of the household page", () => {
+    for (const file of ["components/MemberCourse.tsx", "components/MemberPractice.tsx"]) {
+      const source = readFileSync(file, "utf8");
+      expect(source, file).toContain('<a href="/library/household#keep-a-copy">Download or restore your choices</a>');
+    }
+  });
+});
+
 describe("the carer brief on paper", () => {
   it("takes the rest of the page out of the print, so it fits one side", () => {
     const css = readFileSync("components/household/household.module.css", "utf8");

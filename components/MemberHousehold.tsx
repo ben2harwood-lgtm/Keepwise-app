@@ -172,7 +172,8 @@ export function MemberHousehold({ schema, facts, courses, tools }: {
     {schema.sliceReaders && <button type="button" style={{ ...memberButton, fontSize: "0.875rem", padding: "0.5rem 0.75rem" }}
       className="button button-secondary" aria-haspopup="dialog" disabled={!ready} onClick={() => { setFrom("clear"); askToClear("map"); }}>Clear only the household map</button>}
   </>;
-  const copySection = <section className="no-print"><h2>Download and restore</h2>
+  // Unfolded, the section itself answers links to #keep-a-copy (the menu, lessons, practice); folded, its fold does.
+  const copySection = <section id={folded ? undefined : "keep-a-copy"} className="no-print"><h2>Download and restore</h2>
       <p>{folded ? COPY_HOLDS : "A download includes first-phone answers, dated set-up ticks, completed lessons, tool choices and fictional branch choices."} Restoring replaces those saved choices in this browser. Keep your download somewhere private. Signing out hides saved choices and tries to clear them from this browser. Files you have downloaded stay on your device. Only this account can restore a new household download here.</p>
       {schema.sliceReaders && <p>{slices.length > 0
         ? folded ? alsoIncludes(slices) : `The download also includes saved choices for ${slices.map((slug) => slug.replace(/-/g, " ")).join(", ")}.`

@@ -72,7 +72,7 @@ export function MemberCourseView({ course, toolHref, index, setIndex, state, rea
       </div>
     </article>
     <p role="status">{message}</p>
-    <p><a href={toolHref}>Open the linked tool</a> · <a href="/library/household">Download or restore your choices</a></p>
+    <p><a href={toolHref}>Open the linked tool</a> · <a href="/library/household#keep-a-copy">Download or restore your choices</a></p>
     <h2>Sources</h2><ul>{course.sources.map((source) => <li key={source.title}>
       {source.url ? <a href={source.url} rel="noreferrer">{source.title}</a> : <>{source.title} ({source.file})</>}
     </li>)}</ul>
