@@ -192,6 +192,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
     </div>
     {searchParams?.result === "still-signed-in" && <div className="memo">
       <p role="alert">We could not sign you out everywhere, so your other devices may still be signed in. Please try again.</p>
+      {clearsHere}
       <form action="/auth/sign-out-everywhere" method="post"><button className="button button-primary">Sign out everywhere</button></form>
     </div>}
     {confirmed && <p role="status">{messages[result]}</p>}

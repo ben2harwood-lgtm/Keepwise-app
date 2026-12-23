@@ -189,13 +189,15 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     expect(again).toBeGreaterThan(told); expect(again).toBeLessThan(html.indexOf("Open your membership"));
     expect(renderToStaticMarkup(await AccountPage({}))).not.toContain("We could not sign you out everywhere");
   });
-  it("warns beside both sign-out buttons that this browser is cleared, once the words are signed off", async () => {
+  it("warns beside every sign-out button that this browser is cleared, once the words are signed off", async () => {
     const line = "Signing out also clears your saved plans and progress from this browser. To keep your plans, download a copy first.";
     const signed = vi.spyOn(trust, "claimSignedOff").mockReturnValue(false);
     expect(renderToStaticMarkup(await AccountPage({}))).not.toContain(line);
     signed.mockReturnValue(true);
     const html = renderToStaticMarkup(await AccountPage({}));
     for (const action of ["/auth/sign-out", "/auth/sign-out-everywhere"]) expect(html).toContain(`<p>${line}</p><form action="${action}" method="post">`);
+    const failed = renderToStaticMarkup(await AccountPage({ searchParams: Promise.resolve({ result: "still-signed-in" }) }));
+    expect(failed.split(`<p>${line}</p><form action="/auth/sign-out-everywhere" method="post">`)).toHaveLength(3);
     signed.mockRestore();
   });
   it("identifies the signed-in adult and explains what sign-out leaves on a shared browser", async () => {
