@@ -13,13 +13,23 @@ export function lessonFromHash(hash: string, count: number): number | null {
   return lesson >= 1 && lesson <= count ? lesson - 1 : null;
 }
 
+/**
+ * Open a lesson and keep its place in the address (#lesson-3, the form library search already links with), so a
+ * reload opens the same lesson. Replaces the address rather than adding to the history; nothing is stored.
+ */
+export function openLesson(index: number, setIndex: (index: number) => void) {
+  setIndex(index);
+  try { window.history.replaceState(window.history.state, "", `#lesson-${index + 1}`); } catch { /* The place is only lost on reload. */ }
+}
+
 export function MemberCourse({ course, schema, toolHref }: { course: Course; schema: MemberSchema; toolHref: string }) {
-  const [index, setIndex] = useState(0);
+  const [index, setLesson] = useState(0);
+  const setIndex = (next: number) => openLesson(next, setLesson);
   const { state, ready, update, message } = useMember(schema);
   useEffect(() => {
     const open = () => {
       const lesson = lessonFromHash(window.location.hash, course.lessons.length);
-      if (lesson !== null) setIndex(lesson);
+      if (lesson !== null) setLesson(lesson);
     };
     open();
     window.addEventListener("hashchange", open);
