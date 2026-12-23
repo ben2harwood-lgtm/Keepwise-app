@@ -13,6 +13,12 @@ vi.mock("react", async (original) => {
       return [hooks.slots[i], (action: unknown) => { hooks.slots[i] = reducer(hooks.slots[i], action); }];
     },
     useRef(initial: unknown) { const i = hooks.cursor++; return hooks.slots[i] ??= { current: initial }; },
+    // FirstPhoneQuestions keeps its offline message in useState (main, PR 413): one slot, like the reducer's.
+    useState(initial: unknown) {
+      const i = hooks.cursor++;
+      if (!(i in hooks.slots)) hooks.slots[i] = typeof initial === "function" ? (initial as () => unknown)() : initial;
+      return [hooks.slots[i], (next: unknown) => { hooks.slots[i] = typeof next === "function" ? (next as (s: unknown) => unknown)(hooks.slots[i]) : next; }];
+    },
     useEffect() { hooks.cursor++; },
   };
 });
