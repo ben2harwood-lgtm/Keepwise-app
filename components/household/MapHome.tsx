@@ -26,7 +26,7 @@ import { CARER_HEADING, twoHomeChildren } from "../../lib/household/carer";
 import { usePageFlags, useViewer } from "./viewer";
 import { Chips, formatDay } from "./parts";
 import { HouseholdRecord, WhoDoesWhat } from "./WhoDoesWhat";
-import { Fold, revealFolds, useSolo } from "./Fold";
+import { Fold, SOLO_LEAVE, revealFolds, useSolo } from "./Fold";
 import styles from "./household.module.css";
 
 type Save = (next: HouseholdMap | null) => boolean;
@@ -113,6 +113,23 @@ export function MapHome({ map, today, justMade, save, clear, onOpen, sheet = [] 
   const showing = relative && olderPeople.find((p) => p.id === relative);
   // The brief, the shared rules and the large-type view stand alone: the rest of the page hides on screen and paper.
   useSolo(!!briefOpen || !!showing);
+  // A menu link to a part of this page closes the standalone view, so that part shows (Phone times, Keep a copy).
+  // Our rules on paper (#carer-brief) opens the brief instead.
+  useEffect(() => {
+    const leave = (event: Event) => {
+      const id = (event as CustomEvent<string>).detail;
+      if (id === "carer-brief" && carer && children.length > 0) {
+        if (brief === "carer") return;
+        setBrief("carer");
+      } else if (briefOpen || showing) {
+        setBrief(null);
+      } else return;
+      setRelative(null);
+      event.preventDefault();
+    };
+    window.addEventListener(SOLO_LEAVE, leave);
+    return () => window.removeEventListener(SOLO_LEAVE, leave);
+  });
   if (carer && brief === "carer" && children.length > 0) return <CarerBrief map={map} today={today} onClose={closeBrief("open-carer-brief")} />;
   if (homes && brief === "homes" && twoHomes.length > 0) return <SharedRules map={map} sheet={sheet} onClose={closeBrief("open-shared-rules")} />;
   if (showing) return <RelativeView map={map} person={showing} today={today} save={save}

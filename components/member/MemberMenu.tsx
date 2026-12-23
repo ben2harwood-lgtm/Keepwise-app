@@ -8,7 +8,7 @@ import { currentAccount } from "../../lib/household/browser-privacy";
 import type { MemberSchema } from "../../lib/member/types";
 import { SLICE, readHouseholdMap } from "../../lib/household/state";
 import { MENU_WORDS, currentItem, forHousehold, type Menu, type MenuHousehold, type MenuItem, type MenuSectionId } from "../../lib/member/menu";
-import { revealFolds } from "../household/Fold";
+import { leaveSolo, revealFolds } from "../household/Fold";
 import styles from "./menu.module.css";
 
 /** Line icons from the approved menu (placement preview, dash.js). Decorative: each sits beside its words. */
@@ -80,6 +80,11 @@ export function samePage(href: string, location: { pathname: string; href: strin
  */
 export function focusTarget(href: string) {
   const id = decodeURIComponent(new URL(href, window.location.href).hash.slice(1));
+  // The carer brief (or another standalone view) hides the rest of the page: it closes first, then focus moves.
+  if (id && leaveSolo(id)) window.setTimeout(() => moveFocus(id), 50);
+  else moveFocus(id);
+}
+function moveFocus(id: string) {
   let target = (id ? document.getElementById(id) : null) ?? document.querySelector<HTMLElement>("main h1");
   // A heading inside a closed fold (#routines in Routines): open every fold around it first, or it can't take focus.
   revealFolds(target);

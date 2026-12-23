@@ -249,4 +249,37 @@ describe("a menu pick for a part of this page (focusTarget)", () => {
     expect(heading.focused).toBe(true);
     expect(heading.attrs.tabindex).toBe("-1");
   });
+
+  it("closes the carer brief first, then shows the part of the page the link names", () => {
+    vi.useFakeTimers();
+    try {
+      // While the brief is open the rest of the page is hidden: #keep-a-copy can't be shown or focused.
+      let briefOpen = true;
+      const copy = new Details("details");
+      const summary = new El("summary", copy);
+      copy.querySelector = () => summary as never;
+      const page = new EventTarget();
+      const asked: string[] = [];
+      page.addEventListener("keepwise:solo-leave", (event) => {
+        asked.push((event as CustomEvent<string>).detail);
+        briefOpen = false;
+        event.preventDefault();
+      });
+      vi.stubGlobal("HTMLDetailsElement", Details);
+      vi.stubGlobal("window", Object.assign(page, { location: { href: "https://fictional.test/library/household" }, setTimeout }));
+      vi.stubGlobal("document", { getElementById: (id: string) => id === "keep-a-copy" && !briefOpen ? copy : null, querySelector: () => null });
+      focusTarget("/library/household#keep-a-copy");
+      expect(asked).toEqual(["keep-a-copy"]);
+      expect(briefOpen).toBe(false);
+      vi.advanceTimersByTime(60);
+      expect(copy.open).toBe(true);
+      expect(summary.focused).toBe(true);
+    } finally { vi.useRealTimers(); }
+  });
+
+  it("listens on the household page: a menu link closes the brief, and Our rules on paper opens it", () => {
+    const source = readFileSync("components/household/MapHome.tsx", "utf8");
+    expect(source).toContain("window.addEventListener(SOLO_LEAVE, leave)");
+    expect(source).toMatch(/id === "carer-brief" && carer && children\.length > 0/);
+  });
 });

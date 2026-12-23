@@ -80,6 +80,15 @@ export function SoloProvider({ children }: { children: (solo: boolean) => React.
   const [solo, setSolo] = useState(false);
   return <SoloContext.Provider value={setSolo}>{children(solo)}</SoloContext.Provider>;
 }
+/**
+ * Asked before a menu link moves to a part of this page (#routines, #keep-a-copy): a standalone view that is showing
+ * closes, so the part can be seen. True when a view made way, and the page needs a moment to show the rest again.
+ */
+export const SOLO_LEAVE = "keepwise:solo-leave";
+export function leaveSolo(id: string): boolean {
+  if (typeof window.dispatchEvent !== "function" || typeof CustomEvent !== "function") return false;
+  return !window.dispatchEvent(new CustomEvent(SOLO_LEAVE, { cancelable: true, detail: id }));
+}
 /** Call with true while a standalone view is showing. */
 export function useSolo(on: boolean) {
   const set = useContext(SoloContext);
