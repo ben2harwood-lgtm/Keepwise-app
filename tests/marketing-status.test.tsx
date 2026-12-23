@@ -37,7 +37,7 @@ describe("feature status labels", () => {
     vi.stubEnv("KEEPWISE_RELEASE", "r0");
     vi.stubEnv("KEEPWISE_PREVIEW", "");
     for (const html of detailPages()) {
-      expect(html).not.toMatch(/Scam radar|Check a message|Family AI and Trust Pact|AI, Fakes and What to Trust|Seven moments/);
+      expect(html).not.toMatch(/Scam radar|Check a message|Family AI and Trust Pact|AI, Fakes and What to Trust|(Six|Seven) moments/);
       expect(html).toContain('href="/first-hour"');
       expect(html).toContain('href="/code-word"');
       expect(html).toContain("Available now");
@@ -49,7 +49,9 @@ describe("feature status labels", () => {
     vi.stubEnv("KEEPWISE_PREVIEW", "");
     for (const html of detailPages()) {
       expect(html).toContain(">Planned<");
-      expect(html).toContain("Course planned for February");
+      // The launch plan puts the course in spring at the earliest, so its label names no month.
+      expect(html).toMatch(/AI, Fakes and What to Trust[\s\S]*?>Planned</);
+      expect(html).not.toMatch(/planned for (January|February|March)/i);
     }
   });
 

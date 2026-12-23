@@ -70,7 +70,7 @@ export function CodeWordBuilder() {
         <div className={styles.panelBody}>
           <p className={styles.doFirst}>Sit together for two minutes and agree one word or short phrase.</p>
           <ul>
-            <li><strong>Good:</strong> two everyday words that don&apos;t go together, like &ldquo;kettle zebra&rdquo;. Easy to remember when you&apos;re frightened.</li>
+            <li><strong>Good:</strong> two everyday words that don&apos;t go together, like &ldquo;kettle zebra&rdquo;. Easy to remember when you&apos;re frightened. Don&apos;t use the examples on this page as your own word.</li>
             <li><strong>Avoid:</strong> pet names, birthdays, street names, football teams, or anything that has ever been posted online or in a group chat.</li>
             <li><strong>Keep it spoken:</strong> don&apos;t text it, email it or type it into an app, including this one. Tell new people face to face.</li>
             <li><strong>Ask, never offer:</strong> if a call worries you, ask them for the word. Never say it for them.</li>
@@ -108,7 +108,7 @@ export function CodeWordBuilder() {
             <p><strong>Our rule:</strong> {CALLBACK_RULE}</p>
           </div>
           <label className={styles.field} style={{ marginTop: "var(--kw-space-4)" }}>
-            <span>If we can&apos;t reach them, we call (optional)</span>
+            <span>Who do you call if you can&apos;t reach them? (optional)</span>
             <input className={styles.input} value={backup} onChange={(e) => setBackup(e.target.value)} placeholder="For example: Auntie Sam, or their school office" autoComplete="off" maxLength={60} />
           </label>
         </div>

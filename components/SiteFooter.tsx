@@ -2,15 +2,17 @@ import React from "react";
 import { TrustFooter, type CompanySurface } from "./trust/TrustFooter";
 import Link from "next/link";
 import { brand } from "../lib/brand";
+import { servedPath } from "../lib/release";
 
 /**
  * Global footer. GUARDRAIL (spec §2 / §7.7): the emergency signpost is linked
  * here on every page, alongside privacy + terms. `note` lets a page override the
  * left-hand line; the default carries the "not a substitute for…" disclaimer.
  */
-export function SiteFooter({ note, companySurface }: {
+export function SiteFooter({ note, companySurface, trustLink = true }: {
   note?: React.ReactNode;
   companySurface?: CompanySurface;
+  trustLink?: boolean;
 }) {
   return (
     <footer className="footer">
@@ -30,6 +32,7 @@ export function SiteFooter({ note, companySurface }: {
           {" / "}
           <Link href="/topics">Topics</Link>
           {" / "}
+          {trustLink && servedPath("/trust") && <><Link href="/trust">How we check our advice</Link>{" / "}</>}
           <Link href="/emergency">Emergency signpost</Link>
           {" / "}
           <Link href="/privacy">Privacy</Link>

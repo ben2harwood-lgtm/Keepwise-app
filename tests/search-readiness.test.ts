@@ -1,6 +1,7 @@
 import { afterEach, expect, it, vi } from "vitest";
 import robots from "../app/robots";
 import sitemap, { canonicalSitemap, searchMetadata, sitemapPaths } from "../app/sitemap";
+import { SHARE_METADATA } from "../lib/search";
 import { isLaunchPath } from "../lib/launch";
 import { isFreeSitePath } from "../lib/release";
 
@@ -42,6 +43,7 @@ it("only proposes indexing exact free pages on the approved origin", () => {
     expect(searchMetadata(path)).toEqual(held);
     expect(searchMetadata(path, origin)).toEqual({
       alternates: { canonical: origin + path }, robots: { index: true, follow: true },
+      openGraph: { ...SHARE_METADATA.openGraph, url: origin + path },
     });
   }
   for (const path of ["/plan", "/pricing", "/library", "/checkout/system", "/account", "/api/events",

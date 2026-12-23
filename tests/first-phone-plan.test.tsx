@@ -1,3 +1,4 @@
+import { OfflineNote } from "../components/OfflineNote";
 import React, { Children, isValidElement, type ReactElement, type ReactNode } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { readFileSync, readdirSync, statSync } from "node:fs";
@@ -486,6 +487,7 @@ describe("KW-A2 the plan function", () => {
 function elements(node: ReactNode): ReactElement[] {
   return Children.toArray(node).flatMap((child) => {
     if (!isValidElement<{ children?: ReactNode }>(child)) return [];
+    if (child.type === OfflineNote) return []; // a hook-using client note; rendered by renderToStaticMarkup instead
     if (typeof child.type === "function") {
       return elements((child.type as (props: unknown) => ReactNode)(child.props));
     }

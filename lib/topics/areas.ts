@@ -54,7 +54,7 @@ export const AREAS: readonly TopicArea[] = [
     ],
     pillar: "Spot the fakes",
     aiAge: "AI can copy a voice and write a message with no spelling mistakes, so the old tells are fading. What still works is a family routine: stop, then call back on a number you already have.",
-    links: { "The callback routine": "/code-word" },
+    links: { "The callback routine": "/code-word", "“Hi mum” and parcel texts": "/guides/hi-mum-texts" },
     free: [CODE_WORD, FIRST_HOUR],
     planned: [
       "Check a message: share a text, screenshot or link and see what it asks for. Public once it passes its evaluation",
@@ -75,7 +75,7 @@ export const AREAS: readonly TopicArea[] = [
     ],
     pillar: "Grow up AI-wise and online-wise",
     aiAge: "Children meet AI in homework, chat apps and photo apps, often before the family has agreed any rules. The place to start is rules you write together.",
-    links: { "Homework rules": "/family-pact", Deepfakes: "/guides/deepfake-of-your-child" },
+    links: { "Homework rules": "/family-pact", Deepfakes: "/guides/deepfake-of-your-child", "Chatbots and AI companions": "/guides/ai-companions", "Image apps and “nudify” apps": "/guides/nudify-apps" },
     free: [
       PACT,
       { href: "/course", label: "AI, Fakes and What to Trust", note: "Try the first session of the family course together." },
@@ -153,6 +153,7 @@ export const AREAS: readonly TopicArea[] = [
     ],
     pillar: "Set up right and live well",
     aiAge: "Endless feeds and AI companions are built to keep people watching and talking. An agreement the family makes together gives everyone the same limits.",
+    links: { "A family agreement": "/guides/screen-time-agreement", "A bedtime agreement": "/guides/screen-time-agreement" },
     member: { href: "/library/household", label: "Quarterly family check-in to look at what changed" },
   },
   {
@@ -162,6 +163,7 @@ export const AREAS: readonly TopicArea[] = [
     items: ["What a photo gives away", "Who can see this", "A privacy check-up", "Cleaning up old posts"],
     pillar: "Set up right and live well",
     aiAge: "AI tools can match a face across the web and work out where a photo was taken. Knowing what a photo gives away matters more than it used to.",
+    links: { "A privacy check-up": "/guides/what-a-photo-gives-away" },
   },
   {
     slug: "online-harms",
@@ -180,6 +182,7 @@ export const AREAS: readonly TopicArea[] = [
     items: ["Ages 5 to 10", "Ages 11 to 12", "Ages 13 to 14", "Ages 15 to 16", "Ages 17 to 18", "Conversation guides"],
     pillar: "Grow up AI-wise and online-wise",
     aiAge: "Children are growing up with AI at school and in their pockets. Growing up AI-wise means learning, a little more each year, to question what they see and to ask before they act.",
+    links: { "Ages 5 to 10": "/guides/growing-up-online", "Ages 11 to 12": "/guides/growing-up-online", "Ages 13 to 14": "/guides/growing-up-online", "Ages 15 to 16": "/guides/growing-up-online", "Ages 17 to 18": "/guides/growing-up-online" },
     free: [PACT],
     member: { href: "/library/academy", label: "Age tracks in the family academy" },
   },
@@ -190,7 +193,7 @@ export const AREAS: readonly TopicArea[] = [
     items: ["After a scam", "A hacked account", "A lost phone", "Bullying", "A worrying contact"],
     pillar: "Spot the fakes",
     aiAge: "When a fake looks real, the first hour matters most. The pages below are free, need no account and sell nothing.",
-    links: { "After a scam": "/first-hour" },
+    links: { "After a scam": "/first-hour", Bullying: "/guides/cyberbullying", "A worrying contact": "/emergency" },
     free: [FIRST_HOUR, EMERGENCY],
   },
 ];
