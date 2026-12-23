@@ -13,6 +13,7 @@ import type { HouseholdMap } from "../../lib/household/state";
 import { servedPath } from "../../lib/release";
 import { spokenTime } from "./HouseholdGlance";
 import { useViewer } from "./viewer";
+import { printPage } from "../../lib/files/output";
 import styles from "./household.module.css";
 
 const SHEET_HREF = "/library/tools/caregiver-sheet";
@@ -20,7 +21,7 @@ const SHEET_HREF = "/library/tools/caregiver-sheet";
 function Controls({ onClose, print }: { onClose: () => void; print: string }) {
   return <div className={`${styles.row} ${styles.noPrint}`}>
     <button type="button" className={`button button-secondary ${styles.button}`} onClick={onClose}>Back to the map</button>
-    <button type="button" className={`button button-primary ${styles.button}`} onClick={() => window.print()}>{print}</button>
+    <button type="button" className={`button button-primary ${styles.button}`} data-kw-print onClick={() => void printPage()}>{print}</button>
   </div>;
 }
 
