@@ -10,8 +10,8 @@ vi.mock("../lib/billing/standing", async importOriginal => {
   const real = await importOriginal<typeof import("../lib/billing/standing")>();
   return { ...real, purchaseDetails: vi.fn(real.purchaseDetails) };
 });
-const signed = vi.hoisted(() => ({ yes: true }));
-vi.mock("../lib/trust/claims", async original => ({ ...await original<typeof import("../lib/trust/claims")>(), claimSignedOff: () => signed.yes }));
+const signed = vi.hoisted(() => ({ yes: true, only: null as string[] | null }));
+vi.mock("../lib/trust/claims", async original => ({ ...await original<typeof import("../lib/trust/claims")>(), claimSignedOff: (id: string) => signed.only ? signed.only.includes(id) : signed.yes }));
 import { purchaseDetails, purchaseStanding, STANDING_WORDS } from "../lib/billing/standing";
 import { LibraryLockedView } from "../components/LibraryLocked";
 import { salesShown } from "../lib/release";
@@ -136,6 +136,16 @@ describe("KW-A9 locked library: pending and confirming are told apart, with no b
       expect(text(view(false, { returned: true }))).toContain("This account has no membership yet. Nothing is being charged.");
     } finally { signed.yes = true; }
   });
+  it.each([["003 alone", ["CLM-400-003"]], ["003 missing", ["CLM-400-007", "CLM-400-008", "CLM-400-009"]], ["009 missing", ["CLM-400-003", "CLM-400-007", "CLM-400-008"]]])(
+    "shows none of the four linked lines when only some are signed off: %s", (_, only) => {
+      signed.only = only;
+      try {
+        for (const sales of [true, false]) for (const over of [{ returned: true }, { standing: "confirming" as const }, { standing: "pending" as const }]) {
+          const page = renderToStaticMarkup(<LibraryLockedView sales={sales} email="adult@example.test" {...over} />);
+          for (const line of ["We haven’t confirmed", "If you have just paid", "If you left without paying", "We are confirming your payment.</h1>"]) expect(page).not.toContain(line);
+        }
+      } finally { signed.only = null; }
+    });
   it("refunded offers no checkout; a signed-out visitor never sees a standing", () => {
     expect(renderToStaticMarkup(<LibraryLockedView sales={salesShown()} email="adult@example.test" standing="refunded" />)).not.toContain("data-buy-box");
     const visitor = renderToStaticMarkup(<LibraryLockedView sales={salesShown()} email={null} standing="pending" />);
