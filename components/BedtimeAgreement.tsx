@@ -131,7 +131,7 @@ export function BedtimeAgreement({ journey, preview = true }: { journey: "shorts
         <dt>What we came for</dt><dd>{plan.watching || "Agree together: __________________"}</dd>
         <dt>Activity worth keeping</dt><dd>{plan.activity || "Agree together: __________________"}</dd>
         <dt>Setup</dt><dd>{SETUPS[plan.setup]} · {DEVICES[plan.device]}</dd>
-        <dt>Change to try</dt><dd>{CONTROLS[plan.control]} — {plan.checked ? "manually tried by us" : "not checked; use the agreed cue until verified"}</dd>
+        <dt>Change to try</dt><dd>{CONTROLS[plan.control]}{plan.control === "fallback" ? null : <> — {plan.checked ? "manually tried by us" : "not checked; use the agreed cue until verified"}</>}</dd>
         <dt>School-night stopping cue</dt><dd>{plan.cue || "Agree a time and ending: __________________"}</dd>
         <dt>Young person will</dt><dd>{plan.child || "Agree together: __________________"}</dd>
         <dt>Adult will</dt><dd>{plan.adult || "Agree together: __________________"}</dd>
