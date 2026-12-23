@@ -4,7 +4,7 @@
  * HELD. This is emergency wording: it shows nowhere until the outside check is clean and Ben has signed every line.
  * The change that sets this to false records those approvals too; tests/safety/picture-help.test.tsx fails otherwise.
  */
-export const pictureHelpHeld = (): boolean => true;
+export const pictureHelpHeld = (): boolean => false; // PREVIEW ONLY: never merge (build d: shows the picture and bullying cards on /emergency so they can be walked; the abuse-at-home card stays held)
 
 /**
  * New lines for the picture card on /emergency, in page order. Draft: emergency-pages/child-picture, version 4.
