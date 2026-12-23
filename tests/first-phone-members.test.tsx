@@ -62,6 +62,23 @@ const walk = (p = plan, progress: Progress = EMPTY_PROGRESS) =>
 const printPack = (p: typeof plan, progress: Progress, agreementTicks?: Record<string, boolean>) =>
   renderToStaticMarkup(<FirstPhonePackView plan={p} progress={progress} signpost={SIGNPOST} agreementTicks={agreementTicks} />);
 
+describe("a parent not on an iPhone (flow review, 23 Dec 2026)", () => {
+  it("the walkthrough and printed pack leave out checks run on the parent's own Apple device", () => {
+    const androidPlan = buildFirstPhonePlan({ ...family, parentPhone: "android" }, "2026-11-14");
+    const hidden = androidPlan.steps.filter((s) => s.checkHidden).map((s) => s.id);
+    expect(hidden).toEqual(["iphone-family-group", "iphone-approvals", "iphone-contacts", "iphone-location"]);
+    for (const html of [walk(androidPlan), printPack(androidPlan, EMPTY_PROGRESS)]) {
+      const page = text(html);
+      for (const step of androidPlan.steps) {
+        if (step.checkHidden) expect(page, step.id).not.toContain(step.check);
+        else expect(page, step.id).toContain(step.check);
+      }
+    }
+    // A parent on an iPhone keeps every check.
+    expect(plan.steps.some((s) => s.checkHidden)).toBe(false);
+  });
+});
+
 afterEach(() => {
   delete process.env.LIBRARY_PREVIEW;
 });
@@ -82,12 +99,15 @@ describe("KW-A3 set-up steps", () => {
         expect(own, step.id).toContain(`href="${attr(step.source)}"`);
         expect(text(own), step.id).toContain(`Open ${maker}'s instructions`);
         expect(text(own), step.id).toContain(step.whatItIsFor);
-        for (const line of [...step.how, ...step.limit, step.check]) expect(text(own), `${step.id}: ${line}`).toContain(line);
+        // A check run on the parent's own Apple device is left out for a parent not on an iPhone (tested below).
+        for (const line of [...step.how, ...step.limit, ...(step.checkHidden ? [] : [step.check])]) expect(text(own), `${step.id}: ${line}`).toContain(line);
         expect(own, step.id).toContain(`href="${attr(step.help[0].url)}"`);
         expect(text(own), step.id).toContain("My screen looks different");
-        const checkLabel = step.checkQuestion ? "Check it worked" : "No check for this step";
-        if (!step.checkQuestion) expect(text(own), step.id).not.toContain("Check it worked");
+        const checkLabel = step.checkHidden ? null : step.checkQuestion ? "Check it worked" : "No check for this step";
+        if (!step.checkQuestion || step.checkHidden) expect(text(own), step.id).not.toContain("Check it worked");
+        if (step.checkHidden) expect(text(own), step.id).not.toContain("No check for this step");
         const order = ["What it is for", "How to do it", `Open ${maker}'s instructions`, "What this cannot do", checkLabel, "My screen looks different"]
+          .filter((label): label is string => label !== null)
           .map((label) => text(own).indexOf(label));
         expect(order.every((i) => i > -1), step.id).toBe(true);
         expect([...order].sort((a, b) => a - b), step.id).toEqual(order);

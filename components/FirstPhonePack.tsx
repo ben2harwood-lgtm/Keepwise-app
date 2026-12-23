@@ -143,7 +143,7 @@ export function FirstPhonePackView({
                 <div>
                   <strong>{step.title}</strong>
                   <p>{ticked ? tickLine(progress.completed[key]) : ""}</p>
-                  <p className="fine">{step.checkQuestion ? `Check it worked: ${step.check}` : step.check}</p>
+                  {!step.checkHidden && <p className="fine">{step.checkQuestion ? `Check it worked: ${step.check}` : step.check}</p>}
                   <p className="fine pack-url">Source: {step.source}</p>
                 </div>
               </li>
