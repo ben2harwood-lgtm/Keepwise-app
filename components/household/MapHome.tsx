@@ -236,7 +236,11 @@ export function MapHome({ map, today, justMade, save, clear, onOpen, sheet = [] 
           {role === "adult" ? "Add an adult" : role === "child" ? "Add a child" : "Add an older relative"}
         </button>)}
       </div>
-      {adding && <AddChild map={map} today={today} save={save} close={() => { added.current = Date.now(); setAdding(false); }} />}
+      {adding && <AddChild map={map} today={today} close={() => setAdding(false)} save={(next) => {
+        const saved = save(next);
+        if (saved) added.current = Date.now();
+        return saved;
+      }} />}
       <div className={styles.glass} style={{ marginTop: "var(--kw-space-4)" }}>
         <Chips label="Shared at home" options={keys(SHARED)} labels={SHARED} selected={map.shared}
           onToggle={(s) => save({ ...map, shared: toggleIn(map.shared, s) })} />
