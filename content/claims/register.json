@@ -29368,6 +29368,25 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
+      "id": "CLM-3991",
+      "wording": "Wales, Live Fear Free:",
+      "lines": [
+        "Scotland: 0800 027 1234 · Wales, Live Fear Free: 0808 80 10 800 · Northern Ireland: 0808 802 1414"
+      ],
+      "sources": [
+        "components/sync/HelpIfWorried.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Each number was read on 22 Dec 2026 on the service's own page: sdafmh.org.uk, gov.wales/live-fear-free/contact-live-fear-free and dsahelpline.org. GOV.UK's domestic abuse page gives a wrong Wales number, so it is not the source. tests/sync/help-numbers.test.tsx.",
+      "scope": "Emergency wording: Ben signs it after Astra's check (job A10, item C). In the support panel of the sharing page, which stays closed until then.",
+      "owner": "KW-R0M",
+      "status": "pending-ben",
+      "withdrawWhen": "A number, a service or the page changes, or Ben withdraws sign-off."
+    },
+    {
       "id": "CLM-3896",
       "wording": "Carry on where you left off",
       "sources": [
@@ -50233,6 +50252,7 @@
       "id": "CLM-9906",
       "wording": "isn’t allowed at the age you chose.",
       "lines": [
+        "… For ages … and over.",
         "For ages",
         "and over.",
         "Can you link to it?",
