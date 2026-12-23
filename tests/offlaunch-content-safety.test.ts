@@ -65,13 +65,16 @@ describe("off-launch content safety wording", () => {
     }
   });
 
-  it("keeps the offline emergency card free of any request to copy the image", () => {
-    const offline = read("mobile/www/emergency.html");
+  // The held page adds the bullying card, which isn't in the apps yet.
+  it.each(["mobile/www/emergency.html", "mobile/held/emergency.html"])("keeps the offline emergency page free of any request to copy the image: %s", (file) => {
+    const offline = read(file);
     const warning = "Do not save, screenshot, copy, download, forward, or ask a child to resend a nude or sexual image or video of an under-18.";
     expect(offline).toContain(warning);
     // The blackmail card repeats the ban for everyone, whatever the age of the person pictured.
     const ban = "never screenshot a nude or sexual image or video.";
-    expect(offline.split(warning).join("").split(ban).join("")).not.toMatch(/screenshot|save the image|forward the image/i);
+    // The bullying card repeats it too, before it asks anyone to write down what happened.
+    const bullying = "Don't save, screenshot, copy, download or forward it, or ask your child to resend it.";
+    expect([warning, ban, bullying].reduce((page, line) => page.split(line).join(""), offline)).not.toMatch(/screenshot|save the image|forward the image/i);
   });
 
   it.each(["guides/hi-mum-texts", "playbooks/crypto-finance", "playbooks/scams-money-muling", "playbooks/doxxing-swatting"])(
