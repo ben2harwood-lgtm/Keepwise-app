@@ -1,4 +1,10 @@
 /**
+ * Words a worried parent might type, matched by "Find it" (features/library-search/search.ts) and never shown on
+ * any page. They live in lib/, outside the content lint's copy folders, because they must include words the lint
+ * bans from visible copy (such as "coach"): a parent may type them, and search must still catch them.
+ * Nothing in this file may be rendered. tests/ult/t15/worry-not-rendered.test.ts checks that.
+ */
+/**
  * Worry themes: what a worried parent types without using a help word ("some guy keeps messaging her on snap",
  * "he owes a dealer"). Any theme opens search with Find official help first and never says nothing matched. Matched,
  * never shown, and nothing is sent or kept. When unsure, a phrase counts as a worry: these patterns are wide on

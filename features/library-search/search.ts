@@ -1,4 +1,4 @@
-import { everydayWords, oneEditApart, worryThemes } from "./worry";
+import { everydayWords, oneEditApart, worryThemes } from "../../lib/search/worry";
 
 export type SearchKind = "guide" | "lesson" | "tool";
 
