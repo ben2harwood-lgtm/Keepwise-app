@@ -14,6 +14,8 @@ export type SearchEntry = {
 };
 
 export const MAX_QUERY_CHARS = 100;
+/** Worry words are looked for in everything typed, up to this much, before the cut to MAX_QUERY_CHARS. */
+const MAX_WORRY_SCAN_CHARS = 2000;
 const RESULT_LIMIT = 15;
 
 /** The approved help pages. Titles only: this tool adds no advice of its own. */
@@ -104,6 +106,12 @@ const COMMON = new Set(["phone", "phones", "video", "videos", "chat", "group", "
 /** Dropped from help phrases: "wants to die" is matched by "wants" and "die". */
 const PHRASE_FILLER = new Set(["a", "to", "or", "about", "the"]);
 const CHILD_WORDS = new Set(["child", "children", "kid", "kids", "son", "daughter", "girl", "boy", "teen", "teenager"]);
+/**
+ * Words for a person. A search that names one and matches no tool or guide by its title, terms or chosen words (beyond these
+ * and STOP) opens with Find official help, never "nothing matched": the safety net for worries no rule foresaw.
+ */
+const PERSON_WORDS = new Set(("son sons daughter daughters child children kid kids he she they him her them man men adult adults "
+  + "someone somebody stranger strangers boy boys girl girls lad lads teen teenager grown").split(" "));
 
 function words(text: string): string[] {
   return text.normalize("NFKD").replace(/\p{M}/gu, "").toLocaleLowerCase("en-GB").match(/[\p{L}\p{N}]+/gu) ?? [];
@@ -220,12 +228,14 @@ function rankedSearch(entries: readonly SearchEntry[], query: string, kind?: Sea
   const inOrder = words(query.slice(0, MAX_QUERY_CHARS));
   const typed = [...new Set(inOrder)];
   if (!typed.length) return { results: [], worry: false };
-  if (typed.some((word) => HOME_ALONE.has(word))) return { results: [EMERGENCY], worry: true };
-  if (typed.some((word) => EATING.has(word) && !EATING_EVERYDAY.has(word))) return { results: [EMERGENCY], worry: true };
+  // Worry words are read from everything typed, not only the first MAX_QUERY_CHARS.
+  const whole = words(query.slice(0, MAX_WORRY_SCAN_CHARS));
+  if (whole.some((word) => HOME_ALONE.has(word))) return { results: [EMERGENCY], worry: true };
+  if (whole.some((word) => EATING.has(word) && !EATING_EVERYDAY.has(word))) return { results: [EMERGENCY], worry: true };
   if (typed.some((word) => EATING_EVERYDAY.has(word))
     && typed.every((word) => STOP.has(word) || EATING.has(word) || NOT_EATING.has(word))) return { results: [EMERGENCY], worry: true };
-  const harm = typed.filter((word) => HOME_HARM.has(word));
-  const adult = typed.filter((word) => HOME_ADULT.has(word));
+  const harm = whole.filter((word) => HOME_HARM.has(word));
+  const adult = whole.filter((word) => HOME_ADULT.has(word));
   if (harm.length && adult.length
     && (harm.some((word) => !FEAR.has(word)) || adult.some((word) => !PRONOUN.has(word)))) return { results: [EMERGENCY], worry: true };
   const tokens = typed.filter((word) => !STOP.has(word)).slice(0, 12);
@@ -233,17 +243,22 @@ function rankedSearch(entries: readonly SearchEntry[], query: string, kind?: Sea
   const vocabulary = new Set([...HELP_VOCABULARY, ...entries.flatMap((entry) => read(entry).all)]);
   // Help words are read from everything typed, so "left out" and "wants to meet" still match.
   // Worry themes read the words in the order typed, repeats and all ("her ex tracks her location").
-  const themes = worryThemes(inOrder, (word) => vocabulary.has(word));
+  const themes = worryThemes(whole, (word) => vocabulary.has(word));
   // A help word used in an everyday way ("meet her friends in town", "family sharing") is left out, unless a worry shows.
   const plain = themes.length ? new Set<string>() : everydayWords(inOrder);
   const readingsTyped = typed.filter((token) => !plain.has(token)).map((token) => readings(token, vocabulary));
   let help = helpFor(readingsTyped, entries);
-  // A worry with no help word of its own ("some guy keeps messaging her on snap") opens with Find official help.
-  if (themes.length && !help.some(({ href }) => href === EMERGENCY.href)) help = [EMERGENCY, ...help];
+  // A worry theme opens with Find official help, ahead of any guide or the first hour: "he is being bullied for money"
+  // opens with it, then the bullying guide. Only pure bullying, hacked and scam words keep their guide first (22 Dec).
+  if (themes.length) help = [EMERGENCY, ...help.filter(({ href }) => href !== EMERGENCY.href)];
   const worry = themes.length > 0 || helpLeadsToOfficial(readingsTyped);
-  if (!tokens.length) return { results: help.length ? help : NOTHING, worry };
+  const person = typed.some((word) => PERSON_WORDS.has(word));
+  if (!tokens.length) return { results: help.length ? help : person ? [EMERGENCY] : NOTHING, worry };
 
-  const wanted = tokens.map((token) => ({ forms: readings(token, vocabulary), weight: COMMON.has(token) && tokens.length > 1 ? 0.5 : 1 }));
+  const wanted = tokens.map((token) => ({ token, forms: readings(token, vocabulary), weight: COMMON.has(token) && tokens.length > 1 ? 0.5 : 1 }));
+  // The safety net: a strong match is a word other than a person word in a page's title, terms or chosen words.
+  const strongWanted = wanted.filter(({ token }) => !PERSON_WORDS.has(token));
+  let strong = false;
   const phrase = tokens.join(" ");
   const said = typed.join(" ");
   const shown = new Set(help.map(({ href }) => href));
@@ -254,6 +269,9 @@ function rankedSearch(entries: readonly SearchEntry[], query: string, kind?: Sea
     const picked = wanted.filter(({ forms }) => forms.some((form) => chosen.some((word) => hits(word, form)))).length;
     if (!found.length) return [];
     best = Math.max(best, found.length);
+    const titleWords = title.split(" ");
+    const named = [...titleWords, ...terms.trim().split(" ")];
+    strong ||= strongWanted.some(({ forms }) => forms.some((form) => named.some((word) => hits(word, form))));
     if (shown.has(entry.href) || (kind && entry.kind !== kind)) return [];
     const inTitle = title.split(" ");
     const titled = wanted.filter(({ forms }) => forms.some((form) => inTitle.some((word) => hits(word, form)))).length;
@@ -264,8 +282,9 @@ function rankedSearch(entries: readonly SearchEntry[], query: string, kind?: Sea
   matches.sort((a, b) => b.score - a.score || b.rank - a.rank || b.titled - a.titled
     || a.entry.title.localeCompare(b.entry.title, "en-GB"));
   // Nothing found, or fewer than half the words: show Find official help first, never a list of unrelated tools.
-  const lead = help.length ? help : best * 2 < tokens.length ? [EMERGENCY] : [];
-  if (!help.length && !matches.length) return { results: NOTHING, worry };
+  const net = !help.length && person && !strong;
+  const lead = help.length ? help : net || best * 2 < tokens.length ? [EMERGENCY] : [];
+  if (!help.length && !matches.length) return { results: net ? [EMERGENCY] : NOTHING, worry };
   return { results: [...lead, ...matches.slice(0, RESULT_LIMIT - lead.length).map(({ entry }) => result(entry))], worry };
 }
 

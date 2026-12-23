@@ -334,7 +334,9 @@ describe("findIt, for the dashboard", () => {
     const view = (query: string) => renderToStaticMarkup(<SearchView entries={index} query={query} kind={undefined} onQuery={() => {}} onKind={() => {}} />);
     const status = (markup: string) => markup.match(/<p role="status"[^>]*>([^<]*)<\/p>/)?.[1];
     expect(searchOutcome(index, "zzqxv")).toEqual({ results: [EMERGENCY], matched: false });
-    expect(searchOutcome(index, "my daughter").matched).toBe(false);
+    expect(searchOutcome(index, "the zzqxv").matched).toBe(false);
+    // A person and nothing else that matches is the safety net (23 Dec): Find official help, and a match.
+    expect(searchOutcome(index, "my daughter")).toEqual({ results: [EMERGENCY], matched: true });
     // A help word, or abuse at home, is a match: Find official help is the answer, not a fallback.
     expect(searchOutcome(index, "blackmail").matched).toBe(true);
     expect(searchOutcome(index, "husband hits me")).toEqual({ results: [EMERGENCY], matched: true });
