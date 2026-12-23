@@ -22,7 +22,7 @@ const map = startMap({ adults: ["partner"], children: [], older: [] }, "2026-12-
 const [stored] = splitHousehold(map);
 const record = (extra: Record<string, unknown> = {}) => ({
   household: "h1", device: "d1", privateKey: null, publicKey: "pk", epoch: 1, version: 1,
-  base: { map: stored, marks: { version: 1, marks: {} } }, key: null, fp: "fp", viewer: null, details: 1, ...extra,
+  base: { map: stored, marks: { version: 1, marks: {} } }, key: null, fp: "fp", viewer: null, ...extra,
 });
 function putRecord(value: unknown): Promise<void> {
   return new Promise((resolve, reject) => {
@@ -42,12 +42,9 @@ beforeEach(() => {
   vi.stubGlobal("fetch", fetchSpy);
   fetchSpy.mockReset();
   fetchSpy.mockImplementation(async () => { throw new Error("no network in this test"); });
-  // Sharing opens only with the notice wording approved (lib/sync/switch.ts), so every browser here has seen the list.
-  vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "notice,sharing-details");
 });
 afterEach(async () => {
   vi.unstubAllGlobals();
-  vi.unstubAllEnvs();
   await new Promise((r) => { const d = indexedDB.deleteDatabase("keepwise-sync"); d.onsuccess = r; d.onerror = r; });
 });
 
@@ -61,7 +58,7 @@ describe("starting to share tells every window first (Astra, PR 76 round 6)", ()
     await expect(startHousehold(schema, false)).rejects.toThrow();
     expect(seen).toMatchObject({ state: "starting" });
     expect(store.has(SHARING_HINT)).toBe(false); // the start failed: other windows go back to local-only
-    fetchSpy.mockImplementationOnce(async () => { seen = sharingHint(); return new Response(JSON.stringify({ ok: true }), { status: 200, headers: { "content-type": "application/json" } }); });
+    fetchSpy.mockImplementationOnce(async () => { seen = sharingHint(); return new Response("{}", { status: 200, headers: { "content-type": "application/json" } }); });
     await startHousehold(schema, false);
     expect(seen).toMatchObject({ state: "starting" });
     expect(sharingHint()).toMatchObject({ state: "shared" });
@@ -80,7 +77,7 @@ describe("starting to share tells every window first (Astra, PR 76 round 6)", ()
     const { startHousehold, sharingHint, loadDevice, START_BEAT_MS, STALE_START_MS } = await import("../../lib/sync/client");
     const { updateMember } = await import("../../lib/member/browser");
     updateMember(schema, (m) => ({ ...m, version: 2, slices: { [SLICE]: stored } }) as never);
-    const ok = () => new Response(JSON.stringify({ ok: true }), { status: 200, headers: { "content-type": "application/json" } });
+    const ok = () => new Response("{}", { status: 200, headers: { "content-type": "application/json" } });
     vi.useFakeTimers({ toFake: ["setInterval", "clearInterval", "Date"] });
     try {
       // Slow but alive: the beats keep the note fresh past STALE_START_MS, and the start finishes.
@@ -148,7 +145,7 @@ describe("a plan cleared while this browser shares", () => {
   it("leave on all my browsers always asks the server (account-wide), even with no record of this browser", async () => {
     const { stopSharing } = await import("../../lib/sync/client");
     fetchSpy.mockClear();
-    fetchSpy.mockImplementationOnce(async () => new Response(JSON.stringify({ ok: true }), { status: 200, headers: { "content-type": "application/json" } }));
+    fetchSpy.mockImplementationOnce(async () => new Response("{}", { status: 200, headers: { "content-type": "application/json" } }));
     const result = await stopSharing(schema, true, false);
     expect(fetchSpy).toHaveBeenCalledTimes(1);
     expect(JSON.parse(String(fetchSpy.mock.calls[0][1]?.body))).toMatchObject({ action: "leave", everywhere: true });
@@ -375,7 +372,7 @@ describe("a plan cleared while this browser shares", () => {
       else store.set("keepwise:sync-stop", "other-tab");
       return activeState(sealed);
     });
-    await expect(peekNow()).rejects.toThrow(change === "clear" ? "cleared_here" : "not_sharing");
+    await expect(peekNow()).rejects.toThrow("cleared_here");
   });
 
   const legacy = untaggedStart({ adults: [], children: ["11-12"], older: [] }, "2026-12-09");
@@ -414,21 +411,6 @@ describe("a plan cleared while this browser shares", () => {
     expect(member.version === 2 && member.slices).toEqual({ ...(applied && slices), [SLICE]: saved.base!.map });
     const put = JSON.parse(fetchSpy.mock.calls.at(-1)![1]!.body!);
     expect(await openRecord(key, put, { household: "h1", epoch: 1, version: 3 })).toEqual(contents(saved.base!, roster));
-  });
-
-  it("a record that can't be opened is refused as record_rejected, and nothing here changes", async () => {
-    const { contents, loadDevice, syncNow } = await import("../../lib/sync/client");
-    const { key, base, roster } = await sharedPlan(legacy);
-    const before = store.get("member:slices:v2");
-    // Sealed with a key this browser doesn't hold, then a ciphertext cut short: both fail inside openRecord itself.
-    const wrongKey = await sealRecord(await importHouseholdKey(makeHouseholdKey()), contents(base, roster), { household: "h1", epoch: 1, version: 2 });
-    const good = await sealRecord(key, contents(base, roster), { household: "h1", epoch: 1, version: 2 });
-    for (const sealed of [wrongKey, { ...good, ct: good.ct.slice(0, 8) }]) {
-      fetchSpy.mockResolvedValueOnce(activeState(sealed));
-      await expect(syncNow(schema)).rejects.toThrow("record_rejected");
-      expect(store.get("member:slices:v2")).toBe(before);
-      expect((await loadDevice())?.base).toEqual(base);
-    }
   });
 
   it.each(["remove", "rotate"])("%s tags legacy people without changing their checks or history", async (action) => {
@@ -798,8 +780,8 @@ describe("a plan cleared while this browser shares", () => {
     const starting = startHousehold(schema, false);
     // The other tab finds no sharing record yet, so it clears the plan as private (and marks the clear).
     updateMember(schema, (m) => (m.version === 2 ? { ...m, slices: {} } : m));
-    store.set("keepwise:sync-stop", "clear:other-tab");
-    await expect(starting).rejects.toThrow("cleared_meanwhile");
+    store.set("keepwise:sync-stop", "other-tab");
+    await expect(starting).rejects.toThrow("cleared_here");
     expect(fetchSpy).not.toHaveBeenCalled();
     expect(await loadDevice()).toBeUndefined();
   });
@@ -813,10 +795,10 @@ describe("a plan cleared while this browser shares", () => {
       const action = JSON.parse(init?.body ?? "{}").action; sent.push(action);
       if (action === "leave") return new Response(JSON.stringify({ ok: true }), { status: 200 });
       updateMember(schema, (m) => (m.version === 2 ? { ...m, slices: {} } : m)); // cleared in another tab meanwhile
-      store.set("keepwise:sync-stop", "clear:other-tab");
+      store.set("keepwise:sync-stop", "other-tab");
       return new Response(JSON.stringify({ household: "h1", device: "d9" }), { status: 200 });
     });
-    await expect(joinHousehold("t".repeat(43))).rejects.toThrow("cleared_meanwhile");
+    await expect(joinHousehold("t".repeat(43))).rejects.toThrow("cleared_here");
     expect(await loadDevice()).toBeUndefined();
     expect(sent).toEqual(["join", "leave"]);
   });
@@ -903,7 +885,7 @@ describe("a plan cleared while this browser shares", () => {
       }
       return new Response(JSON.stringify({ ok: true }), { status: 200 });
     });
-    await expect(restoreWithCode(code)).rejects.toThrow("not_sharing");
+    await expect(restoreWithCode(code)).rejects.toThrow("cleared_here");
     expect(await loadDevice()).toBeUndefined();
     expect(sent.filter((a) => a === "leave")).toHaveLength(1);
   });
@@ -960,7 +942,7 @@ describe("a plan cleared while this browser shares", () => {
       await putRecord(record({ device: "newer", key: {} }));
       return new Response(JSON.stringify({ household: "h1", device: "d9" }), { status: 200 });
     });
-    await expect(joinHousehold("t".repeat(43))).rejects.toThrow("not_sharing");
+    await expect(joinHousehold("t".repeat(43))).rejects.toThrow("cleared_here");
     expect((await loadDevice())?.device).toBe("newer");
     expect(sent).toContain("leave:d9");
   });

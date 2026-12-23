@@ -8,10 +8,23 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { sliceReaders } from "../../features/_shell/generated-state";
 import { MEMBER_CHANGE_EVENT } from "../../lib/member/change-event";
 import type { MemberSchema } from "../../lib/member/types";
-import { RECORD_CHANNEL, SyncProblem, VIEWER_EVENT, detailsListed, loadDevice, syncNow, type SyncStatus } from "../../lib/sync/client";
-import { householdLine } from "../../lib/sync/problems";
+import { SyncProblem, VIEWER_EVENT, loadDevice, syncNow, type SyncStatus } from "../../lib/sync/client";
 import { noticeText } from "./notices";
 import styles from "./sharing.module.css";
+
+/**
+ * Problems a retry won't fix: said plainly, with what to do, instead of "will be sent next time".
+ * Anything else (offline, server busy) is temporary.
+ */
+const LASTING: Record<string, string> = {
+  cleared_here: "You cleared the plan in this browser, but this browser still shares it, so nothing was sent or brought back. To keep it cleared here, stop sharing on this browser. ",
+  clear_incomplete: "You cleared the plan in this browser, but a copy that had just arrived couldn’t be removed, so it may still be here. Nothing more is sent or brought back. Clear it again, then stop sharing on this browser. ",
+  sign_in_required: "Please sign in again to keep sharing. Changes stay in this browser until you do. ",
+  key_unverified: "This browser couldn’t check the household’s new key, so it stopped sending changes. Ask an adult in the household to remove this browser, then join again. ",
+  not_on_roster: "This browser isn’t on the household’s list of approved browsers, so it stopped sending changes. Ask an adult to remove it, then join again. ",
+  rollback: "The shared plan looked older than the copy here, so nothing was changed or sent. ",
+  wrong_household: "This browser’s sharing record doesn’t match the household, so nothing was sent. Stop sharing here, then join again. ",
+};
 
 export function HouseholdSync({ baseSchema, enabled }: { baseSchema: MemberSchema; enabled: boolean }) {
   const schema = useMemo(() => ({ ...baseSchema, sliceReaders }), [baseSchema]);
@@ -41,12 +54,7 @@ export function HouseholdSync({ baseSchema, enabled }: { baseSchema: MemberSchem
             setNotes((old) => [...new Set([...old, ...added])]);
           }
         }
-      } catch (error) {
-        const code = error instanceof SyncProblem ? error.message : "";
-        // Stopped in another window meanwhile: say what this browser is now, not that a sync failed.
-        if (code === "not_sharing" && !(await loadDevice().catch(() => undefined))) { if (!stopped) { setStatus({ kind: "off" }); setFailed(null); } return; }
-        if (!stopped) setFailed(code);
-      }
+      } catch (error) { if (!stopped) setFailed(error instanceof SyncProblem ? error.message : ""); }
       finally {
         running.current = false;
         if (again.current && !stopped) { again.current = false; void run(); }
@@ -59,15 +67,11 @@ export function HouseholdSync({ baseSchema, enabled }: { baseSchema: MemberSchem
     const changed = () => { void run(); };
     window.addEventListener(MEMBER_CHANGE_EVENT, soon);
     window.addEventListener(VIEWER_EVENT, changed);
-    // Started, stopped or changed in another window of this browser: look again soon.
-    let channel: BroadcastChannel | undefined;
-    try { channel = new BroadcastChannel(RECORD_CHANNEL); channel.onmessage = soon; } catch { /* none here */ }
     document.addEventListener("visibilitychange", visible);
     return () => {
       stopped = true; clearTimeout(timer);
       window.removeEventListener(MEMBER_CHANGE_EVENT, soon);
       window.removeEventListener(VIEWER_EVENT, changed);
-      channel?.close();
       document.removeEventListener("visibilitychange", visible);
     };
   }, [enabled, schema]);
@@ -84,8 +88,7 @@ export function HouseholdSync({ baseSchema, enabled }: { baseSchema: MemberSchem
     {notes.map((note) => <p key={note} className={styles.small}>{note}</p>)}
     <button type="button" className={styles.linkButton} onClick={() => setNotes([])}>OK, hide this</button>
   </div>}<p className={styles.small} role="status" aria-live="polite">
-    {failed === "new_details" && detailsListed() ? "This browser has new child details to share that weren’t on the list when sharing started, so it holds them back until you agree. Open Sharing to read what’s new. "
-      : failed !== null ? householdLine(failed)
+    {failed !== null ? LASTING[failed] ?? "Couldn’t reach the shared plan just now. Sharing is still on: your changes are kept here and will be sent next time. "
       : synced ? adults <= 1 ? `Sharing is on (${browsers}). No other adults have joined yet. Changes here are sent automatically. `
       : `Shared with ${adults === 2 ? "1 other adult" : `${adults - 1} other adults`} (${browsers} in all). Changes here are sent automatically. `
       : status?.kind === "pending" ? "Waiting for an adult in the household to say yes. "

@@ -1,7 +1,7 @@
 import React from "react";
 import { getAdultSession } from "../../../../lib/auth/session";
 import { hasLibraryAccess } from "../../../../lib/access";
-import { sharingSite } from "../../../../lib/sync/switch";
+import { syncLive, syncPaused } from "../../../../lib/sync/switch";
 import { getMemberValidationSchema } from "../../../../lib/member/content";
 import { MemberFrame } from "../../../../lib/member/ui";
 import { SharingApp, SharingOff } from "../../../../components/sync/SharingApp";
@@ -19,9 +19,9 @@ export const dynamic = "force-dynamic";
 export default async function SharingPage() {
   const session = await getAdultSession();
   const signedIn = session.status === "authenticated";
-  const site = sharingSite();
+  const on = syncLive();
   return <MemberFrame title="Share your household plan">
-    {site === "live" ? <SharingApp baseSchema={getMemberValidationSchema()} canStart={signedIn && hasLibraryAccess(session.user)} signedIn={signedIn} />
-      : <SharingOff baseSchema={getMemberValidationSchema()} site={site} />}
+    {on ? <SharingApp baseSchema={getMemberValidationSchema()} canStart={signedIn && hasLibraryAccess(session.user)} signedIn={signedIn} />
+      : <SharingOff baseSchema={getMemberValidationSchema()} paused={syncPaused()} />}
   </MemberFrame>;
 }

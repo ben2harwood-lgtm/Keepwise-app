@@ -24,7 +24,7 @@ export function WhoDoesWhat({ map, plan }: { map: HouseholdMap; plan: Plan }) {
   const undecided = open.filter((a) => !a.owner || !team.some((p) => p.id === a.owner));
   return <section className={styles.glass} aria-labelledby="who-does-what">
     <h2 id="who-does-what" className={styles.h2}>Who does what</h2>
-    <p className={styles.muted}>{team.length > 1 ? "Agree who takes each action, then choose them on it. Choosing someone doesn’t hide anything on the plan."
+    <p className={styles.muted}>{team.length > 1 ? "Agree who takes each action, then pick their name on it. Everyone can still see the whole plan."
       : "Pick an action to take on, so it’s clear what’s yours and what’s still to decide."}</p>
     {share}
     <ul className={styles.list}>
@@ -48,7 +48,7 @@ export function HouseholdRecord({ map, plan, folded = false }: { map: HouseholdM
   /** On the household page the record is one closed section (22 Dec): the list then shows without its own fold. */
   folded?: boolean }) {
   const { label, viewer } = useViewer(map);
-  const { shared, pausedHere, clearedHere } = usePageFlags();
+  const { shared } = usePageFlags();
   const titles = new Map(plan.actions.map((a) => [a.key, a.title]));
   const rows: { day: string; text: string }[] = [
     ...logEntries(map).flatMap((entry) => {
@@ -61,11 +61,10 @@ export function HouseholdRecord({ map, plan, folded = false }: { map: HouseholdM
   // Newest first, by day only: the order within a day isn't known across decisions and check-ins, so it isn't
   // claimed (rows keep a stable order). The record shows at most 20 entries in all, the same cap as stored.
   const ordered = rows.map((row, i) => ({ ...row, i })).sort((a, b) => b.day.localeCompare(a.day) || a.i - b.i).slice(0, MAX_LOG);
-  // A plan that was shared holds other adults' marks, also while sharing is off here.
-  const about = <p className={styles.muted} style={folded ? { margin: 0 } : undefined}>{shared || pausedHere || clearedHere
+  const about = <p className={styles.muted} style={folded ? { margin: 0 } : undefined}>{shared
       ? "What was marked done and decided on the shared plan, newest day first (the order within a day isn’t kept). It doesn’t say which adult marked it. It records what was marked, not anything KeepWise has checked on your devices."
-      : "What was marked done and decided on this plan, newest day first (the order within a day isn’t kept). It records what was marked, not anything KeepWise has checked on your devices."}</p>;
-  const none = <p>Nothing marked yet. Most actions you mark done, and who’s doing them, show here.</p>;
+      : "What you’ve marked done and decided here, newest day first (the order within a day isn’t kept). It records what you marked, not anything KeepWise has checked on your devices."}</p>;
+  const none = <p>Nothing marked yet. When you mark an action done or agree who’s doing it, it shows here.</p>;
   const list = <ul className={styles.list}>{ordered.map((row) => <li key={`${row.i}`}>
     <span>{row.text}</span><span className={styles.muted}>{formatDay(row.day)}</span>
   </li>)}</ul>;

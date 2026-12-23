@@ -5,7 +5,7 @@ import { getCourses, getTools, getMemberSchema } from "../../../lib/member/conte
 import { MemberFrame } from "../../../lib/member/ui";
 import { HouseholdPageBody } from "../../../components/household/HouseholdPageBody";
 import { HouseholdSync } from "../../../components/sync/HouseholdSync";
-import { sharingSite } from "../../../lib/sync/switch";
+import { syncLive, syncPaused } from "../../../lib/sync/switch";
 import { shouldServe } from "../../../lib/launch";
 import { childCardShown } from "../../../lib/household/kids";
 import { SavedOnPhone } from "../../../components/household/SavedOnPhone";
@@ -17,13 +17,13 @@ export default async function HouseholdPage() {
   await requireLibraryAccess();
   const schema = getMemberSchema();
   const courses = getCourses().map(({ id, title, lessons }) => ({ id, title, lessons: lessons.map(({ title }) => ({ title })) }));
-  const site = sharingSite();
+  const syncOn = syncLive();
   const tools = getTools().map(({ id, title }) => ({ id, title }));
   return <MemberFrame title="Your household">
-    <SavedOnPhone copy={offlinePlanCopy()} syncOn={site === "live"} />
+    <SavedOnPhone copy={offlinePlanCopy()} syncOn={syncOn} />
     <StorageNotice baseSchema={schema} markKept={markPlanKept} restoreHref="#backup" />
-    <HouseholdSync baseSchema={schema} enabled={site === "live"} />
-    <HouseholdPageBody baseSchema={schema} site={site} corrections={shouldServe("/trust/corrections", process.env.LAUNCH_ALL)}
+    <HouseholdSync baseSchema={schema} enabled={syncOn} />
+    <HouseholdPageBody baseSchema={schema} syncOn={syncOn} syncPaused={syncPaused()} corrections={shouldServe("/trust/corrections", process.env.LAUNCH_ALL)}
       childCard={childCardShown()} facts={{ apps, pairings, steps }} courses={courses} tools={tools} forgetKept={forgetPlanKept} />
   </MemberFrame>;
 }

@@ -21,8 +21,6 @@ import {
   wrapForDevice, wrapForRecovery,
 } from "./crypto";
 import { mergeHousehold, renumberAll, type Notice, type SyncedHousehold } from "./merge";
-import { DETAILS_VERSION, addsNewDetails } from "./details";
-import { approved } from "../household/copy";
 
 /* ---------- This device's sync record (IndexedDB "keepwise-sync") ---------- */
 
@@ -65,11 +63,6 @@ export interface DeviceRecord {
   pending?: { from: SyncedHousehold | null; to: SyncedHousehold; replace: boolean; id?: string } | null;
   /** This browser's plan at its first unconfirmed send (the next merge's ancestor for local additions). */
   sent?: SyncedHousehold | null;
-  /**
-   * The version of the shared-details list (lib/sync/details.ts) this adult has seen on a sharing screen. Below
-   * DETAILS_VERSION, this browser sends none of the newer child details until the adult has read the line and agreed.
-   */
-  details?: number;
 }
 const DB = "keepwise-sync";
 const STORE = "device";
@@ -208,16 +201,6 @@ interface Start { gen: number; mark: string | null }
 const started = (): Start => ({ gen: stops, mark: readStopMark() });
 const interrupted = (start: Start) => start.gen !== stops || readStopMark() !== start.mark;
 /**
- * Why work that began before a Stop or Clear can't go on: "cleared_here" only while this browser still shares with
- * its plan cleared (it must still stop); a Clear that leaves no sharing record is "cleared_meanwhile"; any other stop
- * is "not_sharing".
- */
-async function stopCode(): Promise<"cleared_here" | "cleared_meanwhile" | "not_sharing"> {
-  const now = await loadDevice().catch(() => undefined);
-  if (now?.cleared) return "cleared_here";
-  return !now && readStopMark()?.startsWith("clear:") ? "cleared_meanwhile" : "not_sharing";
-}
-/**
  * Whether this browser shares the household plan: "private" only when that is known. A database that exists but
  * can't be read is "unknown", and callers treat it like shared: no local-only promise, no wholesale replacement.
  * Doesn't create the database when it isn't there.
@@ -269,18 +252,13 @@ export function forgetDevice(): Promise<void> {
 
 /* ---------- Server calls ---------- */
 
-export class SyncProblem extends Error {
-  /** For agree_unconfirmed: the problem the sync itself ended on, so the screen can also say what to do about it. */
-  constructor(message: string, readonly cause_?: string) { super(message); }
-}
+export class SyncProblem extends Error {}
 async function api<T = Record<string, unknown>>(body: Record<string, unknown>): Promise<T> {
   const response = await fetch("/api/sync", {
     method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), cache: "no-store", credentials: "same-origin",
   });
   const data = await response.json().catch(() => ({}));
-  // The server's own refusals are 4xx with a named code. A 5xx (a proxy or gateway may answer after the write was
-  // stored) or an error with no name says nothing about what happened, so it is "unavailable", never a refusal.
-  if (!response.ok) throw new SyncProblem(response.status < 500 && typeof data?.error === "string" && data.error ? data.error : "sync_unavailable");
+  if (!response.ok) throw new SyncProblem(typeof data?.error === "string" ? data.error : "sync_unavailable");
   return data as T;
 }
 
@@ -454,9 +432,7 @@ type ServerState = ActiveState | { status: "pending"; household: string } | { st
 
 async function activeState(me: DeviceRecord): Promise<ActiveState> {
   const state = await api<ServerState>({ action: "state", device: me.device });
-  // Checked before any change is sent, so each says nothing went ahead.
-  if (state.status !== "active") throw new SyncProblem("removed_here");
-  if (state.household !== me.household) throw new SyncProblem("wrong_household");
+  if (state.status !== "active" || state.household !== me.household) throw new SyncProblem("not_sharing");
   return state;
 }
 
@@ -492,10 +468,7 @@ async function verifiedRaw(me: DeviceRecord, state: ActiveState): Promise<Uint8A
 }
 
 async function openContents(key: CryptoKey, household: string, state: { epoch: number; version: number; iv: string; ciphertext: string }) {
-  // A record that can't be opened (tampered, wrong key, cut off, not JSON) is one problem with one message.
-  const opened = await openRecord(key, { iv: state.iv, ct: state.ciphertext }, { household, epoch: state.epoch, version: state.version })
-    .catch(() => { throw new SyncProblem("record_rejected"); });
-  const value = parseContents(opened);
+  const value = parseContents(await openRecord(key, { iv: state.iv, ct: state.ciphertext }, { household, epoch: state.epoch, version: state.version }));
   if (!value) throw new SyncProblem("record_rejected");
   const tagged = await tagLegacyPeople(value.household, household);
   return { household: tagged, roster: value.roster, upgraded: tagged !== value.household };
@@ -533,7 +506,7 @@ async function saveEnrolment(record: DeviceRecord, start: Start, held = () => tr
   const saved = !stopped() && await swapRecord((current) =>
     !stopped() && (!current || current.cleared === true || current.device === record.device), record);
   if (!saved || stopped()) {
-    const reason = interrupted(start) ? await stopCode() : !held() ? "start_interrupted" : "busy";
+    const reason = interrupted(start) ? "cleared_here" : !held() ? "start_interrupted" : "busy";
     // Only this enrolment's own record is removed: another tab may have stopped and enrolled again meanwhile.
     if (saved && await swapRecord((current) => current?.device === record.device, null).catch(() => false)) {
       if (held()) clearHint();
@@ -576,9 +549,6 @@ async function startWith(schema: MemberSchema, withRecovery: boolean, held: () =
   // Everyone in a shared plan has a tag (the merge tells people apart by it): people from the first questions
   // get one here, written to this browser's plan before anything is sent.
   const local = { ...found, map: tagEveryone(found.map) };
-  // The start screen lists the newer child details only once that wording is approved: until then none are sent.
-  const listed = detailsListed();
-  if (!listed && addsNewDetails(local.map, null)) throw new SyncProblem("new_details");
   if (local.map !== found.map) writeLocal(schema, local, false);
   const household = crypto.randomUUID(); const device = crypto.randomUUID();
   const keys = await makeDeviceKeys(); const raw = makeHouseholdKey();
@@ -591,75 +561,23 @@ async function startWith(schema: MemberSchema, withRecovery: boolean, held: () =
     const check = recoveryCode && recovery ? await recoveryCheck(await recoveryProof(recoveryCode, recovery, household, 1)) : null;
     // The plan sent must still be the plan here: cleared or changed meanwhile, nothing is sent.
     const now = readLocal(schema);
-    if (interrupted(start)) throw new SyncProblem(await stopCode());
-    // Cleared or changed here meanwhile, before anything was sent.
-    if (!now || plain(now) !== plain(local)) throw new SyncProblem("start_interrupted");
+    if (interrupted(start) || !now || plain(now) !== plain(local)) throw new SyncProblem(now && !interrupted(start) ? "busy" : "cleared_here");
     if (!held()) throw new SyncProblem("start_interrupted");
-    // Keys are kept only once the server says the household was made.
-    if (!answered(await api({ action: "create", household, device, publicKey: keys.publicKey, wrapped, ...sealed, recovery, recoveryCheck: check }))) throw new SyncProblem("sync_unavailable");
-    await saveEnrolment({ household, device, privateKey: keys.privateKey, publicKey: keys.publicKey, epoch: 1, version: 1, base: local, key, fp, viewer: null, viewerChosen: true,
-      ...(listed && { details: DETAILS_VERSION }) },
+    await api({ action: "create", household, device, publicKey: keys.publicKey, wrapped, ...sealed, recovery, recoveryCheck: check });
+    await saveEnrolment({ household, device, privateKey: keys.privateKey, publicKey: keys.publicKey, epoch: 1, version: 1, base: local, key, fp, viewer: null, viewerChosen: true },
       start, held);
     return { recoveryCode };
   } finally { forget(raw); }
-}
-
-/** The sharing screens list the newer child details (lib/sync/details.ts) only once their wording is approved. */
-export const detailsListed = () => approved("sharing-details");
-
-/** True when this browser holds newer child details its adult hasn't yet agreed to share (no network). */
-export async function detailsWaiting(schema: MemberSchema): Promise<boolean> {
-  const me = await loadDevice();
-  if (!me || (me.details ?? 0) >= DETAILS_VERSION || me.cleared) return false;
-  // Before the household's plan has first come in (just joined or restored), the first sync replaces this browser's
-  // plan and sends nothing from it: there is nothing to agree to yet, so never ask then.
-  if (!me.key || me.base === null || firstDownloadPending(me)) return false;
-  const local = readLocal(schema);
-  return !!local && addsNewDetails(local.map, me.base?.map ?? null);
-}
-
-/**
- * The adult has read the line on the newer child details and chose to share them from this browser. The agreement
- * is saved only once a sync has gone through with it, in the same turn (no other tab syncs in between): if the sync
- * fails nothing is saved, and the next automatic sync still holds the details back.
- */
-/**
- * The adult's answer on the Sharing page: confirmed only when the sync finished and the agreement is recorded.
- * `status` is where the sync ended, when known; without it the page looks again.
- */
-export interface AgreeResult { status?: SyncStatus; confirmed: boolean }
-export async function agreeToNewDetails(schema: MemberSchema): Promise<AgreeResult> {
-  // Once the adult has pressed "Share these details", the screen never says nothing was sent: any result other than
-  // a confirmed success says it couldn't confirm whether the details reached the shared plan (CLM-3852).
-  try {
-    return await oneTabAtATime(async () => {
-      if (!detailsListed()) return { status: await peekNow(), confirmed: false };
-      const status = await syncOnce(schema, true);
-      // Removed, stopped or waiting by the end: a write may still have gone out before that was found.
-      if (status.kind !== "synced") return { status, confirmed: false };
-      // Stopped in another tab just after the sync: nothing is recorded here, and the screen says it couldn't confirm.
-      const me = await loadDevice();
-      if (!me || me.device !== status.device) throw new SyncProblem("not_sharing");
-      await updateDevice(me.device, { details: DETAILS_VERSION });
-      return { status, confirmed: true };
-    });
-  } catch (error) {
-    // Stopped, or being stopped, meanwhile: the page looks again rather than assume this browser no longer shares.
-    if (error instanceof SyncProblem && error.message === "not_sharing") return { confirmed: false };
-    throw new SyncProblem("agree_unconfirmed", error instanceof SyncProblem ? error.message : undefined);
-  }
 }
 
 /** Use an invite link's token. Returns the join code to read out to the adult who approves. */
 export async function joinHousehold(token: string): Promise<string> {
   const start = started();
   const keys = await makeDeviceKeys();
-  if (interrupted(start)) throw new SyncProblem(await stopCode());
-  const joined = await api<{ household?: unknown; device?: unknown }>({ action: "join", token, publicKey: keys.publicKey });
-  // Keys are kept only for a request the server really made: both ids in the reply.
-  if (typeof joined.household !== "string" || typeof joined.device !== "string" || !joined.household || !joined.device) throw new SyncProblem("sync_unavailable");
+  if (interrupted(start)) throw new SyncProblem("cleared_here");
+  const joined = await api<{ household: string; device: string }>({ action: "join", token, publicKey: keys.publicKey });
   await saveEnrolment({ household: joined.household, device: joined.device, privateKey: keys.privateKey, publicKey: keys.publicKey,
-    epoch: 0, version: 0, base: null, viewer: null, viewerChosen: false, ...(detailsListed() && { details: DETAILS_VERSION }) }, start);
+    epoch: 0, version: 0, base: null, viewer: null, viewerChosen: false }, start);
   return safetyCode(joined.household, keys.publicKey);
 }
 
@@ -681,15 +599,9 @@ export async function approveDevice(target: Member): Promise<string> {
     const ready = () => sharingStill(gen, stored.device);
     const state = await activeState(stored);
     const pending = state.devices.find((device) => device.id === target.id && device.status === "pending");
+    if (!pending || pending.publicKey !== target.publicKey) throw new SyncProblem("request_changed");
     const { me, key } = await currentKey(stored, state);
     const now = await openContents(key, me.household, state);
-    if (!pending || pending.publicKey !== target.publicKey) {
-      // Already approved (an earlier try whose reply was lost, or another adult) and on the household's own list with
-      // the same key: the joiner's screen shows these digits, so they are given, never "didn't approve it".
-      const active = state.devices.some((device) => device.id === target.id && device.status === "active" && device.publicKey === target.publicKey);
-      if (active && now.roster.some(({ d, k }) => d === target.id && k === target.publicKey)) return checkDigits(me.fp!);
-      throw new SyncProblem("request_changed");
-    }
     // Someone left, or the server lists a browser that isn't on the roster: change the key first, so the new
     // browser never gets a key someone who left still holds. The shared record is used as is.
     const rogue = rogueDevices(state, now.roster);
@@ -703,8 +615,8 @@ export async function approveDevice(target: Member): Promise<string> {
       const sealed = await sealRecord(key, contents(now.household, roster), { household: me.household, epoch: state.epoch, version: state.version + 1 });
       await ready();
       const result = await api<{ ok: boolean; version?: number }>({ action: "approve", device: me.device, target: pending.id, epoch: state.epoch, wrapped, base: state.version, ...sealed });
-      if (!answered(result)) continue;
-      await recordChange(me.device, { version: result.version! });
+      if (!result.ok) continue;
+      await updateDevice(me.device, { version: result.version! });
       return checkDigits(me.fp!);
     } finally { forget(raw); }
   }
@@ -712,8 +624,7 @@ export async function approveDevice(target: Member): Promise<string> {
 }
 export const declineDevice = async (target: string) => {
   const me = await loadDevice(); if (!me) throw new SyncProblem("not_sharing");
-  // Declined only when the server says so: a reply without ok may or may not have been stored.
-  if (!answered(await api({ action: "decline", device: me.device, target }))) throw new SyncProblem("sync_unavailable");
+  await api({ action: "decline", device: me.device, target });
 };
 export const codeFor = (household: string, member: Member) => safetyCode(household, member.publicKey);
 
@@ -729,21 +640,18 @@ export async function confirmJoin(expected: string): Promise<void> {
   const raw = await unwrapForDevice(state.wrapped, me.privateKey, { household: me.household, device: me.device, epoch: state.keyEpoch });
   try {
     const fp = await keyFingerprint(raw, me.household, state.keyEpoch);
-    if (checkDigits(fp) !== expected || state.keyEpoch !== state.epoch) throw new SyncProblem("join_check_failed");
+    if (checkDigits(fp) !== expected || state.keyEpoch !== state.epoch) throw new SyncProblem("request_changed");
     await updateDevice(me.device, { key: await importHouseholdKey(raw), fp, epoch: state.epoch, version: 0 });
   } finally { forget(raw); }
 }
 
 export async function makeInvite(): Promise<{ token: string; expires: string }> {
   const me = await loadDevice(); if (!me) throw new SyncProblem("not_sharing");
-  const made = await api<{ ok?: unknown; token?: unknown; expires?: unknown }>({ action: "invite", device: me.device });
-  // A link is shown only from a reply that says ok and carries a token and its expiry.
-  if (!answered(made) || typeof made.token !== "string" || !/^[A-Za-z0-9_-]{43}$/.test(made.token) || typeof made.expires !== "string") throw new SyncProblem("sync_unavailable");
-  return { token: made.token, expires: made.expires };
+  return api({ action: "invite", device: me.device });
 }
 export async function cancelInvites(): Promise<void> {
   const me = await loadDevice(); if (!me) throw new SyncProblem("not_sharing");
-  if (!answered(await api({ action: "cancel-invites", device: me.device }))) throw new SyncProblem("sync_unavailable");
+  await api({ action: "cancel-invites", device: me.device });
 }
 
 /**
@@ -805,8 +713,7 @@ export async function peekNow(): Promise<SyncStatus> {
   if (stored.cleared) throw new SyncProblem("cleared_here");
   const check = async () => {
     const now = await loadDevice();
-    if (now?.cleared) throw new SyncProblem("cleared_here");
-    if (now?.device !== stored.device || interrupted(gen)) throw new SyncProblem("not_sharing");
+    if (now?.device !== stored.device || now.cleared || interrupted(gen)) throw new SyncProblem("cleared_here");
   };
   const state = await api<ServerState>({ action: "state", device: stored.device });
   await check();
@@ -955,38 +862,8 @@ function oneTabAtATime<T>(work: () => Promise<T>): Promise<T> {
   return locks ? (locks.request("keepwise-sync", work) as Promise<T>) : work();
 }
 
-/**
- * After the server has made a change (approve, rotate): record it here. A stop since then is said as that, never as
- * "didn't finish", and a newer record from another tab (stale, for a plain version) is left as it is.
- */
-async function recordChange(device: string, patch: Parameters<typeof updateDevice>[1], expect?: Parameters<typeof updateDevice>[2]): Promise<void> {
-  try { await updateDevice(device, patch, expect); }
-  catch (problem) {
-    if (problem instanceof SyncProblem && problem.message === "not_sharing") throw new SyncProblem("changed_then_stopped");
-    if (problem instanceof SyncProblem && problem.message === "stale" && !expect) return;
-    throw problem;
-  }
-}
-
-/** Work done after the server took a change: a stop found meanwhile is "changed_then_stopped", never "didn't finish". */
-async function afterSent<T>(work: () => Promise<T>): Promise<T> {
-  try { return await work(); }
-  catch (problem) {
-    if (problem instanceof SyncProblem && problem.message === "not_sharing") throw new SyncProblem("changed_then_stopped");
-    throw problem;
-  }
-}
-
-/** A write's answer: ok must be true or false, or the write may or may not have happened. */
-function answered(reply: { ok?: unknown }): boolean {
-  if (typeof reply.ok !== "boolean") throw new SyncProblem("sync_unavailable");
-  return reply.ok;
-}
-
-async function syncOnce(schema: MemberSchema, agreeing = false): Promise<SyncStatus> {
+async function syncOnce(schema: MemberSchema): Promise<SyncStatus> {
   const gen = started();
-  // Whether the server took a write from this sync: then it never ends on "busy" (which says it didn't finish).
-  let wrote = false;
   for (let attempt = 0; attempt < 4; attempt += 1) {
     const stored = await loadDevice();
     if (!stored) return { kind: "off" };
@@ -1071,23 +948,12 @@ async function syncOnce(schema: MemberSchema, agreeing = false): Promise<SyncSta
       return true;
     };
 
-    // Newer child details this browser would add or change wait until this adult has seen them listed (and agreed),
-    // and stop again whenever the list isn't shown (its wording withdrawn, expired or being reworded), even for an
-    // adult who agreed before. Nothing from this browser is sent or written: the plan here keeps them.
-    const agreed = detailsListed() && (agreeing || (me.details ?? 0) >= DETAILS_VERSION);
     const rogue = rogueDevices(state, remote.roster);
-    if (!agreed && addsNewDetails(value.map, remote.household.map)) {
-      // Someone left or the server lists a browser not on the roster: the key still changes, re-sealing the
-      // household's plan exactly as the server holds it (nothing from this browser), as removing a browser does.
-      if (state.rotate || rogue.length) { await stillSharing(); await rotate(me, state, key, remote.household, remote.roster, rogue, [], stillSharing); }
-      throw new SyncProblem("new_details");
-    }
-
     if (state.rotate || rogue.length) {
       await stillSharing();
       if (!await remember()) continue;
       if (!await rotate(me, state, key, value, remote.roster, rogue, [], stillSharing, { from: local, to: value, replace, id })) continue;
-      await afterSent(() => finishPending(schema, me.device, gen));
+      await finishPending(schema, me.device, gen);
       return { kind: "synced", household: me.household, members: state.devices.filter(({ id }) => !rogue.includes(id)),
         hasRecovery: false, notices, ...viewerStatus(me, value.map), map: value.map, device: me.device, checkedAt: new Date().toISOString() };
     }
@@ -1099,16 +965,14 @@ async function syncOnce(schema: MemberSchema, agreeing = false): Promise<SyncSta
       if (!await remember()) continue;
       await stillSharing();
       const put = await api<{ ok: boolean; version?: number }>({ action: "put", device: me.device, epoch: state.epoch, base: version, ...sealed });
-      if (!answered(put)) continue;
-      wrote = true;
+      if (!put.ok) continue;
       version = put.version!;
-      // The server holds this browser's changes now: a stop found from here on is said as that.
-      if (!await afterSent(() => accept({ version, epoch: me.epoch }))) continue;
-    } else if (!await accept({ version, epoch: me.epoch })) continue;
+    }
+    if (!await accept({ version, epoch: me.epoch })) continue;
     return { kind: "synced", household: me.household, members: state.devices, hasRecovery: state.hasRecovery, notices, ...viewerStatus(me, value.map),
       map: value.map, device: me.device, checkedAt: new Date().toISOString() };
   }
-  throw new SyncProblem(wrote ? "sync_unavailable" : "busy");
+  throw new SyncProblem("busy");
 }
 
 /**
@@ -1134,18 +998,18 @@ async function rotate(me: DeviceRecord, state: ActiveState, key: CryptoKey, valu
     await ready();
     const result = await api<{ ok: boolean; version?: number }>({ action: "rotate", device: me.device, remove: removeIds, removeAdults,
       epoch, base: state.version, ...sealed, wraps, recovery: null, link });
-    if (!answered(result)) return false;
+    if (!result.ok) return false;
     const keyed = { key: next, fp: await keyFingerprint(raw, me.household, epoch), epoch, version: result.version! };
     // A revocation re-seals the shared plan as-is. Preserve any unconfirmed send and pending local
     // changes, upgrading their tags too, without uploading them or advancing the merge base.
     const copies = pending ? { base: value, sent: null, pending } : await tagLegacyCopies(me);
     const expected = pending ? { base: me.base, pending: null } : { base: me.base, pending: me.pending, sent: me.sent };
-    try { await recordChange(me.device, { ...keyed, ...copies }, expected); }
+    try { await updateDevice(me.device, { ...keyed, ...copies }, expected); }
     catch (problem) {
       if (!(problem instanceof SyncProblem && problem.message === "stale")) throw problem;
       // Another tab moved this browser's base on meanwhile: keep the new key (the server has changed it) but not
       // this merge, so the next sync merges from that tab's newer base.
-      await recordChange(me.device, keyed);
+      await updateDevice(me.device, keyed);
     }
     return true;
   } finally { forget(raw); }
@@ -1222,8 +1086,7 @@ export async function stopSharing(schema: MemberSchema, everywhere: boolean, cle
 }
 /** Ask the server to drop this browser (or all of this adult's browsers). Needs only the id and a sign-in. */
 export async function retryLeave(device: string, everywhere: boolean): Promise<"done" | "failed"> {
-  // Taken off the list only when the server says so.
-  try { return answered(await api({ action: "leave", device, everywhere })) ? "done" : "failed"; } catch { return "failed"; }
+  try { await api({ action: "leave", device, everywhere }); return "done"; } catch { return "failed"; }
 }
 
 /** After losing every device: a signed-in adult rejoins on this browser with the printed recovery code. */
@@ -1244,14 +1107,12 @@ export async function restoreWithCode(code: string): Promise<void> {
     if (roster.length > 12) throw new SyncProblem("household_full");
     const sealed = await sealRecord(key, contents(now.household, roster), { household: found.household, epoch: found.epoch, version: found.version + 1 });
     // Last check before anything leaves this browser (sharing stopped or the plan cleared meanwhile).
-    if (interrupted(start)) throw new SyncProblem(await stopCode());
+    if (interrupted(start)) throw new SyncProblem("cleared_here");
     const result = await api<{ ok: boolean; version?: number }>({ action: "recover", household: found.household, device, publicKey: keys.publicKey,
       epoch: found.epoch, wrapped, base: found.version, ...sealed, proof });
-    if (!answered(result)) throw new SyncProblem("recover_changed");
+    if (!result.ok) throw new SyncProblem("busy");
     me = { household: found.household, device, privateKey: keys.privateKey, publicKey: keys.publicKey, epoch: found.epoch,
-      version: result.version!, base: null, key, fp: await keyFingerprint(raw, found.household, found.epoch), viewer: null, viewerChosen: false,
-      // The restore form sits under the list of what is shared, as the start screen does.
-      ...(detailsListed() && { details: DETAILS_VERSION }) };
+      version: result.version!, base: null, key, fp: await keyFingerprint(raw, found.household, found.epoch), viewer: null, viewerChosen: false };
     await saveEnrolment(me, start);
   } finally { forget(raw); }
   // If someone left since the last key change, change it now, before this browser does anything else.

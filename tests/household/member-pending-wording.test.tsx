@@ -80,7 +80,7 @@ async function memberPages(groups: string) {
     const hub = await Hub({});
     out.push(renderToStaticMarkup(await (hub.type as (p: unknown) => Promise<React.ReactElement>)(hub.props)));
     out.push(renderToStaticMarkup(await Household()));
-    out.push(renderToStaticMarkup(<HouseholdPageBody baseSchema={schema} site="off" corrections={false} childCard
+    out.push(renderToStaticMarkup(<HouseholdPageBody baseSchema={schema} syncOn={false} syncPaused={false} corrections={false} childCard
       facts={{ apps, pairings, steps }} courses={[]} tools={[]} />));
     out.push(renderToStaticMarkup(<HouseholdApp baseSchema={schema} childCard />));
     out.push(renderToStaticMarkup(<MemberHousehold schema={schema} facts={{ apps, pairings, steps }} courses={[]} tools={[]} />));

@@ -10,17 +10,16 @@ import { SoloProvider } from "./Fold";
 import { approved } from "../../lib/household/copy";
 import { HouseholdWithSlices } from "../../features/household-data/ui/household-with-slices";
 import type { MemberSchema } from "../../lib/member/types";
-import type { SharingSite } from "../../lib/sync/switch";
 import styles from "./household.module.css";
 
 type Slices = ComponentProps<typeof HouseholdWithSlices>;
 
 /** Everything HouseholdWithSlices takes apart from the schema (facts, courses, tools and any later prop) passes through. */
-export function HouseholdPageBody({ baseSchema, site, corrections, childCard, ...saved }: {
-  baseSchema: MemberSchema; site: SharingSite; corrections: boolean; childCard: boolean;
+export function HouseholdPageBody({ baseSchema, syncOn, syncPaused, corrections, childCard, ...saved }: {
+  baseSchema: MemberSchema; syncOn: boolean; syncPaused: boolean; corrections: boolean; childCard: boolean;
 } & Omit<Slices, "schema">) {
   return <SoloProvider>{(solo) => <>
-    <HouseholdApp baseSchema={baseSchema} site={site} corrections={corrections} childCard={childCard} />
+    <HouseholdApp baseSchema={baseSchema} syncOn={syncOn} syncPaused={syncPaused} corrections={corrections} childCard={childCard} />
     <div className={styles.soloHidden} hidden={solo}>
       <h2 style={{ marginTop: "var(--kw-space-8)" }}>Everything else saved in this browser</h2>
       <HouseholdWithSlices {...saved} schema={baseSchema} />

@@ -487,7 +487,7 @@ describe("household clear controls", () => {
 
   it("household and sharing recovery messages name the current clear controls, not the removed one-click button", () => {
     const householdApp = readFileSync(resolve(process.cwd(), "components/household/HouseholdApp.tsx"), "utf8");
-    const sharingApp = readFileSync(resolve(process.cwd(), "lib/sync/problems.ts"), "utf8");
+    const sharingApp = readFileSync(resolve(process.cwd(), "components/sync/SharingApp.tsx"), "utf8");
     expect(householdApp).not.toContain("Clear saved household choices");
     expect(householdApp).toContain("Clear only the household map");
     expect(sharingApp).not.toContain("Clear saved household choices");

@@ -82,7 +82,7 @@ describe("sync handler", () => {
 describe("leaving", () => {
   it("everywhere uses the account-wide leave (never this browser's possibly stale id) and fails unless none remain", async () => {
     const all = fakeDb(2);
-    expect(await handleSync(all.db, U, { action: "leave", device: D, everywhere: true }, false)).toEqual({ status: 200, body: { ok: true } });
+    expect(await handleSync(all.db, U, { action: "leave", device: D, everywhere: true }, false)).toEqual({ status: 200, body: {} });
     expect(all.rpc).toHaveBeenCalledWith("kws_leave_households", { adult: U });
     const stuck = fakeDb(null, { message: "leave_incomplete" });
     await expect(handleSync(stuck.db, U, { action: "leave", device: D, everywhere: true }, false)).rejects.toBeInstanceOf(SyncError);
