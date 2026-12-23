@@ -114,6 +114,8 @@ try {
       assert.deepEqual(issues, [], `axe on ${label} at ${name}`);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth));
     };
+    // With the family times approved, the school-night time is set once for the household, under Routines.
+    const schoolNights = page.getByRole("group", { name: "Family phone times", exact: true }).getByLabel("School nights");
     const mapSlice = () => page.evaluate(() => JSON.parse(localStorage.getItem("member:slices:v2"))["household-map"]);
     const firstRun = (tab) => tab.getByRole("heading", { name: "Who would you like to start with?" });
     const who = firstRun(page);
@@ -377,7 +379,11 @@ try {
     const bedtime = week.getByRole("article").filter({ hasText: "Where will the phone charge overnight?" });
     const bedtimeKey = "bedtime:p3";
     await bedtime.getByLabel("Overnight charging place").selectOption("kitchen");
-    await bedtime.getByLabel("Phone away on school nights").selectOption("20:30");
+    assert.equal(await bedtime.getByLabel("Phone away on school nights").count(), 0);
+    await schoolNights.selectOption("20:30");
+    const timed = (await readSlices())["household-map"];
+    assert.equal(timed.times.school, "20:30");
+    assert.equal(timed.people[2].away, undefined);
     await bedtime.getByText("Still to check", { exact: true }).waitFor();
     assert.equal(await bedtime.getByRole("button", { name: "Mark done" }).count(), 0);
     await page.emulateMedia({ media: "print" });
@@ -569,7 +575,8 @@ try {
     const charging = whole.getByRole("listitem").filter({ hasText: "Where will the phone charge overnight?" });
     await charging.getByLabel("Who’s doing this").selectOption({ label: "Partner" });
     await charging.getByLabel("Overnight charging place").selectOption("kitchen");
-    await charging.getByLabel("Phone away on school nights").selectOption("20:30");
+    await schoolNights.selectOption("20:30");
+    assert.equal((await mapSlice()).times.school, "20:30");
     await charging.getByText("I checked the bedtime schedule on the phone").click();
     await whole.getByRole("listitem").filter({ hasText: "Run the phone settings check" }).getByText("Mark done").click();
     assert.equal((await readSlices())["household-marks"].marks["bedtime:p2"], "2026-12-11/1@p3");
