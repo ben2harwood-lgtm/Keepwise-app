@@ -30,6 +30,9 @@ import { HouseholdApp } from "../../components/household/HouseholdApp";
 import { HouseholdPageBody } from "../../components/household/HouseholdPageBody";
 import { MapHome } from "../../components/household/MapHome";
 import { Glance } from "../../components/household/HouseholdGlance";
+import { CheckIn } from "../../components/household/CheckIn";
+import { PlatformExplorer } from "../../components/PlatformExplorer";
+import { getPlatformCatalogue } from "../../lib/catalogue";
 import { ViewerProvider } from "../../components/household/viewer";
 import { RecheckView, type RecheckViewProps } from "../../components/recheck/YearlyRecheckCard";
 import { MemberHousehold } from "../../components/MemberHousehold";
@@ -133,8 +136,13 @@ async function coursesPage() {
   return serverMarkup(Courses());
 }
 
-/** Every member page this branch touches, rendered for each home with the given groups. */
+/** Every member page this branch touches, rendered for each home with the given groups, as text. */
 async function memberPages(groups: string) {
+  return normalise(await memberMarkup(groups));
+}
+
+/** The same pages as markup, before tags are taken out. */
+async function memberMarkup(groups: string) {
   vi.stubEnv("KEEPWISE_DASHBOARD_COPY", groups);
   const out: string[] = [];
   const read = vi.spyOn(member, "useMember");
@@ -167,7 +175,7 @@ async function memberPages(groups: string) {
   out.push(await coursesPage());
   // App guides: the AI apps and monitoring links at the top (menu words, guarded as the menu guards them).
   out.push(await serverMarkup((await import("../../app/library/platforms/page")).default()));
-  return normalise(out.join("\n"));
+  return out.join("\n");
 }
 // As the rendered-claims gate: a line that is also approved wording (an old button label reused as a fold title) is fine.
 const approvedText = claims.filter((c) => c.status === "approved")
@@ -176,35 +184,119 @@ const approvedText = claims.filter((c) => c.status === "approved")
 const BEFORE = ["Clear everything saved in this browser"];
 /**
  * Whole lines these pages showed before this branch, unchanged, that a pending row from another branch now quotes in
- * part (the joined build). Each comes out whole, with its older source checked below, so the same words anywhere
- * else (the row's own component) still count. [the line as the page shows it, its older source, words in that source]
+ * part (the joined build). Each comes out only as the exact element its named source renders: the source is rendered
+ * on its own, the element holding exactly that whole line is found in it (its tag, attributes and closing tag), and
+ * only that same markup is taken out of the pages. The same words in any other element (the row's own component, or
+ * the line reused elsewhere) still count. The source files are checked below too.
  */
-const OLDER: [string, string, string[]][] = [
+/** The full app guides catalogue, as /library/platforms shows it. */
+const explorer = () => renderToStaticMarkup(<PlatformExplorer catalogue={getPlatformCatalogue()} indexPage />);
+type Older = { line: string; file: string; parts: string[]; source: string; render: () => Promise<string> | string };
+const OLDER: Older[] = [
   // Today's foot list (approved 20 Dec). CLM-417-004's fixed part "Find an app or device" is PR 417's search label.
-  ["Find an app or device guide", "app/library/page.tsx", ['"Find an app or device guide"']],
+  { line: "Find an app or device guide", file: "app/library/page.tsx", parts: ['"Find an app or device guide"'], source: "the dashboard page",
+    render: async () => serverMarkup(await (await import("../../app/library/page")).default({})) },
   // The callback practice step for an older relative. CLM-3643's fixed part is the relative view's own step (relative).
-  ["Practise hanging up. Call back on a number you already know.", "lib/household/plan.ts", ["Practise hanging up. Call back on a number you already know."]],
+  { line: "Practise hanging up. Call back on a number you already know.", file: "lib/household/plan.ts",
+    parts: ["Practise hanging up. Call back on a number you already know."], source: "MapHome",
+    render: () => renderToStaticMarkup(<ViewerProvider viewer={null}>
+      <MapHome map={homes.family} today={day} justMade={false} save={() => true} clear={noop} /></ViewerProvider>) },
   // The full app guides catalogue members keep while app-guides is closed. CLM-417-010 names the same guide in PR 417's short list.
-  ["Google Maps location sharing A way to share live location with selected people.", "lib/member/data/app-guides.json",
-    ['"title": "Google Maps location sharing"', '"whatItIs": "A way to share live location with selected people."']],
-  ["Provider help for Google Maps location sharing", "components/PlatformExplorer.tsx", ["Provider help for "]],
+  { line: "Google Maps location sharing", file: "lib/member/data/app-guides.json", parts: ['"title": "Google Maps location sharing"'],
+    source: "PlatformExplorer", render: explorer },
+  { line: "A way to share live location with selected people.", file: "lib/member/data/app-guides.json",
+    parts: ['"whatItIs": "A way to share live location with selected people."'],
+    source: "PlatformExplorer", render: explorer },
+  { line: "Provider help for Google Maps location sharing", file: "components/PlatformExplorer.tsx", parts: ["Provider help for "],
+    source: "PlatformExplorer", render: explorer },
   // The household check-in card's heading and first line when it is due (7 Dec). CLM-416-009 (PR 416) reuses the
   // heading on the dashboard, behind yearly-check-in.
-  ["Time for your family check-in Fifteen minutes, ideally together.", "components/household/CheckIn.tsx",
-    ['"Time for your family check-in"', "Fifteen minutes, ideally together."]],
+  { line: "Time for your family check-in", file: "components/household/CheckIn.tsx", parts: ['"Time for your family check-in"'],
+    source: "CheckIn", render: () => renderToStaticMarkup(<CheckIn map={checkInDue} plan={buildPlan(checkInDue, dueDay)} today={dueDay} save={() => true} onEdit={noop} />) },
+  { line: "Fifteen minutes, ideally together. Four steps.", file: "components/household/CheckIn.tsx", parts: ["Fifteen minutes, ideally together. Four steps."],
+    source: "CheckIn", render: () => renderToStaticMarkup(<CheckIn map={checkInDue} plan={buildPlan(checkInDue, dueDay)} today={dueDay} save={() => true} onEdit={noop} />) },
 ];
-// The picture's approved heading (CLM-5301 with its fixed part) contains the pending step title (CLM-3897): take it out first.
-const withoutApproved = (page: string) => [...OLDER.map(([line]) => line), "Agree tonight's phone time."]
-  .reduce((rest, line) => rest.split(line).join(""), page);
-const shown = (page: string) => pending.filter((c) => words(c).some((w) => !approvedText.includes(w) && !BEFORE.includes(w) && withoutApproved(page).includes(w)))
-  .map((c) => `${c.id} ${c.wording}`);
+
+/** Markup read as text the way normalise reads it, with each character's place in the markup (start and end). */
+function textWithPlaces(markup: string) {
+  const ENTITY: Record<string, string> = { "&#x27;": "'", "&#39;": "'", "&amp;": "&", "&quot;": '"' };
+  let text = ""; const start: number[] = []; const end: number[] = [];
+  const put = (ch: string, from: number, to: number) => {
+    const c = /[‘’]/.test(ch) ? "'" : /[“”]/.test(ch) ? '"' : ch;
+    if (/\s/.test(c)) { if (text && !text.endsWith(" ")) { text += " "; start.push(from); end.push(to); } return; }
+    text += c; start.push(from); end.push(to);
+  };
+  for (let i = 0; i < markup.length;) {
+    if (markup[i] === "<") { const close = markup.indexOf(">", i) + 1 || markup.length; put(" ", i, close); i = close; continue; }
+    const entity = Object.keys(ENTITY).find((e) => markup.startsWith(e, i));
+    if (entity) { put(ENTITY[entity], i, i + entity.length); i += entity.length; continue; }
+    put(markup[i], i, i + 1); i++;
+  }
+  return { text, start, end };
+}
+
+/**
+ * Each element in the markup whose whole text is exactly this line: from its opening tag to its closing tag, only when
+ * nothing but the line (and spaces) stands between them.
+ */
+function wholeLineElements(markup: string, line: string): string[] {
+  const { text, start, end } = textWithPlaces(markup);
+  const found = new Set<string>();
+  for (let at = text.indexOf(line); at >= 0; at = text.indexOf(line, at + 1)) {
+    const from = start[at], to = end[at + line.length - 1];
+    const before = markup.slice(0, from).trimEnd(), after = markup.slice(to).trimStart();
+    if (!before.endsWith(">") || !after.startsWith("</")) continue;
+    const open = before.lastIndexOf("<");
+    if (markup[open + 1] === "/") continue;
+    const close = markup.indexOf(">", to) + 1;
+    found.add(markup.slice(open, close));
+  }
+  return [...found];
+}
+
+/** Each older line's element, as its named source renders it on its own. */
+async function olderElements(): Promise<{ older: Older; elements: string[] }[]> {
+  const out = [];
+  for (const older of OLDER) out.push({ older, elements: wholeLineElements(await older.render(), older.line) });
+  return out;
+}
+
+/** The pages' text with only the older lines' own elements taken out, and the picture's approved heading. */
+const withoutApproved = (markup: string, older: { elements: string[] }[]) => {
+  const rest = older.flatMap(({ elements }) => elements).reduce((page, element) => page.split(element).join(" "), markup);
+  // The picture's approved heading (CLM-5301 with its fixed part) contains the pending step title (CLM-3897): take it out first.
+  return normalise(rest).split("Agree tonight's phone time.").join("");
+};
+const shown = (markup: string, older: { elements: string[] }[]) => {
+  const page = withoutApproved(markup, older);
+  return pending.filter((c) => words(c).some((w) => !approvedText.includes(w) && !BEFORE.includes(w) && page.includes(w))).map((c) => `${c.id} ${c.wording}`);
+};
 
 beforeEach(() => { vi.stubEnv("KEEPWISE_RELEASE", "r1"); });
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllEnvs(); Object.assign(design, shipped); });
 
 describe("member pages with today's open groups", () => {
-  it("leave out only older lines that still come from their older source", () => {
-    for (const [, file, parts] of OLDER) for (const part of parts) expect(readFileSync(file, "utf8"), file).toContain(part);
+  it("leave out only older lines that still come from their older source", async () => {
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", OPEN);
+    vi.spyOn(member, "useMember").mockReturnValue(stateFor(homes.family) as unknown as ReturnType<typeof member.useMember>);
+    vi.spyOn(sharing, "useSharingHere").mockReturnValue({ loaded: true, shared: false, viewer: null } as ReturnType<typeof sharing.useSharingHere>);
+    session.mockResolvedValue({ status: "authenticated", user: { hasPaidPurchase: true } });
+    for (const { file, parts } of OLDER) for (const part of parts) expect(readFileSync(file, "utf8"), file).toContain(part);
+    // Each line renders from its named source, as one element holding exactly that line.
+    for (const { older, elements } of await olderElements()) {
+      expect(elements, `${older.line} from ${older.source}`).toHaveLength(1);
+      expect(normalise(elements[0]), older.line).toBe(older.line);
+    }
+  });
+
+  it("take out an older line only as its source's element, never the same words elsewhere", async () => {
+    const element = '<h2 tabindex="-1" id="check-in" class="x">Time for your family check-in</h2>';
+    const older = [{ elements: wholeLineElements(element, "Time for your family check-in") }];
+    expect(withoutApproved(`<main>${element}</main>`, older)).toBe("");
+    // The same line in another element, or as part of a longer line, stays.
+    expect(withoutApproved("<p>Time for your family check-in</p>", older)).toBe("Time for your family check-in");
+    expect(withoutApproved("<h2 class=\"y\">Time for your family check-in</h2>", older)).toBe("Time for your family check-in");
+    expect(wholeLineElements("<p>Time for your family check-in today</p>", "Time for your family check-in")).toEqual([]);
   });
 
   it("open only the groups Ben has signed off", () => {
@@ -213,9 +305,14 @@ describe("member pages with today's open groups", () => {
   });
 
   it("show no wording that is still waiting for Ben", async () => {
-    const page = await memberPages(OPEN);
-    expect(page).toContain("Your family dashboard");
-    expect(shown(page)).toEqual([]);
+    const markup = await memberMarkup(OPEN);
+    expect(normalise(markup)).toContain("Your family dashboard");
+    // The older lines' sources, rendered with the same open groups and homes.
+    vi.spyOn(member, "useMember").mockReturnValue(stateFor(homes.family) as unknown as ReturnType<typeof member.useMember>);
+    const older = await olderElements();
+    // Each older line's element, as its source renders it, is the element the pages show.
+    for (const { older: { line }, elements } of older) expect(markup, line).toContain(elements[0]);
+    expect(shown(markup, older)).toEqual([]);
   });
 
   it("show the household page exactly as before while household-page is closed", async () => {
