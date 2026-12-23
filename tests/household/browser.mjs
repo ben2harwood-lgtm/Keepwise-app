@@ -560,7 +560,8 @@ try {
     // Enter the free tool, then open the member screens with the same browser record.
     await page.clock.setFixedTime(new Date("2026-12-01T12:00:00Z"));
     await page.goto(origin + "/start");
-    for (const answer of ["11 to 12", "iPhone", "Android", "Roblox", "See my plan"]) await button(answer).click();
+    // Each answer waits out the moment a new question ignores presses (components/FirstPhoneQuestions.tsx SETTLE_MS).
+    for (const answer of ["11 to 12", "iPhone", "Android", "Roblox", "See my plan"]) { await button(answer).click(); await page.waitForTimeout(600); }
     assert.equal(page.url(), origin + "/plan");
     await page.locator("[data-plan]").getByText(/You use an Android phone/).waitFor();
     const keep = page.getByRole("checkbox", { name: /^Keep my answers on this device/ });

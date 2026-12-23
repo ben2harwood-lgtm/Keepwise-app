@@ -216,10 +216,27 @@ export function FirstPhoneQuestionsView({
 export const STORAGE_PROBLEM =
   "This browser could not change saved answers. Check the site data in your browser settings.";
 
+/**
+ * How long after the screen changes a press is ignored. The next question's answers appear where the last ones were,
+ * so the second press of a quick double press would otherwise answer the next question too.
+ */
+export const SETTLE_MS = 500;
+const MOVES: ReadonlySet<QuestionsAction["type"]> = new Set(["age", "child", "parent", "back"]);
+
 export function FirstPhoneQuestions() {
   const [state, dispatch] = useReducer(questionsReducer, initialQuestionsState);
   const router = useRouter();
   const lastStep = useRef(0);
+  // A timer, not the clock: a page clock held still (or set back) must never block answering.
+  const settling = useRef(false);
+  function act(action: QuestionsAction) {
+    if (settling.current) return;
+    if (MOVES.has(action.type)) {
+      settling.current = true;
+      window.setTimeout(() => { settling.current = false; }, SETTLE_MS);
+    }
+    dispatch(action);
+  }
 
   // Start from the answers already kept on this device, if there are any.
   useEffect(() => {
@@ -247,5 +264,5 @@ export function FirstPhoneQuestions() {
     router.push("/plan");
   }
 
-  return <FirstPhoneQuestionsView state={state} onAction={dispatch} onFinish={finish} />;
+  return <FirstPhoneQuestionsView state={state} onAction={act} onFinish={(choices) => { if (!settling.current) finish(choices); }} />;
 }
