@@ -33,6 +33,8 @@ type Save = (next: HouseholdMap | null) => boolean;
 /** The step link already opened on this page (a sharing check can remount the map; it must not jump again). */
 let openedHash: string | null = null;
 type Apply = (next: HouseholdMap) => unknown;
+/** How long after a person is added a press on an add button counts as the same press. */
+const REPEAT_MS = 600;
 
 export function MapHome({ map, today, justMade, save, clear, onOpen, sheet = [] }: { onOpen?: (child: Person) => void; map: HouseholdMap; today: string; justMade: boolean; save: Save; clear: () => void | Promise<void>;
   /** Saved answers from the caregiver and two-home sheet, as question and answer (lib/household/carer.ts sheetLines). */
@@ -43,6 +45,10 @@ export function MapHome({ map, today, justMade, save, clear, onOpen, sheet = [] 
   const enrolled = shared || pausedHere || clearedHere;
   const plan = buildPlan(map, today, allActions(map, viewer));
   const [adding, setAdding] = useState(false);
+  // A quick second press must not add a second person. Adding moves these buttons down (a new card above them, the
+  // child form closing below), so the second press of a double press lands on whichever add button is now under it.
+  const added = useRef(0);
+  const repeated = (event: React.MouseEvent) => event.detail > 1 || Date.now() - added.current < REPEAT_MS;
   const [editing, setEditing] = useState<Person["id"] | null>(null);
   const [firstDone, setFirstDone] = useState(false);
   const [clearing, setClearing] = useState(false);
@@ -221,15 +227,16 @@ export function MapHome({ map, today, justMade, save, clear, onOpen, sheet = [] 
       </ul>
       <div className={`${styles.actions} ${styles.noPrint}`}>
         {(["adult", "child", "older"] as const).map((role) => <button key={role} type="button" className={`button button-secondary ${styles.button}`}
-          disabled={!nextPersonId(map) || adding} onClick={() => {
+          disabled={!nextPersonId(map) || adding} onClick={(event) => {
+            if (repeated(event)) return;
             if (role === "child") { setEditing(null); setAdding(true); return; }
             const next = addPerson(map, role, today);
-            if (save(next)) setEditing(next.people[next.people.length - 1].id);
+            if (save(next)) { added.current = Date.now(); setEditing(next.people[next.people.length - 1].id); }
           }}>
           {role === "adult" ? "Add an adult" : role === "child" ? "Add a child" : "Add an older relative"}
         </button>)}
       </div>
-      {adding && <AddChild map={map} today={today} save={save} close={() => setAdding(false)} />}
+      {adding && <AddChild map={map} today={today} save={save} close={() => { added.current = Date.now(); setAdding(false); }} />}
       <div className={styles.glass} style={{ marginTop: "var(--kw-space-4)" }}>
         <Chips label="Shared at home" options={keys(SHARED)} labels={SHARED} selected={map.shared}
           onToggle={(s) => save({ ...map, shared: toggleIn(map.shared, s) })} />
