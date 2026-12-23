@@ -100,6 +100,14 @@ export const AGREEMENT_DAYS = 30;
 
 const practiceTitle = () => approved("practise-title") ? "Practise the callback together" : "We practised the callback together";
 
+/** The map's questions already answered: each one is asked (personActions, "answer") only while it is still "unsure". */
+function answeredQuestions(map: HouseholdMap): number {
+  return map.people.reduce((n, person) => n
+    + (person.checksWith !== "unsure" ? 1 : 0)
+    + (person.account !== "unsure" && person.devices.some((d) => d !== "landline" && d !== "basic-phone") ? 1 : 0)
+    + (person.account !== "unsure" && person.account !== "none" && person.recovery !== "unsure" ? 1 : 0), 0);
+}
+
 function personActions(map: HouseholdMap, person: Person, viewer?: PersonId | null): Action[] {
   const label = personPhrase(map, person, viewer);
   const Label = label[0].toUpperCase() + label.slice(1);
@@ -440,10 +448,13 @@ export function buildPlan(map: HouseholdMap, today: string, actions = allActions
   const thisWeek = [...varied, ...ranked.filter((a) => !varied.includes(a))].slice(0, THIS_WEEK);
   const soon = addDays(today, 30);
   const comingUp = planned.filter((a) => a.status === "done" && a.reviewOn! <= soon).sort((a, b) => a.reviewOn!.localeCompare(b.reviewOn!));
+  // A question on the map (who someone checks with, their main account, how they get back in) leaves the plan once
+  // answered. It still counts, as done, so answering it moves the count on instead of taking one off the total.
+  const answered = answeredQuestions(map);
   return {
     actions: planned, thisWeek, comingUp,
-    done: planned.filter((a) => a.status === "done").length,
-    total: planned.length,
+    done: planned.filter((a) => a.status === "done").length + answered,
+    total: planned.length + answered,
   };
 }
 
