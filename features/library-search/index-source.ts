@@ -90,7 +90,7 @@ export const OPEN_TOOLS: ReadonlySet<string> = new Set(["gaming-spending", "ai-h
   "first-device-decision", "caregiver-sheet"]);
 
 /** Open pages with no record of their own to index. Titles are names these pages and the dashboard already use. */
-const PAGES: readonly SearchEntry[] = [
+export const PAGES: readonly SearchEntry[] = [
   { id: "page:practice", kind: "tool", title: "Practise a conversation", href: "/library/practice", terms: [] },
   { id: "page:code-word", kind: "tool", title: "Family code word", href: "/code-word", terms: [] },
   { id: "page:plan", kind: "tool", title: "Your first-phone plan", href: "/plan", terms: [] },

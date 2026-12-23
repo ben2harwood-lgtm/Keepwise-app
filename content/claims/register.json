@@ -44107,6 +44107,29 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
+      "id": "CLM-3981",
+      "wording": "Your emails",
+      "sources": [
+        "features/library-search/index-source.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/*"
+      ],
+      "kind": "boundary",
+      "evidence": "features/library-search/index-source.ts (PAGES, loadSearchIndex), lib/release.ts servedPath; tests/ult/t15/library-search.test.tsx.",
+      "scope": "Member dashboard and side menu, group search (closed). The names Find a guide or tool gives open pages that have no record of their own. Each shows only as a search result, only while its page is open. Names the pages and the dashboard already use elsewhere; the search group never opens on another group's approval of them.",
+      "owner": "KW-352/search",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Your first-phone plan",
+        "First-phone set-up steps",
+        "Step-by-step programmes",
+        "Your account"
+      ]
+    },
+    {
       "id": "CLM-2400",
       "wording": "Creators are meant to make clear when a post is an ad, with words like “ad” or “paid partnership”. Many do. Some don’t.",
       "sources": [

@@ -2,11 +2,13 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { parseCapabilityManifest } from "../../../contracts/capability";
-import { buildSearchIndex, loadSearchIndex, menuPages, OPEN_TOOLS } from "../../../features/library-search/index-source";
+import { buildSearchIndex, loadSearchIndex, menuPages, OPEN_TOOLS, PAGES } from "../../../features/library-search/index-source";
 import { manifest } from "../../../features/library-search/manifest";
 import { EMERGENCY, findIt, MAX_QUERY_CHARS, searchLibrary, SOMETHING_HAPPENED, type SearchEntry } from "../../../features/library-search/search";
 import { SearchView } from "../../../features/library-search/ui/search";
 import { isLaunchPath } from "../../../lib/launch";
+import { claims } from "../../../content/claims/register.json";
+import { dashboardApprovals } from "../../../lib/household/approval.mjs";
 
 const release = parseCapabilityManifest({
   ...manifest, id: "KW017", slug: "public-tool", title: "Public tool",
@@ -434,5 +436,33 @@ describe("the design review's search phrases (22 Dec)", () => {
     // Without a release, the household page isn't served, so none of its parts is listed.
     vi.stubEnv("KEEPWISE_RELEASE", "");
     expect(loadSearchIndex([manifest]).map(({ href }) => href).filter((href) => href.startsWith("/library/household"))).toEqual([]);
+  });
+});
+
+describe("search shows only words its own group, or a group it needs, covers", () => {
+  it("names every page with no record of its own in a search row, and lists menu pages only under menu rows", () => {
+    const rowsOf = (owner: string) => claims.filter((c) => c.owner === owner);
+    const words = (owner: string) => rowsOf(owner).flatMap((c) => [c.wording, ...((c as { fixedParts?: string[] }).fixedParts ?? [])]);
+    // PAGES: approved elsewhere (the dashboard's own tiles) or a row of the search group (CLM-3981), never another
+    // closed group's row alone.
+    const approvedWords = claims.filter((c) => c.status === "approved")
+      .flatMap((c) => [c.wording, ...((c as { fixedParts?: string[] }).fixedParts ?? [])]);
+    for (const { title } of PAGES) expect(approvedWords.includes(title) || words("KW-352/search").includes(title), title).toBe(true);
+    for (const title of ["Your first-phone plan", "First-phone set-up steps", "Step-by-step programmes", "Your emails", "Your account"])
+      expect(words("KW-352/search"), title).toContain(title);
+    // menuPages: the menu's own names, so search needs the menu group open.
+    for (const { title } of menuPages(() => true)) expect(words("KW-352/menu"), title).toContain(title);
+  });
+
+  it("never opens search before the menu, nor while CLM-3981 waits", () => {
+    const signed = claims.map((c) => c.status === "withdrawn" ? c
+      : { ...c, status: "approved", approvedBy: "Ben", approvedOn: "2026-12-11", editor: "fixture", editedOn: "2026-12-10" });
+    const pend = (pred: (c: (typeof claims)[number]) => boolean) => signed.map((c) => pred(c) ? { ...c, status: "pending-ben" } : c);
+    expect(dashboardApprovals(signed, "2026-12-11").split(",")).toEqual(expect.arrayContaining(["menu", "search"]));
+    expect(dashboardApprovals(pend((c) => c.id === "CLM-3981"), "2026-12-11").split(",")).not.toContain("search");
+    const noMenu = dashboardApprovals(pend((c) => c.id === "CLM-3957"), "2026-12-11").split(",");
+    expect(noMenu).not.toContain("menu");
+    expect(noMenu).not.toContain("search");
+    expect(dashboardApprovals().split(",")).not.toContain("search");
   });
 });
