@@ -102,13 +102,26 @@ export function memberMenu(on: MenuSwitches): Menu {
 /** What this browser's household map says. Unknown until it has been read: then family-specific items wait. */
 export type MenuHousehold = { known: boolean; map: boolean; child: boolean };
 
+const fitsHome = (home: MenuHousehold) => (item: MenuItem) =>
+  !item.needs || (home.known && (item.needs === "map" ? home.map : home.child));
+
 export function forHousehold(menu: Menu, home: MenuHousehold): Menu {
-  const fits = (item: MenuItem) => !item.needs || (home.known && (item.needs === "map" ? home.map : home.child));
+  const fits = fitsHome(home);
   return {
     ...menu,
     sections: menu.sections.map((section) => ({ ...section, items: section.items.filter(fits) }))
       .filter((section) => section.items.length > 0),
   };
+}
+
+/**
+ * Search results for this household, under the menu's own rule: a result that opens a menu item's place (Our rules on
+ * paper, Phone times) is left out while the menu hides that item, because the place isn't on the page (no child on the
+ * map: the household page would open at the top).
+ */
+export function searchForHousehold<T extends { href: string }>(entries: readonly T[], home: MenuHousehold): T[] {
+  const fits = fitsHome(home);
+  return entries.filter((entry) => ALL_MENU_ITEMS.every((item) => item.href !== entry.href || fits(item)));
 }
 
 /** The page an item opens, for aria-current. Items that open part of a page (a #fragment) are never "the current page". */

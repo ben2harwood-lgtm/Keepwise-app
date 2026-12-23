@@ -20,6 +20,7 @@ import { sharingHeld } from "../../lib/sync/held";
 import { householdDisplay, useLocalDay } from "./display";
 import { SPENDING_TOOL } from "./SchoolLink";
 import { FindRow } from "./FindRow";
+import { searchForHousehold } from "../../lib/member/menu";
 import { DESIGN_CHANGES, type DesignChanges } from "../../lib/household/design-changes";
 import type { SearchEntry } from "../../features/library-search/search";
 import styles from "./glance.module.css";
@@ -234,7 +235,7 @@ export function Glance({ map, viewer, today, childCard = false, academy = EMPTY_
       </NextLink>)}
     </nav>}
 
-    {approved("search") && search && <FindRow entries={search} />}
+    {approved("search") && search && <FindRow entries={searchForHousehold(search, { known: true, map: true, child: kids })} />}
 
     <LearnRow map={map} plan={plan} today={today} academy={academy} lessons={lessons} />
 

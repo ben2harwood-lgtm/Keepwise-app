@@ -6,7 +6,8 @@ import { FIND_ID, FIND_WORDS } from "../../components/household/FindRow";
 import { loadSearchIndex } from "../../features/library-search/index-source";
 import { manifest } from "../../features/library-search/manifest";
 import { startMap, updatePerson } from "../../lib/household/state";
-import { ALL_MENU_ITEMS } from "../../lib/member/menu";
+import { ALL_MENU_ITEMS, searchForHousehold } from "../../lib/member/menu";
+import { readFileSync } from "node:fs";
 import { claims } from "../../content/claims/register.json";
 
 const day = "2026-12-22";
@@ -34,6 +35,19 @@ describe("Find a guide or tool on the dashboard (group search)", () => {
     const words = text(html);
     expect(words.indexOf(FIND_WORDS.label)).toBeGreaterThan(words.indexOf("Guides"));
     expect(words.indexOf(FIND_WORDS.label)).toBeLessThan(words.indexOf("Your household"));
+  });
+
+  it("lists a place the menu hides for this household only when the menu shows it (testers, 23 Dec)", () => {
+    vi.stubEnv("KEEPWISE_RELEASE", "r1");
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,child,search,w3-carer");
+    const index = loadSearchIndex([manifest]);
+    expect(index.some((e) => e.href === "/library/household#carer-brief")).toBe(true);
+    // No child on the map: the menu hides Our rules on paper (and Phone times), and the page has no brief to open.
+    expect(searchForHousehold(index, { known: true, map: true, child: false }).map((e) => e.href)).not.toContain("/library/household#carer-brief");
+    expect(searchForHousehold(index, { known: true, map: true, child: true }).map((e) => e.href)).toContain("/library/household#carer-brief");
+    // The dashboard row searches only this household's list (its results show only once something is typed).
+    expect(readFileSync("components/household/HouseholdGlance.tsx", "utf8"))
+      .toContain("<FindRow entries={searchForHousehold(search, { known: true, map: true, child: kids })} />");
   });
 
   it("is opened by the menu item under Check, in the same group, and its words are one pending row", () => {
