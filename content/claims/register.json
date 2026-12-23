@@ -2488,21 +2488,6 @@
       "withdrawWhen": "The seasonal guide expires or its steps, timing or sharing behaviour change."
     },
     {
-      "id": "CLM-186",
-      "wording": "Copy this message into your usual messaging app.",
-      "sources": [
-        "app/guides/christmasCopy.ts"
-      ],
-      "surfaces": [
-        "/guides/christmas-phone"
-      ],
-      "kind": "access",
-      "evidence": "app/guides/SharePlan.tsx displays selectable text when native sharing is absent or fails.",
-      "scope": "Christmas 2026 first-phone guide only, through 15 January 2027.",
-      "owner": "Team 8 Content",
-      "status": "pending-ben",
-      "withdrawWhen": "The seasonal guide expires or its steps, timing or sharing behaviour change.",
-      "id": "CLM-195",
       "id": "CLM-195",
       "wording": "The file includes your email, purchases, subscriptions, invoice payments and refunds. Amounts are in pence.",
       "sources": ["app/account/page.tsx"],
