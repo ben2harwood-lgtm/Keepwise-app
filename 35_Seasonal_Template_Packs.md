@@ -104,13 +104,13 @@ Work top to bottom. Most boxes take two minutes. You won't finish exam season ca
 
 **Protect the night (8 min)** *(sleep is the single biggest lever this season)*
 - [ ] Agree where the phone sleeps overnight — ideally charging outside the bedroom (younger bands), or a co-agreed wind-down time (older bands).
-- [ ] **Apple:** Settings → Screen Time → **Downtime** for overnight hours. (Apple's **Sleep Focus**, set via the Health app's Sleep schedule, also mutes notifications overnight — labels and location may have moved, so search "Sleep" in Settings if the path differs.)
+- [ ] **Apple:** Settings → Family → your child → Screen Time → **Screen Time Schedule** for overnight hours (on version 26 and earlier: Settings → Screen Time → **Downtime**). (Apple's **Sleep Focus**, set via the Health app's Sleep schedule, also mutes notifications overnight — labels and location may have moved, so search "Sleep" in Settings if the path differs.)
 - [ ] **Android:** Family Link → **Screen time** → **Bedtime / Downtime**.
 - [ ] **Instagram (teens):** Sleep Mode mutes notifications 10pm–7am by default — confirm it's on.
 - [ ] **YouTube:** turn off **Autoplay**; set **bedtime reminders**; a Shorts daily limit can be set (down to zero, from March 2026).
 
 **Cut the daytime pull during revision (5 min)**
-- [ ] **Apple:** Screen Time → **App Limits** on the apps that derail focus (e.g. Social), set for revision blocks.
+- [ ] **Apple:** Screen Time → **Time Allowances** (called **App Limits** on version 26 and earlier) on the apps that derail focus (e.g. Social), set for revision blocks.
 - [ ] **Android:** Family Link → **Controls** → per-app limits; mark genuine study apps unlimited.
 - [ ] **TikTok:** Family Pairing → screen-time limit. **Snapchat:** check daily time-spent in Family Centre.
 - [ ] Quietly mute group-chat notifications during agreed revision windows (their choice, framed as their advantage).

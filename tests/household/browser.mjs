@@ -374,7 +374,7 @@ try {
     assert.equal(await bedtime.getByRole("button", { name: "Mark done" }).count(), 0);
     await page.emulateMedia({ media: "print" });
     await whole.getByText("Phone away at 20:30 on school nights, charging in the kitchen").waitFor();
-    await whole.getByText("Downtime still to check").waitFor();
+    await whole.getByText("Bedtime schedule still to check").waitFor();
     await page.emulateMedia({ media: "screen" });
     assert.deepEqual((await readSlices())["household-marks"], beforeSwap["household-marks"]);
     await bedtime.getByRole("button", { name: "I can't check it now" }).click();
@@ -383,13 +383,13 @@ try {
     assert.equal((await readSlices())["household-marks"].marks[bedtimeKey], ">" + back.toISOString().slice(0, 10));
     await whole.getByText("Set aside for now").click();
     const deferred = whole.getByRole("listitem").filter({ hasText: "Where will the phone charge overnight?" });
-    await deferred.getByText("Downtime still to check").waitFor();
+    await deferred.getByText("Bedtime schedule still to check").waitFor();
     assert.equal(await deferred.getByRole("link").getAttribute("href"), "/library/platforms/google-family-link");
     await deferred.getByText("Bring back").click();
-    await bedtime.getByRole("button", { name: "I checked Downtime on the phone" }).click();
+    await bedtime.getByRole("button", { name: "I checked the bedtime schedule on the phone" }).click();
     assert.equal((await readSlices())["household-marks"].marks[bedtimeKey], after.checkIns[0] + "/1");
     await page.emulateMedia({ media: "print" });
-    await whole.getByText("Downtime checked on").waitFor();
+    await whole.getByText("Bedtime schedule checked on").waitFor();
     await page.emulateMedia({ media: "screen" });
 
     // Clearing saved choices with the controls below the map clears the map on the same page, and it stays cleared.
@@ -562,11 +562,11 @@ try {
     await charging.getByLabel("Who’s doing this").selectOption({ label: "Partner" });
     await charging.getByLabel("Overnight charging place").selectOption("kitchen");
     await charging.getByLabel("Phone away on school nights").selectOption("20:30");
-    await charging.getByText("I checked Downtime on the phone").click();
+    await charging.getByText("I checked the bedtime schedule on the phone").click();
     await whole.getByRole("listitem").filter({ hasText: "Run the phone settings check" }).getByText("Mark done").click();
     assert.equal((await readSlices())["household-marks"].marks["bedtime:p2"], "2026-12-11/1@p3");
     await page.emulateMedia({ media: "print" });
-    await whole.getByText("Downtime checked on 11 December 2026").waitFor();
+    await whole.getByText("Bedtime schedule checked on 11 December 2026").waitFor();
     await whole.getByText(/We check new apps together before they go on/).waitFor();
     await whole.getByText(/look again 31 December 2026/).waitFor();
     await page.emulateMedia({ media: "screen" });

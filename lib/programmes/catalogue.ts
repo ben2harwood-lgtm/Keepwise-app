@@ -132,7 +132,7 @@ function newDevice(context: Context): ProgrammeStep[] {
     steps: [
       "Make sure the new device has everything you need from the old one first.",
       "Sign out of the main account, and turn off Find My on Apple devices.",
-      "Then erase it: on an iPhone, Settings, General, Transfer or Reset, Erase All Content and Settings. On Android, Settings, System, Reset options, Erase all data.",
+      "Then erase it: on an iPhone, Settings, General, Transfer or Reset iPhone, Erase All Content and Settings. On Android, Settings, System, Reset options, Erase all data.",
     ],
   });
 
