@@ -28,7 +28,7 @@ export function CalendarReminderButton({ date, kind = "review", context, classNa
         setMessage("Could not prepare the calendar file in this browser.");
       }
     }}>
-      Add {kind === "recheck" ? "recheck" : "review"} date to calendar{context && <span className="sr-only"> · {context}</span>}
+      Add {kind === "recheck" ? "recheck" : "review"} date to calendar{context && <span className="visually-hidden"> · {context}</span>}
     </button>
     <span role="status">{message}</span>
   </>;
