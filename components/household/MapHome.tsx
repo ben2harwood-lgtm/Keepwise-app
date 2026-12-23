@@ -7,6 +7,7 @@ import {
 } from "../../lib/household/catalogue";
 import { approved } from "../../lib/household/copy";
 import { allActions, buildPlan, nextReview, type PlannedAction } from "../../lib/household/plan";
+import { keepEditMarks } from "../../lib/household/store";
 import { TIMES_STEP, checkInHint, orderedWeek, stepId, timesFirst, todaySteps } from "../../lib/household/today";
 import {
   addDays, addPerson, confirmBand, nextPersonId, owners, removePerson, setHomes, setLater, setOwner, toggleIn,
@@ -435,7 +436,12 @@ function PersonCard({ map, person, open, editing, onEdit, save, today, onConfirm
   useEffect(() => {
     if (editing) fields.current?.querySelector<HTMLElement>("select,button")?.focus();
   }, [editing]);
-  const set = (change: Partial<Person>) => save(updatePerson(map, person.id, change));
+  // The map as this edit began: switching an app or device off and on again within one edit keeps its ticks.
+  const started = useRef<HouseholdMap | null>(null);
+  if (!editing) started.current = null;
+  else started.current ??= map;
+  const keep = (next: HouseholdMap) => save(started.current ? keepEditMarks(started.current, map, next) : next);
+  const set = (change: Partial<Person>) => keep(updatePerson(map, person.id, change));
   const checks = person.checksWith === "unsure" ? "Not answered yet" : person.checksWith === "outside" ? "Someone outside the household"
     : viewing.label(map.people.find((p) => p.id === person.checksWith)!);
   const bandDue = person.role === "child" && person.bandOn && addDays(person.bandOn, 365) <= today;
@@ -465,7 +471,7 @@ function PersonCard({ map, person, open, editing, onEdit, save, today, onConfirm
           {AGE_BANDS.map((b) => <option key={b} value={b}>{AGE_BAND_LABELS[b]}</option>)}
         </select></label>}
       {person.role === "child" && approved("w3-two-homes") && <label className={styles.field}>Homes
-        <select className={styles.select} value={person.homes ?? "one"} onChange={(e) => save(setHomes(map, person.id, e.target.value as Homes))}>
+        <select className={styles.select} value={person.homes ?? "one"} onChange={(e) => keep(setHomes(map, person.id, e.target.value as Homes))}>
           {keys(HOMES).map((h) => <option key={h} value={h}>{HOMES[h]}</option>)}
         </select></label>}
       {(person.role === "adult" || person.role === "older") && <label className={styles.field}>Shown as
@@ -476,9 +482,9 @@ function PersonCard({ map, person, open, editing, onEdit, save, today, onConfirm
       <Chips label="Apps and games" options={keys(APPS)} labels={APP_LABELS} selected={person.apps} onToggle={(a) => set({ apps: toggleIn(person.apps, a) })} />
       <Chips label="AI tools" options={keys(AI_TOOLS)} labels={AI_TOOLS} selected={person.ai} onToggle={(t) => set({ ai: toggleIn(person.ai, t) })} />
       <div className={styles.fields}>
-        <AnswerSelect map={map} person={person} field="account" save={save} />
-        {person.account !== "none" && person.account !== "unsure" && <AnswerSelect map={map} person={person} field="recovery" save={save} />}
-        <AnswerSelect map={map} person={person} field="checksWith" save={save} />
+        <AnswerSelect map={map} person={person} field="account" save={keep} />
+        {person.account !== "none" && person.account !== "unsure" && <AnswerSelect map={map} person={person} field="recovery" save={keep} />}
+        <AnswerSelect map={map} person={person} field="checksWith" save={keep} />
       </div>
     </div>}
     <div className={`${styles.row} ${styles.noPrint}`}>

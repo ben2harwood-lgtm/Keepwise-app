@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { storeHousehold } from "../../lib/household/store";
-import { MARKS_SLICE, SLICE, addPerson, markDone, removePerson, splitHousehold, startMap, updatePerson } from "../../lib/household/state";
+import { keepEditMarks, storeHousehold } from "../../lib/household/store";
+import {
+  MARKS_SLICE, SLICE, addPerson, doneMarks, joinHousehold, logEntries, markDone, readHouseholdMap, readHouseholdMarks, removePerson,
+  splitHousehold, startMap, undoDone, updatePerson, type HouseholdMap,
+} from "../../lib/household/state";
 import { EMPTY, PROGRAMMES_SLICE, readProgrammes, start } from "../../lib/programmes/state";
 
 const today = "2026-12-08";
@@ -35,5 +38,45 @@ describe("storing the household with other teams' slices", () => {
     const cleared = storeHousehold(slices, null);
     expect(Object.keys(cleared)).toEqual(["academy-progress"]);
     expect(cleared[SLICE]).toBeUndefined();
+  });
+});
+
+describe("one edit of a person (Done editing)", () => {
+  // As the page does it: each change is stored, then read back from the slices before the next one.
+  const stored = (map: HouseholdMap): HouseholdMap => {
+    const slices = storeHousehold({}, map);
+    return joinHousehold(readHouseholdMap(slices[SLICE])!, readHouseholdMarks(slices[MARKS_SLICE]));
+  };
+  const child = () => {
+    let map = updatePerson(family(), "p3", { devices: ["iphone"], apps: ["roblox"] });
+    for (const key of ["app:p3:roblox", "phone:p3", "codeword"]) map = markDone(map, key, 1, today);
+    return stored(map);
+  };
+  const done = (map: HouseholdMap) => doneMarks(map).map(({ key }) => key).sort();
+
+  it("keeps the ticks of an app or device switched off and on again inside one edit", () => {
+    const start = child();
+    expect(done(start)).toEqual(["app:p3:roblox", "codeword", "phone:p3"]);
+    let map = start;
+    const toggle = (change: Parameters<typeof updatePerson>[2]) => { map = stored(keepEditMarks(start, map, updatePerson(map, "p3", change))); };
+    toggle({ apps: [] });
+    toggle({ apps: ["roblox"] });
+    toggle({ devices: [] });
+    toggle({ devices: ["iphone"] });
+    expect(done(map)).toEqual(done(start));
+    // What the record says and what the plan shows agree.
+    const logged = logEntries(map).filter((e) => e.what === "done").map((e) => e.key).sort();
+    expect(done(map)).toEqual(logged);
+  });
+
+  it("still drops ticks for an item left off, or a phone swapped for another, and never undoes an Undo", () => {
+    const start = child();
+    let map = stored(keepEditMarks(start, start, updatePerson(start, "p3", { apps: [] })));
+    expect(done(map)).not.toContain("app:p3:roblox");
+    map = stored(keepEditMarks(start, map, updatePerson(map, "p3", { devices: ["android-phone"] })));
+    expect(done(map)).not.toContain("phone:p3");
+    let undone = stored(undoDone(start, "codeword"));
+    undone = stored(keepEditMarks(start, undone, updatePerson(undone, "p3", { ai: [] })));
+    expect(done(undone)).not.toContain("codeword");
   });
 });
