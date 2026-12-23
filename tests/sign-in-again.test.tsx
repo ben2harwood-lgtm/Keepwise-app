@@ -7,6 +7,7 @@ vi.mock("next/headers", () => ({ cookies: async () => jar }));
 vi.mock("../lib/auth/session", () => ({ authConfigured: () => true, getAdultSession: session }));
 import SignInPage from "../app/sign-in/page";
 import { KEPT_COOKIE, RENEW_COOKIE } from "../lib/auth/renewal";
+import { Blocked } from "../components/household/BrowserBoundary";
 import { justSignedOutEverywhere, signedOutEverywherePath } from "../lib/auth/signed-out";
 afterEach(() => { vi.unstubAllEnvs(); vi.useRealTimers(); jar.clear(); });
 
@@ -67,4 +68,18 @@ it("never says signed out while a kept sign-in could still open this browser aga
   for (const signed_out of ["1", "everywhere"]) expect(await page({ signed_out })).not.toContain("You are signed out");
   jar.delete(KEPT_COOKIE); // Signed out here since: the old renewal cookie can do nothing.
   expect(await page({ signed_out: "1" })).toContain("You are signed out on this browser.");
+});
+it("still says signing out everywhere failed when the sign-in service is down, or this browser is signed in again", async () => {
+  const failed = "We could not sign you out everywhere";
+  session.mockResolvedValue({ status: "unavailable", user: null });
+  const down = await page({ reason: "still-signed-in", next: "/account" });
+  expect(down).toContain(failed); expect(down).toContain("Sign-in is not available at the moment.");
+  session.mockResolvedValue({ status: "authenticated", user: { email: "adult@example.test" } });
+  expect(await page({ reason: "still-signed-in", next: "/account" })).toContain(failed);
+  // The screen that replaces the page when the browser can't be checked says it too, and only then.
+  for (const [pathname, search, shown] of [["/sign-in", "?reason=still-signed-in&next=/account", true], ["/account", "?result=still-signed-in", true], ["/account", "", false]] as const) {
+    vi.stubGlobal("window", { location: { pathname, search } });
+    expect(renderToStaticMarkup(Blocked()).includes(failed)).toBe(shown);
+    vi.unstubAllGlobals();
+  }
 });

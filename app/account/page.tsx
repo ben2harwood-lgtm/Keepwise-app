@@ -174,7 +174,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
   if (membership) purchases = purchases.filter(p => p.id !== membership.intentId);
   const accessNote = state.source === "covered" || (!membership && state.kind !== "refunded") ? state.message : null;
   // Beside both buttons, because either one clears this browser. Hidden until the register has it signed off.
-  const clearsHere = claimSignedOff("CLM-400-010") && <p>Signing out also clears your saved plans and progress from this browser. To keep them, download a copy first.</p>;
+  const clearsHere = claimSignedOff("CLM-400-010") && <p>Signing out also clears your saved plans and progress from this browser. To keep your plans, download a copy first.</p>;
   return <><SiteHeader /><main className={`kw-backdrop ${styles.screen}`} data-membership-state={unavailable ? undefined : state.kind}>
   <div className="container narrow">
     <div className={`kw-glass kw-glass--tinted ${styles.intro}`}>
