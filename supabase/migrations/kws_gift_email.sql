@@ -3,11 +3,11 @@
 -- access rule: the gift still unlocks, and its refund window still ends, only from the copy saved on the gift page.
 begin;
 
--- The list includes 'recheck' so this file and the dark kwn_yearly_recheck.sql can be applied in either order.
+-- The list includes 'recheck' and 'circle_drill', so installing this never refuses a kind another file has already added.
 alter table notice_sends drop constraint notice_sends_kind_check;
 alter table notice_sends add constraint notice_sends_kind_check
   check (kind in ('renewal_early','renewal_late','renewal_monthly','cooling_off','checkin','radar',
-    'purchase_confirmation','purchase_confirmation_copy','acknowledgement','recheck','gift_confirmation'));
+    'purchase_confirmation','purchase_confirmation_copy','acknowledgement','recheck','gift_confirmation','circle_drill'));
 
 -- Paid gifts whose buyer has neither the email nor a saved copy. A refunded, cancelled or used gift has nothing left
 -- to confirm here: the gift page gives its record. An erased buyer has no users row, so never appears.
