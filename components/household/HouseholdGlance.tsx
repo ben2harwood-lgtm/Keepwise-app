@@ -148,8 +148,10 @@ export function Glance({ map, viewer, today, childCard = false, academy = EMPTY_
     return person ? personLabel(map, person, viewer) : null;
   };
   const devices = map.people.reduce((n, p) => n + p.devices.length, 0);
-  const toCheck = map.people.reduce((n, p) => n + uncoveredDevices(plan, p).length +
-    deviceStatuses(plan, p).filter(d => d.state === "due" || d.state === "not-checked").length, 0);
+  // Only devices a plan step checks: a device no step covers (an adult's phone, a laptop, a second phone) can never be
+  // marked done, so counting it left "1 to check" after every step was done.
+  const toCheck = map.people.reduce((n, p) =>
+    n + deviceStatuses(plan, p).filter(d => d.state === "due" || d.state === "not-checked").length, 0);
   const tiles = shownTiles();
   // The singular summary words (CLM-3977) wait for their own group: until then the line reads as before.
   const plural = approved("plurals");

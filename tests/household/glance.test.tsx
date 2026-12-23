@@ -50,6 +50,19 @@ describe("family dashboard", () => {
     expect(summary(startMap({ adults: [], children: [], older: [] }, day))).toBe("1 person · 0 devices · 0 to check");
   });
 
+  it("counts only devices a step can check, so a household with every step done has nothing left to check", () => {
+    const summary = (map: HouseholdMap) => text(renderToStaticMarkup(<Glance map={map} viewer={null} today={day} />)).match(/\d+ people · \d+ devices · \d+ to check/)?.[0];
+    const allDone = (map: HouseholdMap) => allActions(map).reduce((m, a) => markDone(m, a.key, a.v, day), map);
+    // Only an adult relative, with a phone: no step checks an adult's device.
+    const adult = allDone(updatePerson(startMap({ adults: ["partner"], children: [], older: [] }, day), "p2", { devices: ["iphone"] }));
+    expect(text(renderToStaticMarkup(<Glance map={adult} viewer={null} today={day} />))).toMatch(/(\d+) of \1 things done/);
+    expect(summary(adult)).toBe("2 people · 1 devices · 0 to check");
+    // A child's phone still counts until its check is marked done; the adult's phone and computer never do.
+    const both = updatePerson(updatePerson(family(), "p2", { devices: ["android-phone", "windows"] }), "p3", { devices: ["iphone"] });
+    expect(summary(both)).toBe("4 people · 3 devices · 1 to check");
+    expect(summary(allDone(both))).toBe("4 people · 3 devices · 0 to check");
+  });
+
   it("says the time as people say it", () => {
     expect(["06:00", "07:15", "12:00", "19:00", "20:30", "21:45", "00:00"].map(spokenTime))
       .toEqual(["6 am", "7.15 am", "12 pm", "7 pm", "8.30 pm", "9.45 pm", "12 am"]);
