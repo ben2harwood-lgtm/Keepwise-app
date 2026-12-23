@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { copyBlocks, UNSEEN } from "../../scripts/gate/copy-text.mjs";
@@ -40,7 +40,7 @@ describe("gate: words the wording check leaves out never reach a screen", () => 
   it("search's hidden words", () => {
     const index = /^features\/library-search\/index-source\.ts$/;
     const search = /^features\/library-search\/search\.ts$/;
-    expect(mentions(/\b(EVERYDAY|TWO_HOMES|GROUPS|keywords)\b|\bgroup\.words\b/, [
+    expect(mentions(/\b(EVERYDAY|TWO_HOMES|GROUPS|keywords)\b|\b(group|g|help|entry)\.words\b|\{ words\b|[\w)]\.chosen\b/, [
       [index, /^const (EVERYDAY: Record<string, string> = \{|TWO_HOMES = "[^"]*";|keywords = EVERYDAY\[entry\.href\];)$/],
       [index, /^if \(brief && .*\) return \{ \.\.\.entry, keywords: TWO_HOMES \};$/],
       [index, /^return keywords \? \{ \.\.\.entry, keywords \} : entry;$/],
