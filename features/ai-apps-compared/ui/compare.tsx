@@ -4,9 +4,10 @@ import Link from "next/link";
 import React, { useId, useRef, useState } from "react";
 import { formatDay } from "../../../lib/first-phone/assemble";
 import { memberButton } from "../../../lib/member/ui";
+import type { AgeBand } from "../../../lib/household/catalogue";
 import type { MemberSchema } from "../../../lib/member/types";
 import { CheckedOn, SourceLinks, printOpen } from "../../_kit/checked";
-import { firstMatching, useChildrenUse } from "../../_kit/family-map";
+import { firstMatching, useChildrenUse, type ChildrenUse } from "../../_kit/family-map";
 import styles from "../../_kit/fact-guide.module.css";
 import { AGES, STATUS_LABELS, allowedAt, apps, checkedOn, ratingUrl, sources, type AgeId, type AiApp, type Answer } from "../apps";
 
@@ -42,11 +43,14 @@ function TooYoung() {
 }
 
 export function AiAppsCompared({ today, initialAge = null, used = [] }: { today: string; initialAge?: AgeId | null; used?: readonly string[] }) {
-  const [age, setAge] = useState<AgeId | null>(initialAge);
+  const [chosen, setAge] = useState<AgeId | null>(null);
+  const age = chosen ?? initialAge;
   const group = useId();
   const root = useRef<HTMLDivElement>(null);
   const allowed = age && allowedAt(age);
   const tooYoung = allowed?.length === 0;
+  // The note beside the apps says the same, unless it's inside the closed list.
+  const fromMap = initialAge !== null && !chosen && (tooYoung || used.length === 0);
   const shown = firstMatching(apps, ({ id }) => used.includes(id));
   const mapNote = used.length > 0 && <p className="no-print">The apps on your household map come first. We read the map saved in this browser. This page doesn’t send it anywhere.</p>;
   const cards = <>
@@ -82,12 +86,14 @@ export function AiAppsCompared({ today, initialAge = null, used = [] }: { today:
   return <div ref={root} className={styles.guide}>
     <CheckedOn checkedOn={checkedOn} today={today} />
 
-    <fieldset className={`kw-glass ${styles.picker} no-print`}>
+    <fieldset className={`kw-glass ${styles.picker} no-print`} aria-describedby={fromMap ? `${group}-map` : undefined}>
       <legend>How old is your child?</legend>
       <div className={styles.options}>{AGES.map(({ id, label }) => <label key={id} className={styles.option}>
-        <input type="radio" name={group} checked={age === id} onChange={() => setAge(id)} /><span>{label}</span>
+        <input type="radio" name={group} checked={age === id} onChange={() => setAge(id)} onClick={() => setAge(id)} /><span>{label}</span>
       </label>)}</div>
     </fieldset>
+    {fromMap && <p id={`${group}-map`} className="no-print">We read the map saved in this browser. This page doesn’t send it anywhere.</p>}
+    <p className={styles.printed}>{age && <>How old is your child? <strong>{AGES.find(({ id }) => id === age)!.label}</strong><br /></>}The apps: {names(apps)}.</p>
     <p role="status" className={styles.summary}>{age && ageSummary(age)}</p>
 
     {tooYoung
@@ -122,7 +128,15 @@ export function AiAppsCompared({ today, initialAge = null, used = [] }: { today:
   </div>;
 }
 
+const CHOICE_FOR: Partial<Record<AgeBand, AgeId>> = { "5-10": "under-13", "11-12": "under-13", "13-14": "13-15" };
+
+/** Only when every child fits one choice. 15 to 16 and 17 to 18 don't match a choice, and a band past its check may be out of date. */
+export function ageFromMap({ bands }: Pick<ChildrenUse, "bands">, today: string): AgeId | null {
+  const choices = new Set(bands.map(({ band, checkOn }) => checkOn > today ? CHOICE_FOR[band] : undefined));
+  return choices.size === 1 ? [...choices][0] ?? null : null;
+}
+
 export default function AiAppsForFamily({ today, baseSchema }: { today: string; baseSchema: MemberSchema }) {
   const { use } = useChildrenUse(baseSchema);
-  return <AiAppsCompared today={today} used={use?.ai.filter((id) => apps.some((app) => app.id === id))} />;
+  return <AiAppsCompared today={today} initialAge={use && ageFromMap(use, today)} used={use?.ai.filter((id) => apps.some((app) => app.id === id))} />;
 }

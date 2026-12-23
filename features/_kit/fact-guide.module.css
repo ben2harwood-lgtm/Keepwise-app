@@ -52,7 +52,10 @@
 .urgent p:last-child { margin-block-end: 0; }
 .urgent { padding: var(--kw-space-3) var(--kw-space-4); border-radius: var(--kw-radius-sm); background: var(--kw-color-urgent-soft); color: var(--kw-color-text-strong); }
 
+.printed { display: none; }
+
 @media print {
+  .printed { display: block; }
   .card > summary { break-after: avoid; }
   .card > summary::after { content: none; }
 }

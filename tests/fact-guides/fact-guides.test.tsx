@@ -10,13 +10,14 @@ import { childrenUse } from "../../features/_kit/family-map";
 import { capabilityVisible } from "../../features/_shell/catalogue";
 import * as ai from "../../features/ai-apps-compared/apps";
 import { manifest as aiManifest } from "../../features/ai-apps-compared/manifest";
-import { AiAppsCompared, ageSummary } from "../../features/ai-apps-compared/ui/compare";
+import { AiAppsCompared, ageFromMap, ageSummary } from "../../features/ai-apps-compared/ui/compare";
 import { manifest as cleanManifest } from "../../features/clean-up-whats-public/manifest";
 import * as clean from "../../features/clean-up-whats-public/routes";
 import CleanUp from "../../features/clean-up-whats-public/ui/steps";
 import { manifest as monitorManifest } from "../../features/monitoring-apps/manifest";
 import * as monitor from "../../features/monitoring-apps/tools";
 import { MonitoringApps } from "../../features/monitoring-apps/ui/guide";
+import type { AgeBand } from "../../lib/household/catalogue";
 import { getMemberSchema } from "../../lib/member/content";
 import { emptyMember, type MemberState } from "../../lib/member/state";
 import { collectSources } from "../../scripts/sources/watch.mjs";
@@ -117,9 +118,34 @@ describe("the family map", () => {
   };
   const state = (slice: unknown) => ({ ...emptyMember(getMemberSchema()), version: 2, slices: { "household-map": slice } }) as MemberState;
   it("uses only what the children have, and ignores a record it can't read", () => {
-    expect(childrenUse(state(map))).toEqual({ ai: ["my-ai", "grok"], devices: ["android-phone"] });
+    expect(childrenUse(state(map))).toEqual({
+      ai: ["my-ai", "grok"], devices: ["android-phone"], bands: [{ band: "13-14", checkOn: "2027-12-01" }],
+    });
     expect(childrenUse(state({ ...map, people: map.people.slice(0, 1) }))).toBeNull();
     expect(childrenUse(state({ broken: true }))).toBeNull();
+  });
+  it("starts from the children's age only when the map gives one clear, current answer", () => {
+    const age = (...bands: [AgeBand, string?][]) =>
+      ageFromMap({ bands: bands.map(([band, checkOn = "2027-06-01"]) => ({ band, checkOn })) }, "2026-12-22");
+    expect(age(["5-10"])).toBe("under-13");
+    expect(age(["5-10"], ["11-12"])).toBe("under-13");
+    expect(age(["13-14"])).toBe("13-15");
+    expect(age(["15-16"])).toBeNull();
+    expect(age(["17-18"])).toBeNull();
+    expect(age(["11-12"], ["13-14"])).toBeNull();
+    expect(age(["11-12"], ["15-16"])).toBeNull();
+    expect(age(["11-12", "2026-12-22"])).toBeNull();
+  });
+  it("says once that the map was read", () => {
+    const note = /We read the map saved in this browser/g;
+    const count = (initialAge: "13-15" | null, used: string[]) =>
+      renderToStaticMarkup(<AiAppsCompared today={today} initialAge={initialAge} used={used} />).match(note)?.length ?? 0;
+    expect([count("13-15", ["grok"]), count("13-15", []), count(null, ["grok"]), count(null, [])]).toEqual([1, 1, 1, 0]);
+  });
+  it("names the age and the apps on paper", () => {
+    const html = renderToStaticMarkup(<AiAppsCompared today={today} initialAge="under-13" />);
+    expect(html).toContain("How old is your child? <strong>Under 13</strong>");
+    expect(html).toContain("The apps: ChatGPT, Gemini, Copilot, Meta AI, My AI, Character.AI, Grok and Claude.");
   });
   it("puts the family's AI apps first", () => {
     const html = renderToStaticMarkup(<AiAppsCompared today={today} used={["my-ai", "grok"]} />);
