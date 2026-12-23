@@ -45329,6 +45329,24 @@
         "YouTube supervised accounts",
         "Microsoft Teams for school"
       ]
+    },
+    {
+      "id": "CLM-421-001",
+      "wording": "If anyone is in immediate danger or someone is threatening\n                  violence, call <Tel n=\"999\" /> now.",
+      "sources": [
+        "app/emergency/page.tsx"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "First instruction of the blackmail card on /emergency, in its source form: on the page it reads \"If anyone is in immediate danger or someone is threatening violence, call 999 now.\" Ben signed off those exact words as human editor on a decision card on 22 December 2026, in the blackmail help merged by PR 411. The offline page gives each condition its own 999 link (CLM-324-001).",
+      "scope": "Blackmail card on /emergency. Signposting only.",
+      "owner": "Team 6 Free tools",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The page, official guidance or service availability changes."
     }
   ]
 }
