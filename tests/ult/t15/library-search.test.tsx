@@ -496,7 +496,7 @@ describe("search shows only words its own group, or a group it needs, covers", (
   it("never opens search before the menu, nor while CLM-3981 waits", () => {
     const signed = claims.map((c) => c.status === "withdrawn" ? c
       : { ...c, status: "approved", approvedBy: "Ben", approvedOn: "2026-12-11", editor: "fixture", editedOn: "2026-12-10" });
-    const pend = (pred: (c: (typeof claims)[number]) => boolean) => signed.map((c) => pred(c) ? { ...c, status: "pending-ben" } : c);
+    const pend = (pred: (c: { id: string }) => boolean) => signed.map((c) => pred(c) ? { ...c, status: "pending-ben" } : c);
     expect(dashboardApprovals(signed, "2026-12-11").split(",")).toEqual(expect.arrayContaining(["menu", "search"]));
     expect(dashboardApprovals(pend((c) => c.id === "CLM-3981"), "2026-12-11").split(",")).not.toContain("search");
     const noMenu = dashboardApprovals(pend((c) => c.id === "CLM-3957"), "2026-12-11").split(",");
