@@ -425,6 +425,10 @@
     display: flex; position: absolute; top: 100%; left: 0; right: 0;
     flex-direction: column; align-items: stretch; gap: 16px;
     padding: 20px; background: var(--paper); border: 1px solid var(--line);
+    /* The header stays at the top of the screen, so on a short screen (or a big zoom) the links scroll inside the
+       menu, down to the last one. 96px: the header and the gap above the menu. */
+    max-height: calc(100vh - 96px); max-height: calc(100dvh - 96px);
+    overflow-y: auto; overscroll-behavior: contain;
   }
   .site-menu .nav a:not(.button) { display: block; }
 }
