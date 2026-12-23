@@ -1,0 +1,65 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { STORAGE_KEY } from "../lib/first-phone/choices";
+
+// The real /start component in the Node runner, as in first-phone-start-press.test.tsx.
+const hooks = vi.hoisted(() => ({ slots: [] as unknown[], cursor: 0 }));
+vi.mock("react", async (original) => {
+  const real = await original<typeof import("react")>();
+  return {
+    ...real,
+    useReducer(reducer: (s: unknown, a: unknown) => unknown, initial: unknown) {
+      const i = hooks.cursor++;
+      if (!(i in hooks.slots)) hooks.slots[i] = initial;
+      return [hooks.slots[i], (action: unknown) => { hooks.slots[i] = reducer(hooks.slots[i], action); }];
+    },
+    useRef(initial: unknown) { const i = hooks.cursor++; return hooks.slots[i] ??= { current: initial }; },
+    useEffect() { hooks.cursor++; },
+  };
+});
+const push = vi.fn();
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push }) }));
+
+const before = { ageBand: "11-12", childPhone: "iphone", parentPhone: "iphone", apps: ["whatsapp"] } as never;
+const after = { ageBand: "13-14", childPhone: "android", parentPhone: "android", apps: ["roblox"] } as never;
+let data: Map<string, string>;
+
+beforeEach(() => {
+  vi.resetModules();
+  hooks.slots = []; push.mockClear();
+  data = new Map();
+  vi.stubGlobal("window", { setTimeout, localStorage: {
+    getItem: (k: string) => data.get(k) ?? null,
+    setItem: (k: string, v: string) => { data.set(k, v); },
+    removeItem: (k: string) => { data.delete(k); },
+  } });
+});
+afterEach(() => vi.unstubAllGlobals());
+
+async function answerAgain(choices: unknown) {
+  const { FirstPhoneQuestions } = await import("../components/FirstPhoneQuestions");
+  hooks.cursor = 0;
+  (FirstPhoneQuestions() as unknown as { props: { onFinish: (c: unknown) => void } }).props.onFinish(choices);
+}
+
+describe("Change my answers keeps the Keep choice (flow review, 23 Dec)", () => {
+  it("keeps new answers on this device when the old ones were kept, so a reload still finds a plan", async () => {
+    const browser = await import("../lib/first-phone/browser");
+    browser.setAnswers(before, true);
+    await answerAgain(after);
+    expect(push).toHaveBeenCalledWith("/plan");
+    expect(browser.answersKept()).toBe(true);
+    expect(JSON.parse(data.get(STORAGE_KEY)!)).toEqual({ keep: true, choices: after });
+    // A reload drops this tab's memory: the new answers are still there.
+    vi.resetModules();
+    expect((await import("../lib/first-phone/browser")).readAnswers()).toEqual(after);
+  });
+
+  it("leaves answers that were not kept for this tab only, as before", async () => {
+    const browser = await import("../lib/first-phone/browser");
+    browser.setAnswers(before);
+    await answerAgain(after);
+    expect(browser.answersKept()).toBe(false);
+    expect(data.has(STORAGE_KEY)).toBe(false);
+    expect(browser.readAnswers()).toEqual(after);
+  });
+});

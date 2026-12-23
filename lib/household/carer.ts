@@ -84,3 +84,9 @@ export function sheetLines(fields: readonly ToolField[] | undefined, values: Rec
     return choice ? [[field.label, choice[1]] as [string, string]] : [];
   });
 }
+
+/**
+ * The household page's carer heading while only the carer brief is open (group w3-carer, CLM-3982): the menu's own
+ * name for it. With the two-homes view open too, "Carers and other homes" stays (components/household/MapHome.tsx).
+ */
+export const CARER_HEADING = "Our rules on paper";

@@ -1,5 +1,9 @@
 /** Private adult-facing draft. Fixed choices only; no incident inputs or saved state. */
-export type Choice = { label: string; action: string; href: string; next: string; practice?: boolean; routeGroup?: "device" | "account" | "money" };
+export type Choice = {
+  label: string; action: string; href: string; next: string; practice?: boolean; routeGroup?: "device" | "account" | "money";
+  /** The action as it reads while the journey's practice tool is open. Without the tool, `action` never names it. */
+  withTool?: string;
+};
 export type Journey = {
   id: number; title: string; task: string; choices: Choice[]; review: string;
   capability?: { slug: string; label: string };
@@ -29,11 +33,11 @@ export const journeys: readonly Journey[] = [
   { id: 3, title: "A young child struggles to stop the shared tablet or TV", task: "For carers of a young child: on paper, choose one programme together and identify the shared device and profile. Do not write the child’s name.", choices: [
     { label: "The programme has a clear ending", action: "Paper card: one programme; profile in use; stop at the credits; next activity picked by the child, such as blocks or a story; adult gives a reminder and joins the move. Read the same card with a grandparent before watching.", href: guide("room-by-room"), next: "Check the shared screen setup" },
     { label: "There is no clear ending or child profile", action: "Paper card: adult chooses one short item with the child, agrees an ending cue, stays nearby and moves to the child’s chosen activity. Use the screen-routine sheet for the adult reminder and a shorter fallback on a difficult day.", href: tool("screen-routine"), next: "Make a carer’s routine sheet" },
-  ], review: "After the next viewing, ask whether the ending and next activity worked. Adjust the cue with the carer. Early-years editorial review remains required before release." },
+  ], review: "After the next viewing, ask whether the ending and next activity worked. Adjust the cue with the carer." },
   { id: 4, title: "Their feed fills with alarming news, hate or body comparisons", task: "Use an invented, non-distressing example: a feed shows five clips about the same hobby. Ask why that topic might keep appearing.", choices: [
     { label: "Try one available feed control", action: "Look for an available recommendation control in the app’s own guide, such as hiding a suggestion. Compare the next few suggestions without treating a changed feed as proof about future content.", href: "/library/platforms", next: "Choose the app they use" },
     { label: "Someone needs human help", action: "", href: help, next: "Find official support" },
-  ], review: "Revisit the hobby example next time. For distress, use official support; no sensitive rehearsal is included here." },
+  ], review: "Revisit the hobby example next time. For distress, use official support." },
   { id: 5, title: "Is AI allowed on this homework?", task: "Fictional task: explain why a plant needs light. Separate one hint, feedback on your own explanation and a generated submission. Availability of a tool is not permission.", choices: [
     { label: "The school’s rule is clear", action: "Use the existing schoolwork decision tool for the exact task and kind of help. A generated submission is different from a hint or feedback; follow the school’s limits and acknowledgement rules.", href: guide("ai-schoolwork"), next: "Read the schoolwork guide" },
     { label: "The rule is missing or unclear", action: "Ask: For this explanation task, may I use one AI hint or feedback on my own draft, and how should I acknowledge it? Until the teacher clarifies, use the non-AI route in the guide, including permitted accessibility support.", href: guide("ai-schoolwork"), next: "Find the school-rule fallback" },
@@ -43,23 +47,23 @@ export const journeys: readonly Journey[] = [
     { label: "No AI, or permission is unclear", action: "Try first, use a teacher-approved book or person for a hint, explain without the hint, then check one claim against the book. Note any help used; ask the teacher about unclear permission separately.", href: guide("ai-schoolwork"), next: "Check permission separately" },
   ], review: "Try a different fictional question next time. Being able to repeat an answer does not establish understanding." },
   { id: 7, title: "My child confides in a chatbot", task: "", choices: [
-    { label: "Official human support (practice unavailable)", practice: true, action: "", href: help, next: "Find official human support" },
+    { label: "Official human support", practice: true, action: "", href: help, next: "Find official human support" },
     { label: "Help from someone outside the household", action: "", href: help, next: "Open free official support" },
   ], capability: { slug: "ai-companion-boundaries", label: "Open the existing adult fictional boundary and exit practice" }, review: "" },
   { id: 8, title: "Is the message real, and what if we already paid?", task: "Use a fictional message saying a relative needs a payment. Choose the stage; this page does not decide whether a message is genuine.", choices: [
     { label: "Check before I act", action: "Choose an independent callback route already known to the family, rather than the number or link in the message. If you cannot establish who asked, leave the request uncertain and defer the payment.", href: guide("scams-money-muling"), next: "Read the request-checking guide" },
     { label: "I already acted", routeGroup: "money", action: "Can someone see or control your screen? Disconnect that device from the internet now.\nOn a call with them? Hang up, and use a different phone for your bank if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.\nSent money, approved a payment, or shared a bank login, bank code or card details? Call your bank or card provider now on the number on your card or statement, even if nothing has left your account.\nMoney arrived that you weren’t expecting, and someone wants it passed on? Don’t send it. Tell your bank now.\nThen open the emergency help page and find “A scam, fraud, or money lost”. It covers how to report it. We can’t promise you’ll get money back.", href: help, next: "Open the emergency help page" },
-  ], review: "Recheck through the official provider. The urgent-voice rehearsal remains excluded." },
+  ], review: "Recheck through the official provider." },
   { id: 9, title: "Leaving the class chat could mean being excluded", task: "Choose your role. Keep one friend reachable through a channel you already use.", choices: [
     { label: "I am in the chat", action: "Choose muting or leaving in the app guide, agree when a reply can wait and decide how to reach one friend. Check what read receipts reveal and ask before adding anyone to another group.", href: app("whatsapp"), next: "Find group and privacy controls" },
     { label: "I am a witness or need an adult", action: "", href: help, next: "Find support and reporting choices" },
-  ], review: "If the exclusion continues, identify a school adult who can help. No held pile-on or exclusion scenario is opened here." },
+  ], review: "If the exclusion continues, identify a school adult who can help." },
   { id: 10, title: "A gaming friend wants to move into private chat", task: "Start with the game actually used. Check who may send invitations and whether a contact setting is available for this account.", choices: [
     { label: "Choose an invitation setting", action: "Use the game’s own guide to find contact controls. If the account has no suitable control, keep contact in the existing group with known friends while deciding what to do next.", href: "/library/platforms", next: "Find the game’s guide" },
     { label: "Pressure continues or I want help", action: "", href: help, next: "Find official help" },
-  ], review: "Check the setting on the actual account before relying on it. The secrecy rehearsal and new reply wording remain held for safeguarding review." },
+  ], review: "Check the setting on the actual account before relying on it." },
   { id: 11, title: "Game coins, gifts and surprise charges", task: "Fictional basket: three items at 200 coins each; a fictional 600-coin bundle costs £6. The basket uses one bundle, £6, with no coins left. Different bundle sizes can leave unused coins.", choices: [
-    { label: "Before a purchase", action: "Choose who approves purchases on the store account. Use the cost lab for fictional bundles, or write item coins, bundles needed, pounds charged and leftover coins on paper. Leave unknown fees open.", href: guide("room-by-room"), next: "Find console spending controls" },
+    { label: "Before a purchase", action: "Choose who approves purchases on the store account. Write item coins, bundles needed, pounds charged and leftover coins on paper. Leave unknown fees open.", withTool: "Choose who approves purchases on the store account. Use the cost lab for fictional bundles, or write item coins, bundles needed, pounds charged and leftover coins on paper. Leave unknown fees open.", href: guide("room-by-room"), next: "Find console spending controls" },
     { label: "A charge has happened", action: "Find the receipt in the official store account with its adult owner. Use that store’s official purchase support; do not enter payment data here. A support request does not establish a refund.", href: "/library/platforms/game-consoles", next: "Find the store and console guide" },
   ], capability: { slug: "real-cost-lab", label: "Try the existing fictional cost lab" }, review: "Revisit the approval rule before another purchase or account change." },
   { id: 12, title: "Everyone has this app. Are they ready?", task: "First-app example: the young person proposes one useful activity, one freedom and one boundary. Check the provider’s current eligibility separately.", choices: [
@@ -79,7 +83,7 @@ export const journeys: readonly Journey[] = [
     { label: "Before handing down", action: "With the account owner, find the maker’s official account-removal, deletion and reset instructions. A reset alone does not establish deletion of server copies. If the owner or route cannot be established, defer handover; do not pass on access to location or recordings.", href: guide("room-by-room"), next: "Use the before-handover checklist" },
   ], capability: { slug: "device-handover", label: "Open the existing device-handover guide" }, review: "Recheck before purchase, handover or a permission change. Record ‘could not establish’ rather than assuming a result." },
   { id: 16, title: "My teen wants to earn, sell or become a creator", task: "Use fictional opportunities only. Choose the next task before sharing details or sending money.", choices: [
-    { label: "First job", action: "Find the organisation through an independent official route. Check any up-front fee request before proceeding. Use the earnings practice when available; otherwise leave an uncertain opportunity open.", href: guide("scams-money-muling"), next: "Read earnings and money-move warning signs" },
+    { label: "First job", action: "Find the organisation through an independent official route. Check any up-front fee request before proceeding. Leave an uncertain opportunity open.", withTool: "Find the organisation through an independent official route. Check any up-front fee request before proceeding. Use the earnings practice when available; otherwise leave an uncertain opportunity open.", href: guide("scams-money-muling"), next: "Read earnings and money-move warning signs" },
     { label: "Marketplace or sponsorship", action: "Check the platform’s eligibility and payment rules through its official help. Independently establish who made the offer. A request to receive and move money needs a pause and official guidance, even if described as work.", href: guide("scams-money-muling"), next: "Choose the money-request guidance" },
     { label: "Details or money already sent", action: "", href: help, next: "Find official reporting and support routes" },
   ], capability: { slug: "first-earnings-lab", label: "Try the existing fictional first-earnings practice" }, review: "Check each new opportunity independently. Nothing here establishes a job, buyer or sponsor as genuine." },

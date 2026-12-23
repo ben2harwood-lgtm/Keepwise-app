@@ -231,7 +231,8 @@
   vertical-align: 0.05em;
 }
 .device[data-state="checked"] .dot { background: var(--kw-color-accent); }
-.device[data-state="set-aside"] .dot { background: var(--kw-color-border-strong); }
+.device[data-state="set-aside"] .dot,
+.device[data-state="no-step"] .dot { background: var(--kw-color-border-strong); }
 .links { display: flex; flex-wrap: wrap; gap: var(--kw-space-2) var(--kw-space-5); font-weight: 700; }
 
 /* ---------- Agreed times and the next check-in ---------- */

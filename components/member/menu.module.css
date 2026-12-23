@@ -252,6 +252,27 @@
   }
 }
 
+/* Phones (390 wide): the menu button and Something's happened side by side when both fit, each still 44px tall and
+   on one line; on a narrower screen Something's happened wraps under the button as before. */
+@media (max-width: 480px) {
+  .bar {
+    gap: 8px 6px;
+  }
+
+  .open {
+    gap: 6px;
+    padding: 0 12px 0 10px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  .bar .happened {
+    min-height: 44px;
+    padding-inline: 12px;
+    white-space: nowrap;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .today,
   .item,

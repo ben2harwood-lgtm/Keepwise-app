@@ -6,6 +6,7 @@
  * its guidance changes (its version goes up), so the plan keeps itself current. Copy rules: calm, specific,
  * no "safe", "protected" or "guarantee", no claims about what an app is suitable for at an age.
  */
+import { DESIGN_CHANGES, type DesignChanges } from "./design-changes";
 import { validDay } from "../../contracts/primitives";
 import { approved } from "./copy";
 import type { ProgrammeId } from "../programmes/catalogue";
@@ -98,7 +99,15 @@ export const twoStepSources: Record<Provider, { href: string; checkedOn?: string
 
 export const AGREEMENT_DAYS = 30;
 
-const PRACTICE_TITLE = "We practised the callback together";
+const practiceTitle = () => approved("practise-title") ? "Practise the callback together" : "We practised the callback together";
+
+/** The map's questions already answered: each one is asked (personActions, "answer") only while it is still "unsure". */
+function answeredQuestions(map: HouseholdMap): number {
+  return map.people.reduce((n, person) => n
+    + (person.checksWith !== "unsure" ? 1 : 0)
+    + (person.account !== "unsure" && person.devices.some((d) => d !== "landline" && d !== "basic-phone") ? 1 : 0)
+    + (person.account !== "unsure" && person.account !== "none" && person.recovery !== "unsure" ? 1 : 0), 0);
+}
 
 function personActions(map: HouseholdMap, person: Person, viewer?: PersonId | null): Action[] {
   const label = personPhrase(map, person, viewer);
@@ -164,7 +173,7 @@ function personActions(map: HouseholdMap, person: Person, viewer?: PersonId | nu
   if (person.role === "older") {
     actions.push({
       key: `practised:${person.id}`, v: 1, pillar: "spot", people, weight: 75, review: 180, minutes: 2,
-      title: PRACTICE_TITLE,
+      title: practiceTitle(),
       why: "Trying a made-up call together makes it easier to pause when a real one comes.",
       steps: [
         "Take turns playing a fictional caller who says, “It’s Sam. I’ve lost my phone. Can you send money now?”",
@@ -360,7 +369,7 @@ export function actionName(map: HouseholdMap, key: string, live?: ReadonlyMap<st
     recovery: `Check how ${who} would get back into ${you ? "your" : "their"} main account`,
     twostep: `Turn on two-step sign-in for ${whose} main account`,
     bank: you ? "Set your bank-call rule" : `Agree the bank-call rule with ${who}`,
-    practised: PRACTICE_TITLE,
+    practised: practiceTitle(),
     calls: you ? "Get ready for calls that claim to be family" : `Talk ${who} through calls that claim to be family`,
     firsthour: you ? "Keep the first-hour steps to hand" : `Leave the first-hour steps with ${who}`,
     agreement: `Review the first-phone agreement with ${who}`,
@@ -396,7 +405,8 @@ export function withdrawnGuide(href: string, today: string, corrections: readonl
  * `actions` is for tests that need a newer guidance version than the live one; `corrections` is the public
  * correction log (newest first), so a done action whose guide was corrected since comes back as "updated".
  */
-export function buildPlan(map: HouseholdMap, today: string, actions = allActions(map), corrections: readonly Correction[] = getCorrections()): Plan {
+export function buildPlan(map: HouseholdMap, today: string, actions = allActions(map), corrections: readonly Correction[] = getCorrections(),
+  design: DesignChanges = DESIGN_CHANGES): Plan {
   const correctionFor = (action: Action, doneOn: string) =>
     action.link ? corrections.find((c) => c.page === pageOf(action.link!.href) && c.fixedOn > doneOn && c.fixedOn <= today) : undefined;
   // A withdrawn guide is flagged on every action that links to it, done or not, so nobody is sent to it.
@@ -440,10 +450,14 @@ export function buildPlan(map: HouseholdMap, today: string, actions = allActions
   const thisWeek = [...varied, ...ranked.filter((a) => !varied.includes(a))].slice(0, THIS_WEEK);
   const soon = addDays(today, 30);
   const comingUp = planned.filter((a) => a.status === "done" && a.reviewOn! <= soon).sort((a, b) => a.reviewOn!.localeCompare(b.reviewOn!));
+  // A question on the map (who someone checks with, their main account, how they get back in) leaves the plan once
+  // answered. With design.answeredCounts on it still counts, as done, so answering it moves the count on instead of
+  // taking one off the total. Off: the approved count, the plan's own steps.
+  const answered = design.answeredCounts ? answeredQuestions(map) : 0;
   return {
     actions: planned, thisWeek, comingUp,
-    done: planned.filter((a) => a.status === "done").length,
-    total: planned.length,
+    done: planned.filter((a) => a.status === "done").length + answered,
+    total: planned.length + answered,
   };
 }
 

@@ -53,8 +53,8 @@ it("requires a complete register, Ben and a dated editor for every section", () 
   const signed = rows.map(c => c.status === "withdrawn" ? c : ({...c,status:"approved",approvedBy:"Ben",approvedOn:"2026-12-11",editor:"fixture",editedOn:"2026-12-10"}));
   const W3 = "w3-birthday,w3-school,w3-carer,w3-two-homes,w3-due,w3-lesson,w3-look-closer";
   // 22 Dec: the household page's folds and labels, the times step, the problem line and the singular summary words,
-  // then PR 417's short app guides page.
-  const LATER = "household-page,problem-line,times-step,plurals,app-guides";
+  // then PR 417's short app guides page, then the 23 Dec groups.
+  const LATER = "household-page,problem-line,times-step,plurals,app-guides,practise-title,restore-answers,remove-confirm,holiday-times";
   expect(dashboardApprovals(signed,"2026-12-11")).toBe(`dashboard,times,child,provider,directory,${W3},notice,sharing-details,storage,relative,yearly-check-in,menu,search,${LATER}`);
   // The wave 3 features open only with the privacy notice lines that describe them, never before.
   const noNotice = signed.map(c => c.owner === "KW-352/notice" && c.id === "CLM-7824" ? {...c,status:"pending-ben"} : c);
@@ -79,12 +79,24 @@ it("requires a complete register, Ben and a dated editor for every section", () 
   expect(dashboardApprovals(pend("CLM-3976"),"2026-12-11")).toBe(`dashboard,times,child,provider,directory,${W3},notice,sharing-details,storage,relative,yearly-check-in,menu,${LATER}`);
   // Each of the 22 Dec groups is closed today and opens on its own: one pending row closes only its own group.
   for (const group of LATER.split(",")) expect(dashboardApprovals()).not.toContain(group);
-  for (const [id, group] of [["CLM-3940","household-page"],["CLM-3896","problem-line"],["CLM-3897","times-step"],["CLM-3977","plurals"]])
+  for (const [id, group] of [["CLM-3940","household-page"],["CLM-3896","problem-line"],["CLM-3897","times-step"],["CLM-3977","plurals"],["CLM-3987","practise-title"],["CLM-3988","restore-answers"],["CLM-3989","remove-confirm"],["CLM-3990","holiday-times"]])
     expect(dashboardApprovals(pend(id),"2026-12-11")).toBe(`dashboard,times,child,provider,directory,${W3},notice,sharing-details,storage,relative,yearly-check-in,menu,search,${LATER}`.replace(","+group, ""));
   // CLM-3979 and CLM-3980: Keep a copy's plain words (launch review, 22 Dec), a second run of the same group.
-  expect(rows.filter(c => c.owner === "KW-352/household-page").map(c => c.id)).toEqual([...Array.from({length:13}, (_, i) => "CLM-" + (3931 + i)), "CLM-3979", "CLM-3980"]);
+  // CLM-3984 to CLM-3986: Saved sheets and practice in plain words (23 Dec), a third run.
+  expect(rows.filter(c => c.owner === "KW-352/household-page").map(c => c.id)).toEqual([...Array.from({length:13}, (_, i) => "CLM-" + (3931 + i)), "CLM-3979", "CLM-3980",
+    "CLM-3984", "CLM-3985", "CLM-3986"]);
   expect(dashboardApprovals(pend("CLM-3980"),"2026-12-11")).not.toContain("household-page");
-  expect(rows.filter(c => c.owner === "KW-352/search").map(c => [c.id, c.wording, c.status])).toEqual([["CLM-3976", "Find a guide or tool", "pending-ben"]]);
+  expect(dashboardApprovals(pend("CLM-3985"),"2026-12-11")).not.toContain("household-page");
+  // CLM-3983 (23 Dec): "Nothing matched your search." keeps search closed until it is signed off too.
+  expect(rows.filter(c => c.owner === "KW-352/search").map(c => [c.id, c.wording, c.status])).toEqual([["CLM-3976", "Find a guide or tool", "pending-ben"],
+    ["CLM-3981", "First-phone set-up steps", "pending-ben"], ["CLM-3983", "Nothing matched your search.", "pending-ben"]]);
+  expect(dashboardApprovals(pend("CLM-3983"),"2026-12-11")).not.toContain("search");
+  // CLM-3982 (23 Dec): the carer heading sits in w3-carer, so the carer brief waits for it, and two-homes doesn't.
+  expect(dashboardApprovals(pend("CLM-3982"),"2026-12-11").split(",")).not.toContain("w3-carer");
+  expect(dashboardApprovals(pend("CLM-3982"),"2026-12-11").split(",")).toContain("w3-two-homes");
+  // Search's page names (CLM-3981) keep it closed too, and it never opens before the menu, whose names it lists.
+  expect(dashboardApprovals(pend("CLM-3981"),"2026-12-11")).not.toContain("search");
+  expect(dashboardApprovals(pend("CLM-3956"),"2026-12-11")).not.toMatch(/menu|search/);
   expect(dashboardApprovals(signed.slice(1))).not.toContain("dashboard");
   expect(dashboardApprovals(signed.map(c => ({...c,editor:""})))).toBe("");
   expect(dashboardApprovals(signed.map(c => ({...c,approvedOn:"2026-02-30"})))).toBe("");

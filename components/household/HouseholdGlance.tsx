@@ -9,7 +9,7 @@ import { allActions, bandsToConfirm, buildPlan, checkInState, nextReview, yearly
 import { TIMES_STEP, stepId, todaySteps } from "../../lib/household/today";
 import { modeLabel, modeOf, nightOf } from "../../lib/household/routine";
 import { DEVICE_STATE_WORDS, deviceStatuses, uncoveredDevices } from "../../lib/household/device-status";
-import { personLabel, personPhrase, type HouseholdMap, type PersonId } from "../../lib/household/state";
+import { personLabel, personPhrase, type HouseholdMap, type Person, type PersonId } from "../../lib/household/state";
 import { approved } from "../../lib/household/copy";
 import { YEARLY } from "../../lib/household/yearly-copy";
 import { AgeUpCards } from "./AgeUp";
@@ -17,9 +17,11 @@ import { ACADEMY_SLICE, EMPTY_ACADEMY, readAcademyProgress, type AcademyProgress
 import { LearnRow } from "./LearnRow";
 import { servedPath } from "../../lib/release";
 import { useSharingHere } from "../../lib/sync/viewer";
+import { sharingHeld } from "../../lib/sync/held";
 import { householdDisplay, useLocalDay } from "./display";
 import { SPENDING_TOOL } from "./SchoolLink";
 import { FindRow } from "./FindRow";
+import { searchForHousehold } from "../../lib/member/menu";
 import { DESIGN_CHANGES, type DesignChanges } from "../../lib/household/design-changes";
 import type { SearchEntry } from "../../features/library-search/search";
 import styles from "./glance.module.css";
@@ -34,7 +36,8 @@ const shortDay = (day: string) => new Date(day + "T12:00:00Z").toLocaleDateStrin
  *   isn't finished, and the day of its next step (null: now). Today never names the problem or the step.
  * - `updates`: the family updates line, after "This week". Hidden whenever the problem line shows, and always on day one
  *   (the day the household map was made): placement plan rule 3, "never on day one". See updatesShown.
- * - `evening`: with the menu group open, the two calmer-evening links (app/library/page.tsx) sit beside Our phone times
+ * - `evening`: with the menu group open and design switch eveningBesideTimes on, the two calmer-evening links
+ *   (app/library/page.tsx) sit beside Our phone times
  *   instead of in their own panel lower down. Without a map, they stay in a small panel of their own.
  */
 export interface TodaySlots {
@@ -84,6 +87,8 @@ function SavedGlance({ baseSchema, childCard, problem, updates, search, evening 
       <NextLink href={home}>{approved("times") ? "Create a map to set phone times" : "Open your household"}</NextLink>
     </> : <NextLink href={home}>{display.view === "error"
       ? "We couldn’t read the saved plan. Open Household to restore it."
+      // While the page is still checking, or while sharing is held off, nothing about sharing may show.
+      : display.view === "checking" || sharingHeld() ? "Open your household"
       : "Open Household to finish setting up sharing"}</NextLink>}
   </section><EveningPanel links={evening} /></>;
 }
@@ -132,7 +137,7 @@ export function Glance({ map, viewer, today, childCard = false, academy = EMPTY_
   design?: DesignChanges;
 } & TodaySlots) {
   if (!approved("dashboard") || !servedPath(home)) return null;
-  const plan = buildPlan(map, today, allActions(map, viewer));
+  const plan = buildPlan(map, today, allActions(map, viewer), undefined, design);
   const { reviewDue, deferred, next } = nextReview(map, plan, today);
   const mode = modeOf(map);
   const night = nightOf(today, mode);
@@ -150,7 +155,11 @@ export function Glance({ map, viewer, today, childCard = false, academy = EMPTY_
     return person ? personLabel(map, person, viewer) : null;
   };
   const devices = map.people.reduce((n, p) => n + p.devices.length, 0);
-  const toCheck = map.people.reduce((n, p) => n + uncoveredDevices(plan, p).length +
+  // A device no step covers (an adult's phone, a laptop, a second phone) can never be marked done, so the approved count
+  // says "1 to check" for ever. With design.checkedDevicesOnly on, it counts only devices a step checks, and the tiles
+  // still list the others by name alone, without "No check recorded", together. Off: both exactly as approved.
+  const uncovered = (p: Person) => uncoveredDevices(plan, p);
+  const toCheck = map.people.reduce((n, p) => n + (design.checkedDevicesOnly ? 0 : uncovered(p).length) +
     deviceStatuses(plan, p).filter(d => d.state === "due" || d.state === "not-checked").length, 0);
   const tiles = shownTiles();
   // The singular summary words (CLM-3977) wait for their own group: until then the line reads as before.
@@ -170,7 +179,14 @@ export function Glance({ map, viewer, today, childCard = false, academy = EMPTY_
   const rules = approved("w3-school");
   const kids = map.people.some(p => p.role === "child");
   const spendingTool = servedPath(SPENDING_TOOL);
-  const phoneTimes = approved("times") && (kids || !design.phoneTimesNeedChildren) && (school || weekend);
+  // With Holidays on, the holiday time the picture shows (CLM-3990) waits for its own group. Closed: as before.
+  const holiday = approved("holiday-times") && mode === "holiday" ? agreed(map.times?.holiday) : null;
+  const phoneTimes = approved("times") && (kids || !design.phoneTimesNeedChildren) && (school || weekend || holiday);
+  const awayBy = [
+    school && `${spokenTime(school)} on school nights`,
+    weekend && `${spokenTime(weekend)} at weekends`,
+    holiday && `${spokenTime(holiday)} on holiday nights`,
+  ].filter(Boolean);
   return <div className={styles.stack} data-household-entry>
     {problemHref && <p className={`kw-glass ${styles.problem}`}>
       <NextLink href={problemHref}>Carry on where you left off</NextLink> · {shortDay(problem!.on ?? today)}
@@ -237,7 +253,7 @@ export function Glance({ map, viewer, today, childCard = false, academy = EMPTY_
       </NextLink>)}
     </nav>}
 
-    {approved("search") && search && <FindRow entries={search} />}
+    {approved("search") && search && <FindRow entries={searchForHousehold(search, { known: true, map: true, child: kids })} />}
 
     <LearnRow map={map} plan={plan} today={today} academy={academy} lessons={lessons} />
 
@@ -259,9 +275,13 @@ export function Glance({ map, viewer, today, childCard = false, academy = EMPTY_
                 {d.state === "checked" && d.marked && " " + shortDay(d.marked)}
                 {d.state === "checked" && d.nextLook && " · Review " + shortDay(d.nextLook)}
               </p>)}
-              {uncoveredDevices(plan, person).map(device => <p key={device} className={styles.device} data-state="not-checked">
-                <span className={styles.dot} aria-hidden="true" />{DEVICES[device]} · No check recorded
-              </p>)}
+              {uncovered(person).map(device => design.checkedDevicesOnly
+                ? <p key={device} className={styles.device} data-state="no-step">
+                  <span className={styles.dot} aria-hidden="true" />{DEVICES[device]}
+                </p>
+                : <p key={device} className={styles.device} data-state="not-checked">
+                  <span className={styles.dot} aria-hidden="true" />{DEVICES[device]} · No check recorded
+                </p>)}
               {rules && person.spend && <p className={styles.device} data-spend={person.spend}>Spending · {SPEND_RULES[person.spend]}</p>}
             </div>
           </li>;
@@ -282,10 +302,8 @@ export function Glance({ map, viewer, today, childCard = false, academy = EMPTY_
     <div className={styles.bottom}>
       {phoneTimes ? <section className={styles.agreement} aria-labelledby="agreement-heading">
         <h2 id="agreement-heading" className={styles.eyebrow}>Our phone times</h2>
-        <p className={styles.paper}>Phones away by {[
-          school && `${spokenTime(school)} on school nights`,
-          weekend && `${spokenTime(weekend)} at weekends`,
-        ].filter(Boolean).join(" and ")}.</p>
+        <p className={styles.paper}>Phones away by {awayBy.length > 2
+          ? `${awayBy.slice(0, -1).join(", ")} and ${awayBy[awayBy.length - 1]}` : awayBy.join(" and ")}.</p>
         {evening && <div className={styles.eveningLinks}>{evening}</div>}
       </section> : <EveningPanel links={evening} />}
       <section className={`kw-glass ${styles.review}`} aria-labelledby="review-heading">

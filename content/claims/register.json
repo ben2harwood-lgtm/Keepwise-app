@@ -27849,6 +27849,74 @@
       ]
     },
     {
+      "id": "CLM-3987",
+      "wording": "Practise the callback together",
+      "sources": [
+        "lib/household/plan.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/plan.ts: the title of the step for an older relative (key practised:<id>). Replaces \"We practised the callback together\", which read as already done while still a step to do (flow review, 23 Dec). Shown only when the practise-title group is open; closed, the old title shows as before. tests/household/returns.test.ts.",
+      "scope": "Member dashboard and household page. Adult-held; local record only.",
+      "owner": "KW-352/practise-title",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-3988",
+      "wording": "Restored answers disappear when you reload or close this tab unless you tick “Keep my answers on this device” on your plan.",
+      "sources": [
+        "components/MemberHousehold.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/MemberHousehold.tsx (restoredAnswersLine): after \"First-phone answers included.\" in the restore preview. A household file holds no Keep tick, so restoreTemporaryAnswers keeps restored answers in this tab only (lib/first-phone/browser.ts); the parent ticks Keep on the plan to keep them (CLM-031). Shown only when the restore-answers group is open; closed, the preview reads as before. tests/household/restore-answers.test.tsx.",
+      "scope": "Member household page. Adult-held; local record only.",
+      "owner": "KW-352/restore-answers",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-3989",
+      "wording": "from the map? Their done steps and programme progress go too, and anyone who checks with them or gets back in through them goes back to Not answered yet.",
+      "sources": [
+        "components/household/MapHome.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/MapHome.tsx (PersonCard): \"Remove\", then the person's map label, then this wording, shown after the first press of Remove from the map while editing a person. removePerson (lib/household/state.ts) takes the person and their done marks with them. The buttons reuse the page's own words, \"Remove from the map\" and \"Keep it\". Shown only when the remove-confirm group is open; closed, one press removes as before. tests/household/remove-confirm.test.tsx.",
+      "scope": "Member household page. Adult-held; local record only.",
+      "owner": "KW-352/remove-confirm",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Remove"
+      ]
+    },
+    {
+      "id": "CLM-3990",
+      "wording": "on holiday nights",
+      "sources": [
+        "components/household/HouseholdGlance.tsx"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/HouseholdGlance.tsx: in Our phone times, after the approved \"Phones away by … on school nights and … at weekends\" (CLM-5308), only while Holidays are on (map.mode holiday) and a holiday time is agreed: \"Phones away by 9 pm on school nights, 10 pm at weekends and 10 pm on holiday nights.\" The picture above already shows that time as tonight's. Shown only when the holiday-times group is open; closed, the sentence reads as before. tests/household/holiday-times.test.tsx.",
+      "scope": "Member dashboard. Local adult reports and dates only.",
+      "owner": "KW-352/holiday-times",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
       "id": "CLM-3896",
       "wording": "Carry on where you left off",
       "sources": [
@@ -29017,7 +29085,7 @@
         "/library/household"
       ],
       "kind": "boundary",
-      "evidence": "lib/household/fold-words.ts (DUE_NOW, shown by the folded yearly re-check card and kept when PR 416 removes that card); components/household/Fold.tsx; tests/household/household-folds.test.tsx; household page browser walk 22 Dec (folds, restore link, carer brief print)",
+      "evidence": "lib/household/fold-words.ts (DUE_NOW, shown by the folded yearly re-check card, and by checkInHint (lib/household/today.ts) beside This week's Family check-in link in components/household/MapHome.tsx once the check-in is due, which stays when PR 416 removes that card); components/household/Fold.tsx; tests/household/household-folds.test.tsx, tests/household/member-pending-wording.test.tsx; household page browser walk 22 Dec (folds, restore link, carer brief print)",
       "scope": "Member household page (/library/household). Adult-held. Folded sections and saved-plan labels, 22 Dec.",
       "owner": "KW-352/household-page",
       "status": "pending-ben",
@@ -29060,6 +29128,54 @@
         "the steps you’ve marked done on it",
         "saved choices for "
       ]
+    },
+    {
+      "id": "CLM-3984",
+      "wording": "You haven’t saved any practice conversations yet.",
+      "sources": [
+        "lib/household/fold-words.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/fold-words.ts (PRACTICE_NONE, PRACTICE_SAVED, UPDATES_LINK), shown by components/MemberHousehold.tsx under Saved sheets and practice; tests/household/member-pending-wording.test.tsx",
+      "scope": "Member household page (/library/household), Saved sheets and practice, near Keep a copy. Adult-held. Plain words in place of \"fictional openings\" and \"Match source consultations to your saved first-phone choices\", launch review 23 Dec. While household-page is closed, the earlier words stay.",
+      "owner": "KW-352/household-page",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-3985",
+      "wording": "Your practice conversations are saved for next time.",
+      "sources": [
+        "lib/household/fold-words.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/household/fold-words.ts (PRACTICE_NONE, PRACTICE_SAVED, UPDATES_LINK), shown by components/MemberHousehold.tsx under Saved sheets and practice; tests/household/member-pending-wording.test.tsx",
+      "scope": "Member household page (/library/household), Saved sheets and practice, near Keep a copy. Adult-held. Plain words in place of \"fictional openings\" and \"Match source consultations to your saved first-phone choices\", launch review 23 Dec. While household-page is closed, the earlier words stay.",
+      "owner": "KW-352/household-page",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-3986",
+      "wording": "Read the family updates",
+      "sources": [
+        "lib/household/fold-words.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/fold-words.ts (PRACTICE_NONE, PRACTICE_SAVED, UPDATES_LINK), shown by components/MemberHousehold.tsx under Saved sheets and practice; tests/household/member-pending-wording.test.tsx. The link opens /library/whats-changing (Family updates).",
+      "scope": "Member household page (/library/household), Saved sheets and practice, near Keep a copy. Adult-held. Plain words in place of \"fictional openings\" and \"Match source consultations to your saved first-phone choices\", launch review 23 Dec. While household-page is closed, the earlier words stay.",
+      "owner": "KW-352/household-page",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
       "id": "CLM-3465",
@@ -43633,6 +43749,22 @@
       ]
     },
     {
+      "id": "CLM-3982",
+      "wording": "Our rules on paper",
+      "sources": [
+        "lib/household/carer.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/carer.ts (CARER_HEADING), shown by components/household/MapHome.tsx; tests/household/carer-homes.test.tsx.",
+      "scope": "Household page heading over the carer brief while only the carer brief is open (w3-carer) and the two-homes view is closed. The member menu's own name for the brief. While this waits, the earlier heading (CLM-7428's fixed part) stays. Adult-held. Launch review 23 Dec.",
+      "owner": "KW-352/w3-homes",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
       "id": "CLM-7429",
       "wording": "If a child also spends time in another home, choose that when you edit them on the map.",
       "sources": [
@@ -45919,6 +46051,46 @@
       "kind": "boundary",
       "evidence": "components/household/FindRow.tsx (findIt from features/library-search/search.ts), components/household/HouseholdGlance.tsx, lib/member/menu.ts; tests/household/find-row.test.tsx, tests/ult/t15/library-search.test.tsx.",
       "scope": "Member dashboard and side menu, group search (closed). One row under the picture tiles opens a search box in place; the menu item under Check opens the same row. Results are open pages only, matched in the browser tab; nothing typed is kept or sent. Status lines reuse the library search's own words (CLM-6050 to CLM-6052).",
+      "owner": "KW-352/search",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-3981",
+      "wording": "First-phone set-up steps",
+      "sources": [
+        "features/library-search/index-source.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/*"
+      ],
+      "kind": "boundary",
+      "evidence": "features/library-search/index-source.ts (PAGES, loadSearchIndex), lib/release.ts servedPath; tests/ult/t15/library-search.test.tsx.",
+      "scope": "Member dashboard and side menu, group search (closed). The names Find a guide or tool gives open pages that have no record of their own. Each shows only as a search result, only while its page is open. Names the pages and the dashboard already use elsewhere; the search group never opens on another group's approval of them.",
+      "owner": "KW-352/search",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Your first-phone plan",
+        "Step-by-step programmes",
+        "Your emails",
+        "Your account"
+      ]
+    },
+    {
+      "id": "CLM-3983",
+      "wording": "Nothing matched your search.",
+      "sources": [
+        "features/library-search/ui/search.tsx"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/*"
+      ],
+      "kind": "boundary",
+      "evidence": "features/library-search/ui/search.tsx (SEARCH_WORDS.nothing, searchStatus), features/library-search/search.ts (searchOutcome, isWorrying), lib/search/worry.ts, components/household/FindRow.tsx; tests/ult/t15/library-search.test.tsx, tests/ult/t15/library-search-worry.test.tsx, tests/ult/t15/library-search-safety-net.test.tsx, tests/ult/t15/library-search-help-first.test.tsx, tests/ult/t15/library-search-ordinary.test.tsx.",
+      "scope": "Member dashboard search row and the library search, group search (closed). Shown in place of \"1 shown\" when nothing typed matched a page, a help word or a worry theme (lib/search/worry.ts), and no person was named (a search naming a child, he, she, someone or a stranger that matches no page by title, terms or chosen words opens with Find official help instead, 23 Dec), and no feeling word was typed (cope, scared, trouble, can't: help first by default, 23 Dec, fifth review), and no reveal word was typed (secret, hides, goodbye, rope: 23 Dec, sixth review); it shows under the Find official help link, never above it, and never for a worry. While this waits, the count stays as before. Launch review 23 Dec.",
       "owner": "KW-352/search",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."

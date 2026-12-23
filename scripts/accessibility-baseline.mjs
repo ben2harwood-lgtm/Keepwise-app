@@ -42,6 +42,8 @@ async function scanPage(browser, view, path, axeSource) {
     if (path === "/plan") {
       for (const name of ["11 to 12", /^Android /, "iPhone", "None yet or not sure", "See my plan"]) {
         await page.getByRole("button", { name }).click();
+        // A new question ignores presses for a moment (components/FirstPhoneQuestions.tsx SETTLE_MS).
+        await page.waitForTimeout(600);
       }
       await page.waitForURL(origin + path);
       await page.locator("#fp-steps-title").waitFor();

@@ -8,11 +8,13 @@ import { servedPath } from "../../lib/release";
 import { getCapability } from "../../features/_shell";
 import { claims } from "../../content/claims/register.json";
 import { PROGRAMMES_LINK } from "../../lib/member/menu";
-import { samePage } from "../../components/member/MemberMenu";
+import { MemberMenu, focusTarget, samePage } from "../../components/member/MemberMenu";
+import { getMemberSchema } from "../../lib/member/content";
 
 const access = vi.hoisted(() => vi.fn(async () => true));
 vi.mock("../../lib/guard", () => ({ canAccessLibrary: access }));
-vi.mock("next/navigation", () => ({ usePathname: () => "/library/courses" }));
+const at = vi.hoisted(() => ({ pathname: "/library/courses" }));
+vi.mock("next/navigation", () => ({ usePathname: () => at.pathname }));
 
 afterEach(() => { vi.unstubAllEnvs(); access.mockClear(); });
 
@@ -80,6 +82,38 @@ describe("member side menu", () => {
     expect(currentItem("/library/household#routines", "/library/household")).toBe(false);
   });
 
+  it("marks the right item on every menu target and member page, and never Today away from Today (Ben's Mac, 23 Dec)", () => {
+    const pathOf = (href: string) => href.split(/[?#]/, 1)[0];
+    // Every page a menu item opens, the pages its hash links sit on, and other member pages the menu doesn't list.
+    const pages = [...new Set([...ALL_MENU_ITEMS.map(i => pathOf(i.href)), "/library/x/something-happened", "/library/household",
+      "/library/programmes", "/library/first-phone", "/library/tools", "/library/courses/ai-fakes", "/library/x/browser-check"])];
+    expect(pages).toEqual(expect.arrayContaining(["/library", "/library/x/something-happened", "/library/household"]));
+    // With Something's happened in the menu, and without it (switched off, or not served in this build).
+    const withHappened = memberMenu(everything);
+    const without = memberMenu({ ...everything, featureOpen: slug => slug !== "something-happened" });
+    for (const menu of [withHappened, without]) for (const page of pages) for (const pathname of [page, page + "/"]) {
+      at.pathname = pathname;
+      const html = renderToStaticMarkup(<MemberMenu menu={menu} baseSchema={getMemberSchema()} />);
+      const marked = [...html.matchAll(/<a [^>]*>/g)].map(([tag]) => tag)
+        .filter(tag => tag.includes('aria-current="page"')).map(tag => tag.match(/data-item="([^"]+)"/)![1]);
+      // Before the household is read, items for a family with a map or a child wait (as on a first load).
+      const shown = forHousehold(menu, { known: false, map: false, child: false });
+      const expected = [...shown.top, ...(shown.today ? [shown.today] : []), ...shown.sections.flatMap(s => s.items)]
+        .filter(i => !i.href.includes("#") && pathOf(i.href) === page).map(i => i.id);
+      // The rail and the phone panel mark the same item, once each.
+      expect(marked, pathname).toEqual([...expected, ...expected]);
+      if (page !== "/library") expect(marked, pathname).not.toContain("today");
+    }
+    // Something's happened: its own item when the menu has it, none when it doesn't.
+    for (const [menu, want] of [[withHappened, ["happened"]], [without, []]] as const)
+      expect(ALL_MENU_ITEMS.filter(i => [...menu.top, menu.today].includes(i) || menu.sections.some(s => s.items.includes(i)))
+        .filter(i => currentItem(i.href, "/library/x/something-happened")).map(i => i.id)).toEqual(want);
+    // Hash links open part of a page: never the current page, on that page or anywhere else.
+    for (const item of ALL_MENU_ITEMS.filter(i => i.href.includes("#"))) for (const page of pages)
+      expect(currentItem(item.href, page), `${item.id} on ${page}`).toBe(false);
+    at.pathname = "/library/courses";
+  });
+
   it("never links to a switched-off feature, a closed group or a page that isn't served (release r1, as built)", () => {
     vi.stubEnv("KEEPWISE_RELEASE", "r1");
     const open = dashboardApprovals().split(",").filter(Boolean);
@@ -120,8 +154,8 @@ describe("member side menu", () => {
 
 /**
  * Capabilities the menu links to that land from other bundles, not this branch, with the bundle that brings each. A slug
- * in neither features/ nor this list fails, as clean-up-public did (the feature is clean-up-whats-public). Remove a slug
- * once its features/<slug> is on the branch.
+ * in neither features/ nor this list fails, as clean-up-public did (the feature is clean-up-whats-public). In a joined
+ * build the bundle is already in, so a listed slug may be here too, but then whole: a manifest that names that slug.
  */
 const JOINED_ELSEWHERE: Record<string, string> = {
   "something-happened": "sh-bundle/something-happened-joined (features/something-happened)",
@@ -132,13 +166,20 @@ const JOINED_ELSEWHERE: Record<string, string> = {
 
 describe("every menu target exists", () => {
   it("each capability item names a real feature slug, here or in its named bundle, and links to that slug's page", () => {
+    const here = (slug: string) => existsSync(`features/${slug}/manifest.ts`)
+      && readFileSync(`features/${slug}/manifest.ts`, "utf8").includes(`slug: "${slug}"`);
     for (const item of ALL_MENU_ITEMS.filter(i => i.feature)) {
       const slug = item.feature!;
-      expect(existsSync(`features/${slug}/manifest.ts`) || slug in JOINED_ELSEWHERE, `${item.id}: features/${slug} is missing`).toBe(true);
+      expect(here(slug) || slug in JOINED_ELSEWHERE, `${item.id}: features/${slug} is missing`).toBe(true);
       expect(item.href, item.id).toBe(`/library/x/${slug}`);
     }
-    // A slug listed as joining from elsewhere that is already here belongs in features/ only.
-    for (const slug of Object.keys(JOINED_ELSEWHERE)) expect(existsSync(`features/${slug}`), slug).toBe(false);
+    // Each listed slug is a menu feature and names the bundle that brings it. Once that bundle has joined (the launch
+    // build), its feature is whole here, never a stray folder.
+    for (const [slug, bundle] of Object.entries(JOINED_ELSEWHERE)) {
+      expect(ALL_MENU_ITEMS.map(i => i.feature), slug).toContain(slug);
+      expect(bundle, slug).toMatch(/^[\w.-]+\/[\w.-]+/);
+      if (existsSync(`features/${slug}`)) expect(here(slug), `${slug}: joined without a manifest for it`).toBe(true);
+    }
     expect(ALL_MENU_ITEMS.map(i => i.feature)).not.toContain("clean-up-public");
   });
 
@@ -213,5 +254,79 @@ describe("reading the household for the menu", () => {
     const { retryDelay, RETRIES } = await import("../../components/member/MemberMenu");
     const waits = Array.from({ length: RETRIES + 3 }, (_, tries) => retryDelay(tries));
     expect(waits).toEqual([500, 1000, 2000, 4000, 8000, null, null, null]);
+  });
+});
+
+describe("a menu pick for a part of this page (focusTarget)", () => {
+  // A minimal stand-in for the page: no browser DOM in these tests.
+  class El {
+    tag: string; parentElement: El | null; attrs: Record<string, string> = {}; focused = false; scrolled = false; open = false;
+    constructor(tag: string, parent: El | null = null) { this.tag = tag; this.parentElement = parent; }
+    closest(sel: string): El | null { for (let at: El | null = this; at; at = at.parentElement) if (at.tag === sel) return at; return null; }
+    matches(sel: string) { return sel.split(", ").includes(this.tag) || this.tag in this.attrs; }
+    setAttribute(name: string, value: string) { this.attrs[name] = value; }
+    querySelector() { return null; }
+    focus() { this.focused = true; }
+    scrollIntoView() { this.scrolled = true; }
+  }
+  class Details extends El {}
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("opens the Routines fold around #routines before it focuses the heading", () => {
+    const fold = new Details("details");
+    const heading = new El("h2", new El("div", fold));
+    vi.stubGlobal("HTMLDetailsElement", Details);
+    vi.stubGlobal("window", { location: { href: "https://fictional.test/library/household" } });
+    vi.stubGlobal("document", { getElementById: (id: string) => id === "routines" ? heading : null, querySelector: () => null });
+    focusTarget("/library/household#routines");
+    expect(fold.open).toBe(true);
+    expect(heading.focused).toBe(true);
+    expect(heading.attrs.tabindex).toBe("-1");
+  });
+
+  it("closes the carer brief first, then shows the part of the page the link names", () => {
+    vi.useFakeTimers();
+    try {
+      // While the brief is open the rest of the page is hidden: #keep-a-copy can't be shown or focused.
+      let briefOpen = true;
+      const copy = new Details("details");
+      const summary = new El("summary", copy);
+      copy.querySelector = () => summary as never;
+      const page = new EventTarget();
+      const asked: string[] = [];
+      page.addEventListener("keepwise:solo-leave", (event) => {
+        asked.push((event as CustomEvent<string>).detail);
+        briefOpen = false;
+        event.preventDefault();
+      });
+      vi.stubGlobal("HTMLDetailsElement", Details);
+      vi.stubGlobal("window", Object.assign(page, { location: { href: "https://fictional.test/library/household" }, setTimeout }));
+      vi.stubGlobal("document", { getElementById: (id: string) => id === "keep-a-copy" && !briefOpen ? copy : null, querySelector: () => null });
+      focusTarget("/library/household#keep-a-copy");
+      expect(asked).toEqual(["keep-a-copy"]);
+      expect(briefOpen).toBe(false);
+      vi.advanceTimersByTime(60);
+      expect(copy.open).toBe(true);
+      expect(summary.focused).toBe(true);
+    } finally { vi.useRealTimers(); }
+  });
+
+  it("listens on the household page: a menu link closes the brief, and Our rules on paper opens it", () => {
+    const source = readFileSync("components/household/MapHome.tsx", "utf8");
+    expect(source).toContain("window.addEventListener(SOLO_LEAVE, leave)");
+    expect(source).toMatch(/id === "carer-brief" && carer && children\.length > 0/);
+  });
+});
+
+describe("the Dashboard menu button before the page's scripts start", () => {
+  it("opens and closes the panel with the browser's own button commands, with nothing visible added", () => {
+    const html = renderToStaticMarkup(<MemberMenu menu={memberMenu(everything)} baseSchema={getMemberSchema()} />);
+    const opener = html.match(/<button[^>]*aria-controls="member-menu-panel"[^>]*>/)?.[0] ?? "";
+    expect(opener).toContain('command="show-modal"');
+    expect(opener).toContain('commandfor="member-menu-panel"');
+    const close = html.match(/<button[^>]*aria-label="Close the menu"[^>]*>/)?.[0] ?? "";
+    expect(close).toContain('command="close"');
+    expect(close).toContain('commandfor="member-menu-panel"');
+    expect(html).toContain('<dialog id="member-menu-panel"');
   });
 });

@@ -42,6 +42,10 @@ export function AgreementLines() {
   return <div>{agreement.tasks.map(task => <p className={styles.line} key={task.id}>{task.title}</p>)}</div>;
 }
 
+/**
+ * The bridge from the free first-phone plan into the household. It shows only this adult's own choices: the sample
+ * from the member example page ("Partner checked Downtime on 1 December") read as their own record here, so it went.
+ */
 export function FirstPhoneStart({ schema, today, onDone }: {
   schema: MemberSchema; today: string; onDone: (map: HouseholdMap) => void;
 }) {
@@ -76,10 +80,6 @@ export function FirstPhoneStart({ schema, today, onDone }: {
           </details>
         </> : <p>Want to include your agreement? <a href="/library/first-phone">Finish the walkthrough</a> first.</p>}
         <p>Apps, print-only changes and completed device checks won’t be copied. You can also start from scratch below.</p>
-      </div>
-      <div>
-        <h3 className={styles.h3}>Fictional member example</h3>
-        <p>Partner checked the bedtime schedule on 1 December. The phone charges in the kitchen from 20:30 on school nights.</p>
       </div>
     </div>
     <button type="button" className={`button button-primary ${styles.button}`} onClick={() => onDone(mapFromPhone(start, today))}>

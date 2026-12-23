@@ -1,7 +1,7 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
-import { findIt, MAX_QUERY_CHARS, type SearchEntry } from "../../features/library-search/search";
-import { SEARCH_WORDS } from "../../features/library-search/ui/search";
+import { MAX_QUERY_CHARS, searchOutcome, type SearchEntry } from "../../features/library-search/search";
+import { SEARCH_WORDS, searchStatus } from "../../features/library-search/ui/search";
 import styles from "./glance.module.css";
 
 /** The row's words (CLM-3976, owner KW-352/search). The menu's Check item opens the same row. */
@@ -29,8 +29,10 @@ export function FindRow({ entries }: { entries: readonly SearchEntry[] }) {
     window.addEventListener("hashchange", opened);
     return () => window.removeEventListener("hashchange", opened);
   }, []);
-  const results = findIt(query, entries).slice(0, SHOWN);
+  const outcome = searchOutcome(entries, query);
+  const results = outcome.results.slice(0, SHOWN);
   const typed = query.trim().length > 0;
+  const status = <p role="status" className={styles.findStatus}>{searchStatus(typed, results.length, outcome.matched)}</p>;
   return <section id={FIND_ID} className={styles.find} aria-label={FIND_WORDS.label} role="search" tabIndex={-1}>
     {!open ? <button type="button" className={styles.findButton} aria-expanded={false} onClick={start}>
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>
@@ -44,10 +46,12 @@ export function FindRow({ entries }: { entries: readonly SearchEntry[] }) {
             if (event.key === "Escape" && !query) setOpen(false);
           }} />
       </label>
-      <p role="status" className={styles.findStatus}>{typed ? results.length ? `${results.length}${SEARCH_WORDS.shown}` : SEARCH_WORDS.none : SEARCH_WORDS.local}</p>
+      {outcome.matched && status}
       {typed && results.length > 0 && <ul aria-label={SEARCH_WORDS.results} className={styles.findResults}>
         {results.map(({ id, title, href }) => <li key={id}><a href={href}>{title}<span aria-hidden="true"> →</span></a></li>)}
       </ul>}
+      {/* Nothing matched: Find official help first, then the status line. */}
+      {!outcome.matched && status}
     </>}
   </section>;
 }

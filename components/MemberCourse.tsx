@@ -14,13 +14,23 @@ export function lessonFromHash(hash: string, count: number): number | null {
   return lesson >= 1 && lesson <= count ? lesson - 1 : null;
 }
 
-export function MemberCourse({ course, schema, toolHref }: { course: Course; schema: MemberSchema; toolHref: string }) {
-  const [index, setIndex] = useState(0);
+/**
+ * Open a lesson and keep its place in the address (#lesson-3, the form library search already links with), so a
+ * reload opens the same lesson. Replaces the address rather than adding to the history; nothing is stored.
+ */
+export function openLesson(index: number, setIndex: (index: number) => void) {
+  setIndex(index);
+  try { window.history.replaceState(window.history.state, "", `#lesson-${index + 1}`); } catch { /* The place is only lost on reload. */ }
+}
+
+export function MemberCourse({ course, schema, toolHref }: { course: Course; schema: MemberSchema; toolHref: string | null }) {
+  const [index, setLesson] = useState(0);
+  const setIndex = (next: number) => openLesson(next, setLesson);
   const { state, ready, update, message } = useMember(schema);
   useEffect(() => {
     const open = () => {
       const lesson = lessonFromHash(window.location.hash, course.lessons.length);
-      if (lesson !== null) setIndex(lesson);
+      if (lesson !== null) setLesson(lesson);
     };
     open();
     window.addEventListener("hashchange", open);
@@ -29,7 +39,7 @@ export function MemberCourse({ course, schema, toolHref }: { course: Course; sch
   return <MemberCourseView course={course} toolHref={toolHref} index={index} setIndex={setIndex} state={state} ready={ready} update={update} message={message} />;
 }
 export function MemberCourseView({ course, toolHref, index, setIndex, state, ready, update, message }: {
-  course: Course; toolHref: string; index: number; setIndex: (index: number) => void; state: MemberState;
+  course: Course; toolHref: string | null; index: number; setIndex: (index: number) => void; state: MemberState;
   ready: boolean; update: (change: (current: MemberState) => MemberState) => void; message: string;
 }) {
   const lesson = course.lessons[index];
@@ -63,7 +73,7 @@ export function MemberCourseView({ course, toolHref, index, setIndex, state, rea
       </div>
     </article>
     <p role="status">{message}</p>
-    <p><a href={toolHref}>Open the linked tool</a> · <a href="/library/household">Download or restore your choices</a></p>
+    <p>{toolHref && <><a href={toolHref}>Open the linked tool</a> · </>}<a href="/library/household#keep-a-copy">Download or restore your choices</a></p>
     {course.sources.length > 0 && <><h2>Sources</h2><ul>{course.sources.map((source) => <li key={source.url}>
       <a href={source.url} rel="noreferrer">{source.title}</a>, {source.publisher}{source.date && <>, <time dateTime={source.date}>{formatDay(source.date)}</time></>}
     </li>)}</ul></>}

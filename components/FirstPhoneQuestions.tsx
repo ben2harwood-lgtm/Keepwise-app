@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { readAnswers, setAnswers } from "../lib/first-phone/browser";
+import { answersKept, readAnswers, setAnswers } from "../lib/first-phone/browser";
 import React, { useEffect, useReducer, useRef, useState } from "react";
 import { OFFLINE_QUESTIONS } from "./OfflineNote";
 import {
@@ -122,7 +122,7 @@ export function FirstPhoneQuestionsView({
 }: {
   state: QuestionsState;
   onAction: (action: QuestionsAction) => void;
-  onFinish: (choices: FirstPhoneChoices) => void;
+  onFinish: (choices: FirstPhoneChoices, press?: { detail: number }) => void;
   problem?: string | null;
 }) {
   const { step } = state;
@@ -202,7 +202,7 @@ export function FirstPhoneQuestionsView({
             type="button"
             className="button button-primary"
             disabled={!choices}
-            onClick={() => choices && onFinish(choices)}
+            onClick={(event) => choices && onFinish(choices, event)}
           >
             See my plan
           </button>
@@ -217,10 +217,27 @@ export function FirstPhoneQuestionsView({
 export const STORAGE_PROBLEM =
   "This browser could not change saved answers. Check the site data in your browser settings.";
 
+/**
+ * How long after the screen changes a press is ignored. The next question's answers appear where the last ones were,
+ * so the second press of a quick double press would otherwise answer the next question too.
+ */
+export const SETTLE_MS = 500;
+const MOVES: ReadonlySet<QuestionsAction["type"]> = new Set(["age", "child", "parent", "back"]);
+
 export function FirstPhoneQuestions() {
   const [state, dispatch] = useReducer(questionsReducer, initialQuestionsState);
   const router = useRouter();
   const lastStep = useRef(0);
+  // A timer, not the clock: a page clock held still (or set back) must never block answering.
+  const settling = useRef(false);
+  function act(action: QuestionsAction) {
+    if (settling.current) return;
+    if (MOVES.has(action.type)) {
+      settling.current = true;
+      window.setTimeout(() => { settling.current = false; }, SETTLE_MS);
+    }
+    dispatch(action);
+  }
 
   // Start from the answers already kept on this device, if there are any.
   useEffect(() => {
@@ -243,7 +260,10 @@ export function FirstPhoneQuestions() {
 
   function finish(choices: FirstPhoneChoices) {
     try {
-      setAnswers(choices);
+      // Changing kept answers keeps the new ones too: the parent's Keep tick stands until they untick it.
+      let keep = false;
+      try { keep = answersKept(); } catch { /* An unreadable record is not a Keep tick. */ }
+      try { setAnswers(choices, keep); } catch (error) { if (!keep) throw error; setAnswers(choices); }
     } catch {
       // The answers are still available in memory when storage is blocked.
     }
@@ -256,5 +276,8 @@ export function FirstPhoneQuestions() {
     router.push("/plan");
   }
 
-  return <FirstPhoneQuestionsView state={state} onAction={dispatch} onFinish={finish} problem={problem} />;
+  // Only the second press of a double press on the last answer is dropped (it lands on See my plan as the screen
+  // changes). A separate press, however soon, opens the plan.
+  return <FirstPhoneQuestionsView state={state} onAction={act}
+    onFinish={(choices, press) => { if (!(settling.current && (press?.detail ?? 1) > 1)) finish(choices); }} problem={problem} />;
 }

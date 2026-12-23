@@ -73,3 +73,19 @@ export function toolHref(id: string): string {
   const tool = getTools().find((item) => item.id === id);
   return tool && !tool.fields ? existingToolRoutes(tool).at(-1)! : `/library/tools/${id}`;
 }
+
+/**
+ * Courses whose catalogue tool is the Family Agreement Maker, which now opens the first-phone pack, but whose subject is
+ * not the first phone (flow review, 23 Dec). Conversations practises conversations; the others have no tool of their
+ * own here, so their course page leaves the link out. Every other course keeps its catalogue tool.
+ */
+const COURSE_TOOL: Record<string, string | null> = {
+  "privacy-photos-and-digital-footprints": null,
+  "ai-explained-for-parents": null,
+  "ai-companions": null,
+  "conversations-without-the-lecture": "/library/practice",
+};
+/** Where a course's "Open the linked tool" goes, or null for none. */
+export function courseToolHref(course: Course): string | null {
+  return course.id in COURSE_TOOL ? COURSE_TOOL[course.id] : toolHref(course.toolId);
+}

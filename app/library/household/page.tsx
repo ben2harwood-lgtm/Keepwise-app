@@ -23,7 +23,7 @@ export default async function HouseholdPage() {
     <SavedOnPhone copy={offlinePlanCopy()} syncOn={syncOn} />
     <StorageNotice baseSchema={schema} markKept={markPlanKept} restoreHref="#backup" />
     <HouseholdSync baseSchema={schema} enabled={syncOn} />
-    <HouseholdPageBody baseSchema={schema} syncOn={syncOn} syncPaused={syncPaused()} corrections={shouldServe("/trust/corrections", process.env.LAUNCH_ALL)}
-      childCard={childCardShown()} facts={{ apps, pairings, steps }} courses={courses} tools={tools} forgetKept={forgetPlanKept} />
+    <HouseholdPageBody app={{ baseSchema: schema, syncOn, syncPaused: syncPaused(), corrections: shouldServe("/trust/corrections", process.env.LAUNCH_ALL),
+      childCard: childCardShown() }} facts={{ apps, pairings, steps }} courses={courses} tools={tools} forgetKept={forgetPlanKept} />
   </MemberFrame>;
 }

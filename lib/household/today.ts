@@ -13,6 +13,8 @@
 import type { FirstConcern, HouseholdMap, PersonId } from "./state";
 import type { Plan, PlannedAction } from "./plan";
 import { modeOf, nightOf } from "./routine";
+import { checkInState } from "./plan";
+import { DUE_NOW } from "./fold-words";
 
 export type TodayStep = { kind: "times"; minutes: number } | { kind: "action"; action: PlannedAction };
 
@@ -78,3 +80,6 @@ export function todaySteps(map: HouseholdMap, plan: Plan, today: string, times: 
 
 /** The household page id of a plan step's card, for links that open that step. */
 export const stepId = (key: string) => "step-" + key.replace(/[^a-zA-Z0-9-]/g, "-");
+
+/** "Due now." (CLM-3943, group household-page) beside the household page's This week link to the family check-in, once its one date has come; null before it. */
+export const checkInHint = (map: HouseholdMap, today: string): string | null => checkInState(map, today).due ? DUE_NOW : null;

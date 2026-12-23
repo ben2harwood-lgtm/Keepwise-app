@@ -128,6 +128,8 @@ describe("actual local controls and printable outcome", () => {
     const sheet = nodes(tree()).find((node) => node.type === "article")!;
     const result = html(sheet);
     for (const value of ["drawing tutorial", "drawing together", "pause the feed", "put my feed away too", "after breakfast", "2026-12-03", "2026-12-09", "2026-12-10", "Change", "Drop", "kept drawing time", "Not verified", "not checked"]) expect(result).toContain(value);
+    // The fallback cue already says it is not checked: the sheet must not say it twice.
+    expect(result).not.toContain("until verified");
     expect(nodes(sheet).filter((node) => node.type === "li")).toHaveLength(7);
     const print = vi.fn(); vi.stubGlobal("window", { print });
     nodes(tree()).find((node) => node.type === "button")!.props.onClick();

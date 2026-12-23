@@ -50,6 +50,35 @@ describe("family dashboard", () => {
     expect(summary(startMap({ adults: [], children: [], older: [] }, day))).toBe("1 person · 0 devices · 0 to check");
   });
 
+  it("counts only devices a step can check once checkedDevicesOnly is on, with the tiles to match; off, as approved", () => {
+    const page = (map: HouseholdMap, on: boolean) => text(renderToStaticMarkup(<Glance map={map} viewer={null} today={day}
+      design={{ ...DESIGN_CHANGES, checkedDevicesOnly: on }} />));
+    const summary = (map: HouseholdMap, on: boolean) => page(map, on).match(/\d+ people · \d+ devices · \d+ to check/)?.[0];
+    const allDone = (map: HouseholdMap) => allActions(map).reduce((m, a) => markDone(m, a.key, a.v, day), map);
+    // Only an adult relative, with a phone: no step checks an adult's device.
+    const adult = allDone(updatePerson(startMap({ adults: ["partner"], children: [], older: [] }, day), "p2", { devices: ["iphone"] }));
+    expect(page(adult, true)).toMatch(/(\d+) of \1 things done/);
+    expect(summary(adult, true)).toBe("2 people · 1 devices · 0 to check");
+    expect(page(adult, true)).not.toContain("No check recorded");
+    // The adult's phone stays on their tile, by name alone, so the tiles still add up to "1 devices".
+    const tiles = (map: HouseholdMap, on: boolean) => renderToStaticMarkup(<Glance map={map} viewer={null} today={day}
+      design={{ ...DESIGN_CHANGES, checkedDevicesOnly: on }} />).match(/<li[^>]*>.*?<\/li>/g)!.map(text).map(t => t.trim());
+    expect(tiles(adult, true)).toContain("P Partner iPhone");
+    expect(tiles(adult, false)).toContain("P Partner iPhone · No check recorded");
+    // A child's phone still counts until its check is marked done; the adult's phone and computer never do.
+    const both = updatePerson(updatePerson(family(), "p2", { devices: ["android-phone", "windows"] }), "p3", { devices: ["iphone"] });
+    expect(summary(both, true)).toBe("4 people · 3 devices · 1 to check");
+    expect(summary(allDone(both), true)).toBe("4 people · 3 devices · 0 to check");
+    expect(page(allDone(both), true)).not.toContain("No check recorded");
+    expect(page(allDone(both), true)).toMatch(/Partner Android phone Windows computer /);
+    // Off (the approved panel): every device without a step counts, and its tile says No check recorded, as before.
+    expect(DESIGN_CHANGES.checkedDevicesOnly).toBe(false);
+    expect(summary(adult, false)).toBe("2 people · 1 devices · 1 to check");
+    expect(page(adult, false)).toContain("No check recorded");
+    expect(summary(allDone(both), false)).toBe("4 people · 3 devices · 2 to check");
+    expect(text(renderToStaticMarkup(<Glance map={adult} viewer={null} today={day} />))).toContain("1 devices · 1 to check");
+  });
+
   it("says the time as people say it", () => {
     expect(["06:00", "07:15", "12:00", "19:00", "20:30", "21:45", "00:00"].map(spokenTime))
       .toEqual(["6 am", "7.15 am", "12 pm", "7 pm", "8.30 pm", "9.45 pm", "12 am"]);

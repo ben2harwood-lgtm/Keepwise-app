@@ -20,7 +20,7 @@ import { deleteRecords } from "../features/something-happened/browser";
 import { INCIDENT_KEYS } from "../features/something-happened/key";
 import { PairingNote } from "./FirstPhonePlan";
 import { CONVERSATION_STAGES, isTicked, keysFor, recheckFor, tickLine } from "./FirstPhoneWalkthrough";
-import { COPY_ALSO, COPY_HOLDS, COPY_OTHERS, COPY_PARTS } from "../lib/household/fold-words";
+import { COPY_ALSO, COPY_HOLDS, COPY_OTHERS, COPY_PARTS, PRACTICE_NONE, PRACTICE_SAVED, UPDATES_LINK } from "../lib/household/fold-words";
 
 type ClearScope = "all" | "map";
 
@@ -57,6 +57,16 @@ export function alsoIncludes(slices: readonly string[]): string {
   return `The download also includes ${parts.length > 1 ? parts.slice(0, -1).join(", ") + " and " + parts.at(-1) : parts[0]}.`;
 }
 
+/**
+ * The restore preview's first-phone line. A household file holds no Keep tick (lib/first-phone/choices.ts), so restored
+ * answers last only in this tab; CLM-3988 says so once its group (restore-answers) is open. Closed: as before.
+ */
+export function restoredAnswersLine(included: boolean): string {
+  if (!included) return "No first-phone answers in this download.";
+  return approved("restore-answers")
+    ? "First-phone answers included. Restored answers disappear when you reload or close this tab unless you tick “Keep my answers on this device” on your plan."
+    : "First-phone answers included.";
+}
 export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
   schema: MemberSchema; facts: FactSet;
   courses: (Pick<Course, "id" | "title"> & { lessons: { title: string }[] })[]; tools: Pick<Tool, "id" | "title">[];
@@ -199,7 +209,8 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
     {schema.sliceReaders && <button type="button" style={{ ...memberButton, fontSize: "0.875rem", padding: "0.5rem 0.75rem" }}
       className="button button-secondary" aria-haspopup="dialog" disabled={!ready} onClick={() => { setFrom("clear"); askToClear("map"); }}>Clear only the household map</button>}
   </>;
-  const copySection = <section className="no-print" id="backup"><h2>Download and restore</h2>
+  // Unfolded, the section itself answers links to #keep-a-copy (the menu, lessons, practice); folded, its fold does.
+  const copySection = <section id={folded ? undefined : "keep-a-copy"} className="no-print"><span id="backup" /><h2>Download and restore</h2>
       <p>{folded ? COPY_HOLDS : "A download includes first-phone answers, dated set-up ticks, completed lessons, tool choices and fictional branch choices."} Restoring replaces those saved choices in this browser. Keep your download somewhere private. Signing out hides saved choices and tries to clear them from this browser. Files you have downloaded stay on your device. Only this account can restore a new household download here.</p>
       {schema.sliceReaders && <p>{slices.length > 0
         ? folded ? alsoIncludes(slices) : `The download also includes saved choices for ${slices.map((slug) => slug.replace(/-/g, " ")).join(", ")}.`
@@ -265,7 +276,7 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
       </label>
       {pendingBackup && <div>
         <h3>Preview household download</h3>
-        <p>{pendingBackup.choices ? "First-phone answers included." : "No first-phone answers in this download."}</p>
+        <p>{restoredAnswersLine(!!pendingBackup.choices)}</p>
         <p>{Object.keys(pendingBackup.member.lessons).length} lesson records, {Object.keys(pendingBackup.member.tools).length} saved sheets and {stepCount(pendingBackup.progress)} step records.</p>
         <p>{pendingSlices.length > 0 ? `This download includes choices for ${pendingSlices.map((slug) => slug.replace(/-/g, " ")).join(", ")}.` : "No choices from additional tools."}</p>
         <p>Restoring replaces this browser’s household choices and progress.</p>
@@ -317,8 +328,10 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
     <section><h2>Saved sheets and practice</h2>
       <p>Continue a sheet or explore another fictional opening. There are no grades.</p>
       <ul>{tools.filter((tool) => backup.member.tools[tool.id]).map((tool) => <li key={tool.id}><a href={`/library/tools/${tool.id}`}>{tool.title}</a></li>)}</ul>
-      <p>{Object.keys(backup.member.practice).length ? "Fictional openings are saved for your next visit." : "No fictional openings chosen yet."} <Link href="/library/practice" prefetch={false}>Open practice</Link></p>
-      <p><Link prefetch={false} href="/library/whats-changing">Match source consultations to your saved first-phone choices</Link></p>
+      {/* Plain words wait for Ben with the folded layout (group household-page); closed, the earlier words stay. */}
+      <p>{Object.keys(backup.member.practice).length ? folded ? PRACTICE_SAVED : "Fictional openings are saved for your next visit."
+        : folded ? PRACTICE_NONE : "No fictional openings chosen yet."} <Link href="/library/practice" prefetch={false}>Open practice</Link></p>
+      <p><Link prefetch={false} href="/library/whats-changing">{folded ? UPDATES_LINK : "Match source consultations to your saved first-phone choices"}</Link></p>
     </section>
     {folded ? <>
       <Fold id="keep-a-copy" title="Keep a copy of your saved plan" hint="Download it, or bring it to a new phone or browser.">{copySection}</Fold>

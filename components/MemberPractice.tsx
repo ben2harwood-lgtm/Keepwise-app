@@ -25,6 +25,6 @@ export function MemberPracticeView({ conversation, selected, ready = true, messa
       <h3>A possible next line</h3><p>{branch.followUp}</p><h3>Try next</h3><p>{conversation.nextStep}</p></section>}
     <p role="status">{message}</p>
     <p>Prepared 12 November 2026.</p>
-    <p><a href="/library/practice">Choose another situation</a> · <a href="/library/household">Download or restore your choices</a></p>
+    <p><a href="/library/practice">Choose another situation</a> · <a href="/library/household#keep-a-copy">Download or restore your choices</a></p>
   </>;
 }

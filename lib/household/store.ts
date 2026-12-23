@@ -6,7 +6,7 @@
 import { EMPTY, PROGRAMMES_SLICE, readProgrammes, withoutPerson } from "../programmes/state";
 import type { MemberSliceValue } from "../member/types";
 import { allActions } from "./plan";
-import { MARKS_SLICE, SLICE, prune, readHouseholdMap, splitHousehold, type HouseholdMap } from "./state";
+import { MARKS_SLICE, SLICE, checkSubject, prune, readHouseholdMap, readLogEntry, readMark, splitHousehold, writeLog, type HouseholdMap } from "./state";
 
 type Slices = Record<string, Exclude<MemberSliceValue, null>>;
 
@@ -24,13 +24,52 @@ export function storeHousehold(current: Slices, next: HouseholdMap | null): Slic
     const runs = gone.reduce(withoutPerson, readProgrammes(slices[PROGRAMMES_SLICE]) ?? EMPTY);
     if (runs.runs.length) slices[PROGRAMMES_SLICE] = runs; else delete slices[PROGRAMMES_SLICE];
   }
-  const live = new Set(allActions(next).map(({ key }) => key));
-  // Preserve existing provider marks while the new guidance is held.
-  for (const person of next.people) {
-    if (person.role !== "child" && person.account !== "none" && person.account !== "unsure") live.add(`twostep:${person.id}`);
-  }
-  const [map, marks] = splitHousehold(prune(next, live));
+  const [map, marks] = splitHousehold(prune(next, liveKeys(next)));
   slices[SLICE] = map;
   if (Object.keys(marks.marks).length) slices[MARKS_SLICE] = marks; else delete slices[MARKS_SLICE];
   return slices;
+}
+
+/** The action keys whose marks are kept when the map is stored. */
+function liveKeys(map: HouseholdMap): Set<string> {
+  const live = new Set(allActions(map).map(({ key }) => key));
+  // Preserve existing provider marks while the new guidance is held.
+  for (const person of map.people) {
+    if (person.role !== "child" && person.account !== "none" && person.account !== "unsure") live.add(`twostep:${person.id}`);
+  }
+  return live;
+}
+
+/**
+ * One edit of a person, taken as a whole: a mark that an earlier change in the same edit dropped (an app or device
+ * switched off, so its action left the plan) comes back once the item is switched on again and what the action is
+ * about is the same as when the edit began. `start` is the map when the edit began, `current` the map now and `next`
+ * the change about to be saved. A mark the adult changed themselves (Undo, a new owner) is never brought back, even
+ * once its item has been switched off and on again later in the same edit: the record (map.log) shows the change, since
+ * switching an item off leaves the record alone.
+ */
+export function keepEditMarks(start: HouseholdMap, current: HouseholdMap, next: HouseholdMap): HouseholdMap {
+  let marks: HouseholdMap["marks"] | null = null;
+  let liveNow: Set<string> | null = null, liveNext: Set<string> | null = null;
+  const before = new Set(start.log ?? []);
+  const now = new Set(current.log ?? []);
+  const changedByAdult = (key: string, value: unknown) => {
+    const day = readMark(value)?.done?.day;
+    const tick = day && writeLog({ day, what: "done", key });
+    if (tick && before.has(tick) && !now.has(tick)) return true; // undone
+    return [...now].some((entry) => !before.has(entry) && readLogEntry(entry)?.key === key); // a new owner, set aside
+  };
+  for (const [key, value] of Object.entries(start.marks)) {
+    if (next.marks[key] === value || next.marks[key] !== current.marks[key]) continue;
+    if (changedByAdult(key, value)) continue;
+    const subject = checkSubject(start, key);
+    if (subject !== checkSubject(next, key)) continue;
+    liveNext ??= liveKeys(next);
+    if (!liveNext.has(key)) continue;
+    liveNow ??= liveKeys(current);
+    if (liveNow.has(key) && subject === checkSubject(current, key)) continue;
+    marks ??= { ...next.marks };
+    marks[key] = value;
+  }
+  return marks ? { ...next, marks } : next;
 }

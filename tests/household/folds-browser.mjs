@@ -75,7 +75,7 @@ const seedMap = (kind: string) => {
       window.seedHousehold = (kind) => { const r = seedMap(kind); if (kind !== "new") setAnswers({ ageBand: "11-12", childPhone: "iphone", parentPhone: "android", apps: [] }, true); return r; };
       const baseSchema = { lessonKeys: [], tools: [], practice: [], phoneStepKeys: keysFor({ steps: Object.values(steps).flat() }) };
       createRoot(document.querySelector("#body")).render(<BrowserGate checkAction={window.testSession}>
-        <HouseholdPageBody baseSchema={baseSchema} syncOn={false} syncPaused={false} corrections={false} childCard
+        <HouseholdPageBody app={{ baseSchema, corrections: false, childCard: true }}
           recheck={{ changed: [], email: null }} facts={{ apps, pairings, steps }} courses={[]} tools={[]} />
       </BrowserGate>);
     ` },

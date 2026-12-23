@@ -171,6 +171,9 @@ try {
     // Add everyone else afterwards. The full catalogues remain available in the editor.
     await button("Add an adult").click();
     await button("Done editing").click();
+    // Just after a person is added, the add buttons ignore presses for a moment (a double press adds one person).
+    const addSettle = () => page.waitForTimeout(700);
+    await addSettle();
     // A second child starts a separate plan from a short form (devices and apps); AI tools come from the editor.
     await button("Add a child").click();
     const form = page.getByRole("group", { name: "Start a separate plan for this child" });
@@ -178,6 +181,7 @@ try {
     await form.getByRole("button", { name: "iPhone", exact: true }).click();
     await form.getByRole("button", { name: "Roblox", exact: true }).click();
     await form.getByText("Add this child").click();
+    await addSettle();
     await button("Edit Child 2").click();
     await chip("AI tools", "ChatGPT").click();
     await button("Done editing").click();
@@ -300,6 +304,7 @@ try {
         await childCard.getByLabel("Someone different").check();
       } else await mapRegion.getByRole("button", { name: "Add a child" }).click();
       const childForm = page.getByRole("group", { name: "Start a separate plan for this child" });
+      // AI tools come from the editor while the design switch addChildAiTools is off (lib/household/design-changes.ts).
       assert.equal(await childForm.getByRole("group", { name: "AI tools" }).count(), 0);
       assert.ok(await childForm.getByText("Add this child").isDisabled());
       await childForm.getByLabel("Age band").selectOption("13-14");
@@ -560,7 +565,8 @@ try {
     // Enter the free tool, then open the member screens with the same browser record.
     await page.clock.setFixedTime(new Date("2026-12-01T12:00:00Z"));
     await page.goto(origin + "/start");
-    for (const answer of ["11 to 12", "iPhone", "Android", "Roblox", "See my plan"]) await button(answer).click();
+    // Each answer waits out the moment a new question ignores presses (components/FirstPhoneQuestions.tsx SETTLE_MS).
+    for (const answer of ["11 to 12", "iPhone", "Android", "Roblox", "See my plan"]) { await button(answer).click(); await page.waitForTimeout(600); }
     assert.equal(page.url(), origin + "/plan");
     await page.locator("[data-plan]").getByText(/You use an Android phone/).waitFor();
     const keep = page.getByRole("checkbox", { name: /^Keep my answers on this device/ });
@@ -569,7 +575,7 @@ try {
     await page.goto(origin + "/");
     const preview = page.getByRole("region", { name: "Start with your free first-phone plan" });
     await preview.getByText(/Child aged 11 to 12 · iPhone · Your phone: Android phone/).waitFor();
-    await preview.getByText("Fictional member example").waitFor();
+    assert.equal(await preview.getByText("Fictional member example").count(), 0, "no sample household in the bridge");
     await button("Add these choices to my plan").waitFor();
     assert.equal(await readSlices(), null, "preview alone does not create a map");
     await shot("6-preview");

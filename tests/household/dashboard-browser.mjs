@@ -224,7 +224,9 @@ try {
       };
     };
   }));
-  await page.getByText("Open Household to finish setting up sharing").waitFor();
+  // Sharing is held off in this build (lib/sync/held.ts), so the dashboard never mentions it, even for a profile left mid-way.
+  await page.getByRole("link", {name:"Open your household", exact:true}).waitFor();
+  assert.equal(await page.getByText("Open Household to finish setting up sharing").count(),0);
   assert.equal(await page.locator("main h3").count(),0);
   await page.goto(household + "#routines");
   await page.getByLabel("I am", {exact:true}).selectOption("p2");

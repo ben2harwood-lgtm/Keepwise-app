@@ -10,6 +10,21 @@
  * - timesStepCounts: count "Agree tonight's phone time" (group times-step) in This week's "X of Y things done", so
  *   agreeing it moves the count (the launch review: the step goes but the count stays at 0). The approved count is the
  *   plan's own steps; the phone-time step is not one of them, so this changes the approved panel and waits for Ben.
+ * - eveningBesideTimes: with the menu group open, move the two calmer-evening links into "Our phone times" (dropping
+ *   the "Make room for a calmer evening" panel and its sentence) and drop the list of links at the foot of Today, which
+ *   the menu holds (the menu review). Off: opening the menu leaves both panels exactly as approved on 20 December.
+ * - holidayStartsFromTerm: on switching to Holidays with no holiday time stored, store the school-night time as the
+ *   holiday time (the family can change it), so Today shows a time straight away instead of "Agree tonight's phone
+ *   time" to a family that has already agreed one. Off: the holiday time stays unset until the family chooses it.
+ * - checkedDevicesOnly: Your household's "N to check" counts only devices a plan step checks, and the person tiles list
+ *   devices no step covers (an adult's phone, a computer) by name alone, without "No check recorded", together. Off: an adult's phone
+ *   counts as one to check for ever, as approved (the launch review: "1 to check" after every step is done).
+ * - answeredCounts: a map question answered (who someone checks with, their main account, how they get back in) counts
+ *   as done in This week's "X of Y things done", so answering moves the count from 0 of 8 to 1 of 8. Off: as approved,
+ *   the question leaves the plan once answered, so the count goes from 0 of 8 to 0 of 7.
+ * - addChildAiTools: the add-a-child form asks for AI tools too, with the editor's own AI tools control. Off: AI tools
+ *   are set under Edit once the child is added, as approved.
  */
-export const DESIGN_CHANGES = { ageUpDueOnly: false, phoneTimesNeedChildren: false, timesStepCounts: false } as const;
+export const DESIGN_CHANGES = { ageUpDueOnly: false, phoneTimesNeedChildren: false, timesStepCounts: false, eveningBesideTimes: false, holidayStartsFromTerm: false,
+  checkedDevicesOnly: false, answeredCounts: false, addChildAiTools: false } as const;
 export type DesignChanges = { readonly [K in keyof typeof DESIGN_CHANGES]: boolean };

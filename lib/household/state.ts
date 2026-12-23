@@ -12,6 +12,7 @@ import {
   CONSOLES, PHONES, ACCOUNTS, type Homes, SCHOOL_AI, SCHOOL_DEVICE_HOME, SPEND_RULES, AGE_BANDS, AI_TOOLS, APPS, AWAY_TIMES, CHARGE_PLACES, DEVICES, FREE_PLACES, MAX_TRUSTED, MODES, MORNING_TIMES, RELATIONS, RELATIONS_FOR, ROLES, SHARED, TRUSTED_OUTSIDE, isMobile, keys,
   type AccountId, type SchoolAi, type SchoolDeviceHome, type SpendRule, type AwayTime, type FreePlace, type Mode, type MorningTime, type TrustedOutside, type AgeBand, type AiToolId, type AppKey, type DeviceId, type Mobile, type NewPhone, type Relation, type Role, type SharedId,
 } from "./catalogue";
+import { DESIGN_CHANGES, type DesignChanges } from "./design-changes";
 
 export const SLICE = "household-map";
 export const MAX_PEOPLE = 8;
@@ -265,7 +266,7 @@ export function readLogEntry(value: unknown): LogEntry | null {
   if ((what === "own") !== (match[4] !== undefined)) return null;
   return { day: match[1], what, key: match[3], ...(match[4] ? { person: match[4] as PersonId } : {}) };
 }
-const writeLog = ({ day, what, key, person }: LogEntry) => `${day} ${what} ${key}${person ? ` ${person}` : ""}`;
+export const writeLog = ({ day, what, key, person }: LogEntry) => `${day} ${what} ${key}${person ? ` ${person}` : ""}`;
 
 /** The slice reader for "household-marks". Keys follow the fixed action grammar; values the mark grammar. */
 export function readHouseholdMarks(value: unknown): StoredMarks | null {
@@ -494,9 +495,14 @@ export function setFamilyTime<K extends keyof NonNullable<StoredMap["times"]>>(
 }
 
 /** Switch the household between term time, holidays and exams. Term time is stored as no mode at all. */
-export function setMode(map: HouseholdMap, mode: Mode): HouseholdMap {
+export function setMode(map: HouseholdMap, mode: Mode, design: DesignChanges = DESIGN_CHANGES): HouseholdMap {
   const { mode: _old, ...rest } = map;
-  return reopenChanged(map, mode === "term" ? rest : { ...rest, mode });
+  const next: HouseholdMap = mode === "term" ? rest : { ...rest, mode };
+  // Only on the switch itself, so a holiday time the family has cleared is not put back by pressing Holidays again.
+  const school = map.times?.school;
+  if (design.holidayStartsFromTerm && mode === "holiday" && map.mode !== "holiday" && !map.times?.holiday
+    && school && school !== "not-decided") next.times = { ...map.times, holiday: school };
+  return reopenChanged(map, next);
 }
 
 /** Add or remove a phone-free place. An empty list is removed, never stored. */

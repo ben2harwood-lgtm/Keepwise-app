@@ -2,11 +2,13 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { parseCapabilityManifest } from "../../../contracts/capability";
-import { buildSearchIndex, loadSearchIndex, menuPages, OPEN_TOOLS } from "../../../features/library-search/index-source";
+import { buildSearchIndex, loadSearchIndex, menuPages, OPEN_TOOLS, PAGES, SEARCH_GUIDES } from "../../../features/library-search/index-source";
 import { manifest } from "../../../features/library-search/manifest";
-import { EMERGENCY, findIt, MAX_QUERY_CHARS, searchLibrary, SOMETHING_HAPPENED, type SearchEntry } from "../../../features/library-search/search";
+import { EMERGENCY, findIt, MAX_QUERY_CHARS, searchLibrary, searchOutcome, SOMETHING_HAPPENED, type SearchEntry } from "../../../features/library-search/search";
 import { SearchView } from "../../../features/library-search/ui/search";
 import { isLaunchPath } from "../../../lib/launch";
+import { claims } from "../../../content/claims/register.json";
+import { dashboardApprovals } from "../../../lib/household/approval.mjs";
 
 const release = parseCapabilityManifest({
   ...manifest, id: "KW017", slug: "public-tool", title: "Public tool",
@@ -41,8 +43,9 @@ describe("released local library index", () => {
     // Only the /library/tools pages that stay open are listed (OPEN_TOOLS): a tool not on that list is left out.
     expect(buildSearchIndex({ manifest: [], guides: [], courses: [], tools }, () => true)).toEqual([]);
     const result = buildSearchIndex({ manifest: records, guides, courses, tools }, (path) => !path.endsWith("/closed"), new Set(["legacy-tool", "link-only", "withdrawn-tool"]));
-    expect(result.map(({ title }) => title)).toEqual(["Visible guide", "Live lesson", "Legacy tool", "Public tool"]);
-    expect(result[1]).toMatchObject({ kind: "lesson", context: "Public course", href: "/library/courses/public-course#lesson-1" });
+    // A course is one result at course level; its live lessons' titles are matched, never listed one by one.
+    expect(result.map(({ title }) => title)).toEqual(["Visible guide", "Public course", "Legacy tool", "Public tool"]);
+    expect(result[1]).toMatchObject({ kind: "lesson", href: "/library/courses/public-course", terms: ["Released course", "Live lesson"] });
     expect(JSON.stringify(result)).not.toMatch(/full body|withdrawn|held|draft|closed/i);
   });
 
@@ -51,9 +54,9 @@ describe("released local library index", () => {
     expect(result.length).toBeGreaterThan(0);
     expect(new Set(result.map(({ kind }) => kind))).toEqual(new Set(["guide", "lesson", "tool"]));
     expect(result.every(({ href }) => isLaunchPath(href.split("#", 1)[0]))).toBe(true);
-    // A lesson result opens that lesson, not the start of its course.
+    // Courses are listed at course level (PLAN.md: the 15 parent courses are kept), never lesson by lesson.
     const lessons = result.filter(({ kind }) => kind === "lesson");
-    expect(lessons.every(({ href }) => /^\/library\/courses\/[a-z\d-]+#lesson-[1-9]\d*$/.test(href))).toBe(true);
+    expect(lessons.every(({ href }) => /^\/library\/courses\/[a-z\d-]+$/.test(href))).toBe(true);
     expect(JSON.stringify(result)).not.toMatch(/recognising-pressure-and-manipulation|Name the behaviour|\/library\/x\//i);
     expect(searchLibrary(result, "Apple Screen Time", "guide")[0]?.href).toBe("/library/platforms/apple-screen-time");
   });
@@ -170,7 +173,6 @@ describe("the placement plan's search phrases, on the real index", () => {
 
   it.each([
     ["how do I stop him buying things", "/library/tools/gaming-spending"],
-    ["my child saw porn", "/library/platforms/broadband-router"],
     ["wifi off at night", "/library/household#routines"],
     ["he wont get off his phone", "/library/household#routines"],
     ["nightmares scary video", "/library/practice"],
@@ -181,6 +183,14 @@ describe("the placement plan's search phrases, on the real index", () => {
     ["our rules on paper", "/library/tools/caregiver-sheet"],
     ["practise a conversation", "/library/practice"],
   ])("finds %s first", (query, href) => expect(links(query)[0]).toBe(href));
+
+  // Seventh review (23 Dec): "saw" and "porn" are not how-to words, so a child seeing porn leads with official help, and the
+  // router guide still follows it.
+  it("leads my child saw porn with official help, the router guide after it", () => {
+    const found = links("my child saw porn");
+    expect(found[0]).toBe("/emergency");
+    expect(found).toContain("/library/platforms/broadband-router");
+  });
 
   it("finds a YouTube guide for youtube kids", () => expect(links("youtube kids")[0]).toMatch(/^\/(library\/platforms|guides)\/youtube/));
 });
@@ -221,8 +231,9 @@ describe("the child-picture draft's search words", () => {
     expect(links("scam").slice(0, 2)).toEqual(["/first-hour", "/emergency"]);
   });
 
-  it("still shows the photo guides for photo alone", () => {
-    expect(links("photo")).toContain("/guides/what-a-photo-gives-away");
+  it("opens Find official help first for photo alone, and lists no free guide the plan leaves out", () => {
+    expect(links("photo")[0]).toBe("/emergency");
+    expect(links("photo")).not.toContain("/guides/what-a-photo-gives-away");
   });
 
   it.each(["husband hits me", "my partner is scaring me", "he hits me", "my boyfriend hurts me",
@@ -260,17 +271,18 @@ describe("the child-picture draft's search words", () => {
   });
 
   it("reads a typo and a whole sentence", () => {
-    expect(links("roblx")).toContain("/guides/roblox-chat-and-spending");
+    expect(links("roblx")).toContain("/library/platforms/roblox");
     expect(links("is roblx ok for my child to chat on")[0]).toMatch(/roblox/);
     expect(links("How do I stop my son playing games at bedtime?")).toContain("/library/household#routines");
-    expect(links("qr code")[0]).toBe("/guides/parcel-texts");
-    expect(links("bedtime")).toContain("/guides/screen-time-agreement");
+    // Check it first (links and QR codes) opens later, and the parcel-texts guide isn't in search: nothing about QR codes.
+    expect(links("qr code")).not.toContain("/guides/parcel-texts");
+    expect(links("bedtime")[0]).toBe("/library/household#routines");
   });
 });
 
 describe("only what's open on 3 January", () => {
   const ALLOWED = [/^\/emergency$/, /^\/first-hour$/, /^\/code-word$/, /^\/library\/practice$/, /^\/guides\/[a-z\d-]+$/,
-    /^\/library\/platforms\/[a-z\d-]+$/, /^\/library\/courses\/[a-z\d-]+#lesson-\d+$/,
+    /^\/library\/platforms\/[a-z\d-]+$/, /^\/library\/courses\/[a-z\d-]+$/,
     // The member menu's open launch features (menuPages): parts of the household page and the open list pages.
     /^\/library\/household#(routines|carer-brief|keep-a-copy|check-in)$/, /^\/library\/(whats-changing|courses|programmes|platforms)$/,
     // The pages kept from before (PLAN.md, "Older pages that already work"), without the screen routine (Phone times does its job).
@@ -323,6 +335,25 @@ describe("findIt, for the dashboard", () => {
     const markup = renderToStaticMarkup(<SearchView entries={index} query="zzqxv" kind={undefined}
       onQuery={() => {}} onKind={() => {}} />);
     expect(markup).toContain('<a href="/emergency">Find official help</a>');
+  });
+
+  it("says nothing matched, above Find official help, once the search group is open; the count stays while it's closed", () => {
+    const view = (query: string) => renderToStaticMarkup(<SearchView entries={index} query={query} kind={undefined} onQuery={() => {}} onKind={() => {}} />);
+    const status = (markup: string) => markup.match(/<p role="status"[^>]*>([^<]*)<\/p>/)?.[1];
+    expect(searchOutcome(index, "zzqxv")).toEqual({ results: [EMERGENCY], matched: false });
+    expect(searchOutcome(index, "the zzqxv").matched).toBe(false);
+    // A person and nothing else that matches is the safety net (23 Dec): Find official help, and a match.
+    expect(searchOutcome(index, "my daughter")).toEqual({ results: [EMERGENCY], matched: true });
+    // A help word, or abuse at home, is a match: Find official help is the answer, not a fallback.
+    expect(searchOutcome(index, "blackmail").matched).toBe(true);
+    expect(searchOutcome(index, "husband hits me")).toEqual({ results: [EMERGENCY], matched: true });
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,child");
+    expect(status(view("zzqxv"))).toBe("1 shown");
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,child,menu,search");
+    expect(status(view("zzqxv"))).toBe(claims.find((c) => c.id === "CLM-3983")!.wording);
+    expect(view("zzqxv")).toContain('<a href="/emergency">Find official help</a>');
+    expect(status(view("blackmail"))).toMatch(/^\d+ shown$/);
+    vi.unstubAllEnvs();
   });
 });
 
@@ -378,6 +409,15 @@ describe("the design review's search phrases (22 Dec)", () => {
   it.each(["eat", "eating", "food", "starving", "anorexia", "bulimia", "won't eat", "my daughter won't eat", "he wont eat anything"])(
     "shows Find official help alone for %s, never a screen routine", (query) => expect(hrefs(query)).toEqual(["/emergency"]));
 
+  // Launch review: everyday phrases no longer trip the eating and abuse-at-home rules.
+  it.each(["food delivery app", "she's scared of the dark", "he's afraid of spiders", "what to eat for tea app", "she is scared of the dark"])(
+    "reads %s as everyday words, not Find official help alone", (query) => {
+      expect(hrefs(query)).not.toEqual(["/emergency"]);
+      expect(hrefs(query).some((href) => href !== "/emergency")).toBe(true);
+    });
+  it.each(["my son is scared of his dad", "she is scaring me", "he frightens us", "scared at home"])(
+    "still shows Find official help alone for %s", (query) => expect(hrefs(query)).toEqual(["/emergency"]));
+
   it.each(["first phone", "where do i start"])("leads %s with the first-phone pages, never a closed tool", (query) => {
     const found = hrefs(query);
     expect(found.slice(0, 2).sort()).toEqual(["/library/first-phone", "/plan"]);
@@ -391,11 +431,12 @@ describe("the design review's search phrases (22 Dec)", () => {
       expect(hrefs(query).join(" "), query).not.toMatch(/\/library\/tools\/(screen-routine|household-plan|setup-navigator|family-agreement)/);
   });
 
-  it("puts Our rules on paper above the old two-home sheet for carer and babysitter once w3-carer is open", () => {
+  it("finds Our rules on paper alone for carer and babysitter once w3-carer is open, and the old sheet before then", () => {
     for (const query of ["carer", "babysitter"]) {
       expect(hrefs(query)[0]).toBe("/library/tools/caregiver-sheet");
       expect(hrefs(query)).not.toContain("/library/household#carer-brief");
-      expect(hrefs(query, ",w3-carer").slice(0, 2), query).toEqual(["/library/household#carer-brief", "/library/tools/caregiver-sheet"]);
+      // The old sheet is kept on 3 January (PLAN.md, for a second home) but no longer comes second for carer words.
+      expect(hrefs(query, ",w3-carer"), query).toEqual(["/library/household#carer-brief"]);
     }
     // The old sheet still answers a second home.
     expect(hrefs("two homes", ",w3-carer")[0]).toBe("/library/tools/caregiver-sheet");
@@ -434,5 +475,78 @@ describe("the design review's search phrases (22 Dec)", () => {
     // Without a release, the household page isn't served, so none of its parts is listed.
     vi.stubEnv("KEEPWISE_RELEASE", "");
     expect(loadSearchIndex([manifest]).map(({ href }) => href).filter((href) => href.startsWith("/library/household"))).toEqual([]);
+  });
+});
+
+describe("search shows only words its own group, or a group it needs, covers", () => {
+  it("names every page with no record of its own in a search row, and lists menu pages only under menu rows", () => {
+    const rowsOf = (owner: string) => claims.filter((c) => c.owner === owner);
+    const words = (owner: string) => rowsOf(owner).flatMap((c) => [c.wording, ...((c as { fixedParts?: string[] }).fixedParts ?? [])]);
+    // PAGES: approved elsewhere (the dashboard's own tiles) or a row of the search group (CLM-3981), never another
+    // closed group's row alone.
+    const approvedWords = claims.filter((c) => c.status === "approved")
+      .flatMap((c) => [c.wording, ...((c as { fixedParts?: string[] }).fixedParts ?? [])]);
+    for (const { title } of PAGES) expect(approvedWords.includes(title) || words("KW-352/search").includes(title), title).toBe(true);
+    for (const title of ["Your first-phone plan", "First-phone set-up steps", "Step-by-step programmes", "Your emails", "Your account"])
+      expect(words("KW-352/search"), title).toContain(title);
+    // menuPages: the menu's own names, so search needs the menu group open.
+    for (const { title } of menuPages(() => true)) expect(words("KW-352/menu"), title).toContain(title);
+  });
+
+  it("never opens search before the menu, nor while CLM-3981 waits", () => {
+    const signed = claims.map((c) => c.status === "withdrawn" ? c
+      : { ...c, status: "approved", approvedBy: "Ben", approvedOn: "2026-12-11", editor: "fixture", editedOn: "2026-12-10" });
+    const pend = (pred: (c: (typeof claims)[number]) => boolean) => signed.map((c) => pred(c) ? { ...c, status: "pending-ben" } : c);
+    expect(dashboardApprovals(signed, "2026-12-11").split(",")).toEqual(expect.arrayContaining(["menu", "search"]));
+    expect(dashboardApprovals(pend((c) => c.id === "CLM-3981"), "2026-12-11").split(",")).not.toContain("search");
+    const noMenu = dashboardApprovals(pend((c) => c.id === "CLM-3957"), "2026-12-11").split(",");
+    expect(noMenu).not.toContain("menu");
+    expect(noMenu).not.toContain("search");
+    expect(dashboardApprovals().split(",")).not.toContain("search");
+  });
+});
+
+describe("what the search index may hold (dashboard/placement/PLAN.md, 23 Dec)", () => {
+  afterEach(() => vi.unstubAllEnvs());
+  // The launch groups as the preview opens them: every part of the index that any of them adds.
+  const all = () => {
+    vi.stubEnv("KEEPWISE_RELEASE", "r1");
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,child,menu,search,household-page,problem-line,times-step,plurals,w3-carer,w3-due,w3-lesson,notice");
+    return loadSearchIndex([manifest, release]);
+  };
+  /**
+   * Everything search may list: the open launch features (the menu's pages, App guides, Something's happened and the
+   * capabilities once released), the kept pages (practice, the 15 parent courses at course level, programmes, the
+   * first-phone pages, the six kept tools, emails and the account) and the help pages. Free guides: only the ones the
+   * help-word groups and the plan's test phrases need (SEARCH_GUIDES). Never a single lesson.
+   */
+  const MAY_HOLD = [/^\/library\/platforms(\/[a-z\d-]+)?$/, /^\/library\/courses(\/[a-z\d-]+)?$/, /^\/library\/practice$/,
+    /^\/library\/programmes$/, /^\/library\/first-phone$/, /^\/plan$/, /^\/code-word$/, /^\/account$/, /^\/library\/emails$/,
+    /^\/library\/whats-changing$/, /^\/library\/household#(routines|carer-brief|keep-a-copy|check-in)$/,
+    /^\/library\/tools\/(gaming-spending|ai-homework-agreement|independence-review|new-app-decision|first-device-decision|caregiver-sheet)$/,
+    /^\/guides\/(cyberbullying|hacked-account-or-lost-phone|nudify-apps|deepfake-of-your-child|ai-chatbots)$/,
+    /^\/library\/x\/(something-happened|ai-apps-compared|monitoring-apps|clean-up-whats-public)$/];
+
+  it("lists only open launch features, kept pages and help pages", () => {
+    const index = all();
+    for (const { href } of index) expect(MAY_HOLD.some((pattern) => pattern.test(href)), href).toBe(true);
+    expect(index.some(({ href }) => href.includes("#lesson-"))).toBe(false);
+  });
+
+  it("keeps exactly the free guides that help words and the plan's phrases need", () => {
+    const guides = all().filter(({ href }) => href.startsWith("/guides/")).map(({ href }) => href.slice("/guides/".length));
+    expect(new Set(guides)).toEqual(SEARCH_GUIDES);
+    // Each kept guide is opened by a help-word group or a plan phrase.
+    expect(links("cyberbullying")[0]).toBe("/guides/cyberbullying");
+    expect(links("hacked")[0]).toBe("/guides/hacked-account-or-lost-phone");
+    expect(links("nudes")).toContain("/guides/nudify-apps");
+    expect(links("deepfake")).toContain("/guides/deepfake-of-your-child");
+    expect(links("which ai")[0]).toBe("/guides/ai-chatbots");
+  });
+
+  it("lists each parent course once, at course level", () => {
+    const courses = all().filter(({ href }) => /^\/library\/courses\/[a-z\d-]+$/.test(href));
+    expect(courses.length).toBeGreaterThan(10);
+    expect(new Set(courses.map(({ href }) => href)).size).toBe(courses.length);
   });
 });

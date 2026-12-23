@@ -1,5 +1,5 @@
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { ActionState, CompleteButton } from "../../components/household/ActionState";
 import { MapHome } from "../../components/household/MapHome";
 import { RelativeView } from "../../components/household/RelativeView";
@@ -16,6 +16,19 @@ const plan = (map: HouseholdMap, viewer: PersonId | null = null, shared = false)
     <MapHome map={map} today={today} justMade={false} save={() => true} clear={() => {}} />
   </ViewerProvider>
 );
+
+describe("bedtime step with household-wide times (group times)", () => {
+  it("links the unanswered school-night time to Routines, with the row's own words, and stops once the time is set", () => {
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,child");
+    try {
+      const phone = updatePerson(family, "p3", { devices: ["iphone"], charge: "kitchen" });
+      const html = plan(phone).split('id="whole-plan"')[1];
+      expect(html).toContain('<a href="#routines">Phone away on school nights</a> · Not answered yet');
+      const set = plan({ ...phone, times: { ...phone.times, school: "20:30" } } as HouseholdMap).split('id="whole-plan"')[1];
+      expect(set).not.toContain('href="#routines">Phone away on school nights');
+    } finally { vi.unstubAllEnvs(); }
+  });
+});
 
 describe("return state words", () => {
   it("prints the bedtime rule with the current phone's check, even in a closed group", () => {

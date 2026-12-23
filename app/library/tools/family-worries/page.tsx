@@ -34,7 +34,7 @@ export default async function FamilyWorriesPage() {
             : choiceDestination(choice, preview);
           return <details key={choice.label}>
           <summary>{choice.practice && capability?.Screen ? "Adult fictional companion practice" : choice.label}</summary>
-          {choice.action && choice.action.split("\n").map((line) => <p key={line}>{line}</p>)}
+          {(capability?.Screen && choice.withTool || choice.action || "").split("\n").filter(Boolean).map((line) => <p key={line}>{line}</p>)}
           <p><a href={destination.href} rel={destination.href.startsWith("https:") ? "noreferrer" : undefined} referrerPolicy="no-referrer">{destination.next}</a></p>
           {journey.id >= 18 && <p><a href="/emergency">All official-help routes and eligibility context</a></p>}
           {(choice.routeGroup === "device" || choice.routeGroup === "account") && <ul>{Object.values(choice.routeGroup === "device" ? deviceRoutes : accountRoutes).map((route) =>
@@ -49,7 +49,6 @@ export default async function FamilyWorriesPage() {
         </details>;
         })}
         {capability?.Screen && journey.capability && <p><a href={`/library/x/${journey.capability.slug}`}>{journey.capability.label}</a></p>}
-        {journey.capability && !capability?.Screen && <p>The extra practice tool is unavailable here. Use the guide or official-help choice above.</p>}
         {journey.review && <p>{journey.review}</p>}
         <p className="no-print"><a href="#top">Choose another worry</a></p>
       </section>;
