@@ -15,7 +15,7 @@ export const BULLYING_COPIED = {
 /** New wording, not yet read by Ben. */
 export const BULLYING = {
   hurting: "Is your child talking about hurting themselves, or are you worried they might? Do this first.",
-  secret: "Don't promise to keep it secret. If they aren't safe, you may need to tell someone even if they don't want you to.",
+  secret: "Don't promise to keep it secret. If your child may be unsafe, you'll need to tell someone who can help, even if they don't want you to.",
   joined: "If your child has joined in or hit back, stay calm. They still need your help.",
   childline: "Your child can talk to Childline free, any time, on 0800 1111.",
   notThis: "Is it blackmail, an intimate image or video, or an adult who may be harming or grooming a child? Use the emergency signpost instead.",
