@@ -1,7 +1,9 @@
 # Family updates: from a checked change to a notice
 
 Members see a dated notice when a law, app or device changes in a way that affects someone on their household map.
-It shows on `/library/whats-changing`. The family dashboard names the newest one that matches and isn't answered.
+It shows on `/library/whats-changing`. The family dashboard names the newest one that matches and isn't answered,
+except on the day the household is set up. The dashboard may leave that line out for something more urgent, such as an
+open problem. Nothing is marked as answered until the parent presses Done or Not for us.
 
 ## Who sees it, and what stays private
 
@@ -37,9 +39,10 @@ Then take `hold` out, and update the test that names CHG-001.
 
 ## First release
 
-Release this with the screens' claim (`KW-CHANGES/screen`) still pending, and approve it in a later release. A version
-from before this one can't read saved data once someone has answered a notice: their household shows as
-unreadable until the site moves forward again. So never roll back past the first release that has it.
+A version from before this one can't read saved data once someone has answered a notice: their household shows as
+unreadable until the site moves forward again. So never roll a public site back past the first version that has it.
+If this is in the first version the public ever sees, the screens' claim (`KW-CHANGES/screen`) can be approved in time
+for it. If the public already has an earlier version, release this with that claim pending and approve it in the next one.
 
 ## Keeping it right
 

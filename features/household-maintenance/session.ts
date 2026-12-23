@@ -83,7 +83,7 @@ export function compileSession(
           id: `change-${notice.id}`, goal, title: "Review the current household briefing",
           why: `${notice.kind[0].toUpperCase()}${notice.kind.slice(1)} dated ${notice.date} for “${entry.title}”.`,
           action: "Open the household briefing for the current guidance.",
-          href: "/library/x/household-changes",
+          href: "/library/whats-changing",
         });
         continue;
       }
