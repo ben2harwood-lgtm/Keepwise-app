@@ -34,7 +34,7 @@ export default async function FamilyWorriesPage() {
             : choiceDestination(choice, preview);
           return <details key={choice.label}>
           <summary>{choice.practice && capability?.Screen ? "Adult fictional companion practice" : choice.label}</summary>
-          {choice.action && <p>{choice.action}</p>}
+          {choice.action && choice.action.split("\n").map((line) => <p key={line}>{line}</p>)}
           <p><a href={destination.href} rel={destination.href.startsWith("https:") ? "noreferrer" : undefined} referrerPolicy="no-referrer">{destination.next}</a></p>
           {journey.id >= 18 && <p><a href="/emergency">All official-help routes and eligibility context</a></p>}
           {(choice.routeGroup === "device" || choice.routeGroup === "account") && <ul>{Object.values(choice.routeGroup === "device" ? deviceRoutes : accountRoutes).map((route) =>

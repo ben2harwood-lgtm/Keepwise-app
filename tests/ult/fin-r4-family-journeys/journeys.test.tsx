@@ -40,7 +40,7 @@ it("renders every numbered concern, fixed keyboard-operable choices, return link
     expect(row.choices.length).toBeGreaterThanOrEqual(2);
     for (const choice of row.choices) {
       expect(html).toContain(choiceDestination(choice, false).next);
-      expect(choice.href).toMatch(/^(\/(library|emergency)|https:\/\/)/);
+      expect(choice.href).toMatch(/^(\/(library|emergency|guides\/hacked-account-or-lost-phone)|https:\/\/)/);
     }
   }
   expect(html).toContain('id="top"');
@@ -65,20 +65,21 @@ it("uses actual registered availability and a usable fallback for every unavaila
   expect(mocks.capability).toHaveBeenCalledWith("ai-companion-boundaries", true);
 });
 
-it("never links Help by situation, even with every capability open: its worries go to /emergency", async () => {
+it("never links Help by situation, even with every capability open: its worries go to pages with the steps", async () => {
   vi.stubEnv("LAUNCH_ALL", "1");
   mocks.capability.mockReturnValue({ manifest: {}, Screen: () => null });
   const html = renderToStaticMarkup(await FamilyWorriesPage());
   expect(html).not.toContain("situation-help");
   expect(journeys.some((row) => row.capability?.slug === "situation-help")).toBe(false);
-  for (const id of [8, 17]) {
+  // Worry 8 goes to Find official help; worry 17 to the free lost phone and hacked account guide (worry answers).
+  for (const [id, href] of [[8, "/emergency"], [17, "/guides/hacked-account-or-lost-phone"]] as const) {
     const section = html.slice(html.indexOf(`id="worry-${id}"`), html.indexOf(`id="worry-${id + 1}"`));
-    expect(section).toContain('href="/emergency"');
+    expect(section).toContain(`href="${href}"`);
     expect(section).not.toContain("extra practice tool is unavailable");
   }
 });
 
-it("keeps Help by situation closed in every release, and sends money, lost phone and locked account worries to Find official help", async () => {
+it("keeps Help by situation closed in every release, and sends money, lost phone and locked account worries to a page that has the steps", async () => {
   for (const release of ["r0", "r0m", "r1"]) {
     vi.stubEnv("KEEPWISE_RELEASE", release);
     expect(shouldServe("/library/x/situation-help", undefined), release).toBe(false);
@@ -90,7 +91,16 @@ it("keeps Help by situation closed in every release, and sends money, lost phone
   expect(renderToStaticMarkup(await FamilyWorriesPage())).not.toContain("situation-help");
   const routed = journeys.flatMap((row) => row.choices).filter((choice) => choice.routeGroup);
   expect(routed.map((choice) => choice.routeGroup)).toEqual(["money", "device", "account"]);
-  for (const choice of routed) for (const preview of [true, false]) expect(choiceDestination(choice, preview).href).toBe("/emergency");
+  const guide = "/guides/hacked-account-or-lost-phone";
+  for (const preview of [true, false]) expect(routed.map((choice) => choiceDestination(choice, preview).href)).toEqual(["/emergency", guide, guide]);
+  for (const release of ["r0", "r0m", "r1"]) {
+    vi.stubEnv("KEEPWISE_RELEASE", release);
+    expect(shouldServe(guide, undefined), release).toBe(true);
+  }
+  expect(JSON.stringify(journeys)).not.toMatch(/navigator/i);
+  // The card this answer names must exist on the emergency page.
+  expect(routed[0].action).toContain("“A scam, fraud, or money lost”");
+  expect(readFileSync("app/emergency/page.tsx", "utf8")).toContain("<h3>A scam, fraud, or money lost</h3>");
 });
 
 it("serves ordinary entitled navigation separately from preview-only features and legacy guides", async () => {
@@ -136,6 +146,7 @@ it("resolves indexes, details and ordinary destinations without mistaking an ind
     const url = new URL(href, "https://example.invalid");
     const [, , category, slug] = url.pathname.split("/");
     if (url.pathname === "/library" || url.pathname === "/emergency" || url.pathname === "/library/platforms") return existsSync(`app${url.pathname}/page.tsx`);
+    if (url.pathname.startsWith("/guides/")) return existsSync(`content${url.pathname}.mdx`);
     if (category === "playbooks" || category === "platforms") return !!slug && existsSync(`content/${category}/${slug}.mdx`);
     if (category === "tools") return tools.some((tool: { id: string }) => tool.id === slug);
     return false;
