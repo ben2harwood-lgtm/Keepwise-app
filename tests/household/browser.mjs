@@ -121,8 +121,6 @@ try {
       assert.deepEqual(issues, [], `axe on ${label} at ${name}`);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth));
     };
-    // With the family times approved, the school-night time is set once for the household, under Routines.
-    const schoolNights = page.getByRole("group", { name: "Family phone times", exact: true }).getByLabel("School nights");
     const mapSlice = () => page.evaluate(() => JSON.parse(localStorage.getItem("member:slices:v2"))["household-map"]);
     const firstRun = (tab) => tab.getByRole("heading", { name: "Who would you like to start with?" });
     const who = firstRun(page);
