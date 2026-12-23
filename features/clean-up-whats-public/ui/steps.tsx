@@ -97,7 +97,7 @@ export default function CleanUp({ today, initialFound = [], initialSent = "" }: 
     <Letter id="chase" />
     <p>If a company still doesn’t answer, or you disagree with its reason, you can complain to it. After that, you can complain to the Information Commissioner’s Office for free.</p>
     <div className={`${styles.actions} no-print`}>
-      <button type="button" className="button button-secondary" style={memberButton} onClick={() => printOpen(root.current)}>Print these steps</button>
+      <button type="button" className="button button-secondary" style={memberButton} data-kw-print onClick={() => printOpen(root.current)}>Print these steps</button>
     </div>
     <h3>Last step: your reminder</h3>
     <p>If you asked a company to delete something, put in the date you sent it and add the reminder to your calendar before you leave. This page won’t remember it. Set an alert on it if you want one.</p>

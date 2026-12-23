@@ -123,7 +123,7 @@ export function AiAppsCompared({ today, initialAge = null, used = [] }: { today:
     {!tooYoung && <p className={styles.summary}>Next: <Link href="/guides/ai-chatbots" prefetch={false}>agree your family’s rules for AI</Link>.</p>}
     <p>If a chat has worried you or your child, <a href="/emergency">see who can help now</a>.</p>
     <div className={`${styles.actions} no-print`}>
-      <button type="button" className="button button-secondary" style={memberButton} onClick={() => printOpen(root.current)}>Print this comparison</button>
+      <button type="button" className="button button-secondary" style={memberButton} data-kw-print onClick={() => printOpen(root.current)}>Print this comparison</button>
     </div>
   </div>;
 }

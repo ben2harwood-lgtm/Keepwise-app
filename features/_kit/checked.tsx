@@ -1,6 +1,7 @@
 import React from "react";
 import { formatDay } from "../../lib/first-phone/assemble";
 import styles from "./checked.module.css";
+import { printPage } from "../../lib/files/output";
 
 /** One page a fact was read on. Each has a matching record in content/sources/, so the weekly watcher rechecks it. */
 export interface CheckedSource {
@@ -38,8 +39,8 @@ export function SourceLinks<Id extends string>({ ids, sources, label = "Sources"
   </details>;
 }
 
-/** Closed sections print as headings only, so open them all first. */
+/** Closed sections print as headings only, so open them all first. Printing goes through the helper (brief A8). */
 export function printOpen(root: HTMLElement | null) {
   root?.querySelectorAll("details").forEach((section) => { section.open = true; });
-  window.print();
+  void printPage();
 }
