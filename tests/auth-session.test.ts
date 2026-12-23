@@ -196,8 +196,8 @@ describe("verified adult session", () => {
     const client = (status: number) => ({ auth: { getUser: async () => ({ data: { user: null }, error: { status } }) } }) as unknown as SupabaseClient;
     for (const status of [401, 403]) expect(await verifyProviderIdentity(client(status), token())).toBeNull();
     for (const status of [302, 429, 503]) await expect(verifyProviderIdentity(client(status), token())).rejects.toThrow("auth_unavailable");
-    for (const status of [0, 302, 429, 503]) expect(isTemporaryAuthFailure({ status })).toBe(true);
-    for (const error of [{ status: 403 }, {}]) expect(isTemporaryAuthFailure(error)).toBe(false);
+    for (const error of [{}, ...[0, 302, 429, 500, 503].map(status => ({ status }))]) expect(isTemporaryAuthFailure(error)).toBe(true);
+    for (const status of [400, 403, 422]) expect(isTemporaryAuthFailure({ status })).toBe(false);
   });
   it("requires provider-confirmed email and ignores user-supplied verification metadata", async () => {
     const getUser = vi.fn().mockResolvedValue({ data: { user: {
