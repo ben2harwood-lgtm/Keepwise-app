@@ -72,9 +72,9 @@ export async function memberPages() {
   for (const course of json("lib/member/data/courses.generated.json")) {
     add(`/library/courses/${course.id}`, course.title, course.lessons[0].understand[0]);
   }
-  // A tool with fields shows its first question. One without shows its summary (#415 stopped showing the builder's
-  // note in its output).
-  for (const tool of json("lib/member/data/tools.json")) add(`/library/tools/${tool.id}`, tool.title, tool.fields?.[0].label ?? tool.summary);
+  // A tool with fields shows its first question. The three without fields only held links, so their addresses now
+  // redirect to the page each led to (app/library/tools/[slug]/page.tsx): they have no page of their own to open.
+  for (const tool of json("lib/member/data/tools.json")) if (tool.fields) add(`/library/tools/${tool.id}`, tool.title, tool.fields[0].label);
   for (const talk of json("lib/member/data/conversations.json")) add(`/library/practice/${talk.id}`, talk.title, talk.choices[0].reply);
   for (const guide of json("lib/member/data/app-guides.json")) add(`/library/platforms/${guide.id}`, guide.title, guide.whatParentsCanChoose);
   // Member tools (/library/x/<slug>) this build registered: features/_shell/generated-index.ts, written by the build
