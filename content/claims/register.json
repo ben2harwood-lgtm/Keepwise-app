@@ -44049,7 +44049,7 @@
       "surfaces": ["/account"],
       "kind": "privacy",
       "evidence": "components/household/BrowserBoundary.tsx clears saved choices when Sign out is pressed, and when Sign out everywhere has worked (lib/household/browser-privacy.ts). The same fact is already stated under Saved plans and progress. Hidden until approved.",
-      "scope": "Beside Sign out and Sign out everywhere. Renumber to the real pull request.",
+      "scope": "Beside every Sign out and Sign out everywhere button on the account page. Renumber to the real pull request.",
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",
       "withdrawWhen": "Signing out no longer clears this browser."
