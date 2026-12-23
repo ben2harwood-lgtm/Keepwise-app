@@ -120,8 +120,8 @@ describe("member side menu", () => {
 
 /**
  * Capabilities the menu links to that land from other bundles, not this branch, with the bundle that brings each. A slug
- * in neither features/ nor this list fails, as clean-up-public did (the feature is clean-up-whats-public). Remove a slug
- * once its features/<slug> is on the branch.
+ * in neither features/ nor this list fails, as clean-up-public did (the feature is clean-up-whats-public). In a joined
+ * build the bundle is already in, so a listed slug may be here too, but then whole: a manifest that names that slug.
  */
 const JOINED_ELSEWHERE: Record<string, string> = {
   "something-happened": "sh-bundle/something-happened-joined (features/something-happened)",
@@ -132,13 +132,20 @@ const JOINED_ELSEWHERE: Record<string, string> = {
 
 describe("every menu target exists", () => {
   it("each capability item names a real feature slug, here or in its named bundle, and links to that slug's page", () => {
+    const here = (slug: string) => existsSync(`features/${slug}/manifest.ts`)
+      && readFileSync(`features/${slug}/manifest.ts`, "utf8").includes(`slug: "${slug}"`);
     for (const item of ALL_MENU_ITEMS.filter(i => i.feature)) {
       const slug = item.feature!;
-      expect(existsSync(`features/${slug}/manifest.ts`) || slug in JOINED_ELSEWHERE, `${item.id}: features/${slug} is missing`).toBe(true);
+      expect(here(slug) || slug in JOINED_ELSEWHERE, `${item.id}: features/${slug} is missing`).toBe(true);
       expect(item.href, item.id).toBe(`/library/x/${slug}`);
     }
-    // A slug listed as joining from elsewhere that is already here belongs in features/ only.
-    for (const slug of Object.keys(JOINED_ELSEWHERE)) expect(existsSync(`features/${slug}`), slug).toBe(false);
+    // Each listed slug is a menu feature and names the bundle that brings it. Once that bundle has joined (the launch
+    // build), its feature is whole here, never a stray folder.
+    for (const [slug, bundle] of Object.entries(JOINED_ELSEWHERE)) {
+      expect(ALL_MENU_ITEMS.map(i => i.feature), slug).toContain(slug);
+      expect(bundle, slug).toMatch(/^[\w.-]+\/[\w.-]+/);
+      if (existsSync(`features/${slug}`)) expect(here(slug), `${slug}: joined without a manifest for it`).toBe(true);
+    }
     expect(ALL_MENU_ITEMS.map(i => i.feature)).not.toContain("clean-up-public");
   });
 

@@ -8,7 +8,7 @@
  *    with no map and four fictional homes. "Waiting" means a pending row whose owner is KW-352/..., or that names
  *    /library or /library/household as a surface. A row matches on its whole wording, or on a fixed part of five
  *    words or more; words that are also approved wording, or that the page showed before this branch (BEFORE), are
- *    not counted.
+ *    not counted, nor a whole older line, still in its older source, that another branch's row quotes (OLDER).
  * 2. Closed groups leave the household page as before (old labels, no folds); with household-page, times-step and
  *    plurals open, their new words show.
  * 3. Keep a copy lists saved parts by the names a parent knows.
@@ -35,7 +35,8 @@ import { RecheckView, type RecheckViewProps } from "../../components/recheck/Yea
 import { MemberHousehold } from "../../components/MemberHousehold";
 import { sliceReaders } from "../../features/_shell/generated-state";
 import { apps, pairings, steps } from "../../lib/first-phone/facts";
-import { markDone, setFamilyTime, startMap, updatePerson, type HouseholdMap } from "../../lib/household/state";
+import { addDays, markDone, setFamilyTime, setLater, startMap, updatePerson, type HouseholdMap } from "../../lib/household/state";
+import { CHECK_IN_DAYS, buildPlan } from "../../lib/household/plan";
 import { storeHousehold } from "../../lib/household/store";
 import { emptyMember } from "../../lib/member/state";
 import { getMemberSchema } from "../../lib/member/content";
@@ -83,6 +84,21 @@ const schema = { ...getMemberSchema(), sliceReaders };
 const stateFor = (map: HouseholdMap | null) => ({ state: { ...emptyMember(), version: 2 as const, slices: map ? storeHousehold({}, map) : {} },
   ready: true, readError: false, message: "", update: vi.fn() });
 const noop = () => {};
+/**
+ * A home on the day its family check-in falls due, with every step of its week set aside, so the household page's
+ * This week links to the check-in (and, with household-page open, says "Due now.", CLM-3943). Both trees have this:
+ * the one check-in date stays when PR 416 removes the yearly re-check card.
+ */
+const dueDay = addDays(day, CHECK_IN_DAYS);
+function weekSetAside(map: HouseholdMap, today: string): HouseholdMap {
+  for (let i = 0; i < 100; i++) {
+    const next = buildPlan(map, today).thisWeek[0];
+    if (!next) return map;
+    map = setLater(map, next.key, addDays(today, 30), today);
+  }
+  throw new Error("the week never clears");
+}
+const checkInDue = weekSetAside(homes.alone, dueDay);
 const recheck = (over: Partial<RecheckViewProps>) => <RecheckView map={homes.family} record={null} today="2028-01-15" changed={[]} email={null}
   emailOn={false} pending={false} note="" emailNote="" actions={{ done: noop, stop: noop, resume: noop, toggleEmail: noop, saveEmail: noop }} {...over} />;
 
@@ -142,6 +158,9 @@ async function memberPages(groups: string) {
   // The yearly re-check shows on the page only once its own data loads (yearlyRecheckData; Household() above covers
   // that). With household-page open, render it folded, due and not yet due, to show its new hint.
   if (groups.split(",").includes("household-page")) for (const today of ["2028-01-15", day]) out.push(renderToStaticMarkup(recheck({ today, folded: true })));
+  // The household map on the day the family check-in falls due, with the week set aside.
+  out.push(renderToStaticMarkup(<ViewerProvider viewer={null}>
+    <MapHome map={checkInDue} today={dueDay} justMade={false} save={() => true} clear={noop} /></ViewerProvider>));
   // The layout is a server component too: call it, so an async child it renders (the side menu's MenuShell) is awaited.
   out.push(await serverMarkup(Layout({ children: <p>Page</p> })));
   // The top of Learn (the next lesson card, the programmes link) and the member frame every library page shares.
@@ -155,8 +174,28 @@ const approvedText = claims.filter((c) => c.status === "approved")
   .flatMap((c) => [c.wording, ...((c as { fixedParts?: string[] }).fixedParts ?? [])]).map((w) => normalise(visibleText(w)));
 // Labels the page already showed before this branch, now also a fixed part of a pending row (CLM-3941's fold title).
 const BEFORE = ["Clear everything saved in this browser"];
+/**
+ * Whole lines these pages showed before this branch, unchanged, that a pending row from another branch now quotes in
+ * part (the joined build). Each comes out whole, with its older source checked below, so the same words anywhere
+ * else (the row's own component) still count. [the line as the page shows it, its older source, words in that source]
+ */
+const OLDER: [string, string, string[]][] = [
+  // Today's foot list (approved 20 Dec). CLM-417-004's fixed part "Find an app or device" is PR 417's search label.
+  ["Find an app or device guide", "app/library/page.tsx", ['"Find an app or device guide"']],
+  // The callback practice step for an older relative. CLM-3643's fixed part is the relative view's own step (relative).
+  ["Practise hanging up. Call back on a number you already know.", "lib/household/plan.ts", ["Practise hanging up. Call back on a number you already know."]],
+  // The full app guides catalogue members keep while app-guides is closed. CLM-417-010 names the same guide in PR 417's short list.
+  ["Google Maps location sharing A way to share live location with selected people.", "lib/member/data/app-guides.json",
+    ['"title": "Google Maps location sharing"', '"whatItIs": "A way to share live location with selected people."']],
+  ["Provider help for Google Maps location sharing", "components/PlatformExplorer.tsx", ["Provider help for "]],
+  // The household check-in card's heading and first line when it is due (7 Dec). CLM-416-009 (PR 416) reuses the
+  // heading on the dashboard, behind yearly-check-in.
+  ["Time for your family check-in Fifteen minutes, ideally together.", "components/household/CheckIn.tsx",
+    ['"Time for your family check-in"', "Fifteen minutes, ideally together."]],
+];
 // The picture's approved heading (CLM-5301 with its fixed part) contains the pending step title (CLM-3897): take it out first.
-const withoutApproved = (page: string) => page.split("Agree tonight's phone time.").join("");
+const withoutApproved = (page: string) => [...OLDER.map(([line]) => line), "Agree tonight's phone time."]
+  .reduce((rest, line) => rest.split(line).join(""), page);
 const shown = (page: string) => pending.filter((c) => words(c).some((w) => !approvedText.includes(w) && !BEFORE.includes(w) && withoutApproved(page).includes(w)))
   .map((c) => `${c.id} ${c.wording}`);
 
@@ -164,6 +203,10 @@ beforeEach(() => { vi.stubEnv("KEEPWISE_RELEASE", "r1"); });
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllEnvs(); Object.assign(design, shipped); });
 
 describe("member pages with today's open groups", () => {
+  it("leave out only older lines that still come from their older source", () => {
+    for (const [, file, parts] of OLDER) for (const part of parts) expect(readFileSync(file, "utf8"), file).toContain(part);
+  });
+
   it("open only the groups Ben has signed off", () => {
     expect(OPEN.split(",")).not.toEqual(expect.arrayContaining(["household-page"]));
     for (const group of ["household-page", "times-step", "problem-line", "plurals", "menu", "search"]) expect(OPEN.split(",")).not.toContain(group);

@@ -7,7 +7,7 @@ import {
 } from "../../lib/household/catalogue";
 import { approved } from "../../lib/household/copy";
 import { allActions, buildPlan, nextReview, type PlannedAction } from "../../lib/household/plan";
-import { TIMES_STEP, orderedWeek, stepId, timesFirst, todaySteps } from "../../lib/household/today";
+import { TIMES_STEP, checkInHint, orderedWeek, stepId, timesFirst, todaySteps } from "../../lib/household/today";
 import {
   addDays, addPerson, confirmBand, nextPersonId, owners, removePerson, setHomes, setLater, setOwner, toggleIn,
   undoDone, updatePerson, type HouseholdMap, type Link, type Person,
@@ -78,6 +78,8 @@ export function MapHome({ map, today, justMade, save, clear, onOpen, sheet = [] 
   const week = orderedWeek(plan);
   // The folded sections (accounts, the record) wait for Ben (group household-page); closed, they show as before.
   const folded = approved("household-page");
+  // With the page folded, This week's link to a due family check-in says so (CLM-3943, the check-in's one date).
+  const dueHint = folded ? checkInHint(map, today) : null;
   const accounts = <ul className={styles.list}>{map.people.map((person) => <li key={person.id}>
     <span>{label(person)}: {ACCOUNTS[person.account]}</span>
     <span className={styles.muted}>{person.account === "none" ? "" : recoveryWords(map, person.recovery, label)}</span>
@@ -161,7 +163,7 @@ export function MapHome({ map, today, justMade, save, clear, onOpen, sheet = [] 
     <section aria-labelledby="this-week">
       <h2 tabIndex={-1} id="this-week" className={styles.h2}>This week</h2>
       {plan.thisWeek.length === 0
-        ? review.reviewDue ? <a href="#check-in">Family check-in</a>
+        ? review.reviewDue ? <><a href="#check-in">Family check-in</a>{dueHint && <> {dueHint}</>}</>
           : review.deferred ? <p>{approved("dashboard")
             ? <>Nothing to do today. Your next step returns on {formatDay(review.next)} · {review.deferred} set aside</>
             : <>{review.deferred} · {formatDay(review.next)}</>}</p>
