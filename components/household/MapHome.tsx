@@ -481,6 +481,16 @@ export function PersonCard({ map, person, open, editing, onEdit, save, today, on
   useEffect(() => { if (removing) question.current?.focus(); }, [removing]);
   const remove = () => { if (save(removePerson(map, person.id))) document.getElementById("the-map")?.focus(); };
   const keepPerson = () => { setRemoving(false); window.setTimeout(() => askButton.current?.focus(), 0); };
+  // Escape in the editor closes it and puts focus back on this person's Edit button. The remove question handles its
+  // own Escape (it closes only the question) and sits outside these parts, so it never reaches this.
+  const editButton = useRef<HTMLButtonElement>(null);
+  const stopEditing = (event: React.KeyboardEvent) => {
+    if (event.key !== "Escape" || !editing || removing) return;
+    event.preventDefault();
+    event.stopPropagation();
+    onEdit();
+    window.setTimeout(() => editButton.current?.focus(), 0);
+  };
   // The map as this edit began: switching an app or device off and on again within one edit keeps its ticks.
   const started = useRef<HouseholdMap | null>(null);
   if (!editing) started.current = null;
@@ -510,7 +520,7 @@ export function PersonCard({ map, person, open, editing, onEdit, save, today, on
         <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => { if (save(confirmBand(map, person.id, today))) onConfirmed?.(person.id); }}>Yes, still right</button>
       </div>}
       {open > 0 ? <p className={styles.open} style={{ margin: 0 }}>{open} {open === 1 ? "action" : "actions"} to do</p> : null}
-    </> : <div ref={fields}>
+    </> : <div ref={fields} onKeyDown={stopEditing}>
       {person.role === "child" && <label className={styles.field}>Age band
         <select className={styles.select} value={person.ageBand} onChange={(e) => set({ ageBand: e.target.value as AgeBand, bandOn: today })}>
           {AGE_BANDS.map((b) => <option key={b} value={b}>{AGE_BAND_LABELS[b]}</option>)}
@@ -532,8 +542,8 @@ export function PersonCard({ map, person, open, editing, onEdit, save, today, on
         <AnswerSelect map={map} person={person} field="checksWith" save={keep} />
       </div>
     </div>}
-    <div className={`${styles.row} ${styles.noPrint}`}>
-      <button type="button" className={`button button-secondary ${styles.button}`} aria-expanded={editing} onClick={onEdit}>{editing ? "Done editing" : viewing.me(person) ? "Edit your details" : `Edit ${label}`}</button>
+    <div className={`${styles.row} ${styles.noPrint}`} onKeyDown={stopEditing}>
+      <button type="button" ref={editButton} className={`button button-secondary ${styles.button}`} aria-expanded={editing} onClick={onEdit}>{editing ? "Done editing" : viewing.me(person) ? "Edit your details" : `Edit ${label}`}</button>
       {!editing && <NextLink className={`${styles.small} ${styles.tapLink}`} href={`/library/programmes#person=${person.id}`}>
         Start a programme{viewing.me(person) ? "" : <span className="visually-hidden"> for {label}</span>}
       </NextLink>}

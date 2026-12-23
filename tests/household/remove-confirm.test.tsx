@@ -41,11 +41,11 @@ describe("Remove from the map asks first once remove-confirm is open (flow revie
     map = addPerson(startMap({ adults: [], children: ["11-12"], older: [] }, day), "adult", day);
   });
   afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
-  async function card() {
+  async function card(onEdit: () => void = () => {}, editing = true) {
     const { PersonCard } = await import("../../components/household/MapHome");
     const child = map.people.find((p) => p.role === "child")!;
     hooks.cursor = 0;
-    return nodes(PersonCard({ map, person: child, open: 0, editing: true, onEdit: () => {}, save, today: day }));
+    return nodes(PersonCard({ map, person: child, open: 0, editing, onEdit, save, today: day }));
   }
   const button = (all: ReactElement[], label: string) => all.find((n) => n.type === "button" && text(n.props.children) === label);
 
@@ -81,5 +81,58 @@ describe("Remove from the map asks first once remove-confirm is open (flow revie
     expect(button(after, "Keep it")).toBeUndefined();
     expect(button(after, "Remove from the map")).toBeDefined();
     expect(save).not.toHaveBeenCalled();
+  });
+
+  // Ben's Mac (23 Dec): Escape on the question closed the whole editor and focus fell to the top of the page.
+  const escape = () => ({ key: "Escape", preventDefault: vi.fn(), stopPropagation: vi.fn() });
+  const focusable = (node: ReactElement) => {
+    const focus = vi.fn();
+    (node as unknown as { ref: { current: unknown } }).ref.current = { focus };
+    return focus;
+  };
+
+  it("Escape on the question closes only the question: the editor stays open and focus goes back to Remove from the map", async () => {
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,remove-confirm");
+    const onEdit = vi.fn();
+    const ask = button(await card(onEdit), "Remove from the map")!;
+    const focus = focusable(ask);
+    ask.props.onClick();
+    const shown = await card(onEdit);
+    const key = escape();
+    shown.find((n) => n.props.role === "group")!.props.onKeyDown(key);
+    // It stops there, so nothing around the question (the editor's own Escape) sees it.
+    expect(key.stopPropagation).toHaveBeenCalled();
+    const after = await card(onEdit);
+    expect(onEdit).not.toHaveBeenCalled();
+    expect(button(after, "Done editing")).toBeDefined();
+    expect(button(after, "Keep it")).toBeUndefined();
+    // The same Remove from the map button that opened the question.
+    expect((button(after, "Remove from the map") as unknown as { ref: unknown }).ref).toBe((ask as unknown as { ref: unknown }).ref);
+    expect(focus).toHaveBeenCalled();
+  });
+
+  it("Escape in the editor, with no question open, closes the editor and puts focus back on the person's Edit button", async () => {
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,remove-confirm");
+    const shown = await card();
+    const handlers = shown.filter((n) => n.props.onKeyDown && n.props.role !== "group");
+    expect(handlers.length).toBeGreaterThan(0);
+    for (const part of handlers) {
+      const onEdit = vi.fn();
+      const open = await card(onEdit);
+      const edit = button(open, "Done editing")!;
+      const focus = focusable(edit);
+      const key = escape();
+      open.filter((n) => n.props.onKeyDown && n.props.role !== "group")[handlers.indexOf(part)].props.onKeyDown(key);
+      expect(onEdit).toHaveBeenCalledTimes(1);
+      expect(key.preventDefault).toHaveBeenCalled();
+      expect(focus).toHaveBeenCalled();
+      // The same button, once the editor has closed: "Edit <name>".
+      const closed = await card(onEdit, false);
+      expect(closed.find((n) => (n as unknown as { ref: unknown }).ref === (edit as unknown as { ref: unknown }).ref)?.props.children).toBe("Edit Your child");
+    }
+    // Another key does nothing.
+    const onEdit = vi.fn();
+    (await card(onEdit)).filter((n) => n.props.onKeyDown && n.props.role !== "group")[0].props.onKeyDown({ key: "Enter", preventDefault() {}, stopPropagation() {} });
+    expect(onEdit).not.toHaveBeenCalled();
   });
 });
