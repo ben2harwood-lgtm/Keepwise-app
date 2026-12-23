@@ -16,7 +16,10 @@ import {
 import { formatDay, type FactSet, type FirstPhonePlan as Plan, type PlanAppLine } from "../lib/first-phone/assemble";
 import type { AgeBand } from "../lib/first-phone/choices";
 import type { Step } from "../lib/first-phone/facts";
-import { progressFor, taskKey, todayLocal, type ChildNumber, type PhonePlans, type Progress } from "../lib/first-phone/progress";
+import { progressFor, taskKey, todayLocal, type PhonePlans, type Progress } from "../lib/first-phone/progress";
+import { checkMember } from "../lib/household/browser-privacy";
+import { SLICE, readHouseholdMap, type StoredMap } from "../lib/household/state";
+import { MAX_SLICES_CHARS, MEMBER_SLICES_KEY } from "../lib/member/state";
 
 /**
  * The printable pack (KW-A4). Built in this browser from the saved answers and ticks. It reads them and
@@ -70,6 +73,33 @@ export function SignpostBlock({ text }: { text: string }) {
   );
 }
 
+/**
+ * The number the household map gives the child this plan is for: the one child on the map in the plan's age band,
+ * counted as the map counts (personLabel in lib/household/state.ts). Null when the map can't tell: no map, a single
+ * child (the map then says "Your child"), no child of that age, or two of the same age. The pack then keeps the
+ * number its ticks are saved under, as before.
+ */
+export function mapChildNumber(map: Pick<StoredMap, "people"> | null, ageBand: AgeBand): number | null {
+  const children = map?.people.filter((p) => p.role === "child") ?? [];
+  if (children.length < 2) return null;
+  const matches = children.filter((p) => p.ageBand === ageBand);
+  return matches.length === 1 ? children.indexOf(matches[0]) + 1 : null;
+}
+
+/** This browser's household map, read as the household page reads it. Null when there is none or it can't be read. */
+function storedHouseholdMap(): StoredMap | null {
+  try {
+    checkMember();
+    const raw = window.localStorage.getItem(MEMBER_SLICES_KEY);
+    if (raw === null || raw.length > MAX_SLICES_CHARS) return null;
+    const slices: unknown = JSON.parse(raw);
+    const map = typeof slices === "object" && slices !== null ? (slices as Record<string, unknown>)[SLICE] : undefined;
+    return map === undefined ? null : readHouseholdMap(map);
+  } catch {
+    return null;
+  }
+}
+
 function Box({ on }: { on: boolean }) {
   return <span className={`pack-box${on ? " is-on" : ""}`} aria-hidden="true">{on ? "✓" : ""}</span>;
 }
@@ -85,7 +115,7 @@ export function FirstPhonePackView({
 }: {
   plan: Plan<Step>;
   progress: Progress;
-  child?: ChildNumber;
+  child?: number;
   signpost: string;
   agreementTicks?: Record<string, boolean>;
   onAgreementTick?: (line: string, checked: boolean) => void;
@@ -195,12 +225,14 @@ export function FirstPhonePackView({
 export function FirstPhonePack({ facts, signpost }: { facts: FactSet<Step>; signpost: string }) {
   const [plan, setPlan] = useState<Plan<Step> | null>(null);
   const [plans, setPlans] = useState<PhonePlans | null>(null);
+  const [onMap, setOnMap] = useState<number | null>(null);
   const [agreementTicks, setAgreementTicks] = useState<Record<string, boolean>>({});
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
     const current = readSavedPlan(facts, todayLocal());
     setPlan(current);
+    setOnMap(current && mapChildNumber(storedHouseholdMap(), current.choices.ageBand));
     try {
       setPlans(current && readSavedProgress(facts, current.choices.childPhone).plans);
     } catch {
@@ -222,7 +254,7 @@ export function FirstPhonePack({ facts, signpost }: { facts: FactSet<Step>; sign
   return (
     <FirstPhonePackView
       plan={plan}
-      child={plans.child}
+      child={onMap ?? plans.child}
       progress={progressFor(plans, plan.choices.childPhone)}
       signpost={signpost}
       agreementTicks={agreementTicks}
