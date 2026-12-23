@@ -16,6 +16,14 @@ describe("gate: sentences missing from the claims register", () => {
       .toEqual(["Open the family settings on your phone.", "Then choose who can call."]);
   });
 
+  it("reads a sentence whole across a phone link, in the page and in the register", () => {
+    const line = 'If anyone is in danger or being threatened,\n  call <Tel n="999" /> now.';
+    expect(words(`<p>${line}</p><p>Call <Tel n={number} /> for help with money today.</p>`))
+      .toEqual(["If anyone is in danger or being threatened, call 999 now.", "Call … for help with money today."]);
+    const sentence = "If anyone is in danger or being threatened, call 999 now.";
+    expect(registeredBy([{ status: "approved", wording: line }])(sentence)).toBe(true);
+    expect(registeredBy([{ status: "withdrawn", wording: line }])(sentence)).toBe(false);
+  });
   it("leaves out labels, buttons and messages only a developer sees", () => {
     expect(words(`<button>Save changes</button><h2>Your account</h2>`)).toEqual([]);
     expect(copyBlocks("lib/x.ts", `if (a) throw new Error("The payment provider did not answer in time."); console.warn("This is only a log message."); db.query("SELECT id FROM purchases WHERE status = 'paid' AND intent = $1"); s.replace("you have a gift for your own family now", "");`, { whole: true })).toEqual([]);
