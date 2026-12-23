@@ -69,4 +69,17 @@ describe("Remove from the map asks first once remove-confirm is open (flow revie
     button(shown, "Remove from the map")!.props.onClick();
     expect(map.people.map((p) => p.role)).toEqual(["you", "adult"]);
   });
+
+  it("closes the question on Escape and keeps the person", async () => {
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,remove-confirm");
+    button(await card(), "Remove from the map")!.props.onClick();
+    const group = (await card()).find((n) => n.props.role === "group")!;
+    const preventDefault = vi.fn();
+    group.props.onKeyDown({ key: "Escape", preventDefault, stopPropagation: () => {} });
+    expect(preventDefault).toHaveBeenCalled();
+    const after = await card();
+    expect(button(after, "Keep it")).toBeUndefined();
+    expect(button(after, "Remove from the map")).toBeDefined();
+    expect(save).not.toHaveBeenCalled();
+  });
 });
