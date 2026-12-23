@@ -1,6 +1,12 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import * as shared from "../../features/something-happened/words";
+import * as accountWords from "../../features/something-happened/words-account";
+import * as bullyingWords from "../../features/something-happened/words-bullying";
+import * as phoneWords from "../../features/something-happened/words-phone";
+import * as pictureWords from "../../features/something-happened/words-picture";
+import * as spendingWords from "../../features/something-happened/words-spending";
 import { Path } from "../../features/something-happened/ui/frame";
 import { account } from "../../features/something-happened/ui/account";
 import { bullying } from "../../features/something-happened/ui/bullying";
@@ -33,7 +39,7 @@ function* every(options: Record<string, unknown[]>): Generator<Record<string, un
 }
 
 // Wider than the pattern in parts.tsx on purpose, so a number written a new way is caught here.
-const PLAIN = /\b(?:999|112|101|111|105|119|159|116 ?\d{3}|0\d[\d ]{7,}\d)\b/;
+const PLAIN = /\b(?:999|112|101|111|105|119|159|116 ?\d{3}|0\d[\d ]{4,}\d)\b/;
 
 describe("phone numbers", () => {
   it.each(answers.map(([plan, , options]) => [(plan as { problem: string }).problem, plan, options] as const))("%s: every number on every step can be tapped", (_, plan, options) => {
@@ -48,6 +54,12 @@ describe("phone numbers", () => {
   });
   it("also on the page that asks what happened", () => {
     expect(renderToStaticMarkup(createElement(SomethingHappened))).toContain('href="tel:999"');
+  });
+  it("dials every number written in the word files, including the short ones", () => {
+    const words = JSON.stringify([shared, accountWords, bullyingWords, phoneWords, pictureWords, spendingWords]);
+    const found = [...new Set(words.match(new RegExp(PLAIN, "g")))];
+    expect(found).toEqual(expect.arrayContaining(["999", "101", "111", "159", "116 123", "0800 1111", "0808 80 10 800"]));
+    for (const number of found) expect(renderToStaticMarkup(createElement("p", null, numbers(`Call ${number}.`)))).toContain(`href="tel:${number.replace(/ /g, "")}"`);
   });
   it("leaves the words and any other number alone", () => {
     const line = "Spend £100 by 11 January 2027, within 24 hours. Call 0808 80 10 800 or 116 123.";

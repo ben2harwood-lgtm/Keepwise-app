@@ -13,7 +13,7 @@ export type Part<R> = {
   record: R; change: (next: Partial<R>) => void; today: string; typing: (id: string, unsaved: boolean) => void; copy: number;
 };
 
-const NUMBER = /\b(999|101|111|159|116 123|0\d(?: ?\d){8,9})\b/;
+const NUMBER = /\b(999|101|111|159|116 123|0\d(?: ?\d){6,9})\b/;
 
 /** Turns every phone number in the words into a link that dials it. The words themselves never change. */
 export function numbers(node: ReactNode): ReactNode {
