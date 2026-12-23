@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { readAnswers, setAnswers } from "../lib/first-phone/browser";
+import { answersKept, readAnswers, setAnswers } from "../lib/first-phone/browser";
 import React, { useEffect, useReducer, useRef } from "react";
 import {
   AGE_BANDS,
@@ -257,7 +257,10 @@ export function FirstPhoneQuestions() {
 
   function finish(choices: FirstPhoneChoices) {
     try {
-      setAnswers(choices);
+      // Changing kept answers keeps the new ones too: the parent's Keep tick stands until they untick it.
+      let keep = false;
+      try { keep = answersKept(); } catch { /* An unreadable record is not a Keep tick. */ }
+      try { setAnswers(choices, keep); } catch (error) { if (!keep) throw error; setAnswers(choices); }
     } catch {
       // The answers are still available in memory when storage is blocked.
     }
