@@ -15,6 +15,7 @@ import { FamilyAgreementScreen } from "@/components/FamilyAgreementBuilder";
 import { HouseholdGlance } from "@/components/household/HouseholdGlance";
 import { getMemberSchema } from "@/lib/member/content";
 import { approved } from "@/lib/household/copy";
+import { DESIGN_CHANGES } from "@/lib/household/design-changes";
 import { servedPath } from "@/lib/release";
 import { MEMBER_AREAS } from "@/lib/member/areas";
 import { childCardShown } from "@/lib/household/kids";
@@ -164,13 +165,14 @@ async function MemberHome() {
         {notice}
         <RefundRequest purchase={refund} />
 
-        {/* With the menu open, the calmer-evening links sit beside Our phone times, and the list of links at the foot of
-            the page goes: the menu holds them. Closed: the page is exactly as before. */}
+        {/* With the menu open and Ben's yes to eveningBesideTimes (lib/household/design-changes.ts), the calmer-evening
+            links sit beside Our phone times, and the list of links at the foot of the page goes: the menu holds them.
+            Otherwise the page is exactly as approved on 20 December. */}
         <HouseholdGlance baseSchema={getMemberSchema()} childCard={childCardShown()}
           search={approved("search") ? loadSearchIndex(getCapabilities(false)) : undefined}
-          evening={approved("menu") ? <EveningLinks /> : undefined} />
+          evening={eveningMoved() ? <EveningLinks /> : undefined} />
 
-        {!approved("menu") && <EveningJourneys />}
+        {!eveningMoved() && <EveningJourneys />}
 
         {approved("directory") ? <section aria-labelledby="everything-heading" className={styles.areas}>
           <h2 id="everything-heading" className={styles.areasTitle}>Family tools and guides</h2>
@@ -190,7 +192,7 @@ async function MemberHome() {
               </article>;
             })}
           </div>
-        </section> : !approved("menu") && <div className={styles.featured}>
+        </section> : !eveningMoved() && <div className={styles.featured}>
           {[
             ["/plan", "Your plan"], ["/library/first-phone", "Set-up steps"],
             ["/library/first-phone/pack", "Your printable pack"], ["/library/tools", "Browse household tools"],
@@ -244,6 +246,9 @@ function LibrarySection({
     </section>
   );
 }
+
+/** The menu's change to Today's foot (menu group open and design switch eveningBesideTimes on). */
+const eveningMoved = () => approved("menu") && DESIGN_CHANGES.eveningBesideTimes;
 
 function EveningLinks() {
   return <ul>

@@ -33,7 +33,8 @@ const shortDay = (day: string) => new Date(day + "T12:00:00Z").toLocaleDateStrin
  *   isn't finished, and the day of its next step (null: now). Today never names the problem or the step.
  * - `updates`: the family updates line, after "This week". Hidden whenever the problem line shows, and always on day one
  *   (the day the household map was made): placement plan rule 3, "never on day one". See updatesShown.
- * - `evening`: with the menu group open, the two calmer-evening links (app/library/page.tsx) sit beside Our phone times
+ * - `evening`: with the menu group open and design switch eveningBesideTimes on, the two calmer-evening links
+ *   (app/library/page.tsx) sit beside Our phone times
  *   instead of in their own panel lower down. Without a map, they stay in a small panel of their own.
  */
 export interface TodaySlots {

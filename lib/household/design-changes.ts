@@ -10,6 +10,9 @@
  * - timesStepCounts: count "Agree tonight's phone time" (group times-step) in This week's "X of Y things done", so
  *   agreeing it moves the count (the launch review: the step goes but the count stays at 0). The approved count is the
  *   plan's own steps; the phone-time step is not one of them, so this changes the approved panel and waits for Ben.
+ * - eveningBesideTimes: with the menu group open, move the two calmer-evening links into "Our phone times" (dropping
+ *   the "Make room for a calmer evening" panel and its sentence) and drop the list of links at the foot of Today, which
+ *   the menu holds (the menu review). Off: opening the menu leaves both panels exactly as approved on 20 December.
  */
-export const DESIGN_CHANGES = { ageUpDueOnly: false, phoneTimesNeedChildren: false, timesStepCounts: false } as const;
+export const DESIGN_CHANGES = { ageUpDueOnly: false, phoneTimesNeedChildren: false, timesStepCounts: false, eveningBesideTimes: false } as const;
 export type DesignChanges = { readonly [K in keyof typeof DESIGN_CHANGES]: boolean };

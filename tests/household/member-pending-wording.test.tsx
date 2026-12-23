@@ -27,6 +27,16 @@ import * as sharing from "../../lib/sync/viewer";
 import { visibleText } from "../../scripts/gate/visible-text.mjs";
 
 const session = vi.hoisted(() => vi.fn());
+// The design switches Today reads (lib/household/design-changes.ts), as they ship; a test may flip one and the
+// afterEach puts them back.
+const design = vi.hoisted(() => ({} as Record<string, boolean>));
+const shipped = vi.hoisted(() => ({} as Record<string, boolean>));
+vi.mock("../../lib/household/design-changes", async (actual) => {
+  const real = await actual<typeof import("../../lib/household/design-changes")>();
+  Object.assign(shipped, real.DESIGN_CHANGES);
+  Object.assign(design, real.DESIGN_CHANGES);
+  return { ...real, DESIGN_CHANGES: design };
+});
 vi.mock("../../lib/auth/session", () => ({ getAdultSession: session }));
 vi.mock("../../lib/billing/refund", () => ({ refundablePurchase: async () => null }));
 vi.mock("../../components/RenewalNotice", () => ({ renewalNotice: async () => null }));
@@ -111,7 +121,7 @@ const shown = (page: string) => pending.filter((c) => words(c).some((w) => !appr
   .map((c) => `${c.id} ${c.wording}`);
 
 beforeEach(() => { vi.stubEnv("KEEPWISE_RELEASE", "r1"); });
-afterEach(() => { vi.restoreAllMocks(); vi.unstubAllEnvs(); });
+afterEach(() => { vi.restoreAllMocks(); vi.unstubAllEnvs(); Object.assign(design, shipped); });
 
 describe("member pages with today's open groups", () => {
   it("open only the groups Ben has signed off", () => {
@@ -190,7 +200,7 @@ describe("the member frame and the top of Learn (22 Dec)", () => {
     expect(readFileSync("app/account/page.tsx", "utf8")).toContain('href="/library/emails">Choose your emails</Link>');
   });
 
-  it("with the menu group open, move the calmer-evening links beside Our phone times and drop the list of links on Today", async () => {
+  it("with the menu group open, keep Ben's 20 December calmer-evening panel and foot list until eveningBesideTimes is on", async () => {
     const today = async (groups: string, map: HouseholdMap) => {
       vi.stubEnv("KEEPWISE_DASHBOARD_COPY", groups);
       vi.spyOn(member, "useMember").mockReturnValue(stateFor(map) as unknown as ReturnType<typeof member.useMember>);
@@ -200,12 +210,24 @@ describe("the member frame and the top of Learn (22 Dec)", () => {
       return renderToStaticMarkup(await (hub.type as (p: unknown) => Promise<React.ReactElement>)(hub.props));
     };
     const evening = ['href="/library?agreement=shorts"', 'href="/library?agreement=bedtime"'];
-    // Closed: exactly as before, the evening panel and the list of links at the foot.
-    const closed = await today(OPEN, homes.family);
-    expect(closed).toContain("Keep an activity you value");
-    expect(closed).toContain(">Read the updates</a>");
-    for (const link of evening) expect(closed.split(link).length - 1).toBe(1);
-    // Open: the two links inside Our phone times, no panel of their own, no list.
+    const approvedToday = (page: string) => {
+      expect(page).toContain('id="evening-heading">Make room for a calmer evening</h2>');
+      expect(page).toContain("Keep an activity you value");
+      expect(page).toContain(">Read the updates</a>");
+      for (const link of evening) expect(page.split(link).length - 1).toBe(1);
+      const times = page.slice(page.indexOf('aria-labelledby="agreement-heading"'));
+      for (const link of evening) expect(times.slice(0, times.indexOf("</section>"))).not.toContain(link);
+    };
+    // The switch ships off.
+    expect(shipped.eveningBesideTimes).toBe(false);
+    // Menu closed, and menu open with the switch off: exactly as approved, the evening panel and the list at the foot.
+    approvedToday(await today(OPEN, homes.family));
+    approvedToday(await today(`${OPEN},menu`, homes.family));
+    approvedToday(await today(`${OPEN},menu`, homes.newChild));
+    // Switch on with the menu still closed: nothing changes either.
+    design.eveningBesideTimes = true;
+    approvedToday(await today(OPEN, homes.family));
+    // Menu open and switch on: the two links inside Our phone times, no panel of their own, no list.
     const open = await today(`${OPEN},menu`, homes.family);
     const times = open.slice(open.indexOf('aria-labelledby="agreement-heading"'));
     for (const link of evening) {
