@@ -49389,6 +49389,66 @@
       "owner": "KW-TRUST-B",
       "status": "pending-ben",
       "withdrawWhen": "Answers survive signing in or paying without being kept."
+    },
+    {
+      "id": "CLM-400-003",
+      "wording": "We are confirming your payment.",
+      "sources": ["components/LibraryLocked.tsx"],
+      "surfaces": ["/library"],
+      "kind": "access",
+      "evidence": "Heading only while Stripe reports this adult's own checkout as paid, or its card payment as processing, and we have not recorded it. A return link alone shows CLM-400-007. See lib/billing/standing.ts and tests/purchase-standing.test.tsx.",
+      "scope": "Household membership checkout. Renumber to the real pull request.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The purchase standings change."
+    },
+    {
+      "id": "CLM-400-004",
+      "wording": "We are confirming your membership.",
+      "sources": ["components/LibraryLocked.tsx"],
+      "surfaces": ["/library"],
+      "kind": "access",
+      "evidence": "Heading once payment is recorded and the purchase confirmation is not ready. See tests/library-confirming.test.tsx.",
+      "scope": "Household membership checkout. Renumber to the real pull request.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The purchase standings change."
+    },
+    {
+      "id": "CLM-400-005",
+      "wording": "Please don’t add your child’s name, school, messages or accounts when you pay. We don’t need them.",
+      "sources": ["app/checkout/[tier]/page.tsx"],
+      "surfaces": ["/checkout/system", "/checkout/stay-current"],
+      "kind": "privacy",
+      "evidence": "Replaces a working note on the payment page. Checkout asks for none of these: see lib/checkout.ts and the checkout session fields in lib/billing.",
+      "scope": "Household membership checkout. Renumber to the real pull request.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "Checkout asks for any of these details."
+    },
+    {
+      "id": "CLM-400-006",
+      "wording": "We have requested your refund. Refunds usually take 5 to 10 working days to arrive.",
+      "sources": ["app/account/page.tsx"],
+      "surfaces": ["/account"],
+      "kind": "outcome",
+      "evidence": "Shown after a refund request for a payment from an earlier membership is accepted by Stripe. See app/api/account/membership/route.ts and tests/rejoin.test.tsx.",
+      "scope": "Adults who bought again after a membership ended. Renumber to the real pull request.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The refund route or its timing changes."
+    },
+    {
+      "id": "CLM-400-007",
+      "wording": "We haven’t confirmed a payment for this account.",
+      "sources": ["components/LibraryLocked.tsx"],
+      "surfaces": ["/library"],
+      "kind": "access",
+      "evidence": "Heading for a signed-in adult back from the payment page when we have not found a payment on their account, including when a read failed. See tests/purchase-standing.test.tsx.",
+      "scope": "Household membership checkout. Renumber to the real pull request.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The purchase standings change."
     }
   ]
 }

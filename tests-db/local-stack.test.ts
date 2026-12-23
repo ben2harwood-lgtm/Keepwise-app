@@ -29,6 +29,8 @@ import { KEYS, SQL_FILES } from "../scripts/local-stack/config.mjs";
 import { eventDigest, madeUpEvent, madeUpSessionId, MADE_UP_PRICE_ID } from "../scripts/local-stack/made-up-event.mjs";
 import { plans } from "../lib/pricing";
 import { giftDeadlines } from "../lib/billing/gift";
+import { runNotices } from "../lib/notices/job";
+import type { EmailMessage, EmailSender } from "../lib/notices/provider";
 import { cancelDeadlines } from "../lib/billing/subscription";
 import { getDb } from "../lib/db";
 import { hasLibraryAccess, type AccessUser } from "../lib/access";
@@ -1307,6 +1309,37 @@ describe("prepaid gift memberships", () => {
     await applyEvent({ ...madeUpEvent("refunded", terms), occurredAt: new Date().toISOString() });
     expect((await redeem(other.id)).error).toBeTruthy();
     expect((await list()).data[0]).toMatchObject({ issued: false, refunded: true, refundable: false });
+  });
+
+  it("emails the buyer their contract once, without changing the lock, the refund or the release", async () => {
+    const [email, saved, asked, erased, test] = [await giftPayment(), await giftPayment(), await giftPayment(), await giftPayment(), await giftPayment()];
+    expect((await saved.save(saved.paid)).error).toBeNull();
+    expect((await db.rpc("kws_refund_gift", asked.details)).error).toBeNull();
+    await stack.sql("update billing_intents set user_id=null,auth_subject=null,provider_context=null,erased_at=now() where id=$1", [erased.details.intent]);
+    await applyEvent({ ...madeUpEvent("refunded", test.terms), occurredAt: new Date().toISOString() });
+    const state = async () => (await stack.sql("select * from kws_gifts where intent_id=$1", [email.details.intent])).rows[0];
+    const before = await state();
+    const posted: EmailMessage[] = [];
+    const sender: EmailSender = { name: "outbox", send: async m => { posted.push(m); return { id: `em_${posted.length}_${email.details.intent.slice(0, 8)}` }; } };
+    const go = () => runNotices(db, sender, { origin: "https://keepwise.test", now: new Date(), dryRun: false, only: "confirmations" });
+    await go();
+    const about = (intent: string) => posted.filter(m => m.text.includes(intent));
+    expect(about(email.details.intent)).toHaveLength(1);
+    expect(about(email.details.intent)[0].to).toBe((await stack.sql("select email from users where id=$1", [email.details.buyer])).rows[0].email);
+    for (const gift of [saved, asked, erased, test]) expect(about(gift.details.intent)).toHaveLength(0);
+    // Accepted, not yet delivered: a day to arrive. Then again, until it is delivered.
+    await go();
+    expect(about(email.details.intent)).toHaveLength(1);
+    const due = async (days: number) => (await db.rpc("kwn_due_gift_confirmations", { at: new Date(Date.now() + days * 86_400_000).toISOString() }))
+      .data.filter((row: { key: string }) => row.key === email.details.intent).length;
+    expect(await due(2)).toBe(1);
+    const send = (await stack.sql("select provider_id from notice_sends where kind='gift_confirmation' and key=$1", [email.details.intent])).rows[0];
+    expect((await db.rpc("kwn_delivery_event", { provider: send.provider_id, event: "delivered", at: new Date().toISOString() })).error).toBeNull();
+    expect(await due(2)).toBe(0);
+    expect(await state()).toEqual(before);
+    expect((await email.issue()).error).toBeTruthy();
+    const may = await stack.sql("select has_function_privilege('anon','kwn_due_gift_confirmations(timestamptz)','execute') a, has_function_privilege('authenticated','kwn_due_gift_confirmations(timestamptz)','execute') b");
+    expect(may.rows[0]).toEqual({ a: false, b: false });
   });
 
   it("lets an unconfirmed gift be used after its buyer erases their account", async () => {

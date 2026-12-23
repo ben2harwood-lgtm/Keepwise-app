@@ -41,6 +41,14 @@ function companyDisclosure(email: string | null) {
 }
 export const sellerDisclosure = companyDisclosure(legal.supportEmail);
 
+/** What the membership is, as terms s2 sells it. A test checks it matches the terms. */
+export const MEMBERSHIP_INCLUDES = "One membership for your household. It opens the member library: a first-phone plan made from your answers, with set-up steps for iPhone and Android that link to Apple's and Google's own instructions; a printable pack with a checklist, a family agreement, conversation openers and a re-check date; guides to apps, games and devices; short parent courses and practice conversations with fictional replies; household tools and a household planner; guides to common risks; and dated updates on what has changed. Updates to your plan are included while you are a member.";
+
+/** What a gift buyer's contract says beyond the gift rules, in the saved copy (lib/billing/gift.ts) and the email. */
+export const giftContract = () => ({
+  service: `What the recipient gets: ${MEMBERSHIP_INCLUDES} ${paymentMethod} ${supplyLimits} ${libraryRequirements}`,
+  complaints: `Complaints: if something is wrong, email ${legal.supportEmail} and tell us what happened. We will look into it and reply. If our content is wrong or does not work properly, we will put it right, or give you some or all of your money back, as UK consumer law provides.`,
+});
 // The same supply conditions appear before payment and in the buyer's saved copy.
 export const paymentMethod = "We accept card payments only, in pounds sterling.";
 export const supplyLimits = "Online only, for one household. The buyer must be a parent or carer aged 18 or over.";

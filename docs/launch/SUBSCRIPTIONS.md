@@ -134,6 +134,7 @@ Install the new `kws_bind_subscription` overload from `kws_family_plans.sql` bef
 - **Access.**
   - Access comes from our own records, not from the browser.
   - A paid, unrefunded invoice grants access to the end of its period, and access stays open for up to three more days while the subscription is `active` or `trialing` and the renewal payment is being taken (`kws_renewal_grace.sql`). A failed payment (`past_due`) closes it until a retry succeeds.
+- **Buying again.** Once Stripe has cancelled a membership and its end has passed, the same account can buy a new one (`kws_rejoin.sql`). The old checkout, payments and receipts stay. A refunded membership, or one that can still take money (`past_due`, `unpaid`, `paused`), can't be bought again.
 - **Cancel.**
   - `POST /api/account/membership` with `action=cancel` (same-origin, signed in) sets `cancel_at_period_end=true` and shows the end date.
   - Undo is allowed until that date.

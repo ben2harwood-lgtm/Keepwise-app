@@ -76,7 +76,8 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
       }
     }
   }
-  const standing = found.standing;
+  // A membership that is over and can be bought again gets the same checkout as a first one.
+  const standing = found.rejoin ? "none" : found.standing;
   const recurring = !local && params.tier === "system";
   const available = ready && standing === "none" && !renewalNote;
   const refused = searchParams?.refused === "1";
@@ -88,7 +89,7 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
   const renewalStart = endsAt && available ? (accessOpen(endsAt)
     ? `Your membership runs until ${endDateWords(endsAt)}. The new period starts on that date.`
     : `Your membership ended on ${endDateWords(endsAt)}. The new period starts when you pay.`) : null;
-  const lede = standing !== "none" ? standingWords(found)
+  const lede = standing !== "none" ? standingWords({ ...found, standing })
     : renewalNote ? renewalNote
     // A refusal while the sale is closed is not a passing fault, so it does not say to try again (KW-STAGE-END N3).
     : startMissing && ready ? "Nothing was charged. To continue, tick the box to say you want your membership to start straight away."
@@ -106,7 +107,7 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
       <main className={`kw-backdrop ${styles.screen}`}>
         <section className="container narrow">
           <div className={`kw-glass kw-glass--tinted ${styles.intro}`}>
-            <p className="eyebrow">Checkout setup</p>
+            <p className="eyebrow">{available ? "Checkout" : "Checkout setup"}</p>
             <h1 className="page-title">{config.label} checkout</h1>
             <p className="page-lede" role={standing !== "none" || renewalNote || refused || startMissing || wordingChanged ? "status" : undefined}>{lede}</p>
             <div className="trust-rail">
@@ -161,8 +162,7 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
                 cannot enable payment or grant access.
               </p>}
               <p className="fine">
-                Do not collect child names, school details, screenshots, messages,
-                account handles or incident details in the payment flow.
+                Please don’t add your child’s name, school, messages or accounts when you pay. We don’t need them.
               </p>
               {available && params.tier === "system" && <section className="card" data-key-info data-kw-buy aria-labelledby="key-info-heading"
                 style={{ marginBlock: 24, padding: 20 }}>

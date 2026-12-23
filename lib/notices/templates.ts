@@ -7,8 +7,9 @@
  * the family's own device); no tracking pixels or tracked links.
  */
 import { expectedPence, gbpPence, plans, type Plan } from "../pricing";
-import { legal, libraryRequirements, paymentMethod, sellerDisclosure, supplyLimits, syncLive } from "../legal";
+import { giftContract, legal, libraryRequirements, MEMBERSHIP_INCLUDES, paymentMethod, sellerDisclosure, supplyLimits, syncLive } from "../legal";
 import { followingRenewal, cancelDeadlines, underDmcc, startOfUkDay, DMCC_SUBSCRIPTIONS_START } from "../billing/subscription";
+import { GIFT_REFUNDS, GIFT_TERMS } from "../billing/gift";
 import { ukDate } from "../billing/uk-days.mjs";
 import { CANCEL_NOTICE, MINIMUM_COMMITMENT, PRICE_CHANGES, START_NOW_VERSIONS } from "../checkout";
 import { MONTHLY_REMINDERS, yearlyReminderTiming } from "./schedule";
@@ -214,8 +215,7 @@ export const START_NOW_WORDINGS: Readonly<Record<string, string>> = {
   ...START_NOW_VERSIONS,
 };
 
-/** What the membership is, as terms s2 sells it. A test checks it matches the terms. */
-export const MEMBERSHIP_INCLUDES = "One membership for your household. It opens the member library: a first-phone plan made from your answers, with set-up steps for iPhone and Android that link to Apple's and Google's own instructions; a printable pack with a checklist, a family agreement, conversation openers and a re-check date; guides to apps, games and devices; short parent courses and practice conversations with fictional replies; household tools and a household planner; guides to common risks; and dated updates on what has changed. Updates to your plan are included while you are a member.";
+export { MEMBERSHIP_INCLUDES };
 
 /**
  * The purchase confirmation (Consumer Contracts Regulations 2013 reg 16), sent straight after the first
@@ -330,6 +330,33 @@ export function purchaseConfirmation(f: ConfirmationFacts): Rendered {
   );
   return render(`Your KeepWise membership: confirmation and your 14 days to cancel`, f.upgradeFamilyEnd ? "Your membership has started" : "Your purchase is confirmed", body,
     footer("We send this email because you have just bought a KeepWise membership. Please keep it: it confirms your contract and your right to cancel."));
+}
+
+/**
+ * The gift buyer's contract by email (Consumer Contracts Regulations 2013 reg 16), sent straight after payment. It
+ * never carries the code or a release date: the copy saved on the gift page still sets that date and closes the refund.
+ */
+export function giftPurchaseConfirmation(f: { origin: string; reference: string; pence: number; paidAt: Date;
+  /** End of the refund window counted from payment alone (exclusive). Saving the copy later only makes it longer. */
+  refundUntil: Date; asOf: Date }): Rendered {
+  const paid = ukDay(f.paidAt); const price = gbpPence(f.pence); const contract = giftContract();
+  const until = f.refundUntil > f.asOf ? ` That is at least until the end of ${ukDay(new Date(f.refundUntil.getTime() - 1))} (UK time).` : "";
+  return render("Your KeepWise gift: confirmation and what to do next", "Your gift purchase is confirmed", [
+    { p: `Thank you. You paid ${price} on ${paid} for a year of KeepWise to give to another household. It is a single payment and it does not renew. Reference: ${f.reference}.`, strong: true },
+    { p: "What to do next: open your gift page and choose “Save gift confirmation”. The gift stays locked until you do. The file you save shows the day the code will be ready.", strong: true },
+    { link: `${f.origin}/gift`, label: "Open your gift page" },
+    { p: "This email does not contain the gift code. Once the gift unlocks, download the code from your gift page and give it privately to an adult parent or carer." },
+    { p: contract.service },
+    { p: `How the gift works: ${GIFT_TERMS}` },
+    { p: "Your right to cancel", strong: true },
+    { p: `You can cancel without giving a reason and get the whole ${price} back while the gift is locked.${until}`, strong: true },
+    { p: GIFT_REFUNDS },
+    { p: `How to cancel: choose “Refund this unused gift” on your gift page, or tell us clearly that you want to cancel, by email to ${legal.supportEmail} or by post to ${legal.name}, ${legal.address}. You can use the form below, but you don't have to.` },
+    { p: `Model cancellation form. To ${legal.name}, ${legal.address}, ${legal.supportEmail}: I hereby give notice that I cancel my contract for the supply of the following service: KeepWise gift membership. Ordered on: ${paid}. Reference: ${f.reference}. Name: ______. Address: ______. Signature (only if you send this form on paper): ______. Date: ______.` },
+    { p: contract.complaints },
+    { link: `${f.origin}/terms#cancelling`, label: "Full cancellation and refund terms" },
+    { link: `${f.origin}/terms#consumer-rights`, label: "Your consumer rights" },
+  ], footer("We send this email because you have just bought a KeepWise gift. Please keep it: it confirms your contract and your right to cancel."));
 }
 
 /** A durable record of the action as accepted, independent of later changes or delivery time. */

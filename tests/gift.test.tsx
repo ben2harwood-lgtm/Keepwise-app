@@ -99,7 +99,7 @@ describe("gift page and server actions", () => {
     expect(locked).toContain(`<strong>${GIFT_TERMS}</strong>`);
     expect(locked.indexOf(GIFT_TERMS)).toBeLessThan(locked.indexOf("Continue to checkout for £99"));
     expect(locked).toContain("Gift locked");
-    expect(locked).toContain("30/12/2026");
+    expect(locked).toContain("30 December 2026");
     expect(locked).toContain("Refund this unused gift");
     expect(locked).not.toMatch(/value="(issue|replace)"/);
     fixture.rpc.mockResolvedValueOnce({ data: [{ ...gift, refundable: false }], error: null });
@@ -126,6 +126,16 @@ describe("gift page and server actions", () => {
     expect(giftDeadlines(paid, new Date("2028-01-06T14:00Z")).statutory).toEqual(new Date("2028-01-20T00:00Z"));
   });
 
+  it("works out a release that is always a UK midnight, so the time shown is never early", () => {
+    // Saved at odd seconds, across bank holidays, clock changes and late saves: every one is a UK midnight. (The database can only keep a later moment that has already passed, and an unlocked gift shows no time.)
+    for (let day = 0; day < 800; day += 1) {
+      const paid = new Date(Date.UTC(2026, 11, 20 + (day % 370), 15, 4, 50, 123));
+      const { promised } = giftDeadlines(paid, new Date(paid.getTime() + day * 86_400_000 + 4_321));
+      expect(promised.toLocaleTimeString("en-GB", { timeZone: "Europe/London" })).toBe("00:00:00");
+      expect(promised.getTime() % 60_000).toBe(0);
+    }
+  });
+
   it("supplies the buyer a private, durable copy with both deadlines and no payment or code", async () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date("2027-01-23T14:00Z"));
@@ -141,7 +151,8 @@ describe("gift page and server actions", () => {
     expect(response.headers.get("cache-control")).toContain("no-store");
     const copy = await response.text();
     for (const phrase of ["Fixture Seller Ltd", intent, "£99", "365 days", "The gift doesn’t renew. Any existing subscription continues separately.",
-      "6 February 2027", "8 February 2027", "9 February 2027", "Refund this unused gift", "I hereby give notice"]) {
+      "6 February 2027", "8 February 2027", "9 February 2027", "Refund this unused gift", "I hereby give notice",
+      "What the recipient gets: One membership for your household", "You need an up-to-date web browser", "Complaints: if something is wrong"]) {
       expect(copy).toContain(phrase);
     }
     expect(fixture.rpc).toHaveBeenLastCalledWith("kws_save_gift_confirmation", expect.objectContaining({

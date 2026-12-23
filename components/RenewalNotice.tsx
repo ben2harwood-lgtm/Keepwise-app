@@ -41,7 +41,7 @@ export async function renewalNotice(user: AccessUser | null, { accountLinked = f
   }
   if (!state.message) return null;
   return <p data-membership-end data-membership={renewalMarker(state)} data-membership-state={state.kind}>
-    {state.kind === "active" && state.source === "automatic" && <><strong>Household membership</strong> </>}{state.message}
+    {state.kind === "active" && state.source === "automatic" && <><strong>Household membership.</strong> </>}{state.message}
     {state.control && (state.kind === "past_due" || state.control.value !== "resume" || sales) && <> <Link prefetch={false} href="/account">{state.kind === "past_due" ? "End now" : state.control.label}</Link></>}
     {sales && "canRenew" in state && state.canRenew &&
       <span data-kw-buy> <Link href={RENEWAL_PATH}>Renew the membership</Link></span>}

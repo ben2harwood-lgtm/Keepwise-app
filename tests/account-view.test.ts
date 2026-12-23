@@ -13,10 +13,12 @@ vi.mock("../lib/billing/founding", async original => ({
 vi.mock("../lib/billing/account", async (original) => ({
   ...(await original<typeof import("../lib/billing/account")>()), accountPurchases: vi.fn(),
 }));
+vi.mock("../components/RefreshWhileConfirming", () => ({ RefreshWhileConfirming: () => null })); // Needs a browser; see library-confirming.test.tsx.
 vi.mock("../lib/notices/waiting", () => ({ confirmationWaitingFor: vi.fn(), latestPurchaseCopyFor: vi.fn() }));
 vi.mock("../lib/billing/local", () => ({ localBillingUrl: vi.fn(), localBillingRequest: vi.fn() }));
 vi.mock("../lib/billing/membership-account", async (original) => ({
   ...(await original<typeof import("../lib/billing/membership-account")>()), memberSubscription: vi.fn(async () => null),
+  pastMemberships: vi.fn(async () => []),
 }));
 
 import { confirmationWaitingFor } from "../lib/notices/waiting";
@@ -24,7 +26,7 @@ import { getAdultSession } from "../lib/auth/session";
 import { accountPurchases } from "../lib/billing/account";
 import { foundingEnds } from "../lib/billing/founding";
 import { localBillingRequest, localBillingUrl } from "../lib/billing/local";
-import { memberSubscription, type MemberSubscription } from "../lib/billing/membership-account";
+import { memberSubscription, pastMemberships, type MemberSubscription } from "../lib/billing/membership-account";
 import { membershipState } from "../lib/billing/membership-state";
 import { lockedStanding } from "../lib/billing/standing";
 import { planNotice } from "../components/StandingNote";
@@ -53,6 +55,7 @@ beforeEach(() => {
   vi.stubEnv("KEEPWISE_RELEASE", "");
   signIn(member);
   vi.mocked(memberSubscription).mockResolvedValue(null);
+  vi.mocked(pastMemberships).mockResolvedValue([]);
   vi.mocked(accountPurchases).mockResolvedValue([purchase]);
   vi.mocked(localBillingUrl).mockReturnValue(null);
   vi.mocked(localBillingRequest).mockResolvedValue("none");
@@ -457,6 +460,17 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     }
   });
 
+  it("keeps an earlier membership's payments and refund button beside the new one", async () => {
+    vi.mocked(memberSubscription).mockResolvedValue(sub());
+    const old = sub({ id: "old", intentId: "old-intent", status: "canceled", endedAt: new Date(now - 1000).toISOString() });
+    old.payments = [{ ...old.payments[0], invoice: "in_old", paidAt: new Date(now - 5 * 86_400_000).toISOString() }];
+    vi.mocked(pastMemberships).mockResolvedValueOnce([old]);
+    vi.mocked(accountPurchases).mockResolvedValue([purchase, { ...purchase, id: "old-intent" }]);
+    signIn(member); const html = await account();
+    expect(html).toContain('value="in_old"'); expect(html).toContain("Your membership has ended");
+    expect(html).toContain("purchase=old-intent"); expect(html).not.toContain("not enabled in this candidate");
+    expect(html.match(/Cancel renewal<\/button>/g)).toHaveLength(1);
+  });
   it("distinguishes a checkout without payment from a paid invoice awaiting confirmation", async () => {
     const adult = { ...member, hasPaidPurchase: false, isCurrent: false };
     // An unpaid checkout has an intent, but cannot yet have a verified subscription binding.

@@ -137,6 +137,7 @@ describe("legal notices by release", () => {
     if (value === "live") vi.stubEnv("STRIPE_SECRET_KEY", "sk_live_fixture");
     const { terms, privacy } = await notices();
     expect(terms).toContain("Checkout is closed");
+    expect(terms).toContain('<p id="cancelling">Checkout is closed.');
     expect(privacy).toContain("so you can sign in");
     expect(terms + privacy).not.toMatch(/renewal reminders|renews automatically|cancellation-form|Your purchase and membership|Stripe|six years|£79/i);
   });

@@ -8,7 +8,7 @@ import { checkoutContext, nativeCheckoutSession, nativeTerminalUnpaid, refundMod
 import { brand } from "../../../../lib/brand";
 import { getDb } from "../../../../lib/db";
 import { giftConfirmation } from "../../../../lib/billing/gift";
-import { canSell, sellerDisclosure } from "../../../../lib/legal";
+import { canSell, giftContract, sellerDisclosure } from "../../../../lib/legal";
 
 export const runtime = "nodejs";
 const redirect = (Location: string) => new Response(null, { status: 303, headers: { ...AUTH_HEADERS, Location } });
@@ -65,7 +65,7 @@ export async function POST(request: Request): Promise<Response> {
     const intent = form.get("intent") ?? "";
     if (!/^[0-9a-f-]{36}$/.test(intent)) return invalid();
     if (action === "confirm") {
-      const copy = await giftConfirmation(db, buyer, intent, mode, origin, canSell() ? sellerDisclosure : null);
+      const copy = await giftConfirmation(db, buyer, intent, mode, origin, canSell() ? sellerDisclosure : null, giftContract());
       return new Response(copy, {
         headers: { ...AUTH_HEADERS, "Content-Type": "text/plain; charset=utf-8",
           "Content-Disposition": 'attachment; filename="gift-confirmation.txt"' },
