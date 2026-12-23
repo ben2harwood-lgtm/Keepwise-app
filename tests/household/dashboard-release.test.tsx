@@ -81,10 +81,18 @@ it("requires a complete register, Ben and a dated editor for every section", () 
   for (const [id, group] of [["CLM-3940","household-page"],["CLM-3896","problem-line"],["CLM-3897","times-step"],["CLM-3977","plurals"]])
     expect(dashboardApprovals(pend(id),"2026-12-11")).toBe(`dashboard,times,child,provider,directory,${W3},notice,sharing-details,menu,search,${LATER}`.replace(","+group, ""));
   // CLM-3979 and CLM-3980: Keep a copy's plain words (launch review, 22 Dec), a second run of the same group.
-  expect(rows.filter(c => c.owner === "KW-352/household-page").map(c => c.id)).toEqual([...Array.from({length:13}, (_, i) => "CLM-" + (3931 + i)), "CLM-3979", "CLM-3980"]);
+  // CLM-3984 to CLM-3986: Saved sheets and practice in plain words (23 Dec), a third run.
+  expect(rows.filter(c => c.owner === "KW-352/household-page").map(c => c.id)).toEqual([...Array.from({length:13}, (_, i) => "CLM-" + (3931 + i)), "CLM-3979", "CLM-3980",
+    "CLM-3984", "CLM-3985", "CLM-3986"]);
   expect(dashboardApprovals(pend("CLM-3980"),"2026-12-11")).not.toContain("household-page");
+  expect(dashboardApprovals(pend("CLM-3985"),"2026-12-11")).not.toContain("household-page");
+  // CLM-3983 (23 Dec): "Nothing matched your search." keeps search closed until it is signed off too.
   expect(rows.filter(c => c.owner === "KW-352/search").map(c => [c.id, c.wording, c.status])).toEqual([["CLM-3976", "Find a guide or tool", "pending-ben"],
-    ["CLM-3981", "First-phone set-up steps", "pending-ben"]]);
+    ["CLM-3981", "First-phone set-up steps", "pending-ben"], ["CLM-3983", "Nothing matched your search.", "pending-ben"]]);
+  expect(dashboardApprovals(pend("CLM-3983"),"2026-12-11")).not.toContain("search");
+  // CLM-3982 (23 Dec): the carer heading sits in w3-carer, so the carer brief waits for it, and two-homes doesn't.
+  expect(dashboardApprovals(pend("CLM-3982"),"2026-12-11").split(",")).not.toContain("w3-carer");
+  expect(dashboardApprovals(pend("CLM-3982"),"2026-12-11").split(",")).toContain("w3-two-homes");
   // Search's page names (CLM-3981) keep it closed too, and it never opens before the menu, whose names it lists.
   expect(dashboardApprovals(pend("CLM-3981"),"2026-12-11")).not.toContain("search");
   expect(dashboardApprovals(pend("CLM-3956"),"2026-12-11")).not.toMatch(/menu|search/);

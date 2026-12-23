@@ -188,6 +188,22 @@ function helpFor(readingsTyped: readonly string[][], entries: readonly SearchEnt
  * A search that finds nothing, or barely anything, shows Find official help first: never an empty page.
  */
 export function searchLibrary(entries: readonly SearchEntry[], query: string, kind?: SearchKind): SearchResult[] {
+  return searchOutcome(entries, query, kind).results;
+}
+
+/**
+ * The same search, and whether anything matched: false when the only result is Find official help because nothing
+ * typed matched a page or a help word, so the page can say so instead of counting "1 shown".
+ */
+export function searchOutcome(entries: readonly SearchEntry[], query: string, kind?: SearchKind): { results: SearchResult[]; matched: boolean } {
+  const results = rankedSearch(entries, query, kind);
+  return { results: results === NOTHING ? [EMERGENCY] : results, matched: results !== NOTHING };
+}
+
+/** Find official help alone because nothing matched (one shared array, compared by identity, never changed). */
+const NOTHING: SearchResult[] = [EMERGENCY];
+
+function rankedSearch(entries: readonly SearchEntry[], query: string, kind?: SearchKind): SearchResult[] {
   const typed = [...new Set(words(query.slice(0, MAX_QUERY_CHARS)))];
   if (!typed.length) return [];
   if (typed.some((word) => HOME_ALONE.has(word))) return [EMERGENCY];
@@ -203,7 +219,7 @@ export function searchLibrary(entries: readonly SearchEntry[], query: string, ki
   const vocabulary = new Set([...HELP_VOCABULARY, ...entries.flatMap((entry) => read(entry).all)]);
   // Help words are read from everything typed, so "left out" and "wants to meet" still match.
   const help = helpFor(typed.map((token) => readings(token, vocabulary)), entries);
-  if (!tokens.length) return help.length ? help : [EMERGENCY];
+  if (!tokens.length) return help.length ? help : NOTHING;
 
   const wanted = tokens.map((token) => ({ forms: readings(token, vocabulary), weight: COMMON.has(token) && tokens.length > 1 ? 0.5 : 1 }));
   const phrase = tokens.join(" ");
@@ -227,6 +243,7 @@ export function searchLibrary(entries: readonly SearchEntry[], query: string, ki
     || a.entry.title.localeCompare(b.entry.title, "en-GB"));
   // Nothing found, or fewer than half the words: show Find official help first, never a list of unrelated tools.
   const lead = help.length ? help : best * 2 < tokens.length ? [EMERGENCY] : [];
+  if (!help.length && !matches.length) return NOTHING;
   return [...lead, ...matches.slice(0, RESULT_LIMIT - lead.length).map(({ entry }) => result(entry))];
 }
 

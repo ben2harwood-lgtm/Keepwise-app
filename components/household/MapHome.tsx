@@ -21,7 +21,7 @@ import { SchoolCard, SpendingRules } from "./SchoolLink";
 import { AgreementLines } from "./FirstPhoneStart";
 import { RelativeView } from "./RelativeView";
 import { CarerBrief, SharedRules } from "./CarerBrief";
-import { twoHomeChildren } from "../../lib/household/carer";
+import { CARER_HEADING, twoHomeChildren } from "../../lib/household/carer";
 import { usePageFlags, useViewer } from "./viewer";
 import { Chips, formatDay } from "./parts";
 import { HouseholdRecord, WhoDoesWhat } from "./WhoDoesWhat";
@@ -240,7 +240,9 @@ export function MapHome({ map, today, justMade, save, clear, onOpen, sheet = [] 
     </section>}
 
     {carer && children.length > 0 && <section className={`${styles.glass} ${styles.noPrint}`} aria-labelledby="carers-and-homes">
-      <h2 id="carers-and-homes" className={styles.h2}>Carers and other homes</h2>
+      {/* With only the carer brief open, the heading is the menu's name for it (CLM-3982, group w3-carer); with the
+          two-homes view open as well, or while CLM-3982 waits, the earlier heading stays. */}
+      <h2 id="carers-and-homes" className={styles.h2}>{carer && !homes ? CARER_HEADING : "Carers and other homes"}</h2>
       <p className={styles.muted}>Print a one-page brief for a babysitter, grandparent or carer, made from the choices on your map.</p>
       <div className={styles.row}>
         <button type="button" id="open-carer-brief" className={`button button-primary ${styles.button}`}

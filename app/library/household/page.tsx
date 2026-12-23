@@ -22,7 +22,7 @@ export default async function HouseholdPage() {
   return <MemberFrame title="Your household">
     <SavedOnPhone copy={offlinePlanCopy()} syncOn={syncOn} />
     <HouseholdSync baseSchema={schema} enabled={syncOn} />
-    <HouseholdPageBody baseSchema={schema} syncOn={syncOn} syncPaused={syncPaused()} corrections={shouldServe("/trust/corrections", process.env.LAUNCH_ALL)}
-      childCard={childCardShown()} recheck={recheck} facts={{ apps, pairings, steps }} courses={courses} tools={tools} />
+    <HouseholdPageBody app={{ baseSchema: schema, syncOn, syncPaused: syncPaused(), corrections: shouldServe("/trust/corrections", process.env.LAUNCH_ALL),
+      childCard: childCardShown() }} recheck={recheck} facts={{ apps, pairings, steps }} courses={courses} tools={tools} />
   </MemberFrame>;
 }

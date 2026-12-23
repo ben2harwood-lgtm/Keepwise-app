@@ -33,11 +33,6 @@ const EVERYDAY: Record<string, string> = {
   "/guides/cyberbullying": "bully bullying bullied bullies abuse picked on left out nasty messages",
   "/guides/deepfake-of-your-child": "deepfake deepfakes blackmail sextortion nude nudes naked photo picture image threat police fake ai",
   "/guides/nudify-apps": "blackmail sextortion nude nudes naked photo picture image threat nudify undress",
-  "/guides/what-a-photo-gives-away": "photo photos picture image location metadata",
-  "/guides/hi-mum-texts": "scam scammed money message",
-  "/guides/parcel-texts": "scam scammed qr code link message website fake parcel delivery",
-  "/guides/screen-time-agreement": "bedtime evening",
-  "/guides/broadband-router": "porn adult content filter block website wifi",
   "/library/platforms/broadband-router": "porn adult content filter block website wifi",
   "/guides/ai-chatbots": "chatgpt gemini copilot character ai chatbot which ai",
   // Our rules on paper, until the carer brief opens (then TWO_HOMES below)
@@ -75,11 +70,20 @@ const EVERYDAY: Record<string, string> = {
 
 /**
  * The carer and two-home sheet's own words once Our rules on paper (the carer brief, group w3-carer) is open: the brief
- * then answers "carer" and "babysitter", and the old sheet stays findable for a second home (place.js KEPT k-homes).
+ * alone then answers "carer" and "babysitter", and the old sheet stays findable for a second home only (place.js KEPT
+ * k-homes: it is kept on 3 January, off the dashboard, for separated parents).
  */
 const TWO_HOMES = "separated two homes co-parent other parent ex dad's mum's house";
 const CARER_BRIEF = "/library/household#carer-brief";
-const CARER_WORDS = "babysitter childminder nanny grandparent sitter carer carer sheet sleepover rules print rules on paper";
+
+/**
+ * The free guides search lists (dashboard/placement/PLAN.md: search lists only the open launch features, the kept pages
+ * and the help pages). Exactly the guides the help-word groups open (search.ts GROUPS) and the plan's test phrases need
+ * (placement/test-place.js: "which ai" has no open page of its own while ai-apps-compared is dark). Every other free
+ * guide stays a public page, found from /guides, not from the member search.
+ */
+export const SEARCH_GUIDES: ReadonlySet<string> = new Set(["cyberbullying", "hacked-account-or-lost-phone", "nudify-apps",
+  "deepfake-of-your-child", "ai-chatbots"]);
 
 /**
  * The /library/tools pages that stay open (dashboard/placement/PLAN.md, "Older pages that already work"; place.js KEPT).
@@ -127,7 +131,7 @@ function legacyVisible(record: object): boolean {
 }
 
 export function buildSearchIndex({ manifest, guides, courses, tools, freeGuides = [], pages = [] }: Sources, launchPath = isLaunchPath,
-  openTools: ReadonlySet<string> = OPEN_TOOLS): SearchEntry[] {
+  openTools: ReadonlySet<string> = OPEN_TOOLS, searchGuides: ReadonlySet<string> = SEARCH_GUIDES): SearchEntry[] {
   const entries: SearchEntry[] = [];
 
   for (const guide of guides) {
@@ -137,7 +141,7 @@ export function buildSearchIndex({ manifest, guides, courses, tools, freeGuides 
   }
 
   for (const guide of freeGuides) {
-    if (!SLUG.test(guide.slug) || !legacyVisible(guide)) continue;
+    if (!SLUG.test(guide.slug) || !legacyVisible(guide) || !searchGuides.has(guide.slug)) continue;
     const href = `/guides/${guide.slug}`;
     if (launchPath(href)) entries.push({ id: `free-guide:${guide.slug}`, kind: "guide", title: guide.title, href, terms: [guide.summary] });
   }
@@ -146,12 +150,9 @@ export function buildSearchIndex({ manifest, guides, courses, tools, freeGuides 
     if (!SLUG.test(course.id) || !legacyVisible(course)) continue;
     const href = `/library/courses/${course.id}`;
     if (!launchPath(href)) continue;
-    for (const [index, lesson] of course.lessons.entries()) {
-      if (!legacyVisible(lesson)) continue;
-      // The course player opens the lesson named in the fragment (components/MemberCourse.tsx, lessonFromHash).
-      entries.push({ id: `lesson:${course.id}:${index}`, kind: "lesson", title: lesson.title, href: `${href}#lesson-${index + 1}`,
-        context: course.title, terms: [course.summary] });
-    }
+    // One result per course, at course level: its lessons' titles are matched, never listed one by one.
+    const lessons = course.lessons.filter(legacyVisible).map(({ title }) => title);
+    entries.push({ id: `course:${course.id}`, kind: "lesson", title: course.title, href, terms: [course.summary, ...lessons] });
   }
 
   for (const tool of tools) {
@@ -171,8 +172,8 @@ export function buildSearchIndex({ manifest, guides, courses, tools, freeGuides 
   for (const page of pages) if (launchPath(page.href.split("#", 1)[0])) entries.push(page);
   const brief = entries.some(({ href }) => href === CARER_BRIEF);
   return entries.map((entry) => {
-    // With the carer brief open, the old sheet is still found by carer words, but below it (matched, not chosen words).
-    if (brief && entry.href === "/library/tools/caregiver-sheet") return { ...entry, terms: [...entry.terms, CARER_WORDS], keywords: TWO_HOMES };
+    // With the carer brief open, the old sheet answers only its second-home words: carer words find the brief alone.
+    if (brief && entry.href === "/library/tools/caregiver-sheet") return { ...entry, keywords: TWO_HOMES };
     const keywords = EVERYDAY[entry.href];
     return keywords ? { ...entry, keywords } : entry;
   });

@@ -16,5 +16,12 @@ export const COPY_PARTS: Readonly<Record<string, string>> = {
   "household-marks": "the steps you’ve marked done on it",
 };
 export const COPY_ALSO = "The download also includes your household map and the steps you’ve marked done on it.";
+/**
+ * Saved sheets and practice (23 Dec launch review): plain words in place of "fictional openings" and "Match source
+ * consultations to your saved first-phone choices". CLM-3984 to CLM-3986.
+ */
+export const PRACTICE_NONE = "You haven’t saved any practice conversations yet.";
+export const PRACTICE_SAVED = "Your practice conversations are saved for next time.";
+export const UPDATES_LINK = "Read the family updates";
 /** Before any other saved part, listed by its stored name. */
 export const COPY_OTHERS = "saved choices for ";

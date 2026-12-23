@@ -4,7 +4,7 @@ import { CarerBrief, SharedRules } from "../../components/household/CarerBrief";
 import { Glance } from "../../components/household/HouseholdGlance";
 import { MapHome } from "../../components/household/MapHome";
 import { ViewerProvider } from "../../components/household/viewer";
-import { GIVER, carerBrief, sharedRules, sheetLines, twoHomeChildren } from "../../lib/household/carer";
+import { CARER_HEADING, GIVER, carerBrief, sharedRules, sheetLines, twoHomeChildren } from "../../lib/household/carer";
 import {
   MARKS_SLICE, MAX_MAP_CHARS, SLICE, joinHousehold, markDone, portableMap, readHouseholdMap, readHouseholdMarks, setFamilyTime, setHomes,
   splitHousehold, startMap, toggleFree, updatePerson, type HouseholdMap, type PersonId,
@@ -151,6 +151,9 @@ describe("carer and two-home views", () => {
     const page = home(map);
     expect(page).toContain("Open the carer brief");
     expect(page).not.toMatch(/Open the shared rules|another home|The shared rules for both homes/);
+    // With two-homes closed, the heading names only what opens: the menu's name for the brief (CLM-3982, w3-carer).
+    expect(page).toContain(CARER_HEADING);
+    expect(page).not.toContain("Carers and other homes");
     expect(text(renderToStaticMarkup(<Glance map={map} viewer={null} today={day} />))).toContain("Print a carer brief for tonight");
   });
 
@@ -219,6 +222,9 @@ describe("carer and two-home views", () => {
     const two = home(setHomes(timed(family()), "p3", "two"));
     expect(two).toContain("Open the shared rules for both homes");
     expect(two).toContain("Also spends time in another home");
+    // Both open: the earlier heading fits again.
+    expect(two).toContain("Carers and other homes");
+    expect(two).not.toContain(CARER_HEADING);
     const glance = renderToStaticMarkup(<Glance map={timed(family())} viewer={null} today={day} />);
     expect(glance).toContain('href="/library/household#carer-brief"');
     expect(text(glance)).toContain("Print a carer brief for tonight");

@@ -16,7 +16,7 @@ import { emptyBackup, parseBackupFile, type MemberBackup } from "../lib/member/s
 import { MEMBER_CHANGE_EVENT, downloadBackup, readBackup, restoreBackup, updateMember } from "../lib/member/browser";
 import { PairingNote } from "./FirstPhonePlan";
 import { CONVERSATION_STAGES, isTicked, keysFor, recheckFor, tickLine } from "./FirstPhoneWalkthrough";
-import { COPY_ALSO, COPY_HOLDS, COPY_OTHERS, COPY_PARTS } from "../lib/household/fold-words";
+import { COPY_ALSO, COPY_HOLDS, COPY_OTHERS, COPY_PARTS, PRACTICE_NONE, PRACTICE_SAVED, UPDATES_LINK } from "../lib/household/fold-words";
 
 type ClearScope = "all" | "map";
 
@@ -278,8 +278,10 @@ export function MemberHousehold({ schema, facts, courses, tools }: {
     <section><h2>Saved sheets and practice</h2>
       <p>Continue a sheet or explore another fictional opening. There are no grades.</p>
       <ul>{tools.filter((tool) => backup.member.tools[tool.id]).map((tool) => <li key={tool.id}><a href={`/library/tools/${tool.id}`}>{tool.title}</a></li>)}</ul>
-      <p>{Object.keys(backup.member.practice).length ? "Fictional openings are saved for your next visit." : "No fictional openings chosen yet."} <Link href="/library/practice" prefetch={false}>Open practice</Link></p>
-      <p><Link prefetch={false} href="/library/whats-changing">Match source consultations to your saved first-phone choices</Link></p>
+      {/* Plain words wait for Ben with the folded layout (group household-page); closed, the earlier words stay. */}
+      <p>{Object.keys(backup.member.practice).length ? folded ? PRACTICE_SAVED : "Fictional openings are saved for your next visit."
+        : folded ? PRACTICE_NONE : "No fictional openings chosen yet."} <Link href="/library/practice" prefetch={false}>Open practice</Link></p>
+      <p><Link prefetch={false} href="/library/whats-changing">{folded ? UPDATES_LINK : "Match source consultations to your saved first-phone choices"}</Link></p>
     </section>
     {folded ? <>
       <Fold id="keep-a-copy" title="Keep a copy of your saved plan" hint="Download it, or bring it to a new phone or browser.">{copySection}</Fold>

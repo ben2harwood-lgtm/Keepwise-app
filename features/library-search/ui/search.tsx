@@ -2,7 +2,8 @@
 
 import React, { useRef, useState } from "react";
 import { memberButton, memberInput } from "../../../lib/member/ui";
-import { EMERGENCY, MAX_QUERY_CHARS, searchLibrary, type SearchEntry, type SearchKind } from "../search";
+import { approved } from "../../../lib/household/copy";
+import { EMERGENCY, MAX_QUERY_CHARS, searchOutcome, type SearchEntry, type SearchKind } from "../search";
 import styles from "./search.module.css";
 
 const labels: Record<SearchKind, string> = { guide: "Guide", lesson: "Lesson", tool: "Tool" };
@@ -12,7 +13,19 @@ export const SEARCH_WORDS = {
   local: "Search stays in this browser tab.",
   shown: " shown",
   results: "Search results",
+  /** When nothing typed matched (CLM-3983, group search): Find official help still shows below it. */
+  nothing: "Nothing matched your search.",
 } as const;
+
+/**
+ * The status line over the results. With the search group open, a search that matched nothing says so in place of
+ * "1 shown" (the one result is Find official help); closed, the count stays as before.
+ */
+export function searchStatus(typed: boolean, shown: number, matched: boolean): string {
+  if (!typed) return SEARCH_WORDS.local;
+  if (!matched && approved("search")) return SEARCH_WORDS.nothing;
+  return shown ? `${shown}${SEARCH_WORDS.shown}` : SEARCH_WORDS.none;
+}
 
 export function SearchView({ entries, query, kind, onQuery, onKind }: {
   entries: readonly SearchEntry[];
@@ -22,7 +35,7 @@ export function SearchView({ entries, query, kind, onQuery, onKind }: {
   onKind: (kind: SearchKind | undefined) => void;
 }) {
   const input = useRef<HTMLInputElement>(null);
-  const results = searchLibrary(entries, query, kind);
+  const { results, matched } = searchOutcome(entries, query, kind);
   return <section role="search" aria-label="Search the library" className={styles.search}>
     <div className={styles.fields}>
       <p className={styles.field}><label htmlFor="library-search-input">Search guides, lessons and tools</label>
@@ -40,8 +53,7 @@ export function SearchView({ entries, query, kind, onQuery, onKind }: {
         onQuery("");
         input.current?.focus();
       }}>Clear search</button></p>}
-    <p role="status" className={styles.status}>{query.trim() ? results.length ? `${results.length}${SEARCH_WORDS.shown}` : SEARCH_WORDS.none
-      : SEARCH_WORDS.local}</p>
+    <p role="status" className={styles.status}>{searchStatus(!!query.trim(), results.length, matched)}</p>
     {query.trim() && !results.length && <p><a href={EMERGENCY.href}>{EMERGENCY.title}</a></p>}
     {results.length > 0 && <ul aria-label={SEARCH_WORDS.results} className={styles.results}>
       {results.map(({ id, title, kind: category, href, context }) => <li key={id} className="kw-glass">

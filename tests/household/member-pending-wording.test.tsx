@@ -86,13 +86,35 @@ const noop = () => {};
 const recheck = (over: Partial<RecheckViewProps>) => <RecheckView map={homes.family} record={null} today="2028-01-15" changed={[]} email={null}
   emailOn={false} pending={false} note="" emailNote="" actions={{ done: noop, stop: noop, resume: noop, toggleEmail: noop, saveEmail: noop }} {...over} />;
 
+/**
+ * A server page as the browser gets it: any async server component in the tree (a child, or an element passed as a
+ * prop) is awaited first, as Next.js does, because renderToStaticMarkup can't render a Promise. The joined base's
+ * household page has one (after PR 416); this branch's has none, and the helper changes nothing then.
+ */
+async function resolveServer(node: React.ReactNode | Promise<React.ReactNode>): Promise<React.ReactNode> {
+  const value = await node;
+  if (Array.isArray(value)) return Promise.all(value.map(resolveServer));
+  if (!React.isValidElement(value)) return value;
+  const { type, props } = value as React.ReactElement<Record<string, unknown>>;
+  if (typeof type === "function" && type.constructor.name === "AsyncFunction")
+    return resolveServer((type as (p: unknown) => Promise<React.ReactNode>)(props));
+  const next: Record<string, unknown> = {};
+  for (const [key, prop] of Object.entries(props ?? {})) {
+    if (key !== "children" && !React.isValidElement(prop) && !Array.isArray(prop) && !(prop instanceof Promise)) continue;
+    const resolved = await resolveServer(prop as React.ReactNode);
+    if (resolved !== prop) next[key] = resolved;
+  }
+  return Object.keys(next).length ? React.cloneElement(value, next) : value;
+}
+const serverMarkup = async (node: React.ReactNode | Promise<React.ReactNode>) => renderToStaticMarkup(<>{await resolveServer(node)}</>);
+
 /** /library/courses for a member whose household has a child with a phone. */
 async function coursesPage() {
   session.mockResolvedValue({ status: "authenticated", user: { hasPaidPurchase: true } });
   vi.spyOn(member, "useMember").mockReturnValue(stateFor(homes.newChild) as unknown as ReturnType<typeof member.useMember>);
   vi.spyOn(sharing, "useSharingHere").mockReturnValue({ loaded: true, shared: false, viewer: null } as ReturnType<typeof sharing.useSharingHere>);
   const Courses = (await import("../../app/library/courses/page")).default;
-  return renderToStaticMarkup(await Courses());
+  return serverMarkup(Courses());
 }
 
 /** Every member page this branch touches, rendered for each home with the given groups. */
@@ -108,10 +130,10 @@ async function memberPages(groups: string) {
   for (const map of [null, ...Object.values(homes)]) {
     read.mockReturnValue(stateFor(map) as unknown as ReturnType<typeof member.useMember>);
     const hub = await Hub({});
-    out.push(renderToStaticMarkup(await (hub.type as (p: unknown) => Promise<React.ReactElement>)(hub.props)));
-    out.push(renderToStaticMarkup(await Household()));
-    out.push(renderToStaticMarkup(<HouseholdPageBody baseSchema={schema} syncOn={false} syncPaused={false} corrections={false} childCard
-      recheck={null} facts={{ apps, pairings, steps }} courses={[]} tools={[]} />));
+    out.push(await serverMarkup(hub));
+    out.push(await serverMarkup(Household()));
+    out.push(renderToStaticMarkup(<HouseholdPageBody app={{ baseSchema: schema, corrections: false, childCard: true }}
+      facts={{ apps, pairings, steps }} courses={[]} tools={[]} />));
     out.push(renderToStaticMarkup(<HouseholdApp baseSchema={schema} childCard />));
     out.push(renderToStaticMarkup(<MemberHousehold schema={schema} facts={{ apps, pairings, steps }} courses={[]} tools={[]} />));
     if (map) for (const justMade of [true, false]) out.push(renderToStaticMarkup(<ViewerProvider viewer={null}>
@@ -120,11 +142,12 @@ async function memberPages(groups: string) {
   // The yearly re-check shows on the page only once its own data loads (yearlyRecheckData; Household() above covers
   // that). With household-page open, render it folded, due and not yet due, to show its new hint.
   if (groups.split(",").includes("household-page")) for (const today of ["2028-01-15", day]) out.push(renderToStaticMarkup(recheck({ today, folded: true })));
-  out.push(renderToStaticMarkup(<Layout><p>Page</p></Layout>));
+  // The layout is a server component too: call it, so an async child it renders (the side menu's MenuShell) is awaited.
+  out.push(await serverMarkup(Layout({ children: <p>Page</p> })));
   // The top of Learn (the next lesson card, the programmes link) and the member frame every library page shares.
   out.push(await coursesPage());
   // App guides: the AI apps and monitoring links at the top (menu words, guarded as the menu guards them).
-  out.push(renderToStaticMarkup(await (await import("../../app/library/platforms/page")).default()));
+  out.push(await serverMarkup((await import("../../app/library/platforms/page")).default()));
   return normalise(out.join("\n"));
 }
 // As the rendered-claims gate: a line that is also approved wording (an old button label reused as a fold title) is fine.
@@ -156,6 +179,8 @@ describe("member pages with today's open groups", () => {
     const page = await memberPages(OPEN);
     // Keep a copy's earlier words stay while the group is closed (CLM-3979 and CLM-3980 wait for Ben).
     expect(page).toContain("tool choices and fictional branch choices.");
+    // Saved sheets and practice keep their earlier words too (CLM-3984 to CLM-3986 wait for Ben).
+    for (const old of ["No fictional openings chosen yet.", "Match source consultations to your saved first-phone choices"]) expect(page).toContain(old);
     for (const old of ["Download household JSON", "Restore household JSON", "Household JSON file to preview", "Which account unlocks which", "Routines"])
       expect(page).toContain(old);
     for (const id of ["CLM-3931", "CLM-3932", "CLM-3933", "CLM-3934", "CLM-3935", "CLM-3936", "CLM-3937", "CLM-3938", "CLM-3939", "CLM-3940",
@@ -174,11 +199,13 @@ describe("member pages with today's open groups", () => {
     const html = renderToStaticMarkup(<MemberHousehold schema={schema} facts={{ apps, pairings, steps }} courses={[]} tools={[]} />);
     expect(html).toContain('<details id="keep-a-copy"');
     const page = await memberPages(open);
-    for (const id of ["CLM-3931", "CLM-3932", "CLM-3933", "CLM-3934", "CLM-3935", "CLM-3936", "CLM-3937", "CLM-3938", "CLM-3941", "CLM-3943", "CLM-3897", "CLM-3977", "CLM-3979"])
+    for (const id of ["CLM-3931", "CLM-3932", "CLM-3933", "CLM-3934", "CLM-3935", "CLM-3936", "CLM-3937", "CLM-3938", "CLM-3941", "CLM-3943", "CLM-3897", "CLM-3977", "CLM-3979", "CLM-3984", "CLM-3986"])
       expect(page, id).toContain(normalise(claims.find((c) => c.id === id)!.wording).replace(/ ·$/, ""));
     expect(page).not.toMatch(/Download household JSON/);
     // Keep a copy in plain words: no "fictional branch choices", no stored part names.
     expect(page).not.toMatch(/fictional branch choices|household marks|saved choices for household map/);
+    // Saved sheets and practice in plain words: no "fictional openings", no "source consultations".
+    expect(page).not.toMatch(/No fictional openings|Match source consultations/);
   });
 });
 
@@ -224,7 +251,7 @@ describe("the member frame and the top of Learn (22 Dec)", () => {
       vi.spyOn(sharing, "useSharingHere").mockReturnValue({ loaded: true, shared: false, viewer: null } as ReturnType<typeof sharing.useSharingHere>);
       session.mockResolvedValue({ status: "authenticated", user: { hasPaidPurchase: true } });
       const hub = await (await import("../../app/library/page")).default({});
-      return renderToStaticMarkup(await (hub.type as (p: unknown) => Promise<React.ReactElement>)(hub.props));
+      return serverMarkup(hub);
     };
     const evening = ['href="/library?agreement=shorts"', 'href="/library?agreement=bedtime"'];
     const approvedToday = (page: string) => {
