@@ -380,6 +380,15 @@ describe("the design review's search phrases (22 Dec)", () => {
   it.each(["eat", "eating", "food", "starving", "anorexia", "bulimia", "won't eat", "my daughter won't eat", "he wont eat anything"])(
     "shows Find official help alone for %s, never a screen routine", (query) => expect(hrefs(query)).toEqual(["/emergency"]));
 
+  // Launch review: everyday phrases no longer trip the eating and abuse-at-home rules.
+  it.each(["food delivery app", "she's scared of the dark", "he's afraid of spiders", "what to eat for tea app", "she is scared of the dark"])(
+    "reads %s as everyday words, not Find official help alone", (query) => {
+      expect(hrefs(query)).not.toEqual(["/emergency"]);
+      expect(hrefs(query).some((href) => href !== "/emergency")).toBe(true);
+    });
+  it.each(["my son is scared of his dad", "she is scaring me", "he frightens us", "scared at home"])(
+    "still shows Find official help alone for %s", (query) => expect(hrefs(query)).toEqual(["/emergency"]));
+
   it.each(["first phone", "where do i start"])("leads %s with the first-phone pages, never a closed tool", (query) => {
     const found = hrefs(query);
     expect(found.slice(0, 2).sort()).toEqual(["/library/first-phone", "/plan"]);

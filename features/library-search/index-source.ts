@@ -44,7 +44,7 @@ const EVERYDAY: Record<string, string> = {
   "/library/tools/caregiver-sheet": "babysitter childminder nanny grandparent sitter carer carer sheet sleepover rules print rules on paper",
   "/library/tools/new-app-decision": "new app",
   // The four existing pages that stay as they are
-  "/library/practice": "practise practice conversation what do i say argument talk refuse scary nightmares upset",
+  "/library/practice": "practise practice conversation what do i say argument talk refuse scary scared afraid fear fears dark nightmares upset",
   "/library/tools/gaming-spending": "robux v-bucks roblox fortnite in-app spent spend purchase purchases buying buy bought money pocket money cost loot box",
   "/library/tools/ai-homework-agreement": "homework ai cheating chatgpt school teacher",
   "/library/tools/independence-review": "older independence trust more freedom",

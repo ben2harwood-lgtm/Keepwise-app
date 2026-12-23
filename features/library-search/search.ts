@@ -80,10 +80,23 @@ const HOME_HARM = new Set(("hit hits hitting hurt hurts hurting beat beats beati
   + "shouts stalk stalks stalking stalked").split(" "));
 const HOME_ALONE = new Set(("stalk stalks stalking stalked stalker stalkers coercive coercion controlling domestic").split(" "));
 /**
+ * Fear words say who is afraid, not who does the harm: "she's scared of the dark" is a child's fear. With a fear word,
+ * a bare "he" or "she" is not enough; it takes "me", "us", "home" or a named adult ("my partner is scaring me").
+ */
+const FEAR = new Set("scared scares scaring afraid frightened frightens frightening".split(" "));
+const PRONOUN = new Set(["he", "she"]);
+/**
  * Eating worries have no tool or guide of their own: any of these words shows Find official help alone, never a list
  * that starts with a screen routine ("won't eat" once matched "won't" there).
  */
 const EATING = new Set(("eat eats eating ate food starving starve starved anorexia anorexic bulimia bulimic").split(" "));
+/**
+ * "eat", "eating" and "food" are everyday words too ("food delivery app"): they show Find official help alone only when
+ * nothing else is typed but these words of refusing or not eating. The illness words always do.
+ */
+const EATING_EVERYDAY = new Set("eat eats eating ate food".split(" "));
+const NOT_EATING = new Set(("won t wont doesn don didn isn refuses refused refusing refuse stopped stop barely hardly "
+  + "anything nothing much enough properly any not no never will").split(" "));
 /** Too common to find a page on their own when other words are typed. */
 const COMMON = new Set(["phone", "phones", "video", "videos", "chat", "group", "online", "code", "app", "apps"]);
 /** Dropped from help phrases: "wants to die" is matched by "wants" and "die". */
@@ -177,8 +190,14 @@ function helpFor(readingsTyped: readonly string[][], entries: readonly SearchEnt
 export function searchLibrary(entries: readonly SearchEntry[], query: string, kind?: SearchKind): SearchResult[] {
   const typed = [...new Set(words(query.slice(0, MAX_QUERY_CHARS)))];
   if (!typed.length) return [];
-  if (typed.some((word) => HOME_ALONE.has(word) || EATING.has(word))) return [EMERGENCY];
-  if (typed.some((word) => HOME_ADULT.has(word)) && typed.some((word) => HOME_HARM.has(word))) return [EMERGENCY];
+  if (typed.some((word) => HOME_ALONE.has(word))) return [EMERGENCY];
+  if (typed.some((word) => EATING.has(word) && !EATING_EVERYDAY.has(word))) return [EMERGENCY];
+  if (typed.some((word) => EATING_EVERYDAY.has(word))
+    && typed.every((word) => STOP.has(word) || EATING.has(word) || NOT_EATING.has(word))) return [EMERGENCY];
+  const harm = typed.filter((word) => HOME_HARM.has(word));
+  const adult = typed.filter((word) => HOME_ADULT.has(word));
+  if (harm.length && adult.length
+    && (harm.some((word) => !FEAR.has(word)) || adult.some((word) => !PRONOUN.has(word)))) return [EMERGENCY];
   const tokens = typed.filter((word) => !STOP.has(word)).slice(0, 12);
 
   const vocabulary = new Set([...HELP_VOCABULARY, ...entries.flatMap((entry) => read(entry).all)]);
