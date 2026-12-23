@@ -8,7 +8,8 @@ import { servedPath } from "../../lib/release";
 import { getCapability } from "../../features/_shell";
 import { claims } from "../../content/claims/register.json";
 import { PROGRAMMES_LINK } from "../../lib/member/menu";
-import { focusTarget, samePage } from "../../components/member/MemberMenu";
+import { MemberMenu, focusTarget, samePage } from "../../components/member/MemberMenu";
+import { getMemberSchema } from "../../lib/member/content";
 
 const access = vi.hoisted(() => vi.fn(async () => true));
 vi.mock("../../lib/guard", () => ({ canAccessLibrary: access }));
@@ -281,5 +282,18 @@ describe("a menu pick for a part of this page (focusTarget)", () => {
     const source = readFileSync("components/household/MapHome.tsx", "utf8");
     expect(source).toContain("window.addEventListener(SOLO_LEAVE, leave)");
     expect(source).toMatch(/id === "carer-brief" && carer && children\.length > 0/);
+  });
+});
+
+describe("the Dashboard menu button before the page's scripts start", () => {
+  it("opens and closes the panel with the browser's own button commands, with nothing visible added", () => {
+    const html = renderToStaticMarkup(<MemberMenu menu={memberMenu(everything)} baseSchema={getMemberSchema()} />);
+    const opener = html.match(/<button[^>]*aria-controls="member-menu-panel"[^>]*>/)?.[0] ?? "";
+    expect(opener).toContain('command="show-modal"');
+    expect(opener).toContain('commandfor="member-menu-panel"');
+    const close = html.match(/<button[^>]*aria-label="Close the menu"[^>]*>/)?.[0] ?? "";
+    expect(close).toContain('command="close"');
+    expect(close).toContain('commandfor="member-menu-panel"');
+    expect(html).toContain('<dialog id="member-menu-panel"');
   });
 });

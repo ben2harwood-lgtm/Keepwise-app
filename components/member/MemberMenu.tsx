@@ -119,6 +119,13 @@ function Links({ menu, pathname, idPrefix, onPick }: { menu: Menu; pathname: str
 }
 
 /**
+ * The browser's own button commands open and close the panel, so the menu button works as soon as it shows on a slow
+ * phone, before the page's scripts have started. The click handlers do the same where a browser has no commands.
+ * Lowercase, as the attributes are written in HTML.
+ */
+const invoke = (command: "show-modal" | "close") => ({ command, commandfor: "member-menu-panel" }) as Record<string, string>;
+
+/**
  * The member side menu. Wide screens: a rail beside the page. Phones: one compact button that opens the same links in a
  * modal panel (focus stays inside, Escape or the close button closes it, and focus returns to the button).
  */
@@ -144,7 +151,7 @@ export function MemberMenu({ menu, baseSchema }: { menu: Menu; baseSchema: Membe
     </nav>
     <div className={`container no-print ${styles.bar}`}>
       <button ref={opener} type="button" className={styles.open} aria-haspopup="dialog" aria-controls="member-menu-panel"
-        onClick={() => panel.current?.showModal()}>
+        {...invoke("show-modal")} onClick={() => { if (!panel.current?.open) panel.current?.showModal(); }}>
         <svg className={styles.icon} viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
         {MENU_WORDS.button}
       </button>
@@ -166,7 +173,7 @@ export function MemberMenu({ menu, baseSchema }: { menu: Menu; baseSchema: Membe
         if (href) window.setTimeout(() => focusTarget(href), 50); else opener.current?.focus();
       }}>
       <div className={styles.panelInner}>
-        <button type="button" className={styles.close} onClick={close} aria-label={MENU_WORDS.close}><span aria-hidden="true">×</span></button>
+        <button type="button" className={styles.close} {...invoke("close")} onClick={close} aria-label={MENU_WORDS.close}><span aria-hidden="true">×</span></button>
         {/* Its own landmark name, so it isn't a second "Family dashboard" beside the rail. */}
         <nav aria-label={MENU_WORDS.button}>
           <Links menu={shown} pathname={pathname} idPrefix="menu-panel" onPick={pick} />
