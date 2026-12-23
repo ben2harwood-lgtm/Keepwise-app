@@ -1,7 +1,7 @@
 import React from "react";
 import { renderToStaticMarkup as render } from "react-dom/server";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { icoRegistration } from "../components/TrustNotes";
+import { icoRegistration, KeepAnswersNote } from "../components/TrustNotes";
 import { LibraryLockedView } from "../components/LibraryLocked";
 import { salesShown } from "../lib/release";
 import HowItWorks from "../app/how-it-works/page";
@@ -195,3 +195,10 @@ it.each(["accredited", "Approved by", "CERTIFIED", "endorsed", "NCSC-approved", 
     expect(lintText(text, { filePath: "components/TrustNotes.tsx" }).length).toBeGreaterThan(0);
   },
 );
+
+it("warns that answers can be lost unless they're kept, only once approved", async () => {
+  const wording = "Leaving this page can clear answers you have not kept. To keep them, tick “Keep my answers on this device” first.";
+  expect(render(<KeepAnswersNote />)).toBe("");
+  approve(wording);
+  expect(render(<KeepAnswersNote />)).toContain(wording);
+});

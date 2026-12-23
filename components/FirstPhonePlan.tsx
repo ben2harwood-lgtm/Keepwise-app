@@ -100,6 +100,7 @@ export function FirstPhonePlanView({
   onClear,
   kept = false,
   onKeep,
+  keepNote,
 }: {
   children?: React.ReactNode;
   plan: Plan<PublicStep>;
@@ -114,6 +115,8 @@ export function FirstPhonePlanView({
   onClear?: () => void;
   kept?: boolean;
   onKeep?: (keep: boolean) => void;
+  /** Server-made: what leaving does to answers that aren't kept. */
+  keepNote?: React.ReactNode;
 }) {
   const { pairing } = plan;
   const maker = plan.choices.childPhone === "iphone" ? "Apple" : "Google";
@@ -130,6 +133,7 @@ export function FirstPhonePlanView({
         <input type="checkbox" checked={kept} onChange={event => onKeep(event.target.checked)} /> Keep my answers on this device
         <span className="fine"> Anyone using this browser can see saved answers until you untick this box or clear them. Otherwise they disappear when you reload or close this tab.</span>
       </label>}
+      {onKeep && !kept && !isMember && keepNote}
 
       <PairingNote pairing={pairing} maker={maker} />
 
@@ -261,7 +265,8 @@ export function FirstPhonePlanView({
   );
 }
 
-export function FirstPhonePlan({ children, facts, isMember, notice = null, sales }: {
+export function FirstPhonePlan({ children, facts, isMember, keepNote, notice = null, sales }: {
+  keepNote?: React.ReactNode;
   children?: React.ReactNode;
   facts: FactSet<PublicStep>;
   isMember: boolean;
@@ -354,6 +359,7 @@ export function FirstPhonePlan({ children, facts, isMember, notice = null, sales
         onClear={clear}
         kept={kept}
         onKeep={keepAnswers}
+        keepNote={keepNote}
       >
         {children}
       </FirstPhonePlanView>

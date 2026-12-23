@@ -17,7 +17,7 @@ export const dynamic = "force-dynamic";
 export default async function ReceiptPage(props: { searchParams: Promise<{ purchase?: string }> }) {
   const searchParams = await props.searchParams;
   const session = await getAdultSession();
-  if (session.status !== "authenticated") redirect("/sign-in");
+  if (session.status !== "authenticated") redirect("/sign-in?next=/account");
   const db = getDb(); if (!db) throw new Error("Receipt unavailable");
   const purchase = (await accountPurchases(db, session.user)).find(p => p.id === searchParams.purchase && p.paid_at);
   if (!purchase) notFound();
