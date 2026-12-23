@@ -49396,7 +49396,7 @@
       "sources": ["components/LibraryLocked.tsx"],
       "surfaces": ["/library"],
       "kind": "access",
-      "evidence": "Heading only while Stripe reports this adult's own checkout as paid, or its card payment as processing, and we have not recorded it. A return link alone shows CLM-400-007. See lib/billing/standing.ts and tests/purchase-standing.test.tsx.",
+      "evidence": "Goes on together with CLM-400-007, 008 and 009. Heading only while Stripe reports this adult's own checkout as paid, or its card payment as processing, and we have not recorded it. A return link alone shows CLM-400-007. See lib/billing/standing.ts and tests/purchase-standing.test.tsx.",
       "scope": "Household membership checkout. Renumber to the real pull request.",
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",
@@ -49485,6 +49485,30 @@
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",
       "withdrawWhen": "Signing out no longer clears this browser."
+    },
+    {
+      "id": "CLM-400-011",
+      "wording": "We are confirming your payment. Reload in a moment to see your confirmation. There is no need to pay again.",
+      "sources": ["lib/billing/standing.ts"],
+      "surfaces": ["/library", "/checkout/system"],
+      "kind": "access",
+      "evidence": "Shown when Stripe reports this adult's own checkout as paid and we have not recorded it. Checkout is closed, so nobody has a payment under way. See tests/purchase-standing.test.tsx.",
+      "scope": "Household membership checkout. Renumber to the real pull request.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The purchase standings change."
+    },
+    {
+      "id": "CLM-400-012",
+      "wording": "Your payment is still being processed. The library opens once the payment has gone through and your confirmation has reached you. There is no need to pay again.",
+      "sources": ["lib/billing/standing.ts"],
+      "surfaces": ["/library", "/checkout/system"],
+      "kind": "access",
+      "evidence": "Shown when Stripe reports this adult's own payment as processing. Checkout is closed, so nobody has a payment under way. See tests/purchase-standing.test.tsx.",
+      "scope": "Household membership checkout. Renumber to the real pull request.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The purchase standings change."
     }
   ]
 }
