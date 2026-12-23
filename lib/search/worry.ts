@@ -77,7 +77,9 @@ const THEMES: readonly { name: string; patterns: readonly RegExp[] }[] = [
     new RegExp(` ${PERSON}(?: \\w+){0,3} (?:near|outside|by|at|hanging around) (?:the |our |her |his |a )?(?:school|park|house|home|gates) `),
     new RegExp(` (?:stranger|strangers|a man|some man|a guy|older lad|older man)(?: \\w+){0,4} (?:keeps|keep|kept|been|is) (?:add\\w*|messag\\w*|talk\\w*|ask\\w*|follow\\w*) `), / dating (?:an? )?(?:older|man|guy|adult|\d+) /,
     // Secrets, gifts and things a child won't explain.
-    / (?:keep|kept|keeping) (?:it |this |that |them |the chat )?(?:a )?secret /, / secret (?:chat|account|phone|friend|boyfriend|girlfriend|app)\w* /,
+    / (?:keep|kept|keeping) (?:it |this |that |them |the chat )?(?:a )?secret /, / secret (?:\w+ ){0,2}(?:chat|account|phone|friend|boyfriend|girlfriend|app)\w* /,
+    // A second or hidden account, near its app's name ("a second snapchat account", sixth review, 23 Dec).
+    / (?:second|2nd|another|fake|hidden|burner|spam) (?:\w+ ){0,2}accounts? /, / finsta\w* /,
     / (?:not to|don t|never) tell (?:you|me|anyone|his mum|her mum|his dad|her dad|mum|dad|his parents|her parents) /,
     / won t (?:tell|say) (?:me |us )?(?:who|where|what) /, / (?:where|who) (?:he|she|it|they) (?:got|get|gets) (?:it|them|the) /,
     / (?:never met|doesn t know|don t know|didn t know|not met|hasn t met|haven t met|does not know|do not know)(?: \w+){0,2} (?:him|her|them|in real life|irl|person) /,
@@ -141,7 +143,7 @@ const THEMES: readonly { name: string; patterns: readonly RegExp[] }[] = [
     / (?:suicid\w*|sucid\w*|suicd\w*|unaliv\w*|un alive\w*|self ?harm\w*|selfharm\w*|kms|kys) /, / kill\w* (?:her|him|my|them|your|one)? ?sel(?:f|ves) /,
     / (?:want\w*|wanna|wish\w*|going|trying|tried|try) (?:to )?(?:die|be dead|not be here|not exist|end it|end (?:it all|his life|her life|my life|their life|everything)|disappear|sleep forever) /,
     / (?:don t|doesn t|didn t|do not|does not|not|never|no longer) (?:want\w*|wanna|wish\w*) (?:to )?(?:be here|be around|be alive|live|exist|wake up|be in this world|go on) /,
-    / (?:not|never|no longer) (?:be|being) (?:here|around|alive) (?:anymore|any more|no more|much longer) /, / (?:end|ends|ending|ended) (?:it|it all|things|everything|(?:his|her|my|their) life) /,
+    / (?:not|never|no longer) (?:be|being) (?:here|around|alive) (?:anymore|any more|no more|much longer|for long|soon|next \w+|by \w+) /, / (?:end|ends|ending|ended) (?:it|it all|things|everything|(?:his|her|my|their) life) /,
     / (?:better off|happier|fine) (?:dead|gone) /, / (?:wish\w*|wished) (?:she|he|they|i) (?:was|were|d|had) (?:never been born|never born|dead|not born|gone) /, / wish\w* (?:\w+ ){0,3}(?:never been born|never born|not been born|wasn t born|hadn t been born) /,
     / (?:life|living|everything) (?:is |s )?(?:pointless|not worth|meaningless) /, / (?:no one|nobody|noone) (?:would|will|d) (?:care|notice|miss) /,
     / (?:better off|happier|fine) without (?:him|her|me|them) /, / (?:no|not|any) (?:point|reason) (?:to|in) (?:live|living|go on|being here) /, / hat\w* (?:her|him|my|them)sel(?:f|ves) /,
@@ -155,7 +157,7 @@ const THEMES: readonly { name: string; patterns: readonly RegExp[] }[] = [
     / (?:wish\w*|want\w*|wanna|pray\w*) (?:\w+ ){0,3}(?:never|wouldn t|won t|didn t|doesn t|could not|couldn t) (?:\w+ )?(?:wake|waking) up /, / (?:want\w*|wanna) (?:\w+ ){0,2}not (?:to )?wake up /,
     / (?:wish\w*|want\w*|wanna) (?:\w+ ){0,3}(?:wasn t|weren t|was not|were not|isn t|wasnt) (?:alive|here|around|born|in this world) /,
     / (?:disappear|go away|vanish|fade away)\w* (?:forever|for ever|for good) /, / (?:wish\w*|want\w*) (?:\w+ ){0,3}(?:could|would|d) (?:just )?(?:die|disappear|stop existing|not exist|vanish|be gone|fade away) /,
-    / stop existing /,
+    / stop existing /, / sewer ?slide /, / (?:hang|hangs|hanging|hanged) (?:her|him|my|them)sel(?:f|ves) /,
     // Giving things away, notes saying sorry or goodbye, medicines and ways to die (fifth review, 23 Dec).
     / (?:gave|giv\w*|given) (?:\w+ ){0,2}away (?:all )?(?:of )?(?:(?:her|his|their|my) )?(?:\w+ )?(?:stuff|things|belongings|possessions|teddy|teddies|jewellery|jewelry|clothes|games|toys|collection|favourite\w*) /,
     / (?:gave|giv\w*|given) away (?:\w+ ){0,3}(?:favourite|prized|precious|treasured|special) /,
@@ -172,6 +174,7 @@ const THEMES: readonly { name: string; patterns: readonly RegExp[] }[] = [
     / (?:hasn t|has not|haven t|won t|doesn t|isn t|didn t|not|stopped|refus\w*|barely|hardly) (?:to |been )?(?:eat|eats|eating|eaten|ate)(?: (?:at school|at home|at lunch|in front of \w+))?(?: (?:since|anymore|any more|now|because|cos|after|no more|again|these days|lately|at all)(?: \w+){0,6})? $/,
     / skip\w* (?:meals?|lunch|breakfast|dinner|tea) /, / (?:not|isn t|hasn t|stopped|won t) eat\w*(?: \w+){0,3} (?:thin|weight|skinny|bones) /, / (?:really|so|too|very|getting) (?:thin|skinny|underweight) /, / (?:laxative\w*|diet pills|starv\w*|anorex\w*|bulimi\w*|binge\w*|purg\w*) /, / (?:weigh\w*|calories|counting calories)(?: \w+){0,2} (?:every|all the time|obsess\w*|constantly) /, / (?:thinks|says) (?:she|he) s fat /,
     / (?:won t|doesn t|isn t|refus\w*|stopped|hasn t|barely|hardly) (?:\w+ )?eat(?:ing|en)? (?:and|but|since|anymore|any more|now|at all|properly|lately|because|cos|or|much) /,
+    / (?:thinspo\w*|pro ?ana|pro ?mia|meanspo|bonespo|skinnytok|skinny tok) /,
     / obsess\w* (?:with|about|over) (?:(?:his|her|their|my) )?(?:weight|calories|food|body|looks|appearance|being thin|being skinny) /,
   ] },
   { name: "violence", patterns: [
@@ -343,6 +346,23 @@ const FEELING_PHRASES: readonly RegExp[] = [
   / (?:it|t|never|not|this) stops? /, / stops? $/,
 ];
 
+/**
+ * Reveal words (23 Dec, sixth review): a hidden, given, deleted or farewell thing, or a word for a way to die or not
+ * eat. Any one means a search is never ordinary, even beside an app name ("my son hides his roblox chats", "my daughter
+ * was sent robux"): Find official help comes first and the matched pages follow. Matched, never shown.
+ */
+const REVEAL = new Set(("secret secrets secretly second another hide hides hid hidden hiding delete deletes deleted deleting "
+  + "wipe wipes wiped wiping gift gifts gifted sent given gave goodbye goodbyes bye done rope ropes bridge bridges hang hangs "
+  + "hanging hanged noose thinspo thinspiration ana mia proana promia sewerslide unalive cash trainers sleeves tallest finsta "
+  + "sells selling sold").split(" "));
+/**
+ * "delete" or "hide" asked as a how-to ("how to delete my old facebook", "how to hide youtube comments") or "delete"
+ * with an account ("delete old accounts") is the everyday reading. Anything a child did ("she deletes", "he hides",
+ * "deleted") stays a reveal word.
+ */
+const HOWTO_REVEAL = / (?:(?:how (?:to|do i|can i|do you|do we|can we|should i)|can i|can we) (?:delete|hide)|delete(?= (?:\w+ ){0,3}accounts? )) /g;
+const REVEAL_PHRASES: readonly RegExp[] = [/ sewer slide /, / pro (?:ana|mia) /];
+
 export type SearchSignals = {
   /** The worry themes, by name (as worryThemes). */
   themes: string[];
@@ -360,6 +380,10 @@ export type SearchSignals = {
    * ("she says", "he told me").
    */
   aimed: boolean;
+  /** A reveal word: never an ordinary search. */
+  reveal: boolean;
+  /** The words as read (short forms spelled out, everyday phrases taken out), for search.ts's ordinary test. */
+  words: string[];
 };
 
 /**
@@ -385,6 +409,9 @@ export function searchSignals(typed: readonly string[], known: (word: string) =>
     other,
     partner: read.some((word) => PARTNER.has(word)),
     aimed,
+    reveal: REVEAL_PHRASES.some((pattern) => pattern.test(plain))
+      || plain.replace(HOWTO_REVEAL, " ").split(" ").some((word) => REVEAL.has(word)),
+    words: read,
   };
 }
 

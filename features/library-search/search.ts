@@ -71,7 +71,9 @@ const STOP = new Set(("a about after again all also am an and any are as at be b
   + "on or our out please really she should so some someone somebody something still stuff that the their them then there these they thing "
   + "things this those to too up us very want wants was we were what when where which who why will with would you your yours "
   + "child children kid kids son sons daughter daughters girl girls boy boys teen teenager mum mom dad parent parents family "
-  + "husband wife partner ok okay stop").split(" "));
+  + "husband wife partner ok okay stop "
+  // Apostrophe fragments: "she's" reads "she" + "s", "won't" reads "won" + "t" (23 Dec, sixth review).
+  + "s t m d ll re ve").split(" "));
 /**
  * Abuse at home has no approved help card yet, so no words lead to one. A harm word with "me" or "us", or with an
  * adult in the home (a parent, a partner, an ex, or just "he" or "she"), shows Find official help alone, never a list
@@ -120,10 +122,57 @@ const GENERIC = new Set(("phone phones mobile mobiles money cash message message
 const DEVICES = new Set(("iphone iphones ipad ipads ipod android tablet tablets laptop laptops chromebook chromebooks computer pc mac "
   + "macbook console consoles router wifi broadband smartphone smartwatch kindle alexa tv television telly switch xbox playstation "
   + "ps4 ps5 nintendo browser chrome safari google microsoft apple samsung").split(" "));
+/**
+ * App, game, service and platform names (with DEVICES), which an ordinary how-to may name. Kept small on purpose:
+ * chat sites that only pair strangers are left out.
+ */
+const APPS = new Set(("snapchat instagram tiktok roblox discord whatsapp fortnite epic youtube minecraft reddit twitch steam "
+  + "pinterest bereal netflix disney prime amazon fire signal telegram chatgpt gemini copilot khanmigo ea ubisoft supercell "
+  + "spotify gmail classroom teams facebook messenger imessage facetime zoom bbc iplayer siri claude windows family link").split(" "));
+/**
+ * How-to and setup words (23 Dec, sixth review). A search is ordinary only when every word, after stop words, the
+ * asker, their child, a bare pronoun and app or device names, is one of these. Any other word puts Find official help
+ * first, with the matched pages after it. Built by hand and kept small: add a word only when an everyday search needs
+ * it and it has no worrying reading. Page topic words are here too, picked by hand from each page's own words.
+ */
+const HOWTO = new Set((
+  // Setting up and controls.
+  "settings setting set setup up block blocked blocking unblock limit limits limited time times screen turn off on filter "
+  + "filters install uninstall account accounts privacy private location sharing share password passwords passcode pin "
+  + "lock reset update updates approve approval purchase purchases buy cost costs price free safe search restrict "
+  + "restricted restriction restrictions mode guide guides how what which best new first phone phones tablet tablets "
+  + "console consoles laptop laptops wifi router parental control controls age ages rating ratings rated year years old "
+  + "olds use using make work working allowed allow enable disable profile profiles app apps download downloaded "
+  + "downloads see check change find get ask lock login log sign id forgotten forgot email emails schedule downtime "
+  + "bedtime weekend weekends hours minutes much many two factor authentication 2fa strong multiplayer chat comments "
+  + "autoplay shorts map explicit maturity mature content kids video plus online in game games gaming help "
+  // Page topics, picked from each page's own words.
+  + "homework school ai chatbot chatbots spending spend money pocket robux vbucks birthday christmas lesson lessons course "
+  + "courses programme programmes step steps plan start membership subscription cancel renew renewal billing receipt "
+  + "unsubscribe reminder reminders backup back copy save restore code word codeword carer babysitter childminder "
+  + "independence agreement decision groups group delete hide website websites site sites history pop popups ups buying "
+  + "put streak streaks refund refunds loot box porn saw night tonight won rules paper print practise practice "
+  + "conversation nightmares scary next sheet changed changes changing myself monitoring monitor homes songs music").split(" "));
+/**
+ * Words for Family updates that describe a person once anyone is named: "what's changed" is the updates page, "he's
+ * changed" is a worry (sixth review). Plain only in a search that names no one.
+ */
+const PERSONLESS = new Set(["changed", "changes", "changing"]);
+/** Short names a distinctive match may use, though under three letters. */
+const SHORT_NAMES = new Set(["ai", "tv", "pc", "ea"]);
+
 /** The placement plan's catch-all help words: they lead an unclear search, but not an ordinary one ("homework help with ai"). */
 const CATCH_ALL = new Set(["help", "photo", "photos", "picture", "pictures", "image", "images", "pic", "pics", "asking"]);
 /** Help groups whose own guide or page comes before Find official help when nothing else worrying is typed (22 Dec). */
 const OWN_FIRST = new Set(["bullying", "hacked", "scam"]);
+
+/** True when a word may stand in an ordinary how-to: a stop word, an app or device name, a how-to word or a small number. */
+function plainWord(word: string): boolean {
+  const forms = [word, stem(word), ...(word.length > 3 && word.endsWith("s") ? [word.slice(0, -1)] : [])];
+  if (/^\d{1,2}$/.test(word) || forms.some((form) => STOP.has(form) || APPS.has(form) || DEVICES.has(form) || HOWTO.has(form))) return true;
+  // A typo of a longer app or device name ("roblx") is still that name.
+  return word.length >= 4 && [...APPS, ...DEVICES].some((name) => name.length >= 5 && oneEditApart(word, name));
+}
 
 function words(text: string): string[] {
   return text.normalize("NFKD").replace(/\p{M}/gu, "").toLocaleLowerCase("en-GB").match(/[\p{L}\p{N}]+/gu) ?? [];
@@ -212,8 +261,8 @@ function helpFor(readingsTyped: readonly string[][], entries: readonly SearchEnt
 
 /**
  * Query to ranked results, in the browser. Find official help comes first by default (23 Dec): only a clearly ordinary
- * search (a distinctive match, and no worry, feeling word or person beyond the asker, their child or a bare pronoun)
- * shows its own pages first. Pure bullying, hacked and scam words keep their guide first, Find official help next.
+ * search (every word a stop word, person word, app or device name or how-to word, a distinctive match, and no reveal
+ * word, worry, feeling word or person beyond the asker, their child or a bare pronoun) shows its own pages first. Pure bullying, hacked and scam words keep their guide first, Find official help next.
  * Help pages stay first whatever the filter says. A search that finds nothing shows Find official help first, then
  * says so only when it names no one and shows no feeling or worry: never an empty page.
  */
@@ -271,7 +320,7 @@ function rankedSearch(entries: readonly SearchEntry[], query: string, kind?: Sea
   const readingsTyped = kept.map((token) => readings(token, vocabulary));
   const help = helpFor(readingsTyped, entries);
   if (helpOnly) return { results: [EMERGENCY, ...help.filter(({ href }) => href !== EMERGENCY.href)], worry: true };
-  const worry = themes.length > 0 || helpLeadsToOfficial(readingsTyped);
+  const worry = themes.length > 0 || signals.reveal || helpLeadsToOfficial(readingsTyped);
   // Help groups beyond the catch-all words ("help", "photo") and spending.
   const beyond = groupsFor(kept.filter((token) => !CATCH_ALL.has(token)).map((token) => readings(token, vocabulary)));
   const serious = groupsFor(readingsTyped).filter((group) => group.official !== false
@@ -279,7 +328,7 @@ function rankedSearch(entries: readonly SearchEntry[], query: string, kind?: Sea
 
   const wanted = tokens.map((token) => ({ token, forms: readings(token, vocabulary), weight: COMMON.has(token) && tokens.length > 1 ? 0.5 : 1 }));
   // A distinctive match: a typed word, not generic, in a page's title, chosen words, tags or named devices.
-  const distinctWanted = wanted.filter(({ token }) => !GENERIC.has(token));
+  const distinctWanted = wanted.filter(({ token }) => !GENERIC.has(token) && (token.length >= 3 || SHORT_NAMES.has(token)));
   let distinct = false;
   const phrase = tokens.join(" ");
   const said = typed.join(" ");
@@ -301,11 +350,15 @@ function rankedSearch(entries: readonly SearchEntry[], query: string, kind?: Sea
     || a.entry.title.localeCompare(b.entry.title, "en-GB"));
   const pages = (room: number) => matches.slice(0, Math.max(0, room)).map(({ entry }) => result(entry));
 
-  // Help first is the default (23 Dec, fifth review). A search is ordinary only when it matches a page through a
-  // distinctive word and has no worry theme, no help word beyond the catch-all ones, no feeling word, and no person but
-  // the asker, their own child or a bare pronoun (see searchSignals). An ordinary search shows its pages; a catch-all
-  // help word ("homework help with ai") puts Find official help second.
-  const ordinary = distinct && !themes.length && !serious.length && !signals.feeling && !signals.other && !signals.aimed;
+  // Help first is the default (23 Dec, fifth and sixth reviews). A search is ordinary only when every word it reads is a
+  // stop word, the asker, their child, a bare pronoun, an app or device name or a how-to word (plainWord), it matches a
+  // page through a distinctive word, and it has no reveal word, worry theme, help word beyond the catch-all ones,
+  // feeling word, or person but the asker, their own child or a bare pronoun (see searchSignals). Any other word, even
+  // beside an app name ("my son hides his roblox chats"), puts Find official help first. An ordinary search shows its
+  // pages; a catch-all help word ("homework help with ai") puts Find official help second.
+  const ordinary = distinct && signals.words.every(plainWord) && !(signals.person && signals.words.some((word) => PERSONLESS.has(word)))
+    && !signals.reveal && !themes.length && !serious.length
+    && !signals.feeling && !signals.other && !signals.aimed;
   if (ordinary) {
     const own = help.filter(({ href }) => href !== EMERGENCY.href);
     const list = [...own, ...pages(RESULT_LIMIT - own.length - 1)];
@@ -320,7 +373,7 @@ function rankedSearch(entries: readonly SearchEntry[], query: string, kind?: Sea
   // Anything else opens with Find official help, then the help pages and the best matching pages, and never says
   // nothing matched. Only an ordinary-looking search that matches nothing at all (no person, feeling or worry) does.
   const rest = help.filter(({ href }) => href !== EMERGENCY.href);
-  if (!help.length && !matches.length && !worry && !signals.person && !signals.feeling) return { results: NOTHING, worry };
+  if (!help.length && !matches.length && !worry && !signals.person && !signals.feeling && !signals.reveal) return { results: NOTHING, worry };
   return { results: [EMERGENCY, ...rest, ...pages(RESULT_LIMIT - 1 - rest.length)], worry };
 }
 
