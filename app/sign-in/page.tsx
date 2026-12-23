@@ -29,8 +29,11 @@ export default async function SignInPage(props: {
   const signedOut = !!searchParams?.signed_out && session.status !== "authenticated" && !keptSignIn(await cookies());
   // An adult who is already signed in may be here to confirm it's them, so each later step must keep the form and code box.
   const reconfirm = deleting || paying || codeAsked || ["code-no-request", "invalid", "expired", "unavailable"].includes(reason);
-  const notice = !available || reason === "unavailable" || session.status === "unavailable"
-    ? "Sign-in is not available at the moment. Please try again later."
+  const down = !available || reason === "unavailable" || session.status === "unavailable";
+  const unavailable = "Sign-in is not available at the moment. Please try again later.";
+  // First, because it matters most to someone who has lost a phone, and an outage is when signing out everywhere fails.
+  const stillSignedIn = reason === "still-signed-in" ? "We could not sign you out everywhere, so your other devices may still be signed in. Please try again." : null;
+  const notice = stillSignedIn ? (down ? `${stillSignedIn} ${unavailable}` : stillSignedIn) : down ? unavailable
     : reason === "code-invalid"
       ? "That code did not work. Check it and type it again, or request a new email."
       : reason === "code-no-request"
@@ -39,7 +42,6 @@ export default async function SignInPage(props: {
           ? "That link has expired, or it was opened in a different browser from the one that asked. Go back to the browser where you asked and type the code from the email there, or request a new email here."
           : reason === "link-required"
             ? "This sign-in could not be linked to an existing account. Please contact support using the details on your receipt."
-            : reason === "still-signed-in" ? "We could not sign you out everywhere, so your other devices may still be signed in. Please try again."
             : signedOut && searchParams?.signed_out === "everywhere" && justSignedOutEverywhere(searchParams.at) ? "You are signed out on every device."
               : signedOut && (searchParams?.signed_out === "1" || searchParams?.signed_out === "everywhere") ? "You are signed out on this browser."
               : searchParams?.sent === "1" ? "Your sign-in request was accepted. If an email can be sent to that address, it holds a link and a code. Open the link in this browser, or type the code below." : null;
@@ -62,6 +64,7 @@ export default async function SignInPage(props: {
             {session.status === "authenticated" && !reconfirm ? (
               <>
                 <p className="page-lede">Signed in as {session.user.email}.</p>
+                {stillSignedIn && <p className="memo" role="status">{stillSignedIn}</p>}
                 <p><Link className="button button-primary" href={next} prefetch={false}>Continue</Link></p>
                 <form method="post" action="/auth/sign-out">
                   <button className="button button-secondary" type="submit">Sign out of this browser</button>

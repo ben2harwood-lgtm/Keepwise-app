@@ -84,8 +84,7 @@ export function BrowserGate({ children, checkAction }: Props) {
       const params = new URLSearchParams(search);
       const signedOut = (pathname === "/sign-in" && ["1", "everywhere"].includes(params.get("signed_out") ?? "")) ||
         (pathname === "/account/delete" && params.get("state") === "done");
-      if ((pathname === "/account" && params.get("result") === "still-signed-in") ||
-          (pathname === "/sign-in" && params.get("reason") === "still-signed-in")) signOutFailed();
+      if (saysStillSignedIn(window.location)) signOutFailed();
       const checkNow: CheckSession = () => check.current();
       const account = await openBrowser(checkNow, () => new Promise((resolve, reject) => {
         cancel = reject;
@@ -135,9 +134,18 @@ export function BrowserGate({ children, checkAction }: Props) {
   </Suspense>;
 }
 
-function Blocked() {
+/** Where the server lands a browser when "Sign out everywhere" failed. */
+function saysStillSignedIn({ pathname, search }: { pathname: string; search: string }) {
+  const params = new URLSearchParams(search);
+  return (pathname === "/account" && params.get("result") === "still-signed-in") ||
+    (pathname === "/sign-in" && params.get("reason") === "still-signed-in");
+}
+
+/** Only ever drawn in the browser. It replaces the whole page, so it must repeat that a sign-out failed. */
+export function Blocked() {
   return <main className="section"><div className="container narrow">
     <h1>Saved choices are unavailable</h1>
+    {saysStillSignedIn(window.location) && <p role="alert">We could not sign you out everywhere, so your other devices may still be signed in. Please try again.</p>}
     <p>We couldn’t check this browser or finish clearing it. Try again before using saved choices here.</p>
     <button className="button button-primary" onClick={() => window.location.reload()}>Try again</button>
     <form action="/auth/sign-out" method="post">

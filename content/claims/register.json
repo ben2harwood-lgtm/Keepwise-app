@@ -49473,6 +49473,18 @@
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",
       "withdrawWhen": "The purchase standings change."
+    },
+    {
+      "id": "CLM-400-010",
+      "wording": "Signing out also clears your saved plans and progress from this browser. To keep your plans, download a copy first.",
+      "sources": ["app/account/page.tsx"],
+      "surfaces": ["/account"],
+      "kind": "privacy",
+      "evidence": "components/household/BrowserBoundary.tsx clears saved choices when Sign out is pressed, and when Sign out everywhere has worked (lib/household/browser-privacy.ts). The same fact is already stated under Saved plans and progress. Hidden until approved.",
+      "scope": "Beside Sign out and Sign out everywhere. Renumber to the real pull request.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "Signing out no longer clears this browser."
     }
   ]
 }

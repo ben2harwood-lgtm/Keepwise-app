@@ -36,6 +36,7 @@ import PricingPage from "../app/pricing/page";
 import LibraryHubPage from "../app/library/page";
 import { confirmationFor, DEFAULT_WINDOWS } from "../lib/notices/job";
 import { claimSignedOff } from "../lib/trust/claims";
+import * as trust from "../lib/trust/claims";
 import AccountPage from "../app/account/page";
 import ReceiptPage from "../app/account/receipt/page";
 
@@ -179,6 +180,24 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     expect(html).toContain(">Cancel renewal</button>");
   });
   const expiresNow = new Date(now).toISOString();
+  it("says at the top of the page when signing out everywhere failed, with the button beside it", async () => {
+    const html = renderToStaticMarkup(await AccountPage({ searchParams: Promise.resolve({ result: "still-signed-in" }) }));
+    const told = html.indexOf("We could not sign you out everywhere");
+    expect(told).toBeGreaterThan(html.indexOf("Signed in as")); expect(told).toBeLessThan(html.indexOf("Open your membership"));
+    expect(html.match(/We could not sign you out everywhere/g)).toHaveLength(1);
+    const again = html.indexOf('action="/auth/sign-out-everywhere"');
+    expect(again).toBeGreaterThan(told); expect(again).toBeLessThan(html.indexOf("Open your membership"));
+    expect(renderToStaticMarkup(await AccountPage({}))).not.toContain("We could not sign you out everywhere");
+  });
+  it("warns beside both sign-out buttons that this browser is cleared, once the words are signed off", async () => {
+    const line = "Signing out also clears your saved plans and progress from this browser. To keep your plans, download a copy first.";
+    const signed = vi.spyOn(trust, "claimSignedOff").mockReturnValue(false);
+    expect(renderToStaticMarkup(await AccountPage({}))).not.toContain(line);
+    signed.mockReturnValue(true);
+    const html = renderToStaticMarkup(await AccountPage({}));
+    for (const action of ["/auth/sign-out", "/auth/sign-out-everywhere"]) expect(html).toContain(`<p>${line}</p><form action="${action}" method="post">`);
+    signed.mockRestore();
+  });
   it("identifies the signed-in adult and explains what sign-out leaves on a shared browser", async () => {
     const html = await account();
     expect(html).toContain(`Signed in as ${member.email}.`);
