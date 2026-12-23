@@ -45514,6 +45514,156 @@
       "approvedBy": "Ben",
       "approvedOn": "2026-12-22",
       "withdrawWhen": "The link is removed."
+    },
+    {
+      "id": "CLM-420-002",
+      "wording": "All three makers have a free companion app — the PlayStation Family app, Xbox Family Settings and Nintendo Switch Parental Controls — that lets you set limits, approve requests and see activity from your own phone.",
+      "sources": [
+        "content/platforms/game-consoles.mdx"
+      ],
+      "surfaces": [
+        "/library/platforms/game-consoles"
+      ],
+      "kind": "sources",
+      "evidence": "Fact corrections from comparing the members' guides with the checked free guides, 22 Dec 2026. Official help pages (stored copies) listed in the project file launch-walk/review-member-age-fixes.md; fresh Claude review passed (4 rounds plus a check of the last three commits). In Astra's check batch for 23 Dec. Ben has not read this wording.",
+      "scope": "Guide copy describing a third-party app's settings or age rules as at 22 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: members' guide corrections (PR 420)",
+      "status": "pending-ben",
+      "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-420-003",
+      "wording": "At 13 supervision stays in place.",
+      "lines": [
+        "Until they turn 18, your child needs your approval to stop it, and you're both notified when it stops."
+      ],
+      "sources": [
+        "content/platforms/google-family-link.mdx"
+      ],
+      "surfaces": [
+        "/library/platforms/google-family-link"
+      ],
+      "kind": "sources",
+      "evidence": "Fact corrections from comparing the members' guides with the checked free guides, 22 Dec 2026. Official help pages (stored copies) listed in the project file launch-walk/review-member-age-fixes.md; fresh Claude review passed (4 rounds plus a check of the last three commits). In Astra's check batch for 23 Dec. Ben has not read this wording.",
+      "scope": "Guide copy describing a third-party app's settings or age rules as at 22 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: members' guide corrections (PR 420)",
+      "status": "pending-ben",
+      "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-420-004",
+      "wording": "**Realms** — a private, subscription server that the owner pays for and controls.",
+      "lines": [
+        "Only invited players can join, which is why many parents prefer it for younger children.",
+        "On Bedrock, an invite can be a link, and anyone who has the current link can join, even when the owner isn't online.",
+        "Keep the link within the group.",
+        "If it spreads, refresh it in the Realm's member settings, then check the member list and remove anyone you don't know, because refreshing doesn't remove people who already joined.",
+        "For younger children, many parents allow Realms with known friends only (with the invite link kept within the group) and keep public-server multiplayer off."
+      ],
+      "sources": [
+        "content/platforms/minecraft.mdx"
+      ],
+      "surfaces": [
+        "/library/platforms/minecraft"
+      ],
+      "kind": "sources",
+      "evidence": "Fact corrections from comparing the members' guides with the checked free guides, 22 Dec 2026. Official help pages (stored copies) listed in the project file launch-walk/review-member-age-fixes.md; fresh Claude review passed (4 rounds plus a check of the last three commits). In Astra's check batch for 23 Dec. Ben has not read this wording.",
+      "scope": "Guide copy describing a third-party app's settings or age rules as at 22 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: members' guide corrections (PR 420)",
+      "status": "pending-ben",
+      "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-420-005",
+      "wording": "On 7 December 2026 Reddit also changed the defaults for teen accounts, including accounts it believes belong to a teen.",
+      "lines": [
+        "Protections and age-gating key off the birthday on the account (Reddit can also apply teen protections when it believes the user is a teen); an adult birthday may expose mature content that an accurate teen birthday would limit.",
+        "Personalisation / ads — Reddit turns off ads personalisation for teen accounts.",
+        "\"Show mature (18+) content\" — teen accounts are blocked from mature (18+) content and communities.",
+        "Check the date of birth is right so this applies.",
+        "Safe Search — Reddit turns it on for all teen accounts.",
+        "Since December 2026, teen accounts can't receive chat requests except from moderators of communities they've joined, but check these settings are still set that way.",
+        "Who can send chat requests — the most restrictive option is the default for under-18s.",
+        "Check it hasn't been changed.",
+        "Teach your teen that any message from someone they don't know is fine to ignore, block and report.",
+        "They don't owe anyone a reply."
+      ],
+      "sources": [
+        "content/platforms/reddit.mdx"
+      ],
+      "surfaces": [
+        "/library/platforms/reddit"
+      ],
+      "kind": "sources",
+      "evidence": "Fact corrections from comparing the members' guides with the checked free guides, 22 Dec 2026. Official help pages (stored copies) listed in the project file launch-walk/review-member-age-fixes.md; fresh Claude review passed (4 rounds plus a check of the last three commits). In Astra's check batch for 23 Dec. Ben has not read this wording.",
+      "scope": "Guide copy describing a third-party app's settings or age rules as at 22 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: members' guide corrections (PR 420)",
+      "status": "pending-ben",
+      "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-420-006",
+      "wording": "Its parent tool is **Parental Controls** — linked to your child's account and locked with a PIN.",
+      "lines": [
+        "Screen-time daily limits, for children under 13.",
+        "From 13, your child sets their own screen-time limits, but you can still see their screen time and top games.",
+        "Spending limits — a monthly limit on how much money your child can spend, for children under 13.",
+        "Spending limits stop when your child turns 13, but you can choose to keep getting spending notifications (you need a linked parent account for these).",
+        "Until your child turns 16, you can still block individual games and manage direct chat.",
+        "Roblox Parental Controls overview (what changes at 13 and 16): https://en.help.roblox.com/hc/en-us/articles/30428310121620-Parental-Controls-Overview"
+      ],
+      "sources": [
+        "content/platforms/roblox.mdx"
+      ],
+      "surfaces": [
+        "/library/platforms/roblox"
+      ],
+      "kind": "sources",
+      "evidence": "Fact corrections from comparing the members' guides with the checked free guides, 22 Dec 2026. Official help pages (stored copies) listed in the project file launch-walk/review-member-age-fixes.md; fresh Claude review passed (4 rounds plus a check of the last three commits). In Astra's check batch for 23 Dec. Ben has not read this wording.",
+      "scope": "Guide copy describing a third-party app's settings or age rules as at 22 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: members' guide corrections (PR 420)",
+      "status": "pending-ben",
+      "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-420-007",
+      "wording": "Twitch has introduced parental controls for teen accounts, which a parent links to through Twitch's **Family Center**.",
+      "lines": [
+        "Check Twitch's help to see what they cover and whether they're available on your child's account.",
+        "Beyond that, control here is a mix of your child's own account settings, the controls built into each stream, and the device layer (Apple Screen Time or Google Family Link).",
+        "Twitch's terms say under-18s should use it under a parent's supervision, but there is no co-viewing requirement — treat \"supervision\" as your job.",
+        "Whatever Twitch's own controls cover, the device layer is your backstop.",
+        "Twitch — Parental Controls for Teen Accounts: https://safety.twitch.tv/s/article/Introducing-Parental-Controls-for-Teen-Accounts?",
+        "Twitch — Parental Controls in the Family Center: https://help.twitch.tv/s/article/family-center?"
+      ],
+      "sources": [
+        "content/platforms/twitch.mdx"
+      ],
+      "surfaces": [
+        "/library/platforms/twitch"
+      ],
+      "kind": "sources",
+      "evidence": "Fact corrections from comparing the members' guides with the checked free guides, 22 Dec 2026. Official help pages (stored copies) listed in the project file launch-walk/review-member-age-fixes.md; fresh Claude review passed (4 rounds plus a check of the last three commits). In Astra's check batch for 23 Dec. Ben has not read this wording.",
+      "scope": "Guide copy describing a third-party app's settings or age rules as at 22 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: members' guide corrections (PR 420)",
+      "status": "pending-ben",
+      "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-420-008",
+      "wording": "Family management on your PlayStation account, or the PlayStation Family app",
+      "sources": [
+        "lib/programmes/catalogue.ts"
+      ],
+      "surfaces": [
+        "/library/programmes"
+      ],
+      "kind": "sources",
+      "evidence": "Fact corrections from comparing the members' guides with the checked free guides, 22 Dec 2026. Official help pages (stored copies) listed in the project file launch-walk/review-member-age-fixes.md; fresh Claude review passed (4 rounds plus a check of the last three commits). In Astra's check batch for 23 Dec. Ben has not read this wording.",
+      "scope": "Guide copy describing a third-party app's settings or age rules as at 22 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: members' guide corrections (PR 420)",
+      "status": "pending-ben",
+      "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
     }
   ]
 }
