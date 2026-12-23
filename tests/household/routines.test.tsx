@@ -5,6 +5,8 @@ import { noticeText } from "../../components/sync/notices";
 import { Routines } from "../../components/household/Routines";
 import { ViewerProvider } from "../../components/household/viewer";
 import { downtimeGuide, nightOf, modeOf } from "../../lib/household/routine";
+import { DESIGN_CHANGES } from "../../lib/household/design-changes";
+import { timesFirst } from "../../lib/household/today";
 import {
   MARKS_SLICE, SLICE, joinHousehold, readHouseholdMap, readHouseholdMarks, markDone, setMode, setFamilyTime, splitHousehold, startMap, toggleFree,
   updatePerson, type HouseholdMap,
@@ -50,6 +52,29 @@ describe("routines", () => {
     expect("mode" in cleared).toBe(false);
     expect("free" in cleared).toBe(false);
     expect(readHouseholdMap(stored(cleared))).not.toBeNull();
+  });
+
+  it("starts the holiday time from the school-night time only with holidayStartsFromTerm on", () => {
+    expect(DESIGN_CHANGES.holidayStartsFromTerm).toBe(false);
+    const set = setFamilyTime(family(), "school", "20:00");
+    const off = setMode(set, "holiday");
+    expect(off.times).toEqual({ school: "20:00" });
+    expect(timesFirst(off, day, true)).toBe(true);
+
+    const design = { ...DESIGN_CHANGES, holidayStartsFromTerm: true };
+    const on = setMode(set, "holiday", design);
+    expect(save(on).times).toEqual({ school: "20:00", holiday: "20:00" });
+    expect(timesFirst(on, day, true)).toBe(false);
+    // A stored choice: the family can change or clear it, and pressing Holidays again leaves it alone.
+    expect(setFamilyTime(on, "holiday", "21:00").times?.holiday).toBe("21:00");
+    expect(setMode(setFamilyTime(on, "holiday", null), "holiday", design).times).toEqual({ school: "20:00" });
+    // A holiday choice already stored is kept, "Not decided yet" included.
+    for (const holiday of ["21:30", "not-decided"] as const)
+      expect(setMode(setFamilyTime(set, "holiday", holiday), "holiday", design).times?.holiday).toBe(holiday);
+    // Nothing to start from, and no other mode copies anything.
+    expect("times" in setMode(family(), "holiday", design)).toBe(false);
+    expect(setMode(setFamilyTime(family(), "school", "not-decided"), "holiday", design).times).toEqual({ school: "not-decided" });
+    expect(setMode(set, "exams", design).times).toEqual({ school: "20:00" });
   });
 
   it("clears a school-night time by removing it, so the cleared map still saves", () => {

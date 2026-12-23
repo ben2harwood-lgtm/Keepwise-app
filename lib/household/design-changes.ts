@@ -13,6 +13,9 @@
  * - eveningBesideTimes: with the menu group open, move the two calmer-evening links into "Our phone times" (dropping
  *   the "Make room for a calmer evening" panel and its sentence) and drop the list of links at the foot of Today, which
  *   the menu holds (the menu review). Off: opening the menu leaves both panels exactly as approved on 20 December.
+ * - holidayStartsFromTerm: on switching to Holidays with no holiday time stored, store the school-night time as the
+ *   holiday time (the family can change it), so Today shows a time straight away instead of "Agree tonight's phone
+ *   time" to a family that has already agreed one. Off: the holiday time stays unset until the family chooses it.
  */
-export const DESIGN_CHANGES = { ageUpDueOnly: false, phoneTimesNeedChildren: false, timesStepCounts: false, eveningBesideTimes: false } as const;
+export const DESIGN_CHANGES = { ageUpDueOnly: false, phoneTimesNeedChildren: false, timesStepCounts: false, eveningBesideTimes: false, holidayStartsFromTerm: false } as const;
 export type DesignChanges = { readonly [K in keyof typeof DESIGN_CHANGES]: boolean };
