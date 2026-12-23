@@ -15633,8 +15633,10 @@
     },
     {
       "id": "CLM-9800",
-      "wording": "Or a payment was made that nobody here agreed to. Your bank needs a call first.",
+      "wording": "Money was sent to a scammer",
       "lines": [
+        "Or a payment was made that nobody here agreed to. Your bank needs a call first.",
+        "A child is being bullied online",
         "What to do today, what to ask the school, and when to go back to them.",
         "A picture of a child is being shared",
         "Nude, fake or embarrassing. Who to tell, how to ask for it to be taken down, and what to say to your child.",
@@ -15646,17 +15648,15 @@
       "surfaces": ["/library/x/something-happened"],
       "kind": "sources",
       "evidence": "Marked: emergency and child safety. Describes what the feature does and where it stops. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), the first page, choosing what happened. Switched off: members can't see it yet.",
+      "scope": "Something's happened (KW077), the first page, choosing what happened. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
       "id": "CLM-9801",
-      "wording": "Money was sent to a scammer",
+      "wording": "A child has spent money without asking",
       "lines": [
-        "A child is being bullied online",
-        "A child has spent money without asking",
         "In a game or app. How to stop more, and ask for it back.",
         "Someone got into an account",
         "Email, games, social media or shopping. How to take it back and lock them out.",
@@ -15667,40 +15667,49 @@
       "surfaces": ["/library/x/something-happened"],
       "kind": "sources",
       "evidence": "Describes what the feature does and where it stops. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), the first page, choosing what happened. Switched off: members can't see it yet.",
+      "scope": "Something's happened (KW077), the first page, choosing what happened. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
       "id": "CLM-9802",
-      "wording": "Is it blackmail, threats, or an intimate image or video? Use the emergency signpost instead.",
-      "lines": [
-        "Paid with a gift card? Contact the gift card company now too, and ask it to block the card. Find its number on the card or its own website."
-      ],
+      "wording": "Paid with a gift card? Contact the gift card company now too, and ask it to block the card. Find its number on the card or its own website.",
       "sources": ["features/something-happened/words.ts"],
       "surfaces": ["/library/x/something-happened"],
       "kind": "sources",
-      "evidence": "Marked: emergency and child safety. Checked against the pages listed under \"Where this comes from\" for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), Money sent to a scammer: before step 1, and step 1, calling the bank. Switched off: members can't see it yet.",
+      "evidence": "Marked: emergency. General scam advice. No source page is recorded for it, so the outside check needs to confirm it. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), Money sent to a scammer: step 1, a gift card payment. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
       "id": "CLM-9803",
-      "wording": "The bank can take off up to £100 in some cases, and the most it has to refund is £85,000.",
+      "wording": "Is it blackmail, threats, or an intimate image or video? Use the emergency signpost instead.",
       "sources": ["features/something-happened/words.ts"],
       "surfaces": ["/library/x/something-happened"],
       "kind": "sources",
-      "evidence": "Marked: emergency. Checked against the pages listed under \"Where this comes from\" for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), Money sent to a scammer: step 5, following up the money. Switched off: members can't see it yet.",
+      "evidence": "Marked: emergency and child safety. The facts come from the pages listed or linked for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), Money sent to a scammer: before step 1, and step 1, calling the bank. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
       "id": "CLM-9804",
+      "wording": "The bank can take off up to £100 in some cases, and the most it has to refund is £85,000.",
+      "sources": ["features/something-happened/words.ts"],
+      "surfaces": ["/library/x/something-happened"],
+      "kind": "sources",
+      "evidence": "Marked: emergency. The facts come from the pages listed or linked for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), Money sent to a scammer: step 5, following up the money. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
+      "owner": "KW077 / Something's happened",
+      "status": "pending-ben",
+      "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
+    },
+    {
+      "id": "CLM-9805",
       "wording": "Tell them it isn't their fault, and that you're glad they told you.",
       "lines": [
         "Ask how they feel about it now, even if the money part is finished.",
@@ -15718,14 +15727,14 @@
       "sources": ["features/something-happened/words.ts"],
       "surfaces": ["/library/x/something-happened"],
       "kind": "sources",
-      "evidence": "Marked: emergency and child safety. Checked against the pages listed under \"Where this comes from\" for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), Money sent to a scammer: step 6, looking after the person. Switched off: members can't see it yet.",
+      "evidence": "Marked: emergency and child safety. The facts come from the pages listed or linked for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), Money sent to a scammer: step 6, looking after the person. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
-      "id": "CLM-9805",
+      "id": "CLM-9806",
       "wording": "Look through your recent bank payments once more for anything you don't recognise.",
       "lines": [
         "For most bank transfer scams, the bank should give you an answer within 5 working days of your claim.",
@@ -15749,29 +15758,32 @@
       "sources": ["features/something-happened/words.ts"],
       "surfaces": ["/library/x/something-happened"],
       "kind": "sources",
-      "evidence": "Checked against the pages listed under \"Where this comes from\" for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), Money sent to a scammer: everyday lines and answers inside the steps. Switched off: members can't see it yet.",
-      "owner": "KW077 / Something's happened",
-      "status": "pending-ben",
-      "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
-    },
-    {
-      "id": "CLM-9806",
-      "wording": "Do this before anything else on the page.",
-      "lines": [
-        "The bank and the police may ask for it."
-      ],
-      "sources": ["features/something-happened/words.ts"],
-      "surfaces": ["/library/x/something-happened"],
-      "kind": "sources",
-      "evidence": "Marked: emergency. Checked against the pages listed under \"Where this comes from\" for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), Money sent to a scammer: the \"Do this next\" card, step titles and buttons. Switched off: members can't see it yet.",
+      "evidence": "The facts come from the pages listed or linked for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), Money sent to a scammer: everyday lines and answers inside the steps. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
       "id": "CLM-9807",
+      "wording": "Do this before anything else on the page.",
+      "lines": [
+        "Call the bank",
+        "The bank and the police may ask for it.",
+        "Call the bank again",
+        "Stop contact and call the bank"
+      ],
+      "sources": ["features/something-happened/words.ts"],
+      "surfaces": ["/library/x/something-happened"],
+      "kind": "sources",
+      "evidence": "Marked: emergency. Mostly labels, questions and next steps. Any facts come from the pages listed or linked for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), Money sent to a scammer: the \"Do this next\" card, step titles and buttons. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
+      "owner": "KW077 / Something's happened",
+      "status": "pending-ben",
+      "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
+    },
+    {
+      "id": "CLM-9808",
       "wording": "I've complained to the bank",
       "lines": [
         "I've called the bank",
@@ -15788,7 +15800,6 @@
         "Put the date in step 5 and it will show here.",
         "Wait for the bank",
         "You should have an answer by the date below, unless the bank has asked you for more information.",
-        "Call the bank again",
         "The date below has passed. Have your reference ready and ask what's happening with your claim.",
         "Decide whether to challenge the answer",
         "If you disagree with the bank, you can make a complaint for free.",
@@ -15806,7 +15817,6 @@
         "Every step is marked complete by you.",
         "Use up to 40 letters, numbers, spaces, dots, dashes or slashes.",
         "That looks like a card number. Put the reference the bank or police gave you instead.",
-        "Stop contact and call the bank",
         "You called the bank",
         "Marked complete by you",
         "Follow up the money",
@@ -15816,14 +15826,14 @@
       "sources": ["features/something-happened/words.ts"],
       "surfaces": ["/library/x/something-happened"],
       "kind": "sources",
-      "evidence": "Checked against the pages listed under \"Where this comes from\" for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), Money sent to a scammer: the \"Do this next\" card, step titles and buttons. Switched off: members can't see it yet.",
+      "evidence": "Mostly labels, questions and next steps. Any facts come from the pages listed or linked for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), Money sent to a scammer: the \"Do this next\" card, step titles and buttons. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
-      "id": "CLM-9808",
+      "id": "CLM-9809",
       "wording": "Payment Systems Regulator: bank transfer scam refunds",
       "lines": [
         "Financial Conduct Authority: payments you didn't agree to",
@@ -15834,14 +15844,14 @@
       "sources": ["features/something-happened/words.ts"],
       "surfaces": ["/library/x/something-happened"],
       "kind": "sources",
-      "evidence": "Checked against the pages listed under \"Where this comes from\" for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), Money sent to a scammer: titles of the pages listed under \"Where this comes from\". Switched off: members can't see it yet.",
+      "evidence": "Short titles for the pages themselves. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), Money sent to a scammer: titles of the pages listed under \"Where this comes from\", and of pages linked in a step. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
-      "id": "CLM-9809",
+      "id": "CLM-9810",
       "wording": "Add the date you called the bank in step 1 to see your dates.",
       "lines": [
         "How was the money paid?",
@@ -15856,14 +15866,14 @@
       "sources": ["features/something-happened/ui/money.tsx"],
       "surfaces": ["/library/x/something-happened"],
       "kind": "sources",
-      "evidence": "Checked against the pages listed under \"Where this comes from\" for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), Money sent to a scammer: questions, labels and notes on the page. Switched off: members can't see it yet.",
+      "evidence": "Mostly labels, questions and next steps. Any facts come from the pages listed or linked for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), Money sent to a scammer: questions, labels and notes on the page. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
-      "id": "CLM-9810",
+      "id": "CLM-9811",
       "wording": "Was someone hurt or threatened, or is a child missing? Call 999. For anything else that feels unsafe, use the emergency signpost.",
       "lines": [
         "Use another phone or a computer you trust. Someone you trust can help from theirs.",
@@ -15877,14 +15887,14 @@
       "sources": ["features/something-happened/words-phone.ts"],
       "surfaces": ["/library/x/something-happened"],
       "kind": "sources",
-      "evidence": "Marked: emergency and child safety. Checked against the pages listed under \"Where this comes from\" for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), Lost or stolen phone: before step 1, and step 1, locking it and calling the network. Switched off: members can't see it yet.",
+      "evidence": "Marked: emergency and child safety. The facts come from the pages listed or linked for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), Lost or stolen phone: before step 1, and step 1, locking it and calling the network. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
-      "id": "CLM-9811",
+      "id": "CLM-9812",
       "wording": "If a bank card was with it, call the bank even if the phone was locked.",
       "lines": [
         "Ask the bank to freeze the cards on the phone and any card that was with it, and to check for payments you don't recognise.",
@@ -15893,14 +15903,14 @@
       "sources": ["features/something-happened/words-phone.ts"],
       "surfaces": ["/library/x/something-happened"],
       "kind": "sources",
-      "evidence": "Marked: emergency. Checked against the pages listed under \"Where this comes from\" for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), Lost or stolen phone: step 2, protecting money. Switched off: members can't see it yet.",
+      "evidence": "Marked: emergency. The facts come from the pages listed or linked for this problem, last read 22 December 2026. The bank card question and the words about a card that was with the phone were added on 23 December and are our own. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), Lost or stolen phone: step 2, protecting money. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
-      "id": "CLM-9812",
+      "id": "CLM-9813",
       "wording": "Change the email password first, because email can reset everything else.",
       "lines": [
         "Change the Apple or Google account password on the phone. On an iPhone, still don't remove it from Find My.",
@@ -15910,26 +15920,26 @@
       "sources": ["features/something-happened/words-phone.ts"],
       "surfaces": ["/library/x/something-happened"],
       "kind": "sources",
-      "evidence": "Marked: emergency. Checked against the pages listed under \"Where this comes from\" for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), Lost or stolen phone: step 3, protecting accounts. Switched off: members can't see it yet.",
-      "owner": "KW077 / Something's happened",
-      "status": "pending-ben",
-      "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
-    },
-    {
-      "id": "CLM-9813",
-      "wording": "Call the police on 101, or report it on your police force's website. If you were threatened or hurt, or it's happening now, call 999.",
-      "sources": ["features/something-happened/words-phone.ts"],
-      "surfaces": ["/library/x/something-happened"],
-      "kind": "sources",
-      "evidence": "Marked: emergency. Checked against the pages listed under \"Where this comes from\" for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), Lost or stolen phone: step 4, telling the police. Switched off: members can't see it yet.",
+      "evidence": "Marked: emergency. The facts come from the pages listed or linked for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), Lost or stolen phone: step 3, protecting accounts. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
       "id": "CLM-9814",
+      "wording": "Call the police on 101, or report it on your police force's website. If you were threatened or hurt, or it's happening now, call 999.",
+      "sources": ["features/something-happened/words-phone.ts"],
+      "surfaces": ["/library/x/something-happened"],
+      "kind": "sources",
+      "evidence": "Marked: emergency. The facts come from the pages listed or linked for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), Lost or stolen phone: step 4, telling the police. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
+      "owner": "KW077 / Something's happened",
+      "status": "pending-ben",
+      "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
+    },
+    {
+      "id": "CLM-9815",
       "wording": "If someone else had it, still call the bank and change your passwords. Tell the network, the police if you reported it, and your insurer if you made a claim. Keep the new passwords.",
       "lines": [
         "Look once more. If the phone isn't coming back, erase it from another device."
@@ -15937,14 +15947,14 @@
       "sources": ["features/something-happened/words-phone.ts"],
       "surfaces": ["/library/x/something-happened"],
       "kind": "sources",
-      "evidence": "Marked: emergency. Checked against the pages listed under \"Where this comes from\" for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), Lost or stolen phone: step 5, looking again. Switched off: members can't see it yet.",
+      "evidence": "Marked: emergency. The facts come from the pages listed or linked for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), Lost or stolen phone: step 5, looking again. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
-      "id": "CLM-9815",
+      "id": "CLM-9816",
       "wording": "Yes, or I'm not sure",
       "lines": [
         "Yes, or I'll check",
@@ -15958,60 +15968,61 @@
       "sources": ["features/something-happened/words-phone.ts"],
       "surfaces": ["/library/x/something-happened"],
       "kind": "sources",
-      "evidence": "Checked against the pages listed under \"Where this comes from\" for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), Lost or stolen phone: everyday lines and answers inside the steps. Switched off: members can't see it yet.",
-      "owner": "KW077 / Something's happened",
-      "status": "pending-ben",
-      "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
-    },
-    {
-      "id": "CLM-9816",
-      "wording": "Do it from another device. If it doesn't work after a few minutes, tick it and carry on.",
-      "lines": [
-        "Find the number on its website or a bill.",
-        "Could someone use it?",
-        "Two quick questions in step 2, so we know who to call.",
-        "Was a bank card with it?",
-        "Answer in step 2. If it was, call the bank even if the phone was locked.",
-        "Do this now, before any other call."
-      ],
-      "sources": ["features/something-happened/words-phone.ts"],
-      "surfaces": ["/library/x/something-happened"],
-      "kind": "sources",
-      "evidence": "Marked: emergency. Checked against the pages listed under \"Where this comes from\" for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), Lost or stolen phone: the \"Do this next\" card, step titles and buttons. Switched off: members can't see it yet.",
+      "evidence": "The facts come from the pages listed or linked for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), Lost or stolen phone: everyday lines and answers inside the steps. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
       "id": "CLM-9817",
-      "wording": "You may need the crime reference number for insurance.",
+      "wording": "Do it from another device. If it doesn't work after a few minutes, tick it and carry on.",
       "lines": [
-        "I've called the network",
-        "I've called the bank",
-        "I've told the police",
-        "I've called the insurer",
         "Call the mobile network",
-        "Look at home insurance and bank accounts too.",
-        "Have the police reference ready if it was stolen.",
-        "See step 5 for what to check.",
-        "Nothing left to do",
-        "Every step is marked complete by you, or the phone is back.",
-        "Lock it and call the network",
-        "Marked complete by you"
+        "Find the number on its website or a bill.",
+        "Could someone use it?",
+        "Two quick questions in step 2, so we know who to call.",
+        "Was a bank card with it?",
+        "Answer in step 2. If it was, call the bank even if the phone was locked.",
+        "Do this now, before any other call.",
+        "Tell the police",
+        "You may need the crime reference number for insurance.",
+        "Lock it and call the network"
       ],
       "sources": ["features/something-happened/words-phone.ts"],
       "surfaces": ["/library/x/something-happened"],
       "kind": "sources",
-      "evidence": "Checked against the pages listed under \"Where this comes from\" for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), Lost or stolen phone: the \"Do this next\" card, step titles and buttons. Switched off: members can't see it yet.",
+      "evidence": "Marked: emergency. Mostly labels, questions and next steps. Any facts come from the pages listed or linked for this problem, last read 22 December 2026. The bank card question and the words about a card that was with the phone were added on 23 December and are our own. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), Lost or stolen phone: the \"Do this next\" card, step titles and buttons. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
       "id": "CLM-9818",
+      "wording": "Look at home insurance and bank accounts too.",
+      "lines": [
+        "I've called the network",
+        "I've called the bank",
+        "I've told the police",
+        "I've called the insurer",
+        "Have the police reference ready if it was stolen.",
+        "See step 5 for what to check.",
+        "Nothing left to do",
+        "Every step is marked complete by you, or the phone is back.",
+        "Marked complete by you"
+      ],
+      "sources": ["features/something-happened/words-phone.ts"],
+      "surfaces": ["/library/x/something-happened"],
+      "kind": "sources",
+      "evidence": "Mostly labels, questions and next steps. Any facts come from the pages listed or linked for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), Lost or stolen phone: the \"Do this next\" card, step titles and buttons. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
+      "owner": "KW077 / Something's happened",
+      "status": "pending-ben",
+      "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
+    },
+    {
+      "id": "CLM-9819",
       "wording": "Android: what to do if your phone is lost or stolen",
       "lines": [
         "Citizens Advice: if your mobile phone is lost or stolen"
@@ -16019,28 +16030,29 @@
       "sources": ["features/something-happened/words-phone.ts"],
       "surfaces": ["/library/x/something-happened"],
       "kind": "sources",
-      "evidence": "Checked against the pages listed under \"Where this comes from\" for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), Lost or stolen phone: titles of the pages listed under \"Where this comes from\". Switched off: members can't see it yet.",
-      "owner": "KW077 / Something's happened",
-      "status": "pending-ben",
-      "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
-    },
-    {
-      "id": "CLM-9819",
-      "wording": "Say in step 2 whether it was lost or stolen, to see whether to tell the police.",
-      "sources": ["features/something-happened/ui/phone.tsx"],
-      "surfaces": ["/library/x/something-happened"],
-      "kind": "sources",
-      "evidence": "Marked: emergency. Checked against the pages listed under \"Where this comes from\" for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), Lost or stolen phone: questions, labels and notes on the page. Switched off: members can't see it yet.",
+      "evidence": "Short titles for the pages themselves. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), Lost or stolen phone: titles of the pages listed under \"Where this comes from\", and of pages linked in a step. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
       "id": "CLM-9820",
+      "wording": "Say in step 2 whether it was lost or stolen, to see whether to tell the police.",
+      "sources": ["features/something-happened/ui/phone.tsx"],
+      "surfaces": ["/library/x/something-happened"],
+      "kind": "sources",
+      "evidence": "Marked: emergency. Mostly labels, questions and next steps. Any facts come from the pages listed or linked for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), Lost or stolen phone: questions, labels and notes on the page. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
+      "owner": "KW077 / Something's happened",
+      "status": "pending-ben",
+      "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
+    },
+    {
+      "id": "CLM-9821",
       "wording": "Was it taken unlocked, or could someone know the passcode?",
       "lines": [
+        "The phone is back.",
         "Whose phone is it?",
         "Was it lost or stolen?",
         "Some lines come from our first hour guide and lost phone guide."
@@ -16048,14 +16060,34 @@
       "sources": ["features/something-happened/ui/phone.tsx"],
       "surfaces": ["/library/x/something-happened"],
       "kind": "sources",
-      "evidence": "Checked against the pages listed under \"Where this comes from\" for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), Lost or stolen phone: questions, labels and notes on the page. Switched off: members can't see it yet.",
+      "evidence": "Mostly labels, questions and next steps. Any facts come from the pages listed or linked for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), Lost or stolen phone: questions, labels and notes on the page. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
-      "id": "CLM-9821",
+      "id": "CLM-9822",
+      "wording": "These lines are free, and open day and night unless they say otherwise.",
+      "lines": [
+        "Who to call",
+        "England, for women: 0808 2000 247",
+        "Scotland: 0800 027 1234",
+        "Wales: 0808 80 10 800",
+        "Northern Ireland: 0808 802 1414",
+        "Men’s Advice Line: 0808 801 0327 (Monday to Friday, 10am to 5pm)"
+      ],
+      "sources": ["features/something-happened/words-account.ts"],
+      "surfaces": ["/library/x/something-happened"],
+      "kind": "sources",
+      "evidence": "Marked: emergency. Numbers, cost and hours from the services' own pages, read 22 December 2026: Refuge, the Scottish helpline's leaflet, gov.wales, nidirect and the Men's Advice Line (project files emergency-pages/abuse-at-home/draft-2026-12-22.md and dashboard/helpline-numbers-review-2026-12-22.md). The page doesn't list these sources. Two GOV.UK pages disagree: one gives another number for Wales (0808 80 10 100), and one gives the Men's Advice Line as 9am to 8pm. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), Someone got into an account: step 2, helplines for abuse at home. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
+      "owner": "KW077 / Something's happened",
+      "status": "pending-ben",
+      "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
+    },
+    {
+      "id": "CLM-9823",
       "wording": "Use a phone or computer you trust, not one a stranger has controlled.",
       "lines": [
         "Look for payments, orders or game purchases you don't recognise, in the account itself and in your bank app.",
@@ -16065,41 +16097,35 @@
       "sources": ["features/something-happened/words-account.ts"],
       "surfaces": ["/library/x/something-happened"],
       "kind": "sources",
-      "evidence": "Marked: emergency and child safety. Checked against the pages listed under \"Where this comes from\" for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), Someone got into an account: step 1, checking for money. Switched off: members can't see it yet.",
+      "evidence": "Marked: emergency and child safety. The facts come from the pages listed or linked for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), Someone got into an account: step 1, checking for money. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
-      "id": "CLM-9822",
+      "id": "CLM-9824",
       "wording": "Could it be a partner, an ex or someone you live with?",
       "lines": [
         "Could it be a partner, an ex or someone you live with? Read the warning in step 2 first.",
         "Changing a password can show them that you know. If you're afraid of them, get advice first, from a phone they can't check.",
-        "Who to call",
-        "These lines are free, and open day and night unless they say otherwise.",
         "Anyone who messages offering to get an account back for you is very likely a scammer, even if other people say it worked.",
         "Change the email address on every account that used it, starting with your bank.",
         "Check your email account for forwarding rules or filters you didn't set up. They can send your messages to someone else. Write down what you find, then delete them.",
-        "England, for women: 0808 2000 247",
-        "Scotland: 0800 027 1234",
-        "Wales: 0808 80 10 800",
-        "Northern Ireland: 0808 802 1414",
-        "Men’s Advice Line: 0808 801 0327 (Monday to Friday, 10am to 5pm)",
-        "Change the password to a new one you don't use anywhere else. If the service offers a passkey, set one up as well."
+        "Change the password to a new one you don't use anywhere else. If the service offers a passkey, set one up as well.",
+        "Sign out all other devices. Look in the account's settings, under security or privacy."
       ],
       "sources": ["features/something-happened/words-account.ts"],
       "surfaces": ["/library/x/something-happened"],
       "kind": "sources",
-      "evidence": "Marked: emergency. Checked against the pages listed under \"Where this comes from\" for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), Someone got into an account: step 2, taking the account back, and help with abuse at home. Switched off: members can't see it yet.",
+      "evidence": "Marked: emergency. The facts come from the pages listed or linked for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), Someone got into an account: step 2, taking the account back, and help with abuse at home. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
-      "id": "CLM-9823",
+      "id": "CLM-9825",
       "wording": "Check that the recovery phone number and email address on the account are yours.",
       "lines": [
         "Change the password anywhere else you used the same one."
@@ -16107,14 +16133,14 @@
       "sources": ["features/something-happened/words-account.ts"],
       "surfaces": ["/library/x/something-happened"],
       "kind": "sources",
-      "evidence": "Marked: emergency. Checked against the pages listed under \"Where this comes from\" for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), Someone got into an account: step 3, closing other ways in. Switched off: members can't see it yet.",
+      "evidence": "Marked: emergency. The facts come from the pages listed or linked for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), Someone got into an account: step 3, closing other ways in. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
-      "id": "CLM-9824",
+      "id": "CLM-9826",
       "wording": "Hacking is a crime, so you can report it even if no money has gone. You don't have to.",
       "lines": [
         "Tell people who know the account not to trust messages from it for now, especially ones asking for money or a code."
@@ -16122,14 +16148,14 @@
       "sources": ["features/something-happened/words-account.ts"],
       "surfaces": ["/library/x/something-happened"],
       "kind": "sources",
-      "evidence": "Marked: emergency. Checked against the pages listed under \"Where this comes from\" for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), Someone got into an account: step 4, warning people and reporting. Switched off: members can't see it yet.",
+      "evidence": "Marked: emergency. The facts come from the pages listed or linked for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), Someone got into an account: step 4, warning people and reporting. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
-      "id": "CLM-9825",
+      "id": "CLM-9827",
       "wording": "Yes, I can still sign in",
       "lines": [
         "No, I'm locked out",
@@ -16142,24 +16168,26 @@
         "Yes, or I'm not sure",
         "Yes, and nobody else can use it",
         "No, I can't get into it",
-        "Sign out all other devices. Look in the account's settings, under security or privacy.",
         "Update your phone, computer and apps."
       ],
       "sources": ["features/something-happened/words-account.ts"],
       "surfaces": ["/library/x/something-happened"],
       "kind": "sources",
-      "evidence": "Checked against the pages listed under \"Where this comes from\" for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), Someone got into an account: everyday lines and answers inside the steps. Switched off: members can't see it yet.",
+      "evidence": "The facts come from the pages listed or linked for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), Someone got into an account: everyday lines and answers inside the steps. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
-      "id": "CLM-9826",
+      "id": "CLM-9828",
       "wording": "One quick question, because a bank can sometimes stop a payment if it knows soon.",
       "lines": [
+        "Check for money first",
         "Do this before anything else on the page.",
+        "Check your email first",
         "Whoever controls your email can reset everything else.",
+        "Get your email back",
         "Use your email service's own recovery page. When you're back in, make the check in step 2 and change your answer there.",
         "Do it from a device you trust.",
         "Change the password, then sign out every other device.",
@@ -16168,22 +16196,19 @@
       "sources": ["features/something-happened/words-account.ts"],
       "surfaces": ["/library/x/something-happened"],
       "kind": "sources",
-      "evidence": "Marked: emergency. Checked against the pages listed under \"Where this comes from\" for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), Someone got into an account: the \"Do this next\" card, step titles and buttons. Switched off: members can't see it yet.",
+      "evidence": "Marked: emergency. Mostly labels, questions and next steps. Any facts come from the pages listed or linked for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), Someone got into an account: the \"Do this next\" card, step titles and buttons. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
-      "id": "CLM-9827",
+      "id": "CLM-9829",
       "wording": "I've asked for the account back",
       "lines": [
         "I've called the bank",
         "Asked for the account back",
         "I've reported it",
-        "Check for money first",
-        "Check your email first",
-        "Get your email back",
         "Try to sign in",
         "Your answer sets the next steps.",
         "Start the service's own recovery",
@@ -16207,14 +16232,14 @@
       "sources": ["features/something-happened/words-account.ts"],
       "surfaces": ["/library/x/something-happened"],
       "kind": "sources",
-      "evidence": "Checked against the pages listed under \"Where this comes from\" for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), Someone got into an account: the \"Do this next\" card, step titles and buttons. Switched off: members can't see it yet.",
+      "evidence": "Mostly labels, questions and next steps. Any facts come from the pages listed or linked for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), Someone got into an account: the \"Do this next\" card, step titles and buttons. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
-      "id": "CLM-9828",
+      "id": "CLM-9830",
       "wording": "National Cyber Security Centre: recovering a hacked account",
       "lines": [
         "Stop! Think Fraud: what to do if you've been hacked",
@@ -16224,14 +16249,14 @@
       "sources": ["features/something-happened/words-account.ts"],
       "surfaces": ["/library/x/something-happened"],
       "kind": "sources",
-      "evidence": "Checked against the pages listed under \"Where this comes from\" for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), Someone got into an account: titles of the pages listed under \"Where this comes from\". Switched off: members can't see it yet.",
+      "evidence": "Short titles for the pages themselves. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), Someone got into an account: titles of the pages listed under \"Where this comes from\", and of pages linked in a step. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
-      "id": "CLM-9829",
+      "id": "CLM-9831",
       "wording": "Could they have taken money, or seen bank or card details?",
       "lines": [
         "Whose account is it?",
@@ -16248,14 +16273,30 @@
       "sources": ["features/something-happened/ui/account.tsx"],
       "surfaces": ["/library/x/something-happened"],
       "kind": "sources",
-      "evidence": "Checked against the pages listed under \"Where this comes from\" for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), Someone got into an account: questions, labels and notes on the page. Switched off: members can't see it yet.",
+      "evidence": "Mostly labels, questions and next steps. Any facts come from the pages listed or linked for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), Someone got into an account: questions, labels and notes on the page. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
-      "id": "CLM-9830",
+      "id": "CLM-9832",
+      "wording": "Family Lives is free on 0808 800 2222, Monday to Friday 9am to 9pm, and weekends 10am to 3pm.",
+      "lines": [
+        "Children First is free on 08000 28 22 33, Monday to Friday 9am to 9pm, and weekends 9am to noon.",
+        "Parentline NI is free on 0808 802 0400, Monday to Thursday 9am to 9pm, Friday 9am to 5pm, and Saturday 9am to 1pm."
+      ],
+      "sources": ["features/something-happened/words-bullying.ts"],
+      "surfaces": ["/library/x/something-happened"],
+      "kind": "sources",
+      "evidence": "Marked: emergency and child safety. Numbers and hours match stored copies of the services' own pages and nidirect, looked up on 23 December 2026: coramfamilylives.org.uk, childrenfirst.org.uk, ci-ni.org.uk/parentline. The page doesn't list these sources. Family Lives now calls itself Coram Family Lives, and it closes on bank holidays. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), Online bullying: step 6, helplines for parents. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
+      "owner": "KW077 / Something's happened",
+      "status": "pending-ben",
+      "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
+    },
+    {
+      "id": "CLM-9833",
       "wording": "Is your child talking about hurting themselves, or are you worried they might? Do this first.",
       "lines": [
         "Don't promise to keep it secret. If your child may be unsafe, you'll need to tell someone who can help, even if they don't want you to.",
@@ -16268,14 +16309,14 @@
       "sources": ["features/something-happened/words-bullying.ts"],
       "surfaces": ["/library/x/something-happened"],
       "kind": "sources",
-      "evidence": "Marked: emergency and child safety. Checked against the pages listed under \"Where this comes from\" for this problem, last read 22 December 2026, and the emergency page's own lines. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), Online bullying: before step 1, and step 1, listening. Switched off: members can't see it yet.",
+      "evidence": "Marked: emergency and child safety. The facts come from the pages listed or linked for this problem, last read 22 December 2026. Some lines follow the emergency page, including its held drafts, which aren't approved. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), Online bullying: before step 1, and step 1, listening. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
-      "id": "CLM-9831",
+      "id": "CLM-9834",
       "wording": "Some bullying is a crime, even when a child does it. If you're not sure, choose the first answer.",
       "lines": [
         "If there are threats of violence, or someone is in danger now, call 999. Otherwise call the police on 101. You don't need to write it down first. Don't delete anything.",
@@ -16284,19 +16325,21 @@
         "Threats to hurt someone, or any violence",
         "Messages that keep coming and are frightening or upsetting them",
         "Abuse because of their race, religion, disability, sexuality or being transgender",
-        "Pressure to pay, to send pictures or to do something they don't want to"
+        "Pressure to pay, to send pictures or to do something they don't want to",
+        "Yes, or I'm not sure",
+        "No, none of these"
       ],
       "sources": ["features/something-happened/words-bullying.ts"],
       "surfaces": ["/library/x/something-happened"],
       "kind": "sources",
-      "evidence": "Marked: emergency and child safety. Checked against the pages listed under \"Where this comes from\" for this problem, last read 22 December 2026, and the emergency page's own lines. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), Online bullying: step 2, when to tell the police. Switched off: members can't see it yet.",
+      "evidence": "Marked: emergency and child safety. The facts come from the pages listed or linked for this problem, last read 22 December 2026. Some lines follow the emergency page, including its held drafts, which aren't approved. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), Online bullying: step 2, when to tell the police. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
-      "id": "CLM-9832",
+      "id": "CLM-9835",
       "wording": "Do this before you block anyone or anything gets deleted, because blocking can hide the messages.",
       "lines": [
         "Only ask your child to show you messages if they want to. They can tell you instead.",
@@ -16305,14 +16348,14 @@
       "sources": ["features/something-happened/words-bullying.ts"],
       "surfaces": ["/library/x/something-happened"],
       "kind": "sources",
-      "evidence": "Marked: child safety. Checked against the pages listed under \"Where this comes from\" for this problem, last read 22 December 2026, and the emergency page's own lines. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), Online bullying: step 3, keeping what's needed. Switched off: members can't see it yet.",
+      "evidence": "Marked: child safety. The facts come from the pages listed or linked for this problem, last read 22 December 2026. Some lines follow the emergency page, including its held drafts, which aren't approved. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), Online bullying: step 3, keeping what's needed. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
-      "id": "CLM-9833",
+      "id": "CLM-9836",
       "wording": "We've reported the messages, posts or accounts in the app, or there's nothing to report.",
       "lines": [
         "They know not to reply.",
@@ -16323,14 +16366,14 @@
       "sources": ["features/something-happened/words-bullying.ts"],
       "surfaces": ["/library/x/something-happened"],
       "kind": "sources",
-      "evidence": "Marked: child safety. Checked against the pages listed under \"Where this comes from\" for this problem, last read 22 December 2026, and the emergency page's own lines. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), Online bullying: step 4, reporting and blocking. Switched off: members can't see it yet.",
+      "evidence": "Marked: child safety. The facts come from the pages listed or linked for this problem, last read 22 December 2026. Some lines follow the emergency page, including its held drafts, which aren't approved. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), Online bullying: step 4, reporting and blocking. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
-      "id": "CLM-9834",
+      "id": "CLM-9837",
       "wording": "If other pupils are involved, talk to your child about telling the class teacher, form tutor or head of year. If any child may be unsafe, tell the school's safeguarding or child-protection lead or the police now, even if your child says no. If you can't speak to the school straight away, call the police on 101.",
       "lines": [
         "If you've told the police, ask for the safeguarding or child-protection lead today instead of the class teacher. Take what you've written down.",
@@ -16348,34 +16391,31 @@
       "sources": ["features/something-happened/words-bullying.ts"],
       "surfaces": ["/library/x/something-happened"],
       "kind": "sources",
-      "evidence": "Marked: emergency and child safety. Checked against the pages listed under \"Where this comes from\" for this problem, last read 22 December 2026, and the emergency page's own lines. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), Online bullying: step 5, telling the school. Switched off: members can't see it yet.",
+      "evidence": "Marked: emergency and child safety. The facts come from the pages listed or linked for this problem, last read 22 December 2026. Some lines follow the emergency page, including its held drafts, which aren't approved. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), Online bullying: step 5, telling the school. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
-      "id": "CLM-9835",
+      "id": "CLM-9838",
       "wording": "It's hard to watch your child go through this. You can talk to someone too. Hours can be shorter around holidays.",
       "lines": [
         "Do something ordinary together that they enjoy. It doesn't have to be about this.",
         "Ask how it's been, online and in person, and whether anything new has happened.",
-        "Ask again, even if it seems to have stopped. Ask how school and friendships feel now.",
-        "Family Lives is free on 0808 800 2222, Monday to Friday 9am to 9pm, and weekends 10am to 3pm.",
-        "Children First is free on 08000 28 22 33, Monday to Friday 9am to 9pm, and weekends 9am to noon.",
-        "Parentline NI is free on 0808 802 0400, Monday to Thursday 9am to 9pm, Friday 9am to 5pm, and Saturday 9am to 1pm."
+        "Ask again, even if it seems to have stopped. Ask how school and friendships feel now."
       ],
       "sources": ["features/something-happened/words-bullying.ts"],
       "surfaces": ["/library/x/something-happened"],
       "kind": "sources",
-      "evidence": "Marked: emergency and child safety. Checked against the pages listed under \"Where this comes from\" for this problem, last read 22 December 2026, and the emergency page's own lines. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), Online bullying: step 6, helplines and check-ins. Switched off: members can't see it yet.",
+      "evidence": "Marked: emergency and child safety. The facts come from the pages listed or linked for this problem, last read 22 December 2026. Some lines follow the emergency page, including its held drafts, which aren't approved. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), Online bullying: step 6, check-ins. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
-      "id": "CLM-9836",
+      "id": "CLM-9839",
       "wording": "The school hasn't given a day, so we've suggested a week after you told them. Ask the school for its own day.",
       "lines": [
         "Ask when you'll get an answer. If the school answers but wants to see how things go, put the next day you agree here instead.",
@@ -16383,8 +16423,6 @@
         "Ask for another meeting, or write to the headteacher to make a formal complaint. If that doesn't settle it, write to the chair of governors.",
         "Ask to meet the head teacher, or make a formal complaint. For a council school, the council should usually answer within 5 working days, or 20 if it needs to investigate.",
         "Ask to meet the principal. If that doesn't settle it, write to the chair of the Board of Governors.",
-        "Yes, or I'm not sure",
-        "No, none of these",
         "If you've finished the school's complaints procedure and it wasn't followed properly, you can complain to the Department for Education.",
         "GOV.UK: complain about a school",
         "If you've finished the school's complaints procedure, you can ask your local council to look at how the school handled your complaint. It can't usually change the decision itself.",
@@ -16394,6 +16432,7 @@
         "Northern Ireland Public Services Ombudsman",
         "Every state school must have a behaviour policy that covers bullying. Its head teacher can also act on bullying that happens outside school. Ask for the policy.",
         "Every school funded by the government must have an anti-bullying policy. It may not be able to act on everything that happens online outside school, so ask for the policy and what it can do.",
+        "Yes, or I'm not sure",
         "It's too soon to say",
         "Yes, it's stopped",
         "No, it's still happening"
@@ -16401,39 +16440,43 @@
       "sources": ["features/something-happened/words-bullying.ts"],
       "surfaces": ["/library/x/something-happened"],
       "kind": "sources",
-      "evidence": "Checked against the pages listed under \"Where this comes from\" for this problem, last read 22 December 2026, and the emergency page's own lines. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), Online bullying: everyday lines and answers inside the steps. Switched off: members can't see it yet.",
+      "evidence": "The facts come from the pages listed or linked for this problem, last read 22 December 2026. Some lines follow the emergency page, including its held drafts, which aren't approved. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), Online bullying: everyday lines and answers inside the steps. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
-      "id": "CLM-9837",
+      "id": "CLM-9840",
       "wording": "Do this before anything is blocked or deleted.",
       "lines": [
         "Check whether to tell the police",
         "One question. Most bullying doesn't need the police, but some does.",
+        "Tell the police",
         "Do this now. Don't wait for the school.",
+        "Stop it reaching them",
         "Report it in the app, then block.",
         "Is anyone from school involved?",
+        "Tell the school",
         "If anything new happens before then, write it down and tell the school straight away. If there are threats or violence, or you're worried about abuse, don't wait for the school. Go back to step 2.",
         "It's still happening, so you can ask for another meeting or make a formal complaint. If there are threats or violence, or you're worried about abuse, go back to step 2.",
         "The school should answer by this day. If there are threats or violence, or you're worried about abuse, don't wait. Go back to step 2.",
         "They will contact you about your complaint. Tell the school straight away about anything new. If there are threats or violence, or you're worried about abuse, don't wait. Go back to step 2.",
         "Step 5 shows what else you can do. If there are threats or violence, or you're worried about abuse, go back to step 2.",
-        "Every step is marked complete by you. If it starts again or gets worse, come back and change your answer in step 5."
+        "Every step is marked complete by you. If it starts again or gets worse, come back and change your answer in step 5.",
+        "Tell the school, and follow it up"
       ],
       "sources": ["features/something-happened/words-bullying.ts"],
       "surfaces": ["/library/x/something-happened"],
       "kind": "sources",
-      "evidence": "Marked: emergency and child safety. Checked against the pages listed under \"Where this comes from\" for this problem, last read 22 December 2026, and the emergency page's own lines. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), Online bullying: the \"Do this next\" card, step titles and buttons. Switched off: members can't see it yet.",
+      "evidence": "Marked: emergency and child safety. Mostly labels, questions and next steps. Any facts come from the pages listed or linked for this problem, last read 22 December 2026. Some lines follow the emergency page, including its held drafts, which aren't approved. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), Online bullying: the \"Do this next\" card, step titles and buttons. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
-      "id": "CLM-9838",
+      "id": "CLM-9841",
       "wording": "I've asked them to look again",
       "lines": [
         "I've told the police",
@@ -16442,7 +16485,6 @@
         "I've taken it further",
         "Ten calm minutes now makes everything after this easier.",
         "Keep what you'll need",
-        "Stop it reaching them",
         "Your answer sets the next steps.",
         "Ask which day you'll look at it again together.",
         "Give the school until this day",
@@ -16461,20 +16503,19 @@
         "See step 6 for what to say.",
         "Nothing left to do",
         "Marked complete by you",
-        "Tell the school, and follow it up",
         "Look after your child"
       ],
       "sources": ["features/something-happened/words-bullying.ts"],
       "surfaces": ["/library/x/something-happened"],
       "kind": "sources",
-      "evidence": "Checked against the pages listed under \"Where this comes from\" for this problem, last read 22 December 2026, and the emergency page's own lines. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), Online bullying: the \"Do this next\" card, step titles and buttons. Switched off: members can't see it yet.",
+      "evidence": "Mostly labels, questions and next steps. Any facts come from the pages listed or linked for this problem, last read 22 December 2026. Some lines follow the emergency page, including its held drafts, which aren't approved. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), Online bullying: the \"Do this next\" card, step titles and buttons. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
-      "id": "CLM-9839",
+      "id": "CLM-9842",
       "wording": "GOV.UK: complain about a school",
       "lines": [
         "NSPCC: dealing with bullying",
@@ -16486,26 +16527,26 @@
       "sources": ["features/something-happened/words-bullying.ts"],
       "surfaces": ["/library/x/something-happened"],
       "kind": "sources",
-      "evidence": "Checked against the pages listed under \"Where this comes from\" for this problem, last read 22 December 2026, and the emergency page's own lines. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), Online bullying: titles of the pages listed under \"Where this comes from\". Switched off: members can't see it yet.",
+      "evidence": "Short titles for the pages themselves. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), Online bullying: titles of the pages listed under \"Where this comes from\", and of pages linked in a step. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
-      "id": "CLM-9840",
+      "id": "CLM-9843",
       "wording": "Is any of this happening?",
       "sources": ["features/something-happened/ui/bullying.tsx"],
       "surfaces": ["/library/x/something-happened"],
       "kind": "sources",
-      "evidence": "Marked: child safety. Checked against the pages listed under \"Where this comes from\" for this problem, last read 22 December 2026, and the emergency page's own lines. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), Online bullying: questions, labels and notes on the page. Switched off: members can't see it yet.",
+      "evidence": "Marked: child safety. Mostly labels, questions and next steps. Any facts come from the pages listed or linked for this problem, last read 22 December 2026. Some lines follow the emergency page, including its held drafts, which aren't approved. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), Online bullying: questions, labels and notes on the page. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
-      "id": "CLM-9841",
+      "id": "CLM-9844",
       "wording": "Keep these yourself, not on this page.",
       "lines": [
         "Is anyone from your child’s school involved?",
@@ -16519,14 +16560,14 @@
       "sources": ["features/something-happened/ui/bullying.tsx"],
       "surfaces": ["/library/x/something-happened"],
       "kind": "sources",
-      "evidence": "Checked against the pages listed under \"Where this comes from\" for this problem, last read 22 December 2026, and the emergency page's own lines. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), Online bullying: questions, labels and notes on the page. Switched off: members can't see it yet.",
+      "evidence": "Mostly labels, questions and next steps. Any facts come from the pages listed or linked for this problem, last read 22 December 2026. Some lines follow the emergency page, including its held drafts, which aren't approved. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), Online bullying: questions, labels and notes on the page. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
-      "id": "CLM-9842",
+      "id": "CLM-9845",
       "wording": "Is someone blackmailing your child, or asking for money or more pictures? Use the emergency signpost instead.",
       "lines": [
         "This includes your answer about whether the picture is nude or sexual. Don't keep it on a device your child, or the person who shared it, can use.",
@@ -16537,14 +16578,14 @@
       "sources": ["features/something-happened/words-picture.ts"],
       "surfaces": ["/library/x/something-happened"],
       "kind": "sources",
-      "evidence": "Marked: emergency and child safety. Checked against the pages listed under \"Where this comes from\" for this problem, last read 22 December 2026, and the emergency page's own lines. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), A picture of a child being shared: before step 1, and step 1, staying with the child. Switched off: members can't see it yet.",
+      "evidence": "Marked: emergency and child safety. The facts come from the pages listed or linked for this problem, last read 22 December 2026. Some lines follow the emergency page, including its held drafts, which aren't approved. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), A picture of a child being shared: before step 1, and step 1, staying with the child. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
-      "id": "CLM-9843",
+      "id": "CLM-9846",
       "wording": "Nude or sexual, including a fake one, or I'm not sure",
       "lines": [
         "Not sexual, but it's embarrassing, unkind or shared without asking",
@@ -16559,19 +16600,21 @@
         "Pressure to send it, or to meet",
         "A nude or sexual picture of a child under 13",
         "An adult asked for, made or shared a nude or sexual picture of a child",
-        "Someone your child only knows online is involved"
+        "Someone your child only knows online is involved",
+        "Yes, or I'm not sure",
+        "No, none of these"
       ],
       "sources": ["features/something-happened/words-picture.ts"],
       "surfaces": ["/library/x/something-happened"],
       "kind": "sources",
-      "evidence": "Marked: emergency and child safety. Checked against the pages listed under \"Where this comes from\" for this problem, last read 22 December 2026, and the emergency page's own lines. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), A picture of a child being shared: step 2, when to tell the police. Switched off: members can't see it yet.",
+      "evidence": "Marked: emergency and child safety. The facts come from the pages listed or linked for this problem, last read 22 December 2026. Some lines follow the emergency page, including its held drafts, which aren't approved. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), A picture of a child being shared: step 2, when to tell the police. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
-      "id": "CLM-9844",
+      "id": "CLM-9847",
       "wording": "Don't open or search for the picture to do this. If you'd have to open it, report the account instead, or leave this part. You don't need to check for yourself whether it's down.",
       "lines": [
         "Don't contact the person who shared it. Tell the police who they are.",
@@ -16587,14 +16630,14 @@
       "sources": ["features/something-happened/words-picture.ts"],
       "surfaces": ["/library/x/something-happened"],
       "kind": "sources",
-      "evidence": "Marked: emergency and child safety. Checked against the pages listed under \"Where this comes from\" for this problem, last read 22 December 2026, and the emergency page's own lines. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), A picture of a child being shared: step 3, getting it taken down. Switched off: members can't see it yet.",
+      "evidence": "Marked: emergency and child safety. The facts come from the pages listed or linked for this problem, last read 22 December 2026. Some lines follow the emergency page, including its held drafts, which aren't approved. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), A picture of a child being shared: step 3, getting it taken down. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
-      "id": "CLM-9845",
+      "id": "CLM-9848",
       "wording": "If other children are sharing it, talk to your child about telling the school's safeguarding or child-protection lead today. Explain that the school may tell the police. In Northern Ireland, expect it to. If your child agrees, tell the lead together. Don't send anyone the picture or video.",
       "lines": [
         "If your child says no and nobody is at risk, you can still call 101 for advice. Ask what worries them, remind them about Childline and ask again soon. If any child may be unsafe, tell the school or the police now, even if your child says no. If you can't speak to the school straight away, call the police on 101. Explain who you're telling and why.",
@@ -16606,14 +16649,14 @@
       "sources": ["features/something-happened/words-picture.ts"],
       "surfaces": ["/library/x/something-happened"],
       "kind": "sources",
-      "evidence": "Marked: emergency and child safety. Checked against the pages listed under \"Where this comes from\" for this problem, last read 22 December 2026, and the emergency page's own lines. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), A picture of a child being shared: step 4, telling the school. Switched off: members can't see it yet.",
+      "evidence": "Marked: emergency and child safety. The facts come from the pages listed or linked for this problem, last read 22 December 2026. Some lines follow the emergency page, including its held drafts, which aren't approved. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), A picture of a child being shared: step 4, telling the school. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
-      "id": "CLM-9846",
+      "id": "CLM-9849",
       "wording": "Tell them again that they're not in trouble with you. Do something ordinary together.",
       "lines": [
         "Ask how it's been, at school and online, and whether anyone has said anything about it. If they didn't want the school to know, ask how they feel about that now.",
@@ -16622,66 +16665,66 @@
       "sources": ["features/something-happened/words-picture.ts"],
       "surfaces": ["/library/x/something-happened"],
       "kind": "sources",
-      "evidence": "Marked: child safety. Checked against the pages listed under \"Where this comes from\" for this problem, last read 22 December 2026, and the emergency page's own lines. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), A picture of a child being shared: step 5, check-ins. Switched off: members can't see it yet.",
+      "evidence": "Marked: child safety. The facts come from the pages listed or linked for this problem, last read 22 December 2026. Some lines follow the emergency page, including its held drafts, which aren't approved. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), A picture of a child being shared: step 5, check-ins. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
-      "id": "CLM-9847",
+      "id": "CLM-9850",
       "wording": "No, or it's come back",
       "lines": [
         "We don't know yet",
         "Yes, it's down",
-        "The school hasn't given a day, so we've suggested a week after you told them. Ask the school for its own day.",
-        "Yes, or I'm not sure",
-        "No, none of these"
+        "The school hasn't given a day, so we've suggested a week after you told them. Ask the school for its own day."
       ],
       "sources": ["features/something-happened/words-picture.ts"],
       "surfaces": ["/library/x/something-happened"],
       "kind": "sources",
-      "evidence": "Checked against the pages listed under \"Where this comes from\" for this problem, last read 22 December 2026, and the emergency page's own lines. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), A picture of a child being shared: everyday lines and answers inside the steps. Switched off: members can't see it yet.",
+      "evidence": "The facts come from the pages listed or linked for this problem, last read 22 December 2026. Some lines follow the emergency page, including its held drafts, which aren't approved. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), A picture of a child being shared: everyday lines and answers inside the steps. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
-      "id": "CLM-9848",
+      "id": "CLM-9851",
       "wording": "They come first. Everything else can wait a few minutes.",
       "lines": [
         "Stay with your child",
         "Two questions, so we show you the right people to tell.",
+        "Tell the police",
         "Do this now. Don't wait for the school.",
+        "Ask for it to be taken down",
         "Start with your child beside you.",
+        "Check whether it's down",
         "Ask your child to look for a reply. Don't search for the picture yourself. Then say what you know in step 3. If there's no way to tell, tick the last box there.",
         "Is anyone from school involved?",
+        "Tell the school",
         "Talk to your child first. Step 4 shows who to ask for.",
+        "Ask again about telling the school",
         "See how your child feels about it now. Then change your answer in step 4, or tick that part as finished.",
         "If anything new happens, tell the school straight away. If there are threats or you're worried about abuse, don't wait. Go back to step 2."
       ],
       "sources": ["features/something-happened/words-picture.ts"],
       "surfaces": ["/library/x/something-happened"],
       "kind": "sources",
-      "evidence": "Marked: child safety. Checked against the pages listed under \"Where this comes from\" for this problem, last read 22 December 2026, and the emergency page's own lines. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), A picture of a child being shared: the \"Do this next\" card, step titles and buttons. Switched off: members can't see it yet.",
+      "evidence": "Marked: emergency and child safety. Mostly labels, questions and next steps. Any facts come from the pages listed or linked for this problem, last read 22 December 2026. Some lines follow the emergency page, including its held drafts, which aren't approved. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), A picture of a child being shared: the \"Do this next\" card, step titles and buttons. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
-      "id": "CLM-9849",
-      "wording": "Ask for it to be taken down",
+      "id": "CLM-9852",
+      "wording": "Step 3 shows how. If you've done what you can, tick the last box there.",
       "lines": [
         "I've told the police",
         "It's been reported",
         "I've told the school",
         "Say what's happened",
-        "Check whether it's down",
-        "Step 3 shows how. If you've done what you can, tick the last box there.",
         "Your answer sets the next steps.",
-        "Ask again about telling the school",
         "Give it time to come down",
         "Look for a reply on the day below.",
         "Give the school until this day",
@@ -16696,14 +16739,14 @@
       "sources": ["features/something-happened/words-picture.ts"],
       "surfaces": ["/library/x/something-happened"],
       "kind": "sources",
-      "evidence": "Checked against the pages listed under \"Where this comes from\" for this problem, last read 22 December 2026, and the emergency page's own lines. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), A picture of a child being shared: the \"Do this next\" card, step titles and buttons. Switched off: members can't see it yet.",
+      "evidence": "Mostly labels, questions and next steps. Any facts come from the pages listed or linked for this problem, last read 22 December 2026. Some lines follow the emergency page, including its held drafts, which aren't approved. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), A picture of a child being shared: the \"Do this next\" card, step titles and buttons. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
-      "id": "CLM-9850",
+      "id": "CLM-9853",
       "wording": "College of Policing: nude images of young people",
       "lines": [
         "NSPCC: sending nudes and sexting",
@@ -16714,58 +16757,58 @@
       "sources": ["features/something-happened/words-picture.ts"],
       "surfaces": ["/library/x/something-happened"],
       "kind": "sources",
-      "evidence": "Checked against the pages listed under \"Where this comes from\" for this problem, last read 22 December 2026, and the emergency page's own lines. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), A picture of a child being shared: titles of the pages listed under \"Where this comes from\". Switched off: members can't see it yet.",
-      "owner": "KW077 / Something's happened",
-      "status": "pending-ben",
-      "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
-    },
-    {
-      "id": "CLM-9851",
-      "wording": "We’ve done what we can for now, there’s nothing online to report, or my child doesn’t want to report it.",
-      "lines": [
-        "If your child agrees, or any child may be unsafe, call the school and …"
-      ],
-      "sources": ["features/something-happened/ui/picture.tsx"],
-      "surfaces": ["/library/x/something-happened"],
-      "kind": "sources",
-      "evidence": "Marked: child safety. Checked against the pages listed under \"Where this comes from\" for this problem, last read 22 December 2026, and the emergency page's own lines. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), A picture of a child being shared: questions, labels and notes on the page. Switched off: members can't see it yet. \"…\" stands for a value put in when the page is shown.",
-      "owner": "KW077 / Something's happened",
-      "status": "pending-ben",
-      "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
-    },
-    {
-      "id": "CLM-9852",
-      "wording": "What kind of picture or video is it?",
-      "lines": [
-        "Answer the first question in step 2 to see what to do.",
-        "The school part is finished.",
-        "Many lines come from our emergency signpost and guide to fake pictures."
-      ],
-      "sources": ["features/something-happened/ui/picture.tsx"],
-      "surfaces": ["/library/x/something-happened"],
-      "kind": "sources",
-      "evidence": "Checked against the pages listed under \"Where this comes from\" for this problem, last read 22 December 2026, and the emergency page's own lines. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), A picture of a child being shared: questions, labels and notes on the page. Switched off: members can't see it yet.",
-      "owner": "KW077 / Something's happened",
-      "status": "pending-ben",
-      "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
-    },
-    {
-      "id": "CLM-9853",
-      "wording": "Did someone push your child to spend, ask for gift cards or threaten them? Use the emergency signpost instead.",
-      "sources": ["features/something-happened/words-spending.ts"],
-      "surfaces": ["/library/x/something-happened"],
-      "kind": "sources",
-      "evidence": "Marked: emergency and child safety. Checked against the pages listed under \"Where this comes from\" for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), A child spent money: before step 1, when someone else pushed the child to spend. Switched off: members can't see it yet.",
+      "evidence": "Short titles for the pages themselves. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), A picture of a child being shared: titles of the pages listed under \"Where this comes from\", and of pages linked in a step. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
       "id": "CLM-9854",
+      "wording": "What kind of picture or video is it?",
+      "lines": [
+        "Answer the first question in step 2 to see what to do.",
+        "We’ve done what we can for now, there’s nothing online to report, or my child doesn’t want to report it.",
+        "If your child agrees, or any child may be unsafe, call the school and …"
+      ],
+      "sources": ["features/something-happened/ui/picture.tsx"],
+      "surfaces": ["/library/x/something-happened"],
+      "kind": "sources",
+      "evidence": "Marked: child safety. Mostly labels, questions and next steps. Any facts come from the pages listed or linked for this problem, last read 22 December 2026. Some lines follow the emergency page, including its held drafts, which aren't approved. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), A picture of a child being shared: questions, labels and notes on the page. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet. \"…\" stands for a value put in when the page is shown.",
+      "owner": "KW077 / Something's happened",
+      "status": "pending-ben",
+      "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
+    },
+    {
+      "id": "CLM-9855",
+      "wording": "The school part is finished.",
+      "lines": [
+        "Many lines come from our emergency signpost and guide to fake pictures."
+      ],
+      "sources": ["features/something-happened/ui/picture.tsx"],
+      "surfaces": ["/library/x/something-happened"],
+      "kind": "sources",
+      "evidence": "Mostly labels, questions and next steps. Any facts come from the pages listed or linked for this problem, last read 22 December 2026. Some lines follow the emergency page, including its held drafts, which aren't approved. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), A picture of a child being shared: questions, labels and notes on the page. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
+      "owner": "KW077 / Something's happened",
+      "status": "pending-ben",
+      "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
+    },
+    {
+      "id": "CLM-9856",
+      "wording": "Did someone push your child to spend, ask for gift cards or threaten them? Use the emergency signpost instead.",
+      "sources": ["features/something-happened/words-spending.ts"],
+      "surfaces": ["/library/x/something-happened"],
+      "kind": "sources",
+      "evidence": "Marked: emergency and child safety. The facts come from the pages listed or linked for this problem, last read 22 December 2026. Microsoft's Xbox refund page could not be opened, so nothing is claimed about its rules. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), A child spent money: before step 1, when someone else pushed the child to spend. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
+      "owner": "KW077 / Something's happened",
+      "status": "pending-ben",
+      "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
+    },
+    {
+      "id": "CLM-9857",
       "wording": "Sign in with the account it was bought on, choose “I'd like to”, then “Request a refund”. If you run Family Sharing, you can ask for the whole family. Apple says to wait 24 to 48 hours for an update.",
       "lines": [
         "England and Wales: Citizens Advice, 0808 223 1133 (Monday to Friday, 9am to 5pm)",
@@ -16813,14 +16856,14 @@
       "sources": ["features/something-happened/words-spending.ts"],
       "surfaces": ["/library/x/something-happened"],
       "kind": "sources",
-      "evidence": "Checked against the pages listed under \"Where this comes from\" for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), A child spent money: everyday lines and answers inside the steps. Switched off: members can't see it yet.",
+      "evidence": "The facts come from the pages listed or linked for this problem, last read 22 December 2026. Microsoft's Xbox refund page could not be opened, so nothing is claimed about its rules. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), A child spent money: everyday lines and answers inside the steps. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
-      "id": "CLM-9855",
+      "id": "CLM-9858",
       "wording": "I've asked for a refund",
       "lines": [
         "Asked for a refund",
@@ -16849,14 +16892,14 @@
       "sources": ["features/something-happened/words-spending.ts"],
       "surfaces": ["/library/x/something-happened"],
       "kind": "sources",
-      "evidence": "Checked against the pages listed under \"Where this comes from\" for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), A child spent money: the \"Do this next\" card, step titles and buttons. Switched off: members can't see it yet.",
+      "evidence": "Mostly labels, questions and next steps. Any facts come from the pages listed or linked for this problem, last read 22 December 2026. Microsoft's Xbox refund page could not be opened, so nothing is claimed about its rules. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), A child spent money: the \"Do this next\" card, step titles and buttons. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
-      "id": "CLM-9856",
+      "id": "CLM-9859",
       "wording": "GOV.UK: children's apps and online games",
       "lines": [
         "Apple: request a refund",
@@ -16868,14 +16911,14 @@
       "sources": ["features/something-happened/words-spending.ts"],
       "surfaces": ["/library/x/something-happened"],
       "kind": "sources",
-      "evidence": "Checked against the pages listed under \"Where this comes from\" for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), A child spent money: titles of the pages listed under \"Where this comes from\". Switched off: members can't see it yet.",
+      "evidence": "Short titles for the pages themselves. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), A child spent money: titles of the pages listed under \"Where this comes from\", and of pages linked in a step. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
-      "id": "CLM-9857",
+      "id": "CLM-9860",
       "wording": "Add the day you asked for a refund in step 2 to see your dates.",
       "lines": [
         "… Consoles, iPhone, Android, Roblox, Fortnite.",
@@ -16887,14 +16930,14 @@
       "sources": ["features/something-happened/ui/spending.tsx"],
       "surfaces": ["/library/x/something-happened"],
       "kind": "sources",
-      "evidence": "Checked against the pages listed under \"Where this comes from\" for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), A child spent money: questions, labels and notes on the page. Switched off: members can't see it yet. \"…\" stands for a value put in when the page is shown.",
+      "evidence": "Mostly labels, questions and next steps. Any facts come from the pages listed or linked for this problem, last read 22 December 2026. Microsoft's Xbox refund page could not be opened, so nothing is claimed about its rules. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), A child spent money: questions, labels and notes on the page. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet. \"…\" stands for a value put in when the page is shown.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
-      "id": "CLM-9858",
+      "id": "CLM-9861",
       "wording": "Anyone who can use this device may be able to see them. Don't keep them here if one of those people shouldn't know, or if a scammer may have been able to see or control this device.",
       "lines": [
         "Your dates, ticks, choices and reference numbers are kept on this device. They aren't sent to …, but your device's own backup may include them, and anyone who can use this device may be able to see them. Changes you make are kept too."
@@ -16903,13 +16946,13 @@
       "surfaces": ["/library/x/something-happened"],
       "kind": "privacy",
       "evidence": "Marked: emergency and child safety. What it says is stored, and when it is deleted, is tested in tests/something-happened/kept.test.ts and browser.mjs. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), keeping, printing and deleting a record. Switched off: members can't see it yet. \"…\" stands for a value put in when the page is shown.",
+      "scope": "Something's happened (KW077), keeping, printing and deleting a record. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet. \"…\" stands for a value put in when the page is shown.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
-      "id": "CLM-9859",
+      "id": "CLM-9862",
       "wording": "This was changed in another tab, so the page now shows that copy.",
       "lines": [
         "Kept on this device.",
@@ -16939,13 +16982,13 @@
       "surfaces": ["/library/x/something-happened"],
       "kind": "privacy",
       "evidence": "What it says is stored, and when it is deleted, is tested in tests/something-happened/kept.test.ts and browser.mjs. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), keeping, printing and deleting a record. Switched off: members can't see it yet. \"…\" stands for a value put in when the page is shown.",
+      "scope": "Something's happened (KW077), keeping, printing and deleting a record. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet. \"…\" stands for a value put in when the page is shown.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
-      "id": "CLM-9860",
+      "id": "CLM-9863",
       "wording": "How it’s kept, and when it’s deleted",
       "lines": [
         "… on or after … , the next time you open your library or account on this device.",
@@ -16955,13 +16998,13 @@
       "surfaces": ["/library/x/something-happened"],
       "kind": "privacy",
       "evidence": "What it says is stored, and when it is deleted, is tested in tests/something-happened/kept.test.ts and browser.mjs. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), keeping, printing and deleting a record. Switched off: members can't see it yet. \"…\" stands for a value put in when the page is shown.",
+      "scope": "Something's happened (KW077), keeping, printing and deleting a record. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet. \"…\" stands for a value put in when the page is shown.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
-      "id": "CLM-9861",
+      "id": "CLM-9864",
       "wording": "Choose today or an earlier date.",
       "lines": [
         "Choose a date from … to today."
@@ -16970,13 +17013,13 @@
       "surfaces": ["/library/x/something-happened"],
       "kind": "sources",
       "evidence": "Describes what the feature does and where it stops. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), date boxes used by every problem. Switched off: members can't see it yet. \"…\" stands for a value put in when the page is shown.",
+      "scope": "Something's happened (KW077), date boxes used by every problem. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet. \"…\" stands for a value put in when the page is shown.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
-      "id": "CLM-9862",
+      "id": "CLM-9865",
       "wording": "For anything else, use the emergency signpost.",
       "lines": [
         "KeepWise can’t contact your bank, the police or a school for you, and can’t see what they decide."
@@ -16985,13 +17028,13 @@
       "surfaces": ["/library/x/something-happened"],
       "kind": "boundary",
       "evidence": "Marked: emergency. Describes what the feature does and where it stops. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), the introduction and limits on the page. Switched off: members can't see it yet.",
+      "scope": "Something's happened (KW077), the introduction and limits on the page. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
-      "id": "CLM-9863",
+      "id": "CLM-9866",
       "wording": "Take it one step at a time after a scam, a lost phone, a hacked account, online bullying, a shared picture or surprise spending, from the first call to the last loose end.",
       "lines": [
         "This covers six kinds of problem: a scam where money was sent, a lost or stolen phone, someone getting into an account, a child being bullied online, a picture of a child being shared, and a child spending money without asking.",
@@ -17003,14 +17046,14 @@
       "surfaces": ["/library/x/something-happened"],
       "kind": "boundary",
       "evidence": "Describes what the feature does and where it stops. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), the introduction and limits on the page. Switched off: members can't see it yet.",
+      "scope": "Something's happened (KW077), the introduction and limits on the page. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
-      "id": "CLM-9864",
-      "wording": "Household choices were cleared, but we couldn’t clear your Something’s happened records.",
+      "id": "CLM-9867",
+      "wording": "Household choices were cleared, but we couldn’t clear your Something’s happened records. Try again.",
       "lines": [
         "Your Something’s happened records, with their dates and reference numbers (the household download leaves this out)"
       ],
@@ -17018,7 +17061,7 @@
       "surfaces": ["/library/household"],
       "kind": "privacy",
       "evidence": "Describes what the feature does and where it stops. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), clearing saved choices on the household page. Switched off: members can't see it yet.",
+      "scope": "Something's happened (KW077), clearing saved choices on the household page. A line shared by two problems is listed once, under the first. Switched off: members can't see it yet. Shows only when a record has been kept.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
