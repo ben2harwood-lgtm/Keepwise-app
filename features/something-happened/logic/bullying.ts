@@ -142,3 +142,5 @@ export function bullyingDone(record: BullyingRecord, step: BullyingStep): boolea
     case "after": return record.checkIns.length === CHECK_INS.length;
   }
 }
+
+export const bullyingAnswered = (record: BullyingRecord, step: BullyingStep) => step === "crime" && !record.contacts.police;

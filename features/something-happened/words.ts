@@ -36,6 +36,7 @@ export const APPROVED = {
 
 /** New wording, not yet read by Ben. It stays behind the closed switch until he has approved it. */
 export const NEW = {
+  answered: "Answered by you",
   notThis: "Is it blackmail, threats, or an intimate image or video? Use the emergency signpost instead.",
   notSaved: `Nothing you type here is kept or sent to ${brand.name}. If you add a date to your calendar, that date is saved on your device. This page clears if you close, reload or leave it, so write dates and reference numbers down too.`,
   notKeptYet: `Nothing you type here is sent to ${brand.name}. It clears when you close, reload or leave this page, unless you choose to keep it on this device.`,

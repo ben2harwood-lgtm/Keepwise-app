@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import {
-  APP, bullyingDone, BULLYING_STEPS, changedBullying, CONTACTS, emptyBullying, KEEP, nextBullying, parseBullying, reviewDate, TALK,
+  APP, bullyingAnswered, bullyingDone, BULLYING_STEPS, changedBullying, CONTACTS, emptyBullying, KEEP, nextBullying, parseBullying, reviewDate, TALK,
   type BullyingNextId, type BullyingRecord, type BullyingStep,
 } from "../logic/bullying";
 import { CHECK_INS, checkInOn, FOUR_NATIONS, toggled, YES_NO } from "../logic/shared";
@@ -169,7 +169,7 @@ function rows(record: BullyingRecord, today: string): Row[] {
 export const bullying: Plan<BullyingRecord, BullyingStep, BullyingNextId> = {
   problem: "bullying", parse: parseBullying, empty: emptyBullying, changed: changedBullying, danger: COPIED.danger, notThis: BULLYING.notThis,
   begin: (startedOn) => ({ startedOn }),
-  steps: BULLYING_STEPS, stepWords: BULLYING_STEP_WORDS, done: bullyingDone, next: nextBullying, nextWords: BULLYING_NEXT,
+  steps: BULLYING_STEPS, stepWords: BULLYING_STEP_WORDS, done: bullyingDone, answered: bullyingAnswered, next: nextBullying, nextWords: BULLYING_NEXT,
   actions: { police: callPolice },
   bodies: { listen: Listen, crime: Crime, keep: Keep, app: App, school: School, after: After },
   contactSteps: { police: "crime", school: "school", complaint: "school", further: "school" },

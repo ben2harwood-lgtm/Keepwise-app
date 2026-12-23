@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import {
-  changedPicture, CONTACTS, emptyPicture, KINDS, nextPicture, parsePicture, pictureDone, PICTURE_STEPS, removalDate, SCHOOL, schoolDate, TALK,
+  changedPicture, CONTACTS, emptyPicture, KINDS, nextPicture, parsePicture, pictureAnswered, pictureDone, PICTURE_STEPS, removalDate, SCHOOL, schoolDate, TALK,
   type PictureNextId, type PictureRecord, type PictureStep,
 } from "../logic/picture";
 import { CHECK_INS, checkInOn, toggled, YES_NO } from "../logic/shared";
@@ -169,7 +169,7 @@ function rows(record: PictureRecord, today: string): Row[] {
 export const picture: Plan<PictureRecord, PictureStep, PictureNextId> = {
   problem: "picture", parse: parsePicture, empty: emptyPicture, changed: changedPicture, danger: BULLYING_COPIED.danger, notThis: PICTURE.notThis, keepNote: PICTURE.keepNote,
   begin: (startedOn) => ({ startedOn }),
-  steps: PICTURE_STEPS, stepWords: PICTURE_STEP_WORDS, done: pictureDone, next: nextPicture, nextWords: PICTURE_NEXT,
+  steps: PICTURE_STEPS, stepWords: PICTURE_STEP_WORDS, done: pictureDone, answered: pictureAnswered, next: nextPicture, nextWords: PICTURE_NEXT,
   actions: { police: callPolice, child: warning },
   bodies: { child: Child, what: What, remove: Remove, school: School, after: After },
   contactSteps: { police: "what", removal: "remove", school: "school" },

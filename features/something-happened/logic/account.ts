@@ -102,3 +102,5 @@ export function accountDone(record: AccountRecord, step: AccountStep): boolean {
     case "after": return LOOK_BACK.every((id) => record.checkIns.includes(id));
   }
 }
+
+export const accountAnswered = (record: AccountRecord, step: AccountStep) => step === "money" && !record.contacts.bank;

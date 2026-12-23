@@ -4,13 +4,13 @@ import React from "react";
 import Link from "next/link";
 import { LOOK_BACK } from "../logic/account";
 import {
-  ACCOUNTS, bankFirst, changedPhone, CONTACTS, emptyPhone, KINDS, nextPhone, parsePhone, phoneDone, PHONE_STEPS,
+  ACCOUNTS, bankFirst, callsBank, changedPhone, CONTACTS, emptyPhone, KINDS, nextPhone, parsePhone, phoneAnswered, phoneDone, PHONE_STEPS,
   type PhoneNextId, type PhoneRecord, type PhoneStep,
 } from "../logic/phone";
 import { checkInOn, PEOPLE, toggled, YES_NO } from "../logic/shared";
 import { APPROVED } from "../words";
 import {
-  ACCOUNT_TICKS, INSURED_WORDS, KIND_WORDS, OPEN_WORDS, PHONE, PHONE_CHECK_INS, PHONE_CONTACT_WORDS as CONTACT_WORDS, PHONE_COPIED as COPIED,
+  ACCOUNT_TICKS, CARD_WORDS, INSURED_WORDS, KIND_WORDS, OPEN_WORDS, PHONE, PHONE_CHECK_INS, PHONE_CONTACT_WORDS as CONTACT_WORDS, PHONE_COPIED as COPIED,
   PHONE_NEXT, PHONE_PEOPLE, PHONE_SOURCES, PHONE_STEP_WORDS,
 } from "../words-phone";
 import { Call, CheckIns, Choice, ContactForm, P, Tick, type Part } from "./parts";
@@ -51,7 +51,9 @@ function Money(part: PhonePart) {
     <Choice legend="Was it taken unlocked, or could someone know the passcode?" options={YES_NO} words={OPEN_WORDS} value={record.open}
       onChange={(open) => change({ open })} />
     <P>{PHONE.bankToo}</P>
-    {bankFirst(record) && <>
+    {record.kind && record.open && !bankFirst(record) && <Choice legend="Was a bank card with it?" options={YES_NO} words={CARD_WORDS} value={record.card}
+      onChange={(card) => change({ card })} />}
+    {callsBank(record) && <>
       {callBank}
       <P>{PHONE.bank}</P>
       <P>{APPROVED.about159}</P>
@@ -112,7 +114,7 @@ function rows(record: PhoneRecord, today: string): Row[] {
 export const phone: Plan<PhoneRecord, PhoneStep, PhoneNextId> = {
   problem: "phone", parse: parsePhone, empty: emptyPhone, changed: changedPhone, danger: APPROVED.danger, notThis: PHONE.notThis,
   begin: (startedOn) => ({ startedOn }),
-  steps: PHONE_STEPS, stepWords: PHONE_STEP_WORDS, done: phoneDone, next: nextPhone, nextWords: PHONE_NEXT,
+  steps: PHONE_STEPS, stepWords: PHONE_STEP_WORDS, done: phoneDone, answered: phoneAnswered, next: nextPhone, nextWords: PHONE_NEXT,
   actions: { bank: callBank, police: callPolice, lock: <P>{COPIED.lock}</P>, network: <P>{PHONE.within}</P> },
   bodies: { lock: Lock, money: Money, accounts: Accounts, report: Report, after: After },
   contactSteps: { network: "lock", bank: "money", police: "report", insurer: "report" },

@@ -19,7 +19,7 @@ const FOUR = ["england", "wales", "scotland", "ni"];
 /** Every answer that changes which words are shown, for every problem. */
 const answers: [Plan<never, never, never>, object, Record<string, unknown[]>][] = [
   [money, {}, { who: [null, "me", "adult", "child"], nation: [null, ...NATIONS], outcome: [null, "refused"], payment: ["transfer", "card"], contacts: [{}, { bank: on, complaint: on }] }],
-  [phone, {}, { who: [null, "child"], kind: [null, "lost", "stolen"], open: [null, "yes", "no"], insured: [null, "yes"], found: [false, true] }],
+  [phone, {}, { who: [null, "child"], kind: [null, "lost", "stolen"], open: [null, "yes", "no"], card: [null, "yes", "no"], insured: [null, "yes"], found: [false, true] }],
   [account, {}, { who: [null, "child"], money: [null, "yes", "no"], email: [null, "cant", "gone"], access: [null, "in", "out", "lost"], nation: [null, ...NATIONS] }],
   [bullying, {}, { crime: [null, "yes", "no"], school: [null, "yes", "no"], nation: [null, ...FOUR], home: [null, ...FOUR], contacts: [{}, { school: on, complaint: on }], finalAnswer: [false, true] }],
   [picture, {}, { kind: [null, "sexual", "other"], pressure: [null, "yes", "no"], school: [null, "yes", "no", "later"], contacts: [{}, { removal: on, school: on }] }],

@@ -104,7 +104,7 @@ export function Path<R extends object, Step extends string, Id extends string>({
             <button type="button" aria-expanded={isOpen} aria-controls={`${problem}-${id}`} onClick={() => setOpen(isOpen ? null : id)}>
               <span className={styles.number} aria-hidden="true">{index + 1}</span>
               <span><span className="visually-hidden">Step {index + 1}: </span>{plan.stepWords[id].title}
-                {done && <small>{plan.stepWords[id].done}</small>}</span>
+                {done && <small>{plan.answered?.(record, id) ? NEW.answered : plan.stepWords[id].done}</small>}</span>
             </button>
           </h3>
           {/* Every step stays mounted, so a half-typed reference is still there after looking at another step. */}

@@ -2,7 +2,7 @@
 
 import React from "react";
 import {
-  ACCESS, accountDone, ACCOUNT_STEPS, changedAccount, CONTACTS, EMAIL, emptyAccount, LOCK, LOOK_BACK, nextAccount, OTHERS, parseAccount,
+  ACCESS, accountAnswered, accountDone, ACCOUNT_STEPS, changedAccount, CONTACTS, EMAIL, emptyAccount, LOCK, LOOK_BACK, nextAccount, OTHERS, parseAccount,
   type AccountNextId, type AccountRecord, type AccountStep,
 } from "../logic/account";
 import { checkInOn, NATIONS, PEOPLE, toggled, YES_NO } from "../logic/shared";
@@ -123,7 +123,7 @@ function rows(record: AccountRecord, today: string): Row[] {
 export const account: Plan<AccountRecord, AccountStep, AccountNextId> = {
   problem: "account", parse: parseAccount, empty: emptyAccount, changed: changedAccount, danger: APPROVED.danger, notThis: NEW.notThis,
   begin: (startedOn) => ({ startedOn }),
-  steps: ACCOUNT_STEPS, stepWords: ACCOUNT_STEP_WORDS, done: accountDone, next: nextAccount, nextWords: ACCOUNT_NEXT,
+  steps: ACCOUNT_STEPS, stepWords: ACCOUNT_STEP_WORDS, done: accountDone, answered: accountAnswered, next: nextAccount, nextWords: ACCOUNT_NEXT,
   actions: { bank: callBank, email: homeCard, "email-again": homeCard, lock: homeCard, others: homeCard },
   bodies: { money: Money, access: Access, others: Others, report: Report, after: After },
   contactSteps: { bank: "money", recovery: "access", report: "report" },
