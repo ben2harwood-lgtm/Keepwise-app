@@ -1,5 +1,6 @@
-import { addDays, addMonths, addWorkingDays } from "./days";
-import { CHECK_INS, KEEP, SECURE, type PathRecord } from "./record";
+import { addMonths, addWorkingDays } from "./days";
+import { KEEP, SECURE, type PathRecord } from "./record";
+import { CHECK_INS, checkInOn, type Next as NextStep } from "./shared";
 
 export const STEPS = ["bank", "secure", "keep", "report", "chase", "after"] as const;
 export type StepId = (typeof STEPS)[number];
@@ -15,7 +16,7 @@ export const LIMITS = { transfer: 5, transferLast: 35, notAgreed: 1, complaint: 
 export type NextId =
   | "bank" | "secure" | "keep" | "report" | "payment" | "ask-date" | "wait-bank" | "chase-bank" | "complain"
   | "wait-complaint" | "chase-complaint" | "ombudsman" | "ombudsman-late" | "wait-ombudsman" | "check-in" | "finished";
-export type Next = { id: NextId; step: StepId; on: string | null; then?: Next };
+export type Next = NextStep<NextId, StepId>;
 
 /**
  * When the bank should have answered the first claim, and whether that date came from the bank itself. The bank can
@@ -50,9 +51,7 @@ export function ombudsmanDate(record: PathRecord): string | null {
 
 /** The first check-in is today. The others count from the day the bank was called. */
 export function checkInDate(record: PathRecord, id: (typeof CHECK_INS)[number]): string | null {
-  const start = record.contacts.bank?.on;
-  if (!start) return null;
-  return id === "today" ? start : addDays(start, id === "week" ? 7 : 30);
+  return checkInOn(record.contacts.bank?.on, id);
 }
 
 function moneyNext(record: PathRecord, today: string): Next | null {

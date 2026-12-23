@@ -1,6 +1,8 @@
 import { brand } from "../../lib/brand";
 import type { NextId, StepId } from "./logic/path";
-import type { ContactId, PathRecord, RefProblem } from "./logic/record";
+import type { ContactId, PathRecord } from "./logic/record";
+import type { RefProblem } from "./logic/shared";
+import type { Problem } from "./key";
 
 /**
  * Wording that is already on /first-hour or /emergency, copied word for word. The tests compare every line with
@@ -19,7 +21,7 @@ export const APPROVED = {
   card: "If you gave card details, call the bank or card provider and ask them to block the card. Don't use a banking app on a device the scammer may have reached.",
   image: "Never screenshot, save or forward a nude or sexual image or video of anyone under 18, even as evidence.",
   keepFirst: "Don't delete other evidence yet. Write down what happened while it's fresh.",
-  keepMessages: "Only if no image or video is visible: Screenshot the messages, the profile and any website address.",
+  keepMessages: "Only if no image or video is visible, and never an image or video of anyone under 18: screenshot the messages, the profile and any website address.",
   keepNumbers: "Note the number that called you, the time, and the account details you paid.",
   keepPayment: "Keep emails, receipts and bank statements together.",
   reportWhy: "Reporting helps police link cases, and your bank may ask for the reference.",
@@ -39,7 +41,9 @@ export const NEW = {
   notKeptYet: `Nothing you type here is sent to ${brand.name}. It clears when you close, reload or leave this page, unless you choose to keep it on this device.`,
   keptNow: `Your dates, ticks, choices and reference numbers are kept on this device. They aren't sent to ${brand.name}, but your device's own backup may include them, and anyone who can use this device may be able to see them. Changes you make are kept too.`,
   keepLater: "Once you've put something in, you can keep it on this device or clear it here.",
-  keepWhat: `You can keep your dates, ticks, choices and reference numbers on this device, ready for when you come back. They aren't sent to ${brand.name}, shared with your household or put in your ${brand.name} download. Your device's own backup may include them.`,
+  keepShort: `Keep your dates, ticks, choices and reference numbers on this device, ready for when you come back. They aren't sent to ${brand.name}.`,
+  keepWhat: `They aren't shared with your household or put in your ${brand.name} download. Your device's own backup may include them.`,
+  keepSoon: "Coming back to this later?",
   keepWho: "Anyone who can use this device may be able to see them. Don't keep them here if one of those people shouldn't know, or if a scammer may have been able to see or control this device.",
   keepLose: "You'd lose them if this device is lost or its browser data is cleared. Some browsers clear it on their own if you don't visit for a while. So write dates and reference numbers down too.",
   keepEnds: "They're deleted when you press delete, when you sign out on this device, or when someone else signs in here. Signing out from another device, or being signed out automatically, hides them but doesn't delete them. We also delete them 30 days after you finish every step, or 12 months after your last change. That happens the next time you open your library or account on this device.",
@@ -52,7 +56,7 @@ export const NEW = {
   printed: "Paper copies and saved files stay until you get rid of them.",
   printKeep: "Keep this somewhere private.",
   giftCard: "Paid with a gift card? Contact the gift card company now too, and ask it to block the card. Find its number on the card or its own website.",
-  dontWrite: "Leave out names, account numbers, card numbers and passwords.",
+  dontWrite: "Leave out names, phone numbers, account numbers, card numbers and passwords.",
   childStart: "Tell them it isn't their fault, and that you're glad they told you.",
   childWeek: "Ask how they feel about it now, even if the money part is finished.",
   childMonth: "Ask how being online feels. Some children feel embarrassed, guilty or angry afterwards, or worry about going back online.",
@@ -74,6 +78,23 @@ export const NEW = {
   complaint: "Tell the bank you want to make a complaint, and why you disagree. For a complaint about a scam it has 15 working days to reply. In unusual cases it can take up to 35, but it has to tell you why.",
   ombudsman: "The Financial Ombudsman Service is free. You have 6 months from the date on the bank's final answer to ask it to look at your case.",
 } as const;
+
+/** The first question. */
+export const START = {
+  question: "What happened?",
+  money: { title: "Money was sent to a scammer", text: "Or a payment was made that nobody here agreed to. Your bank needs a call first." },
+  bullying: { title: "A child is being bullied online", text: "What to do today, what to ask the school, and when to go back to them." },
+  picture: { title: "A picture of a child is being shared", text: "Nude, fake or embarrassing. Who to tell, how to ask for it to be taken down, and what to say to your child." },
+  phone: { title: "A phone is lost or stolen", text: "Lock it, protect your money, call the network, then report it." },
+  spending: { title: "A child has spent money without asking", text: "In a game or app. How to stop more, and ask for it back." },
+  account: { title: "Someone got into an account", text: "Email, games, social media or shopping. How to take it back and lock them out." },
+  intimate: "Blackmail or threats, or an intimate image of an adult?",
+  worried: "Worried an adult is grooming a child, or anything else that feels unsafe?",
+  other: "Choose a different problem",
+  carryOn: "Carry on:",
+  kept: "Kept on this device",
+} as const satisfies Record<Problem, { title: string; text: string }> & Record<string, unknown>;
+export const CHECK_IN_TITLES = { today: "Today", week: "In a week", month: "In a month" } as const;
 
 export const KEEP_NOTES = {
   kept: "Kept on this device.",

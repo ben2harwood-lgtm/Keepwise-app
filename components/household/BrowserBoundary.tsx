@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { HiddenChoices } from "./ClearSavedChoices";
 import { beginSignOut, beginSignOutEverywhere, lockBrowser, openBrowser, OWNER_KEY, PENDING_KEY, PENDING_MS, signOutFailed, type CheckSession, type Choice } from "../../lib/household/browser-privacy";
 import { watchSession } from "../../lib/household/session-watch";
-import { INCIDENT_KEY } from "../../features/something-happened/key";
+import { INCIDENT_KEYS } from "../../features/something-happened/key";
 
 // A failed connection must still leave the retry and sign-out controls available.
 const BrowserPrompt = lazy(() => import("./BrowserPrompt").catch(() => ({ default: Blocked })));
@@ -14,10 +14,10 @@ const checking = <div role="status" style={{ minHeight: "100vh" }}>Checking save
 
 type Props = { children: React.ReactNode; checkAction: CheckSession };
 
-/** A kept record of what happened is deleted on time even if its own page is never opened again. */
+/** Kept records of what happened are deleted on time even if their own page is never opened again. */
 async function dropOldRecord() {
   try {
-    if (window.localStorage.getItem(INCIDENT_KEY) !== null) (await import("../../features/something-happened/browser")).sweepRecord();
+    if (INCIDENT_KEYS.some((key) => window.localStorage.getItem(key) !== null)) (await import("../../features/something-happened/browser")).sweepRecords();
   } catch { /* The next visit tries again. */ }
 }
 
