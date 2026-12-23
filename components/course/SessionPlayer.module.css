@@ -142,11 +142,6 @@
   list-style: none;
 }
 
-.routes > li:has(.textButton) {
-  display: grid;
-  gap: var(--kw-space-1);
-}
-
 .routeButton {
   display: grid;
   gap: var(--kw-space-1);
@@ -704,14 +699,4 @@
   font: inherit;
   color: inherit;
   background: none;
-}
-
-.known {
-  max-width: var(--kw-measure-text, 34rem);
-  margin: 0 0 var(--kw-space-3);
-  padding: var(--kw-space-2) var(--kw-space-3);
-  border-left: 4px solid var(--kw-color-border-strong);
-  border-radius: var(--kw-radius-sm);
-  background: var(--kw-color-surface-sunken);
-  color: var(--kw-color-text-strong);
 }

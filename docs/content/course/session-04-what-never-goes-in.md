@@ -28,18 +28,16 @@ The [decision table](decision-table.md) still numbers the original cases from 4A
 
 We want a picture of a pretend shop. I’ve put away the photo of our street. What could we give the drawing tool?
 
-- Our street name and house number
-- A drawing of our own street with the house number left off
 - A made-up shop with a stripy roof
+- Our street name and house number
 
 **B and C** · Go straight to your route below. The young player leads. Wait until they finish
 the opening case and choose a contact before asking the one question for their route.
 
 ### Adult key for the opening
 
-- A · Try again — “Our street name and house number” Those details point to our home. What could we invent for the picture?
-- A · Think again — “A drawing of our own street with the house number left off” Leaving the number off helps, but a drawing of our street still points to our home. What could we invent instead?
 - A · Continue — “A made-up shop with a stripy roof” The stripes give us a design without telling anyone where we live.
+- A · Try again — “Our street name and house number” Those details point to our home. What could we invent for the picture?
 - B · Adult, ask once. What could you describe without copying the chat?
 - C · Adult, ask once. How could you arrange a swap while keeping the rota at work?
 
@@ -51,10 +49,6 @@ On paper, keep later steps covered. All calls and messages are pretend.
 For the main case, let the learner decide before discussing it. Read only the scene and choices. Cover the next step on paper. All calls are pretend.
 
 ## Route A: Together (8 to 11)
-
-**Last time (say it first, then the example).** Last time we checked a claim against its source. Say what we did.
-
-*Example:* "We found the club's own list and read the part about paint, to see if it said the same as the poster."
 
 **A flag for the parade**
 
@@ -72,15 +66,13 @@ Your grown-up is about to add a file to an AI drawing tool. What do you say?
 
 **Who could help with the flag?** Who should your grown-up ask what the team needs on its flag?
 
-Already in the phone before today: Parade leader.
-
-- Parade leader
-- Design help
+- Parade leader (already saved)
+- Design help (in the drawing tool)
 
 **After the check.** The leader says, “We only need green and gold stripes.” You can describe the stripes instead. Nobody’s details need to go in.
 
-**After the opening check:** "When a grown-up uses a chatbot with us, what we type often goes to the company that runs it. Settings differ from
-app to app. So some things stay with us: our full name, our school, where we live, photos of people, and private things."
+**After the opening check:** "When a grown-up uses a chatbot with us, what we type goes to the company that runs it. So some things stay with
+us: our full name, our school, where we live, photos of people, and secrets."
 
 **The case.** A child wants help writing a birthday poem. Three ways to ask, on cards:
 1. "Write a poem for my friend Maya Patel who goes to Oakfield Primary and lives on Beech Road."
@@ -96,18 +88,14 @@ them."
 **Fresh case.** "Help me with my spelling: necessary, separate, definitely." Reveal: "Nothing private here. This is a
 good use."
 
-**Write it down:** our family's "never goes in" list, three to five things, in the child's words. Then the child says the plan aloud: "If an AI app asks me for ____, then I ____."
+**Write it down:** our family's "never goes in" list, three to five things, in the child's words.
 
 **Ending screen:** "Your never-goes-in list is on paper, in your words."
-**Mission:** stick the list near the computer or tablet tonight, then teach it to one person who wasn't here (Gran, a brother or a sister). The child says now: "I will teach my list to ____ on ____." If an AI app asks me for something on our list, then I stop and show my grown-up.
+**Tonight, off-screen:** stick the list near the computer or tablet.
 
 ---
 
 ## Route B: Alongside (12 to 14)
-
-**Last time (say it first, then the example).** Last time an answer pointed to a source. How did you check the source really said it?
-
-*Example:* "I opened the source and read the part that matters. A link on its own isn't proof."
 
 **The team stickers**
 
@@ -125,9 +113,7 @@ You’ve been asked to design stickers for your gaming team. What do you give th
 
 **What’s the brief?** Who do you ask about the sticker design?
 
-Already in the phone before today: Team captain I know from school.
-
-- Team captain I know from school
+- Team captain I know from school (already saved)
 - Sticker studio help line
 
 **After the check.** The captain says, “We just need our purple penguin doing a victory dance.” You can draw that without using the chat.
@@ -150,19 +136,11 @@ messages aren't ours to share."
 **Fresh case.** A quiz app built into a game asks: "To make your avatar, tell us your full name, birthday and school."
 Reveal: "The ask is the tell again. Use a nickname, skip the rest, and check with an adult."
 
-**Teach it back (before the week-later scene).** The teen tells the adult one case from today where the AI didn't need the details, then says: "If an AI app asks me for ____, then I ____."
-
-**Write it down:** the family's "never goes in" list, plus "If an AI app asks me for ____, then I ____".
-
-**Mission:** before Sunday, show a friend or a brother or sister how to turn "paste the chat" into a question with no names. The teen says now: "I will show ____ on ____."
+**Write it down:** the family's "never goes in" list, plus "If an AI app asks me for ____, I ____".
 
 ---
 
 ## Route C: Hard cases (15 to 18, teen leads, 20 minutes)
-
-**Last time (say it first, then the example).** Last time you checked a claim against its source. Say the one check you used and what it showed.
-
-*Example:* "A link or a reference isn't proof until I've read the part that matters."
 
 **The rota export**
 
@@ -180,36 +158,30 @@ You’re sorting cover for your shift at a climbing centre. The rota file includ
 
 **How are swaps handled?** Who can confirm the process at your centre?
 
-Already in the phone before today: Duty manager.
-
 - Planner support number on the upload page
-- Duty manager
+- Duty manager (already saved)
 
 **After the check.** The manager says, “Put your shift on our internal cover board. I’ll handle the replies.” The rota stays at work.
 
-**Four different cases (decide before any hint).** The teen wants AI help with a personal statement for college and has
+**Independent task (decide before any hint).** The teen wants AI help with a personal statement for college and has
 drafted this prompt (made up for practice):
 > "Improve my personal statement. I'm Jordan Ellis, 17, 14 Mill Lane, Hexley, phone 07700 900123. I've had anxiety since
 > my parents split up. My reference is Ms Okafor, okafor@hexleyschool.example. [statement pasted]"
 
-**The teen's job:** four different cases, each with three choices. None is a plain keep-or-remove.
+**The teen's job:** rewrite the prompt so the AI can still help, and mark each removed item with why.
 
-| Case | What the teen is asked | Expected | Why |
-| --- | --- | --- | --- |
-| Name, address, phone | What goes in the first line instead of the contact details? (just my first name · my initials and my town · a blank for each) | A blank for each: [name], [address], [phone] | The AI doesn't need them to improve the writing; initials and a town can still point to you |
-| Health and family details | The AI asks for more about the anxiety and the split. What do you do? (write more · ask a trusted adult whether it belongs · say you'd rather leave it out and ask about other paragraphs) | Say you'd rather leave it out and work on the other paragraphs | Sensitive, and it's your choice who knows. Asking an adult is a good step and is never wrong |
-| Reference's name and email | Which version of the line do you paste? (name and email · name only · "my head of year") | "My head of year said my project showed leadership." | Someone else's details |
-| The statement text | Which opening line do you paste? (name, town and family detail · family detail only · a blank for the place) | "At [school] I learned to plan, and I want to study design." | Placeholders keep the meaning and drop what points to you |
+| Item | Expected action | Why |
+| --- | --- | --- |
+| Name, address, phone | Remove | The AI doesn't need them to improve the writing |
+| Health and family details | Remove from the prompt; decide separately whether they belong in the statement at all | Sensitive, and it's your choice who knows |
+| Reference's name and email | Remove | Someone else's details |
+| The statement text | Keep, with names and places swapped for placeholders | This is what the AI needs |
 
 **Settings, on a sample screen.** Using a sample settings screen (not the teen's own app), find where chat history and
 "use my chats to improve the service" would be switched. The teen can skip this, and checks their own app later only if
 they want to, alone or with an adult they choose.
 
-**Teach it back (before the week-later scene).** The teen explains to the adult why the AI didn't need Jordan's details, then says: "If I'm about to paste ____, then I ____."
-
 **Write it down (adds):** "Before I paste anything into AI, I take out ____".
-
-**Mission:** by Friday, show one colleague or friend at placement or college how to turn a real prompt into one with blanks. The teen says now: "I will show ____ by ____." If I'm about to paste something with a name or a private detail, then I take it out first.
 
 ## A week later
 
@@ -231,10 +203,8 @@ Your grown-up wants a sound effect for a puppet show and starts looking through 
 
 **Who could help with the roar?** Choose where your grown-up asks about sounds for the show.
 
-Already in the phone before today: Puppet theatre.
-
-- Voice upload help
-- Puppet theatre
+- Voice upload help (in the app)
+- Puppet theatre (already saved)
 
 **After the check.** The theatre says, “We make our roar with a drum and a cardboard tube.” You can try that together without uploading a voice.
 
@@ -254,10 +224,8 @@ You’re making a treasure hunt for your cousins. How do you start?
 
 **Where does the hunt end?** Which contact can tell you what the last clue needs to point to?
 
-Already in the phone before today: Auntie Rae.
-
 - Puzzle tips number on the generator
-- Auntie Rae
+- Auntie Rae (already saved)
 
 **After the check.** Rae says, “I’m hiding the prize in a striped sock.” Write a riddle about a pair with one missing. No street details needed.
 
@@ -277,9 +245,7 @@ You’re putting together a portfolio for a paid design placement. A client’s 
 
 **What evidence do you need?** Who can tell you what the placement panel wants?
 
-Already in the phone before today: Placement coordinator.
-
-- Placement coordinator
+- Placement coordinator (already saved)
 - Portfolio builder sales desk
 
 **After the check.** The coordinator says, “We only want your own description of the design process. Leave client details out.” Use a general description of the project.

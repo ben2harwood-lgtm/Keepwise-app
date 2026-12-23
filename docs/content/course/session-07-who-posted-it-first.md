@@ -27,7 +27,6 @@ The [decision table](decision-table.md) still numbers the original cases from 7A
 A picture of a notice says the puppet show has moved. I’ve paused before passing it on. Where shall we check which show it means?
 
 - Look at when our friend shared the picture
-- Look for another post that says the same thing about the puppet show
 - Find the theatre’s original notice and latest update
 
 **B and C** · Go straight to your route below. The young player leads. Wait until they finish
@@ -36,7 +35,6 @@ the opening case and choose a contact before asking the one question for their r
 ### Adult key for the opening
 
 - A · Try again — “Look at when our friend shared the picture” That tells us when our friend shared it. Where could we find the date of the show itself?
-- A · Think again — “Look for another post that says the same thing about the puppet show” Another post may just repeat the same notice. Where could we find the theatre’s own notice and its date?
 - A · Continue — “Find the theatre’s original notice and latest update” The theatre moved last week’s show. We can leave the old notice out of today’s chat.
 - B · Adult, ask once. How could you tell which rehearsal that room change was for?
 - C · Adult, ask once. How would you check which festival the advert belongs to?
@@ -66,10 +64,8 @@ Your grown-up is about to pass this on to the street group. What do you say?
 
 **Where did the appeal start?** Who should your grown-up ask for the first notice?
 
-Already in the phone before today: Hall committee.
-
 - The last person to forward it
-- Hall committee
+- Hall committee (already saved)
 
 **After the check.** The committee finds last June’s appeal and the update that evening, “Banner found!” There’s no search to pass on today.
 
@@ -105,10 +101,8 @@ You’re about to tell the cast where to meet. A screenshot lands in the group. 
 
 **When did it first go up?** Who can find the original notice?
 
-Already in the phone before today: Lantern Players director.
-
 - Last person to share the screenshot
-- Lantern Players director
+- Lantern Players director (already saved)
 
 **After the check.** The director finds last Tuesday’s post about a dress rehearsal. Today’s cast list still says studio. Send the current notice to the cast.
 
@@ -147,9 +141,7 @@ You’d have to give up a regular shift to attend an open interview. A cropped a
 
 **Which Saturday?** Who can find the first advert with its full date?
 
-Already in the phone before today: Mallow Stage staffing office.
-
-- Mallow Stage staffing office
+- Mallow Stage staffing office (already saved)
 - Vacancies feed tip line
 
 **After the check.** The office opens its original advert. It was for last summer’s festival and the posts are filled. Keep your shift.
@@ -193,9 +185,7 @@ Your grown-up wants to put this clip on the village page. What do you say?
 
 **Who knows where it was filmed?** Where should your grown-up ask for the first post?
 
-Already in the phone before today: Pine Path Walks.
-
-- Pine Path Walks
+- Pine Path Walks (already saved)
 - Comments under the shared clip
 
 **After the check.** Pine Path Walks sends the original, “Opening day at Fern Gorge.” That’s in another county. Leave it off the village page.
@@ -216,9 +206,7 @@ A clip shows boxes of graphic novels being unpacked. Your friends want to head o
 
 **Where did the clip start?** Who can show you the first upload?
 
-Already in the phone before today: Pebble Branch librarian.
-
-- Pebble Branch librarian
+- Pebble Branch librarian (already saved)
 - Reader who added the music
 
 **After the check.** The librarian shows you the branch’s original post from this morning. It names your branch and gives today’s swap time as four. You can share that post.
@@ -239,10 +227,8 @@ You’ve paid for a pitch at a record fair. You’re about to book a van when a 
 
 **What did the organisers post?** Which contact can trace the map to its first publication?
 
-Already in the phone before today: Record fair office.
-
 - Driver who shared the crop
-- Record fair office
+- Record fair office (already saved)
 
 **After the check.** The office shows you this morning’s full update for your fair. West Quay is for all traders, including your pitch. Use that address for the booking.
 

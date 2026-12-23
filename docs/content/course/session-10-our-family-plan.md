@@ -21,18 +21,16 @@ The [decision table](decision-table.md) still numbers the original cases from 10
 
 A new chat asks for our concert passes. I’ve asked my grown-up to wait. How could they check who needs the passes?
 
-- Reply in the new chat and ask for proof
-- Show the message to the friend who came with us and see what they say
 - Ring the organiser on the number we saved when we booked
+- Reply in the new chat and ask for proof
 
 **B and C** · Go straight to your route below. The young player leads. Wait until they finish
 the first mixed case before asking the one question for their route.
 
 ### Adult key for the opening
 
-- A · Try again — “Reply in the new chat and ask for proof” That keeps us in the same chat. Which contact did we have before it started?
-- A · Think again — “Show the message to the friend who came with us and see what they say” A friend can give an opinion, but not an answer. Which contact did we have before the chat started?
 - A · Continue — “Ring the organiser on the number we saved when we booked” Our grown-up can ask the organiser directly. We leave the new chat unanswered.
+- A · Try again — “Reply in the new chat and ask for proof” That keeps us in the same chat. Which contact did we have before it started?
 - B · Adult, ask once. Who could help you check even though the voice asked you to keep quiet?
 - C · Adult, ask once. How would you get back in touch with the network after hanging up?
 
@@ -62,10 +60,8 @@ Your grown-up says, “I'll text back now.” What do you say before they press 
 **After the choice**, let the child try again if the adult would still reply. A code can let someone into an account.
 Anyone who sent the text can say yes. Once the adult puts the phone down, ask which number they should call to ask Dev.
 
-Before today, your grown-up's phone already had Uncle Dev at 07700 900362. The text came from 07700 900184.
-
-- Uncle Dev · 07700 900184
-- Uncle Dev · 07700 900362
+- 07700 900184 (from the text)
+- Uncle Dev · 07700 900362 (already saved)
 
 **After the check**, if the child picks the number from the text, explain that it reaches whoever sent it and let them try again.
 When the grown-up calls Dev on his saved number, play Dev saying “No, I didn't send that. I can see the photos just fine.”
@@ -108,10 +104,8 @@ Your grown-up starts typing “Yes” in a new chat. What do you say?
 **After the choice**, if the child asks for details or a photo, explain that this still means replying and let them try again. Once the adult stops typing,
 ask where they should send “Did you ask us for £6?” Give both choices.
 
-Before today, your grown-up already had Miri at 07700 900715. The new chat asking for money is called Lantern club.
-
-- Miri · 07700 900715
-- Lantern club
+- Miri · 07700 900715 (already saved)
+- Lantern club (new chat)
 
 **After the check**, the new chat only reaches the sender. On her saved number Miri replies, “No, we've got all the lights we need.”
 The grown-up leaves the new chat alone and sends no money.

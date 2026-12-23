@@ -1,6 +1,5 @@
 import React from "react";
 import { courseRoutes } from "../../../../components/course/worked-examples";
-import { twoPartRoutes } from "../../../../components/course/two-part";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SiteHeader } from "../../../../components/SiteHeader";
@@ -30,7 +29,7 @@ export default async function CourseSessionPaperPage({ params }: { params: Promi
   const meta = COURSE_SESSIONS.find((s) => s.id === id);
   const content = SESSION_ROUTES[id];
   if (!meta || !content) notFound();
-  const routes = twoPartRoutes(courseRoutes(meta.number, content.routes), content.routine);
+  const routes = courseRoutes(meta.number, content.routes);
   const cards = returnCardsFor(id);
   return (
     <>

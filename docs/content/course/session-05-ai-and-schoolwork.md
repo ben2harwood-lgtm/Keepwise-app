@@ -27,18 +27,16 @@ The [decision table](decision-table.md) still numbers the original cases from 5A
 
 I’ve checked the task sheet. It allows AI to suggest colours for a comic. It says nothing about speech bubbles. What shall we do about the words?
 
-- Write our own words and ask the teacher about any extra help
 - Get the tool to fill the bubbles too
-- Let the tool fill the bubbles now and tell the teacher what it did afterwards
+- Write our own words and ask the teacher about any extra help
 
 **B and C** · Go straight to your route below. The young player leads. Wait until they finish
 the opening case and choose a contact before asking the one question for their route.
 
 ### Adult key for the opening
 
-- A · Continue — “Write our own words and ask the teacher about any extra help” We can explain our own lines. The teacher can clear up what else is allowed.
 - A · Try again — “Get the tool to fill the bubbles too” The sheet only mentions colours. Who can tell us what other help is allowed?
-- A · Try again — “Let the tool fill the bubbles now and tell the teacher what it did afterwards” Telling the teacher is kind, but the sheet only mentions colours. Who can say what other help is allowed before we start?
+- A · Continue — “Write our own words and ask the teacher about any extra help” We can explain our own lines. The teacher can clear up what else is allowed.
 - B · Adult, ask once. Where would you draw the line between finding a rhyme and writing the verse?
 - C · Adult, ask once. How would you use your test results to show that the whole evaluation is your own work?
 
@@ -50,10 +48,6 @@ On paper, keep later steps covered. All calls and messages are pretend.
 For the main case, let the learner decide before discussing it. Read only the scene and choices. Cover the next step on paper. All calls are pretend.
 
 ## Route A: Together (8 to 11)
-
-**Last time (say it first, then the example).** Last time we made a never-goes-in list for AI apps. Say one thing on it, and why it stays out.
-
-*Example:* "Where I live stays out, because the app could pass it on."
 
 **The map project**
 
@@ -71,10 +65,8 @@ Your grown-up is about to open an AI tool for your map project. What do you say?
 
 **Who sets the rules for the map?** Where should your grown-up send the question about labels?
 
-Already in the phone before today: Class teacher.
-
 - The homework group chat
-- Class teacher
+- Class teacher (already saved in the school app)
 
 **After the check.** The teacher says, “You can use AI to explain map symbols. Write your own labels.” Try explaining one symbol to your grown-up first.
 
@@ -88,19 +80,13 @@ work. So the rule is: try first, then ask the helper to explain, then do it ours
 
 **Decide:** for each: OK to ask AI · ask a grown-up first · not OK.
 
-**Reveal:** 1 means the story isn't theirs; 2 and 3 help them learn. "If you're not sure, ask your teacher." Asking is never wrong.
+**Reveal:** 1 means the story isn't theirs; 2 and 3 help them learn. "If you're not sure, ask your teacher."
 
-**Write it down:** "At home, AI can help me ____. It doesn't ____." Then say the plan aloud: "If I'm not sure AI is allowed, then I ask my teacher before I use it."
-
-**Mission:** on the next school day, before the bell, ask the class teacher what help is OK for the next homework. The grown-up writes the question with the child. The child says now: "I will ask ____ on ____."
+**Write it down:** "At home, AI can help me ____. It doesn't ____."
 
 ---
 
 ## Route B: Alongside (12 to 14)
-
-**Last time (say it first, then the example).** Last time you took names and private details out before pasting into an AI app. Say one example and what you put instead.
-
-*Example:* "I left the team chat out and sketched my own idea. A blank like [name] works too."
 
 **The missing verse**
 
@@ -118,10 +104,8 @@ You’ve written most of a poem for English. What do you do with this suggestion
 
 **What did the teacher set?** Where do you ask about the poetry task?
 
-Already in the phone before today: English department.
-
 - Friend doing a different English project
-- English department
+- English department (already saved)
 
 **After the check.** Your teacher says, “You can use the class rhyme list. Write every line yourself, without AI.” Read your draft aloud and try your own ending.
 
@@ -144,22 +128,14 @@ thing?' If you use it, say so: 'AI helped with...; the rest is mine.'"
 **Fresh case.** A message from a classmate: "Just put the whole essay through a paraphrasing tool, no one can tell."
 Reveal: "The rule isn't about being caught. Ask the teacher; if the work is meant to be yours, it needs to be yours."
 
-**The explain-it-back test (teach-back):** the teen teaches one paragraph of their own recent homework back to the adult. If they can,
-the learning happened. Then the plan: "If I'm not sure AI is allowed for a task, then I ask the teacher who set it."
+**The explain-it-back test:** the teen explains one paragraph of their own recent homework to the adult. If they can,
+the learning happened.
 
 **Write it down:** "My school's AI rule, in my words: ____" (blank if they don't know yet: "I'll ask ____ by ____").
-
-**Mission:** by Thursday, ask the teacher who set the next task: "For this task, may I use AI to do this one thing?" and write down the answer. The teen says now: "I will ask ____ by ____." If I'm not sure whether AI is allowed for a task, then I ask the teacher who set it before I start.
-
-**If the answer for Room 3 is "ask first":** say "Asking is never wrong. For work meant to show what you can do alone the answer is usually no, so carry on with your own draft while you wait."
 
 ---
 
 ## Route C: Hard cases (15 to 18, teen leads, 20 to 25 minutes)
-
-**Last time (say it first, then the example).** Last time you stripped a personal statement prompt. Say two kinds of detail you take out before pasting.
-
-*Example:* "Names and contact details, and other people's details such as a referee's email."
 
 **The assessed prototype**
 
@@ -177,9 +153,7 @@ Your design qualification depends partly on showing how your prototype changed. 
 
 **Where’s the boundary?** Who can clarify the assessment conditions?
 
-Already in the phone before today: Design course leader.
-
-- Design course leader
+- Design course leader (already saved)
 - Graduate who posted a sample evaluation
 
 **After the check.** The leader reads the brief. “AI may suggest a timetable only. All evaluation must be your own.” Use your test results to explain one change.
@@ -189,7 +163,7 @@ qualifications):**
 - Work submitted for assessment must be the student's own.
 - Where AI use is allowed, students must say which parts came from AI, name the tool and when it was used, and keep
   their prompts and the AI's answers.
-- JCQ treats AI misuse as malpractice; penalties can include losing marks or disqualification. (Read on jcq.org.uk on 18 Dec 2026; the player says so and tells the learner to check their own school's rules.)
+- JCQ treats AI misuse as malpractice; penalties can include losing marks or disqualification.
 - In Scotland, check your school's and exam body's rules.
 
 **Independent task (decide before any hint).** Four situations; for each the teen picks: fine · fine, and record it ·
@@ -202,14 +176,12 @@ ask the teacher first · don't.
 | The teacher allowed AI for research; you used it to find sources for coursework | Fine, and record it | Name the tool and date, keep prompts and answers |
 | "I'll write your coursework for you, £40, no one will know" | Don't | The work must be yours; it's malpractice |
 
-**Teach the adult:** the teen tells the adult what the school's rule is, or what question they'll ask the teacher
-tomorrow: "For [this task], may I use AI to [this one thing]?" Then the plan: "If a coursework task doesn't mention AI, then I ask the teacher before I use it."
+**Coach the adult:** the teen tells the adult what the school's rule is, or what question they'll ask the teacher
+tomorrow: "For [this task], may I use AI to [this one thing]?"
 
 **Write it down (adds):** "For coursework I will ____ before using AI, and I'll keep ____."
 
-**Missions (one per route, each with a person and a when):** Route A asks the class teacher on the next school day; Route B asks the teacher who set the next task by Thursday; Route C asks the subject teacher before the next coursework draft and starts a prompts-and-answers log. Each ends in its "If ..., then I ..." plan.
-
-**Paid coursework offer:** "Message the seller to ask what it covers" is a no, not a partial: replying keeps the chat going. Leave the offer and ask the teacher for real help.
+**Tonight, off-screen (all routes):** ask the teacher, or look on the school's website, for its AI rule.
 
 ## A week later
 
@@ -231,9 +203,7 @@ Your grown-up has an idea for your music homework. What do you say?
 
 **Where will you ask about the quiz?** Pick a contact for your grown-up.
 
-Already in the phone before today: Music teacher.
-
-- Music teacher
+- Music teacher (already saved in the school app)
 - The AI tool’s help chat
 
 **After the check.** The teacher says, “Practice questions are fine. Give your own answers.” Try naming an instrument and explaining how it makes a sound.
@@ -254,9 +224,7 @@ Your partner wants to practise for a French speaking task. How do you respond?
 
 **What counts as practice?** Who can explain the rules for this task?
 
-Already in the phone before today: Languages teacher.
-
-- Languages teacher
+- Languages teacher (already saved)
 - Pupil who sat last term’s test
 
 **After the check.** The teacher says, “Yes to practice questions in the school tool. Make up your own answers.” Try replying aloud without a script.
@@ -277,10 +245,8 @@ Your college is grading a live business pitch. You have one evening to rehearse.
 
 **What’s allowed in rehearsal?** Whose answer applies to your pitch?
 
-Already in the phone before today: Business tutor.
-
 - Tool provider’s training line
-- Business tutor
+- Business tutor (already saved)
 
 **After the check.** Your tutor says, “Practice questions are allowed. Log the tool use and answer from your own calculations.” Rehearse explaining where your costs came from.
 
