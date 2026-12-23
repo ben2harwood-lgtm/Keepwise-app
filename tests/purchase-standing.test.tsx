@@ -122,11 +122,18 @@ describe("KW-A9 locked library: pending and confirming are told apart, with no b
   it("shows no new line until it is signed off, whatever the address says", () => {
     signed.yes = false;
     try {
-      for (const over of [{ returned: true }, { standing: "confirming" as const }, { standing: "waiting" as const }]) {
-        const page = text(renderToStaticMarkup(<LibraryLockedView sales={salesShown()} email="adult@example.test" {...over} />));
-        for (const line of ["We haven’t confirmed", "If you have just paid", "If you left without paying", "We are confirming your membership."]) expect(page).not.toContain(line);
-        expect(page).toContain("This is part of the household membership.");
+      const NEW = ["We haven’t confirmed", "If you have just paid", "If you left without paying", "We are confirming your payment.</h1>", "We are confirming your membership.</h1>"];
+      const view = (sales: boolean, over: object) => renderToStaticMarkup(<LibraryLockedView sales={sales} email="adult@example.test" {...over} />);
+      for (const sales of [true, false]) for (const over of [{ returned: true }, { standing: "confirming" }, { standing: "waiting" }]) {
+        const page = view(sales, over);
+        for (const line of NEW) expect(page).not.toContain(line);
+        expect(page).toContain("This is part of the household membership.</h1>");
       }
+      // A buyer whose payment we can't see yet still gets the warning and no buy box.
+      const buyer = view(true, { returned: true });
+      expect(text(buyer)).toContain("There is no need to pay again."); expect(buyer).not.toContain("data-buy-box"); expect(text(buyer)).not.toContain("no membership yet");
+      // With checkout closed, an old link is just the ordinary locked page.
+      expect(text(view(false, { returned: true }))).toContain("This account has no membership yet. Nothing is being charged.");
     } finally { signed.yes = true; }
   });
   it("refunded offers no checkout; a signed-out visitor never sees a standing", () => {
