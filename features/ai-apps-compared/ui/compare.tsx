@@ -49,6 +49,8 @@ export function AiAppsCompared({ today, initialAge = null, used = [] }: { today:
   const root = useRef<HTMLDivElement>(null);
   const allowed = age && allowedAt(age);
   const tooYoung = allowed?.length === 0;
+  // The note beside the apps says the same, unless it's inside the closed list.
+  const fromMap = initialAge !== null && !chosen && (tooYoung || used.length === 0);
   const shown = firstMatching(apps, ({ id }) => used.includes(id));
   const mapNote = used.length > 0 && <p className="no-print">The apps on your household map come first. We read the map saved in this browser. This page doesn’t send it anywhere.</p>;
   const cards = <>
@@ -84,13 +86,13 @@ export function AiAppsCompared({ today, initialAge = null, used = [] }: { today:
   return <div ref={root} className={styles.guide}>
     <CheckedOn checkedOn={checkedOn} today={today} />
 
-    <fieldset className={`kw-glass ${styles.picker} no-print`}>
+    <fieldset className={`kw-glass ${styles.picker} no-print`} aria-describedby={fromMap ? `${group}-map` : undefined}>
       <legend>How old is your child?</legend>
       <div className={styles.options}>{AGES.map(({ id, label }) => <label key={id} className={styles.option}>
-        <input type="radio" name={group} checked={age === id} onChange={() => setAge(id)} /><span>{label}</span>
+        <input type="radio" name={group} checked={age === id} onChange={() => setAge(id)} onClick={() => setAge(id)} /><span>{label}</span>
       </label>)}</div>
     </fieldset>
-    {initialAge && !chosen && <p className="no-print">We read the map saved in this browser. This page doesn’t send it anywhere.</p>}
+    {fromMap && <p id={`${group}-map`} className="no-print">We read the map saved in this browser. This page doesn’t send it anywhere.</p>}
     <p className={styles.printed}>{age && <>How old is your child? <strong>{AGES.find(({ id }) => id === age)!.label}</strong><br /></>}The apps: {names(apps)}.</p>
     <p role="status" className={styles.summary}>{age && ageSummary(age)}</p>
 

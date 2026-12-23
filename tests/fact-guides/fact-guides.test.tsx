@@ -136,6 +136,12 @@ describe("the family map", () => {
     expect(age(["11-12"], ["15-16"])).toBeNull();
     expect(age(["11-12", "2026-12-22"])).toBeNull();
   });
+  it("says once that the map was read", () => {
+    const note = /We read the map saved in this browser/g;
+    const count = (initialAge: "13-15" | null, used: string[]) =>
+      renderToStaticMarkup(<AiAppsCompared today={today} initialAge={initialAge} used={used} />).match(note)?.length ?? 0;
+    expect([count("13-15", ["grok"]), count("13-15", []), count(null, ["grok"]), count(null, [])]).toEqual([1, 1, 1, 0]);
+  });
   it("names the age and the apps on paper", () => {
     const html = renderToStaticMarkup(<AiAppsCompared today={today} initialAge="under-13" />);
     expect(html).toContain("How old is your child? <strong>Under 13</strong>");
