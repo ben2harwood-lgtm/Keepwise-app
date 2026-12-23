@@ -56,10 +56,13 @@ export async function LibraryLocked({ returned = false }: { returned?: boolean }
  */
 export function LibraryLockedView({ email, sales, returned = false, standing = "none", state, payment, rejoin, endsAt = null, record = null }:
   Partial<StandingDetails> & { email: string | null; sales: boolean; returned?: boolean; endsAt?: string | null; record?: string | null }) {
-  const shown: Standing = !email ? "none" : standing;
   // Back from the payment page, but nothing shows a payment on this account: say so, and don't offer a second one straight away.
-  // Each new line stays off the page until it is signed off. An old return link opens this even while checkout is closed.
-  const unproved = Boolean(email) && shown === "none" && returned && ["CLM-400-007", "CLM-400-008", "CLM-400-009"].every(claimSignedOff);
+  // Each new line stays off the page until it is signed off. Until then, a return while sales are open keeps the earlier
+  // message, which also warns against paying again. While they are closed, nobody can have just paid.
+  const back = Boolean(email) && standing === "none" && returned;
+  const signedOff = ["CLM-400-007", "CLM-400-008", "CLM-400-009"].every(id => claimSignedOff(id));
+  const unproved = back && signedOff;
+  const shown: Standing = !email ? "none" : back && !signedOff && sales ? "confirming" : standing;
   const paying = shown === "confirming" || shown === "pending" || shown === "waiting";
   // r0m (members, no checkout) and the quiet opening: nothing here may offer a purchase. Invitees are pointed to their Founding Families code instead.
   return (
