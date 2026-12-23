@@ -25,18 +25,18 @@ const BREAK = "\u2029";
  * without a check in tests/gate/unseen-words.test.ts that no screen reads that name.
  */
 export const UNSEEN = [
-  { file: /\.json$/, name: /^\$comment$/ },
-  { file: /^features\/[^/]+\/manifest\.ts$/, name: /^evidenceMethod$/ },
-  { file: /^features\/(ai-apps-compared\/apps|monitoring-apps\/tools|clean-up-whats-public\/routes)\.ts$/, name: /^supports$/ }, // What each source was read for.
-  { file: /^features\/library-search\/index-source\.ts$/, name: /^(EVERYDAY|TWO_HOMES)$/ }, // Words search matches.
-  { file: /^features\/library-search\/search\.ts$/, name: /^words$/ },
-  { file: /^lib\/changes\/check\.ts$/, name: /^entryProblems$/ }, // Read by tests. The page only counts them.
-  { file: /^content\/changes\/log\.json$/, name: /^(hold|reviewedBy)$/ },
+  { file: /\.json$/, property: /^\$comment$/ },
+  { file: /^features\/[^/]+\/manifest\.ts$/, property: /^evidenceMethod$/ },
+  { file: /^features\/(ai-apps-compared\/apps|monitoring-apps\/tools|clean-up-whats-public\/routes)\.ts$/, property: /^supports$/ }, // What each source was read for.
+  { file: /^features\/library-search\/index-source\.ts$/, declared: /^(EVERYDAY|TWO_HOMES)$/ }, // Words search matches.
+  { file: /^features\/library-search\/search\.ts$/, property: /^words$/ },
+  { file: /^lib\/changes\/check\.ts$/, declared: /^entryProblems$/ }, // Read by tests. The page only counts them.
+  { file: /^content\/changes\/log\.json$/, property: /^(hold|reviewedBy)$/ },
 ];
-const unseenName = (file, name) => UNSEEN.some((u) => u.file.test(file) && u.name.test(name));
+const unseenName = (file, kind, name) => UNSEEN.some((u) => u.file.test(file) && u[kind]?.test(name));
 
-/** A pattern for matching text, not a sentence: "(?:" and "\w" never appear in words written for people. */
-const pattern = (s) => /\(\?[:=!<]|\\[wds]/.test(s);
+/** Pieces of regular expressions, in the two files that build them from strings. "(?:" and "\\w" never appear in a sentence. */
+const pattern = (file, s) => /^lib\/(search\/worry|sync\/merge)\.ts$/.test(file) && /\(\?[:=!<]|\\[wds]/.test(s);
 
 const prose = (s) => /[A-Za-z]/.test(s) && /\s/.test(s.trim()) && !/^(?:https?:|\/|#|\.|@)\S*$/.test(s.trim());
 
@@ -53,7 +53,7 @@ export function copyBlocks(file, source, { whole = false } = {}) {
     const blocks = [];
     let from = 0;
     JSON.parse(source, (key, value) => {
-      if (typeof value !== "string" || !prose(value) || unseenName(file, key)) return value;
+      if (typeof value !== "string" || !prose(value) || unseenName(file, "property", key)) return value;
       // Values arrive in file order, so searching on from the last one gives the right line.
       const at = source.indexOf(JSON.stringify(value), from);
       if (at >= 0) from = at;
@@ -77,7 +77,8 @@ export function copyBlocks(file, source, { whole = false } = {}) {
 
   const unseen = (node) => {
     for (let p = node.parent; p; p = p.parent) {
-      if ((ts.isPropertyAssignment(p) || ts.isVariableDeclaration(p) || ts.isFunctionDeclaration(p)) && p.name && unseenName(file, p.name.getText(sf))) return true;
+      const kind = ts.isPropertyAssignment(p) ? "property" : ts.isVariableDeclaration(p) || ts.isFunctionDeclaration(p) ? "declared" : null;
+      if (kind && p.name && unseenName(file, kind, p.name.getText(sf))) return true;
     }
     return false;
   };
@@ -95,7 +96,8 @@ export function copyBlocks(file, source, { whole = false } = {}) {
         // Joined and filled-in text is still read, so only the plain mode skips it.
         const filledIn = name === "join" || (name === "replace" && node !== p.arguments[0]);
         if (SKIP_CALLS.has(name) && !(whole && filledIn)) return true;
-        if (whole && ["query", "prepare", "matches", "closest"].includes(name)) return true; // Database commands and page selectors.
+        if (whole && (name === "query" || name === "prepare")) return true; // Database commands.
+        if (whole && ts.isPropertyAccessExpression(callee) && (name === "matches" || name === "closest")) return true; // Page selectors.
       }
       if (ts.isPropertyAssignment(p) && p.name === node) return true;
       // Hidden words that search matches. Anything written like a sentence, with a capital or punctuation, is still read.
@@ -126,7 +128,7 @@ export function copyBlocks(file, source, { whole = false } = {}) {
     if (whole && plus(node) && operands(node).some(isText)) {
       const parts = operands(node);
       const text = parts.map((p) => isText(p) ? p.text : " … ").join("");
-      if (prose(text) && !pattern(text) && !skipped(node)) blocks.push({ text, line: lineOf(node) });
+      if (prose(text) && !pattern(file, text) && !skipped(node)) blocks.push({ text, line: lineOf(node) });
       for (const p of parts) if (!isText(p)) visit(p);
       return;
     }
@@ -144,10 +146,10 @@ export function copyBlocks(file, source, { whole = false } = {}) {
       const text = parts.join("").replace(/\s+/g, " ").trim();
       if (text && /[A-Za-z0-9£%]/.test(text)) blocks.push({ text, line: lineOf(node) });
     } else if ((ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) && !ts.isJsxExpression(node.parent ?? node)) {
-      if (prose(node.text) && !(whole && pattern(node.text)) && !skipped(node)) blocks.push({ text: node.text, line: lineOf(node) });
+      if (prose(node.text) && !(whole && pattern(file, node.text)) && !skipped(node)) blocks.push({ text: node.text, line: lineOf(node) });
     } else if (ts.isTemplateExpression(node) && !skipped(node)) {
       const text = [node.head.text, ...node.templateSpans.map((s) => `… ${s.literal.text}`)].join("");
-      if (prose(text) && !(whole && pattern(text))) blocks.push({ text, line: lineOf(node) });
+      if (prose(text) && !(whole && pattern(file, text))) blocks.push({ text, line: lineOf(node) });
     }
     ts.forEachChild(node, visit);
   };

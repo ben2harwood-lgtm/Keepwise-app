@@ -125,11 +125,18 @@ describe("gate: comparing with the main branch", () => {
     const launch = readFileSync(join(root, "lib/launch.ts"), "utf8");
     page("This line is in the register.");
     mkdirSync(join(root, "content/research/library"), { recursive: true });
+    mkdirSync(join(root, "content/research/briefs"), { recursive: true });
+    writeFileSync(join(root, "content/research/briefs/b.json"), `{"summary": "This short brief was closed to every reader."}`);
     writeFileSync(join(root, "content/research/library/a.json"), `{"method": "Researchers asked two hundred parents about phones."}`);
     git("add", "."); git("commit", "-qm", "research, closed");
     expect(run().status).toBe(0);
-    writeFileSync(join(root, "lib/launch.ts"), `export const isLaunchPath = (path: string) => ["/shown", "/research"].includes(path);`);
-    expect(run().stderr).toContain("Researchers asked two hundred parents about phones.");
+    writeFileSync(join(root, "lib/launch.ts"), `export const isLaunchPath = (path: string) => ["/shown", "/research/topics/x"].includes(path);`);
+    mkdirSync(join(root, "app/research/topics/[topic]"), { recursive: true });
+    writeFileSync(join(root, "app/research/topics/[topic]/page.tsx"), `export default function P() { return <p>Topic</p>; }`);
+    const { stderr } = run();
+    expect(stderr).toContain("Researchers asked two hundred parents about phones.");
+    expect(stderr).toContain("This short brief was closed to every reader.");
+    rmSync(join(root, "app/research"), { recursive: true });
     writeFileSync(join(root, "lib/launch.ts"), launch);
   });
 

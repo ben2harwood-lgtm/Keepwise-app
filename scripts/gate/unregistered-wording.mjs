@@ -21,9 +21,9 @@ import { visibleText } from "./visible-text.mjs";
 import { claimText } from "../approved-wording.mjs";
 
 /** Folders shown to readers that pages load by name, so imports don't lead to them. */
-export const CONTENT_DIRS = ["content/evidence", "lib/member/data", "content/guides", "content/playbooks", "content/platforms", "content/agebands", "content/currency", "content/research/library"];
-/** Folders that show only on a page of their own. They count once that page is on the launch list. */
-const SHOWN_ON = { "content/research/library": "/research" };
+export const CONTENT_DIRS = ["content/evidence", "lib/member/data", "content/guides", "content/playbooks", "content/platforms", "content/agebands", "content/currency", "content/research/library", "content/research/digests", "content/research/briefs"];
+/** Folders that show only on /research and the pages below it. They count once any of those is on the launch list. */
+const RESEARCH = /^content\/research\//;
 /** Data the app imports that isn't page copy: the register itself, generated indexes and check settings. */
 const NOT_COPY = /^(content\/claims\/|scripts\/|lib\/member\/data\/provenance\.json)|\.generated\.|\.(css|scss|d\.ts)$/;
 
@@ -84,16 +84,14 @@ const walk = (dir) => !existsSync(dir) ? [] : readdirSync(dir, { withFileTypes: 
 const tree = (root, dir) => walk(join(root, dir)).map((f) => f.slice(root.length + 1).replaceAll("\\", "/"));
 const copyFiles = (files) => [...files].filter((f) => /\.(tsx?|jsx?|mjs|json|mdx?)$/.test(f) && !NOT_COPY.test(f)).sort();
 
-const launchCheck = async (root) => (await import(pathToFileURL(join(root, "lib/launch.ts")).href)).isLaunchPath;
-
 export async function launchPages(root = ROOT) {
-  const isLaunchPath = await launchCheck(root);
+  const { isLaunchPath } = await import(pathToFileURL(join(root, "lib/launch.ts")).href);
   return pageFiles(root).filter((page) => isLaunchPath(routeFromPageFile(page).replace(/\[[^\]]+\]/g, "x")));
 }
 
 const contentDirs = async (root) => {
-  const isLaunchPath = await launchCheck(root);
-  return CONTENT_DIRS.filter((dir) => !SHOWN_ON[dir] || isLaunchPath(SHOWN_ON[dir]));
+  const research = (await launchPages(root)).some((page) => /^\/research(\/|$)/.test(routeFromPageFile(page)));
+  return CONTENT_DIRS.filter((dir) => research || !RESEARCH.test(dir));
 };
 
 /** Every file whose words can show on these pages. */
