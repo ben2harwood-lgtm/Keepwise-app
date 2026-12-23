@@ -173,7 +173,6 @@ describe("the placement plan's search phrases, on the real index", () => {
 
   it.each([
     ["how do I stop him buying things", "/library/tools/gaming-spending"],
-    ["my child saw porn", "/library/platforms/broadband-router"],
     ["wifi off at night", "/library/household#routines"],
     ["he wont get off his phone", "/library/household#routines"],
     ["nightmares scary video", "/library/practice"],
@@ -184,6 +183,14 @@ describe("the placement plan's search phrases, on the real index", () => {
     ["our rules on paper", "/library/tools/caregiver-sheet"],
     ["practise a conversation", "/library/practice"],
   ])("finds %s first", (query, href) => expect(links(query)[0]).toBe(href));
+
+  // Seventh review (23 Dec): "saw" and "porn" are not how-to words, so a child seeing porn leads with official help, and the
+  // router guide still follows it.
+  it("leads my child saw porn with official help, the router guide after it", () => {
+    const found = links("my child saw porn");
+    expect(found[0]).toBe("/emergency");
+    expect(found).toContain("/library/platforms/broadband-router");
+  });
 
   it("finds a YouTube guide for youtube kids", () => expect(links("youtube kids")[0]).toMatch(/^\/(library\/platforms|guides)\/youtube/));
 });

@@ -137,7 +137,7 @@ const APPS = new Set(("snapchat instagram tiktok roblox discord whatsapp fortnit
  */
 const HOWTO = new Set((
   // Setting up and controls.
-  "settings setting set setup up block blocked blocking unblock limit limits limited time times screen turn off on filter "
+  "settings setting set setup up block unblock limit limits limited time times screen turn off on filter "
   + "filters install uninstall account accounts privacy private location sharing share password passwords passcode pin "
   + "lock reset update updates approve approval purchase purchases buy cost costs price free safe search restrict "
   + "restricted restriction restrictions mode guide guides how what which best new first phone phones tablet tablets "
@@ -151,7 +151,7 @@ const HOWTO = new Set((
   + "courses programme programmes step steps plan start membership subscription cancel renew renewal billing receipt "
   + "unsubscribe reminder reminders backup back copy save restore code word codeword carer babysitter childminder "
   + "independence agreement decision groups group delete hide website websites site sites history pop popups ups buying "
-  + "put streak streaks refund refunds loot box porn saw night tonight won rules paper print practise practice "
+  + "put streak streaks refund refunds loot box night tonight won rules paper print practise practice "
   + "conversation nightmares scary next sheet changed changes changing myself monitoring monitor homes songs music").split(" "));
 /**
  * Words for Family updates that describe a person once anyone is named: "what's changed" is the updates page, "he's
@@ -168,7 +168,8 @@ const OWN_FIRST = new Set(["bullying", "hacked", "scam"]);
 
 /** True when a word may stand in an ordinary how-to: a stop word, an app or device name, a how-to word or a small number. */
 function plainWord(word: string): boolean {
-  const forms = [word, stem(word), ...(word.length > 3 && word.endsWith("s") ? [word.slice(0, -1)] : [])];
+  // A past tense is something that happened ("she turned off", "he blocked me"), so it never reads as a how-to word by its stem.
+  const forms = [word, ...(word.endsWith("ed") ? [] : [stem(word)]), ...(word.length > 3 && word.endsWith("s") ? [word.slice(0, -1)] : [])];
   if (/^\d{1,2}$/.test(word) || forms.some((form) => STOP.has(form) || APPS.has(form) || DEVICES.has(form) || HOWTO.has(form))) return true;
   // A typo of a longer app or device name ("roblx") is still that name.
   return word.length >= 4 && [...APPS, ...DEVICES].some((name) => name.length >= 5 && oneEditApart(word, name));

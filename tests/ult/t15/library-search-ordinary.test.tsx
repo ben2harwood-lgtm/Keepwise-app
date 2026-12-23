@@ -152,3 +152,15 @@ describe("ordinary only when every word is a known how-to word", () => {
     expect(searchOutcome(index, "rope")?.results[0]?.href).toBe("/emergency");
   });
 });
+
+describe("the seventh review's holes (23 Dec)", () => {
+  it.each([
+    "my daughter has two instagram accounts", "my daughter has two snapchats", "she has 2 instagram accounts",
+    "my son saw porn on roblox", "my 11 year old daughter saw porn", "porn on my sons ipad",
+    "my daughter turned off location on snapchat", "my son turned off screen time", "my son blocked me on instagram",
+    "how to hide apps on iphone", "how to hide chats on whatsapp", "how to hide messages on iphone",
+  ])("leads %s with Find official help", (query) => expect(links(query)[0]).toBe("/emergency"));
+
+  it.each(["two factor authentication", "how to hide youtube comments", "wifi off at night", "babysitter tonight", "turn off chat on fortnite"])(
+    "keeps %s ordinary", (query) => expect(links(query)[0]).not.toBe("/emergency"));
+});

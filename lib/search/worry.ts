@@ -113,7 +113,8 @@ const THEMES: readonly { name: string; patterns: readonly RegExp[] }[] = [
     / (?:steal|stealing|shoplift\w*|nicking) (?:for|with) (?:older|some|them|a|the) /,
     / (?:lent|lend\w*|loan\w*|let \w+ use|giv\w*|gave|given|sold|sell\w*|hand\w*) (?:\w+ ){0,3}(?:bank account|bank card|account details|debit card|card details|sort code|card and pin|pin number) /,
     / (?:open\w*|set up|using|use|used) (?:\w+ ){0,2}(?:bank account|account|card) (?:for|to) (?:a |an |someone|somebody|his|her|their|some|older|them|people) /, / money (?:mule|muling) /,
-    / (?:two|2|three|3|second|extra|secret|burner|hidden) (?:phones?|sims?|sim cards?|mobiles?) /, / burner\w* /,
+    / hid(?:e|es|ing|den)? (?:\w+ ){0,2}(?:messages|chats|texts|apps|photos|pictures|pics|history|conversations|accounts?|snaps|dms) /,
+  / (?:two|2|three|3|second|extra|secret|burner|hidden) (?:phones?|sims?|sim cards?|mobiles?) /, / burner\w* /,
     / (?:on|in) the roads? /, / (?:joined|join|joining|in) (?:a )?gang /, / gang\w* /,
     / (?:taken over|took over|moved into|staying (?:at|in)|living (?:at|in)) (?:his |her |their |my |our |the |a )?(?:neighbours? )?(?:flat|house|place|home) /,
     / (?:paid|paying|offered|offers|offering) (?:\w+ ){0,3}(?:to post|to carry|to deliver|to drop|to hold|for pics|modelling|modeling|a job|work|money|cash|loads) /,
@@ -357,11 +358,12 @@ const REVEAL = new Set(("secret secrets secretly second another hide hides hid h
   + "sells selling sold").split(" "));
 /**
  * "delete" or "hide" asked as a how-to ("how to delete my old facebook", "how to hide youtube comments") or "delete"
- * with an account ("delete old accounts") is the everyday reading. Anything a child did ("she deletes", "he hides",
- * "deleted") stays a reveal word.
+ * with an account ("delete old accounts") is the everyday reading. Anything a child did ("she deletes", "deleted") stays a reveal word. Hiding messages, chats, apps, photos or history is a reveal even as a how-to (seventh review).
  */
 const HOWTO_REVEAL = / (?:(?:how (?:to|do i|can i|do you|do we|can we|should i)|can i|can we) (?:delete|hide)|delete(?= (?:\w+ ){0,3}accounts? )) /g;
-const REVEAL_PHRASES: readonly RegExp[] = [/ sewer slide /, / pro (?:ana|mia) /];
+// More than one account on one app is a reveal, however the number is written (seventh review: "two" is a how-to word for "two factor").
+const REVEAL_PHRASES: readonly RegExp[] = [/ sewer slide /, / pro (?:ana|mia) /,
+  / (?:two|2|three|3|multiple|several|loads of|lots of) (?:\w+ )?(?:accounts|snapchats|instagrams|instas|tiktoks|profiles|phones|numbers) /];
 
 export type SearchSignals = {
   /** The worry themes, by name (as worryThemes). */
