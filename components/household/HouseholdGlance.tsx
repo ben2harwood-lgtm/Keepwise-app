@@ -136,7 +136,7 @@ export function Glance({ map, viewer, today, childCard = false, academy = EMPTY_
   design?: DesignChanges;
 } & TodaySlots) {
   if (!approved("dashboard") || !servedPath(home)) return null;
-  const plan = buildPlan(map, today, allActions(map, viewer));
+  const plan = buildPlan(map, today, allActions(map, viewer), undefined, design);
   const { reviewDue, deferred, next } = nextReview(map, plan, today);
   const mode = modeOf(map);
   const night = nightOf(today, mode);

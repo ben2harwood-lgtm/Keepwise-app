@@ -6,6 +6,7 @@
  * its guidance changes (its version goes up), so the plan keeps itself current. Copy rules: calm, specific,
  * no "safe", "protected" or "guarantee", no claims about what an app is suitable for at an age.
  */
+import { DESIGN_CHANGES, type DesignChanges } from "./design-changes";
 import { validDay } from "../../contracts/primitives";
 import { approved } from "./copy";
 import type { ProgrammeId } from "../programmes/catalogue";
@@ -404,7 +405,8 @@ export function withdrawnGuide(href: string, today: string, corrections: readonl
  * `actions` is for tests that need a newer guidance version than the live one; `corrections` is the public
  * correction log (newest first), so a done action whose guide was corrected since comes back as "updated".
  */
-export function buildPlan(map: HouseholdMap, today: string, actions = allActions(map), corrections: readonly Correction[] = getCorrections()): Plan {
+export function buildPlan(map: HouseholdMap, today: string, actions = allActions(map), corrections: readonly Correction[] = getCorrections(),
+  design: DesignChanges = DESIGN_CHANGES): Plan {
   const correctionFor = (action: Action, doneOn: string) =>
     action.link ? corrections.find((c) => c.page === pageOf(action.link!.href) && c.fixedOn > doneOn && c.fixedOn <= today) : undefined;
   // A withdrawn guide is flagged on every action that links to it, done or not, so nobody is sent to it.
@@ -449,8 +451,9 @@ export function buildPlan(map: HouseholdMap, today: string, actions = allActions
   const soon = addDays(today, 30);
   const comingUp = planned.filter((a) => a.status === "done" && a.reviewOn! <= soon).sort((a, b) => a.reviewOn!.localeCompare(b.reviewOn!));
   // A question on the map (who someone checks with, their main account, how they get back in) leaves the plan once
-  // answered. It still counts, as done, so answering it moves the count on instead of taking one off the total.
-  const answered = answeredQuestions(map);
+  // answered. With design.answeredCounts on it still counts, as done, so answering it moves the count on instead of
+  // taking one off the total. Off: the approved count, the plan's own steps.
+  const answered = design.answeredCounts ? answeredQuestions(map) : 0;
   return {
     actions: planned, thisWeek, comingUp,
     done: planned.filter((a) => a.status === "done").length + answered,

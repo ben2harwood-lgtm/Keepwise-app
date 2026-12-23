@@ -19,7 +19,10 @@
  * - checkedDevicesOnly: Your household's "N to check" counts only devices a plan step checks, and the person tiles drop
  *   "No check recorded" for devices no step covers (an adult's phone, a computer), together. Off: an adult's phone
  *   counts as one to check for ever, as approved (the launch review: "1 to check" after every step is done).
+ * - answeredCounts: a map question answered (who someone checks with, their main account, how they get back in) counts
+ *   as done in This week's "X of Y things done", so answering moves the count from 0 of 8 to 1 of 8. Off: as approved,
+ *   the question leaves the plan once answered, so the count goes from 0 of 8 to 0 of 7.
  */
 export const DESIGN_CHANGES = { ageUpDueOnly: false, phoneTimesNeedChildren: false, timesStepCounts: false, eveningBesideTimes: false, holidayStartsFromTerm: false,
-  checkedDevicesOnly: false } as const;
+  checkedDevicesOnly: false, answeredCounts: false } as const;
 export type DesignChanges = { readonly [K in keyof typeof DESIGN_CHANGES]: boolean };
