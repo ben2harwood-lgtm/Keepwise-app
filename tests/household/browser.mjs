@@ -16,7 +16,9 @@ if (shots) mkdirSync(shots, { recursive: true });
 const origin = "https://fictional-household.test";
 const { outputFiles } = await build({
   absWorkingDir: root, bundle: true, write: false, outdir: "out", entryNames: "household",
-  loader: { ".module.css": "local-css" }, external: ["/images/*"],
+  loader: { ".module.css": "local-css" },
+  // The design pictures are served files, not modules (public/images).
+  external: ["/images/*", "/fonts/*"],
   define: { "process.env.NODE_ENV": '"production"' },
   // The page sees the same approved wording groups as a real build (lib/household/approval.mjs).
   banner: { js: `var process = { env: { KEEPWISE_DASHBOARD_COPY: ${JSON.stringify(dashboardApprovals())} } };` },
@@ -83,9 +85,15 @@ try {
       window.testSession = async () => { const s = await window.nodeSession(); return s && { ...s, expires: Date.now() + 3600000 }; };
     });
     const pages = ["/", "/start", "/plan", "/library/first-phone", "/library/first-phone/pack", "/sign-in?signed_out=1"].map(path => origin + path);
-    await context.route("**/*", (route) => route.request().isNavigationRequest() && pages.includes(route.request().url())
-      ? route.fulfill({ contentType: "text/html", body: html })
-      : (outside.push(route.request().url()), route.abort()));
+    await context.route("**/*", (route) => {
+      const url = route.request().url();
+      // The site's own pictures and fonts (public/), served from disk like the real site.
+      const asset = url.startsWith(origin) && new URL(url).pathname.match(/^\/(images|fonts)\/[a-z0-9/-]+\.(webp|png|jpg|woff2)$/);
+      if (asset) return route.fulfill({ path: `${root}/public${asset[0]}` });
+      return route.request().isNavigationRequest() && pages.includes(url)
+        ? route.fulfill({ contentType: "text/html", body: html })
+        : (outside.push(url), route.abort());
+    });
     const page = await context.newPage();
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
