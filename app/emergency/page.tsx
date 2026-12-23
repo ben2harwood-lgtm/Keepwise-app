@@ -292,8 +292,8 @@ export default function EmergencyPage() {
                 <a href="https://reportharmfulcontent.com/">
                   Report Harmful Content
                 </a>{" "}
-                for platform-reporting guidance. It is not the route for sexual images of
-                under-18s; use the image route above for that.
+                for platform-reporting guidance.{" "}
+                {pictureHelpHeld() ? "It is not the route for sexual images of under-18s; use the image route above for that." : PICTURE_HELP.HARM_ROUTE}
               </p>
               <p>{COPY.HACKED}</p>
             </article>

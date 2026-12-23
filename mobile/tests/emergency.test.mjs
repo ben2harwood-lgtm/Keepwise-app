@@ -6,7 +6,9 @@ const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 const shipped = read("../www/emergency.html");
 // The next page adds the bullying card. It is held (lib/safety/picture-help.ts), and isn't in the apps.
 const pages = [["in the apps", shipped], ["held", read("../held/emergency.html")]];
-const cardCount = (page) => (page.includes('id="bullying"') ? 9 : 8);
+/** Read as text, because these tests run without a build step. */
+const held = /pictureHelpHeld = \(\): boolean => true;/.test(read("../../lib/safety/picture-help.ts"));
+const cardCount = (page) => (page === shipped && held ? 8 : 9);
 const site = readFileSync(new URL("../../app/emergency/page.tsx", import.meta.url), "utf8");
 const digits = (s) => s.replace(/\D/g, "");
 const siteDigits = digits(site);
