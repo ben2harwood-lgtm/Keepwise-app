@@ -148,6 +148,36 @@ describe("gate: comparing with the main branch", () => {
     writeFileSync(join(root, "lib/launch.ts"), launch);
   });
 
+  it("reads a feature page once it is switched on, though its index isn't committed", () => {
+    page("This line is in the register.");
+    const manifest = (status: string, release: string) => {
+      mkdirSync(join(root, "features/lost-phone/ui"), { recursive: true });
+      writeFileSync(join(root, "features/lost-phone/manifest.ts"), `export const manifest = { slug: "lost-phone", reviewStatus: "${status}", release: "${release}", limitations: ["We can't ring the phone for you."] };`);
+    };
+    const index = join(root, "features/_shell/generated-index.ts");
+    mkdirSync(join(root, "features/_shell"), { recursive: true });
+    writeFileSync(join(root, "features/_shell/.gitignore"), "/generated-index.ts\n/generated-state.ts\n");
+    manifest("draft", "dark");
+    writeFileSync(join(root, "features/lost-phone/ui/index.tsx"), `import { FIRST } from "../words";\nexport default function S() { return <p>{FIRST}</p>; }`);
+    writeFileSync(join(root, "features/lost-phone/words.ts"), `export const FIRST = "Lock the phone from another one first.";`);
+    git("add", "."); git("commit", "-qm", "a feature, switched off");
+    expect(run().status).toBe(0); // Nobody can see it yet.
+
+    manifest("published", "enabled");
+    rmSync(index, { force: true }); // As on a fresh checkout.
+    const { status, stderr } = run();
+    expect(status).toBe(1);
+    expect(stderr).toContain("Lock the phone from another one first.");
+    expect(stderr).toContain("We can't ring the phone for you.");
+
+    git("add", "."); git("commit", "-qm", "switched on");
+    expect(run().status).toBe(0); // Already open on the base.
+    writeFileSync(join(root, "features/lost-phone/words.ts"), `export const FIRST = "Then tell your bank about it today.";`);
+    rmSync(index, { force: true });
+    expect(run().stderr).toContain("Then tell your bank about it today.");
+    rmSync(join(root, "features"), { recursive: true });
+  });
+
   it("stops a line whose claim was taken out of the register", async () => {
     page("This line is in the register.");
     register("The guide has a registered line.");
