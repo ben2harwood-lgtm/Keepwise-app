@@ -1,4 +1,5 @@
 import React from "react";
+import { claimSignedOff } from "../../lib/trust/claims";
 import styles from "../member.module.css";
 import Link from "next/link";
 import { headers } from "next/headers";
@@ -172,11 +173,17 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
   const unconfirmed = result && Object.prototype.hasOwnProperty.call(messages, result) && !confirmed;
   if (membership) purchases = purchases.filter(p => p.id !== membership.intentId);
   const accessNote = state.source === "covered" || (!membership && state.kind !== "refunded") ? state.message : null;
+  // Beside both buttons, because either one clears this browser. Hidden until the register has it signed off.
+  const clearsHere = claimSignedOff("CLM-400-010") && <p>Signing out also clears your saved plans and progress from this browser. To keep them, download a copy first.</p>;
   return <><SiteHeader /><main className={`kw-backdrop ${styles.screen}`} data-membership-state={unavailable ? undefined : state.kind}>
   <div className="container narrow">
     <div className={`kw-glass kw-glass--tinted ${styles.intro}`}>
       <h1 className="page-title">Your account</h1><p>Signed in as {session.user.email}.</p>
     </div>
+    {searchParams?.result === "still-signed-in" && <div className="memo">
+      <p role="alert">We could not sign you out everywhere, so your other devices may still be signed in. Please try again.</p>
+      <form action="/auth/sign-out-everywhere" method="post"><button className="button button-primary">Sign out everywhere</button></form>
+    </div>}
     {confirmed && <p role="status">{messages[result]}</p>}
     {result && Object.prototype.hasOwnProperty.call(progressNotes, result) && <p role="status">{progressNotes[result]}</p>}
     {(unavailable || result === "held" || unconfirmed || (result === "ended" && !progress)) && <p role="status">We could not confirm this request. No success is recorded here. Reload your account before trying again.</p>}
@@ -251,11 +258,12 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
       <p>Contact <a href={`mailto:${brand.supportEmail}`}>{brand.supportEmail}</a> to correct or delete your account. No deletion request has been submitted by viewing this page.</p>
       <p>After account deletion we keep payment records, including amounts, dates and provider references. See the <Link href="/privacy">privacy notice</Link> for retention and provider details.</p>
       <p>Remove downloaded files and backups separately on each device, especially if you share it.</p>
+      {clearsHere}
       <form action="/auth/sign-out" method="post"><button className="button button-secondary">Sign out</button></form>
       <h3>Lost a phone, or signed in on a shared one?</h3>
-      {searchParams?.result === "still-signed-in" && <p role="status">We could not sign you out everywhere, so your other devices may still be signed in. Please try again.</p>}
       <p>This signs you out on every phone, tablet and computer, including this one. It can’t remove plans saved on your other devices.</p>
       {appOfflineEnabled() && <p>{OFFLINE_NOTICE.everywhere.wording}</p>}
+      {clearsHere}
       <form action="/auth/sign-out-everywhere" method="post"><button className="button button-secondary">Sign out everywhere</button></form>
     </section>
   </div></main><SiteFooter /></>;
