@@ -148,7 +148,7 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 | `claude/first-phone-check-promise-1` | Team 8 Content | Astra | 1 | Show what each free first-phone step can confirm and where there is no check |
 | `claude/first-phone-progress-key-1` | Team 8 Content / Team 3 Household | Astra | 2 | Separate first-phone ticks by child and platform, with migration and backup recovery |
 | `claude/project-thread-4d1yly` | Team 13 Store apps | Claude (Opus, cloud) | 2 | iPhone and Android apps: Capacitor shell, share-to-check, reminders, offline emergency page, CI builds |
-| `claude/kw-yearly-recheck` | Team 3 Household / Team 12 Notices and email | Claude | 2 | [Yearly re-check bundle](YEARLY-RECHECK.md), dark behind `KEEPWISE_YEARLY_RECHECK`: in-app card and optional opt-in email. Claims CLM-1700 to CLM-1715 pending Ben |
+| `claude/kw-yearly-recheck` | Team 3 Household / Team 12 Notices and email | Claude | 2 | [Yearly family check-in](YEARLY-RECHECK.md), closed until its lines are approved (CLM-416-001 to CLM-416-008). An older yearly email stays dark behind `KEEPWISE_YEARLY_RECHECK` (CLM-1710 to CLM-1715 pending Ben) |
 | this PR | Coordination | Claude | 1 | Point this file at the new repo |
 | next | S4 / build thread | Claude | 2 | R0 free-site terms and privacy (old PR 25; Codex passed; waits for Ben's wording approval) |
 | next | Styling thread | Claude | 1 | Narrow-screen clipping fixes (old PR 23) |
