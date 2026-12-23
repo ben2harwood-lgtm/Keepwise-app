@@ -138,7 +138,7 @@ export function FirstPhonePlanView({
             <li className="fp-step" key={step.id}>
               <h3>{step.title}</h3>
               <p>{step.whatItIsFor}</p>
-              <p>{step.checkQuestion ?? `There is no check for this step in the ${maker} guidance we used.`}</p>
+              {!step.checkHidden && <p>{step.checkQuestion ?? `There is no check for this step in the ${maker} guidance we used.`}</p>}
               <p className="fp-time">About {step.minutes} minutes</p>
             </li>
           ))}
