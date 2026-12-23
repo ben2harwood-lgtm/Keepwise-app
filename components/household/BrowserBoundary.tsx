@@ -29,13 +29,21 @@ export function BrowserBoundary(props: Props) {
 
 // Server HTML contains no browser choices. Keep it in place, but hold hydration
 // (including every child's storage effects) until this navigation's check passes.
+// React hydrates the held page in a later, low-priority pass, and "ready" can reach it before that pass has started.
+// Once released, the page must then be ready at once: a promise (even a resolved one) makes React wait a tick, and an
+// update into a held page still waiting makes React throw the server HTML away and draw the page again. So the hold
+// is a thenable that answers at once once released, and before that waits like any promise.
 function pageHold() {
-  let release!: () => void;
-  const checked = new Promise<void>((resolve) => { release = resolve; });
-  const Page = lazy(async () => {
-    await checked;
-    return { default: ({ children }: React.PropsWithChildren) => children };
-  });
+  type Loaded = { default: (props: React.PropsWithChildren) => React.ReactNode };
+  const loaded: Loaded = { default: ({ children }) => children };
+  let released = false;
+  const waiting: ((page: Loaded) => void)[] = [];
+  const checked = { then(resolve: (page: Loaded) => void) { if (released) resolve(loaded); else waiting.push(resolve); } };
+  const Page = lazy(() => checked as unknown as Promise<Loaded>);
+  const release = () => {
+    released = true;
+    for (const resolve of waiting.splice(0)) resolve(loaded);
+  };
   return { Page, release };
 }
 
