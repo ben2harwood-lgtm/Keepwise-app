@@ -53,7 +53,7 @@ it("requires a complete register, Ben and a dated editor for every section", () 
   const signed = rows.map(c => c.status === "withdrawn" ? c : ({...c,status:"approved",approvedBy:"Ben",approvedOn:"2026-12-11",editor:"fixture",editedOn:"2026-12-10"}));
   const W3 = "w3-birthday,w3-school,w3-carer,w3-two-homes,w3-due,w3-lesson,w3-look-closer";
   // 22 Dec: the household page's folds and labels, the times step, the problem line and the singular summary words.
-  const LATER = "household-page,problem-line,times-step,plurals,practise-title";
+  const LATER = "household-page,problem-line,times-step,plurals,practise-title,restore-answers";
   expect(dashboardApprovals(signed,"2026-12-11")).toBe(`dashboard,times,child,provider,directory,${W3},notice,sharing-details,menu,search,${LATER}`);
   // The wave 3 features open only with the privacy notice lines that describe them, never before.
   const noNotice = signed.map(c => c.owner === "KW-352/notice" && c.id === "CLM-7824" ? {...c,status:"pending-ben"} : c);
@@ -78,7 +78,7 @@ it("requires a complete register, Ben and a dated editor for every section", () 
   expect(dashboardApprovals(pend("CLM-3976"),"2026-12-11")).toBe(`dashboard,times,child,provider,directory,${W3},notice,sharing-details,menu,${LATER}`);
   // Each of the 22 Dec groups is closed today and opens on its own: one pending row closes only its own group.
   for (const group of LATER.split(",")) expect(dashboardApprovals()).not.toContain(group);
-  for (const [id, group] of [["CLM-3940","household-page"],["CLM-3896","problem-line"],["CLM-3897","times-step"],["CLM-3977","plurals"],["CLM-3987","practise-title"]])
+  for (const [id, group] of [["CLM-3940","household-page"],["CLM-3896","problem-line"],["CLM-3897","times-step"],["CLM-3977","plurals"],["CLM-3987","practise-title"],["CLM-3988","restore-answers"]])
     expect(dashboardApprovals(pend(id),"2026-12-11")).toBe(`dashboard,times,child,provider,directory,${W3},notice,sharing-details,menu,search,${LATER}`.replace(","+group, ""));
   // CLM-3979 and CLM-3980: Keep a copy's plain words (launch review, 22 Dec), a second run of the same group.
   // CLM-3984 to CLM-3986: Saved sheets and practice in plain words (23 Dec), a third run.

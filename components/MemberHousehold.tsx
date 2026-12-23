@@ -44,6 +44,16 @@ export function alsoIncludes(slices: readonly string[]): string {
   return `The download also includes ${parts.length > 1 ? parts.slice(0, -1).join(", ") + " and " + parts.at(-1) : parts[0]}.`;
 }
 
+/**
+ * The restore preview's first-phone line. A household file holds no Keep tick (lib/first-phone/choices.ts), so restored
+ * answers last only in this tab; CLM-3988 says so once its group (restore-answers) is open. Closed: as before.
+ */
+export function restoredAnswersLine(included: boolean): string {
+  if (!included) return "No first-phone answers in this download.";
+  return approved("restore-answers")
+    ? "First-phone answers included. Restored answers disappear when you reload or close this tab unless you tick “Keep my answers on this device” on your plan."
+    : "First-phone answers included.";
+}
 export function MemberHousehold({ schema, facts, courses, tools }: {
   schema: MemberSchema; facts: FactSet;
   courses: (Pick<Course, "id" | "title"> & { lessons: { title: string }[] })[]; tools: Pick<Tool, "id" | "title">[];
@@ -236,7 +246,7 @@ export function MemberHousehold({ schema, facts, courses, tools }: {
       </label>
       {pendingBackup && <div>
         <h3>Preview household download</h3>
-        <p>{pendingBackup.choices ? "First-phone answers included." : "No first-phone answers in this download."}</p>
+        <p>{restoredAnswersLine(!!pendingBackup.choices)}</p>
         <p>{Object.keys(pendingBackup.member.lessons).length} lesson records, {Object.keys(pendingBackup.member.tools).length} saved sheets and {stepCount(pendingBackup.progress)} step records.</p>
         <p>{pendingSlices.length > 0 ? `This download includes choices for ${pendingSlices.map((slug) => slug.replace(/-/g, " ")).join(", ")}.` : "No choices from additional tools."}</p>
         <p>Restoring replaces this browser’s household choices and progress.</p>

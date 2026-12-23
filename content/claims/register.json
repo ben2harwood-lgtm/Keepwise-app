@@ -26504,6 +26504,22 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
+      "id": "CLM-3988",
+      "wording": "Restored answers disappear when you reload or close this tab unless you tick “Keep my answers on this device” on your plan.",
+      "sources": [
+        "components/MemberHousehold.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/MemberHousehold.tsx (restoredAnswersLine): after \"First-phone answers included.\" in the restore preview. A household file holds no Keep tick, so restoreTemporaryAnswers keeps restored answers in this tab only (lib/first-phone/browser.ts); the parent ticks Keep on the plan to keep them (CLM-031). Shown only when the restore-answers group is open; closed, the preview reads as before. tests/household/restore-answers.test.tsx.",
+      "scope": "Member household page. Adult-held; local record only.",
+      "owner": "KW-352/restore-answers",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
       "id": "CLM-3896",
       "wording": "Carry on where you left off",
       "sources": [
