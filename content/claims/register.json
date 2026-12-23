@@ -27942,6 +27942,25 @@
       ]
     },
     {
+      "id": "CLM-3977",
+      "wording": "1 person · ",
+      "sources": [
+        "components/household/HouseholdGlance.tsx"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/HouseholdGlance.tsx (Your household summary line), shown only with group plurals open (lib/household/approval.mjs); tests/household/glance.test.tsx.",
+      "scope": "Member dashboard. The singular forms of the approved summary line (CLM-5307) for a household of one person or one device, so it reads 1 person · 1 device · rather than 1 people · 1 devices ·. Local adult reports only.",
+      "owner": "KW-352/plurals",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "1 device · "
+      ]
+    },
+    {
       "id": "CLM-5308",
       "wording": "Our phone times",
       "sources": [
@@ -28012,6 +28031,39 @@
       "fixedParts": [
         "Checking this browser’s sharing…"
       ]
+    },
+    {
+      "id": "CLM-3896",
+      "wording": "Carry on where you left off",
+      "sources": [
+        "components/household/HouseholdGlance.tsx"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/HouseholdGlance.tsx: shown above the picture only when the Something's happened feature is open and passes openProblem(today) (a kept problem that isn't finished). Followed only by the date of the next step; never names the problem or the step. Links to /library/x/something-happened. tests/household/glance.test.tsx.",
+      "scope": "Member dashboard. Adult-held; local record only.",
+      "owner": "KW-352/problem-line",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-3897",
+      "wording": "Agree tonight’s phone time",
+      "sources": [
+        "lib/household/today.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/today.ts: the first step in This week (and in Do one thing now) in a home with children while no phone time is agreed for tonight, so it matches the picture (CLM-5301). Opens Routines on the household page. tests/household/glance.test.tsx.",
+      "scope": "Member dashboard and household page. Adult-held; local plan only.",
+      "owner": "KW-352/times-step",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
       "id": "CLM-3439",
@@ -28939,6 +28991,261 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
+      "id": "CLM-3931",
+      "wording": "Phone times and phone-free places for everyone.",
+      "sources": [
+        "components/household/Routines.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/Fold.tsx; tests/household/household-folds.test.tsx; household page browser walk 22 Dec (folds, restore link, carer brief print)",
+      "scope": "Member household page (/library/household). Adult-held. Folded sections and saved-plan labels, 22 Dec.",
+      "owner": "KW-352/household-page",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-3932",
+      "wording": "Who can get each person back into their main account.",
+      "sources": [
+        "components/household/MapHome.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/Fold.tsx; tests/household/household-folds.test.tsx; household page browser walk 22 Dec (folds, restore link, carer brief print)",
+      "scope": "Member household page (/library/household). Adult-held. Folded sections and saved-plan labels, 22 Dec.",
+      "owner": "KW-352/household-page",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-3933",
+      "wording": "Moving from another phone?",
+      "sources": [
+        "components/household/HouseholdApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/Fold.tsx; tests/household/household-folds.test.tsx; household page browser walk 22 Dec (folds, restore link, carer brief print)",
+      "scope": "Member household page (/library/household). Adult-held. Folded sections and saved-plan labels, 22 Dec.",
+      "owner": "KW-352/household-page",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes.",
+      "fixedParts": [
+        "Bring your plan"
+      ]
+    },
+    {
+      "id": "CLM-3934",
+      "wording": "Keep a copy of your saved plan",
+      "sources": [
+        "components/MemberHousehold.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/Fold.tsx; tests/household/household-folds.test.tsx; household page browser walk 22 Dec (folds, restore link, carer brief print)",
+      "scope": "Member household page (/library/household). Adult-held. Folded sections and saved-plan labels, 22 Dec.",
+      "owner": "KW-352/household-page",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-3935",
+      "wording": "Download it, or bring it to a new phone or browser.",
+      "sources": [
+        "components/MemberHousehold.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/Fold.tsx; tests/household/household-folds.test.tsx; household page browser walk 22 Dec (folds, restore link, carer brief print)",
+      "scope": "Member household page (/library/household). Adult-held. Folded sections and saved-plan labels, 22 Dec.",
+      "owner": "KW-352/household-page",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-3936",
+      "wording": "Download your saved plan",
+      "sources": [
+        "components/MemberHousehold.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/Fold.tsx; tests/household/household-folds.test.tsx; household page browser walk 22 Dec (folds, restore link, carer brief print)",
+      "scope": "Member household page (/library/household). Adult-held. Folded sections and saved-plan labels, 22 Dec.",
+      "owner": "KW-352/household-page",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-3937",
+      "wording": "Restore your saved plan",
+      "sources": [
+        "components/MemberHousehold.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/Fold.tsx; tests/household/household-folds.test.tsx; household page browser walk 22 Dec (folds, restore link, carer brief print)",
+      "scope": "Member household page (/library/household). Adult-held. Folded sections and saved-plan labels, 22 Dec.",
+      "owner": "KW-352/household-page",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-3938",
+      "wording": "Your saved plan file, to preview",
+      "sources": [
+        "components/MemberHousehold.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/Fold.tsx; tests/household/household-folds.test.tsx; household page browser walk 22 Dec (folds, restore link, carer brief print)",
+      "scope": "Member household page (/library/household). Adult-held. Folded sections and saved-plan labels, 22 Dec.",
+      "owner": "KW-352/household-page",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-3939",
+      "wording": "Your saved plan file (replaces saved choices)",
+      "sources": [
+        "components/MemberHousehold.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/Fold.tsx; tests/household/household-folds.test.tsx; household page browser walk 22 Dec (folds, restore link, carer brief print)",
+      "scope": "Member household page (/library/household). Adult-held. Folded sections and saved-plan labels, 22 Dec.",
+      "owner": "KW-352/household-page",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-3940",
+      "wording": "They are not saved or included in the download of your saved plan.",
+      "sources": [
+        "components/MemberHousehold.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/Fold.tsx; tests/household/household-folds.test.tsx; household page browser walk 22 Dec (folds, restore link, carer brief print)",
+      "scope": "Member household page (/library/household). Adult-held. Folded sections and saved-plan labels, 22 Dec.",
+      "owner": "KW-352/household-page",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-3941",
+      "wording": "Your account and membership stay.",
+      "sources": [
+        "components/MemberHousehold.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/Fold.tsx; tests/household/household-folds.test.tsx; household page browser walk 22 Dec (folds, restore link, carer brief print)",
+      "scope": "Member household page (/library/household). Adult-held. Folded sections and saved-plan labels, 22 Dec.",
+      "owner": "KW-352/household-page",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes.",
+      "fixedParts": [
+        "Clear everything saved in this browser"
+      ]
+    },
+    {
+      "id": "CLM-3942",
+      "wording": "How your phones work together",
+      "sources": [
+        "components/MemberHousehold.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/Fold.tsx; tests/household/household-folds.test.tsx; household page browser walk 22 Dec (folds, restore link, carer brief print)",
+      "scope": "Member household page (/library/household). Adult-held. Folded sections and saved-plan labels, 22 Dec.",
+      "owner": "KW-352/household-page",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes.",
+      "fixedParts": [
+        " done"
+      ]
+    },
+    {
+      "id": "CLM-3943",
+      "wording": "Due now.",
+      "sources": [
+        "lib/household/fold-words.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/fold-words.ts (DUE_NOW, shown by the folded yearly re-check card and kept when PR 416 removes that card); components/household/Fold.tsx; tests/household/household-folds.test.tsx; household page browser walk 22 Dec (folds, restore link, carer brief print)",
+      "scope": "Member household page (/library/household). Adult-held. Folded sections and saved-plan labels, 22 Dec.",
+      "owner": "KW-352/household-page",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-3979",
+      "wording": "A download includes your first-phone answers, dated set-up ticks, completed lessons, tool choices and the openings you picked in Practise a conversation.",
+      "sources": [
+        "lib/household/fold-words.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/household/fold-words.ts (COPY_HOLDS, COPY_PARTS, COPY_ALSO), shown by components/MemberHousehold.tsx in the Keep a copy fold; lib/member/browser.ts backupFor (what a download holds); tests/household/member-pending-wording.test.tsx",
+      "scope": "Member household page (/library/household), Keep a copy fold. Adult-held. Plain words for what a download holds, launch review 22 Dec.",
+      "owner": "KW-352/household-page",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-3980",
+      "wording": "The download also includes your household map and the steps you’ve marked done on it.",
+      "sources": [
+        "lib/household/fold-words.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/household/fold-words.ts (COPY_HOLDS, COPY_PARTS, COPY_ALSO), shown by components/MemberHousehold.tsx in the Keep a copy fold; lib/member/browser.ts backupFor (what a download holds); tests/household/member-pending-wording.test.tsx",
+      "scope": "Member household page (/library/household), Keep a copy fold. Adult-held. Plain words for what a download holds, launch review 22 Dec.",
+      "owner": "KW-352/household-page",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes.",
+      "fixedParts": [
+        "The download also includes ",
+        "your household map",
+        "the steps you’ve marked done on it",
+        "saved choices for "
+      ]
+    },
+    {
       "id": "CLM-3465",
       "wording": "Find a guide, lesson or tool by searching the available library on this device.",
       "sources": [
@@ -28960,6 +29267,22 @@
       "fixedParts": [
         "Find it"
       ]
+    },
+    {
+      "id": "CLM-3895",
+      "wording": "Search the library",
+      "sources": [
+        "features/library-search/ui/search.tsx"
+      ],
+      "surfaces": [
+        "/library/x/library-search"
+      ],
+      "kind": "boundary",
+      "evidence": "tests/ult/t15/library-search.test.tsx",
+      "scope": "Member tool library-search. Adult-held. Accessible name of the search landmark.",
+      "owner": "KW-tools/library-search",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
       "id": "CLM-6049",
@@ -29037,6 +29360,22 @@
       "approvedOn": "2026-12-22",
       "editor": "Ben",
       "editedOn": "2026-12-22",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-3770",
+      "wording": "Find official help",
+      "sources": [
+        "features/library-search/search.ts"
+      ],
+      "surfaces": [
+        "/library/x/library-search"
+      ],
+      "kind": "boundary",
+      "evidence": "features/library-search/ui/search.tsx; tests/ult/t15/library-search.test.tsx",
+      "scope": "Member tool library-search. Adult-held. Link to /emergency: first result for danger words and the line under no results. Same words as the dashboard link.",
+      "owner": "KW-tools/library-search",
+      "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -32457,6 +32796,38 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
+      "id": "CLM-3893",
+      "wording": "Your review plan",
+      "sources": [
+        "features/privacy-review/ui/index.tsx"
+      ],
+      "surfaces": [
+        "/library/x/privacy-review"
+      ],
+      "kind": "boundary",
+      "evidence": "tests/ult/h8/privacy-review.test.tsx and tests/ult/fin-h8/privacy-boundaries.test.tsx",
+      "scope": "Member tool privacy-review. Adult-held. Result card heading.",
+      "owner": "KW-tools/privacy-review",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-3894",
+      "wording": "The checklist choices made on this page.",
+      "sources": [
+        "features/privacy-review/ui/index.tsx"
+      ],
+      "surfaces": [
+        "/library/x/privacy-review"
+      ],
+      "kind": "boundary",
+      "evidence": "tests/ult/h8/privacy-review.test.tsx and tests/ult/fin-h8/privacy-boundaries.test.tsx",
+      "scope": "Member tool privacy-review. Adult-held. What the result card examined.",
+      "owner": "KW-tools/privacy-review",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
       "id": "CLM-3605",
       "wording": "Draft adult practice · fictional choices only.",
       "sources": [
@@ -32953,10 +33324,12 @@
       "id": "CLM-3627",
       "wording": "Who can see this?",
       "sources": [
-        "features/who-can-see-this/manifest.ts"
+        "features/who-can-see-this/manifest.ts",
+        "features/privacy-review/ui/sharing-practice.tsx"
       ],
       "surfaces": [
-        "/library/x/who-can-see-this"
+        "/library/x/who-can-see-this",
+        "/library/x/privacy-review"
       ],
       "kind": "boundary",
       "evidence": "tests/ult/t9/preview.test.ts",
@@ -32985,10 +33358,12 @@
       "id": "CLM-3629",
       "wording": "This practice uses invented viewers and settings.",
       "sources": [
-        "features/who-can-see-this/manifest.ts"
+        "features/who-can-see-this/manifest.ts",
+        "features/privacy-review/ui/sharing-practice.tsx"
       ],
       "surfaces": [
-        "/library/x/who-can-see-this"
+        "/library/x/who-can-see-this",
+        "/library/x/privacy-review"
       ],
       "kind": "boundary",
       "evidence": "tests/ult/t9/preview.test.ts",
@@ -33001,10 +33376,12 @@
       "id": "CLM-3630",
       "wording": "Real services can apply other rules, including access inherited from a folder.",
       "sources": [
-        "features/who-can-see-this/manifest.ts"
+        "features/who-can-see-this/manifest.ts",
+        "features/privacy-review/ui/sharing-practice.tsx"
       ],
       "surfaces": [
-        "/library/x/who-can-see-this"
+        "/library/x/who-can-see-this",
+        "/library/x/privacy-review"
       ],
       "kind": "boundary",
       "evidence": "tests/ult/t9/preview.test.ts",
@@ -33033,15 +33410,15 @@
       "id": "CLM-3632",
       "wording": "This example reaches a different audience than intended.",
       "sources": [
-        "features/who-can-see-this/ui/index.tsx"
+        "features/privacy-review/ui/sharing-practice.tsx"
       ],
       "surfaces": [
-        "/library/x/who-can-see-this"
+        "/library/x/privacy-review"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/t9/preview.test.ts",
-      "scope": "Member tool who-can-see-this. Adult-held.",
-      "owner": "KW-tools/who-can-see-this",
+      "evidence": "tests/ult/t9/preview.test.ts and tests/ult/h8/privacy-review.test.tsx",
+      "scope": "Member tool privacy-review, its fictional sharing practice (folded in from who-can-see-this). Adult-held.",
+      "owner": "KW-tools/privacy-review",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
@@ -33049,15 +33426,15 @@
       "id": "CLM-3633",
       "wording": "Only the club organiser can open the file in this example.",
       "sources": [
-        "features/who-can-see-this/ui/index.tsx"
+        "features/privacy-review/ui/sharing-practice.tsx"
       ],
       "surfaces": [
-        "/library/x/who-can-see-this"
+        "/library/x/privacy-review"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/t9/preview.test.ts",
-      "scope": "Member tool who-can-see-this. Adult-held.",
-      "owner": "KW-tools/who-can-see-this",
+      "evidence": "tests/ult/t9/preview.test.ts and tests/ult/h8/privacy-review.test.tsx",
+      "scope": "Member tool privacy-review, its fictional sharing practice (folded in from who-can-see-this). Adult-held.",
+      "owner": "KW-tools/privacy-review",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
@@ -33065,15 +33442,15 @@
       "id": "CLM-3634",
       "wording": "An adult runs this practice, on their own or alongside a young person.",
       "sources": [
-        "features/who-can-see-this/ui/index.tsx"
+        "features/privacy-review/ui/sharing-practice.tsx"
       ],
       "surfaces": [
-        "/library/x/who-can-see-this"
+        "/library/x/privacy-review"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/t9/preview.test.ts",
-      "scope": "Member tool who-can-see-this. Adult-held.",
-      "owner": "KW-tools/who-can-see-this",
+      "evidence": "tests/ult/t9/preview.test.ts and tests/ult/h8/privacy-review.test.tsx",
+      "scope": "Member tool privacy-review, its fictional sharing practice (folded in from who-can-see-this). Adult-held.",
+      "owner": "KW-tools/privacy-review",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
@@ -33081,15 +33458,15 @@
       "id": "CLM-6439",
       "wording": "Pretend only.",
       "sources": [
-        "features/who-can-see-this/ui/index.tsx"
+        "features/privacy-review/ui/sharing-practice.tsx"
       ],
       "surfaces": [
-        "/library/x/who-can-see-this"
+        "/library/x/privacy-review"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/t9/preview.test.ts",
-      "scope": "Member tool who-can-see-this. Adult-held.",
-      "owner": "KW-tools/who-can-see-this",
+      "evidence": "tests/ult/t9/preview.test.ts and tests/ult/h8/privacy-review.test.tsx",
+      "scope": "Member tool privacy-review, its fictional sharing practice (folded in from who-can-see-this). Adult-held.",
+      "owner": "KW-tools/privacy-review",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
@@ -33097,15 +33474,15 @@
       "id": "CLM-6440",
       "wording": "A fictional club rota is meant for the club organiser alone.",
       "sources": [
-        "features/who-can-see-this/ui/index.tsx"
+        "features/privacy-review/ui/sharing-practice.tsx"
       ],
       "surfaces": [
-        "/library/x/who-can-see-this"
+        "/library/x/privacy-review"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/t9/preview.test.ts",
-      "scope": "Member tool who-can-see-this. Adult-held.",
-      "owner": "KW-tools/who-can-see-this",
+      "evidence": "tests/ult/t9/preview.test.ts and tests/ult/h8/privacy-review.test.tsx",
+      "scope": "Member tool privacy-review, its fictional sharing practice (folded in from who-can-see-this). Adult-held.",
+      "owner": "KW-tools/privacy-review",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
@@ -33113,15 +33490,15 @@
       "id": "CLM-6441",
       "wording": "How should people get access?",
       "sources": [
-        "features/who-can-see-this/ui/index.tsx"
+        "features/privacy-review/ui/sharing-practice.tsx"
       ],
       "surfaces": [
-        "/library/x/who-can-see-this"
+        "/library/x/privacy-review"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/t9/preview.test.ts",
-      "scope": "Member tool who-can-see-this. Adult-held.",
-      "owner": "KW-tools/who-can-see-this",
+      "evidence": "tests/ult/t9/preview.test.ts and tests/ult/h8/privacy-review.test.tsx",
+      "scope": "Member tool privacy-review, its fictional sharing practice (folded in from who-can-see-this). Adult-held.",
+      "owner": "KW-tools/privacy-review",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
@@ -33129,15 +33506,15 @@
       "id": "CLM-6442",
       "wording": "Who is named on this pretend file?",
       "sources": [
-        "features/who-can-see-this/ui/index.tsx"
+        "features/privacy-review/ui/sharing-practice.tsx"
       ],
       "surfaces": [
-        "/library/x/who-can-see-this"
+        "/library/x/privacy-review"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/t9/preview.test.ts",
-      "scope": "Member tool who-can-see-this. Adult-held.",
-      "owner": "KW-tools/who-can-see-this",
+      "evidence": "tests/ult/t9/preview.test.ts and tests/ult/h8/privacy-review.test.tsx",
+      "scope": "Member tool privacy-review, its fictional sharing practice (folded in from who-can-see-this). Adult-held.",
+      "owner": "KW-tools/privacy-review",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
@@ -33145,15 +33522,15 @@
       "id": "CLM-6443",
       "wording": "A visitor without a link is only one example.",
       "sources": [
-        "features/who-can-see-this/ui/index.tsx"
+        "features/privacy-review/ui/sharing-practice.tsx"
       ],
       "surfaces": [
-        "/library/x/who-can-see-this"
+        "/library/x/privacy-review"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/t9/preview.test.ts",
-      "scope": "Member tool who-can-see-this. Adult-held.",
-      "owner": "KW-tools/who-can-see-this",
+      "evidence": "tests/ult/t9/preview.test.ts and tests/ult/h8/privacy-review.test.tsx",
+      "scope": "Member tool privacy-review, its fictional sharing practice (folded in from who-can-see-this). Adult-held.",
+      "owner": "KW-tools/privacy-review",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
@@ -33161,15 +33538,15 @@
       "id": "CLM-6444",
       "wording": "Compare their result with the guest who received a forwarded link and with the named recipient.",
       "sources": [
-        "features/who-can-see-this/ui/index.tsx"
+        "features/privacy-review/ui/sharing-practice.tsx"
       ],
       "surfaces": [
-        "/library/x/who-can-see-this"
+        "/library/x/privacy-review"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/t9/preview.test.ts",
-      "scope": "Member tool who-can-see-this. Adult-held.",
-      "owner": "KW-tools/who-can-see-this",
+      "evidence": "tests/ult/t9/preview.test.ts and tests/ult/h8/privacy-review.test.tsx",
+      "scope": "Member tool privacy-review, its fictional sharing practice (folded in from who-can-see-this). Adult-held.",
+      "owner": "KW-tools/privacy-review",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
@@ -33177,15 +33554,15 @@
       "id": "CLM-6445",
       "wording": "Access given to a folder can reach the files saved inside it, even when the file names one person.",
       "sources": [
-        "features/who-can-see-this/ui/index.tsx"
+        "features/privacy-review/ui/sharing-practice.tsx"
       ],
       "surfaces": [
-        "/library/x/who-can-see-this"
+        "/library/x/privacy-review"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/t9/preview.test.ts",
-      "scope": "Member tool who-can-see-this. Adult-held.",
-      "owner": "KW-tools/who-can-see-this",
+      "evidence": "tests/ult/t9/preview.test.ts and tests/ult/h8/privacy-review.test.tsx",
+      "scope": "Member tool privacy-review, its fictional sharing practice (folded in from who-can-see-this). Adult-held.",
+      "owner": "KW-tools/privacy-review",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
@@ -33193,15 +33570,15 @@
       "id": "CLM-6446",
       "wording": "Club organiser named, file saved in a folder shared with the backup helper",
       "sources": [
-        "features/who-can-see-this/logic/preview.ts"
+        "features/privacy-review/sharing.ts"
       ],
       "surfaces": [
-        "/library/x/who-can-see-this"
+        "/library/x/privacy-review"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/t9/preview.test.ts",
-      "scope": "Member tool who-can-see-this. Adult-held.",
-      "owner": "KW-tools/who-can-see-this",
+      "evidence": "tests/ult/t9/preview.test.ts and tests/ult/h8/privacy-review.test.tsx",
+      "scope": "Member tool privacy-review, its fictional sharing practice (folded in from who-can-see-this). Adult-held.",
+      "owner": "KW-tools/privacy-review",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
@@ -33209,15 +33586,15 @@
       "id": "CLM-6447",
       "wording": "Has no link, but can open the shared folder",
       "sources": [
-        "features/who-can-see-this/logic/preview.ts"
+        "features/privacy-review/sharing.ts"
       ],
       "surfaces": [
-        "/library/x/who-can-see-this"
+        "/library/x/privacy-review"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/t9/preview.test.ts",
-      "scope": "Member tool who-can-see-this. Adult-held.",
-      "owner": "KW-tools/who-can-see-this",
+      "evidence": "tests/ult/t9/preview.test.ts and tests/ult/h8/privacy-review.test.tsx",
+      "scope": "Member tool privacy-review, its fictional sharing practice (folded in from who-can-see-this). Adult-held.",
+      "owner": "KW-tools/privacy-review",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
@@ -33231,15 +33608,15 @@
         "Pretend viewer results"
       ],
       "sources": [
-        "features/who-can-see-this/ui/index.tsx"
+        "features/privacy-review/ui/sharing-practice.tsx"
       ],
       "surfaces": [
-        "/library/x/who-can-see-this"
+        "/library/x/privacy-review"
       ],
       "kind": "boundary",
       "evidence": "tests/ult/t9/preview.test.ts",
-      "scope": "Member tool who-can-see-this. Adult-held. Labels, headings and short interface text.",
-      "owner": "KW-tools/who-can-see-this",
+      "scope": "Member tool privacy-review, its fictional sharing practice (folded in from who-can-see-this). Adult-held. Labels, headings and short interface text.",
+      "owner": "KW-tools/privacy-review",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
@@ -33260,15 +33637,15 @@
         "Intended viewer blocked"
       ],
       "sources": [
-        "features/who-can-see-this/logic/preview.ts"
+        "features/privacy-review/sharing.ts"
       ],
       "surfaces": [
-        "/library/x/who-can-see-this"
+        "/library/x/privacy-review"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/t9/preview.test.ts",
+      "evidence": "tests/ult/t9/preview.test.ts and tests/ult/h8/privacy-review.test.tsx",
       "scope": "Member tool who-can-see-this. Adult-held. Labels, headings and short interface text.",
-      "owner": "KW-tools/who-can-see-this",
+      "owner": "KW-tools/privacy-review",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
@@ -33420,6 +33797,73 @@
       "kind": "boundary",
       "evidence": "tests/ult/tools-g3/photo-cleaner.test.tsx, tests/ult/t1/photo.test.ts and tests/ult/t8/compiler.test.ts",
       "scope": "Member tool photo-cleaner. Adult-held.",
+      "owner": "KW-tools/photo-cleaner",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-3889",
+      "wording": "The copy carries pixels only.",
+      "sources": [
+        "features/photo-cleaner/ui/photo-editor.tsx"
+      ],
+      "surfaces": [
+        "/library/x/photo-cleaner"
+      ],
+      "kind": "boundary",
+      "evidence": "tests/ult/tools-g3/photo-cleaner.test.tsx, tests/ult/t1/photo.test.ts and tests/ult/t8/compiler.test.ts",
+      "scope": "Member tool photo-cleaner, Before you share list (accessible-description point folded in from privacy-export, KW113). Adult-held.",
+      "owner": "KW-tools/photo-cleaner",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-3890",
+      "wording": "If someone you share it with needs the picture described, add a short text description alongside it.",
+      "sources": [
+        "features/photo-cleaner/ui/photo-editor.tsx"
+      ],
+      "surfaces": [
+        "/library/x/photo-cleaner"
+      ],
+      "kind": "boundary",
+      "evidence": "tests/ult/tools-g3/photo-cleaner.test.tsx, tests/ult/t1/photo.test.ts and tests/ult/t8/compiler.test.ts",
+      "scope": "Member tool photo-cleaner, Before you share list (accessible-description point folded in from privacy-export, KW113). Adult-held.",
+      "owner": "KW-tools/photo-cleaner",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-3891",
+      "wording": "Edited photo preview",
+      "sources": [
+        "features/photo-cleaner/ui/photo-editor.tsx"
+      ],
+      "surfaces": [
+        "/library/x/photo-cleaner"
+      ],
+      "kind": "boundary",
+      "evidence": "tests/ult/tools-g3/photo-cleaner.test.tsx, tests/ult/t1/photo.test.ts and tests/ult/t8/compiler.test.ts",
+      "scope": "Member tool photo-cleaner. Adult-held. Text alternative for the preview canvas.",
+      "owner": "KW-tools/photo-cleaner",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-3892",
+      "wording": "Choose an image file of",
+      "fixedParts": [
+        "MiB or less."
+      ],
+      "sources": [
+        "features/photo-cleaner/logic/image-file.ts"
+      ],
+      "surfaces": [
+        "/library/x/photo-cleaner"
+      ],
+      "kind": "boundary",
+      "evidence": "tests/ult/tools-g3/photo-cleaner.test.tsx, tests/ult/t1/photo.test.ts and tests/ult/t8/compiler.test.ts",
+      "scope": "Member tool photo-cleaner. Adult-held. Error shown when a file is over the size limit; the limit in MiB follows.",
       "owner": "KW-tools/photo-cleaner",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
@@ -34776,6 +35220,22 @@
       "kind": "boundary",
       "evidence": "tests/ult/tools-g3/link-and-qr.test.tsx, tests/ult/t2/address.test.ts and tests/ult/t2/qr-image.test.ts",
       "scope": "Member tool link-and-qr. Adult-held.",
+      "owner": "KW-tools/link-and-qr",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-3888",
+      "wording": "That doesn't show who runs the site.",
+      "sources": [
+        "features/link-and-qr/ui/index.tsx"
+      ],
+      "surfaces": [
+        "/library/x/link-and-qr"
+      ],
+      "kind": "boundary",
+      "evidence": "tests/ult/fin-t2/comparison.test.tsx",
+      "scope": "Member tool link-and-qr. Adult-held. Shown in the tool's result straight after \"The parsed host matches the expected host.\" (CLM-6539) so a matching host is never read as a sign the site is genuine.",
       "owner": "KW-tools/link-and-qr",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
@@ -42973,7 +43433,6 @@
       "fixedParts": [
         "Coming up",
         "What’s due this week",
-        "Family check-in",
         "Due now",
         "Back on your list ",
         "Recheck due ",
@@ -42993,7 +43452,7 @@
       "evidence": "lib/household/due.ts and tests/household/learn.test.tsx. Dates come from the saved plan only; check empty, due-now and returning states.",
       "scope": "Member dashboard and academy practice. Adult-held; local plan dates and fixed choices only.",
       "owner": "KW-352/w3-learn",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -43071,14 +43530,14 @@
       "id": "CLM-7604",
       "wording": "It goes with a step still open in your household plan.",
       "sources": [
-        "components/household/LearnRow.tsx"
+        "components/household/NextLesson.tsx"
       ],
       "surfaces": [
-        "/library"
+        "/library/courses"
       ],
       "kind": "boundary",
-      "evidence": "lib/academy/next-lesson.ts and tests/household/learn.test.tsx. Fixed reasons only; no names; academy pages appear only when switched on.",
-      "scope": "Member dashboard and academy practice. Adult-held; local plan dates and fixed choices only.",
+      "evidence": "lib/academy/next-lesson.ts, lib/academy/course-fallback.ts and tests/household/learn.test.tsx. Fixed reasons only; no names; academy pages appear only when switched on.",
+      "scope": "Top of Learn (/library/courses), off Today since 22 Dec, and academy practice. Adult-held; local plan dates and fixed choices only.",
       "owner": "KW-352/w3-learn",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
@@ -43093,14 +43552,14 @@
       "id": "CLM-7605",
       "wording": "It fits a device or app on your household map.",
       "sources": [
-        "components/household/LearnRow.tsx"
+        "components/household/NextLesson.tsx"
       ],
       "surfaces": [
-        "/library"
+        "/library/courses"
       ],
       "kind": "boundary",
-      "evidence": "lib/academy/next-lesson.ts and tests/household/learn.test.tsx. Fixed reasons only; no names; academy pages appear only when switched on.",
-      "scope": "Member dashboard and academy practice. Adult-held; local plan dates and fixed choices only.",
+      "evidence": "lib/academy/next-lesson.ts, lib/academy/course-fallback.ts and tests/household/learn.test.tsx. Fixed reasons only; no names; academy pages appear only when switched on.",
+      "scope": "Top of Learn (/library/courses), off Today since 22 Dec, and academy practice. Adult-held; local plan dates and fixed choices only.",
       "owner": "KW-352/w3-learn",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
@@ -43109,14 +43568,14 @@
       "id": "CLM-7606",
       "wording": "It’s the next one in a track you’ve started.",
       "sources": [
-        "components/household/LearnRow.tsx"
+        "components/household/NextLesson.tsx"
       ],
       "surfaces": [
-        "/library"
+        "/library/courses"
       ],
       "kind": "boundary",
-      "evidence": "lib/academy/next-lesson.ts and tests/household/learn.test.tsx. Fixed reasons only; no names; academy pages appear only when switched on.",
-      "scope": "Member dashboard and academy practice. Adult-held; local plan dates and fixed choices only.",
+      "evidence": "lib/academy/next-lesson.ts, lib/academy/course-fallback.ts and tests/household/learn.test.tsx. Fixed reasons only; no names; academy pages appear only when switched on.",
+      "scope": "Top of Learn (/library/courses), off Today since 22 Dec, and academy practice. Adult-held; local plan dates and fixed choices only.",
       "owner": "KW-352/w3-learn",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
@@ -43125,14 +43584,14 @@
       "id": "CLM-7607",
       "wording": "It fits an age band on your household map.",
       "sources": [
-        "components/household/LearnRow.tsx"
+        "components/household/NextLesson.tsx"
       ],
       "surfaces": [
-        "/library"
+        "/library/courses"
       ],
       "kind": "boundary",
-      "evidence": "lib/academy/next-lesson.ts and tests/household/learn.test.tsx. Fixed reasons only; no names; academy pages appear only when switched on.",
-      "scope": "Member dashboard and academy practice. Adult-held; local plan dates and fixed choices only.",
+      "evidence": "lib/academy/next-lesson.ts, lib/academy/course-fallback.ts and tests/household/learn.test.tsx. Fixed reasons only; no names; academy pages appear only when switched on.",
+      "scope": "Top of Learn (/library/courses), off Today since 22 Dec, and academy practice. Adult-held; local plan dates and fixed choices only.",
       "owner": "KW-352/w3-learn",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
@@ -43141,14 +43600,14 @@
       "id": "CLM-7608",
       "wording": "A short one for the adults who hold the plan.",
       "sources": [
-        "components/household/LearnRow.tsx"
+        "components/household/NextLesson.tsx"
       ],
       "surfaces": [
-        "/library"
+        "/library/courses"
       ],
       "kind": "boundary",
-      "evidence": "lib/academy/next-lesson.ts and tests/household/learn.test.tsx. Fixed reasons only; no names; academy pages appear only when switched on.",
-      "scope": "Member dashboard and academy practice. Adult-held; local plan dates and fixed choices only.",
+      "evidence": "lib/academy/next-lesson.ts, lib/academy/course-fallback.ts and tests/household/learn.test.tsx. Fixed reasons only; no names; academy pages appear only when switched on.",
+      "scope": "Top of Learn (/library/courses), off Today since 22 Dec, and academy practice. Adult-held; local plan dates and fixed choices only.",
       "owner": "KW-352/w3-learn",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
@@ -45901,8 +46360,7 @@
         "Your printable first-phone pack",
         "App, device and console guides",
         "Decide on a new app or game",
-        "Choose a first device",
-        "Setup navigator"
+        "Choose a first device"
       ]
     },
     {
@@ -45989,7 +46447,6 @@
         "Browse all household tools",
         "Family agreement maker",
         "Carer and two-home sheet",
-        "Household plan builder",
         "What’s changed"
       ]
     },
@@ -46013,6 +46470,138 @@
         "The first hour",
         "Find official help"
       ]
+    },
+    {
+      "id": "CLM-3956",
+      "wording": "Close the menu",
+      "sources": [
+        "lib/member/menu.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/*"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/member/menu.ts (memberMenu, forHousehold), app/library/layout.tsx, lib/release.ts servedPath and features/_shell getCapability; tests/member/menu.test.tsx.",
+      "scope": "Member side menu. Served, open destinations only. The phone button that opens the member side menu, the menu's landmark label, its close button, and the links at its top.",
+      "owner": "KW-352/menu",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Dashboard menu",
+        "Family dashboard",
+        "Today",
+        "Your account"
+      ]
+    },
+    {
+      "id": "CLM-3957",
+      "wording": "Keep a copy of your plan",
+      "sources": [
+        "lib/member/menu.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/*"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/member/menu.ts (memberMenu, forHousehold), app/library/layout.tsx, lib/release.ts servedPath and features/_shell getCapability; tests/member/menu.test.tsx.",
+      "scope": "Member side menu. Served, open destinations only. Phone times and Our rules on paper show only for a household with a child on the map, and Our rules on paper only while the w3-homes group is open (the carer brief).",
+      "owner": "KW-352/menu",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "My family",
+        "Phone times",
+        "Family code word",
+        "Our rules on paper"
+      ]
+    },
+    {
+      "id": "CLM-3958",
+      "wording": "Step-by-step programmes",
+      "sources": [
+        "lib/member/menu.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/*"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/member/menu.ts (memberMenu, forHousehold, PROGRAMMES_LINK), app/library/layout.tsx, app/library/courses/page.tsx, lib/release.ts servedPath and features/_shell getCapability; tests/member/menu.test.tsx.",
+      "scope": "Member side menu and /library/courses. Served, open destinations only. Existing member pages that are on the launch list. Step-by-step programmes is no longer a menu item: with the menu group open it is one link under the course list on /library/courses (PROGRAMMES_LINK).",
+      "owner": "KW-352/menu",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Learn",
+        "Parent courses",
+        "Practise a conversation",
+        "App, device and console guides"
+      ]
+    },
+    {
+      "id": "CLM-3959",
+      "wording": "Clean up what’s public",
+      "sources": [
+        "lib/member/menu.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/*"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/member/menu.ts (memberMenu, forHousehold), app/library/layout.tsx, lib/release.ts servedPath and features/_shell getCapability; tests/member/menu.test.tsx.",
+      "scope": "Member side menu. Served, open destinations only. Find official help opens the existing /emergency page. Something’s happened (at the top of the menu and first in Check) and Clean up what’s public (features/clean-up-whats-public) show only while their capability is open. Neither gives advice of its own. Reviews: Family check-in shows only once there is a household map; Family updates (the plan's name) opens the existing updates page.",
+      "owner": "KW-352/menu",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Check",
+        "Something’s happened",
+        "Find official help",
+        "Reviews",
+        "Family check-in",
+        "Family updates"
+      ]
+    },
+    {
+      "id": "CLM-3978",
+      "wording": "AI apps compared",
+      "sources": [
+        "lib/member/menu.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/*"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/member/menu.ts (memberMenu, itemOpen), features/_shell getCapability; tests/member/menu.test.tsx.",
+      "scope": "Member side menu, Learn, after App, device and console guides (placement plan: in Guides). Each item shows only while its capability (features/ai-apps-compared, features/monitoring-apps, from the AI, monitoring and clean-up guides) is open and its page is served. Names exactly as the placement plan. Neither gives advice of its own.",
+      "owner": "KW-352/menu",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Honest guide to monitoring apps"
+      ]
+    },
+    {
+      "id": "CLM-3976",
+      "wording": "Find a guide or tool",
+      "sources": [
+        "components/household/FindRow.tsx",
+        "lib/member/menu.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/*"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/FindRow.tsx (findIt from features/library-search/search.ts), components/household/HouseholdGlance.tsx, lib/member/menu.ts; tests/household/find-row.test.tsx, tests/ult/t15/library-search.test.tsx.",
+      "scope": "Member dashboard and side menu, group search (closed). One row under the picture tiles opens a search box in place; the menu item under Check opens the same row. Results are open pages only, matched in the browser tab; nothing typed is kept or sent. Status lines reuse the library search's own words (CLM-6050 to CLM-6052).",
+      "owner": "KW-352/search",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
       "id": "CLM-2400",

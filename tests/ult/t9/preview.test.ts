@@ -2,16 +2,18 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { parseCapabilityManifest } from "../../../contracts/capability";
-import { previewAudience } from "../../../features/who-can-see-this/logic/preview";
+import { capabilityVisible } from "../../../features/_shell/catalogue";
+import { previewAudience } from "../../../features/privacy-review/sharing";
 import { manifest } from "../../../features/who-can-see-this/manifest";
 
-import WhoCanSeeThisScreen from "../../../features/who-can-see-this/ui";
+import WhoCanSeeThisScreen from "../../../features/privacy-review/ui/sharing-practice";
 
 describe("KW131 pretend audience", () => {
-  it("starts as a permission-free dark draft", () => {
+  it("stays withdrawn (folded into privacy-review) and permission-free", () => {
     expect(parseCapabilityManifest(manifest)).toMatchObject({
-      id: "KW131", reviewStatus: "draft", release: "dark", requiredPermissions: [],
+      id: "KW131", reviewStatus: "withdrawn", release: "dark", requiredPermissions: [],
     });
+    expect(capabilityVisible(parseCapabilityManifest(manifest)!, true)).toBe(false);
   });
 
   it("distinguishes public access and forwarded links from a signed-out visitor", () => {

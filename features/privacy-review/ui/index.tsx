@@ -8,6 +8,7 @@ import { reviewGroups, reviews, reviewSources, sourcesConsulted } from "../guida
 import { addReview, findReview, markReviewTask, planItems, taskStatuses, type PrivacyPlan } from "../plan";
 import styles from "./privacy.module.css";
 import { printPage } from "../../../lib/files/output";
+import SharingPractice from "./sharing-practice";
 
 export default function PrivacyReviewScreen() {
   const inputId = useId();
@@ -90,5 +91,6 @@ export default function PrivacyReviewScreen() {
         </button>
       </div>}
     />}
+    <SharingPractice />
   </>;
 }

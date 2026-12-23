@@ -12,6 +12,7 @@ export default function PhotoCleaner() {
   const current = useRef<Photo | null>(null);
   const generation = useRef(0);
   const mounted = useRef(true);
+  const chooser = useRef<HTMLInputElement>(null);
   const [photo, setPhoto] = useState<Photo | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -67,6 +68,7 @@ export default function PhotoCleaner() {
     <label>
       <strong>Choose a photo</strong>
       <input
+        ref={chooser}
         className={styles.file}
         type="file"
         accept="image/jpeg,image/png"
@@ -81,7 +83,11 @@ export default function PhotoCleaner() {
     <p role="status">{loading ? "Opening the image…" : ""}</p>
     {error && <p role="alert">{error}</p>}
     {photo && <PhotoEditor key={generation.current} {...photo} />}
-    {(photo || loading || error) && <button type="button" className="button button-secondary" onClick={clearPhoto}>
+    {(photo || loading || error) && <button type="button" className="button button-secondary" onClick={() => {
+      clearPhoto();
+      // The button leaves with the photo, so return keyboard focus to the chooser rather than the page.
+      chooser.current?.focus();
+    }}>
       Clear photo and edits
     </button>}
   </div>;

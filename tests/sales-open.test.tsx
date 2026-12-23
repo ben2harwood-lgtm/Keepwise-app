@@ -72,6 +72,12 @@ describe.each([["closed", "", false], ["open", "off", true]])("with sales built 
     request.own.mockResolvedValue({ sub: {}, state: { kind: "cancelling", source: "automatic", message: "It ends soon.", control: { value: "resume", label: "Keep my membership" } } });
     expect(renderToStaticMarkup(await renewalNotice(user)).includes("Keep my membership")).toBe(open);
   });
+  it("an old subscription window links the account once: never again under the dashboard's own link", async () => {
+    request.own.mockResolvedValue({ sub: null, state: { kind: "unpaid" } });
+    const window = { ...user, hasSubscriptionWindow: true };
+    expect(renderToStaticMarkup(await renewalNotice(window))).toContain("Go to your account");
+    expect(await renewalNotice(window, { accountLinked: true })).toBeNull();
+  });
   it("a failed renewal can always be ended", async () => {
     request.own.mockResolvedValue({ sub: {}, state: { kind: "past_due", source: "automatic", message: "Your renewal payment failed.", control: { value: "resume", label: "Keep my membership" } } });
     expect(renderToStaticMarkup(await renewalNotice(user))).toContain('<a href="/account">End now</a>');

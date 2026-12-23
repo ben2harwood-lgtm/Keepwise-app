@@ -3,6 +3,7 @@ import React, { useRef, useState } from "react";
 import { AGE_BANDS, AGE_BAND_LABELS, AI_TOOLS, APP_LABELS, DEVICES, keys, type DeviceId } from "../../lib/household/catalogue";
 import { firstMap, firstSuggestion, toggleIn, type FirstConcern, type FirstPerson, type HouseholdMap } from "../../lib/household/state";
 import { servedPath } from "../../lib/release";
+import { rememberConcern } from "../../lib/household/today";
 import { Chips } from "./parts";
 import styles from "./household.module.css";
 
@@ -62,7 +63,12 @@ export function FirstRun({ today, onDone }: { today: string; onDone: (map: House
     {step > 0 && <div className={styles.actions}>
       <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => go(step - 1)}>Back</button>
       {step === 2 && <button type="button" className={`button button-primary ${styles.button}`}
-        onClick={() => onDone(firstMap(who, answers.devices, answers.confirmed, today))}>Draw my household map</button>}
+        onClick={() => {
+          const map = firstMap(who, answers.devices, answers.confirmed, today);
+          // The concern leads the first step in this tab only. It is never saved (lib/household/today.ts).
+          rememberConcern(concern, map.people.at(-1)!.id);
+          onDone(map);
+        }}>Draw my household map</button>}
     </div>}
   </section>;
 }

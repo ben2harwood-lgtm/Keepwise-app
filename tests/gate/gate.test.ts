@@ -260,7 +260,7 @@ describe("gate: member pages", () => {
     // A member route may skip the full bar only as a dark route (must answer 404), and never once it is launched.
     expect(result.dark.filter((d: { route: string }) => isLaunchPath(d.route))).toEqual([]);
     expect(result.routes).toContain("/account");
-    expect(result.routes).toContain("/library/tools/household-plan");
+    expect(result.routes).toContain("/library/tools/gaming-spending");
     const self = affectedRoutes(["scripts/gate/member.mjs"]);
     expect(self.routes).toEqual(expect.arrayContaining(["/", "/account", "/library"]));
     expect(self.indirect).toEqual(expect.arrayContaining(["/", "/account", "/library"]));

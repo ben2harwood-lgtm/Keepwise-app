@@ -24,6 +24,18 @@ export const AGE_UP_GUIDE = "/library/playbooks/age-up-cards";
 export const INDEPENDENCE_TOOL = "/library/tools/independence-review";
 export const bandPack = (band: AgeBand) => `/library/age/${band}`;
 
+/**
+ * CLM-7025. Launch rule 4: a launch build (any KEEPWISE_RELEASE) never mentions draft rules, so this sentence is left
+ * out there. The row stays in the register; previews and QA builds without a release still show it in place.
+ */
+export const DRAFT_AGE_RULES = "Draft UK rules would raise it to 16 for many social media services from May 2027, if Parliament approves them.";
+export const draftRulesShown = (release: string | undefined = process.env.KEEPWISE_RELEASE) => !release?.trim();
+
+/** A card's lines as shown in this build: the draft-rules sentence only where draftRulesShown allows it. */
+export function cardLines(card: AgeUpCard, shown = draftRulesShown()): string[] {
+  return card.lines.map((line) => shown || !line.includes(DRAFT_AGE_RULES) ? line : line.replace(DRAFT_AGE_RULES + " ", ""));
+}
+
 /** Member-visible wording (claims CLM-7000 onwards, owner KW-352/w3-birthday). Keep in step with the register. */
 export const AGE_UP: Record<Threshold, AgeUpCard> = {
   13: {

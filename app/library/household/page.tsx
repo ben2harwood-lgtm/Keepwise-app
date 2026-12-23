@@ -3,12 +3,11 @@ import { requireLibraryAccess } from "../../../lib/guard";
 import { apps, pairings, steps } from "../../../lib/first-phone/facts";
 import { getCourses, getTools, getMemberSchema } from "../../../lib/member/content";
 import { MemberFrame } from "../../../lib/member/ui";
-import { HouseholdApp } from "../../../components/household/HouseholdApp";
+import { HouseholdPageBody } from "../../../components/household/HouseholdPageBody";
 import { HouseholdSync } from "../../../components/sync/HouseholdSync";
 import { sharingSite } from "../../../lib/sync/switch";
 import { shouldServe } from "../../../lib/launch";
 import { childCardShown } from "../../../lib/household/kids";
-import { HouseholdWithSlices } from "../../../features/household-data/ui/household-with-slices";
 import { SavedOnPhone } from "../../../components/household/SavedOnPhone";
 import { StorageNotice } from "../../../components/household/StorageNotice";
 import { markPlanKept, forgetPlanKept } from "../../../lib/household/plan-kept";
@@ -24,9 +23,7 @@ export default async function HouseholdPage() {
     <SavedOnPhone copy={offlinePlanCopy()} syncOn={site === "live"} />
     <StorageNotice baseSchema={schema} markKept={markPlanKept} restoreHref="#backup" />
     <HouseholdSync baseSchema={schema} enabled={site === "live"} />
-    <HouseholdApp baseSchema={schema} site={site} corrections={shouldServe("/trust/corrections", process.env.LAUNCH_ALL)}
-      childCard={childCardShown()} />
-    <h2 style={{ marginTop: "var(--kw-space-8)" }}>Everything else saved in this browser</h2>
-    <HouseholdWithSlices schema={schema} facts={{ apps, pairings, steps }} courses={courses} tools={tools} forgetKept={forgetPlanKept} />
+    <HouseholdPageBody baseSchema={schema} site={site} corrections={shouldServe("/trust/corrections", process.env.LAUNCH_ALL)}
+      childCard={childCardShown()} facts={{ apps, pairings, steps }} courses={courses} tools={tools} forgetKept={forgetPlanKept} />
   </MemberFrame>;
 }

@@ -5,6 +5,16 @@
  */
 .stack { display: grid; gap: var(--kw-space-5); margin-block: var(--kw-space-5); grid-template-columns: minmax(0, 1fr); }
 .stack h2, .stack h3 { overflow-wrap: anywhere; }
+/*
+ * The picture tiles, step icons, avatars and the agreement paper keep their pale backgrounds in dark mode (as approved),
+ * so their text and icons use fixed dark inks rather than the theme text colours, which turn light in dark mode.
+ * Both pass 4.5:1 on every pale background used here (lowest: ink-500 on sage-100, 5.3:1).
+ */
+.tool, .paper, .stepIcon, .avatar {
+  --tile-ink: var(--kw-ink-900);
+  --tile-muted: var(--kw-ink-500);
+  --tile-edge: var(--kw-ink-200);
+}
 
 .eyebrow {
   margin: 0;
@@ -136,9 +146,9 @@
   height: 40px;
   border-radius: 50%;
   background: var(--kw-sand-100);
-  box-shadow: inset 0 0 0 1px var(--kw-color-border);
+  box-shadow: inset 0 0 0 1px var(--tile-edge);
 }
-.stepIcon { display: grid; place-items: center; color: var(--kw-color-text-strong); }
+.stepIcon { display: grid; place-items: center; color: var(--tile-ink); }
 .stepIcon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .stepIcon[data-pillar="setup"] { background: var(--kw-sage-100); }
 .stepIcon[data-pillar="spot"] { background: var(--kw-mist-100); }
@@ -159,7 +169,7 @@
   border: 1px solid var(--kw-glass-border);
   border-radius: var(--kw-radius-lg);
   background: var(--kw-sand-100);
-  color: var(--kw-color-text-strong);
+  color: var(--tile-ink);
   text-decoration: none;
   box-shadow: var(--kw-shadow-1);
   transition: transform var(--kw-duration-fast) var(--kw-ease), box-shadow var(--kw-duration-fast) var(--kw-ease);
@@ -169,7 +179,7 @@
 .tool:hover { transform: translateY(-2px); box-shadow: var(--kw-shadow-2); }
 .tool img { width: 76px; height: auto; transform: rotate(-4deg); }
 .tool b { display: block; font-family: var(--kw-font-display); font-weight: 400; font-size: var(--kw-text-title-3); line-height: 1.15; }
-.tool small { display: block; margin-top: var(--kw-space-1); color: var(--kw-color-text-muted); font-size: var(--kw-text-small); }
+.tool small { display: block; margin-top: var(--kw-space-1); color: var(--tile-muted); font-size: var(--kw-text-small); }
 .arrow { position: absolute; top: var(--kw-space-3); right: var(--kw-space-4); font-weight: 700; }
 @media (prefers-reduced-motion: reduce) { .tool, .tool:hover { transition: none; transform: none; } }
 
@@ -202,10 +212,10 @@
   height: 40px;
   border-radius: 50%;
   background: var(--kw-sand-100);
-  color: var(--kw-color-text-strong);
+  color: var(--tile-ink);
   font-family: var(--kw-font-display);
   font-size: var(--kw-text-title-3);
-  box-shadow: inset 0 0 0 1px var(--kw-color-border);
+  box-shadow: inset 0 0 0 1px var(--tile-edge);
 }
 .avatar[data-role="child"] { background: var(--kw-sage-100); }
 .avatar[data-role="older"] { background: var(--kw-mist-100); }
@@ -240,7 +250,7 @@
   padding: var(--kw-space-5) var(--kw-space-6);
   border-left: 4px solid var(--kw-brass-700);
   background: var(--kw-art-cream);
-  color: var(--kw-color-text-strong);
+  color: var(--tile-ink);
   font-family: var(--kw-font-display);
   font-size: clamp(var(--kw-text-title-3), 3vw, var(--kw-text-title-2));
   line-height: 1.25;
@@ -263,3 +273,50 @@
   line-height: var(--kw-leading-title);
 }
 .glance p { margin: 0 0 var(--kw-space-3); max-width: var(--kw-measure-text); }
+
+/* Something's happened: one line above the picture, only while a kept problem is unfinished. Never names it. */
+.problem { margin: 0; padding: var(--kw-space-3) var(--kw-space-5); color: var(--kw-color-text-strong); font-weight: 700; }
+.problem a { color: inherit; }
+
+/* Find a guide or tool (group "search"): one pill row under the picture tiles, opening a search box in place. */
+.find { display: grid; gap: var(--kw-space-2); }
+.find:focus { outline: none; }
+.findButton, .findField {
+  display: flex; align-items: center; gap: 14px; width: 100%; min-height: 60px; padding: 0 24px;
+  border: 1px solid var(--kw-color-border-strong); border-radius: var(--kw-radius-pill);
+  background: var(--kw-color-surface); color: var(--kw-color-text-strong); font: inherit; text-align: left;
+}
+.findButton { cursor: pointer; font-weight: 700; }
+.findField { text-transform: none; letter-spacing: normal; font-size: var(--kw-text-body); }
+.findButton:focus-visible, .findField:focus-within { outline: 3px solid var(--kw-color-focus); outline-offset: 2px; }
+.findButton svg, .findField svg { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.findLabel { font-weight: 700; white-space: nowrap; text-transform: none; letter-spacing: normal; font-size: var(--kw-text-body); color: inherit; }
+.findField input { flex: 1 1 auto; min-width: 0; min-height: 44px; border: 0; background: transparent; color: inherit; font: inherit; outline: none; }
+.findStatus { margin: 0 0 0 24px; color: var(--kw-color-text-muted); font-size: var(--kw-text-small); }
+.findResults { display: grid; gap: var(--kw-space-2); margin: 0; padding: 0; list-style: none; }
+.findResults a { display: block; padding: var(--kw-space-3) 24px; border-radius: var(--kw-radius-pill); background: var(--kw-color-surface); color: var(--kw-color-text-strong); font-weight: 650; }
+@media (max-width: 30rem) { .findLabel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
+
+/* The calmer-evening links, with the menu group open: beside Our phone times, or in a small panel of their own. */
+.eveningLinks ul,
+.evening ul {
+  display: grid;
+  gap: var(--kw-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.eveningLinks a,
+.evening a {
+  display: inline-block;
+  min-height: 24px;
+  color: var(--kw-color-text-strong);
+  font-weight: 600;
+}
+.evening {
+  display: grid;
+  align-content: center;
+  gap: var(--kw-space-3);
+  padding: clamp(var(--kw-space-4), 3vw, var(--kw-space-6));
+  border-radius: var(--kw-radius-lg);
+}

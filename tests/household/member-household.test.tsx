@@ -84,7 +84,8 @@ function screen(props?: {
     html: renderToStaticMarkup(tree),
     dialog: renderToStaticMarkup(dialogNode),
     dialogNode,
-    status: nodes.find(node => node.props["aria-live"] === "polite")!.props.children,
+    // The page's message, under whichever fold it belongs to ("Keep a copy" or "Clear everything"). It shows once.
+    status: nodes.filter(node => node.props["aria-live"] === "polite").map(node => node.props.children).join(""),
     button(label: string) {
       return nodes.find(node => node.type === "button" && node.props.children === label);
     },

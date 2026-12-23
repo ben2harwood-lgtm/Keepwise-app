@@ -13,13 +13,13 @@ import { PhotoEditor } from "../../../features/photo-cleaner/ui/photo-editor";
 
 const image = { width: 40, height: 30, close() {} } as unknown as ImageBitmap;
 
-// 2026-12-21 focused release: privacy-export folded in as the export-and-verify step.
+// 2026-12-21 focused release: privacy-export folded in as the export-and-verify step (withdrawn 22 Dec 2026).
 describe("photo-cleaner with export and verify", () => {
   it("is a dark draft with existing source records, and privacy-export no longer lists separately", () => {
     expect(parseCapabilityManifest(manifest)).toMatchObject({ audience: ["adult"], reviewStatus: "draft", release: "dark" });
     expect(manifest.sourceIds.length).toBeGreaterThan(0);
     for (const id of manifest.sourceIds) expect(existsSync(join("content/sources/08", `${id}.json`))).toBe(true);
-    expect(exportManifest.reviewStatus).toBe("held");
+    expect(exportManifest.reviewStatus).toBe("withdrawn");
     expect(capabilityVisible(manifest, true)).toBe(true);
     expect(capabilityVisible(parseCapabilityManifest(exportManifest)!, true)).toBe(false);
   });

@@ -3,6 +3,7 @@ import { requireLibraryAccess } from "../../../lib/guard";
 import { getPlatformCatalogue } from "../../../lib/catalogue";
 import { PlatformExplorer } from "../../../components/PlatformExplorer";
 import { MemberFrame } from "../../../lib/member/ui";
+import { GuideLinks } from "../../../components/member/GuideLinks";
 export const metadata = { title: "App guides" };
 const catalogue = () => getPlatformCatalogue().map(({ slug, title, summary, guideHref, coverage, guideAgeBands, platformTags, topicTags, source, comparison }) => ({
   slug, title, summary, guideHref, coverage, guideAgeBands, platformTags, topicTags,
@@ -15,5 +16,5 @@ const catalogue = () => getPlatformCatalogue().map(({ slug, title, summary, guid
 
 export default async function PlatformsPage() {
   await requireLibraryAccess();
-  return <MemberFrame title="App guides"><PlatformExplorer catalogue={catalogue()} indexPage /></MemberFrame>;
+  return <MemberFrame title="App guides"><GuideLinks /><PlatformExplorer catalogue={catalogue()} indexPage /></MemberFrame>;
 }

@@ -1,0 +1,338 @@
+/* The member side menu (approved dashboard, 20 Dec). Version B tokens and the site's glass card; light and dark
+   come from the semantic tokens, so every colour here follows the theme. */
+
+.shell {
+  width: 100%;
+  padding-inline: max(28px, calc((100% - 1384px) / 2));
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.main {
+  min-width: 0;
+}
+
+/* The dashboard's backdrop spans the menu too, so the page doesn't read as a separate slab. */
+.shell:has(> .main :global(main.kw-backdrop)) {
+  background: var(--kw-backdrop);
+}
+
+.main :global(main.kw-backdrop) {
+  background: none;
+}
+
+/* The page keeps its own container; beside the rail the column already gives it its width. Phones and tablets have no
+   rail, so the container keeps its side padding there and text never touches the screen edge. */
+@media (min-width: 961px) {
+  .main :global(main > .container) {
+    padding-inline: 0;
+  }
+}
+
+.rail {
+  position: sticky;
+  top: 96px;
+  margin-top: clamp(var(--kw-space-6), 6vw, var(--kw-space-8));
+  max-height: calc(100vh - 112px);
+  overflow: auto;
+  padding: 14px 12px 18px;
+  color: var(--kw-color-text-strong);
+}
+
+.bar,
+.panel {
+  display: none;
+}
+
+.icon {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rail ul,
+.panel ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-bottom: 10px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--kw-color-border);
+}
+
+.top li {
+  flex: 1 1 auto;
+}
+
+.today,
+.item,
+.account,
+.happened {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  color: var(--kw-color-text-strong);
+  text-decoration: none;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.today {
+  min-height: 50px;
+  font-size: 15px;
+}
+
+.account {
+  font-size: 14px;
+}
+
+.happened {
+  justify-content: center;
+  font-size: 14px;
+  background: var(--kw-color-urgent-soft);
+  color: var(--kw-color-urgent);
+}
+
+.item {
+  padding-left: 48px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.today:hover,
+.item:hover,
+.account:hover {
+  background: var(--kw-color-accent-tint);
+  color: var(--kw-color-text-strong);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.happened:hover {
+  text-decoration: underline;
+}
+
+.today[aria-current="page"],
+.item[aria-current="page"],
+.account[aria-current="page"] {
+  background: var(--kw-color-accent);
+  color: var(--kw-color-text-on-accent);
+}
+
+.section {
+  margin-top: 14px;
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 2px;
+  padding: 6px 14px;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--kw-color-text-strong);
+}
+
+.heading .icon {
+  color: var(--kw-color-text-muted);
+}
+
+.rail a:focus-visible,
+.bar :is(a, button):focus-visible,
+.panel :is(a, button):focus-visible {
+  outline: 3px solid var(--kw-color-focus);
+  outline-offset: 2px;
+}
+
+/* Phones and narrow tablets: one compact button above the page title, and the same links in a panel. */
+@media (max-width: 960px) {
+  .shell {
+    display: block;
+    padding-inline: 0;
+  }
+
+  .rail {
+    display: none;
+  }
+
+  /* The ten links in three rows above every member page title give way to the menu button. */
+  /* !important: lib/member/ui.tsx sets the row's display inline. */
+  .main :global(nav[aria-label="Member library"]) {
+    display: none !important;
+  }
+
+  .main :global(main.section) {
+    padding-top: var(--kw-space-4);
+  }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+    margin-top: var(--kw-space-4);
+  }
+
+  .open {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 18px 0 14px;
+    border: 1px solid var(--kw-color-border-strong, var(--kw-color-border));
+    border-radius: var(--kw-radius-pill);
+    background: var(--kw-color-surface);
+    color: var(--kw-color-text-strong);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .bar .happened {
+    padding-inline: 16px;
+    border-radius: var(--kw-radius-pill);
+  }
+
+  .panel[open] {
+    display: block;
+    width: min(420px, calc(100vw - 24px));
+    max-height: calc(100dvh - 24px);
+    margin: 12px auto auto 12px;
+    padding: 0;
+    border: 1px solid var(--kw-color-border);
+    border-radius: var(--kw-radius-lg);
+    background: var(--kw-color-surface);
+    color: var(--kw-color-text-strong);
+    box-shadow: var(--kw-shadow-3);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  .panel::backdrop {
+    background: color-mix(in srgb, var(--kw-forest-800) 70%, transparent);
+  }
+
+  .panelInner {
+    position: relative;
+    padding: 68px 12px 20px;
+  }
+
+  .close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--kw-color-border);
+    border-radius: 50%;
+    background: var(--kw-color-surface);
+    color: var(--kw-color-text-strong);
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .today,
+  .item,
+  .account {
+    transition: background var(--kw-duration, 0.18s) var(--kw-ease, ease);
+  }
+}
+
+/* Wide screens: the whole rail fits a 1280 x 800 window with nothing to scroll (17 links when every launch item is open).
+   The phone panel keeps the 44px rows. Where a short window still needs a scroll, the rail says so: a fade at the
+   bottom edge while more is below (scroll-driven, so it goes once the end is reached) and a visible scroll bar. */
+@media (min-width: 961px) {
+  .rail {
+    padding: 6px 8px 8px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--kw-color-border-strong, var(--kw-color-border)) transparent;
+    scrollbar-gutter: stable;
+  }
+
+  .rail .top {
+    gap: 2px;
+    padding-bottom: 4px;
+    margin-bottom: 2px;
+  }
+
+  .shell {
+    grid-template-columns: 248px minmax(0, 1fr);
+  }
+
+  .rail .today,
+  .rail .item,
+  .rail .account,
+  .rail .happened {
+    min-height: 30px;
+    padding: 3px 8px 3px 12px;
+    font-size: 14px;
+    line-height: 1.25;
+  }
+
+  .rail .today {
+    min-height: 34px;
+  }
+
+  .rail .item {
+    padding-left: 44px;
+  }
+
+  .rail .section {
+    margin-top: 4px;
+  }
+
+  .rail .heading {
+    padding: 2px 12px;
+    font-size: 14px;
+  }
+
+  .rail .heading .icon,
+  .rail .icon {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (min-width: 961px) {
+    .rail {
+      mask-image: linear-gradient(to bottom, currentColor calc(100% - var(--rail-fade, 0px)), transparent); /* Only the alpha counts. */
+      animation: rail-more linear both;
+      animation-timeline: scroll(self);
+    }
+  }
+}
+
+@keyframes rail-more {
+  from { --rail-fade: 40px; }
+  95% { --rail-fade: 40px; }
+  to { --rail-fade: 0px; }
+}
+
+@property --rail-fade {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}

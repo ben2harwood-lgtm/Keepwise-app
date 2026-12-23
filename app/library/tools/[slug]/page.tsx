@@ -1,7 +1,7 @@
 import React from "react";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { requireLibraryAccess } from "../../../../lib/guard";
-import { existingToolRoutes, getTools, getMemberSchema } from "../../../../lib/member/content";
+import { getTools, getMemberSchema, toolHref } from "../../../../lib/member/content";
 import { MemberFrame } from "../../../../lib/member/ui";
 import { MemberTool } from "../../../../components/MemberTool";
 import styles from "../../activities.module.css";
@@ -11,12 +11,11 @@ export default async function ToolPage(props: { params: Promise<{ slug: string }
   await requireLibraryAccess();
   const tool = getTools().find((item) => item.id === params.slug);
   if (!tool) notFound();
+  // These three only ever held links to pages that already exist, so their addresses go straight there.
+  if (!tool.fields) redirect(toolHref(tool.id));
   return <MemberFrame title={tool.title}>
     <div className={`kw-glass ${styles.activity}`}>
-      {tool.fields ? <MemberTool tool={tool} schema={getMemberSchema()} /> : <>
-        <p>{tool.summary}</p>
-        <ul>{existingToolRoutes(tool).map((href, i) => <li key={href}><a href={href}>{tool.id === "household-plan" ? (i === 0 ? "Choose or update your four answers" : "Open your plan") : tool.id === "setup-navigator" ? "Open your set-up steps" : "Open your agreement and handover pack"}</a></li>)}</ul>
-      </>}
+      <MemberTool tool={tool} schema={getMemberSchema()} />
     </div>
   </MemberFrame>;
 }

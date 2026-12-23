@@ -1,6 +1,8 @@
 import React from "react";
 import ts from "typescript";
+import { NextRequest } from "next/server";
 import { shouldServe } from "../../../lib/launch";
+import { middleware } from "../../../middleware";
 import { renderToStaticMarkup } from "react-dom/server";
 import { readFileSync, existsSync } from "node:fs";
 import { it, expect, vi, beforeEach } from "vitest";
@@ -61,6 +63,34 @@ it("uses actual registered availability and a usable fallback for every unavaila
   expect(preview).toContain('href="/library/x/ai-companion-boundaries"');
   expect(preview).not.toContain('href="/library/x/situation-help"');
   expect(mocks.capability).toHaveBeenCalledWith("ai-companion-boundaries", true);
+});
+
+it("never links Help by situation, even with every capability open: its worries go to /emergency", async () => {
+  vi.stubEnv("LAUNCH_ALL", "1");
+  mocks.capability.mockReturnValue({ manifest: {}, Screen: () => null });
+  const html = renderToStaticMarkup(await FamilyWorriesPage());
+  expect(html).not.toContain("situation-help");
+  expect(journeys.some((row) => row.capability?.slug === "situation-help")).toBe(false);
+  for (const id of [8, 17]) {
+    const section = html.slice(html.indexOf(`id="worry-${id}"`), html.indexOf(`id="worry-${id + 1}"`));
+    expect(section).toContain('href="/emergency"');
+    expect(section).not.toContain("extra practice tool is unavailable");
+  }
+});
+
+it("keeps Help by situation closed in every release, and sends money, lost phone and locked account worries to Find official help", async () => {
+  for (const release of ["r0", "r0m", "r1"]) {
+    vi.stubEnv("KEEPWISE_RELEASE", release);
+    expect(shouldServe("/library/x/situation-help", undefined), release).toBe(false);
+    expect((await middleware(new NextRequest("https://example.invalid/library/x/situation-help"))).status, release).toBe(404);
+  }
+  // Even where every built tool is on, this page never links to it.
+  vi.stubEnv("LAUNCH_ALL", "1");
+  mocks.capability.mockImplementation((slug) => ({ manifest: { slug }, Screen: () => null }));
+  expect(renderToStaticMarkup(await FamilyWorriesPage())).not.toContain("situation-help");
+  const routed = journeys.flatMap((row) => row.choices).filter((choice) => choice.routeGroup);
+  expect(routed.map((choice) => choice.routeGroup)).toEqual(["money", "device", "account"]);
+  for (const choice of routed) for (const preview of [true, false]) expect(choiceDestination(choice, preview).href).toBe("/emergency");
 });
 
 it("serves ordinary entitled navigation separately from preview-only features and legacy guides", async () => {
