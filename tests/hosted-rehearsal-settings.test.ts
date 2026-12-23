@@ -49,7 +49,7 @@ describe("hosted rehearsal settings", () => {
 
 describe("test billing evidence", () => {
   it("requires the closed-checkout message and no payment forms for the sign-in rehearsal", () => {
-    const closed = "This preview does not take payment.";
+    const closed = "Checkout is closed. We plan to offer membership, but you cannot buy it here yet.";
     expect(isClosedCheckoutPage(closed)).toBe(true);
     expect(isClosedCheckoutPage("Test mode. No real money is taken.")).toBe(false);
     for (const action of ["/api/billing/checkout", "/api/billing/local"]) {

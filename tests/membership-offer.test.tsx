@@ -231,8 +231,10 @@ describe("KW-A1 membership offer", () => {
     const t = text(checkoutHtml);
     expect(t).toContain("KeepWise Family");
     expect(t).toContain(`${gbp(pricing.system)} for a year`);
-    expect(t).toContain("This preview does not take payment");
+    expect(t).toContain("Checkout is closed. We plan to offer membership, but you cannot buy it here yet.");
     expect(checkoutConfig("system").available).toBe(false);
+    // A guest on the closed page never reads our own notes or a blank company detail.
+    expect(t).not.toMatch(/to be confirmed|goes live|payment link|live fulfilment|If you pay today/i);
     for (const html of [homeHtml, pricingHtml, checkoutHtml]) expect(html).not.toContain("/checkout/stay-current");
   });
 
@@ -356,7 +358,7 @@ describe("KW-A8B checkout page", () => {
       expect(text(html)).toContain(`renews automatically at ${amount} a ${interval}`);
       if (mode === "live") {
         expect(html).not.toContain("<form");
-        expect(html).toContain("This preview does not take payment");
+        expect(html).toContain("Checkout is closed. We plan to offer membership, but you cannot buy it here yet.");
       } else {
         expect(html).toContain(`name="plan" value="${plan}"`);
         expect(html).toContain(`name="interval" value="${interval}"`);
@@ -383,7 +385,7 @@ describe("KW-A8B checkout page", () => {
     configure("live");
     const html = renderToStaticMarkup(await CheckoutPage({ params: Promise.resolve({ tier: "system" }) }));
     expect(html).not.toContain("<form");
-    expect(text(html)).toContain("This preview does not take payment");
+    expect(text(html)).toContain("Checkout is closed. We plan to offer membership, but you cannot buy it here yet.");
     const { SUBSCRIPTION_BILLING_READY, liveCheckoutAllowed } = await import("../lib/checkout");
     expect(SUBSCRIPTION_BILLING_READY).toBe(false);
     expect(liveCheckoutAllowed("live")).toBe(false); expect(liveCheckoutAllowed("test")).toBe(true);

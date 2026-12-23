@@ -211,7 +211,7 @@ describe("KW-STAGE-END: /plan, refunded next step and closed-sale wording", () =
   });
   it("N3: a refusal while checkout is not open does not say to try again in a few minutes", async () => {
     const html = renderToStaticMarkup(await CheckoutPage({ params: Promise.resolve({ tier: "system" }), searchParams: Promise.resolve({ refused: "1" }) })); // no payment settings
-    expect(text(html)).toContain("Checkout is not open yet, so nothing was charged.");
+    expect(text(html)).toContain("Nothing was charged. Checkout is closed. We plan to offer membership, but you cannot buy it here yet.");
     expect(text(html)).not.toContain("try again in a few minutes");
     expect(html).not.toContain('action="/api/billing/checkout"');
   });

@@ -262,7 +262,7 @@ describe("KW-A8D page words", () => {
   it("setting off: the renewal page offers nothing and shows no date", async () => {
     configure(); signedIn.user = member;
     const unset = renderToStaticMarkup(await CheckoutPage({ params: Promise.resolve({ tier: "stay-current" }) }));
-    expect(text(unset)).toContain("Checkout is unavailable"); // no renewal price without the setting, as before
+    expect(text(unset)).toContain("Checkout is closed."); // no renewal price without the setting, as before
     vi.stubEnv("STRIPE_PRICE_MEMBERSHIP", "price_renewal"); // even with the dormant July renewal price set
     const priced = renderToStaticMarkup(await CheckoutPage({ params: Promise.resolve({ tier: "stay-current" }) }));
     expect(text(priced)).toContain("This membership does not end, so there is nothing to renew.");

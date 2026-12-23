@@ -6,9 +6,9 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { SiteFooter } from "../../../components/SiteFooter";
 import { SiteHeader } from "../../../components/SiteHeader";
-import { canSell, libraryRequirements, paymentMethod, sellerDisclosure, supplyLimits } from "../../../lib/legal";
+import { canSell, legalReady, libraryRequirements, paymentMethod, sellerDisclosure, supplyLimits } from "../../../lib/legal";
 import { brand } from "../../../lib/brand";
-import { checkoutConfig, checkoutPath, firstRenewalDate, keyInfo, isCheckoutTier, liveCheckoutAllowed, START_NOW_FIELD, startNowWording, checkoutOpenNow } from "../../../lib/checkout";
+import { checkoutConfig, checkoutPath, keyInfo, isCheckoutTier, liveCheckoutAllowed, START_NOW_FIELD, startNowWording, checkoutOpenNow } from "../../../lib/checkout";
 
 import { gbpPence, isOfferedPlan, plans } from "../../../lib/pricing";
 import { localBillingUrl } from "../../../lib/billing/local";
@@ -23,6 +23,9 @@ import { accessOpen, endDateWords, renewalOpen, RENEWAL_WINDOW_DAYS } from "../.
 import { RENEWAL_PATH } from "../../../lib/launch";
 
 export const dynamic = "force-dynamic";
+
+// The same approved line as /terms (CLM-027).
+const CLOSED = "Checkout is closed. We plan to offer membership, but you cannot buy it here yet.";
 
 function selectedPlan(tier: string, requested?: string | string[]) {
   if (tier !== "system" && requested !== undefined) return null;
@@ -98,9 +101,9 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
       ? "Nothing was charged. The words below changed since this page opened. Please read them and tick the box again."
       : "Nothing was charged. Checkout pauses from 11.15pm on 31 December while the new year’s terms start. Please come back after midnight.")
     : refused && ready ? "We could not start checkout just now. Nothing was charged. Please try again in a few minutes."
-    : refused ? "Checkout is not open yet, so nothing was charged. It opens when the details below are ready."
+    : refused ? `Nothing was charged. ${CLOSED}`
     : available ? ((local || billing?.mode === "test") ? "Test mode. No real money is taken." : "Continue to payment for your household membership.")
-    : "Checkout is unavailable while service configuration and launch terms are being checked. This preview does not take payment.";
+    : CLOSED;
 
   return (
     <>
@@ -108,15 +111,15 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
       <main className={`kw-backdrop ${styles.screen}`}>
         <section className="container narrow">
           <div className={`kw-glass kw-glass--tinted ${styles.intro}`}>
-            <p className="eyebrow">{available ? "Checkout" : "Checkout setup"}</p>
+            <p className="eyebrow">Checkout</p>
             <h1 className="page-title">{config.label} checkout</h1>
             <p className="page-lede" role={standing !== "none" || renewalNote || refused || startMissing || wordingChanged ? "status" : undefined}>{lede}</p>
             <div className="trust-rail">
               <span className="chip chip-green" data-kw-buy>{config.price}</span>
-              <span className="chip">Sign-in required</span>
-              <span className="chip chip-copper">18+ parent/carer confirmation required</span>
+              {ready && <><span className="chip">Sign-in required</span>
+              <span className="chip chip-copper">18+ parent/carer confirmation required</span></>}
             </div>
-            <p className="fine">Seller: {sellerDisclosure}</p>
+            {legalReady() && <p className="fine">Seller: {sellerDisclosure}</p>}
           </div>
         </section>
 
@@ -132,7 +135,7 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
                 {" "}<Link className="button button-secondary" href="/">Back to the home page</Link>
               </p>
             </article> : <article className="kw-glass">
-              <h2>{available ? "Your membership" : "Before this goes live"}</h2>
+              <h2>{available ? "Your membership" : config.label}</h2>
               {available && params.tier === "system" && <>
                 <p>{paymentMethod} {supplyLimits}</p>
                 <p>{libraryRequirements}</p>
@@ -146,7 +149,7 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
               </nav>}
               <p data-kw-buy>{config.note}</p>
               {!available && params.tier === "system" && <p data-kw-buy>
-                If you pay today (UK time), your first renewal is on {firstRenewalDate(now, plans[plan].interval)}. {paymentTerms}
+                {paymentTerms}
               </p>}
               {renewalStart && <p data-renewal-start>{renewalStart}</p>}
               {available ? <>
@@ -157,11 +160,7 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
                   </span>)}.
                 </p>
                 <p>By continuing you agree to the <Link href="/terms">terms</Link>. Read our <Link href="/privacy">privacy notice</Link>.</p>
-              </> : <p>
-                Tax treatment, renewal method, cancellation and refund terms need
-                approval before checkout can open. A configured payment link alone
-                cannot enable payment or grant access.
-              </p>}
+              </> : null}
               {claimSignedOff("CLM-400-005") && <p className="fine">
                 Please don’t add your child’s name, school, messages or accounts when you pay. We don’t need them.
               </p>}
@@ -201,7 +200,7 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
       </main>
       <SiteFooter
         companySurface="/checkout/[tier]"
-        note={ready ? `${brand.name} household membership.` : `${brand.name} live checkout is unavailable. Test-mode payments do not establish live fulfilment.`}
+        note={ready ? `${brand.name} household membership.` : undefined}
       />
     </>
   );

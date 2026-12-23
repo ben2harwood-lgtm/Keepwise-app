@@ -24,7 +24,7 @@ export function rehearsalSettings(env, authOnly = false) {
 }
 
 export function isClosedCheckoutPage(text) {
-  return typeof text === "string" && text.includes("This preview does not take payment.")
+  return typeof text === "string" && text.includes("Checkout is closed. We plan to offer membership, but you cannot buy it here yet.")
     && !text.includes('action="/api/billing/checkout"') && !text.includes('action="/api/billing/local"');
 }
 
