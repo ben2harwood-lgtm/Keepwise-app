@@ -288,7 +288,7 @@ function BedtimeRule({ map, action, save }: Omit<ActionProps, "today">) {
     {away && away !== "not-decided" && charge && charge !== "not-decided"
       ? <div>Phone away at {time} on school nights, charging in {place}</div>
       : <div>Phone away on school nights · {time}<br />Overnight charging place · {place}</div>}
-    <strong>{action.status === "done" ? `Downtime checked on ${formatDay(action.doneOn!)}` : "Downtime still to check"}</strong>
+    <strong>{action.status === "done" ? `Bedtime schedule checked on ${formatDay(action.doneOn!)}` : "Bedtime schedule still to check"}</strong>
   </div>;
 }
 
