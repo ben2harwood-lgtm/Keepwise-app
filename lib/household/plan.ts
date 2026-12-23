@@ -98,7 +98,7 @@ export const twoStepSources: Record<Provider, { href: string; checkedOn?: string
 
 export const AGREEMENT_DAYS = 30;
 
-const PRACTICE_TITLE = "We practised the callback together";
+const practiceTitle = () => approved("practise-title") ? "Practise the callback together" : "We practised the callback together";
 
 function personActions(map: HouseholdMap, person: Person, viewer?: PersonId | null): Action[] {
   const label = personPhrase(map, person, viewer);
@@ -164,7 +164,7 @@ function personActions(map: HouseholdMap, person: Person, viewer?: PersonId | nu
   if (person.role === "older") {
     actions.push({
       key: `practised:${person.id}`, v: 1, pillar: "spot", people, weight: 75, review: 180, minutes: 2,
-      title: PRACTICE_TITLE,
+      title: practiceTitle(),
       why: "Trying a made-up call together makes it easier to pause when a real one comes.",
       steps: [
         "Take turns playing a fictional caller who says, “It’s Sam. I’ve lost my phone. Can you send money now?”",
@@ -360,7 +360,7 @@ export function actionName(map: HouseholdMap, key: string, live?: ReadonlyMap<st
     recovery: `Check how ${who} would get back into ${you ? "your" : "their"} main account`,
     twostep: `Turn on two-step sign-in for ${whose} main account`,
     bank: you ? "Set your bank-call rule" : `Agree the bank-call rule with ${who}`,
-    practised: PRACTICE_TITLE,
+    practised: practiceTitle(),
     calls: you ? "Get ready for calls that claim to be family" : `Talk ${who} through calls that claim to be family`,
     firsthour: you ? "Keep the first-hour steps to hand" : `Leave the first-hour steps with ${who}`,
     agreement: `Review the first-phone agreement with ${who}`,

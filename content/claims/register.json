@@ -26487,6 +26487,23 @@
       ]
     },
     {
+      "id": "CLM-3987",
+      "wording": "Practise the callback together",
+      "sources": [
+        "lib/household/plan.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/plan.ts: the title of the step for an older relative (key practised:<id>). Replaces \"We practised the callback together\", which read as already done while still a step to do (flow review, 23 Dec). Shown only when the practise-title group is open; closed, the old title shows as before. tests/household/returns.test.ts.",
+      "scope": "Member dashboard and household page. Adult-held; local record only.",
+      "owner": "KW-352/practise-title",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
       "id": "CLM-3896",
       "wording": "Carry on where you left off",
       "sources": [
