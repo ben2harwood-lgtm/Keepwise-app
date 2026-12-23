@@ -174,7 +174,7 @@ try {
     // Just after a person is added, the add buttons ignore presses for a moment (a double press adds one person).
     const addSettle = () => page.waitForTimeout(700);
     await addSettle();
-    // A second child starts a separate plan from a short form (devices, apps and AI tools); the editor can change them.
+    // A second child starts a separate plan from a short form (devices and apps); AI tools come from the editor.
     await button("Add a child").click();
     const form = page.getByRole("group", { name: "Start a separate plan for this child" });
     await form.getByLabel("Age band").selectOption("11-12");
@@ -304,8 +304,8 @@ try {
         await childCard.getByLabel("Someone different").check();
       } else await mapRegion.getByRole("button", { name: "Add a child" }).click();
       const childForm = page.getByRole("group", { name: "Start a separate plan for this child" });
-      // The new child's AI tools are asked here too, with the editor's own control.
-      assert.equal(await childForm.getByRole("group", { name: "AI tools" }).count(), 1);
+      // AI tools come from the editor while the design switch addChildAiTools is off (lib/household/design-changes.ts).
+      assert.equal(await childForm.getByRole("group", { name: "AI tools" }).count(), 0);
       assert.ok(await childForm.getByText("Add this child").isDisabled());
       await childForm.getByLabel("Age band").selectOption("13-14");
       await childForm.getByRole("button", { name: "Android phone" }).click();

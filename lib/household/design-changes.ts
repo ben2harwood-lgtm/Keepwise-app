@@ -22,7 +22,9 @@
  * - answeredCounts: a map question answered (who someone checks with, their main account, how they get back in) counts
  *   as done in This week's "X of Y things done", so answering moves the count from 0 of 8 to 1 of 8. Off: as approved,
  *   the question leaves the plan once answered, so the count goes from 0 of 8 to 0 of 7.
+ * - addChildAiTools: the add-a-child form asks for AI tools too, with the editor's own AI tools control. Off: AI tools
+ *   are set under Edit once the child is added, as approved.
  */
 export const DESIGN_CHANGES = { ageUpDueOnly: false, phoneTimesNeedChildren: false, timesStepCounts: false, eveningBesideTimes: false, holidayStartsFromTerm: false,
-  checkedDevicesOnly: false, answeredCounts: false } as const;
+  checkedDevicesOnly: false, answeredCounts: false, addChildAiTools: false } as const;
 export type DesignChanges = { readonly [K in keyof typeof DESIGN_CHANGES]: boolean };

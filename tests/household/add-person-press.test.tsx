@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { MapHome } from "../../components/household/MapHome";
 import { AddChild } from "../../components/household/PersonChanges";
 import { addPerson, startMap, type HouseholdMap } from "../../lib/household/state";
+import { DESIGN_CHANGES } from "../../lib/household/design-changes";
 
 // Call the real map's handlers in the Node runner, keeping state and refs between renders (as in member-household).
 const hooks = vi.hoisted(() => ({ slots: [] as unknown[], cursor: 0 }));
@@ -72,10 +73,20 @@ describe("adding a person with a quick double press (testers, 23 Dec)", () => {
     expect(map.people.map((p) => p.role)).toEqual(["you", "child", "adult", "older"]);
   });
 
-  it("asks for the new child's AI tools in the add form, with the editor's own AI tools control", () => {
+  it("leaves AI tools out of the add form while addChildAiTools is off, as approved", () => {
+    expect(DESIGN_CHANGES.addChildAiTools).toBe(false);
+    const form = () => { hooks.cursor = 0; return nodes(AddChild({ map, today: day, save, close: () => {} })); };
+    expect(form().find((n) => n.props.label === "AI tools")).toBeUndefined();
+    form().find((n) => n.type === "select")!.props.onChange({ target: { value: "11-12" } });
+    button(form(), "Add this child").props.onClick();
+    expect(map.people.at(-1)).toMatchObject({ role: "child", ageBand: "11-12", ai: [] });
+  });
+
+  it("asks for the new child's AI tools in the add form once addChildAiTools is on, with the editor's own control", () => {
     hooks.cursor = 0;
     const close = vi.fn();
-    const form = () => { hooks.cursor = 0; return nodes(AddChild({ map, today: day, save, close })); };
+    const design = { ...DESIGN_CHANGES, addChildAiTools: true };
+    const form = () => { hooks.cursor = 0; return nodes(AddChild({ map, today: day, save, close, design })); };
     const group = (all: ReactElement[], label: string) => all.find((n) => n.props.label === label)!;
     expect(group(form(), "AI tools")).toBeDefined();
     group(form(), "AI tools").props.onToggle("chatgpt");
