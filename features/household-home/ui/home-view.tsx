@@ -10,6 +10,7 @@ import { isFirstRun, STARTERS, type Starter } from "../first-run";
 import { RECHECK_GOAL_IDS, RECHECK_GOALS, recheckSession, recheckText, type RecheckGoal } from "../recheck";
 import { CONFIRMED_BY, OWNERS, type ConfirmedBy, type HouseholdHomeState, type Owner } from "../state";
 import styles from "./home.module.css";
+import { appSaveClick } from "../../../lib/files/output";
 
 type PlanEdits = {
   onSkip?: (id: ActionId) => void;
@@ -234,8 +235,9 @@ function RecheckSession({ home, programme, ready, today, onGoal, onToggle }: {
             onClick={() => onToggle(item.id)}>Mark complete<span className="sr-only"> · {item.title}</span></button>
         </li>)}
       </ol>}
-    {chosen.length > 0 && today && <p>
-      <a download={`recheck-session-${today}.txt`}
+    {chosen.length > 0 && today && <p data-kw-save>
+      <a download={`recheck-session-${today}.txt`} data-kw-save
+        onClick={(event) => void appSaveClick(event, `recheck-session-${today}.txt`, "text/plain")}
         href={`data:text/plain;charset=utf-8,${encodeURIComponent(recheckText(home, items, today))}`}>Download this session as a text file</a>
       <br />The file is made in this browser. Nothing is sent anywhere.
     </p>}
