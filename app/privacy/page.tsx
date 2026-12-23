@@ -11,6 +11,8 @@ import { foundingDisclosed } from "../../lib/billing/founding";
 import { PRIVACY_VERIFICATION, VERIFIED_HOST } from "../../lib/privacy-verification";
 import { PAYMENT_RETENTION } from "../../lib/payment-retention";
 import { approved as groupApproved } from "../../lib/household/copy";
+import { capabilityVisible } from "../../features/_shell/catalogue";
+import { manifest as somethingHappened } from "../../features/something-happened/manifest";
 import { legal, legalReady, noticeDetails, privacyChecked, privacyNoticeReady, retentionRunning, sharingOn, syncLive } from "../../lib/legal";
 
 // Publish each new notice line only after its own wording has been approved.
@@ -23,6 +25,8 @@ const toolsNotice = () => groupApproved("notice");
 const storageNotice = () => groupApproved("storage");
 // What approved adults see about each child (CLM-7823): its own group, opened with the sharing screens' lines.
 const sharingDetails = () => groupApproved("sharing-details");
+// The records an adult chooses to keep in "Something's happened": described whenever that tool is open.
+const incidentNotice = () => capabilityVisible(somethingHappened, false);
 
 export const metadata: Metadata = { ...searchMetadata("/privacy"), title: "Privacy notice, in plain English" };
 // Built on each request, to match the release, contact settings and household sharing.
@@ -30,7 +34,9 @@ export const dynamic = "force-dynamic";
 
 export default async function PrivacyPage() {
   const { accounts, membership, course, email, identity, seller } = await noticeDetails();
-  const checked = privacyChecked();
+  // Only the checks this notice needs: the free site names no database, email sender or payment company.
+  const scope = membership ? "payments" : accounts ? "accounts" : "site";
+  const checked = privacyChecked(scope);
   const registration = icoRegistration(legal.icoNumber);
   return (
     <>
@@ -38,8 +44,8 @@ export default async function PrivacyPage() {
       <main>
         <section className="section">
           <div className="container legal-content">
-            {!privacyNoticeReady() && <p role="status">
-              {accounts ? "Draft. These terms are not yet in force." : "Draft privacy notice."}
+            {!privacyNoticeReady(scope) && <p role="status">
+              {accounts ? "Draft. This notice is not yet in force." : "Draft privacy notice."}
               {accounts && !legalReady() && " Contact details are still to be confirmed."}
               {!checked && " Retention periods and international transfer safeguards are provisional until we have checked them with each provider."}
             </p>}
@@ -58,14 +64,22 @@ export default async function PrivacyPage() {
             {email && <section>
               <h2>If you contact us</h2>
               <p>We use your email address and message to answer your question and deal with any follow-up or complaint. Please leave out children’s personal details.</p>
+              <p>Our legal basis is our legitimate interest in answering you and putting things right. {checked
+                ? <>Zoho runs our inbox for us. {PRIVACY_VERIFICATION.transfers.supportInbox} We delete your messages 24 months after the last one, or sooner if you ask. We keep them for longer only while we need them for a complaint or a legal claim.{accounts && foundingDisclosed() && " Founding Family feedback has its own time limit, above."}</>
+                : "We have not yet confirmed where our inbox is kept or how long messages stay in it."}</p>
             </section>}
+            <section>
+              <h2>Who we share it with</h2>
+              <p>The companies named in this notice handle information for us, on our instructions. We don’t share it with anyone else unless the law requires it, or we need to protect someone from serious harm.{checked && email && ` We can send you a copy of the safeguards that cover information handled outside the UK. Email ${email}.`}</p>
+            </section>
             <section>
               <h2>Your right to object</h2>
               <p>You can object to any use of your information based on our legitimate interests. Tell us how it affects you so we can consider your circumstances.{email && ` Email ${email}.`}</p>
             </section>
             <section>
               <h2>Your rights.</h2>
-              <p>You can ask to see, correct or delete what we hold or restrict how we use it. You can ask for a portable copy of information you gave us when we process it automatically on the basis of consent or a contract.{accounts && foundingDisclosed() ? " Your account page lets you download your email address, any purchase details and any free-year record." : membership && " Your account page lets you download your email address and purchase details."}{syncLive() && " We cannot read or export a shared household plan, so download it from your browser. Deleting your account removes your browsers from our server’s list and signs you out. It also clears the plan and its keys from the browser you delete it in. On your other browsers, and on all of them if you schedule deletion or ask us to delete your account by email, they stay until you sign out there, stop sharing there with “Also remove the household plan from this browser” ticked, or clear this site’s data there. The shared plan stays for any other approved adults."} You can complain to the Information Commissioner&apos;s Office (ico.org.uk) if you are unhappy with how we handle it.{email && ` Email ${email}.`}</p>
+              <p>You can ask to see, correct or delete what we hold or restrict how we use it. You can ask for a portable copy of information you gave us when we process it automatically on the basis of consent or a contract.{accounts && foundingDisclosed() ? " Your account page lets you download your email address, any purchase details and any free-year record." : membership && " Your account page lets you download your email address and purchase details."}{syncLive() && " We cannot read or export a shared household plan, so download it from your browser. Deleting your account removes your browsers from our server’s list and signs you out. It also clears the plan and its keys from the browser you delete it in. On your other browsers, and on all of them if you schedule deletion or ask us to delete your account by email, they stay until you sign out there, stop sharing there with “Also remove the household plan from this browser” ticked, or clear this site’s data there. The shared plan stays for any other approved adults."}{email && ` Email ${email}.`}</p>
+              <p>If you are unhappy with how we use your information, you can complain to us.{email && ` Email ${email} and tell us what went wrong.`} We will confirm within 30 days that we have your complaint, look into it without delay and tell you what we found. You can also complain to the ICO, the UK’s data protection regulator, at <a href="https://ico.org.uk/make-a-complaint/">ico.org.uk/make-a-complaint</a>.</p>
             </section>
             <section id="children">
               <h2>For children: {course ? "the family course and the guides" : "reading the guides"}.</h2>
@@ -79,7 +93,7 @@ export default async function PrivacyPage() {
                   <li>Read aloud only uses a voice that is built into your device. If your device doesn&apos;t have one, the button is hidden.</li>
                 </>}
                 <li>{checked ? <>Like every website, the company that runs our site, {legal.hostingProvider}, sees your device&apos;s internet address when a page opens. It uses this to send you the page and to stop attacks.</> : "Your device sends its internet address so the page can reach you."}</li>
-                <li>You have the same rights over your information as adults do.{email && ` To ask us anything about it, you or an adult you trust can email ${email}.`}</li>
+                <li>You have the same rights over your information as adults do.{email && ` To ask us anything about it, you or an adult you trust can email ${email}.`} If you are unhappy with our answer, you can tell the ICO, which makes sure people’s information is looked after. Its website is ico.org.uk.</li>
                 <li>If something here worries you, stop and tell an adult you trust. You can also talk to Childline for free on 0800 1111.</li>
               </ul>
             </section>
@@ -97,7 +111,7 @@ export default async function PrivacyPage() {
 
 function HostingDetails({ checked }: { checked: boolean }) {
   if (!checked) return <p>We have not yet confirmed who handles request details, how long they are kept or whether they are handled outside the UK.</p>;
-  return <p>{legal.hostingProvider} runs the site.</p>;
+  return <p>{legal.hostingProvider} runs the site for us, so it handles these details. It keeps them for up to {PRIVACY_VERIFICATION.cloudflareRetentionDays} days, to spot misuse and attacks. {PRIVACY_VERIFICATION.transfers.cloudflare}</p>;
 }
 
 function FirstPhonePrivacy() {
@@ -136,6 +150,7 @@ function AccountPrivacy({ checked, membership, course, email }: { checked: boole
           <li>{checked ? <>Ordinary technical details {legal.hostingProvider} handles when any page is opened, such as the time of a request and the internet address it came from. It uses them to deliver the page and to stop attacks.</> : "When you open a page, we receive your internet address and the page address at the time of the request."}</li>
         </ul>
         <p>When you ask for a sign-in code, you tick a box to say you are an adult signing in to your own account. We don’t send a code without it, and we don’t keep a record of the tick.</p>
+        <p>You can use the free pages without giving us an email address. We can’t give you an account without one.</p>
       </section>
       {membership && checked && <section>
         <h2>What we get from Stripe.</h2>
@@ -150,6 +165,7 @@ function AccountPrivacy({ checked, membership, course, email }: { checked: boole
           <p>Some tools only work on something while the tab is open: a photo or QR image you choose, a web address or text you paste, or files you pick for a backup check. Your browser does the work. Nothing is saved or sent to us, and it is gone when you clear the tool or close the tab.</p>
           <p>Downloads and printouts are yours to keep private: calendar reminders, text and JSON files, image exports, household backups and receipts, carer briefs and printed sheets. Clearing the browser does not remove those copies. If you add a calendar reminder to a shared calendar, other people may see it.</p>
         </>}
+        {incidentNotice() && <p>In “Something’s happened”, you can choose to keep your dates, ticks, choices and reference numbers on your device. They are not sent to us. Your device’s own backup may include them, and anyone who can use the device may be able to see them. They are deleted when you press delete, when you sign out on that device or when someone else signs in there. They are also deleted 30 days after you finish every step, or 12 months after your last change, the next time you open your library or account on that device.</p>}
         {appOfflineEnabled() && <p>{OFFLINE_NOTICE.privacy.wording}</p>}
         {storageNotice() && <p>Safari can delete what a website keeps in the browser after seven days of using Safari without using that site, so a plan saved in Safari can disappear if you don’t open KeepWise for a while. If you download a backup, you can restore it.</p>}
       </section>
@@ -203,12 +219,16 @@ function AccountPrivacy({ checked, membership, course, email }: { checked: boole
       <section>
         <h2>Who else handles it for us.</h2>
         <HostingDetails checked={checked} />
-        {checked ? <p>{membership && "Stripe (payments). "}{legal.dataProvider} (holds your account{syncLive() && ", the locked household plan and the sharing details above"} and sends the sign-in email, through {legal.emailSender}). Processing outside the UK and safeguards for accounts: {PRIVACY_VERIFICATION.transfers.databaseAndSignIn}. Email: {PRIVACY_VERIFICATION.transfers.emailSender}.{membership && ` Payments: ${PRIVACY_VERIFICATION.transfers.stripe}.`}{email && ` Email ${email} for details or a copy.`}</p> :
+        {checked ? <ul>
+          <li>{legal.dataProvider} holds your account{syncLive() && ", the locked household plan and the sharing details above"} and makes your sign-in codes. {PRIVACY_VERIFICATION.transfers.databaseAndSignIn} After your account is deleted, copies in its backups and logs go within {PRIVACY_VERIFICATION.databaseRetentionDays} days.</li>
+          <li>{legal.emailSender} sends our emails. It keeps each email, and a record of whether it arrived, for up to {PRIVACY_VERIFICATION.emailSenderRetentionDays} days. {PRIVACY_VERIFICATION.transfers.emailSender}</li>
+          {membership && <li>Stripe takes payments. {PRIVACY_VERIFICATION.transfers.stripe}</li>}
+        </ul> :
           <p>Provisional until checked: We are checking which companies handle your information{syncLive() && ", including the locked household plan and the sharing details above"}, where they process it and what safeguards apply.</p>}
       </section>
       <section>
         <h2>How long we keep it.</h2>
-        {approved("CLM-1001") && <p>When we delete your account, we also remove Plus interest requests, quiz responses and enquiries matching your account email address. If you schedule deletion, we keep your request until you cancel it or we delete your account after your membership ends and billing is settled.</p>}
+        {membership && approved("CLM-1001") && <p>When we delete your account, we also remove Plus interest requests, quiz responses and enquiries matching your account email address. If you schedule deletion, we keep your request until you cancel it or we delete your account after your membership ends and billing is settled.</p>}
         <p>{!checked && "Provisional until checked: "}Your account: until you ask us to delete it, which you can do at any time. We plan to also delete accounts automatically, but never while a membership, your own or your household&apos;s, covers you: 24 months after your membership ends or after your last sign-in, whichever is later, or, for an account with no membership of its own, 24 months after it was made or last signed in to, whichever is later. If a household membership covered you and that cover ends (for example you leave, are removed, or it is refunded or ends), we keep the date it ended and wait at least 24 months from then too. {retentionRunning() ? "This runs automatically once a month." : "That is not running yet, and we will update this notice when it is."}{syncLive() && " What we keep when you share your household plan, and when it is deleted, is set out above."}
           {/* The policy covers our Cloudflare deployment. A change of host needs a fresh review. */}
           {membership && (legal.hostingProvider === VERIFIED_HOST

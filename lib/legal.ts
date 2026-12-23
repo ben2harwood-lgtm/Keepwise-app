@@ -9,7 +9,7 @@ import { hasSubscription } from "./billing/membership-account";
 import { checkoutOpenNow, liveCheckoutAllowed } from "./checkout";
 import { getDb } from "./db";
 import { senderSettings } from "./notices/provider";
-import { PRIVACY_VERIFICATION, VERIFIED_HOST, verificationComplete } from "./privacy-verification";
+import { PRIVACY_VERIFICATION, VERIFIED_HOST, verificationComplete, type NoticeScope } from "./privacy-verification";
 import { syncLive as sharingLive, syncDisclosed } from "./sync/switch";
 
 const detail = (value: string | undefined) => value?.trim() || "to be confirmed";
@@ -93,15 +93,16 @@ export async function noticeDetails() {
 
 /**
  * The privacy notice's retention periods and transfer safeguards stay provisional, and the notice stays a draft,
- * until every provider check is recorded in lib/privacy-verification.ts (a reviewed PR; there is no setting).
+ * until every provider check it needs is recorded in lib/privacy-verification.ts (a reviewed PR; there is no setting).
+ * Without a scope, every check is needed.
  */
-export function privacyChecked(): boolean {
-  return legal.hostingProvider === VERIFIED_HOST && verificationComplete(PRIVACY_VERIFICATION);
+export function privacyChecked(scope?: NoticeScope): boolean {
+  return legal.hostingProvider === VERIFIED_HOST && verificationComplete(PRIVACY_VERIFICATION, scope);
 }
 
-/** The privacy notice leaves Draft only with seller details, the ICO registration and every provider check recorded. */
-export function privacyNoticeReady(): boolean {
-  return legalReady() && legal.icoNumber !== "to be confirmed" && privacyChecked();
+/** The privacy notice leaves Draft only with seller details, the ICO registration and every provider check it needs recorded. */
+export function privacyNoticeReady(scope?: NoticeScope): boolean {
+  return legalReady() && legal.icoNumber !== "to be confirmed" && privacyChecked(scope);
 }
 
 function companyReady(): boolean {

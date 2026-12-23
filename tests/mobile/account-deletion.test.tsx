@@ -90,7 +90,7 @@ it("explains the tax policy on both deletion views and in the draft notice for a
   const signedOut = renderToStaticMarkup(await Delete({}));
   session.mockResolvedValue({ status: "authenticated", user: { id: "fixture", hasPaidPurchase: true } });
   const privacy = renderToStaticMarkup(await Privacy());
-  expect(privacy).toContain("Draft. These terms are not yet in force.");
+  expect(privacy).toContain("Draft. This notice is not yet in force.");
   expect(privacy).not.toContain("checking how long payment records are kept");
   for (const html of [signedOut, renderToStaticMarkup(await Delete({})), privacy]) {
     expect(html).toContain(PAYMENT_RETENTION);

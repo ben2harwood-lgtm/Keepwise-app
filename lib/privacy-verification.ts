@@ -1,7 +1,7 @@
 /**
  * The privacy notice's provider checks, recorded in the repository so that a reviewed PR is the only way to
- * take the notice out of draft. Fill the evidence, period and public transfer wording in one PR, after Ben has
- * checked the live settings. tests/privacy-verification.test.ts refuses a part-filled record.
+ * take the notice out of draft. Fill the evidence, period and public transfer wording for a part in one PR, after Ben has
+ * checked the live settings. tests/privacy-verification.test.ts refuses a part-filled part.
  */
 export type PrivacyVerification = {
   /** ISO date the checks were done, and who did them. */
@@ -9,12 +9,20 @@ export type PrivacyVerification = {
   checkedBy: string | null;
   /** Live Cloudflare dashboard: Workers Logs, Logpush and other log exports are off for the site. */
   cloudflareLogsOff: string | null;
+  /** Live Cloudflare dashboard and a real page: no analytics script is added, and no bot or security cookie is set. */
+  cloudflareExtrasOff: string | null;
   /** Cloudflare's terms on how long it keeps request data, matching the notice's retention line. */
   cloudflareRetentionTerms: string | null;
   /** Maximum request-data retention in days, checked against the terms above. */
   cloudflareRetentionDays: number | null;
-  /** Public wording for each provider: destinations and safeguards, or UK only. No private evidence here. */
-  transfers: { cloudflare: string | null; stripe: string | null; databaseAndSignIn: string | null; emailSender: string | null };
+  /** How support messages are deleted from the inbox 24 months after the last one: who does it and how often. */
+  supportEmailRetention: string | null;
+  /** Longest the email sender keeps a sent email and its delivery record, in days. */
+  emailSenderRetentionDays: number | null;
+  /** Longest a deleted account can stay in the database provider's backups and logs, in days, on the plan we use. */
+  databaseRetentionDays: number | null;
+  /** Public wording for each provider, as whole sentences: destinations and safeguards, or UK only. No private evidence here. */
+  transfers: { cloudflare: string | null; supportInbox: string | null; stripe: string | null; databaseAndSignIn: string | null; emailSender: string | null };
   /** How accounts are removed 24 months after a membership ends (the scheduled job), and payment records after six years. */
   accountRetention: string | null;
   paymentRecordRetention: string | null;
@@ -24,29 +32,55 @@ export const PRIVACY_VERIFICATION: PrivacyVerification = {
   checkedOn: null,
   checkedBy: null,
   cloudflareLogsOff: null,
+  cloudflareExtrasOff: null,
   cloudflareRetentionTerms: null,
   cloudflareRetentionDays: null,
-  transfers: { cloudflare: null, stripe: null, databaseAndSignIn: null, emailSender: null },
+  supportEmailRetention: null,
+  emailSenderRetentionDays: null,
+  databaseRetentionDays: null,
+  transfers: { cloudflare: null, supportInbox: null, stripe: null, databaseAndSignIn: null, emailSender: null },
   accountRetention: null,
   paymentRecordRetention: null,
 };
 
-const filled = (value: unknown) => typeof value === "string" && value.trim().length > 0;
-/** Every provider the notice names. Listed here, not read from the record, so a missing key fails. */
-export const TRANSFER_PROVIDERS = ["cloudflare", "stripe", "databaseAndSignIn", "emailSender"] as const;
-const fields = (record: PrivacyVerification): unknown[] => [record.checkedOn, record.checkedBy, record.cloudflareLogsOff,
-  record.cloudflareRetentionTerms, ...TRANSFER_PROVIDERS.map(key => (record.transfers as Record<string, unknown> | undefined)?.[key]),
-  record.accountRetention, record.paymentRecordRetention];
+/**
+ * What a release's notice describes, so the checks it needs. The free site has no accounts or payments, and sign-in can
+ * open before anything is sold, so neither waits for a check on a provider its notice never names. Each part is filled
+ * whole or left empty, and a later part needs the ones before it. Asking without a scope asks for everything.
+ */
+export type NoticeScope = "site" | "accounts" | "payments";
+const SCOPES: readonly NoticeScope[] = ["site", "accounts", "payments"];
+export const SCOPE_FIELDS = {
+  site: ["checkedOn", "checkedBy", "cloudflareLogsOff", "cloudflareExtrasOff", "cloudflareRetentionTerms", "cloudflareRetentionDays",
+    "supportEmailRetention", "transfers.cloudflare", "transfers.supportInbox"],
+  accounts: ["transfers.databaseAndSignIn", "transfers.emailSender", "emailSenderRetentionDays", "databaseRetentionDays", "accountRetention"],
+  payments: ["transfers.stripe", "paymentRecordRetention"],
+} as const satisfies Record<NoticeScope, readonly string[]>;
 
 // These checks only cover Cloudflare. A new host needs its own reviewed evidence.
 export const VERIFIED_HOST = "Cloudflare";
 
-/** Every check recorded. */
-export function verificationComplete(record: PrivacyVerification = PRIVACY_VERIFICATION): boolean {
-  return Number.isSafeInteger(record.cloudflareRetentionDays) && (record.cloudflareRetentionDays ?? -1) >= 0
-    && fields(record).every(filled) && /^\d{4}-\d{2}-\d{2}$/.test(record.checkedOn ?? "");
+function read(record: PrivacyVerification, field: string): unknown {
+  const [name, provider] = field.split(".");
+  const value = (record as unknown as Record<string, unknown>)[name];
+  return provider ? (value as Record<string, unknown> | undefined)?.[provider] : value;
 }
-/** Nothing recorded yet, or everything: a part-filled record is a mistake. */
+const blank = (value: unknown) => value == null || (typeof value === "string" && !value.trim());
+function valid(record: PrivacyVerification, field: string): boolean {
+  const value = read(record, field);
+  if (field.endsWith("Days")) return Number.isSafeInteger(value) && (value as number) >= 0;
+  if (field === "checkedOn") return typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value);
+  return typeof value === "string" && !blank(value);
+}
+const partComplete = (record: PrivacyVerification, part: NoticeScope) => SCOPE_FIELDS[part].every(field => valid(record, field));
+const partEmpty = (record: PrivacyVerification, part: NoticeScope) => SCOPE_FIELDS[part].every(field => blank(read(record, field)));
+
+/** Every check this notice needs is recorded. */
+export function verificationComplete(record: PrivacyVerification = PRIVACY_VERIFICATION, scope: NoticeScope = "payments"): boolean {
+  return SCOPES.slice(0, SCOPES.indexOf(scope) + 1).every(part => partComplete(record, part));
+}
+/** Each part is empty or whole, and none is filled before the part it builds on: anything else is a mistake. */
 export function verificationConsistent(record: PrivacyVerification = PRIVACY_VERIFICATION): boolean {
-  return (record.cloudflareRetentionDays === null && fields(record).every(value => !filled(value))) || verificationComplete(record);
+  const done = SCOPES.map(part => partComplete(record, part));
+  return SCOPES.every((part, i) => (done[i] || partEmpty(record, part)) && (i === 0 || !done[i] || done[i - 1]));
 }

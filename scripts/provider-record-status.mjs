@@ -5,7 +5,10 @@ import { PRIVACY_VERIFICATION, verificationComplete, verificationConsistent } fr
 const guide = readFileSync(new URL("../docs/launch/PROVIDER_RECORD.md", import.meta.url), "utf8");
 
 export function providerRecordStatus(record) {
-  const lines = [`Record ${verificationComplete(record) ? "complete" : "incomplete"} (all-or-nothing)`];
+  const lines = [`Record ${verificationComplete(record) ? "complete" : "incomplete"} (each part whole or empty)`];
+  for (const [scope, name] of [["site", "Free site"], ["accounts", "Sign-in"], ["payments", "Payments"]]) {
+    lines.push(`${name}: ${verificationComplete(record, scope) ? "ready" : "not ready"}`);
+  }
   for (const [, key, meaning, source] of guide.matchAll(/^\| `([^`]+)` \| ([^|]+) \| ([^|]+) \|$/gm)) {
     const [field, provider] = key.split(".");
     const value = provider ? record.transfers?.[provider] : record[field];

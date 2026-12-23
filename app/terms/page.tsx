@@ -7,6 +7,7 @@ import { SiteFooter } from "../../components/SiteFooter";
 import { brand } from "../../lib/brand";
 import { legal, legalReady, libraryRequirements, noticeDetails, paymentMethod, sharingOn, supplyLimits, syncLive } from "../../lib/legal";
 import { CANCEL_NOTICE, firstRenewalDate, MINIMUM_COMMITMENT, PRICE_CHANGES, SUBSCRIPTION_BILLING_READY } from "../../lib/checkout";
+import { foundingDisclosed, foundingTerms } from "../../lib/billing/founding";
 import { GIFT_REFUNDS, GIFT_TERMS } from "../../lib/billing/gift";
 import { MONTHLY_REMINDERS, YEARLY_REMINDERS } from "../../lib/notices/schedule";
 import { membershipStart, planPrices, MONTHLY_BILLING } from "../../lib/offer";
@@ -44,7 +45,7 @@ export default async function TermsPage() {
                 ? <p>{brand.name} is provided by {seller}</p>
                 : <p>{identity && `${brand.name} is provided by ${identity}.`}{email && ` Contact: ${email}.`}</p>}
             </section>}
-            {membership ? <MembershipTerms identity={identity} email={email} /> : <FreeTerms accounts={accounts} membershipProposed={membershipProposed} />}
+            {membership ? <MembershipTerms identity={identity} email={email} /> : <FreeTerms accounts={accounts} membershipProposed={membershipProposed} email={email} />}
           </div>
         </section>
       </main>
@@ -53,7 +54,7 @@ export default async function TermsPage() {
   );
 }
 
-function FreeTerms({ accounts, membershipProposed }: { accounts: boolean; membershipProposed: boolean }) {
+function FreeTerms({ accounts, membershipProposed, email }: { accounts: boolean; membershipProposed: boolean; email: string | null }) {
   return (
     <>
       <section>
@@ -78,13 +79,41 @@ function FreeTerms({ accounts, membershipProposed }: { accounts: boolean; member
         <h2>Cancelling and refunds</h2>
         <p>Membership is not on sale yet, so there is nothing to cancel or refund. The cancellation and refund terms will be on this page before membership can be bought.</p>
       </section>}
+      {accounts && foundingDisclosed() && <section id="founding-families">
+        <h2>If you join as a Founding Family</h2>
+        <ul>{foundingTerms(sharingOn()).map(line => <li key={line}>{line}</li>)}</ul>
+      </section>}
+      {accounts && <section>
+        <h2>Closing your account</h2>
+        <p>You can delete your account at any time from your account page. We may close an account that is used to attack the site or harm anyone.</p>
+      </section>}
+      <section>
+        <h2>What {brand.name} is not</h2>
+        <NotAdvice />
+      </section>
       <section>
         <h2>If you need help now</h2>
         <p>We cannot respond to emergencies. If a child is in immediate danger, call 999. For other urgent worries, see <Link href="/emergency">where to get help</Link>.</p>
       </section>
+      <section>
+        <h2>Complaints</h2>
+        <Complaints email={email} />
+        <p>{NO_LIMIT}</p>
+      </section>
+      <section>
+        <h2>Changes and your legal rights</h2>
+        <p>If we change these terms, we will update this page before the change happens.</p>
+        <LegalRights />
+      </section>
     </>
   );
 }
+
+// The free and membership terms share these.
+const NO_LIMIT = "Nothing in these terms limits our responsibility where the law does not allow it, such as for fraud or for death or personal injury caused by our negligence.";
+const NotAdvice = () => <p>It is not monitoring software, not emergency help, not legal, medical or safeguarding advice, and not a guarantee about any child, phone or app. Phones and apps change. Each instruction shows the date it was last checked and links to the maker&apos;s own page; where the two differ, follow the maker&apos;s page.</p>;
+const Complaints = ({ email }: { email: string | null }) => <p>If something is wrong, {email ? `email ${email}` : "contact us"} and tell us what happened. We will look into it and reply.</p>;
+const LegalRights = () => <p>Nothing in these terms takes away rights you have under UK consumer law. These terms are governed by the law of England and Wales.</p>;
 
 function DeviceTerms() {
   return <p>You can choose to keep your first-phone answers for later. Your answers, plan and progress are held in your browser on the device you used, not on our servers{syncLive() ? ", unless you choose to share your household plan with other adults in your household: then it is locked on your device and shared through our servers, as our privacy notice explains, and later changes to the household map are sent automatically while sharing is on" : ""}. {syncLive() ? "Otherwise they" : "They"} do not move to your other devices and we cannot recover them. If you clear your browser&apos;s data they are gone, so print or download your plan if you want to keep it.</p>;
@@ -130,7 +159,7 @@ function MembershipTerms({ identity, email }: { identity: string; email: string 
       </section>
       <section>
         <h2>9. What {brand.name} is not.</h2>
-        <p>It is not monitoring software, not emergency help, not legal, medical or safeguarding advice, and not a guarantee about any child, phone or app. Phones and apps change. Each instruction shows the date it was last checked and links to the maker&apos;s own page; where the two differ, follow the maker&apos;s page.</p>
+        <NotAdvice />
       </section>
       <section>
         <h2>10. If something is happening now.</h2>
@@ -146,15 +175,15 @@ function MembershipTerms({ identity, email }: { identity: string; email: string 
       </section>
       <section id="consumer-rights">
         <h2>13. Our responsibility to you.</h2>
-        <p>We are responsible for our own content, including our instructions. If the service is not as described, or our content is wrong or does not work properly, tell us and we will put it right. If we cannot, or it would take too long or cause you real inconvenience, you can have some or all of your money back, as UK consumer law provides. We are not responsible for changes a phone, app or game maker makes after the date we last checked a step, or for losses we could not have foreseen. Nothing in these terms limits our responsibility where the law does not allow it, such as for fraud or for death or personal injury caused by our negligence.</p>
+        <p>We are responsible for our own content, including our instructions. If the service is not as described, or our content is wrong or does not work properly, tell us and we will put it right. If we cannot, or it would take too long or cause you real inconvenience, you can have some or all of your money back, as UK consumer law provides. We are not responsible for changes a phone, app or game maker makes after the date we last checked a step, or for losses we could not have foreseen. {NO_LIMIT}</p>
       </section>
       <section>
         <h2>14. Complaints.</h2>
-        <p>If something is wrong, {email ? `email ${email}` : "contact us"} and tell us what happened. We will look into it and reply.</p>
+        <Complaints email={email} />
       </section>
       <section>
         <h2>15. Your legal rights.</h2>
-        <p>Nothing in these terms takes away rights you have under UK consumer law. These terms are governed by the law of England and Wales.</p>
+        <LegalRights />
       </section>
       <aside aria-label="Billing dates">
         <h3>Billing dates at a glance</h3>

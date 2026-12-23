@@ -1,19 +1,38 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { PRIVACY_VERIFICATION, verificationComplete, verificationConsistent, type PrivacyVerification } from "../lib/privacy-verification";
+import { PRIVACY_VERIFICATION, SCOPE_FIELDS, verificationComplete, verificationConsistent, type PrivacyVerification } from "../lib/privacy-verification";
 import { privacyChecked } from "../lib/legal";
 import { providerRecordStatus } from "../scripts/provider-record-status.mjs";
 
 const full: PrivacyVerification = {
-  checkedOn: "2027-01-10", checkedBy: "Ben", cloudflareLogsOff: "dashboard screenshot", cloudflareRetentionTerms: "DPA link", cloudflareRetentionDays: 14,
-  transfers: { cloudflare: "DPF UK Extension", stripe: "DPF UK Extension", databaseAndSignIn: "UK Addendum", emailSender: "UK Addendum" },
+  checkedOn: "2027-01-10", checkedBy: "Ben", cloudflareLogsOff: "dashboard screenshot", cloudflareExtrasOff: "page checked", cloudflareRetentionTerms: "DPA link", cloudflareRetentionDays: 14,
+  supportEmailRetention: "monthly clear-out", emailSenderRetentionDays: 30, databaseRetentionDays: 7,
+  transfers: { cloudflare: "DPF UK Extension", supportInbox: "UK Addendum", stripe: "DPF UK Extension", databaseAndSignIn: "UK Addendum", emailSender: "UK Addendum" },
   accountRetention: "monthly job", paymentRecordRetention: "yearly purge",
 };
 
 describe("privacy verification record", () => {
-  it("is either empty or complete, never part-filled", () => {
+  it("never has a part-filled part", () => {
     expect(verificationConsistent()).toBe(true);
+  });
+  it("asks each notice only for the providers it names, and builds up from the free site", () => {
+    const empty = { ...PRIVACY_VERIFICATION };
+    const site: PrivacyVerification = { ...full, transfers: { ...full.transfers, databaseAndSignIn: null, emailSender: null, stripe: null },
+      emailSenderRetentionDays: null, databaseRetentionDays: null, accountRetention: null, paymentRecordRetention: null };
+    const accounts: PrivacyVerification = { ...full, transfers: { ...full.transfers, stripe: null }, paymentRecordRetention: null };
+    const state = (record: PrivacyVerification) => (["site", "accounts", "payments"] as const).map(scope => verificationComplete(record, scope));
+    expect(state(empty)).toEqual([false, false, false]);
+    expect(state(site)).toEqual([true, false, false]);
+    expect(state(accounts)).toEqual([true, true, false]);
+    expect(state(full)).toEqual([true, true, true]);
+    for (const record of [empty, site, accounts, full]) expect(verificationConsistent(record)).toBe(true);
+    // Without a scope every check counts, and sign-in checks can't stand without the free site's.
+    expect(verificationComplete(accounts)).toBe(false);
+    const noSite = { ...accounts, checkedOn: null, checkedBy: null, cloudflareLogsOff: null, cloudflareExtrasOff: null, cloudflareRetentionTerms: null,
+      cloudflareRetentionDays: null, supportEmailRetention: null, transfers: { ...accounts.transfers, cloudflare: null, supportInbox: null } };
+    expect(verificationConsistent(noSite)).toBe(false);
+    expect(verificationComplete(noSite, "accounts")).toBe(false);
   });
   it("keeps the notice in draft until every check is recorded, with a real date", () => {
     expect(verificationComplete(full)).toBe(true);
@@ -23,7 +42,7 @@ describe("privacy verification record", () => {
     expect(verificationComplete({ ...full, checkedOn: "soon" })).toBe(false);
     expect(verificationComplete({ ...full, transfers: { ...full.transfers, stripe: " " } })).toBe(false);
     expect(verificationConsistent({ ...full, accountRetention: null })).toBe(false);
-    for (const key of ["cloudflare", "stripe", "databaseAndSignIn", "emailSender"] as const) {
+    for (const key of ["cloudflare", "supportInbox", "stripe", "databaseAndSignIn", "emailSender"] as const) {
       const transfers: Record<string, string | null> = { ...full.transfers }; delete transfers[key];
       const missing = { ...full, transfers } as unknown as PrivacyVerification;
       expect(verificationComplete(missing)).toBe(false); expect(verificationConsistent(missing)).toBe(false);
@@ -44,8 +63,9 @@ describe("provider record checklist", () => {
     const guide = readFileSync("docs/launch/PROVIDER_RECORD.md", "utf8");
     const rows = guide.split("\n").filter(line => line.startsWith("| `"));
     expect(rows.map(row => row.split("`")[1]).sort()).toEqual(keys);
+    expect(Object.values(SCOPE_FIELDS).flat().sort()).toEqual(keys);
     for (const row of rows) expect(row).toMatch(/^\| `[^`]+` \| [^|]+ \| [^|]+ \|$/);
-    expect(guide).toContain("all-or-nothing");
+    expect(guide).toContain("whole or empty");
   });
 
   it("reports the current blanks by name without printing recorded values", () => {
@@ -54,7 +74,7 @@ describe("provider record checklist", () => {
     expect(statuses.map(line => line.split(" — ")[0]).sort()).toEqual(
       keys.map(key => `${fields[key] === null ? "blank" : "present"} ${key}`).sort(),
     );
-    expect(output).toContain("all-or-nothing");
+    expect(output).toContain("Free site:");
     expect(output).toContain(verificationComplete() ? "Record complete" : "Record incomplete");
   });
 

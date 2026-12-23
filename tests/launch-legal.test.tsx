@@ -20,8 +20,9 @@ vi.mock("../lib/privacy-verification", async (original) => {
   const actual = await original<typeof import("../lib/privacy-verification")>();
   const full = {
     ...actual.PRIVACY_VERIFICATION, checkedOn: "2026-12-12", checkedBy: "fixture",
-    cloudflareLogsOff: "dashboard", cloudflareRetentionTerms: "private evidence", cloudflareRetentionDays: 14,
-    transfers: { cloudflare: "United States under the UK Extension to the EU-US Data Privacy Framework",
+    cloudflareLogsOff: "dashboard", cloudflareExtrasOff: "private evidence", cloudflareRetentionTerms: "private evidence", cloudflareRetentionDays: 14,
+    supportEmailRetention: "private evidence", emailSenderRetentionDays: 30, databaseRetentionDays: 7,
+    transfers: { cloudflare: "United States under the UK Extension to the EU-US Data Privacy Framework.", supportInbox: "UK Addendum for the inbox.",
       stripe: "UK Addendum", databaseAndSignIn: "UK Addendum", emailSender: "UK Addendum for the mail provider" },
     accountRetention: "monthly job", paymentRecordRetention: "yearly purge",
   };
@@ -102,13 +103,14 @@ describe("legal notices by release", () => {
     expect({ terms: paragraphs(terms), privacy: paragraphs(privacy) }).toMatchSnapshot();
   });
 
-  it("omits withdrawn R0 hosting claims and discloses support handling and qualified rights", async () => {
+  it("states only checked R0 hosting facts and discloses support handling and qualified rights", async () => {
     fixture();
     vi.stubEnv("KEEPWISE_RELEASE", "r0");
     const { privacy } = await notices();
-    expect(privacy).not.toContain("14 days");
+    // UK GDPR article 13 asks for the period and the safeguards, so a checked notice states both.
+    expect(privacy).toContain("up to 14 days");
+    expect(privacy).toContain("United States under the UK Extension");
     expect(privacy).not.toMatch(/request logs|log exports/i);
-    expect(privacy).not.toContain("United States under the UK Extension");
     expect(privacy).not.toContain("private evidence");
     const support = privacy.split("If you contact us")[1].split("</section>")[0];
     expect(support).toContain("We use your email address and message to answer your question and deal with any follow-up or complaint. Please leave out children’s personal details.");
@@ -323,7 +325,7 @@ describe("launch legal settings and copy", () => {
       for (const path of ["../app/terms/page", "../app/privacy/page"]) {
         const Page = (await import(path)).default;
         const html = renderToStaticMarkup(await Page());
-        expect(html).toContain("Draft. These terms are not yet in force.");
+        expect(html).toContain("not yet in force.");
         expect(html).toContain("to be confirmed");
       }
     }
@@ -384,7 +386,7 @@ describe("launch legal settings and copy", () => {
     ]) {
       const Page = (await import(path)).default;
       const html = renderToStaticMarkup(await Page());
-      expect(html).not.toContain("Draft. These terms are not yet in force.");
+      expect(html).not.toContain("not yet in force.");
       expect(text(html)).toContain(companyDisclosure);
       let expected = draft.split(start)[1].split(end)[0]
         .replace(/\[TO CONFIRM AT BUILD:.*?\]/s, "").replace(/ \[Confirm.*?\]/gs, "")
@@ -396,7 +398,8 @@ describe("launch legal settings and copy", () => {
         "[EMAIL]": "support@fixture.example", "[ICO NUMBER]": "FIXTURE-ICO", "[VAT LINE]": "Fixture VAT wording",
         "[HOSTING PROVIDER]": "Cloudflare", "[DATABASE AND SIGN-IN PROVIDER]": "Fixture Data",
         "[ACCOUNT TRANSFER]": "UK Addendum", "[EMAIL TRANSFER]": "UK Addendum for the mail provider", "[PAYMENT TRANSFER]": "UK Addendum",
-        "[EMAIL SENDER]": "Fixture Mail", "£99": gbpPence(expectedPence("family-year")), "£11": gbpPence(expectedPence("family-month")), "£199": gbpPence(expectedPence("plus-year")),
+        "[EMAIL SENDER]": "Fixture Mail", "[HOSTING DAYS]": "14", "[EMAIL DAYS]": "30", "[DATABASE DAYS]": "7", "[INBOX TRANSFER]": "UK Addendum for the inbox.",
+        "[HOSTING TRANSFER]": "United States under the UK Extension to the EU-US Data Privacy Framework.", "£99": gbpPence(expectedPence("family-year")), "£11": gbpPence(expectedPence("family-month")), "£199": gbpPence(expectedPence("plus-year")),
       })) expected = expected.split(key).join(value);
       expect(text(html)).toContain(expected.replace(/\s+/g, " ").trim());
     }
@@ -433,7 +436,7 @@ describe("launch legal settings and copy", () => {
     fixture(); verified.value = false;
     const Page = (await import("../app/privacy/page")).default;
     const html = text(renderToStaticMarkup(await Page()));
-    expect(html).toContain("Draft. These terms are not yet in force.");
+    expect(html).toContain("Draft. This notice is not yet in force.");
     expect(html).toContain("provisional until we have checked them with each provider");
     expect(html.match(/Provisional until checked:/g)).toHaveLength(2);
     verified.value = true; vi.resetModules();
@@ -444,7 +447,7 @@ describe("launch legal settings and copy", () => {
   it("keeps the privacy notice in draft while the ICO number alone is missing", async () => {
     fixture(); verified.value = true; vi.stubEnv("NEXT_PUBLIC_ICO_NUMBER", "");
     const html = text(renderToStaticMarkup(await (await import("../app/privacy/page")).default()));
-    expect(html).toContain("Draft. These terms are not yet in force."); expect(html).not.toMatch(/[Pp]rovisional/);
+    expect(html).toContain("Draft. This notice is not yet in force."); expect(html).not.toMatch(/[Pp]rovisional/);
   });
 
   async function checkout() {
@@ -520,4 +523,16 @@ it("holds the two deletion disclosures pending approval and renders the register
   onTestFinished(() => vi.doUnmock("../lib/trust/claims-slim.generated.json"));
   const approved = text((await notices()).privacy);
   for (const c of copy) expect(approved).toContain(c.wording);
+});
+
+describe("what the notice says about complaints and messages", () => {
+  it.each(["r0", "r1"])("tells people they can complain to us and to the ICO on %s", async release => {
+    fixture();
+    vi.stubEnv("KEEPWISE_RELEASE", release);
+    const { privacy } = await notices();
+    expect(privacy).toContain("you can complain to us");
+    expect(privacy).toContain("within 30 days");
+    expect(privacy).toContain("https://ico.org.uk/make-a-complaint/");
+    expect(privacy).toContain("Zoho runs our inbox for us. UK Addendum for the inbox.");
+  });
 });

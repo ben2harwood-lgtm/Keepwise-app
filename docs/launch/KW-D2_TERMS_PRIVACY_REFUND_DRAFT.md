@@ -163,6 +163,8 @@ ICO registration in the company's name: [ICO NUMBER].
 
 When you ask for a sign-in code, you tick a box to say you are an adult signing in to your own account. We don’t send a code without it, and we don’t keep a record of the tick.
 
+You can use the free pages without giving us an email address. We can’t give you an account without one.
+
 **What we get from Stripe.** When a payment is made or refunded, Stripe tells us the amount, the date and its reference. When your membership changes, for example when renewal is switched off or the membership ends, Stripe tells us the new status and the dates.
 
 **What stays on your device.** Your browser makes your first-phone plan from your answers. We do not receive your answers or plan.
@@ -197,9 +199,11 @@ without storing who you are.]
 
 **Why we hold it and the legal basis.** We use your details to run your account and keep the site secure (legitimate interests). We use your account details to provide your membership under our contract with you. We keep payment records to track charges and refunds. We use email records to check reported delivery and work out cancellation deadlines. We send no marketing emails.
 
-**Who else handles it for us.** [HOSTING PROVIDER] runs the site.
+**Who else handles it for us.** [HOSTING PROVIDER] runs the site for us, so it handles these details. It keeps them for up to [HOSTING DAYS] days, to spot misuse and attacks. [HOSTING TRANSFER]
 
-Stripe (payments). [DATABASE AND SIGN-IN PROVIDER] (holds your account and sends the sign-in email, through [EMAIL SENDER]). Processing outside the UK and safeguards for accounts: [ACCOUNT TRANSFER]. Email: [EMAIL TRANSFER]. Payments: [PAYMENT TRANSFER]. Email [EMAIL] for details or a copy. [Confirm each provider's name and location once Ben has chosen them.]
+- [DATABASE AND SIGN-IN PROVIDER] holds your account and makes your sign-in codes. [ACCOUNT TRANSFER] After your account is deleted, copies in its backups and logs go within [DATABASE DAYS] days.
+- [EMAIL SENDER] sends our emails. It keeps each email, and a record of whether it arrived, for up to [EMAIL DAYS] days. [EMAIL TRANSFER]
+- Stripe takes payments. [PAYMENT TRANSFER]
 
 **How long we keep it.** When we delete your account, we also remove Plus interest requests, quiz responses and enquiries matching your account email address. If you schedule deletion, we keep your request until you cancel it or we delete your account after your membership ends and billing is settled. Your account: until you ask us to delete it, which you can do at any time. We plan to also delete
 accounts automatically, but never while a membership, your own or your household's, covers you: 24 months after your membership ends or after your last sign-in, whichever is later, or, for an account with no membership of its own, 24 months after it was made or last signed in to, whichever is later. If a household membership covered you and that cover ends (for example you leave, are removed, or it is refunded or ends), we keep the date it ended and wait at least 24 months from then too. That is not running yet, and we will update this notice when it
@@ -209,11 +213,16 @@ is.
 
 **If you contact us** We use your email address and message to answer your question and deal with any follow-up or complaint. Please leave out children’s personal details.
 
+Our legal basis is our legitimate interest in answering you and putting things right. Zoho runs our inbox for us. [INBOX TRANSFER] We delete your messages 24 months after the last one, or sooner if you ask. We keep them for longer only while we need them for a complaint or a legal claim.
+
+**Who we share it with** The companies named in this notice handle information for us, on our instructions. We don’t share it with anyone else unless the law requires it, or we need to protect someone from serious harm. We can send you a copy of the safeguards that cover information handled outside the UK. Email [EMAIL].
+
 **Your right to object** You can object to any use of your information based on our legitimate interests. Tell us how it affects you so we can consider your circumstances. Email [EMAIL].
 
 **Your rights.** You can ask to see, correct or delete what we hold or restrict how we use it. You can ask for a portable copy of information you gave us when we process it automatically on the basis of consent or a contract. Your account page
-lets you download your email address and purchase details. You can complain to the Information Commissioner's Office
-(ico.org.uk) if you are unhappy with how we handle it. Email [EMAIL].
+lets you download your email address and purchase details. Email [EMAIL].
+
+If you are unhappy with how we use your information, you can complain to us. Email [EMAIL] and tell us what went wrong. We will confirm within 30 days that we have your complaint, look into it without delay and tell you what we found. You can also complain to the ICO, the UK’s data protection regulator, at ico.org.uk/make-a-complaint .
 
 **For children: the family course and the guides.** Accounts and memberships are for adults. You can use the family
 course and the guides without an account. This part is written for you.
@@ -223,7 +232,7 @@ course and the guides without an account. This part is written for you.
 - You can leave the certificate blank. If you type names, they stay on this page. We don't keep them or send them anywhere. Anyone with access to the PDF or printer may see them.
 - Read aloud only uses a voice that is built into your device. If your device doesn't have one, the button is hidden.
 - Like every website, the company that runs our site, [HOSTING PROVIDER], sees your device's internet address when a page opens. It uses this to send you the page and to stop attacks.
-- You have the same rights over your information as adults do. To ask us anything about it, you or an adult you trust can email [EMAIL].
+- You have the same rights over your information as adults do. To ask us anything about it, you or an adult you trust can email [EMAIL]. If you are unhappy with our answer, you can tell the ICO, which makes sure people’s information is looked after. Its website is ico.org.uk.
 - If something here worries you, stop and tell an adult you trust. You can also talk to Childline for free on 0800 1111.
 
 **Changes to this notice.** If we change what we hold or why, we will update this page before the change happens. If we
