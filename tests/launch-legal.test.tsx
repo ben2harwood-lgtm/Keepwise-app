@@ -220,7 +220,8 @@ describe("legal notices by release", () => {
       const { terms } = await notices();
       expect(terms).toContain("Checkout is closed");
       expect(terms.includes("there is nothing to cancel or refund")).toBe(!ready);
-      expect(terms.match(/id="cancelling"/g)?.length ?? 0).toBe(ready ? 0 : 1);
+      // One anchor either way: the "Checkout is closed" line carries it (gift email), so price pages can link here.
+      expect(terms.match(/id="cancelling"/g)?.length ?? 0).toBe(1);
     } finally { vi.doUnmock("../lib/checkout"); }
   });
 

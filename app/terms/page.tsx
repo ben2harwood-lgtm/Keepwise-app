@@ -72,8 +72,9 @@ function FreeTerms({ accounts, membershipProposed }: { accounts: boolean; member
         <p>We may update the guides as devices and apps change. If a step differs from the maker’s instructions, follow the maker’s instructions. See our <Link href="/privacy">privacy notice</Link> for what stays on your device.</p>
       </section>
       {/* Red-team 18 Dec 2026 (payments D1): checkout and emails link here, so the anchor exists before membership goes on sale.
-          True only while nobody can have paid, so it goes when live buying is built (SUBSCRIPTION_BILLING_READY). */}
-      {membershipProposed && !SUBSCRIPTION_BILLING_READY && <section id="cancelling">
+          The anchor is the "Checkout is closed" line above, so the page has only one. This section is true only while nobody
+          can have paid, so it goes when live buying is built (SUBSCRIPTION_BILLING_READY). */}
+      {membershipProposed && !SUBSCRIPTION_BILLING_READY && <section>
         <h2>Cancelling and refunds</h2>
         <p>Membership is not on sale yet, so there is nothing to cancel or refund. The cancellation and refund terms will be on this page before membership can be bought.</p>
       </section>}
