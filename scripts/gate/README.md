@@ -41,7 +41,7 @@ GitHub counts a skipped job as passed. So no required check may have an `if:` or
 | Typecheck, tests, content lint | Green (existing `CI` workflow) | `ci.yml` |
 | Glossary lint, design lint `--strict`, claims register | Green; no raw colours outside the tokens | `gate.yml` job 1 |
 | Claims lint | No "safe/safer", "protected", "guarantee", "detects deepfakes/scams", "AI-proof", no fake urgency, and every percentage, £m/£bn figure, "1 in 4", "3 times more" or "better than" on a public page sits in a register claim that lists that file | `claims-lint.mjs` |
-| Rendered claims | Visible registered wording has Ben's approval. Each statistic falls within approved wording on a listed page. | `rendered-claims.mjs` |
+| Rendered claims | Visible registered wording is approved. Each statistic falls within approved wording on a listed page. | `rendered-claims.mjs` |
 | Privacy guard | Every network call, cookie, local/session storage key, IndexedDB/Cache name, analytics event and analytics field is on `privacy-allow.json` | `privacy-guard.mjs` |
 | Axe | 0 serious or critical issues at 375px and 1280px, light and dark | `browser.mjs` |
 | Lighthouse, mobile | Performance 95+, Accessibility 100, Best Practices 100, SEO 100 | `browser.mjs` |
@@ -127,12 +127,19 @@ Reviewers still verify the actual wording, scope, model identities and Ben’s p
   matches the page (`visible-text.mjs`).
 - A page that crashes fails, even though its error text has no pending wording. Member pages are not checked for pending
   wording yet.
-- Each approval is tied to the exact words Ben approved (`content/claims/approved-wording.json`). If the words change and
+- Ben reads emergency and child-safety wording, the final privacy notice and terms, anything about Ben, and the lines listed by id
+  in `BEN_READS`, each after Astra has passed it. Astra's check is enough for the rest (Ben, 22 December 2026). The claim then
+  says `approvedBy: "Astra"`, never Ben, and a Claude review never counts as Astra's. `docs/astra/` holds the text sent and
+  Astra's answer unchanged, and the check reads the verdicts from that answer. A named reviewer compares the saved answer with
+  the message in which Ben handed it over. A line Astra failed blocks any approval until a later check passes it. The rules and
+  the format are in `scripts/astra-approval.mjs`. Its word list can't judge meaning, so if a line might be about a child's
+  safety, add `"reader": "Ben"` to its claim.
+- Each approval is tied to the exact words approved (`content/claims/approved-wording.json`). If the words change and
   the approval stays, or a merge joins new words to an old approval, the claims check fails. Set the claim back to
-  `pending-ben`. After Ben approves the new words, run `node scripts/approved-wording.mjs CLM-1234`, naming each claim.
-- An approved course or Academy claim needs a review for each age group that sees it (`audienceReviews`), then Ben's own
-  approval on the same day or later. The format is at the top of `scripts/age-group-review.mjs`. The check can't tell which
-  course route shows a line, so the reviewer must name every age group that sees it.
+  `pending-ben`. After the new words are approved, run `node scripts/approved-wording.mjs CLM-1234`, naming each claim.
+- An approved course or Academy claim needs a review for each age group that sees it (`audienceReviews`), then an
+  approval on the same day or later, from Ben, or from Astra for lines Ben doesn't read. The format is at the top of `scripts/age-group-review.mjs`. The check can't tell which
+  course route shows a line, so every line of a course claim needs a pass for every age its reviews list.
 - A new claim's id carries its pull request's number: CLM-384-001, then CLM-384-002. Open a draft first to get the number.
   Two branches can then never pick the same id (`new-claim-ids.mjs`). Ids already on `ultimate` keep their plain numbers,
   as do those that open branches used or had set aside on 22 December 2026 (`content/claims/plain-claim-ids.json`).

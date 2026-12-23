@@ -3,6 +3,7 @@ import path from "node:path";
 import { claims } from "../trust/claims-slim.generated.json";
 import sourcesData from "../../content/research/sources.json";
 import changesData from "../../content/research/changes.json";
+import { inDate } from "../trust/approver.mjs";
 import { LABELS } from "../trust/evidence";
 import { getRechecks, type Recheck } from "../trust/rechecks";
 import { AGE_BANDS, DESIGNS, HELD_TOPICS, TOPICS, type AgeBand, type StudyDesign, type TopicId } from "./topics";
@@ -236,7 +237,7 @@ export function mainClaim(s: Source): Claim | undefined {
 
 // An entry can cover a headline and several lines. Figures may have separate entries.
 const approvedLines = new Set(claims
-  .filter((c) => c.status === "approved" && c.surfaces?.includes("/research"))
+  .filter((c) => c.status === "approved" && inDate(c) && c.surfaces?.includes("/research"))
   .flatMap((c) => [c.wording, ...(c.lines ?? [])]));
 
 export function isApprovedStudy(s: Source): boolean {

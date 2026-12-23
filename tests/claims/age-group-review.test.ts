@@ -35,7 +35,7 @@ describe("academy and course hold", () => {
     const audienceReviews = [audienceReview(area)];
     expect(check({ ...claim, ...approval, audienceReviews })).toEqual([]);
     expect(check({ ...claim, ...approval }).join()).toContain(`${area} claims are held`);
-    expect(check({ ...claim, approvedBy: "Claude", approvedOn: "2026-12-22", audienceReviews }).join()).toContain("Ben must give the approval");
+    expect(check({ ...claim, approvedBy: "Claude", approvedOn: "2026-12-22", audienceReviews }).join()).toContain("Ben or Astra must give the approval");
     expect(check({ ...claim, ...approval, approvedOn: "2026-12-21", audienceReviews }).join()).toContain("must come after the review");
   });
 

@@ -3,6 +3,7 @@ import path from "node:path";
 // The slim register (lib/trust/claims-slim.generated.json) keeps lines only for approved claims, which is all a gate needs.
 import claimsData from "../trust/claims-slim.generated.json";
 import { CERTAINTY, digestClaimIds, G2_HELD_TERMS, getDigests, getLibrarySourcesForChecks, getSourcesForChecks, KIND_NAMES, type Answer, type Digest, type Source } from "./library";
+import { inDate } from "../trust/approver.mjs";
 import { HELD_TOPICS, TOPICS, type TopicId } from "./topics";
 
 /**
@@ -62,7 +63,7 @@ const register = (claimsData as unknown as { claims: RegisterClaim[] }).claims;
 /** True only when the brief's register entry is approved for /research and holds every line the brief shows. */
 export function isApprovedBrief(b: TopicBrief, claims: RegisterClaim[] = register): boolean {
   const entry = claims.find((c) => c.id === b.register);
-  if (!entry || entry.status !== "approved" || !entry.surfaces?.includes("/research")) return false;
+  if (!entry || entry.status !== "approved" || !inDate(entry) || !entry.surfaces?.includes("/research")) return false;
   const held = new Set([entry.wording, ...(entry.lines ?? [])]);
   return briefLines(b).every((l) => held.has(l));
 }
@@ -107,7 +108,7 @@ export function digestLines(d: Digest): string[] {
 
 export function isApprovedDigest(d: Digest, claims: RegisterClaim[] = register): boolean {
   const entry = claims.find((c) => c.id === DIGEST_REGISTER[d.slug]);
-  if (!entry || entry.status !== "approved" || !entry.surfaces?.includes("/research")) return false;
+  if (!entry || entry.status !== "approved" || !inDate(entry) || !entry.surfaces?.includes("/research")) return false;
   const held = new Set([entry.wording, ...(entry.lines ?? [])]);
   return digestLines(d).every((l) => held.has(l));
 }

@@ -38,6 +38,9 @@ jobs:
           if [ -n "$BASE_REF" ]; then node scripts/gate/claims-lint.mjs --base "$BASE_REF"; else node scripts/gate/claims-lint.mjs || true; fi
       - name: Claims register
         run: node scripts/claims-check.mjs
+      - name: Astra's records are only ever added to
+        if: github.event_name == 'pull_request'
+        run: node scripts/astra-approval.mjs --base HEAD^1
       - name: New claim ids carry this pull request's number
         if: github.event_name == 'pull_request'
         env:
