@@ -28,6 +28,7 @@
     "/auth/sign-out": "Sign-out form (our own route).",
     "/auth/sign-out-everywhere": "Account page form (our own route): ends every sign-in this adult has, at the sign-in provider.",
     "<dynamic <media src> (DOM) media.audioUrl> in components/GuidanceAudio.tsx": "Guidance audio Retry button reloads the same audio. media.audioUrl is a data: URI built in lib/media-manifest.ts, and the button only sets it when it starts with data:audio/ (runtime check), so nothing leaves the site.",
+    "<dynamic input> in lib/db.ts": "Supabase database client fetch wrapper (refuses to follow a redirect, so the service key stays with our own project); server side. The same requests as before.",
     "<dynamic input> in lib/auth/session.ts": "Supabase auth client fetch wrapper (adds no-store and a timeout); server side.",
     "https://api.resend.com/emails": "Server-side email sending (lib/notices/provider.ts), only when NOTICES_SENDER=resend: sends renewal reminders, the renewal cooling-off notice and opt-in emails. Sends the recipient address and the email; no tracking.",
     "https://api.stripe.com${…}": "Stripe checkout and fulfilment, server side only.",
@@ -48,13 +49,14 @@
     "kw_auth_email": "Email held during the sign-in code step only.",
     "kw_auth_flow": "Sign-in flow state during the code step only.",
     "kw_auth_keep": "Remembers the \"Keep me signed in\" tick during the sign-in step only (ten minutes).",
-    "kw_erasure_retry": "Lets a person retry account deletion after a failure."
+    "kw_erasure_retry": "Lets a person retry account deletion after a failure.",
+    "kw_plan_kept": "Safari storage notes (lib/household/plan-kept-cookie.ts): set by our server, HttpOnly, SameSite=Lax, up to 365 days. A one-way SHA-256 digest of the adult's account id meaning only \"this browser held a saved plan for this adult\", so the page can say when Safari has deleted it. No plan data. Set only once the \"storage\" group (including its /privacy line) is approved; cleared by sign-out and by Clear everything."
   },
   "localStorage": {
     "keepwise:member-owner:v1": "One account digest or a pending-clear marker. Used to block reads across account changes and warn other tabs. Removed after sign-out clearing.",
     "keepwise:sign-out-pending:v1": "The time \"Sign out everywhere\" was pressed in this browser, so plans are cleared on the next visit if the answer never arrived. Removed after clearing, or once the sign-out must have failed. No personal data.",
     "keepwise:member-offline:v1": "Store app only (A4): the same account digest, the end of the offline window the server measured (an hour at most, or 7 days with the \"Keep me signed in\" tick), the time it was checked and the latest time the app has seen, so the household plan reopens offline for the same member after the device lock, and never on a wound-back clock. No download key, email or account id. Written only for a member; removed at sign-out, when \"Sign out everywhere\" is pressed, at clearing, or any check that says signed out, expired or no membership.",
-    "<dynamic key> in lib/household/browser-privacy.ts (could be: first-phone:choices:v1, keepwise:course:v1, keepwise:first-phone:v1, keepwise:member-offline:v1, keepwise:member-owner:v1, keepwise:sign-out-pending:v1)": "Removal only, restricted to member:* and the three first-phone and course keys after checking sharing.",
+    "<dynamic key> in lib/household/browser-privacy.ts (could be: first-phone:choices:v1, keepwise:backup-at:v1, keepwise:course:v1, keepwise:first-phone:v1, keepwise:member-offline:v1, keepwise:member-owner:v1, keepwise:sign-out-pending:v1)": "Removal only, restricted to member:* and the three first-phone and course keys after checking sharing.",
     "<dynamic key> in lib/member/browser.ts (could be: first-phone:choices:v1, keepwise:first-phone:v1, member:choices:v1, member:slices:v2)": "replaceEntries writes the member keys built in memberEntries; every storage key constant in this file is listed, so a new one changes this entry and needs approval.",
     "first-phone:choices:v1": "First-phone answers kept on the device only (CLM-001).",
     "keepwise:sync-stop": "lib/sync/client.ts: a time and random number changed when sharing is stopped or the household plan is cleared in any tab, so a join, start or recovery still in flight keeps no keys afterwards. No personal data.",
@@ -65,7 +67,9 @@
     "keepwise:set-up-check:browser:v1": "Browser set-up check results kept on this device only, at most 10: time, the adult's own network label (home Wi-Fi, mobile data...), a coarse browser name, the filter they said they set up and the outcomes. No address, network name or location. \"Clear saved results\" removes it.",
     "keepwise:set-up-check:router-steps:v1": "Router walkthrough ticks (\"Marked complete by you\") kept on this device only: step id and the date ticked. Unticking the last step removes it.",
     "member:choices:v1": "Member library choices kept on the device only (lib/member/browser.ts).",
-    "member:slices:v2": "Member library progress slices kept on the device only (lib/member/browser.ts)."
+    "member:slices:v2": "Member library progress slices kept on the device only (lib/member/browser.ts).",
+    "keepwise:backup-at:v1": "Safari storage notes (lib/household/storage-keep.ts): the day this adult last downloaded a backup in this browser, with the browser owner digest so another adult never sees it. Stays in the browser; removed when saved choices are cleared for another adult. Written only once the \"storage\" wording group is approved.",
+    "keepwise:plan-here:v1": "Safari storage notes (lib/household/storage-keep.ts): the value \"1\", set beside a saved plan so a Safari wipe (which removes it) can be told apart from a deliberate clear (which leaves it). Holds no plan data. Written only once the \"storage\" wording group is approved."
   },
   "sessionStorage": {
     "academy-preview:lesson:v1": "Lesson bookmark for the current tab only.",

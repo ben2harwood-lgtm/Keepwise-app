@@ -13,6 +13,7 @@ import {
 } from "../plan";
 import { moveDependencies } from "../dependencies";
 import { CHANNELS, emptyMove, FALLBACKS, readSlice, STEPS, type Channel, type Fallback } from "../state";
+import { appSaveClick } from "../../../lib/files/output";
 
 const slice = "contact-move";
 
@@ -88,7 +89,8 @@ export function ContactMove({ baseSchema }: { baseSchema: MemberSchema }) {
     </fieldset>
     <p role="status">{message}</p>
     {output && <p role="status">Checklist prepared on <time>{output.day}</time>.{" "}
-      <a download={`contact-move-${output.day}.txt`} href={`data:text/plain;charset=utf-8,${encodeURIComponent(output.text)}`}>
+      <a download={`contact-move-${output.day}.txt`} data-kw-save
+        onClick={(event) => void appSaveClick(event, `contact-move-${output.day}.txt`, "text/plain")} href={`data:text/plain;charset=utf-8,${encodeURIComponent(output.text)}`}>
         Download checklist
       </a>
     </p>}

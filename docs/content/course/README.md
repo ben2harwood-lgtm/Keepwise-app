@@ -92,6 +92,8 @@ Read this once before session 1. It's shown again, briefly, at the start of ever
   "Thank you for telling me. We can stop. Let's find someone who can help." Then stop the session. Don't ask for
   details, don't ask to see images, and don't forward anything. Go to the [emergency signpost](/emergency) together
   for the right service. You don't need to have the answer.
+  The player, the paper version and the first-session page all show this same wording, from `components/course/Disclosure.tsx`.
+  Change it there and here together.
 - **Children need a trusted adult outside the home too.** Every route asks the child to name one: a teacher, a
   relative, a family friend, or Childline (0800 1111, checked 7 Dec 2026 against childline.org.uk before publishing).
   Don't ask who they chose if they'd rather not say.

@@ -1,10 +1,11 @@
 "use client";
 
-import React, { lazy, Suspense, useEffect, useState } from "react";
+import React, { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { HiddenChoices } from "./ClearSavedChoices";
 import { beginSignOut, beginSignOutEverywhere, lockBrowser, openBrowser, OWNER_KEY, PENDING_KEY, PENDING_MS, signOutFailed, type CheckSession, type Choice } from "../../lib/household/browser-privacy";
 import { watchSession } from "../../lib/household/session-watch";
+import { INCIDENT_KEYS } from "../../features/something-happened/key";
 
 // A failed connection must still leave the retry and sign-out controls available.
 const BrowserPrompt = lazy(() => import("./BrowserPrompt").catch(() => ({ default: Blocked })));
@@ -12,6 +13,13 @@ const BrowserPrompt = lazy(() => import("./BrowserPrompt").catch(() => ({ defaul
 const checking = <div role="status" style={{ minHeight: "100vh" }}>Checking saved choices…</div>;
 
 type Props = { children: React.ReactNode; checkAction: CheckSession };
+
+/** Kept records of what happened are deleted on time even if their own page is never opened again. */
+async function dropOldRecord() {
+  try {
+    if (INCIDENT_KEYS.some((key) => window.localStorage.getItem(key) !== null)) (await import("../../features/something-happened/browser")).sweepRecords();
+  } catch { /* The next visit tries again. */ }
+}
 
 /** Recheck on deeper navigations that keep the same route template mounted. */
 export function BrowserBoundary(props: Props) {
@@ -33,6 +41,12 @@ function pageHold() {
 
 export function BrowserGate({ children, checkAction }: Props) {
   const [{ Page, release }] = useState(pageHold);
+  // A route refresh (router.refresh, or a server action that sets a cookie) hands this gate a new copy of the same
+  // server action. That is not a new page or a new adult, so it must not lock the open page and check again: the page's
+  // readers would reload while locked and show "We couldn't read the saved plan" until a reload. A new path still
+  // mounts a new gate (BrowserBoundary's key), and each check uses the latest action.
+  const check = useRef(checkAction);
+  useEffect(() => { check.current = checkAction; }, [checkAction]);
   const [state, setState] = useState<"checking" | "ready" | "blocked" | "expired">("checking");
   const [hidden, setHidden] = useState(false);
   const [choose, setChoose] = useState<((answer: Choice) => void) | null>(null);
@@ -70,9 +84,9 @@ export function BrowserGate({ children, checkAction }: Props) {
       const params = new URLSearchParams(search);
       const signedOut = (pathname === "/sign-in" && ["1", "everywhere"].includes(params.get("signed_out") ?? "")) ||
         (pathname === "/account/delete" && params.get("state") === "done");
-      if ((pathname === "/account" && params.get("result") === "still-signed-in") ||
-          (pathname === "/sign-in" && params.get("reason") === "still-signed-in")) signOutFailed();
-      const account = await openBrowser(checkAction, () => new Promise((resolve, reject) => {
+      if (saysStillSignedIn(window.location)) signOutFailed();
+      const checkNow: CheckSession = () => check.current();
+      const account = await openBrowser(checkNow, () => new Promise((resolve, reject) => {
         cancel = reject;
         setChoose(() => (answer: Choice) => { setChoose(null); resolve(answer); });
       }), signedOut);
@@ -83,7 +97,7 @@ export function BrowserGate({ children, checkAction }: Props) {
           return;
         }
         setHidden(true);
-      } else if (account) unwatch = watchSession(account, checkAction, reload);
+      } else if (account) unwatch = watchSession(account, checkNow, reload);
       release();
       setState("ready");
     }
@@ -92,6 +106,7 @@ export function BrowserGate({ children, checkAction }: Props) {
     window.addEventListener("pagehide", hide);
     window.addEventListener("pageshow", back);
     window.addEventListener("storage", changed);
+    void dropOldRecord();
     enter().catch(() => { if (!gone) setState("blocked"); });
     return () => {
       gone = true;
@@ -104,7 +119,7 @@ export function BrowserGate({ children, checkAction }: Props) {
       window.removeEventListener("pageshow", back);
       window.removeEventListener("storage", changed);
     };
-  }, [checkAction, release]);
+  }, [release]);
 
   if (!choose && (state === "checking" || state === "ready")) {
     return <div style={{ display: "contents" }} {...{ inert: state === "checking" || undefined }}>
@@ -119,9 +134,18 @@ export function BrowserGate({ children, checkAction }: Props) {
   </Suspense>;
 }
 
-function Blocked() {
+/** Where the server lands a browser when "Sign out everywhere" failed. */
+function saysStillSignedIn({ pathname, search }: { pathname: string; search: string }) {
+  const params = new URLSearchParams(search);
+  return (pathname === "/account" && params.get("result") === "still-signed-in") ||
+    (pathname === "/sign-in" && params.get("reason") === "still-signed-in");
+}
+
+/** Only ever drawn in the browser. It replaces the whole page, so it must repeat that a sign-out failed. */
+export function Blocked() {
   return <main className="section"><div className="container narrow">
     <h1>Saved choices are unavailable</h1>
+    {saysStillSignedIn(window.location) && <p role="alert">We could not sign you out everywhere, so your other devices may still be signed in. Please try again.</p>}
     <p>We couldn’t check this browser or finish clearing it. Try again before using saved choices here.</p>
     <button className="button button-primary" onClick={() => window.location.reload()}>Try again</button>
     <form action="/auth/sign-out" method="post">

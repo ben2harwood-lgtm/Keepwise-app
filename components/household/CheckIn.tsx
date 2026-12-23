@@ -13,6 +13,7 @@ import { ActionState, withdrawn } from "./ActionState";
 import { formatDay } from "./parts";
 import styles from "./household.module.css";
 import { useViewer } from "./viewer";
+import { fileMessage } from "../../lib/files/output";
 
 /**
  * Signature moment 6: the quarterly family check-in. Fifteen minutes: what changed, a recheck, a practice round, an AI-wise talk.
@@ -95,9 +96,12 @@ export function CheckIn({ map, plan, today, save, onEdit, onConfirmed }: {
       heading?.scrollIntoView({ block: "start" });
     });
   }
-  function calendar(day: string) {
-    try { downloadCalendarReminder(day, "review"); setNote("Calendar file ready. It says only “Household review”, and nothing was sent anywhere."); }
-    catch { setNote("Could not prepare a calendar file in this browser."); }
+  async function calendar(day: string) {
+    try {
+      setNote(fileMessage(await downloadCalendarReminder(day, "review"),
+        "Calendar file ready. It says only “Household review”, and nothing was sent anywhere.",
+        "Could not prepare a calendar file in this browser."));
+    } catch { setNote("Could not prepare a calendar file in this browser."); }
   }
 
   return <section className={`${styles.glass} ${state.due ? styles.tinted : ""}`} aria-labelledby="check-in">
@@ -110,7 +114,7 @@ export function CheckIn({ map, plan, today, save, onEdit, onConfirmed }: {
           : <>Next one on {formatDay(state.dueOn)}: fifteen minutes together to keep the plan current.</>}
       </p>}
       <div className={`${styles.row} ${styles.noPrint}`}>
-        <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => calendar(state.dueOn)}>Add it to your calendar</button>
+        <button type="button" className={`button button-secondary ${styles.button}`} data-kw-save onClick={() => void calendar(state.dueOn)}>Add it to your calendar</button>
         <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => { setOpen(true); setFinished(""); if (fuller) keep({ ...(ticks ?? startTicks(map, today)), open: true }); }}>Start one now</button>
       </div>
     </> : <>

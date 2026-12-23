@@ -34,6 +34,11 @@ export function dueJobs(now, { retention = false } = {}) {
     jobs.push({ name: "notices", path: "/api/ops/notices",
       body: { mode: "send", batch: BATCH, ...(hour === 17 && minute < 5 ? { alert: true } : {}) } });
   }
+  // A renewal keeps the time of day of the purchase, and its note must go on the renewal day itself. After 8pm the notes
+  // carry on alone until midnight. One due overnight goes at 8am, still the same day.
+  if (hour >= 20) {
+    jobs.push({ name: "renewals", path: "/api/ops/notices", body: { mode: "send", only: "renewals", batch: BATCH } });
+  }
   if (retention && hour === 3 && minute < 5) jobs.push({ name: "retention", path: "/api/ops/retention", body: { mode: "erase" } });
   return jobs;
 }
@@ -42,7 +47,7 @@ async function call(env, job) {
   const secret = job.name === "retention" ? env.RETENTION_JOB_SECRET : env.NOTICES_JOB_SECRET;
   try {
     const response = await env.APP.fetch(new Request(new URL(job.path, env.APP_URL), {
-      method: "POST", headers: { Authorization: `Bearer ${secret ?? ""}`, "Content-Type": "application/json" },
+      method: "POST", redirect: "manual", headers: { Authorization: `Bearer ${secret ?? ""}`, "Content-Type": "application/json" },
       body: JSON.stringify(job.body), signal: AbortSignal.timeout(TIMEOUT_MS),
     }));
     await response.body?.cancel();
@@ -64,7 +69,7 @@ async function tellSupport(env, failures, now, fetcher) {
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json",
       "Idempotency-Key": `timer:${now.toISOString().slice(0, 10)}:${names}` },
     body: JSON.stringify({ from: env.NOTICES_FROM, to: [SUPPORT], subject: "KeepWise membership emails are not running", text }),
-    signal: AbortSignal.timeout(TIMEOUT_MS),
+    redirect: "manual", signal: AbortSignal.timeout(TIMEOUT_MS),
   });
 }
 

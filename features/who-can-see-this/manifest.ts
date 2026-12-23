@@ -15,7 +15,9 @@ export const manifest = {
     "One person's result only tells you what that person could open in the example.",
   ],
   sourceIds: ["household-sharing-google-drive"],
-  reviewStatus: "draft",
+  // Withdrawn 22 Dec 2026 (focused release): replaced by privacy-review (KW040), as its "Who can see this?" sharing practice;
+  // the logic lives in features/privacy-review/sharing.ts.
+  reviewStatus: "withdrawn",
   release: "dark",
   dependencies: [],
   supportOwner: "KeepWise",

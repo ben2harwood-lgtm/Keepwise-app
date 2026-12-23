@@ -6,7 +6,8 @@ import { OFFLINE_KEPT_WINDOW_MS } from "./offline-window";
 
 type Checked = NonNullable<Awaited<ReturnType<typeof browserSession>>>;
 // member and offline (A4) are optional: without them nothing is kept for offline opening.
-type Account = Omit<Checked, "member" | "offline"> & Partial<Pick<Checked, "member" | "offline">>;
+// kept: whether the server remembers a saved plan in this browser (unknown offline, so absent there).
+type Account = Omit<Checked, "member" | "offline" | "kept"> & Partial<Pick<Checked, "member" | "offline" | "kept">>;
 export type CheckSession = () => Promise<Account | null>;
 export const OWNER_KEY = "keepwise:member-owner:v1";
 /**
@@ -201,6 +202,9 @@ async function clearSavedChoices() {
   if (marked === "marked") await records.forgetDevice();
   if (owner() !== CLEARING) throw new Error("Account changed");
   for (const key of savedKeys(records)) window.localStorage.removeItem(key);
+  // The last adult's backup date (lib/household/storage-keep.ts) goes with their choices. The plan-here mark stays:
+  // this clear was on purpose, so no adult is later told their plan has gone.
+  window.localStorage.removeItem("keepwise:backup-at:v1");
   // Answers never saved to this browser live in this tab's memory. They belong to the last adult too.
   records.restoreTemporaryAnswers(null);
   if (savedKeys(records).length) throw new Error("Could not clear saved choices");

@@ -134,7 +134,7 @@ describe("carer and two-home views", () => {
   const home = (map: HouseholdMap) => text(renderToStaticMarkup(
     <ViewerProvider viewer={null}><MapHome map={map} today={day} justMade={false} save={() => true} clear={() => {}} /></ViewerProvider>));
 
-  it("renders nothing new until the w3-homes copy is approved", () => {
+  it("renders nothing new until the w3-carer and w3-two-homes copy is approved", () => {
     vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times");
     const map = setHomes(timed(family()), "p3", "two");
     expect(brief(map).trim()).toBe("");
@@ -143,8 +143,19 @@ describe("carer and two-home views", () => {
     expect(text(renderToStaticMarkup(<Glance map={map} viewer={null} today={day} />))).not.toContain("carer brief");
   });
 
+  it("opens the carer brief on its own switch, without the two-homes page", () => {
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,w3-carer");
+    const map = setHomes(timed(family()), "p3", "two");
+    expect(brief(map)).toContain("Carer brief · School night");
+    expect(rules(map).trim()).toBe("");
+    const page = home(map);
+    expect(page).toContain("Open the carer brief");
+    expect(page).not.toMatch(/Open the shared rules|another home|The shared rules for both homes/);
+    expect(text(renderToStaticMarkup(<Glance map={map} viewer={null} today={day} />))).toContain("Print a carer brief for tonight");
+  });
+
   it("prints tonight's brief without names, numbers or the word itself, with 999 first and 101 only as the fallback", () => {
-    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,w3-homes");
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,w3-carer,w3-two-homes");
     const page = brief(markDone(timed(family()), "codeword", 1, day));
     expect(page).toContain("Carer brief · School night");
     expect(page).toContain("While you're looking after the children");
@@ -167,7 +178,7 @@ describe("carer and two-home views", () => {
   });
 
   it("asks for tonight's time by hand when none is agreed, and says when no code word is agreed", () => {
-    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,w3-homes");
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,w3-carer,w3-two-homes");
     const one = updatePerson(startMap({ adults: [], children: ["5-10"], older: [] }, day), "p2", { devices: ["ipad"] });
     const page = brief(one);
     expect(page).toContain("While you're looking after our child");
@@ -176,12 +187,12 @@ describe("carer and two-home views", () => {
     expect(page).not.toContain("Phone-free places");
     expect(page).not.toContain("Phones not before");
     // Without the times copy, no agreed time shows even when one is saved.
-    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,w3-homes");
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,w3-carer,w3-two-homes");
     expect(brief(timed(family()))).not.toContain("8.30 pm");
   });
 
   it("shows the shared rules with the caregiver sheet's answers, or a route to fill it in", () => {
-    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,w3-homes");
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,w3-carer,w3-two-homes");
     const map = setHomes(timed(family()), "p4", "two");
     const empty = rules(map);
     expect(empty).toContain("What stays the same in both homes");
@@ -200,7 +211,7 @@ describe("carer and two-home views", () => {
   });
 
   it("opens both from the household page and the brief from the Today dashboard", () => {
-    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,w3-homes");
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,w3-carer,w3-two-homes");
     const one = home(timed(family()));
     expect(one).toContain("Open the carer brief");
     expect(one).not.toContain("Open the shared rules for both homes");

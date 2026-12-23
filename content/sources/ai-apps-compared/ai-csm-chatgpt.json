@@ -1,0 +1,28 @@
+{
+  "id": "ai-csm-chatgpt",
+  "version": 1,
+  "status": "draft",
+  "url": "https://institute.commonsensemedia.org/risk-assessments/chatgpt-teens",
+  "supportingSection": "No parent alerts on more than a dozen newly linked accounts when testers discussed suicide, self-harm or disordered eating.",
+  "claims": [
+    "ai-apps-compared"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "540308f88bf9b9b0b0d7995774cfe7297f29400ce7559d02b0830817e88c427a",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

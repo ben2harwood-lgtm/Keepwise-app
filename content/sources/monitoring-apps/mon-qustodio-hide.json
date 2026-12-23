@@ -1,0 +1,28 @@
+{
+  "id": "mon-qustodio-hide",
+  "version": 1,
+  "status": "draft",
+  "url": "https://help.qustodio.com/hc/en-us/articles/360005216477-How-can-I-hide-Qustodio-on-my-devices",
+  "supportingSection": "It can be hidden on Windows and Mac but not on phones; Qustodio suggests talking it through.",
+  "claims": [
+    "monitoring-apps"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "a5d4ee32253856960957a9c7ef5259661dc6764b4b36348c99ac261e2617724f",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

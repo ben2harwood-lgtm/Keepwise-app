@@ -10,7 +10,7 @@ alter table notice_choices add column recheck_since timestamptz;
 alter table notice_sends drop constraint notice_sends_kind_check;
 alter table notice_sends add constraint notice_sends_kind_check
   check (kind in ('renewal_early','renewal_late','renewal_monthly','cooling_off','checkin','radar',
-    'purchase_confirmation','purchase_confirmation_copy','acknowledgement','recheck'));
+    'purchase_confirmation','purchase_confirmation_copy','acknowledgement','recheck','gift_confirmation','circle_drill'));
 
 -- Turn the yearly re-check email on or off for one adult. Turning it on keeps its first opt-in time; off clears it.
 -- Leaves the check-in and radar choices as they are.

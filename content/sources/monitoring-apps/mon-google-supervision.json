@@ -1,0 +1,28 @@
+{
+  "id": "mon-google-supervision",
+  "version": 1,
+  "status": "draft",
+  "url": "https://support.google.com/families/answer/9055704?hl=en-GB",
+  "supportingSection": "What a parent can and can't do with Family Link, and how a child over 13 can stop supervision.",
+  "claims": [
+    "monitoring-apps"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "92b286a8ba0db49c0d52b88eb5206573a18d25f05db9d376e6b0d13d71d58650",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

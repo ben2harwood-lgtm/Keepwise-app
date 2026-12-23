@@ -1,0 +1,28 @@
+{
+  "id": "ai-family-link-web",
+  "version": 1,
+  "status": "draft",
+  "url": "https://support.google.com/families/answer/7087030?hl=en",
+  "supportingSection": "In Family Link, choose the child, then Controls, then Google Chrome and Web, to allow or block sites.",
+  "claims": [
+    "ai-apps-compared"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "f246743971af2d1ca221d85cb8b7070600143a0f587e4f8cd7e4678eb754304e",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

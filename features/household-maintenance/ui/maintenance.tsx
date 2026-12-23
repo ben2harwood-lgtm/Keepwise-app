@@ -14,6 +14,7 @@ import type { MemberSchema } from "../../../lib/member/types";
 import { memberButton } from "../../../lib/member/ui";
 import { compileSession, GOAL_LABELS, sessionText } from "../session";
 import { emptyPreferences, GOALS, readSlice, type Preferences } from "../state";
+import { appSaveClick } from "../../../lib/files/output";
 
 const slice = "household-maintenance";
 
@@ -104,7 +105,8 @@ export function Maintenance({ baseSchema, notices, consultations }: {
           setOutput({ day: createdOn, text: sessionText(prefs, actions, completed, examples, createdOn) });
         }}>Prepare dated session record</button></p>}
       {output && <p role="status">Record prepared on <time>{output.day}</time>.{" "}
-        <a download={`household-maintenance-${output.day}.txt`}
+        <a download={`household-maintenance-${output.day}.txt`} data-kw-save
+          onClick={(event) => void appSaveClick(event, `household-maintenance-${output.day}.txt`, "text/plain")}
           href={`data:text/plain;charset=utf-8,${encodeURIComponent(output.text)}`}>Download session record</a>
       </p>}
     </section>

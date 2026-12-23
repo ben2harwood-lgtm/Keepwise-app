@@ -13,7 +13,7 @@ The rules apply to subscription contracts made from **1 January 2027** ([SI 2026
 | KeepWise Family | `family-month` | £11 a month | `STRIPE_PRICE_MONTH` | `keepwise_monthly_1100` |
 | KeepWise Family Plus | `plus-year` | £199 a year | `STRIPE_PRICE_PLUS_YEAR` | `keepwise_plus_yearly_19900` |
 
-All three plans renew automatically unless cancelled. Access starts at payment. The first period is
+All three plans renew automatically unless cancelled. The period starts at payment, and access opens once the confirmation is delivered or saved. The first period is
 365 UK days for either annual plan and one calendar month for monthly Family.
 Every payment, including each renewal, carries our 14-day full refund promise alongside statutory rights.
 
@@ -110,7 +110,7 @@ The DMCC Act 2024 subscription contract rules (Part 4, Chapter 2) apply to contr
    - **Notice (s266).** On the first day of the period, or as soon as practicable, a separate cooling-off notice is sent. It explains the right, the dates, how to cancel and what is refunded. Stripe's receipt or renewal email does not count as this notice.
 5. **Refunds paid within 14 days** of the request.
 
-**Subscription access starts at payment** (Ben, 11 Dec 2026, replacing the 6 Dec 18 Jan 2027 start). The standalone gift follows the lock rule above. Checkout shows the whole bargain beside the buy button (`keyInfo`): today's total, start today, first renewal date, amount and frequency, reminders, how to cancel, refunds (our promise for every payment, on top of statutory rights; no statutory renewal right is claimed for contracts made before 1 Jan 2027), and who the household is. Below it, an unticked, required box records the buyer's express request to start straight away (`startNowWording`, stored in `kws_start_requests`). The 14 days to cancel any payment end at the end of the 14th UK day after the day of payment (`commercialRefundEnds`); the first paid period uses `firstRenewal` in `lib/billing/subscription.ts`.
+**Subscription access starts at payment** (Ben, 11 Dec 2026, replacing the 6 Dec 18 Jan 2027 start). In practice the paid period starts at payment, and access opens once the confirmation is delivered or saved (`kwn_confirmation.sql`). The standalone gift follows the lock rule above. Checkout shows the whole bargain beside the buy button (`keyInfo`): today's total, start today, first renewal date, amount and frequency, reminders, how to cancel, refunds (our promise for every payment, on top of statutory rights; no statutory renewal right is claimed for contracts made before 1 Jan 2027), and who the household is. Below it, an unticked, required box records the buyer's express request to start straight away (`startNowWording`, stored in `kws_start_requests`). The 14 days to cancel any payment end at the end of the 14th UK day after the day of payment (`commercialRefundEnds`); the first paid period uses `firstRenewal` in `lib/billing/subscription.ts`.
 
 ## Stripe Billing
 
@@ -133,7 +133,8 @@ Install the new `kws_bind_subscription` overload from `kws_family_plans.sql` bef
 
 - **Access.**
   - Access comes from our own records, not from the browser.
-  - A paid, unrefunded invoice grants access to the end of its period, and access stays open while the subscription is `active` or `trialing`.
+  - A paid, unrefunded invoice grants access to the end of its period, and access stays open for up to three more days while the subscription is `active` or `trialing` and the renewal payment is being taken (`kws_renewal_grace.sql`). A failed payment (`past_due`) closes it until a retry succeeds.
+- **Buying again.** Once Stripe has cancelled a membership and its end has passed, the same account can buy a new one (`kws_rejoin.sql`). The old checkout, payments and receipts stay. A refunded membership, or one that can still take money (`past_due`, `unpaid`, `paused`), can't be bought again.
 - **Cancel.**
   - `POST /api/account/membership` with `action=cancel` (same-origin, signed in) sets `cancel_at_period_end=true` and shows the end date.
   - Undo is allowed until that date.

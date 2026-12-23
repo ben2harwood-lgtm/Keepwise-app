@@ -4,6 +4,7 @@ import { SESSION_ROUTES } from "../../components/course/sessions";
 import { ROUTES as S1 } from "../../components/course/session-01";
 import { stepSpeech } from "../../components/course/SessionPlayer";
 import { COURSE_SESSIONS } from "../../lib/course/sessions";
+import { claims } from "../../content/claims/register.json";
 
 const ALL = { "the-voice-and-the-ask": S1, ...Object.fromEntries(Object.entries(SESSION_ROUTES).map(([k, v]) => [k, v.routes])) };
 
@@ -12,6 +13,26 @@ describe("every course session", () => {
     for (const s of COURSE_SESSIONS) {
       expect(s.href, s.id).toBeTruthy();
       expect(ALL[s.id as keyof typeof ALL], s.id).toBeDefined();
+    }
+  });
+
+  it("keeps the script scenes together in the pending wording for Ben", () => {
+    const scenes = Object.values(ALL).flatMap(routes => routes.flatMap(route =>
+      route.steps.flatMap(step => step.kind === "contacts" && !step.standalone ? [step.known] : [])
+    ));
+    expect(claims.find(claim => claim.id === "CLM-2628")).toMatchObject({ status: "pending-ben", scenes });
+  });
+
+  it.each(COURSE_SESSIONS)("puts the scene immediately before each neutral contact list in script $number", ({ number, id }) => {
+    const script = readFileSync(`docs/content/course/session-${String(number).padStart(2, "0")}-${id}.md`, "utf8");
+    const routes = number === 1 ? S1 : SESSION_ROUTES[id].routes;
+    for (const route of routes) for (const step of route.steps) {
+      // The standalone bank exercise is a fill-in prompt in the script, without a list.
+      if (step.kind !== "contacts" || step.standalone) continue;
+      const first = step.contacts[0].label;
+      const start = first.startsWith("Grandma ·") ? `1. The paper list has "${first}"` : `- ${first}`;
+      expect(step.known, step.title).toBeTruthy();
+      expect(script.includes(`${step.known}\n\n${start}`), step.title).toBe(true);
     }
   });
 

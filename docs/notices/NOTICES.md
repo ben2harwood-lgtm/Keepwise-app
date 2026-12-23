@@ -10,6 +10,7 @@ What KeepWise emails, why, and how to switch it on. Code: `lib/notices/**`, rout
 | Sign-in code | Anyone signing in | No (they asked for it) | Sent by the sign-in provider from its own template (`sign-in-email.html` here) |
 | Cancellation acknowledgement | The paying adult on cancelling renewal, ending immediately or requesting a refund | No | A record of the end date and what happens to payments (CCR reg 32(4), DMCC s261) |
 | Purchase confirmation | Every buyer, straight after the first payment (the webhook asks for it; a 15-minute run retries; it stays due until sent, even after a refund) | No | CCR 2013 reg 16: what the membership is (terms s2), prices, the request to start straight away in the words the buyer ticked, the 14-day cancellation period with its last day, how to cancel, the model cancellation form, limits and complaints. The membership opens only once it has been delivered, or the buyer has saved the copy the library shows while it waits (reg 16(4)(b)). Without it the cancellation period can run for up to 12 months |
+| Gift confirmation | Every gift buyer, straight after payment (`kwn_due_gift_confirmations`; the same retries), unless they have already saved the copy on the gift page, or the gift is refunded or used | No | CCR 2013 reg 16. It never carries the code, and changes no lock, refund or release date |
 | Renewal reminder, early | Yearly members, on the first reminder day below (or the next eligible run) | No, while the membership renews | DMCC Act 2024 s259 (extra notice for 12-month contracts) |
 | Renewal reminder, second | Yearly members, on the second reminder day below (or the next eligible run) | No, while the membership renews | DMCC Act 2024 s259 |
 | Renewal reminder, monthly | Monthly members, in the 7 days before a renewal, before every sixth renewal payment | No, while the membership renews | DMCC Act 2024 s258 (the last payment in each six months from the contract) |
@@ -150,6 +151,7 @@ The site only answers requests, so a second small Worker, `keepwise-timer` (`wor
 | --- | --- |
 | Every 5 minutes | Cancellation follow-up, then purchase confirmations still to send |
 | Every 15 minutes, 8am to 8pm | Reminders, renewal notices and opt-in emails |
+| Every 5 minutes, 8pm to midnight | Renewal notices only, so a late renewal still gets its notice that day. A notice waits until the payment is taken or has failed, two hours have passed, or it is the last half hour of the renewal day |
 | 5pm | The same run also emails support about failed, late or missed reminders |
 | 3am, only with `RETENTION_JOB_SECRET` | Automatic deletion (does nothing until `RETENTION_ERASE=1`) |
 

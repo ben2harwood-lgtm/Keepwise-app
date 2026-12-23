@@ -159,9 +159,18 @@
   :global(body):has(.brief) * { visibility: hidden; }
   :global(body):has(.brief) .brief,
   :global(body):has(.brief) .brief * { visibility: visible; }
-  .brief { position: absolute; inset: 0; max-width: none; gap: var(--kw-space-2); color: inherit; font-size: 11pt; }
+  /* One A4 side (22 Dec): everything that neither holds nor is inside the brief takes no room on paper, so hidden
+     parts of the page can't push a blank second page. */
+  :global(body):has(.brief) *:not(:has(.brief)):not(.brief):not(.brief *) { display: none; }
+  :global(body):has(.brief) *:has(.brief) { min-height: 0; margin: 0; padding: 0; border: 0; box-shadow: none; }
+  .brief { position: static; max-width: none; gap: var(--kw-space-2); color: inherit; font-size: 11pt; break-inside: avoid; }
   .briefBig { font-size: 15pt; }
   .briefTitle { font-size: 20pt; }
+  /* Lists run in two columns on paper, so a large family still fits one side. */
+  .briefPart { gap: var(--kw-space-1); padding-top: var(--kw-space-2); }
+  .briefList { display: block; columns: 2; column-gap: var(--kw-space-6); }
+  .briefList li { break-inside: avoid; margin-bottom: var(--kw-space-1); }
+  @page { margin: 12mm; }
 }
 
 /* A text link beside 44px buttons gets the same tap target. */
@@ -181,3 +190,25 @@
   .chip, .select { border-color: ButtonText; }
   .chip[aria-pressed="true"] { outline: 2px solid Highlight; }
 }
+
+/* Folded sections (Fold.tsx): closed by default, a real heading in the summary, 44px or more to tap. */
+.fold { min-width: 0; border: 1px solid var(--kw-color-border-strong); border-radius: var(--kw-radius-xl); background: var(--kw-color-surface, transparent); color: var(--kw-color-text-strong); }
+.foldSummary { display: flex; align-items: center; gap: var(--kw-space-3); min-height: 44px; padding: var(--kw-space-4) var(--kw-space-5); cursor: pointer; list-style: none; border-radius: inherit; }
+.foldSummary::-webkit-details-marker { display: none; }
+.foldSummary::after { content: ""; flex: none; width: 0.6em; height: 0.6em; margin-left: auto; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform 0.15s; }
+.fold[open] > .foldSummary::after { transform: rotate(225deg); }
+.foldSummary:focus-visible { outline: 3px solid var(--kw-color-focus, currentColor); outline-offset: 2px; }
+.foldText { display: grid; gap: var(--kw-space-1); min-width: 0; }
+.foldTitle { margin: 0; font-size: var(--kw-text-title-3); line-height: var(--kw-leading-tight); color: var(--kw-color-text-strong); scroll-margin-top: 7rem; }
+.foldHint { color: var(--kw-color-text-muted); font-size: var(--kw-text-small); }
+.foldBody { display: grid; gap: var(--kw-space-4); min-width: 0; padding: 0 var(--kw-space-5) var(--kw-space-5); }
+.foldBody > section { margin: 0; }
+.fold { scroll-margin-top: 7rem; }
+@media (prefers-reduced-motion: reduce) { .foldSummary::after { transition: none; } }
+@media print { .fold:not([open]) { display: none; } }
+/* A view that stands alone (Fold.tsx SoloProvider): the rest of the page is hidden. */
+.soloHidden[hidden] { display: none; }
+/* "Moving from another phone? Bring your plan" on an empty household page. */
+.bring { margin: 0; padding: var(--kw-space-3) var(--kw-space-4); border-left: 3px solid var(--kw-color-accent); color: var(--kw-color-text-strong); }
+.bring a { display: inline-block; min-height: 44px; line-height: 44px; font-weight: 700; }
+.fold + .fold { margin-top: var(--kw-space-4); }

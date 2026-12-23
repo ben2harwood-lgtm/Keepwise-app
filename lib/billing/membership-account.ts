@@ -75,6 +75,15 @@ export async function memberSubscription(db: SupabaseClient, adult: Pick<AccessU
   };
 }
 
+/** Memberships this adult had before their latest one, with their payments, newest first. Read errors throw. */
+export async function pastMemberships(db: SupabaseClient, adult: Pick<AccessUser, "id">, latest: string): Promise<MemberSubscription[]> {
+  const rows = await db.from("billing_subscriptions").select("id,user_id,created_at").eq("user_id", adult.id);
+  if (rows.error || !Array.isArray(rows.data)) throw new Error("membership_unavailable");
+  const older = rows.data.filter(row => row.user_id === adult.id && row.id !== latest)
+    .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at));
+  return (await Promise.all(older.map(row => memberSubscription(db, adult, row.id)))).filter(sub => sub !== null);
+}
+
 export { endDateWords as ukDay } from "../membership";
 
 export function paymentPeriod(payment: MemberPayment) {

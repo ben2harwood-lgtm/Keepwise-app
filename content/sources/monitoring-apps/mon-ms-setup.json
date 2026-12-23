@@ -1,0 +1,28 @@
+{
+  "id": "mon-ms-setup",
+  "version": 1,
+  "status": "draft",
+  "url": "https://support.microsoft.com/en-gb/family-safety/set-up-microsoft-family-safety",
+  "supportingSection": "Starting a family group, connecting devices and blocking sites.",
+  "claims": [
+    "monitoring-apps"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "e446c63f2e52de87b21576b592062e78c52e15d77d8b17557ef05320a970198c",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

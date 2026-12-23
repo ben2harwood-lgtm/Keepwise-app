@@ -1,0 +1,29 @@
+"use client";
+/**
+ * The body of /library/household (app/library/household/page.tsx), in one client component so a standalone view
+ * (the carer brief, the shared rules for both homes, the large-type view) can hide the rest of the page. The yearly
+ * re-check is part of the family check-in (one date), so it has no card of its own here. Reads and sends nothing itself.
+ */
+import React, { type ComponentProps } from "react";
+import { HouseholdApp } from "./HouseholdApp";
+import { SoloProvider } from "./Fold";
+import { approved } from "../../lib/household/copy";
+import { HouseholdWithSlices } from "../../features/household-data/ui/household-with-slices";
+import type { MemberSchema } from "../../lib/member/types";
+import type { SharingSite } from "../../lib/sync/switch";
+import styles from "./household.module.css";
+
+type Slices = ComponentProps<typeof HouseholdWithSlices>;
+
+/** Everything HouseholdWithSlices takes apart from the schema (facts, courses, tools and any later prop) passes through. */
+export function HouseholdPageBody({ baseSchema, site, corrections, childCard, ...saved }: {
+  baseSchema: MemberSchema; site: SharingSite; corrections: boolean; childCard: boolean;
+} & Omit<Slices, "schema">) {
+  return <SoloProvider>{(solo) => <>
+    <HouseholdApp baseSchema={baseSchema} site={site} corrections={corrections} childCard={childCard} />
+    <div className={styles.soloHidden} hidden={solo}>
+      <h2 style={{ marginTop: "var(--kw-space-8)" }}>Everything else saved in this browser</h2>
+      <HouseholdWithSlices {...saved} schema={baseSchema} />
+    </div>
+  </>}</SoloProvider>;
+}

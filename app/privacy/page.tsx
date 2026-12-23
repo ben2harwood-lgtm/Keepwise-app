@@ -15,9 +15,12 @@ import { legal, legalReady, noticeDetails, privacyChecked, privacyNoticeReady, r
 
 // Publish each new notice line only after its own wording has been approved.
 const approved = (id: string) => claims.some(c => c.id === id && c.status === "approved");
-// The member tools' and newer child details' lines (CLM-7820..7824) show together with the tools themselves:
-// one approval group ("notice", lib/household/approval.mjs) opens both, so neither can appear first.
+// The member tools' and newer child details' lines (CLM-7820..7824) show together with the tools themselves: the
+// "notice" group (lib/household/approval.mjs) opens only with the first wave 3 group, and each of those only with it,
+// so neither can appear first.
 const toolsNotice = () => groupApproved("notice");
+// Safari's seven-day rule and the cookie that remembers a saved plan (lib/household/plan-kept-cookie.ts).
+const storageNotice = () => groupApproved("storage");
 // What approved adults see about each child (CLM-7823): its own group, opened with the sharing screens' lines.
 const sharingDetails = () => groupApproved("sharing-details");
 
@@ -148,6 +151,7 @@ function AccountPrivacy({ checked, membership, course, email }: { checked: boole
           <p>Downloads and printouts are yours to keep private: calendar reminders, text and JSON files, image exports, household backups and receipts, carer briefs and printed sheets. Clearing the browser does not remove those copies. If you add a calendar reminder to a shared calendar, other people may see it.</p>
         </>}
         {appOfflineEnabled() && <p>{OFFLINE_NOTICE.privacy.wording}</p>}
+        {storageNotice() && <p>Safari can delete what a website keeps in the browser after seven days of using Safari without using that site, so a plan saved in Safari can disappear if you don’t open KeepWise for a while. If you download a backup, you can restore it.</p>}
       </section>
       {syncLive() && <section id="household-sharing">
         <h2>If you share your household plan.</h2>
@@ -190,7 +194,7 @@ function AccountPrivacy({ checked, membership, course, email }: { checked: boole
       </section>
       <section>
         <h2>Cookies.</h2>
-        <p>One cookie keeps you signed in, for up to an hour. Up to three more last ten minutes while you sign in. One checks that the sign-in finishes in the browser that asked for it, and one holds the email address you typed, so the code from the email works. These two are needed for signing in, so we do not ask before setting them. If you tick “Keep me signed in”, a third remembers that until you use the link or code, and then two more last for up to 30 days from your last emailed link or code. One renews your sign-in, and one stops an old sign-in coming back after you sign out. We set those three only if you tick the box. Signing out removes them, and “Sign out everywhere” in your account ends your sign-in on all your devices. If account deletion is unfinished, a receipt cookie lets you resume it for up to one hour.{approved("CLM-1000") && " After deletion, the receipt cookie stays for up to one hour so that retrying shows the result without deleting anything again."} No advertising or tracking cookies.</p>
+        <p>One cookie keeps you signed in, for up to an hour. Up to three more last ten minutes while you sign in. One checks that the sign-in finishes in the browser that asked for it, and one holds the email address you typed, so the code from the email works. These two are needed for signing in, so we do not ask before setting them. If you tick “Keep me signed in”, a third remembers that until you use the link or code, and then two more last for up to 30 days from your last emailed link or code. One renews your sign-in, and one stops an old sign-in coming back after you sign out. We set those three only if you tick the box. Signing out removes them, and “Sign out everywhere” in your account ends your sign-in on all your devices. If account deletion is unfinished, a receipt cookie lets you resume it for up to one hour.{approved("CLM-1000") && " After deletion, the receipt cookie stays for up to one hour so that retrying shows the result without deleting anything again."}{storageNotice() && " Once you save a plan, one more cookie remembers for up to a year that this browser holds a saved plan for your account, so we can tell you if it disappears. It holds no part of the plan. Signing out removes it, and so does clearing everything saved while you are online."} No advertising or tracking cookies.</p>
       </section>
       <section>
         <h2>Why we hold it and the legal basis.</h2>

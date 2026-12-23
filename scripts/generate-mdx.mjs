@@ -1,21 +1,32 @@
 // Precompiles the library and guide MDX at build time, so the Worker ships neither the MDX compiler
-// (next-mdx-remote, @mdx-js/mdx, micromark, acorn, remark-gfm) nor gray-matter's YAML parser.
-// Writes two gitignored files, rebuilt by build, dev and test (and by next.config.mjs):
-//  - lib/mdx.generated.json: every MDX body the app renders, compiled with the exact options
-//    next-mdx-remote/rsc used at request time, keyed by the SHA-256 of the body (lib/mdx.ts).
+// (next-mdx-remote, @mdx-js/mdx, micromark, acorn, remark-gfm) nor gray-matter's YAML parser, and reads no
+// content file at run time (a Worker has no project files). Writes three gitignored files, rebuilt by build, dev,
+// test and typecheck (and by next.config.mjs):
+//  - lib/content.generated.mjs: the frontmatter, body and compiled body (`mdx`) of the published legacy library MDX
+//    (the same contentTrace() filter the build trace used) and of the public guides in content/guides
+//    (lib/content.ts). Held legacy MDX is not in it.
+//  - lib/mdx.generated.mjs: the compiled bodies the app renders that are not in a content/ file (the scam text
+//    guides), keyed by the SHA-256 of the body (lib/mdx.ts).
 //  - lib/frontmatter.generated.json: the parsed frontmatter of every content/ MDX file and every published
 //    blocks/ file (the blocks contentTrace ships), keyed by the SHA-256 of the whole file (lib/frontmatter.ts).
-// Both are read from disk at run time, like the MDX files themselves, so neither adds to the server bundle.
-// `--check` writes nothing and exits 1 when either file is missing or differs from a fresh generation.
+//    It is read from disk at run time by the block desk and scripts, so it does not add to the server bundle.
+// A compiled body is the element tree that @mdx-js/mdx's output builds, compiled with the exact options
+// next-mdx-remote/rsc used at request time and stored as JSON (see mdxTree below). lib/mdx.ts turns it back into
+// the same React elements, so nothing is evaluated from a string at run time. Each document's compiled body sits
+// right after its source in lib/content.generated.mjs, so the Worker's compression stores their shared wording once.
+// The two modules are imported by server code only. Their types are in the committed .d.mts files beside them.
+// `--check` writes nothing and exits 1 when any file is missing or differs from a fresh generation.
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { isDeepStrictEqual } from "node:util";
 import { generateClaimsSlim } from "./generate-claims-slim.mjs";
+import { contentTrace } from "./content/legacy-trace.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
-export const COMPILED_FILE = "lib/mdx.generated.json";
+export const COMPILED_FILE = "lib/mdx.generated.mjs";
+export const CONTENT_FILE = "lib/content.generated.mjs";
 export const FRONTMATTER_FILE = "lib/frontmatter.generated.json";
 
 export const sha256 = (text) => createHash("sha256").update(text, "utf8").digest("hex");
@@ -50,6 +61,37 @@ export async function compileMdxBody(source, options) {
   return String(await compile(source, options ?? (await mdxCompileOptions())));
 }
 
+/**
+ * The element tree a compiled body builds, as JSON. A node is a string (text) or an array: the element's name, then
+ * its props if it has any (a plain object), then its children. A name the MDX components prop may replace (every
+ * Markdown element: p, a, li...) is stored bare; an element written as JSX in the MDX, which the components prop does
+ * not replace, is stored with a leading "=". A fragment (usually the root) is named "". The tree is read
+ * by running the compiled code with a recording JSX runtime, and refused if it holds anything JSON cannot carry.
+ */
+export function mdxTree(code) {
+  if (code.includes("_missingMdxReference")) throw new Error("A compiled MDX body uses a component the app does not pass.");
+  const names = new Set([...code.matchAll(/_components\.(\w+)/g)].map(([, name]) => name));
+  const replaceable = Object.fromEntries([...names].map((name) => [name, { replaceable: name }]));
+  const FRAGMENT = Symbol("Fragment");
+  const record = (type, props) => ({ type, props });
+  // Build-time only: the code is @mdx-js/mdx's output for our own content, never run by the app.
+  const content = new Function(code)({ Fragment: FRAGMENT, jsx: record, jsxs: record }).default;
+  const encode = (node) => {
+    if (typeof node === "string") return node;
+    if (!node || typeof node !== "object" || !("type" in node)) throw new Error(`Unexpected MDX node: ${JSON.stringify(node)}`);
+    const { children, ...props } = node.props;
+    const type = node.type;
+    const name = type === FRAGMENT ? "" : typeof type === "string" ? `=${type}` : type?.replaceable;
+    if (typeof name !== "string") throw new Error("A compiled MDX body has an element the tree cannot store.");
+    for (const value of Object.values(props)) {
+      if (!["string", "number", "boolean"].includes(typeof value)) throw new Error(`An MDX ${name} prop is not plain JSON.`);
+    }
+    const kids = children === undefined ? [] : Array.isArray(children) ? children : [children];
+    return [name, ...(Object.keys(props).length ? [props] : []), ...kids.map(encode)];
+  };
+  return encode(content({ components: replaceable }));
+}
+
 /** The scam text guide bodies are built in TypeScript (content/guides/scam-texts.ts), not read from an MDX file. */
 async function scamTextBodies({ check = false } = {}) {
   if (!check) generateClaimsSlim(); // scam-texts.ts imports the slim claims file. A check writes nothing.
@@ -63,10 +105,21 @@ async function scamTextBodies({ check = false } = {}) {
   return mod.scamTextGuides.map((guide) => guide.body);
 }
 
-/** Frontmatter of content/ and published blocks/ MDX files, and every MDX body the app can pass to <Mdx>. */
+/** Published legacy library MDX (contentTrace) and the public guides: the only content/ MDX the app serves. */
+function servedContent() {
+  const published = new Set(contentTrace(root).published.map((file) => file.replace(/^\.\//, "")));
+  return (rel) => published.has(rel) || /^content\/guides\/[^/]+\.mdx$/.test(rel);
+}
+
+/**
+ * Frontmatter of content/ and published blocks/ MDX files, the served content/ documents, and every MDX body the
+ * app can pass to <Mdx>.
+ */
 export async function collectMdx({ check = false } = {}) {
   const { default: matter } = await import("gray-matter");
+  const served = servedContent();
   const frontmatter = {};
+  const docs = [];
   const bodies = new Set();
   for (const dir of ["content", "blocks"]) {
     for (const file of walk(path.join(root, dir))) {
@@ -81,21 +134,32 @@ export async function collectMdx({ check = false } = {}) {
       }
       if (!raw.endsWith(content)) throw new Error(`${rel}: gray-matter body is not the end of the file`);
       frontmatter[sha256(raw)] = [data, content.length];
-      if (dir === "content") bodies.add(content);
+      if (dir === "content" && served(rel.split(path.sep).join("/"))) {
+        docs.push({ file: rel.split(path.sep).join("/"), data, body: content });
+        bodies.add(content);
+      }
     }
   }
   for (const body of await scamTextBodies({ check })) bodies.add(body);
-  return { frontmatter, bodies: [...bodies] };
+  return { frontmatter, docs, bodies: [...bodies] };
 }
 
 async function render({ check = false } = {}) {
-  const { frontmatter, bodies } = await collectMdx({ check });
+  const { frontmatter, docs, bodies } = await collectMdx({ check });
   const options = await mdxCompileOptions();
-  const entries = await Promise.all(bodies.map(async (body) => [sha256(body), await compileMdxBody(body, options)]));
-  entries.sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
-  const compiled = Object.fromEntries(entries);
+  const trees = new Map(await Promise.all(bodies.map(async (body) => [body, mdxTree(await compileMdxBody(body, options))])));
+  // Bodies with a content/ file are stored beside their source. The rest (built in TypeScript) are keyed by hash.
+  const inDocs = new Set(docs.map((doc) => doc.body));
+  const others = bodies.filter((body) => !inDocs.has(body)).map((body) => [sha256(body), trees.get(body)]);
+  others.sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
   const sortedFrontmatter = Object.fromEntries(Object.entries(frontmatter).sort(([a], [b]) => (a < b ? -1 : 1)));
-  return { [COMPILED_FILE]: `${JSON.stringify(compiled)}\n`, [FRONTMATTER_FILE]: `${JSON.stringify(sortedFrontmatter)}\n` };
+  const header = "// Generated by scripts/generate-mdx.mjs. Do not edit. Server code only: it holds member content.\n";
+  const docLines = docs.map((doc) => `${JSON.stringify({ ...doc, mdx: trees.get(doc.body) })},\n`).join("");
+  return {
+    [COMPILED_FILE]: `${header}export default ${JSON.stringify(Object.fromEntries(others))};\n`,
+    [CONTENT_FILE]: `${header}export default [\n${docLines}];\n`,
+    [FRONTMATTER_FILE]: `${JSON.stringify(sortedFrontmatter)}\n`,
+  };
 }
 
 /** Writes the generated files (only when changed). With `check`, writes nothing and returns the stale paths. */

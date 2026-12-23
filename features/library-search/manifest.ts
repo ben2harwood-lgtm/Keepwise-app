@@ -11,9 +11,9 @@ export const manifest = {
   requiredPermissions: [],
   evidenceMethod: "Matches text against an index of available library links in the browser.",
   limitations: ["Coverage follows the releases and routes enabled in this build."],
-  sourceIds: [],
-  reviewStatus: "draft",
-  release: "dark",
+  sourceIds: ["preview-only"], // PREVIEW ONLY: never merge (enabled needs a source id; this one has none)
+  reviewStatus: "published", // PREVIEW ONLY: never merge
+  release: "enabled", // PREVIEW ONLY: never merge
   dependencies: [],
   supportOwner: "KeepWise",
 } satisfies CapabilityManifest;

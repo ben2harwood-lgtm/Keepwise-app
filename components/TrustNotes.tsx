@@ -7,21 +7,28 @@ import { liveCheckoutAllowed } from "../lib/checkout";
 import { company } from "../lib/company";
 import { purchaseCopy } from "../lib/offer";
 import { isPreviewSite } from "../lib/preview";
+import { canApprove } from "../lib/trust/approver.mjs";
 import { salesShown, servedPath } from "../lib/release";
 
 // Keep the register and provider checks on the server, including for the first-phone plan.
 function confirmed(claim: typeof claims[number]) {
   const today = new Date().toISOString().slice(0, 10);
-  return claim.status === "approved" && claim.approvedBy === "Ben" &&
+  return claim.status === "approved" && canApprove(claim.approvedBy) &&
     validDay(claim.approvedOn) && claim.approvedOn <= today &&
     (!("endsOn" in claim) || (validDay(claim.endsOn) && claim.endsOn >= today));
 }
 
-function approved(wording: string, surface = "/privacy") {
-  const source = surface === "/privacy" ? "components/TrustNotes.tsx" : "lib/offer.ts";
+function approved(wording: string, surface = "/privacy", source = surface === "/privacy" ? "components/TrustNotes.tsx" : "lib/offer.ts") {
   const matches = claims.filter(c => c.owner === "KW-TRUST-B" && c.wording === wording);
   return matches.length === 1 && confirmed(matches[0]) &&
     matches[0].sources.includes(source) && matches[0].surfaces.includes(surface);
+}
+
+const answers = "Leaving this page can clear answers you have not kept. To keep them, tick “Keep my answers on this device” first.";
+/** The free plan's answers live in the open page, so leaving it to sign in or pay loses them unless they are kept. */
+export function KeepAnswersNote() {
+  if (!approved(answers, "/plan", "components/TrustNotes.tsx")) return null;
+  return <p className="fine" data-keep-note>{answers}</p>;
 }
 
 type BuySurface = "/" | "/pricing" | "/plan" | "/library" | "/what-you-get" | "/how-it-works" | "/checkout/system";

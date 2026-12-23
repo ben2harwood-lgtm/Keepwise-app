@@ -22,7 +22,7 @@ function authorised(request: Request): boolean {
 
 /**
  * POST {"mode":"dry-run"} counts what is due; POST {"mode":"send"} sends it (once a day). Add "only":"confirmations"
- * for the purchase-confirmation retry run (docs/notices/NOTICES.md). "batch" caps the emails one call sends, and
+ * for the purchase-confirmation retry run, or "renewals" for the evening renewal notes (docs/notices/NOTICES.md). "batch" caps the emails one call sends, and
  * "alert": true also tells support about reminders that failed or never arrived.
  */
 export async function POST(request: Request) {
@@ -32,7 +32,7 @@ export async function POST(request: Request) {
     ({ mode, only, batch, alert } = ((await request.json()) as { mode?: unknown; only?: unknown; batch?: unknown; alert?: unknown }) ?? {});
   } catch { mode = undefined; }
   if (mode !== "dry-run" && mode !== "send") return Response.json({ error: "mode" }, { status: 400, headers: AUTH_HEADERS });
-  if (only !== undefined && only !== "confirmations" && only !== "cancellations") return Response.json({ error: "only" }, { status: 400, headers: AUTH_HEADERS });
+  if (only !== undefined && only !== "confirmations" && only !== "renewals" && only !== "cancellations") return Response.json({ error: "only" }, { status: 400, headers: AUTH_HEADERS });
   if (batch !== undefined && !(Number.isInteger(batch) && (batch as number) >= 1 && (batch as number) <= 100)) {
     return Response.json({ error: "batch" }, { status: 400, headers: AUTH_HEADERS });
   }
@@ -55,7 +55,7 @@ export async function POST(request: Request) {
     }
     const report = await runNotices(db, sender, { origin, now: new Date(), dryRun: mode === "dry-run",
       ...(batch === undefined ? {} : { batch: batch as number }),
-      ...(only === "confirmations" ? { only } : {}) });
+      ...(only === "confirmations" || only === "renewals" ? { only } : {}) });
     if (!report.dryRun && report.renewalSupport?.length) console.error("renewal_delivery_needs_support", report.renewalSupport);
     // Capped notices may have no ledger row. Keep the affected keys in the authenticated response.
     if (!report.dryRun && report.exceptions.length) console.error("notice_deadline_exceptions", report.exceptions.length);

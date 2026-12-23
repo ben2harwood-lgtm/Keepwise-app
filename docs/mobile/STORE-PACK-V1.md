@@ -335,6 +335,14 @@ then re-attest, and ship a new iOS build with a matching manifest, before sharin
       clock back afterwards.
    If the app loses data in (a) or (c), stop the iPhone submission and tell the coordinator. The fixes are Ben's
    choice: a server copy of the plan (Tier 2, privacy notice change), or the app's own on-device backup.
+14. Saving and printing (A8): on a free tool (calendar date, set-up receipt), the household download and the recovery
+   code page, every Save, Download, Add to calendar and Print control either opens a sheet or is not shown at all.
+   Android: the save-to-file picker opens; save, and the file is in the chosen folder with the right name and
+   contents; the page then says it was saved or prepared. iPhone: the share sheet opens; save to Files, and the
+   file is there; the page then says it was shared or saved. Print opens the system print sheet on both. Cancel
+   each sheet: no "saved", "prepared" or "ready" line appears. On an older build without A8, these controls are
+   hidden, never dead. After saving the recovery code or privacy export, check no copy is left in the app's
+   storage (iPhone: Settings, General, iPhone Storage, KeepWise, Documents and Data stays the same).
 
 ## 7. Critical path: Android and web late January, iPhone early February
 

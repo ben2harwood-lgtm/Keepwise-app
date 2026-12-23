@@ -134,8 +134,10 @@ export async function stripeRequest(config: StripeConfig, path: string, body?: U
   if (!current || current.key !== config.key || current.mode !== config.mode || current.webhookSecret !== config.webhookSecret || !path.startsWith("/v1/")) {
     throw new Error("stripe_unavailable");
   }
+  // Never follow a redirect with the key. Cloudflare refuses the "error" setting, so a redirect comes back as a 3xx,
+  // which is not ok (tests/worker/outbound.test.ts).
   const response = await fetcher(`https://api.stripe.com${path}`, {
-    method: method ?? (body ? "POST" : "GET"), cache: "no-store", redirect: "error", signal: AbortSignal.timeout(10000),
+    method: method ?? (body ? "POST" : "GET"), cache: "no-store", redirect: "manual", signal: AbortSignal.timeout(10000),
     headers: { Authorization: `Bearer ${config.key}`, "Stripe-Version": STRIPE_API_VERSION,
       ...(body ? { "Content-Type": "application/x-www-form-urlencoded" } : {}),
       ...(idempotencyKey ? { "Idempotency-Key": idempotencyKey } : {}),
@@ -187,14 +189,14 @@ async function validateSession(session: Record<string, unknown>, intent: Checkou
  * buyer's dated start request are recorded separately. No clock or buyer data here. */
 export function checkoutContext(config: StripeConfig, origin: string): string {
   const offers = (Object.keys(plans) as Plan[]).sort().map(plan => [plan, plans[plan], renewalSummary(plan)]);
-  return createHash("sha256").update(JSON.stringify(["kws-plan-checkout-v4", config.mode, origin, offers])).digest("hex");
+  return createHash("sha256").update(JSON.stringify(["kws-plan-checkout-v5", config.mode, origin, offers])).digest("hex");
 }
 /** Stripe can stay open past midnight, so give the rule here and the date on our checkout and receipt. */
 export function renewalSummary(plan: Plan = "family-year"): string {
   const { pence, interval } = plans[plan];
   const timing = interval === "year" ? "365 days after the day you pay (UK time)" : "one calendar month from the start of your subscription (UTC)";
   const reminder = interval === "year" ? `We email you ${yearlyReminderTiming("each renewal")}.` : MONTHLY_REMINDERS;
-  return `Your membership starts as soon as you pay. It renews automatically at ${gbpPence(pence)} a ${interval}, ${timing}, unless you cancel. ${reminder} Cancel any time from your account page; cancel within 14 days of paying for a full refund.`;
+  return `Your membership starts on the day you pay. It opens when your confirmation email arrives, or as soon as you save the copy on screen. It renews automatically at ${gbpPence(pence)} a ${interval}, ${timing}, unless you cancel. ${reminder} Cancel any time from your account page; cancel within 14 days of paying for a full refund.`;
 }
 /** Ordinary checkout creation retries reuse the original idempotency key. */
 async function checkoutSession(intent: CheckoutIntent, config: StripeConfig, origin: string,

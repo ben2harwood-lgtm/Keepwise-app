@@ -6,8 +6,6 @@ import { parseEnv } from "node:util";
 import { SiteHeader } from "../components/SiteHeader";
 import { companyDisclosure } from "./helpers/company";
 import { configureTestSales } from "./setup/legal-sales";
-// Describes the legal pages as they will be once the sharing pull request lifts the hold (lib/sync/held.ts).
-vi.mock("../lib/sync/held", () => ({ sharingHeld: () => false }));
 
 const verified = vi.hoisted(() => ({ value: true }));
 const account = vi.hoisted(() => ({ session: vi.fn(), purchases: vi.fn(), subscriptions: vi.fn() }));
@@ -139,6 +137,7 @@ describe("legal notices by release", () => {
     if (value === "live") vi.stubEnv("STRIPE_SECRET_KEY", "sk_live_fixture");
     const { terms, privacy } = await notices();
     expect(terms).toContain("Checkout is closed");
+    expect(terms).toContain('<p id="cancelling">Checkout is closed.');
     expect(privacy).toContain("so you can sign in");
     expect(terms + privacy).not.toMatch(/renewal reminders|renews automatically|cancellation-form|Your purchase and membership|Stripe|six years|£79/i);
   });
@@ -213,6 +212,19 @@ describe("legal notices by release", () => {
     expect(terms + privacy).not.toMatch(/cancellation-form|Your purchase and membership|Stripe/);
   });
 
+  it.each([false, true])("says there is nothing to cancel only while nobody can have paid (live buying built: %s)", async ready => {
+    fixture();
+    vi.stubEnv("BILLING_MODE", "off");
+    vi.doMock("../lib/checkout", async original => ({ ...await original<typeof import("../lib/checkout")>(), SUBSCRIPTION_BILLING_READY: ready }));
+    try {
+      const { terms } = await notices();
+      expect(terms).toContain("Checkout is closed");
+      expect(terms.includes("there is nothing to cancel or refund")).toBe(!ready);
+      // One anchor either way: the "Checkout is closed" line carries it (gift email), so price pages can link here.
+      expect(terms.match(/id="cancelling"/g)?.length ?? 0).toBe(1);
+    } finally { vi.doUnmock("../lib/checkout"); }
+  });
+
   it("keeps the year-end checkout pause separate from existing members' notices", async () => {
     fixture();
     vi.useFakeTimers({ toFake: ["Date"] });
@@ -238,7 +250,7 @@ describe("legal notices by release", () => {
     fixture();
     vi.stubEnv("SYNC_PAUSED", "1");
     expect((await notices()).terms).toContain("only the adult who holds the membership can use it to sign in to the library");
-    vi.stubEnv("LAUNCH_ALL", "1"); vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "notice");
+    vi.stubEnv("LAUNCH_ALL", "1"); vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "notice,sharing-details");
     const { terms } = await notices();
     expect(terms).toContain("approved adults in your household");
     expect(terms).not.toContain("only the adult who holds the membership can use it to sign in to the library");

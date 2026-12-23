@@ -19,7 +19,7 @@ export function slimClaim(c) {
     complete: [c.evidence, c.scope, c.owner, c.withdrawWhen].every(filled),
     sources: c.sources ?? [],
     surfaces: c.surfaces ?? [],
-    // Only lib/research/library.ts and lib/research/briefs.ts read lines.
+    // Read by lib/research/library.ts, lib/research/briefs.ts and lib/changes/published.ts.
     lines: c.lines ?? [],
   };
   if (c.approvedBy !== undefined) slim.approvedBy = c.approvedBy;

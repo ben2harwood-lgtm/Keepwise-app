@@ -12,6 +12,7 @@ import type { MemberSchema } from "../../lib/member/types";
 import { OUTSIDE_VIEWER, SLICE, isPersonId, type HouseholdMap, type Person, type PersonId } from "../../lib/household/state";
 import { RELATIONS } from "../../lib/household/catalogue";
 import { saveTicks } from "../../lib/household/check-in-ticks";
+import { approved } from "../../lib/household/copy";
 import { storeHousehold } from "../../lib/household/store";
 import { markClearedHere, recheckSharing, retryLeave, setViewer, sharingHint, stopSharing, type StopResult } from "../../lib/sync/client";
 import { useSharingHere } from "../../lib/sync/viewer";
@@ -22,8 +23,11 @@ import { ChildCard } from "./ChildCard";
 import { MapHome } from "./MapHome";
 import { SHEET, sheetLines } from "../../lib/household/carer";
 import styles from "./household.module.css";
+import type { SharingSite } from "../../lib/sync/switch";
 
-export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, childCard = false }: { baseSchema: MemberSchema; syncOn?: boolean; syncPaused?: boolean; corrections?: boolean; childCard?: boolean }) {
+export function HouseholdApp({ baseSchema, site = "off", corrections = false, childCard = false }: { baseSchema: MemberSchema; site?: SharingSite; corrections?: boolean; childCard?: boolean }) {
+  // From the page, as on the Sharing page (lib/sync/switch.ts sharingSite): never decided here.
+  const syncOn = site === "live"; const syncPaused = site === "paused";
   const schema = useMemo(() => ({ ...baseSchema, sliceReaders }), [baseSchema]);
   const member = useMember(schema);
   const { message, update } = member;
@@ -53,6 +57,8 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, 
   if (card && !active && !closed) setClosed(true);
   const loaded = here.loaded;
   const shared = syncOn && here.shared;
+  // Sharing isn't on for the site (paused, or switched off), but this browser still holds sharing keys. Only a
+  // paused site still accepts leaving and offers "Leave shared households" on the account page.
   const pausedHere = !syncOn && here.shared;
   const unknownHere = display.view === "checking";
   const clearedHere = display.view === "cleared" && !!here.cleared;
@@ -61,7 +67,7 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, 
   async function choose(value: string): Promise<void> {
     if (value !== "maker" && value !== "outside" && !isPersonId(value)) return;
     try { await setViewer(value === "maker" ? null : value === "outside" ? OUTSIDE_VIEWER : value); setChoosing(null); }
-    catch { setChoosing("That couldn’t be saved. Reload and try again, or choose on the Sharing page."); }
+    catch { setChoosing(syncOn ? "That couldn’t be saved. Reload and try again, or choose on the Sharing page." : "That couldn’t be saved. Reload and try again."); }
   }
   // Check-in ticks go with the map, however it was removed (here, "Clear everything" below, or the Sharing page).
   const noMap = member.ready && !member.readError && !(member.state.version === 2 && member.state.slices[SLICE] !== undefined);
@@ -109,13 +115,17 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, 
       save(null); return;
     }
     const result = await stopSharing(schema, false, clearPlan);
-    setUnlisted(result.local !== "failed" && result.server === "failed" ? result.device ?? null : null);
-    setCleared(stopReport(result, clearPlan));
+    // Switched off (not paused), the server answers nothing, so a retry could never work.
+    const off = !syncOn && !syncPaused;
+    setUnlisted(!off && result.local !== "failed" && result.server === "failed" ? result.device ?? null : null);
+    setCleared(stopReport(result, clearPlan, off));
   }
   async function retry(): Promise<void> {
     if (!unlisted) return;
     if (await retryLeave(unlisted, false) === "done") { setUnlisted(null); setCleared("Done. This browser is off the household list."); }
-    else setCleared("Still couldn’t reach the household list. Try again when you’re online, or ask another adult to remove this browser.");
+    // While paused, other adults can't remove browsers either, so they aren't offered as a way out.
+    else setCleared(syncPaused ? "Still couldn’t reach the household list. Try again when you’re online and signed in."
+      : "Still couldn’t reach the household list. Try again when you’re online and signed in, or ask another adult to remove this browser.");
   }
 
   // The first questions show only when no other state applies. While sharing is rechecked (another tab, coming
@@ -143,7 +153,8 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, 
     {display.view === "error" ? <p role="alert">{message || "Saved choices are unavailable"}</p>
       : display.view === "starting" ? <section className={styles.glass} aria-labelledby="starting-here">
         <h2 id="starting-here" className={styles.h2}>Sharing is being set up in another window</h2>
-        <p>This browser is starting to share the household plan with the other adults. Nothing here can be changed until that finishes; this page updates by itself. If it doesn’t, open <a href="/library/household/sharing">Sharing</a>.</p>
+        <p>{syncOn ? <>This browser is starting to share the household plan with the other adults. Nothing here can be changed until that finishes; this page updates by itself. If it doesn’t, open <a href="/library/household/sharing">Sharing</a>.</>
+          : <>Another window on this browser started to share the household plan, but sharing isn’t on right now, so it can’t finish. Nothing here can be changed until that window stops trying. Open <a href="/library/household/sharing">Sharing</a> to check this browser.</>}</p>
       </section>
       : unknownHere ? <section className={styles.glass} aria-labelledby="checking-here" aria-busy={!loaded}>
         {/* Who "you" are on a shared map, and whether edits are sent, depend on this browser's sharing record:
@@ -154,7 +165,7 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, 
       </section>
       : display.view === "waiting" ? <section className={styles.glass} aria-labelledby="waiting-here">
         <h2 id="waiting-here" className={styles.h2}>Waiting for the household plan</h2>
-        <p>This browser has asked to join a shared household plan. Once an adult in the household lets it in and you’ve checked the numbers on the <a href="/library/household/sharing">Sharing</a> page, the plan arrives here and you choose which person you are. Until then, nothing here can be changed.</p>
+        <p>{!syncOn ? <>Sharing isn’t on right now, so the household plan can’t arrive here. To stop sharing on this browser, use the <a href="/library/household/sharing">Sharing</a> page.</> : <>This browser is waiting for the shared household plan. If you’ve just asked to join, an adult in the household needs to let it in, and you check the numbers on the <a href="/library/household/sharing">Sharing</a> page. Once the plan arrives here, you choose which person you are. Until then, nothing here can be changed.</>}</p>
       </section>
       : display.view === "choose" ? <section className={styles.glass} aria-labelledby="choose-you">
         <h2 id="choose-you" className={styles.h2}>Which one is you on the map?</h2>
@@ -177,15 +188,19 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, 
       : display.view === "cleared" ? <section className={styles.glass} aria-labelledby="cleared-here">
         {/* Never the first questions while this browser still shares: a new map would be merged over everyone's. */}
         <h2 id="cleared-here" className={styles.h2}>{shared || pausedHere || clearedHere ? "The plan was cleared in this browser" : "Can’t start a map yet"}</h2>
-        <p>{shared || clearedHere ? "This browser still shares the household plan, so nothing is sent or brought back until you choose."
-          : pausedHere ? "Sharing is paused, but this browser is still in a shared household. Leave first, before you start a new map, or it would replace everyone’s plan if sharing comes back on. Leaving deletes this browser’s sharing keys and takes it off the household list; the other adults will see it go."
+        <p>{shared || (clearedHere && syncOn) ? "This browser still shares the household plan, so nothing is sent or brought back until you choose."
+          : pausedHere ? "Sharing isn’t on right now, but this browser still holds sharing keys. Stop sharing on this browser before you start a new map, or the new map could replace everyone’s plan if sharing comes back on."
           : "We couldn’t check whether this browser shares the household plan. Reload to try again, or stop sharing on the Sharing page before you start a new map."}{shared || pausedHere || clearedHere ? " The other adults keep their copy." : ""}</p>
         <div className={styles.row}>
-          {(shared || pausedHere || clearedHere) && <button type="button" className={`button button-primary ${styles.button}`} onClick={() => { void clear(false); }}>{pausedHere ? "Leave the household on this browser" : "Stop sharing on this browser"}</button>}
+          {(shared || pausedHere || clearedHere) && <button type="button" className={`button button-primary ${styles.button}`} onClick={() => { void clear(false); }}>Stop sharing on this browser</button>}
           <a className={`button button-secondary ${styles.button}`} href="/library/household/sharing">Open Sharing</a>
         </div>
       </section>
       : null}
+    {/* A new phone: the restore control sits in "Keep a copy of your saved plan" below. The link opens that fold. */}
+    {approved("household-page") && firstRunView && display.view === "empty" && <p className={`${styles.bring} ${styles.noPrint}`}>
+      Moving from another phone? <a href="#keep-a-copy">Bring your plan</a>
+    </p>}
     {(firstRunView || (drafting && rechecking)) && <div hidden={!firstRunView} className={styles.firstRun} aria-busy={!member.ready || !loaded}>
       {firstRunView && display.view === "empty" && <FirstPhoneStart schema={schema} today={today} onDone={start} />}
       <FirstRun today={today} onDone={start} />
@@ -194,7 +209,7 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, 
       {display.view === "error" ? null : cleared ?? (message !== "Saved in this browser only." ? message
         : clearedHere ? "Saved here only: sharing is paused on this browser because the plan was being cleared."
         : shared ? "Saved here. While sharing works, it’s sent to the shared plan."
-        : pausedHere ? "Saved in this browser. Sharing is paused, but this browser is still in a shared household: if sharing comes back on, this change is sent to the other adults. Leave first if you don’t want that."
+        : pausedHere ? "Saved in this browser. Sharing isn’t on right now, but this browser still holds sharing keys: if sharing comes back on, this change may be sent to the other adults. Stop sharing on the Sharing page first if you don’t want that."
         : unknownHere ? "Saved in this browser. We can’t confirm yet whether this browser shares the household plan, so this change may be sent to the other adults."
         : message)}
     </p>
@@ -203,13 +218,15 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, 
 }
 
 /** What stopping did, each part said separately and never claimed when it didn't happen (as on the Sharing page). */
-function stopReport(result: StopResult, clearPlan: boolean): string {
+function stopReport(result: StopResult, clearPlan: boolean, off = false): string {
   const keys = result.local === "done" ? "This browser stopped sharing: its keys are deleted, so it can’t read or send anything new."
     : result.local === "unconfirmed" ? "This tab’s sharing keys are deleted, but browser storage couldn’t tell your other KeepWise tabs, so one that is joining or recovering could still save new keys. Close every other KeepWise tab, then open Sharing and use Stop sharing again."
     : "This browser’s keys couldn’t be deleted, perhaps because another KeepWise tab is open, so it still holds them. Close other KeepWise tabs, then open Sharing and use Stop sharing again.";
-  const plan = !clearPlan ? "The plan stays in this browser." : result.plan === "cleared" ? "The plan is removed from this browser."
+  // Without clearing, this is only reached from the screen where the plan was already cleared here.
+  const plan = !clearPlan ? "Nothing else was removed from this browser." : result.plan === "cleared" ? "The plan is removed from this browser."
     : result.local === "done" ? "The plan couldn’t be removed from this browser: use “Clear only the household map” below." : "The plan was kept in this browser.";
-  const list = result.server === "done" ? "This browser is off the household list, so other adults may see it leave straight away."
+  const list = off && result.server === "failed" ? "Sharing is switched off, so this browser can’t be taken off the household list now."
+    : result.server === "done" ? "This browser is off the household list, so other adults may see it leave straight away."
     : result.server === "failed" ? "We couldn’t confirm that this browser is off the household list (the request failed or its answer was lost), so other adults may still see it listed until you try again or they remove it."
     : result.server === "unknown" ? "This browser’s sharing record couldn’t be read, so we couldn’t ask for it to be taken off the household list. If it was in a household, other adults may still see it listed until one of them removes it."
     : "";

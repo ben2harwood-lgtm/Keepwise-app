@@ -179,6 +179,14 @@ export function collectSources(root = ROOT) {
       add(s.url, `/research#src-${s.id}`);
     }
   }
+  // Family updates (content/changes/log.json, docs/trust/FAMILY-UPDATES.md): a changed page takes its notice off the dashboard.
+  const changes = join(root, "content", "changes", "log.json");
+  if (existsSync(changes)) {
+    for (const e of JSON.parse(readFileSync(changes, "utf8")).entries ?? []) {
+      if (e?.withdrawnOn || !/^[a-z0-9-]+$/i.test(String(e?.id ?? ""))) continue;
+      for (const s of e.sources ?? []) add(s?.url, `/library/whats-changing#${e.id.toLowerCase()}`);
+    }
+  }
   return new Map([...map].sort(([a], [b]) => a.localeCompare(b)).map(([u, s]) => [u, [...s].sort()]));
 }
 

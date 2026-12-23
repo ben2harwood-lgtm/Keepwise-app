@@ -5,7 +5,7 @@ import { AUTH_HEADERS, readAuthForm, sameOriginPost } from "../../../../lib/auth
 import { getDb } from "../../../../lib/db";
 import { stripeConfig } from "../../../../lib/billing/fulfilment";
 import { requestCancellation, withRenewalClaim } from "../../../../lib/notices/acknowledgement";
-import { memberSubscription, setRenewal } from "../../../../lib/billing/membership-account";
+import { memberSubscription, pastMemberships, setRenewal } from "../../../../lib/billing/membership-account";
 import { upgradeToPlus } from "../../../../lib/billing/upgrade";
 import { START_NOW_FIELD } from "../../../../lib/checkout";
 import { isMembersNoCheckout } from "../../../../lib/release";
@@ -56,6 +56,11 @@ export async function POST(request: Request): Promise<Response> {
       if (!config) return back("held");
       await withRenewalClaim(db, sub.id, { adult: session.user.id }, () => setRenewal(config, sub, false));
       return back("resumed");
+    }
+    // A payment from an earlier membership can still be refunded after buying again. Only its own membership is touched.
+    if (action === "refund" && !sub.payments.some(payment => payment.invoice === form.get("invoice"))) {
+      const past = (await pastMemberships(db, session.user, sub.id)).find(old => old.payments.some(payment => payment.invoice === form.get("invoice")));
+      return back(past && await requestCancellation(db, session.user.id, past, action, form.get("invoice"), notifiedAt) === true ? "past-refund" : "held");
     }
     if (action !== "cancel" && action !== "end-now" && action !== "refund") return back("held");
     const completed = await requestCancellation(db, session.user.id, sub, action, form.get("invoice"), notifiedAt);

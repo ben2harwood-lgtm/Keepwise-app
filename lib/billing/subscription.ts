@@ -61,6 +61,10 @@ export function commercialRefundEnds(paidAt: Date): Date {
   return refundDayEnds(paidAt);
 }
 
+/** How long a live, renewing membership stays open past its last paid period while the renewal payment is taken.
+ * Stripe normally charges about an hour after the period starts. The same number is in kws_renewal_grace.sql. */
+export const RENEWAL_GRACE_DAYS = 3;
+
 export interface CancellationPeriod {
   /** A prepaid gift is never a renewing subscription, even after commencement. */
   oneOffGift?: boolean;

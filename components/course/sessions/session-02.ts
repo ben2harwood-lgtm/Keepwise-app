@@ -23,13 +23,14 @@ const OPENING: Step[] = [
   },
   {
     kind: "contacts",
+    known: "Already in the phone before today: Reed Yard archive.",
     ...help.record,
     title: "Who has the logbook?",
     lead: "Your grown-up wants to hear what page 8 says. Who should they ring?",
     contacts: [
-      ok("Reed Yard archive (already saved)", "The archivist reads, “Our first boat, Red Finch, set sail today.” Use Red Finch and name the logbook.",
+      ok("Reed Yard archive", "The archivist reads, “Our first boat, Red Finch, set sail today.” Use Red Finch and name the logbook.",
         ["You hear pages turning.", "The archivist has the logbook open."]),
-      hmm("Quiz help (number suggested by the chatbot)", "The number came from the same answer as the boat’s name. Who keeps the original book?",
+      hmm("Quiz help", "The number came from the same answer as the boat’s name. Who keeps the original book?",
         ["Nobody reads from the book.", "Look for the place that keeps it."]),
     ],
   },
@@ -53,13 +54,14 @@ const WEEK_LATER: Step[] = [
   },
   {
     kind: "contacts",
+    known: "Already in the phone before today: Moss Hall desk.",
     ...help.record,
     title: "Who can read you the guide?",
     lead: "Choose a call for your grown-up to make.",
     contacts: [
-      hmm("Guide orders (number suggested by the AI)", "That number is part of the script too. Where else could you go?",
+      hmm("Guide orders", "That number is part of the script too. Where else could you go?",
         ["You reach a queue for orders.", "Try someone with a guide handy."]),
-      ok("Moss Hall desk (already saved)", "The guide on the desk says, “Local families gave old teaspoons to make this bell.” Now you can use the line and say where you found it.",
+      ok("Moss Hall desk", "The guide on the desk says, “Local families gave old teaspoons to make this bell.” Now you can use the line and say where you found it.",
         ["The desk opens the guide.", "You can listen for the part about the bell."]),
     ],
   },
@@ -166,11 +168,12 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        known: "Already in the phone before today: Brindle club secretary.",
         ...help.record,
         title: "Where’s the match record?",
         lead: "Who can read you the result from the night?",
         contacts: [
-          ok("Brindle club secretary (already saved)", "The secretary reads the match report. “Brindle won by two goals.” The programme only lists the teams. Credit the report if you include the result.",
+          ok("Brindle club secretary", "The secretary reads the match report. “Brindle won by two goals.” The programme only lists the teams. Credit the report if you include the result.",
             ["The secretary pulls up the report.", "You can check the final result together."]),
           hmm("Stadium facts line suggested by the tool", "That suggestion came from the caption writer too.",
             ["You hear the same result again.", "Try someone who keeps match records."]),
@@ -289,13 +292,14 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        known: "Already in the phone before today: Ripple Mill desk.",
         ...help.record,
         title: "Who has the leaflet?",
         lead: "Which contact do you choose for the summer timetable?",
         contacts: [
           hmm("Day trips line in the AI answer", "The planner supplied that number as well as the day.",
             ["The same trip suggestion comes back.", "Try the venue itself."]),
-          ok("Ripple Mill desk (already saved)", "The desk reads this summer’s entry. “Glass workshop, Wednesdays, drop in any time after lunch.” You can plan the visit and name the leaflet.",
+          ok("Ripple Mill desk", "The desk reads this summer’s entry. “Glass workshop, Wednesdays, drop in any time after lunch.” You can plan the visit and name the leaflet.",
             ["The desk opens the leaflet.", "You can plan around the printed time."]),
         ],
       },
@@ -330,13 +334,14 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        known: "Already in the phone before today: Ink Orchard orders.",
         ...help.record,
         title: "What’s included?",
         lead: "Who can give you the wording of the current price list?",
         contacts: [
           hmm("Discounts desk listed in the AI reply", "You’d be relying on another detail from that reply.",
             ["The desk repeats the discount without checking quantities.", "Try the printer directly."]),
-          ok("Ink Orchard orders (already saved)", "The printer reads section four. “Folding included on student orders of fifty posters or more.” Your order is for thirty, so get the extra charge before quoting.",
+          ok("Ink Orchard orders", "The printer reads section four. “Folding included on student orders of fifty posters or more.” Your order is for thirty, so get the extra charge before quoting.",
             ["The printer finds the terms for student orders.", "You can compare them with your print run."]),
         ],
       },
@@ -422,11 +427,12 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        known: "Already in the phone before today: Copper Loop pass office.",
         ...help.record,
         title: "Which fare applies?",
         lead: "Who can check your pass against the current guide?",
         contacts: [
-          ok("Copper Loop pass office (already saved)", "The pass office reads the entry. “Apprentice passes include the Sunday night shuttle.” You can count that trip as covered when deciding about the shift.",
+          ok("Copper Loop pass office", "The pass office reads the entry. “Apprentice passes include the Sunday night shuttle.” You can count that trip as covered when deciding about the shift.",
             ["The office finds your pass type.", "You can check the Sunday entry together."]),
           hmm("Fares helpline supplied by the chatbot", "The chatbot wrote both the answer and the contact details.",
             ["The helpline repeats the chatbot’s fare.", "Check with whoever issued the pass."]),

@@ -1,0 +1,28 @@
+{
+  "id": "ai-family-safety-block-apps",
+  "version": 1,
+  "status": "draft",
+  "url": "https://support.microsoft.com/en-gb/family-safety/block-or-unblock-apps-with-microsoft-family-safety",
+  "supportingSection": "How to block an app, and that it's repeated for each app and device.",
+  "claims": [
+    "ai-apps-compared"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "5dcad1deff78a6a6007c41f9e78e764aabc8d429d13a3e649c617c7ec189e6fc",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

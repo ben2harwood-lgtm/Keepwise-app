@@ -1,0 +1,28 @@
+{
+  "id": "pub-instagram-parents",
+  "version": 1,
+  "status": "draft",
+  "url": "https://help.instagram.com/154475974694511",
+  "supportingSection": "Lists how to report an image of your child you want removed.",
+  "claims": [
+    "clean-up-whats-public"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "fbf9de9517a26612720ebd0e71ddd7206c5df2ea6259152e6df1625fd473bfd4",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

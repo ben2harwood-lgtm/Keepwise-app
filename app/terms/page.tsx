@@ -61,7 +61,8 @@ function FreeTerms({ accounts, membershipProposed }: { accounts: boolean; member
         {accounts
           ? <p>Parents and carers aged 18 or over can sign in with an emailed code. Keep your sign-in private.</p>
           : <p>You can use the guides, checklists and family tools for free. There is no sign-in and we take no payments.</p>}
-        {membershipProposed && <p>Checkout is closed. We plan to offer membership, but you cannot buy it here yet.</p>}
+        {/* Pages that show prices link here before checkout opens. */}
+        {membershipProposed && <p id="cancelling">Checkout is closed. We plan to offer membership, but you cannot buy it here yet.</p>}
         {accounts && <DeviceTerms />}
         <p>Parents and carers can use the guides with children. Talk through the steps together before changing a device setting.</p>
       </section>
@@ -70,6 +71,13 @@ function FreeTerms({ accounts, membershipProposed }: { accounts: boolean; member
         <p>You may print or download the materials for your household and share them with people who look after your child. Please do not sell or republish them, disrupt the site or use it to harm anyone.</p>
         <p>We may update the guides as devices and apps change. If a step differs from the maker’s instructions, follow the maker’s instructions. See our <Link href="/privacy">privacy notice</Link> for what stays on your device.</p>
       </section>
+      {/* Red-team 18 Dec 2026 (payments D1): checkout and emails link here, so the anchor exists before membership goes on sale.
+          The anchor is the "Checkout is closed" line above, so the page has only one. This section is true only while nobody
+          can have paid, so it goes when live buying is built (SUBSCRIPTION_BILLING_READY). */}
+      {membershipProposed && !SUBSCRIPTION_BILLING_READY && <section>
+        <h2>Cancelling and refunds</h2>
+        <p>Membership is not on sale yet, so there is nothing to cancel or refund. The cancellation and refund terms will be on this page before membership can be bought.</p>
+      </section>}
       <section>
         <h2>If you need help now</h2>
         <p>We cannot respond to emergencies. If a child is in immediate danger, call 999. For other urgent worries, see <Link href="/emergency">where to get help</Link>.</p>
@@ -114,7 +122,7 @@ function MembershipTerms({ identity, email }: { identity: string; email: string 
       <section>
         <h2>7. Your account.</h2>
         <p>{sharingOn() ? "While sharing is on, approved adults in your household can use the library with their own sign-ins while the membership lasts." : "While household sharing is off or paused, only the adult who holds the membership can use it to sign in to the library. For a gift, that’s the adult who redeems the code. Other adults need their own access."}</p>
-        <p>You sign in with a code we email to you, so keep access to that email address. The membership is for your household&apos;s use. Each adult keeps their own sign-in private, and children use the material with an adult. We email you to sign you in, to confirm your purchase, before renewals as described in section 5 (with the date, the price and how to cancel), after each renewal payment (about your 14 days to change your mind) and, rarely, to tell you about an important change to your account, these terms or our privacy notice. These emails are part of your membership, so they can&apos;t be turned off while it renews. Any other email, such as a check-in reminder, comes only if you ask for it. We send no marketing emails.</p>
+        <p>You sign in with a code we email to you, so keep access to that email address. The membership is for your household&apos;s use. Each adult keeps their own sign-in private, and children use the material with an adult. We email you to sign you in, to confirm your purchase, before renewals as described in section 5 (with the date, the price and how to cancel), when your membership renews (about your 14 days to change your mind) and, rarely, to tell you about an important change to your account, these terms or our privacy notice. These emails are part of your membership, so they can&apos;t be turned off while it renews. Any other email, such as a check-in reminder, comes only if you ask for it. We send no marketing emails.</p>
       </section>
       <section>
         <h2>8. Your answers and progress.</h2>

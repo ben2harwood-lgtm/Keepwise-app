@@ -5,7 +5,7 @@ export const CONTENT_STATUSES = ["draft", "held", "published", "withdrawn"] as c
 export type ContentStatus = (typeof CONTENT_STATUSES)[number];
 export const AUDIENCES = ["adult", "younger-together", "pre-teen", "teen", "easy-reading-adult", "facilitator"] as const;
 export const capabilityId = (value: unknown): value is string =>
-  typeof value === "string" && /^KW(?:00[1-9]|0[1-9]\d|1[0-2]\d|13[0-6])$/.test(value);
+  typeof value === "string" && /^KW(?:00[1-9]|0[1-9]\d|1[0-2]\d|13[0-6]|30[1-9]|31[0-8])$/.test(value);
 
 export interface Applicability {
   platform: string;

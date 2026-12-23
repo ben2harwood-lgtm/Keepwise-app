@@ -1,6 +1,6 @@
 "use client";
 /**
- * The carer brief and the shared rules for both homes (wave 3, w3-homes): one-page views made from the household map,
+ * The carer brief (wave 3, w3-carer) and the shared rules for both homes (w3-two-homes): one-page views made from the household map,
  * on screen or printed on their own. Fixed choices only: no names, numbers, addresses or the code word itself.
  * Adults write names and numbers on the printout by hand. Printing sends nothing to anyone.
  */
@@ -34,7 +34,7 @@ function useFocus() {
 export function CarerBrief({ map, today, onClose }: { map: HouseholdMap; today: string; onClose: () => void }) {
   const { viewer } = useViewer(map);
   const top = useFocus();
-  if (!approved("w3-homes")) return null;
+  if (!approved("w3-carer")) return null;
   const brief = carerBrief(map, today, viewer);
   const times = approved("times");
   return <section className={styles.brief} data-carer-brief aria-labelledby="carer-title">
@@ -92,7 +92,7 @@ export function CarerBrief({ map, today, onClose }: { map: HouseholdMap; today: 
 export function SharedRules({ map, onClose, sheet }: { map: HouseholdMap; onClose: () => void; sheet: [string, string][] }) {
   const { label } = useViewer(map);
   const top = useFocus();
-  if (!approved("w3-homes")) return null;
+  if (!approved("w3-two-homes")) return null;
   const rules = sharedRules(map);
   const times = approved("times");
   const sheetHref = servedPath(SHEET_HREF);

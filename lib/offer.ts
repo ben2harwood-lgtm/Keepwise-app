@@ -37,7 +37,7 @@ export const comparison = {
   free: "Answer four questions without signing in to build your first-phone plan on this device.",
   steps: "See the steps in order and what each one is for.",
   guided: "Follow the guided 72-hour set-up and use the 3-day check-in to agree what to adjust.",
-  access: "Library access starts as soon as you pay.",
+  access: "The library opens when your confirmation email arrives, or as soon as you save the copy on screen.",
   year: "Yearly total due today",
   month: "Monthly total due today",
   yearLength: "The first year lasts 365 days.",

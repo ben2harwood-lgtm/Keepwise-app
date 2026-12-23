@@ -1,0 +1,28 @@
+{
+  "id": "pub-ico-erasure",
+  "version": 1,
+  "status": "draft",
+  "url": "https://ico.org.uk/for-the-public/your-right-to-get-your-data-deleted/",
+  "supportingSection": "How to ask, one calendar month to answer, when it can be longer or refused, and how to complain.",
+  "claims": [
+    "clean-up-whats-public"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "35c1af4636ddba85baaca3fba1c69d847d86b9b4434a0d31f4ecbb6182781d60",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

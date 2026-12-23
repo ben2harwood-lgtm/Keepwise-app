@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import type { Course, MemberSchema } from "../lib/member/types";
 import { useMember } from "../lib/member/browser";
 import type { MemberState } from "../lib/member/state";
+import { formatDay } from "../lib/first-phone/assemble";
 import { todayLocal } from "../lib/first-phone/progress";
 
 /** "#lesson-3" names the third lesson (library search links to lessons this way). Anything else names none. */
@@ -13,7 +14,7 @@ export function lessonFromHash(hash: string, count: number): number | null {
   return lesson >= 1 && lesson <= count ? lesson - 1 : null;
 }
 
-export function MemberCourse({ course, schema }: { course: Course; schema: MemberSchema }) {
+export function MemberCourse({ course, schema, toolHref }: { course: Course; schema: MemberSchema; toolHref: string }) {
   const [index, setIndex] = useState(0);
   const { state, ready, update, message } = useMember(schema);
   useEffect(() => {
@@ -25,10 +26,10 @@ export function MemberCourse({ course, schema }: { course: Course; schema: Membe
     window.addEventListener("hashchange", open);
     return () => window.removeEventListener("hashchange", open);
   }, [course.lessons.length]);
-  return <MemberCourseView course={course} index={index} setIndex={setIndex} state={state} ready={ready} update={update} message={message} />;
+  return <MemberCourseView course={course} toolHref={toolHref} index={index} setIndex={setIndex} state={state} ready={ready} update={update} message={message} />;
 }
-export function MemberCourseView({ course, index, setIndex, state, ready, update, message }: {
-  course: Course; index: number; setIndex: (index: number) => void; state: MemberState;
+export function MemberCourseView({ course, toolHref, index, setIndex, state, ready, update, message }: {
+  course: Course; toolHref: string; index: number; setIndex: (index: number) => void; state: MemberState;
   ready: boolean; update: (change: (current: MemberState) => MemberState) => void; message: string;
 }) {
   const lesson = course.lessons[index];
@@ -36,7 +37,7 @@ export function MemberCourseView({ course, index, setIndex, state, ready, update
   const day = state.lessons[key];
   return <>
     <p>{course.summary}</p>
-    <p>Prepared 12 November 2026 from the sources below. Follow the provider’s current instructions if a menu differs.</p>
+    <p>Prepared 12 November 2026. Follow the provider’s current instructions if a menu differs.</p>
     <nav aria-label="Course lessons" style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem", margin: "1rem 0" }}>
       {course.lessons.map((item, i) => <button key={item.title} type="button" style={memberButton} className="button button-secondary" aria-current={index === i ? "step" : undefined}
         onClick={() => setIndex(i)}>{i + 1}. {item.title}</button>)}
@@ -62,9 +63,12 @@ export function MemberCourseView({ course, index, setIndex, state, ready, update
       </div>
     </article>
     <p role="status">{message}</p>
-    <p><a href={`/library/tools/${course.toolId}`}>Open the linked tool</a> · <a href="/library/household">Download or restore your choices</a></p>
-    <h2>Sources</h2><ul>{course.sources.map((source) => <li key={source.title}>
-      {source.url ? <a href={source.url} rel="noreferrer">{source.title}</a> : <>{source.title} ({source.file})</>}
-    </li>)}</ul>
+    <p><a href={toolHref}>Open the linked tool</a> · <a href="/library/household">Download or restore your choices</a></p>
+    {course.sources.length > 0 && <><h2>Sources</h2><ul>{course.sources.map((source) => <li key={source.url}>
+      <a href={source.url} rel="noreferrer">{source.title}</a>, {source.publisher}{source.date && <>, <time dateTime={source.date}>{formatDay(source.date)}</time></>}
+    </li>)}</ul></>}
+    {course.guides.length > 0 && <><h2>Related topics</h2><ul>{course.guides.map((guide) => <li key={guide.href}>
+      <a href={guide.href}>{guide.title}</a>
+    </li>)}</ul></>}
   </>;
 }

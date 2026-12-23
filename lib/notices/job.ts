@@ -15,7 +15,7 @@ import { expectedPence, isPlan } from "../pricing";
 import { cancelDeadlines } from "../billing/subscription";
 import { addDays, ukDate } from "../billing/uk-days.mjs";
 import { SendFailed, type EmailSender } from "./provider";
-import { acknowledgement, checkInReminder, coolingOffNotice, purchaseConfirmation, radarEmail, renewalReminder, yearlyRecheckReminder, type Plan, type Rendered } from "./templates";
+import { acknowledgement, checkInReminder, coolingOffNotice, giftPurchaseConfirmation, purchaseConfirmation, radarEmail, renewalReminder, yearlyRecheckReminder, type Plan, type Rendered } from "./templates";
 import { unsubscribeQuery, type OptInKind } from "./tokens";
 import { DEFAULT_WINDOWS, type NoticeWindows } from "./schedule";
 import { ukQuarter, ukWeek } from "./periods";
@@ -24,7 +24,7 @@ import { yearlyRecheckOn } from "../recheck/flag";
 import { RECHECK_WINDOW_DAYS } from "../recheck/schedule";
 import type { RadarIssue } from "./templates";
 
-export type NoticeKind = "purchase_confirmation" | "acknowledgement" | "renewal_early" | "renewal_late" | "renewal_monthly" | "cooling_off" | "checkin" | "radar" | "recheck";
+export type NoticeKind = "purchase_confirmation" | "gift_confirmation" | "acknowledgement" | "renewal_early" | "renewal_late" | "renewal_monthly" | "cooling_off" | "checkin" | "radar" | "recheck";
 
 export { DEFAULT_WINDOWS, type NoticeWindows } from "./schedule";
 /** Resend's free plan allows 100 a day; keep a margin for anything sent by hand. */
@@ -44,7 +44,7 @@ export interface RunOptions {
   env?: Record<string, string | undefined>;
   radarIssues?: readonly RadarIssue[];
   /** Quick runs after a payment or one successful membership action. Default: everything. */
-  only?: "confirmations" | { acknowledgement: string | null };
+  only?: "confirmations" | "renewals" | { acknowledgement: string | null };
 }
 type ExceptionReason = "batched" | "capped" | "claimed" | "nearMidnight" | "expired" | "failed" | "providerStopped" | "senderOff" | "overdue" | "sentLate";
 export interface RunReport {
@@ -77,7 +77,7 @@ function noticeTiming(row: NoticeDates, basis: Date) {
 interface Due { kind: NoticeKind; userId: string; email: string; key: string; lastSafeDay?: string; render: (basis: Date) => Rendered | null; optIn?: OptInKind }
 
 const zero = (): Record<NoticeKind, number> =>
-  ({ purchase_confirmation: 0, acknowledgement: 0, renewal_early: 0, renewal_late: 0, renewal_monthly: 0, cooling_off: 0, checkin: 0, radar: 0, recheck: 0 });
+  ({ purchase_confirmation: 0, gift_confirmation: 0, acknowledgement: 0, renewal_early: 0, renewal_late: 0, renewal_monthly: 0, cooling_off: 0, checkin: 0, radar: 0, recheck: 0 });
 
 async function rpc<T>(db: SupabaseClient, name: string, args: Record<string, unknown>): Promise<T[]> {
   const { data, error } = await db.rpc(name, args);
@@ -112,7 +112,22 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
       start_wording: string | null; start_requested_at: string | null }>(db, "kwn_due_confirmations", { at });
     for (const r of bought) due.push({ kind: "purchase_confirmation", userId: r.user_id, email: r.email, key: r.key,
       lastSafeDay: ukDate(new Date(r.paid_at)), render: (basis) => confirmationFor(origin, r, basis) });
+    // Read apart, so a fault with gifts never holds back a membership confirmation or a reminder. Support is told.
+    const gifts = await rpc<{ user_id: string; email: string; key: string; amount_pence: number; paid_at: string; payment_until: string }>(
+      db, "kwn_due_gift_confirmations", { at }).catch(() => {
+      report.backlog.gift_confirmation += 1;
+      report.exceptions.push({ kind: "gift_confirmation", key: "list-unreadable", lastSafeDay: ukDate(now), reason: "failed" });
+      return [];
+    });
+    for (const r of gifts) due.push({ kind: "gift_confirmation", userId: r.user_id, email: r.email, key: r.key,
+      lastSafeDay: ukDate(new Date(r.paid_at)), render: (basis) => giftPurchaseConfirmation({ origin, reference: r.key, pence: r.amount_pence,
+        paidAt: new Date(r.paid_at), refundUntil: new Date(r.payment_until), asOf: basis }) });
     if (options.only === "confirmations") return send(db, sender, due, report, options);
+  }
+
+  if (options.only === "renewals") {
+    await renewalNotes(db, due, report, options);
+    return send(db, sender, due, report, options);
   }
 
   // Cancellation acknowledgements (CCR reg 32(4), DMCC s261) go at once, even after access has ended.
@@ -140,28 +155,7 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
         // Monthly checkout verifies the cycle anchor against subscription creation. Capture may be later.
         anchor: p === "family-month" ? new Date(r.contract_made) : r.anchor_at ? new Date(r.anchor_at) : null }) });
   }
-  // 2. Renewal cooling-off notices, from the renewal date (statutory for yearly contracts from 1 Jan 2027).
-  const renewed = await rpc<NoticeDates & { user_id: string; email: string; plan: string; renewed_at: string; period_end: string; amount_pence: number | null;
-    paid_at: string | null; key: string }>(db, "kwn_due_cooling_off",
-    { at, within_days: w.coolingOffWithinDays });
-  for (const r of renewed) {
-    const p = plan(r.plan);
-    // Past every deadline (a correction more than 12 months late): nothing left to cancel, so no notice.
-    const renewedAt = new Date(r.renewed_at);
-    const paidAt = r.paid_at ? new Date(r.paid_at) : null;
-    const timing = noticeTiming(r, now);
-    const ends = cancelDeadlines({ ...timing, plan: p, renewedAt, paidAt: paidAt ?? renewedAt,
-      cancelInfoAt: timing.deliveredAt, renewal: true });
-    const lastSafeDay = ukDate(renewedAt);
-    if (ends.promised.getTime() <= now.getTime()) {
-      report.skipped.expired += 1;
-      report.exceptions.push({ kind: "cooling_off", key: r.key, lastSafeDay, reason: "expired" });
-      continue;
-    }
-    due.push({ kind: "cooling_off", lastSafeDay, userId: r.user_id, email: r.email, key: r.key,
-      render: (basis) => coolingOffNotice({ origin, plan: p, renewedAt, paidAt, pence: r.amount_pence ?? expectedPence(p),
-        periodEnd: new Date(r.period_end), ...noticeTiming(r, basis) }) });
-  }
+  await renewalNotes(db, due, report, options);
   // 3. Opt-in: quarterly check-in reminder.
   const quarter = ukQuarter(now);
   const checkins = await rpc<{ user_id: string; email: string; key: string }>(db, "kwn_due_optin",
@@ -204,6 +198,37 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
   return done;
 }
 
+/**
+ * Renewal cooling-off notices, from the renewal date (statutory for yearly contracts from 1 Jan 2027). The timer also
+ * runs these alone until midnight, so an evening renewal still gets its note on the day it renews.
+ */
+async function renewalNotes(db: SupabaseClient, due: Due[], report: RunReport, options: RunOptions): Promise<void> {
+  const { origin, now } = options;
+  const w = options.windows ?? DEFAULT_WINDOWS;
+  const at = now.toISOString();
+  const renewed = await rpc<NoticeDates & { user_id: string; email: string; plan: string; renewed_at: string; period_end: string; amount_pence: number | null;
+    paid_at: string | null; key: string }>(db, "kwn_due_cooling_off",
+    { at, within_days: w.coolingOffWithinDays });
+  for (const r of renewed) {
+    const p = plan(r.plan);
+    // Past every deadline (a correction more than 12 months late): nothing left to cancel, so no notice.
+    const renewedAt = new Date(r.renewed_at);
+    const paidAt = r.paid_at ? new Date(r.paid_at) : null;
+    const timing = noticeTiming(r, now);
+    const ends = cancelDeadlines({ ...timing, plan: p, renewedAt, paidAt: paidAt ?? renewedAt,
+      cancelInfoAt: timing.deliveredAt, renewal: true });
+    const lastSafeDay = ukDate(renewedAt);
+    if (ends.promised.getTime() <= now.getTime()) {
+      report.skipped.expired += 1;
+      report.exceptions.push({ kind: "cooling_off", key: r.key, lastSafeDay, reason: "expired" });
+      continue;
+    }
+    due.push({ kind: "cooling_off", lastSafeDay, userId: r.user_id, email: r.email, key: r.key,
+      render: (basis) => coolingOffNotice({ origin, plan: p, renewedAt, paidAt, pence: r.amount_pence ?? expectedPence(p),
+        periodEnd: new Date(r.period_end), ...noticeTiming(r, basis) }) });
+  }
+}
+
 const membershipState = (v: string | null | undefined) =>
   v === "ended" || v === "ending" || v === "collecting" || v === "family_restored" ? v : "renews" as const;
 
@@ -229,11 +254,11 @@ export const nearUkMidnight = (now: Date) => ukDate(now) !== ukDate(new Date(now
 // Confirmations are due immediately. For equal UK deadlines, send renewal-day notices and
 // final reminders before early ones. Stable ties keep the database's oldest-first order.
 const priority: Record<NoticeKind, number> = {
-  purchase_confirmation: 0, acknowledgement: 0, cooling_off: 1, renewal_late: 2, renewal_monthly: 2, renewal_early: 3, checkin: 4, radar: 5, recheck: 6,
+  purchase_confirmation: 0, gift_confirmation: 0, acknowledgement: 0, cooling_off: 1, renewal_late: 2, renewal_monthly: 2, renewal_early: 3, checkin: 4, radar: 5, recheck: 6,
 };
 function byDeadline(a: Due, b: Due) {
   const tie = priority[a.kind] - priority[b.kind];
-  if (!a.lastSafeDay || !b.lastSafeDay || a.kind === "purchase_confirmation" || b.kind === "purchase_confirmation") return tie;
+  if (!a.lastSafeDay || !b.lastSafeDay || !priority[a.kind] || !priority[b.kind]) return tie;
   return a.lastSafeDay.localeCompare(b.lastSafeDay) || tie;
 }
 
@@ -343,13 +368,13 @@ async function send(db: SupabaseClient, sender: EmailSender | null, due: Due[], 
 
 /**
  * True only when the provider answered and refused, so the email certainly did not go: a 4xx (including
- * 429), or a check we made before calling it. No answer, a timeout, a 5xx or an unreadable reply may
- * hide a send that did happen, so those are "unknown".
+ * 429), or a check we made before calling it. No answer, a timeout, a redirect, a 5xx or an unreadable
+ * reply may hide a send that did happen, so those are "unknown".
  */
 export function definitelyNotSent(error: unknown): boolean {
   if (!(error instanceof SendFailed)) return false;
   const status = /^status_(\d{3})$/.exec(error.reason);
-  if (status) return Number(status[1]) < 500;
+  if (status) return Number(status[1]) >= 400 && Number(status[1]) < 500;
   return ["recipient", "subject", "header"].includes(error.reason);
 }
 

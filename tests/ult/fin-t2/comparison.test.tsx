@@ -87,6 +87,9 @@ describe("QR comparison lifecycle", () => {
     resolve(address);
     await reading;
     expect(screen().observations).toContain("The parsed host matches the expected host.");
+    // The UI's follow-on line (CLM-3888), straight after the match, so it is never read as the site being genuine.
+    const seen = screen().observations!;
+    expect(seen[seen.indexOf("The parsed host matches the expected host.") + 1]).toBe("That doesn't show who runs the site.");
   });
 
   it("does not resurrect a pending result after Clear and another host edit", async () => {

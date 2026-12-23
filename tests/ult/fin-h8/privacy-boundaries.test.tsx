@@ -15,7 +15,9 @@ describe("FIN-H8 practice boundaries", () => {
     expect(html.indexOf("removal may not happen")).toBeLessThan(html.indexOf('class="'));
     // 2026-12-21: house ban on "guaranteed" (review batch E).
     expect(html).not.toMatch(/guarantee/i);
-    expect(html).not.toMatch(/<(?:input|textarea|form)\b/);
+    // The folded sharing practice (KW131) adds fixed radio choices only: still no free text, credentials or identifiers.
+    expect(html).not.toMatch(/<(?:textarea|form)\b/);
+    expect(html.match(/<input\b[^>]*>/g)?.every((input) => input.includes('type="radio"')) ?? true).toBe(true);
   });
 
   it("narrows managed pages to own exposure and leaves untested service versions unknown", () => {

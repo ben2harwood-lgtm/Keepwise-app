@@ -1,0 +1,28 @@
+{
+  "id": "ai-snapchat-my-ai",
+  "version": 1,
+  "status": "draft",
+  "url": "https://help.snapchat.com/hc/en-gb/articles/22628526282772-How-do-I-limit-my-teen-s-access-to-My-AI",
+  "supportingSection": "A parent can disable My AI from Family Centre.",
+  "claims": [
+    "ai-apps-compared"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "bdd03dcb9614cd0c966c5f45b289cdd2738a23d2402acc01d86ae10cc9fdd1e0",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

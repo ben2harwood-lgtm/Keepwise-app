@@ -235,7 +235,7 @@ describe("KW-S2 account membership actions", () => {
     expect(response.status).toBe(303);
     expect(response.headers.get("location")).toBe("/account?result=held");
     expect(f.rpc.mock.calls.map(([name]) => name)).toEqual(["kwn_request_cancellation"]);
-    expect(await follow(response)).toContain("We could not confirm this request");
+    expect(await follow(response)).toContain("We could not confirm this yet");
   });
   it("does not confirm a cancellation superseded before the renewal claim", async () => {
     const f = fixture();
@@ -246,7 +246,7 @@ describe("KW-S2 account membership actions", () => {
     expect(f.calls).toHaveLength(0);
     // The page asks Stripe, which still has renewal on.
     const html = await follow(response);
-    expect(html).toContain("We could not confirm this request");
+    expect(html).toContain("We could not confirm this yet");
     expect(html).not.toContain("Done. Your");
   });
   it("tells an adult who pressed cancel twice that it worked", async () => {
@@ -264,12 +264,12 @@ describe("KW-S2 account membership actions", () => {
     const render = async () => renderToStaticMarkup(await AccountPage({ searchParams: Promise.resolve({ result }) }));
     const stale = await render();
     expect(stale).not.toContain("Done. Your");
-    expect(stale).toContain("We could not confirm this request");
+    expect(stale).toContain("We could not confirm this yet");
     f.subRow.cancel_at_period_end = f.provider.cancel_at_period_end = result === "cancelled";
     f.payRow.refunded = result === "refunded";
     const confirmed = await render();
     expect(confirmed).toContain("Done. Your");
-    expect(confirmed).not.toContain("We could not confirm this request");
+    expect(confirmed).not.toContain("We could not confirm this yet");
   });
   it("believes Stripe over our own record when a cancel and an undo cross, and confirms nothing while Stripe is down", async () => {
     const f = fixture();
@@ -279,12 +279,12 @@ describe("KW-S2 account membership actions", () => {
     f.provider.cancel_at_period_end = false;
     const crossed = await render();
     expect(crossed).not.toContain("Done. Your");
-    expect(crossed).toContain("We could not confirm this request");
+    expect(crossed).toContain("We could not confirm this yet");
     expect(crossed).toContain("Cancel renewal");
     f.fetcher.mockRejectedValue(new Error("down"));
     const down = await render();
     expect(down).not.toContain("Done. Your");
-    expect(down).toContain("We could not confirm this request");
+    expect(down).toContain("We could not confirm this yet");
   });
   it("offers no way to undo a cancellation while buying is closed (r0m)", async () => {
     vi.stubEnv("KEEPWISE_RELEASE", "r0m");
@@ -327,16 +327,16 @@ describe("KW-S2 account membership actions", () => {
     f.fetcher.mockImplementation(async (input, init) => String(input).includes("/v1/refunds?payment_intent=pi_first")
       ? Response.json({ object: "list", has_more: false, data: [refund] }) : answer(input, init));
     const partial = await follow(response);
-    expect(partial).toContain("We could not confirm this request");
+    expect(partial).toContain("We could not confirm this yet");
     expect(partial).not.toContain("Done. Your refund");
     refund.amount = 9900;
     const html = await follow(response);
     expect(html).toContain("Done. Your refund is on its way");
     expect(html).toContain('data-membership-state="refunded"');
-    expect(html).not.toMatch(/We could not confirm this request|It renews on|Refund this payment|Cancel renewal/);
+    expect(html).not.toMatch(/We could not confirm this yet|It renews on|Refund this payment|Cancel renewal/);
     // The link alone proves nothing for an adult who never asked.
     f.provider.cancellation_details.comment = null;
-    expect(await follow(response)).toContain("We could not confirm this request");
+    expect(await follow(response)).toContain("We could not confirm this yet");
   });
   describe.each(["past_due", "waiting", "expired"])("renewal while access is %s", kind => {
     it.each(["cancel", "resume"])("confirms %s from Stripe before the webhook arrives, and from our record after it", async action => {
@@ -350,7 +350,7 @@ describe("KW-S2 account membership actions", () => {
         if (recorded) f.subRow.cancel_at_period_end = f.provider.cancel_at_period_end;
         const html = await follow(response);
         expect(html).toContain(`data-membership-state="${kind}"`);
-        expect(html).not.toContain("We could not confirm this request");
+        expect(html).not.toContain("We could not confirm this yet");
         expect(html).toContain(action === "cancel" ? "Done. Your automatic renewal is off." : "Done. Your automatic renewal is on.");
         expect(html).not.toMatch(/It stays open|will renew as before/);
         if (kind === "past_due") expect(html).toContain("We may still take the payment already due.");
@@ -358,7 +358,7 @@ describe("KW-S2 account membership actions", () => {
       // A failed read claims nothing.
       f.subRow.cancel_at_period_end = action === "resume";
       f.failures.add("GET /v1/subscriptions/sub_mine");
-      expect(await follow(response)).toContain("We could not confirm this request");
+      expect(await follow(response)).toContain("We could not confirm this yet");
     });
   });
   it.each(["ended", "refunded", "incomplete", "another adult"])("rejects renewal redirects for %s", async reason => {
@@ -369,7 +369,7 @@ describe("KW-S2 account membership actions", () => {
     for (const result of ["cancelled", "resumed"]) {
       f.subRow.cancel_at_period_end = result === "cancelled";
       const html = renderToStaticMarkup(await AccountPage({ searchParams: Promise.resolve({ result }) }));
-      expect(html).toContain("We could not confirm this request");
+      expect(html).toContain("We could not confirm this yet");
       expect(html).not.toContain("Done. Your");
     }
   });
@@ -412,7 +412,7 @@ describe("KW-S2 account membership actions", () => {
     const callback = vi.mocked(after).mock.calls[0][0] as () => Promise<void>;
     await callback();
     expect(send).toHaveBeenCalledOnce();
-    expect(send.mock.calls[0][0].text).toContain("ended on 1 February 2027");
+    expect(send.mock.calls[0][0].text).toContain("On 1 February 2027 you asked us to cancel with a full refund");
     expect(send.mock.calls[0][0].text).not.toMatch(/we have requested/i);
     vi.setSystemTime(now + 86_400_000);
     await post("action=refund&invoice=in_first");
@@ -644,7 +644,7 @@ describe("KW-S2 account membership actions", () => {
     expect(f.subRow).toMatchObject({ status: "past_due", ended_at: null });
     expect(f.payRow.refunded).toBe(false);
     const html = await follow(response);
-    expect(html).toContain("We could not confirm this request.");
+    expect(html).toContain("We could not confirm this yet");
     expect(html).not.toContain("Nothing more will be taken");
   });
   it("holds a failed void and retries just the outstanding invoice after the cancellation webhook", async () => {

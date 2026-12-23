@@ -38,7 +38,9 @@ it("ships no return messages or paper extras by default", async () => {
       // Direct component rendering bypasses middleware and includes the held practice disclosure.
       const held = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "").replace(/<[^>]*>/g, " ");
       expect(checkRenderedClaims(path, held, claims)).toContainEqual(expect.stringContaining("CLM-171 is pending-ben"));
-      expect(checkRenderedClaims(path, held, claims)).toEqual(checkRenderedClaims(path, PRACTICE, claims));
+      // Session 5 carries three pending JCQ claims (CLM-2700 to 2702) in its reading step; the page is dark until Ben approves them.
+      const pendingJcq = (messages: string[]) => messages.filter((m) => !/CLM-270[0-2]\b/.test(m));
+      expect(pendingJcq(checkRenderedClaims(path, held, claims))).toEqual(checkRenderedClaims(path, PRACTICE, claims));
       const response = middleware(new NextRequest("https://example.test" + path));
       expect(response.status).toBe(404);
       const visible = await response.text();

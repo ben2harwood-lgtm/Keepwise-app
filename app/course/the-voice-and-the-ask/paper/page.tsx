@@ -1,5 +1,6 @@
 import React from "react";
 import { courseRoutes } from "../../../../components/course/worked-examples";
+import { twoPartRoutes, FIRST_ROUTINE } from "../../../../components/course/two-part";
 import type { Metadata } from "next";
 import { SiteHeader } from "../../../../components/SiteHeader";
 import { SiteFooter } from "../../../../components/SiteFooter";
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 export default function PaperSessionPage() {
-  const routes = courseRoutes(1, ROUTES);
+  const routes = twoPartRoutes(courseRoutes(1, ROUTES), FIRST_ROUTINE);
   return (
     <>
       <SiteHeader />

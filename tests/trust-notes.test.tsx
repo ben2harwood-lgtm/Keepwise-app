@@ -1,7 +1,7 @@
 import React from "react";
 import { renderToStaticMarkup as render } from "react-dom/server";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { icoRegistration } from "../components/TrustNotes";
+import { icoRegistration, KeepAnswersNote } from "../components/TrustNotes";
 import { LibraryLockedView } from "../components/LibraryLocked";
 import { salesShown } from "../lib/release";
 import HowItWorks from "../app/how-it-works/page";
@@ -73,6 +73,15 @@ afterEach(() => {
   claims.splice(0, claims.length, ...original);
   registration.icoRef = undefined;
   vi.unstubAllEnvs();
+});
+
+it("shows a line Astra approved, and never one a Claude review approved", async () => {
+  approve(device);
+  const i = claims.findIndex(c => c.owner === "KW-TRUST-B" && c.wording === device);
+  claims[i] = Object.assign({}, claims[i], { approvedBy: "Astra" });
+  expect(await privacy()).toContain(device);
+  claims[i] = Object.assign({}, claims[i], { approvedBy: "Claude" });
+  expect(await privacy()).not.toContain(device);
 });
 
 it("keeps the new lines, registration and empty box out while awaiting Ben", async () => {
@@ -186,3 +195,10 @@ it.each(["accredited", "Approved by", "CERTIFIED", "endorsed", "NCSC-approved", 
     expect(lintText(text, { filePath: "components/TrustNotes.tsx" }).length).toBeGreaterThan(0);
   },
 );
+
+it("warns that answers can be lost unless they're kept, only once approved", async () => {
+  const wording = "Leaving this page can clear answers you have not kept. To keep them, tick “Keep my answers on this device” first.";
+  expect(render(<KeepAnswersNote />)).toBe("");
+  approve(wording);
+  expect(render(<KeepAnswersNote />)).toContain(wording);
+});

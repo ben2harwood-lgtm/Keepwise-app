@@ -1,0 +1,28 @@
+{
+  "id": "mon-qustodio-ios-messages",
+  "version": 1,
+  "status": "draft",
+  "url": "https://help.qustodio.com/hc/en-us/articles/360005220738",
+  "supportingSection": "How it works on an iPhone or iPad, including sending traffic through its servers.",
+  "claims": [
+    "monitoring-apps"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "30a536328b258605c59c937a865ea39f9a75771f20faff3bd60a0b17293025cd",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

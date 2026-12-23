@@ -2,24 +2,21 @@
 
 import React, { useState } from "react";
 import { buildPack, type currentPackItems } from "../pack";
+import { saveFile } from "../../../lib/files/output";
 
 export function PackBuilder({ items, day }: { items: ReturnType<typeof currentPackItems>; day: string }) {
   const [selected, setSelected] = useState<string[]>([]);
   const [message, setMessage] = useState("");
   const preview = buildPack(items, selected, day);
-  function download() {
+  async function download() {
     const pack = buildPack(items, selected, new Date().toISOString().slice(0, 10));
     if (pack.state !== "available") {
       setMessage("This selection is unavailable. Reload the page to see the current options.");
       return;
     }
-    const url = URL.createObjectURL(new Blob([pack.document], { type: "text/plain;charset=utf-8" }));
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "household-offline-pack.txt";
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    setMessage("The text file is ready in your browser’s downloads.");
+    const outcome = await saveFile({ name: "household-offline-pack.txt", type: "text/plain", data: pack.document });
+    // "Ready in your browser's downloads" is only true of a browser download.
+    setMessage(outcome === "started" ? "The text file is ready in your browser’s downloads." : "");
   }
 
   return <section aria-labelledby="offline-pack">
@@ -38,7 +35,7 @@ export function PackBuilder({ items, day }: { items: ReturnType<typeof currentPa
       </fieldset>
       <div aria-live="polite">{preview.state === "available" ? <p>Text file size {preview.bytes.toLocaleString("en-GB")} bytes.</p>
         : preview.state === "too-large" ? <p>Choose fewer items for a smaller file.</p> : null}</div>
-      <button type="button" onClick={download} disabled={preview.state !== "available"}>Save text pack</button>
+      <button type="button" data-kw-save onClick={() => void download()} disabled={preview.state !== "available"}>Save text pack</button>
       <p role="status">{message}</p>
     </>}
   </section>;

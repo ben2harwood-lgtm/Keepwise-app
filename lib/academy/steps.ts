@@ -11,3 +11,6 @@ export const end = (mission: string, extra: string[] = []): Step => ({
   body: [...extra, `Your mission: ${mission} The steps are below this practice round.`],
   links: [{ label: "See the mission", href: "#mission" }],
 });
+
+/** On paper the practice round comes last on the page, so a line that sends the reader "below" it would be wrong there. */
+export const onPaper = (line: string) => line.replace(/ ?(The steps are|Your family action is) below this practice round\.$/, "");

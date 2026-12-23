@@ -1,0 +1,28 @@
+{
+  "id": "pub-bing-request",
+  "version": 1,
+  "status": "draft",
+  "url": "https://www.bing.com/webmaster/tools/eu-privacy-request",
+  "supportingSection": "UK residents can ask, a parent can ask for a child, and there's no promise of removal.",
+  "claims": [
+    "clean-up-whats-public"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "ad71800622bf18f18e5acd5f58f762ad2e8169f49e165ef1e449fdd9bc985ed8",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

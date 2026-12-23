@@ -9,6 +9,7 @@ import { PhoneSurface } from "../../components/course/PhoneSurface";
 import { SessionPlayer, stepSpeech } from "../../components/course/SessionPlayer";
 import { summaries } from "../../components/course/SessionData";
 import { ROUTES } from "../../components/course/session-01";
+import { FIRST_ROUTINE, RECAP_TITLE, twoPartRoutes } from "../../components/course/two-part";
 import { courseRoutes } from "../../components/course/worked-examples";
 import { withInteractions } from "../../components/course/sessions/interactions";
 import { ROUTES as sessionThree } from "../../components/course/sessions/session-03";
@@ -145,15 +146,15 @@ describe("optional course phone", () => {
     expect(frame()).toMatch(/<blockquote[^>]*tabindex="0"[^>]*aria-labelledby="phone-sender"/i);
     expect(checkRenderedClaims("/course/the-voice-and-the-ask", frame().replace(/<[^>]+>/g, " "), claims)).toEqual([]);
     expect(frame()).toContain('aria-label="Contacts"');
-    expect(frame()).toContain("Call Grandma (saved before today)");
-    expect(frame()).toContain("Reply to the new number");
+    expect(frame()).toContain("Call Grandma on 07700 900301");
+    expect(frame()).toContain("Call Grandma on 07700 900302");
     expect(frame()).not.toMatch(/<a\b|<input|<form|disabled|aria-pressed="true"/);
     expect(page.html()).not.toMatch(/Grandma answers|Your reply goes/);
     page.click("Read aloud");
     const spoken = speech.speak.mock.calls[0][0].text;
-    expect(spoken).toMatch(/Grandma \(new phone\).*sign-in code.*Call Grandma.*Reply to the new number/);
+    expect(spoken).toMatch(/Grandma \(new phone\).*sign-in code.*Call Grandma on 07700 900301.*Call Grandma on 07700 900302/);
     expect(spoken).not.toMatch(/Grandma answers|Your reply goes/);
-    page.click("Reply to the new number");
+    page.click("Call Grandma on 07700 900302");
     expect(page.html()).toContain("Your reply goes");
     expect(page.html()).not.toContain("Grandma answers");
     page.click("Stop");
@@ -252,14 +253,14 @@ describe("Learning Review player", () => {
     expect(narration.voice).toBe(local);
     expect(narration.text).toContain("No call or message is sent.");
     expect(narration.text).toContain("team shirts");
-    expect(narration.text).toContain("Pat (saved before today)");
-    expect(narration.text).toContain("Pat (number in the message)");
+    expect(narration.text).toContain("Pat · 07700 900501");
+    expect(narration.text).toContain("Pat · 07700 900502");
     expect(narration.text).not.toMatch(/Pat answers|whoever sent the message/);
-    page.click("Pat (number in the message)");
+    page.click("Pat · 07700 900502");
     expect(speechSynthesis.cancel).toHaveBeenCalledOnce();
     page.click("Read aloud");
     expect(speechSynthesis.speak.mock.calls[1][0].text).toContain("whoever sent the message");
-    page.click("Pat (saved before today)");
+    page.click("Pat · 07700 900501");
     expect(fetch).not.toHaveBeenCalled();
   });
 
@@ -279,10 +280,10 @@ describe("Learning Review player", () => {
     page.click("Continue");
     expect(page.html()).toContain("team shirts");
     expect(page.html()).not.toMatch(/Pat answers|href="(?:tel|sms|mailto):/);
-    page.click("Pat (number in the message)");
+    page.click("Pat · 07700 900502");
     expect(page.html()).toContain("whoever sent the message");
     expect(page.html()).not.toContain("Pat answers");
-    page.click("Pat (saved before today)");
+    page.click("Pat · 07700 900501");
     expect(page.html()).toContain("Pat answers");
     page.click("Continue");
     page.click("Reply with my favourite design");
@@ -323,8 +324,8 @@ describe("Learning Review player", () => {
 });
 
 describe("Together contact book", () => {
-  const saved = "Call Grandma (saved before today)";
-  const reply = "Reply to the new number in the message";
+  const saved = "Call Grandma on 07700 900301";
+  const reply = "Call Grandma on 07700 900302";
   const sender = "Your reply goes to whoever sent the message.";
   const grandma = "Grandma answers on the number you saved before today.";
 
@@ -535,7 +536,7 @@ describe("course front door", () => {
     expect(page.html()).not.toContain("Ages 8 to 11");
     page.click("Start Alongside");
     page.click("Skip this step");
-    page.click("Dad (already saved)");
+    page.click("Dad · 07700 900321");
     const before = page.html();
     expect(before).toContain("Alongside · Step 2");
     expect(before).toContain('aria-pressed="true"');
@@ -631,6 +632,39 @@ it("offers the same case to read together, listen to or take on paper before pla
   expect(intro).not.toContain("Read aloud</button>");
 });
 
+describe("returning for the second sitting", () => {
+  afterEach(() => vi.unstubAllEnvs());
+
+  it.each(["", "#route-together"])("starts a fresh visit at the recap without saved progress (%s)", (hash) => {
+    vi.stubEnv("COURSE_TWO_PART", "1");
+    vi.stubEnv("KEEPWISE_COURSE_WORKED_EXAMPLES", "1");
+    const routes = twoPartRoutes(courseRoutes(1, ROUTES), FIRST_ROUTINE);
+    const steps = routes[0].steps;
+    const recap = steps.findIndex(step => step.title === RECAP_TITLE);
+    const page = mount(() => player(routes), hash);
+    vi.stubGlobal("document", { getElementById: () => ({ textContent: JSON.stringify(routes) }) });
+    page.click("Start the second half");
+    expect(page.html()).toContain(RECAP_TITLE);
+    expect(page.html()).toContain("Say out loud the rule from the first half");
+    page.click("Show an example");
+    page.click("Continue");
+    expect(page.html()).toContain(`Together · Step ${recap + 2} of ${steps.length}`);
+    page.click("Stop");
+    page.click("Ages 8 to 11");
+    expect(page.html()).toContain("Together · Step 1");
+    page.click("Change route or restart");
+    expect(page.html()).not.toContain("Start the second half");
+    expect(page.storage.setItem).not.toHaveBeenCalled();
+  });
+
+  it("omits the shortcut for an unsplit session or a different preferred route", () => {
+    expect(mount(player).html()).not.toContain("Start the second half");
+    vi.stubEnv("COURSE_TWO_PART", "1");
+    const routes = twoPartRoutes(ROUTES, FIRST_ROUTINE);
+    expect(mount(() => player(routes), "#route-alongside").html()).not.toContain("Start the second half");
+  });
+});
+
 describe("worked opening controls", () => {
   function workedPlayer() {
     const { page, speech } = withSpeech();
@@ -672,10 +706,10 @@ describe("worked opening controls", () => {
     page.click("Alongside");
     page.click("Leave the code and check another way");
     page.click("Continue");
-    page.click("Mum (new number)");
+    page.click("Mum · 07700 900323");
     expect(page.html()).not.toContain("Adult, ask once");
     expect(hear()).not.toContain("Adult, ask once");
-    page.click("Dad (already saved)");
+    page.click("Dad · 07700 900321");
     expect(page.html()).toContain("Adult, ask once");
     expect(hear()).toContain("Adult, ask once");
     page.click("Continue");
@@ -687,7 +721,7 @@ describe("worked opening controls", () => {
 describe("course hints on repeated choices", () => {
   const clue = "What could someone do with the code?";
   const reason = "The code could let someone into the account.";
-  const contact = "Who could you call to check using a number you already had?";
+  const contact = "Which of these numbers could the sender not have chosen?";
 
   async function enabled() {
     vi.stubEnv("NEXT_PUBLIC_COURSE_HINTS", "1");
@@ -740,8 +774,8 @@ describe("course hints on repeated choices", () => {
     expect(page.html()).not.toContain(contact);
     page.click("Pizza place");
     expect(page.html()).toContain(contact);
-    page.click("Reply to the new number");
-    expect(read()).toContain("Call Grandma (saved before today)");
+    page.click("Call Grandma on 07700 900302");
+    expect(read()).toContain("Call Grandma on 07700 900301");
     expect(page.html()).toContain("A saved contact lets you check outside the new message.");
     expect(page.html()).not.toContain("Grandma answers");
     page.click("Call Grandma");

@@ -152,7 +152,7 @@ function ActionEdits({ id, title, owner, review, position, count, ready, edits }
       <input id={`review-${id}`} type="date" value={review ?? ""} style={memberInput} disabled={!ready}
         onChange={(event) => onReview(id, event.target.value || null)} />
       {review && onCalendar && <> <button type="button" className="button button-secondary" style={memberButton} disabled={!ready}
-        onClick={() => onCalendar(review)}>Download review date<span className="sr-only"> · {title}</span></button></>}
+        data-kw-save onClick={() => onCalendar(review)}>Download review date<span className="sr-only"> · {title}</span></button></>}
     </p>}
     {onMove && <p>
       <button type="button" className="button button-secondary" style={memberButton} disabled={!ready || position <= 0}

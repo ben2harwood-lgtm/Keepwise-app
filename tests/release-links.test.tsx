@@ -76,6 +76,7 @@ const origin = new URL(brand.url).origin;
 const status = (path: string) => middleware(new NextRequest(new URL(path, origin))).status;
 const held = [
   "/family-pact", "/library/academy", "/library/academy/adults", "/library/academy/8-10/ask-before-you-tap",
+  "/library/academy/practice", "/library/academy/8-10/practice/sim-09-a", "/library/academy/missions", "/library/academy/8-10/missions/mis-09-a",
   "/course", "/course/record", "/course/the-voice-and-the-ask/paper", "/for-schools/family-challenge",
   "/library/family-agreement", "/library/x/academy", "/library/playbooks/grooming",
 ];
@@ -166,7 +167,7 @@ const slugs: Record<string, string[]> = {
   "/library/platforms": getPlatformCatalogue().map((p) => p.slug),
   "/library/courses": getCourses().map((c) => c.id),
   "/library/practice": getConversations().map((c) => c.id),
-  "/library/tools": getTools().map((t) => t.id),
+  "/library/tools": getTools().filter((t) => t.fields).map((t) => t.id),
 };
 
 async function renderScreen(screen: string, release: string, guest = false) {

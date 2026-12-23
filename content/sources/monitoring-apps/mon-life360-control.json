@@ -1,0 +1,28 @@
+{
+  "id": "mon-life360-control",
+  "version": 1,
+  "status": "draft",
+  "url": "https://intl.life360.com/trust-safety/members-control",
+  "supportingSection": "Members' choices about location sharing and data use.",
+  "claims": [
+    "monitoring-apps"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "e4e4ed3675ea0e9c5b61dd4f5891895ead17ebb642d41a5c4c10b4f9ed8588b6",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

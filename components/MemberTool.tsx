@@ -4,6 +4,7 @@ import { useMember } from "../lib/member/browser";
 import { toolDefaults, toolPrint, validField } from "../lib/member/state";
 import type { MemberSchema, Tool, ToolField } from "../lib/member/types";
 import { memberInput, memberButton } from "../lib/member/ui";
+import { printPage } from "../lib/files/output";
 
 function CurrencyChoice({ field, value, onChange }: { field: ToolField; value: string; onChange: (value: string) => void }) {
   const [draft, setDraft] = useState(value);
@@ -40,7 +41,7 @@ export function MemberTool({ tool, schema }: { tool: Tool; schema: MemberSchema 
       <p>Draft wording based on the choices shown above. Come back to it together.</p>
       {sections.map(([title, text]) => <div key={title}><h3>{title}</h3><p>{text}</p></div>)}
     </section>
-    <p className="no-print"><button type="button" style={memberButton} className="button button-primary" disabled={!ready} onClick={() => window.print()}>Print or save as PDF</button></p>
+    <p className="no-print"><button type="button" style={memberButton} className="button button-primary" disabled={!ready} data-kw-print onClick={() => void printPage()}>Print or save as PDF</button></p>
     <p className="no-print"><a href="/library/household">Download or restore your household choices</a></p>
   </>;
 }

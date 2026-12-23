@@ -3,6 +3,7 @@ import { requireLibraryAccess } from "../../../lib/guard";
 import { getPlatformCatalogue } from "../../../lib/catalogue";
 import { PlatformExplorer } from "../../../components/PlatformExplorer";
 import { MemberFrame } from "../../../lib/member/ui";
+import { GuideLinks } from "../../../components/member/GuideLinks";
 import { GuideFinder } from "../../../components/GuideFinder";
 import { FREE_GUIDES } from "../../../lib/member/guide-list";
 import { approved } from "../../../lib/household/copy";
@@ -21,7 +22,8 @@ export default async function PlatformsPage() {
   await requireLibraryAccess();
   // The short page opens once its wording is approved. Until then members keep the full catalogue.
   if (approved("app-guides")) return <MemberFrame title="App guides">
+    <GuideLinks />
     <GuideFinder slugs={[...getPlatformCatalogue().map(({ slug }) => slug), ...FREE_GUIDES]} baseSchema={getMemberSchema()} />
   </MemberFrame>;
-  return <MemberFrame title="App guides"><PlatformExplorer catalogue={catalogue()} indexPage /></MemberFrame>;
+  return <MemberFrame title="App guides"><GuideLinks /><PlatformExplorer catalogue={catalogue()} indexPage /></MemberFrame>;
 }

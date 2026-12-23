@@ -2,10 +2,12 @@ import React from "react";
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { Glance } from "../../components/household/HouseholdGlance";
-import { LESSON_REASONS, LearnRow } from "../../components/household/LearnRow";
+import { Glance, shownTiles } from "../../components/household/HouseholdGlance";
+import { LearnRow } from "../../components/household/LearnRow";
+import { LESSON_REASONS, NextLessonCard } from "../../components/household/NextLesson";
 import { LookCloser } from "../../components/academy/LookCloser";
 import { nextLesson } from "../../lib/academy/next-lesson";
+import { COURSE_RULES, FALLBACK_COURSES, courseFallback } from "../../lib/academy/course-fallback";
 import { CARDS, CARD_TRACKS, ROUND_SIZE, cardsFor, roundFrom, shuffle } from "../../lib/academy/look-closer";
 import { EMPTY_ACADEMY, markActivity } from "../../lib/academy/progress";
 import { TRACKS } from "../../lib/academy/tracks";
@@ -87,7 +89,9 @@ describe("what's due this week", () => {
   });
 });
 
-describe("dashboard row (w3-learn)", () => {
+const W3_LEARN = "dashboard,times,w3-due,w3-lesson,w3-look-closer";
+
+describe("dashboard row (w3-due and w3-lesson)", () => {
   beforeEach(() => {
     vi.stubEnv("KEEPWISE_RELEASE", "r1");
     vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times");
@@ -102,8 +106,8 @@ describe("dashboard row (w3-learn)", () => {
     for (const row of rows) expect(text(html)).not.toContain(text(row.wording));
   });
 
-  it("shows the week's dates with calendar buttons, and the lesson only where the academy is served", () => {
-    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,w3-learn");
+  it("shows the week's dates with calendar buttons, and leaves the lesson to the top of Learn", () => {
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", W3_LEARN);
     let map = family();
     for (const a of allActions(map).slice(0, DUE_SHOWN + 2)) map = setLater(map, a.key, addDays(day, 1));
     const plan = buildPlan(map, day);
@@ -111,24 +115,59 @@ describe("dashboard row (w3-learn)", () => {
     expect(closed).toContain("What's due this week");
     expect(closed).toContain("Back on your list 12 Dec");
     expect(closed).toContain("2 more in your household plan");
-    expect(closed).toContain("Family check-in");
     expect(closed).toContain("Add recheck date to calendar");
-    expect(closed).toContain("Add review date to calendar");
-    expect(closed).not.toContain("Suggested next lesson");
+    // The check-in has its own card on Today: it is never listed here as well.
+    expect(closed).not.toMatch(/Family check-in|Add review date to calendar/);
     expect(closed).not.toMatch(banned);
+    // Ben's approved picture has no lesson card on Today: it sits at the top of Learn (/library/courses) instead.
+    expect(closed).not.toContain("Suggested next lesson");
     vi.stubEnv("LAUNCH_ALL", "1");
-    const open = text(renderToStaticMarkup(<Glance map={map} viewer={null} today={day} />));
-    expect(open).toContain("Suggested next lesson Who sees where you are Ages 11 to 12 · about 10 min");
-    expect(open).toContain(LESSON_REASONS.programme);
-    expect(open).toContain("Look closer Practise pausing before you tap or pay");
-    expect(open).not.toMatch(banned);
+    expect(text(renderToStaticMarkup(<Glance map={map} viewer={null} today={day} />))).not.toContain("Suggested next lesson");
   });
 
-  it("says when nothing comes back this week", () => {
-    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,w3-learn");
+  it("puts the lesson card at the top of Learn: a parent course while the academy is closed, opening at that lesson", () => {
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", W3_LEARN);
     const map = family();
-    const page = text(renderToStaticMarkup(<LearnRow map={map} plan={buildPlan(map, day)} today={day} academy={EMPTY_ACADEMY} />));
-    expect(page).toContain("No rechecks or set-aside steps come back in the next seven days.");
+    const card = (done: Record<string, string> = {}) => renderToStaticMarkup(<NextLessonCard map={map} today={day} academy={EMPTY_ACADEMY} done={done} />);
+    expect(text(card())).toContain("Suggested next lesson Make the first-week plan Their First Phone");
+    expect(text(card())).toContain(LESSON_REASONS.device);
+    expect(card()).toContain('href="/library/courses/their-first-phone#lesson-1"');
+    expect(text(card())).not.toMatch(/academy/i);
+    expect(text(card())).not.toMatch(banned);
+    // The card names lesson 2, and opens lesson 2.
+    const later = card({ "their-first-phone:0": day });
+    expect(text(later)).toContain("Suggested next lesson Try the set-up together Their First Phone");
+    expect(later).toContain('href="/library/courses/their-first-phone#lesson-2"');
+    expect(text(later)).toContain(text(LESSON_REASONS.started));
+    vi.stubEnv("LAUNCH_ALL", "1");
+    const open = text(card());
+    expect(open).toContain("Suggested next lesson Who sees where you are Ages 11 to 12 · about 10 min");
+    expect(open).toContain(LESSON_REASONS.programme);
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,w3-due,w3-look-closer");
+    expect(card()).toBe("");
+  });
+
+  it("hides What's due this week completely when nothing is due, and opens each part on its own switch", () => {
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", W3_LEARN);
+    const map = family();
+    const plan = buildPlan(map, day);
+    const page = text(renderToStaticMarkup(<LearnRow map={map} plan={plan} today={day} academy={EMPTY_ACADEMY} />));
+    expect(page).not.toMatch(/What's due this week|Coming up|Family check-in|No rechecks|Suggested next lesson/);
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,w3-due");
+    expect(renderToStaticMarkup(<LearnRow map={map} plan={plan} today={day} academy={EMPTY_ACADEMY} />)).toBe("");
+    let soon = map;
+    for (const a of allActions(map).slice(0, 1)) soon = setLater(soon, a.key, addDays(day, 2));
+    const due = text(renderToStaticMarkup(<LearnRow map={soon} plan={buildPlan(soon, day)} today={day} academy={EMPTY_ACADEMY} />));
+    expect(due).toContain("What's due this week");
+    expect(due).not.toContain("Suggested next lesson");
+  });
+
+  it("lets Look closer take a free tile, never the Guides tile's place", () => {
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", W3_LEARN);
+    const titles = (open: (t: { title: string }) => boolean) => shownTiles(open).map((t) => t.title);
+    expect(titles(() => true)).toEqual(["Family code word", "Learning", "Guides"]);
+    expect(titles((t) => t.title !== "Learning")).toEqual(["Family code word", "Look closer", "Guides"]);
+    expect(titles((t) => t.title !== "Research")).toContain("Guides");
   });
 });
 
@@ -158,7 +197,7 @@ describe("look closer rounds", () => {
     expect(html).toContain("Card 1 of 3");
     expect(html).toContain("All ages");
     const page = readFileSync("app/library/academy/look-closer/page.tsx", "utf8");
-    expect(page).toContain("approved(\"w3-learn\")");
+    expect(page).toContain("approved(\"w3-look-closer\")");
     expect(page).toContain("check where it came from");
     expect(page + html).not.toMatch(banned);
     const source = readFileSync("components/academy/LookCloser.tsx", "utf8");
@@ -174,7 +213,87 @@ describe("w3-learn claims", () => {
       expect(row.id).toBe("CLM-" + (7600 + i));
       // 22 Dec: Ben approved CLM-7602, 7603 and 7615 after their age-group review (docs/reviews/w3-learn-lines.md).
       if (["CLM-7602", "CLM-7603", "CLM-7615"].includes(row.id)) expect(row).toMatchObject({ status: "approved", approvedBy: "Ben", editor: "Ben" });
+      // 22 Dec: the "nothing comes back" line was withdrawn; the list hides instead.
+      else if (row.id === "CLM-7601") expect(row.status).toBe("withdrawn");
       else expect(row.status).toBe("pending-ben");
     });
+  });
+});
+
+describe("parent course fallback", () => {
+  const courses = JSON.parse(readFileSync("lib/member/data/courses.json", "utf8")) as { id: string; title: string; visibility?: string; lessons: { title: string }[] }[];
+
+  it("knows all 15 shown courses by their real titles, lesson counts and lesson titles, and only those", () => {
+    const shown = courses.filter((c) => c.visibility === undefined);
+    expect(shown).toHaveLength(15);
+    expect(Object.keys(FALLBACK_COURSES).sort()).toEqual(shown.map((c) => c.id).sort());
+    expect(Object.keys(COURSE_RULES).sort()).toEqual(Object.keys(FALLBACK_COURSES).sort());
+    for (const [id, course] of Object.entries(FALLBACK_COURSES)) {
+      const real = shown.find((c) => c.id === id)!;
+      expect(course.title, id).toBe(real.title);
+      expect(course.lessons.length, id).toBe(real.lessons.length);
+      expect(course.lessons).toEqual(real.lessons.map((l) => l.title));
+    }
+  });
+
+  it("follows the map's fixed choices, skips finished courses and closed pages", () => {
+    const adults = startMap({ adults: ["partner"], children: [], older: [] }, day);
+    expect(courseFallback(adults, {})?.course.id).toBe("scams-deepfakes-and-persuasive-content");
+    expect(courseFallback(adults, {})?.reason).toBe("adults");
+    const map = family();
+    const done = { "their-first-phone:0": day, "their-first-phone:1": day, "their-first-phone:2": day };
+    expect(courseFallback(map, {})?.course.id).toBe("their-first-phone");
+    // Their first phone finished: the age band's course comes next.
+    expect(courseFallback(map, done)).toMatchObject({ course: { id: "starting-secondary-school" }, reason: "band" });
+    expect(courseFallback(map, {}, () => false)).toBeNull();
+    const all = Object.fromEntries(Object.entries(FALLBACK_COURSES).flatMap(([id, c]) => c.lessons.map((_, i) => [`${id}:${i}`, day])));
+    expect(courseFallback(map, all)).toBeNull();
+  });
+
+  it("finishes a course already started first, at the right lesson", () => {
+    const pick = courseFallback(family(), { "screen-routines:0": day, "screen-routines:1": day });
+    expect(pick).toMatchObject({ course: { id: "screen-routines" }, index: 2, lesson: "Adjust after a real week", reason: "started",
+      href: "/library/courses/screen-routines#lesson-3" });
+  });
+
+  it("never offers a course about something no child uses, or a children's course to a home without children", () => {
+    const young = updatePerson(startMap({ adults: [], children: ["5-10"], older: [] }, day), "p2", {});
+    expect(courseFallback(young, {})?.course.id).toBe("screen-routines");
+    expect(courseFallback(updatePerson(young, "p2", { devices: ["ipad"] }), {})?.course.id).toBe("their-first-tablet");
+    expect(courseFallback(updatePerson(young, "p2", { devices: ["switch"] }), {})?.course.id).toBe("understanding-gaming");
+    const teen = updatePerson(startMap({ adults: [], children: ["15-16"], older: [] }, day), "p2", { apps: ["instagram"] });
+    expect(courseFallback(teen, {})?.course.id).toBe("social-media-and-online-pressure");
+    const nobody = startMap({ adults: [], children: [], older: ["parent"] }, day);
+    const offered = courseFallback(nobody, {})!;
+    expect(["scams-deepfakes-and-persuasive-content", "getting-more-from-technology"]).toContain(offered.course.id);
+  });
+
+  it("picks by the youngest child's age band and the course's audience: older teenagers never get Their First Phone", () => {
+    // The reviewers' home: children of 15-16 and 17-18, both with phones, one lesson of Their First Phone already done.
+    let older = startMap({ adults: ["partner"], children: ["15-16", "17-18"], older: [] }, day);
+    for (const p of older.people.filter((person) => person.role === "child")) older = updatePerson(older, p.id, { devices: ["iphone"] });
+    for (const done of [{}, { "their-first-phone:0": day }] as Record<string, string>[]) {
+      const pick = courseFallback(older, done)!;
+      expect(pick.course.id).not.toBe("their-first-phone");
+      expect(pick.course.id).toBe("more-independence-less-guesswork");
+    }
+    // Every band course offered fits a child on the map.
+    for (const bands of [["15-16"], ["17-18"], ["13-14", "17-18"], ["5-10", "15-16"]] as const) {
+      const map = startMap({ adults: [], children: [...bands], older: [] }, day);
+      const pick = courseFallback(map, {});
+      const rule = pick && COURSE_RULES[pick.course.id as keyof typeof COURSE_RULES];
+      if (rule?.bands) expect(rule.bands.some((band) => (bands as readonly string[]).includes(band)), pick!.course.id).toBe(true);
+    }
+    // Two children: the course for the youngest's band beats the one for the eldest's.
+    const mixed = startMap({ adults: [], children: ["11-12", "17-18"], older: [] }, day);
+    expect(courseFallback(mixed, {})?.course.id).toBe("starting-secondary-school");
+  });
+
+  it("links every pick to the lesson it names", () => {
+    for (const done of [{}, { "their-first-phone:0": day }, { "their-first-phone:0": day, "their-first-phone:1": day }] as Record<string, string>[]) {
+      const pick = courseFallback(family(), done)!;
+      expect(pick.href).toBe(`/library/courses/${pick.course.id}#lesson-${pick.index + 1}`);
+      expect(pick.lesson).toBe(pick.course.lessons[pick.index]);
+    }
   });
 });

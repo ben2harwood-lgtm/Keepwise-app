@@ -8,9 +8,11 @@ vi.mock("../lib/legal", async importOriginal => ({ ...(await importOriginal<type
 vi.mock("../lib/auth/session", () => ({ getAdultSession: vi.fn(async () => ({ status: "authenticated", user: { id: "adult" } })) }));
 vi.mock("../lib/billing/standing", async importOriginal => {
   const real = await importOriginal<typeof import("../lib/billing/standing")>();
-  return { ...real, purchaseStanding: vi.fn(real.purchaseStanding) };
+  return { ...real, purchaseDetails: vi.fn(real.purchaseDetails) };
 });
-import { purchaseStanding, STANDING_WORDS } from "../lib/billing/standing";
+const signed = vi.hoisted(() => ({ yes: true, only: null as string[] | null }));
+vi.mock("../lib/trust/claims", async original => ({ ...await original<typeof import("../lib/trust/claims")>(), claimSignedOff: (id: string) => signed.only ? signed.only.includes(id) : signed.yes }));
+import { purchaseDetails, purchaseStanding, STANDING_WORDS } from "../lib/billing/standing";
 import { LibraryLockedView } from "../components/LibraryLocked";
 import { salesShown } from "../lib/release";
 import CheckoutPage from "../app/checkout/[tier]/page";
@@ -94,20 +96,56 @@ describe("KW-A9 purchase standing (server side, read-only)", () => {
 });
 
 describe("KW-A9 locked library: pending and confirming are told apart, with no buy button", () => {
-  it("pending says it can take a few working days and offers no checkout", () => {
+  it("pending says when the library opens and offers no checkout", () => {
     const html = renderToStaticMarkup(<LibraryLockedView sales={salesShown()} email="adult@example.test" standing="pending" />);
-    expect(text(html)).toContain("Some payment types take a few working days.");
+    expect(text(html)).toContain("The library opens once the payment has gone through and your confirmation has reached you.");
     expect(text(html)).not.toContain("reload in a moment");
     expect(html).not.toContain("data-buy-box"); expect(html).not.toContain('href="/checkout/');
   });
-  it("confirming (server or return marker) says reload in a moment and offers no checkout", () => {
-    for (const html of [renderToStaticMarkup(<LibraryLockedView sales={salesShown()} email="adult@example.test" standing="confirming" />),
-      renderToStaticMarkup(<LibraryLockedView sales={salesShown()} email="adult@example.test" returned />)]) {
+  it("confirming says reload in a moment and offers no checkout", () => {
+    for (const returned of [true, false]) {
+      const html = renderToStaticMarkup(<LibraryLockedView sales={salesShown()} email="adult@example.test" standing="confirming" returned={returned} />);
       expect(text(html)).toContain(STANDING_WORDS.confirming);
+      expect(html).toContain("We are confirming your payment.</h1>");
+      expect(html).not.toContain("Members only");
       expect(html).not.toContain("data-buy-box");
     }
     expect(STANDING_WORDS.pending).not.toBe(STANDING_WORDS.confirming);
   });
+  it("a return link alone claims no payment, warns against paying twice and shows no buy box", () => {
+    const html = renderToStaticMarkup(<LibraryLockedView sales={salesShown()} email="adult@example.test" returned />);
+    expect(html).toContain("We haven’t confirmed a payment for this account.</h1>");
+    expect(text(html)).toContain("If you have just paid, wait a moment and reload this page. Please don’t pay again.");
+    expect(text(html)).not.toContain("We are confirming");
+    expect(html).not.toContain("data-buy-box"); expect(html).not.toContain('href="/checkout/');
+  });
+  it("shows no new line until it is signed off, whatever the address says", () => {
+    signed.yes = false;
+    try {
+      const NEW = ["We haven’t confirmed", "If you have just paid", "If you left without paying", "We are confirming your payment.</h1>", "We are confirming your membership.</h1>"];
+      const view = (sales: boolean, over: object) => renderToStaticMarkup(<LibraryLockedView sales={sales} email="adult@example.test" {...over} />);
+      for (const sales of [true, false]) for (const over of [{ returned: true }, { standing: "confirming" }, { standing: "waiting" }]) {
+        const page = view(sales, over);
+        for (const line of NEW) expect(page).not.toContain(line);
+        expect(page).toContain("This is part of the household membership.</h1>");
+      }
+      // A buyer whose payment we can't see yet still gets the warning and no buy box.
+      const buyer = view(true, { returned: true });
+      expect(text(buyer)).toContain("There is no need to pay again."); expect(buyer).not.toContain("data-buy-box"); expect(text(buyer)).not.toContain("no membership yet");
+      // With checkout closed, an old link is just the ordinary locked page.
+      expect(text(view(false, { returned: true }))).toContain("This account has no membership yet. Nothing is being charged.");
+    } finally { signed.yes = true; }
+  });
+  it.each([["003 alone", ["CLM-400-003"]], ["003 missing", ["CLM-400-007", "CLM-400-008", "CLM-400-009"]], ["009 missing", ["CLM-400-003", "CLM-400-007", "CLM-400-008"]]])(
+    "shows none of the four linked lines when only some are signed off: %s", (_, only) => {
+      signed.only = only;
+      try {
+        for (const sales of [true, false]) for (const over of [{ returned: true }, { standing: "confirming" as const }, { standing: "pending" as const }]) {
+          const page = renderToStaticMarkup(<LibraryLockedView sales={sales} email="adult@example.test" {...over} />);
+          for (const line of ["We haven’t confirmed", "If you have just paid", "If you left without paying", "We are confirming your payment.</h1>"]) expect(page).not.toContain(line);
+        }
+      } finally { signed.only = null; }
+    });
   it("refunded offers no checkout; a signed-out visitor never sees a standing", () => {
     expect(renderToStaticMarkup(<LibraryLockedView sales={salesShown()} email="adult@example.test" standing="refunded" />)).not.toContain("data-buy-box");
     const visitor = renderToStaticMarkup(<LibraryLockedView sales={salesShown()} email={null} standing="pending" />);
@@ -117,12 +155,20 @@ describe("KW-A9 locked library: pending and confirming are told apart, with no b
 
 describe("KW-A9 checkout page: no second checkout, and refusals land on plain words with a way back", () => {
   it.each(["member", "refunded", "pending", "confirming"] as const)("%s: plain words, no continue button, a way back", async standing => {
-    configure(); vi.mocked(purchaseStanding).mockResolvedValueOnce(standing);
+    configure(); vi.mocked(purchaseDetails).mockResolvedValueOnce({ standing });
     const html = renderToStaticMarkup(await CheckoutPage({ params: Promise.resolve({ tier: "system" }) }));
     expect(text(html)).toContain(STANDING_WORDS[standing]);
     expect(html).not.toContain('action="/api/billing/checkout"');
     expect(html).toContain(standing === "member" ? 'href="/library/first-phone"' : 'href="/library"');
     expect(html).toContain('href="/"');
+  });
+  it("a renewal still being taken is not called ended", async () => {
+    const message = "Your last paid period ended on 2 June 2027. Your renewal payment is being taken.";
+    configure(); vi.mocked(purchaseDetails).mockResolvedValueOnce({ standing: "closed", state: { kind: "expired", source: "automatic", control: null, message } });
+    const html = renderToStaticMarkup(await CheckoutPage({ params: Promise.resolve({ tier: "system" }) }));
+    expect(text(html)).toContain(message);
+    expect(text(html)).not.toContain(STANDING_WORDS.closed);
+    expect(html).not.toContain('action="/api/billing/checkout"');
   });
   it("a refused start says nothing was charged, keeps the continue button and the way back", async () => {
     configure();
@@ -159,7 +205,7 @@ describe("KW-STAGE-END: /plan, refunded next step and closed-sale wording", () =
   it("N2: the locked library and the checkout page give a refunded adult that next step; other standings do not get it", async () => {
     expect(renderToStaticMarkup(<LibraryLockedView sales={salesShown()} email="adult@example.test" standing="refunded" />)).toContain("data-refund-help");
     expect(renderToStaticMarkup(<LibraryLockedView sales={salesShown()} email="adult@example.test" standing="pending" />)).not.toContain("data-refund-help");
-    configure(); vi.mocked(purchaseStanding).mockResolvedValueOnce("refunded");
+    configure(); vi.mocked(purchaseDetails).mockResolvedValueOnce({ standing: "refunded" });
     expect(renderToStaticMarkup(await CheckoutPage({ params: Promise.resolve({ tier: "system" }) }))).toContain("data-refund-help");
     expect(renderToStaticMarkup(await planNotice(adult, async () => "refunded") as React.ReactElement)).toContain("data-refund-help");
   });

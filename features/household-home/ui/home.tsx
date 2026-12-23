@@ -13,6 +13,7 @@ import { startPlan } from "../first-run";
 import { toggleGoal } from "../recheck";
 import { assignOwner, emptyHome, moveAction, readSlice, setConfirmedBy, setReview, toggleConfirmation, toggleSkipped, type HouseholdHomeState } from "../state";
 import { HouseholdHomeView } from "./home-view";
+import { fileMessage } from "../../../lib/files/output";
 
 const SLICE = "household-home";
 const emptyPhone = { choices: null, progress: EMPTY_PROGRESS };
@@ -73,10 +74,10 @@ export function HouseholdHome({ baseSchema, facts, consultations }: Pick<PhoneCo
         setNote("Plan started. It is saved in this browser only.");
       }
     }}
-    onCalendar={(day) => {
+    onCalendar={async (day) => {
       try {
-        downloadCalendarReminder(day, "review");
-        setNote("Calendar file prepared. Nothing was sent anywhere.");
+        setNote(fileMessage(await downloadCalendarReminder(day, "review"),
+          "Calendar file prepared. Nothing was sent anywhere.", "Could not prepare a calendar file in this browser."));
       } catch {
         setNote("Could not prepare a calendar file in this browser.");
       }

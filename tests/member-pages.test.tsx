@@ -2,7 +2,7 @@ import React, { Children, isValidElement, type ReactElement, type ReactNode } fr
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 vi.mock("../lib/guard", () => ({ requireLibraryAccess: vi.fn() }));
-vi.mock("next/navigation", () => ({ notFound: vi.fn(() => { throw new Error("NOT_FOUND"); }) }));
+vi.mock("next/navigation", () => ({ notFound: vi.fn(() => { throw new Error("NOT_FOUND"); }), redirect: vi.fn((to: string) => { throw new Error("REDIRECT " + to); }) }));
 // The unchanged MDX renderer has Next-only aliases; assert delegation without executing that renderer in Vitest.
 vi.mock("../components/ContentArticle", () => ({ ContentArticle: ({ doc }: { doc: { title: string } }) => <article>{doc.title}</article> }));
 import { requireLibraryAccess } from "../lib/guard";
@@ -20,7 +20,7 @@ import { MemberCourseView } from "../components/MemberCourse";
 import { MemberPracticeView } from "../components/MemberPractice";
 import { MemberChanges } from "../components/MemberChanges";
 import { emptyMember, parseMember } from "../lib/member/state";
-import { getCourses, getConversations, getMemberSchema, getAddedGuides } from "../lib/member/content";
+import { getCourses, getConversations, getMemberSchema, getAddedGuides, toolHref } from "../lib/member/content";
 import { byType } from "../lib/content";
 
 const gate = vi.mocked(requireLibraryAccess);
@@ -74,9 +74,14 @@ describe("paid server page boundary", () => {
     await expect(PlatformPage({ params: Promise.resolve({ slug: "missing-guide" }) })).rejects.toThrow("NOT_FOUND");
   });
   it("maps all reused tools to working first-phone routes and no hidden legacy agreement", async () => {
-    const html = renderToStaticMarkup(await ToolPage({ params: Promise.resolve({ slug: "family-agreement" }) }));
-    expect(html).toContain('href="/library/first-phone/pack"');
-    expect(html).not.toContain('href="/library/family-agreement"');
+    const list = renderToStaticMarkup(await ToolsPage());
+    for (const [slug, to] of [["family-agreement", "/library/first-phone/pack"], ["setup-navigator", "/library/first-phone"], ["household-plan", "/plan"]]) {
+      await expect(ToolPage({ params: Promise.resolve({ slug }) })).rejects.toThrow("REDIRECT " + to);
+      expect(list).not.toContain("/library/tools/" + slug + '"');
+    }
+    // Someone without access is turned away before any address is passed on.
+    gate.mockRejectedValueOnce(new Error("DENIED"));
+    await expect(ToolPage({ params: Promise.resolve({ slug: "household-plan" }) })).rejects.toThrow("DENIED");
     await expect(ToolPage({ params: Promise.resolve({ slug: "missing" }) })).rejects.toThrow("NOT_FOUND");
     await expect(PracticePage({ params: Promise.resolve({ slug: "missing" }) })).rejects.toThrow("NOT_FOUND");
   });
@@ -85,7 +90,7 @@ describe("paid server page boundary", () => {
 describe("course and fictional practice interactions", () => {
   it("plays all 45 active lessons with their understand/do/output and tool links", () => {
     for (const course of getCourses()) for (let index = 0; index < course.lessons.length; index++) {
-      const html = text(renderToStaticMarkup(<MemberCourseView course={course} index={index} setIndex={() => {}}
+      const html = text(renderToStaticMarkup(<MemberCourseView course={course} toolHref={toolHref(course.toolId)} index={index} setIndex={() => {}}
         state={emptyMember()} ready update={() => {}} message="" />));
       const lesson = course.lessons[index];
       expect(html).toContain(lesson.title);
@@ -95,7 +100,7 @@ describe("course and fictional practice interactions", () => {
   });
   it("lesson buttons and dated completion update the actual validated state", () => {
     const course = getCourses()[0]; let index = 0; let state = emptyMember();
-    const tree = () => MemberCourseView({ course, index, state, ready: true, message: "", setIndex: (next) => { index = next; },
+    const tree = () => MemberCourseView({ course, toolHref: "/plan", index, state, ready: true, message: "", setIndex: (next) => { index = next; },
       update: (change) => { state = parseMember(change(state), getMemberSchema())!; } });
     elements(tree()).filter((node) => node.type === "button").find((node) => node.props.children === "Next lesson")!.props.onClick();
     expect(index).toBe(1);

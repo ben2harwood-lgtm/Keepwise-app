@@ -17,7 +17,7 @@ try {
   const page = await browser.newPage();
   for (const route of ["/first-hour", "/emergency"]) {
     const { outputFiles } = await build({
-      bundle: true, write: false, outdir: "out",
+      bundle: true, write: false, external: ["/fonts/*", "/images/*"], outdir: "out",
       define: { "process.env.NODE_ENV": '"production"' },
       banner: { js: "var process = { env: {} };" },
       stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `
@@ -36,7 +36,13 @@ try {
     await page.locator("header nav").waitFor();
     const firstHour = route === "/first-hour";
     // Seven steps, other incidents and easy-read, or eight emergency contacts.
-    const sections = page.locator(firstHour ? "main section[id], section[aria-labelledby=other]" : "main article");
+    // The abuse at home card (held in lib/safety/home-abuse-help.ts) is for the screen only.
+    const sections = page.locator(firstHour ? "main section[id], section[aria-labelledby=other]" : "main article:not(.no-print)");
+    // The bullying card (held in lib/safety/picture-help.ts) adds a ninth contact and, only while it shows, a third sheet.
+    // Two sheets is possible at 11pt with every step kept, but only with almost no space between lines and paragraphs,
+    // and repeated web addresses removed. A small edit could then push it over. We chose a third sheet that is easy to
+    // read instead (22 December 2026). Without the card, two is the limit.
+    const bullying = await page.locator("#bullying").count();
     const banner = page.locator(firstHour ? '[aria-label="Urgent help"]' : ".emergency-band");
     const urgentText = await banner.innerText();
     const screenText = await sections.allInnerTexts();
@@ -45,7 +51,7 @@ try {
       assert.deepEqual(ids, ["stop", "bank", "secure", "evidence", "report", "rules", "family", "other", "easy-read"]);
       assert.match(screenText.at(-1), /^Short steps, in this order\..*1\. Stop all contact.*5\. Report it/s);
     } else {
-      assert.equal(screenText.length, 8, route);
+      assert.equal(screenText.length, bullying ? 9 : 8, route);
     }
 
     await page.emulateMedia({ media: "print" });
@@ -54,6 +60,7 @@ try {
     assert.match(text, /^If [^\n]+call 999/, route);
     assert.match(text, firstHour ? /Stop all contact.*Call your bank.*159/s : /Sextortion or blackmail in progress.*Stop replying\. Don't pay, and don't send any more images or videos\..*101 now/s);
     assert.match(text, /Last checked/);
+    assert.doesNotMatch(text, /Afraid of someone at home/, route);
     if (firstHour) {
       assert.match(text, /Never screenshot, save or forward a nude or sexual image or video of anyone under 18.*Only if no image or video is visible, and never an image or video of anyone under 18: screenshot the messages/s);
     }
@@ -73,7 +80,7 @@ try {
       originalPages = await a4Pages(page);
       assert.ok(count > originalPages, `${route} missing separate easy-read pages`);
     }
-    assert.ok(originalPages >= 1 && originalPages <= 2, `${route} original printed ${originalPages} pages`);
+    assert.ok(originalPages >= 1 && originalPages <= (bullying ? 3 : 2), `${route} original printed ${originalPages} pages`);
     console.log(`${route}: ${count} A4 pages`);
   }
 } finally {

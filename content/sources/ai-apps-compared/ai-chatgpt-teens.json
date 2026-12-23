@@ -1,0 +1,28 @@
+{
+  "id": "ai-chatgpt-teens",
+  "version": 1,
+  "status": "draft",
+  "url": "https://help.openai.com/en/articles/20001421-chatgpt-for-teens",
+  "supportingSection": "The teen version applies automatically to accounts OpenAI believes belong to under-18s.",
+  "claims": [
+    "ai-apps-compared"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "ab53f54684a51cc33ec8e12ea1c1590f229c2a7c6d22e8a2fa1941dd0c3f44ae",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

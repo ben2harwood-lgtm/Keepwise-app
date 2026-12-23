@@ -5,6 +5,7 @@ import { hasLibraryAccess, type AccessUser } from "../lib/access";
 import { refundDeadline, refundMessage } from "../lib/billing/membership-state";
 import { paymentRefund, ukDay, type MemberPayment } from "../lib/billing/membership-account";
 import { cancelEnds } from "../lib/billing/subscription";
+import { salesOpen } from "../lib/sales-open";
 import { lockedMembership, STANDING_WORDS, type Standing, type StandingDetails } from "../lib/billing/standing";
 
 /**
@@ -35,7 +36,7 @@ function WaitingDeadline({ payment }: { payment: MemberPayment }) {
 }
 
 /** A payment date and its refund deadline always refer to the same invoice. */
-export function StandingNote({ standing, state, payment }: StandingDetails) {
+export function StandingNote({ standing, state, payment, rejoin, sales }: StandingDetails & { sales: boolean }) {
   if (standing === "none") return null;
   const showMessage = state?.kind === "waiting" || state?.kind === "expired";
   const paidAt = typeof payment === "string" ? payment : payment?.paidAt;
@@ -50,6 +51,7 @@ export function StandingNote({ standing, state, payment }: StandingDetails) {
         ? <WaitingDeadline payment={payment} />
         : showDeadline && payment && <p>{refundMessage(payment)}</p>}
       {standing === "refunded" && <RefundedHelp />}
+      {rejoin && sales && <p data-kw-buy><Link prefetch={false} href="/checkout/system">See the membership</Link></p>}
       <Link prefetch={false} className="button button-primary" href="/account">Go to your account</Link>
     </div>
   );
@@ -59,5 +61,5 @@ export function StandingNote({ standing, state, payment }: StandingDetails) {
 export async function planNotice(user: AccessUser | null, standing?: (u: AccessUser) => Promise<Standing>): Promise<React.ReactNode> {
   if (!user || hasLibraryAccess(user)) return null;
   const found = standing ? { standing: await standing(user) } : await lockedMembership(user);
-  return found.standing === "none" ? null : <StandingNote {...found} />;
+  return found.standing === "none" ? null : <StandingNote {...found} sales={await salesOpen()} />;
 }

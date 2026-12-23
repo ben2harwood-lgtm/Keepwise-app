@@ -1,4 +1,5 @@
 import React from "react";
+import { claimSignedOff } from "../../lib/trust/claims";
 import styles from "../member.module.css";
 import Link from "next/link";
 import { headers } from "next/headers";
@@ -12,6 +13,7 @@ import { START_NOW_FIELD, SUBSCRIPTION_BILLING_READY, upgradeStartWording } from
 import { accountPurchases, refundEligible, type AccountPurchase } from "../../lib/billing/account";
 import { localBillingRequest, localBillingUrl } from "../../lib/billing/local";
 import { salesOpen } from "../../lib/sales-open";
+import { canRejoin } from "../../lib/billing/standing";
 import { servedPath } from "../../lib/release";
 import { brand } from "../../lib/brand";
 import { isStoreApp } from "../../lib/store-app";
@@ -22,7 +24,7 @@ import { gbp, gbpPence, plans } from "../../lib/pricing";
 import { followingRenewal } from "../../lib/billing/subscription";
 import { upgradeAvailable, upgradeQuote } from "../../lib/billing/upgrade";
 import { stripeConfig } from "../../lib/billing/fulfilment";
-import { memberSubscription, needsEndNowCheck, settledAtStripe, ukDay, paymentRefund, endNowProgress, type MemberSubscription } from "../../lib/billing/membership-account";
+import { memberSubscription, pastMemberships, needsEndNowCheck, settledAtStripe, ukDay, paymentRefund, endNowProgress, type MemberSubscription } from "../../lib/billing/membership-account";
 import { OFFLINE_NOTICE } from "../../lib/household/offline-copy";
 import { appOfflineEnabled } from "../../lib/pwa/app-offline";
 import { ScheduledDeletion } from "./ScheduledDeletion";
@@ -30,6 +32,7 @@ import { deletionState } from "../../lib/account-erasure";
 import { BrowserPrivacy } from "./BrowserPrivacy";
 import { syncDisclosed } from "../../lib/sync/switch";
 import { householdBrowsers } from "../../lib/sync/leave";
+import AppSaveLink from "../../components/AppSaveLink";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Your account" };
 
@@ -84,6 +87,8 @@ function Membership({ sub, state, progress, canUpgrade, queued, storeApp, sales 
     {sub.payments.some(payment => !payment.renewal) && <p><Link prefetch={false} href={`/account/receipt?purchase=${sub.intentId}`}>View and print your first receipt</Link></p>}
     {sub.payments.length > 0 && <h3>Payments</h3>}
     <ul>{sub.payments.map((payment) => {
+      // Once the upgrade is refunded, Family carries on alone and there is no Plus payment left to mention.
+      const plus = sub.plan === "plus-year" ? sub.payments.find(p => p.invoice === sub.upgradeInvoice && !p.refunded) : undefined;
       const refund = paymentRefund(payment, now);
       // A refund you asked for in time ends the membership first; if the money step then failed, you can
       // finish it here after the deadline (the server checks Stripe's record of your request).
@@ -96,7 +101,7 @@ function Membership({ sub, state, progress, canUpgrade, queued, storeApp, sales 
         {!payment.refunded && (!refund.right || !payment.cancelInfoAt) && <p>{refundMessage(payment)}</p>}
         {refund.right && refund.until && <form action="/api/account/membership" method="post">
           <input type="hidden" name="action" value="refund" /><input type="hidden" name="invoice" value={payment.invoice} />
-          <p>{payment.cancelInfoAt && <>You can cancel and get this payment back in full until {refundDeadline(refund.until)}. </>}{payment.invoice === sub.upgradeInvoice ? PLUS_REFUND : "A refund ends your membership straight away."}</p>
+          <p>{payment.cancelInfoAt && <>You can cancel and get this payment back in full until {refundDeadline(refund.until)}. </>}{payment.invoice === sub.upgradeInvoice ? PLUS_REFUND : plus && Date.parse(payment.paidAt) < Date.parse(plus.paidAt) ? "A refund ends your membership straight away, including Family Plus. It does not refund your Family Plus payment, which is listed separately." : state.kind === "ended" || state.kind === "refunded" ? "" : "A refund ends your membership straight away."}</p>
           <button className="button button-secondary" type="submit">Refund this payment</button>
         </form>}
         {unfinished && <form action="/api/account/membership" method="post">
@@ -111,8 +116,9 @@ function Membership({ sub, state, progress, canUpgrade, queued, storeApp, sales 
 export default async function AccountPage(props: { searchParams?: Promise<{ result?: string }> }) {
   const searchParams = await props.searchParams;
   const session = await getAdultSession();
-  if (session.status !== "authenticated") redirect(searchParams?.result === "still-signed-in" ? "/sign-in?reason=still-signed-in&next=/account" : "/sign-in");
+  if (session.status !== "authenticated") redirect(searchParams?.result === "still-signed-in" ? "/sign-in?reason=still-signed-in&next=/account" : "/sign-in?next=/account");
   let purchases: AccountPurchase[] = []; let unavailable = false; let membership: MemberSubscription | null = null;
+  let past: MemberSubscription[] = [];
   const deletion = servedPath("/account/delete");
   const accountDb = deletion && getDb();
   const queue = accountDb ? await deletionState(accountDb, session.user.id).catch(() => null) : null;
@@ -122,6 +128,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
   try {
     const db = getDb(); if (!db) throw new Error("unavailable");
     [purchases, membership] = await Promise.all([accountPurchases(db, session.user), memberSubscription(db, session.user)]);
+    if (membership) past = await pastMemberships(db, session.user, membership.id);
     if (membership && needsEndNowCheck(membership, searchParams?.result)) {
       const config = stripeConfig();
       if (config) progress = await endNowProgress(config, membership);
@@ -147,6 +154,8 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
   // A covered adult can still manage their own previous subscription. Never borrow the payer's controls.
   const own = membership && state.source === "covered"
     ? membershipState(session.user, membership, { purchase, own: true, endedNow: !!progress }) : state;
+  const billing = !unavailable && own.kind === "ended" && getDb();
+  const rejoin = billing ? await canRejoin(billing, session.user) : false;
   // A redirect can be replayed or arrive before the billing webhook. Confirm against this adult's records.
   const result = searchParams?.result;
   const renewable = own.control && membership?.status !== "incomplete" ? membership : null;
@@ -167,19 +176,28 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
   // Informational only: these promise no outcome, so they need no confirmation from our records.
   const progressNotes: Record<string, string> = {
     upgrading: "We are checking your upgrade payment. Reload your account in a moment. You do not need to pay again.",
+    ...(claimSignedOff("CLM-400-006") && { "past-refund": "We have requested your refund. Refunds usually take 5 to 10 working days to arrive." }),
     "plus-refund": "We have requested your Family Plus refund. Reload your account to check your Family access.",
   };
   const unconfirmed = result && Object.prototype.hasOwnProperty.call(messages, result) && !confirmed;
-  if (membership) purchases = purchases.filter(p => p.id !== membership.intentId);
+  const earlier = past.map(sub => ({ sub, state: membershipState(session.user, sub, { purchase: purchases.find(p => p.id === sub.intentId), own: true }) }));
+  if (membership) purchases = purchases.filter(p => p.id !== membership.intentId && !past.some(sub => sub.intentId === p.id));
   const accessNote = state.source === "covered" || (!membership && state.kind !== "refunded") ? state.message : null;
+  // Beside both buttons, because either one clears this browser. Hidden until the register has it signed off.
+  const clearsHere = claimSignedOff("CLM-400-010") && <p>Signing out also clears your saved plans and progress from this browser. To keep your plans, download a copy first.</p>;
   return <><SiteHeader /><main className={`kw-backdrop ${styles.screen}`} data-membership-state={unavailable ? undefined : state.kind}>
   <div className="container narrow">
     <div className={`kw-glass kw-glass--tinted ${styles.intro}`}>
       <h1 className="page-title">Your account</h1><p>Signed in as {session.user.email}.</p>
     </div>
+    {searchParams?.result === "still-signed-in" && <div className="memo">
+      <p role="alert">We could not sign you out everywhere, so your other devices may still be signed in. Please try again.</p>
+      {clearsHere}
+      <form action="/auth/sign-out-everywhere" method="post"><button className="button button-primary">Sign out everywhere</button></form>
+    </div>}
     {confirmed && <p role="status">{messages[result]}</p>}
     {result && Object.prototype.hasOwnProperty.call(progressNotes, result) && <p role="status">{progressNotes[result]}</p>}
-    {(unavailable || result === "held" || unconfirmed || (result === "ended" && !progress)) && <p role="status">We could not confirm this request. No success is recorded here. Reload your account before trying again.</p>}
+    {(unavailable || result === "held" || (result === "past-refund" && !progressNotes[result]) || unconfirmed || (result === "ended" && !progress)) && <p role="status">We could not confirm this yet, so we can’t say it is done. If you asked to cancel or for a refund and we have your request, we keep trying and email you. Reload your account in a few minutes to check before you try again.</p>}
     <div className={styles.actions}>
       <p><Link prefetch={false} href="/library">{state.kind === "waiting" && state.source !== "covered" ? "Check your confirmation" : "Open your membership"}</Link></p>
       {SUBSCRIPTION_BILLING_READY && sales && <p data-kw-buy><Link prefetch={false} href="/gift">Give a membership or use a gift code</Link></p>}
@@ -187,6 +205,8 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
     </div>
     {membership && <Membership sub={membership} state={own} progress={progress} storeApp={storeApp} sales={sales}
       queued={!!queue?.due} canUpgrade={!queue?.due && !unavailable && !session.user.viaHousehold && session.user.isCurrent && session.user.hasPaidPurchase && searchParams?.result !== "upgrading"} />}
+    {earlier.map(({ sub, state }) => <Membership key={sub.id} sub={sub} state={state} progress={null} storeApp={storeApp} sales={sales} queued={false} canUpgrade={false} />)}
+    {rejoin && <p data-kw-buy><Link prefetch={false} href="/checkout/system">See the membership</Link></p>}
     {founding && <p>Your free Founding Families year runs until {ukDay(founding)}. It ends by itself and never charges you.</p>}
     {session.user.viaGift && session.user.accessEndsAt && giftCoversAccess(session.user.accessEndsAt, founding) &&
       <p>Your gift covers library access until {ukDay(session.user.accessEndsAt)}. It does not renew.</p>}
@@ -239,7 +259,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
     <section className="kw-glass">
       <h2>Privacy controls</h2>
       <h3>Account download</h3>
-      <p><a href="/api/account/export">Download account and purchase details</a> (JSON). The file includes your email, purchases, subscriptions, invoice payments and refunds. Amounts are in pence. If you have used a Founding Families invitation, it also includes your free-year record.</p>
+      <p><AppSaveLink href="/api/account/export" name="account-purchases.json" type="application/json">Download account and purchase details</AppSaveLink> (JSON). The file includes your email, purchases, subscriptions, invoice payments and refunds. Amounts are in pence. If you have used a Founding Families invitation, it also includes your free-year record.</p>
       <h3>Saved plans and progress on this browser</h3>
       <p>While you’re signed in, anyone using this browser can see your saved plans and progress. Signing out clears them from this browser, so download a copy first if you want to keep them. Remove downloaded copies separately.</p>
       <p>Your household answers and plan stay in your browser. <Link prefetch={false} href="/plan">Open your plan</Link> to download or clear your answers.{session.user.isCurrent && <> Download your household map from <Link prefetch={false} href="/library/household">Household</Link>.</>} Keep a copy before clearing browser data. On a shared browser, check whose answers are saved before downloading or clearing them.</p>
@@ -251,11 +271,12 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
       <p>Contact <a href={`mailto:${brand.supportEmail}`}>{brand.supportEmail}</a> to correct or delete your account. No deletion request has been submitted by viewing this page.</p>
       <p>After account deletion we keep payment records, including amounts, dates and provider references. See the <Link href="/privacy">privacy notice</Link> for retention and provider details.</p>
       <p>Remove downloaded files and backups separately on each device, especially if you share it.</p>
+      {clearsHere}
       <form action="/auth/sign-out" method="post"><button className="button button-secondary">Sign out</button></form>
       <h3>Lost a phone, or signed in on a shared one?</h3>
-      {searchParams?.result === "still-signed-in" && <p role="status">We could not sign you out everywhere, so your other devices may still be signed in. Please try again.</p>}
       <p>This signs you out on every phone, tablet and computer, including this one. It can’t remove plans saved on your other devices.</p>
       {appOfflineEnabled() && <p>{OFFLINE_NOTICE.everywhere.wording}</p>}
+      {clearsHere}
       <form action="/auth/sign-out-everywhere" method="post"><button className="button button-secondary">Sign out everywhere</button></form>
     </section>
   </div></main><SiteFooter /></>;

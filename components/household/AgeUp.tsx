@@ -10,7 +10,7 @@ import NextLink from "next/link";
 import React, { useState } from "react";
 import { AGE_BAND_LABELS, APPS, DEVICES } from "../../lib/household/catalogue";
 import { approved } from "../../lib/household/copy";
-import { AGE_UP_GUIDE, INDEPENDENCE_TOOL, ageUpMoments, bandCheckOn, bandPack, nextStepFor, nextThreshold, type AgeUpMoment } from "../../lib/household/age-up";
+import { AGE_UP_GUIDE, INDEPENDENCE_TOOL, ageUpMoments, cardLines, bandCheckOn, bandPack, nextStepFor, nextThreshold, type AgeUpMoment } from "../../lib/household/age-up";
 import { DEVICE_STATE_WORDS, deviceStatuses } from "../../lib/household/device-status";
 import type { Plan } from "../../lib/household/plan";
 import type { HouseholdMap, Person } from "../../lib/household/state";
@@ -25,12 +25,15 @@ const spoken = (time: string | undefined) => {
   return `${h % 12 || 12}${m ? "." + String(m).padStart(2, "0") : ""} ${h < 12 ? "am" : "pm"}`;
 };
 
-/** Per-child age-up cards. `onPage` is true on the household page itself, where links stay on the page. */
-export function AgeUpCards({ map, today, label, onPage = false }: {
-  map: HouseholdMap; today: string; label: (person: Person) => string; onPage?: boolean;
+/**
+ * Per-child age-up cards. `onPage` is true on the household page itself, where links stay on the page.
+ * `dueOnly` (the Today dashboard) shows a child's card only while their yearly age check is due.
+ */
+export function AgeUpCards({ map, today, label, onPage = false, dueOnly = false }: {
+  map: HouseholdMap; today: string; label: (person: Person) => string; onPage?: boolean; dueOnly?: boolean;
 }) {
   if (!approved("w3-birthday")) return null;
-  const moments = ageUpMoments(map, today);
+  const moments = ageUpMoments(map, today).filter((moment) => !dueOnly || moment.checkDue);
   if (!moments.length) return null;
   return <section className={`kw-glass ${styles.ageUp}`} aria-labelledby="age-up">
     <header>
@@ -58,7 +61,7 @@ function Card({ moment: { person, card, checkDue }, who, onPage }: { moment: Age
     <div>
       <p className={styles.who}>{who} · Age {AGE_BAND_LABELS[person.ageBand!]}</p>
       <h3>{card.title}</h3>
-      <ul className={styles.lines}>{card.lines.map((line) => <li key={line}>{line}</li>)}</ul>
+      <ul className={styles.lines}>{cardLines(card).map((line) => <li key={line}>{line}</li>)}</ul>
       {checkDue && <p className={styles.due}>
         Their yearly age check is due, so confirm the band before you plan ahead.{" "}
         <NextLink href={(onPage ? "" : home) + "#check-in"}>Confirm the age band</NextLink>

@@ -61,9 +61,10 @@ export const ROUTES: readonly Route[] = [
         ...help.contact,
         title: "Which number will you choose?",
         lead: "On this pretend phone, which number should your grown-up call to ask Dev?",
+        known: "Before today, your grown-up's phone already had Uncle Dev at 07700 900362. The text came from 07700 900184.",
         contacts: [
-          no("07700 900184 (from the text)", "That reaches whoever sent the text. Which number did your grown-up have before today?"),
-          ok("Uncle Dev · 07700 900362 (already saved)", "Your grown-up calls Dev on his saved number. He says, “No, I didn't send that. I can see the photos just fine.” Your grown-up leaves the text unanswered."),
+          no("Uncle Dev · 07700 900184", "That reaches whoever sent the text. Which number did your grown-up have before today?"),
+          ok("Uncle Dev · 07700 900362", "Your grown-up calls Dev on his saved number. He says, “No, I didn't send that. I can see the photos just fine.” Your grown-up leaves the text unanswered."),
         ],
       },
       {
@@ -153,9 +154,10 @@ export const ROUTES: readonly Route[] = [
         ...help.contact,
         title: "How will you check with Miri?",
         lead: "Choose where your grown-up sends the question “Did you ask us for £6?”",
+        known: "Before today, your grown-up already had Miri at 07700 900715. The new chat asking for money is called Lantern club.",
         contacts: [
-          ok("Miri · 07700 900715 (already saved)", "Your grown-up messages Miri on the number they already had. She replies, “No, we've got all the lights we need.” They leave the new chat alone and send no money."),
-          no("Lantern club (new chat)", "That's the chat asking for money. Who else could be writing there?"),
+          ok("Miri · 07700 900715", "Your grown-up messages Miri on the number they already had. She replies, “No, we've got all the lights we need.” They leave the new chat alone and send no money."),
+          no("Lantern club", "That's the chat asking for money. Who else could be writing there?"),
         ],
       },
       ...FINISH,

@@ -1,0 +1,28 @@
+{
+  "id": "mon-bark-countries",
+  "version": 1,
+  "status": "draft",
+  "url": "https://support.bark.us/en/articles/13461020-international-availability",
+  "supportingSection": "Available only in the United States, Australia and South Africa.",
+  "claims": [
+    "monitoring-apps"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "fd28a231cac00551968090b407bf5856fe78f969013601dde0abcb86058dc9d1",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

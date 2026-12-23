@@ -15,18 +15,17 @@
         "in-app-spending"
       ],
       "ages": [
-        "11-13",
-        "14-17"
+        "parents"
       ],
       "year": 2024,
       "design": "cross-sectional",
       "country": "China",
-      "headline": "Almost all top-grossing games in China contained loot boxes, including most rated for twelve and over, and few showed the odds prominently.",
+      "headline": "Most games in the sample from China’s iPhone chart had loot boxes, but few automatically showed the odds at purchase.",
       "authors": "Xiao LY, Henderson LL, Yang Y, Newall PWS",
       "venue": "Behavioural Public Policy",
       "caveats": [
-        "One country's app store at one point in time.",
-        "Counts games, not how often children buy."
+        "The sample came from the Chinese iPhone chart on 2 June 2020.",
+        "App age ratings do not tell us the ages of players."
       ],
       "verified": {
         "exists": "crossref",
@@ -36,12 +35,12 @@
       "claims": [
         {
           "id": "xiao-2024-loot-box-disclosure-china-1",
-          "statement": "Loot boxes were found in 91 of the 100 highest-grossing iPhone games in China.",
+          "statement": "In China on 2 June 2020, 91 of the 100 highest-grossing iPhone games had loot boxes.",
           "question": "Are loot boxes and gambling-style games a risk?",
           "population": "The 100 highest-grossing iPhone games in China",
           "geography": "China",
-          "period": "Published 2024",
-          "locator": "Abstract",
+          "period": "2 June 2020",
+          "locator": "Methods and results, Chinese iPhone chart and probability disclosures",
           "sourceVersion": "Version of record, Behavioural Public Policy, 2024-07",
           "checks": [
             {
@@ -61,12 +60,12 @@
         },
         {
           "id": "xiao-2024-loot-box-disclosure-china-2",
-          "statement": "Only 5.5% of games showed the odds automatically on the purchase page, the most prominent way.",
+          "statement": "Of the 91 games with loot boxes, 5 (5.5%) automatically showed the odds on the purchase screen.",
           "question": "Are loot boxes and gambling-style games a risk?",
-          "population": "The 100 highest-grossing iPhone games in China",
+          "population": "91 games with loot boxes on the Chinese iPhone chart",
           "geography": "China",
-          "period": "Published 2024",
-          "locator": "Abstract",
+          "period": "2 June 2020",
+          "locator": "Methods and results, Chinese iPhone chart and probability disclosures",
           "sourceVersion": "Version of record, Behavioural Public Policy, 2024-07",
           "checks": [
             {
@@ -77,11 +76,11 @@
             }
           ],
           "ben": null,
-          "denominator": "Top-grossing Chinese iPhone games with loot boxes",
+          "denominator": "91 games with loot boxes on the Chinese iPhone chart",
           "figure": {
             "value": 5.5,
             "unit": "%",
-            "of": "showed odds prominently"
+            "of": "of games with loot boxes showed odds automatically at purchase"
           }
         }
       ],
@@ -172,12 +171,13 @@
       "year": 2022,
       "design": "systematic-review",
       "country": "International",
-      "headline": "Almost every study finds that people who spend more on loot boxes have more gambling problems, though which causes which is unclear.",
+      "headline": "Most studies in this review linked buying loot boxes with gambling problems.",
       "authors": "Spicer SG, Nicklin LL, Uther M, Lloyd J, Lloyd H, Close J",
       "venue": "New Media & Society",
       "caveats": [
-        "Cannot show whether loot boxes lead to gambling problems or attract people who already have them.",
-        "Mostly adult survey samples."
+        "Most participants were adults.",
+        "GambleAware funded the review.",
+        "The review appeared online in 2021 and in a 2022 issue."
       ],
       "verified": {
         "exists": "crossref",
@@ -187,11 +187,11 @@
       "claims": [
         {
           "id": "spicer-2022-loot-boxes-review-1",
-          "statement": "12 of 13 publications reported a positive link between loot box purchasing and problem gambling, with a moderate average effect.",
+          "statement": "Twelve of thirteen publications linked buying loot boxes with gambling problems. They cannot tell us which came first.",
           "question": "Are loot boxes and gambling-style games a risk?",
           "population": "Gamers in studies of loot box purchasing",
           "geography": "International",
-          "period": "Published 2021",
+          "period": "Published online in 2021 and in the April 2022 issue",
           "locator": "Abstract",
           "sourceVersion": "Version of record, New Media & Society, 2022-04",
           "checks": [
@@ -203,8 +203,8 @@
             }
           ],
           "ben": null,
-          "certainty": "strong",
-          "certaintyWhy": "A consistent link across studies; direction of cause unknown."
+          "certainty": "limited",
+          "certaintyWhy": "Read from the abstract only. Twelve of thirteen publications agreed, but most involved adults and none could show which came first."
         }
       ],
       "lastSearch": "Not stated in the abstract",
@@ -227,14 +227,13 @@
         "parents"
       ],
       "year": 2022,
-      "design": "systematic-review",
+      "design": "report",
       "country": "International",
-      "headline": "Countries regulate loot boxes very differently, from an effective ban in Belgium to disclosure rules in China, while the UK has largely waited and watched.",
+      "headline": "This review described different approaches to paid loot boxes, including restrictions in Belgium and odds disclosures in China.",
       "authors": "Xiao LY, Henderson LL, Nielsen RKL, Newall PWS",
       "venue": "Current Addiction Reports",
       "caveats": [
-        "Policies have changed since 2022.",
-        "A narrative review."
+        "This narrative review describes policy in 2022. It cannot tell us what is available or what rules apply today."
       ],
       "verified": {
         "exists": "crossref",
@@ -244,7 +243,7 @@
       "claims": [
         {
           "id": "xiao-2022-loot-box-regulation-approaches-1",
-          "statement": "Belgium has effectively banned paid loot boxes, China requires the odds to be published, and most other countries, including the UK, have not regulated their sale.",
+          "statement": "At the time of this review in 2022, the UK had no dedicated rule on sales of paid loot boxes.",
           "question": "Are loot boxes and gambling-style games a risk?",
           "population": "Loot box regulation across countries",
           "geography": "International",
@@ -261,11 +260,11 @@
           ],
           "ben": null,
           "certainty": "limited",
-          "certaintyWhy": "A review of policy as it stood in 2022; laws are changing."
+          "certaintyWhy": "The authors compared policies as they stood in 2022."
         },
         {
           "id": "xiao-2022-loot-box-regulation-approaches-2",
-          "statement": "Industry self-regulation appears to achieve lower compliance than comparable national laws.",
+          "statement": "The review found limited evidence of lower compliance with industry rules than with comparable national laws.",
           "question": "Are loot boxes and gambling-style games a risk?",
           "population": "Loot box regulation across countries",
           "geography": "International",
@@ -308,7 +307,7 @@
       "year": 2021,
       "design": "meta-analysis",
       "country": "International",
-      "headline": "Spending on loot boxes has a small but replicable link with gambling symptoms and with excessive gaming.",
+      "headline": "Loot box spending showed fairly small links with gambling symptoms and excessive gaming.",
       "authors": "Garea SS, Drummond A, Sauer JD, Hall LC, Williams MN",
       "venue": "International Gambling Studies",
       "caveats": [
@@ -323,9 +322,9 @@
       "claims": [
         {
           "id": "garea-2021-loot-box-meta-1",
-          "statement": "Loot box spending had small-to-moderate positive correlations with gambling symptoms and with excessive gaming.",
+          "statement": "Fifteen studies linked spending with gambling symptoms. The pooled correlation was 0.26.",
           "question": "Are loot boxes and gambling-style games a risk?",
-          "population": "Gamers in 15 and 7 studies",
+          "population": "Gamers in 15 studies of gambling symptoms",
           "geography": "International",
           "period": "Published 2021",
           "locator": "Abstract",
@@ -339,8 +338,29 @@
             }
           ],
           "ben": null,
-          "certainty": "strong",
-          "certaintyWhy": "Replicated across 15 studies."
+          "certainty": "limited",
+          "certaintyWhy": "The pooled link with gambling symptoms comes from fifteen studies. How well it applies to children is unclear."
+        },
+        {
+          "id": "garea-2021-loot-box-meta-2",
+          "statement": "Seven studies examined excessive gaming. The pooled correlation with loot box spending was 0.25.",
+          "question": "Are loot boxes and gambling-style games a risk?",
+          "population": "Gamers in seven studies of excessive gaming",
+          "geography": "International",
+          "period": "Published 2021",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, International Gambling Studies, 2021-09-02",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "This outcome was checked as part of the original combined abstract finding. It now has its own rating."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Only seven studies examined excessive gaming and the estimate may not apply to children."
         }
       ],
       "lastSearch": "Not stated in the abstract",
@@ -353,7 +373,7 @@
       "published": "2020-04",
       "url": "https://doi.org/10.1016/j.addbeh.2019.106254",
       "kind": "study",
-      "where": "Not stated in the abstract",
+      "where": "Denmark",
       "method": "National survey of loot box use and problem gambling among young gamers.",
       "topics": [
         "gambling-and-loot-boxes",
@@ -365,13 +385,13 @@
       ],
       "year": 2020,
       "design": "cross-sectional",
-      "country": "Not stated in the abstract",
-      "headline": "Nearly half of young gamers had engaged with loot boxes, and those who bought or sold loot box items were more likely to show gambling problems.",
+      "country": "Denmark",
+      "headline": "Danish gamers who bought or sold loot box items were more likely to report signs of gambling problems.",
       "authors": "Kristiansen S, Severin MC",
       "venue": "Addictive Behaviors",
       "caveats": [
-        "One snapshot survey.",
-        "Cannot show which came first."
+        "The survey relied on self-reports and cannot show which came first.",
+        "The figure covers 939 past-year gamers with valid answers from a survey of 1,137 young people."
       ],
       "verified": {
         "exists": "crossref",
@@ -381,12 +401,12 @@
       "claims": [
         {
           "id": "kristiansen-2020-loot-boxes-adolescent-gamers-1",
-          "statement": "45.6% of young people who played games in the past year had engaged with loot boxes.",
+          "statement": "Of Danish respondents aged 12–16 who played games that year, 45.6% had obtained, bought or sold loot box items.",
           "question": "Are loot boxes and gambling-style games a risk?",
-          "population": "A representative national sample of 12 to 16 year olds",
-          "geography": "Not stated in the abstract",
+          "population": "Danish respondents aged 12–16 who played games in the previous year",
+          "geography": "Denmark",
           "period": "Published 2020",
-          "locator": "Abstract",
+          "locator": "Abstract and results, past-year gamers with valid answers",
           "sourceVersion": "Version of record, Addictive Behaviors, 2020-04",
           "checks": [
             {
@@ -397,19 +417,20 @@
             }
           ],
           "ben": null,
-          "denominator": "Gamers among 1,137 young people aged 12 to 16",
+          "denominator": "939 Danish past-year gamers aged 12–16 with valid answers",
           "figure": {
             "value": 45.6,
             "unit": "%",
-            "of": "of young gamers engaged with loot boxes"
-          }
+            "of": "obtained, bought or sold loot box items"
+          },
+          "discrepancy": "The publisher highlight says more than half. The abstract reports 45.6% for past-year gamers, the subgroup used here."
         },
         {
           "id": "kristiansen-2020-loot-boxes-adolescent-gamers-2",
-          "statement": "Young people who bought or sold loot box items were more likely to be at-risk or problem gamblers.",
+          "statement": "Those who bought or sold items were more likely to report signs of gambling problems.",
           "question": "Are loot boxes and gambling-style games a risk?",
-          "population": "A representative national sample of 12 to 16 year olds",
-          "geography": "Not stated in the abstract",
+          "population": "Danish respondents aged 12–16 who played games in the previous year",
+          "geography": "Denmark",
           "period": "Published 2020",
           "locator": "Abstract",
           "sourceVersion": "Version of record, Addictive Behaviors, 2020-04",
@@ -427,8 +448,8 @@
         }
       ],
       "sample": {
-        "n": 1137,
-        "unit": "young people aged 12 to 16"
+        "n": 939,
+        "unit": "past-year gamers with valid answers"
       },
       "doi": "10.1016/j.addbeh.2019.106254",
       "pmid": "31881408",
@@ -440,7 +461,7 @@
       "publisher": "Royal Society Open Science",
       "published": "2019-06",
       "url": "https://doi.org/10.1098/rsos.190049",
-      "kind": "survey",
+      "kind": "study",
       "where": "Not stated in the abstract",
       "method": "A large survey of older teenagers about loot box spending and gambling problems, plus their reasons for buying.",
       "topics": [
@@ -452,12 +473,13 @@
       "year": 2019,
       "design": "survey",
       "country": "Not stated in the abstract",
-      "headline": "In older teenagers, the link between loot box spending and gambling problems was stronger than in adults, and their reasons for buying echoed gambling.",
+      "headline": "The link between loot box spending and gambling problems in this survey of older teenagers was stronger than in earlier studies of adults.",
       "authors": "Zendle D, Meyer R, Over H",
       "venue": "Royal Society Open Science",
       "caveats": [
-        "A self-selected survey sample.",
-        "Cannot show whether loot boxes cause gambling problems."
+        "Researchers recruited volunteers on Reddit and 88% described themselves as male.",
+        "Different samples and self-reported spending could account for some of the difference.",
+        "The survey cannot establish cause."
       ],
       "verified": {
         "exists": "crossref",
@@ -467,7 +489,7 @@
       "claims": [
         {
           "id": "zendle-2019-adolescents-loot-boxes-1",
-          "statement": "The link between loot box spending and problem gambling among 16 to 18 year olds was of moderate to large size, stronger than previously seen in adults.",
+          "statement": "The link between loot box spending and gambling problems in this survey of 16–18-year-olds was stronger than in earlier studies of adults.",
           "question": "Are loot boxes and gambling-style games a risk?",
           "population": "Older adolescents aged 16 to 18",
           "geography": "Not stated in the abstract",
@@ -484,7 +506,7 @@
           ],
           "ben": null,
           "certainty": "limited",
-          "certaintyWhy": "One survey; cannot show cause."
+          "certaintyWhy": "The adult comparison comes from earlier studies with different participants."
         }
       ],
       "sample": {
@@ -499,7 +521,7 @@
       "publisher": "PLOS ONE",
       "published": "2018-11-21",
       "url": "https://doi.org/10.1371/journal.pone.0206767",
-      "kind": "survey",
+      "kind": "study",
       "where": "Not stated in the abstract",
       "method": "A large survey of gamers comparing spending on loot boxes and on other in-game items with problem gambling scores.",
       "topics": [
@@ -511,12 +533,13 @@
       "year": 2018,
       "design": "survey",
       "country": "Not stated in the abstract",
-      "headline": "Gamers who spent more on loot boxes had more severe gambling problems, a much stronger link than for other in-game purchases.",
+      "headline": "In this survey, self-reported spending on loot boxes was more closely linked with gambling problems than other in-game spending.",
       "authors": "Zendle D, Cairns P",
       "venue": "PLOS ONE",
       "caveats": [
         "Self-selected adult gamers.",
-        "Direction of cause unknown."
+        "Direction of cause unknown.",
+        "Nearly half the sample was aged 18–24."
       ],
       "verified": {
         "exists": "crossref",
@@ -526,7 +549,7 @@
       "claims": [
         {
           "id": "zendle-2018-loot-boxes-gamers-1",
-          "statement": "Loot box spending was linked with problem gambling severity, and much more strongly than spending on other in-game items.",
+          "statement": "In this survey, self-reported spending on loot boxes was more closely linked with gambling problems than other in-game spending.",
           "question": "Are loot boxes and gambling-style games a risk?",
           "population": "Adult gamers",
           "geography": "Not stated in the abstract",
@@ -543,7 +566,8 @@
           ],
           "ben": null,
           "certainty": "limited",
-          "certaintyWhy": "A large self-selected survey."
+          "certaintyWhy": "The gamers chose to take part and reported their own spending and gambling problems.",
+          "discrepancy": "The 2019 correction (doi:10.1371/journal.pone.0214167) removed a claim based on a preprint-only test. The abstract comparison remains supported."
         }
       ],
       "sample": {
@@ -560,25 +584,24 @@
       "url": "https://doi.org/10.1007/s10551-021-04970-6",
       "kind": "study",
       "where": "Not stated in the abstract",
-      "method": "Players described a time they met in-game purchases that felt misleading, aggressive or unfair, and the answers were sorted into types.",
+      "method": "Researchers grouped written responses from players describing purchases they felt were misleading, aggressive or unfair.",
       "topics": [
         "in-app-spending",
         "gambling-and-loot-boxes",
         "law-and-regulation"
       ],
       "ages": [
-        "14-17",
         "parents"
       ],
       "year": 2022,
-      "design": "qualitative",
+      "design": "report",
       "country": "Not stated in the abstract",
-      "headline": "Players described dozens of spending tricks in games that felt unfair, several of which may not fit consumer law.",
+      "headline": "Players described purchases they felt were unfair.",
       "authors": "Petrovskaya E, Zendle D",
       "venue": "Journal of Business Ethics",
       "caveats": [
-        "Players' perceptions.",
-        "Ages of players not given in the abstract."
+        "Researchers did not collect players’ ages.",
+        "The study did not determine whether any practice was unlawful."
       ],
       "verified": {
         "exists": "crossref",
@@ -605,11 +628,11 @@
           ],
           "ben": null,
           "certainty": "limited",
-          "certaintyWhy": "Players' own accounts."
+          "certaintyWhy": "Players described purchases they considered unfair, so the study cannot estimate how common these practices were."
         },
         {
           "id": "petrovskaya-2022-unfair-game-monetisation-2",
-          "statement": "Several reported practices seemed not to align with existing UK consumer protection rules, according to the authors.",
+          "statement": "The authors questioned how some practices fitted UK rules at the time.",
           "question": "How do games and apps get children to spend?",
           "population": "1,104 video game players describing unfair spending experiences",
           "geography": "Not stated in the abstract",
@@ -626,7 +649,7 @@
           ],
           "ben": null,
           "certainty": "limited",
-          "certaintyWhy": "The authors' legal reading."
+          "certaintyWhy": "This was the authors’ interpretation of the rules at the time."
         }
       ],
       "sample": {
@@ -642,7 +665,7 @@
       "published": "2022-06-17",
       "url": "https://doi.org/10.1001/jamanetworkopen.2022.17641",
       "kind": "study",
-      "where": "Not stated in the abstract",
+      "where": "US",
       "method": "Coded the apps that young children actually used for designs that push longer play or purchases.",
       "topics": [
         "in-app-spending",
@@ -654,13 +677,14 @@
       ],
       "year": 2022,
       "design": "cross-sectional",
-      "country": "Not stated in the abstract",
-      "headline": "Many apps used by young children use manipulative design to keep them playing or push purchases, more so for children from lower-income homes.",
+      "country": "US",
+      "headline": "Some apps used by preschool children encouraged longer play or purchases.",
       "authors": "Radesky J, Hiniker A, McLaren C, Akgun E, Schaller A, Weeks HM et al.",
       "venue": "JAMA Network Open",
       "caveats": [
-        "One sample of families, mostly with college-educated parents.",
-        "Coding of design features involves judgement."
+        "The families volunteered and the link with income was small.",
+        "The researchers counted pressure to buy and did not establish its effect on spending.",
+        "Restrictions on navigation were a separate category found in 61 of the 133 apps."
       ],
       "verified": {
         "exists": "crossref",
@@ -670,12 +694,12 @@
       "claims": [
         {
           "id": "radesky-2022-manipulative-design-apps-1",
-          "statement": "Manipulative designs such as attractive lures and navigation constraints appeared in about 45% of apps used by young children.",
+          "statement": "Of 133 apps, 60 (45.1%) used rewards or other attractions to encourage longer play.",
           "question": "How do games and apps get children to spend?",
-          "population": "Young children (mean age 4) and the apps they used",
-          "geography": "Not stated in the abstract",
+          "population": "133 apps used by 160 US children aged 3–5",
+          "geography": "US",
           "period": "Published 2022",
-          "locator": "Abstract",
+          "locator": "Results, design features and household income",
           "sourceVersion": "Version of record, JAMA Network Open, 2022-06-17",
           "checks": [
             {
@@ -686,21 +710,21 @@
             }
           ],
           "ben": null,
-          "denominator": "Apps used by 160 children of about 4 years old",
+          "denominator": "133 apps",
           "figure": {
-            "value": 45,
+            "value": 45.1,
             "unit": "%",
-            "of": "of apps had attractive lures"
+            "of": "of apps encouraged longer play with rewards or other attractions"
           }
         },
         {
           "id": "radesky-2022-manipulative-design-apps-2",
-          "statement": "Purchase pressure was more common in apps used by children from lower-income households.",
+          "statement": "Children in lower-income households encountered more pressure to buy.",
           "question": "How do games and apps get children to spend?",
-          "population": "Young children (mean age 4) and the apps they used",
-          "geography": "Not stated in the abstract",
+          "population": "133 apps used by 160 US children aged 3–5",
+          "geography": "US",
           "period": "Published 2022",
-          "locator": "Abstract",
+          "locator": "Results, design features and household income",
           "sourceVersion": "Version of record, JAMA Network Open, 2022-06-17",
           "checks": [
             {
@@ -712,12 +736,12 @@
           ],
           "ben": null,
           "certainty": "limited",
-          "certaintyWhy": "One sample of 160 children."
+          "certaintyWhy": "The researchers found a small link between lower household income and more pressure to buy in this volunteer sample."
         }
       ],
       "sample": {
-        "n": 160,
-        "unit": "young children"
+        "n": 133,
+        "unit": "apps used by 160 US children aged 3–5"
       },
       "doi": "10.1001/jamanetworkopen.2022.17641",
       "keyClaim": "radesky-2022-manipulative-design-apps-1"
@@ -730,7 +754,7 @@
       "url": "https://doi.org/10.1097/dbp.0000000000000622",
       "kind": "study",
       "where": "Not stated in the abstract",
-      "method": "Reviewed 135 apps used by young children for the types of advertising they contained.",
+      "method": "Researchers checked 39 apps from children’s play and 96 popular Google Play listings for advertising.",
       "topics": [
         "in-app-spending",
         "influencers"
@@ -742,12 +766,12 @@
       "year": 2019,
       "design": "cross-sectional",
       "country": "Not stated in the abstract",
-      "headline": "Nearly every app reviewed that is used by young children contained advertising, including in apps labelled educational.",
+      "headline": "Researchers found advertising in apps for young children, including apps labelled educational.",
       "authors": "Meyer M, Adkins V, Yuan N, Weeks HM, Chang YJ, Radesky J",
       "venue": "Journal of Developmental & Behavioral Pediatrics",
       "caveats": [
-        "An exploratory study of one sample of apps.",
-        "App stores and rules have changed since."
+        "Researchers found advertising in 129 of 135 apps. Only 39 came from children’s play and 96 were popular Google Play listings.",
+        "The review cannot tell us what children see in these apps today."
       ],
       "verified": {
         "exists": "crossref",
@@ -757,9 +781,9 @@
       "claims": [
         {
           "id": "meyer-2019-ads-in-childrens-apps-1",
-          "statement": "129 of 135 apps (95%) contained at least one type of advertising, and in-app purchases appeared in 30%.",
+          "statement": "Researchers found advertising in 129 of 135 apps reviewed for young children, including apps labelled educational.",
           "question": "How do games and apps get children to spend?",
-          "population": "Apps downloaded for or played by young children",
+          "population": "135 apps reviewed for young children",
           "geography": "Not stated in the abstract",
           "period": "Published 2019",
           "locator": "Abstract",
@@ -773,18 +797,13 @@
             }
           ],
           "ben": null,
-          "denominator": "135 apps used by young children",
-          "figure": {
-            "value": 95,
-            "unit": "%",
-            "of": "of apps had advertising"
-          }
+          "denominator": "135 apps reviewed for young children"
         },
         {
           "id": "meyer-2019-ads-in-childrens-apps-2",
-          "statement": "Advertising occurred at similar rates in apps labelled educational and in other categories.",
+          "statement": "The researchers separately recorded in-app purchases in 30% of the apps.",
           "question": "How do games and apps get children to spend?",
-          "population": "Apps downloaded for or played by young children",
+          "population": "135 apps reviewed for young children",
           "geography": "Not stated in the abstract",
           "period": "Published 2019",
           "locator": "Abstract",
@@ -799,15 +818,15 @@
           ],
           "ben": null,
           "certainty": "limited",
-          "certaintyWhy": "An exploratory study."
+          "certaintyWhy": "The findings come from a single sample of apps available at the time of the review.",
+          "denominator": "135 apps reviewed for young children"
         }
       ],
       "sample": {
         "n": 135,
         "unit": "apps"
       },
-      "doi": "10.1097/dbp.0000000000000622",
-      "keyClaim": "meyer-2019-ads-in-childrens-apps-1"
+      "doi": "10.1097/dbp.0000000000000622"
     },
     {
       "id": "chung-2023-anti-scam-board-game",
@@ -816,7 +835,7 @@
       "published": "2023-05-27",
       "url": "https://doi.org/10.1080/08946566.2023.2240005",
       "kind": "study",
-      "where": "Not stated in the abstract",
+      "where": "Hong Kong",
       "method": "Compared older adults who played an anti-scam board game first with those who played a neutral board game first.",
       "topics": [
         "older-relatives",
@@ -827,13 +846,14 @@
       ],
       "year": 2023,
       "design": "rct",
-      "country": "Not stated in the abstract",
-      "headline": "An anti-scam board game boosted older adults' confidence and awareness of scam situations for at least two weeks.",
+      "country": "Hong Kong",
+      "headline": "Older adults who played the game reported more confidence and awareness straight afterwards and at a follow-up check.",
       "authors": "Chung EKH, Yeung DYl",
       "venue": "Journal of Elder Abuse & Neglect",
       "caveats": [
         "Measured confidence and awareness, not whether people lost less money.",
-        "Small sample and short follow-up."
+        "Small sample and short follow-up.",
+        "The Investor and Financial Education Council funded the study."
       ],
       "verified": {
         "exists": "crossref",
@@ -843,10 +863,10 @@
       "claims": [
         {
           "id": "chung-2023-anti-scam-board-game-1",
-          "statement": "Participants who played the anti-scam board game reported higher self-efficacy in fraud prevention and awareness of scam situations immediately and two weeks later.",
+          "statement": "Older adults who played the game reported more confidence and awareness straight afterwards and at a check two weeks later.",
           "question": "What helps older relatives avoid scams?",
-          "population": "Older adults in a community programme",
-          "geography": "Not stated in the abstract",
+          "population": "Older adults in a Hong Kong community programme",
+          "geography": "Hong Kong",
           "period": "Two-week follow-up",
           "locator": "Abstract",
           "sourceVersion": "Version of record, Journal of Elder Abuse & Neglect, 2023-05-27",
@@ -888,12 +908,11 @@
       "year": 2022,
       "design": "systematic-review",
       "country": "International",
-      "headline": "There is no clear evidence that older people fall for online fraud more often than other adults, and why some are targeted is still unsettled.",
+      "headline": "The review found no clear evidence that older people made up a larger share of online fraud victims than other age groups.",
       "authors": "Shang Y, Wu Z, Du X, Jiang Y, Ma B, Chi M",
       "venue": "Frontiers in Psychology",
       "caveats": [
-        "No consensus yet on how cognitive decline affects risk.",
-        "Few studies had reliable data on techniques used by fraudsters."
+        "The share of victims in an age group cannot tell us an individual’s chance of experiencing fraud or how often criminals target that group."
       ],
       "verified": {
         "exists": "crossref",
@@ -903,7 +922,7 @@
       "claims": [
         {
           "id": "shang-2022-older-adults-online-fraud-review-1",
-          "statement": "The review found no evidence that older adults were more common among online fraud victims than people of other ages.",
+          "statement": "It was unclear what made some people more vulnerable.",
           "question": "What helps older relatives avoid scams?",
           "population": "Research on older adult victims of online fraud",
           "geography": "International",
@@ -932,7 +951,7 @@
       "publisher": "Current Directions in Psychological Science",
       "published": "2020-06",
       "url": "https://doi.org/10.1177/0963721420915872",
-      "kind": "charity-report",
+      "kind": "research-review",
       "where": "Not stated in the abstract",
       "method": "A short review of why older adults may be more susceptible to fake news.",
       "topics": [
@@ -980,7 +999,8 @@
           "certaintyWhy": "A narrative review by the authors."
         }
       ],
-      "doi": "10.1177/0963721420915872"
+      "doi": "10.1177/0963721420915872",
+      "lastSearch": "Not stated in the abstract"
     },
     {
       "id": "guess-2019-fake-news-sharing-age",
@@ -1001,12 +1021,12 @@
       "year": 2019,
       "design": "cross-sectional",
       "country": "United States",
-      "headline": "Sharing fake news was rare, but people over sixty-five shared far more of it than the youngest adults.",
+      "headline": "In the US election studied, older Facebook users shared more articles from sites known for false stories than the youngest adults did.",
       "authors": "Guess A, Nagler J, Tucker J",
       "venue": "Science Advances",
       "caveats": [
-        "One election.",
-        "One platform."
+        "Only people who agreed to share their Facebook data were included.",
+        "Researchers classified websites. They did not verify each article."
       ],
       "verified": {
         "exists": "crossref",
@@ -1016,7 +1036,7 @@
       "claims": [
         {
           "id": "guess-2019-fake-news-sharing-age-1",
-          "statement": "Sharing articles from fake news sites was relatively rare.",
+          "statement": "Sharing articles from these sites was relatively rare.",
           "question": "What helps older relatives avoid scams?",
           "population": "US survey respondents linked to their Facebook sharing",
           "geography": "United States",
@@ -1032,12 +1052,12 @@
             }
           ],
           "ben": null,
-          "certainty": "mixed",
-          "certaintyWhy": "Real sharing data, one election."
+          "certainty": "limited",
+          "certaintyWhy": "These sharing records cover one platform during one election."
         },
         {
           "id": "guess-2019-fake-news-sharing-age-2",
-          "statement": "Users over 65 shared nearly seven times as many fake news articles as the youngest age group, even allowing for political views.",
+          "statement": "On average, users over 65 shared nearly seven times as many articles from these sites as the youngest adults, even after allowing for political views.",
           "question": "What helps older relatives avoid scams?",
           "population": "US survey respondents linked to their Facebook sharing",
           "geography": "United States",
@@ -1053,8 +1073,8 @@
             }
           ],
           "ben": null,
-          "certainty": "mixed",
-          "certaintyWhy": "Same data."
+          "certainty": "limited",
+          "certaintyWhy": "The averages apply to a consenting subset of US Facebook users in 2016."
         }
       ],
       "doi": "10.1126/sciadv.aau4586",
@@ -1068,7 +1088,7 @@
       "url": "https://doi.org/10.1080/08946566.2019.1625842",
       "kind": "research-review",
       "where": "International",
-      "method": "Review of research on why older adults fall victim to fraud.",
+      "method": "Narrative review of research on fraud reported by older adults.",
       "topics": [
         "older-relatives",
         "scams"
@@ -1077,9 +1097,9 @@
         "parents"
       ],
       "year": 2019,
-      "design": "systematic-review",
+      "design": "report",
       "country": "International",
-      "headline": "Older adults are disproportionately targeted by fraudsters, and isolation, trust and changes in thinking make some more vulnerable.",
+      "headline": "The review discusses links between reported fraud, isolation, trust and changes in thinking.",
       "authors": "Shao J, Zhang Q, Ren Y, Li X, Lin T",
       "venue": "Journal of Elder Abuse & Neglect",
       "caveats": [
@@ -1094,7 +1114,7 @@
       "claims": [
         {
           "id": "shao-2019-older-adults-fraud-review-1",
-          "statement": "Factors linked with fraud victimisation in older adults include cognitive decline, emotional and motivational changes, being very trusting, social isolation and lack of information about fraud.",
+          "statement": "The review covers many kinds of fraud and describes associations with isolation, trust and changes in thinking.",
           "question": "What helps older relatives avoid scams?",
           "population": "Older adults in fraud research",
           "geography": "International",
@@ -1111,7 +1131,7 @@
           ],
           "ben": null,
           "certainty": "limited",
-          "certaintyWhy": "A narrative review, not a pooled analysis."
+          "certaintyWhy": "The narrative review covered many types of fraud and did not establish causes."
         },
         {
           "id": "shao-2019-older-adults-fraud-review-2",
@@ -1120,7 +1140,7 @@
           "population": "Older adults in fraud research",
           "geography": "International",
           "period": "Published 2019",
-          "locator": "Abstract",
+          "locator": "Prevalence and under-reporting of elderly fraud",
           "sourceVersion": "Version of record, Journal of Elder Abuse & Neglect, 2019-05-27",
           "checks": [
             {
@@ -1145,8 +1165,8 @@
       "published": "2017-08",
       "url": "https://doi.org/10.2105/ajph.2017.303821",
       "kind": "research-review",
-      "where": "International",
-      "method": "Pooled studies measuring how many older adults are victims of fraud and scams each year.",
+      "where": "US",
+      "method": "The review covered 1994–2016. It grouped nine US studies reporting one-year rates separately from three reporting five-year rates.",
       "topics": [
         "older-relatives",
         "scams"
@@ -1156,13 +1176,15 @@
       ],
       "year": 2017,
       "design": "meta-analysis",
-      "country": "International",
-      "headline": "Each year about one in eighteen older adults living independently falls victim to a fraud or scam, and that is probably an underestimate.",
+      "country": "US",
+      "headline": "US studies found that estimates of fraud among older people varied with how researchers asked about scams.",
       "authors": "Burnes D, Henderson CR, Sheppard C, Zhao R, Pillemer K, Lachs MS",
       "venue": "American Journal of Public Health",
       "caveats": [
-        "Studies that asked about specific scams found higher rates than single-question surveys.",
-        "Excludes people with cognitive impairment, who may be at higher risk."
+        "People with cognitive impairment were largely underrepresented.",
+        "Studies asking about specific scams found higher rates than single-question surveys.",
+        "Three further studies covered five years and were outside the one-year estimate.",
+        "Family suggestion — Agree to check unexpected money requests together before paying."
       ],
       "verified": {
         "exists": "crossref",
@@ -1172,12 +1194,12 @@
       "claims": [
         {
           "id": "burnes-2017-older-adult-fraud-prevalence-1",
-          "statement": "The pooled one-year prevalence of financial fraud and scams among older adults was 5.4%.",
+          "statement": "Across nine US studies, an estimated 5.4% of older people living in the community reported financial fraud or scams over a year (95% confidence interval 3.2–7.6%).",
           "question": "What helps older relatives avoid scams?",
-          "population": "Cognitively intact older adults living in the community",
-          "geography": "International",
-          "period": "Published 2017",
-          "locator": "Abstract",
+          "population": "Older people living in the community in the US",
+          "geography": "US",
+          "period": "1994–2016 review period, one-year reporting window",
+          "locator": "Study characteristics and Table 2",
           "sourceVersion": "Version of record, American Journal of Public Health, 2017-08",
           "checks": [
             {
@@ -1188,20 +1210,20 @@
             }
           ],
           "ben": null,
-          "denominator": "41,711 community-dwelling older adults in 12 studies",
+          "denominator": "Community-dwelling older people in the nine US studies reporting one-year rates",
           "figure": {
             "value": 5.4,
             "unit": "%",
-            "of": "of older adults each year"
+            "of": "of community-dwelling older people in the US over one year"
           },
           "certainty": "mixed",
-          "certaintyWhy": "The authors believe surveys underestimate the true figure."
+          "certaintyWhy": "Studies found different rates depending on how they asked about scams."
         }
       ],
       "lastSearch": "Not stated in the abstract",
       "sample": {
-        "n": 41711,
-        "unit": "older adults in 12 studies"
+        "n": 9,
+        "unit": "US studies reporting one-year rates"
       },
       "doi": "10.2105/ajph.2017.303821",
       "keyClaim": "burnes-2017-older-adult-fraud-prevalence-1"
@@ -1220,18 +1242,18 @@
         "deepfakes-and-misinformation"
       ],
       "ages": [
-        "parents",
-        "14-17"
+        "parents"
       ],
       "year": 2023,
       "design": "experiment",
       "country": "Not stated in the abstract",
-      "headline": "People cannot reliably spot AI-cloned voices, and being shown examples helps only a little.",
+      "headline": "In a listening test, people missed some computer-generated speech even after hearing examples.",
       "authors": "Mai KT, Bray S, Davies T, Griffin LD",
       "venue": "PLOS ONE",
       "caveats": [
-        "Voice cloning has improved since, so spotting fakes is likely harder now.",
-        "A listening test, not a real phone call under pressure."
+        "This test cannot tell us how well people spot newer tools or a real scam call.",
+        "Family suggestion — Call back on a number you already know before sending money.",
+        "Each fake imitated one speaker from a public recording set, not someone the listener knew."
       ],
       "verified": {
         "exists": "crossref",
@@ -1241,35 +1263,35 @@
       "claims": [
         {
           "id": "mai-2023-speech-deepfakes-1",
-          "statement": "Listeners correctly identified speech deepfakes only 73% of the time, with no difference between English and Mandarin.",
+          "statement": "When they heard one clip at a time, adults spotted 73% of the computer-generated clips and judged 70% of all clips correctly. When each fake was paired with the real recording, they picked it out 86% of the time.",
           "question": "How big is fraud, and what helps people avoid it?",
-          "population": "Adult listeners in English and Mandarin",
+          "population": "Adult listeners over 18 recruited through Prolific",
           "geography": "Not stated in the abstract",
           "period": "Published 2023",
-          "locator": "Abstract",
+          "locator": "Results, Tables 3 and 4 (full text in PMC)",
           "sourceVersion": "Version of record, PLOS ONE, 2023-08-02",
           "checks": [
             {
               "by": "claude",
-              "on": "2026-12-19",
-              "result": "matches",
-              "note": "Checked against the published abstract; full text not read."
+              "on": "2026-12-21",
+              "result": "corrected",
+              "note": "Checked against the full text in PMC (Results, Tables 3 and 4). 73% is the share of fakes spotted in the one-clip test; overall accuracy there was 70.35%, and 85.59% in the paired test."
             }
           ],
           "ben": null,
-          "denominator": "Deepfake clips heard by 529 listeners",
+          "denominator": "2,522 plays of computer-generated clips heard one at a time; 529 adult listeners took part in total",
           "figure": {
             "value": 73,
             "unit": "%",
-            "of": "of deepfakes spotted"
+            "of": "of computer-generated clips spotted when heard one at a time"
           },
           "certainty": "limited",
-          "certaintyWhy": "One experiment; voice cloning has improved since."
+          "certaintyWhy": "The volunteers rated recorded clips in a test, away from the pressures of a real call."
         }
       ],
       "sample": {
         "n": 529,
-        "unit": "listeners"
+        "unit": "adult listeners recruited through Prolific"
       },
       "doi": "10.1371/journal.pone.0285333",
       "keyClaim": "mai-2023-speech-deepfakes-1"
@@ -1293,7 +1315,7 @@
       "year": 2022,
       "design": "rct",
       "country": "Not stated in the abstract",
-      "headline": "Warnings on suspicious emails worked, but the common practice of on-the-spot training after a fake phishing click did not make people more resistant.",
+      "headline": "In one company, warnings helped staff spot suspicious emails.",
       "authors": "Lain D, Kostiainen K, Čapkun S",
       "venue": "2022 IEEE Symposium on Security and Privacy (SP)",
       "caveats": [
@@ -1308,9 +1330,9 @@
       "claims": [
         {
           "id": "lain-2022-phishing-long-term-1",
-          "statement": "Warnings on emails were effective, but embedded training during simulated phishing exercises did not make employees more resilient and could make them more susceptible.",
+          "statement": "The training tested after a simulated click did not make staff more resistant.",
           "question": "How big is fraud, and what helps people avoid it?",
-          "population": "More than 14,000 employees of one company",
+          "population": "14,733 employees enrolled at one company",
           "geography": "Not stated in the abstract",
           "period": "15 months",
           "locator": "Abstract",
@@ -1329,9 +1351,9 @@
         },
         {
           "id": "lain-2022-phishing-long-term-2",
-          "statement": "Employees reporting suspicious emails worked as a fast, practical way to detect new phishing campaigns.",
+          "statement": "At this company, staff reports helped identify new phishing campaigns quickly.",
           "question": "How big is fraud, and what helps people avoid it?",
-          "population": "More than 14,000 employees of one company",
+          "population": "14,733 employees enrolled at one company",
           "geography": "Not stated in the abstract",
           "period": "15 months",
           "locator": "Abstract",
@@ -1346,10 +1368,14 @@
           ],
           "ben": null,
           "certainty": "limited",
-          "certaintyWhy": "Same organisation."
+          "certaintyWhy": "The researchers tested staff reporting in a single workplace. Other employers may handle reports differently."
         }
       ],
-      "doi": "10.1109/sp46214.2022.9833766"
+      "doi": "10.1109/sp46214.2022.9833766",
+      "sample": {
+        "n": 14733,
+        "unit": "employees enrolled over 15 months"
+      }
     },
     {
       "id": "norris-2019-internet-fraud-psychology",
@@ -1369,12 +1395,13 @@
       "year": 2019,
       "design": "systematic-review",
       "country": "International",
-      "headline": "Scam messages work by targeting particular psychological weak spots, such as time pressure that pushes people to act before thinking.",
+      "headline": "Some scam messages create time pressure.",
       "authors": "Norris G, Brookes A, Dowell D",
       "venue": "Journal of Police and Criminal Psychology",
       "caveats": [
         "Only a limited number of studies identified specific psychological processes.",
-        "Studies varied widely in scope and method."
+        "Studies varied widely in scope and method.",
+        "Family suggestion — Pause and contact the organisation using details you find separately."
       ],
       "verified": {
         "exists": "crossref",
@@ -1384,7 +1411,7 @@
       "claims": [
         {
           "id": "norris-2019-internet-fraud-psychology-1",
-          "statement": "The most successful fraud messages link the message to human factors, for example time-limited communications designed to trigger quick rather than careful thinking.",
+          "statement": "Researchers think this may leave people less time to check, but few studies tested why it works.",
           "question": "How big is fraud, and what helps people avoid it?",
           "population": "Research on the psychology of online fraud victims",
           "geography": "International",
@@ -1417,8 +1444,8 @@
       "publisher": "Journal of Financial Crime",
       "published": "2019-01-07",
       "url": "https://doi.org/10.1108/JFC-10-2017-0095",
-      "kind": "survey",
-      "where": "Not stated in the abstract",
+      "kind": "study",
+      "where": "UK",
       "method": "Large survey testing whether personality, background and online habits predict falling for online fraud.",
       "topics": [
         "scams",
@@ -1429,13 +1456,13 @@
       ],
       "year": 2019,
       "design": "survey",
-      "country": "Not stated in the abstract",
-      "headline": "People who fell for online fraud were more likely to be older, more impulsive, and to do more of the online activities that expose people to scams.",
+      "country": "UK",
+      "headline": "In a UK online panel, people who reported experiencing online fraud tended to be older and scored higher on some measures of impulsiveness.",
       "authors": "Whitty MT",
       "venue": "Journal of Financial Crime",
       "caveats": [
-        "Self-reported victimisation.",
-        "Adults only."
+        "The survey relied on volunteers in a paid panel. It cannot identify who will be targeted.",
+        "Participants reported their own experiences of fraud."
       ],
       "verified": {
         "exists": "crossref",
@@ -1445,10 +1472,10 @@
       "claims": [
         {
           "id": "whitty-2019-cyber-fraud-susceptibility-1",
-          "statement": "Victims of online fraud were more likely to be older, to score high on urgency and sensation seeking, and to take part more often in risky online routines.",
+          "statement": "In a UK online panel, people who reported experiencing online fraud tended to be older and scored higher on some measures of impulsiveness.",
           "question": "How big is fraud, and what helps people avoid it?",
-          "population": "Adults in a large online survey",
-          "geography": "Not stated in the abstract",
+          "population": "Adults volunteering in a paid UK online panel",
+          "geography": "UK",
           "period": "Published 2019",
           "locator": "Abstract",
           "sourceVersion": "Version of record, Journal of Financial Crime, 2019-01-07",
@@ -1478,7 +1505,7 @@
       "published": "2014-03-15",
       "url": "https://doi.org/10.1080/08946566.2013.821809",
       "kind": "study",
-      "where": "Not stated in the abstract",
+      "where": "US",
       "method": "Linked a short self-report measure of scam susceptibility with age, thinking skills, wellbeing, support and literacy.",
       "topics": [
         "scams",
@@ -1489,13 +1516,13 @@
       ],
       "year": 2014,
       "design": "cross-sectional",
-      "country": "Not stated in the abstract",
-      "headline": "Older adults with weaker thinking skills, lower wellbeing and lower literacy were more open to scams.",
+      "country": "US",
+      "headline": "In a US study, older people with lower scores on thinking, wellbeing or literacy measures also scored higher on a questionnaire about susceptibility to scams.",
       "authors": "James BD, Boyle PA, Bennett DA",
       "venue": "Journal of Elder Abuse & Neglect",
       "caveats": [
-        "Self-reported susceptibility, not actual losses.",
-        "Cannot show cause."
+        "The study excluded people with dementia.",
+        "The survey did not track losses and cannot show cause."
       ],
       "verified": {
         "exists": "crossref",
@@ -1505,10 +1532,10 @@
       "claims": [
         {
           "id": "james-2014-older-adults-scam-susceptibility-1",
-          "statement": "Older age and lower cognitive function, psychological wellbeing and literacy were markers of greater susceptibility to scams.",
+          "statement": "In a US study, older people with lower scores on thinking, wellbeing or literacy measures also scored higher on a questionnaire about susceptibility to scams.",
           "question": "How big is fraud, and what helps people avoid it?",
           "population": "639 older adults without dementia living in the community",
-          "geography": "Not stated in the abstract",
+          "geography": "US",
           "period": "Published 2014",
           "locator": "Abstract",
           "sourceVersion": "Version of record, Journal of Elder Abuse & Neglect, 2014-03-15",

@@ -114,8 +114,8 @@ export async function handleSync(db: SupabaseClient, user: string, request: Sync
   switch (request.action) {
     case "create":
       if (!canStart) return { status: 402, body: { error: "membership_required" } };
-      return ok(await rpc(db, "kwsync_create", { p_user: user, p_household: request.household, p_device: request.device, p_public_key: request.publicKey, p_wrapped: request.wrapped,
-        p_iv: request.iv, p_ciphertext: request.ct, p_recovery: request.recovery, p_recovery_check: request.recoveryCheck }));
+      return ok({ ...await rpc(db, "kwsync_create", { p_user: user, p_household: request.household, p_device: request.device, p_public_key: request.publicKey, p_wrapped: request.wrapped,
+        p_iv: request.iv, p_ciphertext: request.ct, p_recovery: request.recovery, p_recovery_check: request.recoveryCheck }) as object, ok: true });
     case "state":
       return ok(await rpc(db, "kwsync_state", { p_user: user, p_device: request.device }));
     case "recovery":
@@ -130,11 +130,12 @@ export async function handleSync(db: SupabaseClient, user: string, request: Sync
     case "invite": {
       const token = newInviteToken();
       const result = await rpc(db, "kwsync_invite", { p_user: user, p_device: request.device, p_token_hash: tokenHash(token) }) as Record<string, unknown>;
-      return ok({ ...result, token });
+      return ok({ ...result, token, ok: true });
     }
     case "cancel-invites":
       await rpc(db, "kwsync_cancel_invites", { p_user: user, p_device: request.device });
-      return ok({});
+      // Every write says ok, so the browser can tell a real answer from a reply that only looks like one.
+      return ok({ ok: true });
     case "join":
       return ok(await rpc(db, "kwsync_join", { p_user: user, p_token_hash: tokenHash(request.token), p_public_key: request.publicKey }));
     case "approve":
@@ -142,7 +143,7 @@ export async function handleSync(db: SupabaseClient, user: string, request: Sync
         p_wrapped: request.wrapped, p_base_version: request.base, p_iv: request.iv, p_ciphertext: request.ct }));
     case "decline":
       await rpc(db, "kwsync_decline", { p_user: user, p_device: request.device, p_target: request.target });
-      return ok({});
+      return ok({ ok: true });
     case "rotate":
       return ok(await rpc(db, "kwsync_rotate", { p_user: user, p_device: request.device, p_remove: request.remove, p_epoch: request.epoch,
         p_base_version: request.base, p_iv: request.iv, p_ciphertext: request.ct, p_wraps: request.wraps, p_recovery: request.recovery, p_link: request.link, p_remove_adults: request.removeAdults }));
@@ -151,7 +152,7 @@ export async function handleSync(db: SupabaseClient, user: string, request: Sync
       // being listed and raises unless none of this adult's browsers remain, so success is never claimed early.
       if (request.everywhere) await rpc(db, "kws_leave_households", { adult: user });
       else await rpc(db, "kwsync_leave", { p_user: user, p_device: request.device, p_everywhere: false });
-      return ok({});
+      return ok({ ok: true });
   }
 }
 

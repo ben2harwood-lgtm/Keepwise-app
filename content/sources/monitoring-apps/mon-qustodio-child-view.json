@@ -1,0 +1,28 @@
+{
+  "id": "mon-qustodio-child-view",
+  "version": 1,
+  "status": "draft",
+  "url": "https://help.qustodio.com/hc/en-us/articles/27037395098642-What-can-my-child-see-and-do-with-Qustodio",
+  "supportingSection": "What the child sees in the Kids app and when something is blocked.",
+  "claims": [
+    "monitoring-apps"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "281723fea854c882e97f8048992f8adcf1fe6c2557da3ea865d012bb8bcf8e19",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

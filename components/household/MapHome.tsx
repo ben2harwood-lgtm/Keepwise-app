@@ -7,6 +7,7 @@ import {
 } from "../../lib/household/catalogue";
 import { approved } from "../../lib/household/copy";
 import { allActions, bandsToConfirm, buildPlan, checkInState, nextReview, type PlannedAction } from "../../lib/household/plan";
+import { TIMES_STEP, orderedWeek, stepId, timesFirst, todaySteps } from "../../lib/household/today";
 import {
   addDays, addPerson, confirmBand, nextPersonId, owners, removePerson, setHomes, setLater, setOwner, toggleIn,
   undoDone, updatePerson, type HouseholdMap, type Link, type Person,
@@ -24,16 +25,19 @@ import { twoHomeChildren } from "../../lib/household/carer";
 import { usePageFlags, useViewer } from "./viewer";
 import { Chips, formatDay } from "./parts";
 import { HouseholdRecord, WhoDoesWhat } from "./WhoDoesWhat";
+import { Fold, revealFolds, useSolo } from "./Fold";
 import styles from "./household.module.css";
 
 type Save = (next: HouseholdMap | null) => boolean;
+/** The step link already opened on this page (a sharing check can remount the map; it must not jump again). */
+let openedHash: string | null = null;
 type Apply = (next: HouseholdMap) => unknown;
 
 export function MapHome({ map, today, justMade, save, clear, onOpen, sheet = [] }: { onOpen?: (child: Person) => void; map: HouseholdMap; today: string; justMade: boolean; save: Save; clear: () => void | Promise<void>;
   /** Saved answers from the caregiver and two-home sheet, as question and answer (lib/household/carer.ts sheetLines). */
   sheet?: [string, string][] }) {
   const { viewer, label, phrase, me } = useViewer(map);
-  const { shared, pausedHere, unknownHere, clearedHere, childCard } = usePageFlags();
+  const { syncOn, shared, pausedHere, unknownHere, clearedHere, childCard } = usePageFlags();
   // Clearing here also stops sharing (or leaves the household) on this browser.
   const enrolled = shared || pausedHere || clearedHere;
   const plan = buildPlan(map, today, allActions(map, viewer));
@@ -44,9 +48,13 @@ export function MapHome({ map, today, justMade, save, clear, onOpen, sheet = [] 
   const [relative, setRelative] = useState<Person["id"] | null>(null);
   // The carer brief and the shared rules for both homes. The Today dashboard opens the brief with #carer-brief.
   const [brief, setBrief] = useState<"carer" | "homes" | null>(null);
-  const homes = approved("w3-homes");
+  // Separate switches: the carer brief can open before the shared rules for a child who lives in two homes.
+  const carer = approved("w3-carer");
+  const homes = approved("w3-two-homes");
+  // The relative's view holds emergency and fraud advice: it opens only once Ben has approved every line of it.
+  const relativeOpen = approved("relative");
   useEffect(() => {
-    if (homes && window.location.hash === "#carer-brief" && map.people.some((p) => p.role === "child")) setBrief("carer");
+    if (carer && window.location.hash === "#carer-brief" && map.people.some((p) => p.role === "child")) setBrief("carer");
     // Only on arrival: a later change of map never reopens it.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -63,8 +71,32 @@ export function MapHome({ map, today, justMade, save, clear, onOpen, sheet = [] 
 
   const devices = map.people.reduce((n, p) => n + p.devices.length, 0);
   const ai = map.people.reduce((n, p) => n + p.ai.length, 0);
-  const first = plan.thisWeek.find((a) => a.answer) ?? plan.thisWeek[0];
-  const showFirst = justMade && first && !firstDone;
+  // The same first step as Today's "This week" (lib/household/today.ts): agreeing tonight's phone time in a home with
+  // children and no time agreed yet, otherwise the leading plan step.
+  const step = todaySteps(map, plan, today, approved("times") && approved("times-step"))[0];
+  const first = step?.kind === "action" ? step.action : undefined;
+  const timesNow = step?.kind === "times";
+  const [startedWithTimes] = useState(() => timesFirst(map, today, approved("times") && approved("times-step")));
+  if (justMade && startedWithTimes && !timesNow && !firstDone) setFirstDone(true);
+  const showFirst = justMade && !!step && !firstDone;
+  const week = orderedWeek(plan);
+  // The folded sections (accounts, the record) wait for Ben (group household-page); closed, they show as before.
+  const folded = approved("household-page");
+  const accounts = <ul className={styles.list}>{map.people.map((person) => <li key={person.id}>
+    <span>{label(person)}: {ACCOUNTS[person.account]}</span>
+    <span className={styles.muted}>{person.account === "none" ? "" : recoveryWords(map, person.recovery, label)}</span>
+  </li>)}</ul>;
+  // A link from Today's "This week" opens that step: scroll to it and focus its heading, once per arrival.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (!id.startsWith("step-") || openedHash === window.location.href) return;
+    openedHash = window.location.href;
+    const target = document.getElementById(id) ?? document.getElementById("this-week");
+    requestAnimationFrame(() => {
+      target?.focus({ preventScroll: true });
+      target?.scrollIntoView({ block: "start" });
+    });
+  }, []);
   const openFor = (id: Person["id"]) => plan.actions.filter((a) => a.people.includes(id) && a.status !== "done" && a.status !== "later").length;
   // The first action counts as finished only once it is done or answered, never for a deferral or a change of owner.
   const finished = (next: HouseholdMap, key: string) => { const after = buildPlan(next, today, allActions(next, viewer)).actions.find((a) => a.key === key); return !after || after.status === "done"; };
@@ -78,10 +110,13 @@ export function MapHome({ map, today, justMade, save, clear, onOpen, sheet = [] 
     setBrief(null);
     requestAnimationFrame(() => document.getElementById(id)?.focus());
   };
-  if (homes && brief === "carer" && children.length > 0) return <CarerBrief map={map} today={today} onClose={closeBrief("open-carer-brief")} />;
-  if (homes && brief === "homes" && twoHomes.length > 0) return <SharedRules map={map} sheet={sheet} onClose={closeBrief("open-shared-rules")} />;
+  const briefOpen = (carer && brief === "carer" && children.length > 0) || (homes && brief === "homes" && twoHomes.length > 0);
   const showing = relative && olderPeople.find((p) => p.id === relative);
-  if (showing) return <RelativeView map={map} person={showing} today={today} save={save}
+  // The brief, the shared rules and the large-type view stand alone: the rest of the page hides on screen and paper.
+  useSolo(!!briefOpen || !!(showing && relativeOpen));
+  if (carer && brief === "carer" && children.length > 0) return <CarerBrief map={map} today={today} onClose={closeBrief("open-carer-brief")} />;
+  if (homes && brief === "homes" && twoHomes.length > 0) return <SharedRules map={map} sheet={sheet} onClose={closeBrief("open-shared-rules")} />;
+  if (showing && relativeOpen) return <RelativeView map={map} person={showing} today={today} save={save}
     practice={plan.actions.find(a => a.key === `practised:${showing.id}`)!} onClose={() => {
     setRelative(null);
     requestAnimationFrame(() => document.getElementById("relative-views")?.scrollIntoView());
@@ -101,16 +136,29 @@ export function MapHome({ map, today, justMade, save, clear, onOpen, sheet = [] 
         : shared
         ? <>Set up to share with the adults in your household. Changes here are sent end-to-end encrypted, so KeepWise can’t read them, while this browser is still in the household (the Sharing page shows the last check). <NextLink href="/library/household/sharing">Sharing</NextLink></>
         : pausedHere
-          ? <>Household sharing is paused, so nothing is sent now. This browser is still in a shared household: if sharing comes back on, changes you make here will be sent to the other adults. To stop that, use “Leave shared households” on <NextLink href="/account">your account page</NextLink>.</>
+          ? <>Household sharing isn’t on right now, so nothing is sent. This browser still holds sharing keys: if sharing comes back on, changes you make here may be sent to the other adults. To stop that, use <NextLink href="/library/household/sharing">the Sharing page</NextLink>.</>
           : unknownHere
             ? <>We can’t confirm yet whether this browser shares the household plan, so changes here may be sent to the other adults. <NextLink href="/library/household/sharing">Sharing</NextLink></>
-            : "Kept in this browser only. Nothing on this page is sent to KeepWise."}</p>
+            : "Kept in this browser only. Your household plan isn’t sent to KeepWise."}</p>
     </section>
 
     {showFirst && <section className={styles.glass} aria-labelledby="first-action">
       <h2 id="first-action" className={styles.h2}>Do one thing now</h2>
-      <p className={styles.muted}>It takes about {first.minutes} {first.minutes === 1 ? "minute" : "minutes"}. Everything else waits in your plan.</p>
-      <ActionCard map={map} action={first} today={today} save={(next) => act(first, next)} />
+      {first ? <>
+        <p className={styles.muted}>It takes about {first.minutes} {first.minutes === 1 ? "minute" : "minutes"}. Everything else waits in your plan.</p>
+        <ActionCard map={map} action={first} today={today} save={(next) => act(first, next)} />
+      </> : <>
+        <p className={styles.muted}>It takes about {TIMES_STEP.minutes} minutes. Everything else waits in your plan.</p>
+        <p style={{ margin: 0 }}><a href={TIMES_STEP.href} onClick={(e) => {
+          const target = document.getElementById("routines");
+          if (!target) return;
+          e.preventDefault();
+          // The hash doesn't change, so the Routines fold (when the page is folded) must be opened here.
+          revealFolds(target);
+          target.focus({ preventScroll: true });
+          target.scrollIntoView({ block: "start" });
+        }}>{TIMES_STEP.title}</a></p>
+      </>}
     </section>}
     {justMade && firstDone && <p className={styles.celebrate} role="status">Done. That’s the first thing in your household plan, finished today.</p>}
 
@@ -123,7 +171,7 @@ export function MapHome({ map, today, justMade, save, clear, onOpen, sheet = [] 
             ? <>Nothing to do today. Your next step returns on {formatDay(review.next)} · {review.deferred} set aside</>
             : <>{review.deferred} · {formatDay(review.next)}</>}</p>
           : <p>Nothing is due this week. {plan.comingUp[0] ? `Next look: ${plan.comingUp[0].title}, on ${formatDay(plan.comingUp[0].reviewOn!)}.` : ""}</p>
-        : <ol className={styles.week}>{plan.thisWeek.filter((a) => !(showFirst && a.key === first.key)).map((action) => <li key={action.key}>
+        : <ol className={styles.week}>{week.filter((a) => !(showFirst && a.key === first?.key)).map((action) => <li key={action.key}>
           <ActionCard map={map} action={action} today={today} save={(next) => act(action, next)} />
         </li>)}</ol>}
     </section>
@@ -173,14 +221,14 @@ export function MapHome({ map, today, justMade, save, clear, onOpen, sheet = [] 
       </div>
     </section>
 
-    <section className={styles.glass} aria-labelledby="unlocks">
+    {folded ? <Fold id="accounts" headingId="unlocks" title="Which account unlocks which" hint="Who can get each person back into their main account.">
+      <p className={styles.muted} style={{ margin: 0 }}>Each person’s main account opens their email, photos and backups. This is who can get them back in.</p>
+      {accounts}
+    </Fold> : <section className={styles.glass} aria-labelledby="unlocks">
       <h2 id="unlocks" className={styles.h2}>Which account unlocks which</h2>
       <p className={styles.muted}>Each person’s main account opens their email, photos and backups. This is who can get them back in.</p>
-      <ul className={styles.list}>{map.people.map((person) => <li key={person.id}>
-        <span>{label(person)}: {ACCOUNTS[person.account]}</span>
-        <span className={styles.muted}>{person.account === "none" ? "" : recoveryWords(map, person.recovery, label)}</span>
-      </li>)}</ul>
-    </section>
+      {accounts}
+    </section>}
 
     {approved("child") && childCard && children.length > 0 && <section className={`${styles.glass} ${styles.noPrint}`} aria-labelledby="child-cards">
       <h2 tabIndex={-1} id="child-cards" className={styles.h2}>Your child’s card</h2>
@@ -189,23 +237,24 @@ export function MapHome({ map, today, justMade, save, clear, onOpen, sheet = [] 
         id={"open-" + p.id} onClick={() => onOpen?.(p)}>Open the card for {phrase(p)}</button>)}</div>
     </section>}
 
-    {olderPeople.length > 0 && <section className={`${styles.glass} ${styles.noPrint}`} aria-labelledby="relative-views">
+    {olderPeople.length > 0 && !relativeOpen && <p className={styles.noPrint}><a href="/emergency">Free official help and emergency routes</a></p>}
+    {olderPeople.length > 0 && relativeOpen && <section className={`${styles.glass} ${styles.noPrint}`} aria-labelledby="relative-views">
       <h2 id="relative-views" className={styles.h2}>Large-type view</h2>
       <p className={styles.muted}>A simple page for an older relative: what to do if something feels wrong, and who they check with. Show it on their tablet or print it for the fridge.</p>
       <div className={styles.row}>{olderPeople.map((p) => <button key={p.id} type="button" className={`button button-secondary ${styles.button}`}
         onClick={() => { setRelative(p.id); window.scrollTo(0, 0); }}>{me(p) ? "Open your large-type view" : `Open the view for ${phrase(p)}`}</button>)}</div>
     </section>}
 
-    {homes && children.length > 0 && <section className={`${styles.glass} ${styles.noPrint}`} aria-labelledby="carers-and-homes">
+    {carer && children.length > 0 && <section className={`${styles.glass} ${styles.noPrint}`} aria-labelledby="carers-and-homes">
       <h2 id="carers-and-homes" className={styles.h2}>Carers and other homes</h2>
       <p className={styles.muted}>Print a one-page brief for a babysitter, grandparent or carer, made from the choices on your map.</p>
       <div className={styles.row}>
         <button type="button" id="open-carer-brief" className={`button button-primary ${styles.button}`}
           onClick={() => { setBrief("carer"); window.scrollTo(0, 0); }}>Open the carer brief</button>
-        {twoHomes.length > 0 && <button type="button" id="open-shared-rules" className={`button button-secondary ${styles.button}`}
+        {homes && twoHomes.length > 0 && <button type="button" id="open-shared-rules" className={`button button-secondary ${styles.button}`}
           onClick={() => { setBrief("homes"); window.scrollTo(0, 0); }}>Open the shared rules for both homes</button>}
       </div>
-      {twoHomes.length === 0 && <p className={styles.small}>If a child also spends time in another home, choose that when you edit them on the map. The shared rules for both homes then open from here.</p>}
+      {homes && twoHomes.length === 0 && <p className={styles.small}>If a child also spends time in another home, choose that when you edit them on the map. The shared rules for both homes then open from here.</p>}
     </section>}
 
     <section aria-labelledby="whole-plan">
@@ -215,22 +264,22 @@ export function MapHome({ map, today, justMade, save, clear, onOpen, sheet = [] 
       <PlanList title="Done" map={map} today={today} save={save} items={plan.actions.filter((a) => a.status === "done")} />
     </section>
 
-    <HouseholdRecord map={map} plan={plan} />
+    <HouseholdRecord map={map} plan={plan} folded={folded} />
 
     <section className={styles.noPrint} aria-labelledby="clear-map">
       <h2 id="clear-map" className={styles.h3}>Start again</h2>
       {!clearing ? <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => setClearing(true)}>Clear the map from this browser</button>
         : <div className={styles.row}>
           {enrolled ? <div>
-            <p style={{ marginTop: 0 }}>{pausedHere ? "Sharing is paused, but this browser is still in a shared household, so clearing it here also takes this browser out:" : "This browser shares the plan, so clearing it here also stops sharing on this browser:"}</p>
+            <p style={{ marginTop: 0 }}>{pausedHere ? "Sharing isn’t on right now, but this browser still holds sharing keys, so clearing the map here also tries to stop sharing on this browser:" : "This browser shares the plan, so clearing the map here also tries to stop sharing on this browser:"}</p>
             <ul className={styles.steps}>
-              <li>Its keys are deleted first, so it can’t read or send anything new.</li>
-              <li>No one is emailed, but the other adults will see this browser leave the household list the next time their screen checks, which can be straight away.</li>
-              <li>The map, its done marks and programme progress are removed from this browser only. The shared plan, its history and other adults’ copies stay.</li>
+              <li>This browser tries to delete its sharing keys first. Without them it can’t read or send anything new. A message afterwards says whether that worked.</li>
+              <li>{syncOn ? "No one is emailed. If our server takes this browser off the household list, the other adults will see it go the next time their screen checks." : "No one is emailed. Sharing isn’t on right now, so the other adults can’t see the household list until it comes back on."}</li>
+              <li>If the keys are deleted, this browser then tries to remove the map, its done marks and programme progress. Other adults’ copies stay.</li>
             </ul>
           </div>
             : <span>This removes the map, its done marks and programme progress from this browser. Download your household first if you want a copy.</span>}
-          <button type="button" className={`button button-primary ${styles.button}`} onClick={() => { setClearing(false); void clear(); }}>{pausedHere ? "Leave the household here and clear the map" : enrolled ? "Stop sharing here and clear the map" : "Clear the map"}</button>
+          <button type="button" className={`button button-primary ${styles.button}`} onClick={() => { setClearing(false); void clear(); }}>{enrolled ? "Stop sharing here and clear the map" : "Clear the map"}</button>
           <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => setClearing(false)}>Keep it</button>
         </div>}
     </section>
@@ -305,7 +354,7 @@ function ActionCard({ map, action, today, save }: ActionProps) {
   const person = action.answer && map.people.find((p) => p.id === action.answer!.person);
   return <article className={styles.task}>
     <div className={styles.taskHead}>
-      <h3 className={styles.h3}>{action.title}</h3>
+      <h3 className={styles.h3} id={stepId(action.key)} tabIndex={-1}>{action.title}</h3>
       <span className={styles.small}>
         {action.status === "recheck" && <span className={`${styles.tag} ${styles.tagDue}`}>Time to look again</span>}
         {action.correction ? <span className={`${styles.tag} ${styles.tagDue}`}>{withdrawn(action) ? "Guide withdrawn" : "Guide corrected"}</span>
@@ -405,7 +454,7 @@ function PersonCard({ map, person, open, editing, onEdit, save, today, onConfirm
       <p className={styles.line}>Main account: {ACCOUNTS[person.account]}</p>
       {person.account !== "none" && <p className={styles.line}>{recoveryWords(map, person.recovery, viewing.label)}</p>}
       <p className={styles.line}>Checks with: {checks}</p>
-      {approved("w3-homes") && person.homes === "two" && <p className={styles.line}>{HOMES.two}</p>}
+      {approved("w3-two-homes") && person.homes === "two" && <p className={styles.line}>{HOMES.two}</p>}
       <PhoneChange map={map} person={person} today={today} save={save} />
       {bandDue && <div className={styles.row}>
         <span className={`${styles.tag} ${styles.tagDue}`}>Still age {AGE_BAND_LABELS[person.ageBand!]}?</span>
@@ -417,7 +466,7 @@ function PersonCard({ map, person, open, editing, onEdit, save, today, onConfirm
         <select className={styles.select} value={person.ageBand} onChange={(e) => set({ ageBand: e.target.value as AgeBand, bandOn: today })}>
           {AGE_BANDS.map((b) => <option key={b} value={b}>{AGE_BAND_LABELS[b]}</option>)}
         </select></label>}
-      {person.role === "child" && approved("w3-homes") && <label className={styles.field}>Homes
+      {person.role === "child" && approved("w3-two-homes") && <label className={styles.field}>Homes
         <select className={styles.select} value={person.homes ?? "one"} onChange={(e) => save(setHomes(map, person.id, e.target.value as Homes))}>
           {keys(HOMES).map((h) => <option key={h} value={h}>{HOMES[h]}</option>)}
         </select></label>}

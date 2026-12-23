@@ -129,6 +129,11 @@
     font-size: 9pt;
   }
 
+  /* With the bullying card on, the page runs to a third sheet. The self-harm help is never split across two. */
+  .sheet .whole {
+    break-inside: avoid;
+  }
+
   .sources p {
     margin: 6pt 0 0;
     font: 9pt/1.2 Arial, sans-serif;

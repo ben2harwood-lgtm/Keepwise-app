@@ -108,7 +108,7 @@
   "nodes": [
     {
       "id": "start",
-      "prompt": "Recall first: what happens if two recovery routes both need the same phone? In a fictional household, replacing the primary phone requires a code sent to the recovery email. Opening that email requires approval on the same primary phone. The phone is now unavailable. What do you try on the drawing?",
+      "prompt": "Recall first: what happens if two recovery routes both need the same phone? In a fictional household, replacing the primary phone requires a code sent to the recovery email. Opening that email requires approval on the same primary phone. The phone is now unavailable. Sketch the two routes on paper, or picture them. What do you try on your drawing?",
       "choices": [
         {
           "id": "repeat",

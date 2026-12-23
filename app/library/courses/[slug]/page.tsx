@@ -1,7 +1,7 @@
 import React from "react";
 import { notFound } from "next/navigation";
 import { requireLibraryAccess } from "../../../../lib/guard";
-import { getCourse, getMemberSchema } from "../../../../lib/member/content";
+import { getCourse, getMemberSchema, toolHref } from "../../../../lib/member/content";
 import { MemberFrame } from "../../../../lib/member/ui";
 import { MemberCourse } from "../../../../components/MemberCourse";
 export const metadata = { title: "Course" };
@@ -10,5 +10,5 @@ export default async function CoursePage(props: { params: Promise<{ slug: string
   await requireLibraryAccess();
   const course = getCourse(params.slug);
   if (!course) notFound();
-  return <MemberFrame title={course.title}><MemberCourse course={course} schema={getMemberSchema()} /></MemberFrame>;
+  return <MemberFrame title={course.title}><MemberCourse course={course} schema={getMemberSchema()} toolHref={toolHref(course.toolId)} /></MemberFrame>;
 }

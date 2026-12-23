@@ -83,6 +83,7 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 | `claude/kw-redteam-infra` (PR 330) | Team 1 Gate and release | Codex (repair) | 2 | Bound per-IP request history, test recovery after rejected retries and exempt the signed email delivery webhook |
 | `astra/kw-app-a3` | Team 13 Store apps | Codex | 2 | Device authentication for the dashboard, household plan and callback card. Independent review and device checks pending. |
 | `astra/kw-research-fix-ai` (PR 358) | Research library | Codex | 2 | Final AI research fixes. Separate family suggestions from findings and keep the Guess relative increase unscaled. Pending Ben. |
+| `astra/kw-research-fix-other` (PR 361) | Research library | Codex | 2 | Restore the Dutch study’s teacher-connectedness finding on the phones in schools card. Claims pending Ben. |
 | `claude/kw-appcards` (PR 313) | KW-APPCARDS | Codex (repair) | 2 | Keep policy numbers in source comparisons and prevent dry confirmations from writing state |
 | `astra/kw-app-a1` | Team 13 Store apps | Codex | 1 | A1 bundled glass shell, local fonts and offline visual checks. Checker and charging stay closed. |
 | `claude/edu-l3-privacy-ai-q7m3` (PR 337) | Team 11 Programmes and academy | Codex | 1 | Correct Mia’s photo retake and saved location feedback for ages 13–14. Wording pending Ben. |
@@ -99,6 +100,7 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 | `astra/kw-golive-checklist` | S2 Hosting and release | Codex | 1 | [Draft go-live checklist for Ben](launch/GO-LIVE-CHECKLIST-DRAFT.md) covering decisions and evidence by feature. No switches changed. |
 | `astra/kw-dark-routes-guard` | Gate and release | Codex | 1 | Check search, navigation and public links against release switches and capability manifests in R0 and R1 |
 | `claude/lessons-scams-money-l1x9` (PR 333) | Team 11 Programmes and academy | Codex | 1 | Round 1 covers full web addresses in link and QR activities. Round 2 requires a call to a known number for the group trip payment. Wording pending Ben |
+| `claude/course-cross-cutting-s0x` (PR 334) | Team 8 Content | Codex | 2 | Round 1 repair. Start Together at the recap and give adults the contact scenes in all ten scripts. Separate review and Ben’s wording sign-off pending. |
 | `astra/kw-store-h1h3` | Team 13 Store apps | Codex | 2 | Foreground iPad share replacement and Android provider timeouts and saturation. Checker stays off. Device checks pending |
 | `astra/kw-store-m1d` | Team 13 Store apps / Team 6 Free tools | Codex | 2 | PR 297 S8 follow-up checks that each offline call link dials its one displayed number. No wording changes |
 | `astra/kw-store-m1b` (PR 295) | Team 13 Store apps | Codex | 2 | Keep checker entry points out of OFF packages alongside signing and privacy checks |

@@ -13,7 +13,7 @@ export async function localBillingRequest(action: "status" | "pay" | "refund" | 
   const origin = localBillingUrl();
   if (!origin) throw new Error("local_billing_unavailable");
   const response = await fetch(`${origin}/local-billing/${action}`, {
-    method: "POST", redirect: "error", cache: "no-store", signal: AbortSignal.timeout(10000),
+    method: "POST", redirect: "manual", cache: "no-store", signal: AbortSignal.timeout(10000),
     headers: { "Content-Type": "application/json", apikey: "local-stack-service-role-key" },
     body: JSON.stringify({ userId, intentId }),
   });

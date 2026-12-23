@@ -11,6 +11,7 @@ import { Analytics } from "@/components/Analytics";
 import { PreviewBanner } from "@/components/PreviewBanner";
 import { SkipLink } from "@/components/SkipLink";
 import { OfflineReading } from "@/components/OfflineReading";
+import FileSupport from "@/components/FileSupport";
 import { appOfflineEnabled } from "@/lib/pwa/app-offline";
 import { APP_OFFLINE_PAGES, manifestPath, pwaEnabled } from "@/lib/pwa/config";
 
@@ -53,6 +54,7 @@ export default function RootLayout({
         {children}
         <StoreTabs planAvailable={!!servedPath("/library")} />
         <Analytics />
+        <FileSupport />
         {/* Always present, so a build with either flag off retires an earlier worker (KW161, A4). */}
         <OfflineReading web={pwaEnabled()} app={appOffline()} />
       </body>

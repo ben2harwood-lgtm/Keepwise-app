@@ -111,7 +111,7 @@ describe("browser download", () => {
 
   it("downloads calendar bytes and releases the temporary anchor and object URL", async () => {
     const { link, createElement, append, createObjectURL, revokeObjectURL, fetch, setItem } = setupDownload();
-    downloadCalendarReminder(event.date, "recheck");
+    await expect(downloadCalendarReminder(event.date, "recheck")).resolves.toBe("started");
     expect(createElement).toHaveBeenCalledWith("a");
     expect(link).toMatchObject({ href: "blob:synthetic-calendar", download: "household-reminder.ics" });
     expect(append).toHaveBeenCalledWith(link);
@@ -119,7 +119,7 @@ describe("browser download", () => {
     expect(link.remove).toHaveBeenCalledOnce();
     const [blob] = createObjectURL.mock.calls[0];
     if (!(blob instanceof Blob)) throw new Error("Expected a calendar Blob");
-    expect(blob.type).toBe("text/calendar;charset=utf-8");
+    expect(blob.type).toBe("text/calendar");
     expect(await blob.text()).toBe(createCalendarReminder({ ...event, kind: "recheck" }));
     expect(fetch).not.toHaveBeenCalled();
     expect(setItem).not.toHaveBeenCalled();
@@ -128,14 +128,15 @@ describe("browser download", () => {
     expect(revokeObjectURL).toHaveBeenCalledWith("blob:synthetic-calendar");
   });
 
-  it("creates no browser download for invalid days and cleans up after a failed click", () => {
+  it("creates no browser download for invalid days and cleans up after a failed click", async () => {
     const { link, createElement, createObjectURL, revokeObjectURL } = setupDownload();
     expect(() => downloadCalendarReminder("2027-02-29")).toThrow();
     expect(createElement).not.toHaveBeenCalled();
     expect(createObjectURL).not.toHaveBeenCalled();
 
     link.click.mockImplementationOnce(() => { throw new Error("Download unavailable"); });
-    expect(() => downloadCalendarReminder(event.date)).toThrow("Download unavailable");
+    // A failed click is reported, never shown as prepared (lib/files/output).
+    await expect(downloadCalendarReminder(event.date)).resolves.toBe("failed");
     expect(link.remove).toHaveBeenCalledOnce();
     vi.advanceTimersByTime(1000);
     expect(revokeObjectURL).toHaveBeenCalledWith("blob:synthetic-calendar");

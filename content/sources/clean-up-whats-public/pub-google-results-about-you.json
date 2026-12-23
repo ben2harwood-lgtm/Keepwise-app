@@ -1,0 +1,28 @@
+{
+  "id": "pub-google-results-about-you",
+  "version": 1,
+  "status": "draft",
+  "url": "https://support.google.com/websearch/answer/12719076?hl=en-GB",
+  "supportingSection": "A tool for over-18s, in some countries, that finds and asks to remove results with contact details.",
+  "claims": [
+    "clean-up-whats-public"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "a32ca646204eff7119abcea696c6ead6e878b7ec9e5c0eb9fd34a78a971d7f14",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

@@ -1,21 +1,32 @@
 "use client";
 import Link from "next/link";
 import { memberButton } from "../lib/member/ui";
+import { BodyPortal, Fold } from "./household/Fold";
 import React, { useEffect, useRef, useState } from "react";
 import { forgetCourseProgress } from "../lib/course/progress";
 import { assemblePlan, type FactSet } from "../lib/first-phone/assemble";
 import { EMPTY_PROGRESS, migrateProgress, progressFor, todayLocal } from "../lib/first-phone/progress";
 import { MARKS_SLICE, SLICE } from "../lib/household/state";
+import { approved } from "../lib/household/copy";
 import { PROGRAMMES_SLICE } from "../lib/programmes/state";
 import type { Course, MemberSchema, Tool } from "../lib/member/types";
 import { checkMember, verifyAccount } from "../lib/household/browser-privacy";
 import { MAX_DOWNLOAD_BYTES, openBackup } from "../lib/household/backup";
 import { emptyBackup, parseBackupFile, type MemberBackup } from "../lib/member/state";
+import { fileDone } from "../lib/files/output";
 import { MEMBER_CHANGE_EVENT, downloadBackup, readBackup, restoreBackup, updateMember } from "../lib/member/browser";
+import { recordBackup } from "../lib/household/storage-keep";
+import { deleteRecords } from "../features/something-happened/browser";
+import { INCIDENT_KEYS } from "../features/something-happened/key";
 import { PairingNote } from "./FirstPhonePlan";
 import { CONVERSATION_STAGES, isTicked, keysFor, recheckFor, tickLine } from "./FirstPhoneWalkthrough";
+import { COPY_ALSO, COPY_HOLDS, COPY_OTHERS, COPY_PARTS } from "../lib/household/fold-words";
 
 type ClearScope = "all" | "map";
+
+function hasIncidents() {
+  try { return INCIDENT_KEYS.some((key) => window.localStorage.getItem(key) !== null); } catch { return false; }
+}
 
 async function prepareClear() {
   const { sharingHint, markClearedHere } = await import("../lib/sync/client");
@@ -29,12 +40,34 @@ function stepCount(progress: MemberBackup["progress"]) {
   return plans.reduce((count, plan) => count + Object.keys(plan.completed).length, 0);
 }
 
-export function MemberHousehold({ schema, facts, courses, tools }: {
+/** True only when every saved choice reads as empty. Unreadable storage is not empty. */
+function savedNothing(schema: MemberSchema): boolean {
+  try { return JSON.stringify(readBackup(schema)) === JSON.stringify(emptyBackup(schema)); } catch { return false; }
+}
+
+/**
+ * Folded (household-page): the saved parts a download also holds, by the names a parent knows them by. The map and its
+ * marks read as one sentence (COPY_ALSO); a part with no plain name is listed by its stored name, as before.
+ */
+export function alsoIncludes(slices: readonly string[]): string {
+  const known = slices.filter((slug) => COPY_PARTS[slug]);
+  const others = slices.filter((slug) => !COPY_PARTS[slug]).map((slug) => slug.replace(/-/g, " "));
+  if (!others.length && known.length === 2) return COPY_ALSO;
+  const parts = [...known.map((slug) => COPY_PARTS[slug]), ...(others.length ? [COPY_OTHERS + others.join(", ")] : [])];
+  return `The download also includes ${parts.length > 1 ? parts.slice(0, -1).join(", ") + " and " + parts.at(-1) : parts[0]}.`;
+}
+
+export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
   schema: MemberSchema; facts: FactSet;
   courses: (Pick<Course, "id" | "title"> & { lessons: { title: string }[] })[]; tools: Pick<Tool, "id" | "title">[];
+  /** The server action forgetPlanKept (lib/household/plan-kept.ts): after "Clear everything", no note that the plan has gone. */
+  forgetKept?: () => Promise<void>;
 }) {
   const [backup, setBackup] = useState<MemberBackup>(() => emptyBackup(schema));
   const [pendingBackup, setPendingBackup] = useState<MemberBackup | null>(null);
+  // Whether this browser had no saved choices when the preview opened, and whether we have asked again since.
+  const [emptyAtPreview, setEmptyAtPreview] = useState(false);
+  const [overwriteAsked, setOverwriteAsked] = useState(false);
   const [ready, setReady] = useState(false);
   const [message, setMessage] = useState("");
   const [scope, setScope] = useState<ClearScope | null>(null);
@@ -42,6 +75,8 @@ export function MemberHousehold({ schema, facts, courses, tools }: {
   const confirmation = useRef<HTMLDialogElement>(null);
   const file = useRef<HTMLInputElement>(null);
   const selection = useRef(0);
+  // Which fold the last message belongs to, so it shows once: under "Keep a copy" or under "Clear everything".
+  const [from, setFrom] = useState<"copy" | "clear">("copy");
   useEffect(() => {
     if (scope) confirmation.current?.showModal();
     else confirmation.current?.close();
@@ -83,7 +118,10 @@ export function MemberHousehold({ schema, facts, courses, tools }: {
   async function download() {
     try {
       const current = readBackup(schema);
-      await downloadBackup(current, schema);
+      const outcome = await downloadBackup(current, schema);
+      if (outcome === "cancelled" || outcome === "busy") return;
+      if (!fileDone(outcome)) { setMessage("Could not download valid saved choices. Nothing was changed."); return; }
+      recordBackup(todayLocal());
       setBackup(current);
       setMessage("Download prepared from your saved choices.");
     } catch { setMessage("Could not download valid saved choices. Nothing was changed."); }
@@ -115,10 +153,16 @@ export function MemberHousehold({ schema, facts, courses, tools }: {
         });
       } else {
         restoreBackup(emptyBackup(schema), schema);
+        // Cleared on purpose: no note later saying the plan has gone.
+        void forgetKept?.().catch(() => undefined);
       }
       setPendingBackup(null);
       if (scope === "all" && !forgetCourseProgress()) {
         setMessage("Household choices were cleared, but we couldn’t clear course progress. Try again." + pause);
+        return;
+      }
+      if (scope === "all" && hasIncidents() && !deleteRecords()) {
+        setMessage("Household choices were cleared, but we couldn’t clear your Something’s happened records. Try again." + pause);
         return;
       }
       setMessage((scope === "map"
@@ -142,18 +186,125 @@ export function MemberHousehold({ schema, facts, courses, tools }: {
     ...(plan?.steps ?? []).map((step) => [`today:${step.id}`, step.title] as const),
     ...CONVERSATION_STAGES.flatMap((stage) => stage.tasks.map((task) => [`${stage.id}:${task.id}`, task.title] as const)),
   ]);
+  // The folded layout and its plain labels (CLM-3934 to 3942) wait for Ben (group household-page). Closed, the page
+  // keeps its earlier unfolded layout and labels exactly.
+  const folded = approved("household-page");
+  const portal = (dialog: React.ReactElement) => folded ? <BodyPortal>{dialog}</BodyPortal> : dialog;
+  const pairing = plan && <PairingNote pairing={plan.pairing} maker={plan.choices.childPhone === "iphone" ? "Apple" : "Google"} />;
+  const stepList = (shown: NonNullable<typeof plan>) => <ul>
+    {keysFor(shown).map((key) => <li key={key}>{taskLabels.get(key)} — {isTicked(progress, key) ? tickLine(progress.completed[key]) : "Still open."}</li>)}
+  </ul>;
+  const clearButtons = <>
+    <button type="button" style={memberButton} className="button button-secondary" aria-haspopup="dialog" onClick={() => { setFrom("clear"); askToClear("all"); }}>Clear everything saved in this browser</button>
+    {schema.sliceReaders && <button type="button" style={{ ...memberButton, fontSize: "0.875rem", padding: "0.5rem 0.75rem" }}
+      className="button button-secondary" aria-haspopup="dialog" disabled={!ready} onClick={() => { setFrom("clear"); askToClear("map"); }}>Clear only the household map</button>}
+  </>;
+  const copySection = <section className="no-print" id="backup"><h2>Download and restore</h2>
+      <p>{folded ? COPY_HOLDS : "A download includes first-phone answers, dated set-up ticks, completed lessons, tool choices and fictional branch choices."} Restoring replaces those saved choices in this browser. Keep your download somewhere private. Signing out hides saved choices and tries to clear them from this browser. Files you have downloaded stay on your device. Only this account can restore a new household download here.</p>
+      {schema.sliceReaders && <p>{slices.length > 0
+        ? folded ? alsoIncludes(slices) : `The download also includes saved choices for ${slices.map((slug) => slug.replace(/-/g, " ")).join(", ")}.`
+        : "There are no saved choices from additional tools in this browser."}</p>}
+      <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem" }}>
+        <button type="button" style={memberButton} className="button button-primary" disabled={!ready} data-kw-save onClick={() => { setFrom("copy"); void download(); }}>{folded ? "Download your saved plan" : "Download household JSON"}</button>
+        <button type="button" style={memberButton} className="button button-secondary" onClick={() => { setFrom("copy"); file.current?.click(); }}>{folded ? "Restore your saved plan" : "Restore household JSON"}</button>
+        {!folded && clearButtons}
+      </div>
+      {/* Folded: at the end of the page, so it shows when "Clear everything" is pressed in its own fold below. */}
+      {portal(<dialog ref={confirmation} aria-labelledby="clear-title" onCancel={(event) => {
+        if (clearing) event.preventDefault(); else setScope(null);
+      }} style={{ maxWidth: "min(32rem, 92vw)", background: "var(--canvas)", color: "var(--text)", border: "none", borderRadius: "var(--radius-card)" }}>
+        {scope && <>
+          <h3 id="clear-title">{scope === "all" ? "Clear everything saved in this browser?" : "Clear only the household map?"}</h3>
+          <p>This removes the following from this browser.</p>
+          <ul>
+            {scope === "all" && <>
+              <li>Lessons and progress, including academy activities</li>
+              <li>Course progress (the household download leaves this out)</li>
+              <li>First-phone answers and dated steps</li>
+              <li>Practice choices</li>
+              <li>Saved sheets, tools and their choices</li>
+              {hasIncidents() && <li>Your Something’s happened records, with their dates and reference numbers (the household download leaves this out)</li>}
+            </>}
+            <li>The household map and its done marks</li>
+            <li>Programme progress</li>
+          </ul>
+          {scope === "map" && <p>You keep your lessons, course progress, first-phone answers and steps, practice, tools and academy progress.</p>}
+          <p>Your membership is held on your account, not in this browser. You keep both your account and membership.</p>
+          <p>If this browser shares the plan, sharing here must pause before we can clear it. Other adults keep their copy.</p>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem" }}>
+            <button type="button" style={memberButton} className="button button-secondary" disabled={clearing} onClick={() => setScope(null)}>Cancel</button>
+            <button type="button" style={memberButton} className="button button-secondary" disabled={!ready || clearing} data-kw-save onClick={download}>Download first</button>
+            <button type="button" style={memberButton} className="button button-primary" disabled={clearing} onClick={clear}>{scope === "all" ? "Confirm clear everything" : "Confirm clear map"}</button>
+          </div>
+          <p role="status">{clearing ? "Clearing…" : message}</p>
+        </>}
+      </dialog>)}
+      <label style={{ display: "block", marginTop: "1rem" }} onChangeCapture={() => setFrom("copy")}>{folded
+        ? schema.sliceReaders ? "Your saved plan file, to preview" : "Your saved plan file (replaces saved choices)"
+        : schema.sliceReaders ? "Household JSON file to preview" : "Household JSON file (replaces saved choices)"}
+        <input ref={file} type="file" accept="application/json,.json" style={{ maxWidth: "100%" }} onChange={async (event) => {
+          const input = event.currentTarget; const selected = input.files?.[0]; input.value = "";
+          if (!selected) return;
+          const sequence = ++selection.current;
+          setPendingBackup(null);
+          if (selected.size > MAX_DOWNLOAD_BYTES) { setMessage("That file is too large. Nothing was loaded."); return; }
+          try {
+            const text = await selected.text();
+            if (sequence !== selection.current) return;
+            const parsed = checkMember() ? await openBackup(text, schema) : parseBackupFile(text, schema);
+            if (sequence !== selection.current) return;
+            if (!parsed) { setMessage("Choose a household download made with this account. Older files without an account link cannot be restored here."); return; }
+            if (schema.sliceReaders) {
+              setPendingBackup(parsed);
+              setEmptyAtPreview(savedNothing(schema));
+              setOverwriteAsked(false);
+              setMessage("Download ready to preview.");
+            } else if (!await refusedWhileSharing() && sequence === selection.current) applyBackup(parsed);
+          } catch { if (sequence === selection.current) setMessage("Could not restore the file. Check that browser storage is available."); }
+        }} />
+      </label>
+      {pendingBackup && <div>
+        <h3>Preview household download</h3>
+        <p>{pendingBackup.choices ? "First-phone answers included." : "No first-phone answers in this download."}</p>
+        <p>{Object.keys(pendingBackup.member.lessons).length} lesson records, {Object.keys(pendingBackup.member.tools).length} saved sheets and {stepCount(pendingBackup.progress)} step records.</p>
+        <p>{pendingSlices.length > 0 ? `This download includes choices for ${pendingSlices.map((slug) => slug.replace(/-/g, " ")).join(", ")}.` : "No choices from additional tools."}</p>
+        <p>Restoring replaces this browser’s household choices and progress.</p>
+        <button type="button" style={memberButton} className="button button-primary" onClick={async () => {
+          const sequence = selection.current;
+          if (await refusedWhileSharing() || sequence !== selection.current) return;
+          // A note may have said the plan had gone (Safari's seven-day rule). If choices are back, from another tab or
+          // window, ask once more before replacing them.
+          if (approved("storage") && emptyAtPreview && !overwriteAsked) {
+            if (!savedNothing(schema)) {
+              setOverwriteAsked(true);
+              setMessage("This browser has saved choices again since this preview opened. Restoring replaces them. Press Replace saved choices again to go ahead.");
+              return;
+            }
+          }
+          try { applyBackup(pendingBackup); }
+          catch { setMessage("Could not restore the file. Check that browser storage is available."); }
+        }}>Replace saved choices</button>{" "}
+        <button type="button" style={memberButton} className="button button-secondary" onClick={() => {
+          setPendingBackup(null); setMessage("Preview closed.");
+        }}>Cancel restore</button>
+      </div>}
+      <p role="status" aria-live="polite">{!folded || from === "copy" ? message : ""}</p>
+    </section>;
   return <>
     <p>Your plan, choices and dated steps stay in this browser. Downloads contain only the choices and progress listed here. No account or payment details are included.</p>
     <section><h2>First phone</h2>
       {!plan ? <p>Start with the <a href="/start">four first-phone questions</a>. No saved plan is available here yet.</p> : <>
-        <p>{plan.summary}</p><PairingNote pairing={plan.pairing} maker={plan.choices.childPhone === "iphone" ? "Apple" : "Google"} />
+        <p>{plan.summary}</p>
+        {folded ? <Fold id="first-phone-pairing" level={3} title="How your phones work together" hint={plan.pairing.title}>{pairing}</Fold> : pairing}
         <p>Sources last checked {plan.lastChecked}. {review?.finishedOn ? `30-day re-check on ${review.recheck}.` : `30-day re-check — ${review?.recheck}${review?.recheck.endsWith(".") ? "" : "."}`}</p>
-        <h3>Your set-up and conversation steps for Child {plans?.child}</h3><ul>
-          {keysFor(plan).map((key) => <li key={key}>{taskLabels.get(key)} — {isTicked(progress, key) ? tickLine(progress.completed[key]) : "Still open."}</li>)}
-        </ul>
+        {folded ? <Fold id="first-phone-steps" level={3} title={<>Your set-up and conversation steps for Child {plans?.child}</>}
+          hint={`${keysFor(plan).filter((key) => isTicked(progress, key)).length} of ${keysFor(plan).length} done`}>{stepList(plan)}</Fold>
+          : <><h3>Your set-up and conversation steps for Child {plans?.child}</h3>{stepList(plan)}</>}
       </>}
       <p><Link prefetch={false} href="/plan">Open your plan</Link> · <Link prefetch={false} href="/library/first-phone">Continue set-up</Link> · <Link prefetch={false} href="/library/first-phone/pack">Print the unified handover pack</Link></p>
-      <p>The pack keeps its agreement checkboxes for that printout only. They are not saved or included in the JSON download.</p>
+      <p>The pack keeps its agreement checkboxes for that printout only. {folded
+        ? "They are not saved or included in the download of your saved plan."
+        : "They are not saved or included in the JSON download."}</p>
     </section>
     <section><h2>Lessons you marked complete</h2>
       {Object.keys(backup.member.lessons).length === 0 ? <p>No lessons marked complete in this browser.</p> : <ul>
@@ -169,83 +320,13 @@ export function MemberHousehold({ schema, facts, courses, tools }: {
       <p>{Object.keys(backup.member.practice).length ? "Fictional openings are saved for your next visit." : "No fictional openings chosen yet."} <Link href="/library/practice" prefetch={false}>Open practice</Link></p>
       <p><Link prefetch={false} href="/library/whats-changing">Match source consultations to your saved first-phone choices</Link></p>
     </section>
-    <section className="no-print"><h2>Download and restore</h2>
-      <p>A download includes first-phone answers, dated set-up ticks, completed lessons, tool choices and fictional branch choices. Restoring replaces those saved choices in this browser. Keep your download somewhere private. Signing out hides saved choices and tries to clear them from this browser. Files you have downloaded stay on your device. Only this account can restore a new household download here.</p>
-      {schema.sliceReaders && <p>{slices.length > 0
-        ? `The download also includes saved choices for ${slices.map((slug) => slug.replace(/-/g, " ")).join(", ")}.`
-        : "There are no saved choices from additional tools in this browser."}</p>}
-      <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem" }}>
-        <button type="button" style={memberButton} className="button button-primary" disabled={!ready} onClick={download}>Download household JSON</button>
-        <button type="button" style={memberButton} className="button button-secondary" onClick={() => file.current?.click()}>Restore household JSON</button>
-        <button type="button" style={memberButton} className="button button-secondary" aria-haspopup="dialog" onClick={() => askToClear("all")}>Clear everything saved in this browser</button>
-        {schema.sliceReaders && <button type="button" style={{ ...memberButton, fontSize: "0.875rem", padding: "0.5rem 0.75rem" }}
-          className="button button-secondary" aria-haspopup="dialog" disabled={!ready} onClick={() => askToClear("map")}>Clear only the household map</button>}
-      </div>
-      <dialog ref={confirmation} aria-labelledby="clear-title" onCancel={(event) => {
-        if (clearing) event.preventDefault(); else setScope(null);
-      }} style={{ maxWidth: "min(32rem, 92vw)", background: "var(--canvas)", color: "var(--text)", border: "none", borderRadius: "var(--radius-card)" }}>
-        {scope && <>
-          <h3 id="clear-title">{scope === "all" ? "Clear everything saved in this browser?" : "Clear only the household map?"}</h3>
-          <p>This removes the following from this browser.</p>
-          <ul>
-            {scope === "all" && <>
-              <li>Lessons and progress, including academy activities</li>
-              <li>Course progress (the household download leaves this out)</li>
-              <li>First-phone answers and dated steps</li>
-              <li>Practice choices</li>
-              <li>Saved sheets, tools and their choices</li>
-            </>}
-            <li>The household map and its done marks</li>
-            <li>Programme progress</li>
-          </ul>
-          {scope === "map" && <p>You keep your lessons, course progress, first-phone answers and steps, practice, tools and academy progress.</p>}
-          <p>Your membership is held on your account, not in this browser. You keep both your account and membership.</p>
-          <p>If this browser shares the plan, sharing here must pause before we can clear it. Other adults keep their copy.</p>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem" }}>
-            <button type="button" style={memberButton} className="button button-secondary" disabled={clearing} onClick={() => setScope(null)}>Cancel</button>
-            <button type="button" style={memberButton} className="button button-secondary" disabled={!ready || clearing} onClick={download}>Download first</button>
-            <button type="button" style={memberButton} className="button button-primary" disabled={clearing} onClick={clear}>{scope === "all" ? "Confirm clear everything" : "Confirm clear map"}</button>
-          </div>
-          <p role="status">{clearing ? "Clearing…" : message}</p>
-        </>}
-      </dialog>
-      <label style={{ display: "block", marginTop: "1rem" }}>{schema.sliceReaders ? "Household JSON file to preview" : "Household JSON file (replaces saved choices)"}
-        <input ref={file} type="file" accept="application/json,.json" style={{ maxWidth: "100%" }} onChange={async (event) => {
-          const input = event.currentTarget; const selected = input.files?.[0]; input.value = "";
-          if (!selected) return;
-          const sequence = ++selection.current;
-          setPendingBackup(null);
-          if (selected.size > MAX_DOWNLOAD_BYTES) { setMessage("That file is too large. Nothing was loaded."); return; }
-          try {
-            const text = await selected.text();
-            if (sequence !== selection.current) return;
-            const parsed = checkMember() ? await openBackup(text, schema) : parseBackupFile(text, schema);
-            if (sequence !== selection.current) return;
-            if (!parsed) { setMessage("Choose a household download made with this account. Older files without an account link cannot be restored here."); return; }
-            if (schema.sliceReaders) {
-              setPendingBackup(parsed);
-              setMessage("Download ready to preview.");
-            } else if (!await refusedWhileSharing() && sequence === selection.current) applyBackup(parsed);
-          } catch { if (sequence === selection.current) setMessage("Could not restore the file. Check that browser storage is available."); }
-        }} />
-      </label>
-      {pendingBackup && <div>
-        <h3>Preview household download</h3>
-        <p>{pendingBackup.choices ? "First-phone answers included." : "No first-phone answers in this download."}</p>
-        <p>{Object.keys(pendingBackup.member.lessons).length} lesson records, {Object.keys(pendingBackup.member.tools).length} saved sheets and {stepCount(pendingBackup.progress)} step records.</p>
-        <p>{pendingSlices.length > 0 ? `This download includes choices for ${pendingSlices.map((slug) => slug.replace(/-/g, " ")).join(", ")}.` : "No choices from additional tools."}</p>
-        <p>Restoring replaces this browser’s household choices and progress.</p>
-        <button type="button" style={memberButton} className="button button-primary" onClick={async () => {
-          const sequence = selection.current;
-          if (await refusedWhileSharing() || sequence !== selection.current) return;
-          try { applyBackup(pendingBackup); }
-          catch { setMessage("Could not restore the file. Check that browser storage is available."); }
-        }}>Replace saved choices</button>{" "}
-        <button type="button" style={memberButton} className="button button-secondary" onClick={() => {
-          setPendingBackup(null); setMessage("Preview closed.");
-        }}>Cancel restore</button>
-      </div>}
-      <p role="status" aria-live="polite">{message}</p>
-    </section>
+    {folded ? <>
+      <Fold id="keep-a-copy" title="Keep a copy of your saved plan" hint="Download it, or bring it to a new phone or browser.">{copySection}</Fold>
+      <Fold id="clear-everything" title="Clear everything saved in this browser" hint="Your account and membership stay.">
+        <div className="no-print" style={{ display: "flex", flexWrap: "wrap", gap: "1rem" }}>{clearButtons}</div>
+        {/* The result of a clear, here too: the copy section above may be closed. */}
+        <p role="status" aria-live="polite">{from === "clear" ? message : ""}</p>
+      </Fold>
+    </> : copySection}
   </>;
 }

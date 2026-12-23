@@ -1,5 +1,6 @@
 import { randomBytes, timingSafeEqual } from "node:crypto";
 import { KEEP_COOKIE, KEPT_COOKIE, RENEW_COOKIE, SESSION_COOKIE, tokenTime } from "./renewal";
+import { PLAN_KEPT_COOKIE } from "../household/plan-kept-cookie";
 
 export { SESSION_COOKIE };
 export const FLOW_COOKIE = "kw_auth_flow";
@@ -61,6 +62,8 @@ export function clearSession(response: CookieJar): void {
   response.cookies.set(SESSION_COOKIE, "", cookieOptions(0));
   response.cookies.set(RENEW_COOKIE, "", cookieOptions(0));
   response.cookies.set(KEPT_COOKIE, "", cookieOptions(0));
+  // Signing out clears the plan in this browser, so there is nothing left to restore here.
+  response.cookies.set(PLAN_KEPT_COOKIE, "", cookieOptions(0));
 }
 /** Forget an unfinished sign-in request. */
 export function clearFlow(response: CookieJar): void {
@@ -80,9 +83,12 @@ export function readSignInCode(value: unknown): string | null {
   return /^[0-9]{6,10}$/.test(code) ? code : null;
 }
 
-/** Supabase can return transport and service failures instead of throwing them. */
+/**
+ * Supabase can return transport and service failures, and redirects we don't follow, instead of throwing them. An answer
+ * it can't read (an empty or HTML page from a redirect or an outage) has no status at all. A refusal always has one.
+ */
 export function isTemporaryAuthFailure(error: { status?: number }): boolean {
-  return error.status === 0 || error.status === 429 || (error.status ?? 0) >= 500;
+  return error.status === undefined || error.status < 400 || error.status === 429 || error.status >= 500;
 }
 
 export function validEmail(value: unknown): value is string {

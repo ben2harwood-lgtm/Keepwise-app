@@ -1,0 +1,262 @@
+Reviewer: Claude Opus 5.6 reviewer O
+Author: Codex and Claude writers, Academy thread
+Date: 2026-12-22
+
+- CLM-9234 approved for Academy adults: Grandparents and a first phone
+- CLM-9234 approved for Academy adults: Grandparents and other relatives
+- CLM-9234 approved for Academy adults: For grandparents, on their own or with the grandchild’s parent. About 10 minutes each.
+- CLM-9235 approved for Academy adults: “Hi Gran, it’s me on a new number”
+- CLM-9235 approved for Academy adults: After this, you can check a message from a new number through someone you already know, then act on the answer.
+- CLM-9235 approved for Academy adults: Facilitator: if someone would have saved it or paid, say “it was written to sound like her, who could you ring?” Never laugh at an answer. Stop if this has happened to them and they’d rather not talk about it.
+- CLM-9235 approved for Academy adults: A phone in the sink
+- CLM-9235 approved for Academy adults: A text comes in from a number you don’t know: “Hi! Dropped my phone in the sink. This is my new number, can you save it?” It doesn’t ask for anything else. Your granddaughter Lily has just got her first phone. What do you do?
+- CLM-9235 approved for Academy adults: Text back and ask for Lily’s middle name
+- CLM-9235 approved for Academy adults: It’s a check of a sort. Names can be guessed or found out, though. Which number do you already have?
+- CLM-9235 approved for Academy adults: Save it. It isn’t asking for money, so there’s no harm
+- CLM-9235 approved for Academy adults: It does look harmless. A first message can be there to get you chatting. Notice that it doesn’t give a name. Who could you ring?
+- CLM-9235 approved for Academy adults: Ring Lily’s old number, or one of her parents
+- CLM-9235 approved for Academy adults: Yes. You’re using numbers you had before the text came.
+- CLM-9235 approved for Academy adults: You didn’t have to work out if the text was real. You asked someone you already knew.
+- CLM-9235 approved for Academy adults: Lily won’t mind being called. If she does, you can say, “I do this with everyone.”
+- CLM-9235 approved for Academy adults: A message from a new number saying it’s a grandchild can be a trick. Call back on the number you already have.
+- CLM-9235 approved for Academy adults: The next text
+- CLM-9235 approved for Academy adults: Lily’s old number rings and rings. Then another text comes: “I’m in a shop and my card won’t work. Can you send eighty pounds? Don’t tell Mum, she’ll go mad.” What do you do?
+- CLM-9235 approved for Academy adults: Send half now, and the rest when she rings
+- CLM-9235 approved for Academy adults: Half feels like a fair middle. You still don’t know who’s asking. Who else could you ring?
+- CLM-9235 approved for Academy adults: Don’t pay, and ring her mum or another relative
+- CLM-9235 approved for Academy adults: Yes. Being asked not to tell someone is a good reason to tell them.
+- CLM-9235 approved for Academy adults: Text back that you’ll sort it out when you see her
+- CLM-9235 approved for Academy adults: That buys you time, and your money stays put. You still don’t know who it is. Who could you ring now?
+- CLM-9235 approved for Academy adults: It really is her
+- CLM-9235 approved for Academy adults: A month later there’s another new number. You ring Lily’s dad on the number you’ve always had. He laughs: “Yes, that’s her new one”, and reads out the same digits. What do you do?
+- CLM-9235 approved for Academy adults: Save the number, and send Lily a hello
+- CLM-9235 approved for Academy adults: Yes. You checked, it’s hers, and now you can chat.
+- CLM-9235 approved for Academy adults: Wait until you next see Lily before you save it
+- CLM-9235 approved for Academy adults: There’s no rush, so that’s fine. Her dad has already given you the answer, though. What else would you need?
+- CLM-9235 approved for Academy adults: Save it, and trust anything that comes from it from now on
+- CLM-9235 approved for Academy adults: It is her number now. A phone can still be lost or borrowed. What would you do if it asked for money?
+- CLM-9235 approved for Academy adults: Say it in your own words
+- CLM-9235 approved for Academy adults: Tell a friend or relative what you’d do about a new number. Then finish: “If a new number says it’s family, then I ...” Listener: ask “what if nobody picks up?”
+- CLM-9235 approved for Academy adults: Example: “If a new number says it’s family, then I ring the number I already have. If nobody answers, I ring someone else in the family, and I don’t pay.”
+- CLM-9235 approved for Academy adults: Save the numbers
+- CLM-9235 approved for Academy adults: Without scrolling up, name two people you’d ring if a grandchild didn’t answer.
+- CLM-9235 approved for Academy adults: Come back in a week and check those numbers are saved in your phone. Nothing is stored.
+- CLM-9235 approved for Academy adults: Your family action is below this practice round.
+- CLM-9235 approved for Academy adults: Pick a day this week. Check you have saved numbers for each grandchild and their parents.
+- CLM-9235 approved for Academy adults: Agree with the parents that money is never asked for by text, and that you will always call back.
+- CLM-9235 approved for Academy adults: Agree a family code word if you’d find one useful.
+- CLM-9235 approved for Academy adults: Say it as an if-then: “If it’s a new number, then I ring the old one.”
+- CLM-9235 approved for Academy adults: Who would you call first?
+- CLM-9235 approved for Academy adults: What would make you feel rushed?
+- CLM-9236 approved for Academy adults: Calls and messages aimed at you
+- CLM-9236 approved for Academy adults: After this, you can answer a surprise call or message by using a number or website you found for yourself.
+- CLM-9236 approved for Academy adults: Facilitator: if someone would have paid, say “he sounded very helpful, where could you check?” Play the caller kindly, not as a villain. Stop if it brings back a real call that upset them.
+- CLM-9236 approved for Academy adults: A parcel on hold
+- CLM-9236 approved for Academy adults: You’ve ordered a birthday present for your grandson. The phone rings. “Hello, it’s the parcel firm. Your delivery is on hold. There’s two pounds to pay, and I can take your card now.” What do you do?
+- CLM-9236 approved for Academy adults: Hang up, and look up the order with the shop yourself
+- CLM-9236 approved for Academy adults: Yes. If there’s a problem, the shop you bought from can tell you.
+- CLM-9236 approved for Academy adults: Pay it. It’s only two pounds, and there is a parcel coming
+- CLM-9236 approved for Academy adults: A small amount is easy to say yes to, and the timing fits. He’d still have your card number. Where could you check the order?
+- CLM-9236 approved for Academy adults: Ask for his name and a number to ring him back on
+- CLM-9236 approved for Academy adults: Good, that ends the hurry. A number he gives you leads back to him, though. Where could you find one yourself?
+- CLM-9236 approved for Academy adults: You left the call and picked your own way in: the shop, a bill, the back of a card.
+- CLM-9236 approved for Academy adults: It works for a real call too. A real caller loses nothing if you ring back.
+- CLM-9236 approved for Academy adults: Calls saying they are from your bank or a delivery firm can be a trick. Hang up and use a number you trust.
+- CLM-9236 approved for Academy adults: A caller who knows a lot
+- CLM-9236 approved for Academy adults: This caller says he’s from your bank. He knows your name and the last thing you paid for. “Don’t hang up. We need to move your money to a new account.” What do you do?
+- CLM-9236 approved for Academy adults: Put the phone down and talk to someone in the family
+- CLM-9236 approved for Academy adults: Never wrong. Talking it over takes the hurry away. The bank can look at your account too. Where is its number?
+- CLM-9236 approved for Academy adults: Hang up and call the number on the back of your bank card
+- CLM-9236 approved for Academy adults: Yes. He can't change the number on your card, and a bank won't ask you to move money to keep it. If he rang your landline, use a different phone. If it's your only one, first ring someone whose voice you know, or wait at least 10 to 15 minutes.
+- CLM-9236 approved for Academy adults: Stay on the line, since he knows what you paid for
+- CLM-9236 approved for Academy adults: Knowing about you makes him sound real. It doesn’t prove who he is. What number do you have that he didn’t give you?
+- CLM-9236 approved for Academy adults: The flu jab
+- CLM-9236 approved for Academy adults: A text says: “Your flu jab is due. Please ring the surgery to book.” There’s no link, and it doesn’t ask for any details. You know your surgery’s number by heart. What do you do?
+- CLM-9236 approved for Academy adults: Delete it. Any message you didn’t expect is a trick
+- CLM-9236 approved for Academy adults: It’s good to be careful. Plenty of surprise messages are real, though. How could you find out from the surgery?
+- CLM-9236 approved for Academy adults: Ask at the desk next time you’re passing
+- CLM-9236 approved for Academy adults: That works, and nothing is lost but time. Is there a quicker way that you already trust?
+- CLM-9236 approved for Academy adults: Ring the surgery on the number you know, and book
+- CLM-9236 approved for Academy adults: Yes. You used your own number, so it doesn’t matter who sent the text.
+- CLM-9236 approved for Academy adults: Say it in your own words
+- CLM-9236 approved for Academy adults: Practise ending a call politely, out loud. Then finish: “If someone rings me out of the blue, then I ...” Listener: play the caller and say “please don’t hang up”.
+- CLM-9236 approved for Academy adults: Example: “No thank you, I’ll ring you back myself.” “If someone rings me out of the blue, then I hang up and use a number I found.”
+- CLM-9236 approved for Academy adults: Write a callback card
+- CLM-9236 approved for Academy adults: Without scrolling up, name two places to find a number you trust.
+- CLM-9236 approved for Academy adults: Come back in a week and practise your polite goodbye once more. Nothing is stored.
+- CLM-9236 approved for Academy adults: Your family action is below this practice round.
+- CLM-9236 approved for Academy adults: Pick a day this week. Write down the numbers you trust: your bank (from your card), your family, your GP.
+- CLM-9236 approved for Academy adults: Keep the card by the phone.
+- CLM-9236 approved for Academy adults: Show the grandchild the card, so they know the rule too.
+- CLM-9236 approved for Academy adults: Say it as an if-then: “If a call surprises me, then I use the card.”
+- CLM-9236 approved for Academy adults: Which calls or messages worry you most?
+- CLM-9236 approved for Academy adults: Who could you ring to talk one through?
+- CLM-9237 approved for Academy adults: Ask, don’t fix
+- CLM-9237 approved for Academy adults: After this, you can answer something on a grandchild’s phone with a question, and say when their parents need to know.
+- CLM-9237 approved for Academy adults: Facilitator: if someone would take the phone, say "you'd want to help, what could you ask first?" Keep it to made-up children. Stop if a real worry about a grandchild comes up, and talk about who can help with that.
+- CLM-9237 approved for Academy adults: The quiz app
+- CLM-9237 approved for Academy adults: Your grandson Noah is 11. He’s giggling at a quiz: “Which biscuit are you?” It wants his full name and birthday before it tells him. He holds the phone out to show you. What do you do?
+- CLM-9237 approved for Academy adults: Take the phone and delete the app for him
+- CLM-9237 approved for Academy adults: You want to sort it out. It may stop him showing you the next thing. What could you ask him?
+- CLM-9237 approved for Academy adults: “What does it want to know? Why do you think it’s asking?”
+- CLM-9237 approved for Academy adults: Yes. He does the thinking, and the phone stays in his hands.
+- CLM-9237 approved for Academy adults: “I’d leave that bit blank if I were you, it doesn’t need your birthday”
+- CLM-9237 approved for Academy adults: That’s a good tip. A question helps him work it out when you’re not there. What could you ask?
+- CLM-9237 approved for Academy adults: You asked a question and let him think it through. That’s how he learns to spot the next one.
+- CLM-9237 approved for Academy adults: Settings and apps are for his parents to decide. Your part is to be someone he likes to show things to.
+- CLM-9237 approved for Academy adults: When a grandchild shows you their phone, ask questions rather than taking it over. Leave the settings to their parents.
+- CLM-9237 approved for Academy adults: The horse drawing
+- CLM-9237 approved for Academy adults: Your granddaughter has a drawing app that her mum set up for her. She’s drawn a horse and wants to send it to your phone. What do you do?
+- CLM-9237 approved for Academy adults: Ask her mum if the app is allowed
+- CLM-9237 approved for Academy adults: Fine if you’re not sure. Her mum set it up, though, so you have your answer. What could you ask about the horse?
+- CLM-9237 approved for Academy adults: Tell her to put it away, as visits aren’t for phones
+- CLM-9237 approved for Academy adults: It’s nice to have her full attention. She was sharing something she’s proud of. What would you like to know about it?
+- CLM-9237 approved for Academy adults: Say yes please, and ask how she did it
+- CLM-9237 approved for Academy adults: Yes. There’s nothing to fix here. It’s just a good drawing.
+- CLM-9237 approved for Academy adults: “Don’t tell Mum”
+- CLM-9237 approved for Academy adults: Noah reads a message and turns his phone over. He’s gone quiet. “Someone’s being horrible in the class chat. Don’t tell Mum.” What do you say?
+- CLM-9237 approved for Academy adults: “I promise I won’t tell a soul, it’s just between us. Now, what did they say to you?”
+- CLM-9237 approved for Academy adults: A promise might get him talking. You may not be able to keep it. What could you say that’s kind and still true?
+- CLM-9237 approved for Academy adults: Give him a hug and put the kettle on
+- CLM-9237 approved for Academy adults: A hug is a lovely start. He’s told you something that matters, though. What could you say when he’s ready?
+- CLM-9237 approved for Academy adults: Say it in your own words
+- CLM-9237 approved for Academy adults: Tell another adult what you’d say to Noah. Then finish: “If a grandchild shows me something on their phone, then I ...” Listener: ask “when would you tell their parents?”
+- CLM-9237 approved for Academy adults: Example: “If a grandchild shows me something on their phone, then I ask about it before I say what I think. If they’re upset, I help them tell someone.”
+- CLM-9237 approved for Academy adults: Practise asking
+- CLM-9237 approved for Academy adults: Without scrolling up, what can you say in place of a promise not to tell?
+- CLM-9237 approved for Academy adults: Come back after your next visit and say which question worked best. Nothing is stored.
+- CLM-9237 approved for Academy adults: Your family action is below this practice round.
+- CLM-9237 approved for Academy adults: Before the next visit, pick three questions to ask: what do you like about it, who do you play with, what would you do if something felt wrong?
+- CLM-9237 approved for Academy adults: Pick a day this week and ask the parents what they’d like you to do if you notice something.
+- CLM-9237 approved for Academy adults: Leave the grandchild’s phone in their hands.
+- CLM-9237 approved for Academy adults: What would you like the grandchild to show you?
+- CLM-9237 approved for Academy adults: What would you want to tell their parents?
+- CLM-9238 approved for Academy adults: Photos of the grandchildren
+- CLM-9238 approved for Academy adults: After this, you can get the right yes before you share a grandchild’s photo, and share it only where that yes covers.
+- CLM-9238 approved for Academy adults: Facilitator: if someone has already posted lots, say “you were proud of them, who could you ask now?” Nobody needs to open their page. Stop if it stirs up an old family falling-out.
+- CLM-9238 approved for Academy adults: Buried in the sand
+- CLM-9238 approved for Academy adults: You’re at the seaside until Saturday. Your grandson Sol, 8, has buried your feet in the sand, and it’s a lovely photo. The sign for the caravan park is behind him. You’d like to put it on your walking group’s page, which has 200 members. What do you do?
+- CLM-9238 approved for Academy adults: Wait until you’re home, then post it
+- CLM-9238 approved for Academy adults: Good thought. It won’t show where you’re staying while you’re there. His parents still haven’t had a say. What could you ask them?
+- CLM-9238 approved for Academy adults: Send it to his parents first and ask if it’s all right to post
+- CLM-9238 approved for Academy adults: Yes. They might say yes, or yes with the sign cropped out. Either way, you know.
+- CLM-9238 approved for Academy adults: Post it. The walking group are all lovely people
+- CLM-9238 approved for Academy adults: They may well be. Do you know all 200 of them, and what the sign tells them? Whose yes do you need?
+- CLM-9238 approved for Academy adults: You asked the people whose choice it is. In a family, that’s the parents, and the child too as they get older.
+- CLM-9238 approved for Academy adults: A yes covers one place. A bigger audience is a new question.
+- CLM-9238 approved for Academy adults: Ask the parents, and the grandchild if they’re old enough, before sharing their photo with anyone beyond the family.
+- CLM-9238 approved for Academy adults: Two answers
+- CLM-9238 approved for Academy adults: You have a photo of your granddaughter Maya, 13, asleep on the sofa with the dog. Her dad says, “Ha, yes, post it.” Maya says, “Please don’t.” What do you do?
+- CLM-9238 approved for Academy adults: Keep it to yourself, and tell her that’s fine
+- CLM-9238 approved for Academy adults: Yes. She’s old enough to have a say, and she’ll remember that you listened.
+- CLM-9238 approved for Academy adults: Ask Maya if there’s another photo she’d rather you used
+- CLM-9238 approved for Academy adults: She may like being asked. This one is still a no. What would you do if she says no to them all?
+- CLM-9238 approved for Academy adults: Post it, because her dad has said you can
+- CLM-9238 approved for Academy adults: You did ask, and he said yes. It’s Maya in the photo, though. What did she say?
+- CLM-9238 approved for Academy adults: The family album
+- CLM-9238 approved for Academy adults: Sol’s parents have set up a private album for the family. They’ve said, “Put anything you like in there.” You’ve just taken a photo of Sol with his first lost tooth. What do you do?
+- CLM-9238 approved for Academy adults: Put it in the album and on your own page as well
+- CLM-9238 approved for Academy adults: You’ve got a yes for the album. Your own page has other people on it. What did his parents agree to?
+- CLM-9238 approved for Academy adults: Ask his parents again before you add it
+- CLM-9238 approved for Academy adults: Never wrong. They’ve told you this one is fine, though. What did they say about the album?
+- CLM-9238 approved for Academy adults: Add it to the album and enjoy the replies
+- CLM-9238 approved for Academy adults: Yes. That’s just what the album is for.
+- CLM-9238 approved for Academy adults: Say it in your own words
+- CLM-9238 approved for Academy adults: Tell someone whose yes you need for a photo of an 8-year-old, and of a 13-year-old. Then finish: “If I want to share a photo of a grandchild, then I ...” Listener: ask “where did they say you could put it?”
+- CLM-9238 approved for Academy adults: Example: “If I want to share a photo of a grandchild, then I ask their parents, and them if they’re old enough, and I stick to the place they agreed.”
+- CLM-9238 approved for Academy adults: Agree a photo rule
+- CLM-9238 approved for Academy adults: Without scrolling up, what makes a yes run out: a new day, or a new audience?
+- CLM-9238 approved for Academy adults: Come back in a week and say what the parents told you about photos. Nothing is stored.
+- CLM-9238 approved for Academy adults: Your family action is below this practice round.
+- CLM-9238 approved for Academy adults: Pick a day this week. Ask the parents what they’re happy for you to share, and where.
+- CLM-9238 approved for Academy adults: Look at your last few posts with the grandchildren in, and check who can see them.
+- CLM-9238 approved for Academy adults: Agree to ask the grandchild too as they get older.
+- CLM-9238 approved for Academy adults: Say it as an if-then: “If it’s going beyond the family, then I ask first.”
+- CLM-9238 approved for Academy adults: Which photos do you most like to share?
+- CLM-9238 approved for Academy adults: Who usually sees what you post?
+- CLM-9239 approved for Academy adults: Rules at your house
+- CLM-9239 approved for Academy adults: After this, you can agree phone rules with the parents before a visit, and stay calm when something comes up that they don’t cover.
+- CLM-9239 approved for Academy adults: Facilitator: if someone would give in, say “you’d want a nice evening, what did you agree?” Some children have two homes with different rules, so ask about the home they came from. Stop if it turns into blaming a parent.
+- CLM-9239 approved for Academy adults: The first sleepover
+- CLM-9239 approved for Academy adults: Your grandson Eli, 12, is staying on Friday with his new phone. You ask about rules. His parent texts back: “Oh, whatever works for you!” What do you do?
+- CLM-9239 approved for Academy adults: Leave it there, as they don’t seem worried, and see how Friday goes
+- CLM-9239 approved for Academy adults: It’s a friendly reply, so it’s easy to leave it. Bedtime is a harder time to start guessing. What do you most need to know?
+- CLM-9239 approved for Academy adults: Make up some clear rules yourself, and tell Eli when he comes
+- CLM-9239 approved for Academy adults: Clear rules help. You don’t know yet if they match home. What’s one thing you could ask?
+- CLM-9239 approved for Academy adults: Ask: “Where does the phone go at night? Can he buy things on it?”
+- CLM-9239 approved for Academy adults: Yes. Two small questions are easy to answer from a busy day.
+- CLM-9239 approved for Academy adults: You turned a vague “whatever” into two clear answers, before anyone was tired.
+- CLM-9239 approved for Academy adults: The parents set the rules, and you carry them on. So you don’t have to be the strict one.
+- CLM-9239 rejected: Grandchildren cope best when the phone rules at your house match home. Agree them with the parents beforehand. Reason: States as fact that grandchildren 'cope best' when rules match. That is a claim about children's outcomes with no source: the claims register (CLM-1634) cites only the draft itself and says it makes no effectiveness claim.
+- CLM-9239 approved for Academy adults: Half past nine
+- CLM-9239 approved for Academy adults: You all agreed that the phone goes downstairs at nine. At half past, Eli says, “Dad lets me keep it till eleven at weekends.” His dad is at work and can’t answer. What do you say?
+- CLM-9239 approved for Academy adults: “All right, half an hour more, then downstairs”
+- CLM-9239 approved for Academy adults: It’s a kind middle way. A new rule at bedtime can grow each visit, though. What did you all agree?
+- CLM-9239 approved for Academy adults: “Let’s stick to nine tonight, and we’ll both ask Dad tomorrow”
+- CLM-9239 approved for Academy adults: Yes. You keep to the plan, and Eli knows he’ll get a proper answer.
+- CLM-9239 approved for Academy adults: “That’s not true. You’re only trying it on”
+- CLM-9239 approved for Academy adults: He might be trying it on. He might also be right. What could you say that works either way?
+- CLM-9239 approved for Academy adults: A call from Mum
+- CLM-9239 approved for Academy adults: Your granddaughter’s phone is downstairs for the night. At nine she asks for it: “Mum said she’d call.” Her mum is working away. She did ring you this morning to set it up. What do you do?
+- CLM-9239 approved for Academy adults: Say yes, and put the phone back downstairs after the call
+- CLM-9239 approved for Academy adults: Yes. It’s real, it’s agreed and it ends. The rule still works tomorrow.
+- CLM-9239 approved for Academy adults: Say no. If you bend a rule once, it’s gone
+- CLM-9239 approved for Academy adults: It can feel that way. This one was set up by her mum, though. What makes it different from “just this once”?
+- CLM-9239 approved for Academy adults: Ask if they could plan it for before bedtime the next time she’s away
+- CLM-9239 approved for Academy adults: A fair idea for next time. Tonight has been arranged already. What would you do about tonight’s call?
+- CLM-9239 approved for Academy adults: Say it in your own words
+- CLM-9239 approved for Academy adults: Tell someone the two questions you’d ask before a visit. Then finish: “If a grandchild says the rule is different at home, then I ...” Listener: play the grandchild and say “but Dad lets me”.
+- CLM-9239 approved for Academy adults: Example: “If a grandchild says the rule is different at home, then I keep to what we agreed tonight, and we ask together tomorrow.”
+- CLM-9239 approved for Academy adults: Agree the visit rules
+- CLM-9239 approved for Academy adults: Without scrolling up, name the two things to ask before a visit.
+- CLM-9239 approved for Academy adults: Come back after the next visit and say which rule needs another look. Nothing is stored.
+- CLM-9239 approved for Academy adults: Your family action is below this practice round.
+- CLM-9239 approved for Academy adults: Pick a day before the next visit. Ask the parents about phones at night, screen time and buying in apps.
+- CLM-9239 approved for Academy adults: Write the rules down and keep them by the door or the fridge.
+- CLM-9239 rejected: Tell the grandchild the rules are the same as at home. Reason: May be untrue. The steps before it ask the parents for rules for the visit, and never check that they match home. The session also says some children have two homes with different rules. It could have a grandparent tell a child something false, which the child would know.
+- CLM-9239 approved for Academy adults: Say it as an if-then: “If it isn’t on the list, then we ask before we change it.”
+- CLM-9239 approved for Academy adults: Which rules would be hardest to keep at your house?
+- CLM-9239 approved for Academy adults: What would you like the parents to know?
+- CLM-9240 approved for Academy adults: When they ask you to buy something
+- CLM-9240 approved for Academy adults: After this, you can check with the parents before you pay for anything in a game, and stick to what they agree.
+- CLM-9240 approved for Academy adults: Facilitator: if someone would have paid, say “you’d love to say yes, who could you ask first?” Keep it off how much anyone has spent. Stop if money is a sore subject today.
+- CLM-9240 approved for Academy adults: The dragon
+- CLM-9240 approved for Academy adults: Your granddaughter Ava, 10, is playing on your tablet. “Unlock the dragon! Start your free trial. Just add a card.” She looks up. “It’s free, Nana! Can we?” What do you do?
+- CLM-9240 approved for Academy adults: Say no, put the tablet away and offer to bake something with her
+- CLM-9240 approved for Academy adults: Baking sounds good, and nothing gets paid. Ava might still wonder why it was a no. Who decides about games in her family?
+- CLM-9240 approved for Academy adults: Add your card, as it’s free, and cancel it later
+- CLM-9240 approved for Academy adults: It says free, so it’s tempting. A free trial can turn into a payment if you forget. Who could you ask first?
+- CLM-9240 approved for Academy adults: “Let’s ask your dad first”, and leave your card where it is
+- CLM-9240 approved for Academy adults: Yes. You haven’t said no to the dragon. You’ve said who decides.
+- CLM-9240 approved for Academy adults: You left the choice with her parents. That way you don’t have to know about every game.
+- CLM-9240 approved for Academy adults: Your card stayed out of it. A card saved in a game can be used again.
+- CLM-9240 approved for Academy adults: A grandchild may ask you to pay for something in a game. Check with their parents first, every time.
+- CLM-9240 approved for Academy adults: Mum’s on a plane
+- CLM-9240 approved for Academy adults: Another day, Ava is close to tears. “It ends tonight, and all my friends have got it!” Her mum is on a flight until morning. What do you do?
+- CLM-9240 approved for Academy adults: Say it has to wait for Mum, and plan something else for tonight
+- CLM-9240 approved for Academy adults: Yes. She may be cross for a bit. You’ve been kind, and it’s still her mum’s choice.
+- CLM-9240 approved for Academy adults: Say you’ll ask Mum some time, and hope that Ava forgets all about it
+- CLM-9240 approved for Academy adults: Asking Mum is right. Ava will trust you more if you say when. What could you tell her?
+- CLM-9240 approved for Academy adults: Buy it just this once, and tell her mum tomorrow
+- CLM-9240 approved for Academy adults: It’s hard to see her upset. By tomorrow it’s already been bought, though. What could you say to Ava now?
+- CLM-9240 approved for Academy adults: A birthday yes
+- CLM-9240 approved for Academy adults: It’s Ava’s birthday. You ask her dad about the game. He says, “Yes, a five-pound gift card would be great. Not a card number, please.” What do you do?
+- CLM-9240 approved for Academy adults: Make it twenty pounds, since it’s her birthday
+- CLM-9240 approved for Academy adults: It’s a generous thought. Her dad agreed to one amount. What did he say yes to?
+- CLM-9240 approved for Academy adults: Buy the five-pound gift card and wrap it up
+- CLM-9240 approved for Academy adults: Yes. You asked, he said yes, and you kept to it. Enjoy giving it.
+- CLM-9240 approved for Academy adults: Give her dad the money, and let him do it
+- CLM-9240 approved for Academy adults: That works too. He’s said that a gift card from you is fine, though. Would you like to be the one to give it?
+- CLM-9240 approved for Academy adults: Say it in your own words
+- CLM-9240 approved for Academy adults: Tell someone what you’d say to Ava, word for word. Then finish: “If a grandchild asks me to pay in a game, then I ...” Listener: be Ava and say “but it ends tonight!”
+- CLM-9240 approved for Academy adults: Example: “If a grandchild asks me to pay in a game, then I say: let’s ask your mum or dad, and I’ll tell you what they say.”
+- CLM-9240 approved for Academy adults: Agree how gifts work
+- CLM-9240 approved for Academy adults: Without scrolling up, what was wrong with adding a card to the “free” trial?
+- CLM-9240 approved for Academy adults: Come back before the next birthday and check what the parents have agreed. Nothing is stored.
+- CLM-9240 approved for Academy adults: Your family action is below this practice round.
+- CLM-9240 approved for Academy adults: Pick a day this week. Ask the parents how they’d like you to give gifts in games, if at all.
+- CLM-9240 approved for Academy adults: Never save your card in a grandchild’s game or phone.
+- CLM-9240 approved for Academy adults: Tell the grandchild what you agreed, so there are no surprises.
+- CLM-9240 approved for Academy adults: Say it as an if-then: “If you ask me to buy something, then we ask your parents together.”
+- CLM-9240 approved for Academy adults: What gifts do you like to give?
+- CLM-9240 approved for Academy adults: What would you say if asked again?
