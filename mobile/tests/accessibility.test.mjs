@@ -36,7 +36,12 @@ test("bundled text scales and reflows, with roomy footer and emergency targets",
   assert.match(css, /\.foot a, \.card p a, \.band a\s*\{[^}]*min-height: 48px;[^}]*min-width: 48px/);
 });
 
-test("the whole top instruction calls 999 and every number has a service name", () => {
+// The held page adds the picture and bullying help (lib/safety/picture-help.ts). It isn't in the apps yet.
+/** Read as text, because these tests run without a build step. */
+const held = /pictureHelpHeld = \(\): boolean => true;/.test(read("../lib/safety/picture-help.ts"));
+for (const [name, help] of [["in the apps", read("www/emergency.html")], ["held", read("held/emergency.html")]])
+test(`the whole top instruction calls 999 and every number has a service name (${name})`, () => {
+  const more = name === "held" || !held;
   assert.match(help, /class="band"><a href="tel:999"[^>]*>If a child is in immediate danger, call 999 now\.<\/a>/);
   const names = { 999: "emergency services", 101: "police", "03001232040": "Report Fraud",
     "08001111": "Childline", 85258: "Shout", 116123: "Samaritans", "08088005000": "NSPCC", 111: "NHS", "08088088000": "Lifeline", "03456000459": "Revenge Porn Helpline" };
@@ -44,11 +49,13 @@ test("the whole top instruction calls 999 and every number has a service name", 
   // Count each service once per incident, then check every action including both renewed calls.
   const links = help.split('<section class="card">').flatMap(section =>
     [...new Set([...section.matchAll(contact)].map(match => match[1]))]);
-  assert.equal(links.length, 19);
+  assert.equal(links.length, more ? 26 : 19);
   const actions = [...help.matchAll(contact)];
   assert.deepEqual(actions.map(match => match[1]), [
-    "999", "999", "999", "999", "116123", "101", "08001111", "03456000459", "999", "101", "03001232040", "101",
-    "999", "999", "111", "08088088000", "08001111", "85258", "116123", "999", "101", "08088005000",
+    "999", "999", "999", "999", "116123", "101", "08001111", "03456000459",
+    ...(more ? ["999", "101", "101", "101", "101", "08001111", "999", "101", "101", "101", "08001111", "08088005000"] : []),
+    "999", "101", "03001232040", "101",
+    "999", "999", "111", "08088088000", "08001111", "85258", "116123", "999", "101", ...(more ? ["101"] : []), "08088005000",
   ]);
   for (const [,number,attrs,visible] of actions) {
     const label = attrs.match(/aria-label="([^"]+)"/)?.[1] || "";

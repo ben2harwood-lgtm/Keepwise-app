@@ -5,6 +5,7 @@ import EmergencyPage from "../../app/emergency/page";
 import FirstHourPage from "../../app/first-hour/page";
 import styles from "../../components/free-tools/FreeTools.module.css";
 import { claims } from "../../content/claims/register.json";
+import { pictureHelpHeld } from "../../lib/safety/picture-help";
 import { getGuide } from "../../lib/guides";
 import { parsePage } from "../../scripts/content/free-launch-link-audit.mjs";
 import { checkRenderedClaims } from "../../scripts/gate/rendered-claims.mjs";
@@ -56,7 +57,9 @@ function compareOffline(compare: Compare) {
   compare("Offline • Blackmail order", actions(web), actions(offline));
 
   // The original parity target gives each blackmail condition its own tap-to-call link.
-  const target = ["999", "999", "999", "101", "999", "101", "101", "999", "999", "0808 808 8000", "999", "101", "0808 800 5000"];
+  const picture = ["999", "101", "101", "101", "101"], bullying = ["999", "101", "101", "101", "0808 800 5000"], school = ["101"];
+  const added = (numbers: string[]) => (pictureHelpHeld() ? [] : numbers);
+  const target = ["999", "999", "999", "101", ...added(picture), ...added(bullying), "999", "101", "101", "999", "999", "0808 808 8000", "999", "101", ...added(school), "0808 800 5000"];
   const linked = offline.querySelectorAll('a[href^="tel:"]').map(text).filter((n: string) => /^(999|101|0808)/.test(n));
   compare("Offline • Call links", target.join(" → "), linked.join(" → "));
 }
@@ -115,6 +118,8 @@ describe("emergency signpost and offline help", () => {
     // The browser check in print.mjs also applies the print stylesheet and checks visibility.
     for (const page of [web, firstHour]) {
       const copy = parsePage(page.toString());
+      // Held in lib/safety/home-abuse-help.ts, and for the screen only on purpose.
+      copy.querySelector("#more-help")?.remove();
       const instructions = () => copy.querySelectorAll(".emergency-band, aside, p, li").map(text)
         .filter((line: string) => urgent.test(line));
       const screen = instructions();

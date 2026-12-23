@@ -2,81 +2,89 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
-const offline = readFileSync(new URL("../www/emergency.html", import.meta.url), "utf8");
+const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
+const shipped = read("../www/emergency.html");
+// The next page adds the bullying card. It is held (lib/safety/picture-help.ts), and isn't in the apps.
+const pages = [["in the apps", shipped], ["held", read("../held/emergency.html")]];
+/** Read as text, because these tests run without a build step. */
+const held = /pictureHelpHeld = \(\): boolean => true;/.test(read("../../lib/safety/picture-help.ts"));
+const cardCount = (page) => (page === shipped && held ? 8 : 9);
 const site = readFileSync(new URL("../../app/emergency/page.tsx", import.meta.url), "utf8");
 const digits = (s) => s.replace(/\D/g, "");
 const siteDigits = digits(site);
 
-test("every phone number in the offline page is on the website's emergency page", () => {
-  const numbers = [...offline.matchAll(/href="(?:tel|sms):([0-9]+)/g)].map((m) => m[1]);
-  assert.ok(numbers.length >= 8);
-  for (const n of numbers) assert.ok(siteDigits.includes(n), `${n} is not on app/emergency/page.tsx`);
-});
+for (const [name, offline] of pages) {
+  test(`every phone number in the offline page is on the website's emergency page (${name})`, () => {
+    const numbers = [...offline.matchAll(/href="(?:tel|sms):([0-9]+)/g)].map((m) => m[1]);
+    assert.ok(numbers.length >= 8);
+    for (const n of numbers) assert.ok(siteDigits.includes(n), `${n} is not on app/emergency/page.tsx`);
+  });
 
-test("every web link in the offline page is on the website's emergency page", () => {
-  const links = [...offline.matchAll(/href="(https:[^"]+)"/g)].map((m) => m[1]);
-  assert.ok(links.length >= 6);
-  for (const link of links) assert.ok(site.includes(link), `${link} is not on app/emergency/page.tsx`);
-});
+  test(`every web link in the offline page is on the website's emergency page (${name})`, () => {
+    const links = [...offline.matchAll(/href="(https:[^"]+)"/g)].map((m) => m[1]);
+    assert.ok(links.length >= 6);
+    for (const link of links) assert.ok(site.includes(link), `${link} is not on app/emergency/page.tsx`);
+  });
 
-test("nothing to sell on the offline emergency page", () => {
-  assert.doesNotMatch(offline, /£|price|member|buy|subscribe|pricing|checkout/i);
-});
+  test(`nothing to sell on the offline emergency page (${name})`, () => {
+    assert.doesNotMatch(offline, /£|price|member|buy|subscribe|pricing|checkout/i);
+  });
 
-test("999 comes first wherever a card gives both 999 and a slower route", () => {
-  const cards = [...offline.matchAll(/<section class="card">([\s\S]*?)<\/section>/g)].map((m) => m[1]);
-  for (const card of cards) {
-    const first999 = card.indexOf('href="tel:999"');
-    if (first999 < 0) continue;
-    for (const slower of ['href="tel:101"', 'href="tel:08001111"', 'href="tel:116123"', 'href="https://www.ceop.police.uk/']) {
-      const at = card.indexOf(slower);
-      if (at >= 0) assert.ok(first999 < at, `999 should come before ${slower} in: ${card.slice(0, 80)}`);
+  test(`999 comes first wherever a card gives both 999 and a slower route (${name})`, () => {
+    const cards = [...offline.matchAll(/<section class="card">([\s\S]*?)<\/section>/g)].map((m) => m[1]);
+    for (const card of cards) {
+      const first999 = card.indexOf('href="tel:999"');
+      if (first999 < 0) continue;
+      for (const slower of ['href="tel:101"', 'href="tel:08001111"', 'href="tel:116123"', 'href="https://www.ceop.police.uk/']) {
+        const at = card.indexOf(slower);
+        if (at >= 0) assert.ok(first999 < at, `999 should come before ${slower} in: ${card.slice(0, 80)}`);
+      }
     }
-  }
-  assert.doesNotMatch(offline, /999<\/a> or <a href="tel:101">101<\/a>|999\/101/);
-});
+    assert.doesNotMatch(offline, /999<\/a> or <a href="tel:101">101<\/a>|999\/101/);
+  });
 
-test("the NSPCC email hours are stated (email outside 11am to 4pm isn't received)", () => {
-  assert.match(offline, /help@nspcc\.org\.uk from 11am to 4pm every day/);
-  assert.doesNotMatch(offline, /help@nspcc\.org\.uk \(any time\)/);
-});
+  test(`the NSPCC email hours are stated (email outside 11am to 4pm isn't received) (${name})`, () => {
+    assert.match(offline, /help@nspcc\.org\.uk from 11am to 4pm every day/);
+    assert.doesNotMatch(offline, /help@nspcc\.org\.uk \(any time\)/);
+  });
 
-test("on a school concern, the police come before the school", () => {
-  const school = offline.slice(offline.indexOf("A concern connected to school"));
-  assert.ok(school.indexOf("police") < school.indexOf("safeguarding or child-protection lead"));
-});
+  test(`on a school concern, the police come before the school (${name})`, () => {
+    const school = offline.slice(offline.indexOf("A concern connected to school"));
+    assert.ok(school.indexOf("police") < school.indexOf("safeguarding or child-protection lead"));
+  });
 
-test("the blackmail card's 999 threshold covers anyone, not only children", () => {
-  const raw = offline.slice(offline.indexOf("Sextortion or blackmail in progress"));
-  assert.ok(raw.slice(0, 600).includes('If anyone is in immediate danger, call <a href="tel:999" aria-label="999 emergency services">999</a> now'));
-  // Check the original instruction independently of the newly required accessible name.
-  const card = raw.replace(' aria-label="999 emergency services"', "");
-  assert.match(card.slice(0, 600), /If anyone is in immediate danger, call <a href="tel:999">999<\/a> now/);
-});
+  test(`the blackmail card's 999 threshold covers anyone, not only children (${name})`, () => {
+    const raw = offline.slice(offline.indexOf("Sextortion or blackmail in progress"));
+    assert.ok(raw.slice(0, 600).includes('If anyone is in immediate danger, call <a href="tel:999" aria-label="999 emergency services">999</a> now'));
+    // Check the original instruction independently of the newly required accessible name.
+    const card = raw.replace(' aria-label="999 emergency services"', "");
+    assert.match(card.slice(0, 600), /If anyone is in immediate danger, call <a href="tel:999">999<\/a> now/);
+  });
+
+  test(`the same-day step and renewed emergency call precede the listening services (${name})`, () => {
+    const raw = offline.split("<h2>Your child is distressed, or at risk of self-harm</h2>")[1].split("</section>")[0];
+    assert.ok(raw.includes('If you become unsure you can keep them from harm, call <a href="tel:999" aria-label="999 emergency services">999</a>.'));
+    const distress = raw.replaceAll(' aria-label="999 emergency services"', "");
+    assert.match(distress, /life is at risk[\s\S]*stay with them and seek urgent advice today[\s\S]*If you become unsure you can keep them from harm, call <a href="tel:999">999<\/a>\./);
+    for (const contact of ["tel:08001111", "sms:85258?body=SHOUT", "tel:116123"]) {
+      assert.ok(distress.indexOf(contact) > distress.lastIndexOf('href="tel:999"'), contact);
+    }
+  });
+
+  test(`the offline chip and 999 stay outside every script-free disclosure (${name})`, () => {
+    assert.match(offline, /Works offline[\s\S]*href="tel:999"[\s\S]*<details/);
+    const cards = [...offline.matchAll(/<details[^>]*>\s*<summary>([^<]+)<\/summary>\s*<section class="card">\s*<h2>([^<]+)<\/h2>[\s\S]*?<\/section>\s*<\/details>/g)];
+    assert.equal(cards.length, cardCount(offline));
+    for (const [, label, heading] of cards) assert.equal(label, heading);
+  });
+}
 
 test("every bundled contact card has its exact wording in the claims register", () => {
   const { claims } = JSON.parse(readFileSync(new URL("../../content/claims/register.json", import.meta.url), "utf8"));
   const entries = claims.filter(c => c.sources.includes("mobile/www/emergency.html") && c.status !== "withdrawn");
-  const cards = [...offline.matchAll(/<section class="card">([\s\S]*?)<\/section>/g)];
-  assert.equal(cards.length, 8);
+  const cards = [...shipped.matchAll(/<section class="card">([\s\S]*?)<\/section>/g)];
+  assert.equal(cards.length, cardCount(shipped));
   for (const [, card] of cards) {
     assert.ok(entries.some(c => c.wording === card.trim()), card.trim().split("\n")[0]);
   }
-});
-
-test("the same-day step and renewed emergency call precede the listening services", () => {
-  const raw = offline.split("<h2>Your child is distressed, or at risk of self-harm</h2>")[1].split("</section>")[0];
-  assert.ok(raw.includes('If you become unsure you can keep them from harm, call <a href="tel:999" aria-label="999 emergency services">999</a>.'));
-  const distress = raw.replaceAll(' aria-label="999 emergency services"', "");
-  assert.match(distress, /life is at risk[\s\S]*stay with them and seek urgent advice today[\s\S]*If you become unsure you can keep them from harm, call <a href="tel:999">999<\/a>\./);
-  for (const contact of ["tel:08001111", "sms:85258?body=SHOUT", "tel:116123"]) {
-    assert.ok(distress.indexOf(contact) > distress.lastIndexOf('href="tel:999"'), contact);
-  }
-});
-
-test("the offline chip and 999 stay outside all eight script-free disclosures", () => {
-  assert.match(offline, /Works offline[\s\S]*href="tel:999"[\s\S]*<details>/);
-  const cards = [...offline.matchAll(/<details>\s*<summary>([^<]+)<\/summary>\s*<section class="card">\s*<h2>([^<]+)<\/h2>[\s\S]*?<\/section>\s*<\/details>/g)];
-  assert.equal(cards.length, 8);
-  for (const [, label, heading] of cards) assert.equal(label, heading);
 });
