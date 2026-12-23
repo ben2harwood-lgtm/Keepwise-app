@@ -8,6 +8,7 @@ import { currentAccount } from "../../lib/household/browser-privacy";
 import type { MemberSchema } from "../../lib/member/types";
 import { SLICE, readHouseholdMap } from "../../lib/household/state";
 import { MENU_WORDS, currentItem, forHousehold, type Menu, type MenuHousehold, type MenuItem, type MenuSectionId } from "../../lib/member/menu";
+import { revealFolds } from "../household/Fold";
 import styles from "./menu.module.css";
 
 /** Line icons from the approved menu (placement preview, dash.js). Decorative: each sits beside its words. */
@@ -74,12 +75,14 @@ export function samePage(href: string, location: { pathname: string; href: strin
 }
 
 /**
- * Focus what a menu link on this page opens: the section its #fragment names (a fold's summary, for a fold), or the
- * page's title. Focus never stays behind on the menu or its button.
+ * Focus what a menu link on this page opens: the section its #fragment names (a fold's summary, for a fold; a heading
+ * inside a fold opens that fold first), or the page's title. Focus never stays behind on the menu or its button.
  */
 export function focusTarget(href: string) {
   const id = decodeURIComponent(new URL(href, window.location.href).hash.slice(1));
   let target = (id ? document.getElementById(id) : null) ?? document.querySelector<HTMLElement>("main h1");
+  // A heading inside a closed fold (#routines in Routines): open every fold around it first, or it can't take focus.
+  revealFolds(target);
   if (target instanceof HTMLDetailsElement) {
     target.open = true;
     target = target.querySelector<HTMLElement>(":scope > summary") ?? target;

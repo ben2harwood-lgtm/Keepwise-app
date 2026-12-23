@@ -8,7 +8,7 @@ import { servedPath } from "../../lib/release";
 import { getCapability } from "../../features/_shell";
 import { claims } from "../../content/claims/register.json";
 import { PROGRAMMES_LINK } from "../../lib/member/menu";
-import { samePage } from "../../components/member/MemberMenu";
+import { focusTarget, samePage } from "../../components/member/MemberMenu";
 
 const access = vi.hoisted(() => vi.fn(async () => true));
 vi.mock("../../lib/guard", () => ({ canAccessLibrary: access }));
@@ -213,5 +213,33 @@ describe("reading the household for the menu", () => {
     const { retryDelay, RETRIES } = await import("../../components/member/MemberMenu");
     const waits = Array.from({ length: RETRIES + 3 }, (_, tries) => retryDelay(tries));
     expect(waits).toEqual([500, 1000, 2000, 4000, 8000, null, null, null]);
+  });
+});
+
+describe("a menu pick for a part of this page (focusTarget)", () => {
+  // A minimal stand-in for the page: no browser DOM in these tests.
+  class El {
+    tag: string; parentElement: El | null; attrs: Record<string, string> = {}; focused = false; scrolled = false; open = false;
+    constructor(tag: string, parent: El | null = null) { this.tag = tag; this.parentElement = parent; }
+    closest(sel: string): El | null { for (let at: El | null = this; at; at = at.parentElement) if (at.tag === sel) return at; return null; }
+    matches(sel: string) { return sel.split(", ").includes(this.tag) || this.tag in this.attrs; }
+    setAttribute(name: string, value: string) { this.attrs[name] = value; }
+    querySelector() { return null; }
+    focus() { this.focused = true; }
+    scrollIntoView() { this.scrolled = true; }
+  }
+  class Details extends El {}
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("opens the Routines fold around #routines before it focuses the heading", () => {
+    const fold = new Details("details");
+    const heading = new El("h2", new El("div", fold));
+    vi.stubGlobal("HTMLDetailsElement", Details);
+    vi.stubGlobal("window", { location: { href: "https://fictional.test/library/household" } });
+    vi.stubGlobal("document", { getElementById: (id: string) => id === "routines" ? heading : null, querySelector: () => null });
+    focusTarget("/library/household#routines");
+    expect(fold.open).toBe(true);
+    expect(heading.focused).toBe(true);
+    expect(heading.attrs.tabindex).toBe("-1");
   });
 });

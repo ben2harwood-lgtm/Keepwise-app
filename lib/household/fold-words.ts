@@ -7,7 +7,7 @@ export const DUE_NOW = "Due now.";
 
 /**
  * Keep a copy, folded (22 Dec launch review): plain words for what a download holds, in place of "fictional branch
- * choices" and the stored names of saved parts ("household marks"). CLM-3979 to CLM-3981.
+ * choices" and the stored names of saved parts ("household marks"). CLM-3979 and CLM-3980.
  */
 export const COPY_HOLDS = "A download includes your first-phone answers, dated set-up ticks, completed lessons, tool choices and the openings you picked in Practise a conversation.";
 /** Each saved part a download can also hold, by the name a parent knows it by. A part with no name here is listed as before. */
