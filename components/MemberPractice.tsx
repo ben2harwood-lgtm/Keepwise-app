@@ -24,7 +24,7 @@ export function MemberPracticeView({ conversation, selected, ready = true, messa
     {branch && <section aria-live="polite"><h2>A fictional reply</h2><p>{branch.reply}</p><h3>Why this opening may help</h3><p>{branch.why}</p>
       <h3>A possible next line</h3><p>{branch.followUp}</p><h3>Try next</h3><p>{conversation.nextStep}</p></section>}
     <p role="status">{message}</p>
-    <p>Prepared 12 November 2026. Source: {conversation.source}</p>
+    <p>Prepared 12 November 2026.</p>
     <p><a href="/library/practice">Choose another situation</a> · <a href="/library/household">Download or restore your choices</a></p>
   </>;
 }
