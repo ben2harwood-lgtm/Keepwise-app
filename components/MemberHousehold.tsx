@@ -141,7 +141,7 @@ export function MemberHousehold({ schema, facts, courses, tools }: {
           return { ...member, slices };
         });
       } else {
-        restoreBackup(emptyBackup(schema), schema);
+        restoreBackup(emptyBackup(schema), schema, { clear: true });
       }
       setPendingBackup(null);
       if (scope === "all" && !forgetCourseProgress()) {
