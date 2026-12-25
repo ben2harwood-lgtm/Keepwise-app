@@ -36,13 +36,15 @@ try {
     await page.locator("header nav").waitFor();
     const firstHour = route === "/first-hour";
     // Seven steps, other incidents and easy-read, or eight emergency contacts.
+    // The missing child card (held in lib/safety/missing-child-help.ts) adds one more, and also needs the third sheet.
     // The abuse at home card (held in lib/safety/home-abuse-help.ts) is for the screen only.
     const sections = page.locator(firstHour ? "main section[id], section[aria-labelledby=other]" : "main article:not(.no-print)");
     // The bullying card (held in lib/safety/picture-help.ts) adds a ninth contact and, only while it shows, a third sheet.
     // Two sheets is possible at 11pt with every step kept, but only with almost no space between lines and paragraphs,
     // and repeated web addresses removed. A small edit could then push it over. We chose a third sheet that is easy to
-    // read instead (22 December 2026). Without the card, two is the limit.
+    // read instead (22 December 2026). Without either card, two is the limit.
     const bullying = await page.locator("#bullying").count();
+    const missing = await page.locator("#missing").count();
     const banner = page.locator(firstHour ? '[aria-label="Urgent help"]' : ".emergency-band");
     const urgentText = await banner.innerText();
     const screenText = await sections.allInnerTexts();
@@ -51,7 +53,7 @@ try {
       assert.deepEqual(ids, ["stop", "bank", "secure", "evidence", "report", "rules", "family", "other", "easy-read"]);
       assert.match(screenText.at(-1), /^Short steps, in this order\..*1\. Stop all contact.*5\. Report it/s);
     } else {
-      assert.equal(screenText.length, bullying ? 9 : 8, route);
+      assert.equal(screenText.length, 8 + bullying + missing, route);
     }
 
     await page.emulateMedia({ media: "print" });
@@ -80,7 +82,7 @@ try {
       originalPages = await a4Pages(page);
       assert.ok(count > originalPages, `${route} missing separate easy-read pages`);
     }
-    assert.ok(originalPages >= 1 && originalPages <= (bullying ? 3 : 2), `${route} original printed ${originalPages} pages`);
+    assert.ok(originalPages >= 1 && originalPages <= (bullying || missing ? 3 : 2), `${route} original printed ${originalPages} pages`);
     console.log(`${route}: ${count} A4 pages`);
   }
 } finally {

@@ -19,7 +19,9 @@ const advice = (page: Node) => {
 const text = (node: Node) => node.text.replace(/\s+/g, " ").trim();
 
 /** Every number the two pages may dial, checked against each service's own page. A new one needs the same check. */
-const CALL = ["999", "101", "111", "159", "116 123", "0300 123 2040", "0345 6000 459", "0800 1111", "0808 800 5000", "0808 808 8000"];
+const CALL = ["999", "101", "111", "159", "116 123", "0300 123 2040", "0345 6000 459", "0800 1111", "0808 800 5000", "0808 808 8000",
+  // The abuse at home card, held in lib/safety/home-abuse-help.ts.
+  "0808 2000 247", "0808 168 9111", "0800 027 1234", "0808 80 10 800", "0808 802 1414", "0808 801 0327"];
 
 /** Which service owns which number, and the pages that must show them side by side. */
 const SERVICES = [
@@ -69,6 +71,8 @@ describe.each(Object.entries(pages))("%s phone numbers", (route, page) => {
   it("leaves no call number as plain text", () => {
     const main = advice(page);
     for (const node of main.querySelectorAll("a") as Node[]) node.remove();
+    // One line on the abuse at home card is for people who can't make a voice call, so its numbers aren't links on purpose.
+    for (const node of main.querySelectorAll("#more-help p") as Node[]) if (text(node).startsWith("Deaf,")) node.remove();
     // 159 also appears in the sentences that explain it, which aren't instructions to dial.
     const left = text(main).match(/\b(999|101|111|116 123|0[38]\d\d(?: \d{3,4}){1,2})\b|dial 159/g) ?? [];
     expect(left).toEqual([]);

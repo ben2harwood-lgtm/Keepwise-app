@@ -5,6 +5,8 @@ import type { Metadata } from "next";
 import { brand } from "../../lib/brand";
 import { BULLYING_HELP, PICTURE_HELP, pictureHelpHeld } from "../../lib/safety/picture-help";
 import { HOME_ABUSE_HELP, homeAbuseHelpHeld } from "../../lib/safety/home-abuse-help";
+import { MISSING_CHILD_HELP, missingChildHelpHeld } from "../../lib/safety/missing-child-help";
+import { EarlyLeave } from "../../components/free-tools/EarlyLeave";
 import { LeavePage } from "../../components/free-tools/LeavePage";
 import { WhatNext } from "../../components/free-tools/WhatNext";
 import styles from "./print.module.css";
@@ -75,14 +77,22 @@ const ADULT_LINKS: Record<string, string> = {
   "check its website": "https://revengepornhelpline.org.uk/",
   "StopNCII": "https://stopncii.org/",
   "Take It Down": "https://takeitdown.ncmec.org/",
+  "victimsupport.org.uk": "https://www.victimsupport.org.uk/help-and-support/get-help/support-near-you/live-chat/",
+  "dsahelpline.org": "https://dsahelpline.org/",
+};
+
+/** Numbers that take texts here, so tapping one never starts a call. */
+const TEXTS: Record<string, string> = {
+  "85258": "sms:85258?body=SHOUT",
+  "07860 077333": "sms:07860077333",
+  "07401 288595": "sms:07401288595",
 };
 
 /** One of the lines above, word for word, with its phone numbers and official sites made tappable. */
 function Tappable({ line }: { line: string }) {
-  return line.split(/\b(999|101|111|116 123|0345 6000 459|0808 808 8000|0800 1111|0808 800 5000|0808 2000 247|0800 027 1234|0808 80 10 800|0808 802 1414|0808 801 0327|85258|check its website|StopNCII|Take It Down)\b/).map((part, i) => {
+  return line.split(/\b(999|101|111|116 123|0345 6000 459|0808 808 8000|0800 1111|0808 800 5000|0808 2000 247|0800 027 1234|0808 80 10 800|0808 802 1414|0808 801 0327|0808 168 9111|07860 077333|07401 288595|85258|check its website|StopNCII|Take It Down|victimsupport\.org\.uk|dsahelpline\.org)\b/).map((part, i) => {
     if (i % 2 === 0) return part;
-    // Shout only takes texts, so its number opens a text and never a call.
-    if (part === "85258") return <a key={i} className={styles.tel} href="sms:85258?body=SHOUT">{part}</a>;
+    if (TEXTS[part]) return <a key={i} className={styles.tel} href={TEXTS[part]}>{part}</a>;
     return ADULT_LINKS[part] ? <a key={i} href={ADULT_LINKS[part]}>{part}</a> : <Tel key={i} n={part} />;
   });
 }
@@ -181,9 +191,11 @@ export default function EmergencyPage() {
             </article>
           </div>
 
+          {!homeAbuseHelpHeld() && <EarlyLeave />}
           <nav className={`container narrow ${styles.jump}`} aria-labelledby="situations-title">
             <h2 id="situations-title" className={styles.jumpTitle}>Something else? Find your situation</h2>
             <ul>
+              {!missingChildHelpHeld() && <li><a href="#missing">{MISSING_CHILD_HELP.TITLE}</a></li>}
               {!pictureHelpHeld() && <li><a href="#bullying">{BULLYING_HELP.TITLE}</a></li>}
               {SITUATIONS.map((s) => (
                 <li key={s.id}><a href={`#${s.id}`}>{s.id === "image-shared" && !pictureHelpHeld() ? PICTURE_HELP.TITLE : s.label}</a></li>
@@ -193,6 +205,15 @@ export default function EmergencyPage() {
           </nav>
 
           <div className="container two-card-grid">
+            {!missingChildHelpHeld() && (
+              <article id="missing" className="emergency-card">
+                <h3>{MISSING_CHILD_HELP.TITLE}</h3>
+                <p><strong><Tappable line={MISSING_CHILD_HELP.EMERGENCY} /></strong></p>
+                <p><Tappable line={MISSING_CHILD_HELP.OTHERWISE} /></p>
+                <p>{MISSING_CHILD_HELP.NO_WAIT}</p>
+              </article>
+            )}
+
             <article id="image-shared" className="emergency-card">
               <h3>{pictureHelpHeld() ? "A nude or sexual image or video of an under-18 — shared or threatened" : PICTURE_HELP.TITLE}</h3>
               {pictureHelpHeld() ? <p>{COPY.NUDIFY}</p> : <>
@@ -366,21 +387,28 @@ export default function EmergencyPage() {
             {!homeAbuseHelpHeld() && (
               <article id="more-help" className="emergency-card no-print">
                 <h3>{HOME_ABUSE_HELP.TITLE}</h3>
-                <p>
-                  <LeavePage className="button button-secondary">{HOME_ABUSE_HELP.LEAVE}</LeavePage>
+                {/* Stays in view while the card is on screen, so there is always a way out. */}
+                <p className={styles.leave}>
+                  <LeavePage className="button button-dark">{HOME_ABUSE_HELP.LEAVE}</LeavePage>
                 </p>
                 <p><strong><Tappable line={HOME_ABUSE_HELP.DANGER.lead} /></strong> {HOME_ABUSE_HELP.DANGER.rest}</p>
                 <p>{HOME_ABUSE_HELP.SILENT}</p>
                 <p>{HOME_ABUSE_HELP.ADDRESS}</p>
+                {/* Only the sign language site is a link. A tap on 999 would start a voice call, and this is for people who can't make one. */}
+                <p>
+                  {HOME_ABUSE_HELP.TEXT_999.split("999bsl.co.uk")[0]}<a href="https://999bsl.co.uk/">999bsl.co.uk</a>
+                  {HOME_ABUSE_HELP.TEXT_999.split("999bsl.co.uk")[1]}
+                </p>
+                <p>{HOME_ABUSE_HELP.TRACES}</p>
                 <p>{HOME_ABUSE_HELP.ANY_TIME}</p>
                 <ul>
-                  {[HOME_ABUSE_HELP.ENGLAND, HOME_ABUSE_HELP.SCOTLAND, HOME_ABUSE_HELP.WALES, HOME_ABUSE_HELP.NI].map((line) => (
+                  {[HOME_ABUSE_HELP.ENGLAND, HOME_ABUSE_HELP.ENGLAND_ANYONE, HOME_ABUSE_HELP.SCOTLAND, HOME_ABUSE_HELP.WALES, HOME_ABUSE_HELP.NI].map((line) => (
                     <li key={line}><Tappable line={line} /></li>
                   ))}
                 </ul>
                 <p><Tappable line={HOME_ABUSE_HELP.MEN} /></p>
+                <p><Tappable line={HOME_ABUSE_HELP.NO_CALL} /></p>
                 <p><Tappable line={HOME_ABUSE_HELP.UNDER_18} /></p>
-                <p>{HOME_ABUSE_HELP.TRACES}</p>
               </article>
             )}
           </div>

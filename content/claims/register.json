@@ -51864,7 +51864,7 @@
     },
     {
       "id": "CLM-8547",
-      "wording": "Scotland: 0800 027 1234",
+      "wording": "Scotland, for anyone: 0800 027 1234",
       "sources": ["lib/safety/home-abuse-help.ts"],
       "surfaces": ["/emergency"],
       "kind": "boundary",
@@ -51876,7 +51876,7 @@
     },
     {
       "id": "CLM-8548",
-      "wording": "Wales: 0808 80 10 800",
+      "wording": "Wales, for anyone: 0808 80 10 800",
       "sources": ["lib/safety/home-abuse-help.ts"],
       "surfaces": ["/emergency"],
       "kind": "boundary",
@@ -51888,7 +51888,7 @@
     },
     {
       "id": "CLM-8549",
-      "wording": "Northern Ireland: 0808 802 1414",
+      "wording": "Northern Ireland, for anyone aged 18 or over: 0808 802 1414",
       "sources": ["lib/safety/home-abuse-help.ts"],
       "surfaces": ["/emergency"],
       "kind": "boundary",
@@ -51900,7 +51900,8 @@
     },
     {
       "id": "CLM-8550",
-      "wording": "Men can call the Men's Advice Line on 0808 801 0327, 10am to 5pm, Monday to Friday.",
+      "wording": "Men can also call the Men's Advice Line on 0808 801 0327, 10am to 5pm, Monday to Friday.",
+      "lines": ["Men can also call the Men's Advice Line on 0808 801 0327, 10am to 5pm, Monday to Friday.", "It may close on bank holidays."],
       "sources": ["lib/safety/home-abuse-help.ts"],
       "surfaces": ["/emergency"],
       "kind": "boundary",
@@ -51924,8 +51925,8 @@
     },
     {
       "id": "CLM-8552",
-      "wording": "This page stays in your browser history, and calls can show in your phone's call log.",
-      "lines": ["This page stays in your browser history, and calls can show in your phone's call log.", "If someone checks your phone, use one they can't see, if you can."],
+      "wording": "This page stays in your browser history, and calls, texts and chats can show on your phone.",
+      "lines": ["This page stays in your browser history, and calls, texts and chats can show on your phone.", "If someone checks your phone, use one they can't see, if you can."],
       "sources": ["lib/safety/home-abuse-help.ts"],
       "surfaces": ["/emergency"],
       "kind": "boundary",
@@ -52009,6 +52010,130 @@
       "owner": "Team 6 Free tools",
       "status": "pending-ben",
       "withdrawWhen": "The page, the emergency page or the first-hour page changes these steps."
+    },
+    {
+      "id": "CLM-8559",
+      "wording": "You can't find or reach your child",
+      "sources": ["lib/safety/missing-child-help.ts"],
+      "surfaces": ["/emergency"],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: missingChildHelpHeld() keeps it off every page. Sources, read 25 Dec 2026: Met Police, what to do when someone goes missing; Police Scotland, reporting a missing person; National Crime Agency, report someone missing; Missing People (always 999 for a child). Line TITLE.",
+      "scope": "Help for a missing child, held card.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-8560",
+      "wording": "Call 999 now if they're a young child, may be in danger, might hurt themselves, could easily come to harm, or may be with someone they only know online.",
+      "lines": ["Call 999 now if they're a young child, may be in danger, might hurt themselves, could easily come to harm, or may be with someone they only know online.", "If you're not sure, call 999."],
+      "sources": ["lib/safety/missing-child-help.ts"],
+      "surfaces": ["/emergency"],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: missingChildHelpHeld() keeps it off every page. Sources, read 25 Dec 2026: Met Police, what to do when someone goes missing; Police Scotland, reporting a missing person; National Crime Agency, report someone missing; Missing People (always 999 for a child). Line EMERGENCY.",
+      "scope": "Help for a missing child, held card.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-8561",
+      "wording": "If you're sure none of that applies, quickly check your home, your messages, their friends and family, and where they were last seen.",
+      "lines": ["If you're sure none of that applies, quickly check your home, your messages, their friends and family, and where they were last seen.", "Small children can hide in small spaces.", "If you still can't find them, call 999.", "Tell the police what you've checked."],
+      "sources": ["lib/safety/missing-child-help.ts"],
+      "surfaces": ["/emergency"],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: missingChildHelpHeld() keeps it off every page. Sources, read 25 Dec 2026: Met Police, what to do when someone goes missing; Police Scotland, reporting a missing person; National Crime Agency, report someone missing; Missing People (always 999 for a child). Line OTHERWISE.",
+      "scope": "Help for a missing child, held card.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-8562",
+      "wording": "You don't have to wait 24 hours to report a child missing.",
+      "sources": ["lib/safety/missing-child-help.ts"],
+      "surfaces": ["/emergency"],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: missingChildHelpHeld() keeps it off every page. Sources, read 25 Dec 2026: Met Police, what to do when someone goes missing; Police Scotland, reporting a missing person; National Crime Agency, report someone missing; Missing People (always 999 for a child). Line NO_WAIT.",
+      "scope": "Help for a missing child, held card.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-8563",
+      "wording": "The first steps stay the same: write down what happened, and get help from a trusted adult and the official services.",
+      "sources": ["lib/safety/line-fixes.ts"],
+      "surfaces": ["/topics/online-harms"],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held in LINE_FIXES. Replaces \"keep the evidence\" beside fake images. The rest of the paragraph is on live pages word for word, so it can't be registered as pending. Source: Met Police, sextortion, reporting it to us.",
+      "scope": "Online harms topic page.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-8564",
+      "wording": "If it was stolen, or someone could get into it, call your bank on the number on your card or statement to freeze the cards and banking on the phone.",
+      "sources": ["lib/safety/line-fixes.ts"],
+      "surfaces": ["/first-hour"],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held in LINE_FIXES. Source, read 25 Dec 2026: Met Police, mobile phone advice (contact your banks so they can cancel or freeze accounts linked to the phone).",
+      "scope": "First hour page, a lost or stolen phone.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-8565",
+      "wording": "Deaf, or have a speech impairment?",
+      "lines": ["Deaf, or have a speech impairment?", "For sign language, use the 999 BSL app or 999bsl.co.uk, with no need to register.", "You can also call 18000 in the Relay UK app.", "You can text 999 only if your phone is already registered, and don't assume help is coming until you get a reply.", "To register for next time, text REGISTER to 999 when nobody can see your phone, read the reply, then text YES.", "These messages can stay on your phone."],
+      "sources": ["lib/safety/home-abuse-help.ts"],
+      "surfaces": ["/emergency"],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: homeAbuseHelpHeld() keeps it off every page. Sources, read 25 Dec 2026: 999 BSL, frequently asked questions; Relay UK, contact 999; and GOV.UK, domestic abuse: how to get help. Line TEXT_999.",
+      "scope": "Help for abuse at home, held card.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-8566",
+      "wording": "England, for anyone, including men: Victim Support, 0808 168 9111",
+      "sources": ["lib/safety/home-abuse-help.ts"],
+      "surfaces": ["/emergency"],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: homeAbuseHelpHeld() keeps it off every page. Sources, read 25 Dec 2026: Victim Support, Supportline: free, every hour of every day, England and Wales. Line ENGLAND_ANYONE.",
+      "scope": "Help for abuse at home, held card.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-8567",
+      "wording": "Can't call a helpline?",
+      "lines": ["Can't call a helpline?", "In Wales, text 07860 077333.", "In Scotland, text 07401 288595.", "In Northern Ireland, chat at dsahelpline.org.", "In England, chat at victimsupport.org.uk.", "All four are open at any time."],
+      "sources": ["lib/safety/home-abuse-help.ts"],
+      "surfaces": ["/emergency"],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: homeAbuseHelpHeld() keeps it off every page. Sources, read 25 Dec 2026: each service's own contact page. Line NO_CALL.",
+      "scope": "Help for abuse at home, held card.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-8568",
+      "wording": "The Quick exit button at the top of this page leaves this page at once, but it doesn’t clear your browser history or call log.",
+      "sources": ["lib/safety/line-fixes.ts"],
+      "surfaces": ["/library/household/sharing"],
+      "kind": "boundary",
+      "evidence": "Marked emergency: Ben reads it after the outside check. Held in QUICK_EXIT_LINE: the panel keeps its old line, and the button its old behaviour, until this is signed. The panel shows even while sharing is off.",
+      "scope": "Household sharing, support panel.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
     }
   ]
 }
