@@ -3,6 +3,7 @@ import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { brand } from "../../lib/brand";
+import { LINE_FIXES } from "../../lib/safety/line-fixes";
 import { PrintButton } from "../../components/free-tools/PrintButton";
 import { WhatNext } from "../../components/free-tools/WhatNext";
 import { EasyRead, EasyReadLink } from "../../components/free-tools/LearningExtras";
@@ -229,7 +230,7 @@ export default function FirstHourPage() {
               </p>
               <h3 className={styles.legend}>A phone is lost or stolen</h3>
               <p>
-                From another device you trust, try to lock the phone. Open Find My for an iPhone or Find Hub for Android and mark the phone as lost. Call your mobile network to block the SIM even if you couldn&apos;t lock the phone. If it was stolen, report it to the police on <Tel n="101" />. Then change your email and banking passwords.
+                From another device you trust, try to lock the phone. Open Find My for an iPhone or Find Hub for Android and mark the phone as lost. {!LINE_FIXES.STOLEN_PHONE_BANK.held && `${LINE_FIXES.STOLEN_PHONE_BANK.text} `}Call your mobile network to block the SIM even if you couldn&apos;t lock the phone. If it was stolen, report it to the police on <Tel n="101" />. Then change your email and banking passwords.
               </p>
               <h3 className={styles.legend}>A private or intimate image or video has been shared</h3>
               <p>{"Don't pay, and don't save, screenshot or forward it."}</p>

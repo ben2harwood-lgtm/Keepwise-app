@@ -1,14 +1,12 @@
 "use client";
 import React from "react";
+import { QUICK_EXIT_LINE } from "../../lib/safety/line-fixes";
+import { LEAVE_TO, leaveNow } from "../free-tools/leave";
 import styles from "./sharing.module.css";
 
-/** A neutral page to leave to. Leaving does not clear browser history or call logs, and the screen says so. */
-const EXIT_TO = "https://www.bbc.co.uk/weather";
-export function quickExit() { window.location.replace(EXIT_TO); }
-
-/** One small button, always first on the page, reachable by keyboard. */
+/** One small button, always first on the page, reachable by keyboard. Until its new line is signed it opens the weather page the old line names, in the apps too. */
 export function QuickExit() {
-  return <button type="button" className={`button button-secondary ${styles.button} ${styles.quickExit}`} onClick={quickExit}>Quick exit</button>;
+  return <button type="button" className={`button button-secondary ${styles.button} ${styles.quickExit}`} onClick={() => (QUICK_EXIT_LINE.held ? window.location.replace(LEAVE_TO) : leaveNow())}>Quick exit</button>;
 }
 
 /**
@@ -27,7 +25,7 @@ export function HelpIfWorried() {
       <li>Men’s Advice Line: <a href="tel:08088010327">0808 801 0327</a></li>
       <li>Scotland: <a href="tel:08000271234">0800 027 1234</a> · Wales, Live Fear Free: <a href="tel:08088010800">0808 80 10 800</a> · Northern Ireland: <a href="tel:08088021414">0808 802 1414</a></li>
       <li>In danger now: call 999. If you can’t speak, cough or tap, and on a mobile press 55 when asked.</li>
-      <li>Calling a number leaves it in your phone’s call log. The Quick exit button at the top of this page opens a weather page at once, but it doesn’t clear your browser history or call log.</li>
+      <li>Calling a number leaves it in your phone’s call log. {QUICK_EXIT_LINE.held ? "The Quick exit button at the top of this page opens a weather page at once, but it doesn’t clear your browser history or call log." : QUICK_EXIT_LINE.text}</li>
     </ul>
   </details>;
 }

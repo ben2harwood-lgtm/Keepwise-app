@@ -17,6 +17,14 @@ const { outputFiles } = await build({
     </>);
   ` },
 });
+const { outputFiles: [early] } = await build({
+  bundle: true, write: false, format: "esm", define: { "process.env.NODE_ENV": '"production"' },
+  stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `
+    import { EarlyLeave } from "./components/free-tools/EarlyLeave";
+    export default EarlyLeave().props.dangerouslySetInnerHTML.__html;
+  ` },
+});
+const { default: earlyScript } = await import(`data:text/javascript;base64,${Buffer.from(early.text).toString("base64")}`);
 const site = "https://site.test";
 const help = `<!doctype html><html lang="en-GB"><body><div id="root"></div><script>${outputFiles[0].text.replaceAll("</script", "<\\/script")}</script></body></html>`;
 
@@ -53,6 +61,46 @@ try {
     await page.waitForURL(exit);
     await page.goBack();
     assert.equal(page.url(), `${site}/before`);
+    await page.close();
+  }
+  // A quick tap on a slow connection: the words are there, but the page's own scripts never arrive.
+  for (const app of [false, true]) {
+    const page = await browser.newPage({ viewport: { width: 390, height: 700 } });
+    const exit = app ? `${site}/` : "https://www.bbc.co.uk/weather";
+    const waiting = `<!doctype html><html lang="en-GB"${app ? ' data-app="1"' : ""}><body><script>${earlyScript}</script><a href="#card">This help</a>
+      <div id="card" style="margin-top:3000px"><a href="https://www.bbc.co.uk/weather" data-leave="">Leave</a></div></body></html>`;
+    await page.route("**/*", (route) => route.fulfill({ contentType: "text/html", body: route.request().url() === `${site}/help` ? waiting : "<p>Another page</p>" }));
+    await page.goto(`${site}/before`);
+    await page.goto(`${site}/help`);
+    await page.getByText("This help").click();
+    assert.equal(new URL(page.url()).hash, "#card");
+    await page.getByText("Leave", { exact: true }).click();
+    await page.waitForURL(exit);
+    await page.goBack();
+    assert.equal(page.url(), `${site}/before`, "Back skips the help page after an early tap");
+    await page.close();
+  }
+
+  // An early tap, then the page's scripts arrive and take over.
+  {
+    const page = await browser.newPage({ viewport: { width: 390, height: 700 } });
+    let arrive;
+    const scripts = new Promise((resolve) => { arrive = resolve; });
+    const slowHelp = `<!doctype html><html lang="en-GB"><body><script>${earlyScript}</script><a href="#card">Early link</a><div id="root"></div><script src="/page.js" async></script></body></html>`;
+    await page.route("**/*", async (route) => {
+      const url = route.request().url();
+      if (url === `${site}/page.js`) { await scripts; return route.fulfill({ contentType: "text/javascript", body: outputFiles[0].text }); }
+      return route.fulfill({ contentType: "text/html", body: url.startsWith(`${site}/help`) ? slowHelp : "<p>Another page</p>" });
+    });
+    await page.goto(`${site}/before`);
+    await page.goto(`${site}/help`, { waitUntil: "commit" });
+    await page.getByText("Early link").click({ noWaitAfter: true });
+    arrive();
+    await page.getByText("Other help").click();
+    await page.getByText("Leave", { exact: true }).click();
+    await page.waitForURL("https://www.bbc.co.uk/weather");
+    await page.goBack();
+    assert.equal(page.url(), `${site}/before`, "Back skips the help page when the scripts take over from an early tap");
     await page.close();
   }
   console.log("Leave button: clears the screen, and Back skips the help page");

@@ -551,6 +551,19 @@ textarea.input {
     break-inside: avoid;
   }
 
+  /* Step 5, reporting it, may run over two sheets, so the page still fits on two. The urgent steps before it stay whole. */
+  .firstHour .panel:global(#report) {
+    break-inside: auto;
+  }
+
+  .firstHour .panelHead {
+    break-after: avoid;
+  }
+
+  .firstHour .panel:global(#report) li {
+    break-inside: avoid;
+  }
+
   .firstHour .panelHead {
     gap: 4pt;
   }

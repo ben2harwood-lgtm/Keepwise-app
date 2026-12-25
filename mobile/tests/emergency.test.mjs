@@ -4,11 +4,13 @@ import { readFileSync } from "node:fs";
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 const shipped = read("../www/emergency.html");
-// The next page adds the bullying card. It is held (lib/safety/picture-help.ts), and isn't in the apps.
+// The next page adds the bullying card (lib/safety/picture-help.ts) and the missing child card
+// (lib/safety/missing-child-help.ts). Both are held, and the page isn't in the apps.
 const pages = [["in the apps", shipped], ["held", read("../held/emergency.html")]];
 /** Read as text, because these tests run without a build step. */
 const held = /pictureHelpHeld = \(\): boolean => true;/.test(read("../../lib/safety/picture-help.ts"));
-const cardCount = (page) => (page === shipped && held ? 8 : 9);
+const missingHeld = /missingChildHelpHeld = \(\): boolean => true;/.test(read("../../lib/safety/missing-child-help.ts"));
+const cardCount = (page) => 8 + Number(page !== shipped || !held) + Number(page !== shipped || !missingHeld);
 const site = readFileSync(new URL("../../app/emergency/page.tsx", import.meta.url), "utf8");
 const digits = (s) => s.replace(/\D/g, "");
 const siteDigits = digits(site);

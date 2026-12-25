@@ -14,6 +14,20 @@
   white-space: nowrap;
 }
 
+/* The way out of the abuse at home card. Below the page's own sticky header, and the notch in the store apps. */
+.leave {
+  position: sticky;
+  top: calc(80px + env(safe-area-inset-top, 0px));
+  z-index: 1;
+  padding-block: 4px;
+  background: var(--surface);
+}
+
+/* The store apps hide the header. */
+:global(html[data-app="1"]) .leave {
+  top: calc(8px + env(safe-area-inset-top, 0px));
+}
+
 /* The situation list puts one link on each line, so each gets a full 44px tap height. */
 .jump a {
   display: inline-block;
@@ -79,7 +93,7 @@
 
   .sheet {
     color: black;
-    font: 11pt/1.15 Arial, sans-serif;
+    font: 11pt/1.1 Arial, sans-serif;
   }
 
   .sheet h1 {

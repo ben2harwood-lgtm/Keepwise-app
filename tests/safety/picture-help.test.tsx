@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { claims } from "../../content/claims/register.json";
+import { unapproved } from "./approved";
 import { HELP_ROWS, OFFICIAL_HELP_LINE } from "../../lib/household/help-rows";
 import { getGuide } from "../../lib/guides";
 import { parsePage } from "../../scripts/content/free-launch-link-audit.mjs";
@@ -23,8 +24,7 @@ describe("help for a shared picture, and for bullying", () => {
   it("comes off hold only once Ben has approved every line", async () => {
     const { pictureHelpHeld, PICTURE_HELP_LINES, BULLYING_HELP_LINES } = await import("../../lib/safety/picture-help");
     if (pictureHelpHeld()) return;
-    const approved = claims.filter((c) => c.status === "approved" && c.approvedBy === "Ben").map((c) => c.wording);
-    expect([...PICTURE_HELP_LINES, ...BULLYING_HELP_LINES].filter((line) => !approved.includes(line))).toEqual([]);
+    expect(unapproved([...PICTURE_HELP_LINES, ...BULLYING_HELP_LINES])).toEqual([]);
   });
 
   it("keeps the words sent for the outside check", async () => {
