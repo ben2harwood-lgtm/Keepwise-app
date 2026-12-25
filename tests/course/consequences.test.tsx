@@ -28,15 +28,13 @@ it("keeps the registered scene wording behind an explicit opt-in", () => {
   expect(renderToStaticMarkup(<SessionData id="data" routes={ROUTES} />)).not.toContain('"consequence"');
 });
 
-it("keeps drafts out of page data and paper by default, and leaves session ten alone", () => {
+it("keeps drafts out of page data and paper by default", () => {
   vi.stubEnv("KEEPWISE_COURSE_CONSEQUENCES", undefined);
   for (const session of sessions) {
     expect(renderToStaticMarkup(<SessionData id="data" routes={session.routes} />)).not.toContain('"consequence"');
     expect(renderToStaticMarkup(<PaperSession {...session} />)).not.toContain(heading);
   }
-  vi.stubEnv("KEEPWISE_COURSE_CONSEQUENCES", "1");
-  expect(JSON.stringify(sessions[9].routes)).not.toContain('"consequence"');
-  expect(renderToStaticMarkup(<PaperSession {...sessions[9]} />)).not.toContain(heading);
+  // Session 10 now has its own consequence lines too (PR 349 repair); tests/course/repair-349.test.tsx checks them.
 });
 
 it("covers every choice and contact in sessions 1–9 in the adult key and speech, only after choosing", () => {
@@ -65,11 +63,12 @@ it("covers every choice and contact in sessions 1–9 in the adult key and speec
           expect(stepSpeech(step, false, undefined, lines)).not.toContain(scene);
           const result = [heading, scene, option.feedback].join(" ");
           expect(stepSpeech(step, false, option.feedback, lines)).toContain(result);
-          expect(key).toContain([option.label, result].join(" "));
+          // Round 7, finding 4: an urgent repair comes first in the key, before the story.
+          expect(key).toContain([option.label, ...(option.repair ? [option.repair] : []), result].join(" "));
         }
       }
     }
   }
-  expect(scenes).toHaveLength(565);
+  expect(scenes).toHaveLength(704);
   expect(claims.find(c => c.wording === heading)).toMatchObject({ status: "pending-ben", scenes });
 });

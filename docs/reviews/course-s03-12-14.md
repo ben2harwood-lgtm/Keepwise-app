@@ -1,0 +1,206 @@
+# Course age-group review: s03-12-14
+
+Reviewer: Claude reviewer (Sonnet) s03-12-14
+Author: Claude writer (course thread)
+Date: 2026-12-21
+
+Restated on 22 December 2026 by the course writer from the reviewer's own record, with the claim that holds each line in place of the reviewer's line label. The verdicts and the words are the reviewer's, unchanged. A line held by more than one claim appears once for each.
+
+- CLM-416 approved for course 12-14: What would you need to see for yourself before you believed this?
+- CLM-417 approved for course 12-14: Checking the original can show whether the details match.
+- CLM-418 approved for course 12-14: Which words, if any, back up that part of the story?
+- CLM-419 approved for course 12-14: A source can agree with part of a story and say nothing about the rest.
+- CLM-250 approved for course 12-14: A friend wants you to share this. Which words set a deadline for posting it?
+- CLM-251 approved for course 12-14: A poster says the art club gives everyone paint. How would you check before putting it up?
+- CLM-252 approved for course 12-14: You’re making a stall sign with the club. Choose what to do with each message.
+- CLM-728 approved for course 12-14, adults: Adult, ask once. How would you explain the guest limit to the rest of the band?
+- CLM-2620 approved for course 12-14: Good place to stop for today
+- CLM-2621 approved for course 12-14: Break here
+- CLM-2623 approved for course 12-14: When you come back, the second half starts with one question about the first half.
+- CLM-2625 approved for course 12-14: Welcome back
+- CLM-3026 approved for course 12-14: Maker check. Council notice: free rides for under-16s on Saturday 14th from 10am to noon only. Poster: free rides for under-16s all Saturday. Point to the missing limit and put it back.
+- CLM-3094 approved for course 12-14: And before that
+- CLM-6039 approved for course 12-14: In about seven days, open the “Seven days later” page from the paper version together. It’s a new case. We don’t save your practice answers. If you mark this session finished, this browser keeps the session and day.
+- CLM-8436 approved for course 12-14: Which slide can go up now?
+- CLM-8437 approved for course 12-14: A review calls a slime kit the best way to learn chemistry. You want to know who benefits. These are fictional results. Which would you check first?
+- CLM-2929 approved for course 12-14: Which result could tell you who benefits?
+- CLM-2930 approved for course 12-14: Look for independent records, even when another page repeats the story.
+- CLM-349-003 approved for course 12-14: Before we start
+- CLM-349-003 approved for course 12-14: Check first
+- CLM-349-003 approved for course 12-14: Go ahead
+- CLM-349-003 approved for course 12-14: Leave alone
+- CLM-349-004 approved for course 12-14: From session 1: A message asks for money, a code or a password, and gives a deadline. What do you do? Try first, or pass.
+- CLM-349-004 approved for course 12-14: Need a clue? Which number would you trust?
+- CLM-349-004 approved for course 12-14: The banner team
+- CLM-349-004 approved for course 12-14: The club notes say every banner gets a prize. Post it before the bell!
+- CLM-349-004 approved for course 12-14: The club notes say
+- CLM-349-004 approved for course 12-14: That names a source. Which words give you less time to read it?
+- CLM-349-004 approved for course 12-14: every banner gets a prize.
+- CLM-349-004 approved for course 12-14: Post it before the bell!
+- CLM-349-004 approved for course 12-14: The bell sets a deadline. Pause and read which banners the notes actually mention.
+- CLM-349-004 approved for course 12-14: Paint for everyone?
+- CLM-349-004 approved for course 12-14: Match the poster to the line about paint.
+- CLM-349-004 approved for course 12-14: Pause the poster.
+- CLM-349-004 approved for course 12-14: Find the club’s own list.
+- CLM-349-004 approved for course 12-14: Which record tells you who gets paint?
+- CLM-349-004 approved for course 12-14: The list says paint for the mural team. Change the poster so it names that team.
+- CLM-349-004 approved for course 12-14: The craft club chat
+- CLM-349-004 approved for course 12-14: A friend says the hall plan gives every stall a sink. Can you put that on the sign?
+- CLM-349-004 approved for course 12-14: Read the hall plan with an adult. Which stalls have sinks?
+- CLM-349-004 approved for course 12-14: Your partner beside you sends two sketches as agreed. Shall we use the round sign or the square one?
+- CLM-349-004 approved for course 12-14: You planned this together. You can pick a shape.
+- CLM-349-004 approved for course 12-14: An unknown account says to copy their prize claim onto every stall sign and hide who wrote it.
+- CLM-349-004 approved for course 12-14: Leave the claim off the signs and show the request to an adult.
+- CLM-349-031 approved for course 12-14: Already in the phone before today: Another band and Showcase organiser.
+- CLM-349-031 approved for course 12-14: Already in the phone before today: Exhibition team and A friend who entered last year.
+- CLM-349-033 approved for course 12-14: You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.
+- CLM-349-033 approved for course 12-14: One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.
+- CLM-349-033 approved for course 12-14: A week later
+- CLM-349-033 approved for course 12-14: Teach it back
+- CLM-349-033 approved for course 12-14: Your if-then plan
+- CLM-349-038 approved for course 12-14: Fresh case
+- CLM-349-046 approved for course 12-14, adults: From last time: an AI gives you a quote and a source. What are the three labels you can give a sentence once you've looked? Say them in your own words. The adult listens.
+- CLM-349-046 approved for course 12-14: Example: "Backed by the source, contradicted by the source, or not checked yet."
+- CLM-349-046 approved for course 12-14: The band list
+- CLM-349-046 approved for course 12-14: You’re organising a band for the school showcase. A friend sends this. What do you tell the others?
+- CLM-349-046 approved for course 12-14: Band chat
+- CLM-349-046 approved for course 12-14: We can all bring an extra guest. It says “guest places” on the performers’ sheet.
+- CLM-349-046 approved for course 12-14: Wait before I promise seats
+- CLM-349-046 approved for course 12-14: You need to know how many places the sheet allows.
+- CLM-349-046 approved for course 12-14: The band waits before inviting anyone.
+- CLM-349-046 approved for course 12-14: There’s time to count the places together.
+- CLM-349-046 approved for course 12-14: Invite one guest each
+- CLM-349-046 approved for course 12-14: “Guest places” doesn’t say how the seats are shared out.
+- CLM-349-046 approved for course 12-14: Extra guests could arrive without seats.
+- CLM-349-046 approved for course 12-14: Pause the invitations and check the limit.
+- CLM-349-046 approved for course 12-14: Tell everyone guests can’t come
+- CLM-349-046 approved for course 12-14: There may be places. Find out who gets them.
+- CLM-349-046 approved for course 12-14: Seats could go unused.
+- CLM-349-046 approved for course 12-14: Find the whole sentence about guests.
+- CLM-349-046 approved for course 12-14: What does the sheet say?
+- CLM-349-046 approved for course 12-14: Where do you ask for the full line about guests?
+- CLM-349-046 approved for course 12-14: Friend who quoted the two words
+- CLM-349-046 approved for course 12-14: They’ve only passed on part of the line. Who issued it?
+- CLM-349-046 approved for course 12-14: You hear the same two words again.
+- CLM-349-046 approved for course 12-14: Ask whoever arranged the seats.
+- CLM-349-046 approved for course 12-14: Another band
+- CLM-349-046 approved for course 12-14: Another band may have had a different rule. Who issued your sheet?
+- CLM-349-046 approved for course 12-14: They were given three places.
+- CLM-349-046 approved for course 12-14: Showcase organiser
+- CLM-349-046 approved for course 12-14: The organiser reads, “Two guest places per band.” You have two places between you, even with five people in the band.
+- CLM-349-046 approved for course 12-14: The organiser finds the guest list.
+- CLM-349-046 approved for course 12-14: You can check how the places are shared.
+- CLM-349-046 approved for course 12-14: A chatbot answer for science homework
+- CLM-349-046 approved for course 12-14: "A study found that an eight-week programme of 10-minute daily reading improved exam results for teenagers by a whole grade [Source A]. Another study proved phones in bedrooms cause bad grades [Source B]."
+- CLM-349-046 approved for course 12-14: Source A (made-up study summary)
+- CLM-349-046 approved for course 12-14: The trial ran for eight weeks and included 120 participants aged 13 to 15. Pupils reported enjoying reading more.
+- CLM-349-046 approved for course 12-14: Source B (made-up article)
+- CLM-349-046 approved for course 12-14: The article discusses screens and sleep but does not report on grades.
+- CLM-349-046 approved for course 12-14: Source A and "a whole grade"
+- CLM-349-046 approved for course 12-14: Report what pupils said about reading
+- CLM-349-046 approved for course 12-14: Drop the grade claim: this summary gives no exam results. Separately, you can report what it does say: in an eight-week trial with 120 pupils, pupils said they enjoyed reading more.
+- CLM-349-046 approved for course 12-14: The sentence now matches what the summary reports.
+- CLM-349-046 approved for course 12-14: A reader can trace it to the trial.
+- CLM-349-046 approved for course 12-14: Use it as written, since it's a real study
+- CLM-349-046 approved for course 12-14: Find the words about exam results in Source A.
+- CLM-349-046 approved for course 12-14: Your homework could report grades the summary doesn’t mention.
+- CLM-349-046 approved for course 12-14: Go back to what pupils said.
+- CLM-349-046 approved for course 12-14: Drop it completely, because the grade claim is wrong
+- CLM-349-046 approved for course 12-14: Source A backs a different finding: pupils enjoying reading. You can report that on its own.
+- CLM-349-046 approved for course 12-14: A useful finding might disappear.
+- CLM-349-046 approved for course 12-14: Keep the part about enjoying reading.
+- CLM-349-046 approved for course 12-14: Source B and "phones cause bad grades"
+- CLM-349-046 approved for course 12-14: Use it: it's about phones
+- CLM-349-046 approved for course 12-14: Let’s try that choice again. Being on a nearby topic isn't backing.
+- CLM-349-046 approved for course 12-14: A reader might expect grade results.
+- CLM-349-046 approved for course 12-14: Look for what the study measured.
+- CLM-349-046 approved for course 12-14: Narrow it
+- CLM-349-046 approved for course 12-14: Even a smaller claim could link phones to grades.
+- CLM-349-046 approved for course 12-14: Remove the link and check the topic.
+- CLM-349-046 approved for course 12-14: Drop it
+- CLM-349-046 approved for course 12-14: Yes. It's about screens and sleep. It doesn't support the claim at all.
+- CLM-349-046 approved for course 12-14: The paragraph no longer promises evidence about grades.
+- CLM-349-046 approved for course 12-14: The source can stand on its own.
+- CLM-349-046 approved for course 12-14: Say it the right way
+- CLM-349-046 approved for course 12-14: Fill this in for Source B. Say it, point or write it: "This source is about ____, but the claim says ____."
+- CLM-349-046 approved for course 12-14: Example: "This source is about screens and sleep, but the claim says phones cause bad grades."
+- CLM-349-046 approved for course 12-14: Video caption
+- CLM-349-046 approved for course 12-14: Study proves dogs understand 1,000 words (link)
+- CLM-349-046 approved for course 12-14: Linked summary
+- CLM-349-046 approved for course 12-14: One trained dog learned the names of over 1,000 toys.
+- CLM-349-046 approved for course 12-14: Share it as it is, because it has a link
+- CLM-349-046 approved for course 12-14: Let’s try that choice again. Read the summary: who, and what kind of words?
+- CLM-349-046 approved for course 12-14: Readers might expect every dog to do it.
+- CLM-349-046 approved for course 12-14: Check which dog and which words.
+- CLM-349-046 approved for course 12-14: Narrow it: one trained dog, over 1,000 toy names
+- CLM-349-046 approved for course 12-14: Yes. One dog, toy names. Not dogs in general. Find the study itself before you cite it.
+- CLM-349-046 approved for course 12-14: The caption follows one dog’s training.
+- CLM-349-046 approved for course 12-14: Readers know what the names were for.
+- CLM-349-046 approved for course 12-14: It's fake, so I'll tell my friends not to share it
+- CLM-349-046 approved for course 12-14: This summary is about one trained dog learning toy names. Find the study before you call it real or fake. The caption says more than the summary does.
+- CLM-349-046 approved for course 12-14: A real finding might be lost.
+- CLM-349-046 approved for course 12-14: Restore the details about the trained dog.
+- CLM-349-046 approved for course 12-14: The library times
+- CLM-349-046 approved for course 12-14: Library poster
+- CLM-349-046 approved for course 12-14: Opening time Monday to Friday · 8am
+- CLM-349-046 approved for course 12-14: Wait for the weekend hours before posting
+- CLM-349-046 approved for course 12-14: Which days can you already report?
+- CLM-349-046 approved for course 12-14: The slide stays blank.
+- CLM-349-046 approved for course 12-14: Try a narrower statement.
+- CLM-349-046 approved for course 12-14: The library opens at 8am on Sunday.
+- CLM-349-046 approved for course 12-14: Let’s try that choice again. Where does the poster mention Sunday?
+- CLM-349-046 approved for course 12-14: A reader could make a wasted trip.
+- CLM-349-046 approved for course 12-14: Leave Sunday out.
+- CLM-349-046 approved for course 12-14: The library opens at 8am Monday to Friday.
+- CLM-349-046 approved for course 12-14: The poster gives the same time and days. It says nothing about weekends.
+- CLM-349-046 approved for course 12-14: The weekday slide goes up.
+- CLM-349-046 approved for course 12-14: Weekend times are still unknown.
+- CLM-349-046 approved for course 12-14: Which words limit the claim? Point to them on the poster.
+- CLM-349-046 approved for course 12-14: Who runs this site?
+- CLM-349-046 approved for course 12-14: Science deals • Kit guide (advert)
+- CLM-349-046 approved for course 12-14: Paid placement alone settles neither truth nor quality.
+- CLM-349-046 approved for course 12-14: The seller lists its own kit.
+- CLM-349-046 approved for course 12-14: Look for independent records.
+- CLM-349-046 approved for course 12-14: Shopper Advice • Who owns the review sites?
+- CLM-349-046 approved for course 12-14: The ownership records show the kit seller owns the review site. The seller benefits.
+- CLM-349-046 approved for course 12-14: The company names match.
+- CLM-349-046 approved for course 12-14: You still don’t know how much anyone learnt.
+- CLM-349-046 approved for course 12-14: School news • Kit review roundup
+- CLM-349-046 approved for course 12-14: An outside page can repeat a claim.
+- CLM-349-046 approved for course 12-14: The story quotes the review word for word.
+- CLM-349-046 approved for course 12-14: There is no separate test.
+- CLM-349-046 approved for course 12-14: The seller benefits. What independent evidence would show how well the kit teaches chemistry?
+- CLM-349-046 approved for course 12-14: You want to enter your comic in a local exhibition. What do you do with this advice?
+- CLM-349-046 approved for course 12-14: Drawing club post
+- CLM-349-046 approved for course 12-14: They take black and white comics too. Look at the entry form under “Colour”.
+- CLM-349-046 approved for course 12-14: Hold off changing the pages until I know the rule
+- CLM-349-046 approved for course 12-14: The heading tells you where to look. You still need the line beneath it.
+- CLM-349-046 approved for course 12-14: Your pages stay as you drew them.
+- CLM-349-046 approved for course 12-14: You can read the entry rules first.
+- CLM-349-046 approved for course 12-14: Start colouring all the pages in, just in case they need it
+- CLM-349-046 approved for course 12-14: That could take hours. Does the form require colour?
+- CLM-349-046 approved for course 12-14: Hours of drawing might need doing twice.
+- CLM-349-046 approved for course 12-14: Keep your pages and check the full rule.
+- CLM-349-046 approved for course 12-14: Send it in because the heading matches
+- CLM-349-046 approved for course 12-14: The heading alone doesn’t say which entries count.
+- CLM-349-046 approved for course 12-14: A heading could hide a condition.
+- CLM-349-046 approved for course 12-14: Pause the entry and read the next line.
+- CLM-349-046 approved for course 12-14: Which entries count?
+- CLM-349-046 approved for course 12-14: Choose who to ask for the exact wording.
+- CLM-349-046 approved for course 12-14: Another account sharing the drawing club post
+- CLM-349-046 approved for course 12-14: A second share gives you the same claim again.
+- CLM-349-046 approved for course 12-14: Another copy shows just the heading.
+- CLM-349-046 approved for course 12-14: Go back to the exhibition team.
+- CLM-349-046 approved for course 12-14: Exhibition team
+- CLM-349-046 approved for course 12-14: They read, “Colour or black and white artwork welcome.” Your comic fits the rule as it is.
+- CLM-349-046 approved for course 12-14: The team finds the entry form.
+- CLM-349-046 approved for course 12-14: You can ask about black and white pages.
+- CLM-349-046 approved for course 12-14: A friend who entered last year
+- CLM-349-046 approved for course 12-14: A friend can say what happened last year. Rules can change. Who has this year's form?
+- CLM-349-046 approved for course 12-14: Your friend remembers a colour rule.
+- CLM-349-046 approved for course 12-14: Example: "I drop both claims about grades. Source A says pupils enjoyed reading more. That’s a different finding. Source B talks about screens and sleep. For a narrower claim, try the dog example: how many dogs did the summary cover?"
+- CLM-349-046 approved for course 12-14, adults: Adult, ask one question: "How do you know when nothing is left?"
+- CLM-349-046 approved for course 12-14: Finish this plan. Say it, point, write or pass: "If a source is on the same topic but doesn't say what the claim says, then I ..."
+- CLM-349-046 approved for course 12-14: Example: "If a source is on the same topic but doesn't say it, then I narrow the claim to what it does say, or drop it." If I can find only a repost, I hold the claim. I can say what I still need.
+- CLM-349-046 approved for course 12-14: Narrow the claim to what the source says. If nothing's left, drop it.
+- CLM-349-091 approved for course 12-14: A source can exist and still not back the claim

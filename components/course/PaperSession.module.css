@@ -204,6 +204,11 @@ details[open] > .summary {
   line-height: var(--kw-leading-body);
 }
 
+/* Paper-only pointer to the numbered answer sheet (Astra advice review round 4, blocker 5). */
+.printOnly {
+  display: none;
+}
+
 .nowrap {
   font-weight: 700;
   white-space: nowrap;
@@ -211,7 +216,32 @@ details[open] > .summary {
 
 @media print {
   .answers {
-    break-before: page;
+    display: none !important;
+  }
+  /* The seven-day case stays off the day-one print and prints on its own (Astra round 6, addendum 2). */
+  :global(html:not([data-print-later]):not([data-print-later-key])) .later {
+    display: none !important;
+  }
+  :global(html[data-print-later]) .page *:not(.later, .later *, :has(.later), .help, .help *, :has(.help)) {
+    display: none !important;
+  }
+  :global(html[data-print-later-key]) .page *:not(.later, .later *, :has(.later)) {
+    display: none !important;
+  }
+  :global(html[data-print-later-key]) .later > :not(.answers) {
+    display: none !important;
+  }
+  :global(html[data-print-later-key]) .later .answers {
+    display: block !important;
+  }
+  :global(html[data-print-key]) .answers {
+    display: block !important;
+  }
+  :global(html[data-print-key]) .steps {
+    display: none !important;
+  }
+  :global(body):has(.page) *:not(:has(.page), .page, .page *) {
+    display: none !important;
   }
   .summary {
     padding: 0;
@@ -220,6 +250,9 @@ details[open] > .summary {
   }
   .noPrint {
     display: none !important;
+  }
+  .printOnly {
+    display: list-item !important;
   }
   .page,
   .page * {
@@ -244,4 +277,22 @@ details[open] > .summary {
 
 .before p {
   margin: 0 0 var(--kw-space-2);
+}
+
+.known {
+  max-width: var(--kw-measure-text, 34rem);
+  margin: 0 0 var(--kw-space-3);
+  padding: var(--kw-space-2) var(--kw-space-3);
+  border-left: 4px solid var(--kw-color-border-strong);
+  border-radius: var(--kw-radius-sm);
+  background: var(--kw-color-surface-sunken);
+  color: var(--kw-color-text-strong);
+}
+
+.help {
+  margin-block: var(--kw-space-6);
+  padding: var(--kw-space-4);
+  border: 2px solid currentColor;
+  border-radius: var(--kw-radius-md);
+  break-inside: avoid;
 }

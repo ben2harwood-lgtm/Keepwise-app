@@ -3,7 +3,9 @@ import { describe, expect, it } from "vitest";
 import { isLaunchPath } from "../../lib/launch";
 
 /** Every child-facing learning page gives the adult the same disclosure script and the emergency signpost. */
-const pages = ["app/library/academy/[track]/[activity]/page.tsx", "app/course/[session]/page.tsx", "app/course/the-voice-and-the-ask/page.tsx"];
+const pages = ["app/library/academy/[track]/[activity]/page.tsx"];
+// The course renders its script from one component on every surface (PR 349): check that component and its wording.
+const coursePages = ["app/course/[session]/draft.tsx", "app/course/the-voice-and-the-ask/draft.tsx"];
 
 describe("disclosure script on learning pages", () => {
   for (const page of pages) {
@@ -15,6 +17,18 @@ describe("disclosure script on learning pages", () => {
       expect(src).toContain("/emergency");
     });
   }
+  for (const page of coursePages) {
+    it(`${page} gives the adult the course disclosure script`, () => {
+      expect(readFileSync(page, "utf8")).toMatch(/<Disclosure\b/);
+    });
+  }
+  it("the course disclosure script says what to do if a child tells you something real", () => {
+    const src = readFileSync("components/course/Disclosure.tsx", "utf8") + readFileSync("components/course/help.tsx", "utf8");
+    expect(src).toContain("Thank you for telling me.");
+    expect(src).toContain("0800 1111");
+    expect(src).toContain("/emergency");
+    expect(src).toMatch(/children.s services[^.]*Northern Ireland, the Gateway team[^.]*police on/);
+  });
   it("the emergency page is on the launch list", () => {
     expect(isLaunchPath("/emergency")).toBe(true);
   });

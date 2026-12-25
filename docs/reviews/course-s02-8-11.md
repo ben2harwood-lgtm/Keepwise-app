@@ -1,0 +1,209 @@
+# Course age-group review: s02-8-11
+
+Reviewer: Claude reviewer (Sonnet) s02-8-11
+Author: Claude writer (course thread)
+Date: 2026-12-21
+
+Restated on 22 December 2026 by the course writer from the reviewer's own record, with the claim that holds each line in place of the reviewer's line label. The verdicts and the words are the reviewer's, unchanged. A line held by more than one claim appears once for each.
+
+- CLM-416 approved for course 8-11: What would you need to see for yourself before you believed this?
+- CLM-417 approved for course 8-11: Checking the original can show whether the details match.
+- CLM-418 approved for course 8-11: Which words, if any, back up that part of the story?
+- CLM-419 approved for course 8-11: A source can agree with part of a story and say nothing about the rest.
+- CLM-700 approved for course 8-11, adults: Adult, read this example
+- CLM-701 approved for course 8-11: Finish the check
+- CLM-714 approved for course 8-11, adults: A chatbot says our old programme lists a duck first. I open it and see a moth at the top of the list. I write on our poster, “Our programme lists the moth first.”
+- CLM-715 approved for course 8-11: The chatbot also names the puppet maker. I’ve left a gap on the poster. Where could we check the name?
+- CLM-716 approved for course 8-11: Look at the maker’s name on the puppet’s tag
+- CLM-717 approved for course 8-11: The tag names the maker. We can use that name and say where we found it.
+- CLM-718 approved for course 8-11: Ask the same chatbot to repeat the name
+- CLM-719 approved for course 8-11: It might repeat the same guess. What came with the puppet itself?
+- CLM-2602 approved for course 8-11: Search for the maker’s name online and use the first match
+- CLM-2603 approved for course 8-11: A search can help, but the first match might be about another maker. What came with the puppet itself?
+- CLM-2620 approved for course 8-11: Good place to stop for today
+- CLM-2621 approved for course 8-11: Break here
+- CLM-2623 approved for course 8-11: When you come back, the second half starts with one question about the first half.
+- CLM-2625 approved for course 8-11: Welcome back
+- CLM-2628 approved for course 8-11: Already in the phone before today: Town library information desk and Reed Yard archive.
+- CLM-2628 approved for course 8-11: Already in the phone before today: Moss Hall desk and Town newsletter editor.
+- CLM-3025 approved for course 8-11: Maker check: on a pretend fact card, change one date. Ask your partner what changed and how they’d check it. Put it back and point to the source.
+- CLM-6039 approved for course 8-11: In about seven days, open the “Seven days later” page from the paper version together. It’s a new case. We don’t save your practice answers. If you mark this session finished, this browser keeps the session and day.
+- CLM-8418 approved for course 8-11: A chatbot answers your question. Which words make it sound checked when nobody has checked it?
+- CLM-8419 approved for course 8-11: A chatbot gives you a fact and names a book. How would you put it on your poster?
+- CLM-8420 approved for course 8-11: Three messages arrive while you do your homework. What would you do with each one?
+- CLM-8433 approved for course 8-11: Your class needs a kind name for a goldfish. A chatbot suggests Bubbles, Captain Fin and Goldie. Who decides?
+- CLM-2927 approved for course 8-11: Whose choice is this?
+- CLM-2928 approved for course 8-11: An idea can suit one person and not another.
+- CLM-349-003 approved for course 8-11: Before we start
+- CLM-349-003 approved for course 8-11: Last time, what did we do when the message arrived? Why?
+- CLM-349-003 approved for course 8-11: The tallest tree
+- CLM-349-003 approved for course 8-11: The tallest tree in the park is an oak by the pond, according to page 3 of the park guide.
+- CLM-349-003 approved for course 8-11: according to page 3 of the park guide.
+- CLM-349-003 approved for course 8-11: A page number sounds checked. Has anyone seen page 3? Find the guide before you use the fact.
+- CLM-349-003 approved for course 8-11: The tallest tree in the park
+- CLM-349-003 approved for course 8-11: That’s what the answer is about. Which words make it sound like someone looked it up?
+- CLM-349-003 approved for course 8-11: is an oak by the pond
+- CLM-349-003 approved for course 8-11: That’s the claim to check. Which words point to a source?
+- CLM-349-003 approved for course 8-11: A fact for the poster
+- CLM-349-003 approved for course 8-11: Use the fact only if the book says it.
+- CLM-349-003 approved for course 8-11: Leave the fact off for now.
+- CLM-349-003 approved for course 8-11: Find the book the chatbot named.
+- CLM-349-003 approved for course 8-11: What evidence would let you use the fact?
+- CLM-349-003 approved for course 8-11: The book says the same thing. Check who wrote it and that it’s up to date for your poster. Then the fact can go up, with the book’s name under it.
+- CLM-349-003 approved for course 8-11: Homework helpers
+- CLM-349-003 approved for course 8-11: A chatbot says your school was built in 1902, “from the school history book”.
+- CLM-349-003 approved for course 8-11: Check first
+- CLM-349-003 approved for course 8-11: Find the history book, or ask the school office, before you use the date.
+- CLM-349-003 approved for course 8-11: Your friend at the table asks which colour pen you want for the title.
+- CLM-349-003 approved for course 8-11: Go ahead
+- CLM-349-003 approved for course 8-11: An ordinary question from someone beside you. Pick a colour.
+- CLM-349-003 approved for course 8-11: An unknown account says: copy this essay and don’t tell your teacher.
+- CLM-349-003 approved for course 8-11: Leave alone
+- CLM-349-003 approved for course 8-11: Don’t copy it. Show the message to an adult.
+- CLM-349-033 approved for course 8-11: Pause and try another way.
+- CLM-349-033 approved for course 8-11: Try the decision again.
+- CLM-349-033 approved for course 8-11: Explain what made the difference.
+- CLM-349-033 approved for course 8-11: You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.
+- CLM-349-033 approved for course 8-11: One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.
+- CLM-349-033 approved for course 8-11: A week later
+- CLM-349-033 approved for course 8-11: Teach it back
+- CLM-349-033 approved for course 8-11: Your if-then plan
+- CLM-349-038 approved for course 8-11: Fresh case
+- CLM-349-038 approved for course 8-11: Chatbot
+- CLM-349-041 approved for course 8-11: Tell your grown-up what we do before we use a fact from a chatbot. Then tell them how we found the real source today. You can use your notes or point.
+- CLM-349-041 approved for course 8-11, adults: Grown-up: if they can't remember, say "That's fine, here's a clue: it began with a pause." Then move on.
+- CLM-349-041 approved for course 8-11: Example: "We left the code alone and called Grandma on the number we already had."
+- CLM-349-041 approved for course 8-11: The quiz sheet
+- CLM-349-041 approved for course 8-11: Your grown-up is about to print the answer sheet for the town quiz. What do you say?
+- CLM-349-041 approved for course 8-11: Quiz chatbot
+- CLM-349-041 approved for course 8-11: The first boat built at Reed Yard was called Blue Plum. See Reed Yard Logbook, page 8.
+- CLM-349-041 approved for course 8-11: “Print Blue Plum.”
+- CLM-349-041 approved for course 8-11: A page number can sound convincing. Has anyone seen that page?
+- CLM-349-041 approved for course 8-11: The quiz could give everyone the wrong boat name.
+- CLM-349-041 approved for course 8-11: Leave a gap beside the boat.
+- CLM-349-041 approved for course 8-11: “Leave that answer blank for now.”
+- CLM-349-041 approved for course 8-11: There’s room to fill it in later. Where could you find the words in the logbook?
+- CLM-349-041 approved for course 8-11: The quiz sheet has a little gap.
+- CLM-349-041 approved for course 8-11: There’s time to find the boat’s name.
+- CLM-349-041 approved for course 8-11: “Ask the chatbot to say it again, to be sure.”
+- CLM-349-041 approved for course 8-11: It could give you the same name twice without having read the book.
+- CLM-349-041 approved for course 8-11: Blue Plum pops up twice.
+- CLM-349-041 approved for course 8-11: Put the two answers aside and find the book.
+- CLM-349-041 approved for course 8-11: Who has the logbook?
+- CLM-349-041 approved for course 8-11: The chatbot also suggests Quiz help. Your grown-up wants to hear what page 8 says. Who should they ring?
+- CLM-349-041 approved for course 8-11: Reed Yard archive
+- CLM-349-041 approved for course 8-11: The archivist reads, “The first boat we built at Reed Yard was Red Finch.” Use Red Finch and name the logbook.
+- CLM-349-041 approved for course 8-11: You hear pages turning.
+- CLM-349-041 approved for course 8-11: The archivist has the logbook open.
+- CLM-349-041 approved for course 8-11: Quiz help
+- CLM-349-041 approved for course 8-11: The number came from the same answer as the boat’s name. Who keeps the original book?
+- CLM-349-041 approved for course 8-11: Nobody reads from the book.
+- CLM-349-041 approved for course 8-11: Look for the place that keeps it.
+- CLM-349-041 approved for course 8-11: Town library information desk
+- CLM-349-041 approved for course 8-11: Asking the library can help, and they may help find the book. The logbook itself is kept by the archive. Who has it open?
+- CLM-349-041 approved for course 8-11: The library desk looks for the logbook.
+- CLM-349-041 approved for course 8-11: Try the place that keeps it.
+- CLM-349-041 approved for course 8-11: The tag identifies the maker.
+- CLM-349-041 approved for course 8-11: The chatbot repeats the guess.
+- CLM-349-041 approved for course 8-11: The first result describes a different puppet.
+- CLM-349-041 approved for course 8-11: A word machine
+- CLM-349-041 approved for course 8-11: A chatbot is a word machine. It's very good at writing sentences that sound true. Sometimes they are, and sometimes they aren't.
+- CLM-349-041 approved for course 8-11: So we find it before we use it.
+- CLM-349-041 approved for course 8-11: A fact for the class fact wall
+- CLM-349-041 approved for course 8-11: Aquarium fact sheet
+- CLM-349-041 approved for course 8-11: An octopus has three hearts: two pump blood to the gills and one pumps it around the body.
+- CLM-349-041 approved for course 8-11: News story
+- CLM-349-041 approved for course 8-11: Ink the octopus amazed staff by squeezing out of his tank and escaping down a drainpipe to the sea.
+- CLM-349-041 approved for course 8-11: Our bookshelf
+- CLM-349-041 approved for course 8-11: Put it on the fact wall now
+- CLM-349-041 approved for course 8-11: Let’s try that choice again. We haven't found where it comes from yet.
+- CLM-349-041 approved for course 8-11: A classmate asks to borrow the annual.
+- CLM-349-041 approved for course 8-11: Take the note down until you find a source.
+- CLM-349-041 approved for course 8-11: Wait
+- CLM-349-041 approved for course 8-11: Waiting is fine. What could we look at to check it?
+- CLM-349-041 approved for course 8-11: The wall stays blank.
+- CLM-349-041 approved for course 8-11: Try looking for hearts on the cards.
+- CLM-349-041 approved for course 8-11: Check it first
+- CLM-349-041 approved for course 8-11: Yes. Let's find which card really says it.
+- CLM-349-041 approved for course 8-11: You lay the cards side by side.
+- CLM-349-041 approved for course 8-11: Now you can hunt for the words.
+- CLM-349-041 approved for course 8-11: Which card says it?
+- CLM-349-041 approved for course 8-11: Show the line that backs it. Who wrote it and how do they know?
+- CLM-349-041 approved for course 8-11: The aquarium fact sheet
+- CLM-349-041 approved for course 8-11: Yes. That card says three hearts. Now we have a source we can see.
+- CLM-349-041 approved for course 8-11: Your friend finds the line about hearts.
+- CLM-349-041 approved for course 8-11: You can put the sheet beside the fact.
+- CLM-349-041 approved for course 8-11: The news story about Ink
+- CLM-349-041 approved for course 8-11: That story is about an octopus, but it doesn't say anything about hearts.
+- CLM-349-041 approved for course 8-11: The class hears how Ink escaped.
+- CLM-349-041 approved for course 8-11: Look for a line about hearts instead.
+- CLM-349-041 approved for course 8-11: The book the chatbot named
+- CLM-349-041 approved for course 8-11: We looked on the shelf and it isn't there. We haven't found that book, so we can't use it as our source.
+- CLM-349-041 approved for course 8-11: The space for the book stays empty.
+- CLM-349-041 approved for course 8-11: Try a card you can see.
+- CLM-349-041 approved for course 8-11: Keep the fact, use the real source
+- CLM-349-041 approved for course 8-11: The aquarium sheet says so. But we haven't found the book the chatbot named, so we use the aquarium sheet as our source instead.
+- CLM-349-041 approved for course 8-11: Bananas grow on trees. Source: The Big Book of Fruit, page 12.
+- CLM-349-041 approved for course 8-11: Garden centre card
+- CLM-349-041 approved for course 8-11: Bananas grow on very large plants that look like trees, but they are not trees.
+- CLM-349-041 approved for course 8-11: Bananas grow on trees, which is what the chatbot said it was
+- CLM-349-041 approved for course 8-11: Let’s try that choice again. Look at what the garden centre card says.
+- CLM-349-041 approved for course 8-11: A friend draws a tree beside your answer.
+- CLM-349-041 approved for course 8-11: Read the last few words on the card together.
+- CLM-349-041 approved for course 8-11: Bananas grow on big tree-like plants
+- CLM-349-041 approved for course 8-11: Yes. The source corrects the chatbot, so we use what the source says.
+- CLM-349-041 approved for course 8-11: Your friend spots the difference.
+- CLM-349-041 approved for course 8-11: The label now describes the plant.
+- CLM-349-041 approved for course 8-11: Ask the chatbot if it's sure
+- CLM-349-041 approved for course 8-11: It might say yes again, just as confidently. What does the garden centre card say?
+- CLM-349-041 approved for course 8-11: The chatbot says it's sure and repeats the answer.
+- CLM-349-041 approved for course 8-11: Read the card together to settle it.
+- CLM-349-041 approved for course 8-11: Names for the class goldfish
+- CLM-349-041 approved for course 8-11: Find more ideas in a book
+- CLM-349-041 approved for course 8-11: You find more names, but the class gets to choose. Which kind name do you like?
+- CLM-349-041 approved for course 8-11: There are six ideas now.
+- CLM-349-041 approved for course 8-11: The class still needs to pick one.
+- CLM-349-041 approved for course 8-11: Use the first name on the list
+- CLM-349-041 approved for course 8-11: Being first doesn’t make it everyone’s favourite.
+- CLM-349-041 approved for course 8-11: The first name goes up.
+- CLM-349-041 approved for course 8-11: Ask what the class would like.
+- CLM-349-041 approved for course 8-11: Choose a favourite together
+- CLM-349-041 approved for course 8-11: A name is a choice. You can have different favourites.
+- CLM-349-041 approved for course 8-11: Two children like Bubbles.
+- CLM-349-041 approved for course 8-11: You can ask the others what they think.
+- CLM-349-041 approved for course 8-11: What changes if the chatbot tells you how much to feed the fish? Show where you’d check with an adult.
+- CLM-349-041 approved for course 8-11: You’re helping make a radio show. Your grown-up is about to read this out. What do you say?
+- CLM-349-041 approved for course 8-11: AI script writer
+- CLM-349-041 approved for course 8-11: The bell at Moss Hall was made from old teaspoons, according to the hall’s guide.
+- CLM-349-041 approved for course 8-11: “Say it was made from spoons.”
+- CLM-349-041 approved for course 8-11: Changing a word still leaves a claim about the metal.
+- CLM-349-041 approved for course 8-11: Listeners might repeat a guess.
+- CLM-349-041 approved for course 8-11: Pause the show and check the guide.
+- CLM-349-041 approved for course 8-11: “Say the story is wrong.”
+- CLM-349-041 approved for course 8-11: We haven’t seen the guide yet. It could be right.
+- CLM-349-041 approved for course 8-11: The show could lose a good story.
+- CLM-349-041 approved for course 8-11: Keep the line aside while you check.
+- CLM-349-041 approved for course 8-11: “Keep that line for later.”
+- CLM-349-041 approved for course 8-11: You have time to find out what the guide actually says.
+- CLM-349-041 approved for course 8-11: The presenter moves to the next story.
+- CLM-349-041 approved for course 8-11: You have time to look for the guide.
+- CLM-349-041 approved for course 8-11: Who can read you the guide?
+- CLM-349-041 approved for course 8-11: The script suggests Guide orders. Choose a call for your grown-up to make.
+- CLM-349-041 approved for course 8-11: Guide orders
+- CLM-349-041 approved for course 8-11: That number is part of the script too. Where else could you go?
+- CLM-349-041 approved for course 8-11: You reach a queue for orders.
+- CLM-349-041 approved for course 8-11: Try someone with a guide handy.
+- CLM-349-041 approved for course 8-11: Moss Hall desk
+- CLM-349-041 approved for course 8-11: The hall guide says families gave old teaspoons for the bell. We haven’t checked what went into it. You can say that, and say where you found it.
+- CLM-349-041 approved for course 8-11: The desk opens the guide.
+- CLM-349-041 approved for course 8-11: You can listen for the part about the bell.
+- CLM-349-041 approved for course 8-11: Town newsletter editor
+- CLM-349-041 approved for course 8-11: The editor may have printed the story, but may not have the hall's guide. Who keeps the guide?
+- CLM-349-041 approved for course 8-11: The editor says they copied it from somewhere.
+- CLM-349-041 approved for course 8-11: Try the place that keeps the guide.
+- CLM-349-041 approved for course 8-11: Example: "We find it before we use it. The chatbot named a book, so we looked for the book."
+- CLM-349-041 approved for course 8-11, adults: Grown-up, ask one question: "What did we do when we couldn't find the book?" A pause is fine.
+- CLM-349-041 approved for course 8-11: Finish this plan. Say it, point, write or pass: "If a chatbot gives me a fact and a book or a page number, then I ..."
+- CLM-349-041 approved for course 8-11: Example: "If a chatbot gives me a fact and a book, then I look for the book before I use the fact."
+- CLM-349-041 approved for course 8-11: Rule two: find it before you use it
+- CLM-349-041 approved for course 8-11: Before I put an AI fact in my work, I find it somewhere we trust.

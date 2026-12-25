@@ -35,7 +35,7 @@ function suggestedSession(progress: CourseProgress | null, situation?: (typeof s
  * The progress path: which sessions are finished on this device. Shows completion only, never a score.
  * Reads storage after the page loads, so the first paint is the same for everyone.
  */
-export function CoursePath({ returnPractice = false }: { returnPractice?: boolean } = {}) {
+export function CoursePath() {
   const [progress, setProgress] = useState<CourseProgress | null>(null);
   const [situationId, setSituationId] = useState("");
   const [ageRoute, setAgeRoute] = useState("");
@@ -84,7 +84,7 @@ export function CoursePath({ returnPractice = false }: { returnPractice?: boolea
           {situations.map((item) => <option key={item.session} value={item.session}>{item.label}</option>)}
         </select>
         <p className={styles.hint}>
-          You don’t need to share details. If you need help now, <a href="/emergency">find help first</a>.
+          You don’t need to share details. If anyone is in immediate danger, call 999. For other urgent help, <a href="/emergency">get help now</a>.
         </p>
         <label className={styles.label} htmlFor="age-route">Age route for the youngest player</label>
         <select id="age-route" className={styles.input} value={ageRoute} onChange={(event) => setAgeRoute(event.target.value)}>
@@ -92,8 +92,7 @@ export function CoursePath({ returnPractice = false }: { returnPractice?: boolea
           {ageRoutes.map((item) => <option key={item.id} value={item.id}>{item.name} · {item.ages}</option>)}
         </select>
         <p className={styles.hint}>
-          Play with an adult. Switching routes during a session takes you back to step 1 of that session.
-          You lose the answers from this round. Finished sessions stay ticked.
+          Play with an adult. Switching routes during a session takes you back to step 1 of that session. You lose the answers from this round. Finished sessions stay ticked.
         </p>
         <div aria-live="polite" aria-atomic="true">
           {situation && (
@@ -115,13 +114,11 @@ export function CoursePath({ returnPractice = false }: { returnPractice?: boolea
         <h2 id="parent-title" className={styles.title}>For parents and carers</h2>
         <h3 id="prediction" tabIndex={-1} className={styles.label}>Before the first choice</h3>
         <p className={styles.summary}>
-          What do you think your child will choose in this round? Keep your guess to yourself.
-          Let them decide first, then ask what made them choose.
+          What do you think your child will choose in this round? Keep your guess to yourself. Let them decide first, then ask what made them choose.
         </p>
         <h3 id="rehearsal" tabIndex={-1} className={styles.label}>Swap roles after the round</h3>
         <p className={styles.summary}>
-          Ask your child to read you one of the made-up messages. Say what you would do out loud.
-          Let them ask you why, then try it the other way round.
+          Ask your child to read you one of the made-up messages. Say what you would do out loud. Let them ask you why, then try it the other way round.
         </p>
         <a href="#suggestion">Back to your suggested round</a>
       </section>
@@ -131,7 +128,7 @@ export function CoursePath({ returnPractice = false }: { returnPractice?: boolea
         </h2>
         <p className={styles.summary} aria-live="polite">
           {finished === 0
-            ? "Nothing is kept yet. At the end of a session you can choose to mark it finished on this device, or keep a paper record instead."
+            ? "This browser hasn’t kept any sessions yet. At the end of a session you can choose to mark it finished on this device, or keep a paper record instead."
             : `${finished} of ${COURSE_SESSIONS.length} sessions finished on this device.`}
         </p>
         <ol className={styles.path}>
@@ -163,9 +160,7 @@ export function CoursePath({ returnPractice = false }: { returnPractice?: boolea
         </ol>
         {finished > 0 && (
           <p className={styles.forget}>
-            {returnPractice && progress?.cases
-              ? "This browser keeps each session marked finished and the day it was first marked. If you use “Try another message”, it can also keep the last case number saved for that session."
-              : "Kept in this browser only: which sessions are finished, and the day."}{" "}
+            Kept in this browser only: which sessions are finished, and the day.{" "}
             <button type="button" className={styles.textButton} onClick={forget}>
               Forget progress on this device
             </button>

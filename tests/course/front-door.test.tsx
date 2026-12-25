@@ -1,14 +1,16 @@
 import React, { Children, isValidElement, type ReactElement, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import CourseSessionPage from "../../app/course/[session]/page";
+import CourseSessionPage from "../../app/course/[session]/draft";
 import { mixedReview } from "../../components/course/mixed-review";
 import { SESSION_ROUTES } from "../../components/course/sessions";
 import { CoursePath } from "../../components/course/CoursePath";
 import { PhoneSurface } from "../../components/course/PhoneSurface";
+import { HelpStrip } from "../../components/course/help";
 import { SessionPlayer, stepSpeech } from "../../components/course/SessionPlayer";
 import { summaries } from "../../components/course/SessionData";
 import { ROUTES } from "../../components/course/session-01";
+import { FIRST_ROUTINE, RECAP_TITLE, twoPartRoutes } from "../../components/course/two-part";
 import { courseRoutes } from "../../components/course/worked-examples";
 import { withInteractions } from "../../components/course/sessions/interactions";
 import { ROUTES as sessionThree } from "../../components/course/sessions/session-03";
@@ -85,6 +87,7 @@ function mount(component: () => ReactElement, hash = "", done = {}, browser = {}
         const StepBody = body.type as React.FunctionComponent;
         controls.push(...elements(StepBody(body.props)));
       }
+      for (const strip of controls.filter(el => el.type === HelpStrip)) controls.push(...elements(HelpStrip(strip.props as Parameters<typeof HelpStrip>[0])));
       const phone = controls.find(el => el.type === PhoneSurface);
       if (phone) controls.push(...elements(PhoneSurface(phone.props)));
       const button = controls.find((el) => el.type === "button" && renderToStaticMarkup(el).includes(label));
@@ -134,7 +137,9 @@ describe("optional course phone", () => {
     const frame = () => page.html().split('aria-labelledby="phone-practice"')[1]?.split("</section>")[0] ?? "";
     expect(frame()).toContain("Grandma (new phone)");
     expect(frame()).toContain('aria-label="What do you do?"');
-    expect(frame()).toContain(">Stop</button>");
+    // Stop sits with the controls above the phone, never inside it (child walk-through, 22 Dec 2026).
+    expect(frame()).not.toContain(">Stop</button>");
+    expect(page.html()).toContain(">Stop</button>");
     expect(page.html()).not.toMatch(/saved before today|code stays private/);
     page.click("Wait, leave the code alone");
     page.click("Continue");
@@ -143,22 +148,24 @@ describe("optional course phone", () => {
     expect(page.html()).toContain('href="/paper"');
     expect(frame()).toContain("sign-in code");
     expect(frame()).toMatch(/<blockquote[^>]*tabindex="0"[^>]*aria-labelledby="phone-sender"/i);
-    expect(checkRenderedClaims("/course/the-voice-and-the-ask", frame().replace(/<[^>]+>/g, " "), claims)).toEqual([]);
+    // The held course page may show this PR's course lines, which wait for Ben's approval (CLM-349-002 onward). Nothing else.
+    expect(checkRenderedClaims("/course/the-voice-and-the-ask", frame().replace(/<[^>]+>/g, " "), claims)
+      .filter(problem => !/: CLM-349-\d{3} is pending-ben: /.test(problem))).toEqual([]);
     expect(frame()).toContain('aria-label="Contacts"');
-    expect(frame()).toContain("Call Grandma (saved before today)");
-    expect(frame()).toContain("Reply to the new number");
+    expect(frame()).toContain("Call Grandma on 07700 900301");
+    expect(frame()).toContain("Call Grandma on 07700 900302");
     expect(frame()).not.toMatch(/<a\b|<input|<form|disabled|aria-pressed="true"/);
-    expect(page.html()).not.toMatch(/Grandma answers|Your reply goes/);
+    expect(page.html()).not.toMatch(/Grandma answers|We don’t know who would answer/);
     page.click("Read aloud");
     const spoken = speech.speak.mock.calls[0][0].text;
-    expect(spoken).toMatch(/Grandma \(new phone\).*sign-in code.*Call Grandma.*Reply to the new number/);
-    expect(spoken).not.toMatch(/Grandma answers|Your reply goes/);
-    page.click("Reply to the new number");
-    expect(page.html()).toContain("Your reply goes");
+    expect(spoken).toMatch(/Grandma \(new phone\).*sign-in code.*Call Grandma on 07700 900301.*Call Grandma on 07700 900302/);
+    expect(spoken).not.toMatch(/Grandma answers|We don’t know who would answer/);
+    page.click("Call Grandma on 07700 900302");
+    expect(page.html()).toContain("We don’t know who would answer");
     expect(page.html()).not.toContain("Grandma answers");
     page.click("Stop");
     expect(page.html()).toContain("Before you start");
-    expect(page.html()).not.toMatch(/Grandma|Your reply goes/);
+    expect(page.html()).not.toMatch(/Grandma|We don’t know who would answer/);
     expect(page.storage.setItem).not.toHaveBeenCalled();
   });
 
@@ -232,6 +239,19 @@ describe("Together role swap", () => {
   });
 });
 
+describe("opening Help now speech (Astra round 6, finding 3)", () => {
+  it("reads the whole box and single sections before any route is chosen", () => {
+    const { page, speech } = withSpeech();
+    page.click("Read Help now");
+    expect(speech.speak).toHaveBeenCalledOnce();
+    expect(speech.speak.mock.calls[0][0].text).toContain("keepwise dot UK slash emergency");
+    page.click("Stop");
+    expect(speech.cancel).toHaveBeenCalled();
+    page.click(": Money</span>");
+    expect(speech.speak.mock.calls[1][0].text).toMatch(/^Money\. Sent money, approved a payment/);
+  });
+});
+
 describe("Learning Review player", () => {
   it("uses the local voice only on request, reads the same clues and never contacts Pat", () => {
     const remote = { lang: "en-GB", localService: false };
@@ -252,14 +272,14 @@ describe("Learning Review player", () => {
     expect(narration.voice).toBe(local);
     expect(narration.text).toContain("No call or message is sent.");
     expect(narration.text).toContain("team shirts");
-    expect(narration.text).toContain("Pat (saved before today)");
-    expect(narration.text).toContain("Pat (number in the message)");
-    expect(narration.text).not.toMatch(/Pat answers|whoever sent the message/);
-    page.click("Pat (number in the message)");
+    expect(narration.text).toContain("Pat · 07700 900501");
+    expect(narration.text).toContain("Pat · 07700 900502");
+    expect(narration.text).not.toMatch(/Pat answers|who would answer that number/);
+    page.click("Pat · 07700 900502");
     expect(speechSynthesis.cancel).toHaveBeenCalledOnce();
     page.click("Read aloud");
-    expect(speechSynthesis.speak.mock.calls[1][0].text).toContain("whoever sent the message");
-    page.click("Pat (saved before today)");
+    expect(speechSynthesis.speak.mock.calls[1][0].text).toContain("who would answer that number");
+    page.click("Pat · 07700 900501");
     expect(fetch).not.toHaveBeenCalled();
   });
 
@@ -279,10 +299,10 @@ describe("Learning Review player", () => {
     page.click("Continue");
     expect(page.html()).toContain("team shirts");
     expect(page.html()).not.toMatch(/Pat answers|href="(?:tel|sms|mailto):/);
-    page.click("Pat (number in the message)");
-    expect(page.html()).toContain("whoever sent the message");
+    page.click("Pat · 07700 900502");
+    expect(page.html()).toContain("who would answer that number");
     expect(page.html()).not.toContain("Pat answers");
-    page.click("Pat (saved before today)");
+    page.click("Pat · 07700 900501");
     expect(page.html()).toContain("Pat answers");
     page.click("Continue");
     page.click("Reply with my favourite design");
@@ -323,9 +343,9 @@ describe("Learning Review player", () => {
 });
 
 describe("Together contact book", () => {
-  const saved = "Call Grandma (saved before today)";
-  const reply = "Reply to the new number in the message";
-  const sender = "Your reply goes to whoever sent the message.";
+  const saved = "Call Grandma on 07700 900301";
+  const reply = "Call Grandma on 07700 900302";
+  const sender = "We don’t know who would answer that number.";
   const grandma = "Grandma answers on the number you saved before today.";
 
   it("text first: works through both destinations even if the voice list fails", () => {
@@ -535,7 +555,7 @@ describe("course front door", () => {
     expect(page.html()).not.toContain("Ages 8 to 11");
     page.click("Start Alongside");
     page.click("Skip this step");
-    page.click("Dad (already saved)");
+    page.click("Dad · 07700 900321");
     const before = page.html();
     expect(before).toContain("Alongside · Step 2");
     expect(before).toContain('aria-pressed="true"');
@@ -631,6 +651,39 @@ it("offers the same case to read together, listen to or take on paper before pla
   expect(intro).not.toContain("Read aloud</button>");
 });
 
+describe("returning for the second sitting", () => {
+  afterEach(() => vi.unstubAllEnvs());
+
+  it.each(["", "#route-together"])("starts a fresh visit at the recap without saved progress (%s)", (hash) => {
+    vi.stubEnv("COURSE_TWO_PART", "1");
+    vi.stubEnv("KEEPWISE_COURSE_WORKED_EXAMPLES", "1");
+    const routes = twoPartRoutes(courseRoutes(1, ROUTES), FIRST_ROUTINE);
+    const steps = routes[0].steps;
+    const recap = steps.findIndex(step => step.title === RECAP_TITLE);
+    const page = mount(() => player(routes), hash);
+    vi.stubGlobal("document", { getElementById: () => ({ textContent: JSON.stringify(routes) }) });
+    page.click("Start part two");
+    expect(page.html()).toContain(RECAP_TITLE);
+    expect(page.html()).toContain("Say, point to or write one check you made in the first half");
+    page.click("Show an example");
+    page.click("Continue");
+    expect(page.html()).toContain(`Together · Step ${recap + 2} of ${steps.length}`);
+    page.click("Stop");
+    page.click("Ages 8 to 11");
+    expect(page.html()).toContain("Together · Step 1");
+    page.click("Change route or restart");
+    expect(page.html()).not.toContain("Start part two");
+    expect(page.storage.setItem).not.toHaveBeenCalled();
+  });
+
+  it("omits the shortcut for an unsplit session", () => {
+    expect(mount(player).html()).not.toContain("Start part two");
+    vi.stubEnv("COURSE_TWO_PART", "0");
+    const routes = twoPartRoutes(ROUTES, FIRST_ROUTINE);
+    expect(mount(() => player(routes), "#route-alongside").html()).not.toContain("Start part two");
+  });
+});
+
 describe("worked opening controls", () => {
   function workedPlayer() {
     const { page, speech } = withSpeech();
@@ -647,10 +700,16 @@ describe("worked opening controls", () => {
 
   afterEach(() => vi.unstubAllEnvs());
 
-  it("hands the check to the child, offers another try and clears feedback before the original case", () => {
+  it("lets the child decide first, then hands the check over, offers another try and clears feedback", () => {
     vi.stubEnv("KEEPWISE_COURSE_WORKED_EXAMPLES", "1");
     const { page, hear } = workedPlayer();
     page.click("Together");
+    // Decide first (PR 349 repair): the child's own case and contact check come before the adult's example.
+    expect(page.html()).toContain("A message on the tablet");
+    page.click("Wait, leave the code alone");
+    page.click("Continue");
+    page.click("Call Grandma on 07700 900301");
+    page.click("Continue");
     expect(hear()).toContain("Adult, read this example");
     page.click("Continue");
     expect(page.html()).toContain('role="group" aria-label="What do you do?"');
@@ -661,7 +720,7 @@ describe("worked opening controls", () => {
     page.click("The dog walker’s number");
     expect(hear()).toContain("We had that number");
     page.click("Continue");
-    expect(page.html()).toContain("A message on the tablet");
+    expect(page.html()).toContain("What will you say?");
     expect(hear()).not.toContain("dog walker");
     expect(page.storage.setItem).not.toHaveBeenCalled();
   });
@@ -672,10 +731,10 @@ describe("worked opening controls", () => {
     page.click("Alongside");
     page.click("Leave the code and check another way");
     page.click("Continue");
-    page.click("Mum (new number)");
+    page.click("Mum · 07700 900323");
     expect(page.html()).not.toContain("Adult, ask once");
     expect(hear()).not.toContain("Adult, ask once");
-    page.click("Dad (already saved)");
+    page.click("Dad · 07700 900321");
     expect(page.html()).toContain("Adult, ask once");
     expect(hear()).toContain("Adult, ask once");
     page.click("Continue");
@@ -687,7 +746,7 @@ describe("worked opening controls", () => {
 describe("course hints on repeated choices", () => {
   const clue = "What could someone do with the code?";
   const reason = "The code could let someone into the account.";
-  const contact = "Who could you call to check using a number you already had?";
+  const contact = "Which of these numbers could the sender not have chosen?";
 
   async function enabled() {
     vi.stubEnv("NEXT_PUBLIC_COURSE_HINTS", "1");
@@ -738,11 +797,11 @@ describe("course hints on repeated choices", () => {
     expect(page.html()).not.toContain(reason);
     page.click("Granddad");
     expect(page.html()).not.toContain(contact);
-    page.click("Pizza place");
+    page.click("Aunt Jo · 01632 960040");
     expect(page.html()).toContain(contact);
-    page.click("Reply to the new number");
-    expect(read()).toContain("Call Grandma (saved before today)");
-    expect(page.html()).toContain("A saved contact lets you check outside the new message.");
+    page.click("Call Grandma on 07700 900302");
+    expect(read()).toContain("Call Grandma on 07700 900301");
+    expect(page.html()).toContain("A number you already had lets you check outside the new message.");
     expect(page.html()).not.toContain("Grandma answers");
     page.click("Call Grandma");
     expect(page.html()).toContain("Grandma answers");
@@ -878,7 +937,7 @@ describe("optional mixed review in the course player", () => {
           expect(before).not.toContain(option.feedback);
           page.click(option.label);
           expect(page.html()).toContain(option.feedback);
-          if (option !== correct) expect(page.html()).not.toContain(">Continue<");
+          if (option !== correct && option.outcome !== "fine") expect(page.html()).not.toContain(">Continue<");
         }
         page.click("Continue");
       }
@@ -917,24 +976,22 @@ describe("Try another message", () => {
     } as unknown as Storage;
   }
 
-  it("waits for a saved finish on return, migrates on a click and rotates across visits", () => {
+  it("waits for a saved finish on return, rotates in memory and never writes a card number (C12)", () => {
     const storage = device({ version: 1, done });
     expect(visit(storage, false).html()).not.toContain("Try another message");
+    const page = visit(storage);
+    expect(page.html()).toContain("We don’t save which card you tried or how you answered.");
+    expect(page.html()).not.toContain("Request");
     for (const n of [1, 2, 3, 1]) {
-      const page = visit(storage);
-      expect(page.html()).toContain("case number");
-      expect(page.html()).not.toContain("Request");
-      const before = storage.getItem("keepwise:course:v1");
-      page.html();
-      expect(storage.getItem("keepwise:course:v1")).toBe(before);
       page.click("Try another message");
       expect(page.html()).toContain("Request " + n);
       expect(page.html()).not.toContain("Only after choosing");
       page.click("Check");
       expect(page.html()).toContain("Only after choosing");
-      expect(JSON.parse(storage.getItem("keepwise:course:v1")!)).toEqual({ version: 2, done, cases: { [id]: n } });
+      page.click("Stop");
     }
-    expect(storage.setItem).toHaveBeenCalledTimes(4);
+    expect(storage.setItem).not.toHaveBeenCalled();
+    expect(JSON.parse(storage.getItem("keepwise:course:v1")!)).toEqual({ version: 1, done });
   });
 
   it("offers practice after playing without requiring storage", () => {
@@ -959,29 +1016,63 @@ describe("Try another message", () => {
     expect(storage.setItem).not.toHaveBeenCalled();
   });
 
-  it("keeps playing in memory when a write is refused and leaves the old record intact", () => {
+  it("ignores an older saved card number and leaves the stored record untouched", () => {
     const record = { version: 2, done, cases: { [id]: 1 } };
     const storage = device(record);
-    storage.setItem = () => { throw new Error("QuotaExceededError"); };
     const page = visit(storage);
     page.click("Try another message");
-    expect(page.html()).toContain("couldn’t confirm that this browser saved the case number");
-    expect(page.html()).toContain("Request 2");
+    expect(page.html()).toContain("Request 1");
     page.click("Skip this step");
     expect(page.html()).not.toContain("Only after choosing");
     page.click("Try another message");
-    expect(page.html()).toContain("Request 3");
+    expect(page.html()).toContain("Request 2");
+    expect(storage.setItem).not.toHaveBeenCalled();
     expect(JSON.parse(storage.getItem("keepwise:course:v1")!)).toEqual(record);
   });
 
-  it("discloses the extra field only when enabled and forgets the entire record", () => {
+  it("never discloses a card number field and forgets the entire record", () => {
     const storage = device({ version: 2, done, cases: { [id]: 2 } });
     const browser = { localStorage: storage };
-    expect(mount(CoursePath, "", {}, browser).html()).not.toContain("case number");
-    const page = mount(() => CoursePath({ returnPractice: true }), "", {}, browser);
-    expect(page.html()).toContain("case number");
+    const page = mount(CoursePath, "", {}, browser);
+    expect(page.html()).not.toContain("case number");
+    expect(page.html()).toContain("Kept in this browser only: which sessions are finished, and the day.");
     page.click("Forget progress on this device");
     expect(storage.getItem("keepwise:course:v1")).toBeNull();
     expect(visit(storage).html()).not.toContain("Try another message");
+  });
+});
+
+describe("draft navigation without saved answers", () => {
+  afterEach(() => vi.unstubAllEnvs());
+
+  it("starts part two at the recap and lets a returning player reach the distinct week-later card", () => {
+    const routes = SESSION_ROUTES["our-family-plan"].routes;
+    const page = mount(() => player(routes));
+    vi.stubGlobal("document", { getElementById: () => ({textContent: JSON.stringify(routes)}) });
+    page.click("Start part two");
+    expect(page.html()).toContain("Welcome back");
+    page.click("Stop");
+    page.click("Together");
+    page.click("Practise a pretend week now");
+    expect(page.html()).toContain("Lantern club");
+    expect(page.storage.setItem).not.toHaveBeenCalled();
+  });
+
+  it("uses the full draft page phone prop, keeps the message focusable and stops", async () => {
+    vi.stubEnv("NEXT_PUBLIC_COURSE_FULL","1");
+    const session = "our-family-plan";
+    const tree = await CourseSessionPage({params:Promise.resolve({session})});
+    const props = elements(tree).find(el => el.type === SessionPlayer)!.props;
+    expect(props.phoneSurface).toBe(true);
+    const page = mount(() => SessionPlayer(props));
+    const data = elements(tree).find(el => el.props.id === "session-data")!.props.routes;
+    vi.stubGlobal("document", { getElementById: () => ({textContent: JSON.stringify(data)}) });
+    page.click("Together");
+    // Last time, then session 8 and the warning signs (Astra round 6, addendum 17).
+    for (let i = 0; i < 3; i++) page.click("Continue without an example");
+    expect(page.html()).toMatch(/<blockquote[^>]*tabindex="0"[^>]*aria-labelledby="phone-sender"/);
+    page.click("Stop");
+    expect(page.html()).toContain("Before you start");
+    expect(page.storage.setItem).not.toHaveBeenCalled();
   });
 });

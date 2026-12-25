@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import SessionPage from "../../app/course/[session]/page";
-import PaperPage from "../../app/course/[session]/paper/page";
+import SessionPage from "../../app/course/[session]/draft";
+import PaperPage from "../../app/course/[session]/paper/draft";
 import { stepSpeech } from "../../components/course/SessionPlayer";
 import { mixedReview } from "../../components/course/mixed-review";
 import { claims } from "../../content/claims/register.json";

@@ -36,18 +36,16 @@ export function TrackSession({ sessionId }: { sessionId: string }) {
       <div aria-live="polite">
         {state.kind === "saved" ? (
           <p className={styles.text}>
-            Saved on this device: session {session.number} finished on {dayLabel(state.day)}.{" "}
+            Saved in this browser: session {session.number} finished on {dayLabel(state.day)}.{" "}
             <a href="/course">See your progress</a>
           </p>
         ) : state.kind === "failed" ? (
           <p className={styles.text}>
-            This browser didn&apos;t let us keep it, so nothing was saved. Your callback card on paper is what counts.
+            We couldn&apos;t save this session in this browser. You can mark it on your paper record.
           </p>
         ) : (
           <p className={styles.text}>
-            This keeps one thing in this browser: that session {session.number} is finished, and the day. No names or
-            answers, and nothing is sent to us. Anyone who uses this browser could see it, and you can forget it on the
-            course page.
+            This keeps one thing in this browser: that session {session.number} is finished, and the day. No names or answers, and nothing is sent to us. Anyone who uses this browser could see it, and you can forget it on the course page.
           </p>
         )}
       </div>

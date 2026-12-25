@@ -1,0 +1,196 @@
+# Course age-group review: s08-8-11
+
+Reviewer: Claude reviewer (Sonnet) s08-8-11
+Author: Claude writer (course thread)
+Date: 2026-12-21
+
+Restated on 22 December 2026 by the course writer from the reviewer's own record, with the claim that holds each line in place of the reviewer's line label. The verdicts and the words are the reviewer's, unchanged. A line held by more than one claim appears once for each.
+
+- CLM-400 approved for course 8-11: What could someone do with the code?
+- CLM-401 approved for course 8-11: The code could let someone into the account.
+- CLM-408 approved for course 8-11: Who would get the money?
+- CLM-410 approved for course 8-11: What are you being asked to give away?
+- CLM-411 approved for course 8-11: This time nobody is asking for money or private details.
+- CLM-442 approved for course 8-11: What would you do if this message had never arrived?
+- CLM-256 approved for course 8-11: A message about a room booking arrives. Which words try to rush you?
+- CLM-257 approved for course 8-11: A text gives you a new number to call about your practice room. How will you check it?
+- CLM-258 approved for course 8-11: Three messages arrive while you pack. For each one, would you go ahead, check first or leave it alone?
+- CLM-700 approved for course 8-11, adults: Adult, read this example
+- CLM-701 approved for course 8-11: Finish the check
+- CLM-762 approved for course 8-11, adults: A text asks for a sign-in code to renew my puzzle pass. I keep the code private and open my usual puzzle app with my grown-up. It says my pass isn’t due for renewal. We leave the text alone.
+- CLM-763 approved for course 8-11: A message says our choir recording is locked. I’ve kept the code private. How should we check with the studio?
+- CLM-764 approved for course 8-11: Call the studio using our original booking card
+- CLM-765 approved for course 8-11: The card came with our booking. We can ask about the recording without giving out the code.
+- CLM-766 approved for course 8-11: Call the help number in the message
+- CLM-767 approved for course 8-11: That number came with the request. What did we get when we booked?
+- CLM-2614 approved for course 8-11: Ask a friend in the choir whether their recording is locked too
+- CLM-2615 approved for course 8-11: A friend can tell us what happened to theirs, but not what the studio has for us. What did we get when we booked?
+- CLM-2620 approved for course 8-11: Good place to stop for today
+- CLM-2621 approved for course 8-11: Break here
+- CLM-2623 approved for course 8-11: When you come back, the second half starts with one question about the first half.
+- CLM-2625 approved for course 8-11: Welcome back
+- CLM-2628 approved for course 8-11: Already in the phone before today: A friend who goes to the class and Clay Shed desk.
+- CLM-2628 approved for course 8-11: Already in the phone before today: Wardrobe hire shop and A friend who hired a costume too.
+- CLM-3094 approved for course 8-11: And before that
+- CLM-3096 approved for course 8-11: Maker check: on a pretend text, change the sender to a new number. Show your partner what changes. Put it back and say which number you’d use instead.
+- CLM-6039 approved for course 8-11: In about seven days, open the “Seven days later” page from the paper version together. It’s a new case. We don’t save your practice answers. If you mark this session finished, this browser keeps the session and day.
+- CLM-6206 approved for course 8-11: Hold it. Check somewhere else first, such as the original source. Still can’t tell? Don’t share it.
+- CLM-6253 approved for course 8-11: Which warning signs can you remember? Point, say them or pass.
+- CLM-6254 approved for course 8-11: Need a clue? Think about what a message wants you to do, and how fast.
+- CLM-2917 approved for course 8-11: You and your adult started sign-in in your usual pretend library app. The adult handles the app. Who started this, and where does it go?
+- CLM-349-003 approved for course 8-11: Before we start
+- CLM-349-003 approved for course 8-11: Check first
+- CLM-349-003 approved for course 8-11: Go ahead
+- CLM-349-003 approved for course 8-11: Leave alone
+- CLM-349-008 approved for course 8-11: Warning signs
+- CLM-349-008 approved for course 8-11: What you just did
+- CLM-349-008 approved for course 8-11: In a week, try your if-then plan on a new made-up message. Use your notes. Say it, point, write or pass.
+- CLM-349-008 approved for course 8-11: The rehearsal room
+- CLM-349-033 approved for course 8-11: Pause and try another way.
+- CLM-349-033 approved for course 8-11: Try the decision again.
+- CLM-349-033 approved for course 8-11: Explain what made the difference.
+- CLM-349-033 approved for course 8-11: You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.
+- CLM-349-033 approved for course 8-11: One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.
+- CLM-349-033 approved for course 8-11: A week later
+- CLM-349-033 approved for course 8-11: Teach it back
+- CLM-349-033 approved for course 8-11: Your if-then plan
+- CLM-349-035 approved for course 8-11: The sender answers again.
+- CLM-349-035 approved for course 8-11: It's a trick
+- CLM-349-038 approved for course 8-11: The code stays on the phone.
+- CLM-349-038 approved for course 8-11: Fresh case
+- CLM-349-041 approved for course 8-11: Wait
+- CLM-349-071 approved for course 8-11: From session 6: A picture might have been changed. What do you do before you share it? Try first, or pass.
+- CLM-349-071 approved for course 8-11: Need a clue? Where else could you look?
+- CLM-349-071 approved for course 8-11: To keep the room, send your sign-in code. The booking closes in a minute!
+- CLM-349-071 approved for course 8-11: To keep the room,
+- CLM-349-071 approved for course 8-11: That says what you might lose. Which part sets a time limit?
+- CLM-349-071 approved for course 8-11: The booking closes in a minute!
+- CLM-349-071 approved for course 8-11: The deadline pushes you to act. Keep the code private and check with the desk on a number you already have.
+- CLM-349-071 approved for course 8-11: send your sign-in code.
+- CLM-349-071 approved for course 8-11: That’s the request to refuse. Which words try to make you act quickly?
+- CLM-349-071 approved for course 8-11: A change to the booking
+- CLM-349-071 approved for course 8-11: With an adult, call the number you already had to check the booking.
+- CLM-349-071 approved for course 8-11: Find the number you already had for the desk.
+- CLM-349-071 approved for course 8-11: Leave the message.
+- CLM-349-071 approved for course 8-11: Who chose each number?
+- CLM-349-071 approved for course 8-11: The desk confirms your room is booked. You can leave the new number alone.
+- CLM-349-071 approved for course 8-11: Before band practice
+- CLM-349-071 approved for course 8-11: Your bandmate sends the song choices you just agreed on in person. Which song shall we play first?
+- CLM-349-071 approved for course 8-11: This is the question you expected. You can choose a song.
+- CLM-349-071 approved for course 8-11: A new number says the band has moved to a different hall. Can you tell everyone?
+- CLM-349-071 approved for course 8-11: Ask the band leader using their saved number before passing on the change.
+- CLM-349-073 approved for course 8-11: Some messages pretend to be from a company or someone we know. They can have the right logo and colours, and look very real. So we don't go by how it looks. We read what it wants us to do.
+- CLM-349-073 approved for course 8-11: Last time we saw a surprising post. What did we do next? Why?
+- CLM-349-073 approved for course 8-11, adults: Grown-up: if they can’t remember, say "Here’s a clue: we traced it back."
+- CLM-349-073 approved for course 8-11: Example: "We checked when it first appeared."
+- CLM-349-073 approved for course 8-11: The pottery booking
+- CLM-349-073 approved for course 8-11: Your grown-up is about to text back. What do you say?
+- CLM-349-073 approved for course 8-11: Clay Shed bookings
+- CLM-349-073 approved for course 8-11: To keep your place at the wheel, reply with the sign-in code we just sent.
+- CLM-349-073 approved for course 8-11: “Text them the code.”
+- CLM-349-073 approved for course 8-11: Let’s try that choice again. A sign-in code could let someone into the account.
+- CLM-349-073 approved for course 8-11: The sender could use the code to sign in.
+- CLM-349-073 approved for course 8-11: Go back and keep the code on the phone.
+- CLM-349-073 approved for course 8-11: “Delete the text and forget it.”
+- CLM-349-073 approved for course 8-11: The code stays private. But you still don’t know if your place is booked. How could your grown-up find out?
+- CLM-349-073 approved for course 8-11: Check the booking another way.
+- CLM-349-073 approved for course 8-11: “Text back to ask which class.”
+- CLM-349-073 approved for course 8-11: Let’s try that choice again. That keeps the chat going, and we don’t know who sent the text. They might ask for the code again.
+- CLM-349-073 approved for course 8-11: The sender might ask for the code again.
+- CLM-349-073 approved for course 8-11: Leave the chat and check the booking elsewhere.
+- CLM-349-073 approved for course 8-11: “Wait, don’t reply.”
+- CLM-349-073 approved for course 8-11: The code stays private. Your grown-up can deal with the booking.
+- CLM-349-073 approved for course 8-11: You can check the pottery place together.
+- CLM-349-073 approved for course 8-11: Which number will you choose?
+- CLM-349-073 approved for course 8-11: Where should your grown-up ask about the pottery class?
+- CLM-349-073 approved for course 8-11: Let’s try that choice again. We don’t know who would answer that number. Is there another way to reach the desk?
+- CLM-349-073 approved for course 8-11: The same person asks for the code.
+- CLM-349-073 approved for course 8-11: End the call and find the desk in contacts.
+- CLM-349-073 approved for course 8-11: Clay Shed desk
+- CLM-349-073 approved for course 8-11: The desk says, “Your place is booked. We didn’t ask for a code.” Your grown-up leaves the text alone and keeps the code private.
+- CLM-349-073 approved for course 8-11: The desk looks down the class list.
+- CLM-349-073 approved for course 8-11: You wait to hear about your place.
+- CLM-349-073 approved for course 8-11: A friend who goes to the class
+- CLM-349-073 approved for course 8-11: Asking can help. A friend can tell you about their place, not yours. Who has the class list?
+- CLM-349-073 approved for course 8-11: Your friend says theirs is booked.
+- CLM-349-073 approved for course 8-11: The studio can check your booking.
+- CLM-349-073 approved for course 8-11: Your friend only knows their own booking.
+- CLM-349-073 approved for course 8-11: You didn’t reply. You kept the code private and asked someone you already knew. A code is like a key. It stays private, whoever asks.
+- CLM-349-073 approved for course 8-11: A message on a grown-up's phone
+- CLM-349-073 approved for course 8-11: It shows a parcel company's logo and colours. Ignore those, and read what it wants you to do.
+- CLM-349-073 approved for course 8-11: Parcel company? (with logo)
+- CLM-349-073 approved for course 8-11: Your parcel is waiting. Pay £1.49 within 12 hours with this link.
+- CLM-349-073 approved for course 8-11: Waiting is good. Where could a grown-up check instead?
+- CLM-349-073 approved for course 8-11: The payment message is still there.
+- CLM-349-073 approved for course 8-11: Look for the delivery app yourself.
+- CLM-349-073 approved for course 8-11: Check in the real delivery app
+- CLM-349-073 approved for course 8-11: Yes. It wants money, fast, through its own link. Grown-ups check in the real delivery app instead.
+- CLM-349-073 approved for course 8-11: The app opens away from the message.
+- CLM-349-073 approved for course 8-11: You can check the parcel there.
+- CLM-349-073 approved for course 8-11: Tap the link
+- CLM-349-073 approved for course 8-11: Let’s try that choice again. It wants money, fast, through its own link.
+- CLM-349-073 approved for course 8-11: A new page could ask for money.
+- CLM-349-073 approved for course 8-11: Close it and check the parcel another way.
+- CLM-349-073 approved for course 8-11: Football club
+- CLM-349-073 approved for course 8-11: Football cancelled tonight, the hall is flooded. Updates on the club website as normal.
+- CLM-349-073 approved for course 8-11: Ask the club to prove it’s real
+- CLM-349-073 approved for course 8-11: Checking is fine, but a reply from the same sender can’t prove who they are. Before changing plans, open the club site the usual way with your grown-up.
+- CLM-349-073 approved for course 8-11: The club says it's just a message.
+- CLM-349-073 approved for course 8-11: Read what the club actually asks for.
+- CLM-349-073 approved for course 8-11: It's urgent, but what does it ask you to do? Nothing.
+- CLM-349-073 approved for course 8-11: You might turn up to an empty pitch.
+- CLM-349-073 approved for course 8-11: Check the usual club page
+- CLM-349-073 approved for course 8-11: Yes. A cancellation changes the plan, and the message alone can’t tell us who sent it. Check the usual club page with your grown-up before changing plans. A reply is optional.
+- CLM-349-073 approved for course 8-11: Now you know whether to pack.
+- CLM-349-073 approved for course 8-11: The library app
+- CLM-349-073 approved for course 8-11: Practice library app
+- CLM-349-073 approved for course 8-11: Sign-in box waiting · [practice code]
+- CLM-349-073 approved for course 8-11: Point to the box in the library app you opened.
+- CLM-349-073 approved for course 8-11: Don’t say the code or send it to anyone.
+- CLM-349-073 approved for course 8-11: You point to the sign-in box.
+- CLM-349-073 approved for course 8-11: Your adult handles the pretend app.
+- CLM-349-073 approved for course 8-11: Read it to the person in chat
+- CLM-349-073 approved for course 8-11: A person could use the code.
+- CLM-349-073 approved for course 8-11: Stop and get help.
+- CLM-349-073 approved for course 8-11: Ask the chat to send a new code
+- CLM-349-073 approved for course 8-11: Which box were you using?
+- CLM-349-073 approved for course 8-11: The conversation moves to chat.
+- CLM-349-073 approved for course 8-11: Go back to the app with your adult.
+- CLM-349-073 approved for course 8-11: Pretend a week has passed. Your grown-up has a finger over the link. What do you say?
+- CLM-349-073 approved for course 8-11: Crown hire notice
+- CLM-349-073 approved for course 8-11: Your crown is overdue. Pay the extra hire fee here today.
+- CLM-349-073 approved for course 8-11: “Open it to see the bill.”
+- CLM-349-073 approved for course 8-11: Let’s try that choice again. That takes you to a page chosen by the sender. Close it and check with the shop.
+- CLM-349-073 approved for course 8-11: A bill might appear for a crown you took back.
+- CLM-349-073 approved for course 8-11: Close it and check with the shop.
+- CLM-349-073 approved for course 8-11: “Wait a few days and see.”
+- CLM-349-073 approved for course 8-11: Not tapping is right. But a fee notice may not go away. How could you check the return?
+- CLM-349-073 approved for course 8-11: The notice is still there.
+- CLM-349-073 approved for course 8-11: Check with the shop.
+- CLM-349-073 approved for course 8-11: “Hang on, leave it alone.”
+- CLM-349-073 approved for course 8-11: Your grown-up puts the phone down. What could they do about the crown?
+- CLM-349-073 approved for course 8-11: The notice stays closed.
+- CLM-349-073 approved for course 8-11: You have time to check the crown’s return.
+- CLM-349-073 approved for course 8-11: How will you ask about the crown?
+- CLM-349-073 approved for course 8-11: Choose who your grown-up rings about the hire fee.
+- CLM-349-073 approved for course 8-11: Wardrobe hire shop
+- CLM-349-073 approved for course 8-11: The shop checks the returns book. “We got the crown back on Monday. There’s nothing to pay.” Your grown-up leaves the link alone.
+- CLM-349-073 approved for course 8-11: The shop checks its returns book.
+- CLM-349-073 approved for course 8-11: You can ask when the crown came back.
+- CLM-349-073 approved for course 8-11: Hire fees
+- CLM-349-073 approved for course 8-11: Let’s try that choice again. That number came with the request for money. Where else could you ask?
+- CLM-349-073 approved for course 8-11: The caller asks for a fee again.
+- CLM-349-073 approved for course 8-11: Hang up and find the shop in contacts.
+- CLM-349-073 approved for course 8-11: A friend who hired a costume too
+- CLM-349-073 approved for course 8-11: Asking can help. A friend knows about theirs, not yours. Who has the returns book?
+- CLM-349-073 approved for course 8-11: Your friend returned theirs.
+- CLM-349-073 approved for course 8-11: Ask the shop you already know.
+- CLM-349-073 approved for course 8-11: Tell your grown-up what we do with a sign-in code, and why. Say it in your own words.
+- CLM-349-073 approved for course 8-11: Example: "A code is like a key. I keep it private, even if someone I know asks. Then I check in the real app."
+- CLM-349-073 approved for course 8-11, adults: Grown-up, ask one question: "Who would you ask instead?"
+- CLM-349-073 approved for course 8-11: If a message wants money or a code
+- CLM-349-073 approved for course 8-11: I don't tap, and codes stay private. I tell a grown-up, and we check in the real app.
+- CLM-349-074 approved for course 8-11, adults: If I started it in our usual app, I use the code there. If a person asks, I share nothing and get help. Adult, ask “What if it sounds like me?”
+- CLM-349-074 approved for course 8-11: Ask the desk you already know.
+- CLM-349-074 approved for course 8-11: You check with the club.
+- CLM-349-074 approved for course 8-11: How does your answer change if a person asks for the code?

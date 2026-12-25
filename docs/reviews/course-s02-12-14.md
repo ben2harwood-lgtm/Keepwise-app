@@ -1,0 +1,222 @@
+# Course age-group review: s02-12-14
+
+Reviewer: Claude reviewer (Sonnet) s02-12-14
+Author: Claude writer (course thread)
+Date: 2026-12-21
+
+Restated on 22 December 2026 by the course writer from the reviewer's own record, with the claim that holds each line in place of the reviewer's line label. The verdicts and the words are the reviewer's, unchanged. A line held by more than one claim appears once for each.
+
+- CLM-416 approved for course 12-14: What would you need to see for yourself before you believed this?
+- CLM-417 approved for course 12-14: Checking the original can show whether the details match.
+- CLM-418 approved for course 12-14: Which words, if any, back up that part of the story?
+- CLM-419 approved for course 12-14: A source can agree with part of a story and say nothing about the rest.
+- CLM-720 approved for course 12-14, adults: Adult, ask once. Which record could settle the score after the match?
+- CLM-2620 approved for course 12-14: Good place to stop for today
+- CLM-2621 approved for course 12-14: Break here
+- CLM-2623 approved for course 12-14: When you come back, the second half starts with one question about the first half.
+- CLM-2625 approved for course 12-14: Welcome back
+- CLM-3025 approved for course 12-14: Maker check: on a pretend fact card, change one date. Ask your partner what changed and how they’d check it. Put it back and point to the source.
+- CLM-6039 approved for course 12-14: In about seven days, open the “Seven days later” page from the paper version together. It’s a new case. We don’t save your practice answers. If you mark this session finished, this browser keeps the session and day.
+- CLM-8418 approved for course 12-14: A chatbot answers your question. Which words make it sound checked when nobody has checked it?
+- CLM-8419 approved for course 12-14: A chatbot gives you a fact and names a book. How would you put it on your poster?
+- CLM-8420 approved for course 12-14: Three messages arrive while you do your homework. What would you do with each one?
+- CLM-8434 approved for course 12-14: Your cousin wants a quiet evening with no screens. A chatbot suggests party themes. What would fit?
+- CLM-2927 approved for course 12-14: Whose choice is this?
+- CLM-2928 approved for course 12-14: An idea can suit one person and not another.
+- CLM-349-003 approved for course 12-14: Before we start
+- CLM-349-003 approved for course 12-14: The tallest tree
+- CLM-349-003 approved for course 12-14: The tallest tree in the park is an oak by the pond, according to page 3 of the park guide.
+- CLM-349-003 approved for course 12-14: according to page 3 of the park guide.
+- CLM-349-003 approved for course 12-14: A page number sounds checked. Has anyone seen page 3? Find the guide before you use the fact.
+- CLM-349-003 approved for course 12-14: The tallest tree in the park
+- CLM-349-003 approved for course 12-14: That’s what the answer is about. Which words make it sound like someone looked it up?
+- CLM-349-003 approved for course 12-14: is an oak by the pond
+- CLM-349-003 approved for course 12-14: That’s the claim to check. Which words point to a source?
+- CLM-349-003 approved for course 12-14: A fact for the poster
+- CLM-349-003 approved for course 12-14: Use the fact only if the book says it.
+- CLM-349-003 approved for course 12-14: Leave the fact off for now.
+- CLM-349-003 approved for course 12-14: Find the book the chatbot named.
+- CLM-349-003 approved for course 12-14: What evidence would let you use the fact?
+- CLM-349-003 approved for course 12-14: The book says the same thing. Check who wrote it and that it’s up to date for your poster. Then the fact can go up, with the book’s name under it.
+- CLM-349-003 approved for course 12-14: Homework helpers
+- CLM-349-003 approved for course 12-14: A chatbot says your school was built in 1902, “from the school history book”.
+- CLM-349-003 approved for course 12-14: Check first
+- CLM-349-003 approved for course 12-14: Find the history book, or ask the school office, before you use the date.
+- CLM-349-003 approved for course 12-14: Your friend at the table asks which colour pen you want for the title.
+- CLM-349-003 approved for course 12-14: Go ahead
+- CLM-349-003 approved for course 12-14: An ordinary question from someone beside you. Pick a colour.
+- CLM-349-003 approved for course 12-14: An unknown account says: copy this essay and don’t tell your teacher.
+- CLM-349-003 approved for course 12-14: Leave alone
+- CLM-349-003 approved for course 12-14: Don’t copy it. Show the message to an adult.
+- CLM-349-031 approved for course 12-14: Already in the phone before today: Ripple Mill desk and Cousin.
+- CLM-349-033 approved for course 12-14: You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.
+- CLM-349-033 approved for course 12-14: One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.
+- CLM-349-033 approved for course 12-14: A week later
+- CLM-349-033 approved for course 12-14: Teach it back
+- CLM-349-033 approved for course 12-14: Your if-then plan
+- CLM-349-038 approved for course 12-14: Fresh case
+- CLM-349-042 approved for course 12-14: Teach the adult the three labels: what a source backs, what it contradicts, and what is not checked yet. Use the Apollo or Great Fire case. You can use your notes.
+- CLM-349-042 approved for course 12-14, adults: From last time: what are the four things to look out for, and what is the check? Say it in your own words. The adult listens.
+- CLM-349-042 approved for course 12-14, adults: Adult: if a part is missing, say "Good start. What else was on the list?" Don't give the answer.
+- CLM-349-042 approved for course 12-14: The stadium caption
+- CLM-349-042 approved for course 12-14: You’re writing a caption for the school sports page. What goes under your photo?
+- CLM-349-042 approved for course 12-14: AI caption tool
+- CLM-349-042 approved for course 12-14: The first match under the lights at Brindle Ground ended in a draw, according to the opening night programme.
+- CLM-349-042 approved for course 12-14: Use the caption as it stands
+- CLM-349-042 approved for course 12-14: Has anyone seen a score in that programme?
+- CLM-349-042 approved for course 12-14: A wrong result could appear under the photo.
+- CLM-349-042 approved for course 12-14: Take out the result and find the report.
+- CLM-349-042 approved for course 12-14: Get the tool to write the same fact more simply
+- CLM-349-042 approved for course 12-14: Shorter wording won’t tell you how the match ended.
+- CLM-349-042 approved for course 12-14: The shorter caption still calls it a draw.
+- CLM-349-042 approved for course 12-14: Set it aside and check the match record.
+- CLM-349-042 approved for course 12-14: Leave the result out for now
+- CLM-349-042 approved for course 12-14: You can describe the lights while you look for the score.
+- CLM-349-042 approved for course 12-14: There’s a gap below the stadium picture.
+- CLM-349-042 approved for course 12-14: You can fill it from the report later.
+- CLM-349-042 approved for course 12-14: Where’s the match record?
+- CLM-349-042 approved for course 12-14: Who can read you the result from the night?
+- CLM-349-042 approved for course 12-14: Stadium facts line suggested by the tool
+- CLM-349-042 approved for course 12-14: That suggestion came from the caption writer too.
+- CLM-349-042 approved for course 12-14: You hear the same result again.
+- CLM-349-042 approved for course 12-14: Try someone who keeps match records.
+- CLM-349-042 approved for course 12-14: You can check the final result together.
+- CLM-349-042 approved for course 12-14: School sports page editor
+- CLM-349-042 approved for course 12-14: Asking can help, and the editor may know. But they only have what was sent to them. Who keeps the match record?
+- CLM-349-042 approved for course 12-14: The editor has the draft caption.
+- CLM-349-042 approved for course 12-14: Try the club that played.
+- CLM-349-042 approved for course 12-14: A history briefing
+- CLM-349-042 approved for course 12-14: An AI wrote this for your homework. Decide first: what do you do with it?
+- CLM-349-042 approved for course 12-14: AI briefing
+- CLM-349-042 approved for course 12-14: Apollo 11 launched on July 20, 1969. The Eiffel Tower was dedicated on March 31, 1889. In a private diary, an engineer nicknamed the tower 'the iron rocket'.
+- CLM-349-042 approved for course 12-14: Apollo 11 launched on July 16, 1969. The lunar module landed on the Moon on July 20. The crew returned to Earth on July 24.
+- CLM-349-042 approved for course 12-14: Encyclopedia
+- CLM-349-042 approved for course 12-14: The Eiffel Tower was dedicated on March 31, 1889, for the 1889 World Fair.
+- CLM-349-042 approved for course 12-14: Check each sentence
+- CLM-349-042 approved for course 12-14: Good. One at a time.
+- CLM-349-042 approved for course 12-14: Three separate lines sit in front of you.
+- CLM-349-042 approved for course 12-14: Each can have its own verdict.
+- CLM-349-042 approved for course 12-14: Hand it in as it is, then fix any mistakes later
+- CLM-349-042 approved for course 12-14: Let’s try that choice again. Check each sentence against the sources first.
+- CLM-349-042 approved for course 12-14: An unchecked quote could slip into the briefing.
+- CLM-349-042 approved for course 12-14: Split the draft into separate claims.
+- CLM-349-042 approved for course 12-14: Hold all of it until I have checked it
+- CLM-349-042 approved for course 12-14: That works. Hold the draft while you check each line. Some of it can be checked now.
+- CLM-349-042 approved for course 12-14: The draft waits while you check.
+- CLM-349-042 approved for course 12-14: Check one sentence at a time.
+- CLM-349-042 approved for course 12-14: Sentence 1: Apollo 11 launched on July 20, 1969
+- CLM-349-042 approved for course 12-14: Look at the NASA line again. What does it say about the launch?
+- CLM-349-042 approved for course 12-14: The rocket might launch on the landing date.
+- CLM-349-042 approved for course 12-14: Match the date to the word “launched”.
+- CLM-349-042 approved for course 12-14: Correct it to July 16
+- CLM-349-042 approved for course 12-14: Yes. The source contradicts it. July 20 is when they landed on the Moon.
+- CLM-349-042 approved for course 12-14: The rocket now launches on the right day.
+- CLM-349-042 approved for course 12-14: There’s room for a separate landing date.
+- CLM-349-042 approved for course 12-14: Hold it: not checked yet
+- CLM-349-042 approved for course 12-14: We can check this one: the NASA line covers it.
+- CLM-349-042 approved for course 12-14: A checked date might disappear.
+- CLM-349-042 approved for course 12-14: Find the launch in the record again.
+- CLM-349-042 approved for course 12-14: A pushback
+- CLM-349-042 approved for course 12-14: Someone says: "Apollo 11 is famous for July 20, so the launch date might be July 20."
+- CLM-349-042 approved for course 12-14: Ask them where they read it
+- CLM-349-042 approved for course 12-14: A date someone remembers isn't a source yet. Look for the launch and landing dates in a record.
+- CLM-349-042 approved for course 12-14: They say they just remember it.
+- CLM-349-042 approved for course 12-14: Check both dates in the same record.
+- CLM-349-042 approved for course 12-14: They're right, change it back to July 20
+- CLM-349-042 approved for course 12-14: Let’s try that choice again. Famous isn't the same as right.
+- CLM-349-042 approved for course 12-14: The two events could get mixed up again.
+- CLM-349-042 approved for course 12-14: Label the launch and landing separately.
+- CLM-349-042 approved for course 12-14: Famous isn't the same as right
+- CLM-349-042 approved for course 12-14: Yes. July 20 is when they landed. The launch was July 16.
+- CLM-349-042 approved for course 12-14: The familiar date keeps its own place.
+- CLM-349-042 approved for course 12-14: The launch date stays beside its source.
+- CLM-349-042 approved for course 12-14: Sentence 2: the Eiffel Tower, March 31, 1889
+- CLM-349-042 approved for course 12-14: Keep it, with a footnote to the encyclopedia
+- CLM-349-042 approved for course 12-14: Yes. The encyclopedia supports it.
+- CLM-349-042 approved for course 12-14: A reader can find the tower entry.
+- CLM-349-042 approved for course 12-14: The dates line up.
+- CLM-349-042 approved for course 12-14: Strike it out, since the AI got Apollo wrong
+- CLM-349-042 approved for course 12-14: The encyclopedia says the same date. This one is backed.
+- CLM-349-042 approved for course 12-14: The briefing would lose a checked fact.
+- CLM-349-042 approved for course 12-14: Match the tower dates again.
+- CLM-349-042 approved for course 12-14: Hold it until we have checked it another way
+- CLM-349-042 approved for course 12-14: That works. Which date does this card support?
+- CLM-349-042 approved for course 12-14: The date could sit unused.
+- CLM-349-042 approved for course 12-14: Read it back against the encyclopedia.
+- CLM-349-042 approved for course 12-14: Sentence 3: the engineer's diary
+- CLM-349-042 approved for course 12-14: Keep it, it sounds right
+- CLM-349-042 approved for course 12-14: Nothing in front of you mentions a diary.
+- CLM-349-042 approved for course 12-14: The engineer might get credit for words nobody found.
+- CLM-349-042 approved for course 12-14: Set the quote aside.
+- CLM-349-042 approved for course 12-14: Find a source that sounds likely and cite that
+- CLM-349-042 approved for course 12-14: Let’s try that choice again. Don't invent a source.
+- CLM-349-042 approved for course 12-14: A reader might search in vain.
+- CLM-349-042 approved for course 12-14: Remove the guessed credit and check the diary.
+- CLM-349-042 approved for course 12-14: Yes. Nothing reaches it, so it stays out until we find it somewhere we trust.
+- CLM-349-042 approved for course 12-14: The quotation stays in your notes.
+- CLM-349-042 approved for course 12-14: You can revisit it when you find the diary.
+- CLM-349-042 approved for course 12-14: The Great Fire of London started in 1666 in a bakery on Pudding Lane and destroyed St Paul's Cathedral, which was rebuilt by Isaac Newton.
+- CLM-349-042 approved for course 12-14: Museum card
+- CLM-349-042 approved for course 12-14: Old St Paul's was destroyed in the fire. The new cathedral was designed by Sir Christopher Wren.
+- CLM-349-042 approved for course 12-14: What can you keep, what do you correct, and what stays "not checked yet"?
+- CLM-349-042 approved for course 12-14: Keep it all as written, since most of it matches the card
+- CLM-349-042 approved for course 12-14: Let’s try that choice again. Check the architect against the museum card.
+- CLM-349-042 approved for course 12-14: The bakery might get the museum’s credit.
+- CLM-349-042 approved for course 12-14: Match each detail to a line in the source.
+- CLM-349-042 approved for course 12-14: Keep St Paul's, correct Newton to Wren, hold the rest
+- CLM-349-042 approved for course 12-14: Yes. The card backs one part and corrects another. The date and bakery aren't on it, so they wait until we find them somewhere we trust.
+- CLM-349-042 approved for course 12-14: Your reader can check the cathedral and its architect.
+- CLM-349-042 approved for course 12-14: The other details wait.
+- CLM-349-042 approved for course 12-14: Throw it all out and ask the AI to write a new summary
+- CLM-349-042 approved for course 12-14: Some of it is backed by the card. Throwing out true things has a cost too.
+- CLM-349-042 approved for course 12-14: A checked detail would vanish too.
+- CLM-349-042 approved for course 12-14: Keep what the museum actually backs.
+- CLM-349-042 approved for course 12-14: A theme for the party
+- CLM-349-042 approved for course 12-14: Choose a quiet game with my cousin
+- CLM-349-042 approved for course 12-14: You put the screens away.
+- CLM-349-042 approved for course 12-14: Your cousin picks a game.
+- CLM-349-042 approved for course 12-14: Try a film quiz with video clips
+- CLM-349-042 approved for course 12-14: Which part of the plan needs a screen?
+- CLM-349-042 approved for course 12-14: The clips need a screen.
+- CLM-349-042 approved for course 12-14: Try a quiz with paper clues.
+- CLM-349-042 approved for course 12-14: Vote for the most popular online theme
+- CLM-349-042 approved for course 12-14: Whose preferences does a popularity vote measure?
+- CLM-349-042 approved for course 12-14: A dance party wins.
+- CLM-349-042 approved for course 12-14: Compare it with your cousin’s request.
+- CLM-349-042 approved for course 12-14: Change one idea to fit both wishes. What if your cousin wants music instead?
+- CLM-349-042 approved for course 12-14: You’ve got one free afternoon to spend with your cousin. What do you put in the family chat?
+- CLM-349-042 approved for course 12-14: AI day planner
+- CLM-349-042 approved for course 12-14: The glass workshop at Ripple Mill runs drop-in sessions every Wednesday. It’s in the mill’s summer leaflet.
+- CLM-349-042 approved for course 12-14: Tell everyone to turn up on Wednesday, since the planner said so
+- CLM-349-042 approved for course 12-14: You could make the trip and miss out if you need a booking.
+- CLM-349-042 approved for course 12-14: Someone could arrive too early.
+- CLM-349-042 approved for course 12-14: Hold the invitation and check the leaflet.
+- CLM-349-042 approved for course 12-14: Say I’ll get the details before we plan the trip
+- CLM-349-042 approved for course 12-14: There’s time to find out whether you need to book.
+- CLM-349-042 approved for course 12-14: Your cousin leaves the diary open.
+- CLM-349-042 approved for course 12-14: You can check the workshop time before travelling.
+- CLM-349-042 approved for course 12-14: Tell my cousin there’s no workshop
+- CLM-349-042 approved for course 12-14: You haven’t found out either way yet.
+- CLM-349-042 approved for course 12-14: Your cousin might miss the workshop.
+- CLM-349-042 approved for course 12-14: Find the programme before ruling it out.
+- CLM-349-042 approved for course 12-14: Who has the leaflet?
+- CLM-349-042 approved for course 12-14: Which contact do you choose for the summer timetable?
+- CLM-349-042 approved for course 12-14: Day trips line in the AI answer
+- CLM-349-042 approved for course 12-14: The planner supplied that number as well as the day.
+- CLM-349-042 approved for course 12-14: The same trip suggestion comes back.
+- CLM-349-042 approved for course 12-14: Try the venue itself.
+- CLM-349-042 approved for course 12-14: Cousin
+- CLM-349-042 approved for course 12-14: Your cousin can come, but may not know the timetable either. Who prints the leaflet?
+- CLM-349-042 approved for course 12-14: Your cousin hasn't seen the leaflet.
+- CLM-349-042 approved for course 12-14: Ripple Mill desk
+- CLM-349-042 approved for course 12-14: The desk reads this summer’s entry. “Glass workshop, Wednesdays, drop in any time after lunch.” You can plan the visit and name the leaflet.
+- CLM-349-042 approved for course 12-14: The desk opens the leaflet.
+- CLM-349-042 approved for course 12-14: You can plan around the printed time.
+- CLM-349-042 approved for course 12-14: Example: "A footnote for what the source backs, a correction for what it contradicts, and 'not checked yet' for the rest."
+- CLM-349-042 approved for course 12-14, adults: Adult, ask one question: "What do you do with something nobody has found?"
+- CLM-349-042 approved for course 12-14: Finish this plan. Say it, point, write or pass: "If an AI gives me a date, a quote or a source, then I ..."
+- CLM-349-042 approved for course 12-14: Example: "If an AI gives me a quote, then I look for the quote in the original before I use it."
+- CLM-349-042 approved for course 12-14: Find it before you use it
+- CLM-349-042 approved for course 12-14: A footnote for what a source backs, a correction for what a source contradicts, and "not checked yet" for the rest.
+- CLM-349-063 approved for course 12-14: Keep it
+- CLM-349-063 approved for course 12-14: AI summary

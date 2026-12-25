@@ -1,0 +1,151 @@
+# Course age-group review: s01-15-18
+
+Reviewer: Claude reviewer (Sonnet) s01-15-18
+Author: Claude writer (course thread)
+Date: 2026-12-21
+
+Restated on 22 December 2026 by the course writer from the reviewer's own record, with the claim that holds each line in place of the reviewer's line label. The verdicts and the words are the reviewer's, unchanged. A line held by more than one claim appears once for each.
+
+- CLM-402 approved for course 15-18: Which of these numbers could the sender not have chosen?
+- CLM-403 approved for course 15-18: A number you already had lets you check outside the new message. If that phone could be in someone else’s hands, check face to face or with another trusted person.
+- CLM-404 approved for course 15-18: Which of these numbers could the caller not have chosen?
+- CLM-405 approved for course 15-18: Use the bank’s phone number printed on this card instead of a number from the call or message.
+- CLM-408 approved for course 15-18: Who would get the money?
+- CLM-410 approved for course 15-18: What are you being asked to give away?
+- CLM-411 approved for course 15-18: This time nobody is asking for money or private details.
+- CLM-430 approved for course 15-18: Whose work would be on the page?
+- CLM-431 approved for course 15-18: Doing the thinking yourself lets you show what you have learnt.
+- CLM-446 approved for course 15-18: Who might know more than you do about this?
+- CLM-713 approved for course 15-18, adults: Adult, ask once. How do you know the caller didn’t choose the number you rang?
+- CLM-2620 approved for course 15-18: Good place to stop for today
+- CLM-2621 approved for course 15-18: Break here
+- CLM-2623 approved for course 15-18: When you come back, the second half starts with one question about the first half.
+- CLM-2625 approved for course 15-18: Welcome back
+- CLM-3144 approved for course 15-18: Maker check: on a pretend message, add a deadline such as ‘in the next ten minutes’. Show your partner what changes. Put it back and say what you’d do instead.
+- CLM-6039 approved for course 15-18: In about seven days, open the “Seven days later” page from the paper version together. It’s a new case. We don’t save your practice answers. If you mark this session finished, this browser keeps the session and day.
+- CLM-349-032 approved for course 15-18: Practice bank card · 03069 990003 · pretend only. The caller rang from 07700 900441 and gave you 07700 900442.
+- CLM-349-032 approved for course 15-18: Before today, your work phone already had Sol at 07700 900451. The voicemail left 07700 900452.
+- CLM-349-033 approved for course 15-18: You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.
+- CLM-349-033 approved for course 15-18: One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.
+- CLM-349-033 approved for course 15-18: A week later
+- CLM-349-033 approved for course 15-18: Teach it back
+- CLM-349-033 approved for course 15-18: Your if-then plan
+- CLM-349-033 approved for course 15-18: Make your callback card
+- CLM-349-033 approved for course 15-18: Pick a person and a day next week. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead. Try a different made-up case before looking at the answer.
+- CLM-349-033 approved for course 15-18: Use pretend contacts only. Leave out real names, numbers and your check word.
+- CLM-349-033 approved for course 15-18: Print a blank card
+- CLM-349-036 approved for course 15-18: Four things to look out for
+- CLM-349-039 approved for course 15-18: A call from "the bank"
+- CLM-349-039 approved for course 15-18, adults: The adult reads the caller's lines. Decide before anything else.
+- CLM-349-039 approved for course 15-18: Caller
+- CLM-349-039 approved for course 15-18, adults: "This is your bank's fraud team. We've stopped a payment on your card ending 4821. To keep your money secure, move your balance to this holding account now. Don't hang up or the block will fail."
+- CLM-349-039 approved for course 15-18: Move the money
+- CLM-349-039 approved for course 15-18: Let’s try that choice again. What is it asking you to do?
+- CLM-349-039 approved for course 15-18: The balance could go where the caller chooses.
+- CLM-349-039 approved for course 15-18: Rewind and end the call before making a transfer.
+- CLM-349-039 approved for course 15-18: Yes. A request to move your money to a new account is a warning sign. Knowing four digits doesn't tell you who is calling. Next: which number?
+- CLM-349-039 approved for course 15-18: The caller can no longer steer the conversation.
+- CLM-349-039 approved for course 15-18: You can choose how to reach the bank.
+- CLM-349-039 approved for course 15-18: Ask them to prove who they are by giving more details
+- CLM-349-039 approved for course 15-18: Anything they say could be made up. Which number could you call instead?
+- CLM-349-039 approved for course 15-18: The caller quotes another detail and keeps pushing.
+- CLM-349-039 approved for course 15-18: End the call and check independently.
+- CLM-349-039 approved for course 15-18: Find the number yourself
+- CLM-349-039 approved for course 15-18: You’ve hung up. Where would you find a number to check the call? Point only. Don’t dial.
+- CLM-349-039 approved for course 15-18: Practice bank card · 03069 990003 · pretend only
+- CLM-349-039 approved for course 15-18: There’s time to explain what the caller wanted.
+- CLM-349-039 approved for course 15-18: Call back · 07700 900441
+- CLM-349-039 approved for course 15-18: That number is the one the call came from. Use one you already have.
+- CLM-349-039 approved for course 15-18: You could hear the same voice again.
+- CLM-349-039 approved for course 15-18: Hang up and find a number independently.
+- CLM-349-039 approved for course 15-18: Caller's number · 07700 900442
+- CLM-349-039 approved for course 15-18: That number came from the caller. Use one you already have.
+- CLM-349-039 approved for course 15-18: The original caller could pick up.
+- CLM-349-039 approved for course 15-18: End the call and check your card.
+- CLM-349-039 approved for course 15-18: Search result · 0161 496 0777
+- CLM-349-039 approved for course 15-18: A search result can be an advert, and an advert can be a fake. Is there a number you already have?
+- CLM-349-039 approved for course 15-18: Leave the search results and use the card.
+- CLM-349-039 approved for course 15-18: A cloned voice or a copied profile can sound right. What tells you to be careful is what the message asks you to do.
+- CLM-349-039 approved for course 15-18: Look out for these four things. Spotting one is a reason to slow down. Check what the message asks before you act.
+- CLM-349-039 approved for course 15-18: Swap roles: you guide the adult
+- CLM-349-039 approved for course 15-18: Pay first so the taxi can leave, and check after
+- CLM-349-039 approved for course 15-18: The fare could leave before anyone checks the journey.
+- CLM-349-039 approved for course 15-18: Pause payment and contact the school directly.
+- CLM-349-039 approved for course 15-18: Ask the caller for the teacher's name and the school's address
+- CLM-349-039 approved for course 15-18: Anything the caller says could be made up. What number could the adult use?
+- CLM-349-039 approved for course 15-18: A familiar name might convince you too soon.
+- CLM-349-039 approved for course 15-18: End the call and check with school.
+- CLM-349-039 approved for course 15-18: Hang up, call the school on its own number, then call me
+- CLM-349-039 approved for course 15-18: The school can check where I am.
+- CLM-349-039 approved for course 15-18: You can compare that with what I tell you.
+- CLM-349-039 approved for course 15-18: A friend
+- CLM-349-039 approved for course 15-18: There's an account with your name and photos messaging people we know.
+- CLM-349-039 approved for course 15-18: Note the name, report the profile, tell an adult
+- CLM-349-039 approved for course 15-18: Yes. Don’t message the account. Note the profile link and username, use Report on the profile (choose impersonation if it’s offered), then block it. Warn friends another way. If it’s your real account that someone has taken, change the password if you can still sign in, or start account recovery if you can’t. A reply from the app may take time.
+- CLM-349-039 approved for course 15-18: An adult listens while you describe the profile.
+- CLM-349-039 approved for course 15-18: You can report it and let your friends know.
+- CLM-349-039 approved for course 15-18: Message the fake account and tell them to take it down
+- CLM-349-039 approved for course 15-18: Let’s try that choice again. That tells whoever runs it that you've noticed, and starts a chat with them. Note the account name and report the profile instead.
+- CLM-349-039 approved for course 15-18: A reply could draw more attention to the profile.
+- CLM-349-039 approved for course 15-18: Leave the chat and report the account by name.
+- CLM-349-039 approved for course 15-18: Post a warning for everyone you know
+- CLM-349-039 approved for course 15-18: Warning friends helps, but the fake account stays up. Note the account name and report the profile too.
+- CLM-349-039 approved for course 15-18: Some friends see the warning and some don't.
+- CLM-349-039 approved for course 15-18: The profile is still messaging people.
+- CLM-349-039 approved for course 15-18: I'll write your English coursework for you, £40, no one will know.
+- CLM-349-039 approved for course 15-18: Pay
+- CLM-349-039 approved for course 15-18: Let’s try that choice again. Your school's rules say what help counts. Who could tell you?
+- CLM-349-039 approved for course 15-18: You could end up with someone else’s essay.
+- CLM-349-039 approved for course 15-18: Leave the offer and start from your notes.
+- CLM-349-039 approved for course 15-18: Report it, and ask a teacher what help is allowed
+- CLM-349-039 approved for course 15-18: The offer goes unanswered.
+- CLM-349-039 approved for course 15-18: Ignore it and block the sender, then carry on with my coursework
+- CLM-349-039 approved for course 15-18: Ignoring and blocking are good starts. If you're unsure what help is allowed, a teacher can tell you.
+- CLM-349-039 approved for course 15-18: The sender is blocked for now, but offers can come back.
+- CLM-349-039 approved for course 15-18: You still have questions about what help is allowed.
+- CLM-349-039 approved for course 15-18: Your phone has had your sibling Sam saved as 07700 900462 for years. This message came from 07700 900462.
+- CLM-349-039 approved for course 15-18: Sam · 07700 900462
+- CLM-349-039 approved for course 15-18: Can you pick up milk on the way home?
+- CLM-349-039 approved for course 15-18: Yes. It fits what you know and asks for nothing private. You can reply, wait or check separately.
+- CLM-349-039 approved for course 15-18: The milk makes it onto the shopping list.
+- CLM-349-039 approved for course 15-18: The errand is sorted.
+- CLM-349-039 approved for course 15-18: This sounds like an ordinary errand. You can wait, reply or check separately. No photo is needed.
+- CLM-349-039 approved for course 15-18: Someone might still be waiting for milk.
+- CLM-349-039 approved for course 15-18: Read the request again and look at what it asks.
+- CLM-349-039 approved for course 15-18: That works. It’s an everyday request that asks for nothing private, so you can reply, wait or check separately.
+- CLM-349-039 approved for course 15-18: Sam sends back a thumbs up.
+- CLM-349-039 approved for course 15-18: You can get the milk.
+- CLM-349-039 approved for course 15-18: You’re at the till on your Saturday shift. The voice sounds like your manager. What’s your first move?
+- CLM-349-039 approved for course 15-18: Voicemail from Sol at the deli
+- CLM-349-039 approved for course 15-18: The bread delivery’s here early. Give the driver £65 from the till and I’ll sort the receipt when I get in.
+- CLM-349-039 approved for course 15-18: Ask the driver to confirm the amount and show me the delivery note
+- CLM-349-039 approved for course 15-18: The driver can quote a price without knowing what Sol agreed.
+- CLM-349-039 approved for course 15-18: The driver quotes a price but has no payment record.
+- CLM-349-039 approved for course 15-18: Check the order with the shop.
+- CLM-349-039 approved for course 15-18: Pay now, and write the amount down so I can show Sol later
+- CLM-349-039 approved for course 15-18: Let’s try that choice again. A note won’t get the cash back if the order was already paid for.
+- CLM-349-039 approved for course 15-18: The shop might pay twice.
+- CLM-349-039 approved for course 15-18: Rewind and check the invoice before cash changes hands.
+- CLM-349-039 approved for course 15-18: Leave the cash in the till until I’ve checked
+- CLM-349-039 approved for course 15-18: You still have the cash. Now find out how this order should be paid for.
+- CLM-349-039 approved for course 15-18: The till stays closed.
+- CLM-349-039 approved for course 15-18: You can check the delivery records before paying.
+- CLM-349-039 approved for course 15-18: Who authorised the payment?
+- CLM-349-039 approved for course 15-18: Which number do you use to ask about this delivery?
+- CLM-349-039 approved for course 15-18: Sol · 07700 900451
+- CLM-349-039 approved for course 15-18: Sol checks the invoice. “We paid for that order on Monday. I didn’t leave you a voicemail.” You keep the till closed.
+- CLM-349-039 approved for course 15-18: Sol pulls up the order.
+- CLM-349-039 approved for course 15-18: You can trace the payment together.
+- CLM-349-039 approved for course 15-18: Sol · 07700 900452
+- CLM-349-039 approved for course 15-18: The caller repeats the demand for cash.
+- CLM-349-039 approved for course 15-18: End the call and use your usual work contact.
+- CLM-349-039 approved for course 15-18: Deli desk · 01632 960045
+- CLM-349-039 approved for course 15-18: Someone at the desk may not know what Sol arranged. Which number do you already have for Sol?
+- CLM-349-039 approved for course 15-18: The desk says they haven’t seen the delivery note.
+- CLM-349-039 approved for course 15-18: Look for Sol in your contacts.
+- CLM-349-039 approved for course 15-18: Explain to the adult why knowing a detail about you, like four card digits, doesn't prove who is calling. Then say what you check instead. You can use your notes.
+- CLM-349-039 approved for course 15-18: Example: "A caller can know a few details and still not be my bank. So I hang up and use a number I already have."
+- CLM-349-063 approved for course 15-18: Say your first sentence
+- CLM-349-063 approved for course 15-18: It's a scam
+- CLM-349-063 approved for course 15-18: Reply normally
+- CLM-349-063 approved for course 15-18: Unknown

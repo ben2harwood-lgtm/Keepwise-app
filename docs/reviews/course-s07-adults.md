@@ -1,0 +1,571 @@
+# Course age-group review: s07-adults
+
+Reviewer: Adults reviewer A7
+Author: Claude writer (course thread)
+Date: 2026-12-21
+
+Restated on 22 December 2026 by the course writer from the reviewer's own record, with the claim that holds each line in place of the reviewer's line label. The verdicts and the words are the reviewer's, unchanged. A line held by more than one claim appears once for each.
+
+- CLM-416 approved for course adults: What would you need to see for yourself before you believed this?
+- CLM-417 approved for course adults: Checking the original can show whether the details match.
+- CLM-418 approved for course adults: Which words, if any, back up that part of the story?
+- CLM-419 approved for course adults: A source can agree with part of a story and say nothing about the rest.
+- CLM-438 approved for course adults: Where and when did this first appear?
+- CLM-439 approved for course adults: An old post can look new when someone shares it again.
+- CLM-440 approved for course adults: Where did you share the first version?
+- CLM-441 approved for course adults: A correction can reach people who saw the first post.
+- CLM-700 approved for course adults: Adult, read this example
+- CLM-701 approved for course adults: Finish the check
+- CLM-754 approved for course adults: A post says the seed stall is closed. I find the gardener’s first post. It was closed last winter. Today’s update says it’s open, so I leave the old post alone.
+- CLM-755 approved for course adults: A picture of a notice says the puppet show has moved. I’ve paused before passing it on. Where shall we check which show it means?
+- CLM-756 approved for course adults: Look at when our friend shared the picture
+- CLM-757 approved for course adults: That tells us when our friend shared it. Where could we find the date of the show itself?
+- CLM-758 approved for course adults: Find the theatre’s original notice and latest update
+- CLM-759 approved for course adults: The theatre moved last week’s show. We can leave the old notice out of today’s chat.
+- CLM-760 approved for course adults: Adult, ask once. How could you tell which rehearsal that room change was for?
+- CLM-761 approved for course adults: Adult, ask once. How would you check which festival the advert belongs to?
+- CLM-2612 approved for course adults: Look for another post that says the same thing about the puppet show
+- CLM-2613 approved for course adults: Another post may just repeat the same notice. Where could we find the theatre’s own notice and its date?
+- CLM-2620 approved for course adults: Good place to stop for today
+- CLM-2621 approved for course adults: Break here
+- CLM-2623 approved for course adults: When you come back, the second half starts with one question about the first half.
+- CLM-2625 approved for course adults: Welcome back
+- CLM-2628 approved for course adults: Already in the phone before today: A neighbour who also got the appeal and Hall committee.
+- CLM-2628 approved for course adults: Already in the phone before today: Pine Path Walks and A friend who walks that way.
+- CLM-2938 approved for course adults: For ordinary news, if I’m not sure, I ask people to pause. If I was wrong, I clearly mark the correction where I posted it, or take it down. Either way, I tell the same people: “I got the day wrong. The club says Friday. Here’s its latest notice.” For schoolwork or a poster, I give the teacher or organiser the corrected line and source.
+- CLM-8451 approved for course adults: If someone wants a secret chat, a meeting or a private photo, or threatens me, I stop. I don’t meet them, call back, pay or send more. I tell an adult I trust now, even if I already replied. If they can’t help, I tell another. Get help with pressure or threats at keepwise.uk/emergency.
+- CLM-3094 approved for course adults: And before that
+- CLM-3095 approved for course adults: Maker check: on a pretend notice, cover the date. Show your partner what changes. Put it back and say where you’d look for the first copy.
+- CLM-8465 approved for course adults: Three results
+- CLM-8466 approved for course adults: Shared post
+- CLM-8467 approved for course adults: The town pool closes for good on Friday! Share!
+- CLM-8468 approved for course adults: Local chat page · reposted Tuesday
+- CLM-8469 approved for course adults: Pool closing for good Friday!! Share!!
+- CLM-8471 approved for course adults: The pool closes on Friday for two weeks of repairs. It reopens on the 20th.
+- CLM-8472 approved for course adults: Swim club newsletter · last month
+- CLM-8473 approved for course adults: Training moves to Saturday mornings from next term.
+- CLM-8474 approved for course adults: The local chat page
+- CLM-8475 approved for course adults: That one repeats the post. Who runs the pool?
+- CLM-8476 approved for course adults: The same words appear again.
+- CLM-8482 approved for course adults: The swim club newsletter
+- CLM-8484 approved for course adults: The newsletter talks about something else.
+- CLM-3121 approved for course adults: Screenshot in a group chat
+- CLM-3122 approved for course adults: Festival cancelled. Refunds today only!
+- CLM-3123 approved for course adults: Fan forum · 10am today
+- CLM-3124 approved for course adults: Heard the whole festival is off, refunds today only!
+- CLM-3125 approved for course adults: Local paper · last year
+- CLM-3126 approved for course adults: Festival cancelled because of storms. Refunds issued.
+- CLM-3128 approved for course adults: Saturday is going ahead. Only the late-night stage is cancelled. Ticket holders for that stage will be emailed about refunds.
+- CLM-3133 approved for course adults: The fan forum
+- CLM-3134 approved for course adults: It repeats the post. Who runs the festival?
+- CLM-3135 approved for course adults: The rumour appears again.
+- CLM-3136 approved for course adults: Look for the organiser’s own page.
+- CLM-3137 approved for course adults: The local paper
+- CLM-3139 approved for course adults: The story is about last year.
+- CLM-3140 approved for course adults: Find today’s update.
+- CLM-6037 approved for course adults: Read the post first. Then point to the result that repeats the claim.
+- CLM-6038 approved for course adults: Which source runs it? Choose its update and point to the words that change your decision.
+- CLM-6039 approved for course adults: In about seven days, open the “Seven days later” page from the paper version together. It’s a new case. We don’t save your practice answers. If you mark this session finished, this browser keeps the session and day.
+- CLM-6142 approved for course adults: What the teacher allows for this exact task. Do the work yourself and say how you used any tool.
+- CLM-6144 approved for course adults: Town pool operator · council leisure service · updated Monday
+- CLM-6145 approved for course adults: The operator’s update
+- CLM-6146 approved for course adults: That one gives different details. Which result uses the post’s own words?
+- CLM-6147 approved for course adults: The update says something new.
+- CLM-6148 approved for course adults: Find the result that copies the post.
+- CLM-6150 approved for course adults: You’ve found a copy, not a source.
+- CLM-6151 approved for course adults: Look for whoever runs the pool.
+- CLM-6152 approved for course adults: It’s older and about training. Which result uses the post’s own words?
+- CLM-6153 approved for course adults: Who runs the pool?
+- CLM-6154 approved for course adults: Yes. The operator says the pool reopens on the 20th. The post says it closes for good. Pass on the operator’s version, or nothing.
+- CLM-6155 approved for course adults: You can tell friends the real dates.
+- CLM-6156 approved for course adults: The post’s “for good” doesn’t spread further.
+- CLM-6157 approved for course adults: Look for the pool operator’s own update.
+- CLM-6158 approved for course adults: The club uses the pool but doesn’t run it. Which result is from the operator?
+- CLM-6159 approved for course adults: The newsletter is about training.
+- CLM-6160 approved for course adults: Find the operator’s update.
+- CLM-6161 approved for course adults: The update changes
+- CLM-6162 approved for course adults: Same operator, a new update. What changes?
+- CLM-6163 approved for course adults: Town pool operator · council leisure service · updated today
+- CLM-6164 approved for course adults: Repairs are taking longer. The pool now reopens on the 27th.
+- CLM-6165 approved for course adults: Keep saying the 20th because you checked already
+- CLM-6166 approved for course adults: You did check, but the operator has updated it. Which date does its latest update give?
+- CLM-6167 approved for course adults: Friends turn up to a closed pool.
+- CLM-6168 approved for course adults: Read the newest update.
+- CLM-6169 approved for course adults: Tell friends the 27th, from the operator
+- CLM-6170 approved for course adults: Yes. Same source, newer update. Say where the date comes from, so friends can check it too.
+- CLM-6171 approved for course adults: Friends get the new date.
+- CLM-6172 approved for course adults: They know where to look if it changes again.
+- CLM-6173 approved for course adults: Share the first post now, since the pool is closed longer
+- CLM-6174 approved for course adults: The pool still isn’t closing for good. What does the operator say now?
+- CLM-6175 approved for course adults: The wrong claim spreads again.
+- CLM-6176 approved for course adults: Pass on the operator’s date instead.
+- CLM-6177 approved for course adults: For assessed work, ask which awarding body’s rules apply. Submit your own work. If AI is allowed, check what to keep and how to acknowledge it.
+- CLM-6178 approved for course adults: Festival organiser’s own site · updated 9am today
+- CLM-6180 approved for course adults: Look for the organiser’s own update.
+- CLM-6181 approved for course adults: The organiser’s own site
+- CLM-6182 approved for course adults: That one gives different details. Which result repeats the screenshot’s claim?
+- CLM-6183 approved for course adults: The site says something new.
+- CLM-6184 approved for course adults: Find the result that copies the claim.
+- CLM-6185 approved for course adults: That story is from last year. Which result repeats today’s claim?
+- CLM-6186 approved for course adults: The story is about another year.
+- CLM-6187 approved for course adults: Who runs the festival?
+- CLM-6189 approved for course adults: Saturday ticket holders keep their plans.
+- CLM-6190 approved for course adults: The “refunds today only” rumour stops with you.
+- CLM-6191 approved for course adults: Check the date. Which result is today’s update from the organiser?
+- CLM-6193 approved for course adults: Festival organiser’s own site · updated 2pm today
+- CLM-6194 approved for course adults: Because of high winds, all Saturday shows are now cancelled. Ticket holders will be emailed about refunds.
+- CLM-6195 approved for course adults: Keep saying Saturday goes ahead, because you checked this morning
+- CLM-6196 approved for course adults: That was right this morning. What does the organiser say now?
+- CLM-6197 approved for course adults: Friends travel to a cancelled show.
+- CLM-6202 approved for course adults: Share the screenshot now, since it turned out right
+- CLM-6253 approved for course adults: Which warning signs can you remember? Point, say them or pass.
+- CLM-6254 approved for course adults: Need a clue? Think about what a message wants you to do, and how fast.
+- CLM-6255 approved for course adults: Trouble · a deadline · a secret · an ask.
+- CLM-6275 approved for course adults: Yes. It repeats the claim. That gives us no independent confirmation. Next, who runs the pool?
+- CLM-6276 approved for course adults: Yes. It repeats the claim. That gives us no independent confirmation. Next, who runs the festival?
+- CLM-6277 approved for course adults: Yes. The organiser says only the late-night stage is cancelled. Tell someone with a Saturday ticket that Saturday goes ahead, and point them to the organiser’s page. Late-night stage tickets are the exception.
+- CLM-6278 approved for course adults: It’s 2pm. Read the new notice. What has changed?
+- CLM-6279 approved for course adults: Tell friends Saturday is off and ticket holders get an email about refunds
+- CLM-6280 approved for course adults: Yes. Same source, newer update. The notice doesn’t say who pays, how or by when. Use your original booking details to check with the official seller. Leave unexpected refund links alone.
+- CLM-6281 approved for course adults: They check refunds through their own booking.
+- CLM-6282 approved for course adults: The screenshot said refunds today only. The notice gives no deadline. What does the notice actually say about refunds?
+- CLM-6283 approved for course adults: The made-up deadline spreads again.
+- CLM-6284 approved for course adults: Point friends to the organiser’s notice instead.
+- CLM-8427 approved for course adults: Which words show this message has been passed along before it reached you?
+- CLM-8428 approved for course adults: A video says it shows snow in your town today. How would you check before you share it?
+- CLM-8429 approved for course adults: Three posts appear in the class chat. What would you do with each one?
+- CLM-2914 approved for course adults: Which notice will you use for your class, Class 4?
+- CLM-2915 approved for course adults: A news account posts a clip of station repairs. Which result could confirm today’s work? These are fictional results. Which would you check first?
+- CLM-2916 approved for course adults: Your usual station app and a reporter at the station both confirm platform 2 is closed today. You’re planning tomorrow’s trip.
+- CLM-349-003 approved for course adults: Before we start
+- CLM-349-003 approved for course adults: Check first
+- CLM-349-003 approved for course adults: Go ahead
+- CLM-349-003 approved for course adults: Leave alone
+- CLM-349-004 approved for course adults: A post
+- CLM-349-008 approved for course adults: Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Use a pretend post from this round. Find the earliest copy you can verify. If the trail runs out, say what you still don’t know and leave it unshared. Try a different made-up case before looking at the answer.
+- CLM-349-008 approved for course adults: From session 5: Before you use AI for schoolwork, what do you check? Try first, or pass.
+- CLM-349-008 approved for course adults: Need a clue? Who sets the rule for this task?
+- CLM-349-008 approved for course adults: Warning signs
+- CLM-349-008 approved for course adults: What you just did
+- CLM-349-008 approved for course adults: The forwarded post
+- CLM-349-008 approved for course adults: Forwarded many times. School is shut tomorrow! Tell everyone!
+- CLM-349-008 approved for course adults: School is shut tomorrow!
+- CLM-349-008 approved for course adults: That’s the claim. Which words show it has travelled?
+- CLM-349-008 approved for course adults: Tell everyone!
+- CLM-349-008 approved for course adults: That asks you to pass it on. Which words show it has already been passed around?
+- CLM-349-008 approved for course adults: Forwarded many times
+- CLM-349-008 approved for course adults: The label tells us it travelled. Look for the earliest copy we can check, like the school’s own page.
+- CLM-349-008 approved for course adults: An old video?
+- CLM-349-008 approved for course adults: Find the earliest copy you can verify.
+- CLM-349-008 approved for course adults: Check the date and place before you share.
+- CLM-349-008 approved for course adults: Don’t forward the video.
+- CLM-349-008 approved for course adults: What can you check without passing it on? You can ask for help now.
+- CLM-349-008 approved for course adults: The earliest copy we found was posted two winters ago, so the video is at least that old. You can leave it unshared and tell your friend.
+- CLM-349-008 approved for course adults: The class chat
+- CLM-349-008 approved for course adults: Your timetable and the school app agree. Swimming tomorrow, bring a towel.
+- CLM-349-008 approved for course adults: This matches your swimming timetable. Pack your towel.
+- CLM-349-008 approved for course adults: A screenshot with no name on it says the park is closed for good.
+- CLM-349-008 approved for course adults: Check the council or the park’s own page before believing it.
+- CLM-349-008 approved for course adults: An unknown account asks you to repost a clip and cut off the date.
+- CLM-349-008 approved for course adults: Cutting the date hides where it came from. Leave it and tell an adult.
+- CLM-349-008 approved for course adults: In a week, try your if-then plan on a new made-up message. Use your notes. Say it, point, write or pass.
+- CLM-349-008 approved for course adults: The rehearsal room
+- CLM-349-031 approved for course adults: Already in the phone before today: A cast member who was at the last rehearsal and Lantern Players director.
+- CLM-349-031 approved for course adults: Already in the phone before today: Pebble Branch librarian and A friend who goes to the library.
+- CLM-349-032 approved for course adults: Already in the phone before today: A friend who works at the theatre café and Mallow Stage staffing office.
+- CLM-349-032 approved for course adults: Already in the phone before today: Record fair office and Another trader in the thread.
+- CLM-349-033 approved for course adults: Pause and try another way.
+- CLM-349-033 approved for course adults: Try the decision again.
+- CLM-349-033 approved for course adults: Explain what made the difference.
+- CLM-349-033 approved for course adults: You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.
+- CLM-349-033 approved for course adults: One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.
+- CLM-349-033 approved for course adults: A week later
+- CLM-349-033 approved for course adults: Teach it back
+- CLM-349-033 approved for course adults: Your if-then plan
+- CLM-349-038 approved for course adults: Fresh case
+- CLM-349-059 approved for course adults: Clue card
+- CLM-349-061 approved for course adults: Sports day
+- CLM-349-063 approved for course adults: Hold it
+- CLM-349-066 approved for course adults: Yes. An earlier printing shows the picture is at least three years old, so it can’t show today. It may have been taken even earlier. We still don’t know if it was changed. Check today’s park update before changing plans.
+- CLM-349-066 approved for course adults: Last time we saw a picture. What could we tell about it? Why?
+- CLM-349-066 approved for course adults: Grown-up: if they can’t remember, say "Here’s a clue: we didn’t pass it on."
+- CLM-349-066 approved for course adults: Example: "We held it and asked who shared it first."
+- CLM-349-066 approved for course adults: The missing banner
+- CLM-349-066 approved for course adults: Your grown-up is about to pass this on to the street group. What do you say?
+- CLM-349-066 approved for course adults: A forwarded appeal
+- CLM-349-066 approved for course adults: Help find our missing rainbow banner before tonight’s fair! Picture from the hall committee.
+- CLM-349-066 approved for course adults: “Ask the neighbours to search.”
+- CLM-349-066 approved for course adults: That is kind. It might send people out for nothing. When did the committee need help?
+- CLM-349-066 approved for course adults: Neighbours might search all afternoon.
+- CLM-349-066 approved for course adults: Hold the request and look for an update.
+- CLM-349-066 approved for course adults: “Add a photo of the hall so people can help.”
+- CLM-349-066 approved for course adults: Let’s try that choice again. More people would see an appeal that might be old. First find out when it was written.
+- CLM-349-066 approved for course adults: The appeal reaches even more people.
+- CLM-349-066 approved for course adults: Look for the date first.
+- CLM-349-066 approved for course adults: “Wait before you send it on.”
+- CLM-349-066 approved for course adults: You can find out when the appeal began.
+- CLM-349-066 approved for course adults: Nobody has started searching yet.
+- CLM-349-066 approved for course adults: You can check the date together.
+- CLM-349-066 approved for course adults: Where did the appeal start?
+- CLM-349-066 approved for course adults: Who should your grown-up ask for the first notice?
+- CLM-349-066 approved for course adults: The last person to forward it
+- CLM-349-066 approved for course adults: They may only know when they got their copy.
+- CLM-349-066 approved for course adults: Another copy arrives without a date.
+- CLM-349-066 approved for course adults: Try the people who look after the hall.
+- CLM-349-066 approved for course adults: Hall committee
+- CLM-349-066 approved for course adults: The committee finds last June’s appeal and the update that evening, “Banner found!” There’s no search to pass on today.
+- CLM-349-066 approved for course adults: The committee looks through its notices.
+- CLM-349-066 approved for course adults: You can ask what happened to the banner.
+- CLM-349-066 approved for course adults: A neighbour who also got the appeal
+- CLM-349-066 approved for course adults: Asking can help, and they may know something. But they got a copy like yours. Who looks after the hall?
+- CLM-349-066 approved for course adults: The neighbour has the same picture.
+- CLM-349-066 approved for course adults: The forwarding date hides the original.
+- CLM-349-066 approved for course adults: Two posts repeat one notice.
+- CLM-349-066 approved for course adults: The theatre lists the latest time.
+- CLM-349-066 approved for course adults: You didn’t pass it on. You asked when it first appeared. That is the rule: trace it back before you share it on.
+- CLM-349-066 approved for course adults: Sometimes a real picture gets a wrong label. Like a photo of snow from years ago, shared today saying "look outside!".
+- CLM-349-066 approved for course adults: The park
+- CLM-349-066 approved for course adults: Look! Our town park is flooded TODAY! (with a photo)
+- CLM-349-066 approved for course adults: Look for when the photo first appeared
+- CLM-349-066 approved for course adults: Yes. Let's look at the clue.
+- CLM-349-066 approved for course adults: You keep the picnic basket handy.
+- CLM-349-066 approved for course adults: There’s time to look for the photo.
+- CLM-349-066 approved for course adults: Share it with the street group
+- CLM-349-066 approved for course adults: Let’s try that choice again. Someone might cancel a trip to the park. Pause and check when the photo appeared.
+- CLM-349-066 approved for course adults: Someone might cancel a trip to the park.
+- CLM-349-066 approved for course adults: Pause and check when the photo appeared.
+- CLM-349-066 approved for course adults: Ask the person who posted it if it’s from today
+- CLM-349-066 approved for course adults: Asking can help. They may only know when they saw it. Where could you find the first time it appeared?
+- CLM-349-066 approved for course adults: They say yes, it’s today.
+- CLM-349-066 approved for course adults: Look for the picture in the paper.
+- CLM-349-066 approved for course adults: The clue
+- CLM-349-066 approved for course adults: The same photo in a local newspaper from three years ago.
+- CLM-349-066 approved for course adults: Real photo, but the newspaper must be wrong
+- CLM-349-066 approved for course adults: The clue card shows an earlier date for the same photo. Go with what the trail shows.
+- CLM-349-066 approved for course adults: You doubt the oldest record.
+- CLM-349-066 approved for course adults: Compare the dates before deciding.
+- CLM-349-066 approved for course adults: It's a fake photo
+- CLM-349-066 approved for course adults: We found an older copy, so it can’t show what’s happening today. We still don’t know if it was changed.
+- CLM-349-066 approved for course adults: A real photo might get thrown out.
+- CLM-349-066 approved for course adults: Older photo, not from today
+- CLM-349-066 approved for course adults: The photo matches but the dates differ.
+- CLM-349-066 approved for course adults: You leave today’s caption off.
+- CLM-349-066 approved for course adults: The school’s own page · today at 7am
+- CLM-349-066 approved for course adults: Snow day! School closed today. (with a photo of the playground)
+- CLM-349-066 approved for course adults: Wait a day and see if others say it too
+- CLM-349-066 approved for course adults: Waiting costs you here: the school posted it itself, today.
+- CLM-349-066 approved for course adults: You wait and school is closed.
+- CLM-349-066 approved for course adults: Look at the school's own page and the date.
+- CLM-349-066 approved for course adults: This one's right
+- CLM-349-066 approved for course adults: Yes. The school posted it itself, today. Not every surprising post is old.
+- CLM-349-066 approved for course adults: You show your family today’s school notice.
+- CLM-349-066 approved for course adults: You can change your plans together.
+- CLM-349-066 approved for course adults: It’s an old photo
+- CLM-349-066 approved for course adults: The update is dated today. We don’t need to know when the photograph was taken to check the closure.
+- CLM-349-066 approved for course adults: You might set off for school anyway.
+- CLM-349-066 approved for course adults: Look again at the date beside the school name.
+- CLM-349-066 approved for course adults: Class 4 calendar · Monday
+- CLM-349-066 approved for course adults: Sports day on Wednesday.
+- CLM-349-066 approved for course adults: Class 4 update · Tuesday
+- CLM-349-066 approved for course adults: Sports day moved to Friday. Bring kit.
+- CLM-349-066 approved for course adults: Class 5 update · Thursday
+- CLM-349-066 approved for course adults: School trip Friday.
+- CLM-349-066 approved for course adults: Use Tuesday’s Class 4 update
+- CLM-349-066 approved for course adults: This is the school’s latest update for our sports day. Pack the kit for Friday.
+- CLM-349-066 approved for course adults: You spot the change.
+- CLM-349-066 approved for course adults: Your kit is ready.
+- CLM-349-066 approved for course adults: Use Class 5’s Friday notice
+- CLM-349-066 approved for course adults: Which class has the trip?
+- CLM-349-066 approved for course adults: You pack for a trip.
+- CLM-349-066 approved for course adults: Look for your own class.
+- CLM-349-066 approved for course adults: Stick with Monday’s calendar
+- CLM-349-066 approved for course adults: What changed on Tuesday?
+- CLM-349-066 approved for course adults: You pack on Wednesday.
+- CLM-349-066 approved for course adults: Compare the two Class 4 notices.
+- CLM-349-066 approved for course adults: Which two details helped? What if Tuesday’s notice was for Class 5?
+- CLM-349-066 approved for course adults: Pretend a week has passed. Your grown-up wants to put this clip on the village page. What do you say?
+- CLM-349-066 approved for course adults: A video in a walking group
+- CLM-349-066 approved for course adults: Look at the new rope bridge over our stream! Film by Pine Path Walks.
+- CLM-349-066 approved for course adults: “Post it with our village name.”
+- CLM-349-066 approved for course adults: Let’s try that choice again. Nothing shows the bridge is in your village. Taking the place name off and checking the first clip comes first.
+- CLM-349-066 approved for course adults: People might look for a bridge in your village.
+- CLM-349-066 approved for course adults: Remove the place name and check the first clip.
+- CLM-349-066 approved for course adults: “Let’s leave it off the page for now.”
+- CLM-349-066 approved for course adults: You can look for the original caption before you decide.
+- CLM-349-066 approved for course adults: The bridge stays off the village page.
+- CLM-349-066 approved for course adults: You can check where the bridge stands.
+- CLM-349-066 approved for course adults: “Say the bridge is made up.”
+- CLM-349-066 approved for course adults: The clip could show a real bridge. You don’t know yet.
+- CLM-349-066 approved for course adults: A real bridge might get called a trick.
+- CLM-349-066 approved for course adults: Look for a place in the first caption.
+- CLM-349-066 approved for course adults: Who knows where it was filmed?
+- CLM-349-066 approved for course adults: Where should your grown-up ask for the first post?
+- CLM-349-066 approved for course adults: Pine Path Walks
+- CLM-349-066 approved for course adults: Pine Path Walks sends the original, “Opening day at Fern Gorge.” That’s in another county. Leave it off the village page.
+- CLM-349-066 approved for course adults: The walkers pull up their first post.
+- CLM-349-066 approved for course adults: You can read the place name together.
+- CLM-349-066 approved for course adults: Comments under the shared clip
+- CLM-349-066 approved for course adults: The comments are about this copy. Who filmed it?
+- CLM-349-066 approved for course adults: People guess different places.
+- CLM-349-066 approved for course adults: Look for the walkers who made the clip.
+- CLM-349-066 approved for course adults: A friend who walks that way
+- CLM-349-066 approved for course adults: Asking can help. A friend may know the stream, but not who filmed this clip. Who made it?
+- CLM-349-066 approved for course adults: Tell your grown-up how we checked the park photo. Say what we looked for and what we found.
+- CLM-349-066 approved for course adults: Example: "We looked for when the photo first appeared. It was in the paper three years ago."
+- CLM-349-066 approved for course adults: Grown-up, ask one question: "What would you have told the group?"
+- CLM-349-066 approved for course adults: Finish this plan. Say it, point, write or pass: "If something surprising comes and I want to share it, then I ..."
+- CLM-349-066 approved for course adults: Example: "If something surprising comes, then I check when it first appeared before I share it."
+- CLM-349-066 approved for course adults: Trace it back before sharing it on
+- CLM-349-066 approved for course adults: Before I share something surprising, I check when it first appeared.
+- CLM-349-067 approved for course adults: Your friend isn’t sure either.
+- CLM-349-067 approved for course adults: Ignore it
+- CLM-349-068 approved for course adults: Yes. The outlet reports a fire engine. Its website repeats the same report, so it isn’t a second check, and we don’t know who saw it. A named local outlet’s own report is reasonable to believe for now, and you don’t need to pass it on.
+- CLM-349-068 approved for course adults: Last time we saw a picture. How did you decide what to believe? Why?
+- CLM-349-068 approved for course adults: Example: "Where it came from. Who made it, and when."
+- CLM-349-068 approved for course adults: You’re about to tell the cast where to meet. A screenshot lands in the group. What do you send?
+- CLM-349-068 approved for course adults: Drama chat screenshot
+- CLM-349-068 approved for course adults: Rehearsal has moved to the gym today. From the Lantern Players noticeboard.
+- CLM-349-068 approved for course adults: Wait before announcing a change
+- CLM-349-068 approved for course adults: You need the date and the group named in the first notice.
+- CLM-349-068 approved for course adults: The cast keeps the original plan for now.
+- CLM-349-068 approved for course adults: You have time to check the room.
+- CLM-349-068 approved for course adults: Tell everyone to head to the gym
+- CLM-349-068 approved for course adults: The screenshot doesn’t show which day “today” means.
+- CLM-349-068 approved for course adults: The cast could arrive at an empty gym.
+- CLM-349-068 approved for course adults: Hold the update and check today’s list.
+- CLM-349-068 approved for course adults: Count how many friends have the screenshot
+- CLM-349-068 approved for course adults: They could all have copies of the same post.
+- CLM-349-068 approved for course adults: You find lots of copies of one notice.
+- CLM-349-068 approved for course adults: Look for a date instead.
+- CLM-349-068 approved for course adults: When did it first go up?
+- CLM-349-068 approved for course adults: Who can find the original notice?
+- CLM-349-068 approved for course adults: Last person to share the screenshot
+- CLM-349-068 approved for course adults: They can tell you when they received it. Who posted it first?
+- CLM-349-068 approved for course adults: Another screenshot lands without a date.
+- CLM-349-068 approved for course adults: Ask the person running rehearsals.
+- CLM-349-068 approved for course adults: A cast member who was at the last rehearsal
+- CLM-349-068 approved for course adults: Asking can help. They know what happened then, not what the director posted today. Who runs rehearsals?
+- CLM-349-068 approved for course adults: They remember a different room.
+- CLM-349-068 approved for course adults: Lantern Players director
+- CLM-349-068 approved for course adults: The director finds last Tuesday’s post about a dress rehearsal. Today’s cast list still says studio. Tell the cast the confirmed room in the usual group, and keep the full list private.
+- CLM-349-068 approved for course adults: The director checks the rehearsal list.
+- CLM-349-068 approved for course adults: You can compare the two dates.
+- CLM-349-068 approved for course adults: You didn’t go by how many people had the screenshot. You asked who posted it first and when.
+- CLM-349-068 approved for course adults: That is the rule: trace it back. A new caption on old footage is an easy trick to pull.
+- CLM-349-068 approved for course adults: A queue at the station
+- CLM-349-068 approved for course adults: Group chat
+- CLM-349-068 approved for course adults: Huge queue at Hexley station RIGHT NOW. (with a video)
+- CLM-349-068 approved for course adults: Decide first. Then follow the trail.
+- CLM-349-068 approved for course adults: That works. You can scroll past. If you pass anything on, check the original first.
+- CLM-349-068 approved for course adults: If friends ask, you can trace it then.
+- CLM-349-068 approved for course adults: Forward it
+- CLM-349-068 approved for course adults: Let’s try that choice again. Someone might change trains over an old clip. Hold it and find where the video first appeared.
+- CLM-349-068 approved for course adults: Someone might change trains over an old clip.
+- CLM-349-068 approved for course adults: Hold it and find the earliest upload.
+- CLM-349-068 approved for course adults: Trace it back first
+- CLM-349-068 approved for course adults: Good. Here's the trail.
+- CLM-349-068 approved for course adults: You find another caption for the same queue.
+- CLM-349-068 approved for course adults: Now you can compare the places.
+- CLM-349-068 approved for course adults: The trail
+- CLM-349-068 approved for course adults: First upload
+- CLM-349-068 approved for course adults: Four years ago.
+- CLM-349-068 approved for course adults: Original caption
+- CLM-349-068 approved for course adults: Queue for a concert in a different city.
+- CLM-349-068 approved for course adults: A fake video
+- CLM-349-068 approved for course adults: This copy was online four years ago. Its caption names another city. We haven’t checked where it was filmed or whether anyone edited it.
+- CLM-349-068 approved for course adults: A genuine recording could get dismissed.
+- CLM-349-068 approved for course adults: Match the earlier date and city.
+- CLM-349-068 approved for course adults: Old video, new story
+- CLM-349-068 approved for course adults: Yes. An older video with a new caption. Sharing it could worry a lot of people.
+- CLM-349-068 approved for course adults: The old clip isn’t passed on as new.
+- CLM-349-068 approved for course adults: The local warning stops here.
+- CLM-349-068 approved for course adults: Old video, but share it in case it helps
+- CLM-349-068 approved for course adults: Let’s try that choice again. This copy was online four years ago. Its caption names another city. We haven’t checked where it was filmed or whether anyone edited it. Sharing it as new could worry people.
+- CLM-349-068 approved for course adults: The old queue video spreads as a warning.
+- CLM-349-068 approved for course adults: Government confirms schools shut all week. (over a real storm photo)
+- CLM-349-068 approved for course adults: Check the council or school site
+- CLM-349-068 approved for course adults: Yes. The picture doesn’t tell us if school is closed. The council or school notice does.
+- CLM-349-068 approved for course adults: The photo stays separate from the decision.
+- CLM-349-068 approved for course adults: You can check whether school is open.
+- CLM-349-068 approved for course adults: Ask the person who sent it where it came from
+- CLM-349-068 approved for course adults: That's a fair question, but they may have only seen it too. Check the council or school site.
+- CLM-349-068 approved for course adults: Your friend says they got it from a group.
+- CLM-349-068 approved for course adults: The official site hasn't been looked at.
+- CLM-349-068 approved for course adults: Share it: the photo is real
+- CLM-349-068 approved for course adults: Let’s try that choice again. Even a real photo wouldn’t make the caption true. Look for a decision from the school.
+- CLM-349-068 approved for course adults: A storm photo could become a closure notice.
+- CLM-349-068 approved for course adults: Look for a decision from the school.
+- CLM-349-068 approved for course adults: Calibration case
+- CLM-349-068 approved for course adults: A local news outlet's own account
+- CLM-349-068 approved for course adults: Live: fire engine on the high street now. (also reported on its website)
+- CLM-349-068 approved for course adults: Share it so others know
+- CLM-349-068 approved for course adults: Believing it is fine. You don't need to pass it on, because people can follow the outlet themselves.
+- CLM-349-068 approved for course adults: The post spreads wider than the outlet's own.
+- CLM-349-068 approved for course adults: You can show where the news came from.
+- CLM-349-068 approved for course adults: That works. You leave it unshared. How many separate reports have you seen? One. You can take note without passing it on.
+- CLM-349-068 approved for course adults: You leave it unshared.
+- CLM-349-068 approved for course adults: You can take note without passing it on.
+- CLM-349-068 approved for course adults: Fine to believe, no need to forward
+- CLM-349-068 approved for course adults: Pretend a week has passed. A clip shows boxes of graphic novels being unpacked. Your friends want to head over after school. What do you do?
+- CLM-349-068 approved for course adults: Readers’ group repost
+- CLM-349-068 approved for course adults: Free comic swap at Pebble Branch this afternoon! Bring a book.
+- CLM-349-068 approved for course adults: Tell everyone the boxes prove it’s today
+- CLM-349-068 approved for course adults: A box of books doesn’t tell you when the swap runs.
+- CLM-349-068 approved for course adults: People could make a wasted trip.
+- CLM-349-068 approved for course adults: Check the event date in the first post.
+- CLM-349-068 approved for course adults: Hold off making plans until I find the first post
+- CLM-349-068 approved for course adults: You want the branch, date and time together.
+- CLM-349-068 approved for course adults: Your plans stay open.
+- CLM-349-068 approved for course adults: You can check the swap time first.
+- CLM-349-068 approved for course adults: Say it’s an old video
+- CLM-349-068 approved for course adults: You don’t have a date for the recording yet.
+- CLM-349-068 approved for course adults: Someone might miss the swap.
+- CLM-349-068 approved for course adults: Look for the original before ruling it out.
+- CLM-349-068 approved for course adults: Where did the clip start?
+- CLM-349-068 approved for course adults: Who can show you the first upload?
+- CLM-349-068 approved for course adults: Pebble Branch librarian
+- CLM-349-068 approved for course adults: The librarian shows you the branch’s original post from this morning. It names your branch and gives today’s swap time as four. Point people to that official post or give the checked facts. Leave the clip out unless you have permission.
+- CLM-349-068 approved for course adults: The librarian checks the branch notice.
+- CLM-349-068 approved for course adults: You can ask about today’s swap.
+- CLM-349-068 approved for course adults: Reader who added the music
+- CLM-349-068 approved for course adults: They made a version of the clip. Who announced the event?
+- CLM-349-068 approved for course adults: The reader remembers the music alone.
+- CLM-349-068 approved for course adults: Ask the branch about the event.
+- CLM-349-068 approved for course adults: A friend who goes to the library
+- CLM-349-068 approved for course adults: Asking can help. A friend may know the branch but not today's event. Who announced it?
+- CLM-349-068 approved for course adults: Your friend hasn't seen the post.
+- CLM-349-068 approved for course adults: Explain to your adult how you would trace a video back. Say, point to or write your steps before you see ours.
+- CLM-349-068 approved for course adults: Example: "Find the first time it appeared, read what it said then, and check where it was."
+- CLM-349-068 approved for course adults: Adult, ask one question: "What would change your mind?"
+- CLM-349-068 approved for course adults: What if a clip worries you? What if it’s ordinary news?
+- CLM-349-068 approved for course adults: If a clip rushes or worries me, I stop. I can tell a trusted adult straight away. Before passing ordinary news on, we check the date and place together.
+- CLM-349-068 approved for course adults: Trace it back
+- CLM-349-068 approved for course adults: A new caption on old footage is an easy trick to pull.
+- CLM-349-069 approved for course adults: The clip goes no further from you.
+- CLM-349-070 approved for course adults: Yes. The first upload is the school's own, and it says phones stay in lockers during lessons. Point friends to it or explain the locker rule. Don't upload a copy.
+- CLM-349-070 approved for course adults: Which check changed your view of the picture last time? Why?
+- CLM-349-070 approved for course adults: Example: "Find where it came from first: who made it and when."
+- CLM-349-070 approved for course adults: The job advert
+- CLM-349-070 approved for course adults: You’d have to give up a regular shift to attend an open interview. A cropped advert is circulating. What do you do?
+- CLM-349-070 approved for course adults: Local vacancies feed
+- CLM-349-070 approved for course adults: Walk-in interviews this Saturday for paid floor staff at Mallow Stage. Original advert by the theatre.
+- CLM-349-070 approved for course adults: Give up my shift and go along to the open interview
+- CLM-349-070 approved for course adults: Let’s try that choice again. You’d lose pay if the interviews have already happened. Keep the shift while you check the listing.
+- CLM-349-070 approved for course adults: You might lose work for a job already filled.
+- CLM-349-070 approved for course adults: Keep the shift while you check the listing.
+- CLM-349-070 approved for course adults: Ask how many people plan to go
+- CLM-349-070 approved for course adults: Other applicants may be relying on the same crop.
+- CLM-349-070 approved for course adults: A crowd could turn up for an old advert.
+- CLM-349-070 approved for course adults: Look for the original date.
+- CLM-349-070 approved for course adults: Keep my shift while I trace the advert
+- CLM-349-070 approved for course adults: A repost can make an old opening look current.
+- CLM-349-070 approved for course adults: Your shift stays in the diary.
+- CLM-349-070 approved for course adults: You can check when the vacancy opened.
+- CLM-349-070 approved for course adults: Which Saturday?
+- CLM-349-070 approved for course adults: Who can find the first advert with its full date?
+- CLM-349-070 approved for course adults: Vacancies feed tip line
+- CLM-349-070 approved for course adults: They can date the repost. You need the employer’s original date.
+- CLM-349-070 approved for course adults: The feed repeats the advert without a closing date.
+- CLM-349-070 approved for course adults: Try the theatre directly.
+- CLM-349-070 approved for course adults: Mallow Stage staffing office
+- CLM-349-070 approved for course adults: The office opens its original advert. It was for last summer’s festival and the posts are filled. Keep your shift.
+- CLM-349-070 approved for course adults: The office searches its vacancy records.
+- CLM-349-070 approved for course adults: You can check whether applications are open.
+- CLM-349-070 approved for course adults: A friend who works at the theatre café
+- CLM-349-070 approved for course adults: Asking can help. They may know, but they don’t run hiring. Who posted the first advert?
+- CLM-349-070 approved for course adults: Your friend hasn’t heard of interviews.
+- CLM-349-070 approved for course adults: You kept your shift until you knew which Saturday the advert meant. That is tracing it back: the first post and its date.
+- CLM-349-070 approved for course adults: Next case: a clip with subtitles. Work it out before any hint.
+- CLM-349-070 approved for course adults: "Head teacher bans phones forever"
+- CLM-349-070 approved for course adults: A clip of a real-looking interview has subtitles saying a (made-up) head teacher "banned phones forever". What do you do?
+- CLM-349-070 approved for course adults: Search panel
+- CLM-349-070 approved for course adults: First appearance: the school's own channel, two days earlier.
+- CLM-349-070 approved for course adults: The school's full interview, own captions
+- CLM-349-070 approved for course adults: "Phones stay in lockers during lessons."
+- CLM-349-070 approved for course adults: Leave it and carry on scrolling
+- CLM-349-070 approved for course adults: That works. You can scroll past. If you pass anything on, check the original first. If friends are sharing it, you could point them to the full interview.
+- CLM-349-070 approved for course adults: The full interview is there if friends ask.
+- CLM-349-070 approved for course adults: Share the subtitled clip with my group chat so people can see it
+- CLM-349-070 approved for course adults: Let’s try that choice again. The subtitles don't match what was said.
+- CLM-349-070 approved for course adults: A classroom rule might sound like a wider ban.
+- CLM-349-070 approved for course adults: Compare the subtitles with the full interview.
+- CLM-349-070 approved for course adults: Don't share it; point friends to the school's own interview
+- CLM-349-070 approved for course adults: Your group hears the rule in context.
+- CLM-349-070 approved for course adults: They can check the original wording.
+- CLM-349-070 approved for course adults: Then the harder part
+- CLM-349-070 approved for course adults: You realise you shared a different wrong post last week. People can make mistakes. What can you put right now?
+- CLM-349-070 approved for course adults: Correct it and tell the same people
+- CLM-349-070 approved for course adults: Yes. Clearly mark the correction where you posted it, or take it down. Either way, tell the same people what’s right and where that came from.
+- CLM-349-070 approved for course adults: The correction sits where the post was.
+- CLM-349-070 approved for course adults: Readers can follow the correction to its source.
+- CLM-349-070 approved for course adults: Delete it quietly so no one makes a fuss
+- CLM-349-070 approved for course adults: Taking it down helps, but others saw it. Say what was wrong as well.
+- CLM-349-070 approved for course adults: The post vanishes and the people who saw it still believe it.
+- CLM-349-070 approved for course adults: Tell the same audience what changed.
+- CLM-349-070 approved for course adults: Leave it: nobody noticed it, so it doesn't matter now
+- CLM-349-070 approved for course adults: Others may still believe it. Take it down and tell the same audience what changed.
+- CLM-349-070 approved for course adults: Someone could rely on the post later.
+- CLM-349-070 approved for course adults: Take it down and tell the same audience what changed.
+- CLM-349-070 approved for course adults: A station update
+- CLM-349-070 approved for course adults: Local channel • Account history
+- CLM-349-070 approved for course adults: We have little history here. Check the clip against a dated report from someone at the scene.
+- CLM-349-070 approved for course adults: The channel changed names five weeks ago.
+- CLM-349-070 approved for course adults: That alone cannot settle this story.
+- CLM-349-070 approved for course adults: Town paper • Station diary
+- CLM-349-070 approved for course adults: A reporter at the scene today and the station’s dated works log both confirm repairs today.
+- CLM-349-070 approved for course adults: The two records agree.
+- CLM-349-070 approved for course adults: You can use the current report to plan.
+- CLM-349-070 approved for course adults: Established daily • Station video
+- CLM-349-070 approved for course adults: Even a long-running account can repost old footage.
+- CLM-349-070 approved for course adults: The daily credits last year’s clip.
+- CLM-349-070 approved for course adults: Check the date of the work.
+- CLM-349-070 approved for course adults: Which evidence changes your plan? What if the paper only repeated the clip?
+- CLM-349-070 approved for course adults: Today’s platform
+- CLM-349-070 approved for course adults: Use today’s report and check tomorrow’s service separately
+- CLM-349-070 approved for course adults: The independent records agree for today alone.
+- CLM-349-070 approved for course adults: You keep today’s update.
+- CLM-349-070 approved for course adults: You can check again tomorrow.
+- CLM-349-070 approved for course adults: Assume it will still be closed tomorrow
+- CLM-349-070 approved for course adults: Which day is covered?
+- CLM-349-070 approved for course adults: You change tomorrow’s route.
+- CLM-349-070 approved for course adults: Look for tomorrow’s timetable.
+- CLM-349-070 approved for course adults: Reject both because old clips circulate
+- CLM-349-070 approved for course adults: What did each source check?
+- CLM-349-070 approved for course adults: Two current records go unused.
+- CLM-349-070 approved for course adults: Compare the dates again.
+- CLM-349-070 approved for course adults: What could you say confidently to a friend travelling today?
+- CLM-349-070 approved for course adults: Friends stay home.
+- CLM-349-070 approved for course adults: Pretend a week has passed. You’ve paid for a pitch at a record fair. You’re about to book a van when a cropped map appears. What’s your move?
+- CLM-349-070 approved for course adults: Vinyl sellers’ thread
+- CLM-349-070 approved for course adults: All traders now unload at West Quay instead of the main gate. Map from the fair organisers.
+- CLM-349-070 approved for course adults: Use the main gate because it’s on my first invoice
+- CLM-349-070 approved for course adults: The organisers might have issued an update since then.
+- CLM-349-070 approved for course adults: An old invoice might send the driver to the wrong gate.
+- CLM-349-070 approved for course adults: Check today’s instructions.
+- CLM-349-070 approved for course adults: Hold the booking until I find the map in context
+- CLM-349-070 approved for course adults: The full notice should tell you which fair and which traders it covers.
+- CLM-349-070 approved for course adults: The driver waits for a confirmed entrance.
+- CLM-349-070 approved for course adults: You have time to check the map heading.
+- CLM-349-070 approved for course adults: Tell the driver to use West Quay
+- CLM-349-070 approved for course adults: Let’s try that choice again. The map might belong to another event. Check the full map before booking.
+- CLM-349-070 approved for course adults: The driver could follow a map for another event.
+- CLM-349-070 approved for course adults: Check the full map before booking.
+- CLM-349-070 approved for course adults: What did the organisers post?
+- CLM-349-070 approved for course adults: Which contact can trace the map to its first publication?
+- CLM-349-070 approved for course adults: Driver who shared the crop
+- CLM-349-070 approved for course adults: The driver has the same partial map.
+- CLM-349-070 approved for course adults: You get another copy with the heading missing.
+- CLM-349-070 approved for course adults: Ask the fair office for the full map.
+- CLM-349-070 approved for course adults: Another trader in the thread
+- CLM-349-070 approved for course adults: Asking can help. They may have the same crop. Who made the map?
+- CLM-349-070 approved for course adults: They have the cropped map too.
+- CLM-349-070 approved for course adults: Record fair office
+- CLM-349-070 approved for course adults: The office shows you this morning’s full update for your fair. West Quay is for all traders, including your pitch. Use that address for the booking.
+- CLM-349-070 approved for course adults: The office opens today’s plan.
+- CLM-349-070 approved for course adults: You can check which entrance traders should use.
+- CLM-349-070 approved for course adults: Explain to your adult how you would trace a post back, and what you would do if you had shared a wrong one. Use your own words.
+- CLM-349-070 approved for course adults: Example: "Find the first post and its date. If I shared something wrong, I mark the correction clearly or take the post down. Either way, I tell the same people what changed and show the source."
+- CLM-349-070 approved for course adults: Adult, ask one question: "What would you check first?"
+- CLM-349-070 approved for course adults: Write or say: "If I've shared something and then find it was wrong, then I ..."
+- CLM-349-070 approved for course adults: Example: "If I find I shared something wrong, then I mark the correction clearly or take the post down. Either way, I tell the same people what changed and show the source."
+- CLM-349-070 approved for course adults: When I'm the one who shared something wrong

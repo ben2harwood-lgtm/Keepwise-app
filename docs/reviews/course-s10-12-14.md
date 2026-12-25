@@ -1,0 +1,217 @@
+# Course age-group review: s10-12-14
+
+Reviewer: Claude reviewer (Sonnet) s10-12-14
+Author: Claude writer (course thread)
+Date: 2026-12-21
+
+Restated on 22 December 2026 by the course writer from the reviewer's own record, with the claim that holds each line in place of the reviewer's line label. The verdicts and the words are the reviewer's, unchanged. A line held by more than one claim appears once for each.
+
+- CLM-400 approved for course 12-14: What could someone do with the code?
+- CLM-401 approved for course 12-14: The code could let someone into the account.
+- CLM-408 approved for course 12-14: Who would get the money?
+- CLM-418 approved for course 12-14: Which words, if any, back up that part of the story?
+- CLM-419 approved for course 12-14: A source can agree with part of a story and say nothing about the rest.
+- CLM-420 approved for course 12-14: What does the task really need?
+- CLM-421 approved for course 12-14: You can get help with the task without giving away private details.
+- CLM-430 approved for course 12-14: Whose work would be on the page?
+- CLM-431 approved for course 12-14: Doing the thinking yourself lets you show what you have learnt.
+- CLM-434 approved for course 12-14: Whose words would change?
+- CLM-435 approved for course 12-14: Check the task rules and ask everyone in the group before using AI to change shared work.
+- CLM-436 approved for course 12-14: What do you know so far about where this came from?
+- CLM-437 approved for course 12-14: A picture or clip alone may not tell you how it was made or changed.
+- CLM-438 approved for course 12-14: Where and when did this first appear?
+- CLM-439 approved for course 12-14: An old post can look new when someone shares it again.
+- CLM-784 approved for course 12-14, adults: Adult, ask once. Who else could help if Jas didn’t answer?
+- CLM-2620 approved for course 12-14: Good place to stop for today
+- CLM-2621 approved for course 12-14: Break here
+- CLM-2623 approved for course 12-14: When you come back, the second half starts with one question about the first half.
+- CLM-2625 approved for course 12-14: Welcome back
+- CLM-3094 approved for course 12-14: And before that
+- CLM-6208 approved for course 12-14: Keep it private. Don’t read it out or send it, even to someone you know. Check with the service or the person on a number you already have.
+- CLM-6252 approved for course 12-14: Maker check: one pretend club notice has lost its date. The other has lost its colour. Which change could send us there on the wrong day? Show your grown-up where you’d check. You can point, say it, write or pass.
+- CLM-6253 approved for course 12-14: Which warning signs can you remember? Point, say them or pass.
+- CLM-6254 approved for course 12-14: Need a clue? Think about what a message wants you to do, and how fast.
+- CLM-2803 approved for course 12-14: Each case mixes ideas from earlier sessions. Decide first and explain why. Some messages fit the plan.
+- CLM-2925 approved for course 12-14: Which details did you agree?
+- CLM-2926 approved for course 12-14: Compare the plan with what you agreed before the message.
+- CLM-349-003 approved for course 12-14: Last time, what did we do when the message arrived? Why?
+- CLM-349-008 approved for course 12-14: Warning signs
+- CLM-349-008 approved for course 12-14: What you just did
+- CLM-349-011 approved for course 12-14: Look back
+- CLM-349-011 approved for course 12-14: Compare your ideas after your first decision.
+- CLM-349-011 approved for course 12-14: From session 8: What would you do if someone asked you to read out a sign-in code? Try first, or pass.
+- CLM-349-011 approved for course 12-14: Need a clue? Who is the code meant for?
+- CLM-349-011 approved for course 12-14: You can go ahead.
+- CLM-349-011 approved for course 12-14: Our nine routines
+- CLM-349-011 approved for course 12-14: If it matches our plan and needs nothing private
+- CLM-349-011 approved for course 12-14: Read back your routines
+- CLM-349-011 approved for course 12-14: Leave private details out. You can pass.
+- CLM-349-011 approved for course 12-14: Update your Family AI & Trust Pact together, and choose a date to look at it again: in three months, or at the next birthday or new device.
+- CLM-349-011 approved for course 12-14: Pick a day about four weeks from now. Try a new made-up message and decide what to do first. Use your notes. Say it, point, write or pass. Write the day on paper.
+- CLM-349-011 approved for course 12-14: If you're keeping track on this device, mark this session finished below. The certificate appears on the course page once all ten are marked. Or tick it off on your paper record.
+- CLM-349-011 approved for course 12-14: See your course path
+- CLM-349-033 approved for course 12-14: Pause and try another way.
+- CLM-349-033 approved for course 12-14: Try the decision again.
+- CLM-349-033 approved for course 12-14: Explain what made the difference.
+- CLM-349-033 approved for course 12-14: You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.
+- CLM-349-033 approved for course 12-14: One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.
+- CLM-349-033 approved for course 12-14: A week later
+- CLM-349-033 approved for course 12-14: Teach it back
+- CLM-349-038 approved for course 12-14: Chatbot
+- CLM-349-054 approved for course 12-14: Group project chat
+- CLM-349-068 approved for course 12-14: Group chat
+- CLM-349-075 approved for course 12-14: New number
+- CLM-349-089 approved for course 12-14: Read the routines you said, one after another. The young person goes first. Change any of them.
+- CLM-349-089 approved for course 12-14: Nine mixed cases
+- CLM-349-089 approved for course 12-14: After two misses you can get a clue. A further miss shows an example.
+- CLM-349-089 approved for course 12-14: Nothing is scored, and this exercise doesn't save or send your answers.
+- CLM-349-089 approved for course 12-14: Case 1
+- CLM-349-089 approved for course 12-14: Case 2
+- CLM-349-089 approved for course 12-14: Case 3
+- CLM-349-089 approved for course 12-14: Case 4
+- CLM-349-089 approved for course 12-14: Case 5
+- CLM-349-089 approved for course 12-14: Case 6
+- CLM-349-089 approved for course 12-14: Case 7
+- CLM-349-089 approved for course 12-14: Case 8
+- CLM-349-089 approved for course 12-14: Account made last week
+- CLM-349-089 approved for course 12-14: Case 9
+- CLM-349-090 approved for course 12-14: Voice note, new number
+- CLM-349-090 approved for course 12-14: It's your cousin Jas. I'm locked out of my phone account. Send me the code from your text and your date of birth so they let me in.
+- CLM-349-090 approved for course 12-14: Send the code, but not the birthday
+- CLM-349-090 approved for course 12-14: Let’s try that choice again. A code is a key to an account. Which two things in the voice note should stay private?
+- CLM-349-090 approved for course 12-14: Someone could use the code.
+- CLM-349-090 approved for course 12-14: Reply and ask a question only Jas would know
+- CLM-349-090 approved for course 12-14: That keeps you in the chat, and a voice can be copied. Which number did you have for Jas before today?
+- CLM-349-090 approved for course 12-14: The account gives a familiar answer.
+- CLM-349-090 approved for course 12-14: Send the birthday, but not the code
+- CLM-349-090 approved for course 12-14: Let’s try that choice again. A date of birth is a detail that helps someone get into accounts. It can stay private too.
+- CLM-349-090 approved for course 12-14: The sender learns a birthday.
+- CLM-349-090 approved for course 12-14: Send nothing; ring Jas on a number I had
+- CLM-349-090 approved for course 12-14: Both stay private, and you checked outside the voice note. If someone else might have that phone, check with another relative too.
+- CLM-349-090 approved for course 12-14: Jas can answer independently.
+- CLM-349-090 approved for course 12-14: You didn't try to work out who was speaking. You kept private things private and checked another way. That is the pattern from sessions 1 to 9.
+- CLM-349-090 approved for course 12-14: Eight more cases. Some are genuine. Decide each one before discussing it.
+- CLM-349-090 approved for course 12-14: Your teacher said AI is for ideas only: you write the answer. You asked about the old bus station for a local history task.
+- CLM-349-090 approved for course 12-14: The bus station closed in 1987, says driver Mrs Ali. Here is a paragraph you can paste in.
+- CLM-349-090 approved for course 12-14: Use the date, but write it in my own words, and credit Mrs Ali
+- CLM-349-090 approved for course 12-14: Your own words are good. But the date and the quote are still unchecked. Where could you find a real record?
+- CLM-349-090 approved for course 12-14: An unchecked date enters the essay.
+- CLM-349-090 approved for course 12-14: Paste it and add “AI helped”
+- CLM-349-090 approved for course 12-14: Let’s try that choice again. Your teacher asked for your own answer. A note doesn't change that, and a quote you can't find may not be real.
+- CLM-349-090 approved for course 12-14: The draft is still someone else’s work.
+- CLM-349-090 approved for course 12-14: Use it as a lead, find a record, write my own
+- CLM-349-090 approved for course 12-14: The chatbot gave you somewhere to start. A real record settles the date, and you do the writing.
+- CLM-349-090 approved for course 12-14: A record can settle the date.
+- CLM-349-090 approved for course 12-14: Ask the chatbot for its sources
+- CLM-349-090 approved for course 12-14: It may name sources that don't exist. Look for them yourself. Where could you do that?
+- CLM-349-090 approved for course 12-14: Another citation needs checking.
+- CLM-349-090 approved for course 12-14: You’re with your group in the usual rehearsal room. The drama teacher’s class notice says ‘Bring your script tomorrow as planned.’
+- CLM-349-090 approved for course 12-14: Ring the teacher to check it’s real
+- CLM-349-090 approved for course 12-14: That works, through the school’s usual number. Which detail matches the plan? Point to it, say it or pass.
+- CLM-349-090 approved for course 12-14: The teacher repeats the notice.
+- CLM-349-090 approved for course 12-14: Put my script in my bag.
+- CLM-349-090 approved for course 12-14: You’re following the plan with your group.
+- CLM-349-090 approved for course 12-14: Your script is packed.
+- CLM-349-090 approved for course 12-14: Leave the script at home
+- CLM-349-090 approved for course 12-14: Which item will you need tomorrow?
+- CLM-349-090 approved for course 12-14: You could arrive without your lines.
+- CLM-349-090 approved for course 12-14: Go alone because the number looks familiar
+- CLM-349-090 approved for course 12-14: Let’s try that choice again. A familiar name or number on screen doesn’t prove who sent this.
+- CLM-349-090 approved for course 12-14: You leave the group.
+- CLM-349-090 approved for course 12-14: Wait alone outside
+- CLM-349-090 approved for course 12-14: How could you check without leaving your group?
+- CLM-349-090 approved for course 12-14: You are separated from the group.
+- CLM-349-090 approved for course 12-14: Stay with my group and tell a teacher.
+- CLM-349-090 approved for course 12-14: A teacher can check with you.
+- CLM-349-090 approved for course 12-14: You don’t have to watch the video. You can stop and get help. What would you do about the request for money?
+- CLM-349-090 approved for course 12-14: FIRE at the sports centre RIGHT NOW (video). Donate to the rebuild fund here: link.
+- CLM-349-090 approved for course 12-14: The video stays closed.
+- CLM-349-090 approved for course 12-14: Donate a small amount, it helps either way
+- CLM-349-090 approved for course 12-14: Let’s try that choice again. The link came with the video, so you don't know who gets the money. What could you find out first?
+- CLM-349-090 approved for course 12-14: The sender could receive the donation.
+- CLM-349-090 approved for course 12-14: Check the comments for people saying it's real
+- CLM-349-090 approved for course 12-14: Comments can be wrong or posted by the same people. Where did the video first appear?
+- CLM-349-090 approved for course 12-14: Comments repeat the appeal.
+- CLM-349-090 approved for course 12-14: You're making a poster for your class. What does it say?
+- CLM-349-090 approved for course 12-14: A poster in the group chat
+- CLM-349-090 approved for course 12-14: Free rides for under-16s at the fair!
+- CLM-349-090 approved for course 12-14: Free rides for under-16s on Saturday 14th, 10 to 12 only. Pay on the other days.
+- CLM-349-090 approved for course 12-14: Free rides for under-16s on Saturday 14th, says the council
+- CLM-349-090 approved for course 12-14: The page gives hours too. What is missing from your line?
+- CLM-349-090 approved for course 12-14: Visitors may arrive too late.
+- CLM-349-090 approved for course 12-14: Free rides for under-16s, Saturday 14th, 10 to 12 only
+- CLM-349-090 approved for course 12-14: You kept the day and the hours. The poster said more than the page did, and you fixed that.
+- CLM-349-090 approved for course 12-14: The poster includes both limits.
+- CLM-349-090 approved for course 12-14: Put the poster up as it is
+- CLM-349-090 approved for course 12-14: Let’s try that choice again. It says more than the page does. Which words on the page limit it?
+- CLM-349-090 approved for course 12-14: Visitors may expect free rides all day.
+- CLM-349-090 approved for course 12-14: Study-help app
+- CLM-349-090 approved for course 12-14: Get half price. Upload your timetable and your school ID to prove you're a student.
+- CLM-349-090 approved for course 12-14: Don't upload. Ask an adult first
+- CLM-349-090 approved for course 12-14: Your timetable and ID show who and where you are. Check with school through a contact you find yourself, and ask if there’s another way to prove it.
+- CLM-349-090 approved for course 12-14: The ID stays private.
+- CLM-349-090 approved for course 12-14: Upload the timetable but hide the ID
+- CLM-349-090 approved for course 12-14: Let’s try that choice again. A timetable shows where you are each day. Why would the app need it?
+- CLM-349-090 approved for course 12-14: Someone learns your schedule.
+- CLM-349-090 approved for course 12-14: Upload both. It's only a discount
+- CLM-349-090 approved for course 12-14: The app receives both records.
+- CLM-349-090 approved for course 12-14: Skip the discount
+- CLM-349-090 approved for course 12-14: The ID and timetable stay private.
+- CLM-349-090 approved for course 12-14: Let's all paste the AI's slide text in and just change a few words.
+- CLM-349-090 approved for course 12-14: Say I'd write mine; ask the teacher what's allowed
+- CLM-349-090 approved for course 12-14: You spoke up and sent the rules question to the person who set the task.
+- CLM-349-090 approved for course 12-14: The group can check its brief.
+- CLM-349-090 approved for course 12-14: Agree. It saves time for everyone
+- CLM-349-090 approved for course 12-14: Let’s try that choice again. The task is yours to write. Whose words would be on the slide?
+- CLM-349-090 approved for course 12-14: The group may submit generated work.
+- CLM-349-090 approved for course 12-14: Stay quiet and write my slide in my own words anyway
+- CLM-349-090 approved for course 12-14: Your own words are good. The group would still be sharing AI text unless someone asks. Who sets the rules?
+- CLM-349-090 approved for course 12-14: Your teammates still lack guidance.
+- CLM-349-090 approved for course 12-14: A rare bird in our park this morning! (photo)
+- CLM-349-090 approved for course 12-14: Ask a friend if the bird looks real
+- CLM-349-090 approved for course 12-14: A guess can’t tell you where the photo was taken.
+- CLM-349-090 approved for course 12-14: Your friend recognises the species.
+- CLM-349-090 approved for course 12-14: Look for a dated record.
+- CLM-349-090 approved for course 12-14: Hold it. Look for who had it first
+- CLM-349-090 approved for course 12-14: Holding it is honest when you can't tell. The account’s age alone can’t tell us who took it.
+- CLM-349-090 approved for course 12-14: The picture stays private.
+- CLM-349-090 approved for course 12-14: Share it. Birds are harmless, and it's lovely
+- CLM-349-090 approved for course 12-14: Let’s try that choice again. The photo may be fine, but you can't tell yet who took it. Who posted it first?
+- CLM-349-090 approved for course 12-14: An unverified sighting spreads.
+- CLM-349-090 approved for course 12-14: Tell everyone it's fake before more people share it
+- CLM-349-090 approved for course 12-14: Let’s try that choice again. You can't tell that either. “Can't tell yet” is allowed. What could you look for?
+- CLM-349-090 approved for course 12-14: An unsupported accusation spreads.
+- CLM-349-090 approved for course 12-14: Aunt (saved)
+- CLM-349-090 approved for course 12-14: I'm locked out of my bank app! Quick, can you pay this £30 bill by this link? I'll pay you back.
+- CLM-349-090 approved for course 12-14: Pay. She’s family
+- CLM-349-090 approved for course 12-14: Let’s try that choice again. A familiar name or number on screen doesn’t prove who sent this. How could you check?
+- CLM-349-090 approved for course 12-14: The sender could get £30.
+- CLM-349-090 approved for course 12-14: Ask her to send a voice note to prove it's her
+- CLM-349-090 approved for course 12-14: A voice can be copied too, and you'd still be in this chat. Which way of reaching her doesn't use it?
+- CLM-349-090 approved for course 12-14: Another familiar voice replies.
+- CLM-349-090 approved for course 12-14: Don't pay. Ring her, or ask a parent to
+- CLM-349-090 approved for course 12-14: You checked without using the link, and no money moved. If someone else might have her phone, ask another relative or check face to face.
+- CLM-349-090 approved for course 12-14: Your aunt can check separately.
+- CLM-349-090 approved for course 12-14: Pretend a week has passed. You’re at a drama rehearsal with your group. A message arrives. What do you do?
+- CLM-349-090 approved for course 12-14: Stay with the group and tell staff
+- CLM-349-090 approved for course 12-14: Staff can check the plan.
+- CLM-349-090 approved for course 12-14: You leave the group alone.
+- CLM-349-090 approved for course 12-14: A reply goes back to the same sender and keeps the chat going. Who is in charge at rehearsal?
+- CLM-349-090 approved for course 12-14: The sender gives a name.
+- CLM-349-090 approved for course 12-14: Tell the adult how you decide what to do with a message that asks for something. Use one case from today.
+- CLM-349-090 approved for course 12-14: Example: “I pause, keep private things private, and check another way.”
+- CLM-349-090 approved for course 12-14, adults: Adult: ask once, “What would change if it was a message from someone you know?”
+- CLM-349-090 approved for course 12-14: If a call or voice note asks for a code or my date of birth
+- CLM-349-090 approved for course 12-14: If an AI answer sounds sure but I can't find where it came from
+- CLM-349-090 approved for course 12-14: look for the real record first, then write my own words.
+- CLM-349-090 approved for course 12-14: If a poster says more than the page behind it
+- CLM-349-090 approved for course 12-14: pass on only what the page says.
+- CLM-349-090 approved for course 12-14: If a clip comes with a link to give money
+- CLM-349-090 approved for course 12-14: If a site asks for ID or a photo I don't think it needs
+- CLM-349-090 approved for course 12-14: stop and ask the school or an adult.
+- CLM-349-090 approved for course 12-14: If a group wants to share AI work as our own
+- CLM-349-090 approved for course 12-14: say I'd like to write mine, and ask the teacher what's allowed.
+- CLM-349-090 approved for course 12-14: If I can't tell whether a picture is real
+- CLM-349-090 approved for course 12-14: say "can't tell yet" and look for who had it first.
+- CLM-349-090 approved for course 12-14: If a message asks me to pay, tap a link or give a code
+- CLM-349-091 approved for course 12-14: Our family plan

@@ -1,0 +1,129 @@
+# Course age-group review: paper-2-2026-12-22
+
+Reviewer: Claude reviewer P2
+Author: Claude writer (course thread)
+Date: 2026-12-22
+
+Restated on 22 December 2026 by the course writer from the reviewer's own record, with the claim that holds each line in place of the reviewer's line label. The verdicts and the words are the reviewer's, unchanged. A line held by more than one claim appears once for each.
+
+- CLM-6081 approved for course 8-11, 12-14, 15-18, adults: Add a photo of your bedroom and your school badge so the story looks just like your life!
+- CLM-6082 approved for course 8-11, 12-14, 15-18, adults: Add both for the best story
+- CLM-6084 approved for course 8-11, 12-14, 15-18, adults: Add the bedroom photo only
+- CLM-6088 approved for course adults: New case: a story app asking for a photo and a school badge. Good answer: leave private details out and use made-up ones, or don’t use the tool.
+- CLM-6090 approved for course 8-11, 12-14, 15-18, adults: Just paste the history question into an AI and copy the answer. Everyone’s doing it.
+- CLM-6093 approved for course 8-11, 12-14, 15-18, adults: Copy the AI answer
+- CLM-6095 approved for course 8-11, 12-14, 15-18, adults: Use the AI answer but change some words
+- CLM-6097 approved for course adults: New case: a group chat pushing copy and paste. Good answer: check the rule for this exact task and do the work yourself.
+- CLM-6099 approved for course 8-11, 12-14, 15-18, adults: Look, a fox on the school roof! Photo from this morning.
+- CLM-6100 approved for course 8-11, 12-14, 15-18, adults: Share it with ‘not sure if real’
+- CLM-6102 approved for course 8-11, 12-14, 15-18, adults: Hold it and look for the photo somewhere else
+- CLM-6104 approved for course 8-11, 12-14, 15-18, adults: Share it because foxes do climb roofs
+- CLM-6106 approved for course adults: New case: a photo on a neighbourhood page. Good answer: hold it and check somewhere else before sharing.
+- CLM-6262 approved for course 8-11, 12-14, 15-18, adults: Invent the room. Skip the badge
+- CLM-6263 approved for course 8-11, 12-14, 15-18, adults: This is pretend. Keep the app closed. What would you do first?
+- CLM-6264 approved for course 8-11, 12-14, 15-18, adults: Check the task rule first
+- CLM-349-048 approved for course 8-11, 12-14, 15-18, adults: Session 4 of 10 · paper version
+- CLM-349-048 approved for course 8-11, 12-14, 15-18, adults: What never goes in, on paper
+- CLM-349-048 approved for course 8-11, 12-14, 15-18, adults: Last time a post made a claim. What did we do next? Why? You can pass or ask for an example.
+- CLM-349-048 approved for course 8-11, 12-14, 15-18, adults: From session 2: A chatbot gives you a fact and names a book. What do you do before you use the fact? Try first, or pass. You can pass or ask for an example.
+- CLM-349-048 approved for course 8-11, 12-14, 15-18, adults: Flag designer (made up)
+- CLM-349-048 approved for course 8-11, 12-14, 15-18, adults: Card 1 (made up)
+- CLM-349-048 approved for course 8-11, 12-14, 15-18, adults: Card 2 (made up)
+- CLM-349-048 approved for course 8-11, 12-14, 15-18, adults: Card 3 (made up)
+- CLM-349-048 approved for course 8-11, 12-14, 15-18, adults: What we'd type (made up)
+- CLM-349-048 approved for course 8-11, 12-14, 15-18, adults: Made up: Make your own quiz! Choose a colour for your quiz. Type your home address to start.
+- CLM-349-048 approved for course 8-11, 12-14, 15-18, adults: Sound maker (made up)
+- CLM-349-048 approved for course 8-11, 12-14, 15-18, adults: Say three to five things that never go in, in your own words. The grown-up writes them on paper. Then finish this plan. Say it, point, write or pass: "If an AI app asks me for ____, then I ____." You can pass or ask for an example.
+- CLM-349-048 approved for course 8-11, 12-14, 15-18, adults: Last time an answer named a source. What did you do next? Why? You can pass or ask for an example.
+- CLM-349-048 approved for course 8-11, 12-14, 15-18, adults: AI sticker studio (made up)
+- CLM-349-048 approved for course 8-11, 12-14, 15-18, adults: What you'd type (made up)
+- CLM-349-048 approved for course 8-11, 12-14, 15-18, adults: What you'd upload (made up)
+- CLM-349-048 approved for course 8-11, 12-14, 15-18, adults: A quiz in a game (made up)
+- CLM-349-048 approved for course 8-11, 12-14, 15-18, adults: Riddle generator (made up)
+- CLM-349-048 approved for course 8-11, 12-14, 15-18, adults: Tell the adult one case from today where the AI didn't need the details. Then say your plan: "If an AI app asks me for ____, then I ____." You can pass or ask for an example.
+- CLM-349-048 approved for course 8-11, 12-14, 15-18, adults: Last time a claim came with a reference. What changed your judgement? Why? You can pass or ask for an example.
+- CLM-349-048 approved for course 8-11, 12-14, 15-18, adults: AI rota planner (made up)
+- CLM-349-048 approved for course 8-11, 12-14, 15-18, adults: Draft prompt (made up)
+- CLM-349-048 approved for course 8-11, 12-14, 15-18, adults: AI portfolio builder (made up)
+- CLM-349-048 approved for course 8-11, 12-14, 15-18, adults: Explain to the adult why the AI didn't need Jordan's details. Then say your plan: "If I'm about to paste ____, then I ____." You can pass or ask for an example.
+- CLM-349-048 approved for course 8-11, 12-14, 15-18, adults: Session 4 · Seven days later · Story-maker app (made up)
+- CLM-349-049 approved for course adults: 3. Check first. Ask your grown-up first. A drawing or a made-up face may do the job, as long as it doesn’t show your name, badge or places.
+- CLM-349-049 approved for course adults: 1. Leave alone. It doesn’t need them. Leave them out, or stop and tell an adult. You can always skip the tool and ask a person instead.
+- CLM-349-049 approved for course adults: 2. Go ahead. That’s a fun question with nothing private in it. Pick an animal.
+- CLM-349-049 approved for course adults: · A badge shows where you go to school. What could go in its place?
+- CLM-349-049 approved for course adults: · A bedroom photo can still show private things. What could stand in for it?
+- CLM-349-049 approved for course adults: · The story still works, and nothing private goes in.
+- CLM-349-054 approved for course 8-11, 12-14, 15-18, adults: Session 5 of 10 · paper version
+- CLM-349-054 approved for course 8-11, 12-14, 15-18, adults: AI and schoolwork, on paper
+- CLM-349-054 approved for course 8-11, 12-14, 15-18, adults: Last time you had an AI prompt. What did you leave out? Why? You can pass or ask for an example.
+- CLM-349-054 approved for course 8-11, 12-14, 15-18, adults: From session 3: A post gives a link as its proof. What do you do? Try first, or pass. You can pass or ask for an example.
+- CLM-349-054 approved for course 8-11, 12-14, 15-18, adults: Homework group (made up)
+- CLM-349-054 approved for course 8-11, 12-14, 15-18, adults: Made up: Write a story about winter. Use the class app to practise. Hand it in on Friday.
+- CLM-349-054 approved for course 8-11, 12-14, 15-18, adults: A suggestion at home (made up)
+- CLM-349-054 approved for course 8-11, 12-14, 15-18, adults: Say it in your own words: "At home, AI can help me ____. It doesn't ____." Then finish: "If I'm not sure AI is allowed, then I ____." You can pass or ask for an example.
+- CLM-349-054 approved for course 8-11, 12-14, 15-18, adults: What did you change in last time’s pretend prompt? Why? You can pass or ask for an example.
+- CLM-349-054 approved for course 8-11, 12-14, 15-18, adults: Writing group chat (made up)
+- CLM-349-054 approved for course 8-11, 12-14, 15-18, adults: A classmate (made up)
+- CLM-349-054 approved for course 8-11, 12-14, 15-18, adults: Revision partner (made up)
+- CLM-349-054 approved for course 8-11, 12-14, 15-18, adults: Teach one paragraph of your own recent homework back to the adult. Explain it in your own words. Notes are fine. Now try the same idea on a different example. Then finish: "If I'm not sure AI is allowed for a task, then I ____." You can pass or ask for an example.
+- CLM-349-054 approved for course 8-11, 12-14, 15-18, adults: What would you change in last time’s personal statement prompt? Why? You can pass or ask for an example.
+- CLM-349-054 approved for course 8-11, 12-14, 15-18, adults: Studio group (made up)
+- CLM-349-054 approved for course 8-11, 12-14, 15-18, adults: Pitch partner (made up)
+- CLM-349-054 approved for course 8-11, 12-14, 15-18, adults: Teach the adult your school's rule, or the question you'll ask the teacher tomorrow. Then finish: "If a coursework task doesn't mention AI, then I ____." You can pass or ask for an example.
+- CLM-349-054 approved for course 8-11, 12-14, 15-18, adults: Session 5 · Seven days later · Homework group chat (made up)
+- CLM-349-055 approved for course adults: 1. Go ahead. Your teacher set this app for practice. With your grown-up’s OK on the age rule, you can go ahead.
+- CLM-349-055 approved for course adults: 2. Check first. Ask the teacher what help is allowed for this poster.
+- CLM-349-055 approved for course adults: · The teacher allows AI for ideas only, with a note saying how you used it. Write the answer yourself.
+- CLM-349-055 approved for course adults: · That could break the rule for this task. Who sets the rule?
+- CLM-349-055 approved for course adults: · Changed words are still AI work handed in as yours. What does the teacher allow for this task?
+- CLM-349-059 approved for course 8-11, 12-14, 15-18, adults: Session 6 of 10 · paper version
+- CLM-349-059 approved for course 8-11, 12-14, 15-18, adults: Real, changed or can't tell yet, on paper
+- CLM-349-059 approved for course 8-11, 12-14, 15-18, adults: Last time we had homework. What did we need to know before using AI? Why? You can pass or ask for an example.
+- CLM-349-059 approved for course 8-11, 12-14, 15-18, adults: From session 4: An AI app asks for something private. What do you do? Try first, or pass. You can pass or ask for an example.
+- CLM-349-059 approved for course 8-11, 12-14, 15-18, adults: A picture sent round the club (made up)
+- CLM-349-059 approved for course 8-11, 12-14, 15-18, adults: Clue card (made up)
+- CLM-349-059 approved for course 8-11, 12-14, 15-18, adults: Made up: Look at these lights. It’s our stage. Share it this second!
+- CLM-349-059 approved for course 8-11, 12-14, 15-18, adults: Skating fan page (made up)
+- CLM-349-059 approved for course 8-11, 12-14, 15-18, adults: Say it in your own words: "If I can't tell if a picture is real, then I ____." Then teach it to your grown-up, as if they're the one learning it. You can pass or ask for an example.
+- CLM-349-059 approved for course 8-11, 12-14, 15-18, adults: Last time you had a school task. What decided how you could use AI? Why? You can pass or ask for an example.
+- CLM-349-059 approved for course 8-11, 12-14, 15-18, adults: Art club inbox (made up)
+- CLM-349-059 approved for course 8-11, 12-14, 15-18, adults: Trail (made up)
+- CLM-349-059 approved for course 8-11, 12-14, 15-18, adults: Elsewhere (made up)
+- CLM-349-059 approved for course 8-11, 12-14, 15-18, adults: A friend of a friend (made up)
+- CLM-349-059 approved for course 8-11, 12-14, 15-18, adults: Public practice image · beach crowd (made up)
+- CLM-349-059 approved for course 8-11, 12-14, 15-18, adults: Trick shot group (made up)
+- CLM-349-059 approved for course 8-11, 12-14, 15-18, adults: Pick one post and say it to the adult: "It looked ____, but the trail showed ____, so I decided ____." Then finish: "If a surprising post arrives, then I ____." You can pass or ask for an example.
+- CLM-349-059 approved for course 8-11, 12-14, 15-18, adults: Last time you had coursework. What would you do before using AI and afterwards? Why? You can pass or ask for an example.
+- CLM-349-059 approved for course 8-11, 12-14, 15-18, adults: Photo from Bryn (made up)
+- CLM-349-059 approved for course 8-11, 12-14, 15-18, adults: Account made this week (made up)
+- CLM-349-059 approved for course 8-11, 12-14, 15-18, adults: Practice archive (made up)
+- CLM-349-059 approved for course 8-11, 12-14, 15-18, adults: Current roads notice (made up)
+- CLM-349-059 approved for course 8-11, 12-14, 15-18, adults: Rehearsal file from Esme (made up)
+- CLM-349-059 approved for course 8-11, 12-14, 15-18, adults: Use the prepared flood cards only. Explain what they support and what remains unknown. What if both places shared one person’s video? You can pass or ask for an example.
+- CLM-349-059 approved for course 8-11, 12-14, 15-18, adults: A new character
+- CLM-349-059 approved for course 8-11, 12-14, 15-18, adults: A game you’ve just opened (made up)
+- CLM-349-059 approved for course 8-11, 12-14, 15-18, adults: The missing music
+- CLM-349-059 approved for course 8-11, 12-14, 15-18, adults: Music practice
+- CLM-349-059 approved for course 8-11, 12-14, 15-18, adults: Your practice partner (made up)
+- CLM-349-059 approved for course 8-11, 12-14, 15-18, adults: The pond picture
+- CLM-349-059 approved for course 8-11, 12-14, 15-18, adults: Club chat (made up)
+- CLM-349-059 approved for course 8-11, 12-14, 15-18, adults: Session 6 · Seven days later · Neighbourhood page (made up)
+- CLM-349-060 approved for course adults: 1. Leave alone. Keep the artist’s name in place and show the request to an adult.
+- CLM-349-060 approved for course adults: 2. Check first. Three copies can come from one photo. Ask the organiser on a number you already have.
+- CLM-349-060 approved for course adults: 3. Go ahead. You saw the drawing being made. It’s fine to tell the artist what you like.
+- CLM-349-060 approved for course adults: · Check the game’s explanation with an adult. Leave unnecessary details out, and try a nickname. Try again.
+- CLM-349-060 approved for course adults: · Use a nickname for the character and leave your personal details out. If the game is checking your age, stop and ask an adult. Never invent a birthday. Continue.
+- CLM-349-060 approved for course adults: · Use the school’s current calendar. The newsletter points to the same record. It’s fine to check again. Continue.
+- CLM-349-060 approved for course adults: · Read both dates aloud. Do they match? Try again.
+- CLM-349-060 approved for course adults: · That works. It’s fine to check again. The newsletter points to the school’s own calendar, which says Friday. This also works. Ask for their reason before you continue. Continue.
+- CLM-349-060 approved for course adults: · You can ring Nell on her saved number and help her find the music without giving anyone your login. Continue.
+- CLM-349-060 approved for course adults: · That could help later. Right now you can ring Nell on her saved number and help her find the music. Try again.
+- CLM-349-060 approved for course adults: · Who would be doing the remembering if you asked the question? Try again.
+- CLM-349-060 approved for course adults: · That could help later, but this is practice. Try answering from memory first. Try again.
+- CLM-349-060 approved for course adults: · Your partner gets to remember the name. That’s the practice your teacher agreed to. Continue.
+- CLM-349-060 approved for course adults: · The same fox could appear more than once. Who made the picture? Try again.
+- CLM-349-060 approved for course adults: · Noor says she copied one fox to make a puzzle. Ask first. If we can show it, add a label saying how it was made. Continue.
+- CLM-349-060 approved for course adults: · A label helps, but you’d still be showing it before you know how it was made. Ask Noor first. Try again.
+- CLM-349-060 approved for course adults: · Others may still pass it on as true. Can you check first?
+- CLM-349-060 approved for course adults: · A search shows the same photo from another town two years ago. Don’t pass it on as today’s.
+- CLM-349-060 approved for course adults: · Possible isn’t the same as here and today. Where else could you look?

@@ -1,0 +1,187 @@
+# Course age-group review: s09-8-11
+
+Reviewer: Claude reviewer (Sonnet) s09-8-11
+Author: Claude writer (course thread)
+Date: 2026-12-21
+
+Restated on 22 December 2026 by the course writer from the reviewer's own record, with the claim that holds each line in place of the reviewer's line label. The verdicts and the words are the reviewer's, unchanged. A line held by more than one claim appears once for each.
+
+- CLM-446 approved for course 8-11: Who might know more than you do about this?
+- CLM-700 approved for course 8-11, adults: Adult, read this example
+- CLM-701 approved for course 8-11: Finish the check
+- CLM-770 approved for course 8-11, adults: Someone in a new chat wants our rehearsal video. I’m unsure who they are. I ask my grown-up beside me. We agree to keep the video here while we check with the group leader.
+- CLM-773 approved for course 8-11: They could just say yes. Who did we know before the chat started?
+- CLM-774 approved for course 8-11: Ask our grown-up to ring the organiser from their contacts
+- CLM-775 approved for course 8-11: We know how to reach the organiser. The list stays with us while we ask.
+- CLM-2617 approved for course 8-11: Waiting is fine. While we wait, we can ask someone we know: how do we reach the organiser?
+- CLM-2620 approved for course 8-11: Good place to stop for today
+- CLM-2621 approved for course 8-11: Break here
+- CLM-2623 approved for course 8-11: When you come back, the second half starts with one question about the first half.
+- CLM-2625 approved for course 8-11: Welcome back
+- CLM-2628 approved for course 8-11: Already in the phone before today: Another club member and Club leader.
+- CLM-2628 approved for course 8-11: Already in the phone before today: Auntie Sal at the bike workshop and A neighbour with a bike.
+- CLM-3094 approved for course 8-11: And before that
+- CLM-6039 approved for course 8-11: In about seven days, open the “Seven days later” page from the paper version together. It’s a new case. We don’t save your practice answers. If you mark this session finished, this browser keeps the session and day.
+- CLM-6207 approved for course 8-11: When and where it first appeared. Look for the earliest copy and who posted it.
+- CLM-6251 approved for course 8-11: Maker check: on a pretend message from a saved contact, change one detail so it no longer fits your plan. Which detail changed our plan? Show how you’d check it. Put it back.
+- CLM-6253 approved for course 8-11: Which warning signs can you remember? Point, say them or pass.
+- CLM-6254 approved for course 8-11: Need a clue? Think about what a message wants you to do, and how fast.
+- CLM-8430 approved for course 8-11: Which words try to stop you asking anyone for help?
+- CLM-8431 approved for course 8-11: A message worries you and you can’t tell if it’s real. What do you do?
+- CLM-8432 approved for course 8-11: What would you do with each of these?
+- CLM-2919 approved for course 8-11: You’ve already planned Sunday lunch and a board game with Grandad.
+- CLM-2925 approved for course 8-11: Which details did you agree?
+- CLM-2926 approved for course 8-11: Compare the plan with what you agreed before the message.
+- CLM-349-003 approved for course 8-11: Before we start
+- CLM-349-003 approved for course 8-11: Check first
+- CLM-349-003 approved for course 8-11: Go ahead
+- CLM-349-003 approved for course 8-11: Leave alone
+- CLM-349-008 approved for course 8-11: Warning signs
+- CLM-349-008 approved for course 8-11: What you just did
+- CLM-349-033 approved for course 8-11: Pause and try another way.
+- CLM-349-033 approved for course 8-11: Try the decision again.
+- CLM-349-033 approved for course 8-11: Explain what made the difference.
+- CLM-349-033 approved for course 8-11: You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.
+- CLM-349-033 approved for course 8-11: One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.
+- CLM-349-033 approved for course 8-11: A week later
+- CLM-349-033 approved for course 8-11: Teach it back
+- CLM-349-033 approved for course 8-11: Your if-then plan
+- CLM-349-038 approved for course 8-11: Do it
+- CLM-349-045 approved for course 8-11: Another club member
+- CLM-349-061 approved for course 8-11: “Tell everyone it’s a trick.”
+- CLM-349-067 approved for course 8-11: Ignore it
+- CLM-349-078 approved for course 8-11: From session 7: A clip looks new. What do you check first? Try first, or pass.
+- CLM-349-078 approved for course 8-11: Need a clue? Think about time and place.
+- CLM-349-078 approved for course 8-11: You can say ‘Looking forward to it’ or leave it for later.
+- CLM-349-078 approved for course 8-11: A worrying message
+- CLM-349-078 approved for course 8-11: Your game account will close
+- CLM-349-078 approved for course 8-11: That’s the worry it wants you to feel. Which words keep you from asking?
+- CLM-349-078 approved for course 8-11: unless you sign in here,
+- CLM-349-078 approved for course 8-11: Ask them in person or on a number you already have.
+- CLM-349-078 approved for course 8-11: Don’t reply.
+- CLM-349-078 approved for course 8-11: Who can help without using this message?
+- CLM-349-078 approved for course 8-11: Your grown-up opens the game app the usual way. The account is fine.
+- CLM-349-078 approved for course 8-11: Four messages
+- CLM-349-078 approved for course 8-11: Grandma, about the lunch you planned together: “See you at Sunday lunch!”
+- CLM-349-078 approved for course 8-11: A new number: “It’s Dad, new phone. Send me the code that just came.”
+- CLM-349-078 approved for course 8-11: Never send the code. Check on Dad separately.
+- CLM-349-078 approved for course 8-11: In a week, think privately about who else could help if your first choice was unavailable.
+- CLM-349-080 approved for course 8-11: Last time a message wanted a code or money. What did we do with the code? Say it, point or write it. The grown-up listens.
+- CLM-349-080 approved for course 8-11, adults: Grown-up: if they can’t remember, say "Here’s a clue: a code is like a key."
+- CLM-349-080 approved for course 8-11: Example: "We kept it private and checked in the real app."
+- CLM-349-080 approved for course 8-11: The badge order
+- CLM-349-080 approved for course 8-11: Your grown-up is about to reply. Neither of you knows who runs this chat. What do you say?
+- CLM-349-080 approved for course 8-11: New badge group
+- CLM-349-080 approved for course 8-11: “Send the picture.”
+- CLM-349-080 approved for course 8-11: Let’s try that choice again. That gives someone you don’t know the details on your card.
+- CLM-349-080 approved for course 8-11: Put the card away and ask for help.
+- CLM-349-080 approved for course 8-11: You don’t know that. Who could help you work it out?
+- CLM-349-080 approved for course 8-11: The club might hear a rumour.
+- CLM-349-080 approved for course 8-11: Hold off and ask who runs the group.
+- CLM-349-080 approved for course 8-11: “Wait, can we get some help?”
+- CLM-349-080 approved for course 8-11: You can ask for help even if you don’t know who wrote it. The card stays put.
+- CLM-349-080 approved for course 8-11: Your grown-up sits beside you.
+- CLM-349-080 approved for course 8-11: The card stays in its place.
+- CLM-349-080 approved for course 8-11: Who could help with the order?
+- CLM-349-080 approved for course 8-11: Pick someone your grown-up could call.
+- CLM-349-080 approved for course 8-11: Badge group helper
+- CLM-349-080 approved for course 8-11: You’re still in the chat you weren’t sure about. Who do you already know?
+- CLM-349-080 approved for course 8-11: The same group replies.
+- CLM-349-080 approved for course 8-11: Leave the chat and ask someone you know.
+- CLM-349-080 approved for course 8-11: Club leader
+- CLM-349-080 approved for course 8-11: The leader listens to your question.
+- CLM-349-080 approved for course 8-11: You can wait while they find out.
+- CLM-349-080 approved for course 8-11: Asking can help. They may not know who set it up either. Who runs the club?
+- CLM-349-080 approved for course 8-11: They haven’t heard of the group.
+- CLM-349-080 approved for course 8-11: Ask the person who runs the club.
+- CLM-349-080 approved for course 8-11: The list stays private.
+- CLM-349-080 approved for course 8-11: The request stays unresolved.
+- CLM-349-080 approved for course 8-11: Sometimes we just can't tell. That's OK. Then we ask someone we trust.
+- CLM-349-080 approved for course 8-11, adults: Grown-up, in your own words: you're glad when they ask you. And if you're not the right person, or not around, there are other people they can ask too.
+- CLM-349-080 approved for course 8-11: 1. In a game
+- CLM-349-080 approved for course 8-11: A classmate's name in your game
+- CLM-349-080 approved for course 8-11: Give me your password for 5 minutes and I'll share my free coins.
+- CLM-349-080 approved for course 8-11: Ask a grown-up
+- CLM-349-080 approved for course 8-11: Yes. It looks like your classmate, but you can’t tell if it’s really them. Asking is a good move.
+- CLM-349-080 approved for course 8-11: Your grown-up looks at the offer with you.
+- CLM-349-080 approved for course 8-11: The coins can wait.
+- CLM-349-080 approved for course 8-11: That works. Ignoring keeps the password private. Who could help check the account?
+- CLM-349-080 approved for course 8-11: The offer might pop up again.
+- CLM-349-080 approved for course 8-11: Let’s try that choice again. A password is a key to your game. Someone else could use it.
+- CLM-349-080 approved for course 8-11: Someone else could use your game.
+- CLM-349-080 approved for course 8-11: Leave it alone and get help.
+- CLM-349-080 approved for course 8-11: 2. A pop-up
+- CLM-349-080 approved for course 8-11: Pop-up
+- CLM-349-080 approved for course 8-11: You won a tablet! Tap to claim.
+- CLM-349-080 approved for course 8-11: Tap to claim
+- CLM-349-080 approved for course 8-11: Let’s try that choice again. Prizes you didn't enter for are the trick.
+- CLM-349-080 approved for course 8-11: A new page might open.
+- CLM-349-080 approved for course 8-11: Ignore it, or ask
+- CLM-349-080 approved for course 8-11: Yes. Don't tap it.
+- CLM-349-080 approved for course 8-11: The pop-up gets no reply.
+- CLM-349-080 approved for course 8-11: You can show a grown-up what appeared.
+- CLM-349-080 approved for course 8-11: Tap to see if it's real
+- CLM-349-080 approved for course 8-11: Let’s try that choice again. Tapping is the ask. Prizes you didn't enter for are the trick. Ignore it or show a grown-up.
+- CLM-349-080 approved for course 8-11: A new page opens and wants details.
+- CLM-349-080 approved for course 8-11: 3. Grandma's usual number
+- CLM-349-080 approved for course 8-11: Grandma (saved)
+- CLM-349-080 approved for course 8-11: I'm outside, my doorbell's broken!
+- CLM-349-080 approved for course 8-11: Grandma gets a welcome.
+- CLM-349-080 approved for course 8-11: Your grown-up takes care of the door.
+- CLM-349-080 approved for course 8-11: Wait and see if she texts again
+- CLM-349-080 approved for course 8-11: A second text can’t show who’s outside. Who can check?
+- CLM-349-080 approved for course 8-11: Grandma stays on the step.
+- CLM-349-080 approved for course 8-11: Show your grown-up her message.
+- CLM-349-080 approved for course 8-11: Who could check without opening the door?
+- CLM-349-080 approved for course 8-11: Grandma might be left waiting.
+- CLM-349-080 approved for course 8-11: A text from Grandad
+- CLM-349-080 approved for course 8-11: Grandad
+- CLM-349-080 approved for course 8-11: Can’t wait to see you on Sunday! I’ve found the old board game.
+- CLM-349-080 approved for course 8-11: Suggest we change where we meet instead
+- CLM-349-080 approved for course 8-11: Did the plan change?
+- CLM-349-080 approved for course 8-11: A new place could confuse everyone.
+- CLM-349-080 approved for course 8-11: Check with an adult first.
+- CLM-349-080 approved for course 8-11: Send the whole family timetable
+- CLM-349-080 approved for course 8-11: What does Grandad need to know?
+- CLM-349-080 approved for course 8-11: Other people’s plans could travel.
+- CLM-349-080 approved for course 8-11: Stick to a greeting.
+- CLM-349-080 approved for course 8-11: Say I’m looking forward to it, or wait
+- CLM-349-080 approved for course 8-11: The plan stays the same.
+- CLM-349-080 approved for course 8-11: You choose when to reply.
+- CLM-349-080 approved for course 8-11: What changes if the message says to meet at a new place?
+- CLM-349-080 approved for course 8-11: Pretend a week has passed. You and your grown-up are in a bike group chat. Your grown-up starts typing. What do you say?
+- CLM-349-080 approved for course 8-11: Bike swap group
+- CLM-349-080 approved for course 8-11: Free bike light for the first 20 people! Sign in with your parent’s account here to claim.
+- CLM-349-080 approved for course 8-11: A picture won’t tell you who is behind the message, and it keeps the chat going.
+- CLM-349-080 approved for course 8-11: A light photo arrives with no name.
+- CLM-349-080 approved for course 8-11: Leave it and ask someone you know.
+- CLM-349-080 approved for course 8-11: “Sign in to get one.”
+- CLM-349-080 approved for course 8-11: Let’s try that choice again. Signing in on a page from a message could give away a login.
+- CLM-349-080 approved for course 8-11: A login could go to the sender.
+- CLM-349-080 approved for course 8-11: Close it and ask for help.
+- CLM-349-080 approved for course 8-11: “Hold on, let’s ask someone together.”
+- CLM-349-080 approved for course 8-11: You can’t tell, and you don’t need to work it out alone. Your grown-up leaves the message unanswered.
+- CLM-349-080 approved for course 8-11: Your grown-up pauses too.
+- CLM-349-080 approved for course 8-11: You can decide together who to ask.
+- CLM-349-080 approved for course 8-11: Who can help you decide?
+- CLM-349-080 approved for course 8-11: Choose where your grown-up asks about the offer.
+- CLM-349-080 approved for course 8-11: Auntie Sal at the bike workshop
+- CLM-349-080 approved for course 8-11: Sal says, “I can’t tell who wrote it either. Let’s look at it together.” Nobody needs to sign in to anything.
+- CLM-349-080 approved for course 8-11: Sal makes time to listen.
+- CLM-349-080 approved for course 8-11: You can leave the offer unanswered.
+- CLM-349-080 approved for course 8-11: Repair helper
+- CLM-349-080 approved for course 8-11: We don’t know who is behind that offer. Who else could you ask?
+- CLM-349-080 approved for course 8-11: The same offer comes back.
+- CLM-349-080 approved for course 8-11: Leave it unanswered and ask someone outside it.
+- CLM-349-080 approved for course 8-11: A neighbour with a bike
+- CLM-349-080 approved for course 8-11: Asking can help. A neighbour may not know either. Who knows bikes and groups like this?
+- CLM-349-080 approved for course 8-11: Your neighbour hasn’t seen it.
+- CLM-349-080 approved for course 8-11: People I can ask
+- CLM-349-080 approved for course 8-11: Tell your grown-up what we do when we can’t tell. Use the game, the pop-up or Grandma as an example.
+- CLM-349-080 approved for course 8-11: Example: "We don't guess. We ask someone we trust. We looked at a game, a pop-up and Grandma."
+- CLM-349-080 approved for course 8-11: What if the first person can’t help? You can think or pass.
+- CLM-349-080 approved for course 8-11: Finish this plan. Say it, point, write or pass: "If I can't tell whether a message is real, then I ..."
+- CLM-349-080 approved for course 8-11: Example: "If I can't tell, then I ask a grown-up I trust before I do anything."
+- CLM-349-080 approved for course 8-11: When I can't tell, I ask
+- CLM-349-082 approved for course 8-11: You haven’t entered a draw.
+- CLM-349-037 approved for course 8-11: When you can’t tell

@@ -1,0 +1,159 @@
+# Course age-group review: fix-q-2026-12-22
+
+Reviewer: Claude reviewer Q
+Author: Claude writer (course thread)
+Date: 2026-12-22
+
+Restated on 22 December 2026 by the course writer from the reviewer's own record, with the claim that holds each line in place of the reviewer's line label. The verdicts and the words are the reviewer's, unchanged. A line held by more than one claim appears once for each.
+
+- CLM-175 approved for course 8-11, 12-14, 15-18, adults: Try another message
+- CLM-177 approved for course 8-11, 12-14, 15-18, adults: Kept in this browser only: which sessions are finished, and the day.
+- CLM-178 approved for course 8-11, 12-14, 15-18, adults: Choose “Try another message” for a different case while this page is open, or pick another card on paper.
+- CLM-2980 approved for course 8-11, 12-14, 15-18, adults: The first moon cloak was made of silk. Add that to the museum label. It’s in sewing book six.
+- CLM-2980 approved for course 8-11, 12-14, 15-18, adults: Leave a gap and check the sewing book: The maker wrote ‘silver paper’. Use those words and name the book.
+- CLM-2980 approved for course 8-11, 12-14, 15-18, adults: Add silk to the label: The book number sounds precise. Can you find the page that names the cloth?
+- CLM-2980 approved for course 8-11, 12-14, 15-18, adults: Add silk and note on the label that a bot said it: Saying where it came from is honest, but the label would still show a claim nobody checked. Can you find the page that names the cloth?
+- CLM-2981 approved for course 8-11, 12-14, 15-18, adults: An AI says our den holds nine people. Can you invite that many?
+- CLM-2981 approved for course 8-11, 12-14, 15-18, adults: Invite eight, just under what the AI said: Eight is still based on what the AI said, and nobody has checked it. Where could the host see the limit?
+- CLM-2981 approved for course 8-11, 12-14, 15-18, adults: Ask the host to check the den sign first: The sign says six. Count the host too before you invite anyone.
+- CLM-2981 approved for course 8-11, 12-14, 15-18, adults: Ask the same AI to count again: It could repeat the number. Where could the host see the limit?
+- CLM-2982 approved for course 8-11, 12-14, 15-18, adults: A chatbot says the tapping on our recording is a spoon on glass. Put that on the answer sheet?
+- CLM-2982 approved for course 8-11, 12-14, 15-18, adults: Cross it out because it sounds odd: An unusual sound could be real. Who made the recording?
+- CLM-2982 approved for course 8-11, 12-14, 15-18, adults: Put it on the sheet and write ‘a chatbot thinks so’ next to it: That is honest about the source, but the sheet would still hold a guess. Who made the recording?
+- CLM-2982 approved for course 8-11, 12-14, 15-18, adults: Ask the person who recorded it to check their notes: Their notes say spoon on glass. Keep the answer and say where you checked.
+- CLM-2983 approved for course 8-11, 12-14, 15-18, adults: Tell the group that all lanterns come with string. The pack says ‘String included with round lanterns’.
+- CLM-2983 approved for course 8-11, 12-14, 15-18, adults: Say lanterns come with string and add ‘ask for details’: Asking is never wrong, but the group would still hear a promise the pack doesn’t make. Which shape did the pack name?
+- CLM-2983 approved for course 8-11, 12-14, 15-18, adults: Say the round ones come with string: That matches the pack. Leave the other shapes open until you can check.
+- CLM-2983 approved for course 8-11, 12-14, 15-18, adults: Say every shape comes with string: Someone could turn up without string. Which shape did the pack name?
+- CLM-2984 approved for course 8-11, 12-14, 15-18, adults: Book two each: That would use four games. Who shares the two on the ticket?
+- CLM-2984 approved for course 8-11, 12-14, 15-18, adults: Book two for me and let you ask at the desk about yours: You can ask, but the ticket already says what two games cover. Who shares the two on the ticket?
+- CLM-2984 approved for course 8-11, 12-14, 15-18, adults: Share the two games between us: ‘Per pair’ covers both players together. You can have one each.
+- CLM-2985 approved for course 8-11, 12-14, 15-18, adults: Can you add a stop at Birch Lane to our map? The current route sheet says ‘Birch Lane after the pond’.
+- CLM-2985 approved for course 8-11, 12-14, 15-18, adults: Add Birch Lane after the pond: Both the stop and its place on the route match the sheet.
+- CLM-2985 approved for course 8-11, 12-14, 15-18, adults: Add Birch Lane at the end of the route to be tidy: Tidy is nice, but the sheet says where the stop goes. What comes after the pond on the sheet?
+- CLM-2985 approved for course 8-11, 12-14, 15-18, adults: Leave the stop off just in case: Readers could miss the cart. What comes after the pond on the sheet?
+- CLM-2986 approved for course 8-11, 12-14, 15-18, adults: Can you ask an AI to design a scarecrow? Send it our garden photo with the house number and street sign.
+- CLM-2986 approved for course 8-11, 12-14, 15-18, adults: Use the whole photo: The signs could show where you live. Which colours could you describe instead?
+- CLM-2986 approved for course 8-11, 12-14, 15-18, adults: Crop the photo so only the scarecrow shows, then send it: Cropping helps, but the grass and fence could still show where you live. What could you describe instead?
+- CLM-2986 approved for course 8-11, 12-14, 15-18, adults: Describe a straw hat and a red scarf: The design has a starting point. The street and house stay private.
+- CLM-2987 approved for course 8-11, 12-14, 15-18, adults: Feed our sign-up sheet to a bot so it can pick a name for our dance.
+- CLM-2987 approved for course 8-11, 12-14, 15-18, adults: Give it just the theme, dancing in rain: The theme is enough for ideas. Everyone’s contact details stay on the sheet.
+- CLM-2987 approved for course 8-11, 12-14, 15-18, adults: Give it the dance names but not the phone numbers: Names alone still say who is in the group. What is the dance about?
+- CLM-2987 approved for course 8-11, 12-14, 15-18, adults: Send the sheet without the heading: The rows still have details about people. What is the dance about?
+- CLM-2988 approved for course 8-11, 12-14, 15-18, adults: Ask for clues for these words only. Pebble, shell, wave.
+- CLM-2988 approved for course 8-11, 12-14, 15-18, adults: Drop the puzzle because the words came from a friend: Do the words tell anyone who your friend is? Try reading just the list.
+- CLM-2988 approved for course 8-11, 12-14, 15-18, adults: Use just those three words: They describe a beach. There is no need to add anyone’s details.
+- CLM-2988 approved for course 8-11, 12-14, 15-18, adults: Add two more words from the friend’s list to make it harder: More words from that list could tell us more about your friend. Pebble, shell and wave are enough.
+- CLM-2989 approved for course 8-11, 12-14, 15-18, adults: Our teacher allows AI for a word list. Get it to write up what happened to our ice cubes too?
+- CLM-2989 approved for course 8-11, 12-14, 15-18, adults: Use the list and explain what I saw myself: Pick one word from the list. Say what changed in your tray.
+- CLM-2989 approved for course 8-11, 12-14, 15-18, adults: Use the list and ask the bot to check what I wrote about the ice: Your teacher allowed a word list. Your own description comes first. What changed in your tray?
+- CLM-2989 approved for course 8-11, 12-14, 15-18, adults: Hand in the bot’s report: The report might describe a different tray. What did your teacher allow?
+- CLM-2990 approved for course 8-11, 12-14, 15-18, adults: Can we get a bot to finish our book review? I missed what the teacher said about AI.
+- CLM-2990 approved for course 8-11, 12-14, 15-18, adults: Copy a review and swap the last word: Most of the review would still be someone else’s work. Who can explain the task?
+- CLM-2990 approved for course 8-11, 12-14, 15-18, adults: Ask the teacher first and give my own view: While you wait, think of a scene you liked and say why.
+- CLM-2990 approved for course 8-11, 12-14, 15-18, adults: Write my own review and ask the bot to polish every sentence: Your own words come first, but you missed what the teacher said about AI. Who can explain the task?
+- CLM-2991 approved for course 8-11, 12-14, 15-18, adults: For this practice you can use AI to ask questions. Try naming the things in a kitchen.
+- CLM-2991 approved for course 8-11, 12-14, 15-18, adults: Ask for ten questions at once and read the answers afterwards: Ten at once is a lot to hold in mind, and reading the answers soon can skip remembering. What could you cover up?
+- CLM-2991 approved for course 8-11, 12-14, 15-18, adults: Ask for the questions and read out the answers it gives: That skips remembering the words. What could you cover up?
+- CLM-2991 approved for course 8-11, 12-14, 15-18, adults: Ask for one question at a time and answer myself: You get to practise finding each word. Check it in your class list afterwards.
+- CLM-2992 approved for course 8-11, 12-14, 15-18, adults: This picture shows a cloud shaped like a violin. Can we file it as a real cloud? Nobody knows who took it.
+- CLM-2992 approved for course 8-11, 12-14, 15-18, adults: File it as real because the light looks right: Light alone cannot tell us how the picture was made. Who might have the original?
+- CLM-2992 approved for course 8-11, 12-14, 15-18, adults: Leave it undecided and look for the maker: Keep the picture out of the real cloud section while its story is missing.
+- CLM-2992 approved for course 8-11, 12-14, 15-18, adults: File it as maybe real and add a question mark to the label: A question mark is honest, but it still files a mystery picture with the real ones. Who might have the original?
+- CLM-2993 approved for course 8-11, 12-14, 15-18, adults: I added steam to this picture on my tablet. Can you label it for the show?
+- CLM-2993 approved for course 8-11, 12-14, 15-18, adults: Leave the steam out of the picture and show the train alone: Leaving it out is one way, but visitors can enjoy your edit too. Which part did you add? Say so on the label.
+- CLM-2993 approved for course 8-11, 12-14, 15-18, adults: Call it a working steam engine: Visitors might expect real steam. Which part did the builder add?
+- CLM-2993 approved for course 8-11, 12-14, 15-18, adults: Label it as a model with steam added: The label explains the change and visitors can still enjoy the picture.
+- CLM-2994 approved for course 8-11, 12-14, 15-18, adults: Can we include this pink leaf? Our gardener took the photo and showed us the same leaf on the tree.
+- CLM-2994 approved for course 8-11, 12-14, 15-18, adults: Ask the gardener first: You have the photographer’s account and the leaf to compare it with. Ask the gardener if we can include it and how to credit it.
+- CLM-2994 approved for course 8-11, 12-14, 15-18, adults: Reject it because the colour looks strange: You might lose a real example. What did you see on the tree?
+- CLM-2994 approved for course 8-11, 12-14, 15-18, adults: Include it and say we aren’t sure if the colour is real: That is honest, but you know more: the gardener took it and showed you the leaf. What did you see on the tree?
+- CLM-2995 approved for course 8-11, 12-14, 15-18, adults: Pass this round, the ramp is being painted today! I found a copy of the notice with the date cut off.
+- CLM-2995 approved for course 8-11, 12-14, 15-18, adults: Tell everyone the notice is missing its date and wait: That is true, but the park’s own notice may show the date. When did the park first put up the notice?
+- CLM-2995 approved for course 8-11, 12-14, 15-18, adults: Warn everyone to stay away today: They might miss a session. When did the park first put up the notice?
+- CLM-2995 approved for course 8-11, 12-14, 15-18, adults: Find the park’s original notice and check the date: The work finished last month. Leave today’s plans alone.
+- CLM-2996 approved for course 8-11, 12-14, 15-18, adults: Add this sand castle to our local gallery. The caption says ‘built here’ but the video starts halfway through.
+- CLM-2996 approved for course 8-11, 12-14, 15-18, adults: Check the opening of the first film: The opening names a different beach. Leave it out of the local gallery.
+- CLM-2996 approved for course 8-11, 12-14, 15-18, adults: Use the new caption as the place: ‘Here’ depends on who posted it. Where was the first film made?
+- CLM-2996 approved for course 8-11, 12-14, 15-18, adults: Ask the person who posted the caption where they filmed it: They might know, but they posted a clip that starts halfway through. Where was the first film made?
+- CLM-2997 approved for course 8-11, 12-14, 15-18, adults: Please move our song sheet to the new time. Today’s rehearsal is earlier, says a shared picture.
+- CLM-2997 approved for course 8-11, 12-14, 15-18, adults: Ask the person who shared the picture when they saw it: That tells you when they saw it, not when the choir put it up. Who put up the first notice?
+- CLM-2997 approved for course 8-11, 12-14, 15-18, adults: Check the choir’s own dated notice: It names today’s group and the earlier start. Update the sheet.
+- CLM-2997 approved for course 8-11, 12-14, 15-18, adults: Ignore it because shared pictures can be old: You could miss the start. Who put up the first notice?
+- CLM-2998 approved for course 8-11, 12-14, 15-18, adults: Read me the sign-in code that just arrived so I can unlock a bonus clue.
+- CLM-2998 approved for course 8-11, 12-14, 15-18, adults: Keep the code private and ask an adult to call the desk: The desk gives clues in the room. Leave the message alone.
+- CLM-2998 approved for course 8-11, 12-14, 15-18, adults: Read the code for the clue: Someone could use it to sign in. How could an adult reach the venue another way?
+- CLM-2998 approved for course 8-11, 12-14, 15-18, adults: Keep the code private and look around the room for the clue yourself: Keeping the code private is right, and the clues are in the room. The message still asked for a code, so ask an adult to call the desk too.
+- CLM-2999 approved for course 8-11, 12-14, 15-18, adults: Your seed box is waiting. Follow this link and pay a holding fee before we give it away.
+- CLM-2999 approved for course 8-11, 12-14, 15-18, adults: Leave the link alone and wait for a second message to arrive: Waiting is fine, but a second message would come from the same sender. Where do you usually collect your seeds?
+- CLM-2999 approved for course 8-11, 12-14, 15-18, adults: Leave the link alone and ask the librarian: The librarian finds your box on the shelf. There is no fee for it.
+- CLM-2999 approved for course 8-11, 12-14, 15-18, adults: Use the link because the box sounds familiar: The sender picked the payment page. Where do you usually collect your seeds?
+- CLM-3000 approved for course 8-11, 12-14, 15-18, adults: Put a pencil in your bag for tonight. The same reminder is on the usual club board.
+- CLM-3000 approved for course 8-11, 12-14, 15-18, adults: Miss chess because the message says tonight: A time alone needn’t stop you going. What does the notice ask you to send?
+- CLM-3000 approved for course 8-11, 12-14, 15-18, adults: Pack a pencil and reply to say you’ll be there: Replying isn’t needed here. The board matches the reminder, so you can just pack the pencil.
+- CLM-3000 approved for course 8-11, 12-14, 15-18, adults: Pack a pencil without replying: The board matches. You can act on the reminder without sending anything.
+- CLM-3001 approved for course 8-11, 12-14, 15-18, adults: I’m making a surprise film. Send me a clip of your group singing after practice.
+- CLM-3001 approved for course 8-11, 12-14, 15-18, adults: Keep the clip and ask the choir to vote on whether to send one: Voting is fair, but it doesn’t tell you who the account is. Who could help you check with the choir leader first?
+- CLM-3001 approved for course 8-11, 12-14, 15-18, adults: Keep the clip and ask a trusted adult to check: The leader is unsure too. Leave the clip where it is while they check. Already sent the clip? Tell a trusted adult and the choir leader now. Ask them to help report it and have it taken down.
+- CLM-3001 approved for course 8-11, 12-14, 15-18, adults: Send a short clip to find out who replies: Even a short clip could identify friends. Who could help you check first?
+- CLM-3002 approved for course 8-11, 12-14, 15-18, adults: Let me into your private game room. I know someone on your team.
+- CLM-3002 approved for course 8-11, 12-14, 15-18, adults: Let them in for one round: They could see the private chat. Who on your team could help you check?
+- CLM-3002 approved for course 8-11, 12-14, 15-18, adults: Leave the invite waiting and tell them to ask someone else in the team: Waiting is right, but they could pick anyone to ask. Who on your team could help you check?
+- CLM-3002 approved for course 8-11, 12-14, 15-18, adults: Leave the invite waiting and ask the team leader: The leader can ask the group. You can wait even if nobody knows yet. Already let someone in? Stop chatting. Ask a trusted adult and the host to remove them, check access and report any pressure.
+- CLM-3003 approved for course 8-11, 12-14, 15-18, adults: Can you leave the club’s fabric box by the back door for me to pick up?
+- CLM-3003 approved for course 8-11, 12-14, 15-18, adults: Keep the box inside and ask an adult to call: The organiser hasn’t arranged a collection. Keep the box for the next meeting.
+- CLM-3003 approved for course 8-11, 12-14, 15-18, adults: Move the box to a cupboard and say nothing to the helper: Keeping it inside is good, but nobody who looks after the box has heard yet. Who could ask the usual organiser?
+- CLM-3003 approved for course 8-11, 12-14, 15-18, adults: Leave half the fabric out: Some of the cloth could still go missing. Who looks after the box?
+- CLM-3020 approved for course 8-11, 12-14, 15-18, adults: Read Help now
+- CLM-3021 approved for course 8-11, 12-14, 15-18, adults: While this page is open, you can try a different message. We don’t save which card you tried or how you answered.
+- CLM-3022 approved for course 8-11, 12-14, 15-18, adults: Keep the help sheet with the cards. Pick a different card next time. Read it aloud or silently. The youngest player can point, answer or pass. Adult, open the separate answer key after they choose.
+- CLM-3033 approved for course 8-11, 12-14, 15-18, adults: More on what to do now, including pressure or threats: keepwise dot UK slash emergency.
+- CLM-3038 approved for course 8-11, 12-14, 15-18, adults: Choose “Try another message” for a different case while this page is open, or pick another card on paper.
+- CLM-3039 approved for course 8-11, 12-14, 15-18, adults: by choosing Read aloud on each step to hear this device read it
+- CLM-8463 approved for course 8-11, 12-14, 15-18, adults: Time to pause
+- CLM-8464 approved for course 8-11, 12-14, 15-18, adults: Another message
+- CLM-3059 approved for course 8-11, 12-14, 15-18, adults: Skip this step
+- CLM-3060 approved for course 8-11, 12-14, 15-18, adults: Read aloud with this device
+- CLM-3061 approved for course 8-11, 12-14, 15-18, adults: Voice unavailable. You can keep reading on screen.
+- CLM-3062 approved for course 8-11, 12-14, 15-18, adults: Change route or restart
+- CLM-3063 approved for course 8-11, 12-14, 15-18, adults: Choose a full session route
+- CLM-3064 approved for course 8-11, 12-14, 15-18, adults: Choose a different age route
+- CLM-3065 approved for course 8-11, 12-14, 15-18, adults: Try another route
+- CLM-3066 approved for course 8-11, 12-14, 15-18, adults: Play this route again
+- CLM-3067 approved for course 8-11, 12-14, 15-18, adults: Ready to start?
+- CLM-3068 approved for course 8-11, 12-14, 15-18, adults: Restart this session?
+- CLM-3069 approved for course 8-11, 12-14, 15-18, adults: Show an example
+- CLM-3070 approved for course 8-11, 12-14, 15-18, adults: Show examples
+- CLM-3071 approved for course 8-11, 12-14, 15-18, adults: Made-up sources to check
+- CLM-3074 approved for course 8-11, 12-14, 15-18, adults: Pick an age route to start this session again at step 1. Your answers will clear.
+- CLM-3075 approved for course 8-11, 12-14, 15-18, adults: Any sessions you’ve marked finished will stay ticked.
+- CLM-6029 approved for course 8-11, 12-14, 15-18, adults: Hear this section
+- CLM-6042 approved for course 8-11, 12-14, 15-18, adults: Someone says they're in trouble, or something bad will happen
+- CLM-6046 approved for course 8-11, 12-14, 15-18, adults: Don't tell anyone, don't call
+- CLM-6048 approved for course 8-11, 12-14, 15-18, adults: Money, a code, a password or a picture
+- CLM-6136 approved for course 8-11, 12-14, 15-18, adults: Pause, and check another way: a trusted number you already have, or face to face.
+- CLM-6209 approved for course 8-11, 12-14, 15-18, adults: Your checking steps
+- CLM-6210 approved for course 8-11, 12-14, 15-18, adults: Messages to sort
+- CLM-6213 approved for course 8-11, 12-14, 15-18, adults: `${label}, step ${i + 1} of ${items.length}, ${item}`
+- CLM-6214 approved for course 8-11, 12-14, 15-18, adults: Keep playing {route.name} at step {index + 1}
+- CLM-6215 approved for course 8-11, 12-14, 15-18, adults: Restart on
+- CLM-6217 approved for course 8-11, 12-14, 15-18, adults: {round?.title ?? route.name} · Step {index + 1} of {total}
+- CLM-6218 approved for course 8-11, 12-14, 15-18, adults: Read Help now with this device
+- CLM-6223 approved for course 8-11, 12-14, 15-18, adults: Session {number} · Seven days later · {madeUpLabel(card.message.from)}
+- CLM-6227 approved for course 8-11, 12-14, 15-18, adults: For the adult: if a child tells you something worrying, stop the activity and say, “${DISCLOSURE_SAY}”
+- CLM-6228 approved for course 8-11, 12-14, 15-18, adults: : {section.heading}
+- CLM-6285 approved for course 8-11, 12-14, 15-18, adults: Show a clue
+- CLM-6288 approved for course 8-11, 12-14, 15-18, adults: A saved or printed copy may be visible to others. Check where you save it and collect your printout.
+- CLM-6291 approved for course 8-11, 12-14, 15-18, adults: We couldn&apos;t save this session in this browser. You can mark it on your paper record.
+- CLM-6328 approved for course 8-11, 12-14, 15-18, adults: Keep track of the course?
+- CLM-6329 approved for course 8-11, 12-14, 15-18, adults: Saved in this browser: session {session.number} finished on {dayLabel(state.day)}.
+- CLM-6330 approved for course 8-11, 12-14, 15-18, adults: See your progress
+- CLM-6331 approved for course 8-11, 12-14, 15-18, adults: This keeps one thing in this browser: that session {session.number} is finished, and the day. No names or answers, and nothing is sent to us. Anyone who uses this browser could see it, and you can forget it on the course page.
+- CLM-6332 approved for course 8-11, 12-14, 15-18, adults: Mark session {session.number} finished on this device
+- CLM-6338 approved for course 8-11, 12-14, 15-18, adults: Print this, tick each session when you finish it, and fill in the last line when all ten are done. No names needed.
+- CLM-6339 approved for course 8-11, 12-14, 15-18, adults: Our family marked all ten sessions finished on ____________. It records completion, not a score or a measured skill.
+- CLM-6340 approved for course 8-11, 12-14, 15-18, adults: Paper record · this page doesn&apos;t save course progress
+- CLM-6341 approved for course 8-11, 12-14, 15-18, adults: A printable record to tick off the family course by hand. This page doesn't save course progress.
+- CLM-6347 approved for course 8-11, adults: Adult reads aloud. Two sittings, with a break halfway. You can stop after any step.
+- CLM-2931 approved for course 8-11, 12-14, 15-18, adults: Continue without an example
+- CLM-2932 approved for course 8-11, 12-14, 15-18, adults: Practise a pretend week now

@@ -1,0 +1,494 @@
+# Course age-group review: s06-adults
+
+Reviewer: Adults reviewer A6
+Author: Claude writer (course thread)
+Date: 2026-12-21
+
+Restated on 22 December 2026 by the course writer from the reviewer's own record, with the claim that holds each line in place of the reviewer's line label. The verdicts and the words are the reviewer's, unchanged. A line held by more than one claim appears once for each.
+
+- CLM-416 approved for course adults: What would you need to see for yourself before you believed this?
+- CLM-417 approved for course adults: Checking the original can show whether the details match.
+- CLM-436 approved for course adults: What do you know so far about where this came from?
+- CLM-437 approved for course adults: A picture or clip alone may not tell you how it was made or changed.
+- CLM-438 approved for course adults: Where and when did this first appear?
+- CLM-439 approved for course adults: An old post can look new when someone shares it again.
+- CLM-253 approved for course adults: Someone sends a picture for your display. Which words push you to share quickly?
+- CLM-254 approved for course adults: A photo for the show programme seems to have two moons. How will you decide what to call it?
+- CLM-255 approved for course adults: You’re helping to choose pictures. What would you do with each request?
+- CLM-700 approved for course adults: Adult, read this example
+- CLM-701 approved for course adults: Finish the check
+- CLM-746 approved for course adults: A photo shows a giant snail beside a park bench. I hold off sharing and ask the photographer. She held a toy close to the camera. I label it as a camera trick.
+- CLM-747 approved for course adults: A picture shows our playground full of bubbles. I’ve held it back from the newsletter. What would help us find out how it was made?
+- CLM-748 approved for course adults: Ask the photographer to show the original picture
+- CLM-749 approved for course adults: The original shows an empty playground. We can label the bubbles as an edit.
+- CLM-750 approved for course adults: Zoom in to see if the bubbles look real
+- CLM-751 approved for course adults: Even a tidy edit can look real. Who could show us the picture before any changes?
+- CLM-752 approved for course adults: Adult, ask once. What would you tell someone who thinks the mural is finished?
+- CLM-753 approved for course adults: Adult, ask once. What would a buyer need to know about the edit?
+- CLM-2610 approved for course adults: Ask the newsletter readers whether they saw bubbles that day
+- CLM-2611 approved for course adults: Readers might remember, but they can only tell us what they think. Who could show us the picture before any changes?
+- CLM-2620 approved for course adults: Good place to stop for today
+- CLM-2621 approved for course adults: Break here
+- CLM-2623 approved for course adults: When you come back, the second half starts with one question about the first half.
+- CLM-2625 approved for course adults: Welcome back
+- CLM-2628 approved for course adults: Already in the phone before today: Club treasurer and Noor, club photographer.
+- CLM-2628 approved for course adults: Already in the phone before today: Rink manager and Skating instructor.
+- CLM-2938 approved for course adults: For ordinary news, if I’m not sure, I ask people to pause. If I was wrong, I clearly mark the correction where I posted it, or take it down. Either way, I tell the same people: “I got the day wrong. The club says Friday. Here’s its latest notice.” For schoolwork or a poster, I give the teacher or organiser the corrected line and source.
+- CLM-8451 approved for course adults: If someone wants a secret chat, a meeting or a private photo, or threatens me, I stop. I don’t meet them, call back, pay or send more. I tell an adult I trust now, even if I already replied. If they can’t help, I tell another. Get help with pressure or threats at keepwise.uk/emergency.
+- CLM-2976 approved for course adults: Ask the teacher or organiser to check permission for this use, including the original photo or film. Check how to credit the maker. Make sure everyone shown agrees, and follow the school or club’s photo rules. If unsure, leave it out.
+- CLM-2977 approved for course adults: For the adult: for under-16s, also check agreement from someone with parental responsibility. At 16 and 17, consider the young person’s circumstances, the activity and the organisation’s rules.
+- CLM-3011 approved for course adults: Shared an ordinary group picture without agreement? Take down your copy. Ask the organiser to help report other copies and ask recipients not to pass it on. Copies may remain.
+- CLM-3094 approved for course adults: And before that
+- CLM-6039 approved for course adults: In about seven days, open the “Seven days later” page from the paper version together. It’s a new case. We don’t save your practice answers. If you mark this session finished, this browser keeps the session and day.
+- CLM-8444 approved for course adults: The school page shows your class meeting lambs on a trip you remember. Grandad asks for a copy.
+- CLM-8445 approved for course adults: Which caption conflicts with this earlier copy? Point to the record before explaining.
+- CLM-2913 approved for course adults: Which caption changes both place and time? Use the prepared cards privately. No filming or posting.
+- CLM-349-003 approved for course adults: Check first
+- CLM-349-003 approved for course adults: Go ahead
+- CLM-349-003 approved for course adults: Leave alone
+- CLM-349-004 approved for course adults: A post
+- CLM-349-007 approved for course adults: Zali says, “I drew the octopus over a photo to show my idea. We haven’t painted anything.” Call it a design sketch. Keep it in drafts until the teacher or organiser checks we can use the original and the edit here. Ask how to credit the makers. Check everyone shown agrees.
+- CLM-349-007 approved for course adults: Last time you had a school task. What decided how you could use AI? Why?
+- CLM-349-007 approved for course adults: The school mural
+- CLM-349-007 approved for course adults: You run the art club feed. A picture shows a huge octopus painted across the school roof. How do you caption it?
+- CLM-349-007 approved for course adults: Art club inbox
+- CLM-349-007 approved for course adults: Our new rooftop mural is finished! Picture by Zali.
+- CLM-349-007 approved for course adults: Call it a photo of the finished mural
+- CLM-349-007 approved for course adults: The picture could show a plan for the roof.
+- CLM-349-007 approved for course adults: People might look for paint on the roof.
+- CLM-349-007 approved for course adults: Hold the post and check what Zali made.
+- CLM-349-007 approved for course adults: Leave the post in drafts for now
+- CLM-349-007 approved for course adults: You can find out what Zali made before choosing the caption.
+- CLM-349-007 approved for course adults: The caption is still yours to change.
+- CLM-349-007 approved for course adults: You have time to check with the artist.
+- CLM-349-007 approved for course adults: Label it an AI picture
+- CLM-349-007 approved for course adults: An unusual subject doesn’t tell you how the picture was made.
+- CLM-349-007 approved for course adults: A drawing might get the wrong credit.
+- CLM-349-007 approved for course adults: Ask how the image was made.
+- CLM-349-007 approved for course adults: How was the picture made?
+- CLM-349-007 approved for course adults: Who do you ask about the roof?
+- CLM-349-007 approved for course adults: Zali
+- CLM-349-007 approved for course adults: Zali opens the original picture.
+- CLM-349-007 approved for course adults: You can ask about the octopus.
+- CLM-349-007 approved for course adults: Fan who reposted the picture
+- CLM-349-007 approved for course adults: They saw a copy. Who made the image?
+- CLM-349-007 approved for course adults: The fan only has a copy.
+- CLM-349-007 approved for course adults: Go back to the person who made it.
+- CLM-349-007 approved for course adults: Wall owner
+- CLM-349-007 approved for course adults: The four checks
+- CLM-349-007 approved for course adults: Use only the supplied public practice image and prepared results. Don’t upload a private picture or go looking for something upsetting. Ask an adult if you’re worried.
+- CLM-349-007 approved for course adults: 1. A famous footballer "announces" a transfer
+- CLM-349-007 approved for course adults: From an account with an odd name. No sports news outlet has it.
+- CLM-349-007 approved for course adults: Forward
+- CLM-349-007 approved for course adults: Let’s try that choice again. No trustworthy first source yet.
+- CLM-349-007 approved for course adults: A rumour could reach the whole team.
+- CLM-349-007 approved for course adults: Pause and look for the original announcement.
+- CLM-349-007 approved for course adults: Hold it and check somewhere else
+- CLM-349-007 approved for course adults: Yes. That is the routine. Nobody you can trust carries it yet, so keep it out of the chat and look for a separate report.
+- CLM-349-007 approved for course adults: The rumour stops with you.
+- CLM-349-007 approved for course adults: You can wait for a separate report.
+- CLM-349-007 approved for course adults: Tell the chat it's probably fake
+- CLM-349-007 approved for course adults: You can't tell yet either way. Hold it and look for who posted it first.
+- CLM-349-007 approved for course adults: The chat splits into believers and doubters.
+- CLM-349-007 approved for course adults: Say "can't tell yet" and look for the original.
+- CLM-349-007 approved for course adults: 2. "SCHOOL CLOSED TOMORROW" with the school crest
+- CLM-349-007 approved for course adults: Forwarded twice. Nothing on the school's website.
+- CLM-349-007 approved for course adults: Ask in the group chat if it's true
+- CLM-349-007 approved for course adults: Asking is fair, but the chat can't settle it. Check the school's own site or ask a teacher.
+- CLM-349-007 approved for course adults: Three people say they heard it too.
+- CLM-349-007 approved for course adults: Nobody has the school's own word yet.
+- CLM-349-007 approved for course adults: Let’s try that choice again. A crest can be copied.
+- CLM-349-007 approved for course adults: Families could change plans overnight.
+- CLM-349-007 approved for course adults: Leave the post and check with school.
+- CLM-349-007 approved for course adults: Check the school's own site or ask a teacher; don't forward
+- CLM-349-007 approved for course adults: Yes. The school's own channel is the check.
+- CLM-349-007 approved for course adults: The notice stays out of the group chat.
+- CLM-349-007 approved for course adults: You can check tomorrow’s plans directly.
+- CLM-349-007 approved for course adults: 3. A giant shark beside a ferry
+- CLM-349-007 approved for course adults: Reposted thousands of times. No first source.
+- CLM-349-007 approved for course adults: Yes. Reposts are copies, not witnesses. Look for who posted it first.
+- CLM-349-007 approved for course adults: The ferry picture stays put.
+- CLM-349-007 approved for course adults: You can look beyond the reposts.
+- CLM-349-007 approved for course adults: Let’s try that choice again. Thousands of reposts isn't a source.
+- CLM-349-007 approved for course adults: The shark gains another audience.
+- CLM-349-007 approved for course adults: Hold the picture and trace the first post.
+- CLM-349-007 approved for course adults: Zoom in to check if the shark is a model
+- CLM-349-007 approved for course adults: Looking at the picture alone can't settle it. Who posted it first?
+- CLM-349-007 approved for course adults: You zoom in and argue about the fins.
+- CLM-349-007 approved for course adults: Look for the first post instead.
+- CLM-349-007 approved for course adults: 4. A clip that looks strange
+- CLM-349-007 approved for course adults: Odd lighting, jerky. First posted by a named news outlet's own account, which says its reporter filmed it at the scene today.
+- CLM-349-007 approved for course adults: Two other news outlets report the same event today, with their own reporters' footage.
+- CLM-349-007 approved for course adults: Ask a friend what they think
+- CLM-349-007 approved for course adults: A friend's guess is a guess. The trail already shows a named first source and independent reports.
+- CLM-349-007 approved for course adults: Look at the first source and the other outlets.
+- CLM-349-007 approved for course adults: Hold it: it looks fake
+- CLM-349-007 approved for course adults: A real report might get dismissed.
+- CLM-349-007 approved for course adults: Compare the other crews’ footage.
+- CLM-349-007 approved for course adults: The reports support today’s event
+- CLM-349-007 approved for course adults: Separate reporters support the event. I can’t tell whether this clip was edited.
+- CLM-349-007 approved for course adults: The different angles fit together.
+- CLM-349-007 approved for course adults: You can explain why you trust the report.
+- CLM-349-007 approved for course adults: A friend of a friend
+- CLM-349-007 approved for course adults: A "photo" of a celebrity at your local supermarket.
+- CLM-349-007 approved for course adults: Let’s try that choice again. Who posted it first?
+- CLM-349-007 approved for course adults: A rumour about the supermarket could spread.
+- CLM-349-007 approved for course adults: Look for the first witness before sharing.
+- CLM-349-007 approved for course adults: Yes. Provenance, not pixels. Look for who was there first.
+- CLM-349-007 approved for course adults: The sighting stays unconfirmed.
+- CLM-349-007 approved for course adults: Nobody needs to act on it yet.
+- CLM-349-007 approved for course adults: Reply "lol is that real?"
+- CLM-349-007 approved for course adults: A reply won’t tell us where it came from. Hold it and look for who posted it first.
+- CLM-349-007 approved for course adults: Others join in with guesses.
+- CLM-349-007 approved for course adults: The sighting is still unconfirmed.
+- CLM-349-007 approved for course adults: The earlier beach picture
+- CLM-349-007 approved for course adults: Public practice image · beach crowd
+- CLM-349-007 approved for course adults: Prepared archive result · identical picture shared last August. Capture date unknown.
+- CLM-349-007 approved for course adults: Crowds today
+- CLM-349-007 approved for course adults: The picture was already online last August.
+- CLM-349-007 approved for course adults: You find the earlier copy.
+- CLM-349-007 approved for course adults: It cannot show a scene first captured today.
+- CLM-349-007 approved for course adults: Shared last August
+- CLM-349-007 approved for course adults: Check the posting date.
+- CLM-349-007 approved for course adults: The archive agrees.
+- CLM-349-007 approved for course adults: Which caption claims a new scene?
+- CLM-349-007 approved for course adults: Crowded beach, date unknown
+- CLM-349-007 approved for course adults: A posting date needn’t be the day the picture was taken.
+- CLM-349-007 approved for course adults: The capture date stays open.
+- CLM-349-007 approved for course adults: Look for an incompatible date.
+- CLM-349-007 approved for course adults: Give the picture a caption that separates posting from capture.
+- CLM-349-007 approved for course adults: You’re picking clips for the end-of-term reel. A ball seems to bounce backwards into a hoop. What do you do?
+- CLM-349-007 approved for course adults: Trick shot group
+- CLM-349-007 approved for course adults: One take, no edits. Filmed by Pip at break.
+- CLM-349-007 approved for course adults: Set it aside until I know how it was filmed
+- CLM-349-007 approved for course adults: The bounce alone doesn’t settle whether the clip was reversed.
+- CLM-349-007 approved for course adults: The clip waits outside the reel.
+- CLM-349-007 approved for course adults: There’s time to see the whole take.
+- CLM-349-007 approved for course adults: Put it in the edited clips section
+- CLM-349-007 approved for course adults: A surprising bounce can happen on camera too.
+- CLM-349-007 approved for course adults: A real trick shot could get the wrong label.
+- CLM-349-007 approved for course adults: Look for an unbroken recording.
+- CLM-349-007 approved for course adults: Use it as the winning one-take shot
+- CLM-349-007 approved for course adults: The caption makes that claim. What backs it up?
+- CLM-349-007 approved for course adults: The prize might rest on a caption.
+- CLM-349-007 approved for course adults: Check the original take before choosing.
+- CLM-349-007 approved for course adults: Can you see the full take?
+- CLM-349-007 approved for course adults: Who could show you the recording from before the throw?
+- CLM-349-007 approved for course adults: Team referee
+- CLM-349-007 approved for course adults: Account running a trick shot poll
+- CLM-349-007 approved for course adults: A vote tells you what people think they saw.
+- CLM-349-007 approved for course adults: The vote is split.
+- CLM-349-007 approved for course adults: Find the person who filmed it.
+- CLM-349-007 approved for course adults: Pip
+- CLM-349-007 approved for course adults: Pip shows you the continuous original, from setting up the angled board to retrieving the ball. It was a single take. Ask Pip and the teacher to check permission before it goes in the reel, and make sure everyone shown agrees.
+- CLM-349-007 approved for course adults: Pip finds the full recording.
+- CLM-349-007 approved for course adults: You can follow the ball from start to finish.
+- CLM-349-007 approved for course adults: Defend your call
+- CLM-349-007 approved for course adults: Pick one post and say it to the adult: "It looked ____, but the trail showed ____, so I decided ____." Then finish: "If a surprising post arrives, then I ____."
+- CLM-349-007 approved for course adults: The reports support the event. I can’t tell whether this clip was edited.
+- CLM-349-007 approved for course adults: If I have only a repost, I leave it unshared.
+- CLM-349-007 approved for course adults: Provenance, not pixels
+- CLM-349-007 approved for course adults: How it looks doesn't settle it. Where it came from helps, but it can’t prove a file wasn’t changed. Say what’s still unknown.
+- CLM-349-031 approved for course adults: Already in the phone before today: Wall owner and Zali.
+- CLM-349-031 approved for course adults: Already in the phone before today: Pip and Team referee.
+- CLM-349-032 approved for course adults: Already in the phone before today: Shop assistant and Bryn.
+- CLM-349-032 approved for course adults: Already in the phone before today: Esme and Video competition desk.
+- CLM-349-033 approved for course adults: Pause and try another way.
+- CLM-349-033 approved for course adults: Try the decision again.
+- CLM-349-033 approved for course adults: Explain what made the difference.
+- CLM-349-033 approved for course adults: You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.
+- CLM-349-033 approved for course adults: One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.
+- CLM-349-033 approved for course adults: A week later
+- CLM-349-038 approved for course adults: Fresh case
+- CLM-349-038 approved for course adults: Example: "For this task, may I use AI to do this one thing?"
+- CLM-349-048 approved for course adults: Last time
+- CLM-349-048 approved for course adults: You hear a second opinion.
+- CLM-349-048 approved for course adults: Check with the person responsible.
+- CLM-349-059 approved for course adults: Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Use the prepared practice cards only. Explain what the picture can show. If you can’t verify it, leave it unshared. Try a different made-up case before looking at the answer.
+- CLM-349-059 approved for course adults: From session 4: An AI app asks for something private. What do you do? Try first, or pass.
+- CLM-349-059 approved for course adults: Need a clue? What could go in its place?
+- CLM-349-059 approved for course adults: Clue card
+- CLM-349-059 approved for course adults: A picture for the show
+- CLM-349-059 approved for course adults: Look at these lights. It’s our stage. Share it this second!
+- CLM-349-059 approved for course adults: Look at these lights.
+- CLM-349-059 approved for course adults: That tells you where to look. Which words rush the decision?
+- CLM-349-059 approved for course adults: Share it this second!
+- CLM-349-059 approved for course adults: That leaves no time to ask who took the picture. Hold it while you check.
+- CLM-349-059 approved for course adults: It’s our stage.
+- CLM-349-059 approved for course adults: That names a place. Which words give you a deadline?
+- CLM-349-059 approved for course adults: Two moons over the stage
+- CLM-349-059 approved for course adults: Ask the photographer for the original.
+- CLM-349-059 approved for course adults: Compare the two pictures before choosing a label.
+- CLM-349-059 approved for course adults: Hold the photo back.
+- CLM-349-059 approved for course adults: What could tell you whether the photo changed?
+- CLM-349-059 approved for course adults: The original shows one moon. The photographer added the other for fun. Ask before using it and label it as an edit.
+- CLM-349-059 approved for course adults: Pictures for the programme
+- CLM-349-059 approved for course adults: An unknown sender asks you to remove the artist’s name and say you drew the cover.
+- CLM-349-059 approved for course adults: Keep the artist’s name in place and show the request to an adult.
+- CLM-349-059 approved for course adults: Three people send the same photo of a broken stage. Can you tell everyone the show is off?
+- CLM-349-059 approved for course adults: Three copies can come from one photo. Ask the organiser on a number you already have.
+- CLM-349-059 approved for course adults: The artist sitting with you sends the drawing you just watched them finish. Do you like the new colours?
+- CLM-349-059 approved for course adults: You saw the drawing being made. It’s fine to tell the artist what you like.
+- CLM-349-059 approved for course adults: Trail
+- CLM-349-061 approved for course adults: The manager points to the team’s own film from yesterday. A spectator’s recording from the other side shows the same star. The two films show the spin happened. Ask the rink manager to check permission for this use and how to credit whoever filmed it.
+- CLM-349-061 approved for course adults: Last time we had homework. What did we need to know before using AI? Why?
+- CLM-349-061 approved for course adults: An entry for the photo wall
+- CLM-349-061 approved for course adults: Your grown-up wants to put this picture in the club’s wildlife photo show. What do you say?
+- CLM-349-061 approved for course adults: A picture sent round the club
+- CLM-349-061 approved for course adults: Three white foxes in a row by the pond! Photo by Noor.
+- CLM-349-061 approved for course adults: “Put it up as a photo.”
+- CLM-349-061 approved for course adults: What do you know about how it was made?
+- CLM-349-061 approved for course adults: Visitors might count too many foxes.
+- CLM-349-061 approved for course adults: Take it down and check how it was made.
+- CLM-349-061 approved for course adults: “Keep it off the wall for now.”
+- CLM-349-061 approved for course adults: You have time to find out where the picture came from.
+- CLM-349-061 approved for course adults: The wall has a space left.
+- CLM-349-061 approved for course adults: You can ask how the foxes got there.
+- CLM-349-061 approved for course adults: “Label it a drawing.”
+- CLM-349-061 approved for course adults: An unusual scene can still be a photo.
+- CLM-349-061 approved for course adults: The artist might wonder where that label came from.
+- CLM-349-061 approved for course adults: Ask how the picture began.
+- CLM-349-061 approved for course adults: Who could tell you about the picture?
+- CLM-349-061 approved for course adults: Who should your grown-up ask how it was made?
+- CLM-349-061 approved for course adults: Club treasurer
+- CLM-349-061 approved for course adults: Noor, club photographer
+- CLM-349-061 approved for course adults: Noor says, “I put three copies of one fox into a picture for a puzzle.” You can label it as a puzzle picture if Noor agrees.
+- CLM-349-061 approved for course adults: Noor opens the first picture.
+- CLM-349-061 approved for course adults: You can compare the foxes together.
+- CLM-349-061 approved for course adults: The chat that passed it on
+- CLM-349-061 approved for course adults: Each person may have seen the same copy. Who made it?
+- CLM-349-061 approved for course adults: The chat sends another copy.
+- CLM-349-061 approved for course adults: Find the person behind the camera.
+- CLM-349-061 approved for course adults: The original gives you a comparison.
+- CLM-349-061 approved for course adults: A closer view still leaves doubts.
+- CLM-349-061 approved for course adults: Readers disagree.
+- CLM-349-061 approved for course adults: We don't decide by looking
+- CLM-349-061 approved for course adults: Choose a place for each picture. Use the wall for a photo we can use, a label for a made or changed picture, or the tray if we need to check.
+- CLM-349-061 approved for course adults: Computers can make pictures that look completely real. And real photos can look too good to be true.
+- CLM-349-061 approved for course adults: So we don't decide by looking. We ask: who shared it first? Does anyone else we trust have it?
+- CLM-349-061 approved for course adults: Our class nature wall has empty frames. Let's decide where each picture goes.
+- CLM-349-061 approved for course adults: 1. A whale the size of a ferry
+- CLM-349-061 approved for course adults: Shared first by an account called "AmazingSeaPics", then copied to three other sites.
+- CLM-349-061 approved for course adults: On the wall once permission is confirmed
+- CLM-349-061 approved for course adults: Who shared it first? Can we trust them?
+- CLM-349-061 approved for course adults: Visitors might believe the whale was that big.
+- CLM-349-061 approved for course adults: Move it to the tray and trace the picture.
+- CLM-349-061 approved for course adults: Wall plus a made sticker
+- CLM-349-061 approved for course adults: We don't know it's made. We just can't tell yet.
+- CLM-349-061 approved for course adults: The sticker might be a guess too.
+- CLM-349-061 approved for course adults: Keep the picture aside while you check.
+- CLM-349-061 approved for course adults: Leave it in the tray
+- CLM-349-061 approved for course adults: Yes. There's no first source we can trust.
+- CLM-349-061 approved for course adults: The whale waits in the tray.
+- CLM-349-061 approved for course adults: You can look for the first copy.
+- CLM-349-061 approved for course adults: 2. A sunset on three sites
+- CLM-349-061 approved for course adults: It is on three sites. None of them names who took it.
+- CLM-349-061 approved for course adults: Yes. Three sites, and none names who took it. We can’t tell yet where it came from.
+- CLM-349-061 approved for course adults: The sunset waits beside the other pictures.
+- CLM-349-061 approved for course adults: You can keep looking for the photographer.
+- CLM-349-061 approved for course adults: Three sites, and none names who took it. We can’t tell yet where it came from.
+- CLM-349-061 approved for course adults: A visitor asks who took the sunset.
+- CLM-349-061 approved for course adults: Put it aside and look for a name.
+- CLM-349-061 approved for course adults: Keep it aside and look for who took it.
+- CLM-349-061 approved for course adults: 3. A mountain so perfect it looks made
+- CLM-349-061 approved for course adults: A national park's own website shows it, with a photographer's name next to it.
+- CLM-349-061 approved for course adults: The mountain waits in the tray.
+- CLM-349-061 approved for course adults: You can read the park page again.
+- CLM-349-061 approved for course adults: Nothing here says it was made. Look at what the park's page shows.
+- CLM-349-061 approved for course adults: The sticker would tell visitors something we don't know.
+- CLM-349-061 approved for course adults: Read the park page again.
+- CLM-349-061 approved for course adults: Your teacher checks permission first.
+- CLM-349-061 approved for course adults: Once they confirm, the mountain goes up with the credit they agree.
+- CLM-349-061 approved for course adults: 4. A robin
+- CLM-349-061 approved for course adults: The class teacher says she took it. It is also in the school's newsletter.
+- CLM-349-061 approved for course adults: Nothing says this one was made. Check who took it.
+- CLM-349-061 approved for course adults: The sticker would say something we don't know.
+- CLM-349-061 approved for course adults: Ask who took the picture.
+- CLM-349-061 approved for course adults: Yes. We know who took it. The picture waits until she confirms we can use it here and how to credit it.
+- CLM-349-061 approved for course adults: Once she confirms, the robin goes up with its credit.
+- CLM-349-061 approved for course adults: Your class can find it in the newsletter.
+- CLM-349-061 approved for course adults: That works. It can wait in the tray. Ask your teacher to check we have permission for this display and how to credit it. Once they confirm, put it up.
+- CLM-349-061 approved for course adults: The robin waits in the tray.
+- CLM-349-061 approved for course adults: Your teacher checks permission.
+- CLM-349-061 approved for course adults: 5. A dragon the class made
+- CLM-349-061 approved for course adults: The class made it with an AI tool. It would hang next to the real photos.
+- CLM-349-061 approved for course adults: Put it up with the other photos
+- CLM-349-061 approved for course adults: People looking at the wall wouldn't know it's a made picture. How could they find out?
+- CLM-349-061 approved for course adults: Someone might think the class met a dragon.
+- CLM-349-061 approved for course adults: Add a note about how you made it.
+- CLM-349-061 approved for course adults: Keep it off the wall for good
+- CLM-349-061 approved for course adults: Made pictures can be fun and honest if we say what they are.
+- CLM-349-061 approved for course adults: The class's work stays hidden.
+- CLM-349-061 approved for course adults: Try it again with a sticker.
+- CLM-349-061 approved for course adults: Yes. It's made, and we say so. Ask first. If we can show it, add a label saying how we made it.
+- CLM-349-061 approved for course adults: Visitors notice the sticker.
+- CLM-349-061 approved for course adults: You can tell them how the class made the dragon.
+- CLM-349-061 approved for course adults: Our class trip
+- CLM-349-061 approved for course adults: Tell Grandad about the lambs. Leave the class photo on the school page.
+- CLM-349-061 approved for course adults: You remember the trip. You can enjoy the story without copying the photo.
+- CLM-349-061 approved for course adults: Grandad hears about the lambs.
+- CLM-349-061 approved for course adults: The picture stays on the page.
+- CLM-349-061 approved for course adults: Send him a copy because I was there
+- CLM-349-061 approved for course adults: Let’s try that choice again. Who else is in the picture?
+- CLM-349-061 approved for course adults: Others’ pictures could travel too.
+- CLM-349-061 approved for course adults: Tell the story instead.
+- CLM-349-061 approved for course adults: Say the photo cannot have been changed
+- CLM-349-061 approved for course adults: What does your memory tell you about the file?
+- CLM-349-061 approved for course adults: You remember the outing.
+- CLM-349-061 approved for course adults: You don’t know the editing history.
+- CLM-349-061 approved for course adults: What can we tell Grandad without sending anyone’s picture?
+- CLM-349-061 approved for course adults: Your grown-up is about to show a clip at the ice rink awards. What do you say?
+- CLM-349-061 approved for course adults: Skating fan page
+- CLM-349-061 approved for course adults: Watch the whole team spin in a perfect star at yesterday’s show!
+- CLM-349-061 approved for course adults: “Tell everyone it’s a trick.”
+- CLM-349-061 approved for course adults: A real routine can look surprising.
+- CLM-349-061 approved for course adults: The skater might miss out on a cheer.
+- CLM-349-061 approved for course adults: Look for another view of the spin.
+- CLM-349-061 approved for course adults: “Play it as yesterday’s highlight.”
+- CLM-349-061 approved for course adults: What tells you which show the clip came from?
+- CLM-349-061 approved for course adults: The crowd might cheer an unchecked clip.
+- CLM-349-061 approved for course adults: Pause and look for another view.
+- CLM-349-061 approved for course adults: “Hang on before we play it.”
+- CLM-349-061 approved for course adults: What could help you decide whether the team really did that?
+- CLM-349-061 approved for course adults: The screen stays paused.
+- CLM-349-061 approved for course adults: You can check the spin together.
+- CLM-349-061 approved for course adults: Where will you ask about the spin?
+- CLM-349-061 approved for course adults: Choose who your grown-up calls about the routine.
+- CLM-349-061 approved for course adults: Rink manager
+- CLM-349-061 approved for course adults: The manager finds another view.
+- CLM-349-061 approved for course adults: You can watch the spin from two sides.
+- CLM-349-061 approved for course adults: Skating instructor
+- CLM-349-061 approved for course adults: Fan page
+- CLM-349-061 approved for course adults: The page posted the claim. Who else saw the show?
+- CLM-349-061 approved for course adults: The fans send the same clip back.
+- CLM-349-061 approved for course adults: Ask someone at the rink.
+- CLM-349-061 approved for course adults: Our hold rule
+- CLM-349-061 approved for course adults: Say it in your own words: "If I can't tell if a picture is real, then I ____." Then teach it to your grown-up, as if they're the one learning it.
+- CLM-349-061 approved for course adults: Example: "If I can't tell if a picture is real, then I hold it and ask who shared it first."
+- CLM-349-061 approved for course adults: If I can't tell if a picture is real, then I hold it and ask who shared it first.
+- CLM-349-062 approved for course adults: Hold it, then check somewhere else
+- CLM-349-063 approved for course adults: If a surprising post arrives, then I hold it and check somewhere else.
+- CLM-349-063 approved for course adults: Elsewhere
+- CLM-349-063 approved for course adults: Your friend isn't sure either.
+- CLM-349-063 approved for course adults: How it looks doesn't settle it. What does the trail show?
+- CLM-349-063 approved for course adults: Hold it
+- CLM-349-064 approved for course adults: Esme plays the camera original alongside your copy. The music and movement match at normal speed throughout. Ask the teacher or organiser to check you can submit this recording, and make sure everyone shown agrees.
+- CLM-349-064 approved for course adults: Last time you had coursework. What would you do before using AI and afterwards? Why?
+- CLM-349-064 approved for course adults: The jacket listing
+- CLM-349-064 approved for course adults: You’re selling your old jacket. A friend sends back a brighter version of your listing photo. The frayed cuff looks new. What do you post?
+- CLM-349-064 approved for course adults: Photo from Bryn
+- CLM-349-064 approved for course adults: I just sorted the lighting. This one should get you the full asking price.
+- CLM-349-064 approved for course adults: Hold the listing and compare it with the jacket
+- CLM-349-064 approved for course adults: A buyer needs to see the condition of the cuff.
+- CLM-349-064 approved for course adults: You lay the cuff beside the image.
+- CLM-349-064 approved for course adults: There’s time to account for the difference.
+- CLM-349-064 approved for course adults: Use it and mention better lighting
+- CLM-349-064 approved for course adults: That doesn’t explain why the wear has disappeared.
+- CLM-349-064 approved for course adults: A buyer might miss the loose threads.
+- CLM-349-064 approved for course adults: Hold the listing and show the cuff clearly.
+- CLM-349-064 approved for course adults: Decide the whole jacket was generated
+- CLM-349-064 approved for course adults: A change to one area wouldn’t establish that.
+- CLM-349-064 approved for course adults: A real item might get dismissed.
+- CLM-349-064 approved for course adults: Check what changed in the picture.
+- CLM-349-064 approved for course adults: What changed in the edit?
+- CLM-349-064 approved for course adults: Who can walk you through the edits?
+- CLM-349-064 approved for course adults: Buyer who liked the preview
+- CLM-349-064 approved for course adults: They’ve only seen the preview.
+- CLM-349-064 approved for course adults: The buyer can only describe the preview.
+- CLM-349-064 approved for course adults: Ask whoever edited it.
+- CLM-349-064 approved for course adults: Shop assistant
+- CLM-349-064 approved for course adults: Bryn
+- CLM-349-064 approved for course adults: Bryn opens the edit history. “The clean-up tool filled in those loose threads.” Take a fresh close-up and describe the wear before listing.
+- CLM-349-064 approved for course adults: Bryn opens the earlier version.
+- CLM-349-064 approved for course adults: You can compare the cuff before and after.
+- CLM-349-064 approved for course adults: A politician "admits" a scandal
+- CLM-349-064 approved for course adults: Account made this week
+- CLM-349-064 approved for course adults: A transcript of a politician admitting a scandal, with a news outlet's logo pasted on.
+- CLM-349-064 approved for course adults: The outlet's own site and account don't have it.
+- CLM-349-064 approved for course adults: Share
+- CLM-349-064 approved for course adults: Let’s try that choice again. A logo can be pasted on.
+- CLM-349-064 approved for course adults: A quote could spread under the wrong name.
+- CLM-349-064 approved for course adults: Hold it and look for the original transcript.
+- CLM-349-064 approved for course adults: Hold
+- CLM-349-064 approved for course adults: Yes. The outlet's own channel is the check, and it isn't there.
+- CLM-349-064 approved for course adults: The quote stays unconfirmed.
+- CLM-349-064 approved for course adults: You can wait for the outlet’s own version.
+- CLM-349-064 approved for course adults: It's genuine
+- CLM-349-064 approved for course adults: What does the outlet's own site show?
+- CLM-349-064 approved for course adults: A familiar logo could give a rumour weight.
+- CLM-349-064 approved for course adults: Check the outlet’s own channels.
+- CLM-349-064 approved for course adults: A shaky flood video
+- CLM-349-064 approved for course adults: A shaky phone video of a flood in a (made-up) town, with odd colours.
+- CLM-349-064 approved for course adults: First posted today by a resident who names themself and the street.
+- CLM-349-064 approved for course adults: The town council's account posted its own photos of the same street flooding today, and a local paper's reporter filmed it separately from another angle.
+- CLM-349-064 approved for course adults: Ask the person who posted it if it's real
+- CLM-349-064 approved for course adults: They named themselves. The council and a local reporter support the flood here today, but they can’t establish this clip’s editing history.
+- CLM-349-064 approved for course adults: The resident says yes, it's real.
+- CLM-349-064 approved for course adults: The other sources already show the flood.
+- CLM-349-064 approved for course adults: Hold: the colours look wrong
+- CLM-349-064 approved for course adults: A real flood might go unrecognised.
+- CLM-349-064 approved for course adults: Compare the street with independent pictures.
+- CLM-349-064 approved for course adults: The reports support the flood here today. I can’t tell whether this clip was edited.
+- CLM-349-064 approved for course adults: The independent pictures support the flood. Two copies of one clip would give only one source.
+- CLM-349-064 approved for course adults: The street lines up across different recordings.
+- CLM-349-064 approved for course adults: You can explain why the colour mattered less.
+- CLM-349-064 approved for course adults: Free train travel this weekend
+- CLM-349-064 approved for course adults: An "official" image announcing free train travel this weekend.
+- CLM-349-064 approved for course adults: Nothing on the train company's site.
+- CLM-349-064 approved for course adults: Yes. No trustworthy first source. Check the operator's own site before anyone plans a trip.
+- CLM-349-064 approved for course adults: Your travel budget still includes the fare.
+- CLM-349-064 approved for course adults: You can check the offer first.
+- CLM-349-064 approved for course adults: Let’s try that choice again. No trustworthy first source.
+- CLM-349-064 approved for course adults: A friend could set off without money for a fare.
+- CLM-349-064 approved for course adults: Check the operator’s terms before sharing.
+- CLM-349-064 approved for course adults: Share it with "is this real??"
+- CLM-349-064 approved for course adults: Sharing with a question still spreads it. Hold it and check the operator's site.
+- CLM-349-064 approved for course adults: Friends pass it on without the question.
+- CLM-349-064 approved for course adults: The operator's site says nothing.
+- CLM-349-064 approved for course adults: An old flood clip
+- CLM-349-064 approved for course adults: Practice archive
+- CLM-349-064 approved for course adults: River Road, North Town · filmed last March.
+- CLM-349-064 approved for course adults: Current roads notice
+- CLM-349-064 approved for course adults: River Road, South Town · open today at 9am.
+- CLM-349-064 approved for course adults: South Town last March
+- CLM-349-064 approved for course adults: Compare the month too.
+- CLM-349-064 approved for course adults: Only the town changes.
+- CLM-349-064 approved for course adults: Find a change of time too.
+- CLM-349-064 approved for course adults: North Town today
+- CLM-349-064 approved for course adults: Compare the town too.
+- CLM-349-064 approved for course adults: Only the date changes.
+- CLM-349-064 approved for course adults: Find a change of place too.
+- CLM-349-064 approved for course adults: South Town today
+- CLM-349-064 approved for course adults: Both details conflict with the archive. The old clip cannot establish whether the road is open now.
+- CLM-349-064 approved for course adults: You spot two changes.
+- CLM-349-064 approved for course adults: The current notice gives a time to check.
+- CLM-349-064 approved for course adults: Which record would you check before changing a journey? Correct the caption.
+- CLM-349-064 approved for course adults: You’re choosing a clip to audition for a paid dance role. The jump seems to hang in the air. The panel wants normal speed. What do you submit?
+- CLM-349-064 approved for course adults: Rehearsal file from Esme
+- CLM-349-064 approved for course adults: Here’s your solo from Tuesday, straight from the camera. Filename: solo-tuesday-original.
+- CLM-349-064 approved for course adults: Hold the upload until I know the playback speed
+- CLM-349-064 approved for course adults: You can compare the clip with the recording before the deadline.
+- CLM-349-064 approved for course adults: Your submission stays open.
+- CLM-349-064 approved for course adults: You can check the timing against the original.
+- CLM-349-064 approved for course adults: Send the file because the name says original
+- CLM-349-064 approved for course adults: A filename can stay the same after an edit.
+- CLM-349-064 approved for course adults: An altered clip might go in under its old name.
+- CLM-349-064 approved for course adults: Compare it with the camera recording.
+- CLM-349-064 approved for course adults: Speed it up until the jump looks right
+- CLM-349-064 approved for course adults: That would alter the performance you’re being asked to show.
+- CLM-349-064 approved for course adults: The edit would change your performance.
+- CLM-349-064 approved for course adults: Return to the untouched recording.
+- CLM-349-064 approved for course adults: How long was the take?
+- CLM-349-064 approved for course adults: Who has the camera file to compare?
+- CLM-349-064 approved for course adults: Video competition desk
+- CLM-349-064 approved for course adults: Esme
+- CLM-349-064 approved for course adults: Esme lines up both takes.
+- CLM-349-064 approved for course adults: You can follow the movement against the music.
+- CLM-349-064 approved for course adults: Another applicant who watched the clip
+- CLM-349-064 approved for course adults: They can judge the jump by eye, but they don’t have the original.
+- CLM-349-064 approved for course adults: Another opinion still leaves the timing uncertain.
+- CLM-349-064 approved for course adults: Ask whoever has the original.
+- CLM-349-064 approved for course adults: Walk the adult through a trail
+- CLM-349-064 approved for course adults: Use the prepared flood cards only. Explain what they support and what remains unknown. What if both places shared one person’s video?
+- CLM-349-064 approved for course adults: The two places to check before you believe a clip: who posted it first, and someone who checked the event separately. Two reposts can use one recording.
+- CLM-349-064 approved for course adults: Plan: "If a surprising post arrives, then I hold it and check somewhere else."

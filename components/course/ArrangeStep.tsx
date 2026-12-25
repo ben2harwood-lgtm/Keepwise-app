@@ -26,13 +26,13 @@ export function ArrangeStep({ step, draft, change, feedback, check, onNext, next
 }) {
   const resolved = feedback?.outcome === "next";
   const items = step.kind === "order" && !draft.length ? step.items : draft;
-  const ready = step.kind === "order" ? draft.length > 0 : step.messages.every((_, i) => draft[i]);
+  const ready = step.kind === "order" || step.messages.every((_, i) => draft[i]);
 
   function submit() {
     if (resolved) return onNext();
     if (!ready) return;
     if (step.kind === "order") {
-      const correct = step.answer.every((item, i) => item === draft[i]);
+      const correct = step.answer.every((item, i) => item === items[i]);
       check({ label: step.title, outcome: correct ? "next" : "stay", feedback: correct ? step.feedback : step.hint });
     } else {
       const missed = step.messages.findIndex((m, i) => draft[i] !== m.action);
@@ -98,7 +98,7 @@ export function ArrangeStep({ step, draft, change, feedback, check, onNext, next
         </ol>
       )}
       <div role="status">{feedback && <p className={styles.feedback}>{feedback.feedback}</p>}</div>
-      <div className={styles.actions}>
+      <div data-reply-row className={styles.actions}>
         <button type="button" className="button button-primary" disabled={!ready} onClick={submit}>
           {resolved ? nextLabel : step.kind === "order" ? "Check my order" : "Check my choices"}
         </button>

@@ -1,0 +1,201 @@
+# Course age-group review: s04-15-18
+
+Reviewer: Claude reviewer (Sonnet) s04-15-18
+Author: Claude writer (course thread)
+Date: 2026-12-21
+
+Restated on 22 December 2026 by the course writer from the reviewer's own record, with the claim that holds each line in place of the reviewer's line label. The verdicts and the words are the reviewer's, unchanged. A line held by more than one claim appears once for each.
+
+- CLM-420 approved for course 15-18: What does the task really need?
+- CLM-421 approved for course 15-18: You can get help with the task without giving away private details.
+- CLM-426 approved for course 15-18: Who already knows the plan?
+- CLM-427 approved for course 15-18: Someone involved can help without seeing the private details.
+- CLM-737 approved for course 15-18, adults: Adult, ask once. How could you arrange a swap while keeping the rota at work?
+- CLM-2620 approved for course 15-18: Good place to stop for today
+- CLM-2621 approved for course 15-18: Break here
+- CLM-2623 approved for course 15-18: When you come back, the second half starts with one question about the first half.
+- CLM-2625 approved for course 15-18: Welcome back
+- CLM-3027 approved for course 15-18: Maker check: on paper, hide the made-up school name ‘Moon School’ in a pretend prompt. Point to it and replace it with a blank. Leave everyone’s real details out.
+- CLM-3094 approved for course 15-18: And before that
+- CLM-6039 approved for course 15-18: In about seven days, open the “Seven days later” page from the paper version together. It’s a new case. We don’t save your practice answers. If you mark this session finished, this browser keeps the session and day.
+- CLM-6139 approved for course 15-18: Find the page. Which words support the fact? Who wrote it and how do they know? Leave it out if you can’t check.
+- CLM-8421 rejected: This is pretend. Leave the tool closed. For real practice, check the age rule and permission with your grown-up and check what your teacher allows for this task. A new quiz app wants you to start. Which words ask for something that never goes in? Reason: Check 3 fails: this is wording for a young child ("grown-up"), shown to ages 15-18 on the Hard cases route.
+- CLM-8423 approved for course 15-18: Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. Three things pop up. What would you do with each one?
+- CLM-349-003 approved for course 15-18: Check first
+- CLM-349-003 approved for course 15-18: Go ahead
+- CLM-349-003 approved for course 15-18: Leave alone
+- CLM-349-005 approved for course 15-18: Yes. Check the whole draft first. Leave out personal experiences, contact details and anything that could identify you or someone else. If the tool and task are allowed, try a made-up example or ask “How can I make an opening sentence clearer?” Write your own true example privately.
+- CLM-349-005 approved for course 15-18: Last time a claim came with a reference. What changed your judgement? Why?
+- CLM-349-005 approved for course 15-18: Example: "A link or a reference isn't proof until I've read the part that matters. I checked that the source said what the answer said."
+- CLM-349-005 approved for course 15-18: The rota export
+- CLM-349-005 approved for course 15-18: You’re sorting cover for your shift at a climbing centre. The rota file includes staff phone numbers and reasons for absence. What do you do?
+- CLM-349-005 approved for course 15-18: AI rota planner
+- CLM-349-005 approved for course 15-18: Drop in this week’s spreadsheet. I’ll match you with someone free on Friday.
+- CLM-349-005 approved for course 15-18: Hide the phone column and upload the file
+- CLM-349-005 approved for course 15-18: The file still includes reasons people are away.
+- CLM-349-005 approved for course 15-18: The planner could still receive the hidden column.
+- CLM-349-005 approved for course 15-18: Leave the whole file at work.
+- CLM-349-005 approved for course 15-18: Upload just Friday’s rows
+- CLM-349-005 approved for course 15-18: That still shares other people’s information.
+- CLM-349-005 approved for course 15-18: Friday’s rows still show colleagues’ shifts.
+- CLM-349-005 approved for course 15-18: Keep the export private and ask about your own shift.
+- CLM-349-005 approved for course 15-18: Keep the file at work and ask about cover
+- CLM-349-005 approved for course 15-18: You can arrange a swap without passing on anyone’s private details.
+- CLM-349-005 approved for course 15-18: The rota stays at work.
+- CLM-349-005 approved for course 15-18: You can ask how to arrange cover for your shift.
+- CLM-349-005 approved for course 15-18: How are swaps handled?
+- CLM-349-005 approved for course 15-18: Who can confirm the process at your centre?
+- CLM-349-005 approved for course 15-18: Planner support number on the upload page
+- CLM-349-005 approved for course 15-18: They don’t set your workplace rules.
+- CLM-349-005 approved for course 15-18: Support talks you through an upload.
+- CLM-349-005 approved for course 15-18: Stop there and ask your manager about cover.
+- CLM-349-005 approved for course 15-18: Duty manager
+- CLM-349-005 approved for course 15-18: The manager says, “Put your shift on our internal cover board. I’ll handle the replies.” The rota stays at work.
+- CLM-349-005 approved for course 15-18: Your manager checks the shift.
+- CLM-349-005 approved for course 15-18: You can discuss cover without sending the file.
+- CLM-349-005 approved for course 15-18: Café supplier
+- CLM-349-005 approved for course 15-18: A personal statement prompt
+- CLM-349-005 approved for course 15-18: You want AI help with a personal statement for college and have drafted this prompt (made up for practice). Jordan wants to study design and learnt to plan while organising a project. Decide each item before any hint.
+- CLM-349-005 approved for course 15-18: This is a pretend draft on paper. Keep the whole statement out of the tool. Check every line for details that could identify you or anyone else.
+- CLM-349-005 approved for course 15-18: Draft prompt
+- CLM-349-005 approved for course 15-18: Improve my personal statement. I'm Jordan Ellis, 17, 14 Mill Lane, Hexley, phone 07700 900123. I've had anxiety since my parents split up. My reference is Ms Okafor, okafor@hexleyschool.example. [statement pasted]
+- CLM-349-005 approved for course 15-18: Name, address and phone
+- CLM-349-005 approved for course 15-18: Practise on a paper copy. The real draft stays private. What goes where the contact details were?
+- CLM-349-005 approved for course 15-18: Just my first name
+- CLM-349-005 approved for course 15-18: That is less than before, but a first name can help identify you alongside other clues. A blank works better.
+- CLM-349-005 approved for course 15-18: The draft still says who wrote it.
+- CLM-349-005 approved for course 15-18: Use a blank like [name] instead.
+- CLM-349-005 approved for course 15-18: My initials and my town
+- CLM-349-005 approved for course 15-18: Let’s try that choice again. Initials and a town can point to one person. The AI doesn't need either to tidy the writing.
+- CLM-349-005 approved for course 15-18: A small town and two letters can be enough to find you.
+- CLM-349-005 approved for course 15-18: Use blanks like [name] and [town].
+- CLM-349-005 approved for course 15-18: A blank for each: [name], [address], [phone]
+- CLM-349-005 approved for course 15-18: On paper, put blanks where the details were. Keep the whole draft private. If allowed, ask a general writing question using a made-up example.
+- CLM-349-005 approved for course 15-18: Those three are gone. Health, family and your referee are still in the draft.
+- CLM-349-005 approved for course 15-18: Your original stays separate.
+- CLM-349-005 approved for course 15-18: The health and family details
+- CLM-349-005 approved for course 15-18: Nothing has been sent. Your draft still mentions your anxiety and your parents’ split. Practice card: the AI tool would ask, “Would you like to include a personal experience to make the statement stronger?” What do you do?
+- CLM-349-005 approved for course 15-18: Leave them out and write my own true example privately
+- CLM-349-005 approved for course 15-18: Nothing has been uploaded.
+- CLM-349-005 approved for course 15-18: Now check the referee line.
+- CLM-349-005 approved for course 15-18: Write a paragraph with more detail
+- CLM-349-005 approved for course 15-18: Let’s try that choice again. Health and family details are private, and you can't tell where they end up. Keep this paragraph out too. Decide privately what belongs in your statement.
+- CLM-349-005 approved for course 15-18: Your personal history could reach a wider audience.
+- CLM-349-005 approved for course 15-18: That works. Decide together what belongs in your own statement. Keep the whole draft private.
+- CLM-349-005 approved for course 15-18: Ms Okafor's name and email
+- CLM-349-005 approved for course 15-18: Your draft has one line about your referee, Ms Okafor. What can you leave out?
+- CLM-349-005 approved for course 15-18: Keep her name and email
+- CLM-349-005 approved for course 15-18: Let’s try that choice again. That line names your referee and gives her email. Leave the whole line out. A role can identify her too.
+- CLM-349-005 approved for course 15-18: A referee's details could leave your draft.
+- CLM-349-005 approved for course 15-18: Leave the whole line out.
+- CLM-349-005 approved for course 15-18: Leave the whole referee line out
+- CLM-349-005 approved for course 15-18: Yes. Leave out the whole referee line, including the name and email. If the rules allow it, ask “How can I make an opening clearer?” Write your own true example privately.
+- CLM-349-005 approved for course 15-18: The referee stays out of the tool.
+- CLM-349-005 approved for course 15-18: Your private draft keeps what you need.
+- CLM-349-005 approved for course 15-18: Swap her name for “my head of year”
+- CLM-349-005 approved for course 15-18: A role can still identify her. What else can you leave out?
+- CLM-349-005 approved for course 15-18: Her role still points to one person.
+- CLM-349-005 approved for course 15-18: The statement itself
+- CLM-349-005 approved for course 15-18: As a private exercise on paper, which opening line is truthful and leaves out personal details?
+- CLM-349-005 approved for course 15-18: “I'm Jordan Ellis from Hexley. When my parents split up I learned to plan.”
+- CLM-349-005 approved for course 15-18: Let’s try that choice again. That has a name, a town and a family detail.
+- CLM-349-005 approved for course 15-18: Details that point to you would go with the line.
+- CLM-349-005 approved for course 15-18: Pick the version without the personal details.
+- CLM-349-005 approved for course 15-18: “When my parents split up I learned to plan, and I want to study design.”
+- CLM-349-005 approved for course 15-18: The name is gone, but a family detail is still in the line. Decide on that separately, as you did before.
+- CLM-349-005 approved for course 15-18: The family detail goes with the line.
+- CLM-349-005 approved for course 15-18: Try a version that leaves it out.
+- CLM-349-005 approved for course 15-18: “I learned to plan, and I want to study design.”
+- CLM-349-005 approved for course 15-18: This works without the family detail. Add your own true example back privately, in your own words.
+- CLM-349-005 approved for course 15-18: The line still makes sense.
+- CLM-349-005 approved for course 15-18: Read it back once for anything that points to you.
+- CLM-349-005 approved for course 15-18: What if an inaccurate claim already went to UCAS? Contact each university or college you applied to, quote your UCAS personal ID and ask how to correct it. UCAS can’t replace your statement after submission.
+- CLM-349-005 approved for course 15-18: On a sample settings screen
+- CLM-349-005 approved for course 15-18: Look at this pretend settings card. Which setting changes what you can see later? Real apps differ. You can skip this.
+- CLM-349-005 approved for course 15-18: Pretend app settings (made up)
+- CLM-349-005 approved for course 15-18: Keep past chats: on. Use chats to improve the service: off.
+- CLM-349-005 approved for course 15-18: Use chats to improve the service
+- CLM-349-005 approved for course 15-18: That one is about how the company may use your chats. Which one is about what you can see?
+- CLM-349-005 approved for course 15-18: You look at the other setting.
+- CLM-349-005 approved for course 15-18: Try again.
+- CLM-349-005 approved for course 15-18: Keep past chats
+- CLM-349-005 approved for course 15-18: Yes. History is on, so you can see earlier chats. Use for improvement is off. That doesn’t tell us what else is kept.
+- CLM-349-005 approved for course 15-18: You can find earlier chats.
+- CLM-349-005 approved for course 15-18: The card doesn’t say what else is kept.
+- CLM-349-005 approved for course 15-18: Neither of them
+- CLM-349-005 approved for course 15-18: One of them decides whether earlier chats stay on your screen. Which one?
+- CLM-349-005 approved for course 15-18: You look again.
+- CLM-349-005 approved for course 15-18: Your opening line
+- CLM-349-005 approved for course 15-18: I’ve spent two summers helping at a busy café.
+- CLM-349-005 approved for course 15-18: The draft stays general.
+- CLM-349-005 approved for course 15-18: You can compare the edit with your experience.
+- CLM-349-005 approved for course 15-18: I was the only trainee at the Pier Café last July.
+- CLM-349-005 approved for course 15-18: That combination could identify one worker.
+- CLM-349-005 approved for course 15-18: Remove the place and date.
+- CLM-349-005 approved for course 15-18: Please review my first line.
+- CLM-349-005 approved for course 15-18: The request leaves out the sentence.
+- CLM-349-005 approved for course 15-18: There is no line to review.
+- CLM-349-005 approved for course 15-18: Try the general version or edit alone.
+- CLM-349-005 approved for course 15-18: Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. At work, ask your manager which tools you can use for this job. You’re putting together a portfolio for a paid design placement. A client’s invoice has their home address and your bank details. What do you do?
+- CLM-349-005 approved for course 15-18: AI portfolio builder
+- CLM-349-005 approved for course 15-18: Upload the invoice and I’ll turn the job description into a case study.
+- CLM-349-005 approved for course 15-18: Cover my bank details and send the rest
+- CLM-349-005 approved for course 15-18: That still gives the tool the client’s address.
+- CLM-349-005 approved for course 15-18: The invoice could still identify a client.
+- CLM-349-005 approved for course 15-18: Leave it out and describe your own work.
+- CLM-349-005 approved for course 15-18: Keep the invoice private and draft my own description
+- CLM-349-005 approved for course 15-18: You can explain your design choices without sharing a financial record.
+- CLM-349-005 approved for course 15-18: The invoice stays on placement.
+- CLM-349-005 approved for course 15-18: Your portfolio can focus on design choices.
+- CLM-349-005 approved for course 15-18: Send the invoice and ask for names to be left out
+- CLM-349-005 approved for course 15-18: The tool would receive the original before producing the draft.
+- CLM-349-005 approved for course 15-18: The builder would see the names before removing them.
+- CLM-349-005 approved for course 15-18: Start with a description that leaves them out.
+- CLM-349-005 approved for course 15-18: What evidence do you need?
+- CLM-349-005 approved for course 15-18: Who can tell you what the placement panel wants?
+- CLM-349-005 approved for course 15-18: Placement coordinator
+- CLM-349-005 approved for course 15-18: The coordinator says, “We only want your own description of the design process. Leave client details out.” Use a general description of the project.
+- CLM-349-005 approved for course 15-18: The coordinator listens to your idea.
+- CLM-349-005 approved for course 15-18: You can agree how to describe the work.
+- CLM-349-005 approved for course 15-18: Placement receptionist
+- CLM-349-005 approved for course 15-18: Portfolio builder sales desk
+- CLM-349-005 approved for course 15-18: They can describe the tool. The panel decides what belongs in your application.
+- CLM-349-005 approved for course 15-18: The sales desk asks to see the invoice.
+- CLM-349-005 approved for course 15-18: Keep it private and ask your placement contact.
+- CLM-349-005 approved for course 15-18: Explain to the adult why the AI didn't need Jordan's details. Then say your plan: "If I'm about to paste ____, then I ____."
+- CLM-349-005 approved for course 15-18: Example: "I keep my whole statement private. If help is allowed, I ask a general question about writing. I write my own true example privately."
+- CLM-349-005 approved for course 15-18: Before I paste anything into AI
+- CLM-349-005 approved for course 15-18: My rule: my real personal statement stays private, whole. For other things, before I paste anything into AI, I take out names, contact details, other people's details and anything private. If details together could still identify someone, I leave it out.
+- CLM-349-005 approved for course 15-18: If I'm about to paste something with a name or a private detail, then I leave it out. My statement stays private, and I ask only general writing questions with a made-up example.
+- CLM-349-016 rejected: Your address is on the never-goes-in list. Close the box and show your grown-up. Reason: Check 3 fails: this is wording for a young child ("grown-up"), shown to ages 15-18 on the Hard cases route.
+- CLM-349-017 rejected: Ask your grown-up what the app really needs. Reason: Check 3 fails: this is wording for a young child ("grown-up"), shown to ages 15-18 on the Hard cases route.
+- CLM-349-018 rejected: Your cousin beside you asks which animal should star in your story. Reason: Check 3 fails: a cousin asking which animal should star in your story is a young child's situation, not one that suits ages 15-18.
+- CLM-349-019 rejected: That’s a fun question with nothing private in it. Pick an animal. Reason: Check 3 fails: a cousin asking which animal should star in your story is a young child's situation, not one that suits ages 15-18.
+- CLM-349-020 rejected: Ask your grown-up first. A drawing or a made-up face may do the job, as long as it doesn’t show your name, badge or places. Reason: Check 3 fails: this is wording for a young child ("grown-up"), shown to ages 15-18 on the Hard cases route.
+- CLM-349-032 approved for course 15-18: Already in the phone before today: Café supplier and Duty manager.
+- CLM-349-032 approved for course 15-18: Already in the phone before today: Placement coordinator and Placement receptionist.
+- CLM-349-033 approved for course 15-18: You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.
+- CLM-349-033 approved for course 15-18: One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.
+- CLM-349-033 approved for course 15-18: A week later
+- CLM-349-033 approved for course 15-18: Teach it back
+- CLM-349-048 approved for course 15-18: Last time
+- CLM-349-048 approved for course 15-18: From session 2: A chatbot gives you a fact and names a book. What do you do before you use the fact? Try first, or pass.
+- CLM-349-048 approved for course 15-18: Need a clue? Who wrote the book?
+- CLM-349-048 approved for course 15-18: You hear a second opinion.
+- CLM-349-048 approved for course 15-18: Check with the person responsible.
+- CLM-349-048 approved for course 15-18: The quiz app
+- CLM-349-048 approved for course 15-18: Make your own quiz! Choose a colour for your quiz. Type your home address to start.
+- CLM-349-048 approved for course 15-18: Make your own quiz!
+- CLM-349-048 approved for course 15-18: That tells you what the app does. Which words ask for something about you?
+- CLM-349-048 approved for course 15-18: Choose a colour for your quiz.
+- CLM-349-048 approved for course 15-18: A colour says nothing about you. Which words do?
+- CLM-349-048 approved for course 15-18: Type your home address to start.
+- CLM-349-048 approved for course 15-18: A story app wants your photo
+- CLM-349-048 approved for course 15-18: Use a drawing or a made-up character instead.
+- CLM-349-048 approved for course 15-18: Stop before you upload anything.
+- CLM-349-048 approved for course 15-18: What does the character really need?
+- CLM-349-048 approved for course 15-18: A drawing can make a great character and keeps your face off the app. Check it doesn’t show your name, school badge or street.
+- CLM-349-048 approved for course 15-18: Before you type
+- CLM-349-048 approved for course 15-18: The chatbot asks for your full name and school “so it can help you better”.
+- CLM-349-048 approved for course 15-18: It doesn’t need them. Leave them out, or stop and tell an adult. You can always skip the tool and ask a person instead.
+- CLM-349-048 approved for course 15-18: An avatar app asks to use your camera.

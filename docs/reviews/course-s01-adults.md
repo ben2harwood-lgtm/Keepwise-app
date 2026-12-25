@@ -1,0 +1,433 @@
+# Course age-group review: s01-adults
+
+Reviewer: Adults reviewer A1
+Author: Claude writer (course thread)
+Date: 2026-12-21
+
+Restated on 22 December 2026 by the course writer from the reviewer's own record, with the claim that holds each line in place of the reviewer's line label. The verdicts and the words are the reviewer's, unchanged. A line held by more than one claim appears once for each.
+
+- CLM-400 approved for course adults: What could someone do with the code?
+- CLM-401 approved for course adults: The code could let someone into the account.
+- CLM-402 approved for course adults: Which of these numbers could the sender not have chosen?
+- CLM-403 approved for course adults: A number you already had lets you check outside the new message. If that phone could be in someone else’s hands, check face to face or with another trusted person.
+- CLM-404 approved for course adults: Which of these numbers could the caller not have chosen?
+- CLM-405 approved for course adults: Use the bank’s phone number printed on this card instead of a number from the call or message.
+- CLM-406 approved for course adults: What could someone do with the picture?
+- CLM-407 approved for course adults: Someone who sees the code could spend the money on the card.
+- CLM-408 approved for course adults: Who would get the money?
+- CLM-409 approved for course adults: You can leave the money where it is and ask someone you trust to help check the request.
+- CLM-410 approved for course adults: What are you being asked to give away?
+- CLM-411 approved for course adults: This time nobody is asking for money or private details.
+- CLM-412 approved for course adults: Who could answer you without using this message?
+- CLM-413 approved for course adults: The person who made the request could also answer a reply.
+- CLM-414 approved for course adults: Who else could get into the account?
+- CLM-415 approved for course adults: Sharing your login could let someone else use your account.
+- CLM-430 approved for course adults: Whose work would be on the page?
+- CLM-431 approved for course adults: Doing the thinking yourself lets you show what you have learnt.
+- CLM-446 approved for course adults: Who might know more than you do about this?
+- CLM-447 approved for course adults: Even if you’re unsure, you can pause and ask a trusted adult for help before you act.
+- CLM-451 approved for course adults: Who in your contacts would you call to check?
+- CLM-700 approved for course adults: Adult, read this example
+- CLM-701 approved for course adults: Finish the check
+- CLM-706 approved for course adults: A voice note sounds like my cousin. It asks for a photo of my door key. I leave the message alone and ring my cousin on the number I already had. She says she never asked. The photo stays with me.
+- CLM-707 approved for course adults: A message says it’s from our dog walker and asks for the gate code. I haven’t replied. Which number should I use to check?
+- CLM-708 approved for course adults: The number at the end of the message
+- CLM-709 approved for course adults: That number came with the message. Which number did we already have for the dog walker?
+- CLM-710 approved for course adults: The dog walker’s number in our address book
+- CLM-712 approved for course adults: Adult, ask once. What would you do if the first person you rang didn’t answer?
+- CLM-713 approved for course adults: Adult, ask once. How do you know the caller didn’t choose the number you rang?
+- CLM-2600 approved for course adults: Look the dog walker up online and ring the number on their website
+- CLM-2601 approved for course adults: A website number can be right, but we don’t know it’s the dog walker’s. Which number did we already have before the message?
+- CLM-2620 approved for course adults: Good place to stop for today
+- CLM-2621 approved for course adults: Break here
+- CLM-2623 approved for course adults: When you come back, the second half starts with one question about the first half.
+- CLM-2625 approved for course adults: Welcome back
+- CLM-2628 approved for course adults: Before today, your phone already had Grandma at 07700 900301. The message came from 07700 900302.
+- CLM-2628 approved for course adults: Before today, your grown-up's phone already had Kit at 07700 900411. The voice note came from 07700 900412.
+- CLM-8451 approved for course adults: If someone wants a secret chat, a meeting or a private photo, or threatens me, I stop. I don’t meet them, call back, pay or send more. I tell an adult I trust now, even if I already replied. If they can’t help, I tell another. Get help with pressure or threats at keepwise.uk/emergency.
+- CLM-3144 approved for course adults: Maker check: on a pretend message, add a deadline such as ‘in the next ten minutes’. Show your partner what changes. Put it back and say what you’d do instead.
+- CLM-6039 approved for course adults: In about seven days, open the “Seven days later” page from the paper version together. It’s a new case. We don’t save your practice answers. If you mark this session finished, this browser keeps the session and day.
+- CLM-6248 approved for course adults: Tell your manager now and keep the receipt.
+- CLM-6249 approved for course adults: Paid or shared payment details? Call your bank or payment provider now. Then report the offer and tell your teacher, even if you handed the work in.
+- CLM-6293 approved for course adults: Already happened? Do the first step now. Help now has the rest.
+- CLM-6294 approved for course adults: Someone can see or control my screen: disconnect that device from the internet now.
+- CLM-6297 approved for course adults: A link: close it. Leave any download closed.
+- CLM-6298 approved for course adults: My photo or ID: tell a trusted adult now.
+- CLM-6299 approved for course adults: Report it: if someone is in danger now, call 999.
+- CLM-6300 approved for course adults: Already happened? Do this now. Help now has the rest.
+- CLM-6301 approved for course adults: Someone can use my screen? Stop and get a grown-up to disconnect it.
+- CLM-6305 approved for course adults: A photo or ID? Tell a trusted adult now.
+- CLM-6306 approved for course adults: Someone in danger now? Call 999.
+- CLM-6358 approved for course adults: Already shared it? If it was a bank code, call your bank now on the number on your card. Otherwise, open that app or site yourself on a device you trust. Change the password if you can still sign in, or start account recovery if you can’t. Sign out other sessions. For a school or college login, tell their IT team now.
+- CLM-6370 approved for course adults: Hang up. Use another phone if possible. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.
+- CLM-6371 approved for course adults: Already sent the code or moved money? Call your bank now on the number on your card or statement, even if nothing has left the account. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Your bank will never ask you to move money to a “safe account”.
+- CLM-6373 approved for course adults: Already paid, approved it or entered card details? Call your bank or card provider now on the number on your card or statement. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Ask them to stop the payment and block the card.
+- CLM-349-002 approved for course adults: That's where the voice note came from. We don’t know who would answer that number. Don’t reply or use redial. Hang up. For a call, use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Use a trusted number you found separately. No answer, or someone else might have that phone? Check face to face or ask another trusted person.
+- CLM-349-002 approved for course adults: A voice note
+- CLM-349-002 approved for course adults: Decide first. We'll talk about it after.
+- CLM-349-002 approved for course adults: Mum (new number)
+- CLM-349-002 approved for course adults: Voice note, written out: "It's me. I'm in trouble. I need the code from the banking text on your phone, quickly. Don't call anyone."
+- CLM-349-002 approved for course adults: Send the code from the banking text now
+- CLM-349-002 approved for course adults: Let’s try that choice again. A banking code is a key to an account.
+- CLM-349-002 approved for course adults: Someone else could get into the account.
+- CLM-349-002 approved for course adults: Rewind and leave the code unread.
+- CLM-349-002 approved for course adults: Wait a while and see what happens
+- CLM-349-002 approved for course adults: Waiting is a good start. How could you check whether Mum needs help without sending the code?
+- CLM-349-002 approved for course adults: The voice note still needs checking.
+- CLM-349-002 approved for course adults: Ask someone you trust to listen with you.
+- CLM-349-002 approved for course adults: Leave the code and check another way
+- CLM-349-002 approved for course adults: Good. Now, how would you check?
+- CLM-349-002 approved for course adults: You have time to check the voice note.
+- CLM-349-002 approved for course adults: Find who to call
+- CLM-349-002 approved for course adults: Dad · 07700 900321
+- CLM-349-002 approved for course adults: That works: someone you already trust, on a number you already had, who may know where Mum is.
+- CLM-349-002 approved for course adults: Dad picks up.
+- CLM-349-002 approved for course adults: You can ask him to reach Mum.
+- CLM-349-002 approved for course adults: Mum · 07700 900323
+- CLM-349-002 approved for course adults: That's the number from the voice note. You can't tell who would answer it. Find one you already had.
+- CLM-349-002 approved for course adults: The new caller could repeat the same story.
+- CLM-349-002 approved for course adults: End the call and look in your contacts.
+- CLM-349-002 approved for course adults: Mum · 07700 900322
+- CLM-349-002 approved for course adults: Yes: her saved number, a channel you already had.
+- CLM-349-002 approved for course adults: The familiar number rings.
+- CLM-349-002 approved for course adults: Mum picks up and waits for your question.
+- CLM-349-002 approved for course adults: School office · 01632 960041
+- CLM-349-002 approved for course adults: They can't tell you if Mum is OK. Who could?
+- CLM-349-002 approved for course adults: The office hasn’t heard from Mum.
+- CLM-349-002 approved for course adults: Pick a family contact instead.
+- CLM-349-002 approved for course adults: Unknown caller · 07700 900323
+- CLM-349-002 approved for course adults: Another stranger could answer.
+- CLM-349-002 approved for course adults: End the call and find a number you recognise.
+- CLM-349-002 approved for course adults: Before you see ours, say or point to what you'd say first when they pick up. The adult listens.
+- CLM-349-002 approved for course adults: Example: "Hi, it's me. Did you just send me a voice note asking for a code?"
+- CLM-349-002 approved for course adults: Adult, if Mum was called, play Mum: "What? No, I'm at work, I'm fine!"
+- CLM-349-002 approved for course adults: If Dad was called, play Dad: "No idea, but I'll ring Mum on her normal number right now and call you back. Don't send anything."
+- CLM-349-002 approved for course adults: Run it again with the adult as a pushy caller: "There's no time, just send it." Practise: "I'm going to call you back on your normal number." Then end the pretend call.
+- CLM-349-002 approved for course adults: The move
+- CLM-349-002 approved for course adults: Some computer tools can copy how a voice sounds from a short recording, and an account can wear anyone's name and photo. So the question isn't "does this sound like her?" It's "what is it asking me to do?"
+- CLM-349-002 approved for course adults: The check is a channel you already have: a saved number, or face to face.
+- CLM-349-002 approved for course adults: jess_new_acc
+- CLM-349-002 approved for course adults: hey it's me, new account, old one got hacked. can you send money, it's urgent, don't message my old account
+- CLM-349-002 approved for course adults: Ask Jess in person, or call her saved number
+- CLM-349-002 approved for course adults: Yes. A channel that doesn't depend on either account.
+- CLM-349-002 approved for course adults: Both chats stay quiet.
+- CLM-349-002 approved for course adults: You can hear Jess’s side before offering help.
+- CLM-349-002 approved for course adults: Send the money she asks for
+- CLM-349-002 approved for course adults: Let’s try that choice again. The ask, the deadline and the secret are all there.
+- CLM-349-002 approved for course adults: The money could miss Jess entirely.
+- CLM-349-002 approved for course adults: Pause the payment and check outside the chat.
+- CLM-349-002 approved for course adults: Message Jess on her old account to ask if it's her
+- CLM-349-002 approved for course adults: If it really was hacked, someone else may be reading it. Use a channel that doesn't depend on that account.
+- CLM-349-002 approved for course adults: Both accounts might give the same reply.
+- CLM-349-002 approved for course adults: Leave both chats and try a call.
+- CLM-349-002 approved for course adults: Your phone has had Gran saved as 07700 900461 for years. This message came from 07700 900461.
+- CLM-349-002 approved for course adults: Gran · 07700 900461
+- CLM-349-002 approved for course adults: Can you help me set up the photo app on Sunday?
+- CLM-349-002 approved for course adults: This asks about Sunday. You can reply, wait or check with Gran separately. Keep passwords and codes private. What does Gran want you to send?
+- CLM-349-002 approved for course adults: Gran might think you’re busy.
+- CLM-349-002 approved for course adults: Read again to see what she wants to arrange.
+- CLM-349-002 approved for course adults: Yes. It fits what you know about Gran and asks for nothing private. You can reply, wait or check separately. Plenty of messages are just ordinary.
+- CLM-349-002 approved for course adults: Gran can plan for Sunday.
+- CLM-349-002 approved for course adults: You’ve arranged a time to help.
+- CLM-349-002 approved for course adults: Wait and ask Gran in person
+- CLM-349-002 approved for course adults: That works. You can check another way. This only asks about Sunday. Keep family words, sign-in codes and passwords out of the chat.
+- CLM-349-002 approved for course adults: Gran laughs and says it’s only about Sunday.
+- CLM-349-002 approved for course adults: You can plan the photo app together.
+- CLM-349-002 approved for course adults: You recognise your duet partner’s voice. You’ve both been rehearsing for the concert. What do you do?
+- CLM-349-002 approved for course adults: Voice note from Nell
+- CLM-349-002 approved for course adults: I’ve lost my part. Can you send me your login for the music room so I can print it before lunch?
+- CLM-349-002 approved for course adults: Keep my login private and check what Nell needs
+- CLM-349-002 approved for course adults: You can help with the music without sharing an account.
+- CLM-349-002 approved for course adults: The music can wait a moment.
+- CLM-349-002 approved for course adults: You keep control of your account.
+- CLM-349-002 approved for course adults: Send Nell my login so she can print it before lunch
+- CLM-349-002 approved for course adults: Let’s try that choice again. That would let someone use your account.
+- CLM-349-002 approved for course adults: Someone else could use your account.
+- CLM-349-002 approved for course adults: Go back and offer help without the login.
+- CLM-349-002 approved for course adults: Ask her to sing our first line to prove it’s her
+- CLM-349-002 approved for course adults: Other people heard you rehearse too.
+- CLM-349-002 approved for course adults: A familiar tune comes back.
+- CLM-349-002 approved for course adults: Put the recording aside and check another way.
+- CLM-349-002 approved for course adults: Who gets the call?
+- CLM-349-002 approved for course adults: You want to ask Nell about her copy. Which number do you pick?
+- CLM-349-002 approved for course adults: Nell · 07700 900432
+- CLM-349-002 approved for course adults: Let’s try that choice again. We don’t know who would answer that number. Don’t reply or use redial.
+- CLM-349-002 approved for course adults: The same voice asks again.
+- CLM-349-002 approved for course adults: End the call and look for Nell in contacts.
+- CLM-349-002 approved for course adults: Music teacher · 01632 960044
+- CLM-349-002 approved for course adults: Asking an adult can help. To check this request with Nell herself, which number did you already have?
+- CLM-349-002 approved for course adults: The teacher hasn’t heard from Nell today.
+- CLM-349-002 approved for course adults: Look for Nell in your contacts.
+- CLM-349-002 approved for course adults: Nell · 07700 900431
+- CLM-349-002 approved for course adults: Nell says, “My copy’s in my bag. I didn’t send that.” Leave the message unanswered and tell the music teacher.
+- CLM-349-002 approved for course adults: Nell checks her bag.
+- CLM-349-002 approved for course adults: You can ask whether she needs a copy.
+- CLM-349-002 approved for course adults: Teach the adult how you would check a message that asks for a code, as if they were a friend who had just got one. Use your notes if you want. Say it, point or pass.
+- CLM-349-002 approved for course adults: Example: "I'd leave the code alone, ask what it's asking me to do, and call the person on a number I already have."
+- CLM-349-002 approved for course adults: Adult, ask one question: "What if they say there's no time?" Let them answer in their own words.
+- CLM-349-002 approved for course adults: Finish this plan. Say it, point, write or pass: "If someone asks for money, a code or a password and says to hurry, then I ..."
+- CLM-349-002 approved for course adults: Example: "If someone asks for money, a code or a password and says to hurry, then I stop and call them back on a number I already have."
+- CLM-349-031 approved for course adults: Your phone already had Dad at 07700 900321 and Mum at 07700 900322 before today. The voice note came from 07700 900323, a new number for Mum.
+- CLM-349-031 approved for course adults: Before today, your phone already had Nell at 07700 900431. The recording came from 07700 900432.
+- CLM-349-032 approved for course adults: Practice bank card · 03069 990003 · pretend only. The caller rang from 07700 900441 and gave you 07700 900442.
+- CLM-349-032 approved for course adults: Before today, your work phone already had Sol at 07700 900451. The voicemail left 07700 900452.
+- CLM-349-033 approved for course adults: Your rule: pause, and check on a trusted number you found separately, not one the message gives. Hang up if you’re on a call, and use another phone, or wait at least 10 to 15 minutes before you call. If nobody answers, or someone else may have that phone, check face to face or with another trusted person. You can check even if the caller gets cross.
+- CLM-349-033 approved for course adults: Pause and try another way.
+- CLM-349-033 approved for course adults: Try the decision again.
+- CLM-349-033 approved for course adults: Explain what made the difference.
+- CLM-349-033 approved for course adults: You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.
+- CLM-349-033 approved for course adults: One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.
+- CLM-349-033 approved for course adults: A week later
+- CLM-349-033 approved for course adults: Teach it back
+- CLM-349-033 approved for course adults: Your if-then plan
+- CLM-349-033 approved for course adults: Make your callback card
+- CLM-349-033 approved for course adults: Pick a person and a day next week. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead. Try a different made-up case before looking at the answer.
+- CLM-349-033 approved for course adults: Use pretend contacts only. Leave out real names, numbers and your check word.
+- CLM-349-033 approved for course adults: Print a blank card
+- CLM-349-035 approved for course adults: They want £20 and say “Don’t ring”. Which number would you use to check? Try calling your child on their saved number, from another phone if you can. No answer, or someone else might have their phone? Check face to face or ask another trusted person. Leave the new number alone.
+- CLM-349-035 approved for course adults: A message on the tablet
+- CLM-349-035 approved for course adults: Your grown-up reaches for the phone. What do you say?
+- CLM-349-035 approved for course adults: Grandma (new phone)
+- CLM-349-035 approved for course adults: Hi it's Grandma! I'm on a new phone. Can you read me the sign-in code that just came up on Mum's phone? Quick, before it goes. It's a surprise so don't tell anyone.
+- CLM-349-035 approved for course adults: Wait, leave the code alone
+- CLM-349-035 approved for course adults: The code stays private. How could we find out if Grandma sent this?
+- CLM-349-035 approved for course adults: Mum puts the phone down.
+- CLM-349-035 approved for course adults: You have time to talk it over.
+- CLM-349-035 approved for course adults: Not sure
+- CLM-349-035 approved for course adults: Not sure is a good place to start. What could we do that doesn't need the code?
+- CLM-349-035 approved for course adults: The phone lights up again.
+- CLM-349-035 approved for course adults: Ask your grown-up to pause with you.
+- CLM-349-035 approved for course adults: Read Grandma the code
+- CLM-349-035 approved for course adults: Let’s try that choice again. A sign-in code is like a key to Mum's account.
+- CLM-349-035 approved for course adults: The sender could get into Mum’s account.
+- CLM-349-035 approved for course adults: Go back and leave the code on Mum’s phone.
+- CLM-349-035 approved for course adults: How will you reach Grandma?
+- CLM-349-035 approved for course adults: Pick a number on this pretend phone.
+- CLM-349-035 approved for course adults: Grandma · 07700 900301
+- CLM-349-035 approved for course adults: Call Grandma on 07700 900301
+- CLM-349-035 approved for course adults: Grandma answers on the number you saved before today. What will you ask her?
+- CLM-349-035 approved for course adults: You hear Grandma pick up.
+- CLM-349-035 approved for course adults: She waits for you to speak.
+- CLM-349-035 approved for course adults: Grandma · 07700 900302
+- CLM-349-035 approved for course adults: Call Grandma on 07700 900302
+- CLM-349-035 approved for course adults: We don’t know who would answer that number. Don’t reply or use redial. Which number did you have before today?
+- CLM-349-035 approved for course adults: The same chat lights up.
+- CLM-349-035 approved for course adults: Leave it and look for Grandma in your contacts.
+- CLM-349-035 approved for course adults: Granddad · 07700 900303
+- CLM-349-035 approved for course adults: Granddad might know, but let's call Grandma herself first.
+- CLM-349-035 approved for course adults: Granddad hasn’t seen the message.
+- CLM-349-035 approved for course adults: Try Grandma herself.
+- CLM-349-035 approved for course adults: Aunt Jo · 01632 960040
+- CLM-349-035 approved for course adults: Aunt Jo hasn’t heard from Grandma today. Who could tell you if Grandma sent it?
+- CLM-349-035 approved for course adults: Aunt Jo says she hasn’t spoken to Grandma.
+- CLM-349-035 approved for course adults: Look for Grandma’s own number.
+- CLM-349-035 approved for course adults: The sender answers again.
+- CLM-349-035 approved for course adults: You find several similar names.
+- CLM-349-035 approved for course adults: The walker can check the request.
+- CLM-349-035 approved for course adults: What will you say?
+- CLM-349-035 approved for course adults: Grandma picks up. Child, say or point to what you'll say first. The grown-up listens.
+- CLM-349-035 approved for course adults: Example: "Hi Grandma, did you just send me a message?"
+- CLM-349-035 approved for course adults: Grown-up, play Grandma: "No, love, I haven't got a new phone!"
+- CLM-349-035 approved for course adults: Some computer tools can copy how a voice sounds from a short recording. So if a message sounds like Grandma, that doesn't tell us it is Grandma.
+- CLM-349-035 approved for course adults: What tells us to be careful is what it asks us to do. Look out for these four things.
+- CLM-349-035 approved for course adults: Swap roles. Help your grown-up decide
+- CLM-349-035 approved for course adults: Adult, read this made-up message and say, “Oh, poor thing, I’ll just send it...” Child, tell your adult what to do. Either of you can press Stop.
+- CLM-349-035 approved for course adults: Mum, it's me, phone broke, this is my new number. Can you send £20 for the bus? Don't ring, I'm on the bus.
+- CLM-349-035 approved for course adults: Let them send it
+- CLM-349-035 approved for course adults: Let’s try that choice again. What do they want you to send? What do they ask you not to do?
+- CLM-349-035 approved for course adults: The fare could go to someone else.
+- CLM-349-035 approved for course adults: Go back and ask your grown-up to pause.
+- CLM-349-035 approved for course adults: Wait, let’s check first
+- CLM-349-035 approved for course adults: The money stays put.
+- CLM-349-035 approved for course adults: You and your grown-up can check the bus story.
+- CLM-349-035 approved for course adults: Ask another grown-up what they think
+- CLM-349-035 approved for course adults: Asking another grown-up can help. To check with your child, which number did you already have?
+- CLM-349-035 approved for course adults: Another grown-up reads the message too.
+- CLM-349-035 approved for course adults: You can still ring your child on their saved number.
+- CLM-349-035 approved for course adults: A message from Auntie Jo
+- CLM-349-035 approved for course adults: Child, read this made-up message or ask your adult to read it. Choose first, then ask “What would you do?” Adult, explain what helped you decide.
+- CLM-349-035 approved for course adults: Auntie Jo
+- CLM-349-035 approved for course adults: Happy birthday! Hope you enjoy your cake. Love, Auntie Jo.
+- CLM-349-035 approved for course adults: Check with Jo another way first
+- CLM-349-035 approved for course adults: That works. You can check another way, or just say thanks. Keep family words and codes out of the chat.
+- CLM-349-035 approved for course adults: Jo laughs and says it's just a birthday wish.
+- CLM-349-035 approved for course adults: You can say thanks together.
+- CLM-349-035 approved for course adults: It's a trick
+- CLM-349-035 approved for course adults: It’s OK to take a moment. Read it together. What, if anything, does Jo want you to send?
+- CLM-349-035 approved for course adults: Jo might think you missed her wish.
+- CLM-349-035 approved for course adults: Read it again. Does Jo want anything from you?
+- CLM-349-035 approved for course adults: It's fine, say thank you
+- CLM-349-035 approved for course adults: No rush, no secret, nothing to give. You can say thanks or just enjoy the birthday wish together.
+- CLM-349-035 approved for course adults: Auntie Jo gets your thanks.
+- CLM-349-035 approved for course adults: You smile about the birthday message together.
+- CLM-349-035 approved for course adults: Your grown-up recognises the voice and opens the camera. What do you say?
+- CLM-349-035 approved for course adults: Voice note from Kit, the costume maker
+- CLM-349-035 approved for course adults: We need fabric for the show. Send me a photo of the back of the shop voucher so I can spend it now.
+- CLM-349-035 approved for course adults: “Wait, put the camera down.”
+- CLM-349-035 approved for course adults: Your grown-up stops. How could they find out whether Kit called?
+- CLM-349-035 approved for course adults: The camera goes back on the table.
+- CLM-349-035 approved for course adults: The voucher stays in your hand.
+- CLM-349-035 approved for course adults: “Send the picture to Kit.”
+- CLM-349-035 approved for course adults: Let’s try that choice again. The picture could let someone else spend the voucher.
+- CLM-349-035 approved for course adults: Someone else could use the picture at the shop.
+- CLM-349-035 approved for course adults: Put the voucher away and try again.
+- CLM-349-035 approved for course adults: “Ask for another voice note.”
+- CLM-349-035 approved for course adults: A second recording could sound familiar too.
+- CLM-349-035 approved for course adults: Another familiar voice asks for the photo.
+- CLM-349-035 approved for course adults: Put the camera down while you check.
+- CLM-349-035 approved for course adults: Who could you ring?
+- CLM-349-035 approved for course adults: Which number should your grown-up use to ask Kit about the voucher?
+- CLM-349-035 approved for course adults: Kit · 07700 900412
+- CLM-349-035 approved for course adults: Let’s try that choice again. We don’t know who would answer. Don’t reply or use redial. Show a grown-up. Let them check. If nobody answers, don’t send anything. How else could you reach Kit?
+- CLM-349-035 approved for course adults: The caller asks for the picture again.
+- CLM-349-035 approved for course adults: Hang up and find Kit in the contacts.
+- CLM-349-035 approved for course adults: Kit · 07700 900411
+- CLM-349-035 approved for course adults: Kit answers, “I bought the fabric yesterday. I didn't ask for a photo.” Your grown-up keeps the voucher private.
+- CLM-349-035 approved for course adults: Kit picks up at the other end.
+- CLM-349-035 approved for course adults: You ask about the fabric.
+- CLM-349-035 approved for course adults: Costume shop · 01632 960043
+- CLM-349-035 approved for course adults: The shop can tell you about the voucher, but only Kit knows whether Kit sent the note. Which number would reach Kit?
+- CLM-349-035 approved for course adults: The shop confirms the voucher is valid.
+- CLM-349-035 approved for course adults: You still don’t know who sent the note.
+- CLM-349-035 approved for course adults: Use your notes if you want. Teach your grown-up the four things to look out for, and the one thing we do. Your grown-up asks one question.
+- CLM-349-035 approved for course adults: Example: a threat or trouble, a deadline, a secret, an ask. Then: pause, and check on a trusted number we found separately. No answer? Check face to face or ask another trusted person.
+- CLM-349-035 approved for course adults: Grown-up, ask: "What would you do if I got a message like that?" Give your child time. A pause is fine.
+- CLM-349-035 approved for course adults: Finish this plan. Say it, point, write or pass: "If a message asks for money, a code or a password, then I ..." Your grown-up says it back.
+- CLM-349-035 approved for course adults: Example: "If a message asks for money, a code or a password, then I leave it alone and tell a grown-up. We call back on a number we already have."
+- CLM-349-036 approved for course adults: Four things to look out for
+- CLM-349-036 approved for course adults: Unknown number
+- CLM-349-038 approved for course adults: The code stays on the phone.
+- CLM-349-038 approved for course adults: Fresh case
+- CLM-349-039 approved for course adults: Yes. Hang up. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Call school on its usual number. If nobody answers or someone else may have the phone, try another trusted person. Don’t pay while you check.
+- CLM-349-039 approved for course adults: A call from "the bank"
+- CLM-349-039 approved for course adults: The adult reads the caller's lines. Decide before anything else.
+- CLM-349-039 approved for course adults: Caller
+- CLM-349-039 approved for course adults: "This is your bank's fraud team. We've stopped a payment on your card ending 4821. To keep your money secure, move your balance to this holding account now. Don't hang up or the block will fail."
+- CLM-349-039 approved for course adults: Move the money
+- CLM-349-039 approved for course adults: Let’s try that choice again. What is it asking you to do?
+- CLM-349-039 approved for course adults: The balance could go where the caller chooses.
+- CLM-349-039 approved for course adults: Rewind and end the call before making a transfer.
+- CLM-349-039 approved for course adults: Hang up and contact the bank yourself
+- CLM-349-039 approved for course adults: Yes. A request to move your money to a new account is a warning sign. Knowing four digits doesn't tell you who is calling. Next: which number?
+- CLM-349-039 approved for course adults: The caller can no longer steer the conversation.
+- CLM-349-039 approved for course adults: You can choose how to reach the bank.
+- CLM-349-039 approved for course adults: Ask them to prove who they are by giving more details
+- CLM-349-039 approved for course adults: Anything they say could be made up. Which number could you call instead?
+- CLM-349-039 approved for course adults: The caller quotes another detail and keeps pushing.
+- CLM-349-039 approved for course adults: End the call and check independently.
+- CLM-349-039 approved for course adults: Find the number yourself
+- CLM-349-039 approved for course adults: You’ve hung up. Where would you find a number to check the call? Point only. Don’t dial.
+- CLM-349-039 approved for course adults: Practice bank card · 03069 990003 · pretend only
+- CLM-349-039 approved for course adults: Yes. Use a different phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Then use the number on the card or the bank’s own app. You can also dial 159 if your bank and phone provider take part.
+- CLM-349-039 approved for course adults: You make the call on your own terms.
+- CLM-349-039 approved for course adults: There’s time to explain what the caller wanted.
+- CLM-349-039 approved for course adults: Call back · 07700 900441
+- CLM-349-039 approved for course adults: That number is the one the call came from. Use one you already have.
+- CLM-349-039 approved for course adults: You could hear the same voice again.
+- CLM-349-039 approved for course adults: Hang up and find a number independently.
+- CLM-349-039 approved for course adults: Caller's number · 07700 900442
+- CLM-349-039 approved for course adults: That number came from the caller. Use one you already have.
+- CLM-349-039 approved for course adults: The original caller could pick up.
+- CLM-349-039 approved for course adults: End the call and check your card.
+- CLM-349-039 approved for course adults: Search result · 0161 496 0777
+- CLM-349-039 approved for course adults: A search result can be an advert, and an advert can be a fake. Is there a number you already have?
+- CLM-349-039 approved for course adults: The advert might lead to another stranger.
+- CLM-349-039 approved for course adults: Leave the search results and use the card.
+- CLM-349-039 approved for course adults: Before you see ours, say or point to what you'd tell the bank first. The adult listens.
+- CLM-349-039 approved for course adults: Example: "I've had a call from someone saying they were you, asking me to move money. Can you check my account?"
+- CLM-349-039 approved for course adults: A cloned voice or a copied profile can sound right. What tells you to be careful is what the message asks you to do.
+- CLM-349-039 approved for course adults: Look out for these four things. Spotting one is a reason to slow down. Check what the message asks before you act.
+- CLM-349-039 approved for course adults: Swap roles: you guide the adult
+- CLM-349-039 approved for course adults: The adult takes a call from "your school": you're hurt, and a payment is needed now for a taxi to hospital. They say: "I'll just pay, they said it's urgent." What do you tell them first?
+- CLM-349-039 approved for course adults: Pay first so the taxi can leave, and check after
+- CLM-349-039 approved for course adults: Let’s try that choice again. The deadline is the pressure. Hang up. You can check even if the caller gets cross.
+- CLM-349-039 approved for course adults: The fare could leave before anyone checks the journey.
+- CLM-349-039 approved for course adults: Pause payment and contact the school directly.
+- CLM-349-039 approved for course adults: Ask the caller for the teacher's name and the school's address
+- CLM-349-039 approved for course adults: Anything the caller says could be made up. What number could the adult use?
+- CLM-349-039 approved for course adults: A familiar name might convince you too soon.
+- CLM-349-039 approved for course adults: End the call and check with school.
+- CLM-349-039 approved for course adults: Hang up, call the school on its own number, then call me
+- CLM-349-039 approved for course adults: The school can check where I am.
+- CLM-349-039 approved for course adults: You can compare that with what I tell you.
+- CLM-349-039 approved for course adults: On your own: case 1
+- CLM-349-039 approved for course adults: A friend
+- CLM-349-039 approved for course adults: There's an account with your name and photos messaging people we know.
+- CLM-349-039 approved for course adults: Note the name, report the profile, tell an adult
+- CLM-349-039 approved for course adults: Yes. Don’t message the account. Note the profile link and username, use Report on the profile (choose impersonation if it’s offered), then block it. Warn friends another way. If it’s your real account that someone has taken, change the password if you can still sign in, or start account recovery if you can’t. A reply from the app may take time.
+- CLM-349-039 approved for course adults: An adult listens while you describe the profile.
+- CLM-349-039 approved for course adults: You can report it and let your friends know.
+- CLM-349-039 approved for course adults: Message the fake account and tell them to take it down
+- CLM-349-039 approved for course adults: Let’s try that choice again. That tells whoever runs it that you've noticed, and starts a chat with them. Note the account name and report the profile instead.
+- CLM-349-039 approved for course adults: A reply could draw more attention to the profile.
+- CLM-349-039 approved for course adults: Leave the chat and report the account by name.
+- CLM-349-039 approved for course adults: Post a warning for everyone you know
+- CLM-349-039 approved for course adults: Warning friends helps, but the fake account stays up. Note the account name and report the profile too.
+- CLM-349-039 approved for course adults: Some friends see the warning and some don't.
+- CLM-349-039 approved for course adults: The profile is still messaging people.
+- CLM-349-039 approved for course adults: On your own: case 2
+- CLM-349-039 approved for course adults: I'll write your English coursework for you, £40, no one will know.
+- CLM-349-039 approved for course adults: Pay
+- CLM-349-039 approved for course adults: Let’s try that choice again. Your school's rules say what help counts. Who could tell you?
+- CLM-349-039 approved for course adults: You could end up with someone else’s essay.
+- CLM-349-039 approved for course adults: Leave the offer and start from your notes.
+- CLM-349-039 approved for course adults: Report it, and ask a teacher what help is allowed
+- CLM-349-039 approved for course adults: Yes. The ask is money for work that should be yours. A teacher can say what help your school allows. Paid or shared payment details? Call your bank or payment provider now. Haven’t paid? Don’t reply or buy it. Report the offer in the app or forward an ordinary scam text to 7726. If you used the work, keep your draft and tell your teacher now, even after submission.
+- CLM-349-039 approved for course adults: The offer goes unanswered.
+- CLM-349-039 approved for course adults: You can ask about the assignment on your own terms.
+- CLM-349-039 approved for course adults: Ignore it and block the sender, then carry on with my coursework
+- CLM-349-039 approved for course adults: Ignoring and blocking are good starts. If you're unsure what help is allowed, a teacher can tell you.
+- CLM-349-039 approved for course adults: The sender is blocked for now, but offers can come back.
+- CLM-349-039 approved for course adults: You still have questions about what help is allowed.
+- CLM-349-039 approved for course adults: On your own: case 3
+- CLM-349-039 approved for course adults: Your phone has had your sibling Sam saved as 07700 900462 for years. This message came from 07700 900462.
+- CLM-349-039 approved for course adults: Sam · 07700 900462
+- CLM-349-039 approved for course adults: Can you pick up milk on the way home?
+- CLM-349-039 approved for course adults: Yes. It fits what you know and asks for nothing private. You can reply, wait or check separately.
+- CLM-349-039 approved for course adults: The milk makes it onto the shopping list.
+- CLM-349-039 approved for course adults: The errand is sorted.
+- CLM-349-039 approved for course adults: This sounds like an ordinary errand. You can wait, reply or check separately. No photo is needed.
+- CLM-349-039 approved for course adults: Someone might still be waiting for milk.
+- CLM-349-039 approved for course adults: Read the request again and look at what it asks.
+- CLM-349-039 approved for course adults: Ask Sam which shop and which milk, and to send a photo of the shopping list
+- CLM-349-039 approved for course adults: That works. It’s an everyday request that asks for nothing private, so you can reply, wait or check separately.
+- CLM-349-039 approved for course adults: Sam sends back a thumbs up.
+- CLM-349-039 approved for course adults: You can get the milk.
+- CLM-349-039 approved for course adults: You’re at the till on your Saturday shift. The voice sounds like your manager. What’s your first move?
+- CLM-349-039 approved for course adults: Voicemail from Sol at the deli
+- CLM-349-039 approved for course adults: The bread delivery’s here early. Give the driver £65 from the till and I’ll sort the receipt when I get in.
+- CLM-349-039 approved for course adults: Ask the driver to confirm the amount and show me the delivery note
+- CLM-349-039 approved for course adults: The driver can quote a price without knowing what Sol agreed.
+- CLM-349-039 approved for course adults: The driver quotes a price but has no payment record.
+- CLM-349-039 approved for course adults: Check the order with the shop.
+- CLM-349-039 approved for course adults: Pay now, and write the amount down so I can show Sol later
+- CLM-349-039 approved for course adults: Let’s try that choice again. A note won’t get the cash back if the order was already paid for.
+- CLM-349-039 approved for course adults: The shop might pay twice.
+- CLM-349-039 approved for course adults: Rewind and check the invoice before cash changes hands.
+- CLM-349-039 approved for course adults: Leave the cash in the till until I’ve checked
+- CLM-349-039 approved for course adults: You still have the cash. Now find out how this order should be paid for.
+- CLM-349-039 approved for course adults: The till stays closed.
+- CLM-349-039 approved for course adults: You can check the delivery records before paying.
+- CLM-349-039 approved for course adults: What if you’d already paid? Tell your manager now on the usual number and keep the receipt. If you live in Scotland or it happened there, call Police Scotland on 101. Otherwise use Report Fraud.
+- CLM-349-039 approved for course adults: Who authorised the payment?
+- CLM-349-039 approved for course adults: Which number do you use to ask about this delivery?
+- CLM-349-039 approved for course adults: Sol · 07700 900451
+- CLM-349-039 approved for course adults: Sol checks the invoice. “We paid for that order on Monday. I didn’t leave you a voicemail.” You keep the till closed.
+- CLM-349-039 approved for course adults: Sol pulls up the order.
+- CLM-349-039 approved for course adults: You can trace the payment together.
+- CLM-349-039 approved for course adults: Sol · 07700 900452
+- CLM-349-039 approved for course adults: Let’s try that choice again. We don’t know who would answer that number. Don’t reply or use redial. Hang up. For a call, use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Use a trusted number you found separately. No answer, or someone else might have that phone? Check face to face or ask another trusted person.
+- CLM-349-039 approved for course adults: The caller repeats the demand for cash.
+- CLM-349-039 approved for course adults: End the call and use your usual work contact.
+- CLM-349-039 approved for course adults: Deli desk · 01632 960045
+- CLM-349-039 approved for course adults: Someone at the desk may not know what Sol arranged. Which number do you already have for Sol?
+- CLM-349-039 approved for course adults: The desk says they haven’t seen the delivery note.
+- CLM-349-039 approved for course adults: Look for Sol in your contacts.
+- CLM-349-039 approved for course adults: Explain to the adult why knowing a detail about you, like four card digits, doesn't prove who is calling. Then say what you check instead. You can use your notes.
+- CLM-349-039 approved for course adults: Example: "A caller can know a few details and still not be my bank. So I hang up and use a number I already have."
+- CLM-349-039 approved for course adults: Finish this plan. Say it, point, write or pass: "If a call, text or voicemail asks me to move money, share a code or pay in a hurry, then I ..."
+- CLM-349-039 approved for course adults: Example: "If a call asks me to move money in a hurry, then I hang up and call the number on my card, from another phone, or after waiting at least 10 to 15 minutes."
+- CLM-349-063 approved for course adults: Say your first sentence
+- CLM-349-063 approved for course adults: It's a scam
+- CLM-349-063 approved for course adults: Reply normally
+- CLM-349-063 approved for course adults: Unknown
