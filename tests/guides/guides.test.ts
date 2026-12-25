@@ -197,7 +197,7 @@ describe("free guides", () => {
     expect(older).toMatch(/UK.*at least 13.*own WhatsApp account/i);
     expect(older.match(/^### \d+\./gm)).toHaveLength(6);
     expect(guide.sourceLinks.map(({ url }) => url)).toContain("https://faq.whatsapp.com/695318248185629");
-    expect(guide.updatedAt).toBe("2026-12-20");
+    expect(guide.updatedAt).toBe("2026-12-21");
   });
 
   it("shows both UK account options on the public WhatsApp app page", async () => {
