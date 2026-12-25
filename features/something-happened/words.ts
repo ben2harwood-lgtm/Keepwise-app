@@ -76,7 +76,9 @@ export const NEW = {
   thirteen: "If more than one payment was made, tell the bank about all of them. The refund rules only cover claims made within 13 months of the last payment.",
   noFixed: "There's no fixed date for this kind of payment. Ask the bank when you'll hear back, and put that date here.",
   cardTime: "Ask about a chargeback now, because there's a time limit, often 120 days. Ask when you'll hear back, and put that date here.",
-  complaint: "Tell the bank you want to make a complaint, and why you disagree. For a complaint about a scam it has 15 working days to reply. In unusual cases it can take up to 35, but it has to tell you why.",
+  disagree: "Tell the bank you want to make a complaint, and why you disagree.",
+  delay: "Tell the bank you want to make a complaint about the delay.",
+  complaint: "For a complaint about a scam it has 15 working days to reply. In unusual cases it can take up to 35, but it has to tell you why.",
   ombudsman: "The Financial Ombudsman Service is free. You have 6 months from the date on the bank's final answer to ask it to look at your case.",
 } as const;
 
@@ -124,9 +126,9 @@ export const NEXT_WORDS: Record<NextId, { title: string; text: string }> = {
   payment: { title: "Say how the money was paid", text: "Different payments have different rules, so this sets your dates." },
   "ask-date": { title: "Ask the bank when you'll hear back", text: "Put the date in step 5 and it will show here." },
   "wait-bank": { title: "Wait for the bank", text: "You should have an answer by the date below, unless the bank has asked you for more information." },
-  "chase-bank": { title: "Call the bank again", text: "The date below has passed. Have your reference ready and ask what's happening with your claim." },
+  "chase-bank": { title: "Call the bank again", text: "The date below has passed. Have your reference ready and ask what's happening with your claim. If the bank still doesn't answer, tell it you want to make a complaint about the delay. It's free, and step 5 shows how." },
   complain: { title: "Decide whether to challenge the answer", text: "If you disagree with the bank, you can make a complaint for free." },
-  "wait-complaint": { title: "Wait for the bank's answer to your complaint", text: "The bank should reply by the date below, or tell you why it needs longer." },
+  "wait-complaint": { title: "Wait for the bank's answer to your complaint", text: "The bank should reply by the date below, or tell you why it needs longer. If it has said no since you complained, or refunded only some of it, tell it you disagree with that too." },
   "chase-complaint": { title: "Chase your complaint", text: "The date below has passed. If the bank hasn't replied, you can go to the Financial Ombudsman Service now. If it told you why it needs longer, it must give its final answer within 35 working days of your complaint. After that, you can go to the ombudsman." },
   ombudsman: { title: "Decide whether to go to the ombudsman", text: "It's free. Ask before the date below." },
   "ombudsman-late": { title: "Ask the ombudsman if it can still help", text: "The six months have passed. It can sometimes look at a late case, so ask." },
@@ -162,7 +164,7 @@ export const REF_WORDS: Record<RefProblem, string> = {
 };
 export const SUPPORT: Record<NonNullable<PathRecord["nation"]>, string> = {
   "england-wales": "Victim Support is free, day or night, on 0808 168 9111.",
-  scotland: "Victim Support Scotland is on 0800 160 1985, Monday to Friday, 8am to 8pm.",
+  scotland: "Victim Support Scotland is free on 0800 160 1985, Monday to Friday, 8am to 8pm, and weekends, 10am to 4pm. It's closed on some holidays.",
   ni: "Victim Support NI is on 028 9024 3133 (Belfast) or 028 7137 0086 (Foyle).",
 };
 export const SOURCES = [

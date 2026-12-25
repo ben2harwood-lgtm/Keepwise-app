@@ -49,6 +49,13 @@ export function ombudsmanDate(record: PathRecord): string | null {
   return record.finalOn ? addMonths(record.finalOn, LIMITS.ombudsmanMonths) : null;
 }
 
+/** The adult can complain: about the bank's answer, or because its date has passed without one. */
+export function canComplain(record: PathRecord, today: string): boolean {
+  const due = bankDate(record);
+  if (record.outcome !== null) return record.outcome !== "refunded";
+  return record.settled || record.contacts.complaint !== undefined || (due !== null && today > due.on);
+}
+
 /** The first check-in is today. The others count from the day the bank was called. */
 export function checkInDate(record: PathRecord, id: (typeof CHECK_INS)[number]): string | null {
   return checkInOn(record.contacts.bank?.on, id);
@@ -57,7 +64,8 @@ export function checkInDate(record: PathRecord, id: (typeof CHECK_INS)[number]):
 function moneyNext(record: PathRecord, today: string): Next | null {
   const { contacts, outcome, payment } = record;
   if (outcome === "refunded" || record.settled) return null;
-  if (outcome === null) {
+  // A bank that never answers can be complained about too, so a complaint is followed up with or without its answer.
+  if (outcome === null && !contacts.complaint) {
     if (!payment) return { id: "payment", step: "chase", on: null };
     const due = bankDate(record);
     if (!due) return { id: "ask-date", step: "chase", on: null };

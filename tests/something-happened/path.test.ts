@@ -7,9 +7,13 @@ import FirstHourPage from "../../app/first-hour/page";
 import { manifest } from "../../features/something-happened/manifest";
 import { capabilityVisible } from "../../features/_shell/catalogue";
 import { addMonths, addWorkingDays } from "../../features/something-happened/logic/days";
-import { bankDate, checkInDate, lastBankDate, nextAction, ombudsmanDate, stepDone } from "../../features/something-happened/logic/path";
-import { changed, emptyRecord, type PathRecord } from "../../features/something-happened/logic/record";
+import { bankDate, canComplain, checkInDate, lastBankDate, nextAction, ombudsmanDate, stepDone } from "../../features/something-happened/logic/path";
+import { changed, emptyRecord, parseRecord, type PathRecord } from "../../features/something-happened/logic/record";
+import { emptyAccount, type AccountRecord } from "../../features/something-happened/logic/account";
+import { account } from "../../features/something-happened/ui/account";
+import { Path } from "../../features/something-happened/ui/frame";
 import { makeContact, refProblem } from "../../features/something-happened/logic/shared";
+import { BULLYING_HELP, pictureHelpHeld } from "../../lib/safety/picture-help";
 import { APPROVED, NEW } from "../../features/something-happened/words";
 import * as accountWords from "../../features/something-happened/words-account";
 import * as phoneWords from "../../features/something-happened/words-phone";
@@ -107,6 +111,25 @@ describe("what to do next", () => {
     expect(id(answered, "2027-08-10")).toBe("ombudsman-late");
     expect(id({ ...answered, settled: true }, "2027-02-11")).toBe("finished");
   });
+  it("lets an adult complain about a bank that never answers, and follows that complaint up", () => {
+    const quiet: PathRecord = { ...waiting, checkIns: ["today", "week", "month"] };
+    expect(canComplain(quiet, "2027-01-18")).toBe(false);
+    expect(canComplain(quiet, "2027-01-19")).toBe(true);
+    expect(canComplain({ ...quiet, outcome: "refunded" }, "2027-01-19")).toBe(false);
+    expect(canComplain({ ...quiet, payment: "card" }, "2027-06-14")).toBe(false);
+    const complained = changed(quiet, { contacts: { ...quiet.contacts, complaint: { on: "2027-01-20", ref: "" } } });
+    expect(nextAction(complained, "2027-01-21")).toMatchObject({ id: "wait-complaint", on: "2027-02-10" });
+    expect(id(complained, "2027-02-11")).toBe("chase-complaint");
+    expect(id({ ...complained, contacts: { ...complained.contacts, ombudsman: called } }, "2027-02-11")).toBe("wait-ombudsman");
+    // They can end it without an answer too, with or without a complaint, and take that back.
+    const left = changed(quiet, { settled: true });
+    expect(id(left, "2027-06-14")).toBe("finished");
+    expect(canComplain(left, "2027-06-14")).toBe(true);
+    expect(parseRecord(left)).toEqual(left);
+    expect(id(changed(left, { settled: false }), "2027-06-14")).toBe("chase-bank");
+    expect(changed(complained, { settled: true }).settled).toBe(true);
+    expect(id({ ...complained, settled: true }, "2027-02-11")).toBe("finished");
+  });
   it("puts a check-in that is due ahead of waiting, and is not finished until all are done", () => {
     expect(checkInDate(waiting, "week")).toBe("2027-01-18");
     expect(id({ ...waiting, checkIns: [] }, "2027-01-11")).toBe("check-in");
@@ -136,6 +159,12 @@ describe("closed, and sending nothing", () => {
 
   it("is hidden from members", () => {
     expect(capabilityVisible(manifest, false)).toBe(false);
+  });
+  it("opens only once the emergency page's own picture and bullying cards are open, because the two must agree", () => {
+    expect(capabilityVisible(manifest, false) && pictureHelpHeld()).toBe(false);
+  });
+  it("tells readers what it keeps in the privacy notice", () => {
+    expect(read("app/privacy/page.tsx")).toMatch(/capabilityVisible\(somethingHappened, false\) && <p>If you choose to keep a record in Something’s happened/);
   });
   it("stores what is typed in one file only, and has no way to send it", () => {
     // state.ts would join the member's saved choices and backup file.
@@ -194,6 +223,29 @@ describe("wording", () => {
     }
     const all = JSON.stringify([NEW, accountWords, bullyingWords]).replace(APPROVED.keepMessages, "").replace(bullyingWords.BULLYING_COPIED.dontReply, "");
     expect(all).not.toMatch(/screenshot|photograph/i);
+  });
+  it("shows the partner or ex warning before the bank, wherever a hacked account asks about money", () => {
+    const shown = (record: Partial<AccountRecord>) => renderToStaticMarkup(createElement(Path as never, { plan: account, day: "2027-01-11", initial: { ...emptyAccount, ...record } } as never));
+    const warning = "Read the warning in step 2 before you do anything else, even calling the bank.";
+    const start = shown({});
+    expect(start.indexOf(warning)).toBeGreaterThan(-1);
+    expect(start.indexOf(warning)).toBeLessThan(start.indexOf("Could they have taken money"));
+    const taken = shown({ money: "yes" });
+    expect(taken.indexOf("afraid of someone close to you")).toBeGreaterThan(-1);
+    expect(taken.indexOf("afraid of someone close to you")).toBeLessThan(taken.indexOf('href="tel:159"'));
+    const step = taken.slice(taken.indexOf('id="account-money"'));
+    expect(step.indexOf(warning)).toBeGreaterThan(-1);
+    expect(step.indexOf(warning)).toBeLessThan(step.indexOf('href="tel:159"'));
+  });
+  it("puts 999 before the bank after a robbery, and the police step before the school when things get worse", () => {
+    expect(phoneWords.PHONE_NEXT.bank.text).toMatch(/call 999 first\. Then call the bank/);
+    for (const words of [bullyingWords.BULLYING_NEXT.finished.text, pictureWords.PICTURE_NEXT.finished.text]) expect(words).toMatch(/threats.*go back to step 2/);
+    expect(bullyingWords.BULLYING.staff.indexOf("101")).toBeLessThan(bullyingWords.BULLYING.staff.indexOf("head teacher"));
+  });
+  it("says the same as the emergency page's bullying card about money, pictures and the school", () => {
+    expect(bullyingWords.BULLYING.dontPay).toBe(BULLYING_HELP.BLACKMAIL.ask);
+    expect(bullyingWords.BULLYING.who).toBe(BULLYING_HELP.SCHOOL);
+    expect(read("app/emergency/page.tsx")).toContain('id="child-threatened"');
   });
   it("uses the helpline numbers checked at source, and never the wrong Wales number", () => {
     const all = JSON.stringify([accountWords, bullyingWords]);

@@ -79,9 +79,11 @@ export function nextAccount(record: AccountRecord, today: string): AccountNext {
   if (access === null) return at("access", "access");
   if (access === "out" && !contacts.recovery) return at("recover", "access");
   if ((access === "in" || access === "back") && record.lock.length < LOCK.length) return at("lock", "access");
-  if (record.others.length < OTHERS.length) return at("others", "others");
-  if (!record.warned) return at("warn", "report");
-  if (access === "out" && record.answerOn && today > record.answerOn) return at("chase-service", "access", record.answerOn);
+  const chase = access === "out" && record.answerOn && today > record.answerOn ? at("chase-service", "access", record.answerOn) : undefined;
+  // These can't wait for the service. A day it has missed is shown beside them.
+  if (record.others.length < OTHERS.length) return { ...at("others", "others"), ...(chase && { then: chase }) };
+  if (!record.warned) return { ...at("warn", "report"), ...(chase && { then: chase }) };
+  if (chase) return chase;
   if (!contacts.report && !record.noReport) return at("report", "report");
   const waiting = access === "out" ? (record.answerOn ? at("wait-service", "access", record.answerOn) : at("ask-service", "access"))
     // A stranger may still hold the email, so this is never finished while it is out of reach.
