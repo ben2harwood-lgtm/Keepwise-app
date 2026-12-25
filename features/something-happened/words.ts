@@ -128,7 +128,7 @@ export const NEXT_WORDS: Record<NextId, { title: string; text: string }> = {
   "wait-bank": { title: "Wait for the bank", text: "You should have an answer by the date below, unless the bank has asked you for more information." },
   "chase-bank": { title: "Call the bank again", text: "The date below has passed. Have your reference ready and ask what's happening with your claim. If the bank still doesn't answer, tell it you want to make a complaint about the delay. It's free, and step 5 shows how." },
   complain: { title: "Decide whether to challenge the answer", text: "If you disagree with the bank, you can make a complaint for free." },
-  "wait-complaint": { title: "Wait for the bank's answer to your complaint", text: "The bank should reply by the date below, or tell you why it needs longer." },
+  "wait-complaint": { title: "Wait for the bank's answer to your complaint", text: "The bank should reply by the date below, or tell you why it needs longer. If it has said no since you complained, or refunded only some of it, tell it you disagree with that too." },
   "chase-complaint": { title: "Chase your complaint", text: "The date below has passed. If the bank hasn't replied, you can go to the Financial Ombudsman Service now. If it told you why it needs longer, it must give its final answer within 35 working days of your complaint. After that, you can go to the ombudsman." },
   ombudsman: { title: "Decide whether to go to the ombudsman", text: "It's free. Ask before the date below." },
   "ombudsman-late": { title: "Ask the ombudsman if it can still help", text: "The six months have passed. It can sometimes look at a late case, so ask." },

@@ -25,7 +25,7 @@ export const BULLYING = {
   police: "If there are threats of violence, or someone is in danger now, call 999. Otherwise call the police on 101. You don't need to write it down first. Don't delete anything.",
   /** The emergency page's own bullying card, word for word (lib/safety/picture-help.ts). Change them together. */
   dontPay: "Is someone pushing your child for money, or for nude or sexual pictures? Don't pay or send anything.",
-  notCrime: "Upsetting messages with no threats? Report them in the app, and talk to your child about telling the school. If they keep coming, call the police on 101 for advice.",
+  notCrime: "Upsetting messages, but nothing on this list? Report them in the app, and talk to your child about telling the school. If they keep coming, call the police on 101 for advice.",
   adult: "If an adult is doing this, it may be abuse. Don't speak to that person about it. Call the police on 101, or 999 if a child is in danger. You can also call your local children's social services. In Northern Ireland, that's the Gateway team.",
   nspcc: "Not sure what to do? Adults can call the NSPCC on 0808 800 5000, Monday to Friday, 10am to 4pm.",
   app: "Do these with your child, in this order.",

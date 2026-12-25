@@ -8,7 +8,7 @@ import { manifest } from "../../features/something-happened/manifest";
 import { capabilityVisible } from "../../features/_shell/catalogue";
 import { addMonths, addWorkingDays } from "../../features/something-happened/logic/days";
 import { bankDate, canComplain, checkInDate, lastBankDate, nextAction, ombudsmanDate, stepDone } from "../../features/something-happened/logic/path";
-import { changed, emptyRecord, type PathRecord } from "../../features/something-happened/logic/record";
+import { changed, emptyRecord, parseRecord, type PathRecord } from "../../features/something-happened/logic/record";
 import { emptyAccount, type AccountRecord } from "../../features/something-happened/logic/account";
 import { account } from "../../features/something-happened/ui/account";
 import { Path } from "../../features/something-happened/ui/frame";
@@ -121,7 +121,12 @@ describe("what to do next", () => {
     expect(nextAction(complained, "2027-01-21")).toMatchObject({ id: "wait-complaint", on: "2027-02-10" });
     expect(id(complained, "2027-02-11")).toBe("chase-complaint");
     expect(id({ ...complained, contacts: { ...complained.contacts, ombudsman: called } }, "2027-02-11")).toBe("wait-ombudsman");
-    // They can end it without an answer too.
+    // They can end it without an answer too, with or without a complaint, and take that back.
+    const left = changed(quiet, { settled: true });
+    expect(id(left, "2027-06-14")).toBe("finished");
+    expect(canComplain(left, "2027-06-14")).toBe(true);
+    expect(parseRecord(left)).toEqual(left);
+    expect(id(changed(left, { settled: false }), "2027-06-14")).toBe("chase-bank");
     expect(changed(complained, { settled: true }).settled).toBe(true);
     expect(id({ ...complained, settled: true }, "2027-02-11")).toBe("finished");
   });

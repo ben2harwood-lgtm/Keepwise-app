@@ -53,7 +53,7 @@ export function ombudsmanDate(record: PathRecord): string | null {
 export function canComplain(record: PathRecord, today: string): boolean {
   const due = bankDate(record);
   if (record.outcome !== null) return record.outcome !== "refunded";
-  return record.contacts.complaint !== undefined || (due !== null && today > due.on);
+  return record.settled || record.contacts.complaint !== undefined || (due !== null && today > due.on);
 }
 
 /** The first check-in is today. The others count from the day the bank was called. */

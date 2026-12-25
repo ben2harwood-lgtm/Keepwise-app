@@ -85,16 +85,14 @@ export function nextPicture(record: PictureRecord, today: string): PictureNext {
   if (school === null) return at("school-who", "school");
   if (school === "yes" && !contacts.school && !record.schoolDone) return at("school", "school");
   const removal = removalDate(record);
-  if (removal && today >= removal) return at("check-removal", "remove", removal);
   const review = schoolDate(record);
   const late = review && today >= review.on ? at("review-school", "school", review.on) : undefined;
   const checkIn = CHECK_INS.find((id) => !record.checkIns.includes(id));
   const checkOn = checkIn ? checkInOn(record.startedOn, checkIn) : null;
   // A picture can stay up for weeks, so a school day or a check-in that is due is shown beside it.
-  if (record.down === "no" && !record.left) {
-    const then = late ?? (checkOn && checkOn <= today ? at("check-in", "after", checkOn) : undefined);
-    return { ...at("still-up", "remove"), ...(then && { then }) };
-  }
+  const then = late ?? (checkOn && checkOn <= today ? at("check-in", "after", checkOn) : undefined);
+  if (removal && today >= removal) return { ...at("check-removal", "remove", removal), ...(then && { then }) };
+  if (record.down === "no" && !record.left) return { ...at("still-up", "remove"), ...(then && { then }) };
   if (late) return late;
 
   const waits: PictureNext[] = [];

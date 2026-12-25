@@ -36,8 +36,10 @@ describe("a lost or stolen phone", () => {
     expect(id({ ...called, found: true })).toBe("finished");
     expect(phoneDone({ ...called, found: true }, "after")).toBe(true);
     expect(id({ ...called, card: null, accounts: [] })).toBe("accounts");
-    // A lost, locked phone that comes back needs nothing more, as before.
-    expect(id({ ...safe, card: null, found: true })).toBe("finished");
+    // A lost, locked phone that comes back needs nothing more, once they've said there was no card with it.
+    expect(id({ ...safe, card: null, found: true })).toBe("card");
+    expect(phoneDone({ ...safe, card: null, checkIns: [], found: true }, "after")).toBe(false);
+    expect(id({ ...safe, found: true })).toBe("finished");
   });
   it("puts the bank first as soon as someone could be inside the phone", () => {
     expect(id({ ...emptyPhone, open: "yes" })).toBe("lock");
@@ -64,8 +66,8 @@ describe("a lost or stolen phone", () => {
       expect(phoneDone({ ...emptyPhone, ...record }, "after")).toBe(false);
     }
     expect(id({ ...emptyPhone, found: true, kind: "stolen" })).toBe("bank");
-    expect(id({ ...emptyPhone, found: true, kind: "lost", open: "no" })).toBe("finished");
-    expect(phoneDone({ ...emptyPhone, found: true, kind: "lost", open: "no" }, "after")).toBe(true);
+    expect(id({ ...emptyPhone, found: true, kind: "lost", open: "no", card: "no" })).toBe("finished");
+    expect(phoneDone({ ...emptyPhone, found: true, kind: "lost", open: "no", card: "no" }, "after")).toBe(true);
   });
   it("never lets a SIM that hasn't come hold up the police, the insurer or a check-in", () => {
     const noSim: PhoneRecord = { ...safe, kind: "stolen", insured: null, accounts: ["email", "device", "banking"], contacts: { network: on(today), bank: on(today) } };

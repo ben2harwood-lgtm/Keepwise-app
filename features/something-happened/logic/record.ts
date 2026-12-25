@@ -44,7 +44,7 @@ export function changed(record: PathRecord, next: Partial<PathRecord>): PathReco
   const { bank, complaint } = merged.contacts;
   if (bank && merged.promisedOn && merged.promisedOn < bank.on) merged.promisedOn = null;
   if (complaint && merged.finalOn && merged.finalOn < complaint.on) merged.finalOn = null;
-  if (merged.outcome === null && !complaint) merged.settled = false;
+  if (record.outcome !== null && merged.outcome === null && !complaint) merged.settled = false;
   return merged;
 }
 

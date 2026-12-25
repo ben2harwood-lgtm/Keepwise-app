@@ -15806,7 +15806,7 @@
         "Decide whether to challenge the answer",
         "If you disagree with the bank, you can make a complaint for free.",
         "Wait for the bank's answer to your complaint",
-        "The bank should reply by the date below, or tell you why it needs longer.",
+        "The bank should reply by the date below, or tell you why it needs longer. If it has said no since you complained, or refunded only some of it, tell it you disagree with that too.",
         "The date below has passed. If the bank hasn't replied, you can go to the Financial Ombudsman Service now. If it told you why it needs longer, it must give its final answer within 35 working days of your complaint. After that, you can go to the ombudsman.",
         "Decide whether to go to the ombudsman",
         "It's free. Ask before the date below.",
@@ -16014,7 +16014,7 @@
         "Nothing left to do",
         "Every step is marked complete by you, or the phone is back.",
         "Marked complete by you",
-        "Move your messages to the new SIM",
+        "Sign back in to your messaging apps",
         "Do it when the new SIM arrives. The last box in step 3 shows how."
       ],
       "sources": ["features/something-happened/words-phone.ts"],
@@ -16334,13 +16334,12 @@
         "Yes, or I'm not sure",
         "No, none of these",
         "Is someone pushing your child for money, or for nude or sexual pictures? Don't pay or send anything.",
-        "Upsetting messages with no threats? Report them in the app, and talk to your child about telling the school. If they keep coming, call the police on 101 for advice.",
-        "Go to the blackmail help now."
+        "Upsetting messages, but nothing on this list? Report them in the app, and talk to your child about telling the school. If they keep coming, call the police on 101 for advice."
       ],
-      "sources": ["features/something-happened/words-bullying.ts", "features/something-happened/ui/bullying.tsx"],
+      "sources": ["features/something-happened/words-bullying.ts"],
       "surfaces": ["/library/x/something-happened"],
       "kind": "sources",
-      "evidence": "Marked: emergency and child safety. The facts come from the pages listed or linked for this problem, last read 22 December 2026. Some lines follow the emergency page, including its held drafts, which aren't approved. Four lines changed or added 25 December 2026 to match the emergency page's held bullying card. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "evidence": "Marked: emergency and child safety. The facts come from the pages listed or linked for this problem, last read 22 December 2026. Some lines follow the emergency page, including its held drafts, which aren't approved. Three lines changed or added 25 December 2026. The line about not paying or sending anything is the emergency page's held bullying card word for word. The frightening messages line follows that card. The upsetting messages line is our own. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
       "scope": "Something's happened (KW077), Online bullying: step 2, when to tell the police. Some lines also show in other problems. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
@@ -17096,6 +17095,18 @@
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
+    },
+    {
+      "id": "CLM-9870",
+      "wording": "Go to the blackmail help now.",
+      "sources": ["features/something-happened/ui/bullying.tsx"],
+      "surfaces": ["/library/x/something-happened"],
+      "kind": "sources",
+      "evidence": "Marked: emergency and child safety. The words of a link to the blackmail help on the emergency page, added 25 December 2026. Shorter than the link on that page's held bullying card. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), Online bullying: step 2, when to tell the police. Switched off: members can't see it yet.",
+      "owner": "KW077 / Something's happened",
+      "status": "pending-ben",
+      "withdrawWhen": "This wording, the feature, or the emergency page's blackmail help changes."
     },
     {
       "id": "CLM-2051",

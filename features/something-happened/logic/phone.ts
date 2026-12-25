@@ -61,7 +61,7 @@ export function nextPhone(record: PhoneRecord, today: string): PhoneNext {
   // Finishing here would skip the bank for someone whose phone was taken unlocked.
   if (backUnknown(record)) return at("open", "money");
   // A phone that comes back may come back without the card.
-  if (record.found && !bankFirst(record) && (!callsBank(record) || contacts.bank)) return at("finished", "after");
+  if (record.found && !bankFirst(record) && (record.card === "no" || contacts.bank)) return at("finished", "after");
   // Locking is quick and also stops the phone being used to pay. If someone may be inside it, the bank comes before the network's queue.
   if (!record.locked && !record.found) return at("lock", "lock");
   if (callsBank(record) && !contacts.bank) return at("bank", "money");
@@ -90,7 +90,7 @@ export function phoneDone(record: PhoneRecord, step: PhoneStep): boolean {
     case "accounts": return record.accounts.length === ACCOUNTS.length;
     case "report": return (record.kind === "lost" || (record.kind === "stolen" && contacts.police !== undefined))
       && (record.insured === "no" || (record.insured === "yes" && contacts.insurer !== undefined));
-    case "after": return (record.found && !backUnknown(record) && (!callsBank(record) || (!bankFirst(record) && contacts.bank !== undefined) || (phoneDone(record, "money") && phoneDone(record, "accounts"))))
+    case "after": return (record.found && !backUnknown(record) && phoneDone(record, "money") && (!bankFirst(record) || phoneDone(record, "accounts")))
       || LOOK_BACK.every((id) => record.checkIns.includes(id));
   }
 }
