@@ -83,6 +83,27 @@ export function copyBlocks(file, source, { whole = false } = {}) {
     return false;
   };
 
+  /** Whether this is the `x` of <script dangerouslySetInnerHTML={{ __html: x }} />, for code that a browser runs. Data for search engines has a type. */
+  const runs = (node) => {
+    const [html, , , attribute] = [node.parent, node.parent?.parent, node.parent?.parent?.parent, node.parent?.parent?.parent?.parent];
+    if (!html || !ts.isPropertyAssignment(html) || html.initializer !== node || html.name.getText(sf) !== "__html") return false;
+    if (!attribute || !ts.isJsxAttribute(attribute) || attribute.name.getText(sf) !== "dangerouslySetInnerHTML") return false;
+    const tag = attribute.parent.parent;
+    return tag.tagName.getText(sf) === "script" && tag.attributes.properties.every((a) => ts.isJsxAttribute(a) && a.name.getText(sf) !== "type");
+  };
+  /** Script code in a string: put straight into a script tag, or kept in a const that this file uses for nothing else. */
+  const scriptCode = (node) => {
+    if (!whole) return false;
+    if (runs(node)) return true;
+    const held = node.parent;
+    if (!ts.isVariableDeclaration(held) || held.initializer !== node || !ts.isIdentifier(held.name) || !ts.isVariableStatement(held.parent.parent)
+      || !(held.parent.flags & ts.NodeFlags.Const) || held.parent.parent.modifiers?.length) return false;
+    const uses = [];
+    const find = (n) => { if (ts.isIdentifier(n) && n.text === held.name.text && n !== held.name && n.parent.tagName !== n) uses.push(n); ts.forEachChild(n, find); };
+    find(sf);
+    return uses.length > 0 && uses.every(runs);
+  };
+
   const skipped = (node) => {
     if (whole && unseen(node)) return true;
     for (let p = node.parent; p; p = p.parent) {
@@ -131,6 +152,13 @@ export function copyBlocks(file, source, { whole = false } = {}) {
   }).join("");
 
   const visit = (node) => {
+    if ((ts.isNoSubstitutionTemplateLiteral(node) || ts.isTemplateExpression(node)) && scriptCode(node)) {
+      // The code isn't wording, but a string inside it can be, such as a message it shows. A filled-in value becomes a 0.
+      const code = ts.isTemplateExpression(node) ? [node.head.text, ...node.templateSpans.map((s) => `0${s.literal.text}`)].join("") : node.text;
+      for (const b of copyBlocks("script.js", code, { whole })) blocks.push({ text: b.text, line: lineOf(node) + b.line - 1 });
+      ts.forEachChild(node, visit);
+      return;
+    }
     if (whole && plus(node) && operands(node).some(isText)) {
       const parts = operands(node);
       const text = parts.map((p) => isText(p) ? p.text : " … ").join("");
