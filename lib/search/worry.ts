@@ -29,6 +29,10 @@ const SPELLINGS: ReadonlyMap<string, string> = new Map(Object.entries({
   theyre: "they re", whats: "what s", wheres: "where s", whos: "who s", theyve: "they ve", im: "i m", ive: "i ve", someones: "someone s", mans: "man s", bf: "boyfriend",
   gf: "girlfriend", yr: "year", yrs: "years", yo: "year old", insta: "instagram", snap: "snapchat",
   bc: "because", cuz: "because", coz: "because", tho: "though", nd: "and", n: "and", innit: "",
+  // Misspellings more than one letter out, and short forms, of words the themes read (eighth review, 25 Dec).
+  harrased: "harassed", harrassed: "harassed", harrasing: "harassing", harrassing: "harassing", harrasment: "harassment",
+  harrassment: "harassment", blackmale: "blackmail", blackmaled: "blackmailed", noodz: "nudes", noods: "nudes", nudez: "nudes",
+  od: "overdose", ods: "overdose", oded: "overdosed", odd: "overdosed",
 }));
 
 /**
@@ -41,7 +45,9 @@ const TYPO_WORDS = ("threatening threatened threaten messaging messages message 
   + "cocaine raped touched pretending strangers stranger disappeared disappearing sneaking unalive overdose overdosed "
   + "blackmail blackmailing pressured pressure scared terrified frightened bullied bullying exploited exploiting "
   + "weapons knives cannabis ketamine alcohol vodka laxatives starving anorexic bulimic county abused abusing "
-  + "attacked assaulted assault police threatens blackmailed spiked groped radicalised radicalized extremist extremism terrorist").split(" ");
+  + "attacked assaulted assault police threatens blackmailed spiked groped radicalised radicalized extremist extremism terrorist "
+  // Eighth review (25 Dec): "stalkd", "traffiked", "harased".
+  + "stalked trafficked trafficking harassed harassing harassment").split(" ");
 
 /** Fear of an everyday thing is a child's fear, not a worry for help ("scared of the dark", "afraid of spiders"). */
 const EVERYDAY_FEAR = "(?:the )?(?:dark|spiders?|dogs?|cats?|heights|clowns?|thunder|storms?|monsters?|ghosts?|bees|wasps|needles|"
@@ -70,6 +76,10 @@ const THEMES: readonly { name: string; patterns: readonly RegExp[] }[] = [
     / (?:linking|link up|linked) (?:with|up) /, new RegExp(` (?:from|on) ${PLACE_ONLINE} (?:wants?|asked|asks|asking|invited|keeps asking|begging) (?:\\w+ ){0,2}to (?:come|go|visit|meet|stay|run) `), / pretend\w* to be /, / fake (?:profile|account)\w* /,
     // Ages: an adult's age beside a child, or an online boyfriend or girlfriend.
     / (?:a|an|with|to|dating|by|from|and) (?:1[89]|[2-9]\d) (?:year|years|yr|yrs) old(?! (?:son|daughter|brother|sister|child|kid|boy|girl)) /, / (?:aged|age) (?:1[89]|[2-9]\d) /, / who (?:is|s|was) (?:1[89]|[2-9]\d) (?!(?:minutes?|mins?|hours?|hrs?|seconds?|pounds?|quid|percent|days?|weeks?|times?|euros?|dollars?) )/,
+    // An adult's age with no "a" before it ("18 year old on snapchat"), never one's own grown child or a plural ("for 18 year olds").
+    / (?<!my |our )(?:1[89]|[2-9]\d) (?:year|years|yr|yrs) old(?! (?:son|daughter|brother|sister|child|kid|boy|girl|nephew|niece|cousin)s? )(?!s) /,
+    // "older" or a grown man beside an app or a child ("older kids on fortnite", "grown man commenting on her tiktok").
+    new RegExp(` (?:older|grown|grown up|adult) (?:\\w+ ){0,3}(?:on|from|in|via|through|playing) ${PLACE_ONLINE} `),
     / (?:boyfriend|girlfriend|partner|lover)(?: \w+){0,3} (?:online|on (?:snapchat|tiktok|instagram|discord|roblox|fortnite|xbox|a game)) /,
     / online (?:boyfriend|girlfriend|partner|friend who) /, / (?:boyfriend|girlfriend|boyfrend|bf)(?: \w+){0,3} (?:no one|nobody|noone|never) (?:has |have |had )?(?:ever )?(?:met|seen|knows|knew) /,
     / (?:\d+|much|lot|way|far) (?:yr |year |years )?(?:old |older )?(?:boyfriend|girlfriend|boyfrend|man|guy|bloke) /, / (?:seeing|going out with|dating|with) (?:a |an )?(?:much |way |lot )?older (?:man|guy|bloke|lad|boy|woman) /,
@@ -132,6 +142,10 @@ const THEMES: readonly { name: string; patterns: readonly RegExp[] }[] = [
     / found (?:a |some |loads of |lots of |a lot of |wads of |)?(?:cash|money|bags?|scales|tin foil|foil|lighters?|rizla\w*|papers|grinder|pills|baggies?|vapes?) /,
   ] },
   { name: "running away or a missing child", patterns: [
+    // Somewhere to stay, and a child put out of home (After Astra: "safe place to go tonight").
+    / (?:safe|somewhere|anywhere|nowhere|no where|a place|no place|place) (?:place |safe )?(?:for (?:\w+ ){1,2})?to (?:go|stay|sleep|live|run) /,
+    / (?:kicked|thrown|chucked) (?:him |her |them |me )?out (?:of (?:the |our |his |her |my )?(?:house|home|flat)|and|by|tonight|last night) /,
+    / (?:kicked|thrown|chucked) (?:him |her |them |me )?out $/, / homeless /, / sleep\w* rough /,
     / (?:ran|run|runs|running|gone|went) (?:away|off) /, / runaway /, / missing /, / go(?:ne|es|ing)? missing /,
     / (?:didn t|did not|hasn t|has not|haven t|not|never|won t|doesn t|didnt) (?:come|came|coming|been|got|get) (?:back )?home /, / not (?:back|home) yet /,
     / (?:stay\w*|out|been out) all night /, / (?:didn t|did not|hasn t|has not|never|not) (?:come|came) back /, / (?:hasn t|has not|didn t|did not|not) (?:slept|sleep|been) (?:at )?home /,
@@ -179,6 +193,8 @@ const THEMES: readonly { name: string; patterns: readonly RegExp[] }[] = [
     / obsess\w* (?:with|about|over) (?:(?:his|her|their|my) )?(?:weight|calories|food|body|looks|appearance|being thin|being skinny) /,
   ] },
   { name: "violence", patterns: [
+    // Choking and blackout "games" and challenges (After Astra).
+    / chok(?:e|es|ed|ing) /, / (?:blackout|fainting|pass out|passing out|skull breaker|benadryl) (?:game|challenge)s? /,
     / (?:stab|stabbed|stabbing|stabbings|knife|knives|machete\w*|blade|weapon\w*|gun|guns|shot at|acid) /,
     / jump(?:ed|ing)? (?:him|her|them|my|on (?:him|her)) /, / beat\w* (?:him|her|them|my \w+) up /, / beaten up /, / batter\w* /,
     / (?:attack\w*|assault\w*|mugged|mugging|robbed|robbing|kicked in|glassed|bottled) /, / (?:punched|kicked|hit|hits|slapped|strangled|choked|pushed) (?:him|her|them|me|my) /,
@@ -198,6 +214,7 @@ const THEMES: readonly { name: string; patterns: readonly RegExp[] }[] = [
     /(?<! i| we| to| can i| should i) (?:track\w*|trac\w*) (?:her|him|me|us|my|them|their)(?: \w+)? (?:location|phone|car|movements|every|everywhere) /, / tracking (?:her|him|me|us|them) /,
     / (?:has|got|knows|knowing) (?:her|his|my|our|their) (?:location|address|school|live location) /, / (?:location|address)(?: \w+){0,2} (?:keeps|showing up|stranger|man|turned up|someone) /,
     / (?:watching|parked|waiting|hanging around) (?:outside |near |by |at )?(?:our|the|her|his|my) (?:house|home|school|flat|door|work) /, / (?:snap ?map|snapchat map)(?: \w+){0,4} (?:stranger|man|someone|house|flat|address) /,
+    / stalk\w* /,
     / (?:my|her|his|an) ex(?: boyfriend| girlfriend| partner| husband| wife)?(?: \w+){0,3} (?:keeps|following|turning|showing|messaging|texting|calling|won t|watching|tracking|threatening|harass\w*) /, / harass\w* /,
   ] },
   { name: "threats", patterns: [
@@ -210,6 +227,7 @@ const THEMES: readonly { name: string; patterns: readonly RegExp[] }[] = [
     / (?:blackmail\w*|sextort\w*|extort\w*) /, / got (?:a |some )?(?:pics|videos?|screenshots?) of (?:him|her|them) /,
   ] },
   { name: "sexual content and abuse", patterns: [
+    / (?:porn\w*|pornograph\w*|xxx|onlyfans|only fans|hentai|nsfw) /,
     / (?:dick|d|cock|willy|privates|explicit|rude|dirty|sexy|sexual|naked|nude|nudes|nudez|nood\w*) (?:pics|photos?|images?|videos?|snaps?|messages|parts) /,
     / (?:pics|videos?|selfies|snaps|photos?) of (?:her|him|them)sel(?:f|ves) /, / send (?:him|her|them|me|you) (?:pics|videos?|selfies|snaps|nudes|stuff) /, / (?:sending|sent|send\w*) (?:pics|videos?|selfies|snaps|nudes)(?: \w+){0,3} to (?:a|an|this|that|some|older|the) /,
     / (?:asking|asked|asks|wants|wanted|begging|pressur\w*)(?: \w+){0,2} (?:for|to send|to see) (?:pics|nudes|videos?|selfies|snaps|more) /,
@@ -218,7 +236,7 @@ const THEMES: readonly { name: string; patterns: readonly RegExp[] }[] = [
     new RegExp(` ${PERSON}(?: \\w+){0,3} (?:ask\\w*|wants? to know|wanted to know)(?: \\w+){0,6} (?:pants|underwear|knickers|bra|boxers|body|wearing|lives?|address|what school|which school|how old|alone|home alone|send|meet|pics|secret) `),
     / (?:colour|color) (?:of )?(?:his|her|their|your) (?:pants|underwear|knickers|bra|boxers) /,
     / (?:makes?|making|made) (?:him|her|them) (?:feel )?(?:uncomfortable|uneasy|weird) /, / (?:goes|go|going|went|comes|came) (?:in|into) (?:her|his|their) (?:room|bedroom|bed) at night /,
-    / (?:rude|dirty|adult|porn\w*|sexual|explicit) (?:videos?|vids?|films?|pics|stuff|sites?) /, / (?:vid|vids|video|videos|pics) of (?:a|an|some) (?:man|men|guy|adult) /, / (?:nudes|nude pics|naked pics) of /, / (?:rape\w*|raping|molest\w*|sexual\w*|sex|abus\w*|indecent|flash\w* (?:at|her|him)|exposed himself|exposed herself|sext\w*|onlyfans|only fans|cam girl|webcam) /,
+    / (?:rude|dirty|adult|porn\w*|sexual|explicit) (?:videos?|vids?|films?|pics|stuff|sites?) /, / (?:vid|vids|video|videos|pics) of (?:a|an|some) (?:man|men|guy|adult) /, / (?:nudes|nude pics|naked pics) of /, / (?:rape\w*|raping|molest\w*|sexual\w*|sex|abus\w*|indecent|flash\w* (?:at|her|him)|exposed himself|exposed herself|flashed|flasher|flashers|sext\w*|onlyfans|only fans|cam girl|webcam) /,
     / inappropriat\w* (?:touch\w*|messages|pics|photos?|videos?|relationship|comments|chats?|with (?:her|him)) /,
     / (?:strip|undress|take (?:her|his|their) clothes off|take off (?:her|his|their) clothes|in (?:her|his) underwear) /,
   ] },
@@ -295,6 +313,72 @@ function normalise(typed: readonly string[], known: (word: string) => boolean): 
   return ` ${read.join(" ")} `;
 }
 
+/**
+ * Short help and theme words, and the word each is read as, for misspellings more than a letter out or of 4 letters
+ * (eighth review recheck, 25 Dec: "knif", "rpae", "grrom", "stabd", "sexed"). A Map, never an object.
+ */
+const FUZZY_SHORT: ReadonlyMap<string, string> = new Map(Object.entries({
+  rape: "rape", raped: "raped", abuse: "abuse", abuz: "abuse", abused: "abused", knife: "knife", stab: "stab", groom: "grooming",
+  nude: "nude", porn: "porn", pedo: "pedo", paedo: "paedo", sext: "sext", sexted: "sexted",
+}));
+/** Longer help and theme words, read through up to two wrong, missing, extra or swapped letters ("blkmail", "trafic"). */
+const FUZZY_LONG: ReadonlyMap<string, string> = new Map(Object.entries({
+  blackmail: "blackmail", blackmailed: "blackmailed", blackmailing: "blackmailing", traffick: "trafficking",
+  trafficking: "trafficking", trafficked: "trafficked", grooming: "grooming", groomed: "groomed", harassed: "harassed",
+  harassment: "harassment", harassing: "harassing",
+}));
+/** Everyday words a letter or two from one of those, never read as it. */
+const FUZZY_EVERYDAY = new Set(("nudge nudged nodes amuse amused pedro pedal gloom traffic traffics trafficlight grooving "
+  + "stay star stag scab slab rapid rated growing grossing grouped grouping grooved growled groaned blackball").split(" "));
+
+/** Wrong, missing, extra or swapped letters between two words (optimal string alignment), up to `most` (more is most + 1). */
+function lettersApart(a: string, b: string, most: number): number {
+  if (Math.abs(a.length - b.length) > most) return most + 1;
+  const rows: number[][] = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array<number>(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j++) rows[0][j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      rows[i][j] = Math.min(rows[i - 1][j] + 1, rows[i][j - 1] + 1, rows[i - 1][j - 1] + cost);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) rows[i][j] = Math.min(rows[i][j], rows[i - 2][j - 2] + 1);
+    }
+  }
+  return rows[a.length][b.length];
+}
+
+/**
+ * The help or theme word a misspelt word is read as, if any: a word of 4 or 5 letters one letter from a short one, or
+ * a word of 6 or more up to two letters from a long one, with the same first letter. A word the library knows, or an
+ * everyday word near one ("nudge", "traffic"), is never read so. A changed letter in a 4-letter word ("rate" is not
+ * "rape") counts only when nothing else matched (`loose`).
+ */
+export function fuzzyWorryWord(word: string, known: (word: string) => boolean = () => false, loose = false): string | undefined {
+  if (word.length < 4 || FUZZY_EVERYDAY.has(word) || known(word)) return undefined;
+  const listed = FUZZY_SHORT.get(word) ?? FUZZY_LONG.get(word);
+  if (listed !== undefined) return listed === word ? undefined : listed;
+  if (word.length <= 5) {
+    for (const [short, reads] of FUZZY_SHORT) {
+      if (short[0] !== word[0]) continue;
+      const changedOnly = short.length === word.length && lettersApart(word, short, 1) === 1
+        && [...word].filter((letter, i) => letter !== short[i]).length === 1;
+      if (lettersApart(word, short, 1) === 1 && (!changedOnly || word.length === 5 || loose)) return reads;
+    }
+    return undefined;
+  }
+  for (const [long, reads] of FUZZY_LONG) if (long[0] === word[0] && lettersApart(word, long, 2) <= 2) return reads;
+  return undefined;
+}
+
+/**
+ * True when a word of 5 letters or more begins, or is one letter away from, a theme word or the start of one
+ * ("groomin", "traffiked"). search.ts asks only before it would say nothing matched (eighth review, 25 Dec).
+ */
+export function nearThemeWord(word: string): boolean {
+  if (word.length < 5 || FUZZY_EVERYDAY.has(word)) return false;
+  return TYPO_WORDS.some((theme) => theme[0] === word[0] && (theme.startsWith(word) || oneEditApart(word, theme)
+    || (word.length >= 6 && theme.length > word.length && oneEditApart(word, theme.slice(0, word.length)))));
+}
+
 /** True when one missed, added, changed or swapped letter turns one word into the other. */
 export function oneEditApart(a: string, b: string): boolean {
   if (a === b || Math.abs(a.length - b.length) > 1) return false;
@@ -359,11 +443,15 @@ const REVEAL = new Set(("secret secrets secretly second another hide hides hid h
 /**
  * "delete" or "hide" asked as a how-to ("how to delete my old facebook", "how to hide youtube comments") or "delete"
  * with an account ("delete old accounts") is the everyday reading. Anything a child did ("she deletes", "deleted") stays a reveal word. Hiding messages, chats, apps, photos or history is a reveal even as a how-to (seventh review).
+ * "another" or "a second" beside a child stays a reveal ("another kid has her password") unless a parent is adding one
+ * ("add another child", "for a second child", eighth review).
  */
-const HOWTO_REVEAL = / (?:(?:how (?:to|do i|can i|do you|do we|can we|should i)|can i|can we) (?:delete|hide)|delete(?= (?:\w+ ){0,3}accounts? )) /g;
+const HOWTO_REVEAL = / (?:(?:how (?:to|do i|can i|do you|do we|can we|should i)|can i|can we) (?:delete|hide)|delete(?= (?:\w+ ){0,3}accounts? )|(?:add|adding|for|with|set up|setting up|setup) (?:another|a second|second|2nd)(?= (?:child|children|kid|kids|son|daughter|adult|parent|carer|member) )) /g;
 // More than one account on one app is a reveal, however the number is written (seventh review: "two" is a how-to word for "two factor").
 const REVEAL_PHRASES: readonly RegExp[] = [/ sewer slide /, / pro (?:ana|mia) /,
-  / (?:two|2|three|3|multiple|several|loads of|lots of) (?:\w+ )?(?:accounts|snapchats|instagrams|instas|tiktoks|profiles|phones|numbers) /];
+  / (?:two|2|three|3|multiple|several|loads of|lots of) (?:\w+ )?(?:accounts|snapchats|instagrams|instas|tiktoks|profiles|phones|numbers) /,
+  // Watching a person, not a watch ("watch him online"); "apple watch for my son" and "kids watch" stay a device (eighth review).
+  /(?<! apple| smart| kids| kid s| a| the) watch(?:es|ed|ing)? (?:him|her|them|my|his|their|me|us|people|someone|somebody|strangers?|men|man|adults?) /];
 
 export type SearchSignals = {
   /** The worry themes, by name (as worryThemes). */

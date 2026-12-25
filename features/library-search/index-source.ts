@@ -29,8 +29,21 @@ type Sources = {
 const EVERYDAY: Record<string, string> = {
   "/guides/hacked-account-or-lost-phone": "hacked hack locked password stolen lost police two factor 2fa authentication",
   "/guides/cyberbullying": "bully bullying bullied bullies abuse picked on left out nasty messages",
-  "/guides/deepfake-of-your-child": "deepfake deepfakes blackmail sextortion nude nudes naked photo picture image threat police fake ai",
-  "/guides/nudify-apps": "blackmail sextortion nude nudes naked photo picture image threat nudify undress",
+  // No catch-all picture words: "photo cleaner" is not image abuse (After Astra). search.ts IMAGE_ABUSE gates both guides.
+  "/guides/deepfake-of-your-child": "deepfake deepfakes blackmail sextortion nude nudes naked threat police fake ai",
+  "/guides/nudify-apps": "blackmail sextortion nude nudes naked threat nudify undress",
+  // Device guides with no member platform guide of their own, by their names (After Astra, flow review).
+  "/guides/smartwatches": "smartwatch smartwatches watch watches apple watch kids watch",
+  "/guides/smart-speakers": "alexa echo echo dot google home nest smart speaker speakers",
+  "/guides/mac-screen-time": "mac macbook macbooks imac macos",
+  // No "text" or "message": those alone are not a scam text (eighth review). search.ts SCAM_TEXT gates both guides.
+  "/guides/hi-mum-texts": "hi mum hi mom new number",
+  "/guides/parcel-texts": "parcel parcels delivery fee missed parcel",
+  // The phones and tablets Apple Screen Time is set on: "iphone" leads with it, never the Mac guide (eighth review).
+  "/library/platforms/apple-screen-time": "iphone iphones ipad ipads ios",
+  // PlayStation names a parent types (eighth review).
+  "/library/platforms/playstation": "ps4 ps5 psn playstation",
+  "/library/platforms/nintendo-switch": "switch switch lite switch oled play limits",
   "/library/platforms/broadband-router": "porn adult content filter block website wifi",
   "/guides/ai-chatbots": "chatgpt gemini copilot character ai chatbot which ai",
   // Our rules on paper, until the carer brief opens (then TWO_HOMES below)
@@ -39,30 +52,32 @@ const EVERYDAY: Record<string, string> = {
   "/library/platforms/amazon-kids": "kindle fire amazon",
   // The four existing pages that stay as they are
   "/library/practice": "practise practice conversation what do i say argument talk refuse scary scared afraid fear fears dark nightmares upset",
-  "/library/tools/gaming-spending": "robux v-bucks roblox fortnite in-app spent spend purchase purchases buying buy bought money pocket money cost loot box",
+  "/library/tools/gaming-spending": "robux v-bucks vbucks roblox fortnite in-app spent spend purchase purchases buying buy bought money pocket money cost loot box",
   "/library/tools/ai-homework-agreement": "homework ai cheating chatgpt school teacher",
   "/library/tools/independence-review": "older independence trust more freedom",
   // Family code word
   "/code-word": "codeword voice clone fake call impersonate family password phrase code word",
   // Where a family starts with a first phone (the household plan builder closed; these are where it led).
   "/plan": "first phone smartphone where do i start start plan four questions",
-  "/library/first-phone": "first phone smartphone where do i start start set up setup steps",
+  "/library/first-phone": "first phone smartphone where do i start start set up setup steps best phone which phone what phone",
   // Your account, the real account page: membership, renewal and the emails choices it links to.
-  "/account": "account my account membership cancel cancel membership subscription renew renewal billing receipt",
+  "/account": "account my account membership cancel cancel membership subscription renew renewal billing receipt refund refunds",
+  // The household page itself: who is in the family (After Astra: "add another child").
+  "/library/household": "household add child add a child another child family members",
   "/library/emails": "email emails unsubscribe reminder reminders",
   // The member menu's open launch features (lib/member/menu.ts), by the words parents use for them.
   // Phone times, with the screen routine's words now that it is out of search (place.js, times).
-  "/library/household#routines": "phone times phone time bedtime phones away school night weekend holiday night sleep screen time limit evening downtime won't wont addicted hours turn off wifi get off",
+  "/library/household#routines": "phone times phone time bedtime phones away school night weekend holiday night tonight sleep screen time limit evening downtime won't wont addicted hours turn off wifi get off",
   "/library/household#carer-brief": "carer carers carer sheet carer brief babysitter babysitting childminder nanny grandparent sitter rules on paper print",
-  "/library/household#keep-a-copy": "keep a copy copy backup back up save download new phone move phone restore bring your plan",
+  "/library/household#keep-a-copy": "print printable keep a copy copy backup back up save download new phone move phone restore bring your plan",
   "/library/household#check-in": "check-in check in checkin review family meeting",
-  "/library/whats-changing": "family updates updates update news what's changed what's changing changes",
+  "/library/whats-changing": "family updates updates update news what's changed what's changing changes what's new whats new",
   "/library/courses": "next lesson lesson lessons course courses learn",
   "/library/programmes": "programme programmes step by step",
   "/library/platforms": "app guides app guide apps device guides devices consoles console guides",
   // Capabilities other bundles bring (ai-monitoring-clean-up/guides.bundle). Listed only once each manifest is released
   // and its page is open, so these words find nothing before then.
-  "/library/x/ai-apps-compared": "which ai ai apps best ai compare ai chatgpt gemini copilot claude meta ai chatbot chatbots",
+  "/library/x/ai-apps-compared": "which ai ai apps compare ai chatgpt gemini copilot claude meta ai chatbot chatbots",
   "/library/x/monitoring-apps": "monitoring monitor monitoring app spy app spyware parental control app parental controls bark qustodio",
   "/library/x/clean-up-whats-public": "google myself google my name search my name delete old accounts old accounts close account digital footprint public profile",
 };
@@ -82,7 +97,10 @@ const CARER_BRIEF = "/library/household#carer-brief";
  * guide stays a public page, found from /guides, not from the member search.
  */
 export const SEARCH_GUIDES: ReadonlySet<string> = new Set(["cyberbullying", "hacked-account-or-lost-phone", "nudify-apps",
-  "deepfake-of-your-child", "ai-chatbots"]);
+  "deepfake-of-your-child", "ai-chatbots",
+  // After Astra (flow review): App, device and console guides is a launch feature, and /library/platforms has no guide
+  // for these devices, so search lists their free device guides; and the two scam-text guides parents name.
+  "smartwatches", "smart-speakers", "mac-screen-time", "hi-mum-texts", "parcel-texts"]);
 
 /**
  * The /library/tools pages that stay open (dashboard/placement/PLAN.md, "Older pages that already work"; place.js KEPT).
@@ -99,6 +117,8 @@ export const PAGES: readonly SearchEntry[] = [
   { id: "page:plan", kind: "tool", title: "Your first-phone plan", href: "/plan", terms: [] },
   { id: "page:first-phone", kind: "guide", title: "First-phone set-up steps", href: "/library/first-phone", terms: [] },
   { id: "page:account", kind: "tool", title: "Your account", href: "/account", terms: [] },
+  // The household page's own title (app/library/household/page.tsx).
+  { id: "page:household", kind: "tool", title: "Your household", href: "/library/household", terms: [] },
   { id: "page:emails", kind: "tool", title: "Your emails", href: "/library/emails", terms: [] },
   // Off the menu, one link under the courses, and search finds them (PLAN.md).
   { id: "page:programmes", kind: "guide", title: "Step-by-step programmes", href: "/library/programmes", terms: [] },

@@ -100,7 +100,8 @@ describe("the phrases from the 23 Dec report (CLM-3983 above Find official help)
   });
 
   it("puts Find official help before the 'nothing matched' line for a plain no-match", () => {
-    const markup = view("zzqxv");
+    // Three words or more: one or two words keep the count line (eighth review recheck).
+    const markup = view("zzqxv qqvvx zzkkq");
     expect(markup).toContain(SEARCH_WORDS.nothing);
     expect(markup.indexOf('<a href="/emergency">Find official help</a>')).toBeLessThan(markup.indexOf(SEARCH_WORDS.nothing));
   });
