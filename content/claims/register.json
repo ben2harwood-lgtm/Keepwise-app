@@ -24706,7 +24706,7 @@
     },
     {
       "id": "CLM-8631",
-      "wording": "That only clears the browser you sign out on. If your sign-in ends by itself, or from another device, they stay here.",
+      "wording": "That only clears the browser you sign out on. If your sign-in ends by itself, or you sign out from another device, they stay in this browser.",
       "sources": [
         "app/privacy/page.tsx"
       ],
@@ -24722,7 +24722,7 @@
     },
     {
       "id": "CLM-8632",
-      "wording": "If your sign-in ends by itself, or from another device, they are hidden but not deleted.",
+      "wording": "If your sign-in ends by itself, or you sign out from another device, they are hidden but not deleted.",
       "sources": [
         "app/privacy/page.tsx"
       ],
@@ -24738,7 +24738,7 @@
     },
     {
       "id": "CLM-8633",
-      "wording": "For each child, it can also hold their main type of account, who can get them back into it and who they check with.",
+      "wording": "For each child, it can also hold what kind of main account they have, such as Apple or Google, who can get them back into it and who they check with.",
       "sources": [
         "app/privacy/page.tsx"
       ],
@@ -24772,7 +24772,8 @@
       "id": "CLM-8635",
       "wording": "If you ask for a sign-in code but never use it, we still hold the email address you typed.",
       "lines": [
-        "If you ask for a sign-in code but never use it, we still hold the email address you typed. Email hello@keepwise.uk and we will delete it."
+        "If you ask for a sign-in code but never use it, we still hold the email address you typed. To have it deleted, email hello@keepwise.uk from that address.",
+        "We’ll write back to check before we delete it."
       ],
       "sources": [
         "app/privacy/page.tsx"
@@ -24821,7 +24822,7 @@
     },
     {
       "id": "CLM-8638",
-      "wording": "Email us from the address on your account. We’ll write back to that address and wait for your reply before we delete anything.",
+      "wording": "Email us from the address on your account if you can. We’ll write back to that address and wait for your reply before we delete anything. If you can’t use that address any more, or someone else can read it, email us from another one and tell us. We’ll ask for something else that shows the account is yours.",
       "sources": [
         "app/account/delete/page.tsx",
         "mobile/www/account-deletion.html"
@@ -43004,7 +43005,7 @@
     },
     {
       "id": "CLM-7823",
-      "wording": "Every approved adult also sees what the map says about each child: their age band and when you last confirmed it, devices, apps and AI tools, their main type of account, who can get them back into it, who they check with, phone times and where their phone charges, when their phone was last replaced, the school’s AI and device rules, spending rules, and whether they live across two homes.",
+      "wording": "Every approved adult also sees what the map says about each child: their age band and when you last confirmed it, devices, apps and AI tools, what kind of main account they have, who can get them back into it, who they check with, phone times and where their phone charges, when their phone was last replaced, the school’s AI and device rules, spending rules, and whether they live across two homes.",
       "sources": [
         "app/privacy/page.tsx"
       ],
@@ -43230,7 +43231,7 @@
         "/privacy"
       ],
       "kind": "privacy",
-      "evidence": "WebKit: webkit.org/?p=10218 (Safari 13.1) deletes script-writable storage \"after seven days of Safari use without user interaction on the site\"; Home Screen web apps \"have their own counter of days of use\". Check note: /mnt/project-files/dashboard/safari-storage-check-2026-12-22.md. Cookie: lib/household/plan-kept-cookie.ts (server-set, HttpOnly, one-way digest, 365 days; cleared by sign-out and Clear everything).",
+      "evidence": "WebKit: webkit.org/?p=10218 (Safari 13.1) deletes script-writable storage \"after seven days of Safari use without user interaction on the site\"; Home Screen web apps \"have their own counter of days of use\". Check note: /mnt/project-files/dashboard/safari-storage-check-2026-12-22.md. Cookie: lib/household/plan-kept-cookie.ts (server-set, HttpOnly, one-way digest, 365 days; cleared by sign-out and Clear everything). Don't approve this group until there is a \"Don't remember this\" choice, or an adviser says the cookie is strictly necessary: approving it switches the cookie on.",
       "scope": "Safari storage notes for signed-in members; shown only once the whole \"storage\" group is approved. Adult-held.",
       "owner": "KW-352/storage",
       "status": "pending-ben",

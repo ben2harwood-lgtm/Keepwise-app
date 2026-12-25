@@ -6,7 +6,7 @@ and makes no changes. It exits with code 1 for an inconsistent record and 0 for 
 
 The record has three parts, and each is **whole or empty**. The free site needs only its own part. Sign-in needs that
 part and its own. Payments need all three. A part-filled part, or a later part without the ones before it, fails the
-consistency check and keeps the notice in draft. The date must match `YYYY-MM-DD`, and each number of days must be a
+consistency check and keeps the notice in draft. Each date must be a real day no later than today, as `YYYY-MM-DD`. A note such as "not signed yet" or "[TO CONFIRM]" counts as missing, and each number of days must be a
 non-negative safe integer. A complete part alone does not approve the notice or a launch.
 
 ## Free site

@@ -96,3 +96,19 @@ it("explains the tax policy on both deletion views and in the draft notice for a
     expect(html).toContain(PAYMENT_RETENTION);
   }
 });
+
+it("says how we check a deletion asked for by email, in the same words on the website and in the apps, also while sign-in is paused", async () => {
+  const app = readFileSync("mobile/www/account-deletion.html", "utf8");
+  const words = /Email us from the address on your account if you can\..*?shows the account is yours\./.exec(app)?.[0];
+  expect(words).toContain("wait for your reply before we delete anything");
+  session.mockResolvedValue({ status: "absent" });
+  vi.stubEnv("KEEPWISE_RELEASE", "r1");
+  const { default: Page } = await import("../../app/account/delete/page");
+  expect(renderToStaticMarkup(await Page({}))).toContain(words);
+  vi.stubEnv("KEEPWISE_RELEASE", "r0");
+  vi.stubEnv("KEEPWISE_DELETION_ROLLBACK", "1");
+  const { default: Paused } = await import("../../app/account/delete/page");
+  const html = renderToStaticMarkup(await Paused({}));
+  expect(html).toContain("Sign-in is paused");
+  expect(html).toContain(words);
+});

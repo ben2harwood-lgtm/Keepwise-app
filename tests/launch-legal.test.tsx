@@ -535,7 +535,7 @@ describe("what the practice review asked the notice to say", () => {
     fixture();
     const { privacy } = await notices(), page = text(privacy);
     expect(page).toContain("We can look at a list of visits, which can show these addresses, for up to 14 days. It does not show us your name.");
-    expect(page).toContain("If you ask for a sign-in code but never use it, we still hold the email address you typed. Email");
+    expect(page).toContain("If you ask for a sign-in code but never use it, we still hold the email address you typed. To have it deleted, email ");
     expect(page).toContain("We plan to delete these automatically after 24 months, but that is not running yet.");
     vi.stubEnv("RETENTION_JOB_SECRET", "x".repeat(32));
     vi.stubEnv("RETENTION_ERASE", "1");

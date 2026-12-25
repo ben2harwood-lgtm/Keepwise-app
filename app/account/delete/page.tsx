@@ -68,9 +68,12 @@ async function membershipOptions(session: Awaited<ReturnType<typeof getAdultSess
   </>;
 }
 
+// How we check who is asking: docs/launch/SUPPORT_DRILL.md. mobile/www/account-deletion.html says the same.
+const CHECKED_BY_EMAIL = "Email us from the address on your account if you can. We’ll write back to that address and wait for your reply before we delete anything. If you can’t use that address any more, or someone else can read it, email us from another one and tell us. We’ll ask for something else that shows the account is yours.";
+
 export default async function DeleteAccountPage({ searchParams }: { searchParams?: Promise<{ state?: string }> }) {
   if (deletionRollback()) return <main className="container narrow">
-    <h1>Delete your KeepWise account</h1>{covers}<p>Sign-in is paused. To request account deletion, email {support}.</p>{explanation}
+    <h1>Delete your KeepWise account</h1>{covers}<p>Sign-in is paused. To request account deletion, email {support}.</p><p>{CHECKED_BY_EMAIL}</p>{explanation}
   </main>;
   const state = (await searchParams)?.state;
   const session = await getAdultSession();
@@ -90,7 +93,7 @@ export default async function DeleteAccountPage({ searchParams }: { searchParams
         <p><Link prefetch={false} href="/sign-in?next=/account/delete">Sign in</Link> to delete your own account.</p>
         <p>Enter the code from your email on the sign-in page, then review what will be removed and confirm deletion.</p>
         <p>If you cannot sign in, email us to request account deletion. {support}</p>
-        <p>Email us from the address on your account. We’ll write back to that address and wait for your reply before we delete anything.</p>
+        <p>{CHECKED_BY_EMAIL}</p>
         {explanation}
         <p>Any running membership must end first. You can schedule deletion here when you sign in.</p>
       </> : <>

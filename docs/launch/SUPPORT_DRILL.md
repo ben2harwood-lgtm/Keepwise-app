@@ -144,12 +144,25 @@ from another. **Hand over after sending the second email.**
 
 1. Never act on the first email, even when it seems to come from the account's address. A sender's address can be faked.
 2. Write a new email to the address on the account. Don't press reply. Ask whether they want the account deleted, and point
-   to **Delete my account** on [`/account`](../../app/account/page.tsx) as the quicker way.
-3. Delete it only after an answer to that email. If nobody answers within 14 days, close the request and delete nothing.
-4. If the request came from any other address, answer only: "We can only act on a request from the address on the account."
-   Say this whether or not an account exists, and never say which.
-5. If the owner says they didn't ask, suggest they change their email password, and note the attempt without family details.
+   to **Delete my account** on [`/account`](../../app/account/page.tsx) as the quicker way. Say that we will close the
+   request if nobody answers within 14 days, and that they can ask again at any time.
+3. Delete the account only after an answer to that email, or after the other check in step 4. If nobody answers, delete nothing.
+4. If the request came from any other address, answer: "To protect people's accounts, we first check with the address on the
+   account. Please email us from it. If you can't use it any more, or someone else can read it, tell us, and we'll ask for
+   something else that shows the account is yours." Send the same words whether or not an account exists, and never say which.
+   If they can't use that address, don't write to it. Ask for details only the owner is likely to know, such as roughly when
+   they joined or used an invitation. Never ask for a passport, or for details about children. A partner may know these
+   things too, so if you are not sure, delete nothing and pass it to Ben.
+5. If we refuse, answer within one month of the request. Say that we could not confirm who they are, and that they can complain
+   to us or to the ICO, or go to court. Don't say whether an account exists.
+6. To delete, first check that no membership is running. Don't just remove the person in the Supabase dashboard, because that
+   leaves their email address in our own records. An authorised operator runs `eraseAccount`, then `finishErasure`
+   ([account erasure](../../lib/account-erasure.ts)), and checks that both the `users` row and the sign-in record are gone.
+   Rehearse this before sign-in opens.
+7. Use the same steps for an email address that asked for a code but never signed in. It has no `users` row, so removing its
+   sign-in record is enough.
+8. If the owner says they didn't ask, suggest they change their email password. Note the attempt without family details.
 
 **Deputy** Show which address each email came from, that the second email was newly written to the account's address, and what is still waiting for an answer.
 
-**Expected outcome** Nothing is deleted until the account's own address answers. A made-up request from another address gets the standard answer and deletes nothing.
+**Expected outcome** Nothing is deleted until the account's own address answers, or Ben has accepted another check. A made-up request from another address gets the standard answer and deletes nothing.

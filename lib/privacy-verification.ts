@@ -81,12 +81,17 @@ function read(record: PrivacyVerification, field: string): unknown {
   const value = (record as unknown as Record<string, unknown>)[name];
   return provider ? (value as Record<string, unknown> | undefined)?.[provider] : value;
 }
+/** A note that something is still to do is not evidence, and "[TO CONFIRM]" must never reach the public page. */
+const UNFINISHED = /\[|\bto confirm\b|\bto be confirmed\b|\bnot (?:yet )?(?:signed|accepted|checked|known)\b|\bpending\b/i;
+/** A real day, no later than today. */
+const pastDay = (value: string) => /^\d{4}-\d{2}-\d{2}$/.test(value) && new Date(`${value}T00:00:00Z`).getTime() <= Date.now()
+  && new Date(`${value}T00:00:00Z`).toISOString().startsWith(value);
 const blank = (value: unknown) => value == null || (typeof value === "string" && !value.trim());
 function valid(record: PrivacyVerification, field: string): boolean {
   const value = read(record, field);
   if (field.endsWith("Days")) return Number.isSafeInteger(value) && (value as number) >= 0;
-  if (/checkedOn$/i.test(field)) return typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value);
-  return typeof value === "string" && !blank(value);
+  if (/checkedOn$/i.test(field)) return typeof value === "string" && pastDay(value);
+  return typeof value === "string" && !blank(value) && !UNFINISHED.test(value);
 }
 const partComplete = (record: PrivacyVerification, part: NoticeScope) => SCOPE_FIELDS[part].every(field => valid(record, field));
 const partEmpty = (record: PrivacyVerification, part: NoticeScope) => SCOPE_FIELDS[part].every(field => blank(read(record, field)));

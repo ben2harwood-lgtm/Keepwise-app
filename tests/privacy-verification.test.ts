@@ -6,7 +6,7 @@ import { privacyChecked } from "../lib/legal";
 import { providerRecordStatus } from "../scripts/provider-record-status.mjs";
 
 const full: PrivacyVerification = {
-  checkedOn: "2027-01-10", checkedBy: "Ben", accountsCheckedOn: "2027-01-11", accountsCheckedBy: "Ben", paymentsCheckedOn: "2027-01-12", paymentsCheckedBy: "Ben",
+  checkedOn: "2026-12-10", checkedBy: "Ben", accountsCheckedOn: "2026-12-11", accountsCheckedBy: "Ben", paymentsCheckedOn: "2026-12-12", paymentsCheckedBy: "Ben",
   agreements: { cloudflare: "accepted v6.4", supportInbox: "signed", stripe: "accepted with the account", databaseAndSignIn: "accepted", emailSender: "accepted" },
   cloudflareLogsOff: "dashboard screenshot", cloudflareExtrasOff: "page checked", cloudflareRetentionTerms: "DPA link", cloudflareRetentionDays: 14,
   supportEmailRetention: "monthly clear-out", emailSenderRetentionDays: 30, databaseRetentionDays: 7,
@@ -42,7 +42,11 @@ describe("privacy verification record", () => {
     for (const cloudflareRetentionDays of [null, -1, 0.5, NaN]) {
       expect(verificationComplete({ ...full, cloudflareRetentionDays })).toBe(false);
     }
-    for (const day of ["checkedOn", "accountsCheckedOn", "paymentsCheckedOn"]) expect(verificationComplete({ ...full, [day]: "soon" })).toBe(false);
+    for (const day of ["checkedOn", "accountsCheckedOn", "paymentsCheckedOn"]) for (const value of ["soon", "2026-99-99", "2026-02-30", "2999-01-01"]) expect(verificationComplete({ ...full, [day]: value })).toBe(false);
+    for (const note of ["Not signed yet", "[TO CONFIRM: which data centre]", "to be confirmed", "Pending"]) {
+      expect(verificationComplete({ ...full, agreements: { ...full.agreements, supportInbox: note } })).toBe(false);
+      expect(verificationConsistent({ ...full, transfers: { ...full.transfers, supportInbox: note } })).toBe(false);
+    }
     expect(verificationComplete({ ...full, transfers: { ...full.transfers, stripe: " " } })).toBe(false);
     expect(verificationConsistent({ ...full, accountRetention: null })).toBe(false);
     for (const key of ["cloudflare", "supportInbox", "stripe", "databaseAndSignIn", "emailSender"] as const) {
