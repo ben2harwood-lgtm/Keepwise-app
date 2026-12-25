@@ -2,24 +2,39 @@ package uk.keepwise.app;
 
 import android.app.Activity;
 import android.app.KeyguardManager;
+import android.content.ContentResolver;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.Intent;
+import android.content.ActivityNotFoundException;
 import android.hardware.biometrics.BiometricManager;
 import android.hardware.biometrics.BiometricPrompt;
 import android.net.Uri;
 import android.os.Build;
+import android.os.Bundle;
 import android.os.CancellationSignal;
+import android.os.ParcelFileDescriptor;
+import android.print.PageRange;
+import android.print.PrintAttributes;
+import android.print.PrintDocumentAdapter;
+import android.print.PrintJob;
+import android.print.PrintJobInfo;
+import android.print.PrintManager;
 import android.os.SystemClock;
 import android.view.View;
 import android.webkit.WebView;
 import androidx.activity.result.ActivityResult;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.ActivityCallback;
 import com.getcapacitor.annotation.CapacitorPlugin;
+import java.io.OutputStream;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 /** The destinations and authentication decisions stay native. No URL argument from JS. */
 @CapacitorPlugin(name = "StoreRules")
@@ -38,8 +53,20 @@ public class StoreRulesPlugin extends Plugin {
     private long shareAt;
     private int lockLoad;
 
+    // A8: one save or print sheet at a time. The pending save is held only here, never in Capacitor's saved calls,
+    // so it is not written into the saved instance state and nothing can be written after the activity is rebuilt.
+    private PluginCall saving;
+    private PluginCall printing;
+    private PrintJob printJob;
+    private ActivityResultLauncher<Intent> savePicker;
+    private final ExecutorService fileWriter = Executors.newSingleThreadExecutor();
+
     @Override public void load() {
         ((MainActivity) getActivity()).rules = this;
+        // Registered here (during onCreate). A result that arrives for an activity rebuilt after the picker opened
+        // finds no pending save and is ignored: the pending call died with the old activity.
+        savePicker = getActivity().registerForActivityResult(new ActivityResultContracts.StartActivityForResult(),
+            this::saveResult);
     }
 
     private WebView view() { return getBridge().getWebView(); }
@@ -350,5 +377,181 @@ public class StoreRulesPlugin extends Plugin {
         JSObject response = new JSObject();
         response.put("success", success);
         call.resolve(response);
+    }
+
+    // ---- A8: save and print, for the KeepWise site only ----
+
+    /** The page on screen is on the KeepWise site (the site half of householdUnlocked's check). UI thread only. */
+    private boolean onKeepWiseSite() {
+        String page = view().getUrl();
+        return page != null && page.startsWith(getContext().getString(R.string.keepwise_site) + "/");
+    }
+
+    private boolean sheetOpen() { return saving != null || printing != null; }
+
+    @PluginMethod public void fileSupport(PluginCall call) {
+        getActivity().runOnUiThread(() -> {
+            if (!onKeepWiseSite()) { call.reject("Not available here"); return; }
+            JSObject response = new JSObject();
+            response.put("save", true);
+            response.put("print", true);
+            call.resolve(response);
+        });
+    }
+
+    /**
+     * Opens the system save-to-file picker (ACTION_CREATE_DOCUMENT) for one file. No temporary file, no
+     * FileProvider: the bytes are decoded only once a destination is chosen, written straight to it, then dropped.
+     */
+    @PluginMethod public void saveFile(PluginCall call) {
+        getActivity().runOnUiThread(() -> {
+            if (!onKeepWiseSite()) { call.reject("Not available here"); return; }
+            if (sheetOpen()) { call.reject("busy"); return; }
+            String name = call.getString("name");
+            String type = StoreRules.fileMimeType(name, call.getString("type"));
+            if (type == null) { call.reject("Invalid file name or type"); return; }
+            if (StoreRules.base64FileSize(call.getString("base64")) < 0) { call.reject("Invalid file"); return; }
+            Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT)
+                .addCategory(Intent.CATEGORY_OPENABLE)
+                .setType(type)
+                .putExtra(Intent.EXTRA_TITLE, name);
+            saving = call;
+            try {
+                savePicker.launch(intent);
+            } catch (ActivityNotFoundException | IllegalStateException e) {
+                saving = null;
+                call.reject("Save unavailable");
+            }
+        });
+    }
+
+    private void saveResult(ActivityResult result) {
+        PluginCall call = saving;
+        saving = null;
+        // The activity was rebuilt while the picker was open, so its save is gone: write nothing. The chosen
+        // document is left alone (it may be an existing file the person chose to overwrite).
+        if (call == null) return;
+        if (result.getResultCode() == Activity.RESULT_CANCELED) {
+            JSObject response = new JSObject();
+            response.put("outcome", "cancelled");
+            call.resolve(response);
+            return;
+        }
+        Intent data = result.getData();
+        Uri target = data == null ? null : data.getData();
+        if (result.getResultCode() != Activity.RESULT_OK || target == null) { call.reject("Save failed"); return; }
+        // The next save waits until this write has finished.
+        saving = call;
+        ContentResolver resolver = getContext().getContentResolver();
+        fileWriter.execute(() -> {
+            boolean written = false;
+            try {
+                byte[] bytes = StoreRules.decodeFile(call.getString("base64"));
+                call.getData().remove("base64");
+                if (bytes != null) {
+                    try (OutputStream out = resolver.openOutputStream(target, "wt")) {
+                        if (out != null) {
+                            out.write(bytes);
+                            written = true;
+                        }
+                    }
+                }
+            } catch (Exception | OutOfMemoryError e) {
+                written = false;
+            }
+            // On failure nothing is deleted: the picker can return an existing file the person chose to replace,
+            // and the app can't tell that apart from a new one. The call just rejects.
+            boolean done = written;
+            getActivity().runOnUiThread(() -> {
+                if (saving == call) saving = null;
+                if (done) {
+                    JSObject response = new JSObject();
+                    response.put("outcome", "shared");
+                    call.resolve(response);
+                } else {
+                    call.reject("Save failed");
+                }
+            });
+        });
+    }
+
+    /** Prints the page on screen with the system print sheet. Creates no file of its own. */
+    @PluginMethod public void print(PluginCall call) {
+        getActivity().runOnUiThread(() -> {
+            if (!onKeepWiseSite()) { call.reject("Not available here"); return; }
+            if (sheetOpen()) { call.reject("busy"); return; }
+            PrintManager manager = getContext().getSystemService(PrintManager.class);
+            if (manager == null) { call.reject("Print unavailable"); return; }
+            String jobName = "KeepWise";
+            PrintDocumentAdapter adapter = new FinishingAdapter(view().createPrintDocumentAdapter(jobName));
+            printing = call;
+            try {
+                printJob = manager.print(jobName, adapter, new PrintAttributes.Builder().build());
+            } catch (RuntimeException e) {
+                printing = null;
+                printJob = null;
+                call.reject("Print unavailable");
+            }
+        });
+    }
+
+    /** The print sheet has closed (onFinish), or we are back and it never said so: answer from the job's state. */
+    private void printFinished() {
+        PluginCall call = printing;
+        PrintJob job = printJob;
+        printing = null;
+        printJob = null;
+        if (call == null) return;
+        if (job != null && job.isFailed()) { call.reject("Print failed"); return; }
+        boolean sent = job != null && (job.isQueued() || job.isStarted() || job.isBlocked() || job.isCompleted());
+        JSObject response = new JSObject();
+        response.put("outcome", sent ? "opened" : "cancelled");
+        call.resolve(response);
+    }
+
+    @Override protected void handleOnResume() {
+        super.handleOnResume();
+        // Fallback only: if the print sheet has closed but the adapter never finished, don't stay "busy" for good.
+        if (printing != null) {
+            PluginCall call = printing;
+            view().postDelayed(() -> {
+                if (printing != call) return;
+                PrintJobInfo info = printJob == null ? null : printJob.getInfo();
+                if (info == null || info.getState() != PrintJobInfo.STATE_CREATED) printFinished();
+            }, 3_000);
+        }
+    }
+
+    @Override protected void handleOnDestroy() {
+        // A pending save dies with the activity: nothing is written later.
+        saving = null;
+        printing = null;
+        printJob = null;
+        fileWriter.shutdown();
+        super.handleOnDestroy();
+    }
+
+    /** Passes everything to the web view's adapter and tells us when the print sheet has finished with it. */
+    private final class FinishingAdapter extends PrintDocumentAdapter {
+        private final PrintDocumentAdapter inner;
+
+        FinishingAdapter(PrintDocumentAdapter inner) { this.inner = inner; }
+
+        @Override public void onStart() { inner.onStart(); }
+
+        @Override public void onLayout(PrintAttributes oldAttributes, PrintAttributes newAttributes,
+                CancellationSignal cancel, LayoutResultCallback callback, Bundle extras) {
+            inner.onLayout(oldAttributes, newAttributes, cancel, callback, extras);
+        }
+
+        @Override public void onWrite(PageRange[] pages, ParcelFileDescriptor destination, CancellationSignal cancel,
+                WriteResultCallback callback) {
+            inner.onWrite(pages, destination, cancel, callback);
+        }
+
+        @Override public void onFinish() {
+            inner.onFinish();
+            getActivity().runOnUiThread(StoreRulesPlugin.this::printFinished);
+        }
     }
 }

@@ -1,5 +1,6 @@
 package uk.keepwise.app;
 
+import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
@@ -78,5 +79,74 @@ public class StoreRulesTest {
         assertTrue(ShareLink.isPlainText("TEXT/PLAIN"));
         assertFalse(ShareLink.isPlainText("image/png"));
         assertFalse(ShareLink.isPlainText(null));
+    }
+
+    // A8: save sheet rules (mirrored by FileRulesTests on iOS).
+
+    @Test
+    public void fileNamesAndTypesThatAreAllowed() {
+        assertEquals("text/plain", StoreRules.fileMimeType("KeepWise recovery code.txt", "text/plain"));
+        assertEquals("text/plain", StoreRules.fileMimeType("notes.txt", "text/plain;charset=utf-8"));
+        assertEquals("text/calendar", StoreRules.fileMimeType("reminders.ics", "text/calendar"));
+        assertEquals("application/json", StoreRules.fileMimeType("household-backup_2026-12-22.json", "application/json"));
+        assertEquals("image/png", StoreRules.fileMimeType("card.png", "IMAGE/PNG"));
+        assertEquals("audio/wav", StoreRules.fileMimeType("code-word.wav", "audio/wav"));
+        assertEquals("audio/wav", StoreRules.fileMimeType("code-word.wav", "audio/x-wav"));
+        assertEquals("application/pdf", StoreRules.fileMimeType("plan.pdf", "application/pdf"));
+        StringBuilder longest = new StringBuilder();
+        for (int i = 0; i < 96; i++) longest.append('a');
+        assertEquals("text/plain", StoreRules.fileMimeType(longest + ".txt", "text/plain"));
+    }
+
+    @Test
+    public void fileNamesThatAreRefused() {
+        StringBuilder tooLong = new StringBuilder();
+        for (int i = 0; i < 97; i++) tooLong.append('a');
+        String[] refused = {
+            null, "", ".txt", ".hidden.txt", "a..txt", "..", "notes", "notes.", "notes.exe", "notes.TXT",
+            "notes.txt.pdf", "backup.2026.json", "../notes.txt", "a/b.txt", "a\\b.txt", "caf\u00e9.txt", "notes\n.txt",
+            "notes.txt ", "notes:txt.txt", "notes%2e.txt", tooLong + ".txt",
+        };
+        for (String name : refused) assertNull(String.valueOf(name), StoreRules.fileMimeType(name, "text/plain"));
+    }
+
+    @Test
+    public void fileTypeMustMatchTheExtension() {
+        assertNull(StoreRules.fileMimeType("notes.txt", "application/json"));
+        assertNull(StoreRules.fileMimeType("plan.pdf", "text/plain"));
+        assertNull(StoreRules.fileMimeType("card.png", "image/jpeg"));
+        assertNull(StoreRules.fileMimeType("notes.txt", "audio/x-wav"));
+        assertNull(StoreRules.fileMimeType("notes.txt", ""));
+        assertNull(StoreRules.fileMimeType("notes.txt", null));
+        assertNull(StoreRules.fileMimeType("notes.txt", "text/plainx"));
+    }
+
+    @Test
+    public void fileSizeIsCappedBeforeDecoding() {
+        assertEquals(5, StoreRules.base64FileSize("aGVsbG8="));
+        assertArrayEquals("hello".getBytes(java.nio.charset.StandardCharsets.US_ASCII), StoreRules.decodeFile("aGVsbG8="));
+        assertEquals(1, StoreRules.base64FileSize("QQ=="));
+        assertEquals(3, StoreRules.base64FileSize("QUJD"));
+        // Exactly 10 MB is allowed; one byte more is refused without decoding.
+        byte[] max = new byte[StoreRules.MAX_FILE_BYTES];
+        String atLimit = java.util.Base64.getEncoder().encodeToString(max);
+        assertEquals(StoreRules.MAX_FILE_BYTES, StoreRules.base64FileSize(atLimit));
+        assertEquals(StoreRules.MAX_FILE_BYTES, StoreRules.decodeFile(atLimit).length);
+        String over = java.util.Base64.getEncoder().encodeToString(new byte[StoreRules.MAX_FILE_BYTES + 1]);
+        assertEquals(-1, StoreRules.base64FileSize(over));
+        assertNull(StoreRules.decodeFile(over));
+        StringBuilder huge = new StringBuilder();
+        for (int i = 0; i < StoreRules.MAX_BASE64_CHARS + 4; i++) huge.append('A');
+        assertEquals(-1, StoreRules.base64FileSize(huge.toString()));
+    }
+
+    @Test
+    public void badBase64IsRefused() {
+        String[] bad = { null, "", "aGVsbG8", "aGVsbG8=\n", "aGV sbG8=", "aGVs*G8=", "aGVsbG8-", "aGVsbG8_",
+            "a===", "aG=sbG8=", "====", "QQ=Q" };
+        for (String value : bad) {
+            assertEquals(String.valueOf(value), -1, StoreRules.base64FileSize(value));
+            assertNull(String.valueOf(value), StoreRules.decodeFile(value));
+        }
     }
 }
