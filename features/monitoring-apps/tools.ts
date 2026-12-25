@@ -9,7 +9,7 @@ export const checkedOn = "2026-12-22";
 
 export const sources = {
   "mon-apple-screen-time": { label: "Parental controls on your child’s iPhone and iPad", publisher: "Apple", href: "https://support.apple.com/en-gb/105121", supports: "Approving apps and websites, time limits and who a child can communicate with." },
-  "mon-apple-communication": { label: "Communication Safety", publisher: "Apple", href: "https://support.apple.com/en-gb/105069", supports: "Blurs nudity and warns the child, on the device, with checking done on the device; on by default for under-18s." },
+  "mon-apple-communication": { label: "Communication Safety", publisher: "Apple", href: "https://support.apple.com/en-gb/105069", supports: "Blurs nudity and warns the child, on the device, with checking done on the device; from version 27, gore and violence in FaceTime video messages only; a child can choose to view, but under-13s need the Screen Time passcode, if set; a child can report nudity to Apple; on by default for under-18s." },
   "mon-apple-location": { label: "Share your location with your family group", publisher: "Apple", href: "https://support.apple.com/en-gb/105107", supports: "Each family member chooses whether to share and can stop at any time." },
   "mon-google-supervision": { label: "Add and manage supervision", publisher: "Google", href: "https://support.google.com/families/answer/9055704?hl=en-GB", supports: "What a parent can and can't do with Family Link, and how a child over 13 can stop supervision." },
   "mon-google-faq": { label: "Family Link questions", publisher: "Google", href: "https://families.google/intl/en_uk/familylink/faq/", supports: "What doesn't apply when a child uses an iPhone or a web browser." },
@@ -72,13 +72,13 @@ export const tools: Tool[] = [
       apps: { status: "yes", text: "Approve apps before they’re used." },
       web: { status: "yes", text: "Choose which websites they can open." },
       location: { status: "part", text: "Through Find My. Each person chooses whether to share, and can stop at any time." },
-      messages: { status: "part", text: "You choose who they can communicate with. Communication Safety blurs nude pictures and videos and warns your child, but the pages we read don’t say you can read messages." },
+      messages: { status: "part", text: "You choose who they can communicate with in Phone, FaceTime and Messages. Communication Safety blurs nude pictures and videos and warns your child. From version 27 of Apple’s software it also looks for gore and violence, but only in FaceTime video messages, not live calls. Your child can still choose to look, but if you set a Screen Time passcode, a child under 13 needs it first. The pages we read don’t say you can read messages." },
     },
     misses: [
       "It needs a Child Account in Family Sharing, and an Apple device for your child.",
       "Communication Safety works in Messages, AirDrop, FaceTime and some other apps, not everywhere.",
     ],
-    child: "Communication Safety talks to your child directly, on their device. Apple says it isn’t told what was found.",
+    child: "Communication Safety talks to your child directly, on their device. Apple says it isn’t told what was found, but your child can choose to report nudity to Apple.",
     uk: "Yes. Apple’s UK support pages cover it.",
     start: { text: "Apple’s steps for setting it up", source: "mon-apple-screen-time" },
     sources: ["mon-apple-screen-time", "mon-apple-communication", "mon-apple-location"],

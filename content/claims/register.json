@@ -51374,9 +51374,9 @@
         "Yes.",
         "Apple’s UK support pages cover it.",
         "Parental controls on your child’s iPhone and iPad",
-        "You choose who they can communicate with.",
+        "You choose who they can communicate with in Phone, FaceTime and Messages.",
         "Communication Safety talks to your child directly, on their device.",
-        "Apple says it isn’t told what was found."
+        "Apple says it isn’t told what was found, but your child can choose to report nudity to Apple."
       ],
       "sources": ["features/monitoring-apps/tools.ts"],
       "surfaces": ["/library/x/monitoring-apps"],
@@ -51389,15 +51389,18 @@
     },
     {
       "id": "CLM-9961",
-      "wording": "Communication Safety blurs nude pictures and videos and warns your child, but the pages we read don’t say you can read messages.",
+      "wording": "Communication Safety blurs nude pictures and videos and warns your child.",
       "lines": [
+        "From version 27 of Apple’s software it also looks for gore and violence, but only in FaceTime video messages, not live calls.",
+        "Your child can still choose to look, but if you set a Screen Time passcode, a child under 13 needs it first.",
+        "The pages we read don’t say you can read messages.",
         "Communication Safety works in Messages, AirDrop, FaceTime and some other apps, not everywhere."
       ],
       "sources": ["features/monitoring-apps/tools.ts"],
       "surfaces": ["/library/x/monitoring-apps"],
       "kind": "sources",
       "evidence": "Child safety. Read on 22 December 2026: Apple, “Communication Safety” (https://support.apple.com/en-gb/105069); Apple, “Parental controls on your child’s iPhone and iPad” (https://support.apple.com/en-gb/105121).",
-      "scope": "Apple Screen Time card, messages and nude pictures. Members only, and switched off until launch.",
+      "scope": "Apple Screen Time card, messages and Communication Safety. Members only, and switched off until launch.",
       "owner": "Household programme",
       "status": "pending-ben",
       "reader": "Ben",
