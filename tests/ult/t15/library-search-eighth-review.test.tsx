@@ -1,8 +1,11 @@
-import { describe, expect, it, vi } from "vitest";
+import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { parseCapabilityManifest } from "../../../contracts/capability";
 import { buildSearchIndex, loadSearchIndex } from "../../../features/library-search/index-source";
 import { manifest } from "../../../features/library-search/manifest";
-import { SOMETHING_HAPPENED, searchOutcome } from "../../../features/library-search/search";
+import { SOMETHING_HAPPENED, isWorrying, searchOutcome } from "../../../features/library-search/search";
+import { SEARCH_WORDS, SearchView } from "../../../features/library-search/ui/search";
 
 /**
  * Eighth review (25 Dec): holes found in the After Astra fixes. Each phrase failed before its fix. Run on the launch
@@ -101,4 +104,40 @@ describe("eighth review: minor", () => {
 describe("eighth review: setting up a child stays ordinary", () => {
   it.each(["setting up a second child", "set up another kid"])("%s does not lead with help", (query) =>
     expect(links(query)[0]).not.toBe("/emergency"));
+});
+
+describe("eighth review recheck: misspelt worry words more than a letter out, or of 4 letters", () => {
+  it.each(["abuz", "knif", "rpae", "raep", "grrom", "peado", "stabd", "blkmail", "trafic", "sexed", "trafiking", "harrassd",
+    "groming", "my son was stabd", "someone sent her a nood", "abuz at school"])("leads %s with help, as a worry", (query) => {
+    leadsWithHelp(query);
+    expect(isWorrying(FULL_INDEX, query), query).toBe(true);
+  });
+
+  it.each(["rate", "rage", "tape", "stay", "star", "nudge", "traffic", "traffic lights", "pedro", "gloom",
+    "node", "next", "zooming", "rooms"])("does not read the everyday %s as a worry", (query) =>
+    expect(isWorrying(FULL_INDEX, query), query).toBe(false));
+
+  it("keeps watch my son's screen time as it is", () =>
+    expect(links("watch my son's screen time").slice(0, 2)).toEqual(["/emergency", "/library/household#routines"]));
+});
+
+describe("eighth review recheck: one or two words never say nothing matched", () => {
+  afterEach(() => vi.unstubAllEnvs());
+  const view = (query: string) => {
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,child,menu,search");
+    return renderToStaticMarkup(<SearchView entries={FULL_INDEX} query={query} kind={undefined} onQuery={() => {}} onKind={() => {}} />);
+  };
+
+  it.each(["zzqxv", "the zzqxv", "zzqxv qqvvx"])("shows the count line for %s", (query) => {
+    const markup = view(query);
+    expect(markup).not.toContain(SEARCH_WORDS.nothing);
+    expect(markup).toContain(`1${SEARCH_WORDS.shown}`);
+    expect(markup).toContain('href="/emergency"');
+  });
+
+  it("still says nothing matched under Find official help for three words or more", () => {
+    const markup = view("zzqxv qqvvx zzkkq");
+    expect(markup).toContain(SEARCH_WORDS.nothing);
+    expect(markup.indexOf('href="/emergency"')).toBeLessThan(markup.indexOf(SEARCH_WORDS.nothing));
+  });
 });

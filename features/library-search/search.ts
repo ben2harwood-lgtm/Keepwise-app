@@ -1,4 +1,4 @@
-import { everydayWords, nearThemeWord, oneEditApart, searchSignals } from "../../lib/search/worry";
+import { everydayWords, fuzzyWorryWord, nearThemeWord, oneEditApart, searchSignals } from "../../lib/search/worry";
 
 export type SearchKind = "guide" | "lesson" | "tool";
 
@@ -369,11 +369,15 @@ const NOTHING: SearchResult[] = [EMERGENCY];
 function rankedSearch(entries: readonly SearchEntry[], typedQuery: string, kind?: SearchKind): { results: SearchResult[]; worry: boolean } {
   // "v bucks" is one word, as the gaming pages and the worry themes read it (eighth review).
   const query = typedQuery.replace(/\bv[\s-]+bucks\b/giu, "vbucks");
-  const inOrder = words(query.slice(0, MAX_QUERY_CHARS));
+  const vocabulary = new Set([...HELP_VOCABULARY, ...entries.flatMap((entry) => read(entry).all)]);
+  // A misspelt help or theme word more than a letter out, or of 4 letters, is read as it ("knif", "blkmail", eighth review recheck).
+  const known = (word: string) => vocabulary.has(word) || HOWTO.has(word) || STOP.has(word) || APPS.has(word) || DEVICES.has(word);
+  const spelt = (word: string) => fuzzyWorryWord(word, known) ?? word;
+  const inOrder = words(query.slice(0, MAX_QUERY_CHARS)).map(spelt);
   const typed = [...new Set(inOrder)];
   if (!typed.length) return { results: [], worry: false };
   // Worry words are read from everything typed, not only the first MAX_QUERY_CHARS.
-  const whole = words(query.slice(0, MAX_WORRY_SCAN_CHARS));
+  const whole = words(query.slice(0, MAX_WORRY_SCAN_CHARS)).map(spelt);
   // Abuse at home, stalking and eating worries open with Find official help and no tools. A guide a help word
   // matched still follows it ("he gets hit by bullies at school" shows the bullying guide next), never hidden.
   const harm = whole.filter((word) => HOME_HARM.has(word));
@@ -384,7 +388,6 @@ function rankedSearch(entries: readonly SearchEntry[], typedQuery: string, kind?
     || (harm.length > 0 && adult.length > 0 && (harm.some((word) => !FEAR.has(word)) || adult.some((word) => !PRONOUN.has(word))));
   const tokens = typed.filter((word) => !STOP.has(word)).slice(0, 12);
 
-  const vocabulary = new Set([...HELP_VOCABULARY, ...entries.flatMap((entry) => read(entry).all)]);
   // Help words are read from everything typed, so "left out" and "wants to meet" still match.
   // Worry themes, feeling words and person words read the words in the order typed, repeats and all ("her ex tracks her location").
   const signals = searchSignals(whole, (word) => vocabulary.has(word));
@@ -465,8 +468,9 @@ function rankedSearch(entries: readonly SearchEntry[], typedQuery: string, kind?
   const rest = help.filter(({ href }) => href !== EMERGENCY.href);
   // A word that begins, or is a letter away from, a help or theme word ("groomin", "stalkd") is read as a worry, never
   // as nothing matched (eighth review).
-  const near = () => tokens.some((token) => nearThemeWord(token) || (token.length >= 5 && !vocabulary.has(token)
-    && [...HELP_VOCABULARY].some((word) => word.length >= 5 && (word.startsWith(token) || oneEditApart(token, word)))));
+  const near = () => tokens.some((token) => nearThemeWord(token) || fuzzyWorryWord(token, known, true) !== undefined
+    || (token.length >= 5 && !vocabulary.has(token)
+      && [...HELP_VOCABULARY].some((word) => word.length >= 5 && word[0] === token[0] && (word.startsWith(token) || oneEditApart(token, word)))));
   if (!help.length && !matches.length && !worry && !signals.person && !signals.feeling && !signals.reveal) {
     return near() ? { results: [EMERGENCY], worry: true } : { results: NOTHING, worry };
   }

@@ -21,12 +21,13 @@ export const SEARCH_WORDS = {
 } as const;
 
 /**
- * The status line over the results. With the search group open, a search that matched nothing says so in place of
- * "1 shown" (the one result is Find official help); closed, the count stays as before.
+ * The status line over the results. With the search group open, a search of three words or more that matched nothing
+ * says so in place of "1 shown" (the one result is Find official help); closed, the count stays as before. One or two
+ * words keep the count: a short search may be a misspelt worry (eighth review recheck, 25 Dec).
  */
-export function searchStatus(typed: boolean, shown: number, matched: boolean): string {
+export function searchStatus(typed: boolean, shown: number, matched: boolean, query = ""): string {
   if (!typed) return SEARCH_WORDS.local;
-  if (!matched && approved("search")) return SEARCH_WORDS.nothing;
+  if (!matched && approved("search") && (query.match(/[\p{L}\p{N}]+/gu)?.length ?? 0) > 2) return SEARCH_WORDS.nothing;
   return shown ? `${shown}${SEARCH_WORDS.shown}` : SEARCH_WORDS.none;
 }
 
@@ -39,7 +40,7 @@ export function SearchView({ entries, query, kind, onQuery, onKind }: {
 }) {
   const input = useRef<HTMLInputElement>(null);
   const { results, matched } = searchOutcome(entries, query, kind);
-  const status = <p role="status" className={styles.status}>{searchStatus(!!query.trim(), results.length, matched)}</p>;
+  const status = <p role="status" className={styles.status}>{searchStatus(!!query.trim(), results.length, matched, query)}</p>;
   return <section role="search" aria-label="Search the library" className={styles.search}>
     <div className={styles.fields}>
       <p className={styles.field}><label htmlFor="library-search-input">Search guides, lessons and tools</label>

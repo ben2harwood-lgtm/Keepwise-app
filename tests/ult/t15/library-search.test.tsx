@@ -361,8 +361,10 @@ describe("findIt, for the dashboard", () => {
     vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,child");
     expect(status(view("zzqxv"))).toBe("1 shown");
     vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,child,menu,search");
-    expect(status(view("zzqxv"))).toBe(claims.find((c) => c.id === "CLM-3983")!.wording);
-    expect(view("zzqxv")).toContain('<a href="/emergency">Find official help</a>');
+    // Three words or more (eighth review recheck): one or two words keep the count, as a short search may be a misspelt worry.
+    expect(status(view("zzqxv qqvvx zzkkq"))).toBe(claims.find((c) => c.id === "CLM-3983")!.wording);
+    expect(view("zzqxv qqvvx zzkkq")).toContain('<a href="/emergency">Find official help</a>');
+    expect(status(view("zzqxv"))).toBe("1 shown");
     expect(status(view("blackmail"))).toMatch(/^\d+ shown$/);
     vi.unstubAllEnvs();
   });

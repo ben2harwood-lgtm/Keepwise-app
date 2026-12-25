@@ -314,11 +314,67 @@ function normalise(typed: readonly string[], known: (word: string) => boolean): 
 }
 
 /**
+ * Short help and theme words, and the word each is read as, for misspellings more than a letter out or of 4 letters
+ * (eighth review recheck, 25 Dec: "knif", "rpae", "grrom", "stabd", "sexed"). A Map, never an object.
+ */
+const FUZZY_SHORT: ReadonlyMap<string, string> = new Map(Object.entries({
+  rape: "rape", raped: "raped", abuse: "abuse", abuz: "abuse", abused: "abused", knife: "knife", stab: "stab", groom: "grooming",
+  nude: "nude", porn: "porn", pedo: "pedo", paedo: "paedo", sext: "sext", sexted: "sexted",
+}));
+/** Longer help and theme words, read through up to two wrong, missing, extra or swapped letters ("blkmail", "trafic"). */
+const FUZZY_LONG: ReadonlyMap<string, string> = new Map(Object.entries({
+  blackmail: "blackmail", blackmailed: "blackmailed", blackmailing: "blackmailing", traffick: "trafficking",
+  trafficking: "trafficking", trafficked: "trafficked", grooming: "grooming", groomed: "groomed", harassed: "harassed",
+  harassment: "harassment", harassing: "harassing",
+}));
+/** Everyday words a letter or two from one of those, never read as it. */
+const FUZZY_EVERYDAY = new Set(("nudge nudged nodes amuse amused pedro pedal gloom traffic traffics trafficlight grooving "
+  + "stay star stag scab slab rapid rated growing grossing grouped grouping grooved growled groaned blackball").split(" "));
+
+/** Wrong, missing, extra or swapped letters between two words (optimal string alignment), up to `most` (more is most + 1). */
+function lettersApart(a: string, b: string, most: number): number {
+  if (Math.abs(a.length - b.length) > most) return most + 1;
+  const rows: number[][] = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array<number>(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j++) rows[0][j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      rows[i][j] = Math.min(rows[i - 1][j] + 1, rows[i][j - 1] + 1, rows[i - 1][j - 1] + cost);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) rows[i][j] = Math.min(rows[i][j], rows[i - 2][j - 2] + 1);
+    }
+  }
+  return rows[a.length][b.length];
+}
+
+/**
+ * The help or theme word a misspelt word is read as, if any: a word of 4 or 5 letters one letter from a short one, or
+ * a word of 6 or more up to two letters from a long one, with the same first letter. A word the library knows, or an
+ * everyday word near one ("nudge", "traffic"), is never read so. A changed letter in a 4-letter word ("rate" is not
+ * "rape") counts only when nothing else matched (`loose`).
+ */
+export function fuzzyWorryWord(word: string, known: (word: string) => boolean = () => false, loose = false): string | undefined {
+  if (word.length < 4 || FUZZY_EVERYDAY.has(word) || known(word)) return undefined;
+  const listed = FUZZY_SHORT.get(word) ?? FUZZY_LONG.get(word);
+  if (listed !== undefined) return listed === word ? undefined : listed;
+  if (word.length <= 5) {
+    for (const [short, reads] of FUZZY_SHORT) {
+      if (short[0] !== word[0]) continue;
+      const changedOnly = short.length === word.length && lettersApart(word, short, 1) === 1
+        && [...word].filter((letter, i) => letter !== short[i]).length === 1;
+      if (lettersApart(word, short, 1) === 1 && (!changedOnly || word.length === 5 || loose)) return reads;
+    }
+    return undefined;
+  }
+  for (const [long, reads] of FUZZY_LONG) if (long[0] === word[0] && lettersApart(word, long, 2) <= 2) return reads;
+  return undefined;
+}
+
+/**
  * True when a word of 5 letters or more begins, or is one letter away from, a theme word or the start of one
  * ("groomin", "traffiked"). search.ts asks only before it would say nothing matched (eighth review, 25 Dec).
  */
 export function nearThemeWord(word: string): boolean {
-  if (word.length < 5) return false;
+  if (word.length < 5 || FUZZY_EVERYDAY.has(word)) return false;
   return TYPO_WORDS.some((theme) => theme[0] === word[0] && (theme.startsWith(word) || oneEditApart(word, theme)
     || (word.length >= 6 && theme.length > word.length && oneEditApart(word, theme.slice(0, word.length)))));
 }
