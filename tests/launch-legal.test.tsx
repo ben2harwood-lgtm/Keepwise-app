@@ -539,7 +539,7 @@ describe("what the practice review asked the notice to say", () => {
     expect(page).toContain("We plan to delete these automatically after 24 months, but that is not running yet.");
     vi.stubEnv("RETENTION_JOB_SECRET", "x".repeat(32));
     vi.stubEnv("RETENTION_ERASE", "1");
-    expect(text((await notices()).privacy)).toContain("If you don’t, it is deleted automatically after 24 months.");
+    expect(text((await notices()).privacy)).toContain("Otherwise, it is deleted automatically after 24 months.");
     vi.stubEnv("KEEPWISE_RELEASE", "r0");
     expect(text((await notices()).privacy)).not.toContain("sign-in code");
   });

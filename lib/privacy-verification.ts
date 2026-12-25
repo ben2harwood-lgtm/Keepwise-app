@@ -82,7 +82,7 @@ function read(record: PrivacyVerification, field: string): unknown {
   return provider ? (value as Record<string, unknown> | undefined)?.[provider] : value;
 }
 /** A note that something is still to do is not evidence, and "[TO CONFIRM]" must never reach the public page. */
-const UNFINISHED = /\[|\bto confirm\b|\bto be confirmed\b|\bnot (?:yet )?(?:signed|accepted|checked|known)\b|\bpending\b/i;
+const UNFINISHED = /\[|\bto confirm\b|\bto be confirmed\b|\bnot (?:yet )?(?:signed|accepted|checked|known)\b|n['’]t (?:yet )?(?:signed|accepted)\b|\b(?:tbc|awaiting|unsigned|pending)\b/i;
 /** A real day, no later than today. */
 const pastDay = (value: string) => /^\d{4}-\d{2}-\d{2}$/.test(value) && new Date(`${value}T00:00:00Z`).getTime() <= Date.now()
   && new Date(`${value}T00:00:00Z`).toISOString().startsWith(value);

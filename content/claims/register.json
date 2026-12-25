@@ -24806,7 +24806,7 @@
     },
     {
       "id": "CLM-8637",
-      "wording": "If you don’t, it is deleted automatically after 24 months.",
+      "wording": "Otherwise, it is deleted automatically after 24 months.",
       "sources": [
         "app/privacy/page.tsx"
       ],

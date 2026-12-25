@@ -146,13 +146,13 @@ from another. **Hand over after sending the second email.**
 2. Write a new email to the address on the account. Don't press reply. Ask whether they want the account deleted, and point
    to **Delete my account** on [`/account`](../../app/account/page.tsx) as the quicker way. Say that we will close the
    request if nobody answers within 14 days, and that they can ask again at any time.
-3. Delete the account only after an answer to that email, or after the other check in step 4. If nobody answers, delete nothing.
+3. Delete the account only after an answer to that email, or after Ben has accepted the other check in step 4. If nobody answers, delete nothing.
 4. If the request came from any other address, answer: "To protect people's accounts, we first check with the address on the
    account. Please email us from it. If you can't use it any more, or someone else can read it, tell us, and we'll ask for
    something else that shows the account is yours." Send the same words whether or not an account exists, and never say which.
    If they can't use that address, don't write to it. Ask for details only the owner is likely to know, such as roughly when
    they joined or used an invitation. Never ask for a passport, or for details about children. A partner may know these
-   things too, so if you are not sure, delete nothing and pass it to Ben.
+   things too, so one detail is never enough. Ben decides every request checked this way. If there is any doubt, delete nothing.
 5. If we refuse, answer within one month of the request. Say that we could not confirm who they are, and that they can complain
    to us or to the ICO, or go to court. Don't say whether an account exists.
 6. To delete, first check that no membership is running. Don't just remove the person in the Supabase dashboard, because that

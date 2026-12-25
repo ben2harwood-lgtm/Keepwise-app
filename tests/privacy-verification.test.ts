@@ -43,7 +43,7 @@ describe("privacy verification record", () => {
       expect(verificationComplete({ ...full, cloudflareRetentionDays })).toBe(false);
     }
     for (const day of ["checkedOn", "accountsCheckedOn", "paymentsCheckedOn"]) for (const value of ["soon", "2026-99-99", "2026-02-30", "2999-01-01"]) expect(verificationComplete({ ...full, [day]: value })).toBe(false);
-    for (const note of ["Not signed yet", "[TO CONFIRM: which data centre]", "to be confirmed", "Pending"]) {
+    for (const note of ["Not signed yet", "[TO CONFIRM: which data centre]", "to be confirmed", "Pending", "TBC", "awaiting signature", "isn't signed"]) {
       expect(verificationComplete({ ...full, agreements: { ...full.agreements, supportInbox: note } })).toBe(false);
       expect(verificationConsistent({ ...full, transfers: { ...full.transfers, supportInbox: note } })).toBe(false);
     }
