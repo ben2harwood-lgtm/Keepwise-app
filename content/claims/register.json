@@ -15703,11 +15703,10 @@
       "sources": ["features/something-happened/words.ts"],
       "surfaces": ["/library/x/something-happened"],
       "kind": "sources",
-      "evidence": "Marked: emergency. The facts come from the pages listed or linked for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "evidence": "The facts come from the pages listed or linked for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
       "scope": "Something's happened (KW077), Money sent to a scammer: step 5, following up the money. Some lines also show in other problems. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
-      "reader": "Ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
@@ -15926,11 +15925,10 @@
       "sources": ["features/something-happened/words-phone.ts"],
       "surfaces": ["/library/x/something-happened"],
       "kind": "sources",
-      "evidence": "Marked: emergency. The facts come from the pages listed or linked for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "evidence": "The facts come from the pages listed or linked for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
       "scope": "Something's happened (KW077), Lost or stolen phone: step 3, protecting accounts. Some lines also show in other problems. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
-      "reader": "Ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
@@ -16142,11 +16140,10 @@
       "sources": ["features/something-happened/words-account.ts"],
       "surfaces": ["/library/x/something-happened"],
       "kind": "sources",
-      "evidence": "Marked: emergency. The facts come from the pages listed or linked for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "evidence": "The facts come from the pages listed or linked for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
       "scope": "Something's happened (KW077), Someone got into an account: step 3, closing other ways in. Some lines also show in other problems. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
-      "reader": "Ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
@@ -16158,11 +16155,10 @@
       "sources": ["features/something-happened/words-account.ts"],
       "surfaces": ["/library/x/something-happened"],
       "kind": "sources",
-      "evidence": "Marked: emergency. The facts come from the pages listed or linked for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "evidence": "The facts come from the pages listed or linked for this problem, last read 22 December 2026. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
       "scope": "Something's happened (KW077), Someone got into an account: step 4, warning people and reporting. Some lines also show in other problems. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
-      "reader": "Ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
