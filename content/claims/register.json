@@ -26382,12 +26382,10 @@
         "/guides/[slug]"
       ],
       "kind": "sources",
-      "evidence": "Guide updatedAt as used by lib/trust/freshness.ts.",
+      "evidence": "Guide updatedAt as used by lib/trust/freshness.ts. (Ben approved this wording on 19 Dec 2026.) Withdrawn 20 Dec 2026 (PR 366, Astra round 5, B7): an edit date is not a source check. Replaced by \"Updated [date]\" and a separate full-source-check line.",
       "scope": "Historical check of this guide only.",
       "owner": "KW-TRUST-A",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-19",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, evidence, permission or relevant source changes."
     },
     {
@@ -45664,6 +45662,377 @@
       "owner": "Content: members' guide corrections (PR 420)",
       "status": "pending-ben",
       "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7199",
+      "wording": "Updated [date]",
+      "sources": [
+        "components/guides/GuidePage.tsx"
+      ],
+      "surfaces": [
+        "/guides/[slug]"
+      ],
+      "kind": "sources",
+      "evidence": "Guide frontmatter updatedAt: the day the guide's text last changed.",
+      "scope": "The edit date of this guide only. Not a source check.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-366-626",
+      "wording": "Sources checked on [date]",
+      "sources": [
+        "components/guides/GuidePage.tsx"
+      ],
+      "surfaces": [
+        "/guides/[slug]"
+      ],
+      "kind": "sources",
+      "evidence": "Guide frontmatter sourcesCheckedOn, set only after a recorded review of every step the guide relies on against its sources.",
+      "scope": "Shown only when a full source review is recorded for this guide.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-366-627",
+      "wording": "Full source check not recorded.",
+      "sources": [
+        "components/guides/GuidePage.tsx"
+      ],
+      "surfaces": [
+        "/guides/[slug]"
+      ],
+      "kind": "sources",
+      "evidence": "Shown when the guide has no sourcesCheckedOn.",
+      "scope": "Honest absence: no full source review is recorded for this guide.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-7486",
+      "wording": "A date beside a link tells you when that source was consulted.",
+      "sources": [
+        "app/trust/page.tsx"
+      ],
+      "surfaces": [
+        "/trust"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review (B4): the trust page describes what a dated link and a full source check mean, and the recheck windows in lib/trust/freshness.ts (FRESHNESS_DAYS). Ben has not checked it yet.",
+      "scope": "How KeepWise records guide source checks, as of the trust page edition date.",
+      "owner": "Team 10 Trust and sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The way source checks are recorded or the recheck windows change."
+    },
+    {
+      "id": "CLM-7487",
+      "wording": "A full check means every step was compared with its sources.",
+      "sources": [
+        "app/trust/page.tsx"
+      ],
+      "surfaces": [
+        "/trust"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review (B4): the trust page describes what a dated link and a full source check mean, and the recheck windows in lib/trust/freshness.ts (FRESHNESS_DAYS). Ben has not checked it yet.",
+      "scope": "How KeepWise records guide source checks, as of the trust page edition date.",
+      "owner": "Team 10 Trust and sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The way source checks are recorded or the recheck windows change."
+    },
+    {
+      "id": "CLM-7488",
+      "wording": "See full checks and gaps for every guide.",
+      "sources": [
+        "app/trust/page.tsx"
+      ],
+      "surfaces": [
+        "/trust"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review (B4): the trust page describes what a dated link and a full source check mean, and the recheck windows in lib/trust/freshness.ts (FRESHNESS_DAYS). Ben has not checked it yet.",
+      "scope": "How KeepWise records guide source checks, as of the trust page edition date.",
+      "owner": "Team 10 Trust and sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The way source checks are recorded or the recheck windows change."
+    },
+    {
+      "id": "CLM-7489",
+      "wording": "We aim to check each step against the original instructions.",
+      "sources": [
+        "app/trust/page.tsx"
+      ],
+      "surfaces": [
+        "/trust"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review (B4): the trust page describes what a dated link and a full source check mean, and the recheck windows in lib/trust/freshness.ts (FRESHNESS_DAYS). Ben has not checked it yet.",
+      "scope": "How KeepWise records guide source checks, as of the trust page edition date.",
+      "owner": "Team 10 Trust and sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The way source checks are recorded or the recheck windows change."
+    },
+    {
+      "id": "CLM-7490",
+      "wording": "If a screen differs, follow the maker's current help.",
+      "sources": [
+        "app/trust/page.tsx"
+      ],
+      "surfaces": [
+        "/trust"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review (B4): the trust page describes what a dated link and a full source check mean, and the recheck windows in lib/trust/freshness.ts (FRESHNESS_DAYS). Ben has not checked it yet.",
+      "scope": "How KeepWise records guide source checks, as of the trust page edition date.",
+      "owner": "Team 10 Trust and sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The way source checks are recorded or the recheck windows change."
+    },
+    {
+      "id": "CLM-7491",
+      "wording": "flag unsupported claims about what a setting can do;",
+      "sources": [
+        "app/trust/page.tsx"
+      ],
+      "surfaces": [
+        "/trust"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review (B4): the trust page describes what a dated link and a full source check mean, and the recheck windows in lib/trust/freshness.ts (FRESHNESS_DAYS). Ben has not checked it yet.",
+      "scope": "How KeepWise records guide source checks, as of the trust page edition date.",
+      "owner": "Team 10 Trust and sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The way source checks are recorded or the recheck windows change."
+    },
+    {
+      "id": "CLM-7492",
+      "wording": "Where a guide has a recorded full source check, it shows the date.",
+      "sources": [
+        "app/trust/page.tsx"
+      ],
+      "surfaces": [
+        "/trust"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review (B4): the trust page describes what a dated link and a full source check mean, and the recheck windows in lib/trust/freshness.ts (FRESHNESS_DAYS). Ben has not checked it yet.",
+      "scope": "How KeepWise records guide source checks, as of the trust page edition date.",
+      "owner": "Team 10 Trust and sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The way source checks are recorded or the recheck windows change."
+    },
+    {
+      "id": "CLM-7493",
+      "wording": "An edit alone doesn't count as a check.",
+      "sources": [
+        "app/trust/page.tsx"
+      ],
+      "surfaces": [
+        "/trust"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review (B4): the trust page describes what a dated link and a full source check mean, and the recheck windows in lib/trust/freshness.ts (FRESHNESS_DAYS). Ben has not checked it yet.",
+      "scope": "How KeepWise records guide source checks, as of the trust page edition date.",
+      "owner": "Team 10 Trust and sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The way source checks are recorded or the recheck windows change."
+    },
+    {
+      "id": "CLM-7494",
+      "wording": "The full checks recorded so far were made by an AI model reading the official pages, not by a human editor.",
+      "sources": [
+        "app/trust/page.tsx"
+      ],
+      "surfaces": [
+        "/trust"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review (B4): the trust page describes what a dated link and a full source check mean, and the recheck windows in lib/trust/freshness.ts (FRESHNESS_DAYS). Ben has not checked it yet.",
+      "scope": "How KeepWise records guide source checks, as of the trust page edition date.",
+      "owner": "Team 10 Trust and sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The way source checks are recorded or the recheck windows change."
+    },
+    {
+      "id": "CLM-7495",
+      "wording": "Each kind of guide must be rechecked within a set time: setup and scam guides within 90 days, AI guides within 60 days, and family guides within 90 days.",
+      "sources": [
+        "app/trust/page.tsx"
+      ],
+      "surfaces": [
+        "/trust"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review (B4): the trust page describes what a dated link and a full source check mean, and the recheck windows in lib/trust/freshness.ts (FRESHNESS_DAYS). Ben has not checked it yet.",
+      "scope": "How KeepWise records guide source checks, as of the trust page edition date.",
+      "owner": "Team 10 Trust and sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The way source checks are recorded or the recheck windows change."
+    },
+    {
+      "id": "CLM-8176",
+      "wording": "Every free guide, the date of its last full source check where one is recorded, and when it is next due.",
+      "sources": [
+        "app/trust/freshness/page.tsx"
+      ],
+      "surfaces": [
+        "/trust/freshness"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026. Describes lib/trust/freshness.ts: only a recorded sourcesCheckedOn counts (Astra round 6, B4). Ben has not checked it yet.",
+      "scope": "Page template copy, as of 20 December 2026.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The template changes or the line no longer describes what the page does."
+    },
+    {
+      "id": "CLM-8177",
+      "wording": "No guide has a recorded full source check yet. Use the official links to check the steps.",
+      "sources": [
+        "app/trust/freshness/page.tsx"
+      ],
+      "surfaces": [
+        "/trust/freshness"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026. Shown only when no guide has a recorded full source check (Astra round 6, B4). Ben has not checked it yet.",
+      "scope": "Page template copy, as of 20 December 2026.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The template changes or the line no longer describes what the page does."
+    },
+    {
+      "id": "CLM-8178",
+      "wording": "[n] awaiting a first full check.",
+      "sources": [
+        "app/trust/freshness/page.tsx"
+      ],
+      "surfaces": [
+        "/trust/freshness"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026. Count of guides with no recorded full source check (Astra round 6, B4). [n] is \"1 is\" or \"N are\". Ben has not checked it yet.",
+      "scope": "Page template copy, as of 20 December 2026.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The template changes or the line no longer describes what the page does."
+    },
+    {
+      "id": "CLM-8179",
+      "wording": "Full source check not recorded",
+      "sources": [
+        "app/trust/freshness/page.tsx"
+      ],
+      "surfaces": [
+        "/trust/freshness"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026. Table cell for a guide with no recorded full source check (Astra round 6, B4). Ben has not checked it yet.",
+      "scope": "Page template copy, as of 20 December 2026.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The template changes or the line no longer describes what the page does."
+    },
+    {
+      "id": "CLM-8180",
+      "wording": "Awaiting first full check",
+      "sources": [
+        "app/trust/freshness/page.tsx"
+      ],
+      "surfaces": [
+        "/trust/freshness"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026. Recheck-due cell for a guide with no recorded full source check (Astra round 6, B4). Ben has not checked it yet.",
+      "scope": "Page template copy, as of 20 December 2026.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The template changes or the line no longer describes what the page does."
+    },
+    {
+      "id": "CLM-8181",
+      "wording": "Full checks and next review dates, where recorded",
+      "sources": [
+        "app/trust/freshness/page.tsx"
+      ],
+      "surfaces": [
+        "/trust/freshness"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026. Table caption for screen readers (Astra round 6, B4). Ben has not checked it yet.",
+      "scope": "Page template copy, as of 20 December 2026.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The template changes or the line no longer describes what the page does."
+    },
+    {
+      "id": "CLM-8182",
+      "wording": "No full guide source checks are recorded yet.",
+      "sources": [
+        "components/guides/MemberGuideChanges.tsx"
+      ],
+      "surfaces": [
+        "/library/whats-changed",
+        "/library/whats-changing"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026. Member page absence line (Astra round 6, B4). Ben has not checked it yet.",
+      "scope": "Page template copy, as of 20 December 2026.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The template changes or the line no longer describes what the page does."
+    },
+    {
+      "id": "CLM-8183",
+      "wording": "These dates show when a full review last checked every step of a guide against its sources. Edits alone don’t count.",
+      "sources": [
+        "components/guides/MemberGuideChanges.tsx"
+      ],
+      "surfaces": [
+        "/library/whats-changed",
+        "/library/whats-changing"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026. Member page explanation: only sourcesCheckedOn counts (Astra round 5, B7; round 6, B4). Ben has not checked it yet.",
+      "scope": "Page template copy, as of 20 December 2026.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The template changes or the line no longer describes what the page does."
+    },
+    {
+      "id": "CLM-8184",
+      "wording": "Our check was due on [date] for [guide].",
+      "sources": [
+        "components/guides/MemberGuideChanges.tsx"
+      ],
+      "surfaces": [
+        "/library/whats-changed",
+        "/library/whats-changing"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026. Shown when a guide's recheck is overdue; overdue checks come first (Astra round 6, B4). Ben has not checked it yet.",
+      "scope": "Page template copy, as of 20 December 2026.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The template changes or the line no longer describes what the page does."
+    },
+    {
+      "id": "CLM-366-821",
+      "wording": "Every change to the site runs automatic checks that:",
+      "sources": [
+        "app/trust/page.tsx"
+      ],
+      "surfaces": [
+        "/trust"
+      ],
+      "kind": "boundary",
+      "evidence": "Lead-in to the existing list of automatic checks on /trust. PR 366 (Astra round 6, B4) removed the sentence before it, which promised every step is compared before publishing; this is what is left of the old sentence. Ben has not read this wording.",
+      "scope": "Describes the site's automatic checks, as at 25 December 2026.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The automatic checks change or stop running on every change."
     }
   ]
 }

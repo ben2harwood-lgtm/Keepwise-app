@@ -65,7 +65,9 @@ function withdrawalTrigger(kind: string) {
 }
 
 export function schedule(article: Article, today: string) {
-  const { dueOn, windowDays, state, checkedOn } = guideFreshness(article, today);
+  // Internal planning only: the editorial calendar schedules the next review from the last edit. Public pages never
+  // present that edit date as a source check (lib/trust/freshness.ts uses sourcesCheckedOn).
+  const { dueOn, windowDays, state, checkedOn } = guideFreshness({ ...article, sourcesCheckedOn: article.updatedAt }, today);
   if (!dueOn || checkedOn !== article.updatedAt || article.updatedAt > today) {
     return { ...article, windowDays, dueOn: null, status: "UNKNOWN", checks: 0 };
   }

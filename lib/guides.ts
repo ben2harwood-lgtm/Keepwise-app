@@ -25,19 +25,25 @@ export interface Guide extends ContentDoc {
   /** Slug of the topic area the guide sits in (lib/topics/areas.ts). */
   areaSlug: string;
   sourceLinks: GuideSource[];
+  /**
+   * The day a full review checked every step the guide relies on against its sources. Not the edit date
+   * (`updatedAt`) and not one link's consultation date. Absent until such a review is recorded.
+   */
+  sourcesCheckedOn?: string;
   /** A recorded walkthrough of this guide. Only date and device are public. */
   deviceTest?: { date: string; device: string; record: string };
 }
 
 const GUIDES_DIR = path.join(process.cwd(), "content", "guides");
 
-function extras(slug: string): Pick<Guide, "kind" | "areaSlug" | "sourceLinks" | "deviceTest"> {
+function extras(slug: string): Pick<Guide, "kind" | "areaSlug" | "sourceLinks" | "deviceTest" | "sourcesCheckedOn"> {
   const file = path.join(GUIDES_DIR, `${slug}.mdx`);
   const data = fs.existsSync(file) ? parseFrontmatter(fs.readFileSync(file, "utf8")).data : {};
   const links = Array.isArray(data.sourceLinks) ? data.sourceLinks : [];
   return {
     kind: typeof data.kind === "string" ? data.kind : "Guide",
     areaSlug: typeof data.area === "string" ? data.area : "",
+    sourcesCheckedOn: validDay(data.sourcesCheckedOn) ? data.sourcesCheckedOn : undefined,
     deviceTest: readRecord<NonNullable<Guide["deviceTest"]>>(data.deviceTest, {
       date: validDay, device: text(100), record: text(500),
     }) ?? undefined,

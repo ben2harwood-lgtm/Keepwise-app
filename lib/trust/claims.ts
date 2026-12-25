@@ -31,3 +31,23 @@ export function trustClaim(wording: string, surface: string) {
   const matches = claims.filter(c => c.owner === "KW-TRUST-A" && c.wording === wording);
   return matches.length === 1 && signedOff(matches[0]) && matches[0].surfaces?.includes(surface);
 }
+
+// Guide date labels follow the guide template's own release path, not the closed /about gate (Astra round 6, B4).
+// Only a signed KW-TRUST-A claim for the guide template surface can show them, and only on a served guide.
+export function guideTemplateClaim(wording: string, slug: string) {
+  if (!servedPath(`/guides/${slug}`)) return false;
+  const matches = claims.filter(c => c.owner === "KW-TRUST-A" && c.wording === wording);
+  return matches.length === 1 && signedOff(matches[0]) &&
+    matches[0].sources?.includes("components/guides/GuidePage.tsx") && matches[0].surfaces?.includes("/guides/[slug]");
+}
+
+/**
+ * A line a shared page template prints on every page it renders, such as the urgent-help link at the top of each
+ * guide (Astra round 6, S5). It shows only once Ben has signed off one KW-TRUST-A claim with this exact wording,
+ * sourced to that template and listing that route pattern among its surfaces.
+ */
+export function templateClaim(wording: string, source: string, surface: string) {
+  const matches = claims.filter(c => c.owner === "KW-TRUST-A" && c.wording === wording);
+  return matches.length === 1 && signedOff(matches[0]) &&
+    !!matches[0].sources?.includes(source) && !!matches[0].surfaces?.includes(surface);
+}
