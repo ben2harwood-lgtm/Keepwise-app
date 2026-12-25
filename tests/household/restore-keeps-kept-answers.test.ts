@@ -85,3 +85,12 @@ describe("Restoring a household copy keeps first-phone answers kept on this devi
     expect(answers.readAnswers()).toBeNull();
   });
 });
+
+describe("The restore preview stays truthful while answers are kept here (review, 25 Dec)", () => {
+  it("leaves out \"First-phone answers included\" when the file's answers won't be applied", async () => {
+    const { restoredAnswersLine } = await import("../../components/MemberHousehold");
+    expect(restoredAnswersLine(true, true)).toBeNull();
+    expect(restoredAnswersLine(true, false)).toBe("First-phone answers included.");
+    expect(restoredAnswersLine(false, true)).toBe("No first-phone answers in this download.");
+  });
+});

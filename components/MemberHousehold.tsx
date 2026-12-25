@@ -15,6 +15,7 @@ import { MAX_DOWNLOAD_BYTES, openBackup } from "../lib/household/backup";
 import { emptyBackup, parseBackupFile, type MemberBackup } from "../lib/member/state";
 import { copyIsOlder } from "../lib/member/copy-date";
 import { formatDay } from "../lib/first-phone/assemble";
+import { keptOnDevice } from "../lib/first-phone/browser";
 import { MEMBER_CHANGE_EVENT, downloadBackup, readBackup, restoreBackup, updateMember } from "../lib/member/browser";
 import { PairingNote } from "./FirstPhonePlan";
 import { CONVERSATION_STAGES, isTicked, keysFor, recheckFor, tickLine } from "./FirstPhoneWalkthrough";
@@ -50,8 +51,10 @@ export function alsoIncludes(slices: readonly string[]): string {
  * The restore preview's first-phone line. A household file holds no Keep tick (lib/first-phone/choices.ts), so restored
  * answers last only in this tab; CLM-3988 says so once its group (restore-answers) is open. Closed: as before.
  */
-export function restoredAnswersLine(included: boolean): string {
+export function restoredAnswersLine(included: boolean, keptHere = false): string | null {
   if (!included) return "No first-phone answers in this download.";
+  // This device keeps answers, so a restore leaves them as stored (lib/member/browser.ts): no claim the file's are included.
+  if (keptHere) return null;
   return approved("restore-answers")
     ? "First-phone answers included. Restored answers disappear when you reload or close this tab unless you tick “Keep my answers on this device” on your plan."
     : "First-phone answers included.";
@@ -266,7 +269,7 @@ export function MemberHousehold({ schema, facts, courses, tools }: {
       </label>
       {pendingBackup && <div>
         <h3>Preview household download</h3>
-        <p>{restoredAnswersLine(!!pendingBackup.choices)}</p>
+        {(() => { const line = restoredAnswersLine(!!pendingBackup.choices, keptOnDevice()); return line && <p>{line}</p>; })()}
         {restoreDateLines(pendingBackup, backup).map((line) => <p key={line}>{line}</p>)}
         <p>{Object.keys(pendingBackup.member.lessons).length} lesson records, {Object.keys(pendingBackup.member.tools).length} saved sheets and {stepCount(pendingBackup.progress)} step records.</p>
         <p>{pendingSlices.length > 0 ? `This download includes choices for ${pendingSlices.map((slug) => slug.replace(/-/g, " ")).join(", ")}.` : "No choices from additional tools."}</p>
