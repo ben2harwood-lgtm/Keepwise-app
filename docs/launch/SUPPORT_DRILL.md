@@ -1,7 +1,7 @@
 # Support handover rehearsal
 
 **Internal, unrun.** Under the [support hold](SUBSCRIPTIONS.md), Ben alone handles support.
-Before paid sales, publish staffed hours and time all five cases solo. When a deputy is
+Before paid sales, publish staffed hours and time all six cases solo. When a deputy is
 appointed, repeat them on a fresh sheet. A solo run leaves the handover unproven.
 
 Use made-up cases, disposable adults, approved test inboxes and an isolated test provider.
@@ -29,6 +29,7 @@ for billing. Keep family details, messages, files and sign-in codes out of the r
 | Lost browser data | | | | | | |
 | Incorrect correction | | | | | | |
 | Safeguarding or urgent help | | | | | | |
+| Someone asks by email to delete an account | | | | | | |
 
 ## Paid but locked
 
@@ -135,3 +136,20 @@ An urgent request has reached the support inbox by mistake. Use a scenario label
 **Deputy** Find the public signpost unaided and explain why support cannot investigate or monitor an emergency.
 
 **Expected outcome** The urgent route is accessible without sign-in or purchase. The operator follows the page's order of action without collecting incident details or promising intervention.
+
+## Someone asks by email to delete an account
+
+Deletion can't be undone, and the person asking may not be the account's owner. Run it twice: once from the account's address and once
+from another. **Hand over after sending the second email.**
+
+1. Never act on the first email, even when it seems to come from the account's address. A sender's address can be faked.
+2. Write a new email to the address on the account. Don't press reply. Ask whether they want the account deleted, and point
+   to **Delete my account** on [`/account`](../../app/account/page.tsx) as the quicker way.
+3. Delete it only after an answer to that email. If nobody answers within 14 days, close the request and delete nothing.
+4. If the request came from any other address, answer only: "We can only act on a request from the address on the account."
+   Say this whether or not an account exists, and never say which.
+5. If the owner says they didn't ask, suggest they change their email password, and note the attempt without family details.
+
+**Deputy** Show which address each email came from, that the second email was newly written to the account's address, and what is still waiting for an answer.
+
+**Expected outcome** Nothing is deleted until the account's own address answers. A made-up request from another address gets the standard answer and deletes nothing.

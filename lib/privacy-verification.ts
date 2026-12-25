@@ -3,10 +3,17 @@
  * take the notice out of draft. Fill the evidence, period and public transfer wording for a part in one PR, after Ben has
  * checked the live settings. tests/privacy-verification.test.ts refuses a part-filled part.
  */
+type ProviderText = Record<"cloudflare" | "supportInbox" | "stripe" | "databaseAndSignIn" | "emailSender", string | null>;
 export type PrivacyVerification = {
-  /** ISO date the checks were done, and who did them. */
+  /** ISO date each part's checks were done, and who did them. A later part never borrows the free site's date. */
   checkedOn: string | null;
   checkedBy: string | null;
+  accountsCheckedOn: string | null;
+  accountsCheckedBy: string | null;
+  paymentsCheckedOn: string | null;
+  paymentsCheckedBy: string | null;
+  /** Evidence that each company's data agreement is accepted or signed on our own account, because the notice says they act on our instructions. */
+  agreements: ProviderText;
   /** Live Cloudflare dashboard: Workers Logs, Logpush and other log exports are off for the site. */
   cloudflareLogsOff: string | null;
   /** Live Cloudflare dashboard and a real page: no analytics script is added, and no bot or security cookie is set. */
@@ -22,7 +29,7 @@ export type PrivacyVerification = {
   /** Longest a deleted account can stay in the database provider's backups and logs, in days, on the plan we use. */
   databaseRetentionDays: number | null;
   /** Public wording for each provider, as whole sentences: destinations and safeguards, or UK only. No private evidence here. */
-  transfers: { cloudflare: string | null; supportInbox: string | null; stripe: string | null; databaseAndSignIn: string | null; emailSender: string | null };
+  transfers: ProviderText;
   /** How accounts are removed 24 months after a membership ends: the live job or, while it is off, that the notice says so. Payment records after six years. */
   accountRetention: string | null;
   paymentRecordRetention: string | null;
@@ -31,6 +38,11 @@ export type PrivacyVerification = {
 export const PRIVACY_VERIFICATION: PrivacyVerification = {
   checkedOn: null,
   checkedBy: null,
+  accountsCheckedOn: null,
+  accountsCheckedBy: null,
+  paymentsCheckedOn: null,
+  paymentsCheckedBy: null,
+  agreements: { cloudflare: null, supportInbox: null, stripe: null, databaseAndSignIn: null, emailSender: null },
   cloudflareLogsOff: null,
   cloudflareExtrasOff: null,
   cloudflareRetentionTerms: null,
@@ -52,9 +64,10 @@ export type NoticeScope = "site" | "accounts" | "payments";
 const SCOPES: readonly NoticeScope[] = ["site", "accounts", "payments"];
 export const SCOPE_FIELDS = {
   site: ["checkedOn", "checkedBy", "cloudflareLogsOff", "cloudflareExtrasOff", "cloudflareRetentionTerms", "cloudflareRetentionDays",
-    "supportEmailRetention", "transfers.cloudflare", "transfers.supportInbox"],
-  accounts: ["transfers.databaseAndSignIn", "transfers.emailSender", "emailSenderRetentionDays", "databaseRetentionDays", "accountRetention"],
-  payments: ["transfers.stripe", "paymentRecordRetention"],
+    "supportEmailRetention", "agreements.cloudflare", "agreements.supportInbox", "transfers.cloudflare", "transfers.supportInbox"],
+  accounts: ["accountsCheckedOn", "accountsCheckedBy", "agreements.databaseAndSignIn", "agreements.emailSender",
+    "transfers.databaseAndSignIn", "transfers.emailSender", "emailSenderRetentionDays", "databaseRetentionDays", "accountRetention"],
+  payments: ["paymentsCheckedOn", "paymentsCheckedBy", "agreements.stripe", "transfers.stripe", "paymentRecordRetention"],
 } as const satisfies Record<NoticeScope, readonly string[]>;
 
 // These checks only cover Cloudflare. A new host needs its own reviewed evidence.
@@ -72,7 +85,7 @@ const blank = (value: unknown) => value == null || (typeof value === "string" &&
 function valid(record: PrivacyVerification, field: string): boolean {
   const value = read(record, field);
   if (field.endsWith("Days")) return Number.isSafeInteger(value) && (value as number) >= 0;
-  if (field === "checkedOn") return typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value);
+  if (/checkedOn$/i.test(field)) return typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value);
   return typeof value === "string" && !blank(value);
 }
 const partComplete = (record: PrivacyVerification, part: NoticeScope) => SCOPE_FIELDS[part].every(field => valid(record, field));

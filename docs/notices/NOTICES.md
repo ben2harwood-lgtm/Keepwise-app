@@ -191,7 +191,7 @@ as a failed run. If email itself is down only the failed run shows, so look at t
 
 **Accepted hold (Ben, 13 Dec 2026).** Ben alone handles replies to `hello@keepwise.uk` and delivery alerts.
 There is no deputy yet. Before paid sales, publish staffed hours and time the
-[five support cases](../launch/SUBSCRIPTIONS.md#support-staffed-hours-and-a-demonstrated-deputy-handover)
+[six support cases](../launch/SUBSCRIPTIONS.md#support-staffed-hours-and-a-demonstrated-deputy-handover)
 with Ben alone. Keep paid sales within what one person can support.
 
 ### Ben's checklist for a busy day

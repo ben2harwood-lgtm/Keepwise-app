@@ -6,7 +6,9 @@ import { privacyChecked } from "../lib/legal";
 import { providerRecordStatus } from "../scripts/provider-record-status.mjs";
 
 const full: PrivacyVerification = {
-  checkedOn: "2027-01-10", checkedBy: "Ben", cloudflareLogsOff: "dashboard screenshot", cloudflareExtrasOff: "page checked", cloudflareRetentionTerms: "DPA link", cloudflareRetentionDays: 14,
+  checkedOn: "2027-01-10", checkedBy: "Ben", accountsCheckedOn: "2027-01-11", accountsCheckedBy: "Ben", paymentsCheckedOn: "2027-01-12", paymentsCheckedBy: "Ben",
+  agreements: { cloudflare: "accepted v6.4", supportInbox: "signed", stripe: "accepted with the account", databaseAndSignIn: "accepted", emailSender: "accepted" },
+  cloudflareLogsOff: "dashboard screenshot", cloudflareExtrasOff: "page checked", cloudflareRetentionTerms: "DPA link", cloudflareRetentionDays: 14,
   supportEmailRetention: "monthly clear-out", emailSenderRetentionDays: 30, databaseRetentionDays: 7,
   transfers: { cloudflare: "DPF UK Extension", supportInbox: "UK Addendum", stripe: "DPF UK Extension", databaseAndSignIn: "UK Addendum", emailSender: "UK Addendum" },
   accountRetention: "monthly job", paymentRecordRetention: "yearly purge",
@@ -18,9 +20,10 @@ describe("privacy verification record", () => {
   });
   it("asks each notice only for the providers it names, and builds up from the free site", () => {
     const empty = { ...PRIVACY_VERIFICATION };
-    const site: PrivacyVerification = { ...full, transfers: { ...full.transfers, databaseAndSignIn: null, emailSender: null, stripe: null },
+    const noAccounts = { accountsCheckedOn: null, accountsCheckedBy: null }, noPayments = { paymentsCheckedOn: null, paymentsCheckedBy: null };
+    const site: PrivacyVerification = { ...full, ...noAccounts, ...noPayments, agreements: { ...full.agreements, databaseAndSignIn: null, emailSender: null, stripe: null }, transfers: { ...full.transfers, databaseAndSignIn: null, emailSender: null, stripe: null },
       emailSenderRetentionDays: null, databaseRetentionDays: null, accountRetention: null, paymentRecordRetention: null };
-    const accounts: PrivacyVerification = { ...full, transfers: { ...full.transfers, stripe: null }, paymentRecordRetention: null };
+    const accounts: PrivacyVerification = { ...full, ...noPayments, agreements: { ...full.agreements, stripe: null }, transfers: { ...full.transfers, stripe: null }, paymentRecordRetention: null };
     const state = (record: PrivacyVerification) => (["site", "accounts", "payments"] as const).map(scope => verificationComplete(record, scope));
     expect(state(empty)).toEqual([false, false, false]);
     expect(state(site)).toEqual([true, false, false]);
@@ -30,7 +33,7 @@ describe("privacy verification record", () => {
     // Without a scope every check counts, and sign-in checks can't stand without the free site's.
     expect(verificationComplete(accounts)).toBe(false);
     const noSite = { ...accounts, checkedOn: null, checkedBy: null, cloudflareLogsOff: null, cloudflareExtrasOff: null, cloudflareRetentionTerms: null,
-      cloudflareRetentionDays: null, supportEmailRetention: null, transfers: { ...accounts.transfers, cloudflare: null, supportInbox: null } };
+      cloudflareRetentionDays: null, supportEmailRetention: null, agreements: { ...accounts.agreements, cloudflare: null, supportInbox: null }, transfers: { ...accounts.transfers, cloudflare: null, supportInbox: null } };
     expect(verificationConsistent(noSite)).toBe(false);
     expect(verificationComplete(noSite, "accounts")).toBe(false);
   });
@@ -39,7 +42,7 @@ describe("privacy verification record", () => {
     for (const cloudflareRetentionDays of [null, -1, 0.5, NaN]) {
       expect(verificationComplete({ ...full, cloudflareRetentionDays })).toBe(false);
     }
-    expect(verificationComplete({ ...full, checkedOn: "soon" })).toBe(false);
+    for (const day of ["checkedOn", "accountsCheckedOn", "paymentsCheckedOn"]) expect(verificationComplete({ ...full, [day]: "soon" })).toBe(false);
     expect(verificationComplete({ ...full, transfers: { ...full.transfers, stripe: " " } })).toBe(false);
     expect(verificationConsistent({ ...full, accountRetention: null })).toBe(false);
     for (const key of ["cloudflare", "supportInbox", "stripe", "databaseAndSignIn", "emailSender"] as const) {
@@ -52,9 +55,10 @@ describe("privacy verification record", () => {
 });
 
 describe("provider record checklist", () => {
-  const { transfers, ...other } = PRIVACY_VERIFICATION;
+  const { agreements, transfers, ...other } = PRIVACY_VERIFICATION;
   const fields: Record<string, string | number | null> = {
     ...other,
+    ...Object.fromEntries(Object.entries(agreements).map(([key, value]) => [`agreements.${key}`, value])),
     ...Object.fromEntries(Object.entries(transfers).map(([key, value]) => [`transfers.${key}`, value])),
   };
   const keys = Object.keys(fields).sort();
@@ -81,7 +85,7 @@ describe("provider record checklist", () => {
   it.each(keys)("fails closed with only %s blank", key => {
     const record = structuredClone(full);
     const [field, provider] = key.split(".");
-    if (provider) Object.assign(record.transfers, { [provider]: null });
+    if (provider) Object.assign(field === "agreements" ? record.agreements : record.transfers, { [provider]: null });
     else Object.assign(record, { [field]: null });
     expect(verificationComplete(record)).toBe(false);
     expect(verificationConsistent(record)).toBe(false);

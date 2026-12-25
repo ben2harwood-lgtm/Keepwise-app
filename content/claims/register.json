@@ -24685,6 +24685,159 @@
       "withdrawWhen": "The law, a provider or what the site collects changes."
     },
     {
+      "id": "CLM-8630",
+      "wording": "We can look at a list of visits, which can show these addresses, for up to",
+      "lines": [
+        "We can look at a list of visits, which can show these addresses, for up to 31 days.",
+        "It does not show us your name."
+      ],
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "cloudflareRetentionDays, as CLM-8618. The children's part must say what the adults' part says. Outside check, then Ben, due before merge.",
+      "scope": "The opening privacy notice and terms.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8631",
+      "wording": "That only clears the browser you sign out on. If your sign-in ends by itself, or from another device, they stay here.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/household/browser-privacy.ts openBrowser: an expired sign-in with no sign-out marker on this browser clears nothing. Outside check, then Ben, due before merge.",
+      "scope": "The opening privacy notice and terms.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8632",
+      "wording": "If your sign-in ends by itself, or from another device, they are hidden but not deleted.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/household/browser-privacy.ts openBrowser returns \"expired\" and clears nothing; features/something-happened/browser.ts needs the owner. Outside check, then Ben, due before merge.",
+      "scope": "The opening privacy notice and terms.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8633",
+      "wording": "For each child, it can also hold their main type of account, who can get them back into it and who they check with.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/household/state.ts readPerson: account, recovery and checksWith are kept for every person. Outside check, then Ben, due before merge.",
+      "scope": "The opening privacy notice and terms.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8634",
+      "wording": "It does not remove plans saved on your other devices. To remove those, sign out on each one. If you are already signed out there, clear this site’s data in that browser instead.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/household/browser-privacy.ts beginSignOutEverywhere marks only the browser it is pressed in. app/account/page.tsx gives the same warning beside the button. Outside check, then Ben, due before merge.",
+      "scope": "The opening privacy notice and terms.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8635",
+      "wording": "If you ask for a sign-in code but never use it, we still hold the email address you typed.",
+      "lines": [
+        "If you ask for a sign-in code but never use it, we still hold the email address you typed. Email hello@keepwise.uk and we will delete it."
+      ],
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "app/auth/request/route.ts asks Supabase to create the sign-in record when a code is sent (shouldCreateUser). supabase/migrations/kws_retention_followup.sql, note 2. Outside check, then Ben, due before merge.",
+      "scope": "The opening privacy notice and terms.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8636",
+      "wording": "We plan to delete these automatically after 24 months, but that is not running yet.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "kws_lapsed_signins lists them 24 months after they were made. retentionRunning() is false until the monthly job is on. Outside check, then Ben, due before merge.",
+      "scope": "The opening privacy notice and terms.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8637",
+      "wording": "If you don’t, it is deleted automatically after 24 months.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "As the line above, shown only while the monthly job is on. Outside check, then Ben, due before merge.",
+      "scope": "The opening privacy notice and terms.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8638",
+      "wording": "Email us from the address on your account. We’ll write back to that address and wait for your reply before we delete anything.",
+      "sources": [
+        "app/account/delete/page.tsx",
+        "mobile/www/account-deletion.html"
+      ],
+      "surfaces": [
+        "/account/delete",
+        "account-deletion.html"
+      ],
+      "kind": "privacy",
+      "evidence": "docs/launch/SUPPORT_DRILL.md, \"Someone asks by email to delete an account\". A sender's address can be faked, and deletion can't be undone. Outside check, then Ben, due before merge.",
+      "scope": "Account deletion asked for by email.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
       "id": "CLM-870",
       "wording": "Payments are handled by Stripe. We never see or store your card number.",
       "sources": [
@@ -42851,7 +43004,7 @@
     },
     {
       "id": "CLM-7823",
-      "wording": "Every approved adult also sees what the map says about each child: their age band and when you last confirmed it, devices, apps and AI tools, phone times and where their phone charges, when their phone was last replaced, the school’s AI and device rules, spending rules, and whether they live across two homes.",
+      "wording": "Every approved adult also sees what the map says about each child: their age band and when you last confirmed it, devices, apps and AI tools, their main type of account, who can get them back into it, who they check with, phone times and where their phone charges, when their phone was last replaced, the school’s AI and device rules, spending rules, and whether they live across two homes.",
       "sources": [
         "app/privacy/page.tsx"
       ],

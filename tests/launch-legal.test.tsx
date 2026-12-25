@@ -20,6 +20,8 @@ vi.mock("../lib/privacy-verification", async (original) => {
   const actual = await original<typeof import("../lib/privacy-verification")>();
   const full = {
     ...actual.PRIVACY_VERIFICATION, checkedOn: "2026-12-12", checkedBy: "fixture",
+    accountsCheckedOn: "2026-12-12", accountsCheckedBy: "fixture", paymentsCheckedOn: "2026-12-12", paymentsCheckedBy: "fixture",
+    agreements: { cloudflare: "private evidence", supportInbox: "private evidence", stripe: "private evidence", databaseAndSignIn: "private evidence", emailSender: "private evidence" },
     cloudflareLogsOff: "dashboard", cloudflareExtrasOff: "private evidence", cloudflareRetentionTerms: "private evidence", cloudflareRetentionDays: 14,
     supportEmailRetention: "private evidence", emailSenderRetentionDays: 30, databaseRetentionDays: 7,
     transfers: { cloudflare: "United States under the UK Extension to the EU-US Data Privacy Framework.", supportInbox: "UK Addendum for the inbox.",
@@ -526,6 +528,37 @@ it("holds the two deletion disclosures pending approval and renders the register
   onTestFinished(() => vi.doUnmock("../lib/trust/claims-slim.generated.json"));
   const approved = text((await notices()).privacy);
   for (const c of copy) expect(approved).toContain(c.wording);
+});
+
+describe("what the practice review asked the notice to say", () => {
+  it("tells children we can see visits too, and says what happens to an address nobody signed in with", async () => {
+    fixture();
+    const { privacy } = await notices(), page = text(privacy);
+    expect(page).toContain("We can look at a list of visits, which can show these addresses, for up to 14 days. It does not show us your name.");
+    expect(page).toContain("If you ask for a sign-in code but never use it, we still hold the email address you typed. Email");
+    expect(page).toContain("We plan to delete these automatically after 24 months, but that is not running yet.");
+    vi.stubEnv("RETENTION_JOB_SECRET", "x".repeat(32));
+    vi.stubEnv("RETENTION_ERASE", "1");
+    expect(text((await notices()).privacy)).toContain("If you don’t, it is deleted automatically after 24 months.");
+    vi.stubEnv("KEEPWISE_RELEASE", "r0");
+    expect(text((await notices()).privacy)).not.toContain("sign-in code");
+  });
+
+  it("stays in draft while a data agreement or a part's own date is missing", async () => {
+    fixture();
+    vi.resetModules();
+    const { PRIVACY_VERIFICATION: record } = await import("../lib/privacy-verification");
+    const [agreements, day] = [record.agreements, record.accountsCheckedOn];
+    try {
+      record.agreements = { ...agreements, supportInbox: null };
+      vi.stubEnv("KEEPWISE_RELEASE", "r0");
+      expect((await notices()).privacy).toContain("Draft privacy notice");
+      Object.assign(record, { agreements, accountsCheckedOn: null });
+      expect((await notices()).privacy).not.toContain("Draft");
+      vi.stubEnv("KEEPWISE_RELEASE", "r0m");
+      expect((await notices()).privacy).toContain("not yet in force");
+    } finally { Object.assign(record, { agreements, accountsCheckedOn: day }); }
+  });
 });
 
 describe("companies nobody has checked", () => {

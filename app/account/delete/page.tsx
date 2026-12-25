@@ -90,6 +90,7 @@ export default async function DeleteAccountPage({ searchParams }: { searchParams
         <p><Link prefetch={false} href="/sign-in?next=/account/delete">Sign in</Link> to delete your own account.</p>
         <p>Enter the code from your email on the sign-in page, then review what will be removed and confirm deletion.</p>
         <p>If you cannot sign in, email us to request account deletion. {support}</p>
+        <p>Email us from the address on your account. We’ll write back to that address and wait for your reply before we delete anything.</p>
         {explanation}
         <p>Any running membership must end first. You can schedule deletion here when you sign in.</p>
       </> : <>

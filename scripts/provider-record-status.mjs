@@ -11,7 +11,7 @@ export function providerRecordStatus(record) {
   }
   for (const [, key, meaning, source] of guide.matchAll(/^\| `([^`]+)` \| ([^|]+) \| ([^|]+) \|$/gm)) {
     const [field, provider] = key.split(".");
-    const value = provider ? record.transfers?.[provider] : record[field];
+    const value = provider ? record[field]?.[provider] : record[field];
     const blank = value == null || (typeof value === "string" && !value.trim());
     lines.push(`${blank ? "blank" : "present"} ${key} — ${meaning}\n    Evidence — ${source}`);
   }

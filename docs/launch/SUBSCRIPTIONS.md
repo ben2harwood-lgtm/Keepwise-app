@@ -230,7 +230,7 @@ The runner writes private JSON under `.local-stack/hosted-rehearsal/` and prints
 **Accepted hold (Ben, 13 Dec 2026).** Ben is the sole support owner for `hello@keepwise.uk`. There is no deputy yet and no handover has been demonstrated. Limit paid sales to what Ben can support alone.
 
 - [ ] Before paid sales, publish the hours Ben staffs the inbox.
-- [ ] Before paid sales, time all five cases with Ben alone using made-up data. Cover a paying member locked out, a refund, lost browser data, incorrect advice and safeguarding misdirection. Track the oldest unresolved case, escalation and recovery. Use billing references only and record no family incident details.
+- [ ] Before paid sales, time all six cases with Ben alone using made-up data. Cover a paying member locked out, a refund, lost browser data, incorrect advice, safeguarding misdirection and an emailed request to delete an account. Track the oldest unresolved case, escalation and recovery. Use billing references only and record no family incident details.
 
 ### Before `SUBSCRIPTION_BILLING_READY` can be switched on (live sales)
 
