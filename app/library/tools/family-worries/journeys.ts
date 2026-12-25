@@ -1,3 +1,4 @@
+import { approved } from "../../../../lib/household/copy";
 /** Private adult-facing draft. Fixed choices only; no incident inputs or saved state. */
 export type Choice = {
   label: string; action: string; href: string; next: string; practice?: boolean; routeGroup?: "device" | "account" | "money";
@@ -14,6 +15,22 @@ const tool = (slug: string) => `/library/tools/${slug}`;
 export const agreementRoute = (id: number) => `/library?agreement=${id === 1 ? "shorts" : "bedtime"}`;
 const agreement = agreementRoute(1);
 const help = "/emergency";
+/**
+ * Practice check, 25 Dec: pending lines, each behind its own closed group (lib/household/approval.mjs). Closed, the
+ * page reads exactly as before.
+ * CLM-3994 (worries-999, emergency wording): 999 for threats of violence, beside the 101 line (A18 F8). It repeats a
+ * sentence Ben approved for the offline emergency page (CLM-8503).
+ * CLM-3995 (worries-bank): freeze the cards on a lost or stolen phone (A18 F9).
+ * CLM-3996 (worries-rhc, child-safety wording): a parent can fill in Report Harmful Content's form for a child under 13
+ * (A19 F2; reportharmfulcontent.com, "What to remember when reporting to us").
+ */
+const VIOLENCE_999 = approved("worries-999") ? "If someone is threatening violence, call 999 now. " : "";
+const FREEZE_CARDS = approved("worries-bank")
+  ? " If it was stolen, or someone could get into it, call your bank on the number on your card or statement and ask it to freeze the cards on the phone."
+  : "";
+const UNDER_13 = approved("worries-rhc")
+  ? "If your child is under 13, you can fill in the form for them, or use platform reporting and Childline (under-19s)"
+  : "If under 13, use platform reporting and Childline (under-19s)";
 /**
  * Help by situation (/library/x/situation-help) stays off on 3 January. Its worries (8 and 17) link only to /emergency
  * through their own choices, and no journey may name it as a capability (tests/ult/fin-r4-family-journeys).
@@ -86,7 +103,7 @@ export const journeys: readonly Journey[] = [
     { label: "Details or money already sent", action: "", href: help, next: "Find official reporting and support routes" },
   ], capability: { slug: "first-earnings-lab", label: "Try the existing fictional first-earnings practice" }, review: "Check each new opportunity independently. Nothing here establishes a job, buyer or sponsor as genuine." },
   { id: 17, title: "The phone is lost or the account is locked", task: "From a second device, choose the situation. Make a paper fallback containing only the provider name, official help route and which adult owns the recovery channel. No passwords or recovery codes.", choices: [
-    { label: "Lost phone or tablet", routeGroup: "device", action: "Find the device maker’s official locate or lock guidance through the existing navigator. Identify the account owner before taking an action. This page cannot locate, lock or recover a device.", href: help, next: "Open official help" },
+    { label: "Lost phone or tablet", routeGroup: "device", action: "Find the device maker’s official locate or lock guidance through the existing navigator. Identify the account owner before taking an action. This page cannot locate, lock or recover a device." + FREEZE_CARDS, href: help, next: "Open official help" },
     { label: "Locked account or unfamiliar activity", routeGroup: "account", action: "Choose the account provider’s recovery or security route in the existing navigator. If unavailable, independently open that provider’s official help on the second device. Do not sign in during a fictional rehearsal.", href: help, next: "Open official help" },
   ], review: "Recheck the paper route after an account or device change. Recovery is not guaranteed." },
   { id: 18, title: "They saw violent or explicit material. What do I say?", task: "", choices: [
@@ -101,7 +118,7 @@ export const journeys: readonly Journey[] = [
     { label: "I want help for someone else", action: "", href: "/emergency#child-threatened", next: "Something has happened? Free official help, without an account" },
   ], review: "" },
   { id: 20, title: "I passed on the harmful post", task: "", choices: [
-    { label: "I passed on a bullying post", action: "Report it to the platform first, using its block and report controls. If that does not resolve it, Report Harmful Content is an optional UK route for ages 13 and over for non-criminal harmful content; it operates on a limited basis and does not take sexual-image reports involving under-18s. Find it through the general official-help link below. If under 13, use platform reporting and Childline (under-19s); outside the UK, use platform reporting and local official support. Harassment, threats or hate: UK police 101. Immediate danger in the UK: 999.", href: "/library/platforms", next: "Find the app’s block and report controls first" },
+    { label: "I passed on a bullying post", action: "Report it to the platform first, using its block and report controls. If that does not resolve it, Report Harmful Content is an optional UK route for ages 13 and over for non-criminal harmful content; it operates on a limited basis and does not take sexual-image reports involving under-18s. Find it through the general official-help link below. " + UNDER_13 + "; outside the UK, use platform reporting and local official support. " + VIOLENCE_999 + "Harassment, threats or hate: UK police 101. Immediate danger in the UK: 999.", href: "/library/platforms", next: "Find the app’s block and report controls first" },
     { label: "It may involve an intimate image", action: "If a nude or sexual image of anyone under 18 is involved, do not save, screenshot, copy, download or forward the image itself. If it shows another child, report it to the police. UK non-emergency: 101; use the GOV.UK police contact options. Outside the UK, use your local police contact route. Immediate danger in the UK: 999. This is a police contact route, not an image-removal service.", href: "https://www.gov.uk/contact-police", next: "Someone else’s image: UK non-emergency police contact options" },
   ], review: "" },
   { id: 21, title: "They won’t tell me, or home isn’t the place to tell", task: "", choices: [

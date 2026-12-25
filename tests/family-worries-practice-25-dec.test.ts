@@ -28,3 +28,34 @@ describe("Someone threatens to share an intimate image (A18 F12)", () => {
   });
 });
 
+describe("Threats of violence (A18 F8)", () => {
+  it("closed: reads as before", async () => {
+    expect(choice(await load("dashboard"), 20, "I passed on a bullying post").action).toBe(CLOSED_BULLYING);
+  });
+  it("open: 999 for threats of violence comes before the 101 line", async () => {
+    const action = choice(await load("worries-999"), 20, "I passed on a bullying post").action;
+    expect(action).toContain("If someone is threatening violence, call 999 now. Harassment, threats or hate: UK police 101.");
+  });
+});
+
+describe("Lost phone or tablet (A18 F9)", () => {
+  it("closed: reads as before", async () => {
+    expect(choice(await load(""), 17, "Lost phone or tablet").action).toBe(CLOSED_LOST);
+  });
+  it("open: ask the bank to freeze the cards on the phone", async () => {
+    expect(choice(await load("worries-bank"), 17, "Lost phone or tablet").action).toBe(CLOSED_LOST
+      + " If it was stolen, or someone could get into it, call your bank on the number on your card or statement and ask it to freeze the cards on the phone.");
+  });
+});
+
+describe("Report Harmful Content for a child under 13 (A19 F2)", () => {
+  it("closed: reads as before", async () => {
+    expect(choice(await load("worries-999,worries-bank"), 20, "I passed on a bullying post").action)
+      .toBe(CLOSED_BULLYING.replace("Harassment, threats", "If someone is threatening violence, call 999 now. Harassment, threats"));
+  });
+  it("open: says a parent can fill in the form for a child under 13", async () => {
+    const action = choice(await load("worries-rhc"), 20, "I passed on a bullying post").action;
+    expect(action).not.toContain("If under 13, use platform reporting");
+    expect(action).toContain("If your child is under 13, you can fill in the form for them, or use platform reporting and Childline (under-19s); outside the UK");
+  });
+});
