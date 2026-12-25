@@ -127,12 +127,12 @@ describe("rendered native controls and evidence limits", () => {
     const html = markup({ query: "Gemini" });
     expect(html).toContain('href="/library/platforms/ai-chatbots"');
     expect(html).not.toContain('href="/library/platforms/roblox"');
-    expect(html).toContain('<time dateTime="2026-06-21">2026-06-21</time>');
+    expect(html).toContain('<time dateTime="2026-12-20">2026-12-20</time>');
     expect(html).toContain("not current verification");
     expect(html).toContain("Full guide");
     expect(markup({ query: "roblox" })).not.toMatch(/Source consulted|Device-tested|Pointer to the maker/);
     expect(html).toContain("Review and device testing are not established from guide metadata");
-    expect(html).toContain("Source attributions: Ofcom, NSPCC");
+    expect(html).toContain("Source attributions: OpenAI, Google, Snap, Character.AI");
     expect(html).toContain("Guide-age coverage: 11-12, 13-14, 15-16, 17-18");
     for (const label of ["Provider minimum age", "Content rating", "Contact from others", "Privacy defaults", "Commercial model", "Family controls"]) {
       expect(html).toContain(`<dt>${label}</dt><dd>Unknown`);
