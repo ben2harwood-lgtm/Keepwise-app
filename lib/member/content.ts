@@ -2,7 +2,8 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { steps } from "../first-phone/facts";
-import type { Conversation, Course, Guide, MemberSchema, Tool } from "./types";
+import { publicCourse } from "./sources";
+import type { Conversation, Course, Guide, MemberSchema, PreparedCourse, Tool } from "./types";
 
 function load<T>(name: string): T {
   return JSON.parse(readFileSync(path.join(process.cwd(), "lib/member/data", name), "utf8")) as T;
@@ -11,11 +12,14 @@ export const PREPARED_ON = "2026-11-12";
 /** This is the only course lookup, including direct route lookups. Fail closed on any visibility marker. */
 export function getCourses(): Course[] {
   const catalogue = process.env.NODE_ENV === "production" ? "courses.generated.json" : "courses.json";
-  return load<Course[]>(catalogue).filter((course) => course.visibility === undefined);
+  return load<PreparedCourse[]>(catalogue).filter((course) => course.visibility === undefined).map(publicCourse);
 }
 export function getCourse(id: string) { return getCourses().find((course) => course.id === id); }
 export function getTools(): Tool[] { return load<Tool[]>("tools.json"); }
-export function getConversations(): Conversation[] { return load<Conversation[]>("conversations.json"); }
+/** The prepared source is the name of one of our drafts, so it stays here. */
+export function getConversations(): Conversation[] {
+  return load<(Conversation & { source: string })[]>("conversations.json").map(({ source: _draft, ...item }) => item);
+}
 /** The prepared file stays exactly as delivered. Its two Amazon links used another address for the same help pages. */
 export function getAddedGuides(): Guide[] {
   return load<Guide[]>("app-guides.json").map((guide) => ({ ...guide, source: { ...guide.source,
