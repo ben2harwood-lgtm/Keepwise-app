@@ -167,6 +167,11 @@
   white-space: nowrap;
 }
 
+.tel:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+}
+
 .source {
   margin: var(--kw-space-6) 0 0;
   color: var(--kw-color-text-muted);
