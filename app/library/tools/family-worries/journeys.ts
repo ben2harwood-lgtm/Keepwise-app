@@ -95,7 +95,10 @@ export const journeys: readonly Journey[] = [
   ], review: "" },
   { id: 19, title: "Someone threatens to share a real or fabricated intimate image", task: "", choices: [
     { label: "It happened to me", action: "", href: "https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/", next: "Under-18 image: Report Remove (Childline + IWF)" },
-    { label: "I want help for someone else", action: "", href: "https://www.ceop.police.uk/ceop-reporting/", next: "Online child sexual abuse: CEOP reporting" },
+    // A18 F12: the emergency page's blackmail help (101 now, don't pay, and CEOP for abuse or grooming), not CEOP alone.
+    // The label is the page's own top link. Ben's approved "Go straight to help with threats and blackmail." (CLM-324-046)
+    // is only in the joined build, as is its own #child-threatened anchor.
+    { label: "I want help for someone else", action: "", href: "/emergency#child-threatened", next: "Something has happened? Free official help, without an account" },
   ], review: "" },
   { id: 20, title: "I passed on the harmful post", task: "", choices: [
     { label: "I passed on a bullying post", action: "Report it to the platform first, using its block and report controls. If that does not resolve it, Report Harmful Content is an optional UK route for ages 13 and over for non-criminal harmful content; it operates on a limited basis and does not take sexual-image reports involving under-18s. Find it through the general official-help link below. If under 13, use platform reporting and Childline (under-19s); outside the UK, use platform reporting and local official support. Harassment, threats or hate: UK police 101. Immediate danger in the UK: 999.", href: "/library/platforms", next: "Find the app’s block and report controls first" },

@@ -253,7 +253,9 @@ it("uses distinct existing specialist destinations with the generic official sig
     const row = journeys.find((row) => row.id === id)!;
     expect(row.choices[0].href).not.toBe(row.choices[1].href);
     for (const choice of row.choices) {
-      expect(emergency).toContain(`href="${choice.href}"`);
+      // An emergency page section (A18 F12, 25 Dec): the anchor must exist there. Otherwise the same outside service.
+      if (choice.href.startsWith("/emergency#")) expect(emergency).toContain(`id="${choice.href.slice("/emergency#".length)}"`);
+      else expect(emergency).toContain(`href="${choice.href}"`);
       expect(rowMarkup(html, id)).toContain(`href="${choice.href}"`);
     }
     expect(rowMarkup(html, id)).toContain('href="/emergency"');
