@@ -2,7 +2,8 @@
 export type CopyGroup = "dashboard" | "times" | "child" | "provider" | "directory" | "w3-birthday" | "w3-school"
   | "w3-carer" | "w3-two-homes" | "w3-due" | "w3-lesson" | "w3-look-closer" | "notice" | "sharing-details" | "menu" | "search"
   | "household-page" | "problem-line" | "times-step" | "plurals"
-  | "practise-title" | "restore-answers" | "remove-confirm" | "holiday-times";
+  | "practise-title" | "restore-answers" | "remove-confirm" | "holiday-times"
+  | "restore-date";
 export function approved(group: CopyGroup) {
   return process.env.KEEPWISE_DASHBOARD_COPY?.split(",").includes(group) === true;
 }

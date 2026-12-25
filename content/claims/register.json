@@ -26558,6 +26558,44 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
+      "id": "CLM-3992",
+      "wording": "Saved on",
+      "sources": [
+        "components/MemberHousehold.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/MemberHousehold.tsx (restoreDateLines): in the restore preview, \"Saved on\" then the day the copy was downloaded, as \"5 December 2026.\" Downloads carry that day as savedOn (lib/member/browser.ts datedFile); files made before 25 Dec have none and show no line. Practice check B03 F4 (25 Dec): an old copy could replace a newer plan unnoticed. Shown only when the restore-date group is open; closed, the preview reads as before. tests/household/restore-date.test.ts.",
+      "scope": "Member household page. Adult-held; local record only.",
+      "owner": "KW-352/restore-date",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "lines": [
+        "Saved on <date>."
+      ],
+      "fixedParts": [
+        "Saved on"
+      ]
+    },
+    {
+      "id": "CLM-3993",
+      "wording": "This copy is older than changes saved in this browser. If you’re not sure which to keep, download your saved plan first.",
+      "sources": [
+        "components/MemberHousehold.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/MemberHousehold.tsx (restoreDateLines): in the restore preview, when this browser holds a change dated after the copy was saved (lib/member/state.ts copyIsOlder; a copy without a saved date is judged by its newest dated record). \"Download your saved plan\" is the folded page's own button label (CLM-3934 to 3942). Practice check B03 F4 (25 Dec). Shown only when the restore-date group is open; closed, nothing shows, and an older copy still goes through the preview's Replace saved choices press. tests/household/restore-date.test.ts.",
+      "scope": "Member household page. Adult-held; local record only.",
+      "owner": "KW-352/restore-date",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
       "id": "CLM-3896",
       "wording": "Carry on where you left off",
       "sources": [

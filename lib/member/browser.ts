@@ -5,7 +5,7 @@ import { checkMember, currentAccount } from "../household/browser-privacy";
 import { belongsToAccount, sealBackup } from "../household/backup";
 import { keptOnDevice, readAnswers, restoreTemporaryAnswers } from "../first-phone/browser";
 import { STORAGE_KEY } from "../first-phone/choices";
-import { PROGRESS_KEY } from "../first-phone/progress";
+import { PROGRESS_KEY, todayLocal } from "../first-phone/progress";
 import type { MemberSchema } from "./types";
 import { MEMBER_CHANGE_EVENT } from "./change-event";
 import {
@@ -115,14 +115,21 @@ export function updateMember(schema: MemberSchema, change: (current: MemberState
   announce();
   return next;
 }
+/** The copy as downloaded: with the day it was saved, unless that would make it too large to restore (B03 F4). */
+export function datedFile(backup: MemberBackup, schema: MemberSchema, today: string, parse = parseBackup): MemberBackup {
+  const { savedOn: _old, ...plain } = backup;
+  const dated = { ...plain, savedOn: today } as MemberBackup;
+  return parse(dated, schema) ? dated : plain as MemberBackup;
+}
 export function downloadBackup(backup: MemberBackup, schema: MemberSchema) {
   const parsed = parseBackup(backup, schema);
   if (!parsed) throw new Error("Invalid backup");
   const account = checkMember();
   if (JSON.stringify(readBackup(schema)) !== JSON.stringify(parsed)) throw new Error("Saved choices changed");
+  const file = datedFile(parsed, schema, todayLocal());
   // Existing standalone tools use the plain file contract. A signed-in page always seals its download.
-  if (!account) return saveFile(JSON.stringify(parsed, null, 2));
-  return sealBackup(parsed).then((file) => {
+  if (!account) return saveFile(JSON.stringify(file, null, 2));
+  return sealBackup(file).then((file) => {
     if (currentAccount() !== account) throw new Error("Account changed");
     saveFile(file);
   });
