@@ -1,7 +1,7 @@
 import { createRequire } from "node:module";
 import { IDBFactory } from "fake-indexeddb";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { beginDeletion, beginSignOut, beginSignOutEverywhere, CHECK_MS, DELETING_KEY, inTime, openBrowser, OWNER_KEY, PENDING_KEY, PENDING_MS, signOutFailed } from "../../lib/household/browser-privacy";
+import { beginLeaving, beginSignOut, beginSignOutEverywhere, CHECK_MS, inTime, LEAVING_KEY, openBrowser, OWNER_KEY, PENDING_KEY, PENDING_MS, signOutFailed } from "../../lib/household/browser-privacy";
 import { openBackup, sealBackup } from "../../lib/household/backup";
 import { downloadBackup, readBackup, restoreBackup, updateMember } from "../../lib/member/browser";
 import { emptyBackup, MEMBER_KEY, MEMBER_SLICES_KEY } from "../../lib/member/state";
@@ -33,13 +33,16 @@ function browser() {
     const { JSDOM } = createRequire(import.meta.url)("jsdom");
     return new JSDOM("", { url: "https://fictional-household.test" }).window;
   }
-  const map = new Map<string, string>();
-  return { dispatchEvent: () => true, localStorage: {
-    get length() { return map.size; }, key: (i: number) => [...map.keys()][i] ?? null,
-    getItem: (key: string) => map.get(key) ?? null,
-    setItem: (key: string, value: string) => map.set(key, value),
-    removeItem: (key: string) => map.delete(key),
-  } };
+  const storage = () => {
+    const map = new Map<string, string>();
+    return {
+      get length() { return map.size; }, key: (i: number) => [...map.keys()][i] ?? null,
+      getItem: (key: string) => map.get(key) ?? null,
+      setItem: (key: string, value: string) => map.set(key, value),
+      removeItem: (key: string) => map.delete(key),
+    };
+  };
+  return { dispatchEvent: () => true, localStorage: storage(), sessionStorage: storage() };
 }
 
 beforeEach(() => {
@@ -290,20 +293,20 @@ it("clears this browser when an account is deleted here, but not when a schedule
   expect(await openBrowser(async () => null, choose, true)).toBe("expired");
   expect(saved()).not.toBeNull();
   // Pressed here, and the server sent this browser to /account/delete?state=done. A lost first answer changes nothing.
-  beginDeletion();
+  beginLeaving();
   expect(await openBrowser(async () => null, choose)).toBe("expired");
   expect(saved()).not.toBeNull();
   expect(await openBrowser(async () => null, choose, true)).toBeNull();
   expect(saved()).toBeNull();
-  expect(window.localStorage.getItem(DELETING_KEY)).toBeNull();
+  expect(window.sessionStorage.getItem(LEAVING_KEY)).toBeNull();
 });
 it("forgets a deletion the server refused, and never clears another adult's plan for it", async () => {
   await signIn("a"); saveLesson();
-  beginDeletion();
+  beginLeaving();
   await signIn("a"); // Refused: still signed in.
-  expect(window.localStorage.getItem(DELETING_KEY)).toBeNull();
+  expect(window.sessionStorage.getItem(LEAVING_KEY)).toBeNull();
   expect(await openBrowser(async () => null, choose, true)).toBe("expired");
-  window.localStorage.setItem(DELETING_KEY, "b");
+  window.sessionStorage.setItem(LEAVING_KEY, "b");
   expect(await openBrowser(async () => null, choose, true)).toBe("expired");
   expect(window.localStorage.getItem(MEMBER_KEY)).not.toBeNull();
 });

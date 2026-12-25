@@ -24,7 +24,7 @@ const app = `
   const field = (value) => React.createElement("input", { type: "hidden", name: "confirm", value });
   createRoot(document.getElementById("root")).render(React.createElement(BrowserGate,
     { checkAction: async () => (await fetch("/check")).json() },
-    React.createElement("main", { id: "held" }, form("/auth/sign-out"), form("/auth/delete-account", field("delete")))));
+    React.createElement("main", { id: "held" }, form("/auth/sign-out"), form("/auth/sign-out-everywhere"), form("/auth/delete-account", field("delete")))));
 `;
 const site = "http://127.0.0.1:9";
 const PLAN = "member:plan";
@@ -37,6 +37,7 @@ describe.skipIf(!existsSync(chrome))("a saved plan when the sign-in is over", ()
   let session: Session;
   let silent = false;
   let refused = false;
+  let slow = Promise.resolve();
   const signedIn = (seconds = 3600): Session => ({ owner: "a", backup: "key", expires: Date.now() + seconds * 1000, member: true, offline: 0 });
   const ready = (page: Page) => page.waitForFunction(() => document.getElementById("held") && !document.querySelector("[inert]"));
   const open = async (path: string) => { const page = await context.newPage(); await page.goto(site + path); return page; };
@@ -60,12 +61,14 @@ describe.skipIf(!existsSync(chrome))("a saved plan when the sign-in is over", ()
     await context?.close();
     context = await browser.newContext();
     // A real origin with a pretend server. Nothing leaves the browser.
-    await context.route("**/*", (route) => {
+    slow = Promise.resolve();
+    await context.route("**/*", async (route) => {
       const { pathname } = new URL(route.request().url());
       if (pathname === "/check") return silent ? undefined : route.fulfill({ json: session });
       if (route.request().method() === "POST") {
+        await slow;
         if (!refused) session = null;
-        const to = pathname === "/auth/sign-out" ? "/sign-in?signed_out=1" : `/account/delete?state=${refused ? "payment" : "done"}`;
+        const to = pathname === "/auth/sign-out" ? "/sign-in?signed_out=1" : pathname === "/auth/sign-out-everywhere" ? "/sign-in?signed_out=everywhere" : `/account/delete?state=${refused ? "payment" : "done"}`;
         return route.fulfill({ contentType: "text/html", body: `<script>location.replace(${JSON.stringify(to)})</script>` });
       }
       return route.fulfill({ contentType: "text/html", body: `<!doctype html><html lang="en-GB"><body><div id="root"></div><script>${script}</script></body></html>` });
@@ -92,11 +95,25 @@ describe.skipIf(!existsSync(chrome))("a saved plan when the sign-in is over", ()
     expect(await plan(old)).toBe("mine");
   });
 
-  it.each([["#sign-out", "/sign-in?signed_out=1"], ["#delete-account", "/account/delete?state=done"]])("clears it after %s is pressed here", async (form, path) => {
+  it.each([["#sign-out", "/sign-in?signed_out=1"], ["#sign-out-everywhere", "/sign-in?signed_out=everywhere"], ["#delete-account", "/account/delete?state=done"]])("clears it after %s is pressed here", async (form, path) => {
     const page = await saved();
     await page.click(`${form} button`);
     await page.waitForURL(site + path);
     await ready(page);
+    await page.waitForFunction((key) => localStorage.getItem(key) === null, PLAN);
+  });
+
+  it.each([["#sign-out-everywhere", "/sign-in?signed_out=everywhere"], ["#delete-account", "/account/delete?state=done"]])("clears it after %s even when another tab, still signed in, opens a page meanwhile", async (form, path) => {
+    const page = await saved();
+    let answer = () => {};
+    slow = new Promise<void>((resolve) => { answer = resolve; });
+    await page.click(`${form} button`, { noWaitAfter: true });
+    const other = await open("/library");
+    await ready(other);
+    // As after a sign-out that took longer than the shared mark lasts.
+    await other.evaluate(() => localStorage.removeItem("keepwise:sign-out-pending:v1"));
+    answer();
+    await page.waitForURL(site + path);
     await page.waitForFunction((key) => localStorage.getItem(key) === null, PLAN);
   });
 
@@ -112,7 +129,8 @@ describe.skipIf(!existsSync(chrome))("a saved plan when the sign-in is over", ()
     expect(await plan(again)).toBe("mine");
   });
 
-  it("offers to try again when the check gets no answer, and says what signing out there does", async () => {
+  it.each([[true, "Sign out and clear saved choices"], [false, "Sign out"]])("offers to try again when the check gets no answer, and says what signing out there does (plan here: %s)", async (here, label) => {
+    if (here) await (await saved()).close();
     silent = true;
     const page = await context.newPage();
     await page.clock.install();
@@ -121,6 +139,6 @@ describe.skipIf(!existsSync(chrome))("a saved plan when the sign-in is over", ()
     await page.clock.fastForward(15_000);
     await page.getByRole("heading", { name: "Saved choices are unavailable" }).waitFor();
     await page.getByRole("button", { name: "Try again" }).waitFor();
-    await page.getByRole("button", { name: "Sign out and clear saved choices" }).waitFor();
+    await page.getByRole("button", { name: label, exact: true }).waitFor();
   });
 }, 60_000);

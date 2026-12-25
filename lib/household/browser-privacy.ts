@@ -20,8 +20,11 @@ const CLEARING = "clearing";
 export const PENDING_KEY = "keepwise:sign-out-pending:v1";
 /** Longer than the server can take to answer. */
 export const PENDING_MS = 30_000;
-/** The adult who confirmed deleting their account here. Its plans go only once the server says that account has gone. */
-export const DELETING_KEY = "keepwise:account-deleting:v1";
+/**
+ * The adult who signed out or confirmed deleting their account in this tab, kept in sessionStorage so another tab that
+ * is still signed in can't remove it. Their plans go once the server sends this tab to a page saying they have gone.
+ */
+export const LEAVING_KEY = "keepwise:leaving:v1";
 /** Longer than a slow phone needs. After this the page offers "Try again" instead of staying unusable. */
 export const CHECK_MS = 15_000;
 
@@ -124,6 +127,21 @@ export function lockBrowser() {
   active = null;
   verify = undefined;
 }
+/** Unlike signing out, deleting can be refused, so on its own this locks and clears nothing. */
+export function beginLeaving() {
+  try {
+    const adult = owner();
+    if (adult) window.sessionStorage.setItem(LEAVING_KEY, adult);
+  } catch { /* Signing out or deleting at the server must still work. */ }
+}
+const leaving = () => { try { return window.sessionStorage.getItem(LEAVING_KEY); } catch { return null; } };
+function stopLeaving() {
+  try { window.sessionStorage.removeItem(LEAVING_KEY); } catch { /* Nothing is kept without storage. */ }
+}
+/** Whether a sign-out pressed now clears this browser: choices saved before any sign-in belong to nobody and stay. */
+export function signOutClears(): boolean {
+  try { return owner() !== null; } catch { return false; }
+}
 /** Invalidate other tabs at sign-out, even if the redirect never finishes loading. */
 export function beginSignOut() {
   lockBrowser();
@@ -139,13 +157,6 @@ export function beginSignOutEverywhere() {
     window.localStorage.removeItem(OFFLINE_KEY);
     if (owner()) window.localStorage.setItem(PENDING_KEY, String(Date.now()));
   } catch { /* Signing out at the server must still work. */ }
-}
-/** Unlike signing out, deleting can be refused, so nothing is locked or cleared yet. */
-export function beginDeletion() {
-  try {
-    const adult = owner();
-    if (adult) window.localStorage.setItem(DELETING_KEY, adult);
-  } catch { /* Deleting at the server must still work. */ }
 }
 /** The server said it could not sign out everywhere, so this browser keeps its plans. */
 export function signOutFailed() {
@@ -241,10 +252,10 @@ async function clearSavedChoices() {
 export type Choice = "attach" | "discard";
 /**
  * An address alone never clears anything: an old "signed out" or "deleted" page can be reopened long after another
- * sign-in. Signing out leaves its own mark (CLEARING or PENDING_KEY). deleted is the server's word that this browser's
- * account has gone, and it counts only for the adult who pressed delete here.
+ * sign-in. Signing out leaves its own marks (CLEARING or PENDING_KEY). left is the server's word that the adult has
+ * signed out or their account has gone, and it counts only for the adult who pressed that in this tab.
  */
-export async function openBrowser(check: CheckSession, choose: () => Promise<Choice>, deleted = false) {
+export async function openBrowser(check: CheckSession, choose: () => Promise<Choice>, left = false) {
   lockBrowser();
   const started = generation;
   const previous = owner();
@@ -262,7 +273,7 @@ export async function openBrowser(check: CheckSession, choose: () => Promise<Cho
   if (generation !== started || owner() !== previous) throw new Error("Account changed");
   // A server that says signed out, expired or no membership ends offline opening at once, whatever happens next.
   if (checked && account?.member !== true) rememberOffline(null);
-  const gone = deleted && previous !== null && window.localStorage.getItem(DELETING_KEY) === previous;
+  const gone = left && previous !== null && leaving() === previous;
   // An expired session is not a request to erase a returning adult's work.
   if (!next && previous && previous !== CLEARING && !gone &&
       window.localStorage.getItem(PENDING_KEY) === null) return "expired" as const;
@@ -284,8 +295,8 @@ export async function openBrowser(check: CheckSession, choose: () => Promise<Cho
       if (next) window.localStorage.setItem(OWNER_KEY, next);
       else window.localStorage.removeItem(OWNER_KEY);
     }
-    // Still signed in, or already cleared: that deletion was refused, or it is done.
-    window.localStorage.removeItem(DELETING_KEY);
+    // Still signed in, or already cleared: it was refused, or it is done.
+    stopLeaving();
     // Still signed in: the sign-out may be on its way, or it failed and must not clear anything later.
     const pressed = window.localStorage.getItem(PENDING_KEY);
     if (pressed !== null && (previous !== next || !next || !(Date.now() - Number(pressed) < PENDING_MS))) signOutFailed();

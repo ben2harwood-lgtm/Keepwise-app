@@ -12,8 +12,8 @@ type Opened = { owner: string; backup: string; expires: number; ends?: boolean }
 type Page = {
   /** Hide the page while asking, once the time is already up. */
   cover?: (hidden: boolean) => void;
-  /** This sign-in stops within ENDING_MS. */
-  ending?: () => void;
+  /** This sign-in stops within ENDING_MS, or no longer does. */
+  ending?: (soon: boolean) => void;
 };
 
 /**
@@ -28,9 +28,10 @@ export function watchSession(account: Opened, check: CheckSession, reload: () =>
   let unchecked = account.backup === "";
   let checking = false;
   let stopped = false;
-  // The server has answered about the current end time, so there is nothing more to ask before it.
+  // The server has answered about the current end time, so there is nothing more to ask until it is up.
   let answered = false;
   let told = false;
+  let covered = false;
   let timer: ReturnType<typeof setTimeout> | undefined;
   function wait(longest = RECHECK_MS) {
     clearTimeout(timer);
@@ -40,31 +41,44 @@ export function watchSession(account: Opened, check: CheckSession, reload: () =>
     if (account.ends && !told) next.push(left - ENDING_MS);
     timer = setTimeout(look, Math.max(0, Math.min(...next)));
   }
+  function cover(hidden: boolean) {
+    if (covered === hidden) return;
+    covered = hidden;
+    page.cover?.(hidden);
+  }
   /** Only the same adult, with the same access, keeps the page. */
   async function renew() {
     checking = true;
-    const over = Date.now() >= expires;
-    if (over) page.cover?.(true);
     const asked = Date.now();
+    const over = asked >= expires;
+    // Nothing shows past the end while the answer is on its way.
+    clearTimeout(timer);
+    if (over) cover(true);
+    else timer = setTimeout(() => cover(true), expires - asked);
     const now = await check().catch(() => undefined);
     checking = false;
     if (stopped) return;
     if (now && now.expires > expires && now.expires > Date.now() && extendOpened(now, asked)) {
       expires = now.expires;
-      if (over) page.cover?.(false);
+      answered = false;
+      if (told) { told = false; page.ending?.(false); }
+      cover(false);
       wait();
       return;
     }
-    if (Date.now() >= expires) { reload(); return; }
-    // No answer: ask again before the time is up.
+    if (over) { reload(); return; }
+    // No answer: ask again before the time is up. A clock that runs fast asks too early, so the last question is at the end.
     answered = now !== undefined;
     wait(RENEW_MS / 3);
   }
   async function look() {
     if (stopped) return;
-    if (!unchecked && !answered && !checking && Date.now() >= expires - RENEW_MS) return renew();
-    if (Date.now() >= expires) { if (unchecked || !checking) reload(); return; }
-    if (account.ends && !told && Date.now() >= expires - ENDING_MS) { told = true; page.ending?.(); }
+    const time = Date.now();
+    if (!unchecked) {
+      if (checking) { if (time >= expires) cover(true); return; }
+      if (time >= expires || (!answered && time >= expires - RENEW_MS)) return renew();
+    } else if (time >= expires) { reload(); return; }
+    if (account.ends && !told && time >= expires - ENDING_MS) { told = true; page.ending?.(true); }
     if (unchecked && !checking) {
       checking = true;
       const asked = Date.now();
@@ -89,6 +103,8 @@ export function watchSession(account: Opened, check: CheckSession, reload: () =>
   return () => {
     stopped = true;
     clearTimeout(timer);
+    // The next page in this tab must not stay hidden.
+    cover(false);
     window.removeEventListener("online", look);
     document.removeEventListener("visibilitychange", seen);
   };

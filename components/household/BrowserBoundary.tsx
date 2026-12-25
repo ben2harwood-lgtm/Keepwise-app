@@ -3,7 +3,7 @@
 import React, { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { HiddenChoices } from "./ClearSavedChoices";
-import { beginDeletion, beginSignOut, beginSignOutEverywhere, inTime, lockBrowser, openBrowser, OWNER_KEY, PENDING_KEY, PENDING_MS, signOutFailed, type CheckSession, type Choice } from "../../lib/household/browser-privacy";
+import { beginLeaving, beginSignOut, beginSignOutEverywhere, inTime, lockBrowser, openBrowser, OWNER_KEY, PENDING_KEY, PENDING_MS, signOutClears, signOutFailed, type CheckSession, type Choice } from "../../lib/household/browser-privacy";
 import { watchSession } from "../../lib/household/session-watch";
 import { INCIDENT_KEYS } from "../../features/something-happened/key";
 
@@ -67,9 +67,11 @@ export function BrowserGate({ children, checkAction }: Props) {
     function submit(event: SubmitEvent) {
       if (event.defaultPrevented || !(event.target instanceof HTMLFormElement)) return;
       const action = event.target.getAttribute("action");
+      const deleting = action === "/auth/delete-account" && new FormData(event.target, event.submitter).get("confirm") === "delete";
+      // First, while this browser still says whose plans it holds.
+      if (deleting || action === "/auth/sign-out-everywhere") beginLeaving();
       if (action === "/auth/sign-out") beginSignOut();
       if (action === "/auth/sign-out-everywhere") beginSignOutEverywhere();
-      if (action === "/auth/delete-account" && new FormData(event.target, event.submitter).get("confirm") === "delete") beginDeletion();
     }
     function hide() {
       gone = true;
@@ -91,14 +93,17 @@ export function BrowserGate({ children, checkAction }: Props) {
     async function enter() {
       if (gone) return;
       const { pathname, search } = window.location;
-      // The server sends a browser here only when it holds the receipt of a finished deletion.
-      const deleted = pathname === "/account/delete" && new URLSearchParams(search).get("state") === "done";
+      const params = new URLSearchParams(search);
+      // Where the server sends a browser once it has signed out everywhere or finished a deletion. A plain sign-out needs
+      // no address: it marks this browser for clearing when pressed.
+      const left = (pathname === "/sign-in" && params.get("signed_out") === "everywhere") ||
+        (pathname === "/account/delete" && params.get("state") === "done");
       if (saysStillSignedIn(window.location)) signOutFailed();
       const checkNow: CheckSession = inTime(() => check.current());
       const account = await openBrowser(checkNow, () => new Promise((resolve, reject) => {
         cancel = reject;
         setChoose(() => (answer: Choice) => { setChoose(null); resolve(answer); });
-      }), deleted);
+      }), left);
       if (gone) return;
       if (account === "expired") {
         if (pathname !== "/sign-in" && pathname !== "/account/delete") {
@@ -108,7 +113,7 @@ export function BrowserGate({ children, checkAction }: Props) {
         setHidden(true);
       } else if (account) unwatch = watchSession(account, checkNow, reload, {
         cover: (covered) => { document.documentElement.hidden = covered; },
-        ending: () => setEnding(true),
+        ending: setEnding,
       });
       release();
       setState("ready");
@@ -169,8 +174,8 @@ export function Blocked() {
     <p>We couldn’t check this browser or finish clearing it. Try again before using saved choices here.</p>
     <button className="button button-primary" onClick={() => window.location.reload()}>Try again</button>
     <form action="/auth/sign-out" method="post">
-      {/* Signing out clears this browser, and there is no way to download a copy from here, so the button says so. */}
-      <button className="button button-secondary" type="submit">Sign out and clear saved choices</button>
+      {/* There is no way to download a copy from here, so the button says when signing out clears this browser. */}
+      <button className="button button-secondary" type="submit">{signOutClears() ? "Sign out and clear saved choices" : "Sign out"}</button>
     </form>
   </div></main>;
 }

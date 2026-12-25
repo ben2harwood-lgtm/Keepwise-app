@@ -167,6 +167,30 @@ it.each([
   expect(reload).toHaveBeenCalledTimes(1);
 });
 
+it("asks a last time at the end, because a clock running fast asks before the server will renew", async () => {
+  let asked = 0;
+  const hour = answer();
+  watch(async () => ++asked === 1 ? hour : answer(), "key", HOUR);
+  await vi.advanceTimersByTimeAsync(HOUR + 1000);
+  expect(asked).toBe(2);
+  expect(covered).toEqual([true, false]);
+  expect(reload).not.toHaveBeenCalled();
+});
+
+it("hides at the end while an answer is still on its way, asks once however often it is woken, and never leaves the next page hidden", async () => {
+  const check = vi.fn(() => new Promise<null>(() => {}));
+  watch(check, "key", HOUR);
+  await vi.advanceTimersByTimeAsync(HOUR - 1);
+  expect(covered).toEqual([]);
+  for (let i = 0; i < 5; i++) { page.dispatchEvent(new Event("visibilitychange")); window.dispatchEvent(new Event("online")); }
+  expect(vi.getTimerCount()).toBe(1);
+  await vi.advanceTimersByTimeAsync(1);
+  expect(covered).toEqual([true]);
+  expect(check).toHaveBeenCalledTimes(1);
+  stop?.(); // The adult moved to another page in the site.
+  expect(covered).toEqual([true, false]);
+});
+
 it("asks again before the end when the first question got no answer", async () => {
   let up = false;
   const check = vi.fn(async () => { if (!up) { up = true; throw new TypeError("Load failed"); } return answer(); });
@@ -185,7 +209,7 @@ it("says once that a sign-in is about to stop, and only when the server says it 
     await vi.advanceTimersByTimeAsync(hour.expires - ENDING_MS - 1 - Date.now());
     expect(ending).not.toHaveBeenCalled();
     await vi.advanceTimersByTimeAsync(ENDING_MS - 1);
-    expect(ending).toHaveBeenCalledTimes(ends ? 1 : 0);
+    expect(ending.mock.calls).toEqual(ends ? [[true]] : []);
     vi.setSystemTime(hour.expires - HOUR);
   }
 });
