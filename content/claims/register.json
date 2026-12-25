@@ -18012,10 +18012,12 @@
       "id": "CLM-324-046",
       "wording": "Go straight to help with threats and blackmail.",
       "sources": [
-        "app/start/page.tsx"
+        "app/start/page.tsx",
+        "app/library/tools/family-worries/journeys.ts"
       ],
       "surfaces": [
-        "/start"
+        "/start",
+        "/library/tools/family-worries"
       ],
       "kind": "boundary",
       "evidence": "Signposting or support wording with no new fact. Line E of the page Ben signed off on 22 Dec 2026.",
@@ -29452,7 +29454,7 @@
         "/library/tools/family-worries"
       ],
       "kind": "boundary",
-      "evidence": "app/library/tools/family-worries/journeys.ts (VIOLENCE_999): worry 20, \"I passed on a bullying post\", before \"Harassment, threats or hate: UK police 101.\" Practice check A18 F8 (25 Dec): threats went to 101 here and to 999 on the bullying card and path. The same sentence is in the approved offline emergency page row CLM-8503. Shown only when the worries-999 group is open; closed, the page reads as before. tests/family-worries-practice-25-dec.test.ts.",
+      "evidence": "app/library/tools/family-worries/journeys.ts (VIOLENCE_999): worry 20, \"I passed on a bullying post\", before \"Harassment, threats or hate: UK police 101.\" Practice check A18 F8 (25 Dec): threats went to 101 here and to 999 on the bullying card and path. The same sentence is in the approved offline emergency page row CLM-324-001. Shown only when the worries-999 group is open; closed, the page reads as before. tests/family-worries-practice-25-dec.test.ts.",
       "scope": "Members' What is worrying your family? page, UK. Emergency wording: Ben signs it after Astra.",
       "owner": "KW-352/worries-999",
       "status": "pending-ben",
@@ -29460,7 +29462,7 @@
     },
     {
       "id": "CLM-3995",
-      "wording": "If it was stolen, or someone could get into it, call your bank on the number on your card or statement and ask it to freeze the cards on the phone.",
+      "wording": "If it was stolen, or someone could get into it, call your bank on the number on your card or statement to freeze the cards and banking on the phone.",
       "sources": [
         "app/library/tools/family-worries/journeys.ts"
       ],
@@ -29468,7 +29470,7 @@
         "/library/tools/family-worries"
       ],
       "kind": "boundary",
-      "evidence": "app/library/tools/family-worries/journeys.ts (FREEZE_CARDS): worry 17, \"Lost phone or tablet\", after the locate and lock guidance. Practice check A18 F9 (25 Dec): the Met says to contact any banks so they can cancel or freeze accounts linked to the phone: https://www.met.police.uk/cp/crime-prevention/personal-safety-how-to-stay-safe/mobile-phone-advice/ . Shown only when the worries-bank group is open; closed, the page reads as before. tests/family-worries-practice-25-dec.test.ts.",
+      "evidence": "app/library/tools/family-worries/journeys.ts (FREEZE_CARDS): worry 17, \"Lost phone or tablet\", after marking the phone as lost, in the same words as the pending /first-hour line. Practice check A18 F9 (25 Dec): the Met says to contact any banks so they can cancel or freeze accounts linked to the phone: https://www.met.police.uk/cp/crime-prevention/personal-safety-how-to-stay-safe/mobile-phone-advice/ . Shown only when the worries-bank group is open; closed, the page reads as before. tests/family-worries-practice-25-dec.test.ts.",
       "scope": "Members' What is worrying your family? page, UK. Money safety after a lost or stolen phone.",
       "owner": "KW-352/worries-bank",
       "status": "pending-ben",

@@ -262,7 +262,8 @@ it("uses distinct existing specialist destinations with the generic official sig
   const html = renderToStaticMarkup(await FamilyWorriesPage());
   for (const id of [19, 21]) {
     const row = journeys.find((row) => row.id === id)!;
-    expect(row.choices[0].href).not.toBe(row.choices[1].href);
+    if (id === 19) expect(row.choices.map((choice) => choice.href)).toEqual(Array(2).fill("/emergency#child-threatened"));
+    else expect(row.choices[0].href).not.toBe(row.choices[1].href);
     for (const choice of row.choices) {
       // An emergency page section (A18 F12, 25 Dec): the anchor must exist there. Otherwise the same outside service.
       if (choice.href.startsWith("/emergency#")) expect(emergency).toContain(`id="${choice.href.slice("/emergency#".length)}"`);
