@@ -45915,7 +45915,7 @@
     },
     {
       "id": "CLM-366-816",
-      "wording": "If you can't find your child, call the police.",
+      "wording": "If you can't find your child:",
       "sources": [
         "content/guides/smartwatches.mdx"
       ],
@@ -45923,7 +45923,7 @@
         "/guides/smartwatches"
       ],
       "kind": "boundary",
-      "evidence": "Practice check A18 F7 (25 Dec 2026): Met Police on missing people, call 999 if the person is a young child, vulnerable or in immediate danger, otherwise 101; no need to wait 24 hours (https://www.met.police.uk/advice/advice-and-information/missing-person/missing-persons/what-to-do-when-someone-goes-missing/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "evidence": "Practice check A18 F7 (25 Dec 2026), matched to the /emergency missing-child card (emergency-pages/practice-fixes/draft-2026-12-25.md P2 to P4): Missing People says if the missing person is a child, always dial 999 (https://www.missingpeople.org.uk/); Met Police: call 999 now for a young child, someone vulnerable or in immediate danger, children can fit into small spaces, no need to wait 24 hours (https://www.met.police.uk/advice/advice-and-information/missing-person/missing-persons/what-to-do-when-someone-goes-missing/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "UK emergency and reporting routes as at 25 December 2026. Not legal advice.",
       "owner": "Content: emergency fixes from the 25 Dec practice check (guides thread)",
       "status": "pending-ben",
@@ -45931,7 +45931,7 @@
     },
     {
       "id": "CLM-366-817",
-      "wording": "Call **999** if they're young, vulnerable or may be in danger, or **101** if not.",
+      "wording": "Call 999 now if they're a young child, may be in danger, might hurt themselves, could easily come to harm, or may be with someone they only know online.",
       "sources": [
         "content/guides/smartwatches.mdx"
       ],
@@ -45939,7 +45939,7 @@
         "/guides/smartwatches"
       ],
       "kind": "boundary",
-      "evidence": "Practice check A18 F7 (25 Dec 2026): Met Police on missing people, call 999 if the person is a young child, vulnerable or in immediate danger, otherwise 101; no need to wait 24 hours (https://www.met.police.uk/advice/advice-and-information/missing-person/missing-persons/what-to-do-when-someone-goes-missing/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "evidence": "Practice check A18 F7 (25 Dec 2026), matched to the /emergency missing-child card (emergency-pages/practice-fixes/draft-2026-12-25.md P2 to P4): Missing People says if the missing person is a child, always dial 999 (https://www.missingpeople.org.uk/); Met Police: call 999 now for a young child, someone vulnerable or in immediate danger, children can fit into small spaces, no need to wait 24 hours (https://www.met.police.uk/advice/advice-and-information/missing-person/missing-persons/what-to-do-when-someone-goes-missing/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "UK emergency and reporting routes as at 25 December 2026. Not legal advice.",
       "owner": "Content: emergency fixes from the 25 Dec practice check (guides thread)",
       "status": "pending-ben",
@@ -45947,7 +45947,7 @@
     },
     {
       "id": "CLM-366-818",
-      "wording": "You don't have to wait 24 hours.",
+      "wording": "You don't have to wait 24 hours to report a child missing.",
       "sources": [
         "content/guides/smartwatches.mdx"
       ],
@@ -45955,7 +45955,7 @@
         "/guides/smartwatches"
       ],
       "kind": "boundary",
-      "evidence": "Practice check A18 F7 (25 Dec 2026): Met Police on missing people, call 999 if the person is a young child, vulnerable or in immediate danger, otherwise 101; no need to wait 24 hours (https://www.met.police.uk/advice/advice-and-information/missing-person/missing-persons/what-to-do-when-someone-goes-missing/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "evidence": "Practice check A18 F7 (25 Dec 2026), matched to the /emergency missing-child card (emergency-pages/practice-fixes/draft-2026-12-25.md P2 to P4): Missing People says if the missing person is a child, always dial 999 (https://www.missingpeople.org.uk/); Met Police: call 999 now for a young child, someone vulnerable or in immediate danger, children can fit into small spaces, no need to wait 24 hours (https://www.met.police.uk/advice/advice-and-information/missing-person/missing-persons/what-to-do-when-someone-goes-missing/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "UK emergency and reporting routes as at 25 December 2026. Not legal advice.",
       "owner": "Content: emergency fixes from the 25 Dec practice check (guides thread)",
       "status": "pending-ben",
@@ -45971,7 +45971,7 @@
         "/guides/smartwatches"
       ],
       "kind": "boundary",
-      "evidence": "Practice check A18 F7 (25 Dec 2026): Met Police on missing people, call 999 if the person is a young child, vulnerable or in immediate danger, otherwise 101; no need to wait 24 hours (https://www.met.police.uk/advice/advice-and-information/missing-person/missing-persons/what-to-do-when-someone-goes-missing/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "evidence": "Practice check A18 F7 (25 Dec 2026), matched to the /emergency missing-child card (emergency-pages/practice-fixes/draft-2026-12-25.md P2 to P4): Missing People says if the missing person is a child, always dial 999 (https://www.missingpeople.org.uk/); Met Police: call 999 now for a young child, someone vulnerable or in immediate danger, children can fit into small spaces, no need to wait 24 hours (https://www.met.police.uk/advice/advice-and-information/missing-person/missing-persons/what-to-do-when-someone-goes-missing/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "UK emergency and reporting routes as at 25 December 2026. Not legal advice.",
       "owner": "Content: emergency fixes from the 25 Dec practice check (guides thread)",
       "status": "pending-ben",
@@ -45979,7 +45979,7 @@
     },
     {
       "id": "CLM-366-820",
-      "wording": "If it was stolen, or someone could get into it, call your bank on the number on your card or statement and ask it to freeze the cards on the phone.",
+      "wording": "If it was stolen, or someone could get into it, call your bank on the number on your card or statement to freeze the cards and banking on the phone.",
       "sources": [
         "content/guides/hacked-account-or-lost-phone.mdx"
       ],
@@ -45988,6 +45988,86 @@
       ],
       "kind": "boundary",
       "evidence": "Practice check A18 F9 (25 Dec 2026): the Met says to contact banks so they can cancel or freeze accounts linked to a stolen phone (https://www.met.police.uk/cp/crime-prevention/personal-safety-how-to-stay-safe/mobile-phone-advice/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 25 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes from the 25 Dec practice check (guides thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-828",
+      "wording": "If you're not sure, call 999.",
+      "sources": [
+        "content/guides/smartwatches.mdx"
+      ],
+      "surfaces": [
+        "/guides/smartwatches"
+      ],
+      "kind": "boundary",
+      "evidence": "Practice check A18 F7 (25 Dec 2026), matched to the /emergency missing-child card (emergency-pages/practice-fixes/draft-2026-12-25.md P2 to P4): Missing People says if the missing person is a child, always dial 999 (https://www.missingpeople.org.uk/); Met Police: call 999 now for a young child, someone vulnerable or in immediate danger, children can fit into small spaces, no need to wait 24 hours (https://www.met.police.uk/advice/advice-and-information/missing-person/missing-persons/what-to-do-when-someone-goes-missing/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 25 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes from the 25 Dec practice check (guides thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-829",
+      "wording": "If you're sure none of that applies, quickly check your home, your messages, their friends and family, and where they were last seen.",
+      "sources": [
+        "content/guides/smartwatches.mdx"
+      ],
+      "surfaces": [
+        "/guides/smartwatches"
+      ],
+      "kind": "boundary",
+      "evidence": "Practice check A18 F7 (25 Dec 2026), matched to the /emergency missing-child card (emergency-pages/practice-fixes/draft-2026-12-25.md P2 to P4): Missing People says if the missing person is a child, always dial 999 (https://www.missingpeople.org.uk/); Met Police: call 999 now for a young child, someone vulnerable or in immediate danger, children can fit into small spaces, no need to wait 24 hours (https://www.met.police.uk/advice/advice-and-information/missing-person/missing-persons/what-to-do-when-someone-goes-missing/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 25 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes from the 25 Dec practice check (guides thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-830",
+      "wording": "Small children can hide in small spaces.",
+      "sources": [
+        "content/guides/smartwatches.mdx"
+      ],
+      "surfaces": [
+        "/guides/smartwatches"
+      ],
+      "kind": "boundary",
+      "evidence": "Practice check A18 F7 (25 Dec 2026), matched to the /emergency missing-child card (emergency-pages/practice-fixes/draft-2026-12-25.md P2 to P4): Missing People says if the missing person is a child, always dial 999 (https://www.missingpeople.org.uk/); Met Police: call 999 now for a young child, someone vulnerable or in immediate danger, children can fit into small spaces, no need to wait 24 hours (https://www.met.police.uk/advice/advice-and-information/missing-person/missing-persons/what-to-do-when-someone-goes-missing/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 25 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes from the 25 Dec practice check (guides thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-831",
+      "wording": "If you still can't find them, call 999.",
+      "sources": [
+        "content/guides/smartwatches.mdx"
+      ],
+      "surfaces": [
+        "/guides/smartwatches"
+      ],
+      "kind": "boundary",
+      "evidence": "Practice check A18 F7 (25 Dec 2026), matched to the /emergency missing-child card (emergency-pages/practice-fixes/draft-2026-12-25.md P2 to P4): Missing People says if the missing person is a child, always dial 999 (https://www.missingpeople.org.uk/); Met Police: call 999 now for a young child, someone vulnerable or in immediate danger, children can fit into small spaces, no need to wait 24 hours (https://www.met.police.uk/advice/advice-and-information/missing-person/missing-persons/what-to-do-when-someone-goes-missing/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 25 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes from the 25 Dec practice check (guides thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-832",
+      "wording": "Tell the police what you've checked.",
+      "sources": [
+        "content/guides/smartwatches.mdx"
+      ],
+      "surfaces": [
+        "/guides/smartwatches"
+      ],
+      "kind": "boundary",
+      "evidence": "Practice check A18 F7 (25 Dec 2026), matched to the /emergency missing-child card (emergency-pages/practice-fixes/draft-2026-12-25.md P2 to P4): Missing People says if the missing person is a child, always dial 999 (https://www.missingpeople.org.uk/); Met Police: call 999 now for a young child, someone vulnerable or in immediate danger, children can fit into small spaces, no need to wait 24 hours (https://www.met.police.uk/advice/advice-and-information/missing-person/missing-persons/what-to-do-when-someone-goes-missing/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "UK emergency and reporting routes as at 25 December 2026. Not legal advice.",
       "owner": "Content: emergency fixes from the 25 Dec practice check (guides thread)",
       "status": "pending-ben",
