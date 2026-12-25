@@ -126,12 +126,50 @@ describe("deleting an account asked for by email", () => {
     const who = await member();
     const down = vi.spyOn(db.auth.admin, "deleteUser").mockResolvedValue({ data: null, error: { code: "unexpected_failure" } } as never);
     const first = await run(who.email, "1", who.email); down.mockRestore();
-    expect(first.result).toBe("unfinished"); expect(first.text).toContain("NOT FINISHED"); expect(first.text).not.toContain("both gone");
+    expect(first.result).toBe("unfinished"); expect(first.text).toContain("NOT FINISHED"); expect(first.text).not.toContain("Deleted.");
     expect(await one("select id from users where id = $1", [who.id])).toBeUndefined();
     vi.stubEnv("ERASURE_RECEIPT_SECRET", "another-made-up-secret-0123456789abcdef");
     const second = await run(who.email, "1", who.email);
     expect(second.text).toContain("An earlier deletion of this account stopped halfway."); expect(second.result).toBe("deleted");
     expect(await traces(who.email, who.subject)).toEqual([]);
+  });
+
+  it("carries on by itself when the sign-in record goes but the answer is lost", async () => {
+    const who = await member(); const real = db.auth.admin.deleteUser.bind(db.auth.admin);
+    const lost = vi.spyOn(db.auth.admin, "deleteUser").mockImplementationOnce(async (id) => { await real(id); throw new Error("timed out"); });
+    const { result } = await run(who.email, "1", who.email); lost.mockRestore();
+    expect(result).toBe("deleted"); expect(await traces(who.email, who.subject)).toEqual([]);
+    const again = await run(who.email); // As someone would after losing the first screen.
+    expect(again.text).toContain("Nothing was deleted this time."); expect(again.text).toContain("the deletion is now complete: tell them it's done");
+  });
+
+  it("never says nothing was deleted when the first step may still be running", async () => {
+    const who = await member(); const real = db.rpc.bind(db);
+    const slow = vi.spyOn(db, "rpc").mockImplementation(((name: string, args: never) => name === "kwe_erase_account"
+      ? Promise.resolve({ data: null, error: { message: "timed out" } }) : real(name, args)) as never);
+    const { result, text } = await run(who.email, "1", who.email); slow.mockRestore();
+    expect(result).toBe("unfinished"); expect(text).toContain("NOT CONFIRMED"); expect(text).not.toContain("Nothing was deleted");
+  });
+
+  it("says so when someone else deletes the account first", async () => {
+    const who = await member();
+    const { result, text } = await run(who.email, "1", async () => { await run(who.email, "1", who.email); return who.email; });
+    expect(result).toBe("stopped"); expect(text).toContain("Someone else may have just deleted it"); expect(await traces(who.email, who.subject)).toEqual([]);
+  });
+
+  it("never says deleted while a newer sign-in record has the same address", async () => {
+    const who = await member(); await stack.sql("delete from auth.users where id = $1", [who.subject]);
+    const again = async () => stack.sql("insert into auth.users (email) values ($1)", [who.email]); await again();
+    const refused = await run(who.email); expect(refused.result).toBe("stopped"); expect(refused.text).toContain("a newer sign-in record");
+    await stack.sql("delete from auth.users where email = $1", [who.email]);
+    const during = await run(who.email, "1", async () => { await again(); return who.email; });
+    expect(during.result).toBe("unfinished"); expect((await run(who.email, "1", who.email)).result).toBe("deleted"); expect(await traces(who.email)).toEqual([]);
+  });
+
+  it("checks for an open checkout again after the questions", async () => {
+    const who = await person(); const intent = await one("select * from kws_create_intent($1, 'family-month', 'price_madeup', 1100, null)", [who.subject]);
+    const { result, text } = await run(who.email, "1", async () => { await stack.sql("update billing_intents set session_id = 'cs_test_madeup2' where id = $1", [intent.id]); return who.email; });
+    expect(result).toBe("stopped"); expect(text).toContain("BILLING_MODE is off"); expect(await one("select id from users where id = $1", [who.id])).toBeTruthy();
   });
 
   it("carries on when the answer to the first step is lost", async () => {
@@ -158,6 +196,7 @@ describe("deleting an account asked for by email", () => {
   it("refuses an account whose sign-in record has another address, or none attached", async () => {
     const moved = await person(); await stack.sql("update auth.users set email = $2 where id = $1", [moved.subject, `new-${moved.email}`]);
     expect((await run(moved.email)).text).toContain("a different address from the account");
+    expect((await run(`new-${moved.email}`)).text).toContain("belongs to an account with a different address");
     const loose = await person(); await stack.sql("update users set auth_subject = null where id = $1", [loose.id]);
     expect((await run(loose.email)).text).toContain("no sign-in record attached");
   });
