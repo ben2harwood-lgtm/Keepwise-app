@@ -22358,12 +22358,46 @@
         "/trust/people"
       ],
       "kind": "boundary",
-      "evidence": "Ben-only About page brief, 18 December 2026. Ben to confirm the wording and, for credentials and story, that it is true, before publication.",
+      "evidence": "Ben-only About page brief, 18 December 2026, using the bio base in Ben's standing rules (educator for 15 years, international schools, father). Redrafted 19 December 2026. Ben to confirm the wording and that it is true before publication.",
       "scope": "Ben only. No adviser or institutional endorsement. Not shown until approved.",
       "owner": "KW-TRUST-A",
       "status": "approved",
       "approvedBy": "Ben",
       "approvedOn": "2026-12-19",
+      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-1026",
+      "wording": "Educator for 15 years",
+      "sources": [
+        "content/trust/people.json"
+      ],
+      "surfaces": [
+        "/about",
+        "/trust/people"
+      ],
+      "kind": "boundary",
+      "evidence": "Ben-only About page brief, 18 December 2026, using the bio base in Ben's standing rules (educator for 15 years, international schools, father). Redrafted 19 December 2026. Ben to confirm the wording and that it is true before publication.",
+      "scope": "Ben only. Years working in education, not a qualification or accreditation. Not shown until approved.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-1027",
+      "wording": "Ben is an educator of 15 years who has taught in international schools, and a father. He founded KeepWise to give families plain, practical, sourced help with scams, AI, apps and screens.",
+      "sources": [
+        "content/trust/people.json"
+      ],
+      "surfaces": [
+        "outreach emails",
+        "press and partner pitches"
+      ],
+      "kind": "boundary",
+      "evidence": "Ben-only About page brief, 18 December 2026, using the bio base in Ben's standing rules (educator for 15 years, international schools, father). Redrafted 19 December 2026. Ben to confirm the wording and that it is true before publication.",
+      "scope": "Ben only. Third-person short bio for outreach and pitches. No adviser or institutional endorsement. Not used until approved.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, permission or relevant source changes."
     },
     {
@@ -26143,10 +26177,10 @@
         "/trust/people"
       ],
       "kind": "boundary",
-      "evidence": "Ben to confirm the description and supply the exact credential. Draft from the 17 December brief.",
+      "evidence": "Removed from content/trust/people.json on 19 December 2026. Ben's rule: never write 'published author' without the book or papers named. Replace with a new claim that names the title once Ben supplies it.",
       "scope": "Ben only. No adviser or institutional endorsement.",
       "owner": "KW-TRUST-A",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, evidence, permission or relevant source changes."
     },
     {
