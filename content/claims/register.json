@@ -45544,10 +45544,10 @@
         "/library/platforms/google-family-link"
       ],
       "kind": "sources",
-      "evidence": "Fact corrections from comparing the members' guides with the checked free guides, 22 Dec 2026. Official help pages (stored copies) listed in the project file launch-walk/review-member-age-fixes.md; fresh Claude review passed (4 rounds plus a check of the last three commits). In Astra's check batch for 23 Dec. Ben has not read this wording.",
+      "evidence": "Fact corrections from comparing the members' guides with the checked free guides, 22 Dec 2026. Official help pages (stored copies) listed in the project file launch-walk/review-member-age-fixes.md; fresh Claude review passed (4 rounds plus a check of the last three commits). In Astra's check batch for 23 Dec. Ben has not read this wording. Withdrawn 25 Dec 2026: the same fact is now given by the checked line 'Under-18s need a parent's approval to stop supervision.' on the same page (PR 366 split).",
       "scope": "Guide copy describing a third-party app's settings or age rules as at 22 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: members' guide corrections (PR 420)",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
     },
     {
@@ -47029,7 +47029,7 @@
     },
     {
       "id": "CLM-5450",
-      "wording": "There is no parental login, so agree together how you'll supervise.",
+      "wording": "Agree together how you'll supervise.",
       "sources": [
         "content/platforms/twitch.mdx"
       ],
@@ -47037,7 +47037,7 @@
         "/library/platforms/twitch"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 3 review. First-party sources: https://www.gov.uk/government/news/childhood-first-government-raises-social-media-age-to-16-from-may-2027; https://www.ceop.police.uk/ceop-reporting/; https://www.childline.org.uk; https://help.twitch.tv Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 3 review. First-party sources: https://www.gov.uk/government/news/childhood-first-government-raises-social-media-age-to-16-from-may-2027; https://www.ceop.police.uk/ceop-reporting/; https://www.childline.org.uk; https://help.twitch.tv Ben has not checked it yet. Shortened 25 Dec 2026: Twitch now has parental controls through Family Center (PR 420), so 'There is no parental login' was dropped.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: members' app guides from the answer-bank review (PR 366 split)",
       "status": "pending-ben",
