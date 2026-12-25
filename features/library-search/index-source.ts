@@ -38,8 +38,14 @@ const EVERYDAY: Record<string, string> = {
   "/guides/smartwatches": "smartwatch smartwatches watch watches apple watch kids watch",
   "/guides/smart-speakers": "alexa echo echo dot google home nest smart speaker speakers",
   "/guides/mac-screen-time": "mac macbook macbooks imac macos",
-  "/guides/hi-mum-texts": "hi mum hi mom new number text texts message",
-  "/guides/parcel-texts": "parcel parcels delivery fee text texts missed parcel",
+  // No "text" or "message": those alone are not a scam text (eighth review). search.ts SCAM_TEXT gates both guides.
+  "/guides/hi-mum-texts": "hi mum hi mom new number",
+  "/guides/parcel-texts": "parcel parcels delivery fee missed parcel",
+  // The phones and tablets Apple Screen Time is set on: "iphone" leads with it, never the Mac guide (eighth review).
+  "/library/platforms/apple-screen-time": "iphone iphones ipad ipads ios",
+  // PlayStation names a parent types (eighth review).
+  "/library/platforms/playstation": "ps4 ps5 psn playstation",
+  "/library/platforms/nintendo-switch": "switch switch lite switch oled play limits",
   "/library/platforms/broadband-router": "porn adult content filter block website wifi",
   "/guides/ai-chatbots": "chatgpt gemini copilot character ai chatbot which ai",
   // Our rules on paper, until the carer brief opens (then TWO_HOMES below)
@@ -48,7 +54,7 @@ const EVERYDAY: Record<string, string> = {
   "/library/platforms/amazon-kids": "kindle fire amazon",
   // The four existing pages that stay as they are
   "/library/practice": "practise practice conversation what do i say argument talk refuse scary scared afraid fear fears dark nightmares upset",
-  "/library/tools/gaming-spending": "robux v-bucks roblox fortnite in-app spent spend purchase purchases buying buy bought money pocket money cost loot box",
+  "/library/tools/gaming-spending": "robux v-bucks vbucks roblox fortnite in-app spent spend purchase purchases buying buy bought money pocket money cost loot box",
   "/library/tools/ai-homework-agreement": "homework ai cheating chatgpt school teacher",
   "/library/tools/independence-review": "older independence trust more freedom",
   // Family code word
@@ -65,9 +71,9 @@ const EVERYDAY: Record<string, string> = {
   // Phone times, with the screen routine's words now that it is out of search (place.js, times).
   "/library/household#routines": "phone times phone time bedtime phones away school night weekend holiday night tonight sleep screen time limit evening downtime won't wont addicted hours turn off wifi get off",
   "/library/household#carer-brief": "carer carers carer sheet carer brief babysitter babysitting childminder nanny grandparent sitter rules on paper print",
-  "/library/household#keep-a-copy": "keep a copy copy backup back up save download new phone move phone restore bring your plan",
+  "/library/household#keep-a-copy": "print printable keep a copy copy backup back up save download new phone move phone restore bring your plan",
   "/library/household#check-in": "check-in check in checkin review family meeting",
-  "/library/whats-changing": "family updates updates update news what's changed what's changing changes",
+  "/library/whats-changing": "family updates updates update news what's changed what's changing changes what's new whats new",
   "/library/courses": "next lesson lesson lessons course courses learn",
   "/library/programmes": "programme programmes step by step",
   "/library/platforms": "app guides app guide apps device guides devices consoles console guides",

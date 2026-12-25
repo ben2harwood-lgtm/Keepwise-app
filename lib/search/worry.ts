@@ -29,6 +29,10 @@ const SPELLINGS: ReadonlyMap<string, string> = new Map(Object.entries({
   theyre: "they re", whats: "what s", wheres: "where s", whos: "who s", theyve: "they ve", im: "i m", ive: "i ve", someones: "someone s", mans: "man s", bf: "boyfriend",
   gf: "girlfriend", yr: "year", yrs: "years", yo: "year old", insta: "instagram", snap: "snapchat",
   bc: "because", cuz: "because", coz: "because", tho: "though", nd: "and", n: "and", innit: "",
+  // Misspellings more than one letter out, and short forms, of words the themes read (eighth review, 25 Dec).
+  harrased: "harassed", harrassed: "harassed", harrasing: "harassing", harrassing: "harassing", harrasment: "harassment",
+  harrassment: "harassment", blackmale: "blackmail", blackmaled: "blackmailed", noodz: "nudes", noods: "nudes", nudez: "nudes",
+  od: "overdose", ods: "overdose", oded: "overdosed", odd: "overdosed",
 }));
 
 /**
@@ -41,7 +45,9 @@ const TYPO_WORDS = ("threatening threatened threaten messaging messages message 
   + "cocaine raped touched pretending strangers stranger disappeared disappearing sneaking unalive overdose overdosed "
   + "blackmail blackmailing pressured pressure scared terrified frightened bullied bullying exploited exploiting "
   + "weapons knives cannabis ketamine alcohol vodka laxatives starving anorexic bulimic county abused abusing "
-  + "attacked assaulted assault police threatens blackmailed spiked groped radicalised radicalized extremist extremism terrorist").split(" ");
+  + "attacked assaulted assault police threatens blackmailed spiked groped radicalised radicalized extremist extremism terrorist "
+  // Eighth review (25 Dec): "stalkd", "traffiked", "harased".
+  + "stalked trafficked trafficking harassed harassing harassment").split(" ");
 
 /** Fear of an everyday thing is a child's fear, not a worry for help ("scared of the dark", "afraid of spiders"). */
 const EVERYDAY_FEAR = "(?:the )?(?:dark|spiders?|dogs?|cats?|heights|clowns?|thunder|storms?|monsters?|ghosts?|bees|wasps|needles|"
@@ -208,6 +214,7 @@ const THEMES: readonly { name: string; patterns: readonly RegExp[] }[] = [
     /(?<! i| we| to| can i| should i) (?:track\w*|trac\w*) (?:her|him|me|us|my|them|their)(?: \w+)? (?:location|phone|car|movements|every|everywhere) /, / tracking (?:her|him|me|us|them) /,
     / (?:has|got|knows|knowing) (?:her|his|my|our|their) (?:location|address|school|live location) /, / (?:location|address)(?: \w+){0,2} (?:keeps|showing up|stranger|man|turned up|someone) /,
     / (?:watching|parked|waiting|hanging around) (?:outside |near |by |at )?(?:our|the|her|his|my) (?:house|home|school|flat|door|work) /, / (?:snap ?map|snapchat map)(?: \w+){0,4} (?:stranger|man|someone|house|flat|address) /,
+    / stalk\w* /,
     / (?:my|her|his|an) ex(?: boyfriend| girlfriend| partner| husband| wife)?(?: \w+){0,3} (?:keeps|following|turning|showing|messaging|texting|calling|won t|watching|tracking|threatening|harass\w*) /, / harass\w* /,
   ] },
   { name: "threats", patterns: [
@@ -229,7 +236,7 @@ const THEMES: readonly { name: string; patterns: readonly RegExp[] }[] = [
     new RegExp(` ${PERSON}(?: \\w+){0,3} (?:ask\\w*|wants? to know|wanted to know)(?: \\w+){0,6} (?:pants|underwear|knickers|bra|boxers|body|wearing|lives?|address|what school|which school|how old|alone|home alone|send|meet|pics|secret) `),
     / (?:colour|color) (?:of )?(?:his|her|their|your) (?:pants|underwear|knickers|bra|boxers) /,
     / (?:makes?|making|made) (?:him|her|them) (?:feel )?(?:uncomfortable|uneasy|weird) /, / (?:goes|go|going|went|comes|came) (?:in|into) (?:her|his|their) (?:room|bedroom|bed) at night /,
-    / (?:rude|dirty|adult|porn\w*|sexual|explicit) (?:videos?|vids?|films?|pics|stuff|sites?) /, / (?:vid|vids|video|videos|pics) of (?:a|an|some) (?:man|men|guy|adult) /, / (?:nudes|nude pics|naked pics) of /, / (?:rape\w*|raping|molest\w*|sexual\w*|sex|abus\w*|indecent|flash\w* (?:at|her|him)|exposed himself|exposed herself|sext\w*|onlyfans|only fans|cam girl|webcam) /,
+    / (?:rude|dirty|adult|porn\w*|sexual|explicit) (?:videos?|vids?|films?|pics|stuff|sites?) /, / (?:vid|vids|video|videos|pics) of (?:a|an|some) (?:man|men|guy|adult) /, / (?:nudes|nude pics|naked pics) of /, / (?:rape\w*|raping|molest\w*|sexual\w*|sex|abus\w*|indecent|flash\w* (?:at|her|him)|exposed himself|exposed herself|flashed|flasher|flashers|sext\w*|onlyfans|only fans|cam girl|webcam) /,
     / inappropriat\w* (?:touch\w*|messages|pics|photos?|videos?|relationship|comments|chats?|with (?:her|him)) /,
     / (?:strip|undress|take (?:her|his|their) clothes off|take off (?:her|his|their) clothes|in (?:her|his) underwear) /,
   ] },
@@ -306,6 +313,16 @@ function normalise(typed: readonly string[], known: (word: string) => boolean): 
   return ` ${read.join(" ")} `;
 }
 
+/**
+ * True when a word of 5 letters or more begins, or is one letter away from, a theme word or the start of one
+ * ("groomin", "traffiked"). search.ts asks only before it would say nothing matched (eighth review, 25 Dec).
+ */
+export function nearThemeWord(word: string): boolean {
+  if (word.length < 5) return false;
+  return TYPO_WORDS.some((theme) => theme[0] === word[0] && (theme.startsWith(word) || oneEditApart(word, theme)
+    || (word.length >= 6 && theme.length > word.length && oneEditApart(word, theme.slice(0, word.length)))));
+}
+
 /** True when one missed, added, changed or swapped letter turns one word into the other. */
 export function oneEditApart(a: string, b: string): boolean {
   if (a === b || Math.abs(a.length - b.length) > 1) return false;
@@ -370,11 +387,15 @@ const REVEAL = new Set(("secret secrets secretly second another hide hides hid h
 /**
  * "delete" or "hide" asked as a how-to ("how to delete my old facebook", "how to hide youtube comments") or "delete"
  * with an account ("delete old accounts") is the everyday reading. Anything a child did ("she deletes", "deleted") stays a reveal word. Hiding messages, chats, apps, photos or history is a reveal even as a how-to (seventh review).
+ * "another" or "a second" beside a child stays a reveal ("another kid has her password") unless a parent is adding one
+ * ("add another child", "for a second child", eighth review).
  */
-const HOWTO_REVEAL = / (?:(?:how (?:to|do i|can i|do you|do we|can we|should i)|can i|can we) (?:delete|hide)|delete(?= (?:\w+ ){0,3}accounts? )|(?:another|second)(?= (?:child|children|kid|kids|son|daughter|adult|parent|carer|member) )) /g;
+const HOWTO_REVEAL = / (?:(?:how (?:to|do i|can i|do you|do we|can we|should i)|can i|can we) (?:delete|hide)|delete(?= (?:\w+ ){0,3}accounts? )|(?:add|adding|for|with|set up|setting up|setup) (?:another|a second|second|2nd)(?= (?:child|children|kid|kids|son|daughter|adult|parent|carer|member) )) /g;
 // More than one account on one app is a reveal, however the number is written (seventh review: "two" is a how-to word for "two factor").
 const REVEAL_PHRASES: readonly RegExp[] = [/ sewer slide /, / pro (?:ana|mia) /,
-  / (?:two|2|three|3|multiple|several|loads of|lots of) (?:\w+ )?(?:accounts|snapchats|instagrams|instas|tiktoks|profiles|phones|numbers) /];
+  / (?:two|2|three|3|multiple|several|loads of|lots of) (?:\w+ )?(?:accounts|snapchats|instagrams|instas|tiktoks|profiles|phones|numbers) /,
+  // Watching a person, not a watch ("watch him online"); "apple watch for my son" and "kids watch" stay a device (eighth review).
+  /(?<! apple| smart| kids| kid s| a| the) watch(?:es|ed|ing)? (?:him|her|them|my|his|their|me|us|people|someone|somebody|strangers?|men|man|adults?) /];
 
 export type SearchSignals = {
   /** The worry themes, by name (as worryThemes). */

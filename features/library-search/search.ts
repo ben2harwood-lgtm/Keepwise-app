@@ -1,4 +1,4 @@
-import { everydayWords, oneEditApart, searchSignals } from "../../lib/search/worry";
+import { everydayWords, nearThemeWord, oneEditApart, searchSignals } from "../../lib/search/worry";
 
 export type SearchKind = "guide" | "lesson" | "tool";
 
@@ -43,13 +43,13 @@ const GROUPS: readonly HelpGroup[] = [
   { name: "threatened", pages: ["/emergency"],
     words: "blackmail, blackmailed, blackmailing, sextortion, extortion, threat, threats, threaten, threatening, threatened, demanding money, pay or share" },
   { name: "nude", pages: ["/emergency", HAPPENED, "/guides/nudify-apps"],
-    words: "nude, nudes, naked, topless, sexual picture, sexual, sext, sexting, leaked, leaking, nudify, nudified, undress app" },
+    words: "nude, nudes, naked, topless, sexual picture, sexual, sext, sexting, leaked, leaking, nudify, nudified, undress app, noodz, noods, nudez" },
   { name: "shared", pages: ["/emergency", HAPPENED, "/guides/cyberbullying"],
     words: "photo going round, picture going around, picture going round, photo going around, pic going round, video going round, shared, sharing, spreading, sent round, passed round, group chat, posted without permission" },
   { name: "deepfake", pages: ["/emergency", "/guides/deepfake-of-your-child"],
-    words: "deepfake, deepfakes, fake picture, fake photo, fake video, ai picture, ai photo" },
+    words: "deepfake, deepfakes, fake picture, fake photo, fake video, ai picture, ai photo, edited picture, edited photo, edited pic, edited image, edited video, photoshopped, face swap, face swapped, swapped face" },
   { name: "bullying", pages: ["/guides/cyberbullying", HAPPENED], officialSecond: true,
-    words: "bully, bullied, bullies, bullying, cyberbullying, cyberbullied, picked on, nasty messages, left out, embarrassing photo" },
+    words: "bully, bullied, bullies, bullying, cyberbully, cyberbullying, cyberbullied, picked on, nasty messages, left out, embarrassing photo" },
   { name: "grooming", pages: ["/emergency"],
     words: "groomed, grooming, groomer, stranger, strangers, stranger messaging, older man, secret chat, wants to meet, meet, meeting, predator, paedophile, pedophile" },
   { name: "distress", pages: ["/emergency"],
@@ -159,7 +159,9 @@ const HOWTO = new Set((
   + "put streak streaks refund refunds loot box night tonight won rules paper print practise practice "
   + "conversation nightmares scary next sheet changed changes changing myself monitoring monitor homes songs music "
   // After Astra (flow and design reviews): everyday words that led with help.
-  + "routine routines household watch watches add another second room bedroom minimum play").split(" "));
+  + "routine routines household watch watches add another second room bedroom minimum play "
+  // Eighth review (25 Dec): adding a child, school years and printing.
+  + "adding secondary primary printable printed printout").split(" "));
 /**
  * Words for Family updates that describe a person once anyone is named: "what's changed" is the updates page, "he's
  * changed" is a worry (sixth review). Plain only in a search that names no one.
@@ -179,11 +181,31 @@ const OWN_FIRST = new Set(["bullying", "hacked", "scam"]);
  */
 const IMAGE_PAGES = new Set(["/guides/nudify-apps", "/guides/deepfake-of-your-child"]);
 const IMAGE_ABUSE = new Set(("nude nudes naked topless sexual sext sexting nudify nudified undress undressed undressing deepfake "
-  + "deepfakes fake faked explicit blackmail blackmailed blackmailing sextortion porn").split(" "));
+  + "deepfakes fake faked explicit blackmail blackmailed blackmailing sextortion porn "
+  // Eighth review (25 Dec): "edited picture of my son", "leaked photos".
+  + "edited leaked swap swapped photoshopped noodz noods nudez").split(" "));
 const PICTURE = new Set(["photo", "photos", "picture", "pictures", "pic", "pics", "image", "images", "video", "videos", "selfie", "selfies"]);
 function imageAbuse(typed: readonly string[]): boolean {
   return typed.some((word) => IMAGE_ABUSE.has(word)) || (typed.includes("ai") && typed.some((word) => PICTURE.has(word)));
 }
+
+/**
+ * The Hi Mum and parcel text guides answer scam texts. "message" and "text" alone ("a 25yr old messaging her") don't list
+ * them: they need "hi mum", a parcel or delivery word, a new number or a scam word (eighth review, 25 Dec).
+ */
+const SCAM_TEXT_PAGES = new Set(["/guides/hi-mum-texts", "/guides/parcel-texts"]);
+const SCAM_TEXT = new Set(("mum mom mam mummy mommy number numbers parcel parcels delivery deliveries courier fee fees royal evri dpd "
+  + "hermes scam scams scammed scammer scammers scamming fraud fraudster phishing smishing").split(" "));
+function scamText(typed: readonly string[]): boolean {
+  return typed.some((word) => SCAM_TEXT.has(word) || SCAM_TEXT.has(stem(word)));
+}
+
+/**
+ * Other names for a device whose page's title names it another way: "ps5" is the PlayStation guide, "switch" the
+ * Nintendo Switch guide, "macbook" the Mac guide (eighth review, 25 Dec). Matched to the page's lead word.
+ */
+const LEAD_NAMES: ReadonlyMap<string, string> = new Map([["ps4", "playstation"], ["ps5", "playstation"], ["psn", "playstation"],
+  ["switch", "nintendo"], ["macbook", "mac"], ["macbooks", "mac"], ["imac", "mac"], ["macos", "mac"]]);
 
 /**
  * A child's age ("a 12 year old", "8 year olds", "aged 9") says who a page is for, not what it is about: its words
@@ -249,6 +271,10 @@ const HELP_VOCABULARY = new Set(GROUP_WORDS.flat(2));
 /** The words to look for. A word that matches nothing known is read as the known words one typo away. */
 function readings(token: string, vocabulary: ReadonlySet<string>): string[] {
   const forms = [...new Set([token, stem(token), ...(token.length > 3 && token.endsWith("s") ? [token.slice(0, -1)] : [])])];
+  // A word of 5 letters or more that the library doesn't know is read as the help words it begins ("groomin", eighth review).
+  if (token.length >= 5 && !vocabulary.has(token) && !HOWTO.has(token)) {
+    forms.push(...[...HELP_VOCABULARY].filter((word) => word !== token && word.startsWith(token)));
+  }
   // A how-to word is never read as a typo ("best" is not "nest").
   if (token.length < 4 || vocabulary.has(token) || HOWTO.has(token) || [...vocabulary].some((word) => forms.some((form) => hits(word, form)))) return forms;
   // A short help word is never guessed: "loot" is not "lost".
@@ -340,7 +366,9 @@ export function isWorrying(entries: readonly SearchEntry[], query: string): bool
 /** Find official help alone because nothing matched (one shared array, compared by identity, never changed). */
 const NOTHING: SearchResult[] = [EMERGENCY];
 
-function rankedSearch(entries: readonly SearchEntry[], query: string, kind?: SearchKind): { results: SearchResult[]; worry: boolean } {
+function rankedSearch(entries: readonly SearchEntry[], typedQuery: string, kind?: SearchKind): { results: SearchResult[]; worry: boolean } {
+  // "v bucks" is one word, as the gaming pages and the worry themes read it (eighth review).
+  const query = typedQuery.replace(/\bv[\s-]+bucks\b/giu, "vbucks");
   const inOrder = words(query.slice(0, MAX_QUERY_CHARS));
   const typed = [...new Set(inOrder)];
   if (!typed.length) return { results: [], worry: false };
@@ -366,6 +394,7 @@ function rankedSearch(entries: readonly SearchEntry[], query: string, kind?: Sea
   const kept = typed.filter((token) => !plain.has(token));
   const readingsTyped = kept.map((token) => readings(token, vocabulary));
   const image = imageAbuse(whole);
+  const scamTexts = scamText(whole);
   const help = helpFor(readingsTyped, entries, image);
   if (helpOnly) return { results: [EMERGENCY, ...help.filter(({ href }) => href !== EMERGENCY.href)], worry: true };
   const worry = themes.length > 0 || signals.reveal || helpLeadsToOfficial(readingsTyped);
@@ -381,7 +410,8 @@ function rankedSearch(entries: readonly SearchEntry[], query: string, kind?: Sea
   const named = wanted.filter(({ token }) => APPS.has(token) || DEVICES.has(token) || (token.endsWith("s") && DEVICES.has(token.slice(0, -1))));
   // A distinctive match: a typed word, not generic, in a page's title, chosen words, tags or named devices.
   const distinctWanted = wanted.filter(({ token }) => !GENERIC.has(token) && (token.length >= 3 || SHORT_NAMES.has(token)));
-  let distinct = false;
+  // A phone for a child of a given age is a first-phone search ("phone for my 11 year old", eighth review).
+  let distinct = ages.size > 0 && wanted.some(({ token }) => ["phone", "phones", "mobile", "smartphone", "tablet"].includes(token));
   const phrase = tokens.join(" ");
   const said = typed.join(" ");
   const shown = new Set(help.map(({ href }) => href));
@@ -391,16 +421,22 @@ function rankedSearch(entries: readonly SearchEntry[], query: string, kind?: Sea
     if (!found.length) return [];
     const picked = wanted.filter(({ forms }) => forms.some((form) => chosen.some((word) => hits(word, form)))).length;
     distinct ||= distinctWanted.some(({ forms }) => forms.some((form) => own.some((word) => hits(word, form))));
-    if (shown.has(entry.href) || (kind && entry.kind !== kind) || (!image && IMAGE_PAGES.has(entry.href))) return [];
+    if (shown.has(entry.href) || (kind && entry.kind !== kind) || (!image && IMAGE_PAGES.has(entry.href))
+      || (!scamTexts && SCAM_TEXT_PAGES.has(entry.href))) return [];
     const inTitle = title.split(" ");
     const titled = wanted.filter(({ forms }) => forms.some((form) => inTitle.some((word) => hits(word, form)))).length;
     const lead = leadWord(entry.title);
-    const owner = lead !== undefined && named.some(({ forms }) => forms.some((form) => hits(lead, form))) ? 1.5 : 0;
+    const owner = lead !== undefined
+      && named.some(({ token, forms }) => LEAD_NAMES.get(token) === lead || forms.some((form) => hits(lead, form))) ? 1.5 : 0;
     const score = found.reduce((sum, { weight }) => sum + weight, 0) + picked / 2 + owner;
-    const rank = title === phrase ? 3 : title.startsWith(phrase) ? 2 : typed.length > 1 && terms.includes(` ${said} `) ? 1 : 0;
-    return [{ entry, score, rank, titled }];
+    // The whole search as typed, stop words and all, may be the title ("youtube kids" is YouTube Kids, eighth review).
+    // So may a page's chosen words: "what's new" is Family updates, not the New-App Decision Builder.
+    const rank = title === phrase || title === said ? 3 : said !== phrase && terms.includes(` ${said} `) ? 2.5
+      : title.startsWith(phrase) ? 2 : typed.length > 1 && terms.includes(` ${said} `) ? 1 : 0;
+    return [{ entry, score, rank, titled, owner }];
   });
-  matches.sort((a, b) => b.score - a.score || b.rank - a.rank || b.titled - a.titled
+  // On a tie, the named app or device's own page first ("ps5 parental controls", "switch time limits", eighth review).
+  matches.sort((a, b) => b.score - a.score || b.owner - a.owner || b.rank - a.rank || b.titled - a.titled
     || a.entry.title.localeCompare(b.entry.title, "en-GB"));
   const pages = (room: number) => matches.slice(0, Math.max(0, room)).map(({ entry }) => result(entry));
 
@@ -427,7 +463,13 @@ function rankedSearch(entries: readonly SearchEntry[], query: string, kind?: Sea
   // Anything else opens with Find official help, then the help pages and the best matching pages, and never says
   // nothing matched. Only an ordinary-looking search that matches nothing at all (no person, feeling or worry) does.
   const rest = help.filter(({ href }) => href !== EMERGENCY.href);
-  if (!help.length && !matches.length && !worry && !signals.person && !signals.feeling && !signals.reveal) return { results: NOTHING, worry };
+  // A word that begins, or is a letter away from, a help or theme word ("groomin", "stalkd") is read as a worry, never
+  // as nothing matched (eighth review).
+  const near = () => tokens.some((token) => nearThemeWord(token) || (token.length >= 5 && !vocabulary.has(token)
+    && [...HELP_VOCABULARY].some((word) => word.length >= 5 && (word.startsWith(token) || oneEditApart(token, word)))));
+  if (!help.length && !matches.length && !worry && !signals.person && !signals.feeling && !signals.reveal) {
+    return near() ? { results: [EMERGENCY], worry: true } : { results: NOTHING, worry };
+  }
   return { results: [EMERGENCY, ...rest, ...pages(RESULT_LIMIT - 1 - rest.length)], worry };
 }
 
