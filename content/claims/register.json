@@ -46841,7 +46841,7 @@
     },
     {
       "id": "CLM-6116",
-      "wording": "At 13, spending limits end and your teen manages screen time and blocking.",
+      "wording": "At 13, spending limits end and your teen manages screen time.",
       "sources": [
         "content/guides/roblox-chat-and-spending.mdx"
       ],
@@ -46849,7 +46849,7 @@
         "/guides/roblox-chat-and-spending"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Sources: https://en.help.roblox.com/hc/en-us/articles/30428248050068-Parental-Controls-FAQ; https://en.help.roblox.com/hc/en-us/articles/30428310121620-Parental-Controls-Overview; https://en.help.roblox.com/hc/en-us/articles/30428367965460 Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Sources: https://en.help.roblox.com/hc/en-us/articles/30428248050068-Parental-Controls-FAQ; https://en.help.roblox.com/hc/en-us/articles/30428310121620-Parental-Controls-Overview; https://en.help.roblox.com/hc/en-us/articles/30428367965460 Ben has not checked it yet. Changed 25 Dec 2026 (review of the PR 366 split): blocking games and managing chat continue until 16, per Roblox's Parental Controls overview and PR 420.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -47840,7 +47840,7 @@
     },
     {
       "id": "CLM-7674",
-      "wording": "Check Allowed Games on PS5 or in the PS Family app for exceptions.",
+      "wording": "Check Allowed Games on PS5 or in the PlayStation Family app for exceptions.",
       "sources": [
         "content/guides/game-consoles.mdx"
       ],
@@ -47849,7 +47849,7 @@
         "/library/platforms/game-consoles"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet. Changed 25 Dec 2026: the app's full name, as on Sony's help page.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -48685,7 +48685,7 @@
         "/guides/roblox-chat-and-spending"
       ],
       "kind": "sources",
-      "evidence": "From the answer-bank review version of this guide (PR 366, 20 Dec 2026); the same opening line is registered for other guides (CLM-5600, CLM-7936). Ben has not read this wording.",
+      "evidence": "From the answer-bank review version of this guide (PR 366, 20 Dec 2026); the same opening line is registered as CLM-5600 and CLM-7936. Ben has not read this wording.",
       "scope": "Guide copy suggesting what a parent might say. Not professional advice.",
       "owner": "Content: free guides from the answer-bank review (PR 366 split)",
       "status": "pending-ben",
@@ -49333,7 +49333,7 @@
     },
     {
       "id": "CLM-4823",
-      "wording": "The settings stay as they are until your child chooses to update their account, so talk about it before the birthday.",
+      "wording": "Until 18, your child needs your approval to stop supervision, so talk about it before the birthday.",
       "sources": [
         "content/guides/youtube-settings.mdx"
       ],
@@ -49341,7 +49341,7 @@
         "/guides/youtube-settings"
       ],
       "kind": "sources",
-      "evidence": "Answer-bank review fix, 20 Dec 2026 (community-desk COMBINED-FIX-LIST section A). Checked against: YouTube blog 20 Apr 2026 Shorts controls in Europe; Family Link Help 7106787 (supervision after 13); YouTube Help 7583931 (TV parent code); YouTube Help 15253498 (no teen content setting). Plus GOV.UK, published 7 Dec 2026: https://www.gov.uk/government/news/childhood-first-government-raises-social-media-age-to-16-from-may-2027; Parliament SI timeline (Lords non-fatal motion 15 Dec 2026): https://statutoryinstruments.parliament.uk/instrument/z5Gku103/timeline/k4HP9bwQ",
+      "evidence": "Answer-bank review fix, 20 Dec 2026 (community-desk COMBINED-FIX-LIST section A). Checked against: YouTube blog 20 Apr 2026 Shorts controls in Europe; Family Link Help 7106787 (supervision after 13); YouTube Help 7583931 (TV parent code); YouTube Help 15253498 (no teen content setting). Plus GOV.UK, published 7 Dec 2026: https://www.gov.uk/government/news/childhood-first-government-raises-social-media-age-to-16-from-may-2027; Parliament SI timeline (Lords non-fatal motion 15 Dec 2026): https://statutoryinstruments.parliament.uk/instrument/z5Gku103/timeline/k4HP9bwQ Changed 25 Dec 2026 (review of the PR 366 split): under-18s need a parent's approval to stop supervision (Google, How Google Accounts work when children turn 13; PR 420).",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -57230,6 +57230,22 @@
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
       "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-430-002",
+      "wording": "Until your child turns 16, you can still block individual games and manage direct chat.",
+      "sources": [
+        "content/guides/roblox-chat-and-spending.mdx"
+      ],
+      "surfaces": [
+        "/guides/roblox-chat-and-spending"
+      ],
+      "kind": "sources",
+      "evidence": "Same fact and wording as the members' Roblox guide (PR 420; Roblox Parental Controls overview, https://en.help.roblox.com/hc/en-us/articles/30428310121620-Parental-Controls-Overview). Added 25 Dec 2026 after review of the PR 366 split. Ben has not read this wording.",
+      "scope": "Guide copy describing a third-party app's settings or age rules as at 22 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: free guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
     }
   ]
 }
