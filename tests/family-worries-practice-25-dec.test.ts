@@ -13,7 +13,8 @@ const choice = (journeys: Awaited<ReturnType<typeof load>>, id: number, label: s
   journeys.find((j) => j.id === id)!.choices.find((c) => c.label === label)!;
 
 const CLOSED_BULLYING = "Report it to the platform first, using its block and report controls. If that does not resolve it, Report Harmful Content is an optional UK route for ages 13 and over for non-criminal harmful content; it operates on a limited basis and does not take sexual-image reports involving under-18s. Find it through the general official-help link below. If under 13, use platform reporting and Childline (under-19s); outside the UK, use platform reporting and local official support. Harassment, threats or hate: UK police 101. Immediate danger in the UK: 999.";
-const CLOSED_LOST = "Find the device maker’s official locate or lock guidance through the existing navigator. Identify the account owner before taking an action. This page cannot locate, lock or recover a device.";
+// The joined build has the newer lost-phone steps (dfc654d0); closed, the page reads exactly as they do.
+const CLOSED_LOST = "Was someone hurt or threatened, is it happening now, or is a child missing? Call 999.\nUse another phone or computer you trust. Open Find My for an iPhone or iPad, or Find Hub for Android, and mark the device as lost.\nIf it has a SIM, call your mobile network to block it, even if you couldn’t lock the device.\nIf it was stolen, report it to the police on 101. If you see it on the map, tell the police where it is. Don’t go there yourself.\nKeepWise can’t find or lock a device for you.";
 
 describe("Someone threatens to share an intimate image (A18 F12)", () => {
   it("helping someone else leads to the emergency page's blackmail help, not CEOP alone, with words already on the page", async () => {
