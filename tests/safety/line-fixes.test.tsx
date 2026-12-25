@@ -8,8 +8,8 @@ type Fixes = typeof import("../../lib/safety/line-fixes");
 const fixes = async (held: boolean) => {
   vi.resetModules();
   vi.doMock("../../lib/safety/line-fixes", async (original) => {
-    const { LINE_FIXES, QUICK_EXIT_LINE } = await original<Fixes>();
-    return { QUICK_EXIT_LINE: { ...QUICK_EXIT_LINE, held }, LINE_FIXES: Object.fromEntries(Object.entries(LINE_FIXES).map(([id, line]) => [id, { ...line, held }])) };
+    const { LINE_FIXES, QUICK_EXIT_LINE, URGENT_LINE } = await original<Fixes>();
+    return { URGENT_LINE, urgentLine: () => (held ? URGENT_LINE.signed : URGENT_LINE.text), QUICK_EXIT_LINE: { ...QUICK_EXIT_LINE, held }, LINE_FIXES: Object.fromEntries(Object.entries(LINE_FIXES).map(([id, line]) => [id, { ...line, held }])) };
   });
 };
 afterEach(() => { vi.doUnmock("../../lib/safety/line-fixes"); vi.resetModules(); });
@@ -18,6 +18,17 @@ describe("corrections to safety lines on the site", () => {
   it("shows a new line only once Ben has approved it", async () => {
     const { LINE_FIXES, QUICK_EXIT_LINE } = await import("../../lib/safety/line-fixes");
     expect(unapproved([...Object.values(LINE_FIXES), QUICK_EXIT_LINE].filter((line) => !line.held).map((line) => line.text))).toEqual([]);
+  });
+
+  it("opens with a 999 line Ben has signed", async () => {
+    const { URGENT_LINE, urgentLine } = await import("../../lib/safety/line-fixes");
+    expect(unapproved([urgentLine(), URGENT_LINE.signed])).toEqual([]);
+    const { default: Emergency } = await import("../../app/emergency/page");
+    expect(parsePage(renderToStaticMarkup(<Emergency />)).text.replace(/\s+/g, " ")).toContain(URGENT_LINE.signed);
+    const { default: FirstHour } = await import("../../app/first-hour/page");
+    const page = parsePage(renderToStaticMarkup(<FirstHour />)).text.replace(/\s+/g, " ");
+    expect(page.split(urgentLine())).toHaveLength(3);
+    expect(page.includes(URGENT_LINE.text)).toBe(!URGENT_LINE.held);
   });
 
   it("keeps the words sent for the outside check", async () => {

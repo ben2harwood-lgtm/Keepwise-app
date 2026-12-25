@@ -7,6 +7,7 @@ import FirstHourPage from "../../app/first-hour/page";
 import { claims } from "../../content/claims/register.json";
 import { checkRenderedClaims } from "../../scripts/gate/rendered-claims.mjs";
 import styles from "../../components/free-tools/FreeTools.module.css";
+import { urgentLine } from "../../lib/safety/line-fixes";
 import { parsePage } from "../../scripts/content/free-launch-link-audit.mjs";
 
 const pages = {
@@ -41,7 +42,7 @@ describe("first hour keeps its order in the easy-read version", () => {
   );
   it("starts with 999, before any step", () => {
     const easy = text(pages["/first-hour"].split('id="easy-read"')[1]);
-    expect(easy.indexOf("If someone is in danger, or a crime is happening right now, call 999.")).toBeGreaterThanOrEqual(0);
+    expect(easy.indexOf(urgentLine())).toBeGreaterThanOrEqual(0);
     expect(easy.indexOf("call 999")).toBeLessThan(easy.indexOf("1. Stop all contact"));
   });
   it("repeats the approved 21 Dec bank lines word for word, in the page's order", () => {

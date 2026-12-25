@@ -1,4 +1,5 @@
 import { brand } from "../../lib/brand";
+import { urgentLine } from "../../lib/safety/line-fixes";
 import type { NextId, StepId } from "./logic/path";
 import type { ContactId, PathRecord } from "./logic/record";
 import type { RefProblem } from "./logic/shared";
@@ -9,7 +10,7 @@ import type { Problem } from "./key";
  * those pages, so a change there fails here until this copy is brought into line. Never reword one here.
  */
 export const APPROVED = {
-  danger: "If someone is in danger, or a crime is happening right now, call 999.",
+  danger: urgentLine(),
   screen: "Can someone see or control your screen? Disconnect that device from the internet now: turn off its Wi-Fi and mobile data, or unplug its network cable. Then use a different phone if you can.",
   stop: "Hang up, stop replying, and don't send any more money.",
   callBank: "Use a different phone if you can. Call your bank on the number on your card or statement, or dial 159 yourself.",

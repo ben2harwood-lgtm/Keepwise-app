@@ -3,7 +3,7 @@ import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { brand } from "../../lib/brand";
-import { LINE_FIXES } from "../../lib/safety/line-fixes";
+import { LINE_FIXES, urgentLine } from "../../lib/safety/line-fixes";
 import { PrintButton } from "../../components/free-tools/PrintButton";
 import { WhatNext } from "../../components/free-tools/WhatNext";
 import { EasyRead, EasyReadLink } from "../../components/free-tools/LearningExtras";
@@ -89,7 +89,7 @@ export default function FirstHourPage() {
 
       <aside className={styles.urgentBand} aria-label="Urgent help">
         <div className="narrow">
-          If someone is in danger, or a crime is happening right now, call <Tel n="999" />.
+          <Line text={urgentLine()} />
         </div>
       </aside>
 
@@ -245,7 +245,7 @@ export default function FirstHourPage() {
 
           <EasyRead printable intro={EASY_READ}>
             {/* 999 comes first, in the urgent band's own words. Steps 1 and 2 reuse the approved 21 Dec lines word for word. */}
-            <p><strong><Line text="If someone is in danger, or a crime is happening right now, call 999." /></strong></p>
+            <p><strong><Line text={urgentLine()} /></strong></p>
             <ImmediateSteps
               titles={[STEPS[0].title, STEPS[1].title, STEPS[2].title]}
               disconnect={precautions.disconnect}
