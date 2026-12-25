@@ -83,8 +83,8 @@ function fixture(opts: { paidAt?: string; renewal?: boolean; otherAdult?: boolea
           ] },
         })) });
       }
-      if (query.get("status") !== "open") throw new Error("wrong invoice scope");
-      return Response.json({ object: "list", has_more: false, data: invoices.filter((invoice) => invoice.status === "open") });
+      if (!["open", "uncollectible"].includes(query.get("status")!)) throw new Error("wrong invoice scope");
+      return Response.json({ object: "list", has_more: false, data: invoices.filter((invoice) => invoice.status === query.get("status")) });
     }
     const suffix = path.endsWith("_older") ? "older" : "renew";
     if (capture && path === `/v1/payment_intents/pi_${suffix}`) return Response.json({
