@@ -26589,7 +26589,7 @@
         "/library/household"
       ],
       "kind": "boundary",
-      "evidence": "components/MemberHousehold.tsx (restoreDateLines): in the restore preview, when this browser holds a change dated after the copy was saved (lib/member/state.ts copyIsOlder; a copy without a saved date is judged by its newest dated record). \"Download your saved plan\" is the folded page's own button label (CLM-3934 to 3942). Practice check B03 F4 (25 Dec). Shown only when the restore-date group is open; closed, nothing shows, and an older copy still goes through the preview's Replace saved choices press. tests/household/restore-date.test.ts.",
+      "evidence": "components/MemberHousehold.tsx (restoreDateLines): in the restore preview, when this browser holds something done after the copy was saved (lib/member/copy-date.ts copyIsOlder: lessons, dated steps, check-ins, record entries, done marks, academy and programme steps, never a day still to come, and never after today; a copy without a saved date is judged by the newest thing it records as done). \"Download your saved plan\" is the folded page's own button label (CLM-3934 to 3942). Practice check B03 F4 (25 Dec). Shown only when the restore-date group is open; closed, nothing shows, and an older copy still goes through the preview's Replace saved choices press. tests/household/restore-date.test.ts.",
       "scope": "Member household page. Adult-held; local record only.",
       "owner": "KW-352/restore-date",
       "status": "pending-ben",

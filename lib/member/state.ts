@@ -209,32 +209,6 @@ export function parseBackup(value: unknown, schema: MemberSchema): MemberBackup 
   return JSON.stringify(backup, null, 2).length <= MAX_MEMBER_FILE_CHARS ? backup : null;
 }
 
-/** The newest YYYY-MM-DD day anywhere in a copy's saved choices and steps (lessons, ticks, map marks), or null. */
-function newestDay(backup: MemberBackup): string | null {
-  let newest: string | null = null;
-  const visit = (value: unknown, depth: number): void => {
-    if (depth > 12) return;
-    if (typeof value === "string") {
-      const day = value.slice(0, 10);
-      if (/^\d{4}-\d{2}-\d{2}/.test(value) && validDay(day) && (newest === null || day > newest)) newest = day;
-    } else if (value && typeof value === "object") {
-      for (const item of Object.values(value)) visit(item, depth + 1);
-    }
-  };
-  visit(backup.member, 0);
-  visit(backup.progress, 0);
-  return newest;
-}
-
-/**
- * True when this browser holds a change dated after the copy was saved, so restoring the copy would lose it (B03 F4).
- * A copy without a saved date is judged by its own newest dated record. With nothing dated, it is not called older.
- */
-export function copyIsOlder(copy: MemberBackup, current: MemberBackup): boolean {
-  const saved = copy.savedOn ?? newestDay(copy);
-  const changed = newestDay(current);
-  return saved !== null && changed !== null && changed > saved;
-}
 export function parseBackupFile(text: unknown, schema: MemberSchema): MemberBackup | null {
   if (typeof text !== "string" || text.length > MAX_MEMBER_FILE_CHARS) return null;
   try { return parseBackup(JSON.parse(text), schema); } catch { return null; }

@@ -1,6 +1,9 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { getMemberSchema } from "../../lib/member/content";
-import { copyIsOlder, emptyBackup, parseBackup, parseBackupFile, type MemberBackup } from "../../lib/member/state";
+import { emptyBackup, parseBackup, parseBackupFile, type MemberBackup } from "../../lib/member/state";
+import { copyIsOlder } from "../../lib/member/copy-date";
+import { setLater, startMap, markDone } from "../../lib/household/state";
+import { storeHousehold } from "../../lib/household/store";
 import { datedFile } from "../../lib/member/browser";
 
 // B03 F4 (practice check, 25 Dec): the restore preview gave no date, so an old copy could replace a newer plan.
@@ -73,5 +76,32 @@ describe("The restore preview", () => {
     ]);
     expect(restoreDateLines({ ...file, savedOn: "2026-12-10" }, current)).toEqual(["Saved on 10 December 2026."]);
     expect(restoreDateLines(withLesson("2026-12-12"), current)).toEqual([]);
+  });
+});
+
+describe("Only things already done date a copy (review, 25 Dec)", () => {
+  const today = "2026-12-25";
+  // A household with an action set aside until a future day, and one done on doneDay.
+  function household(doneDay: string | null, laterUntil: string | null): MemberBackup {
+    const backup = emptyBackup({ ...schema, sliceReaders: {} } as never);
+    let map = startMap({ adults: [], children: ["11-12"], older: [] }, "2026-11-01");
+    if (doneDay) map = markDone(map, "codeword", 1, doneDay);
+    if (laterUntil) map = setLater(map, "codeword", laterUntil);
+    if (backup.version === 2) backup.member.slices = storeHousehold({}, map);
+    return backup;
+  }
+  it("a set-aside or review day in the future never makes a copy older", () => {
+    const current = household(null, "2027-03-01");
+    if (current.version === 2) current.member.slices["another-tool"] = { version: 1, reviewOn: "2027-03-01", laterUntil: "2026-12-24" } as never;
+    expect(copyIsOlder({ ...household("2026-12-20", null), savedOn: "2026-12-20" }, current, today)).toBe(false);
+  });
+  it("an undated copy holding a future day is still judged by what it has done", () => {
+    const current = household("2026-12-22", null);
+    expect(copyIsOlder(household("2026-12-10", "2027-06-01"), current, today)).toBe(true);
+  });
+  it("done days come from the map's marks, check-ins and record, and days after today are ignored on both sides", () => {
+    expect(copyIsOlder({ ...emptyBackup(schema), savedOn: "2026-12-01" }, household("2026-12-20", null), today)).toBe(true);
+    expect(copyIsOlder({ ...emptyBackup(schema), savedOn: "2026-12-01" }, withLesson("2027-02-01"), today)).toBe(false);
+    expect(copyIsOlder(withLesson("2027-02-01"), withLesson("2026-12-20"), today)).toBe(false);
   });
 });
