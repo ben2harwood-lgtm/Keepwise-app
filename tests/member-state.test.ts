@@ -91,9 +91,9 @@ describe("actual existing storage contracts", () => {
     const replacement = filled();
     replacement.choices!.childPhone = "iphone";
     restoreBackup(replacement, schema);
-    expect(readAnswers()).toEqual(replacement.choices);
-    expect(answersKept()).toBe(false);
-    // A08 F3 (25 Dec): the answers this device was keeping are not deleted; the file's answers last for this tab.
+    // A08 F3 (25 Dec): the answers this device was keeping, and their Keep tick, stay; the file's answers don't replace them.
+    expect(readAnswers()).toEqual(filled().choices);
+    expect(answersKept()).toBe(true);
     expect(store.has(STORAGE_KEY)).toBe(true);
     vi.resetModules();
     expect((await import("../lib/first-phone/browser")).readAnswers()).toEqual(filled().choices);

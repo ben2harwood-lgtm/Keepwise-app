@@ -78,15 +78,12 @@ function replaceEntries(entries: readonly StorageEntry[]): void {
     throw error;
   }
 }
-function hasSteps(progress: MemberBackup["progress"]) {
-  const plans = progress.version === 3 ? Object.values(progress.completed) : [progress];
-  return plans.some((plan) => Object.keys(plan.completed).length > 0);
-}
 /**
  * Validate the entire replacement before writing. Legacy restores leave opted-in slices alone. A restore never deletes
- * first-phone answers this device is keeping (practice check A08 F3): with no answers in the file, the kept answers
- * and their dated steps stay; with answers in the file, those show in this tab only and the kept record stays until
- * the parent ticks Keep. Only `clear` (Clear everything) removes the kept record. An unreadable record is cleared.
+ * or replaces first-phone answers this device is keeping (practice check A08 F3, and its review): while a readable kept
+ * record exists, it and its dated steps stay exactly as stored, and the Keep box stays ticked, whatever the file holds.
+ * The file's answers and steps are restored only where nothing is kept (for this tab, as the file holds no Keep tick).
+ * Only `clear` (Clear everything) removes the kept record. An unreadable record is cleared, as before.
  */
 export function restoreBackup(backup: MemberBackup, schema: MemberSchema, { clear = false } = {}): void {
   const parsed = parseBackup(backup, schema);
@@ -95,13 +92,11 @@ export function restoreBackup(backup: MemberBackup, schema: MemberSchema, { clea
     throw new Error("Invalid backup account");
   }
   const keep = !clear && keptOnDevice();
-  const keepSteps = keep && parsed.choices === null && !hasSteps(parsed.progress);
   replaceEntries([
     ...memberEntries(parsed.member),
-    ...(keep ? [] : [[STORAGE_KEY, null] as const]),
-    ...(keepSteps ? [] : [[PROGRESS_KEY, JSON.stringify(parsed.progress)] as const]),
+    ...(keep ? [] : [[STORAGE_KEY, null] as const, [PROGRESS_KEY, JSON.stringify(parsed.progress)] as const]),
   ]);
-  restoreTemporaryAnswers(parsed.choices, { keepStored: keep });
+  restoreTemporaryAnswers(keep ? null : parsed.choices, { keepStored: keep });
   announce();
 }
 export function updateMember(schema: MemberSchema, change: (current: MemberState) => MemberState): MemberState {

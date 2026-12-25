@@ -40,26 +40,33 @@ describe("Restoring a household copy keeps first-phone answers kept on this devi
     expect((await import("../../lib/first-phone/browser")).readAnswers()).toEqual(kept);
   });
 
-  it("shows the file's answers in this tab without deleting the kept ones: the file holds no Keep tick", async () => {
+  it("with answers in the file too, the kept answers, their Keep tick and their dated steps all stay (review, 25 Dec)", async () => {
     const { answers, member } = await modules();
     answers.setAnswers(kept, true);
-    member.restoreBackup({ ...emptyBackup(schema), choices: other }, schema);
-    expect(answers.readAnswers()).toEqual(other);
-    expect(answers.answersKept()).toBe(false);
-    expect(data.has(STORAGE_KEY)).toBe(true);
-    // A second restore does not delete them either.
-    member.restoreBackup({ ...emptyBackup(schema), choices: other }, schema);
+    const progress = JSON.stringify({ version: 2, activeStage: "today", completed: { [schema.phoneStepKeys[0]]: "2026-12-20" } });
+    data.set(PROGRESS_KEY, progress);
+    const file = { ...emptyBackup(schema), choices: other };
+    file.progress.completed[schema.phoneStepKeys[1]] = "2026-12-01";
+    member.restoreBackup(file, schema);
+    // The Keep box reflects what is stored: ticked, with the kept answers shown, now and after a reload.
+    expect(answers.readAnswers()).toEqual(kept);
+    expect(answers.answersKept()).toBe(true);
+    expect(data.get(PROGRESS_KEY)).toBe(progress);
+    member.restoreBackup(file, schema);
     vi.resetModules();
-    expect((await import("../../lib/first-phone/browser")).readAnswers()).toEqual(kept);
+    const fresh = await import("../../lib/first-phone/browser");
+    expect(fresh.readAnswers()).toEqual(kept);
+    expect(fresh.answersKept()).toBe(true);
   });
 
-  it("the parent's Keep tick replaces them with the restored answers", async () => {
+  it("without kept answers, the file's answers and steps restore for this tab as before", async () => {
     const { answers, member } = await modules();
-    answers.setAnswers(kept, true);
-    member.restoreBackup({ ...emptyBackup(schema), choices: other }, schema);
-    answers.setAnswers(answers.readAnswers(), true);
-    vi.resetModules();
-    expect((await import("../../lib/first-phone/browser")).readAnswers()).toEqual(other);
+    const file = { ...emptyBackup(schema), choices: other };
+    file.progress.completed[schema.phoneStepKeys[1]] = "2026-12-01";
+    member.restoreBackup(file, schema);
+    expect(answers.readAnswers()).toEqual(other);
+    expect(answers.answersKept()).toBe(false);
+    expect(JSON.parse(data.get(PROGRESS_KEY)!)).toEqual(file.progress);
   });
 
   it("Clear everything still removes them", async () => {
