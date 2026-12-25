@@ -29,7 +29,7 @@ describe("home links", () => {
     expect(hero.querySelector('a[href="/first-hour"]').text).not.toMatch(/lost phone|hacked account/i);
 
     for (const [slug, label, action] of [
-      ["tablets", /iPad.*Fire tablet/i, /Apple Account on an iPad.*child profile on a Fire/],
+      ["tablets", /iPad.*Fire tablet/i, /Child Account in Family Sharing for an iPad.*child profile on a Fire/],
       ["windows-pc", /Windows.*PC/i, /own sign-in.*personal Microsoft account/],
       ["hacked-account-or-lost-phone", /lost phone/i, /lock the phone.*Find My.*Find Hub/],
     ] as const) {

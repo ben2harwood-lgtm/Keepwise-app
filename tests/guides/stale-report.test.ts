@@ -99,7 +99,7 @@ describe("editorial calendar", () => {
   it("flags an open change and a failed fetch even before the next deadline", () => {
     const pages = ["/guides/ai-chatbots"];
     const url = "https://example.org/source";
-    const on = "2026-12-15";
+    const on = "2026-12-21"; // After the guide's 20 Dec update, so the check is in its window.
     vi.spyOn(watch, "getRechecks").mockReturnValue([{ pages, url, raisedOn: on, bits: 10, reason: "changed" }]);
     vi.spyOn(watch, "getLastWatchRun").mockReturnValue({
       on, total: 2, firstRecorded: 0, compared: 1, failures: [{ pages, url: url + "2", status: 404 }], lastSuccessOn: null,
