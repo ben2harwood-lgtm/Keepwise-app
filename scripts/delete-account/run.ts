@@ -135,7 +135,7 @@ async function finish(db: SupabaseClient, talk: Talk, email: string, subject: st
       return "deleted";
     } catch { if (attempt < TRIES) await new Promise((next) => setTimeout(next, 500 * attempt)); }
   }
-  talk.say("\nNOT FINISHED. The account is deleted, but we couldn't confirm that every sign-in record for this address is. Run this again now with the same address.");
+  talk.say("\nNOT FINISHED. We couldn't confirm that everything for this address is gone. Run this again now with the same address.");
   return "unfinished";
 }
 
