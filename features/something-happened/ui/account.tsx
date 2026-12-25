@@ -34,6 +34,7 @@ function Money(part: AccountPart) {
     <Choice legend="Could they have taken money, or seen bank or card details?" options={YES_NO} words={ACCOUNT_MONEY_WORDS} value={record.money}
       onChange={(money) => change({ money })} />
     {record.money === "yes" && <>
+      {homeCard}
       {callBank}
       <P>{APPROVED.about159}</P>
       <ContactForm id="bank" words={CONTACT_WORDS.bank} part={part} />
@@ -124,7 +125,7 @@ export const account: Plan<AccountRecord, AccountStep, AccountNextId> = {
   problem: "account", parse: parseAccount, empty: emptyAccount, changed: changedAccount, danger: APPROVED.danger, notThis: NEW.notThis,
   begin: (startedOn) => ({ startedOn }),
   steps: ACCOUNT_STEPS, stepWords: ACCOUNT_STEP_WORDS, done: accountDone, answered: accountAnswered, next: nextAccount, nextWords: ACCOUNT_NEXT,
-  actions: { bank: callBank, email: homeCard, "email-again": homeCard, lock: homeCard, others: homeCard },
+  actions: { money: homeCard, bank: callBank, email: homeCard, "email-again": homeCard, lock: homeCard, others: homeCard },
   bodies: { money: Money, access: Access, others: Others, report: Report, after: After },
   contactSteps: { bank: "money", recovery: "access", report: "report" },
   rows, sources: ACCOUNT_SOURCES,

@@ -112,6 +112,11 @@ describe("a hacked account: what to do next", () => {
     expect(id({ ...out, answerOn: "2027-01-14" }, "2027-01-14")).toBe("wait-service");
     expect(id({ ...out, answerOn: "2027-01-14" }, "2027-01-15")).toBe("chase-service");
     expect(id({ ...out, answerOn: "2027-01-30" }, "2027-01-18")).toBe("check-in");
+    // A day the service has missed shows beside a check that can't wait for it.
+    for (const late of [{ others: [] }, { warned: false }]) {
+      expect(nextAccount({ ...out, answerOn: "2027-01-14", ...late }, "2027-01-15").then).toMatchObject({ id: "chase-service", on: "2027-01-14" });
+      expect(nextAccount({ ...out, answerOn: "2027-01-14", ...late }, "2027-01-14").then).toBeUndefined();
+    }
     // Back in: locking them out is the next thing again, and the old date no longer chases.
     expect(id({ ...out, access: "back", answerOn: "2027-01-14" }, "2027-01-20")).toBe("lock");
     expect(accountDone(out, "access")).toBe(false);
@@ -180,6 +185,12 @@ describe("a shared picture: what to do next", () => {
     expect(id({ ...waiting, reviewOn: "2027-01-13" }, "2027-01-13")).toBe("review-school");
     expect(id({ ...waiting, schoolDone: true }, "2027-01-13")).toBe("finished");
     expect(changedPicture({ ...waiting, reviewOn: "2027-01-13" }, { contacts: { school: on("2027-01-15") } }).reviewOn).toBeNull();
+  });
+  it("shows a school day or check-in that is due beside a picture that is still up", () => {
+    const up: PictureRecord = { ...reported, down: "no", school: "yes", reviewOn: "2027-01-13", contacts: { ...reported.contacts, school: on("2027-01-11") } };
+    expect(nextPicture(up, "2027-01-12")).toEqual({ id: "still-up", step: "remove", on: null });
+    expect(nextPicture(up, "2027-01-13")).toMatchObject({ id: "still-up", then: { id: "review-school", on: "2027-01-13" } });
+    expect(nextPicture({ ...up, schoolDone: true }, "2027-01-18")).toMatchObject({ id: "still-up", then: { id: "check-in", on: "2027-01-18" } });
   });
   it("isn't finished while the picture is up or a check-in is left", () => {
     expect(pictureDone({ ...reported, down: "no" }, "remove")).toBe(false);

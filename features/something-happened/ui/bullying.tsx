@@ -40,6 +40,7 @@ function Listen({ record, change }: BullyingPart) {
 const callPolice = <>
   <P className={styles.lead}>{BULLYING.police}</P>
   <Call number="101" />
+  <P>{BULLYING.dontPay} <a href="/emergency#child-threatened">Go to the blackmail help now.</a></P>
   <P>{COPIED.dontWait}</P>
 </>;
 
@@ -48,6 +49,7 @@ function Crime(part: BullyingPart) {
   return <>
     <P>{BULLYING.crime}</P>
     <ul className={styles.list}>{CRIMES.map((crime) => <li key={crime}>{crime}</li>)}</ul>
+    <P>{BULLYING.notCrime}</P>
     <Choice legend="Is any of this happening?" options={YES_NO} words={CRIME_WORDS} value={record.crime} onChange={(crime) => change({ crime })} />
     {record.crime === "yes" && <>
       {callPolice}

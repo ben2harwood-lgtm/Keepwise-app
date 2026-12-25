@@ -1,4 +1,6 @@
 import { OFFLINE_NOTICE } from "../../lib/household/offline-copy";
+import { capabilityVisible } from "../../features/_shell/catalogue";
+import { manifest as somethingHappened } from "../../features/something-happened/manifest";
 import { appOfflineEnabled } from "../../lib/pwa/app-offline";
 import { claims } from "../../lib/trust/claims-slim.generated.json";
 import { searchMetadata } from "@/lib/search";
@@ -150,6 +152,7 @@ function AccountPrivacy({ checked, membership, course, email }: { checked: boole
           <p>Some tools only work on something while the tab is open: a photo or QR image you choose, a web address or text you paste, or files you pick for a backup check. Your browser does the work. Nothing is saved or sent to us, and it is gone when you clear the tool or close the tab.</p>
           <p>Downloads and printouts are yours to keep private: calendar reminders, text and JSON files, image exports, household backups and receipts, carer briefs and printed sheets. Clearing the browser does not remove those copies. If you add a calendar reminder to a shared calendar, other people may see it.</p>
         </>}
+        {capabilityVisible(somethingHappened, false) && <p>If you choose to keep a record in Something’s happened, its dates, ticks, choices and reference numbers stay in this browser. We don’t receive them. They are deleted when you press delete, when you sign out here, or when another account signs in here. Being signed out automatically, or signing out from another device, hides them but doesn’t delete them. They are also deleted 30 days after you finish or 12 months after your last change, the next time you open your library or account on this device. Your device’s own backup may include them.</p>}
         {appOfflineEnabled() && <p>{OFFLINE_NOTICE.privacy.wording}</p>}
         {storageNotice() && <p>Safari can delete what a website keeps in the browser after seven days of using Safari without using that site, so a plan saved in Safari can disappear if you don’t open KeepWise for a while. If you download a backup, you can restore it.</p>}
       </section>

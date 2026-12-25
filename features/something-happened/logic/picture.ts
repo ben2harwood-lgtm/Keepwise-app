@@ -86,13 +86,19 @@ export function nextPicture(record: PictureRecord, today: string): PictureNext {
   if (school === "yes" && !contacts.school && !record.schoolDone) return at("school", "school");
   const removal = removalDate(record);
   if (removal && today >= removal) return at("check-removal", "remove", removal);
-  if (record.down === "no" && !record.left) return at("still-up", "remove");
   const review = schoolDate(record);
-  if (review && today >= review.on) return at("review-school", "school", review.on);
-
+  const late = review && today >= review.on ? at("review-school", "school", review.on) : undefined;
   const checkIn = CHECK_INS.find((id) => !record.checkIns.includes(id));
+  const checkOn = checkIn ? checkInOn(record.startedOn, checkIn) : null;
+  // A picture can stay up for weeks, so a school day or a check-in that is due is shown beside it.
+  if (record.down === "no" && !record.left) {
+    const then = late ?? (checkOn && checkOn <= today ? at("check-in", "after", checkOn) : undefined);
+    return { ...at("still-up", "remove"), ...(then && { then }) };
+  }
+  if (late) return late;
+
   const waits: PictureNext[] = [];
-  if (checkIn) waits.push(at("check-in", "after", checkInOn(record.startedOn, checkIn)));
+  if (checkIn) waits.push(at("check-in", "after", checkOn));
   // The words of each check-in ask again too. This keeps the question open after the last one.
   if (school === "later" && !record.schoolDone) {
     waits.push(at("school-later", "school", checkInOn(record.startedOn, record.checkIns.includes("week") ? "month" : "week")));

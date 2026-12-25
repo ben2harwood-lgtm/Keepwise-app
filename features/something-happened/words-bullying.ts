@@ -23,6 +23,9 @@ export const BULLYING = {
   noRetell: "Only ask your child to show you messages if they want to. They can tell you instead.",
   crime: "Some bullying is a crime, even when a child does it. If you're not sure, choose the first answer.",
   police: "If there are threats of violence, or someone is in danger now, call 999. Otherwise call the police on 101. You don't need to write it down first. Don't delete anything.",
+  /** The emergency page's own bullying card, word for word (lib/safety/picture-help.ts). Change them together. */
+  dontPay: "Is someone pushing your child for money, or for nude or sexual pictures? Don't pay or send anything.",
+  notCrime: "Upsetting messages with no threats? Report them in the app, and talk to your child about telling the school. If they keep coming, call the police on 101 for advice.",
   adult: "If an adult is doing this, it may be abuse. Don't speak to that person about it. Call the police on 101, or 999 if a child is in danger. You can also call your local children's social services. In Northern Ireland, that's the Gateway team.",
   nspcc: "Not sure what to do? Adults can call the NSPCC on 0808 800 5000, Monday to Friday, 10am to 4pm.",
   app: "Do these with your child, in this order.",
@@ -30,7 +33,7 @@ export const BULLYING = {
   /** The emergency page's own bullying line, word for word (child-picture draft v4, N10). Change them together. */
   who: "If other pupils are involved, talk to your child about telling the class teacher, form tutor or head of year. If any child may be unsafe, tell the school's safeguarding or child-protection lead or the police now, even if your child says no. If you can't speak to the school straight away, call the police on 101.",
   lead: "If you've told the police, ask for the safeguarding or child-protection lead today instead of the class teacher. Take what you've written down.",
-  staff: "If someone who works at the school is involved, don't go to that person. Tell the head teacher. If it's the head teacher, tell the chair of governors, the council or the police.",
+  staff: "If someone who works at the school is involved, don't speak to that person about it. If it may be abuse, or your child may be unsafe, call the police on 101 first, or 999 if a child is in danger. Otherwise tell the head teacher. If it's the head teacher, tell the chair of governors, the council or the police.",
   ask: "Ask what the school will do, who your child can go to during the day, and which day you'll look at it again together.",
   family: "Leave talking to the other child or their family to the school.",
   childSaysNo: "If they say no and nobody is at risk, ask what worries them, remind them about Childline and ask again soon.",
@@ -61,7 +64,7 @@ export const CRIME_WORDS = {
 } as const;
 export const CRIMES = [
   "Threats to hurt someone, or any violence",
-  "Messages that keep coming and are frightening or upsetting them",
+  "Frightening messages that keep coming",
   "Abuse because of their race, religion, disability, sexuality or being transgender",
   "Pressure to pay, to send pictures or to do something they don't want to",
 ] as const;
@@ -126,7 +129,7 @@ export const BULLYING_NEXT: Record<BullyingNextId, { title: string; text: string
   police: { title: "Tell the police", text: "Do this now. Don't wait for the school." },
   app: { title: "Stop it reaching them", text: "Report it in the app, then block." },
   "school-who": { title: "Is anyone from school involved?", text: "Your answer sets the next steps." },
-  school: { title: "Tell the school", text: "Ask which day you'll look at it again together." },
+  school: { title: "Talk to your child about telling the school", text: "If they say no and nobody is at risk, ask again soon. If any child may be unsafe, tell the school or the police now. Step 5 shows what to say." },
   "wait-school": { title: "Give the school until this day", text: "If anything new happens before then, write it down and tell the school straight away. If there are threats or violence, or you're worried about abuse, don't wait for the school. Go back to step 2." },
   "review-school": { title: "Go back to the school", text: "It's time to ask what's been done. Then say in step 5 whether it's stopped, or put in the next day you agree." },
   complain: { title: "Ask the school to look again", text: "It's still happening, so you can ask for another meeting or make a formal complaint. If there are threats or violence, or you're worried about abuse, go back to step 2." },
@@ -138,7 +141,7 @@ export const BULLYING_NEXT: Record<BullyingNextId, { title: string; text: string
   "review-home": { title: "Ask whether it's stopped", text: "Ask your child, then say what you find in step 5." },
   "still-going": { title: "Keep reporting it", text: "Step 5 shows what else you can do. If there are threats or violence, or you're worried about abuse, go back to step 2." },
   "check-in": { title: "Check in with your child", text: "See step 6 for what to say." },
-  finished: { title: "Nothing left to do", text: "Every step is marked complete by you. If it starts again or gets worse, come back and change your answer in step 5." },
+  finished: { title: "Nothing left to do", text: "Every step is marked complete by you. If it starts again, come back and change your answer in step 5. If it gets worse, or there are threats, violence or anything that worries you about abuse, go back to step 2 and check your answer there." },
 };
 
 export const BULLYING_CONTACT_WORDS: Record<BullyingContact, { save: string; saved: string }> = {

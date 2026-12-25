@@ -45,17 +45,21 @@ export function parsePhone(value: unknown): PhoneRecord | null {
 export const PHONE_STEPS = ["lock", "money", "accounts", "report", "after"] as const;
 export type PhoneStep = (typeof PHONE_STEPS)[number];
 export type PhoneNextId =
-  | "lock" | "network" | "open" | "card" | "bank" | "accounts" | "police" | "insured" | "insurer" | "check-in" | "finished";
+  | "lock" | "network" | "open" | "card" | "bank" | "accounts" | "sim" | "police" | "insured" | "insurer" | "check-in" | "finished";
 export type PhoneNext = Next<PhoneNextId, PhoneStep>;
 
 /** Someone may be able to get in, or it was stolen. Police advice is to call the bank after any theft, locked or not. */
 export const bankFirst = (record: PhoneRecord) => record.open === "yes" || record.kind === "stolen";
+/** It's back, but nobody has said whether someone else had it or could get in. */
+const backUnknown = (record: PhoneRecord) => record.found && !bankFirst(record) && (record.kind === null || record.open === null);
 /** A card that was with it needs the call too, even if nobody can get into the phone. */
 export const callsBank = (record: PhoneRecord) => bankFirst(record) || record.card === "yes";
 
 export function nextPhone(record: PhoneRecord, today: string): PhoneNext {
   const { contacts } = record;
   const at = (id: PhoneNextId, step: PhoneStep, on: string | null = null): PhoneNext => ({ id, step, on });
+  // Finishing here would skip the bank for someone whose phone was taken unlocked.
+  if (backUnknown(record)) return at("open", "money");
   // A phone that comes back may come back without the card.
   if (record.found && !bankFirst(record) && (!callsBank(record) || contacts.bank)) return at("finished", "after");
   // Locking is quick and also stops the phone being used to pay. If someone may be inside it, the bank comes before the network's queue.
@@ -64,14 +68,18 @@ export function nextPhone(record: PhoneRecord, today: string): PhoneNext {
   if ((record.kind === null || record.open === null) && !record.found) return at("open", "money");
   if (!bankFirst(record) && record.card === null && !contacts.bank) return at("card", "money");
   if (!contacts.network && !record.found) return at("network", "lock");
-  if (record.accounts.length < ACCOUNTS.length) return at("accounts", "accounts");
+  // The new SIM can take days to come, so it never holds up the police or the insurer.
+  const waitsForSim = !record.found && !record.accounts.includes("messages");
+  if (ACCOUNTS.some((id) => !record.accounts.includes(id) && !(waitsForSim && id === "messages"))) return at("accounts", "accounts");
   // It may have been used while it was gone, so a phone that comes back still needs the two steps above.
   if (record.found) return at("finished", "after");
   if (record.kind === "stolen" && !contacts.police) return at("police", "report");
   if (record.insured === null) return at("insured", "report");
   if (record.insured === "yes" && !contacts.insurer) return at("insurer", "report");
   const checkIn = LOOK_BACK.find((id) => !record.checkIns.includes(id));
-  return checkIn ? at("check-in", "after", today ? checkInOn(record.startedOn, checkIn) : null) : at("finished", "after");
+  const on = checkIn && today ? checkInOn(record.startedOn, checkIn) : null;
+  if (waitsForSim && !(on && on <= today)) return at("sim", "accounts");
+  return checkIn ? at("check-in", "after", on) : at("finished", "after");
 }
 
 export function phoneDone(record: PhoneRecord, step: PhoneStep): boolean {
@@ -82,7 +90,7 @@ export function phoneDone(record: PhoneRecord, step: PhoneStep): boolean {
     case "accounts": return record.accounts.length === ACCOUNTS.length;
     case "report": return (record.kind === "lost" || (record.kind === "stolen" && contacts.police !== undefined))
       && (record.insured === "no" || (record.insured === "yes" && contacts.insurer !== undefined));
-    case "after": return (record.found && (!callsBank(record) || (!bankFirst(record) && contacts.bank !== undefined) || (phoneDone(record, "money") && phoneDone(record, "accounts"))))
+    case "after": return (record.found && !backUnknown(record) && (!callsBank(record) || (!bankFirst(record) && contacts.bank !== undefined) || (phoneDone(record, "money") && phoneDone(record, "accounts"))))
       || LOOK_BACK.every((id) => record.checkIns.includes(id));
   }
 }
