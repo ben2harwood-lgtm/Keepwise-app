@@ -45664,6 +45664,334 @@
       "owner": "Content: members' guide corrections (PR 420)",
       "status": "pending-ben",
       "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-366-801",
+      "wording": "If a child is in immediate danger, call **999** now.",
+      "sources": [
+        "content/platforms/twitch.mdx"
+      ],
+      "surfaces": [
+        "/library/platforms/twitch"
+      ],
+      "kind": "boundary",
+      "evidence": "Practice check A19 answer 6 (fresh Opus reviewer, 25 Dec 2026, astra-batches/practice-25-dec/A19.md): put 999 first. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 25 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes from the 25 Dec practice check (guides thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-802",
+      "wording": "If your child has been contacted, threatened or pressured, stay calm and use the official routes — see [our emergency page](/emergency).",
+      "sources": [
+        "content/platforms/twitch.mdx"
+      ],
+      "surfaces": [
+        "/library/platforms/twitch"
+      ],
+      "kind": "boundary",
+      "evidence": "Practice check A19 answer 6 (fresh Opus reviewer, 25 Dec 2026, astra-batches/practice-25-dec/A19.md): put 999 first. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 25 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes from the 25 Dec practice check (guides thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-803",
+      "wording": "Is a child in immediate danger? Call **999**.",
+      "sources": [
+        "content/platforms/ai-chatbots.mdx"
+      ],
+      "surfaces": [
+        "/library/platforms/ai-chatbots"
+      ],
+      "kind": "boundary",
+      "evidence": "Practice check A19 answer 3 (25 Dec 2026): CEOP takes online sexual abuse and grooming only (https://www.ceop.police.uk/ceop-reporting/); police on 101 first, as on /emergency. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 25 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes from the 25 Dec practice check (guides thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-804",
+      "wording": "Is someone sexually abusing or grooming a child online? Call the police on **101**.",
+      "sources": [
+        "content/platforms/ai-chatbots.mdx"
+      ],
+      "surfaces": [
+        "/library/platforms/ai-chatbots"
+      ],
+      "kind": "boundary",
+      "evidence": "Practice check A19 answer 3 (25 Dec 2026): CEOP takes online sexual abuse and grooming only (https://www.ceop.police.uk/ceop-reporting/); police on 101 first, as on /emergency. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 25 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes from the 25 Dec practice check (guides thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-805",
+      "wording": "You can also report it to [CEOP](https://www.ceop.police.uk/ceop-reporting/).",
+      "sources": [
+        "content/platforms/ai-chatbots.mdx",
+        "content/platforms/reddit.mdx"
+      ],
+      "surfaces": [
+        "/library/platforms/ai-chatbots",
+        "/library/platforms/reddit"
+      ],
+      "kind": "boundary",
+      "evidence": "Practice check A19 answer 3 (25 Dec 2026): CEOP takes online sexual abuse and grooming only (https://www.ceop.police.uk/ceop-reporting/); police on 101 first, as on /emergency. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 25 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes from the 25 Dec practice check (guides thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-806",
+      "wording": "If an app or chatbot showed your child sexual content, report it in the app.",
+      "sources": [
+        "content/platforms/ai-chatbots.mdx"
+      ],
+      "surfaces": [
+        "/library/platforms/ai-chatbots"
+      ],
+      "kind": "boundary",
+      "evidence": "Practice check A19 answer 3 (25 Dec 2026): CEOP takes online sexual abuse and grooming only (https://www.ceop.police.uk/ceop-reporting/); police on 101 first, as on /emergency. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 25 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes from the 25 Dec practice check (guides thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-807",
+      "wording": "If a nude or sexual image of an under-18 is online, they can use [Report Remove](https://www.childline.org.uk).",
+      "sources": [
+        "content/platforms/ai-chatbots.mdx"
+      ],
+      "surfaces": [
+        "/library/platforms/ai-chatbots"
+      ],
+      "kind": "boundary",
+      "evidence": "Practice check A19 answer 3 (25 Dec 2026): CEOP takes online sexual abuse and grooming only (https://www.ceop.police.uk/ceop-reporting/); police on 101 first, as on /emergency. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 25 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes from the 25 Dec practice check (guides thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-808",
+      "wording": "Worried someone is grooming a child or contacting them sexually online?",
+      "sources": [
+        "content/platforms/reddit.mdx"
+      ],
+      "surfaces": [
+        "/library/platforms/reddit"
+      ],
+      "kind": "boundary",
+      "evidence": "Practice check A19 answers 3 and 4 (25 Dec 2026): CEOP scope (https://www.ceop.police.uk/ceop-reporting/); Report Remove is for images already online, Take It Down for images that may be shared (https://takeitdown.ncmec.org/faq/, https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 25 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes from the 25 Dec practice check (guides thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-809",
+      "wording": "Call the police on **101**, or **999** if a child is in immediate danger.",
+      "sources": [
+        "content/platforms/reddit.mdx"
+      ],
+      "surfaces": [
+        "/library/platforms/reddit"
+      ],
+      "kind": "boundary",
+      "evidence": "Practice check A19 answers 3 and 4 (25 Dec 2026): CEOP scope (https://www.ceop.police.uk/ceop-reporting/); Report Remove is for images already online, Take It Down for images that may be shared (https://takeitdown.ncmec.org/faq/, https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 25 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes from the 25 Dec practice check (guides thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-810",
+      "wording": "If a nude or sexual image of an under-18 is already online, they can use [Report Remove](https://www.childline.org.uk) (Childline and the IWF).",
+      "sources": [
+        "content/platforms/reddit.mdx",
+        "content/platforms/pinterest-bereal.mdx"
+      ],
+      "surfaces": [
+        "/library/platforms/reddit",
+        "/library/platforms/pinterest-bereal"
+      ],
+      "kind": "boundary",
+      "evidence": "Practice check A19 answers 3 and 4 (25 Dec 2026): CEOP scope (https://www.ceop.police.uk/ceop-reporting/); Report Remove is for images already online, Take It Down for images that may be shared (https://takeitdown.ncmec.org/faq/, https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 25 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes from the 25 Dec practice check (guides thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-811",
+      "wording": "If they're worried it will be shared, [Take It Down](https://takeitdown.ncmec.org/) can help stop it spreading on platforms that take part.",
+      "sources": [
+        "content/platforms/reddit.mdx",
+        "content/platforms/pinterest-bereal.mdx"
+      ],
+      "surfaces": [
+        "/library/platforms/reddit",
+        "/library/platforms/pinterest-bereal"
+      ],
+      "kind": "boundary",
+      "evidence": "Practice check A19 answers 3 and 4 (25 Dec 2026): CEOP scope (https://www.ceop.police.uk/ceop-reporting/); Report Remove is for images already online, Take It Down for images that may be shared (https://takeitdown.ncmec.org/faq/, https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 25 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes from the 25 Dec practice check (guides thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-812",
+      "wording": "If someone is threatening to share it, call the police on **101** now, or **999** if anyone is in danger.",
+      "sources": [
+        "content/platforms/reddit.mdx",
+        "content/platforms/pinterest-bereal.mdx"
+      ],
+      "surfaces": [
+        "/library/platforms/reddit",
+        "/library/platforms/pinterest-bereal"
+      ],
+      "kind": "boundary",
+      "evidence": "Practice check A19 answers 3 and 4 (25 Dec 2026): CEOP scope (https://www.ceop.police.uk/ceop-reporting/); Report Remove is for images already online, Take It Down for images that may be shared (https://takeitdown.ncmec.org/faq/, https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 25 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes from the 25 Dec practice check (guides thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-813",
+      "wording": "If your child sees something upsetting on a school device, tell the school's safeguarding or child-protection lead.",
+      "sources": [
+        "content/platforms/school-devices.mdx"
+      ],
+      "surfaces": [
+        "/library/platforms/school-devices"
+      ],
+      "kind": "boundary",
+      "evidence": "Practice check A18 F11 (25 Dec 2026): report threats, grooming or sexual contact to the police without waiting for school, as the signed /emergency lines say. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 25 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes from the 25 Dec practice check (guides thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-814",
+      "wording": "If anyone has threatened, groomed or sexually contacted your child, call the police on **101** first, or **999** if a child is in danger.",
+      "sources": [
+        "content/platforms/school-devices.mdx"
+      ],
+      "surfaces": [
+        "/library/platforms/school-devices"
+      ],
+      "kind": "boundary",
+      "evidence": "Practice check A18 F11 (25 Dec 2026): report threats, grooming or sexual contact to the police without waiting for school, as the signed /emergency lines say. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 25 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes from the 25 Dec practice check (guides thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-815",
+      "wording": "Don't wait for the school.",
+      "sources": [
+        "content/platforms/school-devices.mdx"
+      ],
+      "surfaces": [
+        "/library/platforms/school-devices"
+      ],
+      "kind": "boundary",
+      "evidence": "Practice check A18 F11 (25 Dec 2026): report threats, grooming or sexual contact to the police without waiting for school, as the signed /emergency lines say. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 25 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes from the 25 Dec practice check (guides thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-816",
+      "wording": "If you can't find your child, call the police.",
+      "sources": [
+        "content/guides/smartwatches.mdx"
+      ],
+      "surfaces": [
+        "/guides/smartwatches"
+      ],
+      "kind": "boundary",
+      "evidence": "Practice check A18 F7 (25 Dec 2026): Met Police on missing people, call 999 if the person is a young child, vulnerable or in immediate danger, otherwise 101; no need to wait 24 hours (https://www.met.police.uk/advice/advice-and-information/missing-person/missing-persons/what-to-do-when-someone-goes-missing/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 25 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes from the 25 Dec practice check (guides thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-817",
+      "wording": "Call **999** if they're young, vulnerable or may be in danger, or **101** if not.",
+      "sources": [
+        "content/guides/smartwatches.mdx"
+      ],
+      "surfaces": [
+        "/guides/smartwatches"
+      ],
+      "kind": "boundary",
+      "evidence": "Practice check A18 F7 (25 Dec 2026): Met Police on missing people, call 999 if the person is a young child, vulnerable or in immediate danger, otherwise 101; no need to wait 24 hours (https://www.met.police.uk/advice/advice-and-information/missing-person/missing-persons/what-to-do-when-someone-goes-missing/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 25 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes from the 25 Dec practice check (guides thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-818",
+      "wording": "You don't have to wait 24 hours.",
+      "sources": [
+        "content/guides/smartwatches.mdx"
+      ],
+      "surfaces": [
+        "/guides/smartwatches"
+      ],
+      "kind": "boundary",
+      "evidence": "Practice check A18 F7 (25 Dec 2026): Met Police on missing people, call 999 if the person is a young child, vulnerable or in immediate danger, otherwise 101; no need to wait 24 hours (https://www.met.police.uk/advice/advice-and-information/missing-person/missing-persons/what-to-do-when-someone-goes-missing/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 25 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes from the 25 Dec practice check (guides thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-819",
+      "wording": "If someone you don't know has contacted your child, go to the [emergency signpost](/emergency).",
+      "sources": [
+        "content/guides/smartwatches.mdx"
+      ],
+      "surfaces": [
+        "/guides/smartwatches"
+      ],
+      "kind": "boundary",
+      "evidence": "Practice check A18 F7 (25 Dec 2026): Met Police on missing people, call 999 if the person is a young child, vulnerable or in immediate danger, otherwise 101; no need to wait 24 hours (https://www.met.police.uk/advice/advice-and-information/missing-person/missing-persons/what-to-do-when-someone-goes-missing/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 25 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes from the 25 Dec practice check (guides thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-820",
+      "wording": "If it was stolen, or someone could get into it, call your bank on the number on your card or statement and ask it to freeze the cards on the phone.",
+      "sources": [
+        "content/guides/hacked-account-or-lost-phone.mdx"
+      ],
+      "surfaces": [
+        "/guides/hacked-account-or-lost-phone"
+      ],
+      "kind": "boundary",
+      "evidence": "Practice check A18 F9 (25 Dec 2026): the Met says to contact banks so they can cancel or freeze accounts linked to a stolen phone (https://www.met.police.uk/cp/crime-prevention/personal-safety-how-to-stay-safe/mobile-phone-advice/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 25 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes from the 25 Dec practice check (guides thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
     }
   ]
 }
