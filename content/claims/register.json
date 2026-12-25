@@ -29368,6 +29368,92 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
+      "id": "CLM-3992",
+      "wording": "Saved on",
+      "sources": [
+        "components/MemberHousehold.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/MemberHousehold.tsx (restoreDateLines): in the restore preview, \"Saved on\" then the day the copy was downloaded, as \"5 December 2026.\" Downloads carry that day as savedOn (lib/member/browser.ts datedFile); files made before 25 Dec have none and show no line. Practice check B03 F4 (25 Dec): an old copy could replace a newer plan unnoticed. Shown only when the restore-date group is open; closed, the preview reads as before. tests/household/restore-date.test.ts.",
+      "scope": "Member household page. Adult-held; local record only.",
+      "owner": "KW-352/restore-date",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "lines": [
+        "Saved on <date>."
+      ],
+      "fixedParts": [
+        "Saved on"
+      ]
+    },
+    {
+      "id": "CLM-3993",
+      "wording": "This copy is older than changes saved in this browser. If you’re not sure which to keep, download your saved plan first.",
+      "sources": [
+        "components/MemberHousehold.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/MemberHousehold.tsx (restoreDateLines): in the restore preview, when this browser holds something done after the copy was saved (lib/member/copy-date.ts copyIsOlder: lessons, dated steps, check-ins, record entries, done marks, academy and programme steps, never a day still to come, and never after today; a copy without a saved date is judged by the newest thing it records as done). \"Download your saved plan\" is the folded page's own button label (CLM-3934 to 3942). Practice check B03 F4 (25 Dec). Shown only when the restore-date group is open; closed, nothing shows, and an older copy still goes through the preview's Replace saved choices press. tests/household/restore-date.test.ts.",
+      "scope": "Member household page. Adult-held; local record only.",
+      "owner": "KW-352/restore-date",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-3994",
+      "wording": "If someone is threatening violence, call 999 now.",
+      "sources": [
+        "app/library/tools/family-worries/journeys.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "app/library/tools/family-worries/journeys.ts (VIOLENCE_999): worry 20, \"I passed on a bullying post\", before \"Harassment, threats or hate: UK police 101.\" Practice check A18 F8 (25 Dec): threats went to 101 here and to 999 on the bullying card and path. The same sentence is in the approved offline emergency page row CLM-8503. Shown only when the worries-999 group is open; closed, the page reads as before. tests/family-worries-practice-25-dec.test.ts.",
+      "scope": "Members' What is worrying your family? page, UK. Emergency wording: Ben signs it after Astra.",
+      "owner": "KW-352/worries-999",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-3995",
+      "wording": "If it was stolen, or someone could get into it, call your bank on the number on your card or statement and ask it to freeze the cards on the phone.",
+      "sources": [
+        "app/library/tools/family-worries/journeys.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "app/library/tools/family-worries/journeys.ts (FREEZE_CARDS): worry 17, \"Lost phone or tablet\", after the locate and lock guidance. Practice check A18 F9 (25 Dec): the Met says to contact any banks so they can cancel or freeze accounts linked to the phone: https://www.met.police.uk/cp/crime-prevention/personal-safety-how-to-stay-safe/mobile-phone-advice/ . Shown only when the worries-bank group is open; closed, the page reads as before. tests/family-worries-practice-25-dec.test.ts.",
+      "scope": "Members' What is worrying your family? page, UK. Money safety after a lost or stolen phone.",
+      "owner": "KW-352/worries-bank",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-3996",
+      "wording": "If your child is under 13, you can fill in the form for them, or use platform reporting and Childline (under-19s)",
+      "sources": [
+        "app/library/tools/family-worries/journeys.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "app/library/tools/family-worries/journeys.ts (UNDER_13): worry 20, \"I passed on a bullying post\", in place of \"If under 13, use platform reporting and Childline (under-19s)\", which implied a parent can't use Report Harmful Content for a child under 13. Report Harmful Content's own page: it can't take information from children under 13, who should \"ask your parent or guardian to complete the following form on your behalf\"; UK residents only: https://reportharmfulcontent.com/advice/what-to-remember-when-reporting-to-us/ (read 25 Dec). Practice check A19 F2. Shown only when the worries-rhc group is open; closed, the page reads as before. tests/family-worries-practice-25-dec.test.ts.",
+      "scope": "Members' What is worrying your family? page, UK. Child-safety wording: Ben signs it after Astra.",
+      "owner": "KW-352/worries-rhc",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
       "id": "CLM-3896",
       "wording": "Carry on where you left off",
       "sources": [

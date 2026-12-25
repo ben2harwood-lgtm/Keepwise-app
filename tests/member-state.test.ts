@@ -91,11 +91,12 @@ describe("actual existing storage contracts", () => {
     const replacement = filled();
     replacement.choices!.childPhone = "iphone";
     restoreBackup(replacement, schema);
-    expect(readAnswers()).toEqual(replacement.choices);
-    expect(answersKept()).toBe(false);
-    expect(store.has(STORAGE_KEY)).toBe(false);
+    // A08 F3 (25 Dec): the answers this device was keeping, and their Keep tick, stay; the file's answers don't replace them.
+    expect(readAnswers()).toEqual(filled().choices);
+    expect(answersKept()).toBe(true);
+    expect(store.has(STORAGE_KEY)).toBe(true);
     vi.resetModules();
-    expect((await import("../lib/first-phone/browser")).readAnswers()).toBeNull();
+    expect((await import("../lib/first-phone/browser")).readAnswers()).toEqual(filled().choices);
   });
   it("writes only progress and member data on restore, and the third key only on opt-in", () => {
     restoreBackup(filled(), schema);
@@ -119,7 +120,7 @@ describe("actual existing storage contracts", () => {
     const before = new Map(store);
     const originalSet = storage.setItem.getMockImplementation()!;
     storage.setItem.mockImplementationOnce(originalSet).mockImplementationOnce(() => { throw new Error("quota"); });
-    expect(() => restoreBackup(emptyBackup(), schema)).toThrow("quota");
+    expect(() => restoreBackup(emptyBackup(), schema, { clear: true })).toThrow("quota");
     expect(store).toEqual(before);
     expect(answersKept()).toBe(true);
   });

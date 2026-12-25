@@ -261,7 +261,8 @@ describe("household clear controls", () => {
     const blob = url.mock.calls[0][0];
     if (!(blob instanceof Blob)) throw new Error("Expected a JSON download");
     const file = new File([blob], "household-choices.json");
-    expect(JSON.parse(await file.text())).toEqual(before);
+    // B03 F4 (25 Dec): a download also carries the day it was saved.
+    expect(JSON.parse(await file.text())).toEqual({ ...before, savedOn: expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/) });
     expect(bytes.get(COURSE_PROGRESS_KEY)).toBe(courseProgress);
     await screen().click("Confirm clear everything");
     expect(bytes.has(COURSE_PROGRESS_KEY)).toBe(false);

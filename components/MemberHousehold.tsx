@@ -14,6 +14,9 @@ import { checkMember, verifyAccount } from "../lib/household/browser-privacy";
 import { MAX_DOWNLOAD_BYTES, openBackup } from "../lib/household/backup";
 import { emptyBackup, parseBackupFile, type MemberBackup } from "../lib/member/state";
 import { fileDone } from "../lib/files/output";
+import { copyIsOlder } from "../lib/member/copy-date";
+import { formatDay } from "../lib/first-phone/assemble";
+import { keptOnDevice } from "../lib/first-phone/browser";
 import { MEMBER_CHANGE_EVENT, downloadBackup, readBackup, restoreBackup, updateMember } from "../lib/member/browser";
 import { recordBackup } from "../lib/household/storage-keep";
 import { deleteRecords } from "../features/something-happened/browser";
@@ -61,11 +64,31 @@ export function alsoIncludes(slices: readonly string[]): string {
  * The restore preview's first-phone line. A household file holds no Keep tick (lib/first-phone/choices.ts), so restored
  * answers last only in this tab; CLM-3988 says so once its group (restore-answers) is open. Closed: as before.
  */
-export function restoredAnswersLine(included: boolean): string {
+export function restoredAnswersLine(included: boolean, keptHere = false): string | null {
   if (!included) return "No first-phone answers in this download.";
+  // This device keeps answers, so a restore leaves them as stored (lib/member/browser.ts): no claim the file's are included.
+  if (keptHere) return null;
   return approved("restore-answers")
     ? "First-phone answers included. Restored answers disappear when you reload or close this tab unless you tick “Keep my answers on this device” on your plan."
     : "First-phone answers included.";
+}
+/**
+ * B03 F4 (25 Dec): a copy older than changes saved here is never restored straight from the file picker; it always goes
+ * through the preview and its "Replace saved choices" press. No new words: this is the existing confirm step.
+ */
+export function needsPreview(schema: MemberSchema, incoming: MemberBackup, current: MemberBackup): boolean {
+  return !!schema.sliceReaders || copyIsOlder(incoming, current);
+}
+
+/**
+ * The restore preview's date lines (CLM-3992, CLM-3993, group restore-date, pending): the day the copy was saved, and
+ * a note when it is older than changes saved in this browser. Closed: no lines, as before.
+ */
+export function restoreDateLines(incoming: MemberBackup, current: MemberBackup): string[] {
+  if (!approved("restore-date")) return [];
+  const lines = incoming.savedOn ? [`Saved on ${formatDay(incoming.savedOn)}.`] : [];
+  if (copyIsOlder(incoming, current)) lines.push("This copy is older than changes saved in this browser. If you’re not sure which to keep, download your saved plan first.");
+  return lines;
 }
 export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
   schema: MemberSchema; facts: FactSet;
@@ -162,7 +185,7 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
           return { ...member, slices };
         });
       } else {
-        restoreBackup(emptyBackup(schema), schema);
+        restoreBackup(emptyBackup(schema), schema, { clear: true });
         // Cleared on purpose: no note later saying the plan has gone.
         void forgetKept?.().catch(() => undefined);
       }
@@ -265,7 +288,7 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
             const parsed = checkMember() ? await openBackup(text, schema) : parseBackupFile(text, schema);
             if (sequence !== selection.current) return;
             if (!parsed) { setMessage("Choose a household download made with this account. Older files without an account link cannot be restored here."); return; }
-            if (schema.sliceReaders) {
+            if (needsPreview(schema, parsed, backup)) {
               setPendingBackup(parsed);
               setEmptyAtPreview(savedNothing(schema));
               setOverwriteAsked(false);
@@ -276,7 +299,8 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
       </label>
       {pendingBackup && <div>
         <h3>Preview household download</h3>
-        <p>{restoredAnswersLine(!!pendingBackup.choices)}</p>
+        {(() => { const line = restoredAnswersLine(!!pendingBackup.choices, keptOnDevice()); return line && <p>{line}</p>; })()}
+        {restoreDateLines(pendingBackup, backup).map((line) => <p key={line}>{line}</p>)}
         <p>{Object.keys(pendingBackup.member.lessons).length} lesson records, {Object.keys(pendingBackup.member.tools).length} saved sheets and {stepCount(pendingBackup.progress)} step records.</p>
         <p>{pendingSlices.length > 0 ? `This download includes choices for ${pendingSlices.map((slug) => slug.replace(/-/g, " ")).join(", ")}.` : "No choices from additional tools."}</p>
         <p>Restoring replaces this browser’s household choices and progress.</p>

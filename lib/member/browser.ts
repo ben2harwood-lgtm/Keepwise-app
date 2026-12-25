@@ -3,9 +3,9 @@ import { useEffect, useState } from "react";
 import { SLICE, portableMap, readHouseholdMap } from "../household/state";
 import { checkMember, currentAccount } from "../household/browser-privacy";
 import { belongsToAccount, sealBackup } from "../household/backup";
-import { readAnswers, restoreTemporaryAnswers } from "../first-phone/browser";
+import { keptOnDevice, readAnswers, restoreTemporaryAnswers } from "../first-phone/browser";
 import { STORAGE_KEY } from "../first-phone/choices";
-import { PROGRESS_KEY } from "../first-phone/progress";
+import { PROGRESS_KEY, todayLocal } from "../first-phone/progress";
 import type { MemberSchema } from "./types";
 import { MEMBER_CHANGE_EVENT } from "./change-event";
 import { saveFile as saveOutput, type SaveOutcome } from "../files/output";
@@ -79,19 +79,25 @@ function replaceEntries(entries: readonly StorageEntry[]): void {
     throw error;
   }
 }
-/** Validate the entire replacement before writing. Legacy restores leave opted-in slices alone. */
-export function restoreBackup(backup: MemberBackup, schema: MemberSchema): void {
+/**
+ * Validate the entire replacement before writing. Legacy restores leave opted-in slices alone. A restore never deletes
+ * or replaces first-phone answers this device is keeping (practice check A08 F3, and its review): while a readable kept
+ * record exists, it and its dated steps stay exactly as stored, and the Keep box stays ticked, whatever the file holds.
+ * The file's answers and steps are restored only where nothing is kept (for this tab, as the file holds no Keep tick).
+ * Only `clear` (Clear everything) removes the kept record. An unreadable record is cleared, as before.
+ */
+export function restoreBackup(backup: MemberBackup, schema: MemberSchema, { clear = false } = {}): void {
   const parsed = parseBackup(backup, schema);
   if (!parsed) throw new Error("Invalid backup");
   if (checkMember() && !belongsToAccount(backup) && JSON.stringify(parsed) !== JSON.stringify(emptyBackup(schema))) {
     throw new Error("Invalid backup account");
   }
+  const keep = !clear && keptOnDevice();
   replaceEntries([
     ...memberEntries(parsed.member),
-    [STORAGE_KEY, null],
-    [PROGRESS_KEY, JSON.stringify(parsed.progress)],
+    ...(keep ? [] : [[STORAGE_KEY, null] as const, [PROGRESS_KEY, JSON.stringify(parsed.progress)] as const]),
   ]);
-  restoreTemporaryAnswers(parsed.choices);
+  restoreTemporaryAnswers(keep ? null : parsed.choices, { keepStored: keep });
   announce();
 }
 export function updateMember(schema: MemberSchema, change: (current: MemberState) => MemberState): MemberState {
@@ -105,14 +111,21 @@ export function updateMember(schema: MemberSchema, change: (current: MemberState
   announce();
   return next;
 }
+/** The copy as downloaded: with the day it was saved, unless that would make it too large to restore (B03 F4). */
+export function datedFile(backup: MemberBackup, schema: MemberSchema, today: string, parse = parseBackup): MemberBackup {
+  const { savedOn: _old, ...plain } = backup;
+  const dated = { ...plain, savedOn: today } as MemberBackup;
+  return parse(dated, schema) ? dated : plain as MemberBackup;
+}
 export function downloadBackup(backup: MemberBackup, schema: MemberSchema): Promise<SaveOutcome> {
   const parsed = parseBackup(backup, schema);
   if (!parsed) throw new Error("Invalid backup");
   const account = checkMember();
   if (JSON.stringify(readBackup(schema)) !== JSON.stringify(parsed)) throw new Error("Saved choices changed");
+  const file = datedFile(parsed, schema, todayLocal());
   // Existing standalone tools use the plain file contract. A signed-in page always seals its download.
-  if (!account) return saveBackupFile(JSON.stringify(parsed, null, 2));
-  return sealBackup(parsed).then((file) => {
+  if (!account) return saveBackupFile(JSON.stringify(file, null, 2));
+  return sealBackup(file).then((file) => {
     if (currentAccount() !== account) throw new Error("Account changed");
     return saveBackupFile(file);
   });
