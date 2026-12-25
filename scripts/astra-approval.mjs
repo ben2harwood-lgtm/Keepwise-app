@@ -49,8 +49,8 @@ const ASTRA_FIRST = "2026-12-23";
 
 /** To change what Ben reads, change this list. It errs towards Ben. It can't judge meaning, so people must too. */
 export const BEN_READS = [
-  { why: "emergency wording", words: /\b(?:999|112|101|111|159|116 ?123|0800|0808|nine nine nine|emergenc\w*|ambulance|police|childline|samaritans|shout|nspcc|ceop|stop it now|report remove|report fraud|helplines?|crisis|in danger|immediate (?:danger|harm)|happening now|first hour|not breathing|difficulty breathing|(?:struggling|trouble) (?:to )?breath\w*|unconscious|poison\w*|a ?& ?e|(?:go|get|take \w+) (?:straight |back )?to (?:the |a )?hospital|silent solution|(?:5|five) twice|(?:press|dial|tap)\b[^.\n]{0,20}\b55|missing (?:child(?:ren)?|person|teen\w*)|(?:child|son|daughter|teen\w*)\b[^.\n]{0,20}\bmissing|report\w*\b[^.\n]{0,40}\bmissing)\b/i },
-  { why: "child-safety wording", words: /\b(?:abus\w*|groom\w*|sextort\w*|blackmail\w*|nudes?|naked|sexual\w*|sext\w*|intimate|porn\w*|nudif\w*|suicid\w*|self\W*harm\w*|hurt(?:ing)? (?:yourself|themselves|himself|herself)|harm (?:young people|children|a child|your child)|end (?:your|their|my) life|undress\w*|indecent\w*|(?:not|isn.?t) (?:your|their|the child.?s) fault|(?:not|won.?t be) in trouble|done nothing wrong|meet(?:ing)? (?:them|up)|(?:private|sexy|fake) (?:pictures?|photos?|videos?|images?)|more (?:pictures?|photos?|images?)|adult you trust|trusted adult|overdos\w*|kill\w*|violen\w*|threat\w*|exploit\w*|radicali\w*|safeguard\w*|(?:cyber)?bull(?:y|ies|ied|ying)|predator\w*|traffick\w*|weapons?|eating disorder\w*|strangers?|unsafe|harass\w*|coerc\w*|private from|secret (?:chats?|friend\w*|messages?|conversations?)|(?:keep|kept|keeping)\b[^.\n]{0,60}\b(?:secret|between (?:us|you)))\b/i,
+  { why: "emergency wording", words: /\b(?:999|112|101|111|159|116 ?123|0800|0808|nine nine nine|emergenc\w*|ambulance|police|childline|samaritans|shout|nspcc|ceop|stop it now|report remove|report fraud|report harmful content|helplines?|crisis|in danger|immediate (?:danger|harm)|happening now|first hour|not breathing|difficulty breathing|(?:struggling|trouble) (?:to )?breath\w*|unconscious|poison\w*|a ?& ?e|(?:go|get|take \w+) (?:straight |back )?to (?:the |a )?hospital|silent solution|(?:5|five) twice|(?:press|dial|tap)\b[^.\n]{0,20}\b55|missing (?:child(?:ren)?|person|teen\w*)|(?:child|son|daughter|teen\w*)\b[^.\n]{0,20}\bmissing|report\w*\b[^.\n]{0,40}\bmissing)\b/i },
+  { why: "child-safety wording", words: /\b(?:abus\w*|groom\w*|sextort\w*|blackmail\w*|nudes?|naked|sexual\w*|sext\w*|intimate|porn\w*|nudif\w*|suicid\w*|self\W*harm\w*|hurt(?:ing)? (?:yourself|themselves|himself|herself)|harm (?:young people|children|a child|your child)|end (?:your|their|my) life|undress\w*|indecent\w*|(?:not|isn.?t) (?:your|their|the child.?s) fault|(?:not|won.?t be) in trouble|done nothing wrong|meet(?:ing)? (?:them|up)|(?:private|sexy|fake) (?:pictures?|photos?|videos?|images?)|more (?:pictures?|photos?|images?)|adult you trust|trusted adult|overdos\w*|kill\w*|violen\w*|threat\w*|exploit\w*|radicali\w*|safeguard\w*|(?:cyber)?bull(?:y|ies|ied|ying)|predator\w*|traffick\w*|weapons?|eating disorder\w*|strangers?|(?:partner|ex)\b[^.\n]{0,30}\blive with|(?:afraid|scared|frightened) of (?:them|him|her|someone|a person|your|their)|unsafe|harass\w*|coerc\w*|private from|secret (?:chats?|friend\w*|messages?|conversations?)|(?:keep|kept|keeping)\b[^.\n]{0,60}\b(?:secret|between (?:us|you)))\b/i,
     // Guides and scripts on these subjects, whatever words a line uses.
     places: /(?:^|\/)(?:ai-)?(?:nudify|deepfake|sextortion|sexting|grooming|self-harm|cyberbullying|disclosure|pornography|radicalisation|doxxing)[\w-]*(?:\.\w+|\/|$|[?#])/i },
   { why: "wording about Ben", words: /\b(?:ben|founder|director)\b/i, places: /(?:^|\/)(?:about|trust\/people)\b/i },
@@ -85,6 +85,10 @@ function within(line, text, same = (value) => value) {
   const [all, part] = [sentences(line).map(same), sentences(text).map(same)];
   return same(line) === same(text) || all.some((_, i) => part.every((one, j) => one && one === all[i + j]));
 }
+/** The parts of a line between values put in when the page is shown ("…"), as letters only. Short parts match too much. */
+const parts = (text) => text.split(/\u2026|\.{3}/).map(letters).filter((part) => part.length >= 12);
+/** For failures only: whether one holds any part of the other. Blocking too much is safe, but a failure that misses its claim isn't. */
+const overlaps = (one, line) => parts(one).some((part) => letters(line).includes(part)) || parts(line).some((part) => letters(one).includes(part));
 /** With only line breaks and spacing evened out. For a pass, nothing else may differ between what was sent and what a page shows. */
 const spaced = (text) => String(text).replace(/\s+/g, " ").trim();
 const sameList = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -98,11 +102,14 @@ function run(text) {
 }
 
 /** The other parts of an answer, which end a list. */
-const NEXT_PART = /^(?:JOB|VERSION|MODEL|VERDICT|FINDINGS|ANSWERS|LINE RECORD|MISSING|LATER|SOURCES|DISAGREEMENTS|END OF)\b[^:\d]{0,40}(?::|$)/i;
+const NEXT_PART = /^(JOB|VERSION|MODEL|VERDICT|FINDINGS|ANSWERS|LINE RECORD|MISSING|LATER|SOURCES|DISAGREEMENTS|END OF)\b[^:\d]{0,40}(?::|$)/i;
+/** Parts that can name a line without finding fault with it, such as an answer about a line that is fine, or an idea for later. */
+const NO_FAULT = /^(?:JOB|VERSION|MODEL|VERDICT|ANSWERS|LINE RECORD|LATER|SOURCES|END OF)$/i;
 /**
  * Line numbers under each verdict in one job of Astra's answer, or null when it has no lists. A list ends at an empty line.
  * PASSED may hold only numbers. The other two may add remarks in brackets, and a line number in a remark counts too. What can't be read for certain is
- * a problem, because a failure lost here would look like a pass.
+ * a problem, because a failure lost here would look like a pass. A line named under FINDINGS or MISSING hasn't passed,
+ * whatever the PASSED list says. ANSWERS and LATER aren't read: whoever compares the answer must check that they agree with the lists.
  */
 function verdicts(answer) {
   const lists = {};
@@ -110,6 +117,7 @@ function verdicts(answer) {
   const anyRun = () => new RegExp(`\\b${ID}(?:\\s*(?:-|\u2013|to)\\s*(?:${ID}|\\d+))?(?![\\w-])`, "g");
   let label = null;
   let ended = false;
+  let part = "";
   for (const raw of answer.split(/\r?\n/)) {
     const line = raw.replace(/[*_`]/g, "").replace(/^[\s>|#-]+/, "").trim();
     const [, start, rest] = /^(PASSED|FAILED|NOT CHECKED)(?:\s*\(\d+\))?\s*(?::\s*(.*))?$/.exec(line) ?? [];
@@ -118,10 +126,13 @@ function verdicts(answer) {
       ended = false;
       if (label in lists) found.unclear.push(`a second ${start} list`);
       lists[label] = rest ?? "";
-    } else if (NEXT_PART.test(line)) label = null;
+    } else if (NEXT_PART.test(line)) [label, part] = [null, NEXT_PART.exec(line)[1]];
     else if (label && !line) ended = Boolean(lists[label]);
     else if (label && !ended && !/^\s*#/.test(raw)) lists[label] += ` ${line.replace(/^\d+[.)]\s+/, "")}`;
     else if ((label || /^(?:PASSED|FAILED|NOT CHECKED)\b/.test(line)) && anyRun().test(line)) found.unclear.push(line);
+    if (!label && !NO_FAULT.test(part)) {
+      for (const one of line.replace(/\bJ\d+[-\u2010-\u2015]\d+\b/g, " ").match(anyRun()) ?? []) for (const item of run(one) ?? []) found.remarked.push(["not checked", item]);
+    }
   }
   if (!Object.keys(lists).length) return null;
   for (const name of ["passed", "failed", "not checked"]) {
@@ -261,13 +272,14 @@ export function astraProblems(claim, { root, today, files: cache = new Map() }) 
 
   const texts = claimText(claim).map(shown);
   const same = (one, line) => within(shown(line), one, letters) || within(one, shown(line), letters);
+  const failedBy = (one, line) => same(one, line) || overlaps(one, shown(line));
   const overrules = Array.isArray(claim.benOverrules) ? claim.benOverrules : [];
   if (claim.benOverrules !== undefined && (byAstra || !overrules.length || !overrules.every((file) => all.has(file) && claim.approvedOn >= String(all.get(file).record?.answeredAt).slice(0, 10)))) {
     problems.push(`only a claim Ben approved can list benOverrules, and each must be an earlier file in ${DIR}/`);
   }
   // Ben can overrule a failure on a line that Astra never passed, but Astra must have given a verdict on all of it.
   const judged = overrules.flatMap((file) => [...(all.get(file)?.items.values() ?? [])]).filter((line) => (line.passed || line.failed) && claim.surfaces?.some((surface) => line.pages.some((page) => onPage(surface, page))));
-  const overruled = judged.some((line) => line.failed && texts.some((one) => same(one, line.text))) && texts.every((one) => judged.some((line) => within(shown(line.text), one, letters)));
+  const overruled = judged.some((line) => line.failed && texts.some((one) => failedBy(one, line.text))) && texts.every((one) => judged.some((line) => within(shown(line.text), one, letters)));
 
   const needed = byAstra || claim.astraReview !== undefined || (reason && claim.approvedOn >= ASTRA_FIRST && !overruled);
   const files = !needed ? [] : Array.isArray(claim.astraReview) ? claim.astraReview : [claim.astraReview];
@@ -279,7 +291,7 @@ export function astraProblems(claim, { root, today, files: cache = new Map() }) 
 
   for (const [file, { items, at }] of all) {
     if (overrules.includes(file) || own.some((one) => one.record.replaces?.includes(file) && one.at > at)) continue;
-    for (const [item, { text, failed }] of items) if (failed && texts.some((one) => same(one, text))) problems.push(`Astra failed ${item} in ${file}: "${text}"`);
+    for (const [item, { text, failed }] of items) if (failed && texts.some((one) => failedBy(one, text))) problems.push(`Astra failed ${item} in ${file}: "${text}"`);
   }
   return [...new Set(problems)];
 }
