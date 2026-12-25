@@ -184,6 +184,10 @@ describe("wording Astra has checked", () => {
     ["fails on a second line", "PASSED: D1.1-D1.4\nFAILED: D1.3 (J01-1,\nwrong number), D1.4\nand D1.1 (J01-2)"],
     ["is called a fault in the findings", "FINDINGS\nJ01-1 blocker, D1.1: wrong menu.\nPASSED: D1.1-D1.4"],
     ["is called unsafe further down the findings", "FINDINGS\nJ01-1 should-fix: the menu.\n\nD1.1 is unsafe and must not ship.\n\nLINE RECORD\nPASSED: D1.1-D1.4"],
+    ...["Sources: https://example.com", "Version: iOS 27", "Verdict: wrong", "Later versions of iOS: the same"].map((note): [string, string] => [`is called a fault after "${note}"`, `FINDINGS\nJ01-1 should-fix: the menu.\n${note}\n\nJ01-2 blocker, D1.1: wrong menu.\n\nLINE RECORD\nPASSED: D1.1-D1.4`]),
+    ["is called a fault under a counted heading", "VERDICT: FIX FIRST\n\n## FINDINGS (2 blockers)\nJ01-2 blocker, D1.1: wrong menu.\n\nLINE RECORD\nPASSED: D1.1-D1.4"],
+    ["is in a finding on a range written backwards", "FINDINGS\nJ01-1 blocker: D1.4-D1.1 clash.\n\nLINE RECORD\nPASSED: D1.1-D1.4"],
+    ["is in a finding on two pages", "FINDINGS\nJ01-1 blocker: D1.1 to D2.1 clash.\n\nLINE RECORD\nPASSED: D1.1-D1.4"],
     ["is in a range that couldn't be checked", "PASSED: D1.1-D1.4\nMISSING: the pages for D1.1 to D1.2"],
     ["fails in a remark", "PASSED: D1.1-D1.4\nFAILED: D1.3 (J01-1, and D1.1 too)"],
     ["fails in a file from Windows", "PASSED: D1.1-D1.4\r\nFAILED: D1.1\r\nNOT CHECKED: none\r\n"],
@@ -272,6 +276,24 @@ describe("a line Astra failed", () => {
     expect(check({ ...mine, lines: ["They aren't sent to …, but a backup may hold them."] })).toContain("Astra failed D1.3");
     expect(check({ ...mine, lines: ["Step 2 shows where."] })).toBe(""); // Too short to say it is the same line.
     expect(check({ ...mine, lines: ["Stop more being spent"], benOverrules: ["docs/astra/two.json"] })).toBe("");
+  });
+
+  it("is spotted when the claim holds the number as a link", () => {
+    failed("2026-12-23T09:00:00Z");
+    const tagged = 'In an emergency, call <Tel n="999" />.';
+    put("guide.mdx", tagged);
+    expect(check({ ...byBen, astraReview: undefined, wording: tagged, approvedOn: "2026-12-20" })).toContain("Astra failed D1.3");
+  });
+
+  it("can be overruled by Ben on a claim approved before the answer, without a new approval day", () => {
+    failed("2026-12-23T09:00:00Z");
+    const older = { ...byBen, astraReview: undefined, approvedOn: "2026-12-20", wording: `${urgent} Then hang up.`, benOverrules: ["docs/astra/two.json"] };
+    put("guide.mdx", older.wording);
+    expect(check({ ...older, benOverrules: undefined })).toContain("Astra failed D1.3");
+    expect(check(older)).toContain("must be an earlier file");
+    expect(check({ ...older, overruledOn: "2026-12-24" })).toBe("");
+    for (const overruledOn of ["2026-12-22", "2026-12-19", "2026-12-27", "soon"]) expect(check({ ...older, overruledOn })).not.toBe("");
+    expect(check({ ...older, benOverrules: undefined, overruledOn: "2026-12-24" })).toContain("beside benOverrules");
   });
 
   it("isn't blocked by a line named in the answer to a question", () => {

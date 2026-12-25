@@ -30,6 +30,7 @@
  *
  * A failed line blocks every approved claim with those words, whoever approved it, until a later answer that names the
  * earlier file under "replaces" passes them. Ben can also overrule it, for a claim Ben approves: "benOverrules": ["docs/astra/<name>.json"].
+ * If Ben approved the claim before that answer, "overruledOn" gives the day Ben overruled it, and approvedOn stays as it was.
  * Nothing in docs/astra/ may be edited or removed once merged: node scripts/astra-approval.mjs --base HEAD^1
  */
 import { execFileSync } from "node:child_process";
@@ -63,8 +64,8 @@ export const BEN_READS = [
 /** Without invisible characters and odd spaces, which would hide a word or make identical lines look different. */
 const clean = (text) => String(text ?? "").normalize("NFKC").replace(/[\u00ad\u200b-\u200f\u2060\ufeff]/g, "").replace(/\s+/g, " ").trim();
 const ENTITIES = { quot: "\"", apos: "'", lsquo: "\u2018", rsquo: "\u2019", ldquo: "\u201c", rdquo: "\u201d", ndash: "\u2013", mdash: "\u2014", hellip: "\u2026", pound: "\u00a3", nbsp: " ", ensp: " ", emsp: " ", thinsp: " ", zwnj: "", zwj: "", shy: "", lt: "<", gt: ">", amp: "&" };
-/** As a page shows it: no tags, and "9&#57;9" reads as 999. */
-const rendered = (text) => String(text ?? "").replace(/<\/?(?:br|div|h\d|li|ol|p|ul)\b[^>]*>/gi, " ").replace(/<\/?(?:a|b|em|i|span|strong|sub|sup|u)\b[^>]*>/gi, "")
+/** As a page shows it: no tags, the number in a <Tel n="999" /> link, and "9&#57;9" reads as 999. */
+const rendered = (text) => String(text ?? "").replace(/<Tel n="([\d ]+)" ?\/>/g, "$1").replace(/<\/?(?:br|div|h\d|li|ol|p|ul)\b[^>]*>/gi, " ").replace(/<\/?(?:a|b|em|i|span|strong|sub|sup|u)\b[^>]*>/gi, "")
   .replace(/&(?:#(\d+)|#x([\da-f]+)|([a-z]+));/gi, (all, n, hex, name) => name ? ENTITIES[name] ?? all : String.fromCodePoint(n ? +n : parseInt(hex, 16)));
 const shown = (text) => clean(rendered(text));
 const letters = (text) => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
@@ -102,9 +103,11 @@ function run(text) {
 }
 
 /** The other parts of an answer, which end a list. */
-const NEXT_PART = /^(JOB|VERSION|MODEL|VERDICT|FINDINGS|ANSWERS|LINE RECORD|MISSING|LATER|SOURCES|DISAGREEMENTS|END OF)\b[^:\d]{0,40}(?::|$)/i;
+const NEXT_PART = /^(JOB|VERSION|MODEL|VERDICT|FINDINGS|ANSWERS|LINE RECORD|MISSING|LATER|SOURCES|DISAGREEMENTS|END OF)\b[^:\d]{0,40}(?:\([^()]*\)\s*)?(?::|$)/i;
 /** Parts that can name a line without finding fault with it, such as an answer about a line that is fine, or an idea for later. */
 const NO_FAULT = /^(?:JOB|VERSION|MODEL|VERDICT|ANSWERS|LINE RECORD|LATER|SOURCES|END OF)$/i;
+/** What ends FINDINGS, MISSING or DISAGREEMENTS. A finding has lines of its own, such as "Sources:" or "Later versions:", which don't. */
+const AFTER_FAULTS = /^(?:FINDINGS|ANSWERS|LINE RECORD|MISSING|LATER|DISAGREEMENTS|END OF)\b/;
 /**
  * Line numbers under each verdict in one job of Astra's answer, or null when it has no lists. A list ends at an empty line.
  * PASSED may hold only numbers. The other two may add remarks in brackets, and a line number in a remark counts too. What can't be read for certain is
@@ -115,6 +118,7 @@ function verdicts(answer) {
   const lists = {};
   const found = { passed: new Set(), failed: new Set(), "not checked": new Set(), unclear: [], remarked: [] };
   const anyRun = () => new RegExp(`\\b${ID}(?:\\s*(?:-|\u2013|to)\\s*(?:${ID}|\\d+))?(?![\\w-])`, "g");
+  const anyId = () => new RegExp(ID, "g"); // Both ends of a run that can't be read, such as D1.5-D1.1.
   let label = null;
   let ended = false;
   let part = "";
@@ -126,12 +130,15 @@ function verdicts(answer) {
       ended = false;
       if (label in lists) found.unclear.push(`a second ${start} list`);
       lists[label] = rest ?? "";
-    } else if (NEXT_PART.test(line)) [label, part] = [null, NEXT_PART.exec(line)[1]];
+    } else if (NEXT_PART.test(line)) {
+      label = null;
+      if (!/^(?:FINDINGS|MISSING|DISAGREEMENTS)$/i.test(part) || AFTER_FAULTS.test(line)) part = NEXT_PART.exec(line)[1];
+    }
     else if (label && !line) ended = Boolean(lists[label]);
     else if (label && !ended && !/^\s*#/.test(raw)) lists[label] += ` ${line.replace(/^\d+[.)]\s+/, "")}`;
     else if ((label || /^(?:PASSED|FAILED|NOT CHECKED)\b/.test(line)) && anyRun().test(line)) found.unclear.push(line);
     if (!label && !NO_FAULT.test(part)) {
-      for (const one of line.replace(/\bJ\d+[-\u2010-\u2015]\d+\b/g, " ").match(anyRun()) ?? []) for (const item of run(one) ?? []) found.remarked.push(["not checked", item]);
+      for (const one of line.replace(/\bJ\d+[-\u2010-\u2015]\d+\b/g, " ").match(anyRun()) ?? []) for (const item of run(one) ?? one.match(anyId())) found.remarked.push(["not checked", item]);
     }
   }
   if (!Object.keys(lists).length) return null;
@@ -145,7 +152,7 @@ function verdicts(answer) {
     const left = name === "passed" ? "" : outside.replace(anyRun(), " ");
     if (!runs.length || !/^(?:[\s,;]|\b(?:and|lines?)\b)*$/i.test(left)) found.unclear.push(`${name.toUpperCase()}: ${list}`);
     // A remark can name another line, or something like PS5, so it only counts if a line with that number was sent.
-    if (name !== "passed") for (const one of list.match(anyRun()) ?? []) for (const item of run(one) ?? []) found.remarked.push([name, item]);
+    if (name !== "passed") for (const one of list.match(anyRun()) ?? []) for (const item of run(one) ?? one.match(anyId())) found.remarked.push([name, item]);
     for (const one of runs) {
       const items = run(one.trim());
       if (items) for (const item of items) found[name].add(item);
@@ -274,7 +281,9 @@ export function astraProblems(claim, { root, today, files: cache = new Map() }) 
   const same = (one, line) => within(shown(line), one, letters) || within(one, shown(line), letters);
   const failedBy = (one, line) => same(one, line) || overlaps(one, shown(line));
   const overrules = Array.isArray(claim.benOverrules) ? claim.benOverrules : [];
-  if (claim.benOverrules !== undefined && (byAstra || !overrules.length || !overrules.every((file) => all.has(file) && claim.approvedOn >= String(all.get(file).record?.answeredAt).slice(0, 10)))) {
+  const overruledOn = claim.overruledOn ?? claim.approvedOn;
+  if (claim.overruledOn !== undefined && (!overrules.length || !realDay(claim.overruledOn) || claim.overruledOn > today || claim.overruledOn < claim.approvedOn)) problems.push("overruledOn must be a real day from approvedOn to today, beside benOverrules");
+  if (claim.benOverrules !== undefined && (byAstra || !overrules.length || !overrules.every((file) => all.has(file) && overruledOn >= String(all.get(file).record?.answeredAt).slice(0, 10)))) {
     problems.push(`only a claim Ben approved can list benOverrules, and each must be an earlier file in ${DIR}/`);
   }
   // Ben can overrule a failure on a line that Astra never passed, but Astra must have given a verdict on all of it.
