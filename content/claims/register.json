@@ -56810,7 +56810,7 @@
       "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
     },
     {
-      "id": "CLM-428-001",
+      "id": "CLM-429-001",
       "wording": "On Bedrock, anyone with a working share link can join, even when the owner isn't online, so keep the link within the group.",
       "sources": [
         "content/platforms/minecraft.mdx"
@@ -56826,7 +56826,7 @@
       "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
     },
     {
-      "id": "CLM-428-002",
+      "id": "CLM-429-002",
       "wording": "If it spreads, ask the owner to refresh the link in the Realm's member settings, then check the member list and remove anyone you don't know, because refreshing doesn't remove people who already joined.",
       "sources": [
         "content/platforms/minecraft.mdx"
@@ -56842,7 +56842,7 @@
       "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
     },
     {
-      "id": "CLM-428-003",
+      "id": "CLM-429-003",
       "wording": "Since December 2026, teen accounts can't receive chat requests except from moderators of communities they've joined, but check the settings together.",
       "sources": [
         "content/platforms/reddit.mdx"
@@ -56858,7 +56858,7 @@
       "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
     },
     {
-      "id": "CLM-428-004",
+      "id": "CLM-429-004",
       "wording": "At 13, spending limits end and your teen sets their own screen-time limits, though you can still see their screen time and top games.",
       "sources": [
         "content/platforms/roblox.mdx"
@@ -56874,7 +56874,7 @@
       "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
     },
     {
-      "id": "CLM-428-005",
+      "id": "CLM-429-005",
       "wording": "Until your child turns 16, you can still block individual games and manage direct chat.",
       "sources": [
         "content/platforms/roblox.mdx"
@@ -56890,7 +56890,7 @@
       "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
     },
     {
-      "id": "CLM-428-006",
+      "id": "CLM-429-006",
       "wording": "From 13, your child sets their own limits, but you can still see their screen time and top games.",
       "sources": [
         "content/platforms/roblox.mdx"
@@ -56906,7 +56906,7 @@
       "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
     },
     {
-      "id": "CLM-428-007",
+      "id": "CLM-429-007",
       "wording": "You can choose to keep getting spending notifications, which need a linked parent account: check Spending Insights, then Spending Notifications.",
       "sources": [
         "content/platforms/roblox.mdx"
