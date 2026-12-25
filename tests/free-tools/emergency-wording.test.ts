@@ -5,6 +5,7 @@ import EmergencyPage from "../../app/emergency/page";
 import FirstHourPage from "../../app/first-hour/page";
 import styles from "../../components/free-tools/FreeTools.module.css";
 import { claims } from "../../content/claims/register.json";
+import { urgentLine } from "../../lib/safety/line-fixes";
 import { pictureHelpHeld } from "../../lib/safety/picture-help";
 import { getGuide } from "../../lib/guides";
 import { parsePage } from "../../scripts/content/free-launch-link-audit.mjs";
@@ -157,7 +158,7 @@ describe("shared instructions in first-hour help and free guides", () => {
 
   it("keeps the urgent first-hour banner and Scottish reporting reference", () => {
     expect(text(firstHour.querySelector('[aria-label="Urgent help"]')))
-      .toBe("If someone is in danger, or a crime is happening right now, call 999.");
+      .toBe(urgentLine());
     expect(instructions(web, scam).join(" ")).toContain(scotland);
   });
 

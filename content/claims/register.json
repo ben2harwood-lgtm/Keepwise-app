@@ -48259,12 +48259,12 @@
     },
     {
       "id": "CLM-390-001",
-      "wording": "If someone is in danger, or a crime is happening right now, call <Tel n=\"999\" />.",
-      "sources": ["app/first-hour/page.tsx"],
-      "surfaces": ["/first-hour"],
+      "wording": "If someone is in danger, or a crime is happening right now, call 999.",
+      "sources": ["lib/safety/line-fixes.ts"],
+      "surfaces": ["/first-hour", "/library/household"],
       "kind": "boundary",
-      "evidence": "The top line of /first-hour, word for word as PR 374 merged it (d4797f5a) and unchanged on ultimate since. Ben signed off that page's wording in PR 374 on 21 Dec 2026. Registered in its source form (the span only styles the number; the visible text is \"If someone is in danger, or a crime is happening right now, call 999.\") so other pages can reuse it exactly. Integration (build d, local preview): tap-to-call (266f13d5) makes 999 a tel: link, so the source form is now <Tel n=\"999\" />. The visible text is unchanged, but the source form changed after approval, so it is back to pending-ben until Ben re-approves.",
-      "scope": "Urgent band at the top of /first-hour. Signposting only.",
+      "evidence": "Never signed by Ben. It has been at the top of /first-hour since PR 303 (17 Dec 2026), but the page he signed for PR 374 on 21 Dec listed only the changed lines, and this was not one of them; the earlier note that he had signed it was wrong. It is item 34a on his sign-off page. Held (25 Dec 2026): URGENT_LINE keeps it off /first-hour, its easy-read version, the relative's view and Something's happened, which show the line he signed for /emergency (CLM-421-001) until he signs this one.",
+      "scope": "The first line of /first-hour, of its easy-read version, of the relative's view and of Something's happened, held. Signposting only.",
       "owner": "Team 6 Free tools",
       "status": "pending-ben",
       "withdrawWhen": "The page, official guidance or service availability changes."

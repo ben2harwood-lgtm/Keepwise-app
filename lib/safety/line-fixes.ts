@@ -23,3 +23,16 @@ export const QUICK_EXIT_LINE = {
   held: true as boolean,
   text: "The Quick exit button at the top of this page leaves this page at once, but it doesn’t clear your browser history or call log.",
 } as const;
+
+/**
+ * The first 999 line on /first-hour, in its easy-read version, in the relative's view and in Something's happened. The words
+ * /first-hour has shown since 17 December were never signed (CLM-390-001; item 34a on Ben's page). Until he signs them,
+ * all four use the line he signed for /emergency on 22 December (CLM-421-001), word for word.
+ */
+export const URGENT_LINE = {
+  held: true as boolean,
+  text: "If someone is in danger, or a crime is happening right now, call 999.",
+  signed: "If anyone is in immediate danger or someone is threatening violence, call 999 now.",
+} as const;
+
+export const urgentLine = () => (URGENT_LINE.held ? URGENT_LINE.signed : URGENT_LINE.text);
