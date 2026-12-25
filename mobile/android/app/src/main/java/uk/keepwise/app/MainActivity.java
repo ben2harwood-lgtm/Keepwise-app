@@ -47,6 +47,7 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        registerPlugin(WidgetsPlugin.class);
         registerPlugin(StoreRulesPlugin.class);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
@@ -104,6 +105,7 @@ public class MainActivity extends BridgeActivity {
         });
 
         openShared(getIntent());
+        openWidget(getIntent());
     }
 
     @Override
@@ -144,6 +146,16 @@ public class MainActivity extends BridgeActivity {
         super.onNewIntent(intent);
         setIntent(intent);
         openShared(intent);
+        openWidget(intent);
+    }
+
+    /**
+     * A5: a Home Screen widget tap. The page is one of three fixed bundled pages (WidgetData.page); the intent only
+     * says which widget. The code word card still needs the device unlock on lock.html.
+     */
+    private void openWidget(Intent intent) {
+        String page = Widgets.take(intent);
+        if (page != null && rules != null) rules.openFromWidget(page);
     }
 
     /**

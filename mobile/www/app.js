@@ -126,8 +126,17 @@
     }
   }
 
+  // A5: the Home Screen check-in widget counts to the same reminder as the ring above. Only the choice goes to it
+  // ("off", "monthly" or "quarterly"), and only where the app has widgets; anywhere else this does nothing.
+  function tellWidgets(value) {
+    const widgets = window.Capacitor?.Plugins?.Widgets;
+    if (typeof widgets?.update !== "function") return;
+    Promise.resolve().then(() => widgets.update({ checkIn: value })).catch(() => {});
+  }
+
   function show(value, message, scheduled = false) {
     refreshHome(scheduled ? value : null);
+    tellWidgets(scheduled && (value === "monthly" || value === "quarterly") ? value : "off");
     radios.forEach(r => { r.checked = r.value === value; });
     if (status) status.textContent = message; // pages without the reminder card (deletion, help) have no status line
   }

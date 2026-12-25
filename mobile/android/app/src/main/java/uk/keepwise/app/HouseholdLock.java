@@ -23,6 +23,15 @@ final class HouseholdLock {
         away = -1;
     }
 
+    /**
+     * On return to the app: a share or widget tap is replacing a locked page with an unprotected one, so stay covered
+     * until it loads instead of queuing a lock screen over it. Only for one started in the last 2 seconds; an older
+     * flag falls back to the normal lock check.
+     */
+    static boolean awaitingNewPage(boolean navigating, boolean lockedHere, long sinceStart) {
+        return navigating && lockedHere && sinceStart >= 0 && sinceStart < 2_000;
+    }
+
     static boolean requiresUnlock(String url) {
         if (url == null) return false;
         try {

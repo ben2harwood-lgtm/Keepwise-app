@@ -147,7 +147,9 @@ const body = (text, start) => text.slice(text.indexOf(start), text.indexOf("\n  
 test("Android: a share that only changes the #fragment never leaves the web view hidden", () => {
   const resume = body(plugin, "void resume()");
   // Covered for a share only while a locked page is on screen; otherwise the page shows at once.
-  assert.match(resume, /if \(shareNavigation && lockedHere\(\) && SystemClock\.elapsedRealtime\(\) - shareAt < 2_000\)/);
+  assert.match(resume, /if \(HouseholdLock\.awaitingNewPage\(shareNavigation, lockedHere\(\), SystemClock\.elapsedRealtime\(\) - shareAt\)\)/);
+  assert.match(source("android/app/src/main/java/uk/keepwise/app/HouseholdLock.java"),
+    /return navigating && lockedHere && sinceStart >= 0 && sinceStart < 2_000;/);
   assert.match(resume, /postDelayed\([\s\S]*shareAt == at && !away[\s\S]*showUnlessLocked\(\)/);
   assert.match(plugin, /private boolean lockedHere\(\) \{\s*return HouseholdLock\.requiresUnlock\(view\(\)\.getUrl\(\)\) && !session\.unlocked && enabled\(\);/);
   const history = body(plugin, "void checkHistory(");

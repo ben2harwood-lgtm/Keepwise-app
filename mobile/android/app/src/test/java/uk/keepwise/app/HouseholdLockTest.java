@@ -41,4 +41,14 @@ public class HouseholdLockTest {
         lock.resume(800000);
         assertFalse(lock.unlocked);
     }
+
+    // A share or widget tap replacing a locked page: stay covered for the new page, not the stale URL (CLM-8810).
+    @Test public void aNewUnprotectedPageDecidesTheLock() {
+        assertTrue(HouseholdLock.awaitingNewPage(true, true, 0));
+        assertTrue(HouseholdLock.awaitingNewPage(true, true, 1_999));
+        assertFalse(HouseholdLock.awaitingNewPage(true, true, 2_000));
+        assertFalse(HouseholdLock.awaitingNewPage(true, true, -1));
+        assertFalse(HouseholdLock.awaitingNewPage(false, true, 0));
+        assertFalse(HouseholdLock.awaitingNewPage(true, false, 0));
+    }
 }

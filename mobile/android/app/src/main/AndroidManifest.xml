@@ -28,6 +28,35 @@
 
         </activity>
 
+        <!-- A5 Home Screen widgets. The launcher needs them exported to deliver APPWIDGET_UPDATE; a stray update
+             only redraws from the app's own storage. Home Screen only (res/xml/widget_*.xml). -->
+        <receiver android:name=".ContactWidget" android:label="@string/widget_contact" android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_contact" />
+        </receiver>
+        <receiver android:name=".CheckInWidget" android:label="@string/widget_check_in" android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <!-- Redraw the day count when the clock moves. System broadcasts only; no permission needed. TIME_SET and
+                 TIMEZONE_CHANGED still reach manifest receivers on Android 8+; DATE_CHANGED may not, and the hourly
+                 update covers it there. -->
+            <intent-filter>
+                <action android:name="android.intent.action.DATE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_check_in" />
+        </receiver>
+        <receiver android:name=".CodeWordWidget" android:label="@string/widget_code_word" android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_code_word" />
+        </receiver>
+
         <!-- send-alias -->
         <!-- /send-alias -->
     </application>
