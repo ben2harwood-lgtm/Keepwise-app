@@ -10,6 +10,7 @@
 import React, { useEffect, useState } from "react";
 import NextLink from "next/link";
 import { readBackup, MEMBER_CHANGE_EVENT } from "../../lib/member/browser";
+import { answersKept } from "../../lib/first-phone/browser";
 import { emptyBackup } from "../../lib/member/state";
 import type { MemberSchema } from "../../lib/member/types";
 import { checkMember } from "../../lib/household/browser-privacy";
@@ -18,10 +19,49 @@ import { keepStorage, lastBackup, notePlanHere, planHereNoted, safariTab, server
 
 type View = { kind: "none" } | { kind: "gone" } | { kind: "safari"; on: string | null };
 
-/** "Empty" only when every saved choice reads as the empty backup. Unreadable choices are not empty. */
-function planSaved(schema: MemberSchema): boolean | null {
-  try { return JSON.stringify(readBackup(schema)) !== JSON.stringify(emptyBackup(schema)); }
+/**
+ * "Empty" only when every saved choice reads as the empty backup. Unreadable choices are not empty. First-phone answers
+ * count only when the parent ticked to keep them: answers held for this tab alone are not a saved plan (A08 F2).
+ */
+export function planSaved(schema: MemberSchema): boolean | null {
+  try {
+    const backup = readBackup(schema);
+    const kept = backup.choices !== null && answersKept() ? backup.choices : null;
+    return JSON.stringify({ ...backup, choices: kept }) !== JSON.stringify(emptyBackup(schema));
+  }
   catch { return null; }
+}
+
+/** The household page's Download and restore: the fold's id where the page folds its sections, the section's id where it doesn't. */
+const RESTORE_IDS = ["keep-a-copy", "backup"];
+
+/**
+ * A same-page link to Download and restore (A08 F1). A Next link to a hash fires no hashchange, so a closed fold would
+ * stay closed: open every fold around the target (as revealFolds in components/household/Fold.tsx does), scroll to it
+ * and move focus there. Returns false, leaving the link to the browser, for another page or a missing target.
+ */
+export function goToRestore(href: string): boolean {
+  if (!href.startsWith("#")) return false;
+  const id = href.slice(1);
+  const ids = RESTORE_IDS.includes(id) ? [id, ...RESTORE_IDS.filter((other) => other !== id)] : [id];
+  let target: HTMLElement | null = null;
+  for (const each of ids) if ((target = document.getElementById(each))) break;
+  if (!target) return false;
+  for (let at = target.parentElement?.closest("details") ?? null; at; at = at.parentElement?.closest("details") ?? null) at.open = true;
+  const fold = target.tagName === "DETAILS" ? target as HTMLDetailsElement : null;
+  if (fold) fold.open = true;
+  if (window.location.hash !== "#" + target.id) window.history.pushState(window.history.state, "", "#" + target.id);
+  target.scrollIntoView({ block: "start" });
+  let focus: HTMLElement | null = fold ? fold.querySelector("summary") : target.querySelector("h2, h3");
+  if (!focus) focus = target;
+  if (!fold && focus.getAttribute("tabindex") === null) focus.tabIndex = -1;
+  focus.focus({ preventScroll: true });
+  return true;
+}
+
+function RestoreLink({ href }: { href: string }) {
+  if (!href.startsWith("#")) return <NextLink prefetch={false} href={href}>Go to Download and restore</NextLink>;
+  return <a href={href} onClick={(event) => { if (goToRestore(href)) event.preventDefault(); }}>Go to Download and restore</a>;
 }
 
 /**
@@ -72,12 +112,12 @@ export function StorageNotice({ baseSchema, markKept: mark, restoreHref = "/libr
   if (view.kind === "gone") return <div className="kw-glass no-print" role="status" data-storage-notice="gone">
     <p><strong>Your saved household plan is no longer in this browser.</strong></p>
     <p>Safari can delete what a website keeps in the browser after seven days of using Safari without using that site.</p>
-    <p>If you downloaded a backup, you can restore it under Download and restore. <NextLink prefetch={false} href={restoreHref}>Go to Download and restore</NextLink></p>
+    <p>If you downloaded a backup, you can restore it under Download and restore. <RestoreLink href={restoreHref} /></p>
   </div>;
   return <div className="no-print" data-storage-notice="safari">
     <p>In Safari, your saved plan can be deleted if you don’t open KeepWise for a week of using Safari. A downloaded backup keeps a copy of your household choices.{" "}
       {view.on ? <>Your last backup download here was on {dayText(view.on)}.</> : <>No backup has been downloaded in this browser yet.</>}{" "}
-      <NextLink prefetch={false} href={restoreHref}>Go to Download and restore</NextLink></p>
+      <RestoreLink href={restoreHref} /></p>
     <p>KeepWise added to your Home Screen keeps its own saved copy, which this rule isn’t expected to clear. It starts empty, so restore a backup there first.</p>
   </div>;
 }

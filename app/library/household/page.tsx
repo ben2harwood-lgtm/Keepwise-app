@@ -25,7 +25,7 @@ export default async function HouseholdPage() {
   const recheck = await yearlyRecheckData();
   return <MemberFrame title="Your household">
     <SavedOnPhone copy={offlinePlanCopy()} syncOn={syncOn} />
-    <StorageNotice baseSchema={schema} markKept={markPlanKept} restoreHref="#backup" />
+    <StorageNotice baseSchema={schema} markKept={markPlanKept} restoreHref="#keep-a-copy" />
     <HouseholdSync baseSchema={schema} enabled={syncOn} />
     <HouseholdApp baseSchema={schema} syncOn={syncOn} syncPaused={syncPaused()} corrections={shouldServe("/trust/corrections", process.env.LAUNCH_ALL)}
       childCard={childCardShown()} />
