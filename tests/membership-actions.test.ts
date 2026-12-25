@@ -551,7 +551,7 @@ describe("KW-S2 account membership actions", () => {
   describe("paying a failed renewal with another card", () => {
     const HOSTED = "https://invoice.stripe.com/i/acct_1/test_x";
     function failed(over: Record<string, unknown> = {}) {
-      const f = pastDue(); Object.assign(f.provider, { latest_invoice: "in_renewal" });
+      const f = pastDue(); Object.assign(f.provider, { latest_invoice: "in_renewal" }); f.invoices[1].status = "void";
       Object.assign(f.invoices[0], { currency: "gbp", hosted_invoice_url: HOSTED, ...over });
       f.rpc.mockImplementation(async () => ({ data: { due: null, pending: false }, error: null }));
       return f;
@@ -564,18 +564,18 @@ describe("KW-S2 account membership actions", () => {
       expect(f.provider.cancel_at_period_end).toBe(false);
     });
     it.each([["another site's address", { hosted_invoice_url: "https://invoice.stripe.com.evil.test/i/x" }], ["an upgrade's invoice", { billing_reason: "subscription_update" }],
-      ["an invoice already paid", { status: "paid" }]])("refuses %s and changes nothing", async (_, over) => {
-      const f = failed(over);
-      expect((await post("action=pay")).headers.get("location")).toBe("/account?result=held");
+      ["a second unpaid bill", { older: "open" }], ["an invoice already paid", { status: "paid" }]])("refuses %s and changes nothing", async (_, over) => {
+      const f = failed(over); if ("older" in over) f.invoices[1].status = "open";
+      expect((await post("action=pay")).headers.get("location")).toBe("/account?result=pay-held");
       expect(f.calls.every(c => c.method === "GET")).toBe(true);
     });
     it("refuses a membership Stripe says is not overdue, one being ended, and an account waiting for deletion", async () => {
       const f = failed(); f.provider.status = "active";
-      expect((await post("action=pay")).headers.get("location")).toBe("/account?result=held");
+      expect((await post("action=pay")).headers.get("location")).toBe("/account?result=pay-held");
       f.provider.status = "past_due";
       for (const data of [{ due: null, pending: true }, { due: "2027-03-01T00:00:00Z", pending: false }]) {
         f.rpc.mockImplementation(async () => ({ data, error: null }));
-        expect((await post("action=pay")).headers.get("location")).toBe("/account?result=held");
+        expect((await post("action=pay")).headers.get("location")).toBe("/account?result=pay-held");
       }
       expect(f.calls.every(c => c.method === "GET")).toBe(true);
     });

@@ -57,7 +57,7 @@ export async function POST(request: Request): Promise<Response> {
       const config = stripeConfig();
       const queue = await db.rpc("kwe_deletion_state", { adult: session.user.id });
       // Nobody pays for a membership they have asked us to end or delete.
-      if (!config || queue.error || !queue.data || queue.data.due || queue.data.pending) return back("held");
+      if (!config || queue.error || !queue.data || queue.data.due || queue.data.pending) return back("pay-held");
       return new Response(null, { status: 303, headers: { ...AUTH_HEADERS, Location: await failedRenewalPage(config, sub) } });
     }
     if (action === "resume") {
@@ -85,6 +85,6 @@ export async function POST(request: Request): Promise<Response> {
         (error.message === "stripe_partial_refund_held" || error.message === "stripe_capture_time")) {
       return new Response("We could not confirm your renewal refund.", { status: 503, headers: AUTH_HEADERS });
     }
-    return back("held");
+    return back(action === "pay" ? "pay-held" : "held");
   }
 }

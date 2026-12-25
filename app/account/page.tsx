@@ -182,6 +182,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
   const progressNotes: Record<string, string> = {
     upgrading: "We are checking your upgrade payment. Reload your account in a moment. You do not need to pay again.",
     ...(claimSignedOff("CLM-400-006") && { "past-refund": "We have requested your refund. Refunds usually take 5 to 10 working days to arrive." }),
+    "pay-held": "We could not open the payment page. If you have just paid, wait a moment and check your account again.",
     "plus-refund": "We have requested your Family Plus refund. Reload your account to check your Family access.",
   };
   const unconfirmed = result && Object.prototype.hasOwnProperty.call(messages, result) && !confirmed;

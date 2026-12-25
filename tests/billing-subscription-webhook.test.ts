@@ -70,7 +70,10 @@ function fixture(opts: { renewal?: boolean; plan?: string; amount?: number; boun
     if (path === `/v1/payment_intents/${payment.id}`) return Response.json(payment);
     if (path === `/v1/charges/${charge.id}`) return Response.json(charge);
     if (path === "/v1/invoice_payments") return Response.json(invoicePayments);
-    if (path === "/v1/invoices") return Response.json({ object: "list", has_more: false, data: [invoice] });
+    if (path === "/v1/invoices") {
+      const status = new URL(String(input)).searchParams.get("status");
+      return Response.json({ object: "list", has_more: false, data: status && invoice.status !== status ? [] : [invoice] });
+    }
     if (path === "/v1/refunds" && init?.method === "POST") throw new Error("unexpected refund");
     if (path === "/v1/refunds") {
       const expanded = new URL(String(input)).searchParams.get("expand[]") === "data.balance_transaction";
@@ -221,6 +224,43 @@ describe("KW-S2 subscription webhooks", () => {
     expect((await POST(signed(notification("invoice.payment_failed", { object: "invoice", id: "in_fixture", livemode: false }, "evt_failed")))).status).toBe(204);
     expect(f.rpc.mock.calls[1][1].e).toMatchObject({ id: "evt_failed", kind: "subscription_state", status: "past_due" });
   });
+  const ended = () => notification("customer.subscription.deleted", { object: "subscription", id: "sub_fixture", livemode: false }, "evt_ended");
+  const voids = (f: ReturnType<typeof fixture>) => f.fetcher.mock.calls.filter(([url]) => String(url).endsWith("/void")).map(([url]) => new URL(String(url)).pathname);
+  function endedUnpaid() {
+    const f = fixture(); Object.assign(f.subscription, { status: "canceled", ended_at: seconds - 60 }); f.invoice.status = "open";
+    const real = f.fetcher.getMockImplementation()!;
+    return { ...f, real };
+  }
+  it("clears the unpaid bill when a subscription ends, so Stripe's page can no longer take the money", async () => {
+    const f = endedUnpaid();
+    f.fetcher.mockImplementation(async (input, init) => {
+      if (String(input).endsWith("/v1/invoices/in_fixture/void")) { f.invoice.status = "void"; return Response.json(f.invoice); }
+      return f.real(input, init);
+    });
+    expect((await POST(signed(ended()))).status).toBe(204);
+    expect(f.rpc.mock.calls[0][1].e).toMatchObject({ status: "canceled" });
+    expect(voids(f)).toEqual(["/v1/invoices/in_fixture/void"]);
+    expect((await POST(signed(ended()))).status).toBe(204); // Delivered again: nothing left to clear.
+    expect(voids(f)).toHaveLength(1);
+  });
+  it("accepts a bill that End now cleared a moment earlier", async () => {
+    const f = endedUnpaid();
+    f.fetcher.mockImplementation(async (input, init) => {
+      if (String(input).endsWith("/void")) { f.invoice.status = "void"; return Response.json({ error: { code: "invoice_not_open" } }, { status: 400 }); }
+      return f.real(input, init);
+    });
+    expect((await POST(signed(ended()))).status).toBe(204);
+  });
+  it("asks Stripe to send the notice again while the bill can't be cleared", async () => {
+    const f = endedUnpaid();
+    f.fetcher.mockImplementation(async (input, init) => String(input).endsWith("/void") ? new Response("{}", { status: 500 }) : f.real(input, init));
+    expect((await POST(signed(ended()))).status).toBe(503);
+  });
+  it("leaves an unpaid bill open while the subscription is still running", async () => {
+    const f = fixture(); f.subscription.status = "past_due"; f.invoice.status = "open";
+    expect((await POST(signed(notification("customer.subscription.updated", { object: "subscription", id: "sub_fixture", livemode: false })))).status).toBe(204);
+    expect(voids(f)).toEqual([]);
+  });
   it("refuses a notification from the other mode without calling Stripe", async () => {
     const f = fixture();
     expect((await POST(signed(notification("invoice.paid", { object: "invoice", id: "in_fixture", livemode: true })))).status).toBe(503);
@@ -365,6 +405,13 @@ describe("a renewal collected across a refund made outside the account is refund
     expect(f.refunds).toHaveLength(0);
     expect(f.fetcher.mock.calls.filter(([, init]) => init?.method === "DELETE")).toHaveLength(0);
   });
+  it.each([["after", 61, ["kws-refund-pi_renew"]], ["in the same second as", 60, ["kws-refund-pi_renew"]], ["just before", 59, []]] as const)(
+    "a renewal paid %s the membership's end: given back only if it bought nothing", async (_label, paid, keys) => {
+      const f = withRenewal({ firstRefunded: false, renewalAt: seconds + paid });
+      Object.assign(f.subscription, { status: "canceled", ended_at: seconds + 60 });
+      expect((await POST(signed(renewalPaid()))).status).toBe(204);
+      expect(f.keys).toEqual(keys);
+    });
   it("a later payment already partly refunded is held (503) rather than guessed at", async () => {
     const f = withRenewal({ firstRefunded: true, renewalRefunded: 2000 });
     expect((await POST(signed(refundEvent()))).status).toBe(503);
