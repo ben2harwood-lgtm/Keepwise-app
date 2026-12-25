@@ -117,10 +117,16 @@ export function copyBlocks(file, source, { whole = false } = {}) {
   const plus = (node) => !!node && ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.PlusToken;
   const operands = (node) => plus(node) ? [...operands(node.left), ...operands(node.right)] : [node];
   const isText = (node) => ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node);
+  /** <Tel n="999" /> shows its number as a link, in the middle of a sentence. */
+  const phone = (node) => {
+    const n = node.attributes.properties.find((p) => ts.isJsxAttribute(p) && p.name.getText(sf) === "n")?.initializer;
+    return n && ts.isStringLiteral(n) ? n.text : " … ";
+  };
   const flat = (node) => node.children.map((child) => {
     if (ts.isJsxText(child)) return child.text;
     if (ts.isJsxExpression(child) && child.expression && (ts.isStringLiteral(child.expression) || ts.isNoSubstitutionTemplateLiteral(child.expression))) return child.expression.text;
     if (ts.isJsxExpression(child) && child.expression) return " … ";
+    if (whole && ts.isJsxSelfClosingElement(child) && child.tagName.getText(sf) === "Tel") return phone(child);
     return inline(child) ? flat(child) : BREAK;
   }).join("");
 
