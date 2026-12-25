@@ -171,7 +171,7 @@
       "prompt": "Stopping cue chosen",
       "choices": [],
       "outcome": "completed",
-      "feedback": "You found a way to keep the valued activity and make the stopping point clearer. Your plan: If a game offers another round near dinner, then I say this is my last one and agree when I stop next time. Tell one person your plan this week, and try it again on a new example next time.",
+      "feedback": "You found a way to keep the valued activity and make the stopping point clearer. Your plan: If a game offers another round near dinner, then I say that was my last one and agree when I stop next time. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     },
     {
@@ -179,7 +179,7 @@
       "prompt": "Timing still open",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "You left the round unstarted while the timing was uncertain. No need to make a decision on the spot. Your plan: If a game offers another round near dinner, then I say this is my last one and agree when I stop next time. Tell one person your plan this week, and try it again on a new example next time.",
+      "feedback": "The timing is still open. Before any new round, you can ask how long there is, or stop here. Your plan: If a game offers another round near dinner, then I say that was my last one and agree when I stop next time. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     }
   ],

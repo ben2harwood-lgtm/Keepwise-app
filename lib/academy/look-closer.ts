@@ -12,21 +12,28 @@ export interface Card { id: string; track: TrackId; activity: string; step: Choi
 
 export const ROUND_SIZE = 3;
 
+/** Steps that lean on an earlier one ("the same serum"), so they make no sense dealt on their own. By title. */
+const LINKED = new Set([
+  "When a friend is the source", "No label at all", "A trickier one", "When you can’t see the address",
+  "A friend’s offer", "A bargain", "No app this time",
+  "Your housemates already paid", "Who first?", "A code on a call", "A message inside your bank app", "Your bank warns you", "Before you read on", "Search for the gig",
+]);
+
 /** Every choice step in a Spot the fakes activity of an age track, in academy order (the age choice lists ages only). */
 export const CARDS: readonly Card[] = TRACKS.filter((track) => track.id !== "adults").flatMap((track) => track.activities
   .filter((activity) => activity.pillar === "spot")
-  .flatMap((activity) => activity.practice.flatMap((step, i) => step.kind === "choice"
+  .flatMap((activity) => activity.practice.flatMap((step, i) => step.kind === "choice" && !LINKED.has(step.title)
     ? [{ id: `${track.id}/${activity.id}/${i}`, track: track.id, activity: activity.id, step }] : [])));
 
 /** Tracks that have at least one card, for the fixed age choice. */
 export const CARD_TRACKS = TRACKS.filter((t) => CARDS.some((c) => c.track === t.id));
 
-export function cardsFor(track: TrackId | "all"): Card[] {
-  return CARDS.filter((c) => track === "all" || c.track === track);
+export function cardsFor(track: TrackId): Card[] {
+  return CARDS.filter((c) => c.track === track);
 }
 
 /**
- * A shuffled deck from a seed, so the first round renders the same on the server and in the browser.
+ * A shuffled deck.
  * `random` is a number in [0, 1) per swap; tests pass a fixed sequence.
  */
 export function shuffle<T>(items: readonly T[], random: () => number): T[] {

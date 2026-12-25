@@ -123,7 +123,7 @@
         {
           "id": "wait",
           "text": "Wait for the usual helper without checking the card",
-          "feedback": "Waiting can be reasonable for a routine task. The card offers a route if account access is needed before the helper returns.",
+          "feedback": "A lost phone needs action soon, so don't wait for one person. The card gives you other routes: the agreed backup person, the device provider's official help to lock the phone, your mobile network to block the SIM straight away, and your bank if banking apps or cards are on it. If it was stolen, call 101.",
           "nextNodeId": "options",
           "rationale": "The only route chosen so far is currently unavailable.",
           "kind": "uncertain"

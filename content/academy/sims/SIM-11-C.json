@@ -182,7 +182,7 @@
         {
           "id": "secrets",
           "text": "Give the caller a password to confirm who I am",
-          "feedback": "Keep credentials private. If information was already shared in real life, use the provider's and the government's official guidance.",
+          "feedback": "Keep passwords and codes private. If you have already shared a password in real life, change it straight away (and anywhere else you used it), sign out other devices, and contact your bank immediately if it was a banking or payment account. Use the provider's official help if you are locked out.",
           "nextNodeId": "reroute",
           "rationale": "A private credential cannot establish who is on the other end.",
           "kind": "repair"
@@ -215,7 +215,7 @@
         {
           "id": "report",
           "text": "Use the applicable official fraud reporting route",
-          "feedback": "Use Report Fraud for England, Wales or Northern Ireland, or Police Scotland in Scotland. Contact the payment provider promptly if money or account access is at risk.",
+          "feedback": "If money or account access is at risk, contact your bank or payment provider first, straight away, using a number you trust. Then report the fraud to Report Fraud on 0300 123 2040 (England, Wales and Northern Ireland) or Police Scotland on 101 (Scotland).",
           "nextNodeId": "help",
           "rationale": "Provider action and reporting are separate.",
           "kind": "alternative"
@@ -248,7 +248,7 @@
         {
           "id": "route",
           "text": "Find the official reporting route for my jurisdiction",
-          "feedback": "Use the official reporting guidance. In a real loss, also contact the payment provider promptly.",
+          "feedback": "In a real loss, contact your bank or payment provider first, straight away. Then use the official reporting guidance.",
           "nextNodeId": "help",
           "rationale": "Reporting is available even when the recovery offer has been abandoned.",
           "kind": "alternative"

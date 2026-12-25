@@ -1,13 +1,25 @@
 # Advanced library (KW-ADVLIB, dark, Tier 2)
 
 Three longer tracks from pricing/family-plus-round3 (16 Dec): **Teens, together** (a parent and a teenager),
-**AI at work** (grown-ups using chatbots at work) and **Grandparents and a first phone**. Each has six short sessions
-in the existing course format:
+**AI at work** (grown-ups using chatbots at work) and **Grandparents and a first phone**. Each has six short sessions.
+The page opens with the aim ("After this, you can ...") and a line for whoever runs it. Then the course player runs:
 
-1. **Scenario**: a made-up story, read aloud (a `read` step in the course player).
-2. **Choice**: one decision with two or three options (a `choice` step).
-3. **Feedback**: every option has its own feedback (`ok`, `no` or `hmm` from `components/course/types.ts`).
-4. **Family action**: steps to do together for real, shown below the player, plus questions to talk about.
+1. **Scene and first choice** (`scene`): decide before any rule is given.
+2. **What you just did** (`rule`, then the registered `summary`): the rule, named after the attempt.
+3. **Two or three more cases** (`cases`): at least one `changed` case, where the first answer isn't enough by itself,
+   and exactly one `genuine` case, where the best answer says yes after a fair check.
+4. **Say it** (`say`): teach it back, and finish an "If ..., then I ...".
+5. **Recall and return** (`recall`, `back`): a question from memory, and when to come back. Nothing is stored.
+
+Below the player: the **family action** (a day, a person, an if-then last) and two questions to talk about.
+
+Every choice has three options: one best (`ok`), one sensible but incomplete (`hmm`) and one tempting wrong turn (`no`,
+from `lib/academy/steps.ts`, which adds no "trick" opener). Partial and wrong options end with a next thing to look at.
+Best answers move position, and are the longest option in at most one choice per session.
+
+`minutes` is the practice round only: 8 for the teens track, 6 or 7 for the adult tracks. The test works it out from the
+word count, thinking time and time to talk. The family action comes on top, which is why each track's `how` says about
+10 minutes, or 10 to 15.
 
 ## Where things are
 
@@ -16,7 +28,7 @@ in the existing course format:
 | Flag, types, helpers, page wording | `lib/academy/advanced.ts` |
 | Session content | `content/academy-advanced/teens.ts`, `ai-at-work.ts`, `grandparent.ts` |
 | Pages | `app/library/advanced/page.tsx`, `[track]/page.tsx`, `[track]/[session]/page.tsx` |
-| Tests | `tests/academy-advanced.test.ts` |
+| Tests | `tests/academy-advanced.test.ts`, `tests/academy-advanced-walk.test.tsx` |
 | Claims | `content/claims/register.json`, CLM-1600 to CLM-1635, all `pending-ben` |
 
 The existing academy tracks (`lib/academy/tracks.ts`), the family course and their pages are unchanged. The pages reuse
@@ -48,14 +60,26 @@ which these pages never pass. Nothing is sent to a server.
 
 ## Wording rules followed
 
-Calm UK English; every case made up; no claims that anything works, no certificates, no statistics; no "last checked"
-dates because no outside source is cited; nothing asks a parent to watch a child's phone, messages or location. Family
-actions are agreed together. The callback habit matches the family course (`components/course/hints.ts`) and the
-programmes (`lib/programmes/catalogue.ts`).
+Calm UK English; every case made up; no claims that anything works, no certificates, no statistics; nothing asks a parent
+to watch a child's phone, messages or location. Family actions are agreed together. The callback habit matches the
+family course (`components/course/hints.ts`) and the programmes (`lib/programmes/catalogue.ts`). AI at work always puts
+the employer's own policy first.
+
+The session page carries the academy's disclosure script on the teens and grandparent tracks.
+
+Outside facts, all from the National Cyber Security Centre, read 21 December 2026:
+
+| Said in | Fact | Source |
+| --- | --- | --- |
+| What not to paste; Your own details in chatbots | Don't put sensitive information into public chatbots | https://www.ncsc.gov.uk/blog-post/chatgpt-and-large-language-models-whats-the-risk |
+| Check the output; AI and homework | AI tools can present incorrect statements as facts | https://www.ncsc.gov.uk/guidance/ai-and-cyber-security-what-you-need-to-know |
+
+These lines have no claims-register entry yet.
 
 ## Holds before release
 
-- Ben approves or rewrites CLM-1600 to CLM-1635.
+- Ben approves or rewrites CLM-1600 to CLM-1635. The aims, cases, facilitator lines and the four NCSC lines are new
+  draft wording outside the register: add entries before release.
 - The teens track is child-facing (with a parent): test with teenagers under Team 8's copy rules. "Friends made
   online" stays on personal details and is kept away from topics held for the safeguarding review (G2).
 - Decide the Plus entitlement and replace the library guard with it.

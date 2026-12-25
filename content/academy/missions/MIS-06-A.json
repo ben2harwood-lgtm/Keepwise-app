@@ -59,7 +59,7 @@
         "rationale": "An adult can confirm the choice they saw after reopening the setting. This does not measure how any real chat was handled.",
         "acceptedAlternatives": [
           "Keep the step open if setup cannot be matched.",
-          "Use the lesson’s paper rehearsal as practice."
+          "Say the steps aloud as practice."
         ],
         "permitsUncertainty": true,
         "prerequisiteSkill": null
@@ -104,7 +104,7 @@
     {
       "id": "scope",
       "instruction": "Adult only. Use the official Epic Account Portal in a browser for an account you are authorised to manage and whose Epic Parental Controls PIN is already configured. Start with a voice goal: no Epic voice, or voice with eligible friends.",
-      "alternative": "Use the fictional choices in CUR-06-L2 if no eligible account or PIN is available."
+      "alternative": "If no eligible account or PIN is available, say aloud which you would choose: no Epic voice, or voice with eligible friends."
     },
     {
       "id": "read",
@@ -119,11 +119,11 @@
     {
       "id": "reopen",
       "instruction": "Leave and reopen the same page for the same account. Compare the displayed voice option with your choice. If it differs or is unavailable, leave the step open.",
-      "alternative": "With no account, say what you would look for on the fictional screen. That remains a rehearsal."
+      "alternative": "With no account, say what you would look for on Epic's settings screen. That is only a practice."
     },
     {
       "id": "record",
-      "instruction": "In the existing setup checklist or your paper plan, keep only Epic voice, documentation date, and adult-confirmed or open. Pick an account, device or service change as the trigger to check again.",
+      "instruction": "On paper, keep only Epic voice, the date of Epic's page, and adult-confirmed or open. Pick a change to the account, device or service as the reason to check again.",
       "alternative": null
     },
     {
@@ -132,7 +132,7 @@
       "alternative": "Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked."
     }
   ],
-  "expectedOutput": "One dated setup checklist entry with the scoped choice and an adult-confirmed or open mark. One if-then plan told to a named person at a set time.",
+  "expectedOutput": "One dated paper note with the chosen setting and an adult-confirmed or open mark. One if-then plan told to a named person at a set time.",
   "safeStop": "Stop if account authority, PIN, relevant menu or intended choice is unclear. No chat test with strangers, no test purchase and no change to age or account permissions to make the guide fit.",
   "evidence": "adult-confirmed",
   "checkId": null,

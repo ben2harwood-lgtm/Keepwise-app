@@ -1,0 +1,391 @@
+Reviewer: Claude Sonnet 5.6 reviewer R
+Author: Codex and Claude writers, Academy thread
+Date: 2026-12-22
+
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Family dashboard
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Household
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Courses
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Tools
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Practice
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: App guides
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: What’s changing
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Programmes
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Emails
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Something happening now? Official help
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Member library (spoken name of the menu)
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Academy track
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Academy activity
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Academy practice
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Academy practice story
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Academy missions
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Academy mission
+- CLM-9250 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Ages 8 to 10
+- CLM-9250 approved for Academy 8-10, 13-14, 15-16, 17-18, adults: Ages 11 to 12
+- CLM-9250 approved for Academy 8-10, 11-12, 15-16, 17-18, adults: Ages 13 to 14
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 17-18, adults: Ages 15 to 16
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, adults: Ages 17 to 18
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18: For adults
+- CLM-9250 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Sit side by side. The adult reads aloud. About 10 minutes each.
+- CLM-9250 approved for Academy 8-10, 13-14, 15-16, 17-18, adults: Side by side, or the child leads with an adult nearby. About 10 minutes each.
+- CLM-9250 approved for Academy 8-10, 11-12, 15-16, 17-18, adults: The teen leads, the adult joins for the talk. About 10 minutes each.
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 17-18, adults: The teen leads. Talk it through together after. About 10 minutes each.
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, adults: Getting ready for independence. Talk it through together after. About 10 minutes each.
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18: On your own, or with another adult. 5 to 10 minutes each.
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Family course · AI, Fakes & What to Trust · Together
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Family course · AI, Fakes & What to Trust · Together or Alongside
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Family course · AI, Fakes & What to Trust · Alongside
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Family course · AI, Fakes & What to Trust · Hard cases
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Family course · AI, Fakes & What to Trust · any route, alongside your child
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: (theme) · about 9 minutes
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: What do you do?
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Made-up sources to check (spoken name of a list)
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Read aloud with this device (spoken name of the buttons)
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Voice unavailable. You can keep reading on screen.
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Saved in this browser only.
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Could not save this choice. Your saved choices were not replaced.
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Saved choices could not be read. Nothing was changed. Use Household to clear them or restore a valid download.
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Short made-up stories. Choose what to do, see what happens and try a different way.
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: See missions to do at home
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Back to the academy
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Topics (spoken name of the topic links)
+- CLM-9250 rejected: Small jobs to do away from the screen. Each one ends with something you've made or agreed. Reason: "Away from the screen" is false for several missions on this list: MIS-06-A uses the Epic account page in a browser, MIS-08-B uses Google Photos and MIS-16-A uses an image editor.
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: See practice stories
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Using AI tools
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Checking what’s true
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Odd messages and offers
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Money and subscriptions
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Photos and sharing
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Apps, games and screen time
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Accounts and backups
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Helping and sharing devices
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: The aim:
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: If someone gets stuck:
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Anyone can skip a question.
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: If it happens for real
+- CLM-9250 rejected: Open (website name) (link checked 21 December 2026) Reason: The page shows the date held in each help route. Every mission and story record in the code says 2026-11-27, so no page shows 21 December 2026. If the links really were rechecked on 21 December, update the records instead of these words.
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Your choices aren’t saved or sent. Prefer paper? Read the whole story.
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Play the story
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: The story is made up. You can pause or stop at any point.
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Discuss together
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Practise on your own
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: This version is unavailable.
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Choose a different version.
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: On your own
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: What would you do?
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Think first:
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Take turns to say what you’d like to know. Then agree on one choice to try.
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Your choices
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: A made-up printed code. You can read its words as text in the story.
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Think about this
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: You chose: (their choice)
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Try another choice
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Paused
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Keep this page open to pick up where you paused.
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Carry on
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: You stopped the story
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Your choices have been cleared.
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Start again
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Leave the story
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: The end of this story
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: This one can wait
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Time to stop and get help
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18: Say it aloud:
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Open the free official help routes
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Take turns to name one thing that helped you decide.
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: The practice story on paper
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: (story name): on paper
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: One person reads a scene aloud. Pick a letter, then find it under “What happens next”. You can stop at any scene.
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Scene 1
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: What happens next
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Go to scene 2.
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Go to ending 1.
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Endings
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Ending 1
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: What to do
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Another way:
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: What you’ll have at the end
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: When to stop
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Keep it private
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: You can print this page and do it on paper. Nothing you do here is saved or sent.
+- CLM-9250 approved for Academy 13-14, 15-16, 17-18, adults: Advanced library
+- CLM-9250 approved for Academy 13-14, 15-16, 17-18, adults: Three longer tracks for after the basics: a parent and a teenager together, grown-ups using AI at work, and grandparents helping with a first phone.
+- CLM-9250 approved for Academy 13-14, 15-16, 17-18, adults: Draft for testing. The wording here may change.
+- CLM-9250 approved for Academy 13-14, 15-16, 17-18, adults: Every case is made up. Your answers aren’t saved or sent.
+- CLM-9250 approved for Academy 13-14, 15-16, 17-18, adults: Advanced library track
+- CLM-9250 approved for Academy 13-14, 15-16, 17-18, adults: Advanced library session
+- CLM-9250 approved for Academy 13-14, 15-16, 17-18, adults: About 10 minutes, then a family action
+- CLM-9250 approved for Academy 13-14, 15-16, 17-18, adults: Choose another track
+- CLM-9250 approved for Academy 13-14, 15-16, 17-18, adults: (track name) · about 10 minutes, then a family action
+- CLM-9250 approved for Academy 13-14, 15-16, 17-18, adults: Say it in your own words
+- CLM-9250 approved for Academy 13-14, 15-16, 17-18, adults: Your family action is below this practice round.
+- CLM-9250 approved for Academy 13-14, 15-16, 17-18, adults: (session name): on paper
+- CLM-9227 approved for Academy adults: AI at work
+- CLM-9227 approved for Academy adults: Grown-ups who use chatbots at work
+- CLM-9227 approved for Academy adults: On your own or with another adult. Each session ends with something to bring home. About 10 to 15 minutes each.
+- CLM-9228 approved for Academy adults: What not to paste
+- CLM-9228 approved for Academy adults: After this, you can check three things before you paste work text into a chatbot: the rule, the tool and the details in it.
+- CLM-9228 approved for Academy adults: Facilitator: if someone owns up to a paste, say “lots of people have done that, who could you tell?” Don’t ask what was in it. Stop if it turns into a story about one named colleague.
+- CLM-9228 approved for Academy adults: Forty repair messages
+- CLM-9228 approved for Academy adults: You work for a letting agent. You need a one-page summary of forty repair messages from tenants. They include names, addresses and phone numbers. A free chatbot is already open in your browser. What do you do first?
+- CLM-9228 approved for Academy adults: Take out the names, then paste in the rest
+- CLM-9228 approved for Academy adults: Good thinking. An address or a phone number still points to a person, and nobody has said this tool is allowed. What would you check before that?
+- CLM-9228 approved for Academy adults: Find out which AI tools your employer allows, and for what
+- CLM-9228 approved for Academy adults: Yes. The answer decides the tool, and what you may put in it.
+- CLM-9228 approved for Academy adults: Paste them all in, and delete the chat once you have the summary
+- CLM-9228 approved for Academy adults: Clearing up afterwards feels tidy. The company that runs the chatbot may still have a copy. What could you check before anything goes in?
+- CLM-9228 approved for Academy adults: You started with the rule, not the tool. Then come two more checks: is this the tool my employer allows, and are there private details in the text?
+- CLM-9228 approved for Academy adults: The UK’s National Cyber Security Centre (NCSC) recommends not putting sensitive information into public chatbots.
+- CLM-9228 approved for Academy adults: What you paste into a chatbot may be kept or used by the company that runs it. Follow your employer’s rules first.
+- CLM-9228 approved for Academy adults: No rule yet
+- CLM-9228 approved for Academy adults: New job, small charity, no AI rules. You have to write up a meeting about closing one of the sites, which staff don’t know about yet. Your manager says, “Use whatever you like.” What do you do?
+- CLM-9228 approved for Academy adults: Write it yourself, and ask for a clear rule on confidential papers
+- CLM-9228 approved for Academy adults: Yes. With no rule, keep confidential work out and ask the question.
+- CLM-9228 approved for Academy adults: Ask a chatbot for a blank layout, and tell it nothing about the meeting
+- CLM-9228 approved for Academy adults: That keeps the news out of it. The next person will still have no rule to follow. Who could you ask for one?
+- CLM-9228 approved for Academy adults: Go ahead, as your manager has said yes
+- CLM-9228 approved for Academy adults: A quick yes to a tool may not have been meant for papers like these. What would you point out before you use it?
+- CLM-9228 approved for Academy adults: It’s already in there
+- CLM-9228 approved for Academy adults: You remember that last week you pasted a colleague’s sick note into a free chatbot. Nobody has noticed. What do you do?
+- CLM-9228 approved for Academy adults: Delete the chat, and don’t do it again
+- CLM-9228 approved for Academy adults: Both are sensible. Your workplace may still need to know, as it isn’t only your information. Who would you tell?
+- CLM-9228 approved for Academy adults: Say nothing, because telling people would only cause a fuss
+- CLM-9228 approved for Academy adults: It’s natural to hope it blows over. An early word gives people more choices than a late one. Who looks after personal data where you work?
+- CLM-9228 approved for Academy adults: Tell your manager today, and say what went in
+- CLM-9228 approved for Academy adults: Yes. Say which tool and when, too. If someone looks after personal data where you work, tell them as well.
+- CLM-9228 approved for Academy adults: The open day notice
+- CLM-9228 approved for Academy adults: Your employer provides an AI tool. The policy says it’s fine for general wording, with no personal details. You want plainer words for a public notice about an open day. What do you do?
+- CLM-9228 approved for Academy adults: Use the free one you have at home, as it writes better
+- CLM-9228 approved for Academy adults: It may well write better. It isn’t the tool your employer agreed to. Go back to the three checks. Which one fails?
+- CLM-9228 approved for Academy adults: Use your employer’s tool, then read the result against the notice
+- CLM-9228 approved for Academy adults: Yes. The rule, the tool and the details all check out. Go ahead.
+- CLM-9228 approved for Academy adults: Write it by hand, to be on the careful side and avoid any doubt
+- CLM-9228 approved for Academy adults: Nothing wrong with that. This use is allowed, though, so you don’t have to avoid it. Run the three checks. Do they pass?
+- CLM-9228 approved for Academy adults: Say it in your own words
+- CLM-9228 approved for Academy adults: Tell someone at home or at work your three checks before you paste. Then finish: “If I want to paste work text into a chatbot, then I ...” Listener: ask “what if there isn’t a rule?”
+- CLM-9228 approved for Academy adults: Example: “If I want to paste work text into a chatbot, then I check the rule, the tool and the details. If there’s no rule, I ask.”
+- CLM-9228 approved for Academy adults: Share the paste rule at home
+- CLM-9228 approved for Academy adults: Without scrolling up, name the three checks before you paste.
+- CLM-9228 approved for Academy adults: Come back in a week and say who at work you’d ask about AI tools. Nothing is stored.
+- CLM-9228 approved for Academy adults: Your family action is below this practice round.
+- CLM-9228 approved for Academy adults: Pick a day this week. Find your workplace’s rules on AI tools, or note who to ask.
+- CLM-9228 approved for Academy adults: At home, explain the rule to someone else in the family in one sentence.
+- CLM-9228 approved for Academy adults: Agree a household version: no passwords, bank details or other people’s private information in a chatbot.
+- CLM-9228 approved for Academy adults: Say it as an if-then: “If it’s about a real person, then it stays out.”
+- CLM-9228 approved for Academy adults: What do you paste into chatbots without thinking?
+- CLM-9228 approved for Academy adults: Who at work would you ask about the rules?
+- CLM-9229 approved for Academy adults: Check the output
+- CLM-9229 approved for Academy adults: After this, you can check a chatbot’s answer at its source, use what holds up, and say what you couldn’t check.
+- CLM-9229 approved for Academy adults: Facilitator: if someone trusts the tidy answer, say “it does look finished, which line backs it?” Keep it to one example. Stop if it becomes a row about whether AI is good or bad.
+- CLM-9229 approved for Academy adults: Three links
+- CLM-9229 approved for Academy adults: You’re writing a briefing about bike parking at your office. The AI tool you’re allowed to use gives you three points, each with a web link. The first link opens, but the page is about car parks. What do you do?
+- CLM-9229 approved for Academy adults: Ask the chatbot if its points are right, and go with its answer
+- CLM-9229 approved for Academy adults: It’s quick. The chatbot can sound just as sure the second time. What could you look at that isn’t the chatbot?
+- CLM-9229 approved for Academy adults: Drop the first point and keep the two that seem to be all right
+- CLM-9229 approved for Academy adults: You’ve dealt with the one you know about. It’s also a hint about the others. What would back them up?
+- CLM-9229 approved for Academy adults: Open all three links and look for the line that backs each point
+- CLM-9229 approved for Academy adults: Yes. A page can be real and still not say what the summary says.
+- CLM-9229 approved for Academy adults: You went to the source, and you looked for the line, not only the link.
+- CLM-9229 approved for Academy adults: The NCSC says AI tools can present incorrect statements as facts. A polished page isn’t a sign that it’s right.
+- CLM-9229 approved for Academy adults: Chatbots can write confident answers that are wrong, including made-up sources. Check before you rely on it.
+- CLM-9229 approved for Academy adults: Your own notes
+- CLM-9229 approved for Academy adults: This time there’s nothing to look up. The tool has turned your own meeting notes into a summary. It says, “The team agreed to close on Fridays.” You remember talking about it. You don’t remember agreeing. What do you do?
+- CLM-9229 approved for Academy adults: Send it round, marked “AI summary, please check”
+- CLM-9229 approved for Academy adults: The label is honest. It also hands the job to busy people who may skim it. What could you compare it with first?
+- CLM-9229 approved for Academy adults: Read it line by line against your notes before you send it
+- CLM-9229 approved for Academy adults: Yes. Here your notes are the source. A summary can turn “discussed” into “agreed”.
+- CLM-9229 approved for Academy adults: Send it. It came from your notes, so it can’t have added anything
+- CLM-9229 approved for Academy adults: It feels like it could only repeat what you wrote. It can still change the meaning. Which word in that line would you check?
+- CLM-9229 approved for Academy adults: Two out of three
+- CLM-9229 approved for Academy adults: You asked for the closing date, the form and the area rule for a small grant. The funder’s own page backs the date and the form. It says nothing about which areas can apply. Your manager wants an update now. What do you do?
+- CLM-9229 approved for Academy adults: Pass on the date and form, and say the area rule isn’t checked yet
+- CLM-9229 approved for Academy adults: Yes. You use what holds up, and you’re open about the gap.
+- CLM-9229 approved for Academy adults: Pass on all three, since two were right and the third looks the same
+- CLM-9229 approved for Academy adults: Two good answers make the third feel solid. Each one stands or falls by itself. What would you say about the area rule?
+- CLM-9229 approved for Academy adults: Pass on nothing until you’ve checked it all again
+- CLM-9229 approved for Academy adults: Careful, and fine if there’s time. Two of the points are already backed by the funder. What could you tell your manager now?
+- CLM-9229 approved for Academy adults: Say it in your own words
+- CLM-9229 approved for Academy adults: Tell someone how you’d check a chatbot’s summary when it has links, and when it doesn’t. Then finish: “If a chatbot gives me an answer I’ll rely on, then I ...” Listener: ask “what if you can’t check part of it?”
+- CLM-9229 approved for Academy adults: Example: “If a chatbot gives me an answer I’ll rely on, then I find the line that backs it, and I say which parts I couldn’t check.”
+- CLM-9229 approved for Academy adults: Try a check together
+- CLM-9229 approved for Academy adults: Without scrolling up, what do you look for when you open a link: the page, or something on it?
+- CLM-9229 approved for Academy adults: Come back in a week with one chatbot answer you checked. Say what you found. Nothing is stored.
+- CLM-9229 approved for Academy adults: Your family action is below this practice round.
+- CLM-9229 approved for Academy adults: Pick an evening this week. Ask a chatbot a question you already know the answer to, with someone else in the family.
+- CLM-9229 approved for Academy adults: Look at whether it got it right and whether its sources exist.
+- CLM-9229 approved for Academy adults: Agree one thing you will always check before relying on a chatbot answer.
+- CLM-9229 approved for Academy adults: Say it as an if-then: “If it matters, then we look it up somewhere else.”
+- CLM-9229 approved for Academy adults: When has a chatbot sounded sure and been wrong?
+- CLM-9229 approved for Academy adults: What would you never rely on it for?
+- CLM-9230 approved for Academy adults: The boss’s voice on the phone
+- CLM-9230 approved for Academy adults: After this, you can check an urgent work call on a number you already had, then act on what you find.
+- CLM-9230 approved for Academy adults: Facilitator: if someone says they’d know the voice, say “you might, and what’s your check if you’re wrong?” Don’t play fake voices to anyone. Stop if somebody has been caught out this way and doesn’t want to go over it.
+- CLM-9230 approved for Academy adults: Late shift
+- CLM-9230 approved for Academy adults: You’re on the late shift at a sports centre. The caller sounds just like Ruth, the area manager. “I’m locked out. A code has just gone to the office phone. Read it to me, quick, I’m about to walk into a meeting.” What do you do?
+- CLM-9230 approved for Academy adults: Hang up, and ring Ruth on the number in the staff list
+- CLM-9230 approved for Academy adults: Yes. If it was Ruth, she’ll pick up or call you back. If it wasn’t, the code is still yours.
+- CLM-9230 approved for Academy adults: Ask her a question that only Ruth could answer
+- CLM-9230 approved for Academy adults: It slows things down, which helps. Answers can be guessed or found out, though. Which number do you already have for her?
+- CLM-9230 approved for Academy adults: Read it out. You’d know Ruth’s voice anywhere
+- CLM-9230 approved for Academy adults: It may sound exactly like her. A voice can be copied, so it can’t be the check. What else have you got for Ruth?
+- CLM-9230 approved for Academy adults: You didn’t try to judge the voice. You changed the route, and used a number you already had.
+- CLM-9230 approved for Academy adults: Look at the ask, not the sound: money, a code or something private means you call back.
+- CLM-9230 rejected: A voice can be faked. If a call asks for money or secrets, hang up and call back on a number you already have. Reason: This is the rule for a suspicious call. It leaves out that a landline may stay connected to the caller, so ringing back on it can reach the same person. Nothing in the session says what to do if money or a code has already gone.
+- CLM-9230 approved for Academy adults: Three faces on a screen
+- CLM-9230 approved for Academy adults: It’s a video call this time. You can see the finance director and two people you know. “Set up this new payee now. Don’t bring Sam in, it’s confidential.” Sam always signs off new payees. What do you do?
+- CLM-9230 approved for Academy adults: Go ahead. You can see all three of them, so it must be real
+- CLM-9230 approved for Academy adults: Faces feel like proof. Pictures can be faked as well as voices. What usually happens when there’s a new payee?
+- CLM-9230 approved for Academy adults: Leave the call and use the normal steps, with Sam
+- CLM-9230 approved for Academy adults: Yes. A real request can go through the usual steps. Being told to skip one is a reason to stop.
+- CLM-9230 approved for Academy adults: Ask one of them to wave or turn round
+- CLM-9230 approved for Academy adults: It’s a clever idea, and it may not show you anything. There’s a check that doesn’t rely on your eyes. Who normally signs this off?
+- CLM-9230 approved for Academy adults: It really was Ruth
+- CLM-9230 approved for Academy adults: Next day, Ruth’s voice asks you to pay a pool repair firm today. You hang up and ring the number in the staff list. She answers. It was her. The order and the sign-off are in the system too. What do you do?
+- CLM-9230 approved for Academy adults: Ask a colleague to look it over before you pay
+- CLM-9230 approved for Academy adults: A second look is never wrong. You’ve reached Ruth, and the paperwork is there. What would you want them to look for?
+- CLM-9230 approved for Academy adults: Refuse, because any urgent call about money is a trick
+- CLM-9230 approved for Academy adults: Some are. This one came through your check. What did you find out when you rang the staff list number?
+- CLM-9230 approved for Academy adults: Pay the firm through the normal steps
+- CLM-9230 approved for Academy adults: Yes. You checked, it held up, and now you can get on with it.
+- CLM-9230 approved for Academy adults: Say it in your own words
+- CLM-9230 approved for Academy adults: Tell someone what you’d say to a boss who sounds cross about being called back. Then finish: “If a call asks for money or a code, then I ...” Listener: play the boss and say “there’s no time!”
+- CLM-9230 approved for Academy adults: Example: “If a call asks for money or a code, then I hang up and ring the number I already had. I say: I do this with everyone.”
+- CLM-9230 approved for Academy adults: Agree a family callback rule
+- CLM-9230 approved for Academy adults: Without scrolling up, what tells you to call back: how the voice sounds, or what it asks for?
+- CLM-9230 approved for Academy adults: Come back in a week and say your call-back line out loud again. Nothing is stored.
+- CLM-9230 approved for Academy adults: Your family action is below this practice round.
+- CLM-9230 rejected: Pick a day this week. Tell the family about the callback rule: hang up and call back on a number you already have. Reason: The family rule may be used on a landline. It can stay connected to the caller, so ringing straight back can reach the same person.
+- CLM-9230 approved for Academy adults: Check everyone has each other’s numbers saved.
+- CLM-9230 approved for Academy adults: Agree that nobody in the family will ever be cross about being called back.
+- CLM-9230 approved for Academy adults: Say it as an if-then: “If one of us rings and asks for money, then we call back.”
+- CLM-9230 approved for Academy adults: Who at work could ask you to pay or share something?
+- CLM-9230 approved for Academy adults: Which numbers do you already have for them?
+- CLM-9231 approved for Academy adults: New bank details by email
+- CLM-9231 approved for Academy adults: After this, you can check a change of bank details on a number from your own records, then act on what you find.
+- CLM-9231 approved for Academy adults: Facilitator: if someone would have paid, say “it was a very ordinary email, how else could you reach him?” Don’t ask anyone about their own bank details. Stop if someone has lost money this way and it’s upsetting them.
+- CLM-9231 approved for Academy adults: Marek’s wages
+- CLM-9231 approved for Academy adults: You do the payroll. An email comes from Marek in the warehouse: “I’ve switched banks. Please pay my wages into this account from Friday.” It’s his name, and it sounds like him. What do you do?
+- CLM-9231 approved for Academy adults: Change it. They’re his own wages, so who else would ask?
+- CLM-9231 approved for Academy adults: It looks like it could only be Marek. Someone else could be using his email. How could you reach him without it?
+- CLM-9231 approved for Academy adults: Ring Marek on the number in his staff file
+- CLM-9231 approved for Academy adults: Yes. That number was there before the email, so the email can’t have changed it.
+- CLM-9231 approved for Academy adults: Reply to the email and ask him to confirm it
+- CLM-9231 approved for Academy adults: Checking is right. A reply goes back to whoever sent the message. What other way have you got to reach him?
+- CLM-9231 approved for Academy adults: You left the email and used a number that was already in your records.
+- CLM-9231 approved for Academy adults: It’s the same for a supplier, a landlord or a colleague. A new account means one call before you change anything.
+- CLM-9231 rejected: An email asking to change where money goes can be a trick. Check by phone on a number from your own records. Reason: Payment diversion is a way money is lost, but no line in the session says who to tell or what to do if the money has already been sent.
+- CLM-9231 approved for Academy adults: A number that doesn’t work
+- CLM-9231 approved for Academy adults: A cleaning firm emails new bank details. You ring the number in your records, and it’s been cut off. The email says, “We’ve moved, use this mobile.” The invoice is due today. What do you do?
+- CLM-9231 approved for Academy adults: Leave the old details in place, and wait to hear from them
+- CLM-9231 approved for Academy adults: Not changing anything yet is right. Waiting could take a while, though. Where else might you find a number for them?
+- CLM-9231 approved for Academy adults: Ring the mobile in the email, as it’s the only one left
+- CLM-9231 approved for Academy adults: It feels like the only way through. It leads back to whoever wrote the email. Where might an older number be?
+- CLM-9231 approved for Academy adults: Hold the change, and find a number on their contract or website
+- CLM-9231 approved for Academy adults: Yes. A late invoice can be sorted out. You need a route the email didn’t give you.
+- CLM-9231 approved for Academy adults: The change is real
+- CLM-9231 approved for Academy adults: You find the firm’s number on last year’s contract. Their accounts team says yes, the bank has changed, and reads out the same details. Your workplace asks for a second person to sign off changes. What do you do?
+- CLM-9231 approved for Academy adults: Make the change, and get it signed off
+- CLM-9231 approved for Academy adults: Yes. You checked on your own route and it held up. The second person is the last step.
+- CLM-9231 approved for Academy adults: Leave it a month, in case something turns up
+- CLM-9231 approved for Academy adults: It’s careful. The firm has confirmed it, and they’re waiting to be paid. Which step is left?
+- CLM-9231 approved for Academy adults: Make the change without the sign-off, as the call has settled it
+- CLM-9231 approved for Academy adults: The call was a strong check. The second person catches slips that you might miss. Who signs off where you work?
+- CLM-9231 approved for Academy adults: Say it in your own words
+- CLM-9231 approved for Academy adults: Tell someone why replying to the email isn’t a check. Then finish: “If someone sends me new bank details, then I ...” Listener: ask “what if the number doesn’t work?”
+- CLM-9231 approved for Academy adults: Example: “If someone sends me new bank details, then I ring them on a number I had before the email came.”
+- CLM-9231 approved for Academy adults: Use it at home too
+- CLM-9231 approved for Academy adults: Without scrolling up, name two places to find a number that the email didn’t give you.
+- CLM-9231 approved for Academy adults: Come back in a week and try the same question on a bill at home. Nothing is stored.
+- CLM-9231 approved for Academy adults: Your family action is below this practice round.
+- CLM-9231 approved for Academy adults: Pick a day this week. Talk with someone at home about the household bills you pay by bank transfer, such as a builder or a landlord.
+- CLM-9231 approved for Academy adults: Agree that any change of bank details gets a phone check on a number you already had.
+- CLM-9231 approved for Academy adults: Save those numbers now, before anyone asks.
+- CLM-9231 approved for Academy adults: Say it as an if-then: “If the account changes, then we ring before we pay.”
+- CLM-9231 approved for Academy adults: Which payments at home could someone try to redirect?
+- CLM-9231 approved for Academy adults: Where would you find a number you already had?
+- CLM-9232 approved for Academy adults: Your own details in chatbots
+- CLM-9232 approved for Academy adults: After this, you can get useful help from a chatbot and leave out details that point to a real person.
+- CLM-9232 approved for Academy adults: Facilitator: if someone has shared a lot already, say “that’s common, what would you leave out next time?” Don’t ask to read their chats. Stop if the talk moves on to someone’s real health or money worries.
+- CLM-9232 approved for Academy adults: The knee letter
+- CLM-9232 approved for Academy adults: A letter comes about your knee. It has your name, address, patient number and three lines you can’t follow. You think a chatbot could put it into plain words. What do you do?
+- CLM-9232 approved for Academy adults: Cover your name, and photograph the rest
+- CLM-9232 approved for Academy adults: A good start. The address and patient number still point to you. Which part do you need help with?
+- CLM-9232 approved for Academy adults: Photograph all of it. It’s your letter, so it’s up to you
+- CLM-9232 approved for Academy adults: It is up to you. Once it’s sent, you may not be able to take it back. How much of it does the chatbot need?
+- CLM-9232 approved for Academy adults: Type in only the three lines you can’t follow
+- CLM-9232 approved for Academy adults: Yes. It has what it needs, and nothing that says who you are. For what it means for you, ask the clinic.
+- CLM-9232 approved for Academy adults: You asked for help with the words, not with the whole letter.
+- CLM-9232 approved for Academy adults: The test: could someone tell who this is about? If so, take more out.
+- CLM-9232 approved for Academy adults: The NCSC recommends not putting sensitive information into public chatbots.
+- CLM-9232 approved for Academy adults: Your own health, money and family details are worth keeping back from chatbots unless you’re sure where they go.
+- CLM-9232 approved for Academy adults: Your brother’s money
+- CLM-9232 approved for Academy adults: Your brother has told you he’s behind on his loans. You want help finding the right words before you ring him. It isn’t your information this time. What do you do?
+- CLM-9232 approved for Academy adults: Ask for a kind way to start a talk about money, and leave him out of it
+- CLM-9232 approved for Academy adults: Yes. You get the words you need, and his news stays with you.
+- CLM-9232 approved for Academy adults: Put in the whole story, as the advice will be better if it fits him
+- CLM-9232 approved for Academy adults: More detail might make a better answer. It’s his news, and he told you. What could you ask without him in it?
+- CLM-9232 approved for Academy adults: Ask your brother if he’d mind you using it
+- CLM-9232 approved for Academy adults: Asking him is thoughtful. Even with a yes, you can leave most of it out. What’s the least it needs?
+- CLM-9232 approved for Academy adults: A week of dinners
+- CLM-9232 approved for Academy adults: You want a chatbot to plan five quick dinners for four people, twenty minutes each, with no fish. What do you do?
+- CLM-9232 approved for Academy adults: Add your names, ages and address, so it can find shops near you
+- CLM-9232 approved for Academy adults: It sounds helpful. The meal plan doesn’t need any of it. What would you lose by leaving it out?
+- CLM-9232 approved for Academy adults: Ask it just like that
+- CLM-9232 approved for Academy adults: Yes. It has all it needs, and nobody could tell who you are. Enjoy the help.
+- CLM-9232 approved for Academy adults: Leave out the number of people and the fish
+- CLM-9232 approved for Academy adults: You can say as little as you like. These details don’t point to anyone, though. Could someone tell who this is about?
+- CLM-9232 approved for Academy adults: Say it in your own words
+- CLM-9232 approved for Academy adults: Tell someone what you’d leave out of the knee letter, and why. Then finish: “If I want a chatbot’s help with something private, then I ...” Listener: ask “could someone still tell it’s you?”
+- CLM-9232 approved for Academy adults: Example: “If I want a chatbot’s help with something private, then I give it only the part I’m stuck on, with nothing that says who it’s about.”
+- CLM-9232 approved for Academy adults: Agree what stays out
+- CLM-9232 approved for Academy adults: Without scrolling up, say the test question for deciding what to take out.
+- CLM-9232 approved for Academy adults: Come back in a week and try the test on the last thing you typed. Nothing is stored.
+- CLM-9232 approved for Academy adults: Your family action is below this practice round.
+- CLM-9232 approved for Academy adults: Pick a day this week. Together, list what the family keeps out of chatbots: passwords, bank details, health details and other people’s information.
+- CLM-9232 approved for Academy adults: Look at the settings of a chatbot someone in the family uses, and talk about what they say.
+- CLM-9232 approved for Academy adults: Agree who to ask if you’re unsure.
+- CLM-9232 approved for Academy adults: Say it as an if-then: “If someone could tell who it’s about, then we take more out.”
+- CLM-9232 approved for Academy adults: What would you never type into a chatbot?
+- CLM-9232 approved for Academy adults: Who else’s details do you hold?
+- CLM-9233 approved for Academy adults: Bring it home
+- CLM-9233 approved for Academy adults: After this, you can open a calm talk about chatbots at home, and weigh up one real use with the habits you’ve learned.
+- CLM-9233 approved for Academy adults: Facilitator: if someone gets lectured, say “let’s hear how they use it first”. Keep the first talk to ten minutes. Stop if it becomes two people against one, and pick it up another day.
+- CLM-9233 approved for Academy adults: Sunday lunch
+- CLM-9233 approved for Academy adults: Your dad reads out a poem a chatbot wrote for him. Your teenager rolls their eyes: “Everyone uses it for everything.” You’ve learned a lot about this at work. How do you bring it up?
+- CLM-9233 approved for Academy adults: Ask each of them to show you one thing they use it for
+- CLM-9233 approved for Academy adults: Yes. You find out what really happens, and they get to go first.
+- CLM-9233 approved for Academy adults: Put your work’s AI rules in the family chat
+- CLM-9233 approved for Academy adults: The rules may be good ones. They were written for work, and nobody has had a say. What could you ask first?
+- CLM-9233 approved for Academy adults: Tell them both to stop until you’ve worked out some rules
+- CLM-9233 approved for Academy adults: You want to get it right. A ban can end the talk before it starts. What would you like to know from them?
+- CLM-9233 approved for Academy adults: You asked before you told. People are more open when they’ve shown you something first.
+- CLM-9233 approved for Academy adults: Then you can bring in the three habits, one at a time.
+- CLM-9233 approved for Academy adults: The habits from work help at home: keep private details back, check what it says, and call back before you pay.
+- CLM-9233 approved for Academy adults: It’s your turn
+- CLM-9233 approved for Academy adults: Your teenager says, “You told us the pool shut at six because a chatbot said so. It shut at five.” They’re right. What do you say?
+- CLM-9233 approved for Academy adults: Point out that they’ve got plenty of things wrong with it as well
+- CLM-9233 approved for Academy adults: That may be true. It turns the talk into a contest. What could you say that lets them be right?
+- CLM-9233 approved for Academy adults: Say that you were in a rush that day
+- CLM-9233 approved for Academy adults: Probably so, and it happens to all of us. It leaves out the useful part. What would you do next time?
+- CLM-9233 approved for Academy adults: “Fair point.” Then look on the pool’s own site together
+- CLM-9233 approved for Academy adults: Yes. You’ve shown them the habit, and that nobody has to be perfect.
+- CLM-9233 approved for Academy adults: Dad’s invitation
+- CLM-9233 approved for Academy adults: Your dad asks a chatbot for an invitation. He types: “A friendly note for a street party in July. Bring a dish to share.” He asks you, “Is this all right?” What do you say?
+- CLM-9233 approved for Academy adults: Offer to write the invitation for him
+- CLM-9233 approved for Academy adults: That’s kind. He was doing fine, though. What could you check with him, and then leave him to it?
+- CLM-9233 approved for Academy adults: “Yes, that’s fine. Read it through before you send it”
+- CLM-9233 approved for Academy adults: Yes. No private details, nothing to pay, and he’ll check it. It’s a good use.
+- CLM-9233 approved for Academy adults: “Better not. You can’t trust those things”
+- CLM-9233 approved for Academy adults: Being careful is fair. Go through the habits: private details, checking, paying. Does his note trip any of them?
+- CLM-9233 approved for Academy adults: Say it in your own words
+- CLM-9233 approved for Academy adults: Tell someone the three habits, in your own words. Then finish: “If someone at home shows me something from a chatbot, then I ...” Listener: say which habit would help you most.
+- CLM-9233 approved for Academy adults: Example: “If someone at home shows me something from a chatbot, then I ask how they used it, and we check one thing together.”
+- CLM-9233 approved for Academy adults: Hold a family chat
+- CLM-9233 approved for Academy adults: Without scrolling up, name the three habits from this track.
+- CLM-9233 approved for Academy adults: Come back in a month and ask which habit has stuck. Nothing is stored.
+- CLM-9233 approved for Academy adults: Your family action is below this practice round.
+- CLM-9233 approved for Academy adults: Pick a meal this week. Ask everyone how they use chatbots, and listen first.
+- CLM-9233 approved for Academy adults: Share the three habits: keep private details back, check what it says, call back before you pay.
+- CLM-9233 approved for Academy adults: Agree one household rule together and write it down.
+- CLM-9233 approved for Academy adults: Say it as an if-then: “If one of us isn’t sure, then we ask each other.”
+- CLM-9233 approved for Academy adults: What do you find chatbots useful for?
+- CLM-9233 approved for Academy adults: Which habit is hardest to keep?

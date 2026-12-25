@@ -1,10 +1,20 @@
+import { readdirSync } from "node:fs";
 import { NextRequest } from "next/server";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { serve as middleware } from "../middleware";
+import { isLaunchPath } from "../lib/launch";
 import { servedPath } from "../lib/release";
 import { TRACKS } from "../lib/academy/tracks";
 import { COURSE_SESSIONS } from "../lib/course/sessions";
 import { sitemapPaths } from "../app/sitemap";
+
+// Every simulation and mission on disk, held ones included: none may open, whatever its status.
+const practiceRoutes = [["practice", "sims"], ["missions", "missions"]].flatMap(([route, folder]) => [
+  `/library/academy/${route}`,
+  ...readdirSync(`content/academy/${folder}`, { recursive: true, encoding: "utf8" })
+    .filter((file) => file.endsWith(".json"))
+    .map((file) => `/library/academy/${route}/${file.split("/").pop()!.split(".")[0].toLowerCase()}`),
+]);
 
 const overrides = ["KEEPWISE_PREVIEW", "KEEPWISE_STUDY", "LAUNCH_ALL"];
 
@@ -42,15 +52,24 @@ it.each(["r0", "r1"])("%s hides every Academy activity, course page and related 
       const base = `/library/academy/${track.id}`;
       return [base, ...track.activities.map(activity => `${base}/${activity.id}`)];
     }),
+    ...practiceRoutes,
     "/course", "/course/record",
     ...COURSE_SESSIONS.flatMap(({ href }) => href ? [href, `${href}/paper`] : []),
     "/library/x/academy-missions", "/library/x/academy-roles", "/library/x/lesson-player", "/library/x/simulation-player",
   ];
+  expect(practiceRoutes).toHaveLength(2 + 50 + 42);
   const sitemap = sitemapPaths();
   for (const path of paths) {
     const href = path + "?from=guide#activity";
     expect(middleware(new NextRequest(new URL(href, "https://example.invalid"))).status, path).toBe(404);
     expect(servedPath(href), path).toBeUndefined();
     expect(sitemap, path).not.toContain(path);
+  }
+});
+
+it("keeps practice and missions off the launch list with no release set", () => {
+  for (const path of practiceRoutes) {
+    expect(isLaunchPath(path), path).toBe(false);
+    expect(middleware(new NextRequest(new URL(path, "https://example.invalid"))).status, path).toBe(404);
   }
 });

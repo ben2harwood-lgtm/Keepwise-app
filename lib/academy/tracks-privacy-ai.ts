@@ -14,20 +14,13 @@
  * billing routes, NCSC advice and ChatGPT settings are in the claims register (CLM-2950 to CLM-2960).
  * Menus move between versions, so each platform step says “search the setting name”.
  */
-import type { Step } from "../../components/course/types";
-import { hmm, no, ok } from "./steps";
+import { end, hmm, no, ok } from "./steps";
 import type { Activity } from "./tracks";
-
-const end = (mission: string, extra: string[] = []): Step => ({
-  kind: "end", title: "Now do it for real",
-  body: [...extra, `Your mission: ${mission} The steps are below this practice round.`],
-  links: [{ label: "See the mission", href: "#mission" }],
-});
 
 /* ---------- Ages 13 to 14 ---------- */
 
 export const L3_13_14: Activity[] = [{
-  id: "what-your-photo-carries", title: "What your photo carries", pillar: "grow", minutes: 12,
+  id: "what-your-photo-carries", title: "What your photo carries", pillar: "grow", minutes: 9,
   summary: "After this, you can name the three places a photo can give away where you are, and choose what to check or change before you post it.",
   practice: [
     { kind: "choice", title: "A photo of a new bike", lead: "Mia has a new bike. She takes a photo of it on her driveway and is about to post it to a chat with 40 people. Her phone camera is set to save where photos are taken. What should she check first?", options: [
@@ -42,11 +35,11 @@ export const L3_13_14: Activity[] = [{
     ] },
     { kind: "choice", title: "The place is off, but the caption isn’t", lead: "Mia turns the camera’s location setting off. The first photo still has its saved location. Mia retakes the bike photo and checks that it has no saved location. She posts the new photo with the caption “Home sweet home, 7 Oak Road”. The school bus stop sign is clear behind the bike. Has she hidden where she lives?", options: [
       no("Yes. The saved place is off, so the photo doesn’t say where it is", "The new photo has no saved location. The caption and the sign still say where it is. Read the three places again and find the two that are left."),
-      ok("No. The caption and the sign still give the place away", "Yes. Each of the three places can give a clue by itself. She can change the words, crop out the sign or choose a smaller group."),
-      hmm("Crop out the sign and post it", "Cropping fixes the sign. The caption still has the address on it. What would you change in the words?"),
+      ok("No. The caption and the sign still give the place away", "Yes. Each of the three places can give a clue by itself. She can take the post down first. Then she can take the address out of the words, crop out the sign, and choose who sees it before she posts again."),
+      hmm("Nearly. She only needs to crop out the sign", "Cropping fixes the sign. The caption still has the address on it. What would you change in the words?"),
     ] },
     { kind: "choice", title: "Small clues that add up", lead: "A made-up account posts three things in one week. Monday: a photo at the school gate. Wednesday: a caption, “Bus at 8:05 as always”. Friday: a photo with a bag that shows the name of a sports club. What can a stranger put together?", options: [
-      ok("Roughly where this person is, and at what time, by joining the three posts", "Yes. Small clues add up. You don’t need to worry about each one. Pick the one that is easiest to change and change that."),
+      ok("Roughly where this person is, and at what time, by joining the three posts", "Yes. Small clues add up. If this was your account, you could take down the posts that show a school, a time or a place you go, and check who can see the rest."),
       no("Nothing, because each post alone doesn’t say much, and none of them has an address in it", "Each post alone is small. Together they can say where and when. Add them up and see what the three give."),
       hmm("Only the Wednesday caption matters, because it has a time", "The time is a big clue. The gate and the club name add the place. What is the easiest one to change?"),
     ] },
@@ -70,7 +63,7 @@ export const L3_13_14: Activity[] = [{
 /* ---------- Ages 15 to 16 ---------- */
 
 export const L3_15_16: Activity[] = [{
-  id: "put-a-sharing-mistake-right", title: "Put a sharing mistake right", pillar: "grow", minutes: 15,
+  id: "put-a-sharing-mistake-right", title: "Put a sharing mistake right", pillar: "grow", minutes: 8,
   summary: "After this, you can choose the quickest step that reduces who can see something you shared, say sorry in a sentence, and say what you can’t undo.",
   practice: [
     { kind: "choice", title: "Priya asks", lead: "You added a photo of your friend Priya, mid-sneeze, to a shared album that anyone with the link can open. She texts you. What do you do?", cards: [{ from: "Priya (made up)", text: "can you take that photo down? i didn’t love it" }], options: [
@@ -113,8 +106,8 @@ export const L3_15_16: Activity[] = [{
 /* ---------- Ages 17 to 18 ---------- */
 
 export const L3_17_18: Activity[] = [{
-  id: "what-it-really-costs", title: "What a subscription really costs", pillar: "setup", minutes: 12,
-  summary: "After this, you can work out what a subscription costs over a year, and say when a trial or a yearly plan is worth it.",
+  id: "what-it-really-costs", title: "What a subscription really costs", pillar: "setup", minutes: 8,
+  summary: "After this, you can work out what a subscription costs over a year, keep track of when a free trial ends, and choose between a monthly and a yearly plan.",
   practice: [
     { kind: "choice", title: "A free week", lead: "A made-up fitness app says: “7 days free, then £7.99 a month”. You sign up with your card and don’t cancel. What will it cost you over the 12 months after the free week?", options: [
       no("£0. It says free, so there is nothing to pay", "Only the first week is free. After that it’s £7.99 each month. Multiply it out."),
@@ -125,20 +118,20 @@ export const L3_17_18: Activity[] = [{
       "You turned a monthly price into a yearly cost. The rule: multiply to the year, and find out what happens when the free time ends.",
       "Before you sign up, look for three things: the price after any free time, how often it is charged, and how you stop it. If any of the three is missing, that is worth noticing.",
     ] },
-    { kind: "choice", title: "Monthly or yearly", lead: "The same app offers £7.99 a month, or £59.99 charged once for a year. You think you’ll use it for about four months. Which costs less?", options: [
-      hmm("Yearly, because £59.99 is less than the £95.88 you’d pay by the month for a whole year", "That is true if you use it all year. You said four months. Work out four months on the monthly plan."),
-      no("Yearly, because the price per month is lower", "The price per month is lower, but you pay it all at once, and you’d use less than you pay for. Work out what four months costs on the monthly plan."),
-      ok("Monthly. Four months is £31.96, and yearly only wins after about eight months", "Yes. £7.99 × 4 = £31.96. The yearly price pays off only past about 7.5 months."),
-    ] },
     { kind: "choice", title: "A free month with your card", lead: "A streaming site offers “1 month free, then £10.99 a month”. You sign up and the screen says “Welcome!”. What do you do first?", options: [
       ok("Put the end date and the price in your calendar today", "Yes. Add a reminder a few days before it ends too, so you have time to decide or to cancel."),
       hmm("Remember the date in your head", "A date in your head is easy to lose. Write it down where you will see it, with the price after it."),
       no("Cancel later, once the bill email arrives and I can see the price", "By then the first payment has usually gone. Write the end date and the price into your calendar today."),
     ] },
-    { kind: "choice", title: "A charge you don’t recognise", lead: "You’re away from home. Your bank app shows £4.99 to “APPSTORE-SUB”. You don’t recognise it. The adult whose card you use isn’t around. What do you do?", options: [
-      no("Ignore it for now. It’s only £4.99, and the adult who pays can look when they’re back next week", "A small charge can repeat every month. Find out what it is, and ask your adult too."),
-      ok("Look in my subscriptions list for the app, and tell the adult who pays", "Yes. Your account may show which app it is. If you can’t find it, say so and ask for help."),
-      hmm("Call your bank about it straight away", "Calling the bank is never wrong. Here you can first look in your subscriptions list. It often names the app, and you can tell the adult who pays too."),
+    { kind: "choice", title: "A charge you don’t recognise", lead: "You’re away from home. Your bank app shows £4.99 to “APPSTORE-SUB”. You don’t recognise it. You share an app store account with an adult at home, who isn’t around. What do you do?", options: [
+      no("Ignore it for now. It’s only £4.99, and it’s probably something one of us signed up for", "A small charge can repeat every month. Find out what it is, and ask the other person too."),
+      ok("Look in the account’s subscriptions list, and message the adult who shares it", "Yes. The list may show which app it is. If neither of you knows it, call your bank."),
+      hmm("Call your bank about it straight away", "Calling the bank is never wrong. Here you can first look in your subscriptions list. It often names the app. If it doesn’t, then call."),
+    ] },
+    { kind: "choice", title: "Monthly or yearly", lead: "Back to the fitness app. It offers £7.99 a month, or £59.99 charged once for a year. You think you’ll use it for about four months. Which costs less?", options: [
+      hmm("Yearly, because £59.99 is less than the £95.88 you’d pay by the month for a whole year", "That is true if you use it all year. You said four months. Work out four months on the monthly plan."),
+      no("Yearly, because the price per month is lower", "The price per month is lower, but you pay it all at once, and you’d use less than you pay for. Work out what four months costs on the monthly plan."),
+      ok("Monthly. Four months is £31.96, and yearly only wins after about eight months", "Yes. £7.99 × 4 = £31.96. The yearly price pays off only past about 7.5 months."),
     ] },
     { kind: "say", title: "Say it as an if-then", prompt: "Say to someone else: why does the monthly price not tell you enough? Then finish: “If a trial or an offer asks for my card, then I ...” Listener: ask “what would you check first?”", example: ["Example: “If a trial asks for my card, then I work out the price for a year, and put the end date in my calendar before I tap sign up.”"] },
     end("work out the yearly cost of one subscription you or your family pay for.", ["Recall: without scrolling up, say the three things to look for before you sign up.", "Come back next month and do the same for one more. Nothing is stored."]),
@@ -152,7 +145,7 @@ export const L3_17_18: Activity[] = [{
   ] },
   talk: ["Which subscription do you use least?", "What would you do with the yearly money instead?", "Facilitator: if they pick a wrong option, say “that one is tempting, what would you work out next?” This is about the sums, not about spending. Never ask for card details. Stop if it feels like a lecture."],
 }, {
-  id: "cancel-it-properly", title: "Cancel it properly", pillar: "setup", minutes: 12,
+  id: "cancel-it-properly", title: "Cancel it properly", pillar: "setup", minutes: 8,
   summary: "After this, you can find where a subscription is billed, ask to cancel it there, and check the cancellation really happened.",
   practice: [
     { kind: "choice", title: "Tom deleted the app", lead: "Tom, a made-up friend, wants to stop paying for a language app. He deletes the app from his phone and says “done, cancelled”. Is he right?", options: [
@@ -196,7 +189,7 @@ export const L3_17_18: Activity[] = [{
 /* ---------- Adults ---------- */
 
 export const L3_ADULTS: Activity[] = [{
-  id: "one-change-one-week", title: "Try one change for a week", pillar: "grow", minutes: 10,
+  id: "one-change-one-week", title: "Try one change for a week", pillar: "grow", minutes: 7,
   summary: "After this, you can pick one small, reversible change for your family, plan one exception, and review it without blame.",
   practice: [
     { kind: "choice", title: "Phones at dinner", lead: "Dinner keeps getting interrupted by phones. One parent wants a ban. A teenager says it isn’t fair. A younger child doesn’t mind. What do you suggest?", options: [
@@ -235,8 +228,8 @@ export const L3_ADULTS: Activity[] = [{
   ] },
   talk: ["What is one thing that already works in our house?", "What would make a trial feel fair to you?", "Facilitator: keep it light and short. If the talk turns into who’s to blame, say “let’s look at the plan, not the person”. Stop if anyone is upset, and come back another day."],
 }, {
-  id: "what-an-ai-helper-may-do", title: "What an AI helper may do", pillar: "setup", minutes: 12,
-  summary: "After this, you can name four things an AI helper might be allowed to do, choose the fewest it needs, and say what to do when it reads something that tells it to do more.",
+  id: "what-an-ai-helper-may-do", title: "What an AI helper may do", pillar: "setup", minutes: 8,
+  summary: "After this, you can give an AI helper only the access it needs, stop it when a page tells it to do more, and take that access back.",
   practice: [
     { kind: "choice", title: "A helper that can act", lead: "You ask an AI helper to sort out a dinner booking. It can read your email, draft replies, send messages and spend money. Which will you allow for the first try?", options: [
       ok("Read the booking emails and draft a reply, and I send it myself", "Yes. It can help with the reading and the writing, and you check before anything goes out."),
@@ -278,7 +271,7 @@ export const L3_ADULTS: Activity[] = [{
   ] },
   talk: ["Which jobs would you like an AI helper to do for you?", "Which would you never hand over?", "Facilitator: this is about choices, not about whether to use these tools. If they pick a wrong option, say “that one is tempting, what is the worst it could do?” Never ask anyone to open or share a real account in the session. Stop if it becomes a debate about technology."],
 }, {
-  id: "where-your-ai-chat-goes", title: "Where your AI chat goes", pillar: "setup", minutes: 12,
+  id: "where-your-ai-chat-goes", title: "Where your AI chat goes", pillar: "setup", minutes: 7,
   summary: "After this, you can name four separate places an AI tool may keep what you typed, and choose a check for each one.",
   practice: [
     { kind: "choice", title: "Pasting a school email", lead: "Sam, a made-up parent, pastes a school email into an AI chat tool to get a reply drafted. The email has a child’s name and a note about a health appointment. What should Sam check first?", options: [
@@ -297,7 +290,7 @@ export const L3_ADULTS: Activity[] = [{
       hmm("It will disappear after a few days, as chats often do", "Some tools do delete after a time, and many don’t. Look at what your tool says, and delete the chat yourself if you want it gone."),
     ] },
     { kind: "choice", title: "Memory", lead: "Sam also sees a setting called Memory. Sam turns Memory off. Are the old chats gone?", options: [
-      ok("No. Turning Memory off does not delete past chats", "Yes. Memory and the chat list are separate. Delete the old chats yourself if you want them gone."),
+      ok("No. Turning Memory off does not delete past chats", "Yes. Memory and the chat list are separate. Delete the old chats yourself if you want them gone. A saved memory can stay after its chat is deleted, so check those too."),
       hmm("Probably, but I’ll check the chat list", "Checking is the right idea. In ChatGPT, turning Memory off does not delete your past chats. Delete the ones you don’t want."),
       no("Yes. Memory off clears everything, including every old chat", "In ChatGPT, turning Memory off does not delete your past chats. They stay in the chat list until you delete them."),
     ] },

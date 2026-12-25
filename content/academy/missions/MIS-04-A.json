@@ -180,7 +180,7 @@
   "steps": [
     {
       "id": "compare-choose",
-      "instruction": "Use the fictional cards below. They use placeholders and show illustrative checker wording for this lesson. Keep the exercise in text. You do not need to paste anything or open the live checker.",
+      "instruction": "Use the fictional cards below. They use placeholders and show example checker wording. Keep the exercise in text. You do not need to paste anything or open the live checker.",
       "alternative": "Have someone read each card and its example response aloud, with a pause before the explanation."
     },
     {
@@ -200,7 +200,7 @@
     },
     {
       "id": "compare-decision",
-      "instruction": "For any card, compare the explanation with the supplied words, then choose a known retailer or carrier route. If the route yields no answer, pause. End by keeping the generic three-line pause routine, or simply read it back and clear the session.",
+      "instruction": "For any card, compare the explanation with the words on the card. Then choose a shop or delivery company route you already know. If that route gives no answer, pause. End by reading the routine aloud: pause, name the request, use a separate route.",
       "alternative": "Say “Pause. Name the request. Use a separate route.” A spoken rehearsal is enough."
     },
     {
@@ -209,9 +209,9 @@
       "alternative": "Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked."
     }
   ],
-  "expectedOutput": "A paper or spoken comparison of the three cards: exact words or missing evidence, what remains open, and a separately chosen route. Optional takeaway is only the generic pause routine. One if-then plan told to a named person at a set time.",
+  "expectedOutput": "A paper or spoken comparison of the three cards: exact words or missing evidence, what remains open, and a separately chosen route. If you keep anything, keep only the pause routine. One if-then plan told to a named person at a set time.",
   "safeStop": "If anything feels like a real case, stop practice and use the appropriate official help page. For low reading load, choose a single card and compare before stopping. No message or technical result needs to be submitted.",
   "evidence": "read-reflect",
   "checkId": null,
-  "privacyBoundary": "Supplied fictional redacted cards only. No personal messages, files, clipboard reads, sender details, report submission, account data or saved example responses. Use a spoken or paper route and clear the digital session afterwards."
+  "privacyBoundary": "Use only the made-up cards on this page. Leave out personal messages, files, sender details and account details. Do it aloud or on paper. Nothing you do on this page is saved or sent."
 }

@@ -10,19 +10,16 @@ import { CARD_TRACKS, cardsFor, roundFrom, shuffle, type Card } from "../../lib/
 import type { TrackId } from "../../lib/academy/tracks";
 import styles from "./look-closer.module.css";
 
-type Choice = TrackId | "all";
-
 export function LookCloser() {
-  const [track, setTrack] = useState<Choice>("all");
-  const [deck, setDeck] = useState<Card[]>(() => cardsFor("all"));
+  // No cards until an age is picked: each card is written and reviewed for one age group.
+  const [track, setTrack] = useState<TrackId>();
+  const [deck, setDeck] = useState<Card[]>([]);
   const [offset, setOffset] = useState(0);
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const moved = useRef(false);
 
-  // The first render matches the server; the shuffle happens in the browser.
-  useEffect(() => { setDeck(shuffle(cardsFor("all"), Math.random)); }, []);
   useEffect(() => { if (moved.current) heading.current?.focus(); }, [index, offset, track]);
 
   const round = roundFrom(deck, offset);
@@ -30,7 +27,7 @@ export function LookCloser() {
   const card = round[index];
   const option = card && picked !== null ? card.step.options[picked] : undefined;
 
-  function choose(next: Choice) {
+  function choose(next: TrackId) {
     moved.current = true;
     setTrack(next);
     setDeck(shuffle(cardsFor(next), Math.random));
@@ -46,13 +43,13 @@ export function LookCloser() {
     <fieldset className={styles.fieldset}>
       <legend className={styles.legend}>Cards for</legend>
       <ul className={styles.chips}>
-        {[{ id: "all" as const, name: "All ages" }, ...CARD_TRACKS].map((t) => <li key={t.id}>
+        {CARD_TRACKS.map((t) => <li key={t.id}>
           <button type="button" className={styles.chip} aria-pressed={track === t.id} onClick={() => choose(t.id)}>{t.name}</button>
         </li>)}
       </ul>
     </fieldset>
 
-    <section className="kw-glass" aria-labelledby="look-closer-card" style={{ padding: "var(--kw-space-6)" }}>
+    {track && <section className="kw-glass" aria-labelledby="look-closer-card" style={{ padding: "var(--kw-space-6)" }}>
       {finished ? <div className={styles.card}>
         <h2 id="look-closer-card" tabIndex={-1} ref={heading} className={styles.title}>Round finished</h2>
         <p className={styles.lead}>Talk about it: what made each one worth a closer look?</p>
@@ -78,6 +75,6 @@ export function LookCloser() {
           </button>
         </div>}
       </div>}
-    </section>
+    </section>}
   </div>;
 }

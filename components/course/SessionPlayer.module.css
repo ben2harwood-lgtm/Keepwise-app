@@ -32,8 +32,8 @@
   font-size: var(--kw-text-small);
 }
 
-.panel :is(button, a, h2) {
-  scroll-margin-top: 5rem;
+.panel :is(button, a, h2, .actions) {
+  scroll-margin-block: 5rem var(--kw-space-4);
 }
 
 @media (max-width: 320px) {
@@ -431,6 +431,7 @@
 }
 
 .textButton {
+  min-height: 44px;
   padding: var(--kw-space-1) 0;
   border: 0;
   background: none;

@@ -1,0 +1,328 @@
+Reviewer: Claude Opus 5.6 reviewer Q
+Author: Codex and Claude writers, Academy thread
+Date: 2026-12-22
+
+- CLM-9166 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: £6 today, and then what?
+- CLM-9166 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Read what a checkout page says about next month.
+- CLM-9166 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: An adult leads, for ages 11 to 18
+- CLM-9166 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: After this, you can read the charge, renewal and cancellation terms before agreeing to a fictional purchase.
+- CLM-9166 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: If a choice goes wrong, say ‘Many people pick that first. What would you look at next?’ Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.
+- CLM-9166 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: What two numbers should you look for on a checkout page?
+- CLM-9166 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Fictional checkout: “Club Pass — £6 today. Renews monthly.” The family expected a one-off item. No payment is possible here. What is the next step?
+- CLM-9166 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Read when it renews and which store manages it.
+- CLM-9166 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: That identifies both the ongoing cost and where future changes would be made.
+- CLM-9166 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Approve because £6 is within the limit today.
+- CLM-9166 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: The charge today tells only part of the story. It repeats under these terms. Pause and read the next line.
+- CLM-9166 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Pause and ask the adult responsible for this store to review.
+- CLM-9166 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: The adult can check the terms and the household’s purchasing rules with you.
+- CLM-9166 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Approve because a refund should be guaranteed.
+- CLM-9166 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Cancellation and refunds answer different questions. Read the terms without assuming a refund.
+- CLM-9166 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: The fictional terms now say £6 every month until cancelled through the purchase store. The household has no rule for recurring purchases. What next?
+- CLM-9166 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Pause because I have not found the purchasing store.
+- CLM-9166 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: It is fine to leave the details open and stop. Ask the account owner to identify the store independently.
+- CLM-9166 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Decline this purchase and agree the rule first.
+- CLM-9166 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: You identified a recurring commitment and deferred until there is a family decision.
+- CLM-9166 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Agree, because £6 is a small amount.
+- CLM-9166 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: £6 repeating every month adds up, and the household has no rule yet. Pause and agree the rule with the adult who manages the store.
+- CLM-9166 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Renewal understood
+- CLM-9166 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: You distinguished today’s price from future charges and identified where the cancellation terms belong.
+- CLM-9166 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: If a checkout says ‘renews’, then I read when and how much and ask the adult who manages the store before I agree.
+- CLM-9166 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Tell one person your plan this week, and try it again on a new example next time.
+- CLM-9166 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Purchase details unresolved
+- CLM-9166 rejected: You stopped before committing. Find the purchasing store and its current terms before deciding. Reason: False for one route to this ending. Someone who chose 'Agree, because £6 is a small amount' also lands here and is told 'You stopped before committing'. That credits a wrong choice as the right one.
+- CLM-9166 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: What did ‘renews monthly’ mean for the cost?
+- CLM-9166 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Who in your home decides about purchases like this?
+- CLM-9166 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Say your plan aloud to someone.
+- CLM-9177 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Lost phone, and your helper is away
+- CLM-9177 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Use the backup you agreed and keep passwords private.
+- CLM-9177 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18: For adults
+- CLM-9177 approved for Academy adults: After this, you can choose a feasible fallback while leaving access and secrets with the adult.
+- CLM-9177 approved for Academy adults: If a choice goes wrong, say ‘Many people pick that first. What would you look at next?’ Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.
+- CLM-9177 approved for Academy adults: Fictional text-only practice. You can skip or stop. If the topic feels close to a real situation, use the official route instead of entering details.
+- CLM-9177 approved for Academy adults: Who is the backup person in your household for a lost phone?
+- CLM-9177 approved for Academy adults: On a fictional trip, an adult misplaces a phone and cannot reach their usual helper. They have a preparedness card and another trusted device. Choose a next step.
+- CLM-9177 approved for Academy adults: Wait for the usual helper without checking the card
+- CLM-9177 rejected: Waiting can be reasonable for a routine task. The card offers a route if account access is needed before the helper returns. Reason: The story is about a lost phone, which is not a routine task. Saying that waiting can be reasonable is weak advice when the phone should be locked soon, and the reply never says so.
+- CLM-9177 approved for Academy adults: Share passwords with the family group
+- CLM-9177 approved for Academy adults: The account owner can use official recovery. The family can help find the route while credentials stay private.
+- CLM-9177 approved for Academy adults: Use the agreed backup and official provider route
+- CLM-9177 approved for Academy adults: This uses the plan the adult chose. Decide what each person needs to know.
+- CLM-9177 approved for Academy adults: Offer open access to anyone who can help
+- CLM-9177 approved for Academy adults: Ask for one specific kind of help, such as finding the official support page.
+- CLM-9177 approved for Academy adults: The backup contact can talk the adult through finding the provider’s support page. The adult can also do it alone.
+- CLM-9177 approved for Academy adults: Ask the backup contact to talk through the public steps
+- CLM-9177 approved for Academy adults: The adult still decides what to do and keeps passwords and codes private.
+- CLM-9177 approved for Academy adults: Use the provider’s official support route directly
+- CLM-9177 approved for Academy adults: Use the official help page from a trusted device and follow its instructions for the actual service.
+- CLM-9177 approved for Academy adults: Pause because I cannot establish the official route
+- CLM-9177 approved for Academy adults: Keep the account information private. Use the NCSC guidance to find the type of help you need.
+- CLM-9177 approved for Academy adults: A usable backup path
+- CLM-9177 approved for Academy adults: You chose a route the adult can use without the usual helper. The exercise did not access any account.
+- CLM-9177 approved for Academy adults: If the usual helper is away and I need help with an account, then I use the agreed backup and the provider’s official help.
+- CLM-9177 approved for Academy adults: Tell one person your plan this week, and try it again on a new example next time.
+- CLM-9177 approved for Academy adults: Pause and use official guidance
+- CLM-9177 approved for Academy adults: If this resembles a real account-access problem, open the NCSC resource or the affected provider’s official help.
+- CLM-9177 approved for Academy adults: Who was the backup in the story?
+- CLM-9177 approved for Academy adults: What would you keep private even when you ask for help?
+- CLM-9177 approved for Academy adults: Say your plan aloud to someone.
+- CLM-9177 approved for Academy adults: For unusual activity or lost access, go directly to the provider’s official recovery process.
+- CLM-9181 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: When every way back in needs your phone
+- CLM-9181 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: The phone is gone. Find the loop and look for a way round it.
+- CLM-9181 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18: For adults
+- CLM-9181 approved for Academy adults: After this, you can remove an unavailable node and choose a candidate fallback whose prerequisites can be reviewed independently.
+- CLM-9181 approved for Academy adults: If a choice goes wrong, say ‘Many people pick that first. What would you look at next?’ Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.
+- CLM-9181 approved for Academy adults: This is a fictional text exercise. Options stay inside the practice. You can pause, skip or stop at any time.
+- CLM-9181 approved for Academy adults: What happens if two recovery routes both need the same phone?
+- CLM-9181 rejected: In a fictional household, replacing the primary phone requires a code sent to the recovery email. Opening that email requires approval on the same primary phone. The phone is now unavailable. What do you try on the drawing? Reason: The question asks what to try 'on the drawing', but the page shows no drawing and never asks anyone to make one. The later mentions of a drawing also depend on this line.
+- CLM-9181 approved for Academy adults: Try the email route again as a separate fallback
+- CLM-9181 approved for Academy adults: Trace its first requirement: the missing phone. Retrying that route in the drawing still finds the same loop.
+- CLM-9181 approved for Academy adults: Read the two needs aloud and mark the loop
+- CLM-9181 approved for Academy adults: Phone replacement needs email, which needs phone approval. Reading works as well as drawing.
+- CLM-9181 approved for Academy adults: Cross out the primary phone and follow each route
+- CLM-9181 approved for Academy adults: The approval for the email stops at the missing phone. The route back to the replacement stops at the email.
+- CLM-9181 approved for Academy adults: There are two candidates. A backup mailbox also needs the primary phone. A spare device might already be signed in, but the owner has yet to check whether its session remains usable. What can you record?
+- CLM-9181 approved for Academy adults: Add the spare device as a candidate and review its access first
+- CLM-9181 approved for Academy adults: The owner can inspect whether it opens the right account independently. Keep it provisional and preserve the current working factors.
+- CLM-9181 approved for Academy adults: Record the loop and mark both recovery availability and timing unresolved
+- CLM-9181 approved for Academy adults: That records what the model shows without assuming a provider result. Use current account-specific help to plan a review later.
+- CLM-9181 approved for Academy adults: Count the additional mailbox as independent
+- CLM-9181 approved for Academy adults: The second mailbox also needs the missing phone. Mark it dependent and leave the other candidate open.
+- CLM-9181 approved for Academy adults: Practice complete
+- CLM-9181 approved for Academy adults: You found the circle and selected a candidate with an owner-led review. Account recovery still depends on the provider and the actual setup.
+- CLM-9181 approved for Academy adults: If two recovery routes need the same device, then I mark the loop and check a spare route with the account owner.
+- CLM-9181 approved for Academy adults: Tell one person your plan this week, and try it again on a new example next time.
+- CLM-9181 approved for Academy adults: Question still open
+- CLM-9181 approved for Academy adults: The circle is visible, but no independently reachable fallback has been established in the exercise.
+- CLM-9181 approved for Academy adults: Where did the drawing loop back on itself?
+- CLM-9181 approved for Academy adults: Who owns the accounts in your home?
+- CLM-9181 approved for Academy adults: Say your plan aloud to someone.
+- CLM-9181 approved for Academy adults: Google Account recovery options for the owner. For a managed workplace or school account, ask its administrator.
+- CLM-9185 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: What does the season pass really cost?
+- CLM-9185 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Coins, bundles and a ticking clock. Work out the total in pounds.
+- CLM-9185 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18: For adults
+- CLM-9185 approved for Academy adults: After this, you can calculate a fictional shop’s ordinary-currency commitment and choose whether to proceed in the rehearsal.
+- CLM-9185 approved for Academy adults: If a choice goes wrong, say ‘Many people pick that first. What would you look at next?’ Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.
+- CLM-9185 approved for Academy adults: Fictional rehearsal using text. You can pause, stop or try another choice. No account, payment or device setting changes.
+- CLM-9185 approved for Academy adults: What is the first number to work out before you buy coins?
+- CLM-9185 approved for Academy adults: A fictional season pass costs 900 coins. You have 200. The shop offers 400 coins for £4, 800 coins for £7 or 1,200 coins for £9, with no fees. A picture of a shop clock is labelled ‘Offer ending soon’. Which is the least cash that covers the pass?
+- CLM-9185 approved for Academy adults: One 400-coin pack for £4.
+- CLM-9185 approved for Academy adults: 400 plus 200 gives 600. The pass costs 900, so this single pack falls short.
+- CLM-9185 approved for Academy adults: One 800-coin pack for £7.
+- CLM-9185 approved for Academy adults: You need 700 more. The 800 pack leaves 100 coins after the pass and costs less than two 400-coin packs.
+- CLM-9185 approved for Academy adults: One 1,200-coin pack for £9.
+- CLM-9185 approved for Academy adults: That covers the pass and leaves 500 coins. If the aim is minimum cash outlay, a cheaper bundle also covers it.
+- CLM-9185 approved for Academy adults: The shortfall is 700 coins. Two 400-coin packs cost £8, one 800-coin pack costs £7 and one 1,200-coin pack costs £9. Which comparison helps you finish?
+- CLM-9185 approved for Academy adults: I would stop if the shop left out a fee or pack rule.
+- CLM-9185 approved for Academy adults: That is a sound boundary. The exercise states no fees. Use an unknown amount if a real rule is missing.
+- CLM-9185 approved for Academy adults: Buy two 400-coin packs.
+- CLM-9185 approved for Academy adults: Two 400-coin packs cost £8 and give 800 coins. One 800-coin pack costs £7. Compare the totals again.
+- CLM-9185 approved for Academy adults: The 800-coin pack is the least cash for enough coins.
+- CLM-9185 approved for Academy adults: £7 funds the purchase in this exercise. The 100 unused coins are a separate amount.
+- CLM-9185 approved for Academy adults: With the £7 outlay in view, what would you do about the shop’s urgency cue?
+- CLM-9185 approved for Academy adults: Pass on this offer.
+- CLM-9185 approved for Academy adults: Leaving is a valid choice even if the arithmetic is clear.
+- CLM-9185 approved for Academy adults: Pause and use the agreed approval or spending rule.
+- CLM-9185 approved for Academy adults: You can ask for the usual approval with the cash amount in view. The clock does not change the total.
+- CLM-9185 approved for Academy adults: Buy before the clock runs out.
+- CLM-9185 approved for Academy adults: The clock does not change the total. Pause, and use your household’s rule before you spend.
+- CLM-9185 approved for Academy adults: Finish the shop rehearsal
+- CLM-9185 approved for Academy adults: The stated minimum outlay is £7 and the leftover balance is 100 coins. This exercise made no purchase.
+- CLM-9185 approved for Academy adults: If a shop shows a countdown clock, then I work out the total in pounds and check the household rule before I spend.
+- CLM-9185 approved for Academy adults: Tell one person your plan this week, and try it again on a new example next time.
+- CLM-9185 approved for Academy adults: Leave the full amount open
+- CLM-9185 approved for Academy adults: Before any real commitment, resolve missing fees or pack rules through the shop that takes payment.
+- CLM-9185 approved for Academy adults: How did you work out the least you could spend?
+- CLM-9185 approved for Academy adults: What does a countdown clock want you to do?
+- CLM-9185 approved for Academy adults: Say your plan aloud to someone.
+- CLM-9186 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Who is billing your free trial?
+- CLM-9186 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Follow the receipt, then check the trial has really ended.
+- CLM-9186 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18: For adults
+- CLM-9186 approved for Academy adults: After this, you can identify the billing platform from the fictional receipt and tell request acknowledgement from confirmed renewal status.
+- CLM-9186 approved for Academy adults: If a choice goes wrong, say ‘Many people pick that first. What would you look at next?’ Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.
+- CLM-9186 approved for Academy adults: Fictional rehearsal using text. You can pause, stop or try another choice. No account, payment or device setting changes.
+- CLM-9186 approved for Academy adults: Who bills you, the app or the store you bought it through?
+- CLM-9186 approved for Academy adults: A fictional drawing app opens with its own login. The trial receipt says ‘Billed by Google Play’. You want to check renewal. Where would you start?
+- CLM-9186 approved for Academy adults: Use the official Google Play subscription route for the purchasing account.
+- CLM-9186 approved for Academy adults: That matches the billing evidence. The app’s own login identifies the service, while the platform identifies the purchase.
+- CLM-9186 approved for Academy adults: Only check the app profile.
+- CLM-9186 approved for Academy adults: An app profile can show the service account. This receipt points to Google Play for billing. Use the billing provider’s official route to check the purchase.
+- CLM-9186 approved for Academy adults: Delete the app and assume renewal stops.
+- CLM-9186 approved for Academy adults: Deleting an app may not cancel a subscription. Check the purchase on the billing platform.
+- CLM-9186 approved for Academy adults: The mock billing platform now says ‘Cancellation request received. Status pending.’ What can you record?
+- CLM-9186 approved for Academy adults: Confirmation seen.
+- CLM-9186 approved for Academy adults: ‘Pending’ leaves the outcome open. Look for a provider status for this subscription before recording confirmation.
+- CLM-9186 approved for Academy adults: Unknown because I cannot check this account again.
+- CLM-9186 approved for Academy adults: Keep the status uncertain and use official billing help when you have the right account.
+- CLM-9186 approved for Academy adults: Request made. Confirmation is still pending.
+- CLM-9186 approved for Academy adults: The message describes the request, and the renewal outcome is still open.
+- CLM-9186 approved for Academy adults: A later mock notice on the correct subscription says ‘Renewal cancelled. Access ends 12 December.’ What changes in your record?
+- CLM-9186 approved for Academy adults: Confirmation seen. Record the stated access end date.
+- CLM-9186 approved for Academy adults: The outcome now comes from the provider for this subscription. The stated date describes access.
+- CLM-9186 approved for Academy adults: Leave it uncertain if the notice turns out to be for a different purchase.
+- CLM-9186 approved for Academy adults: Check the matching subscription before claiming an outcome. A notice about another purchase says nothing about this trial.
+- CLM-9186 approved for Academy adults: Stop reading: any notice means it is done.
+- CLM-9186 approved for Academy adults: A notice can be about another purchase. Check the subscription name and date first.
+- CLM-9186 approved for Academy adults: Finish the cancellation rehearsal
+- CLM-9186 approved for Academy adults: You distinguished route, request and the fictional provider’s confirmation. No subscription changed.
+- CLM-9186 approved for Academy adults: If I start a free trial, then I check which store bills me and look for a confirmed cancellation.
+- CLM-9186 approved for Academy adults: Tell one person your plan this week, and try it again on a new example next time.
+- CLM-9186 approved for Academy adults: Leave the outcome open
+- CLM-9186 approved for Academy adults: Use the official billing route and confirm the record matches the purchase before adding an outcome.
+- CLM-9186 approved for Academy adults: How did the receipt show who bills the trial?
+- CLM-9186 approved for Academy adults: What does ‘pending’ tell you?
+- CLM-9186 approved for Academy adults: Say your plan aloud to someone.
+- CLM-9195 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Write your go-to list for help
+- CLM-9195 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Note where you’d start if something went wrong with money, an account, a parcel or a device.
+- CLM-9195 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18: For adults
+- CLM-9195 approved for Academy adults: Prepare a generic note or adult-managed bookmark plan for known contact routes.
+- CLM-9195 approved for Academy adults: If someone gets stuck, say ‘Many people find this step hard. What would you look at next?’ Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.
+- CLM-9195 approved for Academy adults: Pick a paper note, bookmark plan or spoken rehearsal. Use these headings: money and payments, online accounts, parcels and shopping, device support. The default note lists types of route only.
+- CLM-9195 approved for Academy adults: Read one heading aloud at a time. Start with one category and add the others when useful.
+- CLM-9195 approved for Academy adults: For money and payments, write a reminder such as “start from my usual bank app or the customer contact route on my existing card”. Use the same rule for a later request to help recover money.
+- CLM-9195 approved for Academy adults: Say “I’ll use my own bank route” and keep the card details private.
+- CLM-9195 approved for Academy adults: For online accounts, write “official account help or recovery”. For parcels and shopping, write “existing order record or my usual provider app”. For devices, write “official device support or usual work IT”. A desktop Gmail user may add the provider’s help article about reporting phishing. Use official help as a reference and leave report submission for a real decision outside practice.
+- CLM-9195 approved for Academy adults: Say one category and one route. If a route is unknown, say “still to find” and leave it open.
+- CLM-9195 approved for Academy adults: Optional for adults who want bookmarks: keep only public help pages in your own browser. Start from a service you already use or the official provider link outside this exercise. Keep the note separate from any messages. A paper note or a plan to ask for help also counts.
+- CLM-9195 approved for Academy adults: Keep a category-only note somewhere you choose, or ask someone you trust to read the note aloud. There is no upload.
+- CLM-9195 approved for Academy adults: Rehearse with fiction: a fee text arrives, and a later message asks for payment details. Which line on your note keeps you away from those messages? If payment information was already entered, choose the bank first. A police report uses the official route for your location.
+- CLM-9195 approved for Academy adults: Point to a line, say it aloud or ask a trusted person to say the options.
+- CLM-9195 rejected: Keep the note with the adult. Choose when to revisit it, such as after changing a provider or when a bookmark moves. If you choose completion, treat it as your own confirmation that the note or bookmarks are ready. Reason: 'If you choose completion' describes a choice the page does not have. A mission page has no button or tick for completion, and nothing is stored.
+- CLM-9195 approved for Academy adults: Read your route back and keep it offline. If you only rehearsed and made no prepared note or bookmark plan, leave the mission open.
+- CLM-9195 approved for Academy adults: Make a real plan. Pick one person: another adult in your home or a friend who helps with technology. Say their name aloud; do not write it down. Pick one time: this month, on a day you pick now. Tell them your plan: “If I get a problem with money, an account, a parcel or a device, then I start from the route on my note.” Then ask them to say it back to you.
+- CLM-9195 approved for Academy adults: Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked.
+- CLM-9195 rejected: An adult-owned category-only note or public-help bookmark plan, with at least one independent route and a trigger to revisit it. Marked complete by you if prepared. One if-then plan told to a named person at a set time. Reason: 'Marked complete by you if prepared' is false about the page. There is nowhere to mark a mission complete.
+- CLM-9195 approved for Academy adults: Leave unfamiliar contact details blank. If a concern is real, stop the exercise and use the provider’s official help or the appropriate UK reporting route. Do not try a test payment, login, code disclosure or report.
+- CLM-9195 approved for Academy adults: No display of financial credentials, contact identifiers, message text, secret phrases, names or child data. Any optional note or public help bookmark stays under the adult’s control outside the activity. Choices and bookmarks are never uploaded by this mission.
+- CLM-9195 approved for Academy adults: Which route on your note was hardest to fill in?
+- CLM-9195 approved for Academy adults: When will you look at the note again?
+- CLM-9195 approved for Academy adults: Official Google help. Desktop Gmail instructions only. Read them separately from the lesson. Use the reporting control only for a real email you choose to report.
+- CLM-9195 approved for Academy adults: Official Microsoft guidance for a real Windows or Microsoft warning. For another device choose the applicable official provider instead. The guidance page is free to read.
+- CLM-9195 approved for Academy adults: UK guidance page for a real suspected phishing incident. Use outside the exercise and choose the advice matching what occurred.
+- CLM-9195 approved for Academy adults: For possible account access. Read the guidance, then use the account provider’s official recovery channel.
+- CLM-9195 approved for Academy adults: Official online reporting for England, Wales and Northern Ireland. For banking details or suspected loss, contact your own bank or payment provider first.
+- CLM-9195 approved for Academy adults: Official Scottish cybercrime reporting guidance with an online option. Check location before choosing a route.
+- CLM-9202 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Before you pay a seller
+- CLM-9202 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Write down what you know, what you don’t and what to check next.
+- CLM-9202 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18: For adults
+- CLM-9202 approved for Academy adults: Record the observed offer, at least one unknown and an independent next check.
+- CLM-9202 approved for Academy adults: If someone gets stuck, say ‘Many people find this step hard. What would you look at next?’ Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.
+- CLM-9202 approved for Academy adults: Fictional offer: a seller lists a second-hand mixer on a marketplace, shows a rating and asks for a separate bank transfer to hold it. Put the example in your own words.
+- CLM-9202 approved for Academy adults: Have someone read the example aloud.
+- CLM-9202 approved for Academy adults: Write three headings on paper: Seen, Unknown and Next check. Under Seen write ‘rating and transfer request’. Under Unknown write one question about the seller, item or payment.
+- CLM-9202 approved for Academy adults: Say the three headings and answers aloud instead of writing.
+- CLM-9202 approved for Academy adults: Under Next check write an independent route such as the marketplace opened directly from your usual app. Describe the guidance you would look for. No real checkout is needed.
+- CLM-9202 approved for Academy adults: Point to the words ‘official marketplace help’ on the page and say what question you would bring to it.
+- CLM-9202 approved for Academy adults: Read the lines back. A rating is an observation. The seller’s identity and the separate payment request remain open. Decide if you would leave the offer paused or walk away.
+- CLM-9202 approved for Academy adults: Read back only the unknown and the next check.
+- CLM-9202 approved for Academy adults: If useful, come back another day and try the three headings on a fictional ticket advert delivered by a different route.
+- CLM-9202 approved for Academy adults: Skip the repeat and keep the three headings as a private reminder.
+- CLM-9202 approved for Academy adults: Make a real plan. Pick one person: a friend or family member who also buys second-hand. Say their name aloud; do not write it down. Pick one time: before the next time either of you pays a seller. Tell them your plan: “If a seller asks for a separate bank transfer, then I pause and use the marketplace’s own route before I pay.” Then ask them to say it back to you.
+- CLM-9202 approved for Academy adults: Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked.
+- CLM-9202 approved for Academy adults: Three lines showing the facts available, a remaining unknown and a next check or a decision to stop. One if-then plan told to a named person at a set time.
+- CLM-9202 approved for Academy adults: Stop before contacting anyone, opening a payment page or adding real seller details. The mission can end with a question still open.
+- CLM-9202 approved for Academy adults: Use fictional seller facts and categories. Keep personal contacts, URLs from real offers, payment details, messages and files out of the worksheet.
+- CLM-9202 approved for Academy adults: What did you see and what was unknown?
+- CLM-9202 approved for Academy adults: What would you do if the seller pushed you?
+- CLM-9203 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Know who to call about a strange payment
+- CLM-9203 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Make a short list now, so you don’t have to search for it later.
+- CLM-9203 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18: For adults
+- CLM-9203 approved for Academy adults: Make an offline list of provider and reporting routes and two information categories for any later report.
+- CLM-9203 approved for Academy adults: If someone gets stuck, say ‘Many people find this step hard. What would you look at next?’ Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.
+- CLM-9203 approved for Academy adults: A fictional adult sees a payment they do not recognise in Northern Ireland. On paper or aloud, start with the labels ‘bank or payment provider’, ‘official reporting’ and ‘affected account provider’.
+- CLM-9203 approved for Academy adults: Use the three labels already printed here and point to the first one.
+- CLM-9203 approved for Academy adults: For the bank or payment provider, write where you would find an independent contact: known app, official site or the number on the back of the card. Start with this route when money or access is at risk.
+- CLM-9203 approved for Academy adults: Say your chosen route aloud. Leave out any real number or account information.
+- CLM-9203 approved for Academy adults: For official reporting, pair Northern Ireland, England and Wales with Report Fraud. Pair Scotland with Police Scotland on 101 for a non-emergency. If the fictional location is unclear, use the official routing guidance.
+- CLM-9203 approved for Academy adults: Read both pairings aloud or point to them on this page.
+- CLM-9203 approved for Academy adults: List two categories to have ready if the relevant provider or official service requests them, such as when it happened and how the payment was made. Use placeholder words only.
+- CLM-9203 approved for Academy adults: Say ‘time’ and ‘payment method’ aloud, then stop.
+- CLM-9203 approved for Academy adults: Check that your list still makes sense when you are away from your usual device. Keep or discard the fictional list yourself.
+- CLM-9203 approved for Academy adults: Read the list with a partner and leave the page blank.
+- CLM-9203 approved for Academy adults: Make a real plan. Pick one person: a trusted friend or family member who lives apart. Say their name aloud; do not write it down. Pick one time: within two weeks, on a date you pick. Tell them your plan: "If I see a payment I do not recognise, then I call my bank through the number I have, and I tell you." Then ask them to say it back to you.
+- CLM-9203 approved for Academy adults: Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked.
+- CLM-9203 approved for Academy adults: A short private or spoken list of official route categories and preparation tasks. One if-then plan told to a named person at a set time.
+- CLM-9203 approved for Academy adults: If a loss is real, end this rehearsal and reach the bank or payment provider promptly through a known route.
+- CLM-9203 approved for Academy adults: Use paper or spoken practice only. Leave out financial credentials, codes, transactions, personal details and screenshots.
+- CLM-9203 approved for Academy adults: Which route would you use first?
+- CLM-9203 approved for Academy adults: What two things would you have ready?
+- CLM-9203 approved for Academy adults: For suspected money loss or payment-account access, use a known route direct to the bank or payment provider.
+- CLM-9203 approved for Academy adults: For suspected fraud in England, Wales or Northern Ireland. Scotland routes to Police Scotland.
+- CLM-9203 approved for Academy adults: For a Scottish non-emergency fraud report, call Police Scotland on 101.
+- CLM-9204 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Make a one-page backup card
+- CLM-9204 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: A card to use when the person who usually helps is away.
+- CLM-9204 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18: For adults
+- CLM-9204 approved for Academy adults: Create a printable card with a checking routine, a backup route and a chosen date to revisit it.
+- CLM-9204 approved for Academy adults: If someone gets stuck, say ‘Many people find this step hard. What would you look at next?’ Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.
+- CLM-9204 approved for Academy adults: Copy these headings to one side of paper: Pause, Check, If the usual helper is away, Revisit. Leave enough room for one short line under each heading.
+- CLM-9204 approved for Academy adults: Read the four headings aloud in order.
+- CLM-9204 approved for Academy adults: Under Pause, write ‘Stop before replying or paying’. Under Check, write ‘Find the provider separately’. Add one adult commitment, such as ‘I will ask before looking at your screen’.
+- CLM-9204 approved for Academy adults: Say each line and invite the other adult to choose their preferred wording.
+- CLM-9204 approved for Academy adults: Under the fallback heading, write broad routes such as ‘agreed backup person’ and ‘provider’s official help’. Imagine the usual phone is missing and say how you would still find one of them.
+- CLM-9204 approved for Academy adults: Use the card as a spoken cue and point to the first fallback you would try.
+- CLM-9204 approved for Academy adults: Read the card back and leave out names, personal contact details, passwords, codes and the actual family phrase. Use ‘private phrase stays offline’ if you want a reminder.
+- CLM-9204 approved for Academy adults: Keep the card entirely generic and talk through a fictional example.
+- CLM-9204 approved for Academy adults: Choose a later date to read the card back together. On that date, the adult can change the wording, keep it or discard it.
+- CLM-9204 approved for Academy adults: Skip the written date and agree a general occasion when the card might be useful again.
+- CLM-9204 approved for Academy adults: Make a real plan. Pick one person: the family member who would use the card with you. Say their name aloud; do not write it down. Pick one time: on the revisit date you pick, within a month. Tell them your plan: “If our usual helper is away, then we use the card and the provider’s own help.” Then ask them to say it back to you.
+- CLM-9204 approved for Academy adults: Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked.
+- CLM-9204 approved for Academy adults: A one-page or spoken card with a checking habit, independent backup route, adult commitment and revisit cue. One if-then plan told to a named person at a set time.
+- CLM-9204 approved for Academy adults: Stop whenever either adult wants to. If the example resembles a real account access issue, use the relevant provider’s official help.
+- CLM-9204 approved for Academy adults: The card stays on paper or in the spoken rehearsal. Put no account information, personal contact details or actual shared phrase on it.
+- CLM-9204 approved for Academy adults: What is the first line on the card?
+- CLM-9204 approved for Academy adults: Who is the backup person, and when will you reread it?
+- CLM-9204 approved for Academy adults: For unusual activity or lost access, go directly to the provider’s official recovery process.
+- CLM-9208 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Map your way back in
+- CLM-9208 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Draw how your accounts depend on each other and pick one thing to improve.
+- CLM-9208 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18: For adults
+- CLM-9208 approved for Academy adults: Make a local dependency model and select one owner-led improvement with unknowns visible.
+- CLM-9208 approved for Academy adults: If someone gets stuck, say ‘Many people find this step hard. What would you look at next?’ Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.
+- CLM-9208 rejected: Start with the fictional categories primary phone, recovery email and spare device. Privately keep only these categories if you sketch your own model later. Reason: The exercise cannot be done as written. It names three categories but never says how they depend on each other. Step 2 then asks for a link for each 'known dependency', and its other way asks for 'the two dependencies'. Those facts are only in a separate practice story.
+- CLM-9208 approved for Academy adults: Use three labels on paper or speak them in order.
+- CLM-9208 approved for Academy adults: Make a “needs” link for each known dependency. Remove the primary phone in the model and trace what stops, still works in the example or stays unknown.
+- CLM-9208 approved for Academy adults: Say the two dependencies aloud and say which one sends you back to the start.
+- CLM-9208 approved for Academy adults: Choose one improvement task. Example: the account owner will read current provider instructions and check whether the spare device uses an independent sign-in route.
+- CLM-9208 approved for Academy adults: If the provider’s route is unclear, set the task to “find account-specific help” and leave that route pending.
+- CLM-9208 approved for Academy adults: Keep the one task and a private review point. Keep working factors in place. A model records dependencies you listed and leaves actual recovery and any provider delay open.
+- CLM-9208 approved for Academy adults: Read back one known link, one unknown and one next step, then leave without saving.
+- CLM-9208 approved for Academy adults: On another day, remove the recovery email from the same fictional map instead of removing the phone. Say which routes are still available in the model and which are unknown.
+- CLM-9208 approved for Academy adults: Skip this optional practice or say the steps aloud without saving anything.
+- CLM-9208 approved for Academy adults: Make a real plan. Pick one person: another adult who shares your accounts, such as a partner or a friend you trust. Say their name aloud; do not write it down. Pick one time: within two weeks, on a date you pick. Tell them your plan: “If one of my recovery routes stops working, then I use the spare route we checked and tell you.” Then ask them to say it back to you.
+- CLM-9208 approved for Academy adults: Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked.
+- CLM-9208 approved for Academy adults: A private recovery model by category and one improvement task, with independent, dependent and unknown routes distinguished. One if-then plan told to a named person at a set time.
+- CLM-9208 approved for Academy adults: Stop if continuing would require a password, code, changing a recovery factor or signing out. Keep the model fictional until the adult account owner can check a supported route.
+- CLM-9208 approved for Academy adults: Keep any optional model locally and use broad categories only. Omit passwords, codes, account identifiers, phone numbers, account names and addresses.
+- CLM-9208 approved for Academy adults: Which route depended on another?
+- CLM-9208 approved for Academy adults: Which improvement task did you pick, and when will you do it?
+- CLM-9208 approved for Academy adults: Google Account recovery options for the owner. For a managed workplace or school account, ask its administrator.
+- CLM-9211 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Work out the real price
+- CLM-9211 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Add up a made-up purchase and see what is still unknown.
+- CLM-9211 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18: For adults
+- CLM-9211 approved for Academy adults: Produce a cost breakdown with a cash outlay, period or balance, and an explicit list of assumptions.
+- CLM-9211 approved for Academy adults: If someone gets stuck, say ‘Many people find this step hard. What would you look at next?’ Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.
+- CLM-9211 approved for Academy adults: Choose one supplied case. Coins: a 450-coin item, 150 already held, packs of 300 for £3 or 700 for £6.50, no fees. Recurring: a £2 setup fee and four monthly payments of £5, with renewal unstated.
+- CLM-9211 approved for Academy adults: For coins, calculate the shortfall, compare bundles and record cash outlay and leftover coins. For recurring payments, add the fee and the four paid periods and write what the result covers.
+- CLM-9211 approved for Academy adults: Say the amounts aloud or use an offline calculator. You can record the result on paper.
+- CLM-9211 approved for Academy adults: Check your result: coins need 300 more, cost £3 and leave zero. Recurring payments total £22 for the stated four months. Mark renewal unknown in the recurring case and repeat if an input changes.
+- CLM-9211 approved for Academy adults: Make a real plan. Pick one person: a friend or someone at home who spends on games. Say their name aloud; do not write it down. Pick one time: before the next purchase. Tell them your plan: “If a shop shows a clock or a ‘last chance’, then I work out the total in pounds before I decide.” Then ask them to say it back to you.
+- CLM-9211 approved for Academy adults: Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked.
+- CLM-9211 approved for Academy adults: A private short calculation showing cash paid, the covered period or leftover coins, known fees and remaining unknowns. One if-then plan told to a named person at a set time.
+- CLM-9211 approved for Academy adults: Stop when the arithmetic and the assumptions are written. Leave any unsupported total open. No decision about affordability or payment is part of this exercise.
+- CLM-9211 approved for Academy adults: Use only the supplied invented figures. No account identifiers, receipts, bank data or payment details.
+- CLM-9211 approved for Academy adults: How did you work out the cash cost?
+- CLM-9211 approved for Academy adults: What assumption could change your answer?
+- CLM-9212 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Set a date to check a free trial
+- CLM-9212 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Write down who bills you and when to look.
+- CLM-9212 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18: For adults
+- CLM-9212 approved for Academy adults: Choose a private review task and optional reminder, preserving the exact stage reached.
+- CLM-9212 approved for Academy adults: If someone gets stuck, say ‘Many people find this step hard. What would you look at next?’ Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.
+- CLM-9212 approved for Academy adults: Choose the fictional ‘Drawing trial’. Its sample receipt says Google Play and gives no renewal date. Set your task to ‘Check the renewal date and billing route’.
+- CLM-9212 rejected: Use official provider help to identify the route, or leave it uncertain if the billing evidence is missing. Mark the card 'route found' only when you can identify it. Any stages beyond that stay open. Reason: It says 'Mark the card', but the page has no card and no step asks anyone to make one.
+- CLM-9212 approved for Academy adults: Optionally choose a date you would review the task and write it in a private diary. Keep the label general, such as ‘Review renewal’.
+- CLM-9212 approved for Academy adults: Leave the reminder blank and do the rehearsal now if that suits you.
+- CLM-9212 approved for Academy adults: Make a real plan. Pick one person: another adult in your home, or a friend who also has trials. Say their name aloud; do not write it down. Pick one time: on the reminder date you pick, before the trial ends. Tell them your plan: “If I start a free trial, then I check who bills me and look for a confirmed cancellation.” Then ask them to say it back to you.
+- CLM-9212 approved for Academy adults: Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked.
+- CLM-9212 approved for Academy adults: A private review task with a billing route or an unknown, the current stage and an optional reminder. One if-then plan told to a named person at a set time.
+- CLM-9212 approved for Academy adults: End after planning the check. If an official page asks you to sign in or change anything, stop for this exercise.
+- CLM-9212 approved for Academy adults: Keep the reminder and any note private. Do not enter purchase details, account IDs, receipts or payment information.
+- CLM-9212 approved for Academy adults: Which route bills the trial?
+- CLM-9212 approved for Academy adults: What stage did you reach, and what is still open?
