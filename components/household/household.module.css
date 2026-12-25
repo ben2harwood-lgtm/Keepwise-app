@@ -140,8 +140,17 @@
   :global(body):has(.relative) * { visibility: hidden; }
   :global(body):has(.relative) .relative,
   :global(body):has(.relative) .relative * { visibility: visible; }
-  .relative { position: absolute; inset: 0; max-width: none; color: inherit; }
+  /* Hidden, the page around it would still take room and print blank sheets, so it is taken out of the layout. */
+  :global(body):has(.relative) *:not(:has(.relative), .relative, .relative *) { display: none; }
+  :global(body):has(.relative) { page: relative; }
+  .relative { position: absolute; inset: 0 0 auto; max-width: none; color: inherit; align-content: start; gap: 10pt; font-size: 14pt; line-height: 1.35; }
+  .relativeTitle { font-size: 22pt; }
+  .relativeSteps { gap: 6pt; }
+  .relativeNumbers { gap: 4pt; }
+  .relativeNumbers dd { min-height: 2.4em; }
 }
+/* One A4 sheet for the fridge: the relative view prints on its own named page with narrower margins. */
+@page relative { size: A4; margin: 12mm 14mm; }
 
 /* The carer brief and the shared rules for both homes: one column, one printed page, printed on their own. */
 .brief { display: grid; gap: var(--kw-space-4); max-width: var(--kw-measure-text); line-height: var(--kw-leading-body); color: var(--kw-color-text-strong); }

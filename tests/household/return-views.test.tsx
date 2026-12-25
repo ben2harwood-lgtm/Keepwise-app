@@ -1,11 +1,13 @@
+import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { ActionState, CompleteButton } from "../../components/household/ActionState";
 import { MapHome } from "../../components/household/MapHome";
 import { RelativeView } from "../../components/household/RelativeView";
 import { ViewerProvider } from "../../components/household/viewer";
+import styles from "../../components/household/household.module.css";
 import { buildPlan } from "../../lib/household/plan";
-import { markDone, replacePhone, setLater, setOwner, startMap, updatePerson, type HouseholdMap, type PersonId } from "../../lib/household/state";
+import { markDone, replacePhone, setLater, setOwner, startMap, updatePerson, type HouseholdMap, type Link, type PersonId } from "../../lib/household/state";
 
 const today = "2026-12-12";
 const day = "2026-12-11";
@@ -108,5 +110,24 @@ describe("return state words", () => {
     for (const html of [before, after]) expect(html).toContain("Call back on a number you already know.");
     expect(after).toContain("Practised together on 11 December 2026");
     expect(after).not.toContain("We practised together");
+  });
+
+  it("keeps the checks-with words on screen and leaves a blank write-in line on paper", () => {
+    const line = (checksWith: Link) => {
+      const map = updatePerson(family, "p4", { checksWith });
+      const html = renderToStaticMarkup(<RelativeView map={map} person={map.people[3]} today={today}
+        practice={buildPlan(map, today).actions.find(a => a.key === "practised:p4")!} save={() => true} onClose={() => {}} />);
+      return html.match(/<dt>I check with<\/dt><dd>(.*?)<\/dd>/)![1];
+    };
+    const hidden = '<span class="visually-hidden">Write a name and number here</span>';
+    // Screen shows the words; the span that holds them is hidden in print, so only the bordered line is printed.
+    expect(line("unsure")).toBe(`<span class="${styles.noPrint}">Not answered yet</span>${hidden}`);
+    expect(line("outside")).toBe(`<span class="${styles.noPrint}">Someone outside the household</span>${hidden}`);
+    expect(line("p1")).toBe(hidden);
+    const css = readFileSync("components/household/household.module.css", "utf8");
+    expect(styles.noPrint).toBeTruthy();
+    expect(css).toMatch(/@media print \{\n {2}\.noPrint \{ display: none; \}/);
+    // One A4 sheet: tests/household/browser.mjs prints the view and counts the pages.
+    expect(css).toContain("@page relative { size: A4;");
   });
 });
