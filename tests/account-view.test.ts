@@ -1027,11 +1027,15 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     expect(html).toContain("Your renewal payment failed.");
     expect(html).toContain('name="action" value="end-now"');
     expect(html).toContain(">End now</button>");
+    // Paying with another card comes first. It only promises later use of that card while the membership still renews.
+    expect(html.indexOf('value="pay"')).toBeGreaterThan(-1);
+    expect(html.indexOf('value="pay"')).toBeLessThan(html.indexOf('value="end-now"'));
+    expect(html.includes("We then use that card for your later renewals.")).toBe(!cancelAtPeriodEnd);
     expect(html).toContain(cancelAtPeriodEnd ? ">Keep my membership</button>" : ">Cancel renewal</button>");
     vi.mocked(memberSubscription).mockResolvedValue(sub({ status: "past_due", cancelAtPeriodEnd }));
     for (const page of await memberPages()) {
       expect(page).toContain("Your renewal payment failed.");
-      expect(page).toContain("End now");
+      expect(page).toContain('<a href="/account">See your options</a>');
       expect(page).not.toMatch(/It renews on|stay-current/);
     }
     expect(html).toContain("end your membership straight away and cancel the unpaid renewal.");

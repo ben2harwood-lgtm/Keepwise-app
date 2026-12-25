@@ -61,7 +61,8 @@ export function LibraryLockedView({ email, sales, returned = false, standing = "
   // message, which also warns against paying again. While they are closed, nobody can have just paid.
   const back = Boolean(email) && standing === "none" && returned;
   const signedOff = ["CLM-400-003", "CLM-400-007", "CLM-400-008", "CLM-400-009"].every(id => claimSignedOff(id));
-  const unproved = back && signedOff;
+  // An ended membership may have just been bought again, and that payment may not have reached us yet.
+  const unproved = signedOff && (back || (Boolean(email) && standing === "closed" && returned));
   const shown: Standing = !email ? "none" : back && !signedOff && sales ? "confirming" : standing;
   const paying = shown === "confirming" || shown === "pending" || shown === "waiting";
   // r0m (members, no checkout) and the quiet opening: nothing here may offer a purchase. Invitees are pointed to their Founding Families code instead.

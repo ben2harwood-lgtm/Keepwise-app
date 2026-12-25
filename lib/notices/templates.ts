@@ -173,6 +173,7 @@ export function coolingOffNotice(f: CoolingOffFacts): Rendered {
     body.push({ p: `If you cancel by the end of ${promiseDay}, you get the whole ${price} back, with nothing taken off, to the card you paid with. Your membership ends when you cancel. Refunds usually take 5 to 10 working days to arrive.` });
   } else {
     body.push(
+      { p: 'If your card was declined and you want to keep your membership, open your account page and choose "Pay with another card".' },
       { p: '"Cancel renewal" only stops future renewals. This payment is still due if you use that button alone.' },
       { p: `If the payment goes through while we end your membership, we automatically refund the full ${price} to your card.` },
       { p: `If you have already paid by the time you open your account, find the renewal payment. To cancel, choose "Refund this payment" next to it on your account page within 14 days of the day it is taken (your account page shows the last day). You get the whole ${price} back, with nothing taken off, and your membership ends then.` },
@@ -378,14 +379,23 @@ export function acknowledgement(f: {
     // An upgrade payment is the Plus price less a credit, so a whole plan price can't be one.
     const maybeUpgrade = !(Object.keys(plans) as Plan[]).some(plan => expectedPence(plan) === f.amountPence);
     return render("KeepWise: your cancellation and refund", "We received your cancellation", [
-      { p: `On ${day} you asked us to cancel with a full refund of ${gbpPence(f.amountPence)} to the card you paid with. Your membership contract ended on that day and will not renew.${maybeUpgrade ? " The one exception is a refund for a Family Plus upgrade: your account page shows whether your Family membership carries on." : ""}`, strong: true },
-      { p: `This confirms your request. Once issued, refunds usually take 5 to 10 working days to arrive. No future renewal payments are due.` },
+      { p: `On ${day} you asked us to cancel with a full refund of ${gbpPence(f.amountPence)} to the card you paid with. The membership that payment was for has ended and will not renew.${maybeUpgrade ? " The one exception is a refund for a Family Plus upgrade: your account page shows whether your Family membership carries on." : ""}`, strong: true },
+      { p: `This confirms your request. Once issued, refunds usually take 5 to 10 working days to arrive. No future renewal payments are due for that membership. If you have started a new membership since, it carries on. Your account page shows it.` },
     ], foot);
   }
   return render("KeepWise: your membership has ended", "We received your cancellation", [
     { p: `Your membership contract ended on ${day}. It will not renew.`, strong: true },
     { p: "Your unpaid renewal has been cancelled. Nothing more is due. If a payment was taken for this cancelled renewal, or after you asked us to end your membership, you are entitled to a full refund to your original payment method. This email does not confirm that a refund has been issued. If you see a charge on your statement, please contact us." },
   ], foot);
+}
+
+/** The record of a gift cancelled from the gift page. Its key names the purchase; there is no membership to describe. */
+export function giftCancelled(f: { reference: string; askedAt: Date; pence: number | null }): Rendered {
+  if (f.pence === null) throw new Error("notices_refund_amount");
+  return render("KeepWise: your gift is cancelled", "We received your cancellation", [
+    { p: `On ${ukDay(f.askedAt)} you asked us to cancel your KeepWise gift. Reference: ${f.reference}. The gift code can’t be used.`, strong: true },
+    { p: `We are refunding the full ${gbpPence(f.pence)} to the card you paid with. Once issued, refunds usually take 5 to 10 working days to arrive.` },
+  ], footer("Please keep this email as a record of your cancellation."));
 }
 
 /** The quarterly reminder to do the family check-in. It says nothing about the household itself. */

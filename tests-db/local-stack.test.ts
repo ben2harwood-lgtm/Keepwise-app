@@ -1434,7 +1434,19 @@ describe("prepaid gift memberships", () => {
     await stack.sql("update kws_gifts set refund_until=now() where intent_id=$1", [details.intent]);
     expect((await db.rpc("kws_issue_gift", { ...details, digest, replacing: false })).error).toBeTruthy();
     expect((await db.rpc("kws_refund_gift", details)).data).toEqual(refund.data);
+    // Both the money and the buyer's record are now owed, once each, and neither touches a membership.
+    const work = async () => (await db.rpc("kws_gift_refund_work", { at: new Date().toISOString() })).data.filter((row: { intent: string }) => row.intent === details.intent);
+    expect(await work()).toEqual([expect.objectContaining({ ...refund.data, refund_due: true, ack_state: "queued" })]);
+    const posted: EmailMessage[] = [];
+    const sender: EmailSender = { name: "outbox", send: async m => { posted.push(m); return { id: `em_gift_${details.intent.slice(0, 8)}`, delivered: true }; } };
+    const go = () => runNotices(db, sender, { origin: "https://keepwise.test", now: new Date(), dryRun: false, only: { acknowledgement: `gift:${details.intent}` } });
+    await go(); await go();
+    expect(posted).toHaveLength(1);
+    expect(posted[0].text).toContain(details.intent);
+    expect(await work()).toEqual([expect.objectContaining({ refund_due: true, ack_state: "delivered" })]);
+    expect((await db.rpc("kwn_cancellation_work", { at: new Date().toISOString() })).data.some((row: { key: string }) => row.key.startsWith("gift:"))).toBe(false);
     await applyEvent(madeUpEvent("refunded", terms));
+    expect(await work()).toEqual([]);
     await applyEvent(madeUpEvent("paid", terms));
     expect((await db.rpc("kws_issue_gift", { ...details, digest, replacing: false })).error).toBeTruthy();
     expect((await db.rpc("kws_issue_gift", { ...details, digest, replacing: true })).error).toBeTruthy();

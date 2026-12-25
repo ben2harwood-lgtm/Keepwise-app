@@ -75,8 +75,9 @@ export async function purchaseDetails(adult: AccessUser | null, db: SupabaseClie
       : state.kind === "refunded" ? sub?.payments.find(p => p.refunded) : sub?.payments[0];
     const found = details(state, payment);
     if (state.kind !== "ended" || !await canRejoin(db, adult)) return found;
-    // They may already have paid for the next one.
-    const next = await openCheckout(db, adult, fetcher).catch(() => "none" as const);
+    // They may already have paid for the next one. If that can't be read, make no offer.
+    const next = await openCheckout(db, adult, fetcher).catch(() => null);
+    if (next === null) return found;
     return next === "none" ? { ...found, rejoin: true } : { standing: next };
   }
   try {

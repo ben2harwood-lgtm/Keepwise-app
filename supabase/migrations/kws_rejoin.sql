@@ -101,6 +101,10 @@ begin
   if kws_can_rejoin(adult) then
     update billing_intents set closed_at = now()
       where user_id = adult and tier = 'system' and retired_at is null and closed_at is null and kws_membership_over(id);
+  -- Asked every time, not only when closing: a refund asked for since, a queued deletion or a rollback also refuses an
+  -- adult who had already started again.
+  elsif exists(select 1 from billing_intents where user_id = adult and tier = 'system' and closed_at is not null and not refunded) then
+    raise exception 'rejoin_unavailable';
   end if;
   select id into previous from billing_intents where user_id = adult and tier = 'system' and retired_at is null and closed_at is null;
   i := kw005_create_intent(subject, 'system', provider_price, amount);

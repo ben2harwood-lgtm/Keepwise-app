@@ -5,7 +5,7 @@ import { AUTH_HEADERS, readAuthForm, sameOriginPost } from "../../../../lib/auth
 import { getDb } from "../../../../lib/db";
 import { stripeConfig } from "../../../../lib/billing/fulfilment";
 import { requestCancellation, withRenewalClaim } from "../../../../lib/notices/acknowledgement";
-import { memberSubscription, pastMemberships, setRenewal } from "../../../../lib/billing/membership-account";
+import { failedRenewalPage, memberSubscription, pastMemberships, setRenewal } from "../../../../lib/billing/membership-account";
 import { upgradeToPlus } from "../../../../lib/billing/upgrade";
 import { START_NOW_FIELD } from "../../../../lib/checkout";
 import { isMembersNoCheckout } from "../../../../lib/release";
@@ -13,6 +13,8 @@ import { holdingOn } from "../../../../lib/holding";
 import { isStoreApp } from "../../../../lib/store-app";
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
+/** These start, restart or settle a charge. */
+const CHARGES = ["upgrade", "resume", "pay"];
 const back = (result: string) => new Response(null, { status: 303, headers: { ...AUTH_HEADERS, Location: `/account?result=${result}` } });
 export async function POST(request: Request): Promise<Response> {
   const notifiedAt = new Date();
@@ -20,13 +22,13 @@ export async function POST(request: Request): Promise<Response> {
   let form: URLSearchParams;
   try { form = await readAuthForm(request); } catch { return new Response("Invalid request", { status: 400, headers: AUTH_HEADERS }); }
   const action = form.get("action") ?? "";
-  if ((action === "upgrade" || action === "resume") && isStoreApp(request.headers.get("user-agent"))) {
+  if ((CHARGES.includes(action)) && isStoreApp(request.headers.get("user-agent"))) {
     return new Response("Please use the KeepWise website to make this change.", { status: 403, headers: AUTH_HEADERS });
   }
   // Members, no checkout (r0m) or the quiet opening: nothing may start or restart a charge. Cancelling and refunds stay open.
-  if ((action === "upgrade" || action === "resume") && (isMembersNoCheckout() || holdingOn(request.headers.get("host")))) return new Response("Not found", { status: 404, headers: AUTH_HEADERS });
+  if ((CHARGES.includes(action)) && (isMembersNoCheckout() || holdingOn(request.headers.get("host")))) return new Response("Not found", { status: 404, headers: AUTH_HEADERS });
   const keys = [...form.keys()];
-  const shapeOk = form.getAll("action").length === 1 && (["cancel", "resume", "end-now"].includes(action)
+  const shapeOk = form.getAll("action").length === 1 && (["cancel", "resume", "end-now", "pay"].includes(action)
     ? keys.length === 1
     : action === "upgrade" ? keys.length === 3 && form.has("quote") && form.has(START_NOW_FIELD)
     : action === "refund" && keys.length === 2 && form.getAll("invoice").length === 1);
@@ -37,7 +39,7 @@ export async function POST(request: Request): Promise<Response> {
       return new Response(null, { status: 303, headers: { ...AUTH_HEADERS, Location: "/sign-in?next=%2Faccount" } });
     }
     // These start or restart a charge. Cancelling and refunds never ask for a new code: leaving must stay easy.
-    if ((action === "upgrade" || action === "resume") && !recentlyProved(session.signedInAt, PAY_FRESH_SECONDS)) {
+    if ((CHARGES.includes(action)) && !recentlyProved(session.signedInAt, PAY_FRESH_SECONDS)) {
       return new Response(null, { status: 303, headers: { ...AUTH_HEADERS, Location: "/sign-in?reason=pay&next=%2Faccount" } });
     }
     const db = getDb();
@@ -50,6 +52,13 @@ export async function POST(request: Request): Promise<Response> {
       if (!config || session.user.viaHousehold || !session.user.isCurrent || !session.user.hasPaidPurchase) return back("held");
       await upgradeToPlus(db, config, sub, form.get("quote")!, form.get(START_NOW_FIELD)!);
       return back("upgrading");
+    }
+    if (action === "pay") {
+      const config = stripeConfig();
+      const queue = await db.rpc("kwe_deletion_state", { adult: session.user.id });
+      // Nobody pays for a membership they have asked us to end or delete.
+      if (!config || queue.error || !queue.data || queue.data.due || queue.data.pending) return back("held");
+      return new Response(null, { status: 303, headers: { ...AUTH_HEADERS, Location: await failedRenewalPage(config, sub) } });
     }
     if (action === "resume") {
       const config = stripeConfig();

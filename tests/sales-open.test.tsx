@@ -80,7 +80,7 @@ describe.each([["closed", "", false], ["open", "off", true]])("with sales built 
   });
   it("a failed renewal can always be ended", async () => {
     request.own.mockResolvedValue({ sub: {}, state: { kind: "past_due", source: "automatic", message: "Your renewal payment failed.", control: { value: "resume", label: "Keep my membership" } } });
-    expect(renderToStaticMarkup(await renewalNotice(user))).toContain('<a href="/account">End now</a>');
+    expect(renderToStaticMarkup(await renewalNotice(user))).toContain('<a href="/account">See your options</a>');
   });
   it("a gift near its end can be followed by a purchase, or not", async () => {
     request.own.mockResolvedValue({ sub: null, state: { kind: "unpaid" } });

@@ -145,6 +145,27 @@ async function openInvoices(config: StripeConfig, id: string, fetcher: typeof fe
   });
 }
 
+/**
+ * Stripe's own page for the failed renewal, where the adult can pay with another card. Asked for afresh each time,
+ * because these addresses expire. The card used becomes the one for later renewals: the old one is still on the
+ * subscription, and without this the next renewal would fail too.
+ */
+export async function failedRenewalPage(config: StripeConfig, sub: MemberSubscription, fetcher: typeof fetch = fetch): Promise<string> {
+  const provider = await liveSubscription(config, sub, fetcher);
+  if (sub.endedAt || provider.status !== "past_due" || provider.ended_at !== null) throw new Error("membership_not_past_due");
+  const id = providerId(provider.latest_invoice, "in");
+  if (!(await openInvoices(config, sub.providerSubscription, fetcher)).includes(id)) throw new Error("stripe_invoice");
+  const invoice = modeObject(await stripeRequest(config, `/v1/invoices/${id}`, undefined, undefined, fetcher), "invoice", config);
+  if (invoice.id !== id || invoice.status !== "open" || invoice.billing_reason !== "subscription_cycle" || invoice.currency !== "gbp" ||
+      typeof invoice.hosted_invoice_url !== "string") throw new Error("stripe_invoice");
+  const url = new URL(invoice.hosted_invoice_url);
+  if (url.origin !== "https://invoice.stripe.com" || url.username || url.password || !url.pathname.startsWith("/i/")) throw new Error("stripe_url");
+  const saved = modeObject(await stripeRequest(config, `/v1/subscriptions/${sub.providerSubscription}`,
+    new URLSearchParams({ "payment_settings[save_default_payment_method]": "on_subscription" }), undefined, fetcher), "subscription", config);
+  if (saved.id !== sub.providerSubscription || object(saved.payment_settings ?? {}).save_default_payment_method !== "on_subscription") throw new Error("stripe_subscription");
+  return url.href;
+}
+
 export function canEndNow(status: string) {
   return ["past_due", "paused", "unpaid", "incomplete"].includes(status);
 }

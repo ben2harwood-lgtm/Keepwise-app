@@ -1,3 +1,5 @@
+import { SUBSCRIPTION_BILLING_READY } from "./account-release.mjs";
+import { configuredHost, LIVE_HOST } from "./holding";
 import { MONTHLY_REMINDERS, yearlyReminderTiming } from "./notices/schedule";
 import { gbpPence, isOfferedPlan, isPlan, offer, plans, type Plan } from "./pricing";
 import { MONTHLY_BILLING } from "./offer";
@@ -80,6 +82,9 @@ export async function prepareCheckout(tier: BillingTier, io: CheckoutIo, startWo
   return url.href;
 }
 
+/** Longer than a slow first request can take to reach Stripe and save its session (kws_retire_unstarted agrees). */
+const UNSTARTED_MS = 15 * 60_000;
+
 /** Only pass an adult returned by verified server auth. No browser user id enters here. */
 export function databaseCheckoutIo(db: SupabaseClient, adult: AccessUser,
   createSession: CheckoutIo["createSession"], priceId: string, terminalUnpaid?: (intent: CheckoutIntent, replacement?: Plan) => Promise<string>, providerContext?: string,
@@ -114,6 +119,14 @@ export function databaseCheckoutIo(db: SupabaseClient, adult: AccessUser,
         const current = sameOffer && row.price_id === priceId && row.amount_pence === checkoutConfig(tier, plan).amountPence;
         // KW-A8C/KW-A8D: an abandoned renewal is retired the same way as an abandoned first purchase.
         const retirable = !attempt && !!terminalUnpaid && !!intent.sessionId;
+        // No session id was ever saved, so nobody was sent to pay. Past Stripe's retry window, or for another plan or price,
+        // the row can never be used again: set it aside and start afresh. The database checks this for itself.
+        const age = Date.now() - Date.parse(intent.createdAt);
+        if (!attempt && !intent.sessionId && !row.paid_at && !row.payment_id && age > (current ? 23 * 3_600_000 : UNSTARTED_MS)) {
+          const cleared = await db.rpc("kws_retire_unstarted", { intent: intent.id });
+          if (cleared.error) throw new Error("intent_recovery_required");
+          continue;
+        }
         if (current && !retirable) return intent;
         if (!retirable) throw new Error("intent_recovery_required");
         let provider_session: string;
@@ -145,9 +158,11 @@ export function databaseCheckoutIo(db: SupabaseClient, adult: AccessUser,
   };
 }
 
-/** Live sales stay closed pending the 8 January readiness review. */
-export const SUBSCRIPTION_BILLING_READY = false;
+/** Live sales stay closed pending the 8 January readiness review (lib/account-release.mjs). */
+export { SUBSCRIPTION_BILLING_READY };
+/** Test keys never sell on the real address: a public test card would open a real membership. Rehearse on another one. */
 export function liveCheckoutAllowed(mode: "test" | "live" | undefined): boolean {
+  if (mode === "test") return configuredHost() !== LIVE_HOST;
   return mode !== "live" || SUBSCRIPTION_BILLING_READY;
 }
 

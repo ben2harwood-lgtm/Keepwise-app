@@ -5,7 +5,7 @@ import { getDb } from "../../../../lib/db";
 import { funnelEnabled } from "../../../../lib/funnel";
 import { alertOwner } from "../../../../lib/notices/owner-alert";
 import { recoverCancellations } from "../../../../lib/notices/cancellation-recovery";
-import { runNotices } from "../../../../lib/notices/job";
+import { runNotices, UNREADABLE } from "../../../../lib/notices/job";
 import { senderFromEnv } from "../../../../lib/notices/provider";
 
 export const runtime = "nodejs";
@@ -65,7 +65,8 @@ export async function POST(request: Request) {
       try { alerted = await alertOwner(db, sender, report, new Date()); } catch { alerted = "failed"; console.error("owner_alert_failed"); }
     }
     return Response.json(alert === true ? { ...report, alerted } : report,
-      { status: alerted === "failed" ? 502 : 200, headers: AUTH_HEADERS });
+      // What could be read was sent. The error makes the timer try again and tell support.
+      { status: alerted === "failed" ? 502 : report.exceptions.some((e) => e.key === UNREADABLE) ? 503 : 200, headers: AUTH_HEADERS });
   } catch {
     return Response.json({ error: "unavailable" }, { status: 503, headers: AUTH_HEADERS });
   }

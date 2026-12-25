@@ -15,7 +15,7 @@ import { expectedPence, isPlan } from "../pricing";
 import { cancelDeadlines } from "../billing/subscription";
 import { addDays, ukDate } from "../billing/uk-days.mjs";
 import { SendFailed, type EmailSender } from "./provider";
-import { acknowledgement, checkInReminder, coolingOffNotice, giftPurchaseConfirmation, purchaseConfirmation, radarEmail, renewalReminder, yearlyRecheckReminder, type Plan, type Rendered } from "./templates";
+import { acknowledgement, checkInReminder, coolingOffNotice, giftCancelled, giftPurchaseConfirmation, purchaseConfirmation, radarEmail, renewalReminder, yearlyRecheckReminder, type Plan, type Rendered } from "./templates";
 import { unsubscribeQuery, type OptInKind } from "./tokens";
 import { DEFAULT_WINDOWS, type NoticeWindows } from "./schedule";
 import { ukQuarter, ukWeek } from "./periods";
@@ -96,6 +96,16 @@ const plan = (value: string): Plan => {
   return value;
 };
 
+/** The exception key when a whole list could not be read. The notices route then answers with an error, so support is told. */
+export const UNREADABLE = "list-unreadable";
+function unreadable(report: RunReport, kind: NoticeKind, now: Date) {
+  report.backlog[kind] += 1;
+  report.exceptions.push({ kind, key: UNREADABLE, lastSafeDay: ukDate(now), reason: "failed" });
+}
+
+/** A cancelled gift has no subscription, so its record is known by this key (kws_gift_refund.sql). */
+const GIFT_ACK = "gift:";
+
 export async function runNotices(db: SupabaseClient, sender: EmailSender | null, options: RunOptions): Promise<RunReport> {
   const { origin, now, dryRun } = options;
   const w = options.windows ?? DEFAULT_WINDOWS;
@@ -104,21 +114,21 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
   const report: RunReport = { dryRun, due: zero(), sent: zero(), failed: zero(), backlog: zero(), exceptions: [],
     skipped: { capped: 0, batched: 0, claimed: 0, noUnsubscribeLink: 0, noRadarIssue: false, nearMidnight: 0, expired: 0 } };
   const due: Due[] = [];
+  // Each list is read apart, so a fault in one never holds back the others. Support is told (UNREADABLE).
+  const listOf = <T,>(kind: NoticeKind, name: string, args: Record<string, unknown>) => rpc<T>(db, name, args).catch(() => {
+    unreadable(report, kind, now);
+    return [] as T[];
+  });
 
   // 0. Purchase confirmations (CCR reg 16; not a choice), first: they are due at once.
   if (!options.only || options.only === "confirmations") {
-    const bought = await rpc<NoticeDates & { user_id: string; email: string; plan: string; amount_pence: number; paid_at: string; renews_at: string;
+    const bought = await listOf<NoticeDates & { user_id: string; email: string; plan: string; amount_pence: number; paid_at: string; renews_at: string;
       key: string; refunded: boolean; membership: string; membership_until: string | null; upgrade_family_end: string | null;
-      start_wording: string | null; start_requested_at: string | null }>(db, "kwn_due_confirmations", { at });
+      start_wording: string | null; start_requested_at: string | null }>("purchase_confirmation", "kwn_due_confirmations", { at });
     for (const r of bought) due.push({ kind: "purchase_confirmation", userId: r.user_id, email: r.email, key: r.key,
       lastSafeDay: ukDate(new Date(r.paid_at)), render: (basis) => confirmationFor(origin, r, basis) });
-    // Read apart, so a fault with gifts never holds back a membership confirmation or a reminder. Support is told.
-    const gifts = await rpc<{ user_id: string; email: string; key: string; amount_pence: number; paid_at: string; payment_until: string }>(
-      db, "kwn_due_gift_confirmations", { at }).catch(() => {
-      report.backlog.gift_confirmation += 1;
-      report.exceptions.push({ kind: "gift_confirmation", key: "list-unreadable", lastSafeDay: ukDate(now), reason: "failed" });
-      return [];
-    });
+    const gifts = await listOf<{ user_id: string; email: string; key: string; amount_pence: number; paid_at: string; payment_until: string }>(
+      "gift_confirmation", "kwn_due_gift_confirmations", { at });
     for (const r of gifts) due.push({ kind: "gift_confirmation", userId: r.user_id, email: r.email, key: r.key,
       lastSafeDay: ukDate(new Date(r.paid_at)), render: (basis) => giftPurchaseConfirmation({ origin, reference: r.key, pence: r.amount_pence,
         paidAt: new Date(r.paid_at), refundUntil: new Date(r.payment_until), asOf: basis }) });
@@ -131,16 +141,19 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
   }
 
   // Cancellation acknowledgements (CCR reg 32(4), DMCC s261) go at once, even after access has ended.
-  const acks = await rpc<{ user_id: string; email: string; key: string; action: "cancel" | "end-now" | "refund";
-    ends_at: string; past_due: boolean; amount_pence: number | null }>(db, "kwn_due_acks",
-    { at, only_key: options.only?.acknowledgement ?? null });
+  // A run for these alone answers with the error itself.
+  type Ack = { user_id: string; email: string; key: string; action: "cancel" | "end-now" | "refund";
+    ends_at: string; past_due: boolean; amount_pence: number | null };
+  const ackArgs = { at, only_key: options.only?.acknowledgement ?? null };
+  const acks = options.only ? await rpc<Ack>(db, "kwn_due_acks", ackArgs) : await listOf<Ack>("acknowledgement", "kwn_due_acks", ackArgs);
   for (const r of acks) due.push({ kind: "acknowledgement", userId: r.user_id, email: r.email, key: r.key,
-    render: () => acknowledgement({ action: r.action, endsAt: new Date(r.ends_at), pastDue: r.past_due, amountPence: r.amount_pence }) });
+    render: () => r.key.startsWith(GIFT_ACK) ? giftCancelled({ reference: r.key.slice(GIFT_ACK.length), askedAt: new Date(r.ends_at), pence: r.amount_pence })
+      : acknowledgement({ action: r.action, endsAt: new Date(r.ends_at), pastDue: r.past_due, amountPence: r.amount_pence }) });
   if (options.only) return send(db, sender, due, report, options);
 
   // 1. Renewal reminders (statutory for contracts from 1 Jan 2027, our promise before; not a choice).
-  const renewals = await rpc<{ user_id: string; email: string; plan: string; renews_at: string; kind: NoticeKind; key: string; contract_made: string;
-    last_paid_pence: number | null; last_paid_at: string | null; last_refunded: boolean | null; anchor_at: string | null }>(db,
+  const renewals = await listOf<{ user_id: string; email: string; plan: string; renews_at: string; kind: NoticeKind; key: string; contract_made: string;
+    last_paid_pence: number | null; last_paid_at: string | null; last_refunded: boolean | null; anchor_at: string | null }>("renewal_late",
     "kwn_due_renewals", { at, early_days: w.earlyDays, late_days: w.lateDays });
   for (const r of renewals) {
     const p = plan(r.plan);
@@ -155,10 +168,10 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
         // Monthly checkout verifies the cycle anchor against subscription creation. Capture may be later.
         anchor: p === "family-month" ? new Date(r.contract_made) : r.anchor_at ? new Date(r.anchor_at) : null }) });
   }
-  await renewalNotes(db, due, report, options);
+  await renewalNotes(db, due, report, options).catch(() => unreadable(report, "cooling_off", now));
   // 3. Opt-in: quarterly check-in reminder.
   const quarter = ukQuarter(now);
-  const checkins = await rpc<{ user_id: string; email: string; key: string }>(db, "kwn_due_optin",
+  const checkins = await listOf<{ user_id: string; email: string; key: string }>("checkin", "kwn_due_optin",
     { at, what: "checkin", period_start: quarter.start.toISOString(), period_key: quarter.key });
   for (const r of checkins) {
     due.push({ kind: "checkin", optIn: "checkin", userId: r.user_id, email: r.email, key: r.key, render: () => {
@@ -171,7 +184,7 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
   const issue = radarIssueFor(week.key, options.radarIssues);
   if (!issue) report.skipped.noRadarIssue = true;
   else {
-    const readers = await rpc<{ user_id: string; email: string; key: string }>(db, "kwn_due_optin",
+    const readers = await listOf<{ user_id: string; email: string; key: string }>("radar", "kwn_due_optin",
       { at, what: "radar", period_start: week.start.toISOString(), period_key: week.key });
     for (const r of readers) {
       due.push({ kind: "radar", optIn: "radar", userId: r.user_id, email: r.email, key: r.key, render: () => {
@@ -183,7 +196,7 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
 
   // 5. Opt-in, dark: the yearly re-check reminder (KW-RECHECK, lib/recheck). Not even asked for while the flag is off.
   if (yearlyRecheckOn(env)) {
-    const yearly = await rpc<{ user_id: string; email: string; key: string }>(db, "kwn_due_recheck", { at, window_days: RECHECK_WINDOW_DAYS });
+    const yearly = await listOf<{ user_id: string; email: string; key: string }>("recheck", "kwn_due_recheck", { at, window_days: RECHECK_WINDOW_DAYS });
     for (const r of yearly) {
       due.push({ kind: "recheck", optIn: "recheck", userId: r.user_id, email: r.email, key: r.key, render: () => {
         const q = unsubscribeQuery(r.user_id, "recheck", env);
