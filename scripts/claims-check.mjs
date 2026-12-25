@@ -48,7 +48,7 @@ export function checkRegister(register, { root = ROOT, today = new Date().toISOS
     if (c.status === "approved" && (!canApprove(c.approvedBy) || !realDay(c.approvedOn) || c.approvedOn > today)) {
       problems.push(`${at}: an approved claim needs approvedBy "Ben" or "Astra", and approvedOn YYYY-MM-DD`);
     }
-    if (c.status !== "approved" && (c.astraReview !== undefined || c.benOverrules !== undefined)) problems.push(`${at}: only an approved claim names astraReview or benOverrules`);
+    if (c.status !== "approved" && (c.astraReview !== undefined || c.benOverrules !== undefined || c.overruledOn !== undefined)) problems.push(`${at}: only an approved claim names astraReview, benOverrules or overruledOn`);
     if (c.reader !== undefined && c.reader !== "Ben") problems.push(`${at}: reader can only be "Ben"`);
     if (c.endsOn !== undefined && !realDay(c.endsOn)) problems.push(`${at}: endsOn must be a real day`);
     if (c.status !== "approved" && (c.approvedBy || c.approvedOn)) problems.push(`${at}: only an approved claim records an approval`);

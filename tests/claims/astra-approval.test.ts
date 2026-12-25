@@ -197,6 +197,11 @@ describe("wording Astra has checked", () => {
     expect(check()).toContain("Astra did not pass D1.1");
   });
 
+  it.each(["MISSING: the pages for D1.1 to D2.1", "FINDINGS\nD1.1 to D2.1 clash.", "FINDINGS\nD1.4-D1.1 clash.", "FAILED: D1.4 (and D1.1 to D2.1)"])("counts every line sent between the two ends of %j", (note) => {
+    record("one", { answer: note.startsWith("FAILED") ? `PASSED: D1.1-D1.4\n${note}` : `LINE RECORD\nPASSED: D1.1-D1.4, D2.1\n\n${note}`, claims: [{ id: "CLM-1234", surfaces: base.surfaces, scope: base.scope, lines: [line(price, "D1.2")] }] });
+    expect(check({ wording: price })).toContain("Astra did not pass D1.2");
+  });
+
   it.each<[string, Extra, string]>([
     ["a list that can't be read", { answer: "PASSED: all of page D1" }, "can't be read"],
     ["a missing list", { answer: "PASSED: D1.1", short: true }, "it has no FAILED list"],

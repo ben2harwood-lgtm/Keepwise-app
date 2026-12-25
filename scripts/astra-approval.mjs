@@ -118,7 +118,7 @@ function verdicts(answer) {
   const lists = {};
   const found = { passed: new Set(), failed: new Set(), "not checked": new Set(), unclear: [], remarked: [] };
   const anyRun = () => new RegExp(`\\b${ID}(?:\\s*(?:-|\u2013|to)\\s*(?:${ID}|\\d+))?(?![\\w-])`, "g");
-  const anyId = () => new RegExp(ID, "g"); // Both ends of a run that can't be read, such as D1.5-D1.1.
+  const anyId = () => new RegExp(ID, "g"); // A run over two pages or written backwards, such as D1.5-D1.1, stays a pair until read() has the lines sent.
   let label = null;
   let ended = false;
   let part = "";
@@ -138,7 +138,7 @@ function verdicts(answer) {
     else if (label && !ended && !/^\s*#/.test(raw)) lists[label] += ` ${line.replace(/^\d+[.)]\s+/, "")}`;
     else if ((label || /^(?:PASSED|FAILED|NOT CHECKED)\b/.test(line)) && anyRun().test(line)) found.unclear.push(line);
     if (!label && !NO_FAULT.test(part)) {
-      for (const one of line.replace(/\bJ\d+[-\u2010-\u2015]\d+\b/g, " ").match(anyRun()) ?? []) for (const item of run(one) ?? one.match(anyId())) found.remarked.push(["not checked", item]);
+      for (const one of line.replace(/\bJ\d+[-\u2010-\u2015]\d+\b/g, " ").match(anyRun()) ?? []) for (const item of run(one) ?? [one.match(anyId())]) found.remarked.push(["not checked", item]);
     }
   }
   if (!Object.keys(lists).length) return null;
@@ -152,7 +152,7 @@ function verdicts(answer) {
     const left = name === "passed" ? "" : outside.replace(anyRun(), " ");
     if (!runs.length || !/^(?:[\s,;]|\b(?:and|lines?)\b)*$/i.test(left)) found.unclear.push(`${name.toUpperCase()}: ${list}`);
     // A remark can name another line, or something like PS5, so it only counts if a line with that number was sent.
-    if (name !== "passed") for (const one of list.match(anyRun()) ?? []) for (const item of run(one) ?? one.match(anyId())) found.remarked.push([name, item]);
+    if (name !== "passed") for (const one of list.match(anyRun()) ?? []) for (const item of run(one) ?? [one.match(anyId())]) found.remarked.push([name, item]);
     for (const one of runs) {
       const items = run(one.trim());
       if (items) for (const item of items) found[name].add(item);
@@ -195,6 +195,12 @@ function read(root, path) {
   };
   const [sent, answer] = [original("sent"), verdicts(original("answer")) ?? { passed: new Set(), failed: new Set(), "not checked": new Set(), unclear: ["it has no lists"], remarked: [] }];
   for (const part of answer.unclear) need(false, `has an answer that can't be read: "${part}"`);
+  const order = [...sent.matchAll(new RegExp(`^\\[(${ID})\\] `, "gm"))].map(([, item]) => item);
+  answer.remarked = answer.remarked.flatMap(([verdict, one]) => {
+    if (!Array.isArray(one)) return [[verdict, one]];
+    const at = one.map((item) => order.indexOf(item)).filter((i) => i >= 0);
+    return order.slice(Math.min(...at), Math.max(...at) + 1).map((item) => [verdict, item]);
+  });
   const items = new Map();
   let pages = [];
   for (const line of sent.split(/\r?\n/)) {
