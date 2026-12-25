@@ -9,7 +9,7 @@ import {
   ensureAdultIdentity, getAuthClient, resolveAdultSession, verifyProviderIdentity,
   type IdentityStore, type SessionIo,
 } from "../lib/auth/session";
-import { appOrigin, cookieOptions, EMAIL_COOKIE, FLOW_COOKIE, safeReturnPath, SESSION_COOKIE, tokenExpiry } from "../lib/auth/policy";
+import { appOrigin, cookieOptions, EMAIL_COOKIE, FLOW_COOKIE, isTemporaryAuthFailure, safeReturnPath, SESSION_COOKIE, tokenExpiry } from "../lib/auth/policy";
 
 const NOW = Date.parse("2026-10-31T09:00:00Z");
 const adult = { id: "app-adult", auth_subject: "provider-adult", email: "adult@example.test", is_admin: false };
@@ -191,6 +191,13 @@ describe("verified adult session", () => {
     const other = io();
     vi.mocked(other.accessRows).mockRejectedValue(new Error("private DB details"));
     expect(await resolveAdultSession(token(), other, NOW)).toEqual({ status: "unavailable", user: null });
+  });
+  it("calls only a refusal an invalid session: a redirect, limit or fault is an outage", async () => {
+    const client = (status: number) => ({ auth: { getUser: async () => ({ data: { user: null }, error: { status } }) } }) as unknown as SupabaseClient;
+    for (const status of [401, 403]) expect(await verifyProviderIdentity(client(status), token())).toBeNull();
+    for (const status of [302, 429, 503]) await expect(verifyProviderIdentity(client(status), token())).rejects.toThrow("auth_unavailable");
+    for (const error of [{}, ...[0, 302, 429, 500, 503].map(status => ({ status }))]) expect(isTemporaryAuthFailure(error)).toBe(true);
+    for (const status of [400, 403, 422]) expect(isTemporaryAuthFailure({ status })).toBe(false);
   });
   it("requires provider-confirmed email and ignores user-supplied verification metadata", async () => {
     const getUser = vi.fn().mockResolvedValue({ data: { user: {

@@ -26,6 +26,8 @@ export function getDb(): SupabaseClient | null {
 
   cached = createClient(url, key, {
     auth: { persistSession: false },
+    // Never follow a redirect: it would carry the service key to another address. A 3xx comes back as an error.
+    global: { fetch: (input, init) => fetch(input, { ...init, redirect: "manual" }) },
   });
   return cached;
 }

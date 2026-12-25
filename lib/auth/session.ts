@@ -65,7 +65,7 @@ function createAuthClient(url: string, key: string, signal?: AbortSignal): Supab
     global: { fetch: (input, init) => {
       const deadline = signal ?? AbortSignal.timeout(AUTH_REQUEST_TIMEOUT_MS);
       const requestSignal = init?.signal ? AbortSignal.any([deadline, init.signal]) : deadline;
-      return fetch(input, { ...init, cache: "no-store", signal: requestSignal });
+      return fetch(input, { ...init, cache: "no-store", redirect: "manual", signal: requestSignal });
     } },
   });
 }
@@ -73,7 +73,7 @@ function createAuthClient(url: string, key: string, signal?: AbortSignal): Supab
 export async function verifyProviderIdentity(client: SupabaseClient, token: string): Promise<VerifiedIdentity | null> {
   const { data, error } = await client.auth.getUser(token);
   if (error) {
-    if (error.status && error.status < 500 && error.status !== 429) return null;
+    if (error.status && error.status >= 400 && error.status < 500 && error.status !== 429) return null;
     throw new Error("auth_unavailable");
   }
   const user = data.user;

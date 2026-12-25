@@ -80,9 +80,12 @@ export function readSignInCode(value: unknown): string | null {
   return /^[0-9]{6,10}$/.test(code) ? code : null;
 }
 
-/** Supabase can return transport and service failures instead of throwing them. */
+/**
+ * Supabase can return transport and service failures, and redirects we don't follow, instead of throwing them. An answer
+ * it can't read (an empty or HTML page from a redirect or an outage) has no status at all. A refusal always has one.
+ */
 export function isTemporaryAuthFailure(error: { status?: number }): boolean {
-  return error.status === 0 || error.status === 429 || (error.status ?? 0) >= 500;
+  return error.status === undefined || error.status < 400 || error.status === 429 || error.status >= 500;
 }
 
 export function validEmail(value: unknown): value is string {

@@ -42,7 +42,7 @@ async function call(env, job) {
   const secret = job.name === "retention" ? env.RETENTION_JOB_SECRET : env.NOTICES_JOB_SECRET;
   try {
     const response = await env.APP.fetch(new Request(new URL(job.path, env.APP_URL), {
-      method: "POST", headers: { Authorization: `Bearer ${secret ?? ""}`, "Content-Type": "application/json" },
+      method: "POST", redirect: "manual", headers: { Authorization: `Bearer ${secret ?? ""}`, "Content-Type": "application/json" },
       body: JSON.stringify(job.body), signal: AbortSignal.timeout(TIMEOUT_MS),
     }));
     await response.body?.cancel();
@@ -64,7 +64,7 @@ async function tellSupport(env, failures, now, fetcher) {
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json",
       "Idempotency-Key": `timer:${now.toISOString().slice(0, 10)}:${names}` },
     body: JSON.stringify({ from: env.NOTICES_FROM, to: [SUPPORT], subject: "KeepWise membership emails are not running", text }),
-    signal: AbortSignal.timeout(TIMEOUT_MS),
+    redirect: "manual", signal: AbortSignal.timeout(TIMEOUT_MS),
   });
 }
 

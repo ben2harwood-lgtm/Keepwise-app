@@ -810,6 +810,7 @@ describe("notices job", () => {
     expect(definitelyNotSent(new SendFailed("status_429", true))).toBe(true);
     expect(definitelyNotSent(new SendFailed("recipient", false))).toBe(true);
     expect(definitelyNotSent(new SendFailed("status_503", true))).toBe(false);
+    expect(definitelyNotSent(new SendFailed("status_302", true))).toBe(false);
     expect(definitelyNotSent(new SendFailed("network", true))).toBe(false);
     expect(definitelyNotSent(new SendFailed("no_id", false))).toBe(false);
     expect(definitelyNotSent(new Error("boom"))).toBe(false);

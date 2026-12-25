@@ -5,11 +5,11 @@ import { BATCH, dueJobs, tick } from "../../workers/timer/worker.mjs";
 const SECRET = "timer-test-secret-0123456789-0123456789";
 const names = (at: string, options = {}) => dueJobs(new Date(at), options).map((j) => j.name);
 const env = (answer: (path: string, body: Record<string, unknown>) => number) => {
-  const calls: { path: string; body: Record<string, unknown>; auth: string | null }[] = [];
+  const calls: { path: string; body: Record<string, unknown>; auth: string | null; redirect: string }[] = [];
   return { calls, env: { NOTICES_JOB_SECRET: SECRET, APP_URL: "https://keepwise.uk", RESEND_API_KEY: "re_test", NOTICES_FROM: "KeepWise <hello@keepwise.uk>",
     APP: { fetch: async (request: Request) => {
       const path = new URL(request.url).pathname; const body = await request.json() as Record<string, unknown>;
-      calls.push({ path, body, auth: request.headers.get("authorization") });
+      calls.push({ path, body, auth: request.headers.get("authorization"), redirect: request.redirect });
       return new Response("{}", { status: answer(path, body) });
     } } } };
 };
@@ -41,6 +41,8 @@ describe("the membership timer", () => {
     expect(t.calls.map((c) => c.body.only ?? "all")).toEqual(["cancellations", "confirmations", "all"]);
     expect(t.calls[2].body).toMatchObject({ mode: "send", alert: true, batch: BATCH });
     expect(t.calls.every((c) => c.auth === `Bearer ${SECRET}`)).toBe(true);
+    // A job answered by a redirect has not run, and its key must not travel on.
+    expect(t.calls.every((c) => c.redirect === "manual")).toBe(true);
     expect(fetcher).not.toHaveBeenCalled();
   });
 

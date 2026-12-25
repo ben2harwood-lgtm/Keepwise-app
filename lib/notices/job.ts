@@ -343,13 +343,13 @@ async function send(db: SupabaseClient, sender: EmailSender | null, due: Due[], 
 
 /**
  * True only when the provider answered and refused, so the email certainly did not go: a 4xx (including
- * 429), or a check we made before calling it. No answer, a timeout, a 5xx or an unreadable reply may
- * hide a send that did happen, so those are "unknown".
+ * 429), or a check we made before calling it. No answer, a timeout, a redirect, a 5xx or an unreadable
+ * reply may hide a send that did happen, so those are "unknown".
  */
 export function definitelyNotSent(error: unknown): boolean {
   if (!(error instanceof SendFailed)) return false;
   const status = /^status_(\d{3})$/.exec(error.reason);
-  if (status) return Number(status[1]) < 500;
+  if (status) return Number(status[1]) >= 400 && Number(status[1]) < 500;
   return ["recipient", "subject", "header"].includes(error.reason);
 }
 
