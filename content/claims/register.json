@@ -45664,6 +45664,2484 @@
       "owner": "Content: members' guide corrections (PR 420)",
       "status": "pending-ben",
       "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-4714",
+      "wording": "Schools are expected to have an anti-bullying policy, and what they must do differs between England, Scotland, Wales and Northern Ireland.",
+      "sources": [
+        "content/guides/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Answer-bank review fix, 20 Dec 2026 (community-desk COMBINED-FIX-LIST section A). Checked against: GOV.UK bullying outside school https://www.gov.uk/bullying-at-school/bullying-outside-school.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-4715",
+      "wording": "Tell the school even if the bullying happened online after school. In England, state school heads can act on pupils' behaviour outside school.",
+      "sources": [
+        "content/guides/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Revised 20 Dec 2026 after Astra's round 1 review. First-party sources: https://www.gov.uk/bullying-at-school/bullying-outside-school; https://www.gov.uk/bullying-at-school/reporting-bullying",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-4856",
+      "wording": "In Great Britain, the Gambling Commission says loot boxes are unlikely to need a gambling licence if rewards stay in the game and cannot be cashed out. Northern Ireland has its own gambling law. Check spending limits before your child plays.",
+      "sources": [
+        "content/playbooks/gambling-loot-boxes.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/gambling-loot-boxes"
+      ],
+      "kind": "sources",
+      "evidence": "Revised 20 Dec 2026 after Astra's round 1 review. First-party sources: https://www.gamblingcommission.gov.uk/news/article/loot-boxes-within-video-games; https://www.communities-ni.gov.uk/topics/betting-gaming-lotteries-and-amusements; https://www.gamblingcommission.gov.uk/public-and-players/guide/what-we-regulate",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-5176",
+      "wording": "If anyone is in immediate danger or a crime is happening now, call 999.",
+      "sources": [
+        "content/guides/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 3 review. First-party sources: https://www.gov.uk/contact-police; https://www.gov.uk/bullying-at-school/reporting-bullying; https://www.childline.org.uk/info-advice/bullying-abuse-safety/types-bullying/bullying-cyberbullying/; https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/ Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-5181",
+      "wording": "Help your child block the account.",
+      "sources": [
+        "content/guides/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 3 review. First-party sources: https://www.gov.uk/contact-police; https://www.gov.uk/bullying-at-school/reporting-bullying; https://www.childline.org.uk/info-advice/bullying-abuse-safety/types-bullying/bullying-cyberbullying/; https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/ Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-5182",
+      "wording": "Take your notes and agree what the school will do, a date to check back, and a named adult your child can go to.",
+      "sources": [
+        "content/guides/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 3 review. First-party sources: https://www.gov.uk/bullying-at-school/bullying-outside-school; https://www.nspcc.org.uk/advice-for-families/dealing-with-bullying/; https://www.childline.org.uk/info-advice/bullying-abuse-safety/types-bullying/bullying-cyberbullying/ Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-5183",
+      "wording": "Ask for the school's behaviour or anti-bullying policy.",
+      "sources": [
+        "content/guides/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 3 review. First-party sources: https://www.gov.uk/bullying-at-school/the-law; https://www.gov.wales/challenging-bullying-and-harassment-html; https://www.gov.scot/publications/respect-national-approach-anti-bullying/pages/8/; https://www.legislation.gov.uk/nia/2016/25/section/2 Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-5184",
+      "wording": "**England:** state schools must include prevention measures in their behaviour policy.",
+      "sources": [
+        "content/guides/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 3 review. First-party sources: https://www.gov.uk/bullying-at-school/bullying-outside-school; https://www.nspcc.org.uk/advice-for-families/dealing-with-bullying/; https://www.childline.org.uk/info-advice/bullying-abuse-safety/types-bullying/bullying-cyberbullying/ Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-5185",
+      "wording": "**Wales:** ask how the school will use the national bullying and harassment guidance.",
+      "sources": [
+        "content/guides/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 3 review. First-party sources: https://www.gov.uk/bullying-at-school/bullying-outside-school; https://www.nspcc.org.uk/advice-for-families/dealing-with-bullying/; https://www.childline.org.uk/info-advice/bullying-abuse-safety/types-bullying/bullying-cyberbullying/ Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-5186",
+      "wording": "**Scotland:** ask how the incident will be recorded and followed up.",
+      "sources": [
+        "content/guides/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 3 review. First-party sources: https://www.gov.uk/bullying-at-school/bullying-outside-school; https://www.nspcc.org.uk/advice-for-families/dealing-with-bullying/; https://www.childline.org.uk/info-advice/bullying-abuse-safety/types-bullying/bullying-cyberbullying/ Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-5187",
+      "wording": "**Northern Ireland:** tell the school how the online bullying is affecting your child's education.",
+      "sources": [
+        "content/guides/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 3 review. First-party sources: https://www.gov.uk/bullying-at-school/bullying-outside-school; https://www.nspcc.org.uk/advice-for-families/dealing-with-bullying/; https://www.childline.org.uk/info-advice/bullying-abuse-safety/types-bullying/bullying-cyberbullying/ Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-5188",
+      "wording": "If you think a crime has happened and there's no emergency, call **101**.",
+      "sources": [
+        "content/guides/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 3 review. First-party sources: https://www.gov.uk/contact-police; https://www.gov.uk/bullying-at-school/reporting-bullying; https://www.childline.org.uk/info-advice/bullying-abuse-safety/types-bullying/bullying-cyberbullying/; https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/ Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-5474",
+      "wording": "The harm can include money lost and pressure to keep spending.",
+      "sources": [
+        "content/playbooks/gambling-loot-boxes.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/gambling-loot-boxes"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 3 review. First-party sources: https://www.gamblingcommission.gov.uk/public-and-players/safer-gambling; https://bcuhb.nhs.wales/health-advice/gambling-alcohol-drugs-and-smoking/all-wales-gambling-helpline-and-gambling-treatment-service/; https://www.nidirect.gov.uk/articles/gambling; https://www.ofcom.org.uk/phones-and-broadband/scam-calls-and-messages/what-to-do-about-a-scam-call-text-or-message; https://www.gamblingcommission.gov.uk/news/article/loot-boxes-within-video-games Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-5476",
+      "wording": "**If you don't recognise a payment or think someone has your card details, contact your bank straight away.**",
+      "sources": [
+        "content/playbooks/gambling-loot-boxes.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/gambling-loot-boxes"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 3 review. First-party sources: https://www.gamblingcommission.gov.uk/public-and-players/safer-gambling; https://bcuhb.nhs.wales/health-advice/gambling-alcohol-drugs-and-smoking/all-wales-gambling-helpline-and-gambling-treatment-service/; https://www.nidirect.gov.uk/articles/gambling; https://www.ofcom.org.uk/phones-and-broadband/scam-calls-and-messages/what-to-do-about-a-scam-call-text-or-message; https://www.gamblingcommission.gov.uk/news/article/loot-boxes-within-video-games Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-5477",
+      "wording": "**Remove the payment method** and check recent transactions.",
+      "sources": [
+        "content/playbooks/gambling-loot-boxes.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/gambling-loot-boxes"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 3 review. First-party sources: https://www.gamblingcommission.gov.uk/public-and-players/safer-gambling; https://bcuhb.nhs.wales/health-advice/gambling-alcohol-drugs-and-smoking/all-wales-gambling-helpline-and-gambling-treatment-service/; https://www.nidirect.gov.uk/articles/gambling; https://www.ofcom.org.uk/phones-and-broadband/scam-calls-and-messages/what-to-do-about-a-scam-call-text-or-message; https://www.gamblingcommission.gov.uk/news/article/loot-boxes-within-video-games Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-5479",
+      "wording": "**Do not just confiscate.** Talk about why it pulled them in.",
+      "sources": [
+        "content/playbooks/gambling-loot-boxes.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/gambling-loot-boxes"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 3 review. First-party sources: https://www.gamblingcommission.gov.uk/public-and-players/safer-gambling; https://bcuhb.nhs.wales/health-advice/gambling-alcohol-drugs-and-smoking/all-wales-gambling-helpline-and-gambling-treatment-service/; https://www.nidirect.gov.uk/articles/gambling; https://www.ofcom.org.uk/phones-and-broadband/scam-calls-and-messages/what-to-do-about-a-scam-call-text-or-message; https://www.gamblingcommission.gov.uk/news/article/loot-boxes-within-video-games Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-5587",
+      "wording": "Mute or block the account now if you need to.",
+      "sources": [
+        "content/guides/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Sources: https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/; https://www.gov.uk/contact-police; https://www.childline.org.uk/info-advice/bullying-abuse-safety/types-bullying/bullying-cyberbullying/; https://www.nspcc.org.uk/advice-for-families/dealing-with-bullying/ Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-5588",
+      "wording": "You can report it without waiting to collect more evidence.",
+      "sources": [
+        "content/guides/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Sources: https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/; https://www.gov.uk/contact-police; https://www.childline.org.uk/info-advice/bullying-abuse-safety/types-bullying/bullying-cyberbullying/; https://www.nspcc.org.uk/advice-for-families/dealing-with-bullying/ Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-5595",
+      "wording": "What to say depends on age.",
+      "sources": [
+        "content/guides/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-5596",
+      "wording": "With a younger child:",
+      "sources": [
+        "content/guides/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-5597",
+      "wording": "\"You're not in trouble.",
+      "sources": [
+        "content/guides/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Sources: https://www.nspcc.org.uk/advice-for-families/dealing-with-bullying/; https://www.childline.org.uk/info-advice/bullying-abuse-safety/types-bullying/bullying-cyberbullying/; https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/ Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-5598",
+      "wording": "Put it down and come and tell me.",
+      "sources": [
+        "content/guides/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Sources: https://www.nspcc.org.uk/advice-for-families/dealing-with-bullying/; https://www.childline.org.uk/info-advice/bullying-abuse-safety/types-bullying/bullying-cyberbullying/; https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/ Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-5599",
+      "wording": "If I'm not here, tell another adult you trust.\" With a teenager:",
+      "sources": [
+        "content/guides/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Sources: https://www.nspcc.org.uk/advice-for-families/dealing-with-bullying/; https://www.childline.org.uk/info-advice/bullying-abuse-safety/types-bullying/bullying-cyberbullying/; https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/ Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-5600",
+      "wording": "\"Thanks for telling me.",
+      "sources": [
+        "content/guides/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Sources: https://www.nspcc.org.uk/advice-for-families/dealing-with-bullying/; https://www.childline.org.uk/info-advice/bullying-abuse-safety/types-bullying/bullying-cyberbullying/; https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/ Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-5601",
+      "wording": "What would help first?",
+      "sources": [
+        "content/guides/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Sources: https://www.nspcc.org.uk/advice-for-families/dealing-with-bullying/; https://www.childline.org.uk/info-advice/bullying-abuse-safety/types-bullying/bullying-cyberbullying/; https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/ Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-5602",
+      "wording": "We can report it together.\" If talking is hard for your child:",
+      "sources": [
+        "content/guides/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Sources: https://www.nspcc.org.uk/advice-for-families/dealing-with-bullying/; https://www.childline.org.uk/info-advice/bullying-abuse-safety/types-bullying/bullying-cyberbullying/; https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/ Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-5603",
+      "wording": "\"You can point to the app or write it down.",
+      "sources": [
+        "content/guides/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Sources: https://www.nspcc.org.uk/advice-for-families/dealing-with-bullying/; https://www.childline.org.uk/info-advice/bullying-abuse-safety/types-bullying/bullying-cyberbullying/; https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/ Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-5604",
+      "wording": "You don't need to show me the image.\"",
+      "sources": [
+        "content/guides/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Sources: https://www.nspcc.org.uk/advice-for-families/dealing-with-bullying/; https://www.childline.org.uk/info-advice/bullying-abuse-safety/types-bullying/bullying-cyberbullying/; https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/ Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-5605",
+      "wording": "Avoid asking \"Why did you reply?\" and don't threaten to take the phone away.",
+      "sources": [
+        "content/guides/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-5609",
+      "wording": "If it's your child's own image online, help them use [Report Remove](https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/).",
+      "sources": [
+        "content/guides/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Sources: https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/ Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-5613",
+      "wording": "Write down what happened, when, on which app and who was involved.",
+      "sources": [
+        "content/guides/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-5616",
+      "wording": "3. Report and block",
+      "sources": [
+        "content/guides/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-5617",
+      "wording": "Report the message or post in the app.",
+      "sources": [
+        "content/guides/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-5618",
+      "wording": "You don't need to wait until you've written everything down.",
+      "sources": [
+        "content/guides/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-5621",
+      "wording": "Ask who will check in with your child tomorrow.",
+      "sources": [
+        "content/guides/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Sources: https://www.gov.uk/bullying-at-school/the-law; https://www.gov.wales/challenging-bullying-and-harassment-html; https://www.gov.scot/publications/respect-national-approach-anti-bullying/pages/8/; https://www.legislation.gov.uk/nia/2016/25/pdfs/nia_20160025_en.pdf#page=5 Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-5622",
+      "wording": "If the person you would usually tell is involved, choose another trusted adult at school.",
+      "sources": [
+        "content/guides/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Sources: https://www.gov.uk/bullying-at-school/the-law; https://www.gov.wales/challenging-bullying-and-harassment-html; https://www.gov.scot/publications/respect-national-approach-anti-bullying/pages/8/; https://www.legislation.gov.uk/nia/2016/25/pdfs/nia_20160025_en.pdf#page=5 Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-5623",
+      "wording": "Schools can act on other electronic bullying that is likely to harm a pupil's education.",
+      "sources": [
+        "content/guides/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7128",
+      "wording": "Then check purchase approvals and talk about random items before your child spends.",
+      "sources": [
+        "content/playbooks/gambling-loot-boxes.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/gambling-loot-boxes"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7140",
+      "wording": "Check who bills the purchase.",
+      "sources": [
+        "content/playbooks/gambling-loot-boxes.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/gambling-loot-boxes"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Sources: https://www.epicgames.com/help/c-34254770/c-39122868/a10044230?lang=en-US; https://support.google.com/googleplay/answer/7039872?hl=en-GB; https://support.apple.com/en-gb/102470 Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7141",
+      "wording": "Set approvals in that store:",
+      "sources": [
+        "content/playbooks/gambling-loot-boxes.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/gambling-loot-boxes"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Sources: https://www.epicgames.com/help/c-34254770/c-39122868/a10044230?lang=en-US; https://support.google.com/googleplay/answer/7039872?hl=en-GB; https://support.apple.com/en-gb/102470 Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7142",
+      "wording": "[Apple](https://support.apple.com/en-gb/102470), [Google Play](https://support.google.com/googleplay/answer/7039872?hl=en-GB) or the console's family settings.",
+      "sources": [
+        "content/playbooks/gambling-loot-boxes.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/gambling-loot-boxes"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Sources: https://support.apple.com/en-gb/102470; https://support.google.com/googleplay/answer/7039872?hl=en-GB Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7143",
+      "wording": "Check gift cards and any game balance too.",
+      "sources": [
+        "content/playbooks/gambling-loot-boxes.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/gambling-loot-boxes"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Sources: https://www.epicgames.com/help/c-34254770/c-39122868/a10044230?lang=en-US; https://support.google.com/googleplay/answer/7039872?hl=en-GB; https://support.apple.com/en-gb/102470 Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7144",
+      "wording": "Remove stored cards you don't want used.",
+      "sources": [
+        "content/playbooks/gambling-loot-boxes.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/gambling-loot-boxes"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7145",
+      "wording": "Look for a random-items warning before buying.",
+      "sources": [
+        "content/playbooks/gambling-loot-boxes.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/gambling-loot-boxes"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Sources: https://www.epicgames.com/help/c-34254770/c-39122868/a10044230?lang=en-US; https://support.google.com/googleplay/answer/7039872?hl=en-GB; https://support.apple.com/en-gb/102470 Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7146",
+      "wording": "Ask what it costs in pounds and whether your child would still want it if they didn't get the reward they hoped for.",
+      "sources": [
+        "content/playbooks/gambling-loot-boxes.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/gambling-loot-boxes"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7147",
+      "wording": "Epic says paid random items are unavailable to UK Fortnite players under 18.",
+      "sources": [
+        "content/playbooks/gambling-loot-boxes.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/gambling-loot-boxes"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Sources: https://www.epicgames.com/help/c-34254770/c-39122868/a10044230?lang=en-US; https://support.google.com/googleplay/answer/7039872?hl=en-GB; https://support.apple.com/en-gb/102470 Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7148",
+      "wording": "See the [Epic help page](https://www.epicgames.com/help/c-34254770/c-39122868/a10044230?lang=en-US).",
+      "sources": [
+        "content/playbooks/gambling-loot-boxes.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/gambling-loot-boxes"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Sources: https://www.epicgames.com/help/c-34254770/c-39122868/a10044230?lang=en-US Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7150",
+      "wording": "**If you recognise the purchase and your child made it, ask the store that billed it for a refund.** Use that store's refund process.",
+      "sources": [
+        "content/playbooks/gambling-loot-boxes.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/gambling-loot-boxes"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7240",
+      "wording": "Don't pay or send anything else.",
+      "sources": [
+        "content/guides/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 5 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7241",
+      "wording": "Tell the police now, even if you haven't seen the image.",
+      "sources": [
+        "content/guides/cyberbullying.mdx",
+        "content/playbooks/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying",
+        "/library/playbooks/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 5 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7243",
+      "wording": "Don't ask for a copy.",
+      "sources": [
+        "content/guides/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 5 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7248",
+      "wording": "If it shows another child, report the web address to the [Internet Watch Foundation](https://www.iwf.org.uk/en/uk-report/).",
+      "sources": [
+        "content/guides/cyberbullying.mdx",
+        "content/playbooks/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying",
+        "/library/playbooks/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 5 review. Sources: https://www.iwf.org.uk/en/uk-report/ Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7249",
+      "wording": "For an ordinary photo, report it in the app.",
+      "sources": [
+        "content/guides/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 5 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7250",
+      "wording": "If you suspect online sexual abuse or grooming and haven't already told police or children's social care, report it to [CEOP](https://www.ceop.police.uk/Safety-Centre/Should-I-make-a-report-to-CEOP-YP/Should-I-make-a-report-to-CEOP-concerned-adult/).",
+      "sources": [
+        "content/guides/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 5 review. Sources: https://www.ceop.police.uk/Safety-Centre/Should-I-make-a-report-to-CEOP-YP/Should-I-make-a-report-to-CEOP-concerned-adult/ Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7298",
+      "wording": "Listen to your child.",
+      "sources": [
+        "content/guides/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 5 review. Sources: https://www.gov.uk/contact-police; https://www.met.police.uk/advice/advice-and-information/online-safety/online-safety/sextortion/sextortion-reporting-it-to-us/; https://www.gov.uk/government/publications/sharing-nudes-and-semi-nudes-advice-for-education-settings-working-with-children-and-young-people/sharing-nudes-and-semi-nudes-how-to-respond-to-an-incident-overview; https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/; https://www.iwf.org.uk/en/uk-report/; https://www.ceop.police.uk/Safety-Centre/Should-I-make-a-report-to-CEOP-YP/Should-I-make-a-report-to-CEOP-concerned-adult/ Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7299",
+      "wording": "Help them mute or block unwanted messages now.",
+      "sources": [
+        "content/guides/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 5 review. Sources: https://www.gov.uk/contact-police; https://www.met.police.uk/advice/advice-and-information/online-safety/online-safety/sextortion/sextortion-reporting-it-to-us/; https://www.gov.uk/government/publications/sharing-nudes-and-semi-nudes-advice-for-education-settings-working-with-children-and-young-people/sharing-nudes-and-semi-nudes-how-to-respond-to-an-incident-overview; https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/; https://www.iwf.org.uk/en/uk-report/; https://www.ceop.police.uk/Safety-Centre/Should-I-make-a-report-to-CEOP-YP/Should-I-make-a-report-to-CEOP-concerned-adult/ Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7300",
+      "wording": "You can report without collecting more evidence.",
+      "sources": [
+        "content/guides/cyberbullying.mdx",
+        "content/playbooks/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying",
+        "/library/playbooks/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 5 review. Sources: https://www.gov.uk/contact-police; https://www.met.police.uk/advice/advice-and-information/online-safety/online-safety/sextortion/sextortion-reporting-it-to-us/; https://www.gov.uk/government/publications/sharing-nudes-and-semi-nudes-advice-for-education-settings-working-with-children-and-young-people/sharing-nudes-and-semi-nudes-how-to-respond-to-an-incident-overview; https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/; https://www.iwf.org.uk/en/uk-report/; https://www.ceop.police.uk/Safety-Centre/Should-I-make-a-report-to-CEOP-YP/Should-I-make-a-report-to-CEOP-concerned-adult/ Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7301",
+      "wording": "Talk to the school about what happens next.",
+      "sources": [
+        "content/guides/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 5 review. Sources: https://www.gov.uk/contact-police; https://www.met.police.uk/advice/advice-and-information/online-safety/online-safety/sextortion/sextortion-reporting-it-to-us/; https://www.gov.uk/government/publications/sharing-nudes-and-semi-nudes-advice-for-education-settings-working-with-children-and-young-people/sharing-nudes-and-semi-nudes-how-to-respond-to-an-incident-overview; https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/; https://www.iwf.org.uk/en/uk-report/; https://www.ceop.police.uk/Safety-Centre/Should-I-make-a-report-to-CEOP-YP/Should-I-make-a-report-to-CEOP-concerned-adult/ Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7302",
+      "wording": "**If anyone is in immediate danger or a crime is happening now, call [999](tel:999).** For a suspected crime that isn't an emergency, call **101**.",
+      "sources": [
+        "content/guides/cyberbullying.mdx",
+        "content/playbooks/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying",
+        "/library/playbooks/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 5 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7303",
+      "wording": "If messages keep coming, stop reading them together.",
+      "sources": [
+        "content/guides/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 5 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7304",
+      "wording": "**Childline:** 0800 1111, at any time, for children and young people, by phone or online chat.",
+      "sources": [
+        "content/guides/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 5 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7305",
+      "wording": "**NSPCC helpline:** 0808 800 5000, Monday to Friday, 10am to 4pm, for adults who want advice.",
+      "sources": [
+        "content/guides/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 5 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7359",
+      "wording": "Otherwise use your bank's app or the number on your card.",
+      "sources": [
+        "content/playbooks/gambling-loot-boxes.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/gambling-loot-boxes"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 5 review. Sources: https://www.ofcom.org.uk/phones-and-broadband/scam-calls-and-messages/what-to-do-about-a-scam-call-text-or-message; https://www.gamblingcommission.gov.uk/public-and-players/safer-gambling; https://bcuhb.nhs.wales/health-advice/gambling-alcohol-drugs-and-smoking/all-wales-gambling-helpline-and-gambling-treatment-service/; https://www.nidirect.gov.uk/articles/gambling Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7461",
+      "wording": "**Help your child mute or block unwanted messages now**, and report them in the app.",
+      "sources": [
+        "content/playbooks/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 5 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7472",
+      "wording": "**If you don't recognise a payment or think someone has your card details, contact your bank straight away.** If you clicked a suspicious link or installed anything suspicious, use another device or borrow a phone to call the number on your card.",
+      "sources": [
+        "content/playbooks/gambling-loot-boxes.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/gambling-loot-boxes"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 5 review. Sources: https://www.ofcom.org.uk/phones-and-broadband/scam-calls-and-messages/what-to-do-about-a-scam-call-text-or-message; https://www.gamblingcommission.gov.uk/public-and-players/safer-gambling; https://bcuhb.nhs.wales/health-advice/gambling-alcohol-drugs-and-smoking/all-wales-gambling-helpline-and-gambling-treatment-service/; https://www.nidirect.gov.uk/articles/gambling Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7473",
+      "wording": "If you clicked the link or installed anything on your phone, contact your mobile provider too.",
+      "sources": [
+        "content/playbooks/gambling-loot-boxes.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/gambling-loot-boxes"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 5 review. Sources: https://www.ofcom.org.uk/phones-and-broadband/scam-calls-and-messages/what-to-do-about-a-scam-call-text-or-message; https://www.gamblingcommission.gov.uk/public-and-players/safer-gambling; https://bcuhb.nhs.wales/health-advice/gambling-alcohol-drugs-and-smoking/all-wales-gambling-helpline-and-gambling-treatment-service/; https://www.nidirect.gov.uk/articles/gambling Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7474",
+      "wording": "[Ofcom: what to do about a scam](https://www.ofcom.org.uk/phones-and-broadband/scam-calls-and-messages/what-to-do-about-a-scam-call-text-or-message).",
+      "sources": [
+        "content/playbooks/gambling-loot-boxes.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/gambling-loot-boxes"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 5 review. Sources: https://www.ofcom.org.uk/phones-and-broadband/scam-calls-and-messages/what-to-do-about-a-scam-call-text-or-message Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7475",
+      "wording": "**Get help with gambling.** In England or Scotland, call 0808 8020 133 ([Gambling Commission listing](https://www.gamblingcommission.gov.uk/public-and-players/safer-gambling)).",
+      "sources": [
+        "content/playbooks/gambling-loot-boxes.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/gambling-loot-boxes"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 5 review. Sources: https://www.gamblingcommission.gov.uk/public-and-players/safer-gambling Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7476",
+      "wording": "In Wales, call 0808 281 9265 ([NHS Wales listing](https://bcuhb.nhs.wales/health-advice/gambling-alcohol-drugs-and-smoking/all-wales-gambling-helpline-and-gambling-treatment-service/)).",
+      "sources": [
+        "content/playbooks/gambling-loot-boxes.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/gambling-loot-boxes"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 5 review. Sources: https://bcuhb.nhs.wales/health-advice/gambling-alcohol-drugs-and-smoking/all-wales-gambling-helpline-and-gambling-treatment-service/ Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7477",
+      "wording": "In Northern Ireland, call Dunlewey Addiction Services on 08000 886 725 ([nidirect listing](https://www.nidirect.gov.uk/articles/gambling)).",
+      "sources": [
+        "content/playbooks/gambling-loot-boxes.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/gambling-loot-boxes"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 5 review. Sources: https://www.nidirect.gov.uk/articles/gambling Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7478",
+      "wording": "Official help",
+      "sources": [
+        "content/playbooks/gambling-loot-boxes.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/gambling-loot-boxes"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 5 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7479",
+      "wording": "[When loot boxes fall under gambling rules in Great Britain](https://www.gamblingcommission.gov.uk/news/article/loot-boxes-within-video-games)",
+      "sources": [
+        "content/playbooks/gambling-loot-boxes.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/gambling-loot-boxes"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 5 review. Sources: https://www.gamblingcommission.gov.uk/news/article/loot-boxes-within-video-games; https://www.nidirect.gov.uk/articles/gambling; https://support.apple.com/en-gb/108806 Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7480",
+      "wording": "[Gambling support in Northern Ireland](https://www.nidirect.gov.uk/articles/gambling)",
+      "sources": [
+        "content/playbooks/gambling-loot-boxes.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/gambling-loot-boxes"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 5 review. Sources: https://www.gamblingcommission.gov.uk/news/article/loot-boxes-within-video-games; https://www.nidirect.gov.uk/articles/gambling; https://support.apple.com/en-gb/108806 Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7481",
+      "wording": "[What to do about a scam call, text or message](https://www.ofcom.org.uk/phones-and-broadband/scam-calls-and-messages/what-to-do-about-a-scam-call-text-or-message)",
+      "sources": [
+        "content/playbooks/gambling-loot-boxes.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/gambling-loot-boxes"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 5 review. Sources: https://www.ofcom.org.uk/phones-and-broadband/scam-calls-and-messages/what-to-do-about-a-scam-call-text-or-message Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7484",
+      "wording": "Then, if it is your child's image, help them use [Report Remove](https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/).",
+      "sources": [
+        "content/playbooks/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 5 review. Sources: https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/ Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7485",
+      "wording": "For text-only messages with no image visible, take screenshots with names and dates showing if that helps the school, but never screenshot a nude or sexual image.",
+      "sources": [
+        "content/playbooks/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 5 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7617",
+      "wording": "Note the account and link only if you can do that without opening the image.",
+      "sources": [
+        "content/guides/cyberbullying.mdx",
+        "content/playbooks/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying",
+        "/library/playbooks/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Sources: https://www.ofcom.org.uk/online-safety/protecting-children/threat-of-online-bullying-greater-than-offline?language=en Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7704",
+      "wording": "**Install updates** on your devices and apps, and turn on automatic updates.",
+      "sources": [
+        "content/guides/hacked-account-or-lost-phone.mdx"
+      ],
+      "surfaces": [
+        "/guides/hacked-account-or-lost-phone"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7706",
+      "wording": "**Check bank and shopping accounts** for anything you didn't do, using the official app or website, not a link in a message.",
+      "sources": [
+        "content/guides/hacked-account-or-lost-phone.mdx"
+      ],
+      "surfaces": [
+        "/guides/hacked-account-or-lost-phone"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7708",
+      "wording": "If you can't get the account back, make a new one, tell your contacts, and update the details on bank, utility and shopping accounts that used the old one.",
+      "sources": [
+        "content/guides/hacked-account-or-lost-phone.mdx"
+      ],
+      "surfaces": [
+        "/guides/hacked-account-or-lost-phone"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7711",
+      "wording": "**Lock it.** Marking it as lost locks the phone with its passcode and can show a contact number on the screen.",
+      "sources": [
+        "content/guides/hacked-account-or-lost-phone.mdx"
+      ],
+      "surfaces": [
+        "/guides/hacked-account-or-lost-phone"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7712",
+      "wording": "On an iPhone it also suspends Apple Pay cards.",
+      "sources": [
+        "content/guides/hacked-account-or-lost-phone.mdx"
+      ],
+      "surfaces": [
+        "/guides/hacked-account-or-lost-phone"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7713",
+      "wording": "**Call your mobile network** within 24 hours if you can.",
+      "sources": [
+        "content/guides/hacked-account-or-lost-phone.mdx"
+      ],
+      "surfaces": [
+        "/guides/hacked-account-or-lost-phone"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7714",
+      "wording": "They can block the SIM, so nobody can use your number to receive codes, and block the phone itself.",
+      "sources": [
+        "content/guides/hacked-account-or-lost-phone.mdx"
+      ],
+      "surfaces": [
+        "/guides/hacked-account-or-lost-phone"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7715",
+      "wording": "Until you report it, you may have to pay for calls someone else makes.",
+      "sources": [
+        "content/guides/hacked-account-or-lost-phone.mdx"
+      ],
+      "surfaces": [
+        "/guides/hacked-account-or-lost-phone"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7718",
+      "wording": "They may ask for the phone's serial number or IMEI.",
+      "sources": [
+        "content/guides/hacked-account-or-lost-phone.mdx"
+      ],
+      "surfaces": [
+        "/guides/hacked-account-or-lost-phone"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7719",
+      "wording": "Dial *#06# on each family phone now and write the IMEI down somewhere safe.",
+      "sources": [
+        "content/guides/hacked-account-or-lost-phone.mdx"
+      ],
+      "surfaces": [
+        "/guides/hacked-account-or-lost-phone"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7721",
+      "wording": "After an Android phone is erased, Find Hub can't locate it.",
+      "sources": [
+        "content/guides/hacked-account-or-lost-phone.mdx"
+      ],
+      "surfaces": [
+        "/guides/hacked-account-or-lost-phone"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7722",
+      "wording": "On an iPhone, don't remove it from Find My after erasing, so Activation Lock stays on.",
+      "sources": [
+        "content/guides/hacked-account-or-lost-phone.mdx"
+      ],
+      "surfaces": [
+        "/guides/hacked-account-or-lost-phone"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7743",
+      "wording": "Criminals can also use AI to copy a voice from videos and audio clips shared online.",
+      "sources": [
+        "content/guides/hi-mum-texts.mdx"
+      ],
+      "surfaces": [
+        "/guides/hi-mum-texts"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7748",
+      "wording": "Ask them to stop or recover the payment.",
+      "sources": [
+        "content/guides/hi-mum-texts.mdx"
+      ],
+      "surfaces": [
+        "/guides/hi-mum-texts"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7749",
+      "wording": "The sooner you call, the better the chance they can stop the money leaving your account.",
+      "sources": [
+        "content/guides/hi-mum-texts.mdx"
+      ],
+      "surfaces": [
+        "/guides/hi-mum-texts"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7881",
+      "wording": "They can freeze the card and may be able to stop a payment leaving your account.",
+      "sources": [
+        "content/guides/parcel-texts.mdx"
+      ],
+      "surfaces": [
+        "/guides/parcel-texts"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7882",
+      "wording": "**Watch for follow-up calls.** Criminals sometimes call pretending to be your bank and say your money is at risk.",
+      "sources": [
+        "content/guides/parcel-texts.mdx"
+      ],
+      "surfaces": [
+        "/guides/parcel-texts"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7884",
+      "wording": "If a caller tells you to move money to a \"safe account\", that account belongs to the criminal.",
+      "sources": [
+        "content/guides/parcel-texts.mdx"
+      ],
+      "surfaces": [
+        "/guides/parcel-texts"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7890",
+      "wording": "Check that Google Play Protect is turned on.",
+      "sources": [
+        "content/guides/parcel-texts.mdx"
+      ],
+      "surfaces": [
+        "/guides/parcel-texts"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-8027",
+      "wording": "Anyone who sees a photo can save it and study the background, so small clues add up.",
+      "sources": [
+        "content/guides/what-a-photo-gives-away.mdx"
+      ],
+      "surfaces": [
+        "/guides/what-a-photo-gives-away"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-8032",
+      "wording": "**Android:** open the **Camera** app's settings and turn off the location option.",
+      "sources": [
+        "content/guides/what-a-photo-gives-away.mdx"
+      ],
+      "surfaces": [
+        "/guides/what-a-photo-gives-away"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-8033",
+      "wording": "Google, Motorola and Sony call it **Save location**, Samsung calls it **Location tags**, and other makers use similar names.",
+      "sources": [
+        "content/guides/what-a-photo-gives-away.mdx"
+      ],
+      "surfaces": [
+        "/guides/what-a-photo-gives-away"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-8036",
+      "wording": "On iPhone, open the photo in Photos, tap **More**, then **Adjust Info**, **Adjust Location** and **No Location**.",
+      "sources": [
+        "content/guides/what-a-photo-gives-away.mdx"
+      ],
+      "surfaces": [
+        "/guides/what-a-photo-gives-away"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-8149",
+      "wording": "Bullying through phones, games and social media: what to do first, then how to reduce it.",
+      "sources": [
+        "content/playbooks/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-8150",
+      "wording": "For an ordinary photo, report it in the app.",
+      "sources": [
+        "content/playbooks/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-8151",
+      "wording": "**Tell the school if pupils are involved, even if it happened at home.** Explain how it affects your child at school.",
+      "sources": [
+        "content/playbooks/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-8152",
+      "wording": "Ask what the school can do, who will check in tomorrow and when you'll hear back.",
+      "sources": [
+        "content/playbooks/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-8153",
+      "wording": "What schools must do differs between England, Scotland, Wales and Northern Ireland: see [cyberbullying: what to do](/guides/cyberbullying).",
+      "sources": [
+        "content/playbooks/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-8154",
+      "wording": "**For other harmful posts, report in the app now.** Keep the link and the reply.",
+      "sources": [
+        "content/playbooks/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-8155",
+      "wording": "If you want [Report Harmful Content](https://reportharmfulcontent.com/report/where-is-the-content-posted/) to review your report, check the platforms and types of harm on its form.",
+      "sources": [
+        "content/playbooks/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Sources: https://reportharmfulcontent.com/report/where-is-the-content-posted/ Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-8156",
+      "wording": "Wait at least 48 hours after your in-app report for this review only.",
+      "sources": [
+        "content/playbooks/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-8157",
+      "wording": "It has limited capacity.",
+      "sources": [
+        "content/playbooks/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-8158",
+      "wording": "It serves UK residents.",
+      "sources": [
+        "content/playbooks/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-8160",
+      "wording": "**Childline 0800 1111** is there for the child, at any time.",
+      "sources": [
+        "content/playbooks/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-8161",
+      "wording": "Take the messages seriously.",
+      "sources": [
+        "content/playbooks/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-8162",
+      "wording": "Ask what your child wants help with first.",
+      "sources": [
+        "content/playbooks/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-8163",
+      "wording": "Model not retaliating.",
+      "sources": [
+        "content/playbooks/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-8164",
+      "wording": "With a younger child:",
+      "sources": [
+        "content/playbooks/gambling-loot-boxes.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/gambling-loot-boxes"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-8165",
+      "wording": "\"You're not in trouble.",
+      "sources": [
+        "content/playbooks/gambling-loot-boxes.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/gambling-loot-boxes"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-8166",
+      "wording": "Tell me or another adult you trust before you buy.\" With a teen:",
+      "sources": [
+        "content/playbooks/gambling-loot-boxes.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/gambling-loot-boxes"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-8167",
+      "wording": "\"Thanks for telling me.",
+      "sources": [
+        "content/playbooks/gambling-loot-boxes.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/gambling-loot-boxes"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-8168",
+      "wording": "What would help first?\" Avoid threats to take the device away.",
+      "sources": [
+        "content/playbooks/gambling-loot-boxes.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/gambling-loot-boxes"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-8172",
+      "wording": "\"Hi Mum, this is my new number\": what to do",
+      "sources": [
+        "content/guides/hi-mum-texts.mdx"
+      ],
+      "surfaces": [
+        "/guides/hi-mum-texts"
+      ],
+      "kind": "sources",
+      "evidence": "Existing guide title, unchanged by PR 366 apart from YAML quoting, registered 20 Dec 2026 so that every sentence in a changed file is in the register (Astra round 6, B5). Ben has not checked it yet.",
+      "scope": "Guide title.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The guide is renamed or withdrawn."
+    },
+    {
+      "id": "CLM-8173",
+      "wording": "\"Nudify\" and AI image apps: what to say to your child",
+      "sources": [
+        "content/guides/nudify-apps.mdx"
+      ],
+      "surfaces": [
+        "/guides/nudify-apps"
+      ],
+      "kind": "sources",
+      "evidence": "Existing guide title, unchanged by PR 366 apart from YAML quoting, registered 20 Dec 2026 so that every sentence in a changed file is in the register (Astra round 6, B5). Ben has not checked it yet.",
+      "scope": "Guide title.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The guide is renamed or withdrawn."
+    },
+    {
+      "id": "CLM-8191",
+      "wording": "Report the scam message",
+      "sources": [
+        "content/guides/hi-mum-texts.mdx"
+      ],
+      "surfaces": [
+        "/guides/hi-mum-texts"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-8218",
+      "wording": "Some of the biggest services have stopped under-18s chatting freely with characters:",
+      "sources": [
+        "content/guides/ai-companions.mdx"
+      ],
+      "surfaces": [
+        "/guides/ai-companions"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-8219",
+      "wording": "Character.AI has ended open-ended chat for under-18s, and Meta has paused teens' access to its AI characters.",
+      "sources": [
+        "content/guides/ai-companions.mdx"
+      ],
+      "surfaces": [
+        "/guides/ai-companions"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-8220",
+      "wording": "The UK government plans to stop under-18s using chatbot services whose main purpose is sexual relationships, and to require other chatbots to keep sexually explicit features from under-18s.",
+      "sources": [
+        "content/guides/ai-companions.mdx"
+      ],
+      "surfaces": [
+        "/guides/ai-companions"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-8250",
+      "wording": "Microsoft's family settings can filter games and apps by your child's age on Xbox and Windows.",
+      "sources": [
+        "content/guides/ai-companions.mdx"
+      ],
+      "surfaces": [
+        "/guides/ai-companions"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-8264",
+      "wording": "You don't need to see or copy the image to report a threat.",
+      "sources": [
+        "content/guides/deepfake-of-your-child.mdx"
+      ],
+      "surfaces": [
+        "/guides/deepfake-of-your-child"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-8281",
+      "wording": "If you want an account closed, deactivate it rather than deleting it, so the police can find evidence.",
+      "sources": [
+        "content/guides/deepfake-of-your-child.mdx"
+      ],
+      "surfaces": [
+        "/guides/deepfake-of-your-child"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-8294",
+      "wording": "They can report a link they already have instead of a copy.",
+      "sources": [
+        "content/guides/deepfake-of-your-child.mdx"
+      ],
+      "surfaces": [
+        "/guides/deepfake-of-your-child"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-8295",
+      "wording": "ID is optional: without it, images can still be removed, but from fewer places, and under-13s skip the ID step.",
+      "sources": [
+        "content/guides/deepfake-of-your-child.mdx"
+      ],
+      "surfaces": [
+        "/guides/deepfake-of-your-child"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-8296",
+      "wording": "Childline says fake and AI-made images that could be your child are assessed as though they were real.",
+      "sources": [
+        "content/guides/deepfake-of-your-child.mdx"
+      ],
+      "surfaces": [
+        "/guides/deepfake-of-your-child"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-8297",
+      "wording": "The Internet Watch Foundation assesses the report, usually within two working days, and can seek removal from public sites.",
+      "sources": [
+        "content/guides/deepfake-of-your-child.mdx"
+      ],
+      "surfaces": [
+        "/guides/deepfake-of-your-child"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-8298",
+      "wording": "It can't remove copies saved on phones or inside encrypted chats such as WhatsApp.",
+      "sources": [
+        "content/guides/deepfake-of-your-child.mdx"
+      ],
+      "surfaces": [
+        "/guides/deepfake-of-your-child"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-366-708",
+      "wording": "Childline (0800 1111) is there for anyone under 19, free and at any time, day or night.",
+      "sources": [
+        "content/guides/deepfake-of-your-child.mdx"
+      ],
+      "surfaces": [
+        "/guides/deepfake-of-your-child"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-8370",
+      "wording": "If at any point you are not sure you can keep them from harm, call 999.",
+      "sources": [
+        "content/guides/ai-companions.mdx"
+      ],
+      "surfaces": [
+        "/guides/ai-companions"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-8396",
+      "wording": "**If they may have taken an overdose, have seriously hurt themselves, or you cannot keep them from harm, call 999 and ask for an ambulance now.** If they are thinking about hurting themselves or ending their life and you can keep them from harm for now, stay with them and get urgent advice today.",
+      "sources": [
+        "content/guides/ai-companions.mdx"
+      ],
+      "surfaces": [
+        "/guides/ai-companions"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-8397",
+      "wording": "In England, Scotland or Wales, call 111 and choose the mental health option.",
+      "sources": [
+        "content/guides/ai-companions.mdx"
+      ],
+      "surfaces": [
+        "/guides/ai-companions"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-8398",
+      "wording": "In Northern Ireland, call Lifeline on 0808 808 8000, any time.",
+      "sources": [
+        "content/guides/ai-companions.mdx"
+      ],
+      "surfaces": [
+        "/guides/ai-companions"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-8399",
+      "wording": "You can also contact their GP or mental health team.",
+      "sources": [
+        "content/guides/ai-companions.mdx"
+      ],
+      "surfaces": [
+        "/guides/ai-companions"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-8400",
+      "wording": "If your child sent a nude or sexual picture, reassure them.",
+      "sources": [
+        "content/guides/ai-companions.mdx"
+      ],
+      "surfaces": [
+        "/guides/ai-companions"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-8401",
+      "wording": "Don't save, screenshot or forward it, and don't ask to see it.",
+      "sources": [
+        "content/guides/ai-companions.mdx"
+      ],
+      "surfaces": [
+        "/guides/ai-companions"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-8402",
+      "wording": "Offer to sit with them while they use [Childline's Report Remove](https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/).",
+      "sources": [
+        "content/guides/ai-companions.mdx"
+      ],
+      "surfaces": [
+        "/guides/ai-companions"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Sources: https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/ Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-8403",
+      "wording": "It works even if the picture was made with AI.",
+      "sources": [
+        "content/guides/ai-companions.mdx"
+      ],
+      "surfaces": [
+        "/guides/ai-companions"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-8407",
+      "wording": "**If it's stolen,** report it to the police.",
+      "sources": [
+        "content/guides/hacked-account-or-lost-phone.mdx"
+      ],
+      "surfaces": [
+        "/guides/hacked-account-or-lost-phone"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-8408",
+      "wording": "**Call your bank now** on the number on your card or statement, or dial **159** yourself.",
+      "sources": [
+        "content/guides/hi-mum-texts.mdx"
+      ],
+      "surfaces": [
+        "/guides/hi-mum-texts"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-8410",
+      "wording": "**Call your bank** on the number on your card or statement, or dial **159** yourself, and tell them which card.",
+      "sources": [
+        "content/guides/parcel-texts.mdx"
+      ],
+      "surfaces": [
+        "/guides/parcel-texts"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-8411",
+      "wording": "Hang up and call back on a number you know is right, such as the one on your card, or dial **159** yourself, as 159 will never call you.",
+      "sources": [
+        "content/guides/parcel-texts.mdx"
+      ],
+      "surfaces": [
+        "/guides/parcel-texts"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-8416",
+      "wording": "If your child wants to report it themselves and is 13 or younger, help them with the form.",
+      "sources": [
+        "content/playbooks/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-366-822",
+      "wording": "If someone threatens to share a sexual image or video, stop replying.",
+      "sources": [
+        "content/guides/cyberbullying.mdx",
+        "content/playbooks/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying",
+        "/library/playbooks/cyberbullying"
+      ],
+      "kind": "boundary",
+      "evidence": "Joins the 'image or video' correction (Gemini, legal point, 21 Dec 2026) into PR 366's line. EMERGENCY OR CHILD-SAFETY WORDING: needs Astra's check and then Ben's sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 25 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-823",
+      "wording": "With a teenager: \"Thanks for telling me.",
+      "sources": [
+        "content/guides/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "From PR 366's version of this guide; the same line is registered for other guides (CLM-430-001, CLM-7936). Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 25 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-824",
+      "wording": "If talking is hard for your child: \"You can point to the app or write it down.",
+      "sources": [
+        "content/guides/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "From PR 366's version of this guide (CLM-5602 held the start of this sentence). Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 25 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-825",
+      "wording": "If a nude or sexual image or video of anyone under 18 is involved, do not save, screenshot, copy, download or forward it.",
+      "sources": [
+        "content/guides/cyberbullying.mdx",
+        "content/playbooks/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying",
+        "/library/playbooks/cyberbullying"
+      ],
+      "kind": "boundary",
+      "evidence": "Joins the 'image or video' correction (Gemini, legal point, 21 Dec 2026) into PR 366's line. EMERGENCY OR CHILD-SAFETY WORDING: needs Astra's check and then Ben's sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 25 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-826",
+      "wording": "If it's your child's own nude or sexual image or video online, help them use [Report Remove](https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/) to ask for a review.",
+      "sources": [
+        "content/guides/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying"
+      ],
+      "kind": "boundary",
+      "evidence": "Joins the 'image or video' correction (Gemini, legal point, 21 Dec 2026) into PR 366's line (CLM-7247). EMERGENCY OR CHILD-SAFETY WORDING: needs Astra's check and then Ben's sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 25 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-827",
+      "wording": "If it was stolen, or someone could get into it, call your bank on the number on your card or statement and ask it to freeze the cards on the phone.",
+      "sources": [
+        "content/guides/hacked-account-or-lost-phone.mdx"
+      ],
+      "surfaces": [
+        "/guides/hacked-account-or-lost-phone"
+      ],
+      "kind": "boundary",
+      "evidence": "Practice check A18 F9 (25 Dec 2026): the Met says to contact banks so they can cancel or freeze accounts linked to a stolen phone (https://www.met.police.uk/cp/crime-prevention/personal-safety-how-to-stay-safe/mobile-phone-advice/). EMERGENCY OR CHILD-SAFETY WORDING: needs Astra's check and then Ben's sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 25 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
     }
   ]
 }
