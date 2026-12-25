@@ -15,9 +15,10 @@ export function ClearSavedChoices() {
 }
 
 /** For the sign-in page, which stays open while the plans are hidden. */
-export function ClearHiddenChoices() {
+export function ClearHiddenChoices({ otherEmailClears = false }: { otherEmailClears?: boolean }) {
   return useContext(HiddenChoices) ? <section aria-label="Saved choices">
     <p>Saved choices are hidden because the session ended.</p>
+    {otherEmailClears && <p>Signing in with a different email address deletes them from this browser.</p>}
     <ClearSavedChoices />
   </section> : null;
 }

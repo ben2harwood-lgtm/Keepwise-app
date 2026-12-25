@@ -1,12 +1,12 @@
 // An open page closes when its check runs out, and a plan opened offline is checked once the phone reconnects.
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { OFFLINE_KEY } from "../../lib/household/browser-privacy";
-import { RECHECK_MS, watchSession } from "../../lib/household/session-watch";
+import { ENDING_MS, RECHECK_MS, RENEW_MS, watchSession } from "../../lib/household/session-watch";
 
 // The bound account is covered with the real functions in offline-reconnect.test.ts.
-const confirm = vi.hoisted(() => vi.fn());
+const [confirm, extend] = vi.hoisted(() => [vi.fn(), vi.fn()]);
 vi.mock("../../lib/household/browser-privacy", async original => ({
-  ...await original<typeof import("../../lib/household/browser-privacy")>(), confirmOpened: confirm,
+  ...await original<typeof import("../../lib/household/browser-privacy")>(), confirmOpened: confirm, extendOpened: extend,
 }));
 
 const HOUR = 3_600_000;
@@ -18,8 +18,9 @@ const phone = { onLine: true };
 let page: EventTarget & { visibilityState: string };
 let reload: ReturnType<typeof vi.fn>;
 let stop: (() => void) | undefined;
+let covered: boolean[];
 const watch = (check: () => Promise<ReturnType<typeof answer> | null>, backup = "", left = 7 * DAY) => {
-  stop = watchSession({ owner: "a", backup, expires: Date.now() + left }, check, reload as () => void);
+  stop = watchSession({ owner: "a", backup, expires: Date.now() + left }, check, reload as () => void, { cover: (hidden) => covered.push(hidden) });
 };
 const settle = () => vi.advanceTimersByTimeAsync(0);
 
@@ -28,11 +29,13 @@ beforeEach(() => {
   page = Object.assign(new EventTarget(), { visibilityState: "visible" });
   removed.mockReset();
   confirm.mockReset().mockReturnValue(true);
+  extend.mockReset().mockReturnValue(true);
   phone.onLine = true;
   vi.stubGlobal("navigator", phone);
   vi.stubGlobal("window", Object.assign(new EventTarget(), { localStorage: { removeItem: removed } }));
   vi.stubGlobal("document", page);
   reload = vi.fn();
+  covered = [];
 });
 afterEach(() => { stop?.(); vi.useRealTimers(); vi.unstubAllGlobals(); });
 
@@ -72,13 +75,15 @@ it("tries again within half a minute when the phone says it is online but nothin
 });
 
 it("leaves it open for the same member, then follows the new check's own hour", async () => {
-  const check = vi.fn(async () => answer());
+  const hour = answer();
+  const check = vi.fn(async () => hour);
   watch(check);
   window.dispatchEvent(new Event("online"));
-  await vi.advanceTimersByTimeAsync(HOUR - 1);
+  await vi.advanceTimersByTimeAsync(HOUR - RENEW_MS - 1);
   window.dispatchEvent(new Event("online"));
   await settle();
   expect(check).toHaveBeenCalledTimes(1);
+  await vi.advanceTimersByTimeAsync(RENEW_MS);
   expect(reload).not.toHaveBeenCalled();
   await vi.advanceTimersByTimeAsync(1);
   expect(reload).toHaveBeenCalledTimes(1);
@@ -111,7 +116,8 @@ it("stays open while there is no answer, and asks again each hour and when looke
 });
 
 it("closes on waking after its time ran out, when timers stood still", async () => {
-  const check = vi.fn(async () => answer());
+  const hour = answer();
+  const check = vi.fn(async () => hour); // Not renewed: no "Keep me signed in".
   watch(check, "key", HOUR);
   page.dispatchEvent(new Event("visibilitychange"));
   expect(reload).not.toHaveBeenCalled();
@@ -120,9 +126,92 @@ it("closes on waking after its time ran out, when timers stood still", async () 
   page.dispatchEvent(new Event("visibilitychange"));
   expect(reload).not.toHaveBeenCalled();
   page.visibilityState = "visible";
-  page.dispatchEvent(new Event("visibilitychange"));
-  expect(reload).toHaveBeenCalledTimes(1);
   expect(check).not.toHaveBeenCalled(); // An online page isn't asked about early.
+  page.dispatchEvent(new Event("visibilitychange"));
+  expect(covered).toEqual([true]); // Nothing shows while the server is asked.
+  await settle();
+  expect(reload).toHaveBeenCalledTimes(1);
+  expect(covered).toEqual([true]);
+});
+
+it("carries on without a reload while a kept sign-in renews, hour after hour", async () => {
+  const check = vi.fn(async () => answer());
+  watch(check, "key", HOUR);
+  await vi.advanceTimersByTimeAsync(3 * HOUR);
+  expect(reload).not.toHaveBeenCalled();
+  expect(check).toHaveBeenCalledTimes(3);
+  expect(extend).toHaveBeenCalledTimes(3);
+  expect(covered).toEqual([]);
+});
+
+it("carries on after a sleep past the end when the kept sign-in renews", async () => {
+  watch(async () => answer(), "key", HOUR);
+  vi.setSystemTime(Date.now() + 8 * HOUR);
+  page.dispatchEvent(new Event("visibilitychange"));
+  await settle();
+  expect(covered).toEqual([true, false]);
+  expect(reload).not.toHaveBeenCalled();
+});
+
+it.each([
+  ["signed out elsewhere", async () => null, true],
+  ["another adult, or access that changed", async () => answer(), false],
+  ["no answer", offline, true],
+])("closes at the end, not before, on %s", async (_, check, same) => {
+  extend.mockReturnValue(same);
+  watch(check, "key", HOUR);
+  await vi.advanceTimersByTimeAsync(HOUR - 1);
+  expect(reload).not.toHaveBeenCalled();
+  await vi.advanceTimersByTimeAsync(1);
+  await settle();
+  expect(reload).toHaveBeenCalledTimes(1);
+});
+
+it("asks a last time at the end, because a clock running fast asks before the server will renew", async () => {
+  let asked = 0;
+  const hour = answer();
+  watch(async () => ++asked === 1 ? hour : answer(), "key", HOUR);
+  await vi.advanceTimersByTimeAsync(HOUR + 1000);
+  expect(asked).toBe(2);
+  expect(covered).toEqual([true, false]);
+  expect(reload).not.toHaveBeenCalled();
+});
+
+it("hides at the end while an answer is still on its way, asks once however often it is woken, and never leaves the next page hidden", async () => {
+  const check = vi.fn(() => new Promise<null>(() => {}));
+  watch(check, "key", HOUR);
+  await vi.advanceTimersByTimeAsync(HOUR - 1);
+  expect(covered).toEqual([]);
+  for (let i = 0; i < 5; i++) { page.dispatchEvent(new Event("visibilitychange")); window.dispatchEvent(new Event("online")); }
+  expect(vi.getTimerCount()).toBe(1);
+  await vi.advanceTimersByTimeAsync(1);
+  expect(covered).toEqual([true]);
+  expect(check).toHaveBeenCalledTimes(1);
+  stop?.(); // The adult moved to another page in the site.
+  expect(covered).toEqual([true, false]);
+});
+
+it("asks again before the end when the first question got no answer", async () => {
+  let up = false;
+  const check = vi.fn(async () => { if (!up) { up = true; throw new TypeError("Load failed"); } return answer(); });
+  watch(check, "key", HOUR);
+  await vi.advanceTimersByTimeAsync(HOUR + 1000);
+  expect(check).toHaveBeenCalledTimes(2);
+  expect(reload).not.toHaveBeenCalled();
+});
+
+it("says once that a sign-in is about to stop, and only when the server says it will", async () => {
+  const hour = answer();
+  for (const ends of [true, false]) {
+    const ending = vi.fn();
+    stop?.();
+    stop = watchSession({ owner: "a", backup: "key", expires: hour.expires, ends }, async () => hour, reload as () => void, { ending });
+    await vi.advanceTimersByTimeAsync(hour.expires - ENDING_MS - 1 - Date.now());
+    expect(ending).not.toHaveBeenCalled();
+    await vi.advanceTimersByTimeAsync(ENDING_MS - 1);
+    expect(ending.mock.calls).toEqual(ends ? [[true]] : []);
+    vi.setSystemTime(hour.expires - HOUR);
+  }
 });
 
 it("does nothing after the page has gone", async () => {

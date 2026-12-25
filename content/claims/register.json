@@ -49978,6 +49978,44 @@
       "withdrawWhen": "The purchase, renewal, gift or email behaviour it describes changes."
     },
     {
+      "id": "CLM-400-052",
+      "wording": "Signing in with a different email address deletes them from this browser.",
+      "sources": [
+        "components/household/ClearSavedChoices.tsx"
+      ],
+      "surfaces": [
+        "/sign-in"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/household/browser-privacy.ts openBrowser clears the last adult's saved plans and progress when another adult signs in. See tests/household/browser-privacy.test.ts.",
+      "scope": "Shown under “Saved choices are hidden because the session ended.” Hidden until approved. Renumber to the real pull request.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "A second adult signing in no longer clears the first adult's plans."
+    },
+    {
+      "id": "CLM-400-053",
+      "wording": "You’ll be signed out within 5 minutes. Before then, keep or write down anything you’ve typed here.",
+      "sources": [
+        "components/household/BrowserBoundary.tsx"
+      ],
+      "surfaces": [
+        "/account",
+        "/checkout",
+        "/course",
+        "/library",
+        "/plan",
+        "/sign-in",
+        "/start"
+      ],
+      "kind": "access",
+      "evidence": "lib/household/browser-session.ts sends this only when the sign-in can't be renewed: no “Keep me signed in”, or its 30 days end first. lib/household/session-watch.ts shows it in the last 5 minutes. See tests/household/session-watch.test.ts.",
+      "scope": "Signed-in adults with the page open. Hidden until approved. Renumber to the real pull request.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The hour's limit or the reload at its end changes."
+    },
+    {
       "id": "CLM-415-002",
       "wording": "Does the data protection law stop me taking photographs of my children at school?",
       "sources": [

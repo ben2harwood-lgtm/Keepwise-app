@@ -8,6 +8,7 @@ import { ClearHiddenChoices } from "../../components/household/ClearSavedChoices
 import { brand } from "../../lib/brand";
 import { authConfigured, getAdultSession } from "../../lib/auth/session";
 import { safeReturnPath } from "../../lib/auth/policy";
+import { claimSignedOff } from "../../lib/trust/claims";
 import { keptSignIn } from "../../lib/auth/renewal";
 import { justSignedOutEverywhere } from "../../lib/auth/signed-out";
 
@@ -67,7 +68,7 @@ export default async function SignInPage(props: {
                 {stillSignedIn && <p className="memo" role="status">{stillSignedIn}</p>}
                 <p><Link className="button button-primary" href={next} prefetch={false}>Continue</Link></p>
                 <form method="post" action="/auth/sign-out">
-                  <button className="button button-secondary" type="submit">Sign out of this browser</button>
+                  <button className="button button-secondary" type="submit">Sign out and clear saved choices</button>
                 </form>
               </>
             ) : (
@@ -86,7 +87,7 @@ export default async function SignInPage(props: {
                 </form>
                 {codeAsked ? null : codeForm}
                 <p className="fine">The email has a link and a code for the same sign-in. Use one of them, once, within ten minutes. Open the link in this browser, or, if you read the email on another device or in a mail app, type the code here. Without the 30-day tick, you are signed out after an hour. Signing in does not purchase anything.</p>
-                {codeAsked ? null : <ClearHiddenChoices />}
+                {codeAsked ? null : <ClearHiddenChoices otherEmailClears={claimSignedOff("CLM-400-052")} />}
               </>
             )}
           </div>

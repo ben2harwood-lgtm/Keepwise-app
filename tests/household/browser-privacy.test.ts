@@ -1,7 +1,7 @@
 import { createRequire } from "node:module";
 import { IDBFactory } from "fake-indexeddb";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { beginSignOut, beginSignOutEverywhere, openBrowser, OWNER_KEY, PENDING_KEY, PENDING_MS, signOutFailed } from "../../lib/household/browser-privacy";
+import { beginLeaving, beginSignOut, beginSignOutEverywhere, CHECK_MS, inTime, LEAVING_KEY, openBrowser, OWNER_KEY, PENDING_KEY, PENDING_MS, signOutFailed } from "../../lib/household/browser-privacy";
 import { openBackup, sealBackup } from "../../lib/household/backup";
 import { downloadBackup, readBackup, restoreBackup, updateMember } from "../../lib/member/browser";
 import { emptyBackup, MEMBER_KEY, MEMBER_SLICES_KEY } from "../../lib/member/state";
@@ -20,7 +20,7 @@ const schema = { lessonKeys: ["one"], practice: [], tools: [], phoneStepKeys: []
 const adult = (owner: string) => ({ owner, backup: btoa(owner.repeat(32)), expires: Date.now() + 60_000 });
 const choose = vi.fn(async () => "attach" as const);
 const signIn = (id: string) => openBrowser(async () => adult(id), choose);
-const signOut = () => openBrowser(async () => null, choose, true);
+const signOut = () => { beginSignOut(); return openBrowser(async () => null, choose); };
 const keys = [MEMBER_KEY, MEMBER_SLICES_KEY, "member:other", "first-phone:choices:v1", "keepwise:first-phone:v1", "keepwise:course:v1"];
 function saveLesson() {
   updateMember(schema, (member) => ({ ...member, lessons: { one: "2026-12-13" } }));
@@ -33,13 +33,16 @@ function browser() {
     const { JSDOM } = createRequire(import.meta.url)("jsdom");
     return new JSDOM("", { url: "https://fictional-household.test" }).window;
   }
-  const map = new Map<string, string>();
-  return { dispatchEvent: () => true, localStorage: {
-    get length() { return map.size; }, key: (i: number) => [...map.keys()][i] ?? null,
-    getItem: (key: string) => map.get(key) ?? null,
-    setItem: (key: string, value: string) => map.set(key, value),
-    removeItem: (key: string) => map.delete(key),
-  } };
+  const storage = () => {
+    const map = new Map<string, string>();
+    return {
+      get length() { return map.size; }, key: (i: number) => [...map.keys()][i] ?? null,
+      getItem: (key: string) => map.get(key) ?? null,
+      setItem: (key: string, value: string) => map.set(key, value),
+      removeItem: (key: string) => map.delete(key),
+    };
+  };
+  return { dispatchEvent: () => true, localStorage: storage(), sessionStorage: storage() };
 }
 
 beforeEach(() => {
@@ -286,7 +289,34 @@ it("clears this browser when an account is deleted here, but not when a schedule
   // The account has gone, but nobody was in this browser: it only looks like an ended session.
   expect(await openBrowser(async () => null, choose)).toBe("expired");
   expect(saved()).not.toBeNull();
-  // What BrowserBoundary passes for /account/delete?state=done, and after signing out.
-  await signOut();
+  // An old "deleted" address on its own, long after another sign-in, is not a deletion either.
+  expect(await openBrowser(async () => null, choose, true)).toBe("expired");
+  expect(saved()).not.toBeNull();
+  // Pressed here, and the server sent this browser to /account/delete?state=done. A lost first answer changes nothing.
+  beginLeaving();
+  expect(await openBrowser(async () => null, choose)).toBe("expired");
+  expect(saved()).not.toBeNull();
+  expect(await openBrowser(async () => null, choose, true)).toBeNull();
   expect(saved()).toBeNull();
+  expect(window.sessionStorage.getItem(LEAVING_KEY)).toBeNull();
+});
+it("forgets a deletion the server refused, and never clears another adult's plan for it", async () => {
+  await signIn("a"); saveLesson();
+  beginLeaving();
+  await signIn("a"); // Refused: still signed in.
+  expect(window.sessionStorage.getItem(LEAVING_KEY)).toBeNull();
+  expect(await openBrowser(async () => null, choose, true)).toBe("expired");
+  window.sessionStorage.setItem(LEAVING_KEY, "b");
+  expect(await openBrowser(async () => null, choose, true)).toBe("expired");
+  expect(window.localStorage.getItem(MEMBER_KEY)).not.toBeNull();
+});
+it("treats a check that never answers as no connection, so the page can offer to try again", async () => {
+  vi.useFakeTimers();
+  try {
+    const waiting = expect(inTime(() => new Promise(() => {}))()).rejects.toBeInstanceOf(TypeError);
+    await vi.advanceTimersByTimeAsync(CHECK_MS);
+    await waiting;
+    await expect(inTime(async () => null)()).resolves.toBeNull();
+    expect(vi.getTimerCount()).toBe(0);
+  } finally { vi.useRealTimers(); }
 });
