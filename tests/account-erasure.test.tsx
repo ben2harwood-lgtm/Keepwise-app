@@ -102,15 +102,24 @@ describe("adult account erasure", () => {
     expect(rpc).toHaveBeenCalledWith("kwe_erase_account", { subject: SUBJECT, receipt_hash: receiptHash(receipt),
       terminal_proofs: [{ intent: pendingIntent.id, provider_session: pendingIntent.session_id }] });
   });
-  it.each(["open", "processing", "unknown", "wrong-session", "unbound"])("makes no database changes when checkout is %s", async state => {
-    pending = [{ ...pendingIntent, ...(state === "unbound" ? { session_id: null as unknown as string } : {}) }];
+  it.each(["open", "processing", "unknown", "wrong-session"])("makes no database changes when checkout is %s", async state => {
+    pending = [pendingIntent];
     const proof = vi.fn(async () => {
       if (state === "wrong-session") return "cs_test_other";
       throw Error(state);
     });
     await expect(eraseAccount(db, "server-adult", SUBJECT, receipt, proof)).rejects.toThrow("payment_in_progress");
     expect(rpc).not.toHaveBeenCalled(); expect(provider).not.toHaveBeenCalled();
-    if (state === "unbound") expect(proof).not.toHaveBeenCalled();
+  });
+  it("sets aside a checkout that never reached Stripe, and holds if the database says it might have", async () => {
+    pending = [{ ...pendingIntent, session_id: null as unknown as string }];
+    const proof = vi.fn();
+    rpc.mockResolvedValueOnce({ error: { message: "intent_recovery_required" } });
+    await expect(eraseAccount(db, "server-adult", SUBJECT, receipt, proof)).rejects.toThrow("payment_in_progress");
+    expect(rpc.mock.calls).toEqual([["kws_retire_unstarted", { intent: pendingIntent.id }]]);
+    await eraseAccount(db, "server-adult", SUBJECT, receipt, proof);
+    expect(rpc).toHaveBeenLastCalledWith("kwe_erase_account", expect.objectContaining({ terminal_proofs: [] }));
+    expect(proof).not.toHaveBeenCalled();
   });
   it("refuses unproven checkout on the route without issuing a retry receipt, and explains recovery truthfully", async () => {
     pending = [pendingIntent];

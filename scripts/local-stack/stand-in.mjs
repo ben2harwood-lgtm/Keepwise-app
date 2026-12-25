@@ -30,7 +30,7 @@ const FUNCTIONS = [
   "kws_upgrade_request", "kwe_deletion_state", "kwe_queue_deletion", "kwe_cancel_deletion",
   "kw_funnel_increment", "kw_funnel_prune", "kw_funnel_counts",
   "kw_plus_register", "kw_plus_withdraw", "kw_plus_claim",
-  "kws_gifts_for", "kws_save_gift_confirmation", "kws_issue_gift", "kws_redeem_gift", "kws_refund_gift",
+  "kws_gifts_for", "kws_save_gift_confirmation", "kws_issue_gift", "kws_redeem_gift", "kws_refund_gift", "kws_gift_refund_work", "kws_retire_unstarted",
   "kws_reviewer_reserve", "kws_reviewer_reset",
   "kw_redeem_founding", "kw_revoke_founding", "kw_founding_report",
   // Team 12 notices (supabase/migrations/kwn_notices.sql).

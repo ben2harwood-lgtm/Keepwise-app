@@ -1,30 +1,18 @@
 import { createHash, randomBytes } from "node:crypto";
-import type { SupabaseClient } from "@supabase/supabase-js";
 import { PAY_FRESH_SECONDS, recentlyProved } from "../../../../lib/auth/renewal";
 import { getAdultSession } from "../../../../lib/auth/session";
 import { appOrigin, AUTH_HEADERS, readAuthForm, sameOriginPost } from "../../../../lib/auth/policy";
-import { checkoutOpenNow, databaseCheckoutIo, prepareCheckout, START_NOW_FIELD, startNowWording, SUBSCRIPTION_BILLING_READY } from "../../../../lib/checkout";
-import { checkoutContext, nativeCheckoutSession, nativeTerminalUnpaid, refundModeMatches, stripeConfig, stripePriceId, stripeRequest, type StripeConfig } from "../../../../lib/billing/fulfilment";
+import { checkoutOpenNow, databaseCheckoutIo, liveCheckoutAllowed, prepareCheckout, START_NOW_FIELD, startNowWording, SUBSCRIPTION_BILLING_READY } from "../../../../lib/checkout";
+import { checkoutContext, nativeCheckoutSession, nativeTerminalUnpaid, stripeConfig, stripePriceId } from "../../../../lib/billing/fulfilment";
 import { brand } from "../../../../lib/brand";
 import { getDb } from "../../../../lib/db";
 import { giftConfirmation } from "../../../../lib/billing/gift";
+import { requestGiftRefund } from "../../../../lib/billing/gift-refund";
 import { canSell, giftContract, sellerDisclosure } from "../../../../lib/legal";
 
 export const runtime = "nodejs";
 const redirect = (Location: string) => new Response(null, { status: 303, headers: { ...AUTH_HEADERS, Location } });
 const digest = (code: string) => createHash("sha256").update(code).digest("hex");
-
-async function refund(db: SupabaseClient, buyer: string, intent: string, config: StripeConfig) {
-  const { data, error } = await db.rpc("kws_refund_gift", { buyer, intent, mode: config.mode });
-  if (error || !data?.payment || !Number.isSafeInteger(data.amount)) throw new Error("gift_unavailable");
-  const result = await stripeRequest(config, "/v1/refunds", new URLSearchParams({
-    payment_intent: data.payment, amount: String(data.amount), reason: "requested_by_customer",
-  }), `kws-gift-refund-${data.payment}`);
-  if (result.object !== "refund" || !refundModeMatches(result, config) || result.payment_intent !== data.payment ||
-      result.amount !== data.amount || result.currency !== "gbp" || !["succeeded", "pending"].includes(String(result.status))) {
-    throw new Error("gift_refund_held");
-  }
-}
 
 export async function POST(request: Request): Promise<Response> {
   if (!SUBSCRIPTION_BILLING_READY) return new Response("Not found", { status: 404, headers: AUTH_HEADERS });
@@ -38,7 +26,7 @@ export async function POST(request: Request): Promise<Response> {
         form.size !== fields.length + 1 || fields.some(key => form.getAll(key).length !== 1)) return invalid();
 
     const config = stripeConfig(); const origin = appOrigin();
-    if (!config || !origin || (action === "buy" && !canSell())) return redirect("/gift?result=held");
+    if (!config || !origin || (action === "buy" && !(canSell() && liveCheckoutAllowed(config.mode)))) return redirect("/gift?result=held");
     const session = await getAdultSession();
     if (session.status !== "authenticated") return redirect("/sign-in?next=%2Fgift");
     const db = getDb();
@@ -72,7 +60,7 @@ export async function POST(request: Request): Promise<Response> {
       });
     }
     if (action === "refund") {
-      await refund(db, buyer, intent, config);
+      await requestGiftRefund(db, buyer, intent, config);
       return redirect("/gift?result=refund");
     }
     // The code is worth a year's membership to whoever holds it.

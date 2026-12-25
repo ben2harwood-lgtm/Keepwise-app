@@ -64,10 +64,15 @@ function Membership({ sub, state, progress, canUpgrade, queued, storeApp, sales 
     <h2>{plans[sub.plan].name}</h2>
     {state.kind === "unpaid" && <p>{unpaidMessage()}</p>}
     {state.message && !renews && state.kind !== "past_due" && <p>{state.message}</p>}
+    {state.kind === "past_due" && !queued && !storeApp && sales && <>
+      <p>To keep your membership, pay with another card. It opens again once the payment goes through.{state.control.value === "cancel" && " We then use that card for your later renewals."}</p>
+      <form action="/api/account/membership" method="post" data-kw-buy><input type="hidden" name="action" value="pay" />
+        <button className="button button-primary" type="submit">Pay with another card</button></form>
+    </>}
     {state.kind === "past_due" && <>
       <p>{state.message} Choose “End now” to end your membership straight away and cancel the unpaid renewal.</p>
       <form action="/api/account/membership" method="post"><input type="hidden" name="action" value="end-now" />
-        <button className="button button-primary" type="submit">End now</button></form>
+        <button className="button button-secondary" type="submit">End now</button></form>
       <p>{state.control.value === "resume" ? "You have stopped future renewals." : "“Cancel renewal” only stops future renewals."} We may still take the payment already due.</p>
     </>}
     {renews && <p data-kw-commitment>{state.message} {plans[sub.plan].interval === "month" ? MONTHLY_REMINDERS : YEARLY_REMINDERS}</p>}
@@ -101,7 +106,7 @@ function Membership({ sub, state, progress, canUpgrade, queued, storeApp, sales 
         {!payment.refunded && (!refund.right || !payment.cancelInfoAt) && <p>{refundMessage(payment)}</p>}
         {refund.right && refund.until && <form action="/api/account/membership" method="post">
           <input type="hidden" name="action" value="refund" /><input type="hidden" name="invoice" value={payment.invoice} />
-          <p>{payment.cancelInfoAt && <>You can cancel and get this payment back in full until {refundDeadline(refund.until)}. </>}{payment.invoice === sub.upgradeInvoice ? PLUS_REFUND : plus && Date.parse(payment.paidAt) < Date.parse(plus.paidAt) ? "A refund ends your membership straight away, including Family Plus. It does not refund your Family Plus payment, which is listed separately." : state.kind === "ended" || state.kind === "refunded" ? "" : "A refund ends your membership straight away."}</p>
+          <p>{payment.cancelInfoAt && <>You can cancel and get this payment back in full until {refundDeadline(refund.until)}. </>}{payment.invoice === sub.upgradeInvoice ? PLUS_REFUND : plus && Date.parse(payment.paidAt) < Date.parse(plus.paidAt) ? (state.kind === "ended" || state.kind === "refunded" ? "This refunds your Family payment only. Your Family Plus payment is listed separately." : "A refund ends your membership straight away, including Family Plus. It does not refund your Family Plus payment, which is listed separately.") : state.kind === "ended" || state.kind === "refunded" ? "" : "A refund ends your membership straight away."}</p>
           <button className="button button-secondary" type="submit">Refund this payment</button>
         </form>}
         {unfinished && <form action="/api/account/membership" method="post">
@@ -177,6 +182,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
   const progressNotes: Record<string, string> = {
     upgrading: "We are checking your upgrade payment. Reload your account in a moment. You do not need to pay again.",
     ...(claimSignedOff("CLM-400-006") && { "past-refund": "We have requested your refund. Refunds usually take 5 to 10 working days to arrive." }),
+    "pay-held": "We could not open the payment page. If you have just paid, wait a moment and check your account again.",
     "plus-refund": "We have requested your Family Plus refund. Reload your account to check your Family access.",
   };
   const unconfirmed = result && Object.prototype.hasOwnProperty.call(messages, result) && !confirmed;
@@ -197,7 +203,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
     </div>}
     {confirmed && <p role="status">{messages[result]}</p>}
     {result && Object.prototype.hasOwnProperty.call(progressNotes, result) && <p role="status">{progressNotes[result]}</p>}
-    {(unavailable || result === "held" || (result === "past-refund" && !progressNotes[result]) || unconfirmed || (result === "ended" && !progress)) && <p role="status">We could not confirm this yet, so we can’t say it is done. If you asked to cancel or for a refund and we have your request, we keep trying and email you. Reload your account in a few minutes to check before you try again.</p>}
+    {(unavailable || result === "held" || (result === "past-refund" && !progressNotes[result]) || unconfirmed || (result === "ended" && !progress)) && <p role="status">We could not confirm this yet, so we can’t say it is done. If you asked to cancel or for a refund and we have your request, we keep trying and email you. <Link prefetch={false} href="/account">Check your account again</Link> in a few minutes before you try again.</p>}
     <div className={styles.actions}>
       <p><Link prefetch={false} href="/library">{state.kind === "waiting" && state.source !== "covered" ? "Check your confirmation" : "Open your membership"}</Link></p>
       {SUBSCRIPTION_BILLING_READY && sales && <p data-kw-buy><Link prefetch={false} href="/gift">Give a membership or use a gift code</Link></p>}

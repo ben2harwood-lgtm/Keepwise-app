@@ -118,6 +118,31 @@ it("still refuses after a refund, on any earlier membership", async () => {
   await expect(buy(twice.subject)).rejects.toThrow("intent_recovery_required");
   expect(next.id).not.toBe(twice.first);
 });
+it("refuses an adult who had already started again once a refund is asked for, or buying again is switched off", async () => {
+  const m = await past(); const next = await buy(m.subject);
+  await stack.sql(`insert into notice_acknowledgements(key, user_id, subscription_id, action, invoice_id, channel, notified_at, ends_at, past_due, amount_pence)
+    select 'late-refund', $1, s.id, 'refund', p.invoice_id, 'account', now(), now(), false, 1100 from billing_subscriptions s join billing_payments p on p.subscription_id = s.id where s.intent_id = $2`, [m.user, m.first]);
+  expect(await can(m.user)).toBe(false);
+  await expect(buy(m.subject)).rejects.toThrow("rejoin_unavailable");
+  expect((await one("select paid_at from billing_intents where id = $1", [next.id])).paid_at).toBeNull();
+});
+it("sets aside a checkout that never reached Stripe, and only that", async () => {
+  const m = await past(); const stuck = await buy(m.subject);
+  const retire = (intent: string) => db.rpc("kws_retire_unstarted", { intent });
+  expect((await retire(stuck.id)).error).toBeTruthy(); // too new
+  await stack.sql("update billing_intents set created_at = now() - interval '20 minutes' where id = $1", [stuck.id]);
+  expect((await retire(m.first)).error).toBeTruthy(); // paid
+  expect((await retire(stuck.id)).error).toBeNull();
+  // A slow first request can't bring it back, so nobody is ever sent to pay for it.
+  expect((await db.rpc("kw005_bind_session", { intent: stuck.id, provider_session: "cs_test_late" })).error).toBeTruthy();
+  const next = await buy(m.subject, "family-year");
+  expect(next.id).not.toBe(stuck.id);
+  expect((await db.rpc("kw005_bind_session", { intent: next.id, provider_session: "cs_test_bound" })).error).toBeNull();
+  await stack.sql("update billing_intents set created_at = now() - interval '2 days' where id = $1", [next.id]);
+  expect((await retire(next.id)).error).toBeTruthy(); // reached Stripe
+  const may = await one("select has_function_privilege('anon','kws_retire_unstarted(uuid)','execute') a, has_function_privilege('authenticated','kws_retire_unstarted(uuid)','execute') b");
+  expect(may).toEqual({ a: false, b: false });
+});
 it("gives two checkouts at the same moment one purchase", async () => {
   const m = await past();
   // Two real connections. The first holds the adult's row, so the second has to wait and then gets the same checkout.
@@ -144,7 +169,7 @@ it("keeps the new membership closed until its own confirmation, then opens it, a
   const open = await resolveAdult(db, m.subject);
   expect(open.isCurrent).toBe(true);
   expect(membershipState(open, await memberSubscription(db, open), { own: true }).kind).toBe("active");
-  expect((await buy(m.subject)).id).toBe(next.id);
+  await expect(buy(m.subject)).rejects.toThrow("rejoin_unavailable");
   // The export lists both memberships, each with its own payment.
   const copy = await accountExport(db, open);
   expect(copy.subscriptions).toHaveLength(2); expect(copy.payments).toHaveLength(2);

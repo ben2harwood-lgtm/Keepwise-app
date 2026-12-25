@@ -1,5 +1,7 @@
 import { createHash } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { stripeConfig } from "../billing/fulfilment";
+import { refundGift } from "../billing/gift-refund";
 import { memberSubscription } from "../billing/membership-account";
 import { addDays, endOfUkDay, ukDate, workingDayFrom } from "../billing/uk-days.mjs";
 import { processCancellation, type Cancellation } from "./acknowledgement";
@@ -19,7 +21,7 @@ interface Work extends Cancellation {
 const HOUR = 3_600_000;
 
 // Aim for immediate dispatch for every cohort. Count from sending, including late-read post.
-function deadlines(row: Work) {
+function deadlines(row: Pick<Work, "channel" | "notified_at">) {
   const start = new Date(row.notified_at);
   const day = ukDate(start);
   let ack = new Date(start.getTime() + 24 * HOUR);
@@ -45,6 +47,42 @@ function problem(row: Work, now: Date, pending: boolean) {
       `check cancellation and refund now, ${left(refund) <= 0 ? "overdue" : left(refund) <= 48 * HOUR ? "due soon" : "due"} ${refund.toISOString()}`);
   }
   return issues.length ? `${row.key} (${row.action}) — ${issues.join(". ")}` : null;
+}
+
+interface GiftWork { intent: string; payment: string; amount: number; requested_at: string; refund_due: boolean;
+  ack_state: Work["ack_state"] | "none"; retry_unconfirmed: boolean }
+/** Retried in small groups, so a run stays inside the host's limit on outgoing calls. */
+const GIFTS_PER_RUN = 10;
+
+/** Cancelled gifts whose money or record is still owed. Never lets a fault here hold back a membership. */
+async function recoverGifts(db: SupabaseClient, now: Date, dryRun: boolean) {
+  const { data, error } = await db.rpc("kws_gift_refund_work", { at: now.toISOString() });
+  if (error || !Array.isArray(data)) return { outstanding: 0, alerts: ["gift refunds: the list could not be read, check kws_gift_refund_work"] };
+  const alerts: string[] = []; let tried = 0;
+  for (const row of data as GiftWork[]) {
+    const notified_at = row.requested_at; const { ack, refund } = deadlines({ channel: "account", notified_at });
+    const left = (date: Date) => date.getTime() - now.getTime();
+    const issues: string[] = [];
+    if (row.refund_due) {
+      let sent = false;
+      if (!dryRun && tried < GIFTS_PER_RUN) {
+        tried++;
+        try {
+          const config = stripeConfig();
+          if (!config) throw new Error("billing_unavailable");
+          await refundGift(config, row.payment, row.amount); sent = true;
+        } catch { /* Told below, and tried again on the next run. */ }
+      }
+      // Stripe's own message marks it refunded, usually within a minute.
+      if (!sent || now.getTime() - Date.parse(notified_at) > HOUR) issues.push(`check the gift refund at Stripe now, ${left(refund) <= 0 ? "overdue" : "due"} ${refund.toISOString()}`);
+    }
+    if (row.ack_state !== "none" && row.ack_state !== "delivered" &&
+      (row.retry_unconfirmed || ["failed", "unknown", "queued"].includes(row.ack_state) || left(ack) <= 6 * HOUR)) {
+      issues.push(`acknowledgement ${row.ack_state}, ${left(ack) <= 0 ? "overdue" : "due"} ${ack.toISOString()}`);
+    }
+    if (issues.length) alerts.push(`gift:${row.intent} — ${issues.join(". ")}`);
+  }
+  return { outstanding: data.length, alerts };
 }
 
 /** Only opaque request keys go to support. Repeated identical alerts share a key for six hours. */
@@ -81,10 +119,12 @@ export async function recoverCancellations(db: SupabaseClient, sender: EmailSend
     const issue = problem(row, now, pending);
     if (issue) alerts.push(issue);
   }
+  const gifts = await recoverGifts(db, now, dryRun);
+  alerts.push(...gifts.alerts);
   if (!dryRun && alerts.length) {
     console.error("cancellation_needs_support", { count: alerts.length });
     if (sender) await alertBen(sender, alerts, now);
   }
   if (sendUnavailable || (!dryRun && !sender)) throw new Error("cancellation_sender_unavailable");
-  return { dryRun, outstanding: data.length, recovered, needsSupport: alerts.length };
+  return { dryRun, outstanding: data.length + gifts.outstanding, recovered, needsSupport: alerts.length };
 }

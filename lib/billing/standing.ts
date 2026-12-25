@@ -75,8 +75,9 @@ export async function purchaseDetails(adult: AccessUser | null, db: SupabaseClie
       : state.kind === "refunded" ? sub?.payments.find(p => p.refunded) : sub?.payments[0];
     const found = details(state, payment);
     if (state.kind !== "ended" || !await canRejoin(db, adult)) return found;
-    // They may already have paid for the next one.
-    const next = await openCheckout(db, adult, fetcher).catch(() => "none" as const);
+    // They may already have paid for the next one. If that can't be read, make no offer.
+    const next = await openCheckout(db, adult, fetcher).catch(() => null);
+    if (next === null) return found;
     return next === "none" ? { ...found, rejoin: true } : { standing: next };
   }
   try {
@@ -94,8 +95,12 @@ export async function purchaseDetails(adult: AccessUser | null, db: SupabaseClie
 /** What the payment provider says about a checkout with no payment on record yet. Read only. */
 async function openCheckout(db: SupabaseClient, adult: AccessUser, fetcher: typeof fetch,
   known?: { id: string; session_id: string | null; retired_at: string | null; paid_at: string | null }[]): Promise<"confirming" | "pending" | "none"> {
-  const rows = known ?? (await db.from("billing_intents").select("id,session_id,refunded,retired_at,paid_at")
-    .eq("user_id", adult.id).eq("tier", "system")).data ?? [];
+  let rows = known;
+  if (!rows) {
+    const read = await db.from("billing_intents").select("id,session_id,refunded,retired_at,paid_at").eq("user_id", adult.id).eq("tier", "system");
+    if (read.error || !read.data) throw new Error("billing_unavailable"); // Not the same as nothing paid for.
+    rows = read.data;
+  }
   const open = rows.find(row => !row.retired_at && !row.paid_at && typeof row.session_id === "string");
   const config = stripeConfig();
   if (!open?.session_id || !config || !open.session_id.startsWith(`cs_${config.mode}_`)) return "none";

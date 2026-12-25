@@ -1,12 +1,9 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { randomUUID } from "node:crypto";
-import { after } from "next/server";
-import { appOrigin } from "../auth/policy";
 import { stripeConfig, type StripeConfig } from "../billing/fulfilment";
 import { canEndNow, endNow, paymentRefund, refundAndEnd, setRenewal, type MemberSubscription } from "../billing/membership-account";
 import { refundPaymentsSince } from "../billing/subscription-events";
-import { runNotices } from "./job";
-import { senderFromEnv } from "./provider";
+import { sendAcknowledgement } from "./quick-send";
 
 export interface Cancellation {
   key: string;
@@ -79,12 +76,6 @@ export async function requestCancellation(db: SupabaseClient, adult: string, sub
       typeof row.notified_at !== "string" || !Number.isFinite(Date.parse(row.notified_at))) throw new Error("cancellation_unavailable");
 
   // Register the quick send before Stripe. Even a crash here leaves the scheduled job both tasks.
-  const sender = senderFromEnv(); const origin = appOrigin();
-  if (sender && origin) {
-    after(async () => {
-      try { await runNotices(db, sender, { origin, now: new Date(), dryRun: false, only: { acknowledgement: row.key } }); }
-      catch { console.error("cancellation_send_unavailable"); }
-    });
-  }
+  sendAcknowledgement(db, row.key);
   return processCancellation(db, sub, { action, invoice_id: invoice, key: row.key, notified_at: row.notified_at });
 }
