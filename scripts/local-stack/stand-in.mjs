@@ -424,6 +424,19 @@ Open a link in the same browser that asked for it, or type its code there.</p><u
     if (method === "POST" && admin) return adminSignIn(admin[1], request);
     const synthetic = pathname.match(/^\/local-billing\/(status|pay|refund|refund-confirm)$/);
     if (method === "POST" && synthetic) return localBilling(synthetic[1], request);
+    // Looking an account up before deleting it by hand (scripts/delete-account.mjs).
+    if (method === "GET" && pathname === "/auth/v1/admin/users") {
+      if (apiRole(request) !== "service_role") throw authError(403, "not_admin", "Not allowed");
+      const size = Number(url.searchParams.get("per_page")) || 50; const page = Number(url.searchParams.get("page")) || 1;
+      const users = await sql("select * from auth.users order by created_at desc, id limit $1 offset $2", [size, (page - 1) * size]);
+      return { status: 200, body: { users: users.rows.map(userJson), aud: "authenticated" } };
+    }
+    if (method === "GET" && /^\/auth\/v1\/admin\/users\/[a-f0-9-]{36}$/.test(pathname)) {
+      if (apiRole(request) !== "service_role") throw authError(403, "not_admin", "Not allowed");
+      const user = (await sql("select * from auth.users where id=$1", [pathname.split("/").at(-1)])).rows[0];
+      if (!user) throw authError(404, "user_not_found", "User not found");
+      return { status: 200, body: userJson(user) };
+    }
     if (method === "DELETE" && /^\/auth\/v1\/admin\/users\/[a-f0-9-]{36}$/.test(pathname)) {
       if (apiRole(request) !== "service_role") throw authError(403, "not_admin", "Not allowed");
       const deleted = await sql("delete from auth.users where id=$1 returning id", [pathname.split("/").at(-1)]);
