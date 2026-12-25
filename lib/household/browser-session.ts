@@ -6,6 +6,7 @@ import { SESSION_COOKIE } from "../auth/policy";
 import { keepSecondsLeft, keptSignIn, RENEW_COOKIE, signedOutSince } from "../auth/renewal";
 import { getAdultSession } from "../auth/session";
 import { hasLibraryAccess } from "../access";
+import { claimSignedOff } from "../trust/claims";
 import { appOfflineEnabled } from "../pwa/app-offline";
 import { OFFLINE_KEPT_WINDOW_MS, OFFLINE_WINDOW_MS } from "./offline-window";
 import { PLAN_KEPT_COOKIE, planKeptTag } from "./plan-kept-cookie";
@@ -26,15 +27,18 @@ export async function browserSession() {
   // the server's clock so a phone clock set back before this check can't stretch it.
   // Never past the end of library access the server knows of (accessEndsAt), and none at all without access.
   const member = hasLibraryAccess(session.user);
-  const ends = session.user.accessEndsAt ? Date.parse(session.user.accessEndsAt) : Infinity;
+  const accessEnds = session.user.accessEndsAt ? Date.parse(session.user.accessEndsAt) : Infinity;
   const now = Date.now();
   // Only a sign-in with the "Keep me signed in" tick, still inside its 30 days, gets the longer window. getAdultSession
   // has just verified this token.
   const keep = keptSignIn(jar) ? keepSecondsLeft(jar.get(SESSION_COOKIE)?.value ?? "", now) * 1000 : 0;
   const longest = keep > 0 ? Math.min(keep, OFFLINE_KEPT_WINDOW_MS) : Math.min(expires - now, OFFLINE_WINDOW_MS);
   // Nothing is kept for offline opening while its switch is off, or before Ben has approved what adults are told.
-  const offline = member && appOfflineEnabled() ? Math.max(0, Math.min(longest, (Number.isNaN(ends) ? 0 : ends) - now)) : 0;
+  const offline = member && appOfflineEnabled() ? Math.max(0, Math.min(longest, (Number.isNaN(accessEnds) ? 0 : accessEnds) - now)) : 0;
   // Whether this browser held a saved plan for this adult (lib/household/plan-kept-cookie.ts). Only a yes or no leaves.
   const kept = jar.get(PLAN_KEPT_COOKIE)?.value === planKeptTag(session.user.id);
-  return { owner: tag("browser"), backup: tag("household-download"), expires, member, offline, kept };
+  // This sign-in stops at "expires": there is no "Keep me signed in" to renew it, or its 30 days are over by then.
+  // The page may only say so once the words are approved (components/household/BrowserBoundary.tsx, SessionEnding).
+  const ends = claimSignedOff("CLM-400-053") && keep <= expires - now;
+  return { owner: tag("browser"), backup: tag("household-download"), expires, member, offline, kept, ends };
 }

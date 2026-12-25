@@ -3,7 +3,7 @@
 import React, { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { HiddenChoices } from "./ClearSavedChoices";
-import { beginSignOut, beginSignOutEverywhere, lockBrowser, openBrowser, OWNER_KEY, PENDING_KEY, PENDING_MS, signOutFailed, type CheckSession, type Choice } from "../../lib/household/browser-privacy";
+import { beginDeletion, beginSignOut, beginSignOutEverywhere, inTime, lockBrowser, openBrowser, OWNER_KEY, PENDING_KEY, PENDING_MS, signOutFailed, type CheckSession, type Choice } from "../../lib/household/browser-privacy";
 import { watchSession } from "../../lib/household/session-watch";
 import { INCIDENT_KEYS } from "../../features/something-happened/key";
 
@@ -57,6 +57,7 @@ export function BrowserGate({ children, checkAction }: Props) {
   useEffect(() => { check.current = checkAction; }, [checkAction]);
   const [state, setState] = useState<"checking" | "ready" | "blocked" | "expired">("checking");
   const [hidden, setHidden] = useState(false);
+  const [ending, setEnding] = useState(false);
   const [choose, setChoose] = useState<((answer: Choice) => void) | null>(null);
   useEffect(() => {
     let gone = false;
@@ -68,6 +69,7 @@ export function BrowserGate({ children, checkAction }: Props) {
       const action = event.target.getAttribute("action");
       if (action === "/auth/sign-out") beginSignOut();
       if (action === "/auth/sign-out-everywhere") beginSignOutEverywhere();
+      if (action === "/auth/delete-account" && new FormData(event.target, event.submitter).get("confirm") === "delete") beginDeletion();
     }
     function hide() {
       gone = true;
@@ -89,15 +91,14 @@ export function BrowserGate({ children, checkAction }: Props) {
     async function enter() {
       if (gone) return;
       const { pathname, search } = window.location;
-      const params = new URLSearchParams(search);
-      const signedOut = (pathname === "/sign-in" && ["1", "everywhere"].includes(params.get("signed_out") ?? "")) ||
-        (pathname === "/account/delete" && params.get("state") === "done");
+      // The server sends a browser here only when it holds the receipt of a finished deletion.
+      const deleted = pathname === "/account/delete" && new URLSearchParams(search).get("state") === "done";
       if (saysStillSignedIn(window.location)) signOutFailed();
-      const checkNow: CheckSession = () => check.current();
+      const checkNow: CheckSession = inTime(() => check.current());
       const account = await openBrowser(checkNow, () => new Promise((resolve, reject) => {
         cancel = reject;
         setChoose(() => (answer: Choice) => { setChoose(null); resolve(answer); });
-      }), signedOut);
+      }), deleted);
       if (gone) return;
       if (account === "expired") {
         if (pathname !== "/sign-in" && pathname !== "/account/delete") {
@@ -105,7 +106,10 @@ export function BrowserGate({ children, checkAction }: Props) {
           return;
         }
         setHidden(true);
-      } else if (account) unwatch = watchSession(account, checkNow, reload);
+      } else if (account) unwatch = watchSession(account, checkNow, reload, {
+        cover: (covered) => { document.documentElement.hidden = covered; },
+        ending: () => setEnding(true),
+      });
       release();
       setState("ready");
     }
@@ -134,12 +138,20 @@ export function BrowserGate({ children, checkAction }: Props) {
       <Suspense fallback={checking}>
         {typeof window === "undefined" ? children : <HiddenChoices.Provider value={hidden}><Page>{children}</Page></HiddenChoices.Provider>}
       </Suspense>
+      {ending && <SessionEnding />}
     </div>;
   }
   if (state === "blocked") return <Blocked />;
   return <Suspense fallback={checking}>
     <BrowserPrompt choose={choose} />
   </Suspense>;
+}
+
+/** Shown only when the server says this sign-in stops and the words are approved (lib/household/browser-session.ts). */
+function SessionEnding() {
+  return <p role="alert" style={{ position: "fixed", insetInline: 0, bottom: 0, zIndex: 50, margin: 0, padding: "12px 20px", textAlign: "center", background: "var(--ink)", color: "var(--paper)" }}>
+    You’ll be signed out within 5 minutes. Before then, keep or write down anything you’ve typed here.
+  </p>;
 }
 
 /** Where the server lands a browser when "Sign out everywhere" failed. */
@@ -157,7 +169,8 @@ export function Blocked() {
     <p>We couldn’t check this browser or finish clearing it. Try again before using saved choices here.</p>
     <button className="button button-primary" onClick={() => window.location.reload()}>Try again</button>
     <form action="/auth/sign-out" method="post">
-      <button className="button button-secondary" type="submit">Sign out</button>
+      {/* Signing out clears this browser, and there is no way to download a copy from here, so the button says so. */}
+      <button className="button button-secondary" type="submit">Sign out and clear saved choices</button>
     </form>
   </div></main>;
 }

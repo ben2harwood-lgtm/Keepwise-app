@@ -91,6 +91,15 @@ try {
       // Expiry follows the page clock, so steps that move the clock keep the session.
       window.testSession = async () => { const s = await window.nodeSession(); return s && { ...s, expires: Date.now() + 3600000 }; };
     });
+    // Pressing "Sign out" is what clears this browser. The address the server then sends it to does not, on its own.
+    const signOut = async () => {
+      await page.evaluate(() => {
+        const form = document.body.appendChild(document.createElement("form"));
+        form.setAttribute("action", "/auth/sign-out");
+        form.dispatchEvent(new SubmitEvent("submit", { bubbles: true }));
+      });
+      await page.goto(`${origin}/sign-in?signed_out=1`);
+    };
     const pages = ["/", "/start", "/plan", "/library/first-phone", "/library/first-phone/pack", "/sign-in?signed_out=1"].map(path => origin + path);
     await context.route("**/*", (route) => {
       const url = route.request().url();
@@ -520,7 +529,7 @@ try {
     await page.getByRole("heading", { name: "Preview household download" }).waitFor();
     await page.evaluate(() => localStorage.setItem("keepwise:course:v1", "a"));
     adult = null;
-    await page.goto(`${origin}/sign-in?signed_out=1`);
+    await signOut();
     await page.waitForFunction(() => !localStorage.getItem("keepwise:member-owner:v1"));
     assert.deepEqual(await page.evaluate(() => Object.keys(localStorage).filter((key) =>
       key.startsWith("member:") || /first-phone|course/.test(key))), []);
@@ -568,7 +577,7 @@ try {
     await who.waitFor();
     assert.equal(await page.evaluate(() => localStorage.getItem("member:slices:v2")), null);
     adult = null;
-    await page.goto(`${origin}/sign-in?signed_out=1`);
+    await signOut();
     await page.waitForFunction(() => !localStorage.getItem("keepwise:member-owner:v1"));
     await page.evaluate(() => localStorage.setItem("keepwise:course:v1", "anonymous"));
     adult = "d";

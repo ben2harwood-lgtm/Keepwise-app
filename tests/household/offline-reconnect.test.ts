@@ -71,8 +71,12 @@ it("keeps saving after the offline record would have ended", async () => {
   // The offline window starts again from this check.
   expect(record()).toMatchObject({ owner: "a", issued: asked, expires: asked + 7 * DAY });
   expect(reload).not.toHaveBeenCalled();
+  // The new check's own hour. A kept sign-in then renews again; once it can't, the page closes.
   await vi.advanceTimersByTimeAsync(40 * MINUTE);
-  expect(reload).toHaveBeenCalledTimes(1); // The new check's own hour.
+  expect(reload).not.toHaveBeenCalled();
+  phone.onLine = false;
+  await vi.advanceTimersByTimeAsync(60 * MINUTE);
+  expect(reload).toHaveBeenCalledTimes(1);
 });
 
 it.each([["after the page noticed", true], ["before the page noticed", false]])("downloads and restores a backup %s", async (_, noticed) => {
