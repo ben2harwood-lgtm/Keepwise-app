@@ -31,7 +31,7 @@ export function RelativeView({ map, person, practice, today, save, onClose }: {
       {helper && (mine ? ` On the map, you check with ${phrase(helper)}.` : ` On your map, they check with ${phrase(helper)}.`)}
       {" "}Write names and numbers on the printout by hand. We only record the day you practise.
     </p>
-    <p className={styles.relativeLine}><strong>If someone is in danger, or a crime is happening right now, call 999.</strong></p>
+    <p className={styles.relativeLine}><strong>If anyone is in immediate danger or someone is threatening violence, call 999 now.</strong></p>
     <h2 id="relative-title" ref={top} tabIndex={-1} className={styles.relativeTitle}>If a call, text or message feels wrong</h2>
     <ol className={styles.relativeSteps}>
       <li><strong>Stop.</strong> Anyone real will wait while you check.</li>

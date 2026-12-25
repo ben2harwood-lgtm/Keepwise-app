@@ -22,7 +22,11 @@ it("opens the relative's view only with every line in the relative group approve
 
 it("puts 999 first and uses the approved bank and landline wording", () => {
   const view = readFileSync("components/household/RelativeView.tsx", "utf8");
-  expect(view.indexOf("call 999.")).toBeLessThan(view.indexOf("If a call, text or message feels wrong"));
+  // The 999 line is the one Ben signed for /emergency (CLM-421-001), and it comes first.
+  const urgent = view.indexOf("If anyone is in immediate danger or someone is threatening violence, call 999 now.");
+  expect(urgent).toBeGreaterThan(0);
+  expect(urgent).toBeLessThan(view.indexOf("If a call, text or message feels wrong"));
+  expect(view).not.toContain("a crime is happening right now");
   expect(view).toContain("Use a different phone if you can. Call your bank on the number on your card or statement, or dial 159 yourself.");
   expect(view).toContain("If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to the scammer.");
   expect(view).not.toMatch(/number on the back of your bank card|wait a few minutes/);
