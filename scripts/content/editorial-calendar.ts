@@ -94,7 +94,7 @@ export function editorialReport(today: string) {
     // Prepared guides only declare when a source was consulted. They have no updatedAt.
     { name: "Additional member app guides", articles: getAddedGuides().map(g => ({
       type: "app", slug: g.id, title: g.title, updatedAt: "", kind: g.category === "AI" ? "AI guide" : "Setup guide",
-      sourceLinks: [{ url: g.source.url, consultedOn: g.source.consulted }],
+      sourceLinks: g.source.url ? [{ url: g.source.url, consultedOn: g.source.consulted }] : [],
     })) },
   ];
   const lines: string[] = [];

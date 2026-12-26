@@ -63,7 +63,7 @@ describe("paid server page boundary", () => {
     for (const guide of getAddedGuides()) {
       const result = renderToStaticMarkup(await PlatformPage({ params: Promise.resolve({ slug: guide.id }) }));
       expect(text(result)).toContain(guide.title);
-      expect(result).toContain(guide.source.url.replace(/&/g, "&amp;"));
+      expect(result).toContain(guide.source.url?.replace(/&/g, "&amp;") ?? `Pointer to the maker’s help · ${guide.source.title}`);
       expect(result).toContain(guide.source.consulted);
     }
     // Old MDX remains delegated to its existing ContentArticle, rather than copied into a second renderer.
