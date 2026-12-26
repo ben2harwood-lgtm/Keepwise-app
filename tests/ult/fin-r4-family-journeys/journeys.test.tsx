@@ -283,7 +283,7 @@ it("uses distinct existing specialist destinations with the generic official sig
   expect(image.action).toContain("Outside the UK, use your local police contact route");
   expect(image.action).toContain("not an image-removal service");
   expect(image.href + image.action).not.toMatch(/ceop|report-remove|contact the (child|person)|send (an|the) image/i);
-  for (const choice of [bullying, image]) expect(choice.action).toContain("Immediate danger in the UK: 999");
+  for (const choice of [bullying, image]) expect(choice.action).toMatch(/^If anyone is in immediate danger or someone is threatening violence, call 999 now\./);
   for (const preview of ["0", "1"]) {
     vi.stubEnv("LAUNCH_ALL", preview);
     const row = rowMarkup(renderToStaticMarkup(await FamilyWorriesPage()), 20);

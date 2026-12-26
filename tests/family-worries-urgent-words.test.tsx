@@ -21,6 +21,8 @@ async function load(groups: string) {
 }
 const choice = (journeys: Awaited<ReturnType<typeof load>>["journeys"], id: number, label: string) =>
   journeys.find((j) => j.id === id)!.choices.find((c) => c.label === label)!;
+/** Signed by Ben for other pages, so they show while the group is closed. */
+const SIGNED = ["violence", "screen", "landline"];
 /** Each of these comes after the one before it. */
 const inOrder = (text: string, lines: string[]) => {
   const at = lines.map((line) => text.indexOf(line));
@@ -31,7 +33,7 @@ const inOrder = (text: string, lines: string[]) => {
 describe("closed", () => {
   it("shows none of the new words", async () => {
     const { WORDS, html } = await load("dashboard");
-    for (const [key, line] of Object.entries(WORDS)) if (key !== "landline") expect(html).not.toContain(line);
+    for (const [key, line] of Object.entries(WORDS)) if (!SIGNED.includes(key)) expect(html).not.toContain(line);
   });
   it("shows none of the words that failed the outside check", async () => {
     for (const groups of ["", "worries-help"]) {
@@ -42,19 +44,20 @@ describe("closed", () => {
     }
   });
   it("still gives every urgent answer a link to help", async () => {
-    const { journeys } = await load("");
+    const { journeys, WORDS } = await load("");
     expect(choice(journeys, 8, "I already acted").href).toBe("/emergency");
     for (const label of ["Lost phone or tablet", "Locked account or unfamiliar activity"])
       expect(choice(journeys, 17, label).href).toBe("/guides/hacked-account-or-lost-phone");
-    for (const label of ["I passed on a bullying post", "It may involve an intimate image"])
-      expect(choice(journeys, 20, label).action).toContain("Immediate danger in the UK: 999.");
+    // Every one starts with the 999 line Ben signed.
+    for (const [id, label] of [[8, "I already acted"], [17, "Lost phone or tablet"], [17, "Locked account or unfamiliar activity"], [20, "I passed on a bullying post"], [20, "It may involve an intimate image"]] as const)
+      expect(choice(journeys, id, label).action.startsWith(WORDS.violence), label).toBe(true);
   });
 });
 
 describe("open", () => {
   it("shows every new line", async () => {
     const { WORDS, HELPLINES, html } = await load("worries-help");
-    for (const line of [...Object.values(WORDS), ...HELPLINES.split("\n")]) expect(html, line).toContain(line);
+    for (const line of [...Object.entries(WORDS).filter(([key]) => key !== "screen").map(([, line]) => line), ...HELPLINES.split("\n")]) expect(html, line).toContain(line);
   });
   it("puts 999 first wherever a crime or danger may be happening", async () => {
     const { journeys, WORDS } = await load("worries-help");
@@ -74,7 +77,7 @@ describe("open", () => {
   it("warns about the landline before the bank number and 159, and links to the scam card", async () => {
     const { journeys, WORDS } = await load("worries-help");
     const scam = choice(journeys, 8, "I already acted");
-    inOrder(scam.action, [WORDS.scamReport, WORDS.hangUp, WORDS.landline, WORDS.scamBank]);
+    inOrder(scam.action, [WORDS.violence, WORDS.hangUp, WORDS.landline, WORDS.scamReport, WORDS.scamBank]);
     expect(scam.href).toBe("/emergency#scam");
     expect(readFileSync("app/emergency/page.tsx", "utf8")).toContain('id="scam"');
   });

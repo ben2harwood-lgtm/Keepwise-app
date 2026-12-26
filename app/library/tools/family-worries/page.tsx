@@ -52,7 +52,7 @@ export default async function FamilyWorriesPage() {
         </details>;
         })}
         {capability?.Screen && journey.capability && <p><a href={`/library/x/${journey.capability.slug}`}>{journey.capability.label}</a></p>}
-        {journey.review && <p>{journey.review}</p>}
+        {journey.review.split("\n").filter(Boolean).map((line) => <p key={line}>{line}</p>)}
         <p className="no-print"><a href="#top">Choose another worry</a></p>
       </section>;
     })}

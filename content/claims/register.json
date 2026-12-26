@@ -50486,7 +50486,7 @@
     },
     {
       "id": "CLM-415-019",
-      "wording": "Worried about your child? Call 999 now if there may have been an overdose or serious self-injury, or if you can’t keep them from harm. If they’re distressed, open “Someone needs human help” above.",
+      "wording": "Worried about your child? Call 999 now if there may have been an overdose or serious self-injury, or if you can’t keep them from harm. If you can keep them from harm for now, stay with them and get urgent advice today. Open “Someone needs human help” above.",
       "sources": [
         "app/library/tools/family-worries/words.ts"
       ],
@@ -50860,7 +50860,7 @@
     },
     {
       "id": "CLM-415-041",
-      "wording": "If it shows another child, or it has been passed on without the agreement of anyone pictured, contact the police. Call 999 in immediate danger, otherwise 101 in the UK. You can report without seeing the image.",
+      "wording": "If it shows another child, or it has been passed on without the agreement of anyone pictured, contact the police. Call 999 in immediate danger, otherwise 101 in the UK. You can report without seeing the picture or video.",
       "sources": [
         "app/library/tools/family-worries/words.ts"
       ],
@@ -50870,6 +50870,125 @@
       "kind": "boundary",
       "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (A18 J01-20). Astra's official sources are listed with that finding in its answer. Shown only while worries-help is open.",
       "scope": "Worry 20, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-042",
+      "wording": "If an adult is doing this, it may be abuse. Don’t speak to that person about it. If a child is in immediate danger, call 999. Otherwise call the police on 101 now.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Rewritten after Astra's answer of 26 Dec 2026 (A18 J01-24, shared words part 3). Shown only while worries-help is open.",
+      "scope": "Worry 20, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-043",
+      "wording": "The link below is a police contact route, not an image-removal service. Outside the UK, use your local police contact route.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Rewritten after Astra's answer of 26 Dec 2026 (A18 item 136). Shown only while worries-help is open.",
+      "scope": "Worry 20, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-044",
+      "wording": "England, for women: 0808 2000 247",
+      "sources": [
+        "lib/safety/home-abuse-help.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. The same helpline line as the held abuse at home card on /emergency (lib/safety/home-abuse-help.ts), registered here so worries-help can't open before it is approved. Shown only while worries-help is open.",
+      "scope": "Worry 17, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-045",
+      "wording": "England, for anyone, including men: Victim Support, 0808 168 9111",
+      "sources": [
+        "lib/safety/home-abuse-help.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. The same helpline line as the held abuse at home card on /emergency (lib/safety/home-abuse-help.ts), registered here so worries-help can't open before it is approved. Shown only while worries-help is open.",
+      "scope": "Worry 17, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-046",
+      "wording": "Scotland, for anyone: 0800 027 1234",
+      "sources": [
+        "lib/safety/home-abuse-help.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. The same helpline line as the held abuse at home card on /emergency (lib/safety/home-abuse-help.ts), registered here so worries-help can't open before it is approved. Shown only while worries-help is open.",
+      "scope": "Worry 17, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-047",
+      "wording": "Wales, for anyone: 0808 80 10 800",
+      "sources": [
+        "lib/safety/home-abuse-help.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. The same helpline line as the held abuse at home card on /emergency (lib/safety/home-abuse-help.ts), registered here so worries-help can't open before it is approved. Shown only while worries-help is open.",
+      "scope": "Worry 17, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-048",
+      "wording": "Northern Ireland, for anyone aged 18 or over: 0808 802 1414",
+      "sources": [
+        "lib/safety/home-abuse-help.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. The same helpline line as the held abuse at home card on /emergency (lib/safety/home-abuse-help.ts), registered here so worries-help can't open before it is approved. Shown only while worries-help is open.",
+      "scope": "Worry 17, members' What is worrying your family? page, UK.",
       "owner": "KW-352/worries-help",
       "status": "pending-ben",
       "reader": "Ben",
@@ -52793,7 +52912,7 @@
       "sources": ["app/library/tools/family-worries/journeys.ts"],
       "surfaces": ["/library/tools/family-worries"],
       "kind": "boundary",
-      "evidence": "Marked emergency: Ben reads it after the outside check. The first four steps copy the scam card on /emergency; the last names that card. Sentences that already show on a live page are left out.",
+      "evidence": "Worry 8: we make no promise about getting money back. Passed in Astra's A09 answer (H1.6 failed only for where it sent people). The other lines were withdrawn on 26 Dec 2026.",
       "scope": "Worry 8, already paid.",
       "owner": "Team 6 Free tools",
       "status": "pending-ben",
@@ -52830,7 +52949,7 @@
       "sources": ["app/library/tools/family-worries/journeys.ts"],
       "surfaces": ["/library/tools/family-worries"],
       "kind": "boundary",
-      "evidence": "Marked emergency: Ben reads it after the outside check. Also child safety: it asks if a child is missing. Steps come from /first-hour and the free lost phone guide. Sentences that already show on a live page are left out.",
+      "evidence": "Worry 17, lost phone. Passed the outside check on 26 Dec 2026 (A09 H1.8 and H1.11). The other lines failed and are replaced by CLM-415-018 on.",
       "scope": "Worry 17, lost phone.",
       "owner": "Team 6 Free tools",
       "status": "pending-ben",
