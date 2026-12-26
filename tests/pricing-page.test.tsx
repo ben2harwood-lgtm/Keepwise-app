@@ -13,14 +13,17 @@ import { slimClaim } from "../scripts/generate-claims-slim.mjs";
 
 vi.mock("../lib/access", () => ({ getCurrentUser: async () => null }));
 const OWNER = "Pricing page: the whole membership";
-const rows = register.claims.filter(c => c.owner === OWNER);
+// CLM-003 is on the home page already, and needs sign-off for /pricing too.
+const rows = register.claims.filter(c => c.owner === OWNER || c.id === "CLM-003")
+  .map(c => c.id === "CLM-003" ? { ...c, surfaces: ["/", "/pricing"] } : c);
+const ids = new Set(rows.map(c => c.id));
 const original = claims.slice();
 const text = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/&#x27;/g, "'").replace(/&amp;/g, "&").replace(/\s+/g, " ");
 const page = async () => renderToStaticMarkup(await PricingPage());
 
 /** The generated file holds approved claims only. Start from none of ours, then sign off all but one. */
 function signOff(except?: string) {
-  claims.splice(0, claims.length, ...original.filter(c => c.owner !== OWNER), ...rows.filter(c => c.id !== except)
+  claims.splice(0, claims.length, ...original.filter(c => !ids.has(c.id)), ...rows.filter(c => c.id !== except)
     .map(c => slimClaim({ ...c, status: "approved", approvedBy: "Ben", approvedOn: "2026-12-26" }) as typeof claims[number]));
 }
 beforeEach(() => vi.stubEnv("KEEPWISE_RELEASE", "r1"));
@@ -40,6 +43,9 @@ describe("the whole membership on /pricing", () => {
     expect(t).toContain("Choose a plan for your household");
     for (const line of offer.youGet) expect(t).toContain(line);
     expect(t).not.toContain(wholeOffer.member[0].what);
+    signOff("CLM-003");
+    claims.push(...original.filter(c => c.id === "CLM-003").map(c => ({ ...c, surfaces: ["/"] })));
+    expect(wholeOfferToday(), "CLM-003 signed off for the home page only").toBeNull();
     signOff();
     expect(wholeOfferToday()).not.toBeNull();
   });

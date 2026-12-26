@@ -20,7 +20,8 @@ export function wholeOfferToday() {
   const year = open(wholeOffer.year);
   // While adults can share a plan, this line would be wrong.
   const single = syncLive() ? null : oneAdult;
-  const lines = [title, lede, memberIntro, setUpName, yearTitle, ...(single ? [single] : []),
+  // offer.isnt is signed off for the home page. It needs its own sign-off here.
+  const lines = [title, lede, memberIntro, setUpName, yearTitle, offer.isnt, ...(single ? [single] : []),
     ...[...free, ...member, ...year].flatMap(({ name, what }) => [name, what])];
   if (!wordingSignedOff(lines, "/pricing")) return null;
   // The first-phone plan itself is free, so membership lists only what it adds to it.
