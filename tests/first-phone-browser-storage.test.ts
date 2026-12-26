@@ -104,6 +104,8 @@ describe("first-phone answers in this browser", () => {
     b.setTabAnswers(a);
     expect(b.readAnswers()).toMatchObject({ ageBand: "11-12" });
     expect(b.answersKept()).toBe(false);
+    expect(b.keptOnDevice()).toBe(true);
+    expect(b.answersToBackUp()).toEqual(kept);
     vi.resetModules();
     const reloaded = await import("../lib/first-phone/browser");
     expect(reloaded.readAnswers()).toEqual(kept);
