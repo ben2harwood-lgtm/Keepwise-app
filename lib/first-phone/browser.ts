@@ -6,6 +6,8 @@ import { MAX_ANSWERS_FILE_CHARS, STORAGE_KEY, parseChoices, serialiseKeptChoices
 let temporary: FirstPhoneChoices | null = null;
 // Set when a saved record could not be removed, so it is never shown as if it were cleared.
 let storageClearFailed = false;
+// This tab shows other answers (from a file) while the kept ones stay on this device.
+let keptBeside = false;
 
 function checkedCopy(choices: FirstPhoneChoices | null): FirstPhoneChoices | null {
   if (choices === null) return null;
@@ -58,6 +60,11 @@ export function answersKept() {
   return temporary === null && readAnswers() !== null;
 }
 
+/** For a backup: the kept answers come first, because a loaded file's answers are already in that file. */
+export function answersToBackUp() {
+  return (keptBeside && readStored()) || readAnswers();
+}
+
 /** True when this device holds a readable kept record (the parent ticked Keep), whatever this tab shows. */
 export function keptOnDevice(): boolean {
   try { return readStored() !== null; } catch { return false; }
@@ -71,6 +78,7 @@ export function keptOnDevice(): boolean {
 export function restoreTemporaryAnswers(choices: FirstPhoneChoices | null, { keepStored = false } = {}) {
   const next = checkedCopy(choices);
   if (!keepStored) clearStoredKey();
+  keptBeside = keepStored && next !== null && keptOnDevice();
   temporary = next;
 }
 
@@ -83,6 +91,7 @@ export function setAnswers(choices: FirstPhoneChoices | null, keep = false) {
   if (choices && keep) {
     window.localStorage.setItem(STORAGE_KEY, serialiseKeptChoices(choices));
     storageClearFailed = false;
+    keptBeside = false;
     temporary = null;
     return;
   }
@@ -103,6 +112,7 @@ export function setAnswers(choices: FirstPhoneChoices | null, keep = false) {
       throw new Error("Could not clear saved choices");
     }
   }
+  keptBeside = false;
   temporary = next;
   if (unconfirmed) throw new Error("Could not confirm that saved choices were cleared");
 }

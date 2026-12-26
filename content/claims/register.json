@@ -50245,7 +50245,7 @@
     },
     {
       "id": "CLM-400-068",
-      "wording": "Other answers you saved before are still on this device. To remove them, choose “Clear my answers from this device”.",
+      "wording": "The answers from your file are only in this tab. The answers saved on this device are the ones you kept before. To save these instead, untick the box, then tick it again.",
       "sources": ["app/plan/page.tsx"],
       "surfaces": ["/plan"],
       "kind": "privacy",

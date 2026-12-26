@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { SLICE, portableMap, readHouseholdMap } from "../household/state";
 import { checkMember, currentAccount } from "../household/browser-privacy";
 import { belongsToAccount, sealBackup } from "../household/backup";
-import { keptOnDevice, readAnswers, restoreTemporaryAnswers } from "../first-phone/browser";
+import { answersToBackUp, keptOnDevice, restoreTemporaryAnswers } from "../first-phone/browser";
 import { STORAGE_KEY } from "../first-phone/choices";
 import { PROGRESS_KEY, todayLocal } from "../first-phone/progress";
 import type { MemberSchema } from "./types";
@@ -37,7 +37,7 @@ export function readMember(schema: MemberSchema): MemberState {
   return member;
 }
 function backupFor(member: MemberState, schema: MemberSchema): MemberBackup {
-  const choices = readAnswers();
+  const choices = answersToBackUp();
   const storedProgress = window.localStorage.getItem(PROGRESS_KEY);
   if (storedProgress !== null && storedProgress.length > MAX_MEMBER_FILE_CHARS) throw new Error("Invalid saved choices");
   const backup = parseBackup({

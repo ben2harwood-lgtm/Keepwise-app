@@ -50,7 +50,7 @@ export default async function PlanPage() {
           <div className="kw-glass">
             {isMember && await renewalNotice(user)}
             <FirstPhonePlan facts={publicFacts} isMember={isMember} notice={notice} sales={sales} keepNote={<KeepAnswersNote />}
-              storedNote={claimSignedOff("CLM-400-068") && <p className="fine">Other answers you saved before are still on this device. To remove them, choose “Clear my answers from this device”.</p>}>
+              storedNote={claimSignedOff("CLM-400-068") && <p className="fine">The answers from your file are only in this tab. The answers saved on this device are the ones you kept before. To save these instead, untick the box, then tick it again.</p>}>
               {sales && !isMember && !notice && <PurchaseNotes surface="/plan" />}
             </FirstPhonePlan>
           </div>

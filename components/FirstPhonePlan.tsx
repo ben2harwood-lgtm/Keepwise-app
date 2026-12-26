@@ -136,7 +136,7 @@ export function FirstPhonePlanView({
         <input type="checkbox" checked={kept} onChange={event => onKeep(event.target.checked)} /> Keep my answers on this device
         <span className="fine"> Anyone using this browser can see saved answers until you untick this box or clear them. Otherwise they disappear when you reload or close this tab.</span>
       </label>}
-      {onKeep && !kept && storedNote}
+      {onKeep && storedNote}
       {onKeep && !kept && !isMember && keepNote}
 
       <PairingNote pairing={pairing} maker={maker} />
@@ -296,8 +296,9 @@ export function FirstPhonePlan({ children, facts, isMember, keepNote, storedNote
       window.location.replace("/start#no-plan");
       return;
     }
-    setKept(answersKept());
-    setStored(keptOnDevice());
+    const onDevice = keptOnDevice();
+    setKept(onDevice);
+    setStored(onDevice && !answersKept());
     setPlan(assemblePlan(facts, saved, todayLocal()));
   }, [facts]);
 
@@ -314,10 +315,12 @@ export function FirstPhonePlan({ children, facts, isMember, keepNote, storedNote
       return;
     }
     setPlan(assemblePlan(facts, loaded, todayLocal()));
-    setKept(false);
     try {
       setTabAnswers(loaded);
-      setStored(keptOnDevice());
+      // The box stays ticked while answers are saved here: unticking it removes them.
+      const onDevice = keptOnDevice();
+      setKept(onDevice);
+      setStored(onDevice);
       setMessage(LOADED_MESSAGE);
     } catch {
       setMessage(STORAGE_PROBLEM);
@@ -329,7 +332,7 @@ export function FirstPhonePlan({ children, facts, isMember, keepNote, storedNote
     try {
       setAnswers(plan.choices, keep);
       setKept(keep);
-      setStored(keep);
+      setStored(false);
       setMessage(null);
     } catch {
       setMessage(STORAGE_PROBLEM);
