@@ -49434,6 +49434,22 @@
       "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
       "status": "pending-ben",
       "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-972",
+      "wording": "Don't confront the person.",
+      "sources": [
+        "content/guides/deepfake-of-your-child.mdx"
+      ],
+      "surfaces": [
+        "/guides/deepfake-of-your-child"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21): split out of the deepfake guide's existing advice not to contact the person responsible; matches the shared words' 'don't speak to that person about it' (chosen-words-2026-12-26.md part 3 and 4). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
     }
   ]
 }
