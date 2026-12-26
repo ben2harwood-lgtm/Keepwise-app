@@ -19,8 +19,32 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const STATUSES = new Set(["pending-ben", "approved", "withdrawn"]);
 const KINDS = new Set(["privacy", "boundary", "sources", "access", "testing", "comparison", "outcome"]);
 
-/** @returns {string[]} problems */
-export function checkRegister(register, { root = ROOT, today = new Date().toISOString().slice(0, 10) } = {}) {
+/**
+ * JSON.parse keeps only the last of two fields with one name, so a bad merge can fold two claims into one and lose the
+ * first without a word. This reads the text itself. @returns {string[]} problems
+ */
+export function repeatedFields(text) {
+  const problems = [];
+  const open = [];
+  for (const { 0: token, 1: string, index } of text.matchAll(/("(?:[^"\\]|\\.)*")(?:\s*:)?|[{}]/g)) {
+    if (token === "{") open.push(new Set());
+    else if (token === "}") open.pop();
+    else if (token.endsWith(":")) {
+      const fields = open.at(-1);
+      const field = JSON.parse(string); // "stat\u0075s" is status.
+      if (fields.has(field)) problems.push(`line ${text.slice(0, index).split("\n").length}: "${field}" appears twice in one claim. Two claims may have been joined by a merge`);
+      fields.add(field);
+    }
+  }
+  return problems;
+}
+
+/**
+ * @param {any} register
+ * @param {{ root?: string, today?: string, before?: Record<string, string> }} [options] "before" stands in for docs/astra-before.json in tests.
+ * @returns {string[]} problems
+ */
+export function checkRegister(register, { root = ROOT, today = new Date().toISOString().slice(0, 10), before } = {}) {
   const problems = [];
   const ids = new Set();
   const files = new Map();
@@ -44,11 +68,11 @@ export function checkRegister(register, { root = ROOT, today = new Date().toISOS
       }
     }
     // Before the choice of who approved it, so a line Astra failed is caught on either route.
-    if (c.status === "approved") problems.push(...astraProblems(c, { root, today, files }).map((problem) => `${at}: Astra's check: ${problem}`));
+    if (c.status === "approved") problems.push(...astraProblems(c, { root, today, files, before }).map((problem) => `${at}: Astra's check: ${problem}`));
     if (c.status === "approved" && (!canApprove(c.approvedBy) || !realDay(c.approvedOn) || c.approvedOn > today)) {
       problems.push(`${at}: an approved claim needs approvedBy "Ben" or "Astra", and approvedOn YYYY-MM-DD`);
     }
-    if (c.status !== "approved" && (c.astraReview !== undefined || c.benOverrules !== undefined || c.overruledOn !== undefined)) problems.push(`${at}: only an approved claim names astraReview, benOverrules or overruledOn`);
+    if (c.status !== "approved" && ["astraReview", "benOverrules", "overruledOn", "overruledAt", "approvedAt"].some((field) => c[field] !== undefined)) problems.push(`${at}: only an approved claim names astraReview, benOverrules, overruledOn, overruledAt or approvedAt`);
     if (c.reader !== undefined && c.reader !== "Ben") problems.push(`${at}: reader can only be "Ben"`);
     if (c.endsOn !== undefined && !realDay(c.endsOn)) problems.push(`${at}: endsOn must be a real day`);
     if (c.status !== "approved" && (c.approvedBy || c.approvedOn)) problems.push(`${at}: only an approved claim records an approval`);
@@ -69,8 +93,9 @@ export function checkRegister(register, { root = ROOT, today = new Date().toISOS
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
-  const register = JSON.parse(readFileSync(join(ROOT, "content/claims/register.json"), "utf8"));
-  const problems = [...checkRegister(register), ...approvedWordingProblems(register, approvedWording())];
+  const text = readFileSync(join(ROOT, "content/claims/register.json"), "utf8");
+  const register = JSON.parse(text);
+  const problems = [...repeatedFields(text), ...checkRegister(register), ...approvedWordingProblems(register, approvedWording())];
   if (problems.length) {
     console.error(`Claims register FAILED:\n${problems.map((p) => `  ✖ ${p}`).join("\n")}`);
     process.exitCode = 1;

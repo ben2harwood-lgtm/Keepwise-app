@@ -132,7 +132,7 @@ function newDevice(context: Context): ProgrammeStep[] {
     steps: [
       "Make sure the new device has everything you need from the old one first.",
       "Sign out of the main account, and turn off Find My on Apple devices.",
-      "Then erase it: on an iPhone, Settings, General, Transfer or Reset, Erase All Content and Settings. On Android, Settings, System, Reset options, Erase all data.",
+      "Then erase it: on an iPhone, Settings, General, Transfer or Reset iPhone, Erase All Content and Settings. On Android, Settings, System, Reset options, Erase all data.",
     ],
   });
 
@@ -552,7 +552,7 @@ function travel(): ProgrammeStep[] {
 /* ---------- A new console ---------- */
 
 const CONSOLE_TOOL: Record<ConsoleId, string> = {
-  playstation: "Family management on your PlayStation account, or the PlayStation App",
+  playstation: "Family management on your PlayStation account, or the PlayStation Family app",
   xbox: "the Xbox Family Settings app",
   switch: "the Nintendo Switch Parental Controls app",
   "pc-games": "Steam Families, or the family settings in each launcher",

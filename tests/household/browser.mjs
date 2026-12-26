@@ -16,6 +16,8 @@ const origin = "https://fictional-household.test";
 const { outputFiles } = await build({
   absWorkingDir: root, bundle: true, write: false, outdir: "out", entryNames: "household",
   loader: { ".module.css": "local-css" },
+  // The design pictures are served files, not modules (public/images).
+  external: ["/images/*", "/fonts/*"],
   define: { "process.env.NODE_ENV": '"production"' },
   banner: { js: "var process = { env: {} };" },
   plugins: [{ name: "household-navigation", setup(builder) {
@@ -81,9 +83,15 @@ try {
       window.testSession = async () => { const s = await window.nodeSession(); return s && { ...s, expires: Date.now() + 3600000 }; };
     });
     const pages = ["/", "/start", "/plan", "/library/first-phone", "/library/first-phone/pack", "/sign-in?signed_out=1"].map(path => origin + path);
-    await context.route("**/*", (route) => route.request().isNavigationRequest() && pages.includes(route.request().url())
-      ? route.fulfill({ contentType: "text/html", body: html })
-      : (outside.push(route.request().url()), route.abort()));
+    await context.route("**/*", (route) => {
+      const url = route.request().url();
+      // The site's own pictures and fonts (public/), served from disk like the real site.
+      const asset = url.startsWith(origin) && new URL(url).pathname.match(/^\/(images|fonts)\/[a-z0-9/-]+\.(webp|png|jpg|woff2)$/);
+      if (asset) return route.fulfill({ path: `${root}/public${asset[0]}` });
+      return route.request().isNavigationRequest() && pages.includes(url)
+        ? route.fulfill({ contentType: "text/html", body: html })
+        : (outside.push(url), route.abort());
+    });
     const page = await context.newPage();
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
@@ -372,7 +380,7 @@ try {
     assert.equal(await bedtime.getByRole("button", { name: "Mark done" }).count(), 0);
     await page.emulateMedia({ media: "print" });
     await whole.getByText("Phone away at 20:30 on school nights, charging in the kitchen").waitFor();
-    await whole.getByText("Downtime still to check").waitFor();
+    await whole.getByText("Bedtime schedule still to check").waitFor();
     await page.emulateMedia({ media: "screen" });
     assert.deepEqual((await readSlices())["household-marks"], beforeSwap["household-marks"]);
     await bedtime.getByRole("button", { name: "I can't check it now" }).click();
@@ -381,13 +389,13 @@ try {
     assert.equal((await readSlices())["household-marks"].marks[bedtimeKey], ">" + back.toISOString().slice(0, 10));
     await whole.getByText("Set aside for now").click();
     const deferred = whole.getByRole("listitem").filter({ hasText: "Where will the phone charge overnight?" });
-    await deferred.getByText("Downtime still to check").waitFor();
+    await deferred.getByText("Bedtime schedule still to check").waitFor();
     assert.equal(await deferred.getByRole("link").getAttribute("href"), "/library/platforms/google-family-link");
     await deferred.getByText("Bring back").click();
-    await bedtime.getByRole("button", { name: "I checked Downtime on the phone" }).click();
+    await bedtime.getByRole("button", { name: "I checked the bedtime schedule on the phone" }).click();
     assert.equal((await readSlices())["household-marks"].marks[bedtimeKey], after.checkIns[0] + "/1");
     await page.emulateMedia({ media: "print" });
-    await whole.getByText("Downtime checked on").waitFor();
+    await whole.getByText("Bedtime schedule checked on").waitFor();
     await page.emulateMedia({ media: "screen" });
 
     // Clearing saved choices with the controls below the map clears the map on the same page, and it stays cleared.
@@ -560,11 +568,11 @@ try {
     await charging.getByLabel("Who’s doing this").selectOption({ label: "Partner" });
     await charging.getByLabel("Overnight charging place").selectOption("kitchen");
     await charging.getByLabel("Phone away on school nights").selectOption("20:30");
-    await charging.getByText("I checked Downtime on the phone").click();
+    await charging.getByText("I checked the bedtime schedule on the phone").click();
     await whole.getByRole("listitem").filter({ hasText: "Run the phone settings check" }).getByText("Mark done").click();
     assert.equal((await readSlices())["household-marks"].marks["bedtime:p2"], "2026-12-11/1@p3");
     await page.emulateMedia({ media: "print" });
-    await whole.getByText("Downtime checked on 11 December 2026").waitFor();
+    await whole.getByText("Bedtime schedule checked on 11 December 2026").waitFor();
     await whole.getByText(/We check new apps together before they go on/).waitFor();
     await whole.getByText(/look again 31 December 2026/).waitFor();
     await page.emulateMedia({ media: "screen" });

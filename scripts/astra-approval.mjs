@@ -4,33 +4,45 @@
  *     "status": "approved", "approvedBy": "Astra", "approvedOn": "2026-12-23", "astraReview": "docs/astra/<name>.json"
  * Ben still reads the lines in BEN_READS, after Astra. Those claims say approvedBy "Ben" and name astraReview too, so the
  * two decisions stay apart. Course and Academy lines also need their age-group review (age-group-review.mjs), and two of
- * Astra's jobs read them, so astraReview lists both files.
+ * Astra's jobs read them, one for safety and one for teaching, whoever approves the line. So astraReview lists both files.
  *
- * Nobody types a verdict. docs/astra/originals/ holds the text sent and Astra's answer, both unchanged. The answer lists line
- * numbers, and this check reads the verdicts from it:
+ * Nobody types a verdict. docs/astra/originals/ holds the text sent (<name>.sent.md) and Astra's answer (<name>.answer.md),
+ * both unchanged. One job sent has one answer: a second answer needs a new job. The answer lists line numbers, and this check reads the verdicts from it:
  *     PASSED: D1.1-D1.3, D1.5
  *     FAILED: D1.4
  *     NOT CHECKED: D1.6
  * Only a line under PASSED, and under neither of the others, has passed. PASSED holds numbers only, a list ends at an empty
  * line, and an empty list says "none". The text sent has "### Page D1: /guides", or several pages with "; " between them, then
- * "[D1.1] the exact words". Every original file, and every job in it with verdicts, needs a record. A Claude review never
- * counts as Astra's.
+ * "[D1.1] the exact words". J is kept for finding numbers. A claim's words must have passed on every page it lists. Every
+ * original file, and every job in it with verdicts, needs a record. A Claude review never counts as Astra's.
  *
  * docs/astra/<name>.json ties those line numbers to claims. Each entry fixes the claim's id, pages, scope and exact words in
  * order, so a pass can't be used for another plan, page or age. Any change to them needs a new check.
- *     { "checker": "Astra", "model": "GPT-6.2 Astra", "answeredAt": "2026-12-23T09:10:00Z", "job": 1,
- *       "sent": { "file": "docs/astra/originals/<name>.md", "sha256": "..." }, "answer": { "file": "...", "sha256": "..." },
- *       "delivered": { "by": "Ben", "message": "<link to the message in which Ben handed over the answer>" },
- *       "compared": { "by": "Claude reviewer B", "writer": "Claude writer A", "on": "2026-12-23" },
+ *     { "checker": "Astra", "model": "gpt-6.3-astra", "answeredAt": "2026-12-28T22:10:00Z", "job": 1, "role": "safety",
+ *       "sent": { "file": "docs/astra/originals/<name>.sent.md", "sha256": "..." }, "answer": { "file": "docs/astra/originals/<name>.answer.md", "sha256": "..." },
+ *       "delivered": { "by": "Codex run", "run": "A01", "log": { "file": "docs/astra/originals/<name>.log.json", "sha256": "..." } },
+ *       "compared": { "by": "Claude reviewer B", "writer": "Claude writer A", "at": "2026-12-28T23:00:00Z", "files": ["<sent sha256>", "<answer sha256>"],
+ *         "reconciled": { "D1.3": "The finding only says to keep this line." } },
  *       "replaces": ["docs/astra/<earlier>.json"],
- *       "claims": [{ "id": "CLM-1234", "surfaces": ["/guides/x"], "scope": "...", "lines": [{ "text": "...", "item": "D1.1" }] }] }
- * "job" is for files that hold several jobs, each with its own line numbers. "compared" names an independent reviewer who set
- * the saved answer beside the one in Ben's message, and found it whole and unchanged and its findings in step with its lists.
- * This check can't open that message, so the record means "Astra's review, copied and compared by <name>".
+ *       "claims": [{ "id": "CLM-1234", "surfaces": ["/guides/x"], "scope": "...", "lines": [{ "text": "...", "items": ["D1.1"] }],
+ *         "distinct": [{ "file": "docs/astra/<other>.json", "item": "D2.1", "why": "That line tells people to share it. This one tells them not to." }] }] }
+ * "job" is for files that hold several jobs, each with its own line numbers. "role" is for course and Academy lines.
+ * "delivered" ties the answer to the text it answers. The program that asked Astra writes the log: { "runs": [{ "run": "A01",
+ * "sent": "<sha256>", "answer": "<sha256>" }] }. If Ben passed the answer on instead: { "by": "Ben", "message": "<link to
+ * the message in which Ben handed it over>" }.
+ * "compared" names an independent reviewer who set both saved files beside the log or Ben's message, found them whole and
+ * unchanged, and found each claim's scope and pages right. This check can't open a message or judge a scope, so the record
+ * means "Astra's review, copied and compared by <name>".
+ * A line under PASSED that a finding also names counts as failed, until the reviewer says under "reconciled" why the finding
+ * isn't about that line. Even then, this answer doesn't pass it.
  *
  * A failed line blocks every approved claim with those words, whoever approved it, until a later answer that names the
  * earlier file under "replaces" passes them. Ben can also overrule it, for a claim Ben approves: "benOverrules": ["docs/astra/<name>.json"].
- * If Ben approved the claim before that answer, "overruledOn" gives the day Ben overruled it, and approvedOn stays as it was.
+ * That covers only a failure on this claim's exact words and page. If Ben approved the claim before that answer, "overruledOn"
+ * gives the day Ben overruled it, and approvedOn stays as it was. A decision on the same day as the answer or the comparison
+ * needs its time as well: "approvedAt" or "overruledAt". A failure that only looks like this claim's words, because one holds
+ * part of the other, blocks it too, until a pass for this claim says under "distinct" why they aren't the same.
+ * Ben's approvals from before this rule are in docs/astra-before.json, with a fingerprint of their words.
  * Nothing in docs/astra/ may be edited or removed once merged: node scripts/astra-approval.mjs --base HEAD^1
  */
 import { execFileSync } from "node:child_process";
@@ -39,21 +51,28 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { realDay } from "./age-group-review.mjs";
-import { claimText } from "./approved-wording.mjs";
+import { claimText, fingerprint } from "./approved-wording.mjs";
 
 const DIR = "docs/astra";
 const FILE = /^docs\/astra\/[\w-][\w.-]*\.json$/;
-const ORIGINAL = /^docs\/astra\/originals\/[\w-][\w.-]*\.md$/;
+const ORIGINAL = {
+  sent: /^docs\/astra\/originals\/[\w-][\w.-]*\.sent\.md$/,
+  answer: /^docs\/astra\/originals\/[\w-][\w.-]*\.answer\.md$/,
+  log: /^docs\/astra\/originals\/[\w-][\w.-]*\.log\.json$/,
+};
 const RULE_DAY = "2026-12-22";
-/** From this day, a line Ben reads needs Astra's pass first. Earlier approvals stand as they are. */
+/** From this day, a line Ben reads needs Astra's pass first. Earlier approvals stand if docs/astra-before.json lists them. */
 const ASTRA_FIRST = "2026-12-23";
+const HERE = dirname(fileURLToPath(import.meta.url));
+let earlier;
+const approvedBefore = () => (earlier ??= JSON.parse(readFileSync(join(HERE, "../docs/astra-before.json"), "utf8")));
 
 /** To change what Ben reads, change this list. It errs towards Ben. It can't judge meaning, so people must too. */
 export const BEN_READS = [
-  { why: "emergency wording", words: /\b(?:999|112|101|111|159|116 ?123|0800|0808|nine nine nine|emergenc\w*|ambulance|police|childline|samaritans|shout|nspcc|ceop|stop it now|report remove|report fraud|report harmful content|helplines?|crisis|in danger|immediate (?:danger|harm)|happening now|first hour|not breathing|difficulty breathing|(?:struggling|trouble) (?:to )?breath\w*|unconscious|poison\w*|a ?& ?e|(?:go|get|take \w+) (?:straight |back )?to (?:the |a )?hospital|silent solution|(?:5|five) twice|(?:press|dial|tap)\b[^.\n]{0,20}\b55|missing (?:child(?:ren)?|person|teen\w*)|(?:child|son|daughter|teen\w*)\b[^.\n]{0,20}\bmissing|report\w*\b[^.\n]{0,40}\bmissing)\b/i },
+  { why: "emergency wording", words: /\b(?:999|112|101|111|159|116 ?123|080[08][\d ]*|nine nine nine|emergenc\w*|ambulance|police|childline|samaritans|shout|nspcc|ceop|stop it now|report remove|report fraud|report harmful content|helplines?|crisis|in danger|immediate (?:danger|harm)|happening now|first hour|not breathing|difficulty breathing|(?:struggling|trouble) (?:to )?breath\w*|unconscious|poison\w*|a ?& ?e|(?:go|get|take \w+) (?:straight |back )?to (?:the |a )?hospital|silent solution|(?:5|five) twice|(?:press|dial|tap)\b[^.\n]{0,20}\b55|missing (?:child(?:ren)?|person|teen\w*)|(?:child|son|daughter|teen\w*)\b[^.\n]{0,20}\bmissing|report\w*\b[^.\n]{0,40}\bmissing)\b/i },
   { why: "child-safety wording", words: /\b(?:abus\w*|groom\w*|sextort\w*|blackmail\w*|nudes?|naked|sexual\w*|sext\w*|intimate|porn\w*|nudif\w*|suicid\w*|self\W*harm\w*|hurt(?:ing)? (?:yourself|themselves|himself|herself)|harm (?:young people|children|a child|your child)|end (?:your|their|my) life|undress\w*|indecent\w*|(?:not|isn.?t) (?:your|their|the child.?s) fault|(?:not|won.?t be) in trouble|done nothing wrong|meet(?:ing)? (?:them|up)|(?:private|sexy|fake) (?:pictures?|photos?|videos?|images?)|more (?:pictures?|photos?|images?)|adult you trust|trusted adult|overdos\w*|kill\w*|violen\w*|threat\w*|exploit\w*|radicali\w*|safeguard\w*|(?:cyber)?bull(?:y|ies|ied|ying)|predator\w*|traffick\w*|weapons?|eating disorder\w*|strangers?|(?:partner|ex)\b[^.\n]{0,30}\blive with|(?:afraid|scared|frightened) of (?:them|him|her|someone|a person|your|their)|unsafe|harass\w*|coerc\w*|private from|secret (?:chats?|friend\w*|messages?|conversations?)|(?:keep|kept|keeping)\b[^.\n]{0,60}\b(?:secret|between (?:us|you)))\b/i,
-    // Guides and scripts on these subjects, whatever words a line uses.
-    places: /(?:^|\/)(?:ai-)?(?:nudify|deepfake|sextortion|sexting|grooming|self-harm|cyberbullying|disclosure|pornography|radicalisation|doxxing)[\w-]*(?:\.\w+|\/|$|[?#])/i },
+    // Guides and scripts on these subjects, whatever words a line uses. A test holds every guide on a safety topic to this list.
+    places: /(?:^|\/)[\w-]*(?:nudif|deepfake|sextort|sexting|groom|self-harm|suicid|bullying|disclosure|pornograph|radicali|doxx|livestream|abuse)[\w-]*(?:\.\w+|\/|$|[?#])/i },
   { why: "wording about Ben", words: /\b(?:ben|founder|director)\b/i, places: /(?:^|\/)(?:about|trust\/people)\b/i },
   { why: "a final legal, emergency or privacy page", places: /(?:^|\/)(?:privacy|terms|emergency|first-hour|offline)(?![\w-])|offline emergency page|^lib\/signpost\.ts$/i },
   // Ben held the first five by name. CLM-2023 answers a request for a child's picture in words too ordinary to match. The
@@ -61,11 +80,17 @@ export const BEN_READS = [
   { why: "a line held for Ben by name", ids: new Set(["CLM-853", "CLM-854", "CLM-863", "CLM-864", "CLM-869", "CLM-2023", "CLM-399-001", "CLM-399-002"]) },
 ];
 
+/** Raised and lowered text, marked so that "2<sup>3</sup>" and "2\u00b3" match each other but never "23". */
+const RAISED = "\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079";
+const LOWERED = "\u2080\u2081\u2082\u2083\u2084\u2085\u2086\u2087\u2088\u2089";
+const digits = (from, mark) => (run) => `${mark}${[...run].map((one) => from.indexOf(one)).join("")}${mark}`;
+const marked = (text) => text.replace(/<sup\b[^>]*>(.*?)<\/sup>/gis, "^$1^").replace(/<sub\b[^>]*>(.*?)<\/sub>/gis, "~$1~")
+  .replace(new RegExp(`[${RAISED}]+`, "g"), digits(RAISED, "^")).replace(new RegExp(`[${LOWERED}]+`, "g"), digits(LOWERED, "~"));
 /** Without invisible characters and odd spaces, which would hide a word or make identical lines look different. */
 const clean = (text) => String(text ?? "").normalize("NFKC").replace(/[\u00ad\u200b-\u200f\u2060\ufeff]/g, "").replace(/\s+/g, " ").trim();
 const ENTITIES = { quot: "\"", apos: "'", lsquo: "\u2018", rsquo: "\u2019", ldquo: "\u201c", rdquo: "\u201d", ndash: "\u2013", mdash: "\u2014", hellip: "\u2026", pound: "\u00a3", nbsp: " ", ensp: " ", emsp: " ", thinsp: " ", zwnj: "", zwj: "", shy: "", lt: "<", gt: ">", amp: "&" };
 /** As a page shows it: no tags, the number in a <Tel n="999" /> link, and "9&#57;9" reads as 999. */
-const rendered = (text) => String(text ?? "").replace(/<Tel n="([\d ]+)" ?\/>/g, "$1").replace(/<\/?(?:br|div|h\d|li|ol|p|ul)\b[^>]*>/gi, " ").replace(/<\/?(?:a|b|em|i|span|strong|sub|sup|u)\b[^>]*>/gi, "")
+const rendered = (text) => marked(String(text ?? "")).replace(/<Tel n="([\d ]+)" ?\/>/g, "$1").replace(/<\/?(?:br|div|h\d|li|ol|p|ul)\b[^>]*>/gi, " ").replace(/<\/?(?:a|b|em|i|span|strong|u)\b[^>]*>/gi, "")
   .replace(/&(?:#(\d+)|#x([\da-f]+)|([a-z]+));/gi, (all, n, hex, name) => name ? ENTITIES[name] ?? all : String.fromCodePoint(n ? +n : parseInt(hex, 16)));
 const shown = (text) => clean(rendered(text));
 const letters = (text) => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
@@ -86,18 +111,24 @@ function within(line, text, same = (value) => value) {
   const [all, part] = [sentences(line).map(same), sentences(text).map(same)];
   return same(line) === same(text) || all.some((_, i) => part.every((one, j) => one && one === all[i + j]));
 }
-/** The parts of a line between values put in when the page is shown ("…"), as letters only. Short parts match too much. */
-const parts = (text) => text.split(/\u2026|\.{3}/).map(letters).filter((part) => part.length >= 12);
-/** For failures only: whether one holds any part of the other. Blocking too much is safe, but a failure that misses its claim isn't. */
-const overlaps = (one, line) => parts(one).some((part) => letters(line).includes(part)) || parts(line).some((part) => letters(one).includes(part));
+const GAP = /\u2026|\.{3}/;
+/** Whether a line with values left out, such as "Pay £… now.", or one sentence of it, could be the other line or a sentence of that. */
+const filled = (gapped, line) => [gapped, ...sentences(gapped)].some((text) => {
+  const bits = text.split(GAP).map(letters);
+  if (bits.length < 2 || bits.join("").length < 4) return false;
+  const pattern = new RegExp(`^${bits.join(".*")}$`, "u");
+  return [line, ...sentences(line)].some((one) => pattern.test(letters(one)));
+});
+/** For failures only: whether one holds a long part of the other. That can also be a line that says the opposite. */
+const overlaps = (one, line) => [[one, line], [line, one]].some(([a, b]) => a.split(GAP).map(letters).some((part) => part.length >= 12 && letters(b).includes(part)));
 /** With only line breaks and spacing evened out. For a pass, nothing else may differ between what was sent and what a page shows. */
-const spaced = (text) => String(text).replace(/\s+/g, " ").trim();
+const spaced = (text) => marked(String(text)).replace(/\s+/g, " ").trim();
 const sameList = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 const ID = "[A-Z]+\\d+(?:\\.\\d+)?[a-z]?";
 /** E1 to E3, D1.1-D1.3 or D1.1-3 as single line numbers, or null when it isn't one line or a run of them. */
 function run(text) {
-  const [, prefix, from, letter, endPrefix, to] = /^([A-Z]+(?:\d+\.)?)(\d+)([a-z]?)(?:\s*(?:-|\u2013|to)\s*([A-Z]+(?:\d+\.)?)?(\d+))?$/.exec(text) ?? [];
+  const [, prefix, from, letter, endPrefix, to] = /^([A-Z]+(?:\d+\.)?)(\d+)([a-z]?)(?:\s*(?:[-\u2010-\u2015]|to)\s*([A-Z]+(?:\d+\.)?)?(\d+))?$/.exec(text) ?? [];
   if (!prefix || (endPrefix && endPrefix !== prefix) || (to && (letter || +to < +from || to - from > 5000))) return null;
   return to ? Array.from({ length: to - from + 1 }, (_, i) => `${prefix}${+from + i}`) : [`${prefix}${from}${letter}`];
 }
@@ -111,13 +142,13 @@ const AFTER_FAULTS = /^(?:FINDINGS|ANSWERS|LINE RECORD|MISSING|LATER|DISAGREEMEN
 /**
  * Line numbers under each verdict in one job of Astra's answer, or null when it has no lists. A list ends at an empty line.
  * PASSED may hold only numbers. The other two may add remarks in brackets, and a line number in a remark counts too. What can't be read for certain is
- * a problem, because a failure lost here would look like a pass. A line named under FINDINGS or MISSING hasn't passed,
- * whatever the PASSED list says. ANSWERS and LATER aren't read: whoever compares the answer must check that they agree with the lists.
+ * a problem, because a failure lost here would look like a pass. A line named under FINDINGS has failed and one under MISSING
+ * wasn't checked, whatever the PASSED list says. ANSWERS and LATER aren't read: whoever compares the answer must check that they agree with the lists.
  */
 function verdicts(answer) {
   const lists = {};
   const found = { passed: new Set(), failed: new Set(), "not checked": new Set(), unclear: [], remarked: [] };
-  const anyRun = () => new RegExp(`\\b${ID}(?:\\s*(?:-|\u2013|to)\\s*(?:${ID}|\\d+))?(?![\\w-])`, "g");
+  const anyRun = () => new RegExp(`\\b${ID}(?:\\s*(?:[-\u2010-\u2015]|to)\\s*(?:${ID}|\\d+))?(?![\\w-])`, "g");
   const anyId = () => new RegExp(ID, "g"); // A run over two pages or written backwards, such as D1.5-D1.1, stays a pair until read() has the lines sent.
   let label = null;
   let ended = false;
@@ -138,7 +169,7 @@ function verdicts(answer) {
     else if (label && !ended && !/^\s*#/.test(raw)) lists[label] += ` ${line.replace(/^\d+[.)]\s+/, "")}`;
     else if ((label || /^(?:PASSED|FAILED|NOT CHECKED)\b/.test(line)) && anyRun().test(line)) found.unclear.push(line);
     if (!label && !NO_FAULT.test(part)) {
-      for (const one of line.replace(/\bJ\d+[-\u2010-\u2015]\d+\b/g, " ").match(anyRun()) ?? []) for (const item of run(one) ?? [one.match(anyId())]) found.remarked.push(["not checked", item]);
+      for (const one of line.replace(/\bJ\d+[-\u2010-\u2015]\d+\b/g, " ").match(anyRun()) ?? []) for (const item of run(one) ?? [one.match(anyId())]) found.remarked.push([/^MISSING$/i.test(part) ? "not checked" : "named in a finding", item]);
     }
   }
   if (!Object.keys(lists).length) return null;
@@ -154,7 +185,7 @@ function verdicts(answer) {
     // A remark can name another line, or something like PS5, so it only counts if a line with that number was sent.
     if (name !== "passed") for (const one of list.match(anyRun()) ?? []) for (const item of run(one) ?? [one.match(anyId())]) found.remarked.push([name, item]);
     for (const one of runs) {
-      const items = run(one.trim());
+      const items = name === "passed" && /[\u2014\u2015]/.test(one) ? null : run(one.trim()); // A long dash can start a remark.
       if (items) for (const item of items) found[name].add(item);
       else found.unclear.push(one);
     }
@@ -170,23 +201,28 @@ function jobsIn(text) {
   return [{ job: undefined, text: lines.slice(0, starts[0]).join("\n") }, ...starts.map((from, i) => ({ job: Number(/\d+/.exec(lines[from])[0]), text: lines.slice(from, starts[i + 1]).join("\n") }))];
 }
 
+/** A time such as "2026-12-23T09:10:00Z", or NaN. */
+const moment = (time) => /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?Z$/.test(time ?? "") && realDay(time.slice(0, 10)) ? Date.parse(time) : NaN;
+/** Whether a decision, with its day and perhaps its time, came at or after a time. On the same day, only a time can say. */
+const decidedAfter = (day, time, from) => day > String(from).slice(0, 10) || (String(time).slice(0, 10) === day && moment(time) >= moment(from));
+
 /** One record, with what Astra's answer says about each line that was sent. */
 function read(root, path) {
   const problems = [];
   let record;
   try { record = JSON.parse(readFileSync(join(root, path), "utf8")); } catch { return { problems: [`${path} is not JSON`], items: new Map(), at: NaN }; }
   const need = (ok, problem) => { if (!ok) problems.push(`${path} ${problem}`); };
-  need(record.checker === "Astra" && /\bAstra\b/.test(record.model ?? ""), 'must have checker "Astra" and name the Astra model that answered');
-  const at = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?Z$/.test(record.answeredAt ?? "") && realDay(record.answeredAt.slice(0, 10)) ? Date.parse(record.answeredAt) : NaN;
+  need(record.checker === "Astra" && /\bastra\b/i.test(record.model ?? ""), 'must have checker "Astra" and name the Astra model that answered');
+  const at = moment(record.answeredAt);
   need(!Number.isNaN(at), 'needs answeredAt, such as "2026-12-23T09:10:00Z"');
-  need(record.delivered?.by === "Ben" && /^https:\/\/claude\.ai\/\S+$/.test(record.delivered?.message ?? ""), "must link the message in which Ben handed over the answer");
-  const { by, writer, on } = record.compared ?? {};
+  const { by, writer, at: comparedAt, files, reconciled = {} } = record.compared ?? {};
   const name = (value) => String(value ?? "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
   need(name(by).length > 2 && name(writer).length > 2 && name(by) !== name(writer), "must name who compared the saved answer with Ben's message, and that can't be its writer");
-  need(realDay(on) && on >= String(record.answeredAt).slice(0, 10), "must give the day it was compared, on or after the answer");
+  need(moment(comparedAt) >= at, 'needs the time it was compared, such as "2026-12-23T10:00:00Z", at or after the answer');
+  need(sameList(files, [record.sent?.sha256, record.answer?.sha256]), "must give the fingerprints of the two files that were compared, sent then answer");
   const original = (label) => {
     const { file, sha256 } = record[label] ?? {};
-    if (!ORIGINAL.test(file ?? "") || !existsSync(join(root, file))) { need(false, `must name the original "${label}" file in ${DIR}/originals/`); return ""; }
+    if (!ORIGINAL[label].test(file ?? "") || !existsSync(join(root, file))) { need(false, `must name the original "${label}" file in ${DIR}/originals/, ending .${label}.md`); return ""; }
     const bytes = readFileSync(join(root, file));
     need(createHash("sha256").update(bytes).digest("hex") === sha256, `gives a different fingerprint from ${file}`);
     const parts = jobsIn(bytes.toString("utf8")).filter(({ job }) => job === record.job);
@@ -194,6 +230,16 @@ function read(root, path) {
     return parts.length === 1 ? parts[0].text : "";
   };
   const [sent, answer] = [original("sent"), verdicts(original("answer")) ?? { passed: new Set(), failed: new Set(), "not checked": new Set(), unclear: ["it has no lists"], remarked: [] }];
+  const { by: handed, message, run: runName, log } = record.delivered ?? {};
+  if (handed === "Codex run") {
+    let runs = [];
+    if (ORIGINAL.log.test(log?.file ?? "") && existsSync(join(root, log.file))) {
+      const bytes = readFileSync(join(root, log.file));
+      if (createHash("sha256").update(bytes).digest("hex") === log.sha256) try { runs = JSON.parse(bytes.toString("utf8")).runs; } catch { /* Said below. */ }
+    }
+    const rows = Array.isArray(runs) ? runs.filter((one) => one?.run === runName || one?.sent === record.sent?.sha256 || one?.answer === record.answer?.sha256) : [];
+    need(rows.length === 1 && rows[0].run === runName && rows[0].sent === record.sent?.sha256 && rows[0].answer === record.answer?.sha256, "must name the run log that ties this answer to the text sent, in one entry");
+  } else need(handed === "Ben" && /^https:\/\/claude\.ai\/\S+$/.test(message ?? ""), "must link the message in which Ben handed over the answer, or name the run that asked Astra");
   for (const part of answer.unclear) need(false, `has an answer that can't be read: "${part}"`);
   const order = [...sent.matchAll(new RegExp(`^\\[(${ID})\\] `, "gm"))].map(([, item]) => item);
   answer.remarked = answer.remarked.flatMap(([verdict, one]) => {
@@ -201,6 +247,8 @@ function read(root, path) {
     const at = one.map((item) => order.indexOf(item)).filter((i) => i >= 0);
     return order.slice(Math.min(...at), Math.max(...at) + 1).map((item) => [verdict, item]);
   });
+  need(!order.some((item) => /^J\d/.test(item)), "was sent with lines numbered J, which is kept for finding numbers");
+  for (const [item, why] of Object.entries(reconciled)) need(order.includes(item) && String(why).trim().length >= 10, `reconciles ${item}, which must be a line sent, with a reason`);
   const items = new Map();
   let pages = [];
   for (const line of sent.split(/\r?\n/)) {
@@ -209,13 +257,16 @@ function read(root, path) {
     if (!item) continue;
     const text = words.replace(/ ?<(?:[/#]|https?:|tel:|sms:|mailto:)[^>]*>/g, ""); // Link addresses noted beside the words.
     need(!items.has(item), `sent two lines numbered ${item}`);
-    for (const [verdict, other] of answer.remarked) if (other === item) answer[verdict].add(item);
+    for (const [verdict, other] of answer.remarked) if (other === item) {
+      const clash = verdict === "named in a finding" && answer.passed.has(item) && !Object.hasOwn(reconciled, item);
+      answer[clash ? "failed" : verdict === "named in a finding" ? "not checked" : verdict].add(item);
+    }
     const failed = answer.failed.has(item);
     items.set(item, { text: spaced(text), pages, failed, passed: answer.passed.has(item) && !failed && !answer["not checked"].has(item) });
   }
   for (const item of [...answer.passed, ...answer.failed, ...answer["not checked"]]) need(items.has(item), `has a verdict on ${item}, which wasn't sent`);
   need(Array.isArray(record.claims) && (record.replaces === undefined || Array.isArray(record.replaces)), "needs a list of claims, and replaces must be a list");
-  return { record, items, at, problems };
+  return { record, items, at, comparedAt, problems };
 }
 
 /** Answers and texts that no record covers, whole or for one job, because a failure in them would go unread. */
@@ -224,12 +275,28 @@ function uncovered(root, all) {
   const done = [...all.values()].map(({ record }) => record).filter(Boolean);
   return (existsSync(dir) ? readdirSync(dir) : []).flatMap((name) => {
     const file = `${DIR}/originals/${name}`;
-    const using = done.filter((record) => record.sent?.file === file || record.answer?.file === file);
+    const kind = Object.keys(ORIGINAL).find((one) => ORIGINAL[one].test(file));
+    if (!kind) return [`${file} must end .sent.md, .answer.md or .log.json`];
+    const using = done.filter((record) => (kind === "log" ? record.delivered?.log : record[kind])?.file === file);
     if (!using.length) return [`${file} is not named by any record`];
-    if (!using.some((record) => record.answer?.file === file)) return [];
+    if (kind !== "answer") return [];
     return jobsIn(readFileSync(join(root, file), "utf8")).filter(({ job, text }) => verdicts(text) && !using.some((record) => record.job === job))
       .map(({ job }) => `${file} has verdicts ${job === undefined ? "outside its jobs" : `in Job ${job}`} that no record covers`);
   });
+}
+
+/** One job sent has one answer, and one answer belongs to one job sent. Otherwise a failing answer could be left behind. */
+function mismatched(all) {
+  const problems = [];
+  const pairs = [new Map(), new Map()];
+  for (const [path, { record }] of all) {
+    const [sent, answer] = [record?.sent, record?.answer].map((one) => `${one?.sha256} ${record?.job ?? ""}`);
+    for (const [i, [from, to]] of [[sent, answer], [answer, sent]].entries()) {
+      if (pairs[i].has(from) && pairs[i].get(from) !== to) problems.push(`${path} pairs ${i ? "an answer with a second text sent" : "a job sent with a second answer"}`);
+      pairs[i].set(from, to);
+    }
+  }
+  return problems;
 }
 
 /** Every record, named or not, so a failure can't be left out. `files` caches them. */
@@ -237,7 +304,7 @@ function records(root, files) {
   if (files.has(DIR)) return files.get(DIR);
   const all = new Map((existsSync(join(root, DIR)) ? readdirSync(join(root, DIR)) : []).filter((name) => name !== "originals")
     .map((name) => [`${DIR}/${name}`, read(root, `${DIR}/${name}`)]));
-  files.set(DIR, { all, problems: [...[...all.values()].flatMap((one) => one.problems), ...uncovered(root, all)] });
+  files.set(DIR, { all, problems: [...[...all.values()].flatMap((one) => one.problems), ...uncovered(root, all), ...mismatched(all)] });
   return files.get(DIR);
 }
 
@@ -262,20 +329,22 @@ function passProblems(claim, all, name) {
   const out = [];
   if (!sameList(surfaces, claim.surfaces) || scope !== claim.scope) out.push(`${file} checked it for other pages or another scope`);
   if (!sameList(lines.map((line) => line.text), claimText(claim))) out.push(`${file} checked other words, or the same words in another order`);
-  const pages = new Set([...items.values()].flatMap((line) => line.pages));
-  for (const surface of claim.surfaces) if (![...pages].some((page) => onPage(surface, page))) out.push(`${file}: ${surface} is not one of the pages sent`);
-  for (const { text, item } of lines) {
-    const line = items.get(item);
-    if (!line || !within(line.text, spaced(rendered(text)))) out.push(`${file}: line ${item} of the text sent is not "${text}"`);
-    else if (!line.passed) out.push(`${file}: Astra did not pass ${item}: "${text}"`);
-    else if (!claim.surfaces.some((surface) => line.pages.some((page) => onPage(surface, page)))) out.push(`${file}: line ${item} was checked on ${line.pages.join("; ")}, which isn't one of this claim's pages`);
+  for (const { text, items: numbers } of lines) {
+    const passed = [];
+    for (const item of Array.isArray(numbers) && numbers.length ? numbers : [undefined]) {
+      const line = items.get(item);
+      if (!line || !within(line.text, spaced(rendered(text)))) out.push(`${file}: line ${item} of the text sent is not "${text}"`);
+      else if (!line.passed) out.push(`${file}: Astra did not pass ${item}: "${text}"`);
+      else passed.push(line);
+    }
+    for (const surface of claim.surfaces) if (!passed.some((line) => line.pages.some((page) => onPage(surface, page)))) out.push(`${file}: "${text}" has no pass on ${surface}`);
   }
-  if (record.compared.on > claim.approvedOn) out.push(`the approval must not come before ${file} was compared`);
+  if (!decidedAfter(claim.approvedOn, claim.approvedAt, record.compared.at)) out.push(`the approval must not come before ${file} was compared. If both were on one day, give approvedAt`);
   return out;
 }
 
 /** Problems with an approved claim, whoever approved it. */
-export function astraProblems(claim, { root, today, files: cache = new Map() }) {
+export function astraProblems(claim, { root, today, files: cache = new Map(), before = approvedBefore() }) {
   const { all, problems: broken } = records(root, cache);
   const problems = [...broken];
   const reason = benReads(claim);
@@ -283,36 +352,58 @@ export function astraProblems(claim, { root, today, files: cache = new Map() }) 
   if (byAstra && reason) problems.push(`Ben must read this one: ${reason}`);
   if (byAstra && (!realDay(claim.approvedOn) || claim.approvedOn > today || claim.approvedOn < RULE_DAY)) problems.push(`approvedOn must be a real day from ${RULE_DAY} to today`);
 
+  if (claim.approvedAt !== undefined && (Number.isNaN(moment(claim.approvedAt)) || !claim.approvedAt.startsWith(claim.approvedOn))) problems.push("approvedAt must be a time on the day in approvedOn");
+
   const texts = claimText(claim).map(shown);
-  const same = (one, line) => within(shown(line), one, letters) || within(one, shown(line), letters);
-  const failedBy = (one, line) => same(one, line) || overlaps(one, shown(line));
+  const exact = claimText(claim).map((text) => spaced(rendered(text)));
+  const mine = (line) => line.pages.some((page) => claim.surfaces?.some((surface) => onPage(surface, page)));
+  /** Whether a failed line is this claim's words: "same", or "part" when one only holds part of the other. */
+  const failure = (line) => {
+    const other = shown(line.text);
+    if (texts.some((one) => within(other, one, letters) || within(one, other, letters) || filled(one, other) || filled(other, one))) return "same";
+    return texts.some((one) => overlaps(one, other)) ? "part" : null;
+  };
   const overrules = Array.isArray(claim.benOverrules) ? claim.benOverrules : [];
-  const overruledOn = claim.overruledOn ?? claim.approvedOn;
+  const [overruledOn, overruledAt] = claim.overruledOn === undefined ? [claim.approvedOn, claim.approvedAt] : [claim.overruledOn, claim.overruledAt];
   if (claim.overruledOn !== undefined && (!overrules.length || !realDay(claim.overruledOn) || claim.overruledOn > today || claim.overruledOn < claim.approvedOn)) problems.push("overruledOn must be a real day from approvedOn to today, beside benOverrules");
-  if (claim.benOverrules !== undefined && (byAstra || !overrules.length || !overrules.every((file) => all.has(file) && overruledOn >= String(all.get(file).record?.answeredAt).slice(0, 10)))) {
-    problems.push(`only a claim Ben approved can list benOverrules, and each must be an earlier file in ${DIR}/`);
+  if (claim.overruledAt !== undefined && (claim.overruledOn === undefined || Number.isNaN(moment(claim.overruledAt)) || !claim.overruledAt.startsWith(claim.overruledOn))) problems.push("overruledAt must be a time on the day in overruledOn");
+  if (claim.benOverrules !== undefined && (byAstra || !overrules.length || !overrules.every((file) => all.has(file) && decidedAfter(overruledOn, overruledAt, all.get(file).record?.answeredAt)))) {
+    problems.push(`only a claim Ben approved can list benOverrules, and each must be an earlier file in ${DIR}/. If both were on one day, give the time of Ben's decision`);
   }
   // Ben can overrule a failure on a line that Astra never passed, but Astra must have given a verdict on all of it.
-  const judged = overrules.flatMap((file) => [...(all.get(file)?.items.values() ?? [])]).filter((line) => (line.passed || line.failed) && claim.surfaces?.some((surface) => line.pages.some((page) => onPage(surface, page))));
-  const overruled = judged.some((line) => line.failed && texts.some((one) => failedBy(one, line.text))) && texts.every((one) => judged.some((line) => within(shown(line.text), one, letters)));
+  const judged = overrules.flatMap((file) => [...(all.get(file)?.items.values() ?? [])]).filter((line) => (line.passed || line.failed) && mine(line));
+  const readByBen = (line) => mine(line) && exact.some((one) => within(line.text, one) || within(one, line.text) || (one.length >= 12 && ` ${line.text} `.includes(` ${one} `)));
+  const overruled = judged.some((line) => line.failed && readByBen(line)) && exact.every((one) => judged.some((line) => within(line.text, one)));
 
-  const needed = byAstra || claim.astraReview !== undefined || (reason && claim.approvedOn >= ASTRA_FIRST && !overruled);
-  const files = !needed ? [] : Array.isArray(claim.astraReview) ? claim.astraReview : [claim.astraReview];
+  const old = !byAstra && claim.approvedOn < ASTRA_FIRST && Object.hasOwn(before, claim.id) && before[claim.id] === fingerprint(claim);
+  // Two jobs read each course and Academy line, one for safety and one for teaching. Both must pass it, whoever approves it.
+  const both = Boolean(claim.audienceReviews);
+  const needed = byAstra || claim.astraReview !== undefined || (!old && (both || (reason && !overruled)));
+  const named = Array.isArray(claim.astraReview) ? claim.astraReview : [claim.astraReview];
+  const files = !needed ? [] : named.length ? named : [undefined];
   const pass = files.flatMap((file) => passProblems(claim, all, file));
   const own = pass.length ? [] : files.map((file) => all.get(file));
-  // Two jobs read each course and Academy line, one for safety and one for teaching. Both must pass it.
-  if (needed && claim.audienceReviews && !pass.length && new Set(own.map(({ record }) => `${record.answer.sha256} ${record.job}`)).size < 2) pass.push("a course or Academy line needs a pass from two of Astra's jobs, so astraReview must list a file for each");
+  if (needed && both && !pass.length && !(["safety", "teaching"].every((role) => own.some(({ record }) => record.role === role)) && new Set(own.map(({ record }) => record.answer.sha256 + record.job)).size > 1)) {
+    pass.push('a course or Academy line needs a pass from two of Astra\'s jobs, with "role" "safety" and "teaching", so astraReview must list a file for each');
+  }
   problems.push(...pass);
 
+  const distinct = own.flatMap(({ record }) => record.claims.find((one) => one.id === claim.id).distinct ?? []);
+  for (const { file, item, why } of distinct) if (!all.get(file)?.items.get(item)?.failed || String(why ?? "").trim().length < 20) problems.push(`distinct must name a line Astra failed, and say why it isn't this one: ${file} ${item}`);
   for (const [file, { items, at }] of all) {
-    if (overrules.includes(file) || own.some((one) => one.record.replaces?.includes(file) && one.at > at)) continue;
-    for (const [item, { text, failed }] of items) if (failed && texts.some((one) => failedBy(one, text))) problems.push(`Astra failed ${item} in ${file}: "${text}"`);
+    if (own.some((one) => one.record.replaces?.includes(file) && one.at > at)) continue;
+    for (const [item, line] of items) {
+      const how = line.failed && failure(line);
+      if (!how || (overrules.includes(file) && readByBen(line))) continue;
+      if (how === "part" && distinct.some((one) => one.file === file && one.item === item)) continue;
+      problems.push(`Astra failed ${item} in ${file}: "${line.text}"${how === "part" ? ". Only part of it matches, so say under \"distinct\" if it isn't this line" : ""}`);
+    }
   }
   return [...new Set(problems)];
 }
 
-/** Files in docs/astra/ that this branch changed or removed. New ones are fine. */
-export const changedHistory = (root, base) => execFileSync("git", ["diff", "--no-renames", "--diff-filter=a", "--name-only", base, "HEAD", "--", DIR], { cwd: root, encoding: "utf8" }).split("\n").filter(Boolean);
+/** Files in docs/astra/ that this branch changed or removed, and the list of earlier approvals. New files are fine. */
+export const changedHistory = (root, base) => execFileSync("git", ["diff", "--no-renames", "--diff-filter=a", "--name-only", base, "HEAD", "--", DIR, "docs/astra-before.json"], { cwd: root, encoding: "utf8" }).split("\n").filter(Boolean);
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const base = process.argv[process.argv.indexOf("--base") + 1];

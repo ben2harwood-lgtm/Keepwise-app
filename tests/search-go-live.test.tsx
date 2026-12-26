@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import robots from "../app/robots";
 import sitemap, { searchMetadata, sitemapPaths } from "../app/sitemap";
+import { SHARE_METADATA } from "../lib/search";
 import { generateMetadata as guideMetadata } from "../app/guides/[slug]/page";
 import { generateMetadata as appMetadata } from "../app/apps/[slug]/page";
 import { GuidePage } from "../components/guides/GuidePage";
@@ -80,6 +81,7 @@ it.each(["r0", "r1"])("publishes only exact, free, served paths in %s", (release
     expect(isFreeSitePath(path) && isLaunchPath(path), path).toBe(true);
     expect(searchMetadata(path)).toEqual({
       alternates: { canonical: origin + path }, robots: { index: true, follow: true },
+      openGraph: { ...SHARE_METADATA.openGraph, url: origin + path },
     });
   }
   for (const path of ["/account", "/library", "/library/first-phone", "/checkout/system", "/plan",

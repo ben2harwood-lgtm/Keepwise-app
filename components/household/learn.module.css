@@ -28,6 +28,9 @@
 
 .due, .lesson { display: grid; align-content: start; gap: var(--kw-space-3); padding: clamp(var(--kw-space-4), 3vw, var(--kw-space-6)); min-width: 0; }
 .lesson { background: var(--kw-sage-100); }
+/* The pale lesson card stays pale in dark mode, so its text and link keep fixed dark inks (5.3:1 or more). */
+.lesson, .lesson h2, .lesson a { color: var(--kw-ink-900); }
+.lesson .eyebrow, .lesson .muted { color: var(--kw-ink-500); }
 
 .list { list-style: none; margin: 0; padding: 0; display: grid; }
 .list li {

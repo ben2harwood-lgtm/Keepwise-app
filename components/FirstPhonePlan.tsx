@@ -20,6 +20,7 @@ import {
 } from "../lib/first-phone/choices";
 import type { NotSaid, Pairing } from "../lib/first-phone/facts";
 import { todayLocal } from "../lib/first-phone/progress";
+import { OfflineNote } from "./OfflineNote";
 
 /**
  * The free first-phone plan (KW-A2). It is put together in the browser from the answers kept on this
@@ -118,6 +119,7 @@ export function FirstPhonePlanView({
   const otherPages = plan.sources.reduce((n, group) => n + group.urls.length - 1, 0);
   return (
     <div className="fp-plan" data-plan>
+      <OfflineNote />
       <p className="fp-summary">
         {plan.summary} <Link href="/start">Change my answers</Link>
       </p>
@@ -138,7 +140,7 @@ export function FirstPhonePlanView({
             <li className="fp-step" key={step.id}>
               <h3>{step.title}</h3>
               <p>{step.whatItIsFor}</p>
-              <p>{step.checkQuestion ?? `There is no check for this step in the ${maker} guidance we used.`}</p>
+              {!step.checkHidden && <p>{step.checkQuestion ?? `There is no check for this step in the ${maker} guidance we used.`}</p>}
               <p className="fp-time">About {step.minutes} minutes</p>
             </li>
           ))}
@@ -226,7 +228,7 @@ export function FirstPhonePlanView({
                   {group.urls.slice(1).map((url, i) => (
                     <span key={url}>
                       {i > 0 && ", "}
-                      <a href={url} rel="noopener noreferrer">{host(url)} ({i + 2})</a>
+                      <a href={url} rel="noopener noreferrer" aria-label={`${host(url)} (${i + 2}), ${group.label}`}>{host(url)} ({i + 2})</a>
                     </span>
                   ))}
                 </li>

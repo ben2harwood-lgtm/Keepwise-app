@@ -63,7 +63,7 @@ const ACCOUNT_STEPS: Record<Exclude<AccountId, "none" | "unsure">, string[]> = {
   apple: [
     "On the iPhone or iPad, open Settings, tap the name at the top, then Sign-In & Security.",
     "Check the trusted phone numbers listed. Each should be one that is still in use.",
-    "If someone else would help them get back in, check Account Recovery lists them.",
+    "If someone else would help them get back in, check Recovery Contacts lists them.",
   ],
   google: [
     "Sign in at myaccount.google.com and choose Security.",
@@ -244,9 +244,9 @@ function personActions(map: HouseholdMap, person: Person, viewer?: PersonId | nu
       key: `bedtime:${person.id}`, programme: "new-device", v: 1, pillar: "setup", people, weight: 65, review: 120, minutes: 5,
       title: `${Label} · Where will the phone charge overnight?`,
       why: "Agreeing a bedtime rule doesn’t change the phone’s settings.",
-      steps: ["Choose a place and a time together.", "Check the school-night Downtime schedule on the phone."],
+      steps: ["Choose a place and a time together.", "Check the school-night schedule on the phone."],
       link: phone === "iphone"
-        ? { href: "/library/platforms/apple-screen-time", label: "Check Downtime in Screen Time" }
+        ? { href: "/library/platforms/apple-screen-time", label: "Check the overnight schedule in Screen Time" }
         : { href: "/library/platforms/google-family-link", label: "Check Downtime in Family Link" },
     });
     const tablet = person.devices.find((d) => d === "ipad" || d === "android-tablet");
@@ -368,7 +368,7 @@ export function actionName(map: HouseholdMap, key: string, live?: ReadonlyMap<st
     ai: `Look at ${whose} AI tools together`,
     school: `Check what ${whose} school allows for AI and homework`,
     phone: `Run the phone settings check with ${who}`,
-    bedtime: `Check Downtime on ${whose} phone`,
+    bedtime: `Check the bedtime schedule on ${whose} phone`,
     tablet: `Check the tablet settings with ${who}`,
     console: `Check ${whose} console settings`,
     schooldev: `Understand ${whose} school device`,
@@ -460,6 +460,28 @@ export function checkInState(map: HouseholdMap, today: string): CheckInState {
   const last = map.checkIns.at(-1) ?? null;
   const dueOn = addDays(last ?? map.madeOn, CHECK_IN_DAYS);
   return { last, dueOn, due: dueOn <= today, count: map.checkIns.length };
+}
+
+/** Same month and day `years` later. 29 February becomes 28 February in a year without one. */
+export function anniversary(day: string, years: number): string {
+  const [y, m, d] = day.split("-").map(Number);
+  const last = new Date(Date.UTC(y + years, m, 0)).getUTCDate();
+  return `${String(y + years).padStart(4, "0")}-${String(m).padStart(2, "0")}-${String(Math.min(d, last)).padStart(2, "0")}`;
+}
+
+/** The yearly check-in can come this many days before the plan's anniversary, so a quarter that ends just short of it still counts. */
+export const YEARLY_LEAD_DAYS = 45;
+
+/**
+ * Is a check-in done on `day` the fuller, yearly one? True for the first check-in around each anniversary of the plan.
+ * Worked out from the dates the plan already keeps, so there is never a second date and every adult sees the same.
+ */
+export function yearlyCheckIn(map: Pick<HouseholdMap, "madeOn" | "checkIns">, day: string): boolean {
+  const from = (years: number) => addDays(anniversary(map.madeOn, years), -YEARLY_LEAD_DAYS);
+  let years = Math.max(0, Number(day.slice(0, 4)) - Number(map.madeOn.slice(0, 4)) + 1);
+  while (years > 0 && from(years) > day) years -= 1;
+  const last = map.checkIns.at(-1);
+  return years > 0 && (last === undefined || last < from(years));
 }
 
 export function bandsToConfirm(map: HouseholdMap, today: string): Person[] {
