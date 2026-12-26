@@ -45715,15 +45715,33 @@
     },
     {
       "id": "CLM-5176",
-      "wording": "If anyone is in immediate danger or a crime is happening now, call 999.",
+      "wording": "If anyone is in immediate danger or someone is threatening violence, call 999 now.",
       "sources": [
-        "content/guides/cyberbullying.mdx"
+        "content/guides/cyberbullying.mdx",
+        "content/playbooks/cyberbullying.mdx",
+        "content/guides/deepfake-of-your-child.mdx",
+        "content/guides/nudify-apps.mdx",
+        "content/guides/ai-companions.mdx",
+        "content/guides/hacked-account-or-lost-phone.mdx",
+        "content/guides/hi-mum-texts.mdx",
+        "content/guides/parcel-texts.mdx",
+        "content/guides/what-a-photo-gives-away.mdx",
+        "content/playbooks/gambling-loot-boxes.mdx"
       ],
       "surfaces": [
-        "/guides/cyberbullying"
+        "/guides/cyberbullying",
+        "/library/playbooks/cyberbullying",
+        "/guides/deepfake-of-your-child",
+        "/guides/nudify-apps",
+        "/guides/ai-companions",
+        "/guides/hacked-account-or-lost-phone",
+        "/guides/hi-mum-texts",
+        "/guides/parcel-texts",
+        "/guides/what-a-photo-gives-away",
+        "/library/playbooks/gambling-loot-boxes"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 3 review. First-party sources: https://www.gov.uk/contact-police; https://www.gov.uk/bullying-at-school/reporting-bullying; https://www.childline.org.uk/info-advice/bullying-abuse-safety/types-bullying/bullying-cyberbullying/; https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/ Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 3 review. First-party sources: https://www.gov.uk/contact-police; https://www.gov.uk/bullying-at-school/reporting-bullying; https://www.childline.org.uk/info-advice/bullying-abuse-safety/types-bullying/bullying-cyberbullying/; https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/ Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md) part 1, signed line; replaces the earlier 999 line after Astra A21 J01-1 (https://www.gov.uk/contact-police). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -45731,15 +45749,17 @@
     },
     {
       "id": "CLM-5181",
-      "wording": "Help your child block the account.",
+      "wording": "Help your child mute or block the account.",
       "sources": [
-        "content/guides/cyberbullying.mdx"
+        "content/guides/cyberbullying.mdx",
+        "content/playbooks/cyberbullying.mdx"
       ],
       "surfaces": [
-        "/guides/cyberbullying"
+        "/guides/cyberbullying",
+        "/library/playbooks/cyberbullying"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 3 review. First-party sources: https://www.gov.uk/contact-police; https://www.gov.uk/bullying-at-school/reporting-bullying; https://www.childline.org.uk/info-advice/bullying-abuse-safety/types-bullying/bullying-cyberbullying/; https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/ Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 3 review. First-party sources: https://www.gov.uk/contact-police; https://www.gov.uk/bullying-at-school/reporting-bullying; https://www.childline.org.uk/info-advice/bullying-abuse-safety/types-bullying/bullying-cyberbullying/; https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/ Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A21 J01-6 replacement (https://help.snapchat.com/hc/en-us/articles/7012399221652-How-do-I-report-abuse-illegal-content-or-other-violations-on-Snapchat). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -45891,7 +45911,7 @@
     },
     {
       "id": "CLM-5477",
-      "wording": "**Remove the payment method** and check recent transactions.",
+      "wording": "**Check recent transactions.** Remove stored payment methods where you can. If the store requires one to remain, block purchases or set spending limits and check any existing game balance.",
       "sources": [
         "content/playbooks/gambling-loot-boxes.mdx"
       ],
@@ -45899,7 +45919,7 @@
         "/library/playbooks/gambling-loot-boxes"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 3 review. First-party sources: https://www.gamblingcommission.gov.uk/public-and-players/safer-gambling; https://bcuhb.nhs.wales/health-advice/gambling-alcohol-drugs-and-smoking/all-wales-gambling-helpline-and-gambling-treatment-service/; https://www.nidirect.gov.uk/articles/gambling; https://www.ofcom.org.uk/phones-and-broadband/scam-calls-and-messages/what-to-do-about-a-scam-call-text-or-message; https://www.gamblingcommission.gov.uk/news/article/loot-boxes-within-video-games Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 3 review. First-party sources: https://www.gamblingcommission.gov.uk/public-and-players/safer-gambling; https://bcuhb.nhs.wales/health-advice/gambling-alcohol-drugs-and-smoking/all-wales-gambling-helpline-and-gambling-treatment-service/; https://www.nidirect.gov.uk/articles/gambling; https://www.ofcom.org.uk/phones-and-broadband/scam-calls-and-messages/what-to-do-about-a-scam-call-text-or-message; https://www.gamblingcommission.gov.uk/news/article/loot-boxes-within-video-games Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A22 J02-21 replacement (https://support.apple.com/en-gb/118291). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -46131,15 +46151,19 @@
     },
     {
       "id": "CLM-5609",
-      "wording": "If it's your child's own image online, help them use [Report Remove](https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/).",
+      "wording": "[Report Remove](https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/) (Childline + Internet Watch Foundation) can help under-18s remove a sexual image or video of themselves that is online.",
       "sources": [
-        "content/guides/cyberbullying.mdx"
+        "content/guides/cyberbullying.mdx",
+        "content/playbooks/cyberbullying.mdx",
+        "content/guides/ai-companions.mdx"
       ],
       "surfaces": [
-        "/guides/cyberbullying"
+        "/guides/cyberbullying",
+        "/library/playbooks/cyberbullying",
+        "/guides/ai-companions"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Sources: https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/ Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Sources: https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/ Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md) part 7, signed Report Remove line; covers Astra A21 J01-7 and A22 J02-4 (https://www.iwf.org.uk/our-technology/report-remove/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -46149,13 +46173,15 @@
       "id": "CLM-5613",
       "wording": "Write down what happened, when, on which app and who was involved.",
       "sources": [
-        "content/guides/cyberbullying.mdx"
+        "content/guides/cyberbullying.mdx",
+        "content/playbooks/cyberbullying.mdx"
       ],
       "surfaces": [
-        "/guides/cyberbullying"
+        "/guides/cyberbullying",
+        "/library/playbooks/cyberbullying"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Unchanged sentence, now also in the playbook as part of Astra A21 J01-5. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -46179,15 +46205,19 @@
     },
     {
       "id": "CLM-5617",
-      "wording": "Report the message or post in the app.",
+      "wording": "If reporting it would mean opening a suspected sexual picture or video of a child, report the account instead or ask the police for help. Don't reopen the material.",
       "sources": [
-        "content/guides/cyberbullying.mdx"
+        "content/guides/cyberbullying.mdx",
+        "content/playbooks/cyberbullying.mdx",
+        "content/guides/deepfake-of-your-child.mdx"
       ],
       "surfaces": [
-        "/guides/cyberbullying"
+        "/guides/cyberbullying",
+        "/library/playbooks/cyberbullying",
+        "/guides/deepfake-of-your-child"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A21 J01-6 replacement (https://help.snapchat.com/hc/en-gb/articles/7012377007508-How-to-Report-a-Snapchat-Account-from-Search). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -46227,15 +46257,21 @@
     },
     {
       "id": "CLM-5622",
-      "wording": "If the person you would usually tell is involved, choose another trusted adult at school.",
+      "wording": "If someone who works at the school may be involved, don't speak to that person about it. If a child is in immediate danger or someone is threatening violence, call 999. If you suspect abuse, there are other threats, a child may be unsafe, or there may be a nude or sexual picture of a child, call the police on 101 first. Otherwise tell the head teacher. If the head teacher may be involved, use the school's published complaints steps for that, or contact the council or education authority for your area.",
       "sources": [
-        "content/guides/cyberbullying.mdx"
+        "content/guides/cyberbullying.mdx",
+        "content/playbooks/cyberbullying.mdx",
+        "content/guides/deepfake-of-your-child.mdx",
+        "content/guides/nudify-apps.mdx"
       ],
       "surfaces": [
-        "/guides/cyberbullying"
+        "/guides/cyberbullying",
+        "/library/playbooks/cyberbullying",
+        "/guides/deepfake-of-your-child",
+        "/guides/nudify-apps"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Sources: https://www.gov.uk/bullying-at-school/the-law; https://www.gov.wales/challenging-bullying-and-harassment-html; https://www.gov.scot/publications/respect-national-approach-anti-bullying/pages/8/; https://www.legislation.gov.uk/nia/2016/25/pdfs/nia_20160025_en.pdf#page=5 Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Sources: https://www.gov.uk/bullying-at-school/the-law; https://www.gov.wales/challenging-bullying-and-harassment-html; https://www.gov.scot/publications/respect-national-approach-anti-bullying/pages/8/; https://www.legislation.gov.uk/nia/2016/25/pdfs/nia_20160025_en.pdf#page=5 Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md) part 4, staff involved; replaces \"choose another trusted adult at school\". EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -46243,7 +46279,7 @@
     },
     {
       "id": "CLM-5623",
-      "wording": "Schools can act on other electronic bullying that is likely to harm a pupil's education.",
+      "wording": "Even when online bullying happens at home outside school activities, the governors of a grant-aided school can consider steps to prevent it if it is likely to harm your child's education at that school.",
       "sources": [
         "content/guides/cyberbullying.mdx"
       ],
@@ -46251,7 +46287,7 @@
         "/guides/cyberbullying"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A21 J01-12 replacement (https://www.legislation.gov.uk/nia/2016/25/section/2). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -46291,7 +46327,7 @@
     },
     {
       "id": "CLM-7141",
-      "wording": "Set approvals in that store:",
+      "wording": "Use [Apple Ask to Buy](https://support.apple.com/en-gb/105055), [Google Play purchase approvals](https://support.google.com/googleplay/answer/7039872?hl=en-GB) or your console's purchase controls.",
       "sources": [
         "content/playbooks/gambling-loot-boxes.mdx"
       ],
@@ -46299,7 +46335,7 @@
         "/library/playbooks/gambling-loot-boxes"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Sources: https://www.epicgames.com/help/c-34254770/c-39122868/a10044230?lang=en-US; https://support.google.com/googleplay/answer/7039872?hl=en-GB; https://support.apple.com/en-gb/102470 Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Sources: https://www.epicgames.com/help/c-34254770/c-39122868/a10044230?lang=en-US; https://support.google.com/googleplay/answer/7039872?hl=en-GB; https://support.apple.com/en-gb/102470 Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A22 J02-20 replacement (https://support.apple.com/en-gb/105055). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -46307,7 +46343,7 @@
     },
     {
       "id": "CLM-7142",
-      "wording": "[Apple](https://support.apple.com/en-gb/102470), [Google Play](https://support.google.com/googleplay/answer/7039872?hl=en-GB) or the console's family settings.",
+      "wording": "Where approval isn't available, block purchases or set a zero spending limit. Check separately for purchases billed by the game itself.",
       "sources": [
         "content/playbooks/gambling-loot-boxes.mdx"
       ],
@@ -46315,7 +46351,7 @@
         "/library/playbooks/gambling-loot-boxes"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Sources: https://support.apple.com/en-gb/102470; https://support.google.com/googleplay/answer/7039872?hl=en-GB Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Sources: https://support.apple.com/en-gb/102470; https://support.google.com/googleplay/answer/7039872?hl=en-GB Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A22 J02-20 replacement (https://www.playstation.com/en-gb/support/account/ps5-parental-controls-spending-limits/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -46339,7 +46375,7 @@
     },
     {
       "id": "CLM-7144",
-      "wording": "Remove stored cards you don't want used.",
+      "wording": "Remove stored payment methods where you can. If the store requires one to remain, block purchases or set spending limits and check any existing game balance.",
       "sources": [
         "content/playbooks/gambling-loot-boxes.mdx"
       ],
@@ -46347,7 +46383,7 @@
         "/library/playbooks/gambling-loot-boxes"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A22 J02-21 replacement (https://support.apple.com/en-gb/102470). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -46435,15 +46471,17 @@
     },
     {
       "id": "CLM-7240",
-      "wording": "Don't pay or send anything else.",
+      "wording": "Don't pay, send anything else or agree to meet.",
       "sources": [
-        "content/guides/cyberbullying.mdx"
+        "content/guides/cyberbullying.mdx",
+        "content/playbooks/cyberbullying.mdx"
       ],
       "surfaces": [
-        "/guides/cyberbullying"
+        "/guides/cyberbullying",
+        "/library/playbooks/cyberbullying"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 5 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 5 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A21 J01-3 replacement (https://www.police.uk/advice/advice-and-information/online-safety/online-safety/sextortion/sextortion-reporting-it-to-us/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -46451,7 +46489,7 @@
     },
     {
       "id": "CLM-7241",
-      "wording": "Tell the police now, even if you haven't seen the image.",
+      "wording": "Tell the police now, even if neither of you has seen the picture or video.",
       "sources": [
         "content/guides/cyberbullying.mdx",
         "content/playbooks/cyberbullying.mdx"
@@ -46461,7 +46499,7 @@
         "/library/playbooks/cyberbullying"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 5 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 5 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A21 J01-3 replacement (https://www.police.uk/advice/advice-and-information/online-safety/online-safety/sextortion/sextortion-reporting-it-to-us/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -46469,23 +46507,7 @@
     },
     {
       "id": "CLM-7243",
-      "wording": "Don't ask for a copy.",
-      "sources": [
-        "content/guides/cyberbullying.mdx"
-      ],
-      "surfaces": [
-        "/guides/cyberbullying"
-      ],
-      "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 5 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
-      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
-      "owner": "Content: answer-bank guide fixes",
-      "status": "pending-ben",
-      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
-    },
-    {
-      "id": "CLM-7248",
-      "wording": "If it shows another child, report the web address to the [Internet Watch Foundation](https://www.iwf.org.uk/en/uk-report/).",
+      "wording": "If a nude or sexual picture or video shows, or might show, someone under 18, including a realistic fake, don't look for it, open it, play it, save it, screenshot it, screen-record it, copy it, download it or forward it.",
       "sources": [
         "content/guides/cyberbullying.mdx",
         "content/playbooks/cyberbullying.mdx"
@@ -46495,7 +46517,29 @@
         "/library/playbooks/cyberbullying"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 5 review. Sources: https://www.iwf.org.uk/en/uk-report/ Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 5 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A21 J01-4 replacement (https://www.iwf.org.uk/resources/ai-child-abuse-imagery-parent-guide/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7248",
+      "wording": "If you already know the public web address of a suspected sexual picture or video of a child, you can report that address yourself with the [Internet Watch Foundation's public form](https://www.iwf.org.uk/en/uk-report/).",
+      "sources": [
+        "content/guides/cyberbullying.mdx",
+        "content/playbooks/cyberbullying.mdx",
+        "content/guides/nudify-apps.mdx",
+        "content/guides/deepfake-of-your-child.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying",
+        "/library/playbooks/cyberbullying",
+        "/guides/nudify-apps",
+        "/guides/deepfake-of-your-child"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 5 review. Sources: https://www.iwf.org.uk/en/uk-report/ Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md) part 7, IWF line; covers Astra A21 J01-8 (https://www.iwf.org.uk/en/uk-report/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -46519,7 +46563,7 @@
     },
     {
       "id": "CLM-7250",
-      "wording": "If you suspect online sexual abuse or grooming and haven't already told police or children's social care, report it to [CEOP](https://www.ceop.police.uk/Safety-Centre/Should-I-make-a-report-to-CEOP-YP/Should-I-make-a-report-to-CEOP-concerned-adult/).",
+      "wording": "If you suspect online child sexual abuse or grooming, call 999 if a child is in immediate danger. Otherwise call the police on 101 now. For suspected online child sexual abuse or grooming, you can also report to [CEOP](https://www.ceop.police.uk/Safety-Centre/Should-I-make-a-report-to-CEOP-YP/Should-I-make-a-report-to-CEOP-concerned-adult/).",
       "sources": [
         "content/guides/cyberbullying.mdx"
       ],
@@ -46527,7 +46571,7 @@
         "/guides/cyberbullying"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 5 review. Sources: https://www.ceop.police.uk/Safety-Centre/Should-I-make-a-report-to-CEOP-YP/Should-I-make-a-report-to-CEOP-concerned-adult/ Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 5 review. Sources: https://www.ceop.police.uk/Safety-Centre/Should-I-make-a-report-to-CEOP-YP/Should-I-make-a-report-to-CEOP-concerned-adult/ Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md) part 7, \"before CEOP\" line and signed CEOP line; covers Astra A21 J01-9 (https://www.ceop.police.uk/Safety-Centre/Should-I-make-a-report-to-CEOP-YP/Should-I-make-a-report-to-CEOP-concerned-adult/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -46601,7 +46645,7 @@
     },
     {
       "id": "CLM-7302",
-      "wording": "**If anyone is in immediate danger or a crime is happening now, call [999](tel:999).** For a suspected crime that isn't an emergency, call **101**.",
+      "wording": "Call the police on **101** now if your child has been hurt, if there are other threats, or if frightening or harassing messages keep coming. Call them too if your child is targeted because of their race, religion, disability, sexuality or being transgender, if someone is pushing them for money, pictures or a meeting, or if you suspect abuse. You don't need to collect evidence first.",
       "sources": [
         "content/guides/cyberbullying.mdx",
         "content/playbooks/cyberbullying.mdx"
@@ -46611,7 +46655,7 @@
         "/library/playbooks/cyberbullying"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 5 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 5 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md) part 3, as a paragraph; Astra A21 J01-1 asked for one police threshold across pages (https://www.gov.uk/contact-police). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -46619,15 +46663,17 @@
     },
     {
       "id": "CLM-7303",
-      "wording": "If messages keep coming, stop reading them together.",
+      "wording": "Tell them, \"I'm glad you told me. You're not in trouble.\" Neither of you needs to keep reading the messages. Mute the notifications if that helps.",
       "sources": [
-        "content/guides/cyberbullying.mdx"
+        "content/guides/cyberbullying.mdx",
+        "content/playbooks/cyberbullying.mdx"
       ],
       "surfaces": [
-        "/guides/cyberbullying"
+        "/guides/cyberbullying",
+        "/library/playbooks/cyberbullying"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 5 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 5 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A21 J01-2 replacement (https://www.childline.org.uk/info-advice/bullying-abuse-safety/types-bullying/bullying-cyberbullying/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -46683,15 +46729,17 @@
     },
     {
       "id": "CLM-7461",
-      "wording": "**Help your child mute or block unwanted messages now**, and report them in the app.",
+      "wording": "Report the message or post in the app if you can do that without risk.",
       "sources": [
+        "content/guides/cyberbullying.mdx",
         "content/playbooks/cyberbullying.mdx"
       ],
       "surfaces": [
+        "/guides/cyberbullying",
         "/library/playbooks/cyberbullying"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 5 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 5 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A21 J01-6 replacement, with \"safely\" reworded to \"without risk\" (banned word). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -46859,15 +46907,15 @@
     },
     {
       "id": "CLM-7484",
-      "wording": "Then, if it is your child's image, help them use [Report Remove](https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/).",
+      "wording": "Report Remove (Childline + Internet Watch Foundation) can help under-18s remove a sexual image or video of themselves that is online.",
       "sources": [
-        "content/playbooks/cyberbullying.mdx"
+        "content/guides/deepfake-of-your-child.mdx"
       ],
       "surfaces": [
-        "/library/playbooks/cyberbullying"
+        "/guides/deepfake-of-your-child"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 5 review. Sources: https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/ Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 5 review. Sources: https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/ Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md) part 7, signed Report Remove line (https://www.iwf.org.uk/our-technology/report-remove/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -46875,23 +46923,7 @@
     },
     {
       "id": "CLM-7485",
-      "wording": "For text-only messages with no image visible, take screenshots with names and dates showing if that helps the school, but never screenshot a nude or sexual image.",
-      "sources": [
-        "content/playbooks/cyberbullying.mdx"
-      ],
-      "surfaces": [
-        "/library/playbooks/cyberbullying"
-      ],
-      "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 5 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
-      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
-      "owner": "Content: answer-bank guide fixes",
-      "status": "pending-ben",
-      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
-    },
-    {
-      "id": "CLM-7617",
-      "wording": "Note the account and link only if you can do that without opening the image.",
+      "wording": "For ordinary bullying messages, you can screenshot text if the whole screen is free of nude or sexual pictures, videos, thumbnails and previews. If you're unsure, write down the details instead. Don't open anything to collect evidence.",
       "sources": [
         "content/guides/cyberbullying.mdx",
         "content/playbooks/cyberbullying.mdx"
@@ -46901,7 +46933,25 @@
         "/library/playbooks/cyberbullying"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Sources: https://www.ofcom.org.uk/online-safety/protecting-children/threat-of-online-bullying-greater-than-offline?language=en Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 5 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A21 J01-5 replacement (https://www.gov.uk/bullying-at-school/reporting-bullying). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: answer-bank guide fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-7617",
+      "wording": "Note only the account name, time and any link you already have without opening the material.",
+      "sources": [
+        "content/guides/cyberbullying.mdx",
+        "content/playbooks/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying",
+        "/library/playbooks/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Sources: https://www.ofcom.org.uk/online-safety/protecting-children/threat-of-online-bullying-greater-than-offline?language=en Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A21 J01-4 replacement (https://www.police.uk/advice/advice-and-information/online-safety/online-safety/sextortion/sextortion-reporting-it-to-us/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -46957,7 +47007,7 @@
     },
     {
       "id": "CLM-7711",
-      "wording": "**Lock it.** Marking it as lost locks the phone with its passcode and can show a contact number on the screen.",
+      "wording": "The remote lock needs the phone to connect to the internet. If it's simply misplaced, you can display a contact number. If it's stolen, leave your contact details off the screen.",
       "sources": [
         "content/guides/hacked-account-or-lost-phone.mdx"
       ],
@@ -46965,7 +47015,7 @@
         "/guides/hacked-account-or-lost-phone"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A22 J02-9 replacement (https://support.apple.com/en-gb/120837). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -46989,7 +47039,7 @@
     },
     {
       "id": "CLM-7713",
-      "wording": "**Call your mobile network** within 24 hours if you can.",
+      "wording": "**Call your mobile network immediately**, even if you couldn't lock the phone.",
       "sources": [
         "content/guides/hacked-account-or-lost-phone.mdx"
       ],
@@ -46997,7 +47047,7 @@
         "/guides/hacked-account-or-lost-phone"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A22 J02-10 replacement (https://www.ofcom.org.uk/phones-and-broadband/mobile-phones/lost-or-stolen-phone). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -47005,7 +47055,7 @@
     },
     {
       "id": "CLM-7714",
-      "wording": "They can block the SIM, so nobody can use your number to receive codes, and block the phone itself.",
+      "wording": "Ask them to block the SIM so the missing SIM cannot receive verification texts, and to block the handset's IMEI on mobile networks. Protect your accounts separately.",
       "sources": [
         "content/guides/hacked-account-or-lost-phone.mdx"
       ],
@@ -47013,7 +47063,7 @@
         "/guides/hacked-account-or-lost-phone"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A22 J02-10 replacement (https://www.ofcom.org.uk/phones-and-broadband/mobile-phones/lost-or-stolen-phone). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -47021,7 +47071,7 @@
     },
     {
       "id": "CLM-7715",
-      "wording": "Until you report it, you may have to pay for calls someone else makes.",
+      "wording": "Reporting within 24 hours may help limit your charges.",
       "sources": [
         "content/guides/hacked-account-or-lost-phone.mdx"
       ],
@@ -47029,7 +47079,7 @@
         "/guides/hacked-account-or-lost-phone"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A22 J02-10 replacement (https://www.vodafone.co.uk/newscentre/smart-living/lost-or-stolen-phone/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -47133,7 +47183,7 @@
     },
     {
       "id": "CLM-7749",
-      "wording": "The sooner you call, the better the chance they can stop the money leaving your account.",
+      "wording": "A bank transfer may already have reached the other account, but acting quickly can help your bank try to recover the money. Ask about reimbursement too.",
       "sources": [
         "content/guides/hi-mum-texts.mdx"
       ],
@@ -47141,7 +47191,7 @@
         "/guides/hi-mum-texts"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A22 J02-14 replacement (https://www.wearepay.uk/what-we-do/payment-systems/faster-payment-system/how-faster-payments-work/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -47197,7 +47247,7 @@
     },
     {
       "id": "CLM-7890",
-      "wording": "Check that Google Play Protect is turned on.",
+      "wording": "On Android, check that Google Play Protect is on if available.",
       "sources": [
         "content/guides/parcel-texts.mdx"
       ],
@@ -47205,7 +47255,7 @@
         "/guides/parcel-texts"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A22 J02-17 replacement (https://support.google.com/googleplay/answer/2812853?hl=en-GB). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -47373,15 +47423,17 @@
     },
     {
       "id": "CLM-8155",
-      "wording": "If you want [Report Harmful Content](https://reportharmfulcontent.com/report/where-is-the-content-posted/) to review your report, check the platforms and types of harm on its form.",
+      "wording": "Report the bullying in the app first. In the UK, [Report Harmful Content](https://reportharmfulcontent.com/report/where-is-the-content-posted/), run by SWGfL, offers advice about non-criminal harmful content. If the problem continues, check its [reporting page](https://reportharmfulcontent.com/report/where-is-the-content-posted/) for how long to wait before asking for a review.",
       "sources": [
+        "content/guides/cyberbullying.mdx",
         "content/playbooks/cyberbullying.mdx"
       ],
       "surfaces": [
+        "/guides/cyberbullying",
         "/library/playbooks/cyberbullying"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Sources: https://reportharmfulcontent.com/report/where-is-the-content-posted/ Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Sources: https://reportharmfulcontent.com/report/where-is-the-content-posted/ Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md) part 8 (A19 J01-3 version); covers Astra A21 J01-11 (https://reportharmfulcontent.com/advice/other/further-advice/faqs/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -47389,15 +47441,17 @@
     },
     {
       "id": "CLM-8156",
-      "wording": "Wait at least 48 hours after your in-app report for this review only.",
+      "wording": "Anyone aged 13 or over can report for themselves. For a child under 13, a parent or guardian can fill in the form for them. The service has limited capacity, may not reply and cannot take reports of sexual images of under-18s.",
       "sources": [
+        "content/guides/cyberbullying.mdx",
         "content/playbooks/cyberbullying.mdx"
       ],
       "surfaces": [
+        "/guides/cyberbullying",
         "/library/playbooks/cyberbullying"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md) part 8; covers Astra A21 J01-11 (https://reportharmfulcontent.com/advice/other/further-advice/faqs/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -47405,15 +47459,17 @@
     },
     {
       "id": "CLM-8157",
-      "wording": "It has limited capacity.",
+      "wording": "Under-19s in the UK can also talk to Childline. Outside the UK, use the app's reporting tools and local official support. Don't wait for an app or a review if someone is in danger.",
       "sources": [
+        "content/guides/cyberbullying.mdx",
         "content/playbooks/cyberbullying.mdx"
       ],
       "surfaces": [
+        "/guides/cyberbullying",
         "/library/playbooks/cyberbullying"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md) part 8. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -47429,10 +47485,10 @@
         "/library/playbooks/cyberbullying"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet. Withdrawn 26 Dec 2026: replaced by shared words part 8 on Report Harmful Content (Astra A21 J01-11).",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
     },
     {
@@ -47645,7 +47701,7 @@
     },
     {
       "id": "CLM-8219",
-      "wording": "Character.AI has ended open-ended chat for under-18s, and Meta has paused teens' access to its AI characters.",
+      "wording": "Character.AI has stopped under-18s chatting with characters and says it is ending their access to the app.",
       "sources": [
         "content/guides/ai-companions.mdx"
       ],
@@ -47653,7 +47709,7 @@
         "/guides/ai-companions"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A22 J02-5 replacement. Character.AI page opened by us 26 Dec 2026 (stored copy): dated 22 December 2026, says a confirmed under-18 user will lose access to the app in the coming weeks (https://blog.character.ai/answers-to-frequently-asked-questions-from-smirks-and-pangs/). Meta: https://about.fb.com/news/2025/10/teen-ai-safety-approach/ (cited by Astra, not opened by us). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -47693,15 +47749,17 @@
     },
     {
       "id": "CLM-8264",
-      "wording": "You don't need to see or copy the image to report a threat.",
+      "wording": "Stop contact. Don't pay or send anything else. You can report what happened without seeing or copying the picture or video.",
       "sources": [
-        "content/guides/deepfake-of-your-child.mdx"
+        "content/guides/deepfake-of-your-child.mdx",
+        "content/guides/nudify-apps.mdx"
       ],
       "surfaces": [
-        "/guides/deepfake-of-your-child"
+        "/guides/deepfake-of-your-child",
+        "/guides/nudify-apps"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A21 J01-1 replacement opening (https://www.gov.uk/contact-police). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -47773,7 +47831,7 @@
     },
     {
       "id": "CLM-8297",
-      "wording": "The Internet Watch Foundation assesses the report, usually within two working days, and can seek removal from public sites.",
+      "wording": "The Internet Watch Foundation assesses the report and can seek removal from public sites. Don't wait for a response before reporting threats or suspected abuse to the police.",
       "sources": [
         "content/guides/deepfake-of-your-child.mdx"
       ],
@@ -47781,7 +47839,7 @@
         "/guides/deepfake-of-your-child"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A21 J01-10 replacement, with no time given (sorted overview GROUP-A: Report Remove timing, give no time) (https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -47837,15 +47895,19 @@
     },
     {
       "id": "CLM-8396",
-      "wording": "**If they may have taken an overdose, have seriously hurt themselves, or you cannot keep them from harm, call 999 and ask for an ambulance now.** If they are thinking about hurting themselves or ending their life and you can keep them from harm for now, stay with them and get urgent advice today.",
+      "wording": "Call 999 now if there may have been an overdose or serious self-injury, or if you can't keep your child from harm.",
       "sources": [
-        "content/guides/ai-companions.mdx"
+        "content/guides/deepfake-of-your-child.mdx",
+        "content/guides/ai-companions.mdx",
+        "content/playbooks/gambling-loot-boxes.mdx"
       ],
       "surfaces": [
-        "/guides/ai-companions"
+        "/guides/deepfake-of-your-child",
+        "/guides/ai-companions",
+        "/library/playbooks/gambling-loot-boxes"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md) part 10; covers Astra A22 J02-1 and J02-19 (https://www.nhs.uk/nhs-services/mental-health-services/where-to-get-urgent-help-for-mental-health/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -47855,13 +47917,15 @@
       "id": "CLM-8397",
       "wording": "In England, Scotland or Wales, call 111 and choose the mental health option.",
       "sources": [
-        "content/guides/ai-companions.mdx"
+        "content/guides/ai-companions.mdx",
+        "content/playbooks/gambling-loot-boxes.mdx"
       ],
       "surfaces": [
-        "/guides/ai-companions"
+        "/guides/ai-companions",
+        "/library/playbooks/gambling-loot-boxes"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Unchanged sentence, now also on the gambling playbook after Astra A22 J02-19 (Astra A22 answer 1 checked 111 in each nation). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -47871,13 +47935,15 @@
       "id": "CLM-8398",
       "wording": "In Northern Ireland, call Lifeline on 0808 808 8000, any time.",
       "sources": [
-        "content/guides/ai-companions.mdx"
+        "content/guides/ai-companions.mdx",
+        "content/playbooks/gambling-loot-boxes.mdx"
       ],
       "surfaces": [
-        "/guides/ai-companions"
+        "/guides/ai-companions",
+        "/library/playbooks/gambling-loot-boxes"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Unchanged sentence, now also on the gambling playbook after Astra A22 J02-19 (https://www.publichealth.hscni.net/living-well/mental-health-and-wellbeing/lifeline). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -47901,7 +47967,7 @@
     },
     {
       "id": "CLM-8400",
-      "wording": "If your child sent a nude or sexual picture, reassure them.",
+      "wording": "If a nude or sexual picture or video of someone under 18 is involved, including a fake, reassure your child.",
       "sources": [
         "content/guides/ai-companions.mdx"
       ],
@@ -47909,7 +47975,7 @@
         "/guides/ai-companions"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A22 J02-2 replacement (https://www.iwf.org.uk/resources/ai-child-abuse-imagery-parent-guide/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -47917,7 +47983,7 @@
     },
     {
       "id": "CLM-8401",
-      "wording": "Don't save, screenshot or forward it, and don't ask to see it.",
+      "wording": "They are not to blame. Neither of you should open it to check, download it, save it, screenshot it, copy it or forward it.",
       "sources": [
         "content/guides/ai-companions.mdx"
       ],
@@ -47925,7 +47991,7 @@
         "/guides/ai-companions"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A22 J02-2 replacement (https://www.police.uk/advice/advice-and-information/online-safety/online-safety/sextortion/sextortion-reporting-it-to-us/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -47933,7 +47999,7 @@
     },
     {
       "id": "CLM-8402",
-      "wording": "Offer to sit with them while they use [Childline's Report Remove](https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/).",
+      "wording": "Offer to sit with them while they use it.",
       "sources": [
         "content/guides/ai-companions.mdx"
       ],
@@ -47941,7 +48007,7 @@
         "/guides/ai-companions"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Sources: https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/ Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Sources: https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/ Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Kept from the earlier line, joined to the signed Report Remove line (shared words part 7: the child does it, so offer to sit with them). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -47949,7 +48015,7 @@
     },
     {
       "id": "CLM-8403",
-      "wording": "It works even if the picture was made with AI.",
+      "wording": "They can report an AI fake that looks like them too. Don't obtain another copy to make a report. If they already know the web address, they can use that. Removal may not happen, and the service cannot remove copies from encrypted chats or someone else's device. Don't wait for a removal decision before seeking urgent help.",
       "sources": [
         "content/guides/ai-companions.mdx"
       ],
@@ -47957,7 +48023,7 @@
         "/guides/ai-companions"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A22 J02-4 replacement, with \"Removal isn't guaranteed\" reworded to \"Removal may not happen\" (banned word) (https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -47965,7 +48031,7 @@
     },
     {
       "id": "CLM-8407",
-      "wording": "**If it's stolen,** report it to the police.",
+      "wording": "For a theft that isn't an emergency, call 101 or report it on your police force's website.",
       "sources": [
         "content/guides/hacked-account-or-lost-phone.mdx"
       ],
@@ -47973,7 +48039,7 @@
         "/guides/hacked-account-or-lost-phone"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md), a stolen phone: police, not an emergency; covers Astra A22 J02-6 and A23 J01-11. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -47981,7 +48047,7 @@
     },
     {
       "id": "CLM-8408",
-      "wording": "**Call your bank now** on the number on your card or statement, or dial **159** yourself.",
+      "wording": "**Call your bank now** on the number on your card or statement, or dial **159** yourself if your bank and phone provider support it.",
       "sources": [
         "content/guides/hi-mum-texts.mdx"
       ],
@@ -47989,7 +48055,7 @@
         "/guides/hi-mum-texts"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A22 J02-12: 159 only where the bank and phone provider take part (https://stopscamsuk.org.uk/campaign/get-help-now/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -47997,7 +48063,7 @@
     },
     {
       "id": "CLM-8410",
-      "wording": "**Call your bank** on the number on your card or statement, or dial **159** yourself, and tell them which card.",
+      "wording": "Tell the bank which card was affected.",
       "sources": [
         "content/guides/parcel-texts.mdx"
       ],
@@ -48005,7 +48071,7 @@
         "/guides/parcel-texts"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A22 J02-12, addition for parcel texts (https://www.ofcom.org.uk/phones-and-broadband/scam-calls-and-messages/what-to-do-about-a-scam-call-text-or-message). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -48013,7 +48079,7 @@
     },
     {
       "id": "CLM-8411",
-      "wording": "Hang up and call back on a number you know is right, such as the one on your card, or dial **159** yourself, as 159 will never call you.",
+      "wording": "Call the number on your card or statement, or dial 159 if supported. The 159 service will never call you.",
       "sources": [
         "content/guides/parcel-texts.mdx"
       ],
@@ -48021,7 +48087,7 @@
         "/guides/parcel-texts"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A22 J02-13, addition for parcel texts (https://stopscamsuk.org.uk/campaign/get-help-now/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -48037,15 +48103,15 @@
         "/library/playbooks/cyberbullying"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet. Withdrawn 26 Dec 2026: replaced by shared words part 8 on Report Harmful Content (Astra A21 J01-11).",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
     },
     {
       "id": "CLM-366-822",
-      "wording": "If someone threatens to share a sexual image or video, stop replying.",
+      "wording": "If someone threatens to share a nude or sexual picture or video, real or fake, or pressures your child for pictures, money or a meeting, stop replying.",
       "sources": [
         "content/guides/cyberbullying.mdx",
         "content/playbooks/cyberbullying.mdx"
@@ -48055,7 +48121,7 @@
         "/library/playbooks/cyberbullying"
       ],
       "kind": "boundary",
-      "evidence": "Joins the 'image or video' correction (Gemini, legal point, 21 Dec 2026) into PR 366's line. EMERGENCY OR CHILD-SAFETY WORDING: needs Astra's check and then Ben's sign-off. Ben has not read this wording.",
+      "evidence": "Joins the 'image or video' correction (Gemini, legal point, 21 Dec 2026) into PR 366's line. EMERGENCY OR CHILD-SAFETY WORDING: needs Astra's check and then Ben's sign-off. Ben has not read this wording. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A21 J01-3 replacement (https://www.ceopeducation.co.uk/parents/articles/FMSE/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "UK reporting and help routes as at 25 December 2026. Not legal advice.",
       "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
       "status": "pending-ben",
@@ -48095,7 +48161,7 @@
     },
     {
       "id": "CLM-366-825",
-      "wording": "If a nude or sexual image or video of anyone under 18 is involved, do not save, screenshot, copy, download or forward it.",
+      "wording": "Do not save, screenshot, copy, download, forward, or ask a child to resend a nude or sexual image or video of an under-18.",
       "sources": [
         "content/guides/cyberbullying.mdx",
         "content/playbooks/cyberbullying.mdx"
@@ -48105,7 +48171,7 @@
         "/library/playbooks/cyberbullying"
       ],
       "kind": "boundary",
-      "evidence": "Joins the 'image or video' correction (Gemini, legal point, 21 Dec 2026) into PR 366's line. EMERGENCY OR CHILD-SAFETY WORDING: needs Astra's check and then Ben's sign-off. Ben has not read this wording.",
+      "evidence": "Joins the 'image or video' correction (Gemini, legal point, 21 Dec 2026) into PR 366's line. EMERGENCY OR CHILD-SAFETY WORDING: needs Astra's check and then Ben's sign-off. Ben has not read this wording. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md) part 5, signed line; covers Astra A21 J01-4. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "UK reporting and help routes as at 25 December 2026. Not legal advice.",
       "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
       "status": "pending-ben",
@@ -48113,15 +48179,17 @@
     },
     {
       "id": "CLM-366-826",
-      "wording": "If it's your child's own nude or sexual image or video online, help them use [Report Remove](https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/) to ask for a review.",
+      "wording": "If your child is under 18 and a nude or sexual picture or video of them is online, including a realistic fake, offer to sit with them while they use Report Remove. They can report a link they already have. Don't look for a copy or ask them to send you one. If they're 18 or older now, see the [advice for young people aged 18](/guides/deepfake-of-your-child).",
       "sources": [
-        "content/guides/cyberbullying.mdx"
+        "content/guides/cyberbullying.mdx",
+        "content/playbooks/cyberbullying.mdx"
       ],
       "surfaces": [
-        "/guides/cyberbullying"
+        "/guides/cyberbullying",
+        "/library/playbooks/cyberbullying"
       ],
       "kind": "boundary",
-      "evidence": "Joins the 'image or video' correction (Gemini, legal point, 21 Dec 2026) into PR 366's line (CLM-7247). EMERGENCY OR CHILD-SAFETY WORDING: needs Astra's check and then Ben's sign-off. Ben has not read this wording.",
+      "evidence": "Joins the 'image or video' correction (Gemini, legal point, 21 Dec 2026) into PR 366's line (CLM-7247). EMERGENCY OR CHILD-SAFETY WORDING: needs Astra's check and then Ben's sign-off. Ben has not read this wording. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A21 J01-7 replacement (https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "UK reporting and help routes as at 25 December 2026. Not legal advice.",
       "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
       "status": "pending-ben",
@@ -48129,7 +48197,7 @@
     },
     {
       "id": "CLM-366-827",
-      "wording": "If it was stolen, or someone could get into it, call your bank on the number on your card or statement to freeze the cards and banking on the phone.",
+      "wording": "If it was stolen, someone could get into it, or a bank card was with it, contact every bank and payment provider linked to the phone straight away, even if you couldn't lock it. Use a number from your card or statement. Ask them to secure your accounts and cards.",
       "sources": [
         "content/guides/hacked-account-or-lost-phone.mdx"
       ],
@@ -48137,8 +48205,1038 @@
         "/guides/hacked-account-or-lost-phone"
       ],
       "kind": "boundary",
-      "evidence": "Practice check A18 F9 (25 Dec 2026): the Met says to contact banks so they can cancel or freeze accounts linked to a stolen phone (https://www.met.police.uk/cp/crime-prevention/personal-safety-how-to-stay-safe/mobile-phone-advice/). EMERGENCY OR CHILD-SAFETY WORDING: needs Astra's check and then Ben's sign-off. Ben has not read this wording.",
+      "evidence": "Practice check A18 F9 (25 Dec 2026): the Met says to contact banks so they can cancel or freeze accounts linked to a stolen phone (https://www.met.police.uk/cp/crime-prevention/personal-safety-how-to-stay-safe/mobile-phone-advice/). EMERGENCY OR CHILD-SAFETY WORDING: needs Astra's check and then Ben's sign-off. Ben has not read this wording. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md), a stolen phone: after trying to lock it; covers Astra A20 J01-15, A22 J02-7 and A23 J01-11 (https://www.takefive-stopfraud.org.uk/protect-yourself/stolen-mobile-phone/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "UK reporting and help routes as at 25 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-900",
+      "wording": "Call 999 too if a crime is happening now.",
+      "sources": [
+        "content/guides/cyberbullying.mdx",
+        "content/playbooks/cyberbullying.mdx",
+        "content/guides/deepfake-of-your-child.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying",
+        "/library/playbooks/cyberbullying",
+        "/guides/deepfake-of-your-child"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A21 J01-1: a crime happening now is a reason to call 999 (https://www.gov.uk/contact-police). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-901",
+      "wording": "Call 999 too if a crime is happening now or you can't keep your child from harm.",
+      "sources": [
+        "content/guides/nudify-apps.mdx"
+      ],
+      "surfaces": [
+        "/guides/nudify-apps"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A21 J01-1 replacement opening, with \"keep your child safe\" reworded to \"from harm\" (https://www.gov.uk/contact-police). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-902",
+      "wording": "Stay with your child.",
+      "sources": [
+        "content/guides/cyberbullying.mdx",
+        "content/playbooks/cyberbullying.mdx",
+        "content/guides/deepfake-of-your-child.mdx",
+        "content/guides/nudify-apps.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying",
+        "/library/playbooks/cyberbullying",
+        "/guides/deepfake-of-your-child",
+        "/guides/nudify-apps"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A21 J01-1 and J01-2 replacements. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-903",
+      "wording": "If money has already gone, also contact your bank or payment provider as soon as you can do that without risk.",
+      "sources": [
+        "content/guides/cyberbullying.mdx",
+        "content/playbooks/cyberbullying.mdx",
+        "content/guides/deepfake-of-your-child.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying",
+        "/library/playbooks/cyberbullying",
+        "/guides/deepfake-of-your-child"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md) part 6, if money has gone too; covers Astra A21 J01-3. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-904",
+      "wording": "Don't ask anyone to show or send it to you.",
+      "sources": [
+        "content/guides/cyberbullying.mdx",
+        "content/playbooks/cyberbullying.mdx",
+        "content/guides/ai-companions.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying",
+        "/library/playbooks/cyberbullying",
+        "/guides/ai-companions"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A21 J01-4 and A22 J02-2 replacements. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-905",
+      "wording": "If a message might have a nude or sexual picture or video of anyone under 18, don't ask your child to open it or show you. They can tell you what happened.",
+      "sources": [
+        "content/guides/cyberbullying.mdx",
+        "content/playbooks/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying",
+        "/library/playbooks/cyberbullying"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md) part 5, asking to see messages; covers Astra A21 J01-4. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-906",
+      "wording": "If you already have it, in a message or on your device, ask the police straight away what to do with it, and don't keep it longer than they tell you to.",
+      "sources": [
+        "content/guides/cyberbullying.mdx",
+        "content/playbooks/cyberbullying.mdx",
+        "content/guides/deepfake-of-your-child.mdx",
+        "content/guides/ai-companions.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying",
+        "/library/playbooks/cyberbullying",
+        "/guides/deepfake-of-your-child",
+        "/guides/ai-companions"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md) part 5, signed line; covers Astra A21 J01-4. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-907",
+      "wording": "You can report straight away.",
+      "sources": [
+        "content/guides/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A21 J01-5 replacement. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-908",
+      "wording": "Your child doesn't have to make that report. Tell them what you're doing and why. Don't search for it, or open it to find the address.",
+      "sources": [
+        "content/guides/cyberbullying.mdx",
+        "content/playbooks/cyberbullying.mdx",
+        "content/guides/nudify-apps.mdx",
+        "content/guides/deepfake-of-your-child.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying",
+        "/library/playbooks/cyberbullying",
+        "/guides/nudify-apps",
+        "/guides/deepfake-of-your-child"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md) part 7, IWF line; covers Astra A21 J01-8 (https://www.iwf.org.uk/faqs/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-909",
+      "wording": "If you don't have the address, report the account in the app. You can still tell the police or the school without a link or a copy.",
+      "sources": [
+        "content/guides/cyberbullying.mdx",
+        "content/playbooks/cyberbullying.mdx",
+        "content/guides/deepfake-of-your-child.mdx"
+      ],
+      "surfaces": [
+        "/guides/cyberbullying",
+        "/library/playbooks/cyberbullying",
+        "/guides/deepfake-of-your-child"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md) part 7, no address; covers Astra A21 J01-8. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-910",
+      "wording": "For suspected online child sexual abuse or grooming, you can also report to [CEOP](https://www.ceop.police.uk/Safety-Centre/Should-I-make-a-report-to-CEOP-YP/Should-I-make-a-report-to-CEOP-parent/).",
+      "sources": [
+        "content/guides/deepfake-of-your-child.mdx",
+        "content/guides/ai-companions.mdx"
+      ],
+      "surfaces": [
+        "/guides/deepfake-of-your-child",
+        "/guides/ai-companions"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md) part 7, signed CEOP line; covers Astra A21 J01-9 and A22 J02-3 (https://www.ceop.police.uk/Safety-Centre/Should-I-make-a-report-to-CEOP-YP/Should-I-make-a-report-to-CEOP-parent/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-911",
+      "wording": "If someone is threatening, blackmailing or sexually pressuring your child and there is no emergency, call 101 now.",
+      "sources": [
+        "content/guides/deepfake-of-your-child.mdx",
+        "content/guides/nudify-apps.mdx"
+      ],
+      "surfaces": [
+        "/guides/deepfake-of-your-child",
+        "/guides/nudify-apps"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A21 J01-1 replacement opening (https://www.scotland.police.uk/about-us/how-we-do-it/call-handling/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-912",
+      "wording": "This guide is for when someone has made, shared or threatened to share a fake picture or video of your child.",
+      "sources": [
+        "content/guides/deepfake-of-your-child.mdx"
+      ],
+      "surfaces": [
+        "/guides/deepfake-of-your-child"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Kept the earlier opening context after the 999 lines moved first (Astra A21 J01-1); \"image\" changed to \"picture or video\" (shared words part 5). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-913",
+      "wording": "If someone has made, shared or threatened to share a fake picture or video of your child, stay with them, call 101 now about threats, blackmail or sexual pressure, then report the post and ask for removal.",
+      "sources": [
+        "content/guides/deepfake-of-your-child.mdx"
+      ],
+      "surfaces": [
+        "/guides/deepfake-of-your-child"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Page summary brought into line with Astra A21 J01-1 (999 first, 101 for threats with no emergency). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-914",
+      "wording": "If someone is asking for sexual pictures, money or a meeting, making threats, or you suspect grooming or sexual abuse, and there is no emergency, call the police on **101** now.",
+      "sources": [
+        "content/guides/deepfake-of-your-child.mdx"
+      ],
+      "surfaces": [
+        "/guides/deepfake-of-your-child"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A21 J01-1: apply the same 999/101 distinction wherever repeated (https://www.gov.uk/contact-police). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-915",
+      "wording": "Don't ask them to show or send the picture or video, and don't search for it, reopen it, download it, screenshot it or forward it to anyone, including the school or the police.",
+      "sources": [
+        "content/guides/deepfake-of-your-child.mdx"
+      ],
+      "surfaces": [
+        "/guides/deepfake-of-your-child"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): \"image\" changed to \"picture or video\" (shared words part 5); otherwise unchanged (Astra A21 answer 2 called this section the best model). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-916",
+      "wording": "Report the post or account using the app's report button, whether the picture or video is sexual or otherwise abusive.",
+      "sources": [
+        "content/guides/deepfake-of-your-child.mdx"
+      ],
+      "surfaces": [
+        "/guides/deepfake-of-your-child"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): \"image\" changed to \"picture or video\" (shared words part 5). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-917",
+      "wording": "Describe what happened without sending the picture or video.",
+      "sources": [
+        "content/guides/deepfake-of-your-child.mdx"
+      ],
+      "surfaces": [
+        "/guides/deepfake-of-your-child"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): \"image\" changed to \"picture or video\" (shared words part 5). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-918",
+      "wording": "If the sexual picture or video shows them as a child and you already know its public web address, it can still be reported to the [IWF](https://www.iwf.org.uk/en/uk-report/).",
+      "sources": [
+        "content/guides/deepfake-of-your-child.mdx"
+      ],
+      "surfaces": [
+        "/guides/deepfake-of-your-child"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): \"image\" changed to \"picture or video\" (shared words part 5) (https://www.iwf.org.uk/en/uk-report/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-919",
+      "wording": "These tools can be advertised on social media. The fake pictures they produce can spread quickly in group chats. Someone may call it a joke, but the harm to the person in the picture is real.",
+      "sources": [
+        "content/guides/nudify-apps.mdx"
+      ],
+      "surfaces": [
+        "/guides/nudify-apps"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A21 J01-13 replacement (https://assets.childrenscommissioner.gov.uk/wpuploads/2025/04/Children-nudification-tools-and-sexually-explicit-deepfakes-April-2025.pdf). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-920",
+      "wording": "You can report what you have been told without seeing the picture or video or waiting for school.",
+      "sources": [
+        "content/guides/nudify-apps.mdx"
+      ],
+      "surfaces": [
+        "/guides/nudify-apps"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): \"image\" changed to \"picture or video\" (shared words part 5). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-921",
+      "wording": "Don't open, save, screenshot, copy, download or forward it, or ask your child to show or resend it.",
+      "sources": [
+        "content/guides/nudify-apps.mdx",
+        "content/guides/what-a-photo-gives-away.mdx"
+      ],
+      "surfaces": [
+        "/guides/nudify-apps",
+        "/guides/what-a-photo-gives-away"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md) part 5, shorter line. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-922",
+      "wording": "You can report the sender or account through the app without reopening the picture or video, using any username, time or link you already have.",
+      "sources": [
+        "content/guides/nudify-apps.mdx"
+      ],
+      "surfaces": [
+        "/guides/nudify-apps"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): \"image\" changed to \"picture or video\" (shared words part 5). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-923",
+      "wording": "**If it is another pupil,** contact the school's child-protection lead today, without sending the picture or video.",
+      "sources": [
+        "content/guides/nudify-apps.mdx"
+      ],
+      "surfaces": [
+        "/guides/nudify-apps"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): \"image\" changed to \"picture or video\" (shared words part 5). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-924",
+      "wording": "If you can keep them from harm for now, stay with them and get urgent advice today.",
+      "sources": [
+        "content/guides/ai-companions.mdx",
+        "content/playbooks/gambling-loot-boxes.mdx"
+      ],
+      "surfaces": [
+        "/guides/ai-companions",
+        "/library/playbooks/gambling-loot-boxes"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md) part 10, then line; covers Astra A22 J02-1 and J02-19 (Astra asked for \"now\"; shared words keep \"today\"). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-925",
+      "wording": "Report the account or character in the app.",
+      "sources": [
+        "content/guides/ai-companions.mdx"
+      ],
+      "surfaces": [
+        "/guides/ai-companions"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A22 J02-3 replacement, first sentence (https://www.ceop.police.uk/ceop-reporting/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-926",
+      "wording": "If someone is threatening them, stop contact. Don't pay or send anything else. You can tell the police what happened without collecting the picture or video.",
+      "sources": [
+        "content/guides/ai-companions.mdx"
+      ],
+      "surfaces": [
+        "/guides/ai-companions"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A22 J02-2 replacement, \"image\" changed to \"picture or video\" (shared words part 5) (https://www.police.uk/advice/advice-and-information/online-safety/online-safety/sextortion/sextortion-reporting-it-to-us/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-927",
+      "wording": "Call 999 now if the theft is happening or has just happened, the person who took the phone may still be nearby, someone has been hurt or threatened, or anyone feels unsafe.",
+      "sources": [
+        "content/guides/hacked-account-or-lost-phone.mdx"
+      ],
+      "surfaces": [
+        "/guides/hacked-account-or-lost-phone"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md), a stolen phone: first; covers Astra A20 J01-16, A22 J02-6 and A23 J01-11 (https://www.police.uk/cp/crime-prevention/personal-safety-how-to-stay-safe/mobile-phone-advice/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-928",
+      "wording": "Could a partner, an ex or someone close to you be watching your accounts or your phone? Changing a password, signing out a device or calling the bank could show them that you know. If you're afraid of them, get domestic abuse advice first, from a device they can't check.",
+      "sources": [
+        "content/guides/hacked-account-or-lost-phone.mdx"
+      ],
+      "surfaces": [
+        "/guides/hacked-account-or-lost-phone"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md) part 2. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-929",
+      "wording": "Otherwise, if money or bank details may be at risk, call your bank now.",
+      "sources": [
+        "content/guides/hacked-account-or-lost-phone.mdx"
+      ],
+      "surfaces": [
+        "/guides/hacked-account-or-lost-phone"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md) part 2, then line; covers Astra A22 J02-7. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-930",
+      "wording": "Use the number on your card or statement. Don't wait for a payment to appear.",
+      "sources": [
+        "content/guides/hacked-account-or-lost-phone.mdx"
+      ],
+      "surfaces": [
+        "/guides/hacked-account-or-lost-phone"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A22 J02-7 replacement (https://stopthinkfraud.campaign.gov.uk/recovery-from-fraud/recovering-losses/what-to-do-if-youve-shared-personal-information/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-931",
+      "wording": "If money has gone, [see what to do in the first hour after a scam](/first-hour) too.",
+      "sources": [
+        "content/guides/hacked-account-or-lost-phone.mdx"
+      ],
+      "surfaces": [
+        "/guides/hacked-account-or-lost-phone"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Keeps the existing pointer to /first-hour after the bank line moved (Astra A22 J02-7). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-932",
+      "wording": "Use a phone or computer you trust, that the person you're worried about can't see or control.",
+      "sources": [
+        "content/guides/hacked-account-or-lost-phone.mdx"
+      ],
+      "surfaces": [
+        "/guides/hacked-account-or-lost-phone"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md) part 2, which device to use. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-933",
+      "wording": "Phone shown on a map?",
+      "sources": [
+        "content/guides/hacked-account-or-lost-phone.mdx"
+      ],
+      "surfaces": [
+        "/guides/hacked-account-or-lost-phone"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Label for the shared map line. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-934",
+      "wording": "Don't go there yourself. If you think it was stolen, tell the police what the map shows.",
+      "sources": [
+        "content/guides/hacked-account-or-lost-phone.mdx"
+      ],
+      "surfaces": [
+        "/guides/hacked-account-or-lost-phone"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md), a stolen phone: if a map shows where it is; covers Astra A20 J01-16 and A22 J02-6. Replaces Ben's page item 56. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-935",
+      "wording": "Follow **First steps** above now, including contacting your bank and mobile network.",
+      "sources": [
+        "content/guides/hacked-account-or-lost-phone.mdx"
+      ],
+      "surfaces": [
+        "/guides/hacked-account-or-lost-phone"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A20 J01-16 replacement for the start of the second checklist (https://www.met.police.uk/cp/crime-prevention/personal-safety-how-to-stay-safe/mobile-phone-advice/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-936",
+      "wording": "On another device, use **Find My** (iPhone) or **Find Hub** (Android) to see where it is or play a sound.",
+      "sources": [
+        "content/guides/hacked-account-or-lost-phone.mdx"
+      ],
+      "surfaces": [
+        "/guides/hacked-account-or-lost-phone"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Shortened: marking as lost moved to First steps (Astra A20 J01-16: remove duplicated preliminary steps). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-937",
+      "wording": "For a missing iPhone, check your Apple Account under Devices. For Android, select the device and Settings in Find Hub. The original box may also show the IMEI. Don't delay reporting the theft to look for it.",
+      "sources": [
+        "content/guides/hacked-account-or-lost-phone.mdx"
+      ],
+      "surfaces": [
+        "/guides/hacked-account-or-lost-phone"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A22 J02-11 replacement (https://support.apple.com/en-gb/108037; https://support.google.com/android/answer/6160491). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-938",
+      "wording": "**Check your email forwarding rules, filters and recovery details.** Remove anything you didn't set up.",
+      "sources": [
+        "content/guides/hacked-account-or-lost-phone.mdx"
+      ],
+      "surfaces": [
+        "/guides/hacked-account-or-lost-phone"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A22 J02-8 replacement (https://www.ncsc.gov.uk/guidance/recovering-a-hacked-account). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-939",
+      "wording": "**Change the compromised password and every other account that used it, even if you add a passkey.**",
+      "sources": [
+        "content/guides/hacked-account-or-lost-phone.mdx"
+      ],
+      "surfaces": [
+        "/guides/hacked-account-or-lost-phone"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A22 J02-8 replacement (https://www.ncsc.gov.uk/guidance/recovering-a-hacked-account). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-940",
+      "wording": "**Sign out other sessions and remove unfamiliar sign-in methods.**",
+      "sources": [
+        "content/guides/hacked-account-or-lost-phone.mdx"
+      ],
+      "surfaces": [
+        "/guides/hacked-account-or-lost-phone"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A22 J02-8 replacement (https://support.google.com/accounts/answer/6294825?hl=en-GB). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-941",
+      "wording": "**Turn on two-step verification where available.**",
+      "sources": [
+        "content/guides/hacked-account-or-lost-phone.mdx"
+      ],
+      "surfaces": [
+        "/guides/hacked-account-or-lost-phone"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A22 J02-8 replacement (https://www.ncsc.gov.uk/guidance/recovering-a-hacked-account). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-942",
+      "wording": "**Set up a passkey on a device you control if the service offers one.**",
+      "sources": [
+        "content/guides/hacked-account-or-lost-phone.mdx"
+      ],
+      "surfaces": [
+        "/guides/hacked-account-or-lost-phone"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A22 J02-8 replacement (https://support.google.com/accounts/answer/13548313?hl=en-GB). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-943",
+      "wording": "Already paid, shared card or banking details, or given someone a banking security code? Contact your bank immediately, even if no money has gone.",
+      "sources": [
+        "content/guides/hi-mum-texts.mdx",
+        "content/guides/parcel-texts.mdx"
+      ],
+      "surfaces": [
+        "/guides/hi-mum-texts",
+        "/guides/parcel-texts"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A22 J02-12 replacement (https://www.ofcom.org.uk/phones-and-broadband/scam-calls-and-messages/what-to-do-about-a-scam-call-text-or-message). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-944",
+      "wording": "Call the number on your card or statement, or dial **159** yourself if your bank and phone provider support it.",
+      "sources": [
+        "content/guides/hi-mum-texts.mdx",
+        "content/guides/parcel-texts.mdx"
+      ],
+      "surfaces": [
+        "/guides/hi-mum-texts",
+        "/guides/parcel-texts"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A22 J02-12 replacement (https://stopscamsuk.org.uk/campaign/get-help-now/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-945",
+      "wording": "If you clicked a suspicious link or installed something suspicious, use another trusted device or borrow a phone. Don't use banking apps on the affected device until your bank or mobile provider says you can.",
+      "sources": [
+        "content/guides/hi-mum-texts.mdx",
+        "content/guides/parcel-texts.mdx"
+      ],
+      "surfaces": [
+        "/guides/hi-mum-texts",
+        "/guides/parcel-texts"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A22 J02-12 replacement, with \"until it's safe\" reworded (banned word) (https://stopthinkfraud.campaign.gov.uk/recovery-from-fraud/recovering-losses/what-to-do-if-youve-shared-personal-information/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-946",
+      "wording": "Contact your mobile provider too if you clicked the link or installed anything on your phone.",
+      "sources": [
+        "content/guides/parcel-texts.mdx"
+      ],
+      "surfaces": [
+        "/guides/parcel-texts"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A22 J02-12, addition for parcel texts. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-947",
+      "wording": "Ask them to tell you the family code word. Don't give it to them.",
+      "sources": [
+        "content/guides/hi-mum-texts.mdx"
+      ],
+      "surfaces": [
+        "/guides/hi-mum-texts"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A22 J02-13, addition for Hi Mum texts. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-948",
+      "wording": "The callback is the check that still works.",
+      "sources": [
+        "content/guides/hi-mum-texts.mdx"
+      ],
+      "surfaces": [
+        "/guides/hi-mum-texts"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Kept from the earlier line, split so the callback steps can follow (Astra A22 J02-13). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-949",
+      "wording": "Hang up. Use a different phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to the scammer.",
+      "sources": [
+        "content/guides/hi-mum-texts.mdx",
+        "content/guides/parcel-texts.mdx"
+      ],
+      "surfaces": [
+        "/guides/hi-mum-texts",
+        "/guides/parcel-texts"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Ben's approved landline words (CLM-3635), used in place of Astra A22 J02-13's five-minute wait (sorted overview GROUP-A: keep Ben's words) (https://www.reportfraud.police.uk/courier-fraud/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-950",
+      "wording": "Then call the number you already trust.",
+      "sources": [
+        "content/guides/hi-mum-texts.mdx"
+      ],
+      "surfaces": [
+        "/guides/hi-mum-texts"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Kept from the earlier callback line (Astra A22 J02-13). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-951",
+      "wording": "If a crime is happening now, contact local police on 999 in an emergency or 101 otherwise. If you live in Scotland or the crime happened there, report it to Police Scotland on 101. Otherwise, in England, Wales or Northern Ireland, use Report Fraud at reportfraud.police.uk or call 0300 123 2040.",
+      "sources": [
+        "content/guides/hi-mum-texts.mdx",
+        "content/guides/parcel-texts.mdx"
+      ],
+      "surfaces": [
+        "/guides/hi-mum-texts",
+        "/guides/parcel-texts"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A22 J02-16 replacement, keeping the service name Report Fraud before its address (https://www.reportfraud.police.uk/reporting-a-fraud/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-952",
+      "wording": "**Report the text:** for an ordinary scam SMS, forward it free to **7726**. If asked, reply with the sender's number. For WhatsApp or another messaging app, report and block the sender in the app. Complete the reporting steps before deleting the message.",
+      "sources": [
+        "content/guides/parcel-texts.mdx"
+      ],
+      "surfaces": [
+        "/guides/parcel-texts"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A22 J02-15 replacement (https://www.reportfraud.police.uk/how-to-report-suspicious-activity/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-953",
+      "wording": "**Contact your bank first,** as set out at the top of this page.",
+      "sources": [
+        "content/guides/parcel-texts.mdx"
+      ],
+      "surfaces": [
+        "/guides/parcel-texts"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Points back to the bank-first lines moved to the top (Astra A22 J02-12). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-954",
+      "wording": "If you installed an app the message suggested",
+      "sources": [
+        "content/guides/parcel-texts.mdx"
+      ],
+      "surfaces": [
+        "/guides/parcel-texts"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Heading changed so someone who installed a genuine courier app is not sent to a factory reset (Astra A22 J02-17). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-955",
+      "wording": "**If you installed an app suggested by the suspicious message or think you installed malware**, stop signing into accounts on that phone. Protect your bank using another device first. The NCSC advises a factory reset as soon as possible. This erases personal data stored on the device. Don't make a new backup first. Restore only a backup you know predates the infection. Change passwords entered since installation, including any entered during reset, and change reused passwords elsewhere.",
+      "sources": [
+        "content/guides/parcel-texts.mdx"
+      ],
+      "surfaces": [
+        "/guides/parcel-texts"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A22 J02-17 replacement (https://www.ncsc.gov.uk/guidance/scam-missed-parcel-sms-messages). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-956",
+      "wording": "**Has an intimate picture or video been shared, faked or used to threaten your child?** Skip this exercise. Don't search for it.",
+      "sources": [
+        "content/guides/what-a-photo-gives-away.mdx"
+      ],
+      "surfaces": [
+        "/guides/what-a-photo-gives-away"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A22 J02-18 replacement, \"image\" changed to \"picture or video\" (shared words part 5) (https://www.iwf.org.uk/resources/ai-child-abuse-imagery-parent-guide/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-957",
+      "wording": "Otherwise follow the [emergency help steps](/emergency) now. Ask police for advice before deleting a threatening chat or account. For this check-up, use only ordinary photos your child is comfortable showing you.",
+      "sources": [
+        "content/guides/what-a-photo-gives-away.mdx"
+      ],
+      "surfaces": [
+        "/guides/what-a-photo-gives-away"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A22 J02-18 replacement (https://www.ceopeducation.co.uk/parents/articles/Sharing-pictures-and-videos-of-your-child-online/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-958",
+      "wording": "Check the spending controls above and agree the rules together in your [family agreement](/library/family-agreement).",
+      "sources": [
+        "content/playbooks/gambling-loot-boxes.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/gambling-loot-boxes"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A22 J02-20: the earlier line pointed to platform guides no longer linked. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-959",
+      "wording": "Meta announced a temporary pause on teens using its existing AI characters. Its general AI assistant remains available to teens.",
+      "sources": [
+        "content/guides/ai-companions.mdx"
+      ],
+      "surfaces": [
+        "/guides/ai-companions"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A22 J02-5 replacement, second and third sentences (https://about.fb.com/news/2025/10/teen-ai-safety-approach/, cited by Astra, not opened by us). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-960",
+      "wording": "**Tell the police about a theft.**",
+      "sources": [
+        "content/guides/hacked-account-or-lost-phone.mdx"
+      ],
+      "surfaces": [
+        "/guides/hacked-account-or-lost-phone"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): own label for the police step, moved before the passwords steps (Astra A22 J02-6, A20 J01-16). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
       "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
       "status": "pending-ben",
       "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
