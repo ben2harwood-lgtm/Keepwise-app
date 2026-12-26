@@ -12,7 +12,7 @@ interface Fix { course: string; lesson: number; part: Part; old: string; now: st
 interface Addition { course: string; lesson: number; part: "understand" | "do"; text: string; first?: boolean }
 
 /** Beside each exercise that could bring out pressure, grooming or threats. */
-const PRESSURE = "If someone online threatens your child, asks them for sexual pictures or tells them to keep the contact secret, listen without blame. If anyone is in immediate danger or someone is threatening violence, call 999 now. Otherwise call the police on 101 now. For suspected online child sexual abuse or grooming, you can also report to CEOP. For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.";
+const PRESSURE = "If someone online threatens your child, asks them for sexual pictures or tells them to keep the contact secret, listen without blame. Don’t ask to see any sexual pictures. If anyone is in immediate danger or someone is threatening violence, call 999 now. Otherwise call the police on 101 now. Stop replying. Don’t pay, don’t send any more images or videos, and don’t agree to meet. For suspected online child sexual abuse or grooming, you can also report to CEOP. If you’ve already told the police or children’s social services, you don’t need to tell CEOP as well. For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.";
 const AI_RULES = "Before using an AI tool, check its age and account rules. Follow the school’s instructions where relevant. Keep names, photographs, private information and identifiable schoolwork out of practice prompts. You can do this exercise on paper.";
 
 export const FIXES: readonly Fix[] = [
@@ -20,6 +20,8 @@ export const FIXES: readonly Fix[] = [
     now: "Agree a simple way to ask for help." },
   { course: "their-first-tablet", lesson: 2, part: "do", old: "Try “If something confuses you, bring it to me and we’ll look together.”",
     now: "Try “If something confuses or worries you, put the tablet down and tell me. You won’t be in trouble for asking.”" },
+  { course: "their-first-phone", lesson: 0, part: "understand", old: "Each extra app adds a decision about who can make contact, what can be bought and what to do when a request arrives.",
+    now: "For each extra app, check whether it allows messages, purchases or requests." },
   { course: "starting-secondary-school", lesson: 1, part: "understand", old: "A rule is easier to use when it says what happens and when.", now: "Say what happens and when." },
   { course: "understanding-gaming", lesson: 2, part: "understand", old: "Stopping is easier to discuss before a match.", now: "Agree how to stop before a match starts." },
   { course: "group-chats-and-messaging", lesson: 0, part: "understand", old: "If the account is new, look at the provider’s current age and account rules before set-up.",
@@ -33,6 +35,10 @@ export const FIXES: readonly Fix[] = [
     now: "Check the current UK rules and the provider’s age requirements before opening or continuing an account." },
   { course: "social-media-and-online-pressure", lesson: 0, part: "do", old: "Decide whether to wait, choose another way to meet the need or try a limited use.",
     now: "If your child isn’t eligible, choose another way to meet the need. If they are, decide whether to wait or try a limited use. Check again when the rules change." },
+  { course: "privacy-photos-and-digital-footprints", lesson: 1, part: "do", old: "Choose an ask-first rule for images of other people.",
+    now: "Choose an ask-first rule for images of other people, and respect a refusal." },
+  { course: "privacy-photos-and-digital-footprints", lesson: 2, part: "do", old: "Agree what an adult will say if a child asks them to remove a photo they posted.",
+    now: "If your child asks you to remove a photo you posted, take it down." },
   { course: "ai-explained-for-parents", lesson: 2, part: "understand", old: "A provider’s terms and the school’s rules still matter when you move beyond practice.", now: AI_RULES },
   { course: "ai-and-homework", lesson: 0, part: "understand", old: "If it is unclear, ask before using an AI tool.",
     now: "For assessed work, check the school’s instructions and the awarding body’s rules. Ask before using AI if anything is unclear." },
@@ -77,12 +83,13 @@ export const ADDITIONS: readonly Addition[] = [
     text: "Many schools restrict phone use during the school day. Ask the school office how to get an urgent message to your child, and agree separately how you’ll stay in touch on the journey." },
   { course: "understanding-gaming", lesson: 2, part: "understand", text: PRESSURE },
   { course: "group-chats-and-messaging", lesson: 2, part: "understand",
-    text: "Don’t open, save, screenshot, copy, download or forward a nude or sexual image or video of an under-18, and don’t ask a child to show or resend it. If anyone is in immediate danger or someone is threatening violence, call 999 now. Otherwise call the police on 101 now." },
+    text: "Don’t open, save, screenshot, copy, download or forward a nude or sexual image or video of an under-18, and don’t ask a child to show or resend it. If a chat has a nude or sexual picture or video of an under-18, call 999 now if anyone is in immediate danger or someone is threatening violence. Otherwise call the police on 101 now." },
   { course: "social-media-and-online-pressure", lesson: 1, part: "understand", text: PRESSURE },
+  { course: "ai-and-homework", lesson: 1, part: "understand", text: AI_RULES },
   { course: "ai-companions", lesson: 0, part: "understand", first: true,
     text: "Many AI companion apps aren’t meant for under-18s. Some can introduce sexual or harmful content without being asked. Check the age limit first. Use the fictional example below without opening an app." },
   { course: "ai-companions", lesson: 1, part: "understand",
-    text: "If a reply encourages harm, sexual activity or secrecy, stop the conversation. Listen without blame and report the content in the app. Call 999 now if there may have been an overdose or serious self-injury, or if you can’t keep them from harm. A child can call Childline free, any time, on 0800 1111." },
+    text: "Call 999 now if a child is in immediate danger, if there may have been an overdose or serious self-injury, or if you can’t keep them from harm. If you can keep them from harm for now, stay with them and get urgent advice today. If you suspect abuse, call the police on 101 now. If a reply encourages harm, sexual activity or secrecy, stop the conversation, listen without blame and report the content in the app. A child can call Childline free, any time, on 0800 1111." },
   { course: "scams-deepfakes-and-persuasive-content", lesson: 0, part: "understand",
     text: "Already shared bank details or a banking code? Contact your bank immediately, on the number on your card or statement." },
   { course: "conversations-without-the-lecture", lesson: 1, part: "understand", text: PRESSURE },

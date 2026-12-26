@@ -17,7 +17,7 @@ The links under each course at `/library/courses` come from `lib/member/sources.
 
 ## Corrected after the outside check of 26 December 2026 (job B25)
 
-Every safety, legal and factual correction is in `lib/member/course-fixes.ts`, with the words it replaces. All are PENDING: CLM-415-049 to 086. Member courses must not open until they are approved. The eight opinions written as facts, the two safety lines and the school phone line that this page used to list are among them.
+Every safety, legal and factual correction is in `lib/member/course-fixes.ts`, with the words it replaces. All are PENDING: CLM-415-049 to 089. Member courses must not open until they are approved. The eight opinions written as facts, the two safety lines and the school phone line that this page used to list are among them.
 
 HELD by launch rule 4, though some guides mention it already: the under-16 rules in Social Media, 1 and More Independence, 2. The new lines say to check the current UK rules, without naming the change. If the rule is lifted, use the wording in finding J04-6.
 
@@ -29,11 +29,12 @@ HELD by launch rule 4, though some guides mention it already: the under-16 rules
 | J04-10 | The tick box beside its label, and a named link to the tool each lesson uses. |
 | J04-11 (first part) | "A short list makes the set-up easier" is an opinion. |
 | J04-12 | Clearer steps for purchase approval on a tablet, with three Apple and Google links. |
-| J04-13, J04-14 | Plainer first-phone lines, and a smaller job for one sitting. |
+| J04-3, J04-5 (links) | Clickable CEOP and GOV.UK links inside a lesson. Each lesson page already links to /emergency, which has them. |
+| J04-13 (last part), J04-14 | A plainer first-phone line, and a smaller job for one sitting. |
 | J04-16 (first part) | "Payment surfaces" is jargon, and "half past" has no hour. |
 | J04-17 (last part) | A line for muting a chat without giving a reason. |
 | J04-18 (last part), J04-19 | A reminder everyone can use, and a weekend routine that a task creates. |
-| J04-21 | School photo rules, taking down a photo when a child asks, and an NSPCC link. |
+| J04-21 (the rest) | School photo rules, and an NSPCC link. |
 | J04-22 | A made-up AI answer to examine in the bird example. |
 | J04-24 (last part) | A made-up instruction to find in the homework exercise. |
 | J04-28 (the rest) | Smaller steps in Getting More from Technology. |
