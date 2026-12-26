@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { brand } from "../../lib/brand";
 import { BULLYING_HELP, PICTURE_HELP, pictureHelpHeld } from "../../lib/safety/picture-help";
 import { HOME_ABUSE_HELP, homeAbuseHelpHeld } from "../../lib/safety/home-abuse-help";
+import { EMERGENCY_ORDER } from "../../lib/safety/emergency-order";
 import { MISSING_CHILD_HELP, missingChildHelpHeld } from "../../lib/safety/missing-child-help";
 import { EarlyLeave } from "../../components/free-tools/EarlyLeave";
 import { LeavePage } from "../../components/free-tools/LeavePage";
@@ -107,7 +108,30 @@ const SITUATIONS = [
   { id: "worried", label: "Worried about a child in general" },
 ] as const;
 
+/** The links to each card. The order of the page decides where they go. */
+function Situations() {
+  const blackmailLink = !EMERGENCY_ORDER.linksFirst.held && !EMERGENCY_ORDER.blackmailLink.held;
+  return (
+    <>
+      {!homeAbuseHelpHeld() && <EarlyLeave />}
+      <nav className={EMERGENCY_ORDER.linksFirst.held ? `container narrow ${styles.jump}` : `container narrow ${styles.jump} ${styles.jumpFirst}`} aria-labelledby="situations-title">
+        <h2 id="situations-title" className={styles.jumpTitle}>{blackmailLink ? EMERGENCY_ORDER.blackmailLink.title : "Something else? Find your situation"}</h2>
+        <ul>
+          {!missingChildHelpHeld() && <li><a href="#missing">{MISSING_CHILD_HELP.TITLE}</a></li>}
+          {blackmailLink && <li><a href="#child-threatened">{EMERGENCY_ORDER.blackmailLink.label}</a></li>}
+          {!pictureHelpHeld() && <li><a href="#bullying">{BULLYING_HELP.TITLE}</a></li>}
+          {SITUATIONS.map((s) => (
+            <li key={s.id}><a href={`#${s.id}`}>{s.id === "image-shared" && !pictureHelpHeld() ? PICTURE_HELP.TITLE : s.label}</a></li>
+          ))}
+          {!homeAbuseHelpHeld() && <li><a href="#more-help">{HOME_ABUSE_HELP.TITLE}</a></li>}
+        </ul>
+      </nav>
+    </>
+  );
+}
+
 export default function EmergencyPage() {
+  const linksFirst = !EMERGENCY_ORDER.linksFirst.held;
   return (
     <>
       <header className="site-header">
@@ -148,8 +172,9 @@ export default function EmergencyPage() {
         </section>
 
         <section className="section" style={{ paddingTop: 0 }} aria-labelledby="who-to-contact">
+          {linksFirst && <Situations />}
           <h2 id="who-to-contact" className="visually-hidden">Who to contact</h2>
-          {/* One block for every age, first on the page, in the same words as the offline copy. The start
+          {/* One block for every age, before the other cards, in the same words as the offline copy. The start
               page links to #child-threatened. */}
           <div id="child-threatened" className={`container narrow ${styles.crisis}`}>
             <article id="sextortion" className="emergency-card">
@@ -191,18 +216,7 @@ export default function EmergencyPage() {
             </article>
           </div>
 
-          {!homeAbuseHelpHeld() && <EarlyLeave />}
-          <nav className={`container narrow ${styles.jump}`} aria-labelledby="situations-title">
-            <h2 id="situations-title" className={styles.jumpTitle}>Something else? Find your situation</h2>
-            <ul>
-              {!missingChildHelpHeld() && <li><a href="#missing">{MISSING_CHILD_HELP.TITLE}</a></li>}
-              {!pictureHelpHeld() && <li><a href="#bullying">{BULLYING_HELP.TITLE}</a></li>}
-              {SITUATIONS.map((s) => (
-                <li key={s.id}><a href={`#${s.id}`}>{s.id === "image-shared" && !pictureHelpHeld() ? PICTURE_HELP.TITLE : s.label}</a></li>
-              ))}
-              {!homeAbuseHelpHeld() && <li><a href="#more-help">{HOME_ABUSE_HELP.TITLE}</a></li>}
-            </ul>
-          </nav>
+          {!linksFirst && <Situations />}
 
           <div className="container two-card-grid">
             {!missingChildHelpHeld() && (

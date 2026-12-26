@@ -45,6 +45,11 @@
   padding-bottom: var(--kw-space-4, 16px);
 }
 
+/* Above the blackmail card, under the intro. */
+.jumpFirst {
+  padding-top: var(--kw-space-5, 24px);
+}
+
 .jumpTitle {
   margin: 0 0 4px;
   font-size: 1.125rem;
