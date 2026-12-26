@@ -162,7 +162,7 @@ export default function EmergencyPage() {
         </div>
       </div>
 
-      <main className={styles.sheet}>
+      <main className={fixed ? `${styles.sheet} ${styles.fourSheets}` : styles.sheet}>
         <section className="page-hero">
           <div className="container">
             <p className="eyebrow" style={{ color: "var(--emergency)" }}>
@@ -244,6 +244,7 @@ export default function EmergencyPage() {
               <article id="hurt" className="emergency-card">
                 <h3>{HURT_CHILD_HELP.TITLE}</h3>
                 <p><strong><Tappable line={HURT_CHILD_HELP.EMERGENCY} /></strong></p>
+                <p><Tappable line={NEW.ARE_YOU_THE_CHILD} /></p>
                 <p><Tappable line={HURT_CHILD_HELP.OTHERWISE} /></p>
                 <p>{HURT_CHILD_HELP.CHILD}</p>
               </article>
@@ -270,6 +271,7 @@ export default function EmergencyPage() {
                 <p><strong><Tappable line={PICTURE_HELP.POLICE.lead} /></strong> {PICTURE_HELP.POLICE.rest}</p>
                 <p><Tappable line={PICTURE_HELP.ADVICE} /></p>
                 <p><strong>{PICTURE_HELP.YOU.lead}</strong> {PICTURE_HELP.YOU.rest}</p>
+                <p><Tappable line={PICTURE_HELP.STAFF} /></p>
                 <p><strong>{PICTURE_HELP.SCHOOL.lead}</strong> {PICTURE_HELP.SCHOOL.rest}</p>
                 <p><Tappable line={PICTURE_HELP.SAYS_NO} /></p>
               </>}
@@ -305,7 +307,10 @@ export default function EmergencyPage() {
             <article id="grooming" className="emergency-card">
               <h3>Suspected grooming</h3>
               <p>{COPY.GROOMING_WHO}</p>
-              {fixed && <p><strong><Tappable line={NEW.GROOMING_NOW} /></strong></p>}
+              {fixed && <>
+                <p><strong><Tappable line={NEW.GROOMING_NOW} /></strong></p>
+                <p><Tappable line={NEW.ARE_YOU_THE_CHILD} /></p>
+              </>}
               <p>
                 <strong>If a child is in immediate danger, call <Tel n="999" /> now.</strong>{" "}
                 To report suspected abuse to the police when there is no immediate
@@ -391,6 +396,7 @@ export default function EmergencyPage() {
                 sexual pressure or suspected abuse to the police (<Tel n="101" /> when
                 there&apos;s no immediate danger) without waiting for school.
               </p>
+              {!pictureHelpHeld() && <p><Tappable line={PICTURE_HELP.SCHOOL_STAFF} /></p>}
               <p>
                 {pictureHelpHeld()
                   ? "If pupils are involved, tell the school's safeguarding or child-protection lead today."
@@ -401,7 +407,6 @@ export default function EmergencyPage() {
                 local Health and Social Care Trust. Use CEOP for online sexual
                 abuse or grooming.
               </p>
-              {!pictureHelpHeld() && <p><Tappable line={PICTURE_HELP.SCHOOL_STAFF} /></p>}
             </article>
 
             <article id="worried" className="emergency-card">

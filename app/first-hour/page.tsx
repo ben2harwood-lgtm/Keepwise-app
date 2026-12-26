@@ -223,7 +223,7 @@ export default function FirstHourPage() {
             </div>
           </Step>
 
-          <Step n={7} id="family" title="Tell your family">
+          <Step n={7} id="family" title={STEPS[6].title}>
             <p className={styles.doFirst}>Tell one person you trust today. No blame: these scams are built to fool careful people.</p>
             <ul>
               <li>Warn family and friends if the scammer used your name, number or accounts.</li>
@@ -238,6 +238,7 @@ export default function FirstHourPage() {
             <h2 id="other" className={styles.panelTitle}>Something else happened?</h2>
             <div className={styles.panelBody}>
               <h3 className={styles.legend}>An account has been hacked</h3>
+              {fixed && <p>{NEW.HACKED_WATCHED}</p>}
               <p>
                 {fixed ? NEW.HACKED : "Use the service's own recovery page: type its address yourself, never use a link from a message. Start with your email account. Then change the password, turn on 2-step verification, check the recovery phone and email, and tell your contacts not to trust messages from that account for now."} The <a href="https://www.ncsc.gov.uk/guidance/recovering-a-hacked-account">National Cyber Security Centre</a> has step-by-step help.
               </p>
@@ -267,7 +268,8 @@ export default function FirstHourPage() {
               titles={[STEPS[0].title, STEPS[1].title, STEPS[2].title]}
               disconnect={fixed ? NEW.EASY_DISCONNECT : precautions.disconnect}
               bank={<>{fixed && <li>{COPY.LANDLINE}</li>}<li><Line text={COPY.CALL_BANK} /></li>{!fixed && <li>{COPY.LANDLINE}</li>}<li>{COPY.ABOUT_159}</li></>}
-              beforePasswords={precautions.beforePasswords}
+              collect={fixed && <li><strong><Line text={NEW.EASY_COLLECT} /></strong></li>}
+              beforePasswords={<>{fixed && <li><Line text={NEW.EASY_WATCHED} /></li>}{precautions.beforePasswords}</>}
             />
             <h3>4. {STEPS[3].title}</h3>
             <ul>

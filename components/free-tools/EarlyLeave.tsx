@@ -14,7 +14,10 @@ e.preventDefault();
 if(!a.hasAttribute("data-leave"))return location.replace(a.getAttribute("href"));
 var r=document.documentElement,to=r.dataset.app==="1"?"/":${JSON.stringify(LEAVE_TO)};
 r.style.display="none";
-setTimeout(function(){var l=document.createElement("a");l.href=to;l.rel="noreferrer";l.textContent=document.title=${JSON.stringify(STALLED_LINK)};document.body.replaceChildren(l);r.style.display="";l.focus()},${STALLED_AFTER});
+setTimeout(function(){var l=document.createElement("a");l.href=to;l.rel="noreferrer";l.textContent=${JSON.stringify(STALLED_LINK)};
+l.onclick=function(e){e.preventDefault();location.replace(to)};
+function show(){var b=document.body;if(document.title!==l.textContent)document.title=l.textContent;if(b.childNodes.length!==1||b.firstChild!==l)b.replaceChildren(l)}
+stop();show();new MutationObserver(show).observe(document,{childList:true,subtree:true});r.style.display="";l.focus()},${STALLED_AFTER});
 location.replace(to);
 };document.addEventListener("click",window.kwEarlyLeave)}`;
 

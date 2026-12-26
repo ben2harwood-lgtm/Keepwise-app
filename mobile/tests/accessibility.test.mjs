@@ -54,20 +54,20 @@ test(`the whole top instruction calls 999 and every number has a service name ($
   // Count each service once per incident, then check every action including both renewed calls.
   const links = help.split('<section class="card">').flatMap(section =>
     [...new Set([...section.matchAll(contact)].map(match => match[1]))]);
-  assert.equal(links.length, next ? 38 : 19);
+  assert.equal(links.length, next ? 40 : 19);
   const actions = [...help.matchAll(contact)];
   assert.deepEqual(actions.map(match => match[1]), next ? [
     "999", "02890650222", "101",
     "999", "999", "999", "116123", "101", "08001111", "03456000459",
     "999", "999", "999", "101", "999", // Missing.
-    "999", "101", // Hurt.
-    "999", "999", "08001111", "999", "101", "101", "101", "101", "101", "999", // A picture.
+    "999", "08001111", "101", // Hurt.
+    "999", "999", "08001111", "999", "101", "101", "101", "101", "999", "101", "101", "999", // A picture.
     "999", "999", "08001111", "101", "999", "101", "101", "999", "08001111", "08088005000", // Bullying.
-    "999", "999", "101",
+    "999", "08001111", "999", "101",
     "999", "101", "03001232040", "101", "101",
     "999", "101",
     "999", "999", "111", "08088088000", "08001111", "85258", "116123",
-    "999", "101", "101", "999", "999", "101",
+    "999", "101", "999", "101", "101", "999",
     "999", "101", "08001979995", "08088005000",
   ] : [
     "999", "999", "999", "999", "116123", "101", "08001111", "03456000459",

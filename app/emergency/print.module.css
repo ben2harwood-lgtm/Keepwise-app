@@ -101,6 +101,11 @@
     font: 11pt/1.1 Arial, sans-serif;
   }
 
+  /* With every correction on, the page needs four sheets. At 11pt the list of sources alone ran to a fifth. */
+  .fourSheets {
+    font-size: 10.5pt;
+  }
+
   .sheet h1 {
     margin: 5pt 0;
     color: black;

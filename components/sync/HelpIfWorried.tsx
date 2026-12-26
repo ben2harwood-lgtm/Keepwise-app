@@ -26,6 +26,7 @@ export function HelpIfWorried() {
   return <details className={`${styles.glass} ${styles.details}`}>
     <summary>Support and quick exit</summary>
     <ul className={styles.points}>
+      {!QUICK_EXIT_LINE.held && <li>{QUICK_EXIT_LINE.DANGER}</li>}
       <li>If you’re worried about someone you share with, you can talk to a specialist before you change anything here. Leaving or removing someone changes the list they see.</li>
       {QUICK_EXIT_LINE.held ? <>
         <li>National Domestic Abuse Helpline (England): <a href="tel:08082000247">0808 2000 247</a></li>
@@ -34,7 +35,6 @@ export function HelpIfWorried() {
         <li>In danger now: call 999. If you can’t speak, cough or tap, and on a mobile press 55 when asked.</li>
         <li>Calling a number leaves it in your phone’s call log. The Quick exit button at the top of this page opens a weather page at once, but it doesn’t clear your browser history or call log.</li>
       </> : <>
-        <li>{QUICK_EXIT_LINE.DANGER}</li>
         <li>{QUICK_EXIT_LINE.CALL_LOG} {QUICK_EXIT_LINE.text}</li>
         {QUICK_EXIT_LINE.NUMBERS.map((line) => {
           const [before, number, after] = line.split(/(08\d\d(?: \d+)+)/);

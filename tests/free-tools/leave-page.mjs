@@ -114,6 +114,7 @@ try {
       if (url === exit && stalled) return route.fulfill({ status: 204 });
       return route.fulfill({ contentType: "text/html", body: url === `${site}/help` ? (early ? waiting : help) : "<p>Another page</p>" });
     });
+    await page.goto(`${site}/before`);
     await page.goto(`${site}/help`);
     if (app) await page.evaluate(() => document.documentElement.setAttribute("data-app", "1"));
     await page.getByText("Leave", { exact: true }).click({ noWaitAfter: true });
@@ -125,9 +126,20 @@ try {
     assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).display), "block");
     assert.equal(await seen(), "Open another page", "only the link shows");
     assert.equal(await page.evaluate(() => document.title), "Open another page");
+    // The page's own scripts arrive now and draw the whole page again.
+    const flashed = await page.evaluate(() => new Promise((done) => {
+      document.title = "Help";
+      document.body.innerHTML = "<p>Help words</p>";
+      requestAnimationFrame(() => done(document.documentElement.innerText.trim()));
+    }));
+    assert.equal(flashed, "Open another page", "late scripts can't bring the words back");
+    assert.equal(await page.evaluate(() => document.title), "Open another page");
+    await page.evaluate(() => document.querySelector("a").focus());
     stalled = false;
     await page.keyboard.press("Enter");
     await page.waitForURL(exit);
+    await page.goBack();
+    assert.equal(page.url(), `${site}/before`, "Back skips the help page after the link");
     await page.close();
   }
 
