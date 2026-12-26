@@ -1,5 +1,6 @@
 import { isPreviewSite } from "./preview";
 import { servedPath } from "./release";
+import { brand } from "./brand";
 import { salesOpen } from "./sales-open";
 import { validEmail } from "./auth/policy";
 import { getCurrentUser } from "./access";
@@ -22,7 +23,8 @@ export const legal = {
   registeredIn: process.env.NEXT_PUBLIC_REGISTERED_IN?.trim() || "England and Wales",
   registeredOffice: detail(process.env.NEXT_PUBLIC_REGISTERED_OFFICE),
   address: detail(process.env.NEXT_PUBLIC_LEGAL_ADDRESS),
-  // The ICO registration must be in the selling company's name.
+  // The ICO registration must be in the selling company's name. The notice shows only the reference in lib/company.ts
+  // (components/TrustNotes.tsx icoRegistration): a different value here hides it.
   icoNumber: detail(process.env.NEXT_PUBLIC_ICO_NUMBER),
   vatLine: process.env.NEXT_PUBLIC_VAT_LINE?.trim() || "",
   supportEmail: detail(supportAddress(process.env.NEXT_PUBLIC_SUPPORT_EMAIL)),
@@ -37,6 +39,14 @@ function companyDisclosure(email: string | null) {
   return `${legal.name}, registered in ${legal.registeredIn} under company number ${legal.companyNumber}. `
     + `Registered office: ${legal.registeredOffice}. Trading address: ${legal.address}.`
     + (email ? ` Email: ${email}.` : "")
+    + (legal.vatLine ? ` ${legal.vatLine}` : "");
+}
+/** The same facts for the privacy notice and the terms, with a second way to reach us (outside check A16, J01-5). */
+export function companyIntro(email: string | null): string {
+  const same = legal.registeredOffice === legal.address;
+  return `${brand.name} is run by ${legal.name}. We are registered at Companies House in ${legal.registeredIn}, company number ${legal.companyNumber}. `
+    + (same ? `Our registered office and trading address are ${legal.address}.` : `Our registered office is ${legal.registeredOffice}. Our trading address is ${legal.address}.`)
+    + (email ? ` Email ${email}, or write to us at our trading address.` : " Write to us at our trading address.")
     + (legal.vatLine ? ` ${legal.vatLine}` : "");
 }
 export const sellerDisclosure = companyDisclosure(legal.supportEmail);
@@ -102,9 +112,22 @@ export function privacyChecked(scope?: NoticeScope): boolean {
   return named && legal.hostingProvider === VERIFIED_HOST && verificationComplete(PRIVACY_VERIFICATION, scope);
 }
 
-/** The privacy notice leaves Draft only with seller details, the ICO registration and every provider check it needs recorded. */
-export function privacyNoticeReady(scope?: NoticeScope): boolean {
-  return legalReady() && legal.icoNumber !== "to be confirmed" && privacyChecked(scope);
+/**
+ * What the notice says must also be how this site is set up: the inbox it names is the one that was checked, sign-in uses
+ * the database project that was checked, our own emails go through the named sender, and automatic deletion is on.
+ */
+function setUpAsChecked(scope: NoticeScope | undefined, email: string | null): boolean {
+  const { supportInboxAddress, databaseProject } = PRIVACY_VERIFICATION;
+  if (!email || email !== supportInboxAddress || brand.supportEmail !== email) return false;
+  if (scope === "site") return true;
+  let host = "";
+  try { host = new URL(process.env.SUPABASE_URL ?? "").hostname; } catch { /* Not set. */ }
+  return host === `${databaseProject}.supabase.co` && senderSettings()?.kind === "resend" && retentionRunning();
+}
+
+/** The notice and the terms leave Draft only together: company details, the ICO line, every provider check and a matching set-up. */
+export function noticesReady(scope: NoticeScope | undefined, email: string | null, icoShown: boolean): boolean {
+  return legalReady() && icoShown && privacyChecked(scope) && setUpAsChecked(scope, email);
 }
 
 function companyReady(): boolean {

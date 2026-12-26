@@ -6,4 +6,6 @@ export const company = {
   registeredOffice: "27 Ambleside Gardens, Wembley HA9 8TL",
   contactEmail: "hello@keepwise.uk",
   icoRef: "ZC332779" as string | undefined,
+  icoFrom: "2026-12-17",
+  icoUntil: "2027-12-16",
 } as const;

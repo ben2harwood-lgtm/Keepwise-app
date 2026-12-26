@@ -31,7 +31,7 @@ test("Delete my account continues in the sign-in view and recovers offline witho
   assert.doesNotMatch(info, /<form|<input|<iframe|http-equiv="refresh"|target=|data-kw-buy|checkout|£/i);
   assert.deepEqual([...info.matchAll(/href="([^"]+)"/g)].map(m => m[1]), ["app.css", "index.html"]);
   assert.match(info, /payment records for six years/);
-  assert.match(info, /cancel your renewal.*refund/i);
+  assert.match(info, /If you have a paid subscription, the next page explains when deletion can finish\./);
   assert.match(info, /id="offline-note" role="status">[^<]*connect/i);
   assert.match(info, /<a [^>]*data-site="\/account\/delete">Continue to delete my account<\/a>/);
   const paths = [...info.matchAll(/data-site="([^"]+)"/g)].map(m => m[1]);

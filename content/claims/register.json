@@ -404,20 +404,14 @@
     {
       "id": "CLM-023",
       "wording": "You can read the guides without telling us who you are.",
-      "sources": [
-        "app/privacy/page.tsx"
-      ],
-      "surfaces": [
-        "/privacy"
-      ],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
       "kind": "privacy",
-      "evidence": "app/guides/page.tsx and components/guides/GuidePage.tsx serve guides without collecting identity.",
+      "evidence": "app/guides/page.tsx and components/guides/GuidePage.tsx serve guides without collecting identity. Withdrawn 26 Dec 2026: the outside check A16 replaced this line.",
       "scope": "Public guides in both ordinary releases.",
       "owner": "Team 2 Money, account and legal",
-      "status": "approved",
-      "withdrawWhen": "Reading a guide requires sign-in or personal details.",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-13"
+      "status": "withdrawn",
+      "withdrawWhen": "Reading a guide requires sign-in or personal details."
     },
     {
       "id": "CLM-024",
@@ -694,38 +688,26 @@
     {
       "id": "CLM-040",
       "wording": "If account deletion is unfinished, a receipt cookie lets you resume it for up to one hour.",
-      "sources": [
-        "app/privacy/page.tsx"
-      ],
-      "surfaces": [
-        "/privacy"
-      ],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
       "kind": "privacy",
-      "evidence": "lib/auth/complete.ts issues the retry cookie with a 3600 second lifetime.",
+      "evidence": "lib/auth/complete.ts issues the retry cookie with a 3600 second lifetime. Withdrawn 26 Dec 2026: the outside check A16 replaced this line.",
       "scope": "Pending deletion only.",
       "owner": "Team 2 Money, account and legal",
-      "status": "approved",
-      "withdrawWhen": "Cookie purpose or duration changes.",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-13"
+      "status": "withdrawn",
+      "withdrawWhen": "Cookie purpose or duration changes."
     },
     {
       "id": "CLM-041",
       "wording": "We use your details to run your account and keep the site secure (legitimate interests).",
-      "sources": [
-        "app/privacy/page.tsx"
-      ],
-      "surfaces": [
-        "/privacy"
-      ],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
       "kind": "privacy",
-      "evidence": "Proposed account basis in docs/launch/KW-D2_TERMS_PRIVACY_REFUND_DRAFT.md. Ben to confirm.",
+      "evidence": "Proposed account basis in docs/launch/KW-D2_TERMS_PRIVACY_REFUND_DRAFT.md. Ben to confirm. Withdrawn 26 Dec 2026: the outside check A16 replaced this line.",
       "scope": "Account processing.",
       "owner": "Team 2 Money, account and legal",
-      "status": "approved",
-      "withdrawWhen": "Account purposes or basis change.",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-13"
+      "status": "withdrawn",
+      "withdrawWhen": "Account purposes or basis change."
     },
     {
       "id": "CLM-042",
@@ -17096,10 +17078,10 @@
       "sources": ["app/privacy/page.tsx"],
       "surfaces": ["/privacy"],
       "kind": "privacy",
-      "evidence": "Marked: privacy. Describes what the feature stores and when it is deleted, tested in tests/something-happened/kept.test.ts and browser.mjs. Not yet passed by the outside check, and Ben has not read it.",
+      "evidence": "Marked: privacy. Describes what the feature stores and when it is deleted, tested in tests/something-happened/kept.test.ts and browser.mjs. Not yet passed by the outside check, and Ben has not read it. Withdrawn 26 Dec 2026: the outside check A16 replaced this line.",
       "scope": "Something's happened (KW077), the privacy notice line about kept records. Shows only when the feature itself is open. Switched off: nobody can see it yet.",
       "owner": "KW077 / Something's happened",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
@@ -17154,12 +17136,10 @@
         "account-deletion.html"
       ],
       "kind": "privacy",
-      "evidence": "tests/account-erasure.test.tsx and tests/household/browser-privacy.test.ts. A real deletion was walked in a browser against the local test stack on 22 December 2026.",
+      "evidence": "tests/account-erasure.test.tsx and tests/household/browser-privacy.test.ts. A real deletion was walked in a browser against the local test stack on 22 December 2026. Withdrawn 26 Dec 2026: the outside check A16 replaced this line.",
       "scope": "Copies on devices after deleting an account at once, on a schedule or by email.",
       "owner": "Team 2",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
+      "status": "withdrawn",
       "withdrawWhen": "Deletion, or what signing out clears, changes, or Ben withdraws sign-off."
     },
     {
@@ -22736,19 +22716,13 @@
     {
       "id": "CLM-5506",
       "wording": "Free Family membership for 12 months, starting the moment you use your code. No card, no payment, nothing to cancel.",
-      "sources": [
-        "lib/billing/founding.ts"
-      ],
-      "surfaces": [
-        "/founding"
-      ],
+      "sources": ["lib/billing/founding.ts"],
+      "surfaces": ["/founding"],
       "kind": "access",
-      "evidence": "Redeeming starts a 12-month window and takes no payment; tests-db/founding.test.ts.",
+      "evidence": "Redeeming starts a 12-month window and takes no payment; tests-db/founding.test.ts. Withdrawn 26 Dec 2026: the outside check A16 replaced this line.",
       "scope": "Signed-in invitees only.",
       "owner": "KW-R0M",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-21",
+      "status": "withdrawn",
       "withdrawWhen": "The page, terms or how the free year works changes, or Ben withdraws sign-off."
     },
     {
@@ -22772,73 +22746,49 @@
     {
       "id": "CLM-5508",
       "wording": "It ends by itself after 12 months and never turns into a charge. Buying afterwards is your choice, and we’ll tell you before it ends.",
-      "sources": [
-        "lib/billing/founding.ts"
-      ],
-      "surfaces": [
-        "/founding"
-      ],
+      "sources": ["lib/billing/founding.ts"],
+      "surfaces": ["/founding"],
       "kind": "access",
-      "evidence": "The grant has no renewal. The reminder before the end is NOT built yet: build it, or Ben emails by hand, before the first free year ends.",
+      "evidence": "The grant has no renewal. The reminder before the end is NOT built yet: build it, or Ben emails by hand, before the first free year ends. Withdrawn 26 Dec 2026: the outside check A16 replaced this line.",
       "scope": "Signed-in invitees only.",
       "owner": "KW-R0M",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-21",
+      "status": "withdrawn",
       "withdrawWhen": "The page, terms or how the free year works changes, or Ben withdraws sign-off."
     },
     {
       "id": "CLM-5509",
       "wording": "We’d love honest feedback: three short check-ins at about 2, 6 and 12 weeks. You don’t have to say anything nice.",
-      "sources": [
-        "lib/billing/founding.ts"
-      ],
-      "surfaces": [
-        "/founding"
-      ],
+      "sources": ["lib/billing/founding.ts"],
+      "surfaces": ["/founding"],
       "kind": "access",
-      "evidence": "Ben's own check-in plan for Founding Families. Nothing in the product enforces it.",
+      "evidence": "Ben's own check-in plan for Founding Families. Nothing in the product enforces it. Withdrawn 26 Dec 2026: the outside check A16 replaced this line.",
       "scope": "Signed-in invitees only.",
       "owner": "KW-R0M",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-21",
+      "status": "withdrawn",
       "withdrawWhen": "The page, terms or how the free year works changes, or Ben withdraws sign-off."
     },
     {
       "id": "CLM-5510",
       "wording": "Quotes are optional. We only use your words with your OK, we’ll say you had a free membership, and you can take it back.",
-      "sources": [
-        "lib/billing/founding.ts"
-      ],
-      "surfaces": [
-        "/founding"
-      ],
+      "sources": ["lib/billing/founding.ts"],
+      "surfaces": ["/founding"],
       "kind": "access",
-      "evidence": "Ben's own undertaking. Any quote needs the person's written OK on file before use.",
+      "evidence": "Ben's own undertaking. Any quote needs the person's written OK on file before use. Withdrawn 26 Dec 2026: the outside check A16 replaced this line.",
       "scope": "Signed-in invitees only.",
       "owner": "KW-R0M",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-21",
+      "status": "withdrawn",
       "withdrawWhen": "The page, terms or how the free year works changes, or Ben withdraws sign-off."
     },
     {
       "id": "CLM-5511",
       "wording": "No one is paid and nobody has to promote anything. You can stop at any time by emailing hello@keepwise.uk.",
-      "sources": [
-        "lib/billing/founding.ts"
-      ],
-      "surfaces": [
-        "/founding"
-      ],
+      "sources": ["lib/billing/founding.ts"],
+      "surfaces": ["/founding"],
       "kind": "access",
-      "evidence": "No reward or promotion duty exists. Revoke with scripts/founding-codes.mjs.",
+      "evidence": "No reward or promotion duty exists. Revoke with scripts/founding-codes.mjs. Withdrawn 26 Dec 2026: the outside check A16 replaced this line.",
       "scope": "Signed-in invitees only.",
       "owner": "KW-R0M",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-21",
+      "status": "withdrawn",
       "withdrawWhen": "The page, terms or how the free year works changes, or Ben withdraws sign-off."
     },
     {
@@ -22916,73 +22866,49 @@
     {
       "id": "CLM-5516",
       "wording": "When you use an invitation code, we record that your account used one, when you used it and when your free year ends. If we end it early, we record that date too. A code can carry a short note, such as which batch of invitations it came from. We don’t put names in it. We keep unused codes only in a scrambled form. We use this to give you the free year under our contract with you.",
-      "sources": [
-        "app/privacy/page.tsx"
-      ],
-      "surfaces": [
-        "/privacy"
-      ],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
       "kind": "privacy",
-      "evidence": "supabase/migrations/kw_founding_families.sql lists every column kept.",
+      "evidence": "supabase/migrations/kw_founding_families.sql lists every column kept. Withdrawn 26 Dec 2026: the outside check A16 replaced this line.",
       "scope": "Shown once invitations have opened, and after they stop (FOUNDING_FAMILIES=1 or closed). Heading: Your free year.",
       "owner": "KW-R0M",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
+      "status": "withdrawn",
       "withdrawWhen": "The page, terms, records kept or reminder windows change, or Ben withdraws sign-off."
     },
     {
       "id": "CLM-5517",
       "wording": "We email you for feedback about 2, 6 and 12 weeks after you start, and to tell you before your free year ends. Replying is optional and doesn’t affect your free year. We use what you tell us to improve KeepWise, which is our legitimate interest. Please leave out children’s personal details. To stop the feedback emails, email hello@keepwise.uk.",
-      "sources": [
-        "app/privacy/page.tsx"
-      ],
-      "surfaces": [
-        "/privacy"
-      ],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
       "kind": "privacy",
-      "evidence": "FOUNDING_TERMS in lib/billing/founding.ts. The emails are sent by Ben by hand.",
+      "evidence": "FOUNDING_TERMS in lib/billing/founding.ts. The emails are sent by Ben by hand. Withdrawn 26 Dec 2026: the outside check A16 replaced this line.",
       "scope": "Shown once invitations have opened, and after they stop (FOUNDING_FAMILIES=1 or closed). Heading: Feedback.",
       "owner": "KW-R0M",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
+      "status": "withdrawn",
       "withdrawWhen": "The page, terms, records kept or reminder windows change, or Ben withdraws sign-off."
     },
     {
       "id": "CLM-5518",
       "wording": "We only quote you with your consent, and we say you had a free membership. You can take your consent back at any time by emailing hello@keepwise.uk, and we will stop using the quote.",
-      "sources": [
-        "app/privacy/page.tsx"
-      ],
-      "surfaces": [
-        "/privacy"
-      ],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
       "kind": "privacy",
-      "evidence": "FOUNDING_TERMS in lib/billing/founding.ts. Ben asks before using any quote.",
+      "evidence": "FOUNDING_TERMS in lib/billing/founding.ts. Ben asks before using any quote. Withdrawn 26 Dec 2026: the outside check A16 replaced this line.",
       "scope": "Shown once invitations have opened, and after they stop (FOUNDING_FAMILIES=1 or closed). Heading: Quotes.",
       "owner": "KW-R0M",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
+      "status": "withdrawn",
       "withdrawWhen": "The page, terms, records kept or reminder windows change, or Ben withdraws sign-off."
     },
     {
       "id": "CLM-5519",
       "wording": "We keep the free-year record with your account, and count your free year as a membership when we work out how long to keep the account (see below). If your account is deleted, we keep the dates and the note, with nothing that links them to you. We delete your feedback 24 months after your free year ends, or sooner if you ask.",
-      "sources": [
-        "app/privacy/page.tsx"
-      ],
-      "surfaces": [
-        "/privacy"
-      ],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
       "kind": "privacy",
-      "evidence": "kws_account_due counts the free year; recipient_id is cleared when the account is deleted. Ben deletes feedback by hand.",
+      "evidence": "kws_account_due counts the free year; recipient_id is cleared when the account is deleted. Ben deletes feedback by hand. Withdrawn 26 Dec 2026: the outside check A16 replaced this line.",
       "scope": "Shown once invitations have opened, and after they stop (FOUNDING_FAMILIES=1 or closed). Heading: How long.",
       "owner": "KW-R0M",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
+      "status": "withdrawn",
       "withdrawWhen": "The page, terms, records kept or reminder windows change, or Ben withdraws sign-off."
     },
     {
@@ -23152,37 +23078,25 @@
     {
       "id": "CLM-5529",
       "wording": "Up to three more last ten minutes while you sign in. One checks that the sign-in finishes in the browser that asked for it, and one holds the email address you typed, so the code from the email works. These two are needed for signing in, so we do not ask before setting them. If you tick “Keep me signed in”, a third remembers that until you use the link or code, and then two more last for up to 30 days from your last emailed link or code. One renews your sign-in, and one stops an old sign-in coming back after you sign out. We set those three only if you tick the box. Signing out removes them, and “Sign out everywhere” in your account ends your sign-in on all your devices.",
-      "sources": [
-        "app/privacy/page.tsx"
-      ],
-      "surfaces": [
-        "/privacy"
-      ],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
       "kind": "privacy",
-      "evidence": "lib/auth/renewal.ts. tests/session-renewal.test.ts and tests/auth-routes.test.ts; walked in a browser on 21 December 2026.",
+      "evidence": "lib/auth/renewal.ts. tests/session-renewal.test.ts and tests/auth-routes.test.ts; walked in a browser on 21 December 2026. Withdrawn 26 Dec 2026: the outside check A16 replaced this line.",
       "scope": "The cookies section, for everyone with an account.",
       "owner": "KW-R0M",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
+      "status": "withdrawn",
       "withdrawWhen": "How long a sign-in lasts, how it renews or what signing out does changes, or Ben withdraws sign-off."
     },
     {
       "id": "CLM-5530",
       "wording": "If you join as a Founding Family, we also email you for feedback and to tell you before your free year ends.",
-      "sources": [
-        "app/privacy/page.tsx"
-      ],
-      "surfaces": [
-        "/privacy"
-      ],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
       "kind": "privacy",
-      "evidence": "FOUNDING_TERMS in lib/billing/founding.ts. The emails are sent by Ben by hand.",
+      "evidence": "FOUNDING_TERMS in lib/billing/founding.ts. The emails are sent by Ben by hand. Withdrawn 26 Dec 2026: the outside check A16 replaced this line.",
       "scope": "Emails we send, once Founding Families invitations have opened.",
       "owner": "KW-R0M",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
+      "status": "withdrawn",
       "withdrawWhen": "The page, terms, records kept or reminder windows change, or Ben withdraws sign-off."
     },
     {
@@ -23332,19 +23246,13 @@
     {
       "id": "CLM-5539",
       "wording": "This also cleared the plans and progress saved in this browser or app. Copies on your other devices and files you downloaded stay there, so remove those yourself. No email is sent.",
-      "sources": [
-        "lib/deletion-copies.ts"
-      ],
-      "surfaces": [
-        "/account/delete"
-      ],
+      "sources": ["lib/deletion-copies.ts"],
+      "surfaces": ["/account/delete"],
       "kind": "privacy",
-      "evidence": "tests/account-erasure.test.tsx and tests/household/browser-privacy.test.ts. A real deletion was walked in a browser against the local test stack on 22 December 2026.",
+      "evidence": "tests/account-erasure.test.tsx and tests/household/browser-privacy.test.ts. A real deletion was walked in a browser against the local test stack on 22 December 2026. Withdrawn 26 Dec 2026: the outside check A16 replaced this line.",
       "scope": "Shown only once deletion has finished, on the address that clears this browser.",
       "owner": "KW-R0M",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
+      "status": "withdrawn",
       "withdrawWhen": "Deletion, or what signing out clears, changes, or Ben withdraws sign-off."
     },
     {
@@ -23902,19 +23810,13 @@
     {
       "id": "CLM-1000",
       "wording": "After deletion, the receipt cookie stays for up to one hour so that retrying shows the result without deleting anything again.",
-      "sources": [
-        "app/privacy/page.tsx"
-      ],
-      "surfaces": [
-        "/privacy"
-      ],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
       "kind": "privacy",
-      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
+      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending. Withdrawn 26 Dec 2026: the outside check A16 replaced this line.",
       "scope": "Adult account deletion on the website and in store apps.",
       "owner": "Team 2",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-19",
+      "status": "withdrawn",
       "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
     },
     {
@@ -23938,19 +23840,13 @@
     {
       "id": "CLM-1002",
       "wording": "Any running membership must end first. You can schedule deletion here when you sign in.",
-      "sources": [
-        "app/account/delete/page.tsx"
-      ],
-      "surfaces": [
-        "/account/delete"
-      ],
+      "sources": ["app/account/delete/page.tsx"],
+      "surfaces": ["/account/delete"],
       "kind": "access",
-      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
+      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending. Withdrawn 26 Dec 2026: the outside check A16 replaced this line.",
       "scope": "Adult account deletion on the website and in store apps.",
       "owner": "Team 2",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-19",
+      "status": "withdrawn",
       "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
     },
     {
@@ -24085,19 +23981,13 @@
     {
       "id": "CLM-1010",
       "wording": "Any running membership must end first. You can cancel your renewal and schedule deletion, or ask for a refund if eligible.",
-      "sources": [
-        "mobile/www/account-deletion.html"
-      ],
-      "surfaces": [
-        "mobile/www/account-deletion.html"
-      ],
+      "sources": ["mobile/www/account-deletion.html"],
+      "surfaces": ["mobile/www/account-deletion.html"],
       "kind": "access",
-      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
+      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending. Withdrawn 26 Dec 2026: the outside check A16 replaced this line.",
       "scope": "Adult account deletion on the website and in store apps.",
       "owner": "Team 2",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-19",
+      "status": "withdrawn",
       "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
     },
     {
@@ -25662,134 +25552,6 @@
       "withdrawWhen": "The entry lapses, changes or no longer matches the seller."
     },
     {
-      "id": "CLM-8600",
-      "wording": "You can use the free pages without giving us an email address. We can’t give you an account without one.",
-      "sources": [
-        "app/privacy/page.tsx"
-      ],
-      "surfaces": [
-        "/privacy"
-      ],
-      "kind": "privacy",
-      "evidence": "UK GDPR article 13(2)(e): say whether someone has to give the information. Sign-in needs an email address (app/auth/request/route.ts). Outside check, then Ben, due before merge.",
-      "scope": "The opening privacy notice and terms.",
-      "owner": "KW-PRIVACY-OPENING",
-      "status": "pending-ben",
-      "withdrawWhen": "The law, a provider or what the site collects changes."
-    },
-    {
-      "id": "CLM-8601",
-      "wording": "They are not sent to us. Your device’s own backup may include them, and anyone who can use the device may be able to see them. They are deleted when you press delete, when you sign out on that device or when someone else signs in there. They are also deleted 30 days after you finish every step, or 12 months after your last change, the next time you open your library or account on that device.",
-      "sources": [
-        "app/privacy/page.tsx"
-      ],
-      "surfaces": [
-        "/privacy"
-      ],
-      "kind": "privacy",
-      "evidence": "features/something-happened/browser.ts (30 days, 12 months, swept when a signed-in part opens) and lib/household/browser-privacy.ts (sign-out and another account). Outside check, then Ben, due before merge.",
-      "scope": "The opening privacy notice and terms.",
-      "owner": "KW-PRIVACY-OPENING",
-      "status": "pending-ben",
-      "withdrawWhen": "The law, a provider or what the site collects changes."
-    },
-    {
-      "id": "CLM-8602",
-      "wording": "Our legal basis is our legitimate interest in answering you and putting things right.",
-      "sources": [
-        "app/privacy/page.tsx"
-      ],
-      "surfaces": [
-        "/privacy"
-      ],
-      "kind": "privacy",
-      "evidence": "UK GDPR article 13(1)(c) and (d). Outside check, then Ben, due before merge.",
-      "scope": "The opening privacy notice and terms.",
-      "owner": "KW-PRIVACY-OPENING",
-      "status": "pending-ben",
-      "withdrawWhen": "The law, a provider or what the site collects changes."
-    },
-    {
-      "id": "CLM-8603",
-      "wording": "We delete your messages 24 months after the last one, or sooner if you ask. We keep them for longer only while we need them for a complaint or a legal claim.",
-      "sources": [
-        "app/privacy/page.tsx"
-      ],
-      "surfaces": [
-        "/privacy"
-      ],
-      "kind": "privacy",
-      "evidence": "A new promise: Ben confirms the period, and supportEmailRetention in lib/privacy-verification.ts records who deletes and how often. Outside check, then Ben, due before merge.",
-      "scope": "The opening privacy notice and terms.",
-      "owner": "KW-PRIVACY-OPENING",
-      "status": "pending-ben",
-      "withdrawWhen": "The law, a provider or what the site collects changes."
-    },
-    {
-      "id": "CLM-8604",
-      "wording": "The companies named in this notice handle information for us, on our instructions. We don’t share it with anyone else unless the law requires it, or we need to protect someone from serious harm.",
-      "sources": [
-        "app/privacy/page.tsx"
-      ],
-      "surfaces": [
-        "/privacy"
-      ],
-      "kind": "privacy",
-      "evidence": "Ben confirms that nobody else is sent personal data. UK GDPR article 13(1)(e). Outside check, then Ben, due before merge.",
-      "scope": "The opening privacy notice and terms.",
-      "owner": "KW-PRIVACY-OPENING",
-      "status": "pending-ben",
-      "withdrawWhen": "The law, a provider or what the site collects changes."
-    },
-    {
-      "id": "CLM-8605",
-      "wording": "If you are unhappy with how we use your information, you can complain to us.",
-      "sources": [
-        "app/privacy/page.tsx"
-      ],
-      "surfaces": [
-        "/privacy"
-      ],
-      "kind": "privacy",
-      "evidence": "UK GDPR article 13(2)(ca) and Data Protection Act 2018 section 164A, in force 19 June 2026. Outside check, then Ben, due before merge.",
-      "scope": "The opening privacy notice and terms.",
-      "owner": "KW-PRIVACY-OPENING",
-      "status": "pending-ben",
-      "withdrawWhen": "The law, a provider or what the site collects changes."
-    },
-    {
-      "id": "CLM-8606",
-      "wording": "We will confirm within 30 days that we have your complaint, look into it without delay and tell you what we found.",
-      "sources": [
-        "app/privacy/page.tsx"
-      ],
-      "surfaces": [
-        "/privacy"
-      ],
-      "kind": "privacy",
-      "evidence": "Data Protection Act 2018 section 164A: acknowledge within 30 days, act without undue delay, tell the outcome. Outside check, then Ben, due before merge.",
-      "scope": "The opening privacy notice and terms.",
-      "owner": "KW-PRIVACY-OPENING",
-      "status": "pending-ben",
-      "withdrawWhen": "The law, a provider or what the site collects changes."
-    },
-    {
-      "id": "CLM-8607",
-      "wording": "If you are unhappy with our answer, you can tell the ICO, which makes sure people’s information is looked after. Its website is ico.org.uk.",
-      "sources": [
-        "app/privacy/page.tsx"
-      ],
-      "surfaces": [
-        "/privacy"
-      ],
-      "kind": "privacy",
-      "evidence": "The same right, in words for a child. Outside check, then Ben, due before merge.",
-      "scope": "The opening privacy notice and terms.",
-      "owner": "KW-PRIVACY-OPENING",
-      "status": "pending-ben",
-      "withdrawWhen": "The law, a provider or what the site collects changes."
-    },
-    {
       "id": "CLM-8608",
       "wording": "It covers the adult who uses the code. Household sharing isn’t open yet, so other adults can’t use the library on your free year.",
       "sources": [
@@ -25817,38 +25579,6 @@
       ],
       "kind": "boundary",
       "evidence": "A new term for free accounts. Ben confirms. Outside check, then Ben, due before merge.",
-      "scope": "The opening privacy notice and terms.",
-      "owner": "KW-PRIVACY-OPENING",
-      "status": "pending-ben",
-      "withdrawWhen": "The law, a provider or what the site collects changes."
-    },
-    {
-      "id": "CLM-8610",
-      "wording": "If we change these terms, we will update this page before the change happens.",
-      "sources": [
-        "app/terms/page.tsx"
-      ],
-      "surfaces": [
-        "/terms"
-      ],
-      "kind": "boundary",
-      "evidence": "Mirrors the approved line in the privacy notice. Outside check, then Ben, due before merge.",
-      "scope": "The opening privacy notice and terms.",
-      "owner": "KW-PRIVACY-OPENING",
-      "status": "pending-ben",
-      "withdrawWhen": "The law, a provider or what the site collects changes."
-    },
-    {
-      "id": "CLM-8611",
-      "wording": "This notice is not yet in force.",
-      "sources": [
-        "app/privacy/page.tsx"
-      ],
-      "surfaces": [
-        "/privacy"
-      ],
-      "kind": "privacy",
-      "evidence": "Draft banner only. Outside check, then Ben, due before merge.",
       "scope": "The opening privacy notice and terms.",
       "owner": "KW-PRIVACY-OPENING",
       "status": "pending-ben",
@@ -25887,22 +25617,6 @@
       "withdrawWhen": "The law, a provider or what the site collects changes."
     },
     {
-      "id": "CLM-8614",
-      "wording": "We can send you a copy of the safeguards that cover information handled outside the UK.",
-      "sources": [
-        "app/privacy/page.tsx"
-      ],
-      "surfaces": [
-        "/privacy"
-      ],
-      "kind": "privacy",
-      "evidence": "UK GDPR article 13(1)(f): the means to obtain a copy. Outside check, then Ben, due before merge.",
-      "scope": "The opening privacy notice and terms.",
-      "owner": "KW-PRIVACY-OPENING",
-      "status": "pending-ben",
-      "withdrawWhen": "The law, a provider or what the site collects changes."
-    },
-    {
       "id": "CLM-8615",
       "wording": "You can also complain to the ICO, the UK’s data protection regulator, at",
       "lines": [
@@ -25916,136 +25630,6 @@
       ],
       "kind": "privacy",
       "evidence": "UK GDPR article 13(2)(d). ICO is still the public name since the Information Commission took over on 30 September 2026. Outside check, then Ben, due before merge.",
-      "scope": "The opening privacy notice and terms.",
-      "owner": "KW-PRIVACY-OPENING",
-      "status": "pending-ben",
-      "withdrawWhen": "The law, a provider or what the site collects changes."
-    },
-    {
-      "id": "CLM-8616",
-      "wording": "and tell us what went wrong.",
-      "lines": [
-        "Email hello@keepwise.uk and tell us what went wrong."
-      ],
-      "sources": [
-        "app/privacy/page.tsx"
-      ],
-      "surfaces": [
-        "/privacy"
-      ],
-      "kind": "privacy",
-      "evidence": "The address comes from the settings (lib/legal.ts). Outside check, then Ben, due before merge.",
-      "scope": "The opening privacy notice and terms.",
-      "owner": "KW-PRIVACY-OPENING",
-      "status": "pending-ben",
-      "withdrawWhen": "The law, a provider or what the site collects changes."
-    },
-    {
-      "id": "CLM-8617",
-      "wording": "runs the site for us, so it handles these details.",
-      "lines": [
-        "Cloudflare runs the site for us, so it handles these details."
-      ],
-      "sources": [
-        "app/privacy/page.tsx"
-      ],
-      "surfaces": [
-        "/privacy"
-      ],
-      "kind": "privacy",
-      "evidence": "Shown only once the hosting checks are recorded. Outside check, then Ben, due before merge.",
-      "scope": "The opening privacy notice and terms.",
-      "owner": "KW-PRIVACY-OPENING",
-      "status": "pending-ben",
-      "withdrawWhen": "The law, a provider or what the site collects changes."
-    },
-    {
-      "id": "CLM-8618",
-      "wording": "We can see records of visits to the site, which can include internet addresses, for up to",
-      "lines": [
-        "We can see records of visits to the site, which can include internet addresses, for up to 31 days."
-      ],
-      "sources": [
-        "app/privacy/page.tsx"
-      ],
-      "surfaces": [
-        "/privacy"
-      ],
-      "kind": "privacy",
-      "evidence": "cloudflareRetentionDays. Cloudflare's Security Analytics covers all requests for 31 days on Free, Pro and Business. Outside check, then Ben, due before merge.",
-      "scope": "The opening privacy notice and terms.",
-      "owner": "KW-PRIVACY-OPENING",
-      "status": "pending-ben",
-      "withdrawWhen": "The law, a provider or what the site collects changes."
-    },
-    {
-      "id": "CLM-8619",
-      "wording": "In “Something’s happened”, you can choose to keep your dates, ticks, choices and reference numbers on your device.",
-      "sources": [
-        "app/privacy/page.tsx"
-      ],
-      "surfaces": [
-        "/privacy"
-      ],
-      "kind": "privacy",
-      "evidence": "features/something-happened/browser.ts. Shown only while that tool is open. Outside check, then Ben, due before merge.",
-      "scope": "The opening privacy notice and terms.",
-      "owner": "KW-PRIVACY-OPENING",
-      "status": "pending-ben",
-      "withdrawWhen": "The law, a provider or what the site collects changes."
-    },
-    {
-      "id": "CLM-8620",
-      "wording": "and makes your sign-in codes.",
-      "lines": [
-        "Supabase holds your account and makes your sign-in codes."
-      ],
-      "sources": [
-        "app/privacy/page.tsx"
-      ],
-      "surfaces": [
-        "/privacy"
-      ],
-      "kind": "privacy",
-      "evidence": "Shown only once the sign-in checks are recorded. The name comes from NEXT_PUBLIC_DATA_PROVIDER. Outside check, then Ben, due before merge.",
-      "scope": "The opening privacy notice and terms.",
-      "owner": "KW-PRIVACY-OPENING",
-      "status": "pending-ben",
-      "withdrawWhen": "The law, a provider or what the site collects changes."
-    },
-    {
-      "id": "CLM-8621",
-      "wording": "After your account is deleted, copies in its backups and logs go within",
-      "lines": [
-        "After your account is deleted, copies in its backups and logs go within 7 days."
-      ],
-      "sources": [
-        "app/privacy/page.tsx"
-      ],
-      "surfaces": [
-        "/privacy"
-      ],
-      "kind": "privacy",
-      "evidence": "The number is databaseRetentionDays: 7 days of backups and logs on Supabase's Pro plan. Outside check, then Ben, due before merge.",
-      "scope": "The opening privacy notice and terms.",
-      "owner": "KW-PRIVACY-OPENING",
-      "status": "pending-ben",
-      "withdrawWhen": "The law, a provider or what the site collects changes."
-    },
-    {
-      "id": "CLM-8622",
-      "wording": "It keeps each email, and a record of whether it arrived, for up to",
-      "lines": [
-        "It keeps each email, and a record of whether it arrived, for up to 30 days."
-      ],
-      "sources": [
-        "app/privacy/page.tsx"
-      ],
-      "surfaces": [
-        "/privacy"
-      ],
-      "kind": "privacy",
-      "evidence": "The number is emailSenderRetentionDays: 30 days on Resend's Free, Pro and Scale plans. Outside check, then Ben, due before merge.",
       "scope": "The opening privacy notice and terms.",
       "owner": "KW-PRIVACY-OPENING",
       "status": "pending-ben",
@@ -26084,128 +25668,6 @@
       "withdrawWhen": "The law, a provider or what the site collects changes."
     },
     {
-      "id": "CLM-8625",
-      "wording": "keeps its own records for as long as it needs them to run and protect its service.",
-      "lines": [
-        "Cloudflare keeps its own records for as long as it needs them to run and protect its service."
-      ],
-      "sources": [
-        "app/privacy/page.tsx"
-      ],
-      "surfaces": [
-        "/privacy"
-      ],
-      "kind": "privacy",
-      "evidence": "UK GDPR article 13(2)(a) allows how the period is decided. Cloudflare publishes no number of days. Outside check, then Ben, due before merge.",
-      "scope": "The opening privacy notice and terms.",
-      "owner": "KW-PRIVACY-OPENING",
-      "status": "pending-ben",
-      "withdrawWhen": "The law, a provider or what the site collects changes."
-    },
-    {
-      "id": "CLM-8626",
-      "wording": "Signing out, or another account signing in, also deletes them from this browser, so download a copy first if you want to keep them.",
-      "sources": [
-        "app/privacy/page.tsx"
-      ],
-      "surfaces": [
-        "/privacy"
-      ],
-      "kind": "privacy",
-      "evidence": "lib/household/browser-privacy.ts clearSavedChoices. Outside check, then Ben, due before merge.",
-      "scope": "The opening privacy notice and terms.",
-      "owner": "KW-PRIVACY-OPENING",
-      "status": "pending-ben",
-      "withdrawWhen": "The law, a provider or what the site collects changes."
-    },
-    {
-      "id": "CLM-8627",
-      "wording": "Signing out, or another account signing in, also deletes them from this browser.",
-      "sources": [
-        "app/terms/page.tsx"
-      ],
-      "surfaces": [
-        "/terms"
-      ],
-      "kind": "boundary",
-      "evidence": "lib/household/browser-privacy.ts clearSavedChoices. Outside check, then Ben, due before merge.",
-      "scope": "The opening privacy notice and terms.",
-      "owner": "KW-PRIVACY-OPENING",
-      "status": "pending-ben",
-      "withdrawWhen": "The law, a provider or what the site collects changes."
-    },
-    {
-      "id": "CLM-8628",
-      "wording": "We record your email choices and when you opted in. We send optional emails only with your consent. You can choose quarterly check-in reminders when available. To stop them, use the unsubscribe link or your email settings. We also record whether each one was sent, delivered or failed. Deleting your account removes these records.",
-      "sources": [
-        "app/privacy/page.tsx"
-      ],
-      "surfaces": [
-        "/privacy"
-      ],
-      "kind": "privacy",
-      "evidence": "app/library/emails/page.tsx is open to any signed-in adult; notice_choices and notice_sends. Outside check, then Ben, due before merge.",
-      "scope": "The opening privacy notice and terms.",
-      "owner": "KW-PRIVACY-OPENING",
-      "status": "pending-ben",
-      "withdrawWhen": "The law, a provider or what the site collects changes."
-    },
-    {
-      "id": "CLM-8629",
-      "wording": "sends our sign-in codes and other automatic emails.",
-      "lines": [
-        "Resend sends our sign-in codes and other automatic emails."
-      ],
-      "sources": [
-        "app/privacy/page.tsx"
-      ],
-      "surfaces": [
-        "/privacy"
-      ],
-      "kind": "privacy",
-      "evidence": "The name comes from NEXT_PUBLIC_EMAIL_SENDER and must be the checked company. Outside check, then Ben, due before merge.",
-      "scope": "The opening privacy notice and terms.",
-      "owner": "KW-PRIVACY-OPENING",
-      "status": "pending-ben",
-      "withdrawWhen": "The law, a provider or what the site collects changes."
-    },
-    {
-      "id": "CLM-8630",
-      "wording": "We can look at a list of visits, which can show these addresses, for up to",
-      "lines": [
-        "We can look at a list of visits, which can show these addresses, for up to 31 days.",
-        "It does not show us your name."
-      ],
-      "sources": [
-        "app/privacy/page.tsx"
-      ],
-      "surfaces": [
-        "/privacy"
-      ],
-      "kind": "privacy",
-      "evidence": "cloudflareRetentionDays, as CLM-8618. The children's part must say what the adults' part says. Outside check, then Ben, due before merge.",
-      "scope": "The opening privacy notice and terms.",
-      "owner": "KW-PRIVACY-OPENING",
-      "status": "pending-ben",
-      "withdrawWhen": "The law, a provider or what the site collects changes."
-    },
-    {
-      "id": "CLM-8631",
-      "wording": "That only clears the browser you sign out on. If your sign-in ends by itself, or you sign out from another device, they stay in this browser.",
-      "sources": [
-        "app/privacy/page.tsx"
-      ],
-      "surfaces": [
-        "/privacy"
-      ],
-      "kind": "privacy",
-      "evidence": "lib/household/browser-privacy.ts openBrowser: an expired sign-in with no sign-out marker on this browser clears nothing. Outside check, then Ben, due before merge.",
-      "scope": "The opening privacy notice and terms.",
-      "owner": "KW-PRIVACY-OPENING",
-      "status": "pending-ben",
-      "withdrawWhen": "The law, a provider or what the site collects changes."
-    },
-    {
       "id": "CLM-8632",
       "wording": "If your sign-in ends by itself, or you sign out from another device, they are hidden but not deleted.",
       "sources": [
@@ -26233,92 +25695,6 @@
       "kind": "privacy",
       "evidence": "lib/household/state.ts readPerson: account, recovery and checksWith are kept for every person. Outside check, then Ben, due before merge.",
       "scope": "The opening privacy notice and terms.",
-      "owner": "KW-PRIVACY-OPENING",
-      "status": "pending-ben",
-      "withdrawWhen": "The law, a provider or what the site collects changes."
-    },
-    {
-      "id": "CLM-8634",
-      "wording": "It does not remove plans saved on your other devices. To remove those, sign out on each one. If you are already signed out there, clear this site’s data in that browser instead.",
-      "sources": [
-        "app/privacy/page.tsx"
-      ],
-      "surfaces": [
-        "/privacy"
-      ],
-      "kind": "privacy",
-      "evidence": "lib/household/browser-privacy.ts beginSignOutEverywhere marks only the browser it is pressed in. app/account/page.tsx gives the same warning beside the button. Outside check, then Ben, due before merge.",
-      "scope": "The opening privacy notice and terms.",
-      "owner": "KW-PRIVACY-OPENING",
-      "status": "pending-ben",
-      "withdrawWhen": "The law, a provider or what the site collects changes."
-    },
-    {
-      "id": "CLM-8635",
-      "wording": "If you ask for a sign-in code but never use it, we still hold the email address you typed.",
-      "lines": [
-        "If you ask for a sign-in code but never use it, we still hold the email address you typed. To have it deleted, email hello@keepwise.uk from that address.",
-        "We’ll write back to check before we delete it."
-      ],
-      "sources": [
-        "app/privacy/page.tsx"
-      ],
-      "surfaces": [
-        "/privacy"
-      ],
-      "kind": "privacy",
-      "evidence": "app/auth/request/route.ts asks Supabase to create the sign-in record when a code is sent (shouldCreateUser). supabase/migrations/kws_retention_followup.sql, note 2. Outside check, then Ben, due before merge.",
-      "scope": "The opening privacy notice and terms.",
-      "owner": "KW-PRIVACY-OPENING",
-      "status": "pending-ben",
-      "withdrawWhen": "The law, a provider or what the site collects changes."
-    },
-    {
-      "id": "CLM-8636",
-      "wording": "We plan to delete these automatically after 24 months, but that is not running yet.",
-      "sources": [
-        "app/privacy/page.tsx"
-      ],
-      "surfaces": [
-        "/privacy"
-      ],
-      "kind": "privacy",
-      "evidence": "kws_lapsed_signins lists them 24 months after they were made. retentionRunning() is false until the monthly job is on. Outside check, then Ben, due before merge.",
-      "scope": "The opening privacy notice and terms.",
-      "owner": "KW-PRIVACY-OPENING",
-      "status": "pending-ben",
-      "withdrawWhen": "The law, a provider or what the site collects changes."
-    },
-    {
-      "id": "CLM-8637",
-      "wording": "Otherwise, it is deleted automatically after 24 months.",
-      "sources": [
-        "app/privacy/page.tsx"
-      ],
-      "surfaces": [
-        "/privacy"
-      ],
-      "kind": "privacy",
-      "evidence": "As the line above, shown only while the monthly job is on. Outside check, then Ben, due before merge.",
-      "scope": "The opening privacy notice and terms.",
-      "owner": "KW-PRIVACY-OPENING",
-      "status": "pending-ben",
-      "withdrawWhen": "The law, a provider or what the site collects changes."
-    },
-    {
-      "id": "CLM-8638",
-      "wording": "Email us from the address on your account if you can. We’ll write back to that address and wait for your reply before we delete anything. If you can’t use that address any more, or someone else can read it, email us from another one and tell us. We’ll ask for something else that shows the account is yours.",
-      "sources": [
-        "app/account/delete/page.tsx",
-        "mobile/www/account-deletion.html"
-      ],
-      "surfaces": [
-        "/account/delete",
-        "account-deletion.html"
-      ],
-      "kind": "privacy",
-      "evidence": "docs/launch/SUPPORT_DRILL.md, \"Someone asks by email to delete an account\". A sender's address can be faked, and deletion can't be undone. Outside check, then Ben, due before merge.",
-      "scope": "Account deletion asked for by email.",
       "owner": "KW-PRIVACY-OPENING",
       "status": "pending-ben",
       "withdrawWhen": "The law, a provider or what the site collects changes."
@@ -28641,19 +28017,13 @@
     {
       "id": "CLM-827",
       "wording": "If you cannot sign in, email us to request account deletion.",
-      "sources": [
-        "app/account/delete/page.tsx"
-      ],
-      "surfaces": [
-        "/account/delete"
-      ],
+      "sources": ["app/account/delete/page.tsx"],
+      "surfaces": ["/account/delete"],
       "kind": "privacy",
-      "evidence": "The Account privacy controls offer deletion requests by email. docs/launch/HOSTED_SETUP_NOTES.md records the build-time inbox.",
+      "evidence": "The Account privacy controls offer deletion requests by email. docs/launch/HOSTED_SETUP_NOTES.md records the build-time inbox. Withdrawn 26 Dec 2026: the outside check A16 replaced this line.",
       "scope": "Account deletion in the store apps and on the R1 website. Still to be walked on a real iPhone and Android phone.",
       "owner": "Team 2",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-21",
+      "status": "withdrawn",
       "withdrawWhen": "The support inbox or deletion request process changes."
     },
     {
@@ -44538,23 +43908,16 @@
     },
     {
       "id": "CLM-7820",
-      "wording": "That includes your household map and what you save in the member tools: plan steps and who does them, agreements and dates, checklists, which recovery option and storage place you chose, and your format and support preferences. They are tied to the account signed in on this browser and removed when you sign out or another account signs in.",
-      "sources": [
-        "app/privacy/page.tsx"
-      ],
-      "surfaces": [
-        "/privacy"
-      ],
+      "wording": "That includes your household map and what you save in the member tools: plan steps and who does them, agreements and dates, checklists, which recovery option and storage place you chose, and your format and support preferences.",
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
       "kind": "privacy",
-      "evidence": "lib/sync/details.ts, lib/sync/client.ts (new_details hold), lib/household/approval.mjs (notice group opens the notice lines and the wave 3 features together); tests/sync/new-details.test.ts, tests/household/dashboard-release.test.tsx. Checked against the code: /mnt/project-files/dashboard/wording/data-table-v2.md.",
+      "evidence": "lib/sync/details.ts, lib/sync/client.ts (new_details hold), lib/household/approval.mjs (notice group opens the notice lines and the wave 3 features together); tests/sync/new-details.test.ts, tests/household/dashboard-release.test.tsx. Checked against the code: /mnt/project-files/dashboard/wording/data-table-v2.md. Reworded 26 Dec 2026 from the outside check A16 (J01-17 to J01-22).",
       "scope": "Privacy notice and sharing screens for the member tools and the newer child details on the household map. Shown only when every row in the notice group is approved.",
       "owner": "KW-352/notice",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
-      "editor": "Ben",
-      "editedOn": "2026-12-22",
-      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "lines": ["The browser can also remember spending amounts you enter in tools, practice choices, progress for each numbered child, check-in dates and recent changes to your household plan."]
     },
     {
       "id": "CLM-7821",
@@ -44578,22 +43941,14 @@
     },
     {
       "id": "CLM-7822",
-      "wording": "Downloads and printouts are yours to keep private: calendar reminders, text and JSON files, image exports, household backups and receipts, carer briefs and printed sheets. Clearing the browser does not remove those copies. If you add a calendar reminder to a shared calendar, other people may see it.",
-      "sources": [
-        "app/privacy/page.tsx"
-      ],
-      "surfaces": [
-        "/privacy"
-      ],
+      "wording": "Files and printouts you make can contain private information. This includes saved answers, household backups and calendar reminders. A full household backup can also hold first-phone answers that are only in the open tab. Clearing KeepWise does not remove those copies. On a shared device, a download may not be safe either.",
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
       "kind": "privacy",
-      "evidence": "lib/sync/details.ts, lib/sync/client.ts (new_details hold), lib/household/approval.mjs (notice group opens the notice lines and the wave 3 features together); tests/sync/new-details.test.ts, tests/household/dashboard-release.test.tsx. Checked against the code: /mnt/project-files/dashboard/wording/data-table-v2.md.",
+      "evidence": "lib/sync/details.ts, lib/sync/client.ts (new_details hold), lib/household/approval.mjs (notice group opens the notice lines and the wave 3 features together); tests/sync/new-details.test.ts, tests/household/dashboard-release.test.tsx. Checked against the code: /mnt/project-files/dashboard/wording/data-table-v2.md. Reworded 26 Dec 2026 from the outside check A16 (J01-17 to J01-22).",
       "scope": "Privacy notice and sharing screens for the member tools and the newer child details on the household map. Shown only when every row in the notice group is approved.",
       "owner": "KW-352/notice",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
-      "editor": "Ben",
-      "editedOn": "2026-12-22",
+      "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -44614,22 +43969,14 @@
     },
     {
       "id": "CLM-7824",
-      "wording": "The household map can hold, for each child, fixed choices you pick: an age band and when you last confirmed it, devices, apps and AI tools, phone times and where their phone charges, when their phone was last replaced, the school’s rules on AI and devices at home, spending rules, and whether they live across two homes. It has no space for names, dates of birth, schools or addresses. It stays in your browser unless you share your household plan, and then every approved adult in the household sees it. Accounts and memberships are for adults. Children do not sign in.",
-      "sources": [
-        "app/privacy/page.tsx"
-      ],
-      "surfaces": [
-        "/privacy"
-      ],
+      "wording": "The household map can hold, for each child, fixed choices you pick: an age band and when you last confirmed it, devices, apps and AI tools, phone times and where their phone charges, when their phone was last replaced, the school’s rules on AI and devices at home, spending rules, and whether they live across two homes. It has no space for names, dates of birth, schools or addresses. It stays in your browser",
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
       "kind": "privacy",
-      "evidence": "lib/sync/details.ts, lib/sync/client.ts (new_details hold), lib/household/approval.mjs (notice group opens the notice lines and the wave 3 features together); tests/sync/new-details.test.ts, tests/household/dashboard-release.test.tsx. Checked against the code: /mnt/project-files/dashboard/wording/data-table-v2.md.",
+      "evidence": "lib/sync/details.ts, lib/sync/client.ts (new_details hold), lib/household/approval.mjs (notice group opens the notice lines and the wave 3 features together); tests/sync/new-details.test.ts, tests/household/dashboard-release.test.tsx. Checked against the code: /mnt/project-files/dashboard/wording/data-table-v2.md. Reworded 26 Dec 2026 from the outside check A16 (J01-17 to J01-22).",
       "scope": "Privacy notice and sharing screens for the member tools and the newer child details on the household map. Shown only when every row in the notice group is approved.",
       "owner": "KW-352/notice",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
-      "editor": "Ben",
-      "editedOn": "2026-12-22",
+      "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -44799,15 +44146,11 @@
     },
     {
       "id": "CLM-3885",
-      "wording": "Safari can delete what a website keeps in the browser after seven days of using Safari without using that site, so a plan saved in Safari can disappear if you don’t open KeepWise for a while. If you download a backup, you can restore it.",
-      "sources": [
-        "app/privacy/page.tsx"
-      ],
-      "surfaces": [
-        "/privacy"
-      ],
+      "wording": "Safari can remove saved website information after seven days of using Safari without interacting with KeepWise. Other browsers can remove saved information too. A valid household backup can help you restore your choices while you can still sign in to the same account. Keep the file somewhere private.",
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
       "kind": "privacy",
-      "evidence": "WebKit: webkit.org/?p=10218 (Safari 13.1) deletes script-writable storage \"after seven days of Safari use without user interaction on the site\"; Home Screen web apps \"have their own counter of days of use\". Check note: /mnt/project-files/dashboard/safari-storage-check-2026-12-22.md.",
+      "evidence": "WebKit: webkit.org/?p=10218 (Safari 13.1) deletes script-writable storage \"after seven days of Safari use without user interaction on the site\"; Home Screen web apps \"have their own counter of days of use\". Check note: /mnt/project-files/dashboard/safari-storage-check-2026-12-22.md. Reworded 26 Dec 2026 from the outside check A16 (J01-17 to J01-22).",
       "scope": "Safari storage notes for signed-in members; shown only once the whole \"storage\" group is approved. Adult-held.",
       "owner": "KW-352/storage",
       "status": "pending-ben",
@@ -50209,11 +49552,11 @@
     },
     {
       "id": "CLM-400-010",
-      "wording": "Signing out also clears your saved plans and progress from this browser. To keep your plans, download a copy first.",
+      "wording": "Signing out here normally clears the plans and progress linked to your account in this browser. Answers saved before signing in may still be here. If clearing fails, use this browser’s site-data settings. To keep your plans, download a copy first. On a shared device, a download may not be safe either.",
       "sources": ["app/account/page.tsx"],
       "surfaces": ["/account"],
       "kind": "privacy",
-      "evidence": "components/household/BrowserBoundary.tsx clears saved choices when Sign out is pressed, and when Sign out everywhere has worked (lib/household/browser-privacy.ts). The same fact is already stated under Saved plans and progress. Hidden until approved.",
+      "evidence": "components/household/BrowserBoundary.tsx clears saved choices when Sign out is pressed, and when Sign out everywhere has worked (lib/household/browser-privacy.ts). The same fact is already stated under Saved plans and progress. Hidden until approved. Reworded 26 Dec 2026 from the outside check A16 (J01-17, J01-20).",
       "scope": "Beside every Sign out and Sign out everywhere button on the account page. Renumber to the real pull request.",
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",
@@ -50321,10 +49664,10 @@
       "sources": ["app/terms/page.tsx"],
       "surfaces": ["/terms"],
       "kind": "access",
-      "evidence": "Shown on the free terms while SUBSCRIPTION_BILLING_READY is false, when nobody can have paid. Keep off the main branch until the outside check is clean and Ben has read the final terms.",
+      "evidence": "Shown on the free terms while SUBSCRIPTION_BILLING_READY is false, when nobody can have paid. Keep off the main branch until the outside check is clean and Ben has read the final terms. Withdrawn 26 Dec 2026: the outside check A16 replaced this line.",
       "scope": "Household membership and gifts. Renumber to the real pull request.",
       "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The purchase, renewal, gift or email behaviour it describes changes."
     },
     {
@@ -53227,6 +52570,1411 @@
       "owner": "Team 6 Free tools",
       "status": "pending-ben",
       "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-8639",
+      "wording": "We are still checking how this service handles your information.",
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-3). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8640",
+      "wording": "is responsible for your personal information.",
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-5). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8641",
+      "wording": "We answer ordinary questions because we have a legitimate interest in helping you and improving the service.",
+      "lines": ["The law also requires us to deal with data protection complaints and requests to use your rights."],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-11). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8642",
+      "wording": "We remove ordinary support messages from our inbox within 12 months of the last message, or sooner if appropriate.",
+      "lines": [
+        "We keep messages needed for a complaint or legal claim until that matter is settled.",
+        "Zoho may keep recovery copies for another 30 days after permanent deletion.",
+        "Backup copies are removed after three months.",
+        "Zoho keeps email delivery logs for six months."
+      ],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-9). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8643",
+      "wording": "If someone tells us about you in a message, we may receive your contact details or information about their concern.",
+      "lines": ["We use only what we need to deal with it."],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-10). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8644",
+      "wording": "The companies we name, and suppliers they authorise, help us provide this service.",
+      "lines": [
+        "They handle information for us under written agreements.",
+        "Some also have legal duties of their own."
+      ],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-12). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8645",
+      "wording": "We may give necessary information to the police, emergency services or safeguarding authorities when the law requires it or when this is necessary to protect a child or someone at risk.",
+      "lines": [
+        "We share only what is needed.",
+        "Our inbox is not an emergency service."
+      ],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-12). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8646",
+      "wording": "Otherwise it is the legitimate interest the law recognises in protecting children and adults at risk, or protecting someone’s life.",
+      "lines": ["When the law requires it, that is our legal basis."],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Follows the outside check A16, 26 Dec 2026, in our own words. Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8647",
+      "wording": "You can ask us for copies of the safeguards we use when information goes abroad.",
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-12). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8648",
+      "wording": "Where we use your information with your permission, you can withdraw it at any time.",
+      "lines": ["This does not affect anything we lawfully did before you withdrew it."],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-31). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8649",
+      "wording": "We will acknowledge your complaint within 30 days, investigate without unnecessary delay, keep you informed of progress and tell you the outcome.",
+      "lines": ["You can complain to us by email or post."],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-11). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8650",
+      "wording": "without giving us your name.",
+      "lines": ["You can … without giving us your name."],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Follows the outside check A16, 26 Dec 2026, in our own words. Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8651",
+      "wording": "When you open a page, our website gets the page address, the time and a number your internet connection uses.",
+      "lines": [
+        "When you open a page, our website gets the page address, the time and a number your internet connection uses. … helps us send the page and stop attacks.",
+        "We can see some records for up to … days. … may keep other records for longer and may use computers outside the UK."
+      ],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Follows the outside check A16, 26 Dec 2026, in our own words. Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8652",
+      "wording": "An adult can also save things about your phone and apps on this device.",
+      "lines": [
+        "Someone using this device might see which pages you visited.",
+        "We cannot read their saved answers."
+      ],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-13). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8653",
+      "wording": "If you email us, we will see your email address and message.",
+      "lines": [
+        "You can ask what we know about you.",
+        "You can ask us to correct it, delete it or stop using it.",
+        "You can complain to us too.",
+        "You can do this yourself or ask somebody you trust to help."
+      ],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-13). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8654",
+      "wording": "Our email address is",
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Follows the outside check A16, 26 Dec 2026, in our own words. Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8655",
+      "wording": "You can also ask the ICO for help at ico.org.uk.",
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-13). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8656",
+      "wording": "If somebody at home worries you, you can tell a teacher or another adult you trust outside your home.",
+      "lines": [
+        "You can call Childline free on 0800 1111.",
+        "A call may show in your phone’s history.",
+        "If someone checks your phone, use a safer phone if you can.",
+        "If you are in danger now, call 999."
+      ],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-14). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8657",
+      "wording": "If we plan to use information we already have for a new purpose, we will tell the people affected beforehand in an appropriate way.",
+      "lines": [
+        "We will update this notice before we change how we use information.",
+        "Where we need fresh permission, we will ask for it first."
+      ],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-15). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8658",
+      "wording": "How long depends on what the records are needed for, security risks, whether less information would do and any legal requirements.",
+      "lines": [
+        "… runs this website for us.",
+        "It receives details such as your internet address, the page requested, the time and technical information about your browser.",
+        "We can see some security and visit records for up to … days. … keeps other records separately.",
+        "Its agreement with us also limits how long it can keep information it processes for us.",
+        "Read Cloudflare’s privacy policy."
+      ],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-7). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8659",
+      "wording": "We keep internet addresses and request times temporarily in the site’s working memory.",
+      "lines": [
+        "To stop misuse, we also count repeated requests to some parts of the site.",
+        "We count requests made in the last minute.",
+        "Older entries disappear as that memory is reused or cleared."
+      ],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-6). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8660",
+      "wording": "An answers file holds only your four answers, not your plan or progress.",
+      "lines": [
+        "If you have already chosen to keep answers, changes are saved too.",
+        "Loading an answers file replaces the answers saved here.",
+        "The answers you load are temporary until you tick the box again.",
+        "Download your old answers first if you want to keep them."
+      ],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-16). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8661",
+      "wording": "Clearing the browser does not remove those copies.",
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Follows the outside check A16, 26 Dec 2026, in our own words. Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8662",
+      "wording": "An adult may enter information about a child or another trusted person when using these tools.",
+      "lines": [
+        "The browser uses it to make the plan or card.",
+        "We do not receive those entries.",
+        "Only enter what you need, and tell the other person where it is safe and appropriate to do so."
+      ],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-10). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8663",
+      "wording": "You do not have to give us an email address to read the free pages.",
+      "lines": [
+        "We need one to set up your account and send sign-in codes.",
+        "Without one, we cannot give you an account."
+      ],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-26). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8664",
+      "wording": "After a household backup download, it can remember the date and which account downloaded it.",
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-19). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8665",
+      "wording": "Other adults cannot open your plan through their own KeepWise accounts.",
+      "lines": [
+        "Household sharing is closed.",
+        "Someone with access to this browser or your files may still see it."
+      ],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-19). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8666",
+      "wording": "When you first sign in on a browser with saved answers, we may ask whether they are yours.",
+      "lines": ["Only choose to keep them if you made them."],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-17). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8667",
+      "wording": "Signing out here, deleting your account here or signing in with a different account normally clears the plans and progress linked to your account in this browser.",
+      "lines": [
+        "Answers saved before signing in may still be here.",
+        "If clearing fails, use this browser’s site-data settings."
+      ],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-17). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8668",
+      "wording": "If your sign-in expires, or you sign out elsewhere, saved information can remain here.",
+      "lines": [
+        "Deletion by email does not clear your devices.",
+        "Files, printouts and device backups can also remain."
+      ],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-17). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8669",
+      "wording": "In “Something’s happened”, if you choose to save a problem, this browser keeps which problem it was, your dates, ticks, choices and reference numbers.",
+      "lines": [
+        "They are not sent to us.",
+        "Someone who can use this device or its backups may see them.",
+        "Avoid saving them on an unsafe device."
+      ],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-21). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8670",
+      "wording": "We try to remove them on your next visit to a page that checks saved information, once 30 days have passed since you finished or 12 months since your last change, whichever comes first.",
+      "lines": [
+        "You can delete them earlier.",
+        "Check that deletion worked."
+      ],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-21). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8671",
+      "wording": "If you join as a Founding Family.",
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Follows the outside check A16, 26 Dec 2026, in our own words. Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8672",
+      "wording": "When you use it, we record when it was issued and used, your free year’s start and end dates, any early end and any reminder we send.",
+      "lines": [
+        "Your invitation works once and expires 60 days after we make it.",
+        "We store a coded version of an unused invitation.",
+        "We may keep a batch label without personal details.",
+        "We use this to give you the free year under our agreement with you."
+      ],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-32). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8673",
+      "wording": "We remove or combine remaining details when we no longer need them to manage invitations and prevent reuse, and at the latest 24 months after the free year ends.",
+      "lines": [
+        "We remove the coded version of an unused invitation within 60 days of it expiring.",
+        "Deleting your account removes its link to the invitation."
+      ],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-32). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8674",
+      "wording": "You can decline these messages or stop them at any time without losing your free year.",
+      "lines": [
+        "We would like to ask for feedback about 2, 6 and 12 weeks after you join.",
+        "You never have to reply.",
+        "To stop them, email hello@keepwise.uk.",
+        "We will send a separate service message before your free year ends.",
+        "It will not renew or charge you."
+      ],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-30). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8675",
+      "wording": "We delete your feedback 24 months after your free year ends, or sooner if you ask.",
+      "lines": ["We use what you tell us to improve KeepWise, which is our legitimate interest."],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Follows the outside check A16, 26 Dec 2026, in our own words. Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8676",
+      "wording": "We will show you the quote, where it will appear and how long we want to use it.",
+      "lines": [
+        "We will ask separately before publishing your words.",
+        "We will say that you had a free membership.",
+        "You can withdraw permission at any time.",
+        "We will remove the quote from places we control and stop using it.",
+        "We cannot recall copies other people have already made."
+      ],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-31). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8677",
+      "wording": "Accounts and memberships are for adults.",
+      "lines": ["Children do not sign in."],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Follows the outside check A16, 26 Dec 2026, in our own words. Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8678",
+      "wording": "unless you share your household plan, and then every approved adult in the household sees it",
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Follows the outside check A16, 26 Dec 2026, in our own words. Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8679",
+      "wording": "We keep message references, sending attempts and delivery or failure reports so we can send reminders reliably.",
+      "lines": [
+        "If you ask for quarterly reminders, we record your choice and when you opted in.",
+        "You can stop them in Email settings or through the link in each reminder."
+      ],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-29). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8680",
+      "wording": "Quarterly email reminders are not available yet.",
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-29). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8681",
+      "wording": "If you join as a Founding Family, we would also like to ask you for feedback, and we will send a service message before your free year ends.",
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Follows the outside check A16, 26 Dec 2026, in our own words. Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8682",
+      "wording": "The other remembers the email address you entered so you can type the code.",
+      "lines": [
+        "While you sign in, two more cookies last up to ten minutes.",
+        "One checks that you finish signing in on the same browser.",
+        "We need these cookies to sign you in."
+      ],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-25). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8683",
+      "wording": "Only tick “Keep me signed in” on a device you trust.",
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-25). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8684",
+      "wording": "When you use the link or code, two cookies can then last for up to 30 days from that sign-in.",
+      "lines": [
+        "If you tick it, another cookie remembers your choice for up to ten minutes.",
+        "One renews your sign-in.",
+        "The other stops an old sign-in coming back after you sign out."
+      ],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-25). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8685",
+      "wording": "Another device may still show an open page or retain access until its current sign-in expires, normally within an hour.",
+      "lines": [
+        "Signing out removes these sign-in cookies from this browser.",
+        "“Sign out everywhere” asks our sign-in service to end your sessions on every device."
+      ],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-25). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8686",
+      "wording": "If you are already signed out, clear KeepWise’s site data in that browser.",
+      "lines": [
+        "Saved plans on other devices are not removed.",
+        "Sign out on each device you can safely use."
+      ],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-25). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8687",
+      "wording": "After deletion, it lets a repeated request show the result safely.",
+      "lines": [
+        "If deletion is interrupted, a receipt cookie lets you try again.",
+        "The cookie lasts up to one hour each time it is set."
+      ],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-25). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8688",
+      "wording": "While account deletion is unfinished, we keep a coded receipt, the time and the account reference needed to finish it.",
+      "lines": [
+        "When deletion succeeds, we remove the account reference.",
+        "We keep the coded receipt for up to two days, so that a repeated request can show the result safely."
+      ],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-24). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8689",
+      "wording": "Keeping one adult’s choices apart from another’s",
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Follows the outside check A16, 26 Dec 2026, in our own words. Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8690",
+      "wording": "When you sign out everywhere or confirm account deletion, this tab briefly keeps the account reference so we clear the right person’s choices.",
+      "lines": [
+        "We keep a reference to the signed-in account in this browser so one person’s saved choices do not open for someone else.",
+        "When you sign out everywhere, we also remember when you asked.",
+        "We remove that temporary reference when the check finishes.",
+        "If the check is interrupted, it may stay until the tab closes."
+      ],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-18). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8691",
+      "wording": "We use your account details to provide the account and any free membership you have requested, under our agreement with you.",
+      "lines": [
+        "We use technical information to deliver pages, protect accounts and prevent misuse.",
+        "These are our legitimate interests."
+      ],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-26). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8692",
+      "wording": "We also use information when the law requires us to handle complaints or requests about your rights.",
+      "lines": [
+        "We use your email choices to send reminders you ask for.",
+        "We use delivery records to check that messages work and prevent duplicate sends."
+      ],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-26). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8693",
+      "wording": "Deleting your KeepWise account removes its active records.",
+      "lines": ["Older copies may remain in protected backups for up to … days, and in security logs for up to … days."],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-27). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8694",
+      "wording": "It also holds the locked household plan and the sharing details above.",
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Follows the outside check A16, 26 Dec 2026, in our own words. Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8695",
+      "wording": "It receives your email address, the message and delivery information.",
+      "lines": [
+        "… sends our sign-in and automatic emails.",
+        "It stores these in the United States.",
+        "On our plan, it keeps sent emails and delivery logs for … days.",
+        "Backup copies can remain for a further seven days."
+      ],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-28). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8696",
+      "wording": "You can ask us to delete your account at any time.",
+      "lines": ["We can also close an account under our terms."],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-33). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8697",
+      "wording": "We will update this notice when it starts.",
+      "lines": ["Automatic deletion is not running yet."],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-33). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8698",
+      "wording": "your account while your own membership or a household membership covers you.",
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-33). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8699",
+      "wording": "your account 24 months after the latest of these dates:",
+      "lines": ["Once that cover ends, … your account 24 months after the latest of these dates:"],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Follows the outside check A16, 26 Dec 2026, in our own words. Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8700",
+      "wording": "the end of your own membership, including a free year;",
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-33). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8701",
+      "wording": "the end of any household membership that covered you.",
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-33). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8702",
+      "wording": "If you have never had a membership of your own, we use the date you created your account or last signed in, whichever came later.",
+      "lines": ["We still wait at least 24 months after any household cover ends."],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-33). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8703",
+      "wording": "This includes leaving a household, being removed, or the membership ending or being refunded.",
+      "lines": ["We keep the date household cover ends."],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-33). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8704",
+      "wording": "If you asked for a code but never signed in",
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-33). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8705",
+      "wording": "We still hold the email address you entered.",
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-33). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8706",
+      "wording": "We remove these unused sign-in records automatically 30 days after you last asked for a code.",
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Follows the outside check A16, 26 Dec 2026, in our own words. Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8707",
+      "wording": "We plan to remove these unused sign-in records 30 days after you last asked for a code.",
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Follows the outside check A16, 26 Dec 2026, in our own words. Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8708",
+      "wording": "We will check who is asking before deleting anything.",
+      "lines": ["To ask us to remove your address sooner … ."],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-33). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8709",
+      "wording": "from an address that is safe for you",
+      "lines": [", email … from an address that is safe for you"],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Follows the outside check A16, 26 Dec 2026, in our own words. Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8710",
+      "wording": "We will publish the cancellation and refund terms before selling membership.",
+      "lines": [
+        "Paid membership is not on sale yet.",
+        "We have taken no membership payments, so there are no payments to refund."
+      ],
+      "sources": ["app/terms/page.tsx"],
+      "surfaces": ["/terms"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-35). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8711",
+      "wording": "Where it is safe to do so, we will explain why we closed the account and how you can ask us to reconsider.",
+      "sources": ["app/terms/page.tsx"],
+      "surfaces": ["/terms"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-36). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8712",
+      "wording": "We may change these terms to keep the service accurate, safe or lawful.",
+      "lines": ["We will explain important changes before they apply."],
+      "sources": ["app/terms/page.tsx"],
+      "surfaces": ["/terms"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-36). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8713",
+      "wording": "We will honour the free year we promised when you joined, unless we reasonably need to suspend or close the account to prevent serious misuse or protect someone.",
+      "sources": ["app/terms/page.tsx"],
+      "surfaces": ["/terms"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-36). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8714",
+      "wording": "If a device instruction differs from the maker’s current guidance, follow the maker’s guidance.",
+      "lines": [
+        "It cannot monitor a device, respond to emergencies or guarantee anyone’s safety.",
+        "It does not replace professional legal, medical or safeguarding advice.",
+        "We include sources and checking dates where available."
+      ],
+      "sources": ["app/terms/page.tsx"],
+      "surfaces": ["/terms"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-34). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8715",
+      "wording": "Nothing here prevents you from bringing a claim in a court available to you under the law.",
+      "lines": [
+        "The law of England and Wales applies to these terms.",
+        "You still have the consumer protections that apply where you live."
+      ],
+      "sources": ["app/terms/page.tsx"],
+      "surfaces": ["/terms"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-37). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8716",
+      "wording": "Signing out here, or signing in with a different account, normally clears the plans and progress linked to your account in this browser.",
+      "sources": ["app/terms/page.tsx"],
+      "surfaces": ["/terms"],
+      "kind": "privacy",
+      "evidence": "Follows the outside check A16, 26 Dec 2026, in our own words. Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8717",
+      "wording": "No email is sent.",
+      "sources": ["app/account/delete/page.tsx"],
+      "surfaces": ["/account/delete"],
+      "kind": "privacy",
+      "evidence": "Follows the outside check A16, 26 Dec 2026, in our own words. Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8718",
+      "wording": "We will agree a safe way to check that the account is yours before we contact that address or delete anything.",
+      "lines": [
+        "If you cannot sign in, contact us from an email address that is safe for you to use.",
+        "Tell us if anyone else can read your account email.",
+        "Do not send us passwords, sign-in codes or details about children."
+      ],
+      "sources": ["app/account/delete/page.tsx"],
+      "surfaces": ["/account/delete"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-1). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8719",
+      "wording": "If you have a paid subscription, this page explains when deletion can finish.",
+      "lines": [
+        "You can delete a free account at any time.",
+        "Deleting it ends your free membership too.",
+        "If you cannot sign in, we can help you by email."
+      ],
+      "sources": ["app/account/delete/page.tsx"],
+      "surfaces": ["/account/delete"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-2). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8720",
+      "wording": "Deleting your account here normally clears the plans and progress linked to your account in this browser or app.",
+      "lines": ["Deletion by email, or deletion you schedule, does not clear your devices."],
+      "sources": ["mobile/www/account-deletion.html"],
+      "surfaces": ["account-deletion.html"],
+      "kind": "privacy",
+      "evidence": "Follows the outside check A16, 26 Dec 2026, in our own words. Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8721",
+      "wording": "If you have a paid subscription, the next page explains when deletion can finish.",
+      "sources": ["mobile/www/account-deletion.html"],
+      "surfaces": ["account-deletion.html"],
+      "kind": "privacy",
+      "evidence": "Follows the outside check A16, 26 Dec 2026, in our own words. Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8722",
+      "wording": "We are registered at Companies House in",
+      "lines": ["We are registered at Companies House in … , company number … ."],
+      "sources": ["lib/legal.ts"],
+      "surfaces": [
+        "/privacy",
+        "/terms"
+      ],
+      "kind": "privacy",
+      "evidence": "Follows the outside check A16, 26 Dec 2026, in our own words. Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8723",
+      "wording": "Our registered office and trading address are",
+      "sources": ["lib/legal.ts"],
+      "surfaces": [
+        "/privacy",
+        "/terms"
+      ],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-5). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8724",
+      "wording": "Our registered office is",
+      "lines": ["Our trading address is … ."],
+      "sources": ["lib/legal.ts"],
+      "surfaces": [
+        "/privacy",
+        "/terms"
+      ],
+      "kind": "privacy",
+      "evidence": "Follows the outside check A16, 26 Dec 2026, in our own words. Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8725",
+      "wording": ", or write to us at our trading address.",
+      "lines": ["Email … , or write to us at our trading address."],
+      "sources": ["lib/legal.ts"],
+      "surfaces": [
+        "/privacy",
+        "/terms"
+      ],
+      "kind": "privacy",
+      "evidence": "Follows the outside check A16, 26 Dec 2026, in our own words. Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8726",
+      "wording": "Where that protection does not apply, we use approved contract terms with the UK Addendum and any further safeguards needed.",
+      "lines": [
+        "Cloudflare may handle information in the EU, the United States and other countries.",
+        "The UK recognises the EU’s data protection arrangements.",
+        "For covered transfers to Cloudflare in the US, we rely on the UK Extension to the EU-US Data Privacy Framework.",
+        "You can ask us for a copy."
+      ],
+      "sources": ["lib/privacy-verification.ts"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-8). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8727",
+      "wording": "Its support teams may access information from other countries, including the United States and Singapore.",
+      "lines": [
+        "Supabase stores our account database in London and handles sign-in.",
+        "It keeps operational logs in the EU.",
+        "We use approved contract terms with the UK Addendum where required."
+      ],
+      "sources": ["lib/privacy-verification.ts"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-27). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8728",
+      "wording": "We use approved contract terms with the UK Addendum to protect these transfers.",
+      "sources": ["lib/privacy-verification.ts"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-28). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8729",
+      "wording": "Free Family membership for 12 months, starting the moment you use your code.",
+      "lines": ["No card and no payment."],
+      "sources": ["lib/billing/founding.ts"],
+      "surfaces": [
+        "/founding",
+        "/terms"
+      ],
+      "kind": "privacy",
+      "evidence": "Follows the outside check A16, 26 Dec 2026, in our own words. Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8730",
+      "wording": "When you use it, we record when it was issued and used, and your free year’s start and end dates.",
+      "sources": ["lib/billing/founding.ts"],
+      "surfaces": [
+        "/founding",
+        "/terms"
+      ],
+      "kind": "privacy",
+      "evidence": "Follows the outside check A16, 26 Dec 2026, in our own words. Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8731",
+      "wording": "To end your free membership early, email hello@keepwise.uk.",
+      "lines": [
+        "Your free year ends automatically.",
+        "You will never be charged.",
+        "You can stop feedback emails separately."
+      ],
+      "sources": ["lib/billing/founding.ts"],
+      "surfaces": [
+        "/founding",
+        "/terms"
+      ],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-35). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8732",
+      "wording": "No one is paid and nobody has to promote anything.",
+      "sources": ["lib/billing/founding.ts"],
+      "surfaces": [
+        "/founding",
+        "/terms"
+      ],
+      "kind": "privacy",
+      "evidence": "Follows the outside check A16, 26 Dec 2026, in our own words. Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8733",
+      "wording": "If a saved plan is still here, use this browser’s site-data settings.",
+      "lines": [
+        "We also cleared this browser or app, unless it showed you an error.",
+        "Copies on your other devices, and files you downloaded, stay there."
+      ],
+      "sources": ["lib/deletion-copies.ts"],
+      "surfaces": [
+        "/account/delete",
+        "/account/deleted"
+      ],
+      "kind": "privacy",
+      "evidence": "Follows the outside check A16, 26 Dec 2026, in our own words. Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, terms and account deletion.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8734",
+      "wording": "If you have already chosen to keep answers, changes are saved too. Loading an answers file replaces the answers saved here. The answers you load are temporary until you tick the box again. Download your old answers first if you want to keep them.",
+      "sources": ["components/TrustNotes.tsx"],
+      "surfaces": ["/plan"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-16). components/FirstPhoneQuestions.tsx keeps an earlier Keep choice when answers change; components/FirstPhonePlan.tsx clears kept answers when a file is loaded. Hidden until approved.",
+      "scope": "Beside Load my answers on the free first-phone plan.",
+      "owner": "KW-TRUST-B",
+      "status": "pending-ben",
+      "withdrawWhen": "Loading a file no longer replaces kept answers."
     }
   ]
 }

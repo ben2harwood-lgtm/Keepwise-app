@@ -1,18 +1,12 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { PRIVACY_VERIFICATION, SCOPE_FIELDS, verificationComplete, verificationConsistent, type PrivacyVerification } from "../lib/privacy-verification";
+import { PRIVACY_VERIFICATION, PROVIDER_WORDS, RECHECK_DAYS, SCOPE_FIELDS, verificationComplete, verificationConsistent, type PrivacyVerification } from "../lib/privacy-verification";
 import { privacyChecked } from "../lib/legal";
+import { verifiedRecord } from "./helpers/privacy-record";
 import { providerRecordStatus } from "../scripts/provider-record-status.mjs";
 
-const full: PrivacyVerification = {
-  checkedOn: "2026-12-10", checkedBy: "Ben", accountsCheckedOn: "2026-12-11", accountsCheckedBy: "Ben", paymentsCheckedOn: "2026-12-12", paymentsCheckedBy: "Ben",
-  agreements: { cloudflare: "accepted v6.4", supportInbox: "signed", stripe: "accepted with the account", databaseAndSignIn: "accepted", emailSender: "accepted" },
-  cloudflareLogsOff: "dashboard screenshot", cloudflareExtrasOff: "page checked", cloudflareRetentionTerms: "DPA link", cloudflareRetentionDays: 14,
-  supportEmailRetention: "monthly clear-out", emailSenderRetentionDays: 30, databaseRetentionDays: 7,
-  transfers: { cloudflare: "DPF UK Extension", supportInbox: "UK Addendum", stripe: "DPF UK Extension", databaseAndSignIn: "UK Addendum", emailSender: "UK Addendum" },
-  accountRetention: "monthly job", paymentRecordRetention: "yearly purge",
-};
+const full = verifiedRecord;
 
 describe("privacy verification record", () => {
   it("never has a part-filled part", () => {
@@ -22,8 +16,8 @@ describe("privacy verification record", () => {
     const empty = { ...PRIVACY_VERIFICATION };
     const noAccounts = { accountsCheckedOn: null, accountsCheckedBy: null }, noPayments = { paymentsCheckedOn: null, paymentsCheckedBy: null };
     const site: PrivacyVerification = { ...full, ...noAccounts, ...noPayments, agreements: { ...full.agreements, databaseAndSignIn: null, emailSender: null, stripe: null }, transfers: { ...full.transfers, databaseAndSignIn: null, emailSender: null, stripe: null },
-      emailSenderRetentionDays: null, databaseRetentionDays: null, accountRetention: null, paymentRecordRetention: null };
-    const accounts: PrivacyVerification = { ...full, ...noPayments, agreements: { ...full.agreements, stripe: null }, transfers: { ...full.transfers, stripe: null }, paymentRecordRetention: null };
+      emailSenderRetentionDays: null, databaseProject: null, signInEmailRoute: null, databaseBackupDays: null, databaseLogDays: null, accountRetention: null, paymentRecordRetention: null, stripeWords: null };
+    const accounts: PrivacyVerification = { ...full, ...noPayments, agreements: { ...full.agreements, stripe: null }, transfers: { ...full.transfers, stripe: null }, paymentRecordRetention: null, stripeWords: null };
     const state = (record: PrivacyVerification) => (["site", "accounts", "payments"] as const).map(scope => verificationComplete(record, scope));
     expect(state(empty)).toEqual([false, false, false]);
     expect(state(site)).toEqual([true, false, false]);
@@ -33,13 +27,13 @@ describe("privacy verification record", () => {
     // Without a scope every check counts, and sign-in checks can't stand without the free site's.
     expect(verificationComplete(accounts)).toBe(false);
     const noSite = { ...accounts, checkedOn: null, checkedBy: null, cloudflareLogsOff: null, cloudflareExtrasOff: null, cloudflareRetentionTerms: null,
-      cloudflareRetentionDays: null, supportEmailRetention: null, agreements: { ...accounts.agreements, cloudflare: null, supportInbox: null }, transfers: { ...accounts.transfers, cloudflare: null, supportInbox: null } };
+      cloudflareRetentionDays: null, supportEmailRetention: null, supportInboxAddress: null, supportInboxWords: null, agreements: { ...accounts.agreements, cloudflare: null, supportInbox: null }, transfers: { ...accounts.transfers, cloudflare: null, supportInbox: null } };
     expect(verificationConsistent(noSite)).toBe(false);
     expect(verificationComplete(noSite, "accounts")).toBe(false);
   });
   it("keeps the notice in draft until every check is recorded, with a real date", () => {
     expect(verificationComplete(full)).toBe(true);
-    for (const cloudflareRetentionDays of [null, -1, 0.5, NaN]) {
+    for (const cloudflareRetentionDays of [null, -1, 0, 0.5, NaN]) {
       expect(verificationComplete({ ...full, cloudflareRetentionDays })).toBe(false);
     }
     for (const day of ["checkedOn", "accountsCheckedOn", "paymentsCheckedOn"]) for (const value of ["soon", "2026-99-99", "2026-02-30", "2999-01-01"]) expect(verificationComplete({ ...full, [day]: value })).toBe(false);
@@ -55,6 +49,25 @@ describe("privacy verification record", () => {
       expect(verificationComplete(missing)).toBe(false); expect(verificationConsistent(missing)).toBe(false);
     }
     expect(privacyChecked()).toBe(verificationComplete(PRIVACY_VERIFICATION));
+  });
+});
+
+describe("evidence that proves nothing (outside check A16, J01-3)", () => {
+  it.each(["unknown", "no", "x", "TODO", "yes", "not verified", "Cloudflare", "Cloudflare: not verified on our own account yet",
+    "Cloudflare logs are probably off on our account", "Our dashboard shows all of the logs are switched off"])("refuses %j", note => {
+    expect(verificationComplete({ ...full, cloudflareLogsOff: note }, "site")).toBe(false);
+  });
+  it("refuses evidence about another company, an old check, a different sending period and a made-up project", () => {
+    expect(verificationComplete(full)).toBe(true);
+    expect(verificationComplete({ ...full, transfers: { ...full.transfers, supportInbox: full.transfers.cloudflare } }, "site")).toBe(false);
+    const old = new Date(Date.now() - (RECHECK_DAYS + 2) * 86_400_000).toISOString().slice(0, 10);
+    expect(verificationComplete({ ...full, checkedOn: old }, "site")).toBe(false);
+    expect(verificationComplete({ ...full, emailSenderRetentionDays: 7 }, "accounts")).toBe(false);
+    expect(verificationComplete({ ...full, databaseProject: "keepwise" }, "accounts")).toBe(false);
+    expect(verificationComplete({ ...full, supportInboxAddress: "the inbox" }, "site")).toBe(false);
+  });
+  it("names each company in its own words", () => {
+    expect(PROVIDER_WORDS.cloudflare).toContain("Cloudflare"); expect(PROVIDER_WORDS.databaseAndSignIn).toContain("Supabase");
   });
 });
 
@@ -100,7 +113,7 @@ describe("provider record checklist", () => {
     expect(report).not.toContain(full.transfers.stripe);
   });
 
-  it("treats zero days as present and whitespace as blank", () => {
+  it("shows a filled field as present even when it isn't good enough, and whitespace as blank", () => {
     const report = providerRecordStatus({ ...full, cloudflareRetentionDays: 0, checkedBy: " " });
     expect(report).toContain("present cloudflareRetentionDays");
     expect(report).toContain("blank checkedBy");

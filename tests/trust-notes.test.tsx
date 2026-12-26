@@ -1,7 +1,7 @@
 import React from "react";
 import { renderToStaticMarkup as render } from "react-dom/server";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { icoRegistration, KeepAnswersNote } from "../components/TrustNotes";
+import { icoRegistration, KeepAnswersNote, LoadAnswersNote } from "../components/TrustNotes";
 import { LibraryLockedView } from "../components/LibraryLocked";
 import { salesShown } from "../lib/release";
 import HowItWorks from "../app/how-it-works/page";
@@ -16,7 +16,8 @@ import { configureTestSales } from "./setup/legal-sales";
 import { addPendingClaims } from "./setup/pending-claims";
 import { lintText } from "../lib/content-lint.mjs";
 
-const registration = vi.hoisted(() => ({ icoRef: undefined as string | undefined }));
+// These pages are imported before any company setting is stubbed, so the notice's own company name is still blank.
+const registration = vi.hoisted(() => ({ icoRef: undefined as string | undefined, legalName: "TO BE CONFIRMED", icoFrom: "2026-01-01", icoUntil: "2099-12-31" }));
 vi.mock("../lib/company", () => ({ company: registration }));
 vi.mock("../lib/access", async original => ({
   ...await original<typeof import("../lib/access")>(), getCurrentUser: vi.fn(async () => null),
@@ -107,6 +108,10 @@ it("links only a confirmed ICO reference, with no placeholder or empty link", as
   expect(html).toContain(ico + " ZB123456");
   expect(icoRegistration("ZB123457")).toBeNull();
   expect(render(icoRegistration("ZB123456")!)).toContain(ico + " ZB123456");
+  // Another company's reference, or one out of date, never shows.
+  expect(icoRegistration("ZB123456", "Another Company Ltd")).toBeNull();
+  registration.icoUntil = "2026-01-02";
+  try { expect(icoRegistration("ZB123456")).toBeNull(); } finally { registration.icoUntil = "2099-12-31"; }
 });
 
 it("requires Stripe configuration as well as approval and keeps the payment line alongside the actions", async () => {
@@ -201,4 +206,11 @@ it("warns that answers can be lost unless they're kept, only once approved", asy
   expect(render(<KeepAnswersNote />)).toBe("");
   approve(wording);
   expect(render(<KeepAnswersNote />)).toContain(wording);
+});
+
+it("says what loading a file does to kept answers only once approved", () => {
+  const wording = claims.find(c => c.id === "CLM-8734")!.wording;
+  expect(render(<LoadAnswersNote />)).toBe("");
+  approve(wording);
+  expect(render(<LoadAnswersNote />)).toContain(wording);
 });

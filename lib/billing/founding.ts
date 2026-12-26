@@ -45,11 +45,13 @@ export function giftCoversAccess(accessEnd: string, foundingEnd: string | null):
 
 /** Plain-language terms shown beside the code box. Free, invited, ends by itself, never a charge. */
 export const foundingTerms = (sharing: boolean) => [
-  "Free Family membership for 12 months, starting the moment you use your code. No card, no payment, nothing to cancel.",
+  "Free Family membership for 12 months, starting the moment you use your code. No card and no payment.",
+  "Your invitation works once and expires 60 days after we make it. When you use it, we record when it was issued and used, and your free year’s start and end dates.",
   sharing ? "It covers your household: adults you link to your KeepWise household get the same free year while they stay linked."
     : "It covers the adult who uses the code. Household sharing isn’t open yet, so other adults can’t use the library on your free year.",
-  "It ends by itself after 12 months and never turns into a charge. Buying afterwards is your choice, and we’ll tell you before it ends.",
-  "We’d love honest feedback: three short check-ins at about 2, 6 and 12 weeks. You don’t have to say anything nice.",
-  "Quotes are optional. We only use your words with your OK, we’ll say you had a free membership, and you can take it back.",
-  "No one is paid and nobody has to promote anything. You can stop at any time by emailing hello@keepwise.uk.",
+  "Your free year ends automatically. You will never be charged. To end your free membership early, email hello@keepwise.uk. You can stop feedback emails separately.",
+  "We will send a separate service message before your free year ends. It will not renew or charge you.",
+  "We would like to ask for feedback about 2, 6 and 12 weeks after you join. You can decline these messages or stop them at any time without losing your free year. You never have to reply.",
+  "We will ask separately before publishing your words. We will show you the quote, where it will appear and how long we want to use it. We will say that you had a free membership. You can withdraw permission at any time. We will remove the quote from places we control and stop using it. We cannot recall copies other people have already made.",
+  "No one is paid and nobody has to promote anything.",
 ];

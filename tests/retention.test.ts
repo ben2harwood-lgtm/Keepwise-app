@@ -20,6 +20,7 @@ function fakeDb(members: ReturnType<typeof row>[], opts: { pending?: string[]; r
       const after = args.after_due ? sorted.findIndex(m => m.due === args.after_due && m.auth_subject === args.after_id) + 1 : 0;
       return { data: sorted.slice(after, after + (args.max_rows as number)), error: null };
     }
+    if (fn === "kws_clear_short_records") return { data: { receipts: 0, codes: 0, grants: 0 }, error: null };
     if (fn === "kws_erase_signin") return { data: null, error: opts.signInRefuse?.includes(args.subject as string) ? { message: "P0001: not_lapsed" } : null };
     if (fn === "kws_lapsed_members") {
       if (opts.listError) return { data: null, error: { message: "boom" } };

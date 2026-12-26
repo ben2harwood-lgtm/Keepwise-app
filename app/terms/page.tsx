@@ -5,7 +5,8 @@ import Link from "next/link";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
 import { brand } from "../../lib/brand";
-import { legal, legalReady, libraryRequirements, noticeDetails, paymentMethod, sharingOn, supplyLimits, syncLive } from "../../lib/legal";
+import { icoRegistration } from "../../components/TrustNotes";
+import { companyIntro, legal, noticesReady, libraryRequirements, noticeDetails, paymentMethod, sharingOn, supplyLimits, syncLive } from "../../lib/legal";
 import { CANCEL_NOTICE, firstRenewalDate, MINIMUM_COMMITMENT, PRICE_CHANGES, SUBSCRIPTION_BILLING_READY } from "../../lib/checkout";
 import { foundingDisclosed, foundingTerms } from "../../lib/billing/founding";
 import { GIFT_REFUNDS, GIFT_TERMS } from "../../lib/billing/gift";
@@ -25,7 +26,9 @@ export default async function TermsPage() {
       <main>
         <section className="section">
           <div className="container legal-content">
-            {!legalReady() && <p role="status">Draft. These terms are not yet in force.{accounts && " Contact details are still to be confirmed."}</p>}
+            {/* The same test as the privacy notice, so the terms never leave Draft alone. */}
+            {!noticesReady(membership ? "payments" : accounts ? "accounts" : "site", email, !!icoRegistration(legal.icoNumber, legal.name))
+              && <p role="status">Draft. These terms are not yet in force.</p>}
             <h1 className="page-title">Terms, in plain English</h1>
             {membership && <dl className="card" aria-label="Membership at a glance">
               <dt><strong>Who can buy</strong></dt>
@@ -42,7 +45,7 @@ export default async function TermsPage() {
             {(identity || email) && <section>
               <h2>{membership && "1. "}Who we are.</h2>
               {seller
-                ? <p>{brand.name} is provided by {seller}</p>
+                ? <p>{companyIntro(email)}</p>
                 : <p>{identity && `${brand.name} is provided by ${identity}.`}{email && ` Contact: ${email}.`}</p>}
             </section>}
             {membership ? <MembershipTerms identity={identity} email={email} /> : <FreeTerms accounts={accounts} membershipProposed={membershipProposed} email={email} />}
@@ -77,7 +80,7 @@ function FreeTerms({ accounts, membershipProposed, email }: { accounts: boolean;
           can have paid, so it goes when live buying is built (SUBSCRIPTION_BILLING_READY). */}
       {membershipProposed && !SUBSCRIPTION_BILLING_READY && <section>
         <h2>Cancelling and refunds</h2>
-        <p>Membership is not on sale yet, so there is nothing to cancel or refund. The cancellation and refund terms will be on this page before membership can be bought.</p>
+        <p>Paid membership is not on sale yet. We have taken no membership payments, so there are no payments to refund. We will publish the cancellation and refund terms before selling membership.</p>
       </section>}
       {accounts && foundingDisclosed() && <section id="founding-families">
         <h2>If you join as a Founding Family</h2>
@@ -85,7 +88,7 @@ function FreeTerms({ accounts, membershipProposed, email }: { accounts: boolean;
       </section>}
       {accounts && <section>
         <h2>Closing your account</h2>
-        <p>You can delete your account at any time from your account page. We may close an account that is used to attack the site or harm anyone.</p>
+        <p>You can delete your account at any time from your account page. We may close an account that is used to attack the site or harm anyone. Where it is safe to do so, we will explain why we closed the account and how you can ask us to reconsider.</p>
       </section>}
       <section>
         <h2>What {brand.name} is not</h2>
@@ -102,7 +105,7 @@ function FreeTerms({ accounts, membershipProposed, email }: { accounts: boolean;
       </section>
       <section>
         <h2>Changes and your legal rights</h2>
-        <p>If we change these terms, we will update this page before the change happens.</p>
+        <p>We may change these terms to keep the service accurate, safe or lawful. We will explain important changes before they apply.{accounts && foundingDisclosed() && " We will honour the free year we promised when you joined, unless we reasonably need to suspend or close the account to prevent serious misuse or protect someone."}</p>
         <LegalRights />
       </section>
     </>
@@ -111,12 +114,12 @@ function FreeTerms({ accounts, membershipProposed, email }: { accounts: boolean;
 
 // The free and membership terms share these.
 const NO_LIMIT = "Nothing in these terms limits our responsibility where the law does not allow it, such as for fraud or for death or personal injury caused by our negligence.";
-const NotAdvice = () => <p>It is not monitoring software, not emergency help, not legal, medical or safeguarding advice, and not a guarantee about any child, phone or app. Phones and apps change. Each instruction shows the date it was last checked and links to the maker&apos;s own page; where the two differ, follow the maker&apos;s page.</p>;
+const NotAdvice = () => <p>{brand.name} provides general information. It cannot monitor a device, respond to emergencies or guarantee anyone’s safety. It does not replace professional legal, medical or safeguarding advice. Phones and apps change. We include sources and checking dates where available. If a device instruction differs from the maker’s current guidance, follow the maker’s guidance.</p>;
 const Complaints = ({ email }: { email: string | null }) => <p>If something is wrong, {email ? `email ${email}` : "contact us"} and tell us what happened. We will look into it and reply.</p>;
-const LegalRights = () => <p>Nothing in these terms takes away rights you have under UK consumer law. These terms are governed by the law of England and Wales.</p>;
+const LegalRights = () => <p>Nothing in these terms takes away rights you have under UK consumer law. The law of England and Wales applies to these terms. You still have the consumer protections that apply where you live. Nothing here prevents you from bringing a claim in a court available to you under the law.</p>;
 
 function DeviceTerms() {
-  return <p>You can choose to keep your first-phone answers for later. Your answers, plan and progress are held in your browser on the device you used, not on our servers{syncLive() ? ", unless you choose to share your household plan with other adults in your household: then it is locked on your device and shared through our servers, as our privacy notice explains, and later changes to the household map are sent automatically while sharing is on" : ""}. {syncLive() ? "Otherwise they" : "They"} do not move to your other devices and we cannot recover them. If you clear your browser&apos;s data they are gone, so print or download your plan if you want to keep it. Signing out, or another account signing in, also deletes them from this browser.</p>;
+  return <p>You can choose to keep your first-phone answers for later. Your answers, plan and progress are held in your browser on the device you used, not on our servers{syncLive() ? ", unless you choose to share your household plan with other adults in your household: then it is locked on your device and shared through our servers, as our privacy notice explains, and later changes to the household map are sent automatically while sharing is on" : ""}. {syncLive() ? "Otherwise they" : "They"} do not move to your other devices and we cannot recover them. If you clear your browser&apos;s data they are gone, so print or download your plan if you want to keep it. Signing out here, or signing in with a different account, normally clears the plans and progress linked to your account in this browser. Answers saved before signing in may still be here. Loading an answers file replaces the answers saved here, so download your old answers first if you want to keep them.</p>;
 }
 
 function MembershipTerms({ identity, email }: { identity: string; email: string | null }) {

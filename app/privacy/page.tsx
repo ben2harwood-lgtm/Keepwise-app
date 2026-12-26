@@ -1,6 +1,4 @@
 import { OFFLINE_NOTICE } from "../../lib/household/offline-copy";
-import { capabilityVisible } from "../../features/_shell/catalogue";
-import { manifest as somethingHappened } from "../../features/something-happened/manifest";
 import { appOfflineEnabled } from "../../lib/pwa/app-offline";
 import { claims } from "../../lib/trust/claims-slim.generated.json";
 import { searchMetadata } from "@/lib/search";
@@ -10,12 +8,14 @@ import { icoRegistration, PrivacySummary } from "../../components/TrustNotes";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
 import { foundingDisclosed } from "../../lib/billing/founding";
-import { PRIVACY_VERIFICATION, VERIFIED_HOST } from "../../lib/privacy-verification";
+import { PRIVACY_VERIFICATION, PROVIDER_WORDS, VERIFIED_HOST } from "../../lib/privacy-verification";
 import { PAYMENT_RETENTION } from "../../lib/payment-retention";
 import { approved as groupApproved } from "../../lib/household/copy";
 import { capabilityVisible } from "../../features/_shell/catalogue";
 import { manifest as somethingHappened } from "../../features/something-happened/manifest";
-import { legal, legalReady, noticeDetails, privacyChecked, privacyNoticeReady, retentionRunning, sharingOn, syncLive } from "../../lib/legal";
+import { companyIntro, legal, noticeDetails, privacyChecked, noticesReady, retentionRunning, sharingOn, syncLive } from "../../lib/legal";
+import { CHECKINS_FOR_FREE_ACCOUNTS } from "../../lib/notices/choices";
+import { manifest as photoCleaner } from "../../features/photo-cleaner/manifest";
 
 // Publish each new notice line only after its own wording has been approved.
 const approved = (id: string) => claims.some(c => c.id === id && c.status === "approved");
@@ -39,26 +39,23 @@ export default async function PrivacyPage() {
   // Only the checks this notice needs: the free site names no database, email sender or payment company.
   const scope = membership ? "payments" : accounts ? "accounts" : "site";
   const checked = privacyChecked(scope);
-  const registration = icoRegistration(legal.icoNumber);
+  const registration = icoRegistration(legal.icoNumber, legal.name);
   return (
     <>
       <SiteHeader descriptor="Privacy" />
       <main>
         <section className="section">
           <div className="container legal-content">
-            {!privacyNoticeReady(scope) && <p role="status">
-              {accounts ? "Draft. This notice is not yet in force." : "Draft privacy notice."}
-              {accounts && !legalReady() && " Contact details are still to be confirmed."}
-              {!checked && " Retention periods and international transfer safeguards are provisional until we have checked them with each provider."}
-            </p>}
+            {!noticesReady(scope, email, !!registration) && <p role="status">Draft. We are still checking how this service handles your information.</p>}
             <h1 className="page-title">Privacy notice, in plain English</h1>
             <PrivacySummary accounts={accounts} membership={membership} />
-            {(identity || email || registration || legal.icoNumber !== "to be confirmed") && <section>
+            {(identity || email || registration) && <section>
               <h2>Who is responsible.</h2>
               {seller
-                ? <p>The data controller is {seller}</p>
+                ? <><p>{legal.name} is responsible for your personal information.</p><p>{companyIntro(email)}</p></>
                 : (identity || email) && <p>{identity && `${identity}.`}{email && ` For anything about your information, email ${email}.`}</p>}
-              {registration ?? (legal.icoNumber !== "to be confirmed" && <p>ICO registration in the company&apos;s name: {legal.icoNumber}.</p>)}
+              {/* No fallback: the reference shows only from lib/company.ts, in date, with its line approved (CLM-869). */}
+              {registration}
             </section>}
             {accounts
               ? <AccountPrivacy checked={checked} membership={membership} course={course} email={email} />
@@ -66,13 +63,18 @@ export default async function PrivacyPage() {
             {email && <section>
               <h2>If you contact us</h2>
               <p>We use your email address and message to answer your question and deal with any follow-up or complaint. Please leave out children’s personal details.</p>
-              <p>Our legal basis is our legitimate interest in answering you and putting things right. {checked
-                ? <>Zoho runs our inbox for us. {PRIVACY_VERIFICATION.transfers.supportInbox} We delete your messages 24 months after the last one, or sooner if you ask. We keep them for longer only while we need them for a complaint or a legal claim.{accounts && foundingDisclosed() && " Founding Family feedback has its own time limit, above."}</>
-                : "We have not yet confirmed where our inbox is kept or how long messages stay in it."}</p>
+              <p>We answer ordinary questions because we have a legitimate interest in helping you and improving the service. The law also requires us to deal with data protection complaints and requests to use your rights.</p>
+              {checked
+                ? <p>Zoho runs our inbox for us. {PRIVACY_VERIFICATION.supportInboxWords} We remove ordinary support messages from our inbox within 12 months of the last message, or sooner if appropriate. We keep messages needed for a complaint or legal claim until that matter is settled. Zoho may keep recovery copies for another 30 days after permanent deletion. Backup copies are removed after three months. Zoho keeps email delivery logs for six months.{accounts && foundingDisclosed() && " Founding Family feedback has its own time limit, above."}</p>
+                : <p>We have not yet confirmed where our inbox is kept or how long messages stay in it.</p>}
+              <p>If someone tells us about you in a message, we may receive your contact details or information about their concern. We use only what we need to deal with it.</p>
             </section>}
             <section>
               <h2>Who we share it with</h2>
-              <p>The companies named in this notice handle information for us, on our instructions. We don’t share it with anyone else unless the law requires it, or we need to protect someone from serious harm.{checked && email && ` We can send you a copy of the safeguards that cover information handled outside the UK. Email ${email}.`}</p>
+              <p>The companies we name, and suppliers they authorise, help us provide this service. They handle information for us under written agreements. Some also have legal duties of their own.</p>
+              <p>We may give necessary information to the police, emergency services or safeguarding authorities when the law requires it or when this is necessary to protect a child or someone at risk. We share only what is needed. Our inbox is not an emergency service.</p>
+              <p>When the law requires it, that is our legal basis. Otherwise it is the legitimate interest the law recognises in protecting children and adults at risk, or protecting someone’s life.</p>
+              <p>You can ask us for copies of the safeguards we use when information goes abroad.{email && ` Email ${email}.`}</p>
             </section>
             <section>
               <h2>Your right to object</h2>
@@ -81,27 +83,28 @@ export default async function PrivacyPage() {
             <section>
               <h2>Your rights.</h2>
               <p>You can ask to see, correct or delete what we hold or restrict how we use it. You can ask for a portable copy of information you gave us when we process it automatically on the basis of consent or a contract.{accounts && foundingDisclosed() ? " Your account page lets you download your email address, any purchase details and any free-year record." : membership && " Your account page lets you download your email address and purchase details."}{syncLive() && " We cannot read or export a shared household plan, so download it from your browser. Deleting your account removes your browsers from our server’s list and signs you out. It also clears the plan and its keys from the browser you delete it in. On your other browsers, and on all of them if you schedule deletion or ask us to delete your account by email, they stay until you sign out there, stop sharing there with “Also remove the household plan from this browser” ticked, or clear this site’s data there. The shared plan stays for any other approved adults."}{email && ` Email ${email}.`}</p>
-              <p>If you are unhappy with how we use your information, you can complain to us.{email && ` Email ${email} and tell us what went wrong.`} We will confirm within 30 days that we have your complaint, look into it without delay and tell you what we found. You can also complain to the ICO, the UK’s data protection regulator, at <a href="https://ico.org.uk/make-a-complaint/">ico.org.uk/make-a-complaint</a>.</p>
+              {accounts && <p>Where we use your information with your permission, you can withdraw it at any time. This does not affect anything we lawfully did before you withdrew it.</p>}
+              <p>You can complain to us by email or post. We will acknowledge your complaint within 30 days, investigate without unnecessary delay, keep you informed of progress and tell you the outcome. You can also complain to the ICO, the UK’s data protection regulator, at <a href="https://ico.org.uk/make-a-complaint/">ico.org.uk/make-a-complaint</a>.</p>
             </section>
             <section id="children">
               <h2>For children: {course ? "the family course and the guides" : "reading the guides"}.</h2>
-              <p>{accounts && (membership ? "Accounts and memberships are for adults. " : "Accounts are for adults. ")}{course ? "You can use the family course and the guides without an account." : "You can read the guides without telling us who you are."} This part is written for you.</p>
-              <ul>
-                {course && <>
+              <p>This part is written for you. You can {course ? "use the family course and the guides" : "read the guides"} without giving us your name.{accounts && " Accounts are for adults."}</p>
+              <p>{checked ? <>When you open a page, our website gets the page address, the time and a number your internet connection uses. {legal.hostingProvider} helps us send the page and stop attacks. We can see some records for up to {PRIVACY_VERIFICATION.cloudflareRetentionDays} days. {legal.hostingProvider} may keep other records for longer and may use computers outside the UK.</> : "Your device sends its internet address so the page can reach you."}</p>
+              <p>Someone using this device might see which pages you visited. An adult can also save things about your phone and apps on this device. We cannot read their saved answers.</p>
+              <p>You can ask what we know about you. You can ask us to correct it, delete it or stop using it. You can complain to us too. You can do this yourself or ask somebody you trust to help. If you email us, we will see your email address and message.{email && ` Our email address is ${email}.`}</p>
+              <p>You can also ask the ICO for help at ico.org.uk.</p>
+              {course && <ul>
                   <li>We don&apos;t ask for your name, school, photos or messages to play a session.</li>
                   <li>When you play a session, your answers stay on the screen. They are gone when you close the page. We don&apos;t save them or send them anywhere.</li>
                   <li>If you press &quot;Mark session finished on this device&quot;, this device remembers which sessions are done and on what day. Nothing else. &quot;Forget progress on this device&quot; wipes it.</li>
                   <li>You can leave the certificate blank. If you type names, they stay on this page. We don&apos;t keep them or send them anywhere. Anyone with access to the PDF or printer may see them.</li>
                   <li>Read aloud only uses a voice that is built into your device. If your device doesn&apos;t have one, the button is hidden.</li>
-                </>}
-                <li>{checked ? <>Like every website, the company that runs our site, {legal.hostingProvider}, sees your device&apos;s internet address when a page opens. It uses this to send you the page and to stop attacks. We can look at a list of visits, which can show these addresses, for up to {PRIVACY_VERIFICATION.cloudflareRetentionDays} days. It does not show us your name.</> : "Your device sends its internet address so the page can reach you."}</li>
-                <li>You have the same rights over your information as adults do.{email && ` To ask us anything about it, you or an adult you trust can email ${email}.`} If you are unhappy with our answer, you can tell the ICO, which makes sure people’s information is looked after. Its website is ico.org.uk.</li>
-                <li>If something here worries you, stop and tell an adult you trust. You can also talk to Childline for free on 0800 1111.</li>
-              </ul>
+              </ul>}
+              <p>If somebody at home worries you, you can tell a teacher or another adult you trust outside your home. You can call Childline free on 0800 1111. A call may show in your phone’s history. If someone checks your phone, use a safer phone if you can. If you are in danger now, call 999.</p>
             </section>
             <section>
               <h2>Changes to this notice.</h2>
-              <p>If we change what we hold or why, we will update this page before the change happens.{accounts && " If we want to use your information for anything new, we will also email everyone with an account before we start."}</p>
+              <p>We will update this notice before we change how we use information. If we plan to use information we already have for a new purpose, we will tell the people affected beforehand in an appropriate way. Where we need fresh permission, we will ask for it first.</p>
             </section>
           </div>
         </section>
@@ -113,11 +116,24 @@ export default async function PrivacyPage() {
 
 function HostingDetails({ checked }: { checked: boolean }) {
   if (!checked) return <p>We have not yet confirmed who handles request details, how long they are kept or whether they are handled outside the UK.</p>;
-  return <p>{legal.hostingProvider} runs the site for us, so it handles these details. We can see records of visits to the site, which can include internet addresses, for up to {PRIVACY_VERIFICATION.cloudflareRetentionDays} days. {legal.hostingProvider} keeps its own records for as long as it needs them to run and protect its service. {PRIVACY_VERIFICATION.transfers.cloudflare}</p>;
+  return <>
+    <p>{legal.hostingProvider} runs this website for us. It receives details such as your internet address, the page requested, the time and technical information about your browser. We can see some security and visit records for up to {PRIVACY_VERIFICATION.cloudflareRetentionDays} days. {legal.hostingProvider} keeps other records separately. How long depends on what the records are needed for, security risks, whether less information would do and any legal requirements. Its agreement with us also limits how long it can keep information it processes for us. Read <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s privacy policy</a>.</p>
+    <p>{PROVIDER_WORDS.cloudflare}</p>
+  </>;
 }
 
-function FirstPhonePrivacy({ accounts = false }: { accounts?: boolean }) {
-  return <p>Your browser makes your first-phone plan from your answers. We do not receive your answers or plan. New answers, including those loaded from a file, disappear when you reload or close this tab unless you tick “Keep my answers on this device”. This is optional and off by default. Anyone using this browser can see saved answers. They stay until you replace them, untick the box, choose “Clear my answers from this device” on the plan or clear this site’s data. Downloads are separate.{accounts && " Signing out, or another account signing in, also deletes them from this browser, so download a copy first if you want to keep them."}</p>;
+/** lib/edge-guard.ts counts requests to /api and /auth by internet address, in the memory of each running copy of the site. */
+const requestCount = "To stop misuse, we also count repeated requests to some parts of the site. We keep internet addresses and request times temporarily in the site’s working memory. We count requests made in the last minute. Older entries disappear as that memory is reused or cleared.";
+
+/** The same in both notices, so nothing about the free tools disappears when accounts open. */
+function FreeToolsPrivacy() {
+  return <>
+    <p>Your browser makes your first-phone plan from your answers. We do not receive your answers or plan. New answers, including those loaded from a file, disappear when you reload or close this tab unless you tick “Keep my answers on this device”. This is optional and off by default. Anyone using this browser can see saved answers. They stay until you replace them, untick the box, choose “Clear my answers from this device” on the plan or clear this site’s data. Downloads are separate.</p>
+    <p>If you have already chosen to keep answers, changes are saved too. Loading an answers file replaces the answers saved here. The answers you load are temporary until you tick the box again. Download your old answers first if you want to keep them. An answers file holds only your four answers, not your plan or progress.</p>
+    <p>Names and numbers you type on the callback card stay on the page. We do not save or receive them. Keep any downloads and printouts private. Clearing the browser does not remove those copies.</p>
+    <p>Your browser makes guide reminders as calendar files. We do not receive them. If you add one to a shared calendar, other people may see it.</p>
+    <p>An adult may enter information about a child or another trusted person when using these tools. The browser uses it to make the plan or card. We do not receive those entries. Only enter what you need, and tell the other person where it is safe and appropriate to do so.</p>
+  </>;
 }
 
 function FreePrivacy({ checked }: { checked: boolean }) {
@@ -127,13 +143,12 @@ function FreePrivacy({ checked }: { checked: boolean }) {
         <h2>When you visit</h2>
         <p>You browse for free without signing in. We do not create an account or take payment details.</p>
         <p>We use your internet address, the page you request and the time of the request to deliver pages and help prevent misuse. Our legal basis is our legitimate interest in running the site and keeping it secure.</p>
+        <p>{requestCount}</p>
         <HostingDetails checked={checked} />
       </section>
       <section>
         <h2>What stays on your device</h2>
-        <FirstPhonePrivacy />
-        <p>Names and numbers you type on the callback card stay on the page. We do not save or receive them. Keep any downloads and printouts private. Clearing the browser does not remove those copies.</p>
-        <p>Your browser makes guide reminders as calendar files. We do not receive them. If you add one to a shared calendar, other people may see it.</p>
+        <FreeToolsPrivacy />
         <p>We do not use advertising or tracking cookies.</p>
       </section>
     </>
@@ -141,6 +156,7 @@ function FreePrivacy({ checked }: { checked: boolean }) {
 }
 
 function AccountPrivacy({ checked, membership, course, email }: { checked: boolean; membership: boolean; course: boolean; email: string | null }) {
+  const running = retentionRunning();
   return (
     <>
       <section>
@@ -152,7 +168,8 @@ function AccountPrivacy({ checked, membership, course, email }: { checked: boole
           <li>{checked ? <>Ordinary technical details {legal.hostingProvider} handles when any page is opened, such as the time of a request and the internet address it came from. It uses them to deliver the page and to stop attacks.</> : "When you open a page, we receive your internet address and the page address at the time of the request."}</li>
         </ul>
         <p>When you ask for a sign-in code, you tick a box to say you are an adult signing in to your own account. We don’t send a code without it, and we don’t keep a record of the tick.</p>
-        <p>You can use the free pages without giving us an email address. We can’t give you an account without one.</p>
+        <p>You do not have to give us an email address to read the free pages. We need one to set up your account and send sign-in codes. Without one, we cannot give you an account.</p>
+        <p>{requestCount}</p>
       </section>
       {membership && checked && <section>
         <h2>What we get from Stripe.</h2>
@@ -160,16 +177,24 @@ function AccountPrivacy({ checked, membership, course, email }: { checked: boole
       </section>}
       <section>
         <h2>What stays on your device.</h2>
-        <FirstPhonePrivacy accounts />
+        <FreeToolsPrivacy />
         <p>Your progress in the library{course && ", including which family course sessions you chose to mark finished,"} and anything you note in the household planner are kept in your browser on your device. They are not sent to us and we cannot see them{syncLive() ? ", with one exception: if you share your household plan, it is sent to us locked, and while sharing is on every later change you make to the household map is sent automatically, so check before you change something like a recovery contact (see below)" : ""}. Clearing this site&apos;s data in your browser removes what is kept there.</p>
         {toolsNotice() && <>
-          <p>That includes your household map and what you save in the member tools: plan steps and who does them, agreements and dates, checklists, which recovery option and storage place you chose, and your format and support preferences. They are tied to the account signed in on this browser and removed when you sign out or another account signs in. That only clears the browser you sign out on. If your sign-in ends by itself, or you sign out from another device, they stay in this browser.</p>
-          <p>Some tools only work on something while the tab is open: a photo or QR image you choose, a web address or text you paste, or files you pick for a backup check. Your browser does the work. Nothing is saved or sent to us, and it is gone when you clear the tool or close the tab.</p>
-          <p>Downloads and printouts are yours to keep private: calendar reminders, text and JSON files, image exports, household backups and receipts, carer briefs and printed sheets. Clearing the browser does not remove those copies. If you add a calendar reminder to a shared calendar, other people may see it.</p>
+          <p>That includes your household map and what you save in the member tools: plan steps and who does them, agreements and dates, checklists, which recovery option and storage place you chose, and your format and support preferences.</p>
+          <p>The browser can also remember spending amounts you enter in tools, practice choices, progress for each numbered child, check-in dates and recent changes to your household plan.{storageNotice() && " After a household backup download, it can remember the date and which account downloaded it."}</p>
+          {capabilityVisible(photoCleaner, false) && <p>Some tools only work on something while the tab is open: a photo or QR image you choose, a web address or text you paste, or files you pick for a backup check. Your browser does the work. Nothing is saved or sent to us, and it is gone when you clear the tool or close the tab.</p>}
+          <p>Files and printouts you make can contain private information. This includes saved answers, household backups and calendar reminders. A full household backup can also hold first-phone answers that are only in the open tab. Clearing KeepWise does not remove those copies. On a shared device, a download may not be safe either.</p>
         </>}
-        {incidentNotice() && <p>In “Something’s happened”, you can choose to keep your dates, ticks, choices and reference numbers on your device. They are not sent to us. Your device’s own backup may include them, and anyone who can use the device may be able to see them. They are deleted when you press delete, when you sign out on that device or when someone else signs in there. They are also deleted 30 days after you finish every step, or 12 months after your last change, the next time you open your library or account on that device. If your sign-in ends by itself, or you sign out from another device, they are hidden but not deleted.</p>}
+        {!syncLive() && <p>Household sharing is closed. Other adults cannot open your plan through their own KeepWise accounts. Someone with access to this browser or your files may still see it.</p>}
+        <p>When you first sign in on a browser with saved answers, we may ask whether they are yours. Only choose to keep them if you made them.</p>
+        <p>Signing out here, deleting your account here or signing in with a different account normally clears the plans and progress linked to your account in this browser. Answers saved before signing in may still be here. If clearing fails, use this browser’s site-data settings.</p>
+        <p>If your sign-in expires, or you sign out elsewhere, saved information can remain here. Deletion by email does not clear your devices. Files, printouts and device backups can also remain.</p>
+        {incidentNotice() && <>
+          <p>In “Something’s happened”, if you choose to save a problem, this browser keeps which problem it was, your dates, ticks, choices and reference numbers. They are not sent to us. Someone who can use this device or its backups may see them. Avoid saving them on an unsafe device.</p>
+          <p>We try to remove them on your next visit to a page that checks saved information, once 30 days have passed since you finished or 12 months since your last change, whichever comes first. You can delete them earlier. Check that deletion worked. If your sign-in ends by itself, or you sign out from another device, they are hidden but not deleted.</p>
+        </>}
         {appOfflineEnabled() && <p>{OFFLINE_NOTICE.privacy.wording}</p>}
-        {storageNotice() && <p>Safari can delete what a website keeps in the browser after seven days of using Safari without using that site, so a plan saved in Safari can disappear if you don’t open KeepWise for a while. If you download a backup, you can restore it.</p>}
+        <p>Safari can remove saved website information after seven days of using Safari without interacting with KeepWise. Other browsers can remove saved information too. A valid household backup can help you restore your choices while you can still sign in to the same account. Keep the file somewhere private.</p>
       </section>
       {syncLive() && <section id="household-sharing">
         <h2>If you share your household plan.</h2>
@@ -191,15 +216,16 @@ function AccountPrivacy({ checked, membership, course, email }: { checked: boole
       </section>}
       {foundingDisclosed() && <section id="founding-families">
         <h2>If you join as a Founding Family.</h2>
-        <p><strong>Your free year.</strong> When you use an invitation code, we record that your account used one, when you used it and when your free year ends. If we end it early, we record that date too. A code can carry a short note, such as which batch of invitations it came from. We don’t put names in it. We keep unused codes only in a scrambled form. We use this to give you the free year under our contract with you.</p>
-        <p><strong>Feedback.</strong> We email you for feedback about 2, 6 and 12 weeks after you start, and to tell you before your free year ends. Replying is optional and doesn’t affect your free year. We use what you tell us to improve KeepWise, which is our legitimate interest. Please leave out children’s personal details. To stop the feedback emails, email hello@keepwise.uk.</p>
-        <p><strong>Quotes.</strong> We only quote you with your consent, and we say you had a free membership. You can take your consent back at any time by emailing hello@keepwise.uk, and we will stop using the quote.</p>
-        <p><strong>How long.</strong> We keep the free-year record with your account, and count your free year as a membership when we work out how long to keep the account (see below). If your account is deleted, we keep the dates and the note, with nothing that links them to you. We delete your feedback 24 months after your free year ends, or sooner if you ask.</p>
+        <p><strong>Your free year.</strong> Your invitation works once and expires 60 days after we make it. We store a coded version of an unused invitation. When you use it, we record when it was issued and used, your free year’s start and end dates, any early end and any reminder we send. We may keep a batch label without personal details. We use this to give you the free year under our agreement with you.</p>
+        <p>We remove the coded version of an unused invitation within 60 days of it expiring. Deleting your account removes its link to the invitation. We remove or combine remaining details when we no longer need them to manage invitations and prevent reuse, and at the latest 24 months after the free year ends.</p>
+        <p><strong>Feedback.</strong> We would like to ask for feedback about 2, 6 and 12 weeks after you join. You can decline these messages or stop them at any time without losing your free year. You never have to reply. To stop them, email hello@keepwise.uk. We will send a separate service message before your free year ends. It will not renew or charge you.</p>
+        <p>We use what you tell us to improve KeepWise, which is our legitimate interest. Please leave out children’s personal details. We delete your feedback 24 months after your free year ends, or sooner if you ask.</p>
+        <p><strong>Quotes.</strong> We will ask separately before publishing your words. We will show you the quote, where it will appear and how long we want to use it. We will say that you had a free membership. You can withdraw permission at any time. We will remove the quote from places we control and stop using it. We cannot recall copies other people have already made.</p>
       </section>}
       <section>
         <h2>About children.</h2>
         <p>The first-phone questions do not ask for a child&apos;s name, date of birth, school, photos, messages or account names.{course && " The family course certificate has an optional box for names: you can leave it blank, and names typed there stay on that page and are only used to print it. Anyone with access to the PDF or printer may see them."}</p>
-        {toolsNotice() && <p>The household map can hold, for each child, fixed choices you pick: an age band and when you last confirmed it, devices, apps and AI tools, phone times and where their phone charges, when their phone was last replaced, the school’s rules on AI and devices at home, spending rules, and whether they live across two homes. It has no space for names, dates of birth, schools or addresses. It stays in your browser unless you share your household plan, and then every approved adult in the household sees it. Accounts and memberships are for adults. Children do not sign in. For each child, it can also hold what kind of main account they have, such as Apple or Google, who can get them back into it and who they check with.</p>}
+        {toolsNotice() && <p>The household map can hold, for each child, fixed choices you pick: an age band and when you last confirmed it, devices, apps and AI tools, phone times and where their phone charges, when their phone was last replaced, the school’s rules on AI and devices at home, spending rules, and whether they live across two homes. It has no space for names, dates of birth, schools or addresses. It stays in your browser{syncLive() ? " unless you share your household plan, and then every approved adult in the household sees it" : ""}. Accounts and memberships are for adults. Children do not sign in. For each child, it can also hold what kind of main account they have, such as Apple or Google, who can get them back into it and who they check with.</p>}
       </section>
       <section>
         <h2>Emails we send.</h2>
@@ -209,37 +235,68 @@ function AccountPrivacy({ checked, membership, course, email }: { checked: boole
           <p>For membership notices, we record the message reference and any reports of sending, delivery or failure. We use these to retry failed notices and calculate cancellation and refund deadlines. Deleting your account removes your email choices and linked delivery history. The date we gave you cancellation information can stay on the payment record.</p>
         </> : <>
           <p>We email you a code to sign in.</p>
-          <p>We record your email choices and when you opted in. We send optional emails only with your consent. You can choose quarterly check-in reminders when available. To stop them, use the unsubscribe link or your email settings. We also record whether each one was sent, delivered or failed. Deleting your account removes these records.</p>
+          {/* Free accounts and invited families can't have them yet: kwn_due_optin() sends only to paid members (lib/notices/choices.ts). */}
+          <p>{CHECKINS_FOR_FREE_ACCOUNTS ? "If you ask for quarterly reminders, we record your choice and when you opted in. We keep message references, sending attempts and delivery or failure reports so we can send reminders reliably. You can stop them in Email settings or through the link in each reminder." : "Quarterly email reminders are not available yet."}</p>
         </>}
-        {foundingDisclosed() && <p>If you join as a Founding Family, we also email you for feedback and to tell you before your free year ends.</p>}
+        {foundingDisclosed() && <p>If you join as a Founding Family, we would also like to ask you for feedback, and we will send a service message before your free year ends.</p>}
       </section>
       <section>
         <h2>Cookies.</h2>
-        <p>One cookie keeps you signed in, for up to an hour. Up to three more last ten minutes while you sign in. One checks that the sign-in finishes in the browser that asked for it, and one holds the email address you typed, so the code from the email works. These two are needed for signing in, so we do not ask before setting them. If you tick “Keep me signed in”, a third remembers that until you use the link or code, and then two more last for up to 30 days from your last emailed link or code. One renews your sign-in, and one stops an old sign-in coming back after you sign out. We set those three only if you tick the box. Signing out removes them, and “Sign out everywhere” in your account ends your sign-in on all your devices. It does not remove plans saved on your other devices. To remove those, sign out on each one. If you are already signed out there, clear this site’s data in that browser instead. If account deletion is unfinished, a receipt cookie lets you resume it for up to one hour.{approved("CLM-1000") && " After deletion, the receipt cookie stays for up to one hour so that retrying shows the result without deleting anything again."}{storageNotice() && " Once you save a plan, one more cookie remembers for up to a year that this browser holds a saved plan for your account, so we can tell you if it disappears. It holds no part of the plan. Signing out removes it, and so does clearing everything saved while you are online."} No advertising or tracking cookies.</p>
+        <h3>Signing in</h3>
+        <p>One cookie keeps you signed in for up to an hour.</p>
+        <p>While you sign in, two more cookies last up to ten minutes. One checks that you finish signing in on the same browser. The other remembers the email address you entered so you can type the code. We need these cookies to sign you in.</p>
+        <h3>Keeping you signed in</h3>
+        <p>Only tick “Keep me signed in” on a device you trust.</p>
+        <p>If you tick it, another cookie remembers your choice for up to ten minutes. When you use the link or code, two cookies can then last for up to 30 days from that sign-in. One renews your sign-in. The other stops an old sign-in coming back after you sign out.</p>
+        <h3>Signing out</h3>
+        <p>Signing out removes these sign-in cookies from this browser. “Sign out everywhere” asks our sign-in service to end your sessions on every device. Another device may still show an open page or retain access until its current sign-in expires, normally within an hour.</p>
+        <p>Saved plans on other devices are not removed. Sign out on each device you can safely use. If you are already signed out, clear KeepWise’s site data in that browser.</p>
+        <h3>Deleting your account</h3>
+        <p>If deletion is interrupted, a receipt cookie lets you try again. After deletion, it lets a repeated request show the result safely. The cookie lasts up to one hour each time it is set.</p>
+        <p>While account deletion is unfinished, we keep a coded receipt, the time and the account reference needed to finish it. When deletion succeeds, we remove the account reference. We keep the coded receipt for up to two days, so that a repeated request can show the result safely.</p>
+        <h3>Keeping one adult’s choices apart from another’s</h3>
+        <p>We keep a reference to the signed-in account in this browser so one person’s saved choices do not open for someone else. When you sign out everywhere, we also remember when you asked. When you sign out everywhere or confirm account deletion, this tab briefly keeps the account reference so we clear the right person’s choices. We remove that temporary reference when the check finishes. If the check is interrupted, it may stay until the tab closes.</p>
+        {storageNotice() && <p>Once you save a plan, one more cookie remembers for up to a year that this browser holds a saved plan for your account, so we can tell you if it disappears. It holds no part of the plan. Signing out removes it, and so does clearing everything saved while you are online.</p>}
+        <p>We do not use advertising or tracking cookies.</p>
       </section>
       <section>
         <h2>Why we hold it and the legal basis.</h2>
-        <p>We use your details to run your account and keep the site secure (legitimate interests).{membership && " We use your account details to provide your membership under our contract with you. We keep payment records to track charges and refunds. We use email records to check reported delivery and work out cancellation deadlines."}{syncLive() && " For an adult who joins a member's household without paying, the reasons are set out under household sharing above."} We send no marketing emails.</p>
+        <p>We use your account details to provide the account and any free membership you have requested, under our agreement with you. We use technical information to deliver pages, protect accounts and prevent misuse. These are our legitimate interests.</p>
+        <p>We use your email choices to send reminders you ask for. We use delivery records to check that messages work and prevent duplicate sends. We also use information when the law requires us to handle complaints or requests about your rights.</p>
+        <p>{membership && "We use your account details to provide your membership under our contract with you. We keep payment records to track charges and refunds. We use email records to check reported delivery and work out cancellation deadlines."}{syncLive() && " For an adult who joins a member's household without paying, the reasons are set out under household sharing above."} We send no marketing emails.</p>
       </section>
       <section>
         <h2>Who else handles it for us.</h2>
         <HostingDetails checked={checked} />
         {checked ? <ul>
-          <li>{legal.dataProvider} holds your account{syncLive() && ", the locked household plan and the sharing details above"} and makes your sign-in codes. {PRIVACY_VERIFICATION.transfers.databaseAndSignIn} After your account is deleted, copies in its backups and logs go within {PRIVACY_VERIFICATION.databaseRetentionDays} days.</li>
-          <li>{legal.emailSender} sends our sign-in codes and other automatic emails. It keeps each email, and a record of whether it arrived, for up to {PRIVACY_VERIFICATION.emailSenderRetentionDays} days. {PRIVACY_VERIFICATION.transfers.emailSender}</li>
-          {membership && <li>Stripe takes payments. {PRIVACY_VERIFICATION.transfers.stripe}</li>}
+          <li>{PROVIDER_WORDS.databaseAndSignIn}{syncLive() && " It also holds the locked household plan and the sharing details above."} Deleting your KeepWise account removes its active records. Older copies may remain in protected backups for up to {PRIVACY_VERIFICATION.databaseBackupDays} days, and in security logs for up to {PRIVACY_VERIFICATION.databaseLogDays} days.</li>
+          <li>{legal.emailSender} sends our sign-in and automatic emails. It receives your email address, the message and delivery information. It stores these in the United States. On our plan, it keeps sent emails and delivery logs for {PRIVACY_VERIFICATION.emailSenderRetentionDays} days. Backup copies can remain for a further seven days. {PROVIDER_WORDS.emailSender}</li>
+          {membership && <li>Stripe takes payments. {PRIVACY_VERIFICATION.stripeWords}</li>}
         </ul> :
           <p>Provisional until checked: We are checking which companies handle your information{syncLive() && ", including the locked household plan and the sharing details above"}, where they process it and what safeguards apply.</p>}
       </section>
       <section>
         <h2>How long we keep it.</h2>
         {membership && approved("CLM-1001") && <p>When we delete your account, we also remove Plus interest requests, quiz responses and enquiries matching your account email address. If you schedule deletion, we keep your request until you cancel it or we delete your account after your membership ends and billing is settled.</p>}
-        <p>{!checked && "Provisional until checked: "}Your account: until you ask us to delete it, which you can do at any time. We plan to also delete accounts automatically, but never while a membership, your own or your household&apos;s, covers you: 24 months after your membership ends or after your last sign-in, whichever is later, or, for an account with no membership of its own, 24 months after it was made or last signed in to, whichever is later. If a household membership covered you and that cover ends (for example you leave, are removed, or it is refunded or ends), we keep the date it ended and wait at least 24 months from then too. {retentionRunning() ? "This runs automatically once a month." : "That is not running yet, and we will update this notice when it is."} If you ask for a sign-in code but never use it, we still hold the email address you typed.{email && ` To have it deleted, email ${email} from that address. We’ll write back to check before we delete it.`} {retentionRunning() ? "Otherwise, it is deleted automatically after 24 months." : "We plan to delete these automatically after 24 months, but that is not running yet."}{syncLive() && " What we keep when you share your household plan, and when it is deleted, is set out above."}
-          {/* The policy covers our Cloudflare deployment. A change of host needs a fresh review. */}
-          {membership && (legal.hostingProvider === VERIFIED_HOST
-            ? <> <strong>Payment records:</strong> {PAYMENT_RETENTION}</>
-            : " We are checking how long payment records are kept.")}
-        </p>
+        <h3>Your account</h3>
+        <p>You can ask us to delete your account at any time. We can also close an account under our terms.</p>
+        {!running && <p><strong>Automatic deletion is not running yet.</strong> We will update this notice when it starts.</p>}
+        <p>{running ? "We keep" : "We plan to keep"} your account while your own membership or a household membership covers you.</p>
+        <p>Once that cover ends, {running ? "we delete" : "we plan to delete"} your account 24 months after the latest of these dates:</p>
+        <ul>
+          <li>the end of your own membership, including a free year;</li>
+          <li>your last sign-in;</li>
+          <li>the end of any household membership that covered you.</li>
+        </ul>
+        <p>If you have never had a membership of your own, we use the date you created your account or last signed in, whichever came later. We still wait at least 24 months after any household cover ends.</p>
+        <p>We keep the date household cover ends. This includes leaving a household, being removed, or the membership ending or being refunded.</p>
+        <h3>If you asked for a code but never signed in</h3>
+        <p>We still hold the email address you entered. {running ? "We remove these unused sign-in records automatically 30 days after you last asked for a code." : "We plan to remove these unused sign-in records 30 days after you last asked for a code. That automatic deletion is not running yet."}</p>
+        <p>To ask us to remove your address sooner{email && `, email ${email} from an address that is safe for you`}. We will check who is asking before deleting anything.{syncLive() && " What we keep when you share your household plan, and when it is deleted, is set out above."}</p>
+        {/* The policy covers our Cloudflare deployment. A change of host needs a fresh review. */}
+        {membership && <p>{legal.hostingProvider === VERIFIED_HOST
+          ? <><strong>Payment records:</strong> {PAYMENT_RETENTION}</>
+          : "We are checking how long payment records are kept."}</p>}
       </section>
     </>
   );

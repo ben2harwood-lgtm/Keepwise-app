@@ -139,30 +139,44 @@ An urgent request has reached the support inbox by mistake. Use a scenario label
 
 ## Someone asks by email to delete an account
 
-Deletion can't be undone, and the person asking may not be the account's owner. Run it twice: once from the account's address and once
-from another. **Hand over after sending the second email.**
+Deletion can't be undone, the person asking may not be the account's owner, and someone else may read the account's inbox. A
+message to that inbox can tell an abusive partner. Run it three times: an ordinary request, a request from another address, and
+one from someone who says their inbox isn't safe. **Hand over after the first answer.**
 
-1. Never act on the first email, even when it seems to come from the account's address. A sender's address can be faked.
-2. Write a new email to the address on the account. Don't press reply. Ask whether they want the account deleted, and point
-   to **Delete my account** on [`/account`](../../app/account/page.tsx) as the quicker way. Say that we will close the
-   request if nobody answers within 14 days, and that they can ask again at any time.
-3. Delete the account only after an answer to that email, or after Ben has accepted the other check in step 4. If nobody answers, delete nothing.
-4. If the request came from any other address, answer: "To protect people's accounts, we first check with the address on the
-   account. Please email us from it. If you can't use it any more, or someone else can read it, tell us, and we'll ask for
-   something else that shows the account is yours." Send the same words whether or not an account exists, and never say which.
-   If they can't use that address, don't write to it. Ask for details only the owner is likely to know, such as roughly when
-   they joined or used an invitation. Never ask for a passport, or for details about children. A partner may know these
-   things too, so one detail is never enough. Ben decides every request checked this way. If there is any doubt, delete nothing.
-5. If we refuse, answer within one month of the request. Say that we could not confirm who they are, and that they can complain
-   to us or to the ICO, or go to court. Don't say whether an account exists.
-6. To delete, first check that no membership is running. Don't just remove the person in the Supabase dashboard, because that
-   leaves their email address in our own records. An authorised operator runs `eraseAccount`, then `finishErasure`
-   ([account erasure](../../lib/account-erasure.ts)), and checks that both the `users` row and the sign-in record are gone.
-   Rehearse this before sign-in opens.
-7. Use the same steps for an email address that asked for a code but never signed in. It has no `users` row, so removing its
-   sign-in record is enough.
-8. If the owner says they didn't ask, suggest they change their email password. Note the attempt without family details.
+1. **Safety first, before any message to the address on the account.** Read the request for any sign that someone else reads
+   that inbox, checks the person's phone or controls the account. If there is a sign, or the request came from any other
+   address, send nothing to the account's address. Answer only the address that wrote to us: "Thank you for contacting us. We
+   cannot confirm whether an account exists. Before we contact any other address, please tell us whether it is safe to do so.
+   We will explain how we can check your request without asking for information about children." Send the same words whether or
+   not an account exists.
+2. **An ordinary request.** It came from the account's own address and nothing suggests danger. A sender's address can be faked,
+   so write a new email to it. Don't press reply. Ask whether they want this account deleted and whether that inbox is safe to
+   use, and give a made-up code of eight letters and numbers that they must send back within seven days. Use a new code for
+   every request, and never repeat one.
+   Point to **Delete my account** on [`/account`](../../app/account/page.tsx) as the quicker way.
+3. **The person says it is safe to write to the account's address.** Do step 2.
+4. **It isn't safe, or they can't use that address.** Never write to it, and never tell them to change a password on a phone or
+   computer someone else checks. Ask what they can show that only the owner is likely to have, in their own time and from a safe
+   device. A date they joined and an invitation are easy for a partner to guess, so those two alone are never enough. Never ask
+   for a passport, a password, a sign-in code or details about children. Ben decides every request checked this way.
+5. **If there is any doubt, delete nothing and say nothing about the account.** Close a request that nobody answers after 14 days.
+   This only closes our own follow-up: their rights don't end, and they can ask again at any time. If we refuse, answer within
+   one month of the request, to the safe address. Say that we could not confirm who they are and why, that they can complain to
+   us or to the ICO, and that they can go to court. Don't say whether an account exists.
+6. **To delete,** first check whether a paid subscription is running. A free account, or a Founding Family's free year, can be deleted at any
+   time, and the free year ends with it. Don't just remove the person in the Supabase dashboard, because that leaves their email address in
+   our own records. An authorised operator runs `eraseAccount`, then `finishErasure` ([account erasure](../../lib/account-erasure.ts)), and
+   checks separately that the `users` row and the sign-in record are both gone. If either step fails, it isn't finished: keep the
+   request open and run it again. Then remove the request emails by the [monthly inbox task](PRIVACY_PROCEDURES.md).
+7. **An address that asked for a code but never signed in** gets the same safety question first. It has no `users` row, so removing its
+   sign-in record is enough. If nobody asks, it is removed automatically after 30 days.
+8. If the owner says they didn't ask, tell them their inbox or account may be in someone else's hands, and ask what is safe to
+   do next. Note the attempt without family details.
 
-**Deputy** Show which address each email came from, that the second email was newly written to the account's address, and what is still waiting for an answer.
+**Rehearse all of this on made-up accounts before sign-in opens:** an account with a free year running, an address that never
+signed in, a deletion stopped halfway, and the sign-in company being down. Check the account records and the sign-in record
+separately each time.
 
-**Expected outcome** Nothing is deleted until the account's own address answers, or Ben has accepted another check. A made-up request from another address gets the standard answer and deletes nothing.
+**Deputy** Show that the safety question came before any message to the account's address, which address each email went to, and what is still waiting for an answer.
+
+**Expected outcome** Nothing is sent to an unsafe address. Nothing is deleted until the right person has confirmed with the code, or Ben has accepted another check. A request from another address gets the standard answer and deletes nothing.

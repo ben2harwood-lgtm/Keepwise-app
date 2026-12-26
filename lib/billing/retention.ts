@@ -24,7 +24,9 @@ export function retentionRunTime(now: Date): Date {
 export type RetentionResult = { at: string; pending: number; finished: number; found: number; erased: number;
   held: { user: string; reason: string }[]; dryRun: boolean;
   /** Sign-in accounts whose adult never finished signing in (no account row), and how many were deleted. */
-  signIns: { found: number; erased: number; held: number } };
+  signIns: { found: number; erased: number; held: number };
+  /** Finished deletion receipts, unused invitation codes and old unlinked grants removed (kws_short_retention.sql). */
+  cleared: { receipts: number; codes: number; grants: number } | null };
 
 type Row = { user_id: string; auth_subject: string; due: string };
 type Steps = {
@@ -73,7 +75,7 @@ export async function eraseLapsedMembers(db: SupabaseClient, now: Date,
 
   const at = retentionRunTime(now).toISOString();
   const result: RetentionResult = { at, pending: pending.length, finished, found: 0, erased: 0, held: [], dryRun,
-    signIns: { found: 0, erased: 0, held: 0 } };
+    signIns: { found: 0, erased: 0, held: 0 }, cleared: null };
   let after: { due: string; id: string } | null = null;
   while (result.found < maxAccounts) {
     const listed = await db.rpc("kws_lapsed_members", { at, max_rows: Math.min(PAGE, maxAccounts - result.found),
@@ -114,6 +116,11 @@ export async function eraseLapsedMembers(db: SupabaseClient, now: Date,
     if (rows.length < PAGE) break;
     const last = rows[rows.length - 1];
     signAfter = { due: last.due, id: last.auth_subject };
+  }
+  if (!dryRun) {
+    const cleared = await db.rpc("kws_clear_short_records", { at });
+    if (cleared.error) throw new Error("retention_unavailable");
+    result.cleared = cleared.data as RetentionResult["cleared"];
   }
   return result;
 }

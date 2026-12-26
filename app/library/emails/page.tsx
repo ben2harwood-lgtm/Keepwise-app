@@ -4,7 +4,7 @@ import { getAdultSession } from "../../../lib/auth/session";
 import { getDb } from "../../../lib/db";
 import { MemberFrame } from "../../../lib/member/ui";
 import { MONTHLY_REMINDERS, YEARLY_REMINDERS } from "../../../lib/notices/schedule";
-import { readChoices, type NoticeChoices } from "../../../lib/notices/choices";
+import { CHECKINS_FOR_FREE_ACCOUNTS, readChoices, type NoticeChoices } from "../../../lib/notices/choices";
 import { optInEmailsReady } from "../../../lib/notices/provider";
 import { unsubscribeQuery } from "../../../lib/notices/tokens";
 import { latestPurchaseCopyFor } from "../../../lib/notices/waiting";
@@ -32,7 +32,7 @@ export default async function EmailsPage(props: { searchParams?: Promise<{ resul
   return <MemberFrame title="Your emails">
     {params.result && RESULTS[params.result] && <p role="status">{RESULTS[params.result]}</p>}
     <p>We email {session.user.email}. We never send marketing, and no email says anything about what’s in your household plan.</p>
-    {!optInEmailsReady() ? <article className="card"><h2>Emails you can choose</h2>
+    {!optInEmailsReady() || !(CHECKINS_FOR_FREE_ACCOUNTS || purchase || session.user.hasPaidPurchase || choices?.checkin) ? <article className="card"><h2>Emails you can choose</h2>
       <p>Quarterly check-in reminders are unavailable just now.</p></article>
     : choices ? <form action="/api/notices/choices" method="post" className="card">
       <input type="hidden" name="form" value="emails" />

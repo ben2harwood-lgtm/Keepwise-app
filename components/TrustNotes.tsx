@@ -31,6 +31,13 @@ export function KeepAnswersNote() {
   return <p className="fine" data-keep-note>{answers}</p>;
 }
 
+const replaces = "If you have already chosen to keep answers, changes are saved too. Loading an answers file replaces the answers saved here. The answers you load are temporary until you tick the box again. Download your old answers first if you want to keep them.";
+/** Beside Load my answers, because loading a file removes answers kept earlier (outside check A16, J01-16). */
+export function LoadAnswersNote() {
+  if (!approved(replaces, "/plan", "components/TrustNotes.tsx")) return null;
+  return <p className="fine" data-load-note>{replaces}</p>;
+}
+
 type BuySurface = "/" | "/pricing" | "/plan" | "/library" | "/what-you-get" | "/how-it-works" | "/checkout/system";
 
 export function PurchaseNotes({ surface }: { surface: BuySurface }) {
@@ -51,9 +58,11 @@ export function PurchaseNotes({ surface }: { surface: BuySurface }) {
 // Register-only line for the companion About page (CLM-868, Ben said yes on 19 Dec 2026).
 // FRM SYSTEMS LTD is registered in England and Wales.
 const ico = "Registered with the ICO, reference";
-export function icoRegistration(existing: string) {
+export function icoRegistration(existing: string, legalName: string = company.legalName) {
   const ref = company.icoRef?.trim();
-  if (!ref || !/^Z[A-Z]?\d{6,7}$/.test(ref) || !approved(ico) ||
+  const today = new Date().toISOString().slice(0, 10);
+  // Out of date, the line goes, and the notice returns to Draft with it.
+  if (!ref || today < company.icoFrom || today > company.icoUntil || company.legalName !== legalName.toUpperCase() || !/^Z[A-Z]?\d{6,7}$/.test(ref) || !approved(ico) ||
       (existing !== "to be confirmed" && existing !== ref)) return null;
   return <p><a href={`https://ico.org.uk/ESDWebPages/Entry/${ref}`} rel="noopener noreferrer">{ico} {ref}</a></p>;
 }

@@ -1,5 +1,5 @@
 import React from "react";
-import { KeepAnswersNote, PurchaseNotes } from "../../components/TrustNotes";
+import { KeepAnswersNote, LoadAnswersNote, PurchaseNotes } from "../../components/TrustNotes";
 import styles from "../member.module.css";
 import type { Metadata } from "next";
 import { SiteHeader } from "../../components/SiteHeader";
@@ -48,7 +48,7 @@ export default async function PlanPage() {
         <section className="container narrow">
           <div className="kw-glass">
             {isMember && await renewalNotice(user)}
-            <FirstPhonePlan facts={publicFacts} isMember={isMember} notice={notice} sales={sales} keepNote={<KeepAnswersNote />}>
+            <FirstPhonePlan facts={publicFacts} isMember={isMember} notice={notice} sales={sales} keepNote={<KeepAnswersNote />} loadNote={<LoadAnswersNote />}>
               {sales && !isMember && !notice && <PurchaseNotes surface="/plan" />}
             </FirstPhonePlan>
           </div>

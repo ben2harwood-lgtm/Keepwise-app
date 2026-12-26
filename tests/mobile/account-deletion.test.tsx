@@ -29,11 +29,10 @@ it.each([undefined, "", "help@fixture.example"])("offers sign-in and email when 
   expect(html).toContain('href="/sign-in?next=/account/delete">Sign in</a>');
   expect(safeReturnPath("/account/delete")).toBe("/account/delete");
   expect(safeReturnPath("/account/delete/extra")).toBe("/library");
-  expect(html).toContain("If you cannot sign in");
   expect(html).toContain('href="mailto:' + address + '">' + address + '</a>');
-  expect(html).toContain("request account deletion");
+  expect(html).toContain("If you cannot sign in");
   expect(html).toContain("payment records for six years");
-  expect(html).toContain("Any running membership must end first");
+  expect(html).toContain("If you have a paid subscription, this page explains when deletion can finish.");
   expect(html).not.toMatch(/<form/);
   expect(html).not.toMatch(buying);
 });
@@ -90,7 +89,7 @@ it("explains the tax policy on both deletion views and in the draft notice for a
   const signedOut = renderToStaticMarkup(await Delete({}));
   session.mockResolvedValue({ status: "authenticated", user: { id: "fixture", hasPaidPurchase: true } });
   const privacy = renderToStaticMarkup(await Privacy());
-  expect(privacy).toContain("Draft. This notice is not yet in force.");
+  expect(privacy).toContain("Draft. We are still checking how this service handles your information.");
   expect(privacy).not.toContain("checking how long payment records are kept");
   for (const html of [signedOut, renderToStaticMarkup(await Delete({})), privacy]) {
     expect(html).toContain(PAYMENT_RETENTION);
@@ -99,8 +98,8 @@ it("explains the tax policy on both deletion views and in the draft notice for a
 
 it("says how we check a deletion asked for by email, in the same words on the website and in the apps, also while sign-in is paused", async () => {
   const app = readFileSync("mobile/www/account-deletion.html", "utf8");
-  const words = /Email us from the address on your account if you can\..*?shows the account is yours\./.exec(app)?.[0];
-  expect(words).toContain("wait for your reply before we delete anything");
+  const words = /If you cannot sign in, contact us from an email address that is safe.*?details about children\./.exec(app)?.[0];
+  expect(words).toContain("before we contact that address or delete anything");
   session.mockResolvedValue({ status: "absent" });
   vi.stubEnv("KEEPWISE_RELEASE", "r1");
   const { default: Page } = await import("../../app/account/delete/page");

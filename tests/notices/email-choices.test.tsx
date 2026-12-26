@@ -4,6 +4,7 @@ import EmailsPage from "../../app/library/emails/page";
 import { POST } from "../../app/api/notices/choices/route";
 import { readUnsubscribe } from "../../lib/notices/tokens";
 
+const paid = vi.hoisted(() => ({ value: true }));
 const adult = "0b7e3c1a-9a4f-4c4e-8f6a-2d3e4f5a6b7c";
 const origin = "https://keepwise.example";
 const db = {
@@ -12,7 +13,7 @@ const db = {
   rpc: vi.fn().mockResolvedValue({ error: null }),
 };
 vi.mock("../../lib/auth/session", () => ({ getAdultSession: async () =>
-  ({ status: "authenticated", user: { id: adult, email: "adult@example.test" } }) }));
+  ({ status: "authenticated", user: { id: adult, email: "adult@example.test", hasPaidPurchase: paid.value } }) }));
 vi.mock("../../lib/db", () => ({ getDb: () => db }));
 
 function save(body: string) {
@@ -24,6 +25,7 @@ function save(body: string) {
 describe("weekly radar sign-up hold", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    paid.value = true;
     vi.stubEnv("APP_URL", origin);
     vi.stubEnv("NOTICES_SENDER", "outbox");
     vi.stubEnv("NOTICES_FROM", "mail@example.test");
@@ -36,6 +38,14 @@ describe("weekly radar sign-up hold", () => {
     const html = renderToStaticMarkup(await EmailsPage({}));
     expect(html).toContain('name="checkin"');
     expect(html).not.toMatch(/radar|week/i);
+  });
+
+  it("offers no reminders to a free account, because only paid members are sent them", async () => {
+    paid.value = false;
+    expect(renderToStaticMarkup(await EmailsPage({}))).not.toContain('name="checkin"');
+    // Someone who already chose them can still see and stop them.
+    db.maybeSingle.mockResolvedValue({ data: { checkin_since: "2026-12-01" }, error: null });
+    expect(renderToStaticMarkup(await EmailsPage({}))).toContain('name="checkin"');
   });
 
   it("does not promise radar when the sender is off", async () => {
