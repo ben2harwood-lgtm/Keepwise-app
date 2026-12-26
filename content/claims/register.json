@@ -50245,7 +50245,7 @@
     },
     {
       "id": "CLM-415-002",
-      "wording": "Does the data protection law stop me taking photographs of my children at school?",
+      "wording": "Taking photos in schools",
       "sources": [
         "lib/member/sources.ts"
       ],
@@ -50253,7 +50253,7 @@
         "/library/courses/privacy-photos-and-digital-footprints"
       ],
       "kind": "boundary",
-      "evidence": "Title of the source at https://ico.org.uk/for-the-public/schools/photos/, checked on 23 December 2026.",
+      "evidence": "Title of the source at https://ico.org.uk/for-the-public/schools/photos/, corrected on 26 December 2026 after the outside check.",
       "scope": "Source link under a member course. It names the page and claims nothing more.",
       "owner": "PR 415 course sources",
       "status": "pending-ben",
@@ -50261,7 +50261,7 @@
     },
     {
       "id": "CLM-415-003",
-      "wording": "Mobile phones: guidance for Scotland’s schools - updated 2026",
+      "wording": "Mobile phones: guidance for Scotland's schools - updated 2026",
       "sources": [
         "lib/member/sources.ts"
       ],
@@ -50269,7 +50269,7 @@
         "/library/courses/starting-secondary-school"
       ],
       "kind": "boundary",
-      "evidence": "Title of the source at https://www.gov.scot/publications/guidance-mobile-phones-scotlands-schools-update-2026/, checked on 23 December 2026.",
+      "evidence": "Title of the source at https://www.gov.scot/publications/guidance-mobile-phones-scotlands-schools-update-2026/, corrected on 26 December 2026 after the outside check.",
       "scope": "Source link under a member course. It names the page and claims nothing more.",
       "owner": "PR 415 course sources",
       "status": "pending-ben",
@@ -50325,7 +50325,7 @@
     },
     {
       "id": "CLM-415-007",
-      "wording": "A family guide to talking about screen time",
+      "wording": "Balancing Screen Time",
       "sources": [
         "lib/member/sources.ts"
       ],
@@ -50333,7 +50333,7 @@
         "/library/courses/screen-routines"
       ],
       "kind": "boundary",
-      "evidence": "Title of the source at https://hwb.gov.wales/keeping-safe-online/resources/a-family-guide-to-talking-about-screen-time, checked on 23 December 2026.",
+      "evidence": "Title of the source at https://www.gov.wales/parenting-give-it-time/balancing-screen-time, corrected on 26 December 2026 after the outside check.",
       "scope": "Source link under a member course. It names the page and claims nothing more.",
       "owner": "PR 415 course sources",
       "status": "pending-ben",
@@ -50349,7 +50349,7 @@
         "/library/courses/screen-routines"
       ],
       "kind": "boundary",
-      "evidence": "Title of the source at https://pmc.ncbi.nlm.nih.gov/articles/PMC5380441/, checked on 23 December 2026.",
+      "evidence": "Title of the source at https://pubmed.ncbi.nlm.nih.gov/27802500/, corrected on 26 December 2026 after the outside check.",
       "scope": "Source link under a member course. It names the page and claims nothing more.",
       "owner": "PR 415 course sources",
       "status": "pending-ben",
@@ -50405,7 +50405,7 @@
     },
     {
       "id": "CLM-415-012",
-      "wording": "A family guide to talking about misinformation and deepfakes",
+      "wording": "Misinformation",
       "sources": [
         "lib/member/sources.ts"
       ],
@@ -50413,7 +50413,7 @@
         "/library/courses/scams-deepfakes-and-persuasive-content"
       ],
       "kind": "boundary",
-      "evidence": "Title of the source at https://hwb.gov.wales/keeping-safe-online/resources/a-family-guide-to-talking-about-misinformation-and-deepfakes, checked on 23 December 2026.",
+      "evidence": "Title of the source at https://hwb.gov.wales/keeping-safe-online/parents-and-carers/topics/misinformation/, corrected on 26 December 2026 after the outside check.",
       "scope": "Source link under a member course. It names the page and claims nothing more.",
       "owner": "PR 415 course sources",
       "status": "pending-ben",
@@ -50993,6 +50993,627 @@
       "status": "pending-ben",
       "reader": "Ben",
       "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-049",
+      "wording": "Agree a simple way to ask for help.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/their-first-tablet"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer).",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-050",
+      "wording": "Try “If something confuses or worries you, put the tablet down and tell me. You won’t be in trouble for asking.”",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/their-first-tablet"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer). Child safety or emergency: Ben reads it after the second check.",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-051",
+      "wording": "Say what happens and when.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/starting-secondary-school"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer).",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-052",
+      "wording": "Agree how to stop before a match starts.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/understanding-gaming"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer).",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-053",
+      "wording": "Check the account’s age requirements, even if it already exists.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/group-chats-and-messaging"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer).",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-054",
+      "wording": "Agree one adult response, such as “Thanks for telling me. Tell me what happened. You don’t need to show me anything. We’ll work out what to do together.”",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/group-chats-and-messaging"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer). Child safety or emergency: Ben reads it after the second check.",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-055",
+      "wording": "Name one part of the day you want to improve.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/screen-routines"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer).",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-056",
+      "wording": "Find out the reason first, then look for a way to meet it.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/social-media-and-online-pressure"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer).",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-057",
+      "wording": "Check the current UK rules and the provider’s age requirements before opening or continuing an account.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/social-media-and-online-pressure"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer).",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-058",
+      "wording": "If your child isn’t eligible, choose another way to meet the need. If they are, decide whether to wait or try a limited use. Check again when the rules change.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/social-media-and-online-pressure"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer).",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-059",
+      "wording": "Before using an AI tool, check its age and account rules. Follow the school’s instructions where relevant. Keep names, photographs, private information and identifiable schoolwork out of practice prompts. You can do this exercise on paper.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/ai-explained-for-parents",
+        "/library/courses/getting-more-from-technology"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer).",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-060",
+      "wording": "For assessed work, check the school’s instructions and the awarding body’s rules. Ask before using AI if anything is unclear.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/ai-and-homework"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer).",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-061",
+      "wording": "For assessed work where AI is allowed, first keep the prompts, the replies, the original work and a note of how the tool was used. Then close the tool and ask the learner to explain the idea or try a fresh example.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/ai-and-homework"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer).",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-062",
+      "wording": "Keep personal details, intimate pictures and private worries out of companion apps.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/ai-companions"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer). Child safety or emergency: Ben reads it after the second check.",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-063",
+      "wording": "If the app is unsuitable for their age or makes them uncomfortable, stop using it and talk together. Don’t rely on notification settings to make it suitable.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/ai-companions"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer). Child safety or emergency: Ben reads it after the second check.",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-064",
+      "wording": "Imagine a message saying “Account Support: send us your login code now or your account will close.” Never give anyone a one-time login or security code.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/scams-deepfakes-and-persuasive-content"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer).",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-065",
+      "wording": "In the made-up message, find the claimed sender, the threat and the request.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/scams-deepfakes-and-persuasive-content"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer).",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-066",
+      "wording": "Decide how you’d contact the organisation separately, using details you already trust.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/scams-deepfakes-and-persuasive-content"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer).",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-067",
+      "wording": "Agree a rule: never share a code, and check separately before sending money or forwarding a claim.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/scams-deepfakes-and-persuasive-content"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer).",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-068",
+      "wording": "A rule for refusing security-code requests and checking urgent messages.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/scams-deepfakes-and-persuasive-content"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer).",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-069",
+      "wording": "A deepfake is an AI-made or altered picture, recording or video that can make something appear to have happened. Check through a separate channel, such as calling a number you already know.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/scams-deepfakes-and-persuasive-content"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer).",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-070",
+      "wording": "Knowing who sent it doesn’t prove it’s true. If you can’t confirm the claim, don’t forward it or send money.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/scams-deepfakes-and-persuasive-content"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer).",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-071",
+      "wording": "Make a card: “Pause. Check independently. If unsure, don’t share or pay.”",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/scams-deepfakes-and-persuasive-content"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer).",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-072",
+      "wording": "Talk about online life on ordinary days too.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/conversations-without-the-lecture"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer).",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-073",
+      "wording": "Try “I’ll hear you out first”. Don’t promise that every conversation will be easy.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/conversations-without-the-lecture"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer).",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-074",
+      "wording": "Start with one specific task.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/more-independence-less-guesswork"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer).",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-075",
+      "wording": "Make clear that they can ask for help at any time. Agree how you’ll respond and who else they can contact.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/more-independence-less-guesswork"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer). Child safety or emergency: Ben reads it after the second check.",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-076",
+      "wording": "Different services change at different ages. At 13, a UK child can update a supervised Google Account and keep supervision. TikTok currently makes direct messages available from 16, depending on its settings.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/more-independence-less-guesswork"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer).",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-077",
+      "wording": "Check the current UK rules and each provider’s age requirements now, at each birthday and when the rules change.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/more-independence-less-guesswork"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer).",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-078",
+      "wording": "Give the tool one clear job.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/getting-more-from-technology"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer).",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-079",
+      "wording": "Many schools restrict phone use during the school day. Ask the school office how to get an urgent message to your child, and agree separately how you’ll stay in touch on the journey.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/starting-secondary-school"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer).",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-080",
+      "wording": "If someone online threatens your child, asks them for sexual pictures or tells them to keep the contact secret, listen without blame. If anyone is in immediate danger or someone is threatening violence, call 999 now. Otherwise call the police on 101 now. For suspected online child sexual abuse or grooming, you can also report to CEOP. For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/understanding-gaming",
+        "/library/courses/social-media-and-online-pressure",
+        "/library/courses/conversations-without-the-lecture"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer). Child safety or emergency: Ben reads it after the second check.",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-081",
+      "wording": "Don’t open, save, screenshot, copy, download or forward a nude or sexual image or video of an under-18, and don’t ask a child to show or resend it. If anyone is in immediate danger or someone is threatening violence, call 999 now. Otherwise call the police on 101 now.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/group-chats-and-messaging"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer). Child safety or emergency: Ben reads it after the second check.",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-082",
+      "wording": "Many AI companion apps aren’t meant for under-18s. Some can introduce sexual or harmful content without being asked. Check the age limit first. Use the fictional example below without opening an app.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/ai-companions"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer). Child safety or emergency: Ben reads it after the second check.",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-083",
+      "wording": "If a reply encourages harm, sexual activity or secrecy, stop the conversation. Listen without blame and report the content in the app. Call 999 now if there may have been an overdose or serious self-injury, or if you can’t keep them from harm. A child can call Childline free, any time, on 0800 1111.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/ai-companions"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer). Child safety or emergency: Ben reads it after the second check.",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-084",
+      "wording": "Already shared bank details or a banking code? Contact your bank immediately, on the number on your card or statement.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/scams-deepfakes-and-persuasive-content"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer). Child safety or emergency: Ben reads it after the second check.",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-085",
+      "wording": "AI Use in Assessments: Your role in protecting the integrity of qualifications",
+      "sources": [
+        "lib/member/sources.ts"
+      ],
+      "surfaces": [
+        "/library/courses/ai-and-homework"
+      ],
+      "kind": "boundary",
+      "evidence": "Title of the source at https://www.jcq.org.uk/knowledge-hub/ai-use-in-assessments-your-role-in-protecting-the-integrity-of-qualifications/, checked on 26 December 2026.",
+      "scope": "Source link under a member course. It names the page and claims nothing more.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-086",
+      "wording": "Teen privacy and safety settings",
+      "sources": [
+        "lib/member/sources.ts"
+      ],
+      "surfaces": [
+        "/library/courses/more-independence-less-guesswork"
+      ],
+      "kind": "boundary",
+      "evidence": "Title of the source at https://support.tiktok.com/en/account-and-privacy/account-privacy-settings/privacy-and-safety-settings-for-users-under-age-18, checked on 26 December 2026.",
+      "scope": "Source link under a member course. It names the page and claims nothing more.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
     },
     {
       "id": "CLM-9900",

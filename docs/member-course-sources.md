@@ -15,28 +15,25 @@ The links under each course at `/library/courses` come from `lib/member/sources.
 | More Independence, Less Guesswork | Review rules as children grow. At 13, a child can choose to update their Google Account. Updating doesn’t have to end supervision. Stopping it needs a parent’s approval until 18. |
 | Getting More from Technology | Making things is a good use of a device. What they do matters more than minutes. Keep personal details private. |
 
-## Lines nothing supports, with a suggested correction
+## Corrected after the outside check of 26 December 2026 (job B25)
 
-These are our own opinions written as facts. The words on the pages have not changed. Each correction is PENDING.
+Every safety, legal and factual correction is in `lib/member/course-fixes.ts`, with the words it replaces. All are PENDING: CLM-415-049 to 086. Member courses must not open until they are approved. The eight opinions written as facts, the two safety lines and the school phone line that this page used to list are among them.
 
-| Course, lesson | Now | Suggested |
-|---|---|---|
-| Starting Secondary School, 2 | A rule is easier to use when it says what happens and when. | Say what happens and when. |
-| Understanding Gaming, 3 | Stopping is easier to discuss before a match. | Agree how to stop before a match starts. |
-| Screen Routines, 1 | A routine works better when you name the part of the day you want to improve. | Name one part of the day you want to improve. |
-| Conversations Without the Lecture, 3 | “I’ll hear you out first” is easier to keep than promising every conversation will be easy. | Try “I’ll hear you out first”. Don’t promise that every conversation will be easy. |
-| More Independence, Less Guesswork, 1 | Independence is easiest to practise when the task is specific. | Start with one specific task. |
-| Getting More from Technology, 2 | A tool is easier to judge when its job is clear. | Give the tool one clear job. |
-| Conversations Without the Lecture, 1 | It is easier to ask about online life if conversations also happen on ordinary days. | Talk about online life on ordinary days too. |
-| Social Media and Online Pressure, 1 | Knowing the reason makes it easier to find a suitable way to meet it. | Find out the reason first, then look for a way to meet it. |
+HELD by launch rule 4, though some guides mention it already: the under-16 rules in Social Media, 1 and More Independence, 2. The new lines say to check the current UK rules, without naming the change. If the rule is lifted, use the wording in finding J04-6.
 
-## Safety lines to add or change (Ben approves, after the outside check)
+## Later list (not safety, legal or factual)
 
-1. **AI Companions, 1: age limits are missing.** Its CEOP source says many of these apps aren't meant for under-18s and can show sexual content. Add, PENDING: "Many AI companion apps aren’t meant for under-18s, and some can show sexual or harmful content. Check the age limit first."
-2. **Group Chats, 3: a child could show a nude picture.** The lesson suggests saying "Show me what you want help with and we’ll work out what you need." Change to, PENDING: "Tell me what you want help with and we’ll work out what you need." This is a reviewer's judgement, not a sourced line.
-3. **Social Media, 1 and More Independence, 2: the under-16 rules are missing.** HELD by launch rule 4, though some guides mention them already. If the rule is lifted: "From 26 May 2027, if Parliament approves, the UK minimum age for accounts on the big social media apps rises to 16. Ofcom will publish the list in May." Source: https://www.gov.uk/government/news/childhood-first-government-raises-social-media-age-to-16-from-may-2027 . At least five of the linked pages already mention it.
-
-## Partly supported
-
-- **More Independence, 2:** "Around 13 and 16, different services can have different age terms, defaults and adult roles." The sources cover 13. None of them covers 16. The draft under-16 rules would change this lesson, but we don't mention them until launch rule 4 is lifted.
-- **Starting Secondary School, 1:** the lesson says a device could help in the first week. State schools in England have been told to be phone-free all day from 1 September 2026, and parents should ring the school office. Suggested extra line, PENDING: "Many schools don’t allow phones during the day. Ask the school office how to get a message to your child."
+| Finding | What it asks for |
+|---|---|
+| J04-9 | A way to find a course on a phone, and the first task higher up each lesson. |
+| J04-10 | The tick box beside its label, and a named link to the tool each lesson uses. |
+| J04-11 (first part) | "A short list makes the set-up easier" is an opinion. |
+| J04-12 | Clearer steps for purchase approval on a tablet, with three Apple and Google links. |
+| J04-13, J04-14 | Plainer first-phone lines, and a smaller job for one sitting. |
+| J04-16 (first part) | "Payment surfaces" is jargon, and "half past" has no hour. |
+| J04-17 (last part) | A line for muting a chat without giving a reason. |
+| J04-18 (last part), J04-19 | A reminder everyone can use, and a weekend routine that a task creates. |
+| J04-21 | School photo rules, taking down a photo when a child asks, and an NSPCC link. |
+| J04-22 | A made-up AI answer to examine in the bird example. |
+| J04-24 (last part) | A made-up instruction to find in the homework exercise. |
+| J04-28 (the rest) | Smaller steps in Getting More from Technology. |

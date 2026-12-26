@@ -31,6 +31,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { isLaunchPath, LAUNCH_PATHS } from "../../lib/launch.ts";
 import { CONFIG } from "./routes.mjs";
+import { correctCourse } from "../../lib/member/course-fixes.ts";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const SITE = "https://keepwise.uk";
@@ -69,7 +70,8 @@ export async function memberPages() {
     // The age-band, playbook and conversations pages are off the launch list: only an all-routes build serves them.
     if (isMemberPage(path) || !/^\/library\/(?:age|playbooks|conversations)\b/.test(path)) pages.set(path, { title, marker });
   };
-  for (const course of json("lib/member/data/courses.generated.json")) {
+  // With the corrections a parent sees (lib/member/course-fixes.ts), not the words as first prepared.
+  for (const course of json("lib/member/data/courses.generated.json").map(correctCourse)) {
     add(`/library/courses/${course.id}`, course.title, course.lessons[0].understand[0]);
   }
   // A tool with fields shows its first question. The three without fields only held links, so their addresses now
