@@ -73,7 +73,7 @@ describe("corrections to /emergency and /first-hour after Astra's answers of 26 
     // A bank's number, or 159, never comes before the warning about the landline, in the page or its easy-read version.
     inOrder(text(firstHour.querySelector("#stop")), ["Hang up", F.SCREEN, F.STILL_HAPPENING]);
     inOrder(text(firstHour.querySelector("#bank")), ["wait at least 10 to 15 minutes", "Call your bank on the number"]);
-    inOrder(text(firstHour.querySelector("#easy-read")), [F.EASY_DISCONNECT, F.EASY_COLLECT, "wait at least 10 to 15 minutes", "Call your bank on the number", F.EASY_WATCHED, "remove it", F.EASY_NI, F.EASY_7726, F.EASY_LOW, "Samaritans"]);
+    inOrder(text(firstHour.querySelector("#easy-read")), [F.EASY_COLLECT, F.EASY_DISCONNECT, "wait at least 10 to 15 minutes", "Call your bank on the number", F.EASY_WATCHED, "remove it", F.EASY_NI, F.EASY_7726, F.EASY_LOW, "Samaritans"]);
     inOrder(text(firstHour.querySelector("#secure")), [F.WATCHED, "If you gave away a password", F.EMAIL_FIRST]);
     expect(text(firstHour.querySelector("#family-title"))).toBe(`Step 7: ${F.TELL_TITLE}`);
     inOrder(text(firstHour), [F.HACKED_WATCHED, F.HACKED, F.THEFT, F.LOCK, F.PHONE_BANK, F.SIM, F.THEFT_REPORT]);

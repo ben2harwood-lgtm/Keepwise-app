@@ -134,7 +134,6 @@ try {
     }));
     assert.equal(flashed, "Open another page", "late scripts can't bring the words back");
     assert.equal(await page.evaluate(() => document.title), "Open another page");
-    await page.evaluate(() => document.querySelector("a").focus());
     stalled = false;
     await page.keyboard.press("Enter");
     await page.waitForURL(exit);

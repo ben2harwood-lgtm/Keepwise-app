@@ -28,9 +28,11 @@ export function leaveNow() {
     };
     const show = () => {
       if (document.title !== STALLED_LINK) document.title = STALLED_LINK;
-      if (document.body.childNodes.length !== 1 || document.body.firstChild !== link) document.body.replaceChildren(link);
+      if (document.body.childNodes.length !== 1 || document.body.firstChild !== link) {
+        document.body.replaceChildren(link);
+        link.focus();
+      }
     };
-    window.stop();
     show();
     new MutationObserver(show).observe(document, { childList: true, subtree: true });
     root.style.display = "";

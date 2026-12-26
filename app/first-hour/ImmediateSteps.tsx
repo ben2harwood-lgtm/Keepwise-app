@@ -16,8 +16,8 @@ export function ImmediateSteps({ titles, disconnect, bank, collect, beforePasswo
     <>
       <h3>1. {titles[0]}</h3>
       <ul>
-        <li>{disconnect}</li>
         {collect}
+        <li>{disconnect}</li>
         <li>Stop talking to them.</li>
         <li>Do not send more money.</li>
         <li>Do not argue.</li>
