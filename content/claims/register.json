@@ -57249,7 +57249,7 @@
     },
     {
       "id": "CLM-430-003",
-      "wording": "Have your child's device and your own iPhone, iPad or Mac ready for Family Sharing. Set up the account, lock Screen Time and choose who they can contact. Agree that if anyone asks for money, a code or a password, you hang up and call back on a saved number.",
+      "wording": "Have your child's device and your own iPhone, iPad or Mac ready for Family Sharing. Set up the account, lock Screen Time and choose who they can contact in Phone, Messages and FaceTime. Agree that if anyone asks for money, a code or a password, you hang up and call back on a saved number.",
       "sources": [
         "content/guides/first-iphone.mdx"
       ],
@@ -57317,7 +57317,7 @@
     },
     {
       "id": "CLM-430-007",
-      "wording": "Do this with your teenager. Both apps are for 13 and over, and Pinterest needs a parent's or guardian's permission for under-18s. On Pinterest, check the teen defaults together, then set a parental passcode that only you know. On BeReal, keep posts to friends and turn location off.",
+      "wording": "Do this with your teenager. Both apps are for 13 and over, and Pinterest needs a parent's or guardian's permission for under-18s. On Pinterest, check the teen defaults together, then set a parental passcode and agree which adults know it. On BeReal, keep posts to friends and turn location off.",
       "sources": [
         "content/guides/pinterest-and-bereal.mdx"
       ],
