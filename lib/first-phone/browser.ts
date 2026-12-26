@@ -134,6 +134,11 @@ export function setTabAnswers(choices: FirstPhoneChoices) {
 /** Changed answers. The parent's Keep tick stands until they untick it, so they replace the kept ones when it is ticked. */
 export function changeAnswers(choices: FirstPhoneChoices) {
   if (!keptOnDevice()) return setAnswers(choices);
+  if (temporary && !keptBeside) {
+    // Another tab kept other answers. The box was never ticked for these.
+    temporary = checkedCopy(choices);
+    return;
+  }
   try { setAnswers(choices, true); } catch {
     setTabAnswers(choices);
     saveFailed = true;
