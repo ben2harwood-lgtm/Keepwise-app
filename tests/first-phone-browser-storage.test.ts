@@ -87,4 +87,30 @@ describe("first-phone answers in this browser", () => {
     (mine as { apps: string[] }).apps.push("tiktok");
     expect(b.readAnswers()).toEqual({ ageBand: "11-12", childPhone: "iphone", parentPhone: "iphone", apps: ["whatsapp"] });
   });
+
+  it("never reports a removal it can't read back, and still makes the plan in this tab (A05 J03-8)", async () => {
+    const b = await import("../lib/first-phone/browser");
+    b.setAnswers(a, true);
+    failRemove = true; failGet = true;
+    expect(() => b.setAnswers(a, false)).toThrow("Could not confirm");
+    expect(b.readAnswers()).toMatchObject({ ageBand: "11-12" });
+    expect(() => b.setAnswers(null)).toThrow("Could not confirm");
+  });
+
+  it("a loaded file lasts for this tab and never replaces kept answers (A05 J03-9)", async () => {
+    const b = await import("../lib/first-phone/browser");
+    const kept = { ageBand: "13-14", childPhone: "android", parentPhone: "android", apps: [] } as never;
+    b.setAnswers(kept, true);
+    b.setTabAnswers(a);
+    expect(b.readAnswers()).toMatchObject({ ageBand: "11-12" });
+    expect(b.answersKept()).toBe(false);
+    vi.resetModules();
+    const reloaded = await import("../lib/first-phone/browser");
+    expect(reloaded.readAnswers()).toEqual(kept);
+    expect(reloaded.answersKept()).toBe(true);
+    // Clearing removes both.
+    reloaded.setTabAnswers(a);
+    reloaded.setAnswers(null);
+    expect(data.has(STORAGE_KEY)).toBe(false);
+  });
 });

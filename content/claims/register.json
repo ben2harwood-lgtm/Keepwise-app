@@ -50249,6 +50249,18 @@
       "withdrawWhen": "The purchase, renewal, gift or email behaviour it describes changes."
     },
     {
+      "id": "CLM-400-068",
+      "wording": "Other answers you saved before are still on this device. To remove them, choose “Clear my answers from this device”.",
+      "sources": ["app/plan/page.tsx"],
+      "surfaces": ["/plan"],
+      "kind": "privacy",
+      "evidence": "Loading an answers file keeps the answers already saved on this device. See tests/first-phone-browser-storage.test.ts.",
+      "scope": "Under the Keep box, while a loaded file's answers are shown. Hidden until approved. Renumber to the real pull request.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "Loading a file replaces or removes saved answers."
+    },
+    {
       "id": "CLM-415-002",
       "wording": "Does the data protection law stop me taking photographs of my children at school?",
       "sources": [

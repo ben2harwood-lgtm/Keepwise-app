@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { BuyBox } from "./BuyBox";
-import { answersKept, readAnswers, setAnswers } from "../lib/first-phone/browser";
+import { answersKept, keptOnDevice, readAnswers, setAnswers, setTabAnswers } from "../lib/first-phone/browser";
 import { DEVICE_ONLY_LINE, STORAGE_PROBLEM } from "./FirstPhoneQuestions";
 import {
   assemblePlan,
@@ -101,6 +101,7 @@ export function FirstPhonePlanView({
   kept = false,
   onKeep,
   keepNote,
+  storedNote,
 }: {
   children?: React.ReactNode;
   plan: Plan<PublicStep>;
@@ -117,6 +118,8 @@ export function FirstPhonePlanView({
   onKeep?: (keep: boolean) => void;
   /** Server-made: what leaving does to answers that aren't kept. */
   keepNote?: React.ReactNode;
+  /** Shown while this tab's answers came from a file and other answers are still saved on this device. */
+  storedNote?: React.ReactNode;
 }) {
   const { pairing } = plan;
   const maker = plan.choices.childPhone === "iphone" ? "Apple" : "Google";
@@ -133,6 +136,7 @@ export function FirstPhonePlanView({
         <input type="checkbox" checked={kept} onChange={event => onKeep(event.target.checked)} /> Keep my answers on this device
         <span className="fine"> Anyone using this browser can see saved answers until you untick this box or clear them. Otherwise they disappear when you reload or close this tab.</span>
       </label>}
+      {onKeep && !kept && storedNote}
       {onKeep && !kept && !isMember && keepNote}
 
       <PairingNote pairing={pairing} maker={maker} />
@@ -265,7 +269,8 @@ export function FirstPhonePlanView({
   );
 }
 
-export function FirstPhonePlan({ children, facts, isMember, keepNote, notice = null, sales }: {
+export function FirstPhonePlan({ children, facts, isMember, keepNote, storedNote, notice = null, sales }: {
+  storedNote?: React.ReactNode;
   keepNote?: React.ReactNode;
   children?: React.ReactNode;
   facts: FactSet<PublicStep>;
@@ -276,6 +281,7 @@ export function FirstPhonePlan({ children, facts, isMember, keepNote, notice = n
   const [plan, setPlan] = useState<Plan<PublicStep> | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [kept, setKept] = useState(false);
+  const [stored, setStored] = useState(false);
   const fileInput = useRef<HTMLInputElement>(null);
 
   // The plan is made here, on the device, from the saved answers. With none saved, go to the questions.
@@ -291,6 +297,7 @@ export function FirstPhonePlan({ children, facts, isMember, keepNote, notice = n
       return;
     }
     setKept(answersKept());
+    setStored(keptOnDevice());
     setPlan(assemblePlan(facts, saved, todayLocal()));
   }, [facts]);
 
@@ -309,7 +316,8 @@ export function FirstPhonePlan({ children, facts, isMember, keepNote, notice = n
     setPlan(assemblePlan(facts, loaded, todayLocal()));
     setKept(false);
     try {
-      setAnswers(loaded);
+      setTabAnswers(loaded);
+      setStored(keptOnDevice());
       setMessage(LOADED_MESSAGE);
     } catch {
       setMessage(STORAGE_PROBLEM);
@@ -321,6 +329,7 @@ export function FirstPhonePlan({ children, facts, isMember, keepNote, notice = n
     try {
       setAnswers(plan.choices, keep);
       setKept(keep);
+      setStored(keep);
       setMessage(null);
     } catch {
       setMessage(STORAGE_PROBLEM);
@@ -360,6 +369,7 @@ export function FirstPhonePlan({ children, facts, isMember, keepNote, notice = n
         kept={kept}
         onKeep={keepAnswers}
         keepNote={keepNote}
+        storedNote={stored && storedNote}
       >
         {children}
       </FirstPhonePlanView>
