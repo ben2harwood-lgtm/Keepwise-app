@@ -49414,7 +49414,7 @@
     },
     {
       "id": "CLM-5089",
-      "wording": "Set up your child's Google Account, choose app approvals and set daily limits and Downtime. Agree when to call back.",
+      "wording": "Set up your child's Google Account, choose app approvals and set daily limits and Downtime.",
       "sources": [
         "content/guides/first-android.mdx"
       ],
@@ -57244,6 +57244,159 @@
       "evidence": "Same fact and wording as the members' Roblox guide (PR 420; Roblox Parental Controls overview, https://en.help.roblox.com/hc/en-us/articles/30428310121620-Parental-Controls-Overview). Added 25 Dec 2026 after review of the PR 366 split. Ben has not read this wording.",
       "scope": "Guide copy describing a third-party app's settings or age rules as at 22 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: free guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-430-003",
+      "wording": "Have your child's device and your own iPhone, iPad or Mac ready for Family Sharing. Set up the account, lock Screen Time and choose who they can contact. Agree that if anyone asks for money, a code or a password, you hang up and call back on a saved number.",
+      "sources": [
+        "content/guides/first-iphone.mdx"
+      ],
+      "surfaces": [
+        "/apps/apple-screen-time",
+        "/guides/first-iphone"
+      ],
+      "kind": "sources",
+      "evidence": "Replaces line C2.8 after Astra's B13 check of the /apps pages (26 Dec 2026), which failed the old summary. Source: Same rule as step 5 of this guide. https://support.apple.com/en-gb/108806. Ben has not read this wording.",
+      "scope": "Summary describing a third-party app's settings or age rules as at 26 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Store apps thread: Astra B13 fixes for /apps pages",
+      "status": "pending-ben",
+      "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-430-004",
+      "wording": "Set up your child's Google Account, choose app approvals and set daily limits and Downtime. Agree that if anyone asks for money, a code or a password, you hang up and call back on a saved number.",
+      "sources": [
+        "content/guides/first-android.mdx"
+      ],
+      "surfaces": [
+        "/apps/google-family-link",
+        "/guides/first-android"
+      ],
+      "kind": "sources",
+      "evidence": "Replaces line C6.6 after Astra's B13 check of the /apps pages (26 Dec 2026), which failed the old summary. Source: Same rule as the callback step of this guide. https://support.google.com/families/answer/7101025?hl=en-GB. Ben has not read this wording.",
+      "scope": "Summary describing a third-party app's settings or age rules as at 26 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Store apps thread: Astra B13 fixes for /apps pages",
+      "status": "pending-ben",
+      "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-430-005",
+      "wording": "Discord is for 13 and over, and under-18s need a parent or guardian to agree to its terms. Link Discord Family Center together. Check who can message your teen and how Discord handles sensitive images.",
+      "sources": [
+        "content/guides/discord-family-center.mdx"
+      ],
+      "surfaces": [
+        "/apps/discord",
+        "/guides/discord-family-center"
+      ],
+      "kind": "sources",
+      "evidence": "Replaces line C4.8 after Astra's B13 check of the /apps pages (26 Dec 2026), which failed the old summary. Source: https://discord.com/terms (opened 26 Dec 2026: at least 13; a parent or legal guardian agrees to the terms on a minor's behalf). Ben has not read this wording.",
+      "scope": "Summary describing a third-party app's settings or age rules as at 26 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Store apps thread: Astra B13 fixes for /apps pages",
+      "status": "pending-ben",
+      "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-430-006",
+      "wording": "Do this with your child. Set a parental controls PIN in their Epic account, then choose who they can talk to and how long they play. The PIN can cover real-money payments Epic processes, but not console or app store purchases or V-Bucks they already have.",
+      "sources": [
+        "content/guides/fortnite-settings.mdx"
+      ],
+      "surfaces": [
+        "/apps/fortnite",
+        "/guides/fortnite-settings"
+      ],
+      "kind": "sources",
+      "evidence": "Replaces line C7.6 after Astra's B13 check of the /apps pages (26 Dec 2026), which failed the old summary. Source: https://safety.epicgames.com/parental-controls (same fact as step 4 of this guide). Ben has not read this wording.",
+      "scope": "Summary describing a third-party app's settings or age rules as at 26 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Store apps thread: Astra B13 fixes for /apps pages",
+      "status": "pending-ben",
+      "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-430-007",
+      "wording": "Do this with your teenager. Both apps are for 13 and over, and Pinterest needs a parent's or guardian's permission for under-18s. On Pinterest, check the teen defaults together, then set a parental passcode that only you know. On BeReal, keep posts to friends and turn location off.",
+      "sources": [
+        "content/guides/pinterest-and-bereal.mdx"
+      ],
+      "surfaces": [
+        "/apps/pinterest-bereal",
+        "/guides/pinterest-and-bereal"
+      ],
+      "kind": "sources",
+      "evidence": "Replaces line C10.5 after Astra's B13 check of the /apps pages (26 Dec 2026), which failed the old summary. Source: https://policy.pinterest.com/en-gb/terms-of-service (opened 26 Dec 2026: aged 13 to 18 only with a parent's or legal guardian's permission); https://help.pinterest.com/en-gb/article/manage-a-parental-passcode. Ben has not read this wording.",
+      "scope": "Summary describing a third-party app's settings or age rules as at 26 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Store apps thread: Astra B13 fixes for /apps pages",
+      "status": "pending-ben",
+      "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-430-008",
+      "wording": "Do this with your teenager. Reddit is for 13 and over: read its terms and agree to them together. It has no parental controls. In the UK, adult content needs an age check. Go through their account settings and the communities they join together.",
+      "sources": [
+        "content/guides/reddit-for-teens.mdx"
+      ],
+      "surfaces": [
+        "/apps/reddit",
+        "/guides/reddit-for-teens"
+      ],
+      "kind": "sources",
+      "evidence": "Replaces line C11.5 after Astra's B13 check of the /apps pages (26 Dec 2026), which failed the old summary. Source: https://redditinc.com/policies/user-agreement (Astra B13, 26 Dec 2026: guardian agreement for minors). Ben has not read this wording.",
+      "scope": "Summary describing a third-party app's settings or age rules as at 26 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Store apps thread: Astra B13 fixes for /apps pages",
+      "status": "pending-ben",
+      "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-430-009",
+      "wording": "Start with a question for the school. Ask whether the school manages the laptop or tablet, and what it filters or records at home. Keep family accounts off it, and know who to tell if something goes wrong.",
+      "sources": [
+        "content/guides/school-devices.mdx"
+      ],
+      "surfaces": [
+        "/apps/school-devices",
+        "/guides/school-devices"
+      ],
+      "kind": "sources",
+      "evidence": "Replaces line C13.6 after Astra's B13 check of the /apps pages (26 Dec 2026), which failed the old summary. Source: https://www.gov.uk/guidance/safeguarding-devices. Ben has not read this wording.",
+      "scope": "Summary describing a third-party app's settings or age rules as at 26 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Store apps thread: Astra B13 fixes for /apps pages",
+      "status": "pending-ben",
+      "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-430-010",
+      "wording": "Use a computer. Steam accounts are for 13 and over. Set up Steam Families together. Choose games for your child, check access to the store and chat, and agree how long they can play.",
+      "sources": [
+        "content/guides/steam-families.mdx"
+      ],
+      "surfaces": [
+        "/apps/steam",
+        "/guides/steam-families"
+      ],
+      "kind": "sources",
+      "evidence": "Replaces line C15.5 after Astra's B13 check of the /apps pages (26 Dec 2026), which failed the old summary. Source: https://store.steampowered.com/subscriber_agreement/ (opened 26 Dec 2026: no account under 13; same fact as this guide's opening). Ben has not read this wording.",
+      "scope": "Summary describing a third-party app's settings or age rules as at 26 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Store apps thread: Astra B13 fixes for /apps pages",
+      "status": "pending-ben",
+      "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-430-011",
+      "wording": "Do this with your teenager. Twitch is for 13 and over, and under-18s must use it under the supervision of a parent or guardian who agrees to its terms. Check messages from strangers, chat filters, content filters and streaming settings together.",
+      "sources": [
+        "content/guides/twitch-settings.mdx"
+      ],
+      "surfaces": [
+        "/apps/twitch",
+        "/guides/twitch-settings"
+      ],
+      "kind": "sources",
+      "evidence": "Replaces line C17.5 after Astra's B13 check of the /apps pages (26 Dec 2026), which failed the old summary. Source: https://legal.twitch.com/en/legal/terms-of-service/ section 2 (same fact as this guide's opening). Ben has not read this wording.",
+      "scope": "Summary describing a third-party app's settings or age rules as at 26 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Store apps thread: Astra B13 fixes for /apps pages",
       "status": "pending-ben",
       "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
     }
