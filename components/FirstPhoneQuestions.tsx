@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { answersKept, readAnswers, setAnswers, setTabAnswers } from "../lib/first-phone/browser";
+import { changeAnswers, readAnswers } from "../lib/first-phone/browser";
 import React, { useEffect, useReducer, useRef, useState } from "react";
 import { OFFLINE_QUESTIONS } from "./OfflineNote";
 import {
@@ -260,11 +260,7 @@ export function FirstPhoneQuestions() {
 
   function finish(choices: FirstPhoneChoices) {
     try {
-      // Changing kept answers keeps the new ones too: the parent's Keep tick stands until they untick it.
-      let keep = false;
-      try { keep = answersKept(); } catch { /* An unreadable record is not a Keep tick. */ }
-      if (keep) try { setAnswers(choices, true); } catch { setTabAnswers(choices); }
-      else setTabAnswers(choices);
+      changeAnswers(choices);
     } catch {
       // The answers are still available in memory when storage is blocked.
     }

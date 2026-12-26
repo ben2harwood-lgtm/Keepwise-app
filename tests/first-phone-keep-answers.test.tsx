@@ -69,12 +69,23 @@ describe("Change my answers keeps the Keep choice (flow review, 23 Dec)", () => 
     expect(browser.readAnswers()).toEqual(after);
   });
 
-  it("changing answers loaded from a file leaves the kept ones alone (A05 J03-9)", async () => {
+  it("saves changes made after loading a file, because the Keep box is still ticked", async () => {
     const browser = await import("../lib/first-phone/browser");
     browser.setAnswers(before, true);
     browser.setTabAnswers(after);
+    expect(browser.besideKept()).toBe("file");
     await answerAgain({ ...(after as object), apps: [] });
-    expect(browser.readAnswers()).toMatchObject({ apps: [] });
-    expect(JSON.parse(data.get(STORAGE_KEY)!)).toEqual({ keep: true, choices: before });
+    expect(JSON.parse(data.get(STORAGE_KEY)!).choices).toMatchObject({ ageBand: "13-14", apps: [] });
+    expect(browser.besideKept()).toBeNull();
+  });
+
+  it("keeps the old kept answers and says so when the browser is full", async () => {
+    const browser = await import("../lib/first-phone/browser");
+    browser.setAnswers(before, true);
+    vi.spyOn(window.localStorage, "setItem").mockImplementation(() => { throw new Error("full"); });
+    await answerAgain(after);
+    expect(browser.readAnswers()).toEqual(after);
+    expect(browser.besideKept()).toBe("unsaved");
+    expect(JSON.parse(data.get(STORAGE_KEY)!).choices).toEqual(before);
   });
 });
