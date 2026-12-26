@@ -1468,7 +1468,7 @@ select:focus {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(min(16rem, 45%), 1fr) auto; /* The links are wide: without a minimum (a share, for large text) they squeeze the note to nothing on tablets. */
   gap: 48px;
   align-items: start;
 }
