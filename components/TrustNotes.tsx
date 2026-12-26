@@ -31,13 +31,6 @@ export function KeepAnswersNote() {
   return <p className="fine" data-keep-note>{answers}</p>;
 }
 
-const replaces = "If you have already chosen to keep answers, changes are saved too. Loading an answers file replaces the answers saved here. The answers you load are temporary until you tick the box again. Download your old answers first if you want to keep them.";
-/** Beside Load my answers, because loading a file removes answers kept earlier (outside check A16, J01-16). */
-export function LoadAnswersNote() {
-  if (!approved(replaces, "/plan", "components/TrustNotes.tsx")) return null;
-  return <p className="fine" data-load-note>{replaces}</p>;
-}
-
 type BuySurface = "/" | "/pricing" | "/plan" | "/library" | "/what-you-get" | "/how-it-works" | "/checkout/system";
 
 export function PurchaseNotes({ surface }: { surface: BuySurface }) {

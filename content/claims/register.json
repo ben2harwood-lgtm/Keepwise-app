@@ -53963,18 +53963,6 @@
       "owner": "KW-PRIVACY-OPENING",
       "status": "pending-ben",
       "withdrawWhen": "The law, a provider or what the site collects changes."
-    },
-    {
-      "id": "CLM-8734",
-      "wording": "If you have already chosen to keep answers, changes are saved too. Loading an answers file replaces the answers saved here. The answers you load are temporary until you tick the box again. Download your old answers first if you want to keep them.",
-      "sources": ["components/TrustNotes.tsx"],
-      "surfaces": ["/plan"],
-      "kind": "privacy",
-      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-16). components/FirstPhoneQuestions.tsx keeps an earlier Keep choice when answers change; components/FirstPhonePlan.tsx clears kept answers when a file is loaded. Hidden until approved.",
-      "scope": "Beside Load my answers on the free first-phone plan.",
-      "owner": "KW-TRUST-B",
-      "status": "pending-ben",
-      "withdrawWhen": "Loading a file no longer replaces kept answers."
     }
   ]
 }

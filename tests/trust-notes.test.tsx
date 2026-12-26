@@ -1,7 +1,7 @@
 import React from "react";
 import { renderToStaticMarkup as render } from "react-dom/server";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { icoRegistration, KeepAnswersNote, LoadAnswersNote } from "../components/TrustNotes";
+import { icoRegistration, KeepAnswersNote } from "../components/TrustNotes";
 import { LibraryLockedView } from "../components/LibraryLocked";
 import { salesShown } from "../lib/release";
 import HowItWorks from "../app/how-it-works/page";
@@ -206,11 +206,4 @@ it("warns that answers can be lost unless they're kept, only once approved", asy
   expect(render(<KeepAnswersNote />)).toBe("");
   approve(wording);
   expect(render(<KeepAnswersNote />)).toContain(wording);
-});
-
-it("says what loading a file does to kept answers only once approved", () => {
-  const wording = claims.find(c => c.id === "CLM-8734")!.wording;
-  expect(render(<LoadAnswersNote />)).toBe("");
-  approve(wording);
-  expect(render(<LoadAnswersNote />)).toContain(wording);
 });

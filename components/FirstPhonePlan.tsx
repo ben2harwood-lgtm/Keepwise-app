@@ -101,7 +101,6 @@ export function FirstPhonePlanView({
   kept = false,
   onKeep,
   keepNote,
-  loadNote,
 }: {
   children?: React.ReactNode;
   plan: Plan<PublicStep>;
@@ -118,8 +117,6 @@ export function FirstPhonePlanView({
   onKeep?: (keep: boolean) => void;
   /** Server-made: what leaving does to answers that aren't kept. */
   keepNote?: React.ReactNode;
-  /** Server-made: what loading a file does to answers kept earlier. */
-  loadNote?: React.ReactNode;
 }) {
   const { pairing } = plan;
   const maker = plan.choices.childPhone === "iphone" ? "Apple" : "Google";
@@ -251,7 +248,6 @@ export function FirstPhonePlanView({
         <p className="fine">
           {DEVICE_ONLY_LINE} The file holds your four answers and nothing else.
         </p>
-        {loadNote}
         <div className="fp-small-actions">
           <button type="button" className="button button-secondary" data-kw-save onClick={onDownload}>
             Download my answers
@@ -269,9 +265,8 @@ export function FirstPhonePlanView({
   );
 }
 
-export function FirstPhonePlan({ children, facts, isMember, keepNote, loadNote, notice = null, sales }: {
+export function FirstPhonePlan({ children, facts, isMember, keepNote, notice = null, sales }: {
   keepNote?: React.ReactNode;
-  loadNote?: React.ReactNode;
   children?: React.ReactNode;
   facts: FactSet<PublicStep>;
   isMember: boolean;
@@ -365,7 +360,6 @@ export function FirstPhonePlan({ children, facts, isMember, keepNote, loadNote, 
         kept={kept}
         onKeep={keepAnswers}
         keepNote={keepNote}
-        loadNote={loadNote}
       >
         {children}
       </FirstPhonePlanView>
