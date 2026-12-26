@@ -52,9 +52,13 @@ beforeEach(() => {
   record();
 });
 afterAll(() => roots.forEach((dir) => rmSync(dir, { recursive: true, force: true })));
-let before: Record<string, string> = {};
+type Earlier = Record<string, { words: string; surfaces: string[]; scope: string }>;
+let before: Earlier = {};
 /** Lists the claim as one Ben approved before the rule. */
-const approvedEarlier = (change: object) => { before = { "CLM-1234": fingerprint({ ...base, ...change } as unknown as Parameters<typeof fingerprint>[0]) }; };
+const approvedEarlier = (change: object) => {
+  const { surfaces, scope } = base;
+  before = { "CLM-1234": { words: fingerprint({ ...base, ...change } as unknown as Parameters<typeof fingerprint>[0]), surfaces, scope } };
+};
 const check = (change: object = {}) => checkRegister({ claims: [{ ...base, ...change }] }, { root, today: "2026-12-26", before }).join("\n");
 const lines = (...all: { text: string; items: string[] }[]) => ({ claims: [{ id: "CLM-1234", surfaces: ["/guides/example"], scope: base.scope, lines: all }] });
 const byBen = { wording: urgent, approvedBy: "Ben", approvedOn: "2026-12-24" };
@@ -319,8 +323,11 @@ describe("a line Astra failed", () => {
     expect(check({ ...older, benOverrules: undefined, overruledOn: "2026-12-24" })).toContain("beside benOverrules");
   });
 
-  it("isn't blocked by a line named in the answer to a question", () => {
-    record("one", { answer: "ANSWERS\n1. Yes, D1.1 is clear.\nLINE RECORD: three lines\nPASSED: D1.1-D1.4" });
+  it("doesn't pass when an answer to a question names it, until the reviewer says why it still passes", () => {
+    const answer = "ANSWERS\n1. Yes, D1.1 is clear.\nLINE RECORD: three lines\nPASSED: D1.1-D1.4";
+    record("one", { answer });
+    expect(check()).toContain("Astra did not pass D1.1");
+    record("one", { answer, compared: { reconciled: { "D1.1": "The answer says that it is clear." } } });
     expect(check()).toBe("");
   });
 
@@ -365,6 +372,8 @@ describe("ways round the check that Astra found on 26 December", () => {
     };
     expect(deliver([row, { run: "A02", sent: "a", answer: "b" }])).toBe("");
     for (const runs of [[], [{ ...row, sent: "a" }], [{ ...row, answer: "a" }], [row, { ...row, run: "A02" }], [{ ...row, run: "A02" }]]) expect(deliver(runs)).toContain("must name the run log");
+    expect(deliver([{ ...row, sent: "a", sentCommon: sent.sha256 }])).toBe("");
+    expect(deliver([{ ...row, sentCommon: "a" }])).toContain("must name the run log");
     expect(deliver([row], { sha256: "a" })).toContain("must name the run log");
   });
 
@@ -413,9 +422,39 @@ describe("ways round the check that Astra found on 26 December", () => {
     expect(check()).toContain("Astra failed D1.1 in docs/astra/two.json");
     two(SENT, answer, { compared: { reconciled: { "D1.1": "It is about the menu on another page." } } });
     expect(check()).toBe("");
-    record("one", { answer, compared: { reconciled: { "D1.1": "It is about the menu on another page." } } });
+  });
+
+  it.each([
+    "VERDICT: FIX FIRST\n\n### Previous findings\n| J01-2 | NOT FIXED | D1.1 names the wrong menu |\n\n### FINDINGS\nJ01-3 other.\n",
+    "VERDICT: FIX FIRST\n\n## NEW FINDINGS\nD1.1 names the wrong menu.\n",
+    "## ANSWERS\n### 1. Fine?\nYes.\n\n## BLOCKERS\nD1.1 names the wrong menu.\n",
+    "## ANSWERS\n### 1. Fine?\nNo. D1.1 names the wrong menu.\n",
+    "## LATER\nShorter lines.\n\n## One more fault\nD1.1 names the wrong menu.\n",
+  ])("reads a fault wherever the answer puts it: %j", (text) => {
+    record("one", { answer: `${text}\nLINE RECORD\nPASSED: D1.1-D1.4` });
     expect(check()).toContain("Astra did not pass D1.1");
   });
+
+  it("stops at a page heading it can't read, or a line numbered for another page", () => {
+    record("one", { sent: SENT.replace("### Page D2: ", "### Page D2 - ") });
+    expect(check()).toContain("a page heading that can't be read");
+    record("one", { sent: SENT.replace("### Page D2: /guides/other\n", "") });
+    expect(check()).toContain("sent D2.1 under the heading of page D1");
+  });
+
+  it("counts a lettered line inside a failed range", () => {
+    record("one", { sent: SENT.replace("[D1.2]", "[D1.1a] A late line.\n[D1.2]"), answer: "PASSED: D1.1a, D1.3\nFAILED: D1.1-D1.2", claims: [{ id: "CLM-1234", surfaces: base.surfaces, scope: base.scope, lines: [line("A late line.", "D1.1a")] }] });
+    put("guide.mdx", "A late line.");
+    expect(check({ wording: "A late line." })).toContain("Astra did not pass D1.1a");
+  });
+
+  it("stays quick with hundreds of failures", () => {
+    two(`### Page D1: /guides/example\n${Array.from({ length: 700 }, (_, i) => `[D1.${i + 1}] Line ${i} says … and then … some more words about setting ${i}.`).join("\n")}\n`, "FAILED: D1.1-D1.700");
+    const claims = Array.from({ length: 650 }, (_, i) => ({ ...base, ...mine, id: `CLM-${2000 + i}`, lines: [`Another line, number ${i}. It has two sentences.`] }));
+    const from = performance.now();
+    checkRegister({ claims }, { root, today: "2026-12-26" });
+    expect(performance.now() - from).toBeLessThan(4000);
+  }, 20000);
 
   it("never takes raised or lowered text for ordinary digits", () => {
     put("guide.mdx", "Wait 2<sup>3</sup> days.");
@@ -460,6 +499,7 @@ describe("a line Ben reads", () => {
     expect(check(old)).toContain("astraReview must name"); // An early day alone proves nothing.
     approvedEarlier(old);
     expect(check(old)).toBe("");
+    for (const use of [{ surfaces: [...base.surfaces, "/guides/other"] }, { scope: "Everything." }]) expect(check({ ...old, ...use })).toContain("astraReview must name");
     put("guide.mdx", `${wording} In an emergency, call 999 now.`);
     expect(check({ ...old, wording: "In an emergency, call 999 now." })).toContain("astraReview must name");
     expect(check({ approvedBy: "Ben", approvedOn: "2026-12-24", astraReview: undefined })).toBe("");

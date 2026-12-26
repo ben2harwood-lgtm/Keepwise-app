@@ -28,8 +28,8 @@ beforeAll(() => {
 afterAll(() => rmSync(root, { recursive: true, force: true }));
 /** Approved before the rule that Astra reads first, so only the age-group review is tested here (astra-approval.test.ts has the rest). */
 const check = (claim: object) => {
-  const { id, courseCopyFile } = claim as { id: string; courseCopyFile?: string };
-  return checkRegister({ claims: [claim] }, { root, today: "2026-12-23", before: courseCopyFile ? {} : { [id]: fingerprint(claim as Parameters<typeof fingerprint>[0]) } });
+  const { id, courseCopyFile, surfaces, scope } = claim as typeof base & { courseCopyFile?: string };
+  return checkRegister({ claims: [claim] }, { root, today: "2026-12-23", before: courseCopyFile ? {} : { [id]: { words: fingerprint(claim as Parameters<typeof fingerprint>[0]), surfaces, scope } } });
 };
 
 describe("academy and course hold", () => {

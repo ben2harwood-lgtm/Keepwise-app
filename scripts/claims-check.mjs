@@ -41,7 +41,7 @@ export function repeatedFields(text) {
 
 /**
  * @param {any} register
- * @param {{ root?: string, today?: string, before?: Record<string, string> }} [options] "before" stands in for docs/astra-before.json in tests.
+ * @param {{ root?: string, today?: string, before?: Record<string, { words: string, surfaces: string[], scope: string }> }} [options] "before" stands in for docs/astra-before.json in tests.
  * @returns {string[]} problems
  */
 export function checkRegister(register, { root = ROOT, today = new Date().toISOString().slice(0, 10), before } = {}) {
