@@ -52895,10 +52895,7 @@
       "id": "CLM-8660",
       "wording": "An answers file holds only your four answers, not your plan or progress.",
       "lines": [
-        "If you have already chosen to keep answers, changes are saved too.",
-        "Loading an answers file replaces the answers saved here.",
-        "The answers you load are temporary until you tick the box again.",
-        "Download your old answers first if you want to keep them."
+        "If you have already chosen to keep answers, changes are saved too."
       ],
       "sources": ["app/privacy/page.tsx"],
       "surfaces": ["/privacy"],
@@ -54026,9 +54023,10 @@
     },
     {
       "id": "CLM-8738",
-      "wording": "Answers you load from a file stay in this tab and do not replace the answers saved here. To save them instead, untick the box, then tick it again.",
-      "sources": ["app/privacy/page.tsx"],
-      "surfaces": ["/privacy"],
+      "wording": "Answers you load from a file stay in this tab and do not replace the answers saved here.",
+      "lines": ["To save them instead, untick the box, then tick it again.", "To save them instead, untick “Keep my answers on this device”, then tick it again."],
+      "sources": ["app/privacy/page.tsx", "app/terms/page.tsx"],
+      "surfaces": ["/privacy", "/terms"],
       "kind": "privacy",
       "evidence": "lib/first-phone/browser.ts, setTabAnswers. See tests/first-phone-browser-storage.test.ts (outside check A05, J03-9).",
       "scope": "Both notices.",

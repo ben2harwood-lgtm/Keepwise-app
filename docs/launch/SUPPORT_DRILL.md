@@ -175,7 +175,7 @@ one from someone who says their inbox isn't safe. **Hand over after the first an
    select auth_subject, email, created_at from users where email = 'person@example.com';
    -- 2. Delete our record of it. This refuses if a membership can still renew or a payment is unfinished.
    select kwe_erase_account('SIGN-IN-NUMBER', encode(sha256(gen_random_uuid()::text::bytea), 'hex'));
-   -- 3. Check. Our record must be gone from the first list. The second list is empty once the sign-in record has gone too.
+   -- 3. Check, running each line on its own. Our record must be gone from the first list. The second list is empty once the sign-in record has gone too.
    select id from users where auth_subject = 'SIGN-IN-NUMBER';
    select id from auth.users where id = 'SIGN-IN-NUMBER';
    -- 4. Look for the address in messages and sign-up lists, which aren't joined to an account.
