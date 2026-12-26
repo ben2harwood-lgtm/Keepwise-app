@@ -123,7 +123,7 @@ describe("one-use provider callback (fixtures)", () => {
     expect(response.headers.get("location")).not.toContain(HASH);
   });
   it("does not mint a cookie for reused/rejected provider tokens", async () => {
-    mocks.verifyOtp.mockResolvedValue({ data: { session: null }, error: { message: "private token details", status: 403 } });
+    mocks.verifyOtp.mockResolvedValue({ data: { session: null }, error: { message: "private token details", status: 403, code: "otp_expired" } });
     const response = await callback(link());
     expect(response.cookies.get(SESSION_COOKIE)).toBeUndefined();
     expect(response.headers.get("location")).not.toContain("private");
@@ -134,6 +134,13 @@ describe("one-use provider callback (fixtures)", () => {
     expect(reasonOf(response)).toBe("unavailable");
     expect(response.headers.get("set-cookie")).toBeNull();
   });
+  it.each([{ status: 401, message: "Invalid API key" }, { status: 403, message: "Forbidden" }, { status: 408 }])(
+    "keeps the waiting browser when the answer is not a refusal of the link: %j (A02 J01-8)", async (error) => {
+      mocks.verifyOtp.mockResolvedValue({ data: { session: null }, error });
+      const response = await callback(link());
+      expect(reasonOf(response)).toBe("unavailable");
+      expect(response.headers.get("set-cookie")).toBeNull();
+    });
   it("keeps the waiting browser until a provider token has been accepted", async () => {
     mocks.verifyOtp.mockRejectedValueOnce(new Error("verify did not complete"));
     expect((await callback(link())).headers.get("set-cookie")).toBeNull();
@@ -202,13 +209,20 @@ describe("emailed code typed in the browser that asked (cross-device sign-in)", 
     expect(mocks.verifyOtp).not.toHaveBeenCalled();
   });
   it("keeps the request on a wrong code so a typo can be fixed, and mints nothing", async () => {
-    mocks.verifyOtp.mockResolvedValue({ data: { session: null }, error: { message: "private token details", status: 403 } });
+    mocks.verifyOtp.mockResolvedValue({ data: { session: null }, error: { message: "private token details", status: 403, code: "otp_expired" } });
     const response = await typeCode(codePost("code=000000"));
     expect(reasonOf(response)).toBe("code-invalid");
     expect(response.cookies.get(SESSION_COOKIE)).toBeUndefined();
     expect(response.cookies.get(FLOW_COOKIE)).toBeUndefined();
     expect(response.headers.get("location")).not.toContain("private");
   });
+  it.each([{ status: 401, message: "Invalid API key" }, { status: 403, message: "Forbidden" }, { status: 408 }])(
+    "says the service is unavailable, not that the code is wrong, for %j (A02 J01-8)", async (error) => {
+      mocks.verifyOtp.mockResolvedValue({ data: { session: null }, error });
+      const response = await typeCode(codePost("code=123456"));
+      expect(reasonOf(response)).toBe("unavailable");
+      expect(response.headers.get("set-cookie")).toBeNull();
+    });
   it.each([0, 429, 503])("keeps the waiting browser on temporary code status %s", async (status) => {
     mocks.verifyOtp.mockResolvedValue({ data: { session: null }, error: { status } });
     const response = await typeCode(codePost("code=123456"));

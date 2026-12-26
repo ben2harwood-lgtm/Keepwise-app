@@ -193,11 +193,24 @@ describe("verified adult session", () => {
     expect(await resolveAdultSession(token(), other, NOW)).toEqual({ status: "unavailable", user: null });
   });
   it("calls only a refusal an invalid session: a redirect, limit or fault is an outage", async () => {
-    const client = (status: number) => ({ auth: { getUser: async () => ({ data: { user: null }, error: { status } }) } }) as unknown as SupabaseClient;
-    for (const status of [401, 403]) expect(await verifyProviderIdentity(client(status), token())).toBeNull();
-    for (const status of [302, 429, 503]) await expect(verifyProviderIdentity(client(status), token())).rejects.toThrow("auth_unavailable");
-    for (const error of [{}, ...[0, 302, 429, 500, 503].map(status => ({ status }))]) expect(isTemporaryAuthFailure(error)).toBe(true);
-    for (const status of [400, 403, 422]) expect(isTemporaryAuthFailure({ status })).toBe(false);
+    const client = (status: number, code?: string) => ({ auth: { getUser: async () => ({ data: { user: null }, error: { status, code } }) } }) as unknown as SupabaseClient;
+    for (const [status, code] of [[401, "bad_jwt"], [403, "bad_jwt"], [403, "session_not_found"], [404, "user_not_found"]] as const) {
+      expect(await verifyProviderIdentity(client(status, code), token())).toBeNull();
+    }
+    for (const status of [302, 408, 429, 503]) await expect(verifyProviderIdentity(client(status), token())).rejects.toThrow("auth_unavailable");
+    for (const error of [{}, ...[0, 302, 408, 429, 500, 503].map(status => ({ status }))]) expect(isTemporaryAuthFailure(error)).toBe(true);
+    for (const [status, code] of [[400, "otp_expired"], [403, "otp_expired"], [422, "otp_expired"], [403, "bad_jwt"]] as const) {
+      expect(isTemporaryAuthFailure({ status, code })).toBe(false);
+    }
+  });
+  it("treats a 4xx that names no refusal of the credential as an outage (A02 J01-8, A07 J21-1)", async () => {
+    const client = (error: object) => ({ auth: { getUser: async () => ({ data: { user: null }, error }) } }) as unknown as SupabaseClient;
+    // A readable 401 about our key, a gateway's JSON 403, a timeout, and codes about something else.
+    for (const error of [{ status: 401 }, { status: 403 }, { status: 401, code: "no_authorization" }, { status: 408, code: "bad_jwt" },
+      { status: 400, code: "validation_failed" }, { status: 403, code: "" }, { status: 400, code: 400 }]) {
+      expect(isTemporaryAuthFailure(error), JSON.stringify(error)).toBe(true);
+      await expect(verifyProviderIdentity(client(error), token())).rejects.toThrow("auth_unavailable");
+    }
   });
   it("requires provider-confirmed email and ignores user-supplied verification metadata", async () => {
     const getUser = vi.fn().mockResolvedValue({ data: { user: {
