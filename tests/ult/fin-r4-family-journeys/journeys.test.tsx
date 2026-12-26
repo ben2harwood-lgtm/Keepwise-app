@@ -98,9 +98,6 @@ it("keeps Help by situation closed in every release, and sends money, lost phone
     expect(shouldServe(guide, undefined), release).toBe(true);
   }
   expect(JSON.stringify(journeys)).not.toMatch(/navigator/i);
-  // The card this answer names must exist on the emergency page.
-  expect(routed[0].action).toContain("“A scam, fraud, or money lost”");
-  expect(readFileSync("app/emergency/page.tsx", "utf8")).toContain("<h3>A scam, fraud, or money lost</h3>");
 });
 
 it("serves ordinary entitled navigation separately from preview-only features and legacy guides", async () => {
@@ -276,12 +273,6 @@ it("uses distinct existing specialist destinations with the generic official sig
   const [bullying, image] = journeys[19].choices;
   expect(bullying.href).toBe("/library/platforms");
   expect(bullying.action).toContain("Report it to the platform first");
-  expect(bullying.action).toContain("optional UK route for ages 13 and over");
-  expect(bullying.action).toContain("non-criminal harmful content");
-  expect(bullying.action).toContain("limited basis");
-  expect(bullying.action).toContain("does not take sexual-image reports involving under-18s");
-  expect(bullying.action).toContain("If under 13, use platform reporting and Childline (under-19s)");
-  expect(bullying.action).toContain("outside the UK, use platform reporting and local official support");
   expect(image.href).toBe("https://www.gov.uk/contact-police");
   const bystanderSource = readFileSync("content/playbooks/cyberbullying.mdx", "utf8");
   const policeSource = readFileSync("68_AI_Safety_Course_Source_Recheck_Log.md", "utf8");
@@ -289,8 +280,6 @@ it("uses distinct existing specialist destinations with the generic official sig
   const noCopy = "do not save, screenshot, copy, download or forward the image itself";
   expect(bystanderSource).toContain("do not save, screenshot, copy, download or forward it");
   expect(image.action).toContain(noCopy);
-  expect(image.action).toContain("If it shows another child, report it to the police");
-  expect(image.action).toContain("UK non-emergency: 101");
   expect(image.action).toContain("Outside the UK, use your local police contact route");
   expect(image.action).toContain("not an image-removal service");
   expect(image.href + image.action).not.toMatch(/ceop|report-remove|contact the (child|person)|send (an|the) image/i);
@@ -303,8 +292,6 @@ it("uses distinct existing specialist destinations with the generic official sig
     expect(row).toContain('href="/emergency"');
     expect(row).not.toMatch(/ceop|report-remove|\/academy\//i);
     expect(row).toContain(noCopy);
-    expect(row).toContain("UK non-emergency: 101");
-    expect(row).toContain("ages 13 and over");
   }
 });
 

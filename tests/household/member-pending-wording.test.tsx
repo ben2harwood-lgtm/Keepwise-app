@@ -296,7 +296,7 @@ describe("member pages with today's open groups", () => {
 
   it("open only the groups Ben has signed off", () => {
     expect(OPEN.split(",")).not.toEqual(expect.arrayContaining(["household-page"]));
-    for (const group of ["household-page", "times-step", "problem-line", "plurals", "practise-title", "menu", "search", "restore-answers", "remove-confirm", "holiday-times", "restore-date", "worries-999", "worries-bank", "worries-rhc"]) expect(OPEN.split(",")).not.toContain(group);
+    for (const group of ["household-page", "times-step", "problem-line", "plurals", "practise-title", "menu", "search", "restore-answers", "remove-confirm", "holiday-times", "restore-date", "worries-help"]) expect(OPEN.split(",")).not.toContain(group);
   });
 
   it("show no wording that is still waiting for Ben", async () => {
@@ -444,7 +444,7 @@ describe("the household page's Do one thing now (today's open groups)", () => {
   };
   // Every pending row of a member-page owner (its whole wording, or a fixed part of five words or more, as above), and
   // for the groups this branch added, every fixed part of two words or more, unless the same words are approved.
-  const NEW = ["menu", "search", "household-page", "problem-line", "times-step", "plurals", "practise-title", "restore-answers", "remove-confirm", "holiday-times", "restore-date", "worries-999", "worries-bank", "worries-rhc"].map((g) => "KW-352/" + g);
+  const NEW = ["menu", "search", "household-page", "problem-line", "times-step", "plurals", "practise-title", "restore-answers", "remove-confirm", "holiday-times", "restore-date", "worries-help"].map((g) => "KW-352/" + g);
   const waiting = claims.filter((c) => c.status === "pending-ben" && c.owner.startsWith("KW-352/"))
     .flatMap((c) => [...words(c), ...(NEW.includes(c.owner) ? ((c as { fixedParts?: string[] }).fixedParts ?? []) : [])
       .map((w) => normalise(visibleText(w))).filter((w) => w.split(" ").length >= 2)].map((w) => [c.id, w] as const))

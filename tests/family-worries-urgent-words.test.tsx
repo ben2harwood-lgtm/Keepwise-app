@@ -1,0 +1,103 @@
+import React from "react";
+import { readFileSync } from "node:fs";
+import { renderToStaticMarkup } from "react-dom/server";
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+// What is worrying your family? (/library/tools/family-worries): the urgent answers rewritten after the outside check of
+// 26 December, in one closed group. Closed, only lines that passed show.
+vi.mock("next/navigation", () => ({ notFound: () => { throw new Error("not found"); } }));
+vi.mock("../lib/guard", () => ({ requireLibraryAccess: async () => undefined }));
+vi.mock("../features/_shell", () => ({ getCapability: () => undefined }));
+afterEach(() => { vi.unstubAllEnvs(); vi.resetModules(); });
+
+async function load(groups: string) {
+  vi.resetModules();
+  vi.stubEnv("KEEPWISE_DASHBOARD_COPY", groups);
+  const { journeys } = await import("../app/library/tools/family-worries/journeys");
+  const { WORDS, HELPLINES } = await import("../app/library/tools/family-worries/words");
+  const Page = (await import("../app/library/tools/family-worries/page")).default;
+  const html = renderToStaticMarkup(await Page()).replace(/&#x27;/g, "'");
+  return { journeys, WORDS, HELPLINES, html };
+}
+const choice = (journeys: Awaited<ReturnType<typeof load>>["journeys"], id: number, label: string) =>
+  journeys.find((j) => j.id === id)!.choices.find((c) => c.label === label)!;
+/** Each of these comes after the one before it. */
+const inOrder = (text: string, lines: string[]) => {
+  const at = lines.map((line) => text.indexOf(line));
+  expect(at.every((n) => n >= 0), JSON.stringify(at)).toBe(true);
+  expect([...at].sort((a, b) => a - b)).toEqual(at);
+};
+
+describe("closed", () => {
+  it("shows none of the new words", async () => {
+    const { WORDS, html } = await load("dashboard");
+    for (const [key, line] of Object.entries(WORDS)) if (key !== "landline") expect(html).not.toContain(line);
+  });
+  it("shows none of the words that failed the outside check", async () => {
+    for (const groups of ["", "worries-help"]) {
+      const { html } = await load(groups);
+      for (const failed of ["ages 13 and over", "If under 13", "UK police 101", "Was someone hurt or threatened",
+        "For distress, use official support", "If money has gone, or someone", "report it to the police on 101", "never use a link from a message"])
+        expect(html, failed).not.toContain(failed);
+    }
+  });
+  it("still gives every urgent answer a link to help", async () => {
+    const { journeys } = await load("");
+    expect(choice(journeys, 8, "I already acted").href).toBe("/emergency");
+    for (const label of ["Lost phone or tablet", "Locked account or unfamiliar activity"])
+      expect(choice(journeys, 17, label).href).toBe("/guides/hacked-account-or-lost-phone");
+    for (const label of ["I passed on a bullying post", "It may involve an intimate image"])
+      expect(choice(journeys, 20, label).action).toContain("Immediate danger in the UK: 999.");
+  });
+});
+
+describe("open", () => {
+  it("shows every new line", async () => {
+    const { WORDS, HELPLINES, html } = await load("worries-help");
+    for (const line of [...Object.values(WORDS), ...HELPLINES.split("\n")]) expect(html, line).toContain(line);
+  });
+  it("puts 999 first wherever a crime or danger may be happening", async () => {
+    const { journeys, WORDS } = await load("worries-help");
+    expect(choice(journeys, 17, "Lost phone or tablet").action.startsWith(WORDS.theft)).toBe(true);
+    for (const [id, label] of [[17, "Locked account or unfamiliar activity"], [20, "I passed on a bullying post"], [20, "It may involve an intimate image"]] as const)
+      expect(choice(journeys, id, label).action.startsWith(WORDS.violence), label).toBe(true);
+    expect(journeys.find((j) => j.id === 4)!.review.startsWith("Worried about your child? Call 999 now")).toBe(true);
+  });
+  it("calls the bank before the network for a lost phone", async () => {
+    const { journeys, WORDS } = await load("worries-help");
+    inOrder(choice(journeys, 17, "Lost phone or tablet").action, [WORDS.missing, "mark the device as lost", WORDS.phoneBank, WORDS.sim, WORDS.secure, WORDS.theftReport, WORDS.map]);
+  });
+  it("warns about a partner or ex, with helplines, before the bank or any account change", async () => {
+    const { journeys, WORDS, HELPLINES } = await load("worries-help");
+    inOrder(choice(journeys, 17, "Locked account or unfamiliar activity").action, [WORDS.watched, HELPLINES, WORDS.accountBank, WORDS.recover]);
+  });
+  it("warns about the landline before the bank number and 159, and links to the scam card", async () => {
+    const { journeys, WORDS } = await load("worries-help");
+    const scam = choice(journeys, 8, "I already acted");
+    inOrder(scam.action, [WORDS.scamReport, WORDS.hangUp, WORDS.landline, WORDS.scamBank]);
+    expect(scam.href).toBe("/emergency#scam");
+    expect(readFileSync("app/emergency/page.tsx", "utf8")).toContain('id="scam"');
+  });
+  it("says it isn't for practice before any step, in each urgent answer", async () => {
+    const { WORDS, html } = await load("worries-help");
+    expect(html.split(WORDS.practising).length - 1).toBe(3);
+    inOrder(html, [WORDS.practising, WORDS.hangUp]);
+    inOrder(html.slice(html.indexOf('id="worry-17"')), [WORDS.practising, WORDS.theft]);
+  });
+});
+
+describe("Someone threatens to share an intimate image (A18 F12)", () => {
+  it("both answers lead to the emergency page's blackmail help, under its approved link words", async () => {
+    const { journeys } = await load("");
+    for (const label of ["It happened to me", "I want help for someone else"]) {
+      const answer = choice(journeys, 19, label);
+      expect(answer.href).toBe("/emergency#child-threatened");
+      expect(answer.next).toBe("Go straight to help with threats and blackmail.");
+    }
+    // The blackmail card carries the anchor, and still lists CEOP.
+    const card = readFileSync("app/emergency/page.tsx", "utf8").split('id="child-threatened"')[1].split("</article>")[0];
+    expect(card).toContain("https://www.ceop.police.uk/ceop-reporting/");
+    expect(card).toContain("101");
+    expect(card).toContain("report-remove");
+  });
+});

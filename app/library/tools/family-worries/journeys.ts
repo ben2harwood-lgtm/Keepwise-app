@@ -1,4 +1,5 @@
 import { approved } from "../../../../lib/household/copy";
+import { HELPLINES, WORDS } from "./words";
 /** Private adult-facing draft. Fixed choices only; no incident inputs or saved state. */
 export type Choice = {
   label: string; action: string; href: string; next: string; practice?: boolean; routeGroup?: "device" | "account" | "money";
@@ -17,21 +18,16 @@ const agreement = agreementRoute(1);
 const help = "/emergency";
 const blackmail = "/emergency#child-threatened";
 /**
- * Practice check, 25 Dec: pending lines, each behind its own closed group (lib/household/approval.mjs). Closed,
- * worries 17 and 20 read as before.
- * CLM-3994 (worries-999, emergency wording): 999 for threats of violence, beside the 101 line (A18 F8). It repeats a
- * sentence Ben approved for the offline emergency page (CLM-324-001).
- * CLM-3995 (worries-bank): freeze the cards and banking on a lost or stolen phone, in the same words as /first-hour (A18 F9).
- * CLM-3996 (worries-rhc, child-safety wording): a parent can fill in Report Harmful Content's form for a child under 13
- * (A19 F2; reportharmfulcontent.com, "What to remember when reporting to us").
+ * worries-help holds every urgent line rewritten after the outside check (words.ts). Closed, each answer keeps only lines
+ * that passed it, with the links to official help. Never bring back the older words: they failed.
  */
-const VIOLENCE_999 = approved("worries-999") ? "If someone is threatening violence, call 999 now. " : "";
-const FREEZE_CARDS = approved("worries-bank")
-  ? "If it was stolen, or someone could get into it, call your bank on the number on your card or statement to freeze the cards and banking on the phone.\n"
-  : "";
-const UNDER_13 = approved("worries-rhc")
-  ? "If your child is under 13, you can fill in the form for them, or use platform reporting and Childline (under-19s)"
-  : "If under 13, use platform reporting and Childline (under-19s)";
+const open = approved("worries-help");
+const when = (ready: string[], closed: string) => open ? ready.join("\n") : closed;
+const W = WORDS;
+const MARK_LOST = "Use another phone or computer you trust. Open Find My for an iPhone or iPad, or Find Hub for Android, and mark the device as lost.";
+const CANT_FIND = "KeepWise can’t find or lock a device for you.";
+const PASSED_ON = "Money arrived that you weren’t expecting, and someone wants it passed on? Don’t send it. Tell your bank now.";
+const POLICE_ROUTE = "Outside the UK, use your local police contact route. This is a police contact route, not an image-removal service.";
 /**
  * Help by situation (/library/x/situation-help) stays off on 3 January. Its worries (8 and 17) link only to /emergency
  * through their own choices, and no journey may name it as a capability (tests/ult/fin-r4-family-journeys).
@@ -55,7 +51,7 @@ export const journeys: readonly Journey[] = [
   { id: 4, title: "Their feed fills with alarming news, hate or body comparisons", task: "Use an invented, non-distressing example: a feed shows five clips about the same hobby. Ask why that topic might keep appearing.", choices: [
     { label: "Try one available feed control", action: "Look for an available recommendation control in the app’s own guide, such as hiding a suggestion. Compare the next few suggestions without treating a changed feed as proof about future content.", href: "/library/platforms", next: "Choose the app they use" },
     { label: "Someone needs human help", action: "", href: help, next: "Find official support" },
-  ], review: "Revisit the hobby example next time. For distress, use official support." },
+  ], review: open ? W.distress + " Revisit the hobby example next time." : "Revisit the hobby example next time." },
   { id: 5, title: "Is AI allowed on this homework?", task: "Fictional task: explain why a plant needs light. Separate one hint, feedback on your own explanation and a generated submission. Availability of a tool is not permission.", choices: [
     { label: "The school’s rule is clear", action: "Use the existing schoolwork decision tool for the exact task and kind of help. A generated submission is different from a hint or feedback; follow the school’s limits and acknowledgement rules.", href: guide("ai-schoolwork"), next: "Read the schoolwork guide" },
     { label: "The rule is missing or unclear", action: "Ask: For this explanation task, may I use one AI hint or feedback on my own draft, and how should I acknowledge it? Until the teacher clarifies, use the non-AI route in the guide, including permitted accessibility support.", href: guide("ai-schoolwork"), next: "Find the school-rule fallback" },
@@ -70,7 +66,8 @@ export const journeys: readonly Journey[] = [
   ], capability: { slug: "ai-companion-boundaries", label: "Open the existing adult fictional boundary and exit practice" }, review: "" },
   { id: 8, title: "Is the message real, and what if we already paid?", task: "Use a fictional message saying a relative needs a payment. Choose the stage; this page does not decide whether a message is genuine.", choices: [
     { label: "Check before I act", action: "Choose an independent callback route already known to the family, rather than the number or link in the message. If you cannot establish who asked, leave the request uncertain and defer the payment.", href: guide("scams-money-muling"), next: "Read the request-checking guide" },
-    { label: "I already acted", routeGroup: "money", action: "Can someone see or control your screen? Disconnect that device from the internet now.\nOn a call with them? Hang up, and use a different phone for your bank if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.\nSent money, approved a payment, or shared a bank login, bank code or card details? Call your bank or card provider now on the number on your card or statement, even if nothing has left your account.\nMoney arrived that you weren’t expecting, and someone wants it passed on? Don’t send it. Tell your bank now.\nThen open the emergency help page and find “A scam, fraud, or money lost”. It covers how to report it. We can’t promise you’ll get money back.", href: help, next: "Open the emergency help page" },
+    { label: "I already acted", routeGroup: "money", action: when([W.scamReport, W.hangUp, W.landline, W.scamBank, PASSED_ON, W.scamNi, W.ni101, "We can’t promise you’ll get money back."],
+      W.landline + "\nSent money, approved a payment, or shared a bank login, bank code or card details? Call your bank or card provider now on the number on your card or statement, even if nothing has left your account.\n" + PASSED_ON), href: open ? "/emergency#scam" : help, next: open ? W.scamNext : "Open the emergency help page" },
   ], review: "Recheck through the official provider." },
   { id: 9, title: "Leaving the class chat could mean being excluded", task: "Choose your role. Keep one friend reachable through a channel you already use.", choices: [
     { label: "I am in the chat", action: "Choose muting or leaving in the app guide, agree when a reply can wait and decide how to reach one friend. Check what read receipts reveal and ask before adding anyone to another group.", href: app("whatsapp"), next: "Find group and privacy controls" },
@@ -106,8 +103,9 @@ export const journeys: readonly Journey[] = [
     { label: "Details or money already sent", action: "", href: help, next: "Find official reporting and support routes" },
   ], capability: { slug: "first-earnings-lab", label: "Try the existing fictional first-earnings practice" }, review: "Check each new opportunity independently. Nothing here establishes a job, buyer or sponsor as genuine." },
   { id: 17, title: "The phone is lost or the account is locked", task: "From a second device, choose the situation. Make a paper fallback containing only the provider name, official help route and which adult owns the recovery channel. No passwords or recovery codes.", choices: [
-    { label: "Lost phone or tablet", routeGroup: "device", action: "Was someone hurt or threatened, is it happening now, or is a child missing? Call 999.\nUse another phone or computer you trust. Open Find My for an iPhone or iPad, or Find Hub for Android, and mark the device as lost.\n" + FREEZE_CARDS + "If it has a SIM, call your mobile network to block it, even if you couldn’t lock the device.\nIf it was stolen, report it to the police on 101. If you see it on the map, tell the police where it is. Don’t go there yourself.\nKeepWise can’t find or lock a device for you.", href: lostOrHacked, next: "Open the free lost phone steps" },
-    { label: "Locked account or unfamiliar activity", routeGroup: "account", action: "If money has gone, or someone may have your bank login, a bank code or your card details, call your bank now on the number on your card or statement, even if nothing has left your account.\nUse the service’s own account recovery, from a device you trust. Type its address yourself, and never use a link from a message. Start with your email account.\nIf you’re only practising, don’t sign in.", href: lostOrHacked, next: "Open the free hacked account steps" },
+    { label: "Lost phone or tablet", routeGroup: "device", action: when([W.theft, W.missing, MARK_LOST, W.phoneBank, W.sim, W.secure, W.theftReport, W.map, W.ni101, CANT_FIND],
+      MARK_LOST + "\n" + CANT_FIND), href: lostOrHacked, next: "Open the free lost phone steps" },
+    { label: "Locked account or unfamiliar activity", routeGroup: "account", action: when([W.violence, W.watched, HELPLINES, W.accountBank, W.recover], ""), href: lostOrHacked, next: "Open the free hacked account steps" },
   ], review: "Recheck the paper route after an account or device change. Recovery is not guaranteed." },
   { id: 18, title: "They saw violent or explicit material. What do I say?", task: "", choices: [
     { label: "It happened to me", action: "", href: help, next: "Find free official help" },
@@ -120,8 +118,10 @@ export const journeys: readonly Journey[] = [
     { label: "I want help for someone else", action: "", href: blackmail, next: "Go straight to help with threats and blackmail." },
   ], review: "" },
   { id: 20, title: "I passed on the harmful post", task: "", choices: [
-    { label: "I passed on a bullying post", action: "Report it to the platform first, using its block and report controls. If that does not resolve it, Report Harmful Content is an optional UK route for ages 13 and over for non-criminal harmful content; it operates on a limited basis and does not take sexual-image reports involving under-18s. Find it through the general official-help link below. " + UNDER_13 + "; outside the UK, use platform reporting and local official support. " + VIOLENCE_999 + "Harassment, threats or hate: UK police 101. Immediate danger in the UK: 999.", href: "/library/platforms", next: "Find the app’s block and report controls first" },
-    { label: "It may involve an intimate image", action: "If a nude or sexual image of anyone under 18 is involved, do not save, screenshot, copy, download or forward the image itself. If it shows another child, report it to the police. UK non-emergency: 101; use the GOV.UK police contact options. Outside the UK, use your local police contact route. Immediate danger in the UK: 999. This is a police contact route, not an image-removal service.", href: "https://www.gov.uk/contact-police", next: "Someone else’s image: UK non-emergency police contact options" },
+    { label: "I passed on a bullying post", action: when([W.violence, W.police, W.ni101, W.rhcFirst, W.rhcAge, W.rhcElse],
+      "Report it to the platform first, using its block and report controls. Immediate danger in the UK: 999."), href: "/library/platforms", next: "Find the app’s block and report controls first" },
+    { label: "It may involve an intimate image", action: when([W.violence, W.image, W.haveIt, W.imagePolice, W.ni101, POLICE_ROUTE],
+      "If a nude or sexual image of anyone under 18 is involved, do not save, screenshot, copy, download or forward the image itself. Immediate danger in the UK: 999.\n" + POLICE_ROUTE), href: "https://www.gov.uk/contact-police", next: "Someone else’s image: UK non-emergency police contact options" },
   ], review: "" },
   { id: 21, title: "They won’t tell me, or home isn’t the place to tell", task: "", choices: [
     { label: "I want help from someone outside home", action: "", href: "https://www.childline.org.uk/", next: "Under-19 support: Childline" },

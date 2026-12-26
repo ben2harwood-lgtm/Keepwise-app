@@ -29457,7 +29457,7 @@
       "evidence": "app/library/tools/family-worries/journeys.ts (VIOLENCE_999): worry 20, \"I passed on a bullying post\", before \"Harassment, threats or hate: UK police 101.\" Practice check A18 F8 (25 Dec): threats went to 101 here and to 999 on the bullying card and path. The same sentence is in the approved offline emergency page row CLM-324-001. Shown only when the worries-999 group is open; closed, the page reads as before. tests/family-worries-practice-25-dec.test.ts.",
       "scope": "Members' What is worrying your family? page, UK. Emergency wording: Ben signs it after Astra.",
       "owner": "KW-352/worries-999",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -29473,7 +29473,7 @@
       "evidence": "app/library/tools/family-worries/journeys.ts (FREEZE_CARDS): worry 17, \"Lost phone or tablet\", after marking the phone as lost, in the same words as the pending /first-hour line. Practice check A18 F9 (25 Dec): the Met says to contact any banks so they can cancel or freeze accounts linked to the phone: https://www.met.police.uk/cp/crime-prevention/personal-safety-how-to-stay-safe/mobile-phone-advice/ . Shown only when the worries-bank group is open; closed, the page reads as before. tests/family-worries-practice-25-dec.test.ts.",
       "scope": "Members' What is worrying your family? page, UK. Money safety after a lost or stolen phone.",
       "owner": "KW-352/worries-bank",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -29489,7 +29489,7 @@
       "evidence": "app/library/tools/family-worries/journeys.ts (UNDER_13): worry 20, \"I passed on a bullying post\", in place of \"If under 13, use platform reporting and Childline (under-19s)\", which implied a parent can't use Report Harmful Content for a child under 13. Report Harmful Content's own page: it can't take information from children under 13, who should \"ask your parent or guardian to complete the following form on your behalf\"; UK residents only: https://reportharmfulcontent.com/advice/what-to-remember-when-reporting-to-us/ (read 25 Dec). Practice check A19 F2. Shown only when the worries-rhc group is open; closed, the page reads as before. tests/family-worries-practice-25-dec.test.ts.",
       "scope": "Members' What is worrying your family? page, UK. Child-safety wording: Ben signs it after Astra.",
       "owner": "KW-352/worries-rhc",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -50468,6 +50468,414 @@
       "withdrawWhen": "The page changes its title, moves or is withdrawn."
     },
     {
+      "id": "CLM-415-018",
+      "wording": "Practising with a made-up situation? Don’t call, sign in or change anything. If this is really happening, follow the steps below now.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (A09 J01-35). Astra's official sources are listed with that finding in its answer. Shown only while worries-help is open.",
+      "scope": "Worries 8 and 17, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-019",
+      "wording": "Worried about your child? Call 999 now if there may have been an overdose or serious self-injury, or if you can’t keep them from harm. If they’re distressed, open “Someone needs human help” above.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (A18 J01-15, shared words part 10). Astra's official sources are listed with that finding in its answer. Shown only while worries-help is open.",
+      "scope": "Worry 4, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-020",
+      "wording": "Hang up now. Stop replying and don’t send more money. If they could see or control your screen, or you installed their app, disconnect that device from the internet. Turn off Wi-Fi and mobile data, or unplug the network cable. Use another trusted device.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (A09 J01-21). Astra's official sources are listed with that finding in its answer. Shown only while worries-help is open.",
+      "scope": "Worry 8, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-021",
+      "wording": "Then report it, using the links below. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could stop more money going.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (A09 J01-23, shared words part 11). Astra's official sources are listed with that finding in its answer. Shown only while worries-help is open.",
+      "scope": "Worry 8, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-022",
+      "wording": "Sent money, approved a payment, or shared a bank login, bank code or card details? Call your bank or card provider now on the number on your card or statement, or dial 159 yourself, even if nothing has left your account.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (A09 question 5 (159)). Astra's official sources are listed with that finding in its answer. Shown only while worries-help is open.",
+      "scope": "Worry 8, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-023",
+      "wording": "Is it still happening? Call the police on 101, or 999 if someone is coming to collect cash or a card. Don’t hand anything over.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (A09 J01-23). Astra's official sources are listed with that finding in its answer. Shown only while worries-help is open.",
+      "scope": "Worry 8, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-024",
+      "wording": "Open the fraud reporting steps for your UK nation",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (A09 J01-23). Astra's official sources are listed with that finding in its answer. Shown only while worries-help is open.",
+      "scope": "Worry 8, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-025",
+      "wording": "Call 999 now if the theft is happening or has just happened, the person who took the phone may still be nearby, someone has been hurt or threatened, or anyone feels unsafe.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (A18 J01-3 and A19). Astra's official sources are listed with that finding in its answer. Shown only while worries-help is open.",
+      "scope": "Worry 17, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-026",
+      "wording": "Is a child missing? Call 999 now if they’re a young child, may be in danger, or you’re not sure. Otherwise call 101 now. You don’t have to wait 24 hours.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (A09 J01-33, shared words). Astra's official sources are listed with that finding in its answer. Shown only while worries-help is open.",
+      "scope": "Worry 17, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-027",
+      "wording": "If it was stolen, someone could get into it, or a bank card was with it, contact every bank and payment provider linked to the phone straight away, even if you couldn’t lock it. Use a number from your card or statement. Ask them to secure your accounts and cards.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (A18 J01-4, shared words). Astra's official sources are listed with that finding in its answer. Shown only while worries-help is open.",
+      "scope": "Worry 17, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-028",
+      "wording": "Ask your mobile network to block the SIM or eSIM, even if you couldn’t lock the device.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (A09 J01-32). Astra's official sources are listed with that finding in its answer. Shown only while worries-help is open.",
+      "scope": "Worry 17, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-029",
+      "wording": "From a device you trust, secure your email, device account and banking access.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (A09 J01-32). Astra's official sources are listed with that finding in its answer. Shown only while worries-help is open.",
+      "scope": "Worry 17, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-030",
+      "wording": "For a theft that isn’t an emergency, call 101 or report it on your police force’s website.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (A18 J01-3, shared words). Astra's official sources are listed with that finding in its answer. Shown only while worries-help is open.",
+      "scope": "Worry 17, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-031",
+      "wording": "If a map shows where it is, don’t go there yourself. If you think it was stolen, tell the police what the map shows.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (A18 J01-4, shared words). Astra's official sources are listed with that finding in its answer. Shown only while worries-help is open.",
+      "scope": "Worry 17, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-032",
+      "wording": "In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (A09 J01-14: nidirect.gov.uk/articles/reporting-crime). Astra's official sources are listed with that finding in its answer. Shown only while worries-help is open.",
+      "scope": "Worries 8, 17 and 20, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-033",
+      "wording": "Could a partner, an ex or someone close to you be watching your accounts or your phone? Changing a password, signing out a device or calling the bank could show them that you know. If you’re afraid of them, get domestic abuse advice first, from a device they can’t check.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (A18 J01-5, shared words part 2). Astra's official sources are listed with that finding in its answer. Shown only while worries-help is open.",
+      "scope": "Worry 17, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-034",
+      "wording": "Otherwise, if money or bank details may be at risk, call your bank now. Use the number on your card or statement, even if nothing has left your account.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (A18 J01-5, shared words part 2). Astra's official sources are listed with that finding in its answer. Shown only while worries-help is open.",
+      "scope": "Worry 17, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-035",
+      "wording": "From a trusted device, open the provider’s own website or app yourself. If your email may be affected, secure it first. Check recovery details and unfamiliar forwarding rules. Change compromised and reused passwords, sign out other sessions and turn on two-step verification. Follow only the recovery process you started yourself.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (A09 J01-25). Astra's official sources are listed with that finding in its answer. Shown only while worries-help is open.",
+      "scope": "Worry 17, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-036",
+      "wording": "Call the police on 101 now if your child has been hurt, if there are other threats, or if frightening or harassing messages keep coming. Call them too if your child is targeted because of their race, religion, disability, sexuality or being transgender, if someone is pushing them for money, pictures or a meeting, or if you suspect abuse. You don’t need to collect evidence first.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (A18 J01-24, shared words part 3). Astra's official sources are listed with that finding in its answer. Shown only while worries-help is open.",
+      "scope": "Worry 20, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-037",
+      "wording": "Report the bullying in the app first. In the UK, Report Harmful Content, run by SWGfL, offers advice about non-criminal harmful content. If the problem continues, check its reporting page for how long to wait before asking for a review.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (A19 J01-3, shared words part 8). Astra's official sources are listed with that finding in its answer. Shown only while worries-help is open.",
+      "scope": "Worry 20, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-038",
+      "wording": "Anyone aged 13 or over can report for themselves. For a child under 13, a parent or guardian can fill in the form for them. The service has limited capacity, may not reply and cannot take reports of sexual images of under-18s.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (A19 J01-3, shared words part 8). Astra's official sources are listed with that finding in its answer. Shown only while worries-help is open.",
+      "scope": "Worry 20, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-039",
+      "wording": "Under-19s in the UK can also talk to Childline. Outside the UK, use the app’s reporting tools and local official support. Don’t wait for an app or a review if someone is in danger.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (A19 J01-3, shared words part 8). Astra's official sources are listed with that finding in its answer. Shown only while worries-help is open.",
+      "scope": "Worry 20, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-040",
+      "wording": "Don’t open, save, screenshot, copy, download or forward a nude or sexual image or video of an under-18, and don’t ask a child to show or resend it.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (A18 J01-18, shared words part 5). Astra's official sources are listed with that finding in its answer. Shown only while worries-help is open.",
+      "scope": "Worry 20, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-041",
+      "wording": "If it shows another child, or it has been passed on without the agreement of anyone pictured, contact the police. Call 999 in immediate danger, otherwise 101 in the UK. You can report without seeing the image.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (A18 J01-20). Astra's official sources are listed with that finding in its answer. Shown only while worries-help is open.",
+      "scope": "Worry 20, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
       "id": "CLM-9900",
       "wording": "We last checked these facts on",
       "lines": [
@@ -52376,13 +52784,12 @@
       "evidence": "Marked emergency: Ben reads it after the outside check. Points to the free emergency page.",
       "scope": "Worry 4, alarming feeds.",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The page, the emergency page or the first-hour page changes these steps."
     },
     {
       "id": "CLM-8554",
-      "wording": "Then open the emergency help page and find “A scam, fraud, or money lost”.",
-      "lines": ["Then open the emergency help page and find “A scam, fraud, or money lost”.", "It covers how to report it.", "We can’t promise you’ll get money back."],
+      "wording": "We can’t promise you’ll get money back.",
       "sources": ["app/library/tools/family-worries/journeys.ts"],
       "surfaces": ["/library/tools/family-worries"],
       "kind": "boundary",
@@ -52418,8 +52825,8 @@
     },
     {
       "id": "CLM-8557",
-      "wording": "Was someone hurt or threatened, is it happening now, or is a child missing?",
-      "lines": ["Was someone hurt or threatened, is it happening now, or is a child missing?", "Call 999.", "Open Find My for an iPhone or iPad, or Find Hub for Android, and mark the device as lost.", "If it has a SIM, call your mobile network to block it, even if you couldn’t lock the device.", "If you see it on the map, tell the police where it is.", "Don’t go there yourself.", "KeepWise can’t find or lock a device for you."],
+      "wording": "Open Find My for an iPhone or iPad, or Find Hub for Android, and mark the device as lost.",
+      "lines": ["Open Find My for an iPhone or iPad, or Find Hub for Android, and mark the device as lost.", "KeepWise can’t find or lock a device for you."],
       "sources": ["app/library/tools/family-worries/journeys.ts"],
       "surfaces": ["/library/tools/family-worries"],
       "kind": "boundary",
@@ -52439,7 +52846,7 @@
       "evidence": "Marked emergency: Ben reads it after the outside check. Steps come from /first-hour and the free hacked account guide. Sentences that already show on a live page are left out.",
       "scope": "Worry 17, hacked account.",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The page, the emergency page or the first-hour page changes these steps."
     },
     {
