@@ -435,9 +435,19 @@ describe("ways round the check that Astra found on 26 December", () => {
     "## ANSWERS\n1. Yes.\nLater: shorter lines.\n2. No. D1.1 is wrong.\n",
     "VERDICT: FIX FIRST\nVERSION CHECKED: abc\nD1.1 is wrong.\n",
     "## FINDINGS\nD1.0-D1.2 clash.\n",
+    "LATER\nShorter lines.\n\n**BLOCKERS**\nD1.1 is wrong.\n",
   ])("reads a fault wherever the answer puts it: %j", (text) => {
     record("one", { answer: `${text}\nLINE RECORD\nPASSED: D1.1-D1.4` });
     expect(check()).toContain("Astra did not pass D1.1");
+  });
+
+  it.each([
+    "LINE RECORD\nPASSED: D1.1-D1.4\nFAILED:\n- D1.3 (J01-1)\n  Sources: https://example.com\n- D1.1 (J01-2)\nNOT CHECKED: none",
+    "LINE RECORD\nPASSED: D1.1-D1.4\nFAILED: none\nNOT CHECKED: none\n\nSources: x\nD1.1 is wrong.",
+    "LINE RECORD\nD1.1 is wrong.\n\nPASSED: D1.1-D1.4\nFAILED: none\nNOT CHECKED: none",
+  ])("reads what stands beside the lists: %j", (answer) => {
+    record("one", { answer });
+    expect(check()).not.toBe("");
   });
 
   it("still leaves out an idea for later", () => {

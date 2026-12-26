@@ -155,7 +155,7 @@ const byNumber = new Intl.Collator("en", { numeric: true }).compare;
 /** The other parts of an answer, which end a list. */
 const NEXT_PART = /^(JOB|VERSION|MODEL|VERDICT|FINDINGS|ANSWERS|LINE RECORD|MISSING|LATER|SOURCES|DISAGREEMENTS|END OF)\b[^:\d]{0,40}(?:\([^()]*\)\s*)?(?::|$)/i;
 /** Parts that can name a line without finding fault with it, such as an idea for later. Any other part, named or not, finds fault. */
-const NO_FAULT = /^(?:LINE RECORD|LATER|END OF)$/i;
+const NO_FAULT = /^(?:LATER|END OF)$/i;
 /** Labels that cover their own line and start no part, because a finding or an answer can hold one. */
 const OWN_LINE = /^(?:JOB|VERSION|MODEL|SOURCES)\b|^LATER\b[^:]*:\s*\S/i;
 /** What ends FINDINGS, MISSING or DISAGREEMENTS. A finding has lines of its own, such as "Sources:" or "Later versions:", which don't. */
@@ -179,23 +179,26 @@ function verdicts(answer) {
   for (const raw of answer.split(/\r?\n/)) {
     const level = /^\s*(#+)\s/.exec(raw)?.[1].length;
     const line = raw.replace(/[*_`]/g, "").replace(/^[\s>|#-]+/, "").trim();
+    const ownLine = OWN_LINE.test(line) && NEXT_PART.test(line);
     const [, start, rest] = /^(PASSED|FAILED|NOT CHECKED)(?:\s*\(\d+\))?\s*(?::\s*(.*))?$/.exec(line) ?? [];
     if (start) {
       label = start.toLowerCase();
       ended = false;
       if (label in lists) found.unclear.push(`a second ${start} list`);
       lists[label] = rest ?? "";
+    } else if (ownLine) { /* It isn't a part, and doesn't end the list or part it is in. */
     } else if (NEXT_PART.test(line)) {
       label = null;
       // LATER switches reading off, so only a heading, or the word alone in capitals, starts it.
-      const starts = !/^(?:JOB|VERSION|MODEL|SOURCES)\b/i.test(line) && (!/^LATER\b/i.test(line) || level || /^LATER:?$/.test(line));
+      const starts = !/^LATER\b/i.test(line) || level || /^LATER:?$/.test(line);
       if (starts && (!/^(?:FINDINGS|MISSING|DISAGREEMENTS)$/i.test(part) || AFTER_FAULTS.test(line))) [part, depth] = [NEXT_PART.exec(line)[1], level ?? Infinity];
-    } else if (level && level <= depth) [part, depth] = ["", level];
-    if (start || NEXT_PART.test(line)) { /* Read above. */ }
+    } else if (/^LATER$/i.test(part) && /^(?:BLOCKERS?|SHOULD[- ]FIX|FAULTS?|PROBLEMS?)\W*$/i.test(line)) [part, depth] = ["", level ?? Infinity];
+    else if (level && level <= depth) [part, depth] = ["", level];
+    if (start || ownLine || NEXT_PART.test(line)) { /* Read above. */ }
     else if (label && !line) ended = Boolean(lists[label]);
     else if (label && !ended && !/^\s*#/.test(raw)) lists[label] += ` ${line.replace(/^\d+[.)]\s+/, "")}`;
     else if ((label || /^(?:PASSED|FAILED|NOT CHECKED)\b/.test(line)) && anyRun().test(line)) found.unclear.push(line);
-    if (!label && !NO_FAULT.test(part) && !(OWN_LINE.test(line) && NEXT_PART.test(line))) {
+    if (!label && !NO_FAULT.test(part) && !ownLine && !/^LINE RECORD\b/i.test(line)) {
       for (const one of line.replace(/\bJ\d+[-\u2010-\u2015]\d+\b/g, " ").match(anyRun()) ?? []) for (const item of named(one)) found.remarked.push([/^MISSING$/i.test(part) ? "not checked" : /^ANSWERS$/i.test(part) ? "answers" : "findings", item]);
     }
   }
