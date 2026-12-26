@@ -46260,18 +46260,14 @@
       "wording": "If someone who works at the school may be involved, don't speak to that person about it. If a child is in immediate danger or someone is threatening violence, call 999. If you suspect abuse, there are other threats, a child may be unsafe, or there may be a nude or sexual picture of a child, call the police on 101 first. Otherwise tell the head teacher. If the head teacher may be involved, use the school's published complaints steps for that, or contact the council or education authority for your area.",
       "sources": [
         "content/guides/cyberbullying.mdx",
-        "content/playbooks/cyberbullying.mdx",
-        "content/guides/deepfake-of-your-child.mdx",
-        "content/guides/nudify-apps.mdx"
+        "content/playbooks/cyberbullying.mdx"
       ],
       "surfaces": [
         "/guides/cyberbullying",
-        "/library/playbooks/cyberbullying",
-        "/guides/deepfake-of-your-child",
-        "/guides/nudify-apps"
+        "/library/playbooks/cyberbullying"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Sources: https://www.gov.uk/bullying-at-school/the-law; https://www.gov.wales/challenging-bullying-and-harassment-html; https://www.gov.scot/publications/respect-national-approach-anti-bullying/pages/8/; https://www.legislation.gov.uk/nia/2016/25/pdfs/nia_20160025_en.pdf#page=5 Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md) part 4, staff involved; replaces \"choose another trusted adult at school\". EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Sources: https://www.gov.uk/bullying-at-school/the-law; https://www.gov.wales/challenging-bullying-and-harassment-html; https://www.gov.scot/publications/respect-national-approach-anti-bullying/pages/8/; https://www.legislation.gov.uk/nia/2016/25/pdfs/nia_20160025_en.pdf#page=5 Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md) part 4, staff involved; replaces \"choose another trusted adult at school\". EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded 26 Dec 2026 after review: Sources narrowed: the deepfake and nudify pages now use shared part 4's line for a sexual picture with staff involved. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -46471,7 +46467,7 @@
     },
     {
       "id": "CLM-7240",
-      "wording": "Don't pay, send anything else or agree to meet.",
+      "wording": "Don't pay, don't send any more images or videos, and don't agree to meet.",
       "sources": [
         "content/guides/cyberbullying.mdx",
         "content/playbooks/cyberbullying.mdx"
@@ -46481,7 +46477,7 @@
         "/library/playbooks/cyberbullying"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 5 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A21 J01-3 replacement (https://www.police.uk/advice/advice-and-information/online-safety/online-safety/sextortion/sextortion-reporting-it-to-us/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 5 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A21 J01-3 replacement (https://www.police.uk/advice/advice-and-information/online-safety/online-safety/sextortion/sextortion-reporting-it-to-us/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded 26 Dec 2026 after review: Final shared words (chosen-words-2026-12-26.md, changed 23:20) part 6 stop line (Ben signs again), word for word after the \"stop replying\" lead-in; Astra A21 J01-3. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -47685,7 +47681,7 @@
     },
     {
       "id": "CLM-8218",
-      "wording": "Some of the biggest services have stopped under-18s chatting freely with characters:",
+      "wording": "Some of the biggest services are limiting under-18s' use of AI characters:",
       "sources": [
         "content/guides/ai-companions.mdx"
       ],
@@ -47693,7 +47689,7 @@
         "/guides/ai-companions"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet. Reworded 26 Dec 2026 after review: Reviewer of 4adfce3b (26 Dec): lead-in made to match what follows (Character.AI ending app access, Meta pausing AI characters). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -47701,7 +47697,7 @@
     },
     {
       "id": "CLM-8219",
-      "wording": "On 22 December 2026, Character.AI said confirmed under-18s would lose access to the app in the coming weeks.",
+      "wording": "on 22 December 2026, Character.AI said confirmed under-18s would lose access to the app in the coming weeks.",
       "sources": [
         "content/guides/ai-companions.mdx"
       ],
@@ -47709,7 +47705,7 @@
         "/guides/ai-companions"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A22 J02-5 replacement. Character.AI page opened by us 26 Dec 2026 (stored copy): dated 22 December 2026, says a confirmed under-18 user will lose access to the app in the coming weeks (https://blog.character.ai/answers-to-frequently-asked-questions-from-smirks-and-pangs/). Meta: https://about.fb.com/news/2025/10/teen-ai-safety-approach/ (cited by Astra, not opened by us). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded again 26 Dec 2026 to the final shared words: The AI apps thread's line, used exactly (coordinator 26 Dec), for Astra A22 J02-5. Source opened by us 26 Dec 2026 (stored copy, dated 22 December 2026): https://blog.character.ai/answers-to-frequently-asked-questions-from-smirks-and-pangs/ . The claim about chatting with characters, which rested on Astra only, is dropped. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A22 J02-5 replacement. Character.AI page opened by us 26 Dec 2026 (stored copy): dated 22 December 2026, says a confirmed under-18 user will lose access to the app in the coming weeks (https://blog.character.ai/answers-to-frequently-asked-questions-from-smirks-and-pangs/). Meta: https://about.fb.com/news/2025/10/teen-ai-safety-approach/ (cited by Astra, not opened by us). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded again 26 Dec 2026 to the final shared words: The AI apps thread's line, used exactly (coordinator 26 Dec), for Astra A22 J02-5. Source opened by us 26 Dec 2026 (stored copy, dated 22 December 2026): https://blog.character.ai/answers-to-frequently-asked-questions-from-smirks-and-pangs/ . The claim about chatting with characters, which rested on Astra only, is dropped. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded 26 Dec 2026 after review: The AI apps thread's line, lower-case after the colon (Reviewer of 4adfce3b (26 Dec)). Source: https://blog.character.ai/answers-to-frequently-asked-questions-from-smirks-and-pangs/ (opened by us, stored copy dated 22 December 2026). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -47749,7 +47745,7 @@
     },
     {
       "id": "CLM-8264",
-      "wording": "Stop contact. Don't pay or send anything else. You can report what happened without seeing or copying the picture or video.",
+      "wording": "Stop replying. Don't pay, don't send any more images or videos, and don't agree to meet. You can report what happened without seeing or copying the picture or video.",
       "sources": [
         "content/guides/deepfake-of-your-child.mdx",
         "content/guides/nudify-apps.mdx"
@@ -47759,7 +47755,7 @@
         "/guides/nudify-apps"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A21 J01-1 replacement opening (https://www.gov.uk/contact-police). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A21 J01-1 replacement opening (https://www.gov.uk/contact-police). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded 26 Dec 2026 after review: Final shared words (chosen-words-2026-12-26.md, changed 23:20) part 6 stop line, then Astra A21 J01-1's last sentence. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -47879,7 +47875,7 @@
     },
     {
       "id": "CLM-8370",
-      "wording": "If at any point you are not sure you can keep them from harm, call 999.",
+      "wording": "If you become unsure you can keep them from harm, call 999.",
       "sources": [
         "content/guides/ai-companions.mdx"
       ],
@@ -47887,7 +47883,7 @@
         "/guides/ai-companions"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet. Reworded 26 Dec 2026 after review: the same follow-up words as the /emergency distress card, which tests/free-tools/emergency-wording.test.ts requires on both. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -48254,16 +48250,18 @@
         "content/guides/cyberbullying.mdx",
         "content/playbooks/cyberbullying.mdx",
         "content/guides/deepfake-of-your-child.mdx",
-        "content/guides/nudify-apps.mdx"
+        "content/guides/nudify-apps.mdx",
+        "content/playbooks/gambling-loot-boxes.mdx"
       ],
       "surfaces": [
         "/guides/cyberbullying",
         "/library/playbooks/cyberbullying",
         "/guides/deepfake-of-your-child",
-        "/guides/nudify-apps"
+        "/guides/nudify-apps",
+        "/library/playbooks/gambling-loot-boxes"
       ],
       "kind": "boundary",
-      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A21 J01-1 and J01-2 replacements. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A21 J01-1 and J01-2 replacements. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded 26 Dec 2026 after review: Now also before part 10 on the gambling playbook and the deepfake opening, so \"them\" has a referent (Reviewer of 4adfce3b (26 Dec)). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
       "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
       "status": "pending-ben",
@@ -48673,7 +48671,7 @@
     },
     {
       "id": "CLM-366-926",
-      "wording": "If someone is threatening them, stop contact. Don't pay or send anything else. You can tell the police what happened without collecting the picture or video.",
+      "wording": "Is someone threatening them? Stop replying. Don't pay, don't send any more images or videos, and don't agree to meet. You can tell the police what happened without collecting the picture or video.",
       "sources": [
         "content/guides/ai-companions.mdx"
       ],
@@ -48681,7 +48679,7 @@
         "/guides/ai-companions"
       ],
       "kind": "boundary",
-      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A22 J02-2 replacement, \"image\" changed to \"picture or video\" (shared words part 5) (https://www.police.uk/advice/advice-and-information/online-safety/online-safety/sextortion/sextortion-reporting-it-to-us/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A22 J02-2 replacement, \"image\" changed to \"picture or video\" (shared words part 5) (https://www.police.uk/advice/advice-and-information/online-safety/online-safety/sextortion/sextortion-reporting-it-to-us/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded 26 Dec 2026 after review: Final shared words (chosen-words-2026-12-26.md, changed 23:20) part 6 stop line inside Astra A22 J02-2's threat lines; the lead-in is now a question so the stop line stays word for word. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
       "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
       "status": "pending-ben",
@@ -48881,7 +48879,7 @@
     },
     {
       "id": "CLM-366-939",
-      "wording": "**Change the compromised password and every other account that used it, even if you add a passkey.**",
+      "wording": "**Change the compromised password and the password on every other account that used it, even if you add a passkey.**",
       "sources": [
         "content/guides/hacked-account-or-lost-phone.mdx"
       ],
@@ -48889,7 +48887,7 @@
         "/guides/hacked-account-or-lost-phone"
       ],
       "kind": "boundary",
-      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A22 J02-8 replacement (https://www.ncsc.gov.uk/guidance/recovering-a-hacked-account). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A22 J02-8 replacement (https://www.ncsc.gov.uk/guidance/recovering-a-hacked-account). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded 26 Dec 2026 after review: Reviewer of 4adfce3b (26 Dec): \"on every other account\" (Astra A22 J02-8 meaning unchanged). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
       "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
       "status": "pending-ben",
@@ -49378,6 +49376,60 @@
       ],
       "kind": "boundary",
       "evidence": "Added 26 Dec 2026 (urgent guides, final shared words): Own: the earlier sentence reworded without \"safe\" (coordinator 26 Dec). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-969",
+      "wording": "Stop replying. Don't pay, don't send any more images or videos, and don't agree to meet.",
+      "sources": [
+        "content/guides/deepfake-of-your-child.mdx",
+        "content/guides/nudify-apps.mdx",
+        "content/guides/ai-companions.mdx"
+      ],
+      "surfaces": [
+        "/guides/deepfake-of-your-child",
+        "/guides/nudify-apps",
+        "/guides/ai-companions"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after review): Final shared words (chosen-words-2026-12-26.md, changed 23:20) part 6, the blackmail stop line (Ben signs again), word for word; deepfake opening and section 2, nudify opening, ai-companions. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-970",
+      "wording": "Keep other messages if you can do that without risk.",
+      "sources": [
+        "content/playbooks/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/cyberbullying"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after review): Final shared words (chosen-words-2026-12-26.md, changed 23:20) part 5, keeping other messages; replaces \"Do not delete the text messages.\" (Reviewer of 4adfce3b (26 Dec)). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-971",
+      "wording": "If someone who works at the school may be involved, don't tell the school first. Call the police on 101 now, or 999 if anyone is in immediate danger.",
+      "sources": [
+        "content/guides/deepfake-of-your-child.mdx",
+        "content/guides/nudify-apps.mdx"
+      ],
+      "surfaces": [
+        "/guides/deepfake-of-your-child",
+        "/guides/nudify-apps"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after review): Final shared words (chosen-words-2026-12-26.md, changed 23:20) part 4, where a sexual picture is involved and staff might be too. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
       "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
       "status": "pending-ben",

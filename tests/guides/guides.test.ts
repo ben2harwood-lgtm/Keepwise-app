@@ -34,11 +34,12 @@ describe("free guides", () => {
     vi.stubGlobal("React", React);
     for (const doc of [getGuide("cyberbullying")!, getPlaybookOrModule("cyberbullying")!]) {
       const html = renderToStaticMarkup(Mdx({ source: doc.body }).props.children);
-      const warning = "<strong>If a nude or sexual image of anyone under 18 is involved, do not save, screenshot, copy, download or forward it.</strong>";
+      // Shared words part 5 (final) and Astra A21 J01-4 and J01-5.
+      const warning = "<strong>Don&#x27;t open, save, screenshot, copy, download or forward a nude or sexual image or video of an under-18, and don&#x27;t ask a child to show or resend it.</strong>";
       expect(html).toContain(warning);
       const [before, after] = html.split(warning);
       expect(before).not.toMatch(/screenshot|keep the evidence/i);
-      expect(after).toMatch(/Note usernames and links instead\..*For text-only messages[^.]*no image visible, take screenshots/s);
+      expect(after).toMatch(/Note only the account name, time and any link you already have without opening the material\..*For ordinary bullying messages, you can screenshot text if the whole screen is free of nude or sexual pictures, videos, thumbnails and previews\./s);
     }
   });
 
