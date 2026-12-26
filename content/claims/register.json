@@ -45699,7 +45699,7 @@
     },
     {
       "id": "CLM-366-817",
-      "wording": "Call 999 now if they're a young child, may be in danger, might hurt themselves, could easily come to harm, or may be with someone they only know online.",
+      "wording": "Call **999** now if they're a young child, may be in danger, might hurt themselves, could easily come to harm, or may be with someone they only know online.",
       "sources": [
         "content/guides/smartwatches.mdx"
       ],
@@ -45715,7 +45715,7 @@
     },
     {
       "id": "CLM-366-828",
-      "wording": "If you're not sure whether they're in danger, call 999.",
+      "wording": "If you're not sure whether they're in danger, call **999**.",
       "sources": [
         "content/guides/smartwatches.mdx"
       ],
@@ -45731,7 +45731,7 @@
     },
     {
       "id": "CLM-366-830",
-      "wording": "For a young child, call 999 first. Then check small spaces nearby.",
+      "wording": "For a young child, call **999** first. Then check small spaces nearby.",
       "sources": [
         "content/guides/smartwatches.mdx"
       ],
@@ -45763,7 +45763,7 @@
     },
     {
       "id": "CLM-366-831",
-      "wording": "If they're still missing, call the police on 101 now. Don't wait until you've finished searching.",
+      "wording": "If they're still missing, call the police on **101** now. Don't wait until you've finished searching.",
       "sources": [
         "content/guides/smartwatches.mdx"
       ],
@@ -45779,7 +45779,7 @@
     },
     {
       "id": "CLM-366-832",
-      "wording": "If you become worried that they're in danger, call 999 straight away.",
+      "wording": "If you become worried that they're in danger, call **999** straight away.",
       "sources": [
         "content/guides/smartwatches.mdx"
       ],
@@ -45833,16 +45833,21 @@
         "content/guides/discord-family-center.mdx",
         "content/guides/first-android.mdx",
         "content/guides/first-iphone.mdx",
+        "content/guides/fortnite-settings.mdx",
+        "content/guides/game-consoles.mdx",
         "content/guides/instagram-teen-accounts.mdx",
         "content/guides/minecraft-settings.mdx",
         "content/guides/pinterest-and-bereal.mdx",
         "content/guides/reddit-for-teens.mdx",
         "content/guides/roblox-chat-and-spending.mdx",
+        "content/guides/smart-speakers.mdx",
         "content/guides/smartwatches.mdx",
         "content/guides/snapchat-family-center.mdx",
+        "content/guides/steam-families.mdx",
         "content/guides/tablets.mdx",
         "content/guides/tiktok-family-pairing.mdx",
         "content/guides/twitch-settings.mdx",
+        "content/guides/whatsapp-settings.mdx",
         "content/guides/windows-pc.mdx",
         "content/platforms/ai-chatbots.mdx",
         "content/platforms/broadband-router.mdx",
@@ -45859,16 +45864,21 @@
         "/guides/discord-family-center",
         "/guides/first-android",
         "/guides/first-iphone",
+        "/guides/fortnite-settings",
+        "/guides/game-consoles",
         "/guides/instagram-teen-accounts",
         "/guides/minecraft-settings",
         "/guides/pinterest-and-bereal",
         "/guides/reddit-for-teens",
         "/guides/roblox-chat-and-spending",
+        "/guides/smart-speakers",
         "/guides/smartwatches",
         "/guides/snapchat-family-center",
+        "/guides/steam-families",
         "/guides/tablets",
         "/guides/tiktok-family-pairing",
         "/guides/twitch-settings",
+        "/guides/whatsapp-settings",
         "/guides/windows-pc",
         "/library/platforms/ai-chatbots",
         "/library/platforms/broadband-router",
@@ -45953,7 +45963,7 @@
     },
     {
       "id": "CLM-366-843",
-      "wording": "Is someone threatening you or your child, or pushing for money, pictures or anything else? Call the police on **101** now. Stop replying. Don't pay, don't send any more images or videos, and don't agree to meet. You can report it without evidence. If you can do it without opening any pictures or videos, write down their usernames, what they said and any payment details. Then report the account in the app and block them. Don't put off blocking to collect evidence. Don't delete the chat, and never screenshot a nude or sexual image or video. If money has already gone, also contact your bank or payment provider as soon as you can do that without risk.",
+      "wording": "Is someone threatening you or your child, or pushing for money, pictures or anything else? If you suspect abuse, blackmail or sexual pressure, call the police on **101** now. Stop replying. Don't pay, don't send any more images or videos, and don't agree to meet. You can report it without evidence. If you can do it without opening any pictures or videos, write down their usernames, what they said and any payment details. Then report the account in the app and block them. Don't put off blocking to collect evidence. Don't delete the chat, and never screenshot a nude or sexual image or video. If money has already gone, also contact your bank or payment provider as soon as you can do that without risk.",
       "sources": [
         "content/platforms/ai-chatbots.mdx",
         "content/platforms/broadband-router.mdx",
@@ -45977,7 +45987,7 @@
         "/library/platforms/twitch"
       ],
       "kind": "boundary",
-      "evidence": "Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md) (final), part 6 (pointer question; stop line and evidence-and-blocking line, which Ben signs again; money line). Astra A20 J01-9 and A18 J01-8 (26 Dec 2026): police before removal services, stop complying. Met Police sextortion advice (https://www.met.police.uk/advice/advice-and-information/online-safety/online-safety/sextortion/sextortion-reporting-it-to-us/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "evidence": "Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md) (final), part 6 (pointer question; part 4 police line 'If you suspect abuse, blackmail or sexual pressure ...' so the same subject has the same words everywhere; stop line and evidence-and-blocking line, which Ben signs again; money line). Astra A20 J01-9 and A18 J01-8 (26 Dec 2026): police before removal services, stop complying. Met Police sextortion advice (https://www.met.police.uk/advice/advice-and-information/online-safety/online-safety/sextortion/sextortion-reporting-it-to-us/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
       "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
       "status": "pending-ben",
@@ -46273,7 +46283,7 @@
     },
     {
       "id": "CLM-366-854",
-      "wording": "If someone who works at the school may be involved, don't speak to that person about it. If a child is in immediate danger or someone is threatening violence, call 999. If you suspect abuse, there are other threats, a child may be unsafe, or there may be a nude or sexual picture of a child, call the police on 101 first. Otherwise tell the head teacher. If the head teacher may be involved, use the school's published complaints steps for that, or contact the council or education authority for your area.",
+      "wording": "If someone who works at the school may be involved, don't speak to that person about it. If a child is in immediate danger or someone is threatening violence, call **999**. If you suspect abuse, there are other threats, a child may be unsafe, or there may be a nude or sexual picture of a child, call the police on **101** first. Otherwise tell the head teacher. If the head teacher may be involved, use the school's published complaints steps for that, or contact the council or education authority for your area.",
       "sources": [
         "content/platforms/school-devices.mdx"
       ],
@@ -46409,53 +46419,7 @@
     },
     {
       "id": "CLM-366-862",
-      "wording": "If someone is pressuring your teen for sexual pictures, money or a meeting, call the police on **101** now.",
-      "sources": [
-        "content/guides/discord-family-center.mdx",
-        "content/guides/instagram-teen-accounts.mdx",
-        "content/guides/pinterest-and-bereal.mdx",
-        "content/guides/reddit-for-teens.mdx",
-        "content/guides/snapchat-family-center.mdx",
-        "content/guides/tiktok-family-pairing.mdx",
-        "content/guides/twitch-settings.mdx"
-      ],
-      "surfaces": [
-        "/guides/discord-family-center",
-        "/guides/instagram-teen-accounts",
-        "/guides/pinterest-and-bereal",
-        "/guides/reddit-for-teens",
-        "/guides/snapchat-family-center",
-        "/guides/tiktok-family-pairing",
-        "/guides/twitch-settings"
-      ],
-      "kind": "boundary",
-      "evidence": "Astra A18 J01-19 (26 Dec 2026), items 63 and 66 (Y1.63, Y1.66), after the signed 999 line. CEOP parent guidance (https://www.ceop.police.uk/Safety-Centre/Should-I-make-a-report-to-CEOP-YP/Should-I-make-a-report-to-CEOP-parent/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
-      "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
-      "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
-      "status": "pending-ben",
-      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
-    },
-    {
-      "id": "CLM-366-863",
-      "wording": "If someone is pressuring your child for sexual pictures, money or a meeting, call the police on **101** now.",
-      "sources": [
-        "content/guides/minecraft-settings.mdx",
-        "content/guides/roblox-chat-and-spending.mdx"
-      ],
-      "surfaces": [
-        "/guides/minecraft-settings",
-        "/guides/roblox-chat-and-spending"
-      ],
-      "kind": "boundary",
-      "evidence": "Astra A18 J01-19 (26 Dec 2026), item 63 (Y1.63) in the guides that say 'your child'. CEOP parent guidance (https://www.ceop.police.uk/Safety-Centre/Should-I-make-a-report-to-CEOP-YP/Should-I-make-a-report-to-CEOP-parent/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
-      "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
-      "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
-      "status": "pending-ben",
-      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
-    },
-    {
-      "id": "CLM-366-864",
-      "wording": "Stop replying. Don't pay, don't send any more images or videos, and don't agree to meet.",
+      "wording": "Is someone threatening you or your child, or pushing for money, pictures or anything else?",
       "sources": [
         "content/guides/discord-family-center.mdx",
         "content/guides/instagram-teen-accounts.mdx",
@@ -46466,6 +46430,7 @@
         "content/guides/snapchat-family-center.mdx",
         "content/guides/tiktok-family-pairing.mdx",
         "content/guides/twitch-settings.mdx",
+        "content/guides/whatsapp-settings.mdx",
         "content/platforms/ai-chatbots.mdx",
         "content/platforms/broadband-router.mdx",
         "content/platforms/game-consoles.mdx",
@@ -46486,6 +46451,59 @@
         "/guides/snapchat-family-center",
         "/guides/tiktok-family-pairing",
         "/guides/twitch-settings",
+        "/guides/whatsapp-settings",
+        "/library/platforms/ai-chatbots",
+        "/library/platforms/broadband-router",
+        "/library/platforms/game-consoles",
+        "/library/platforms/minecraft",
+        "/library/platforms/pinterest-bereal",
+        "/library/platforms/reddit",
+        "/library/platforms/school-devices",
+        "/library/platforms/steam",
+        "/library/platforms/twitch"
+      ],
+      "kind": "boundary",
+      "evidence": "Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md) (final), part 6 pointer question, followed by the part 4 police line (871) as in the shared block. Astra A18 J01-19 (26 Dec 2026), items 63 and 66 (Y1.63, Y1.66); also the whatsapp-settings pressure line (reviewer of 62ea074a). CEOP parent guidance (https://www.ceop.police.uk/Safety-Centre/Should-I-make-a-report-to-CEOP-YP/Should-I-make-a-report-to-CEOP-parent/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-864",
+      "wording": "Stop replying. Don't pay, don't send any more images or videos, and don't agree to meet.",
+      "sources": [
+        "content/guides/discord-family-center.mdx",
+        "content/guides/instagram-teen-accounts.mdx",
+        "content/guides/minecraft-settings.mdx",
+        "content/guides/pinterest-and-bereal.mdx",
+        "content/guides/reddit-for-teens.mdx",
+        "content/guides/roblox-chat-and-spending.mdx",
+        "content/guides/snapchat-family-center.mdx",
+        "content/guides/tiktok-family-pairing.mdx",
+        "content/guides/twitch-settings.mdx",
+        "content/guides/whatsapp-settings.mdx",
+        "content/platforms/ai-chatbots.mdx",
+        "content/platforms/broadband-router.mdx",
+        "content/platforms/game-consoles.mdx",
+        "content/platforms/minecraft.mdx",
+        "content/platforms/pinterest-bereal.mdx",
+        "content/platforms/reddit.mdx",
+        "content/platforms/school-devices.mdx",
+        "content/platforms/steam.mdx",
+        "content/platforms/twitch.mdx"
+      ],
+      "surfaces": [
+        "/guides/discord-family-center",
+        "/guides/instagram-teen-accounts",
+        "/guides/minecraft-settings",
+        "/guides/pinterest-and-bereal",
+        "/guides/reddit-for-teens",
+        "/guides/roblox-chat-and-spending",
+        "/guides/snapchat-family-center",
+        "/guides/tiktok-family-pairing",
+        "/guides/twitch-settings",
+        "/guides/whatsapp-settings",
         "/library/platforms/ai-chatbots",
         "/library/platforms/broadband-router",
         "/library/platforms/game-consoles",
@@ -46633,15 +46651,51 @@
       "id": "CLM-366-871",
       "wording": "If you suspect abuse, blackmail or sexual pressure, call the police on **101** now.",
       "sources": [
+        "content/guides/discord-family-center.mdx",
+        "content/guides/instagram-teen-accounts.mdx",
+        "content/guides/minecraft-settings.mdx",
+        "content/guides/pinterest-and-bereal.mdx",
+        "content/guides/reddit-for-teens.mdx",
+        "content/guides/roblox-chat-and-spending.mdx",
         "content/guides/smartwatches.mdx",
-        "content/platforms/school-devices.mdx"
+        "content/guides/snapchat-family-center.mdx",
+        "content/guides/tiktok-family-pairing.mdx",
+        "content/guides/twitch-settings.mdx",
+        "content/guides/whatsapp-settings.mdx",
+        "content/platforms/ai-chatbots.mdx",
+        "content/platforms/broadband-router.mdx",
+        "content/platforms/game-consoles.mdx",
+        "content/platforms/minecraft.mdx",
+        "content/platforms/pinterest-bereal.mdx",
+        "content/platforms/reddit.mdx",
+        "content/platforms/school-devices.mdx",
+        "content/platforms/steam.mdx",
+        "content/platforms/twitch.mdx"
       ],
       "surfaces": [
+        "/guides/discord-family-center",
+        "/guides/instagram-teen-accounts",
+        "/guides/minecraft-settings",
+        "/guides/pinterest-and-bereal",
+        "/guides/reddit-for-teens",
+        "/guides/roblox-chat-and-spending",
         "/guides/smartwatches",
-        "/library/platforms/school-devices"
+        "/guides/snapchat-family-center",
+        "/guides/tiktok-family-pairing",
+        "/guides/twitch-settings",
+        "/guides/whatsapp-settings",
+        "/library/platforms/ai-chatbots",
+        "/library/platforms/broadband-router",
+        "/library/platforms/game-consoles",
+        "/library/platforms/minecraft",
+        "/library/platforms/pinterest-bereal",
+        "/library/platforms/reddit",
+        "/library/platforms/school-devices",
+        "/library/platforms/steam",
+        "/library/platforms/twitch"
       ],
       "kind": "boundary",
-      "evidence": "Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md), part 4, police first. Astra A20 J01-2 (26 Dec 2026, H7.4): serious contact gets 101 even if the child knows the person. PSNI online grooming (https://www.psni.police.uk/safety-and-support/online-safety/online-grooming). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "evidence": "Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md), part 4, police first. Astra A20 J01-2 (26 Dec 2026, H7.4): serious contact gets 101 even if the child knows the person. Same line in the item 63/66 pointers (Astra A18 J01-19) and school devices. PSNI online grooming (https://www.psni.police.uk/safety-and-support/online-safety/online-grooming). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
       "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
       "status": "pending-ben",
@@ -46697,7 +46751,7 @@
     },
     {
       "id": "CLM-366-875",
-      "wording": "In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
+      "wording": "In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of **101**.",
       "sources": [
         "content/guides/smartwatches.mdx",
         "content/platforms/ai-chatbots.mdx",
@@ -46743,6 +46797,7 @@
         "content/guides/snapchat-family-center.mdx",
         "content/guides/tiktok-family-pairing.mdx",
         "content/guides/twitch-settings.mdx",
+        "content/guides/whatsapp-settings.mdx",
         "content/platforms/ai-chatbots.mdx",
         "content/platforms/broadband-router.mdx",
         "content/platforms/game-consoles.mdx",
@@ -46764,6 +46819,7 @@
         "/guides/snapchat-family-center",
         "/guides/tiktok-family-pairing",
         "/guides/twitch-settings",
+        "/guides/whatsapp-settings",
         "/library/platforms/ai-chatbots",
         "/library/platforms/broadband-router",
         "/library/platforms/game-consoles",
@@ -46776,6 +46832,54 @@
       ],
       "kind": "boundary",
       "evidence": "Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md) (final), part 7, grooming line. Placed after the first line that names the person, so 'them' has something to refer to. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-877",
+      "wording": "If your child has been sent something worrying, go to the [emergency signpost](/emergency).",
+      "sources": [
+        "content/guides/whatsapp-settings.mdx"
+      ],
+      "surfaces": [
+        "/guides/whatsapp-settings"
+      ],
+      "kind": "boundary",
+      "evidence": "Shortened old whatsapp-settings pointer, after the 999, police and stop lines (reviewer of 62ea074a; Astra A18 J01-19). Own words, from the old line. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-878",
+      "wording": "If someone who works at the school may be involved, don't tell the school first. Call the police on **101** now, or **999** if anyone is in immediate danger.",
+      "sources": [
+        "content/platforms/school-devices.mdx"
+      ],
+      "surfaces": [
+        "/library/platforms/school-devices"
+      ],
+      "kind": "boundary",
+      "evidence": "Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md) (final, 23:20), part 4, a sexual picture where school staff may be involved. Astra A18 J01-23, A20 J01-10. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-879",
+      "wording": "If your child is frightened of someone at home or school, find another trusted adult together. Don't tell the person they fear.",
+      "sources": [
+        "content/platforms/school-devices.mdx"
+      ],
+      "surfaces": [
+        "/library/platforms/school-devices"
+      ],
+      "kind": "boundary",
+      "evidence": "Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md) (final, 23:20), part 4, a child who fears the adult they'd have to tell. Astra A20 J01-10. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
       "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
       "status": "pending-ben",
