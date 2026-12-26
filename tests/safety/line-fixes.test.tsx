@@ -73,11 +73,16 @@ describe("corrections to safety lines on the site", () => {
     expect(words.includes(QUICK_EXIT_LINE.text)).toBe(!held);
     expect(words.includes("opens a weather page at once")).toBe(held);
 
-    const replace = vi.fn();
+    const replace = vi.fn(), setTimeout = vi.fn();
     const documentElement = { dataset: { app }, style: { display: "" } };
     vi.stubGlobal("document", { documentElement });
-    vi.stubGlobal("window", { location: { replace } });
-    (QuickExit() as React.ReactElement<{ onClick(): void }>).props.onClick();
+    vi.stubGlobal("window", { location: { replace }, setTimeout });
+    const { LeavePage } = await import("../../components/free-tools/LeavePage");
+    const { leaveNow } = await import("../../components/free-tools/leave");
+    const exit = QuickExit() as React.ReactElement<{ onClick(): void }>;
+    // Once on, it is the same link as on /emergency, which calls leaveNow. tests/free-tools/leave-page.mjs tries it in a browser.
+    expect(exit.type).toBe(held ? "button" : LeavePage);
+    if (held) exit.props.onClick(); else leaveNow();
     vi.unstubAllGlobals();
     expect(replace.mock.calls).toEqual([[to]]);
     expect(documentElement.style.display).toBe(display);

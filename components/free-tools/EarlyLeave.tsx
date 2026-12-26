@@ -1,20 +1,21 @@
 import React from "react";
-import { LEAVE_TO } from "./leave";
+import { LEAVE_TO, STALLED_AFTER, STALLED_LINK } from "./leave";
 
 /**
- * Put this before the first link on a page that has LeavePage. It runs as the page arrives, before the page's own
- * scripts are ready, so a quick tap on a slow connection doesn't leave a step that Back would return to.
+ * For a page that has LeavePage. It goes in the head, before the skip link, so it is ready before anything on the page can
+ * be pressed: a quick tap or key press on a slow connection must not leave a step that Back would return to.
  * LeavePage removes it when it takes over. It does the same as LeavePage and leaveNow, including that jump links keep Ctrl, Cmd and Shift clicks.
  */
-const script = `window.kwEarlyLeave=function(e){
+const script = (path: string) => `if(location.pathname.replace(/\\/$/,"")===${JSON.stringify(path)}){window.kwEarlyLeave=function(e){
 if(e.button||!e.target.closest)return;
 var a=e.target.closest('a[href^="#"],a[data-leave]');
 if(!a||!a.hasAttribute("data-leave")&&(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey))return;
 e.preventDefault();
 if(!a.hasAttribute("data-leave"))return location.replace(a.getAttribute("href"));
-var r=document.documentElement,app=r.dataset.app==="1";
+var r=document.documentElement,to=r.dataset.app==="1"?"/":${JSON.stringify(LEAVE_TO)};
 r.style.display="none";
-location.replace(app?"/":${JSON.stringify(LEAVE_TO)});
-};document.addEventListener("click",window.kwEarlyLeave);`;
+setTimeout(function(){var l=document.createElement("a");l.href=to;l.rel="noreferrer";l.textContent=document.title=${JSON.stringify(STALLED_LINK)};document.body.replaceChildren(l);r.style.display="";l.focus()},${STALLED_AFTER});
+location.replace(to);
+};document.addEventListener("click",window.kwEarlyLeave)}`;
 
-export const EarlyLeave = () => <script dangerouslySetInnerHTML={{ __html: script }} />;
+export const EarlyLeave = ({ path }: { path: string }) => <script dangerouslySetInnerHTML={{ __html: script(path) }} />;

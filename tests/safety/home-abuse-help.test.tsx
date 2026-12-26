@@ -76,11 +76,12 @@ describe("help for abuse at home", () => {
   });
 
   it("covers a quick tap on a slow connection, before its first link", async () => {
-    const script = (page: { innerHTML: string }) => page.innerHTML.indexOf("window.kwEarlyLeave=");
-    const on = await load(false);
-    expect(script(on)).toBeGreaterThan(-1);
-    expect(script(on)).toBeLessThan(on.innerHTML.indexOf('href="#more-help"'));
-    expect(script(await load(true))).toBe(-1);
+    // The skip link in app/layout.tsx is the first link on every page, so the script goes in the head, above it.
+    const layout = readFileSync("app/layout.tsx", "utf8");
+    const script = layout.indexOf('{!homeAbuseHelpHeld() && <EarlyLeave path="/emergency" />}');
+    expect(script).toBeGreaterThan(layout.indexOf("<head>"));
+    expect(script).toBeLessThan(layout.indexOf("</head>"));
+    expect(layout.indexOf("<SkipLink />")).toBeGreaterThan(layout.indexOf("</head>"));
   });
 
   it("keeps the way out in view while the card is on screen", () => {

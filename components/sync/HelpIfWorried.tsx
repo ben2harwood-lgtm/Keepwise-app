@@ -1,12 +1,18 @@
 "use client";
 import React from "react";
 import { QUICK_EXIT_LINE } from "../../lib/safety/line-fixes";
-import { LEAVE_TO, leaveNow } from "../free-tools/leave";
+import { LEAVE_TO } from "../free-tools/leave";
+import { LeavePage } from "../free-tools/LeavePage";
 import styles from "./sharing.module.css";
 
-/** One small button, always first on the page, reachable by keyboard. Until its new line is signed it opens the weather page the old line names, in the apps too. */
+/**
+ * One small control, always first on the page, reachable by keyboard. It is the same link as on /emergency, so it works before
+ * the scripts load. Until its new line is signed it stays the old button, which opens the weather page the old line names, in the apps too.
+ */
 export function QuickExit() {
-  return <button type="button" className={`button button-secondary ${styles.button} ${styles.quickExit}`} onClick={() => (QUICK_EXIT_LINE.held ? window.location.replace(LEAVE_TO) : leaveNow())}>Quick exit</button>;
+  const className = `button button-secondary ${styles.button} ${styles.quickExit}`;
+  if (!QUICK_EXIT_LINE.held) return <LeavePage className={className}>Quick exit</LeavePage>;
+  return <button type="button" className={className} onClick={() => window.location.replace(LEAVE_TO)}>Quick exit</button>;
 }
 
 /**

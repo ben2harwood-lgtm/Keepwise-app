@@ -7,7 +7,6 @@ import { BULLYING_HELP, PICTURE_HELP, pictureHelpHeld } from "../../lib/safety/p
 import { HOME_ABUSE_HELP, homeAbuseHelpHeld } from "../../lib/safety/home-abuse-help";
 import { EMERGENCY_ORDER } from "../../lib/safety/emergency-order";
 import { MISSING_CHILD_HELP, missingChildHelpHeld } from "../../lib/safety/missing-child-help";
-import { EarlyLeave } from "../../components/free-tools/EarlyLeave";
 import { LeavePage } from "../../components/free-tools/LeavePage";
 import { WhatNext } from "../../components/free-tools/WhatNext";
 import styles from "./print.module.css";
@@ -112,21 +111,18 @@ const SITUATIONS = [
 function Situations() {
   const blackmailLink = !EMERGENCY_ORDER.linksFirst.held && !EMERGENCY_ORDER.blackmailLink.held;
   return (
-    <>
-      {!homeAbuseHelpHeld() && <EarlyLeave />}
-      <nav className={EMERGENCY_ORDER.linksFirst.held ? `container narrow ${styles.jump}` : `container narrow ${styles.jump} ${styles.jumpFirst}`} aria-labelledby="situations-title">
-        <h2 id="situations-title" className={styles.jumpTitle}>{blackmailLink ? EMERGENCY_ORDER.blackmailLink.title : "Something else? Find your situation"}</h2>
-        <ul>
-          {!missingChildHelpHeld() && <li><a href="#missing">{MISSING_CHILD_HELP.TITLE}</a></li>}
-          {blackmailLink && <li><a href="#child-threatened">{EMERGENCY_ORDER.blackmailLink.label}</a></li>}
-          {!pictureHelpHeld() && <li><a href="#bullying">{BULLYING_HELP.TITLE}</a></li>}
-          {SITUATIONS.map((s) => (
-            <li key={s.id}><a href={`#${s.id}`}>{s.id === "image-shared" && !pictureHelpHeld() ? PICTURE_HELP.TITLE : s.label}</a></li>
-          ))}
-          {!homeAbuseHelpHeld() && <li><a href="#more-help">{HOME_ABUSE_HELP.TITLE}</a></li>}
-        </ul>
-      </nav>
-    </>
+    <nav className={EMERGENCY_ORDER.linksFirst.held ? `container narrow ${styles.jump}` : `container narrow ${styles.jump} ${styles.jumpFirst}`} aria-labelledby="situations-title">
+      <h2 id="situations-title" className={styles.jumpTitle}>{blackmailLink ? EMERGENCY_ORDER.blackmailLink.title : "Something else? Find your situation"}</h2>
+      <ul>
+        {!missingChildHelpHeld() && <li><a href="#missing">{MISSING_CHILD_HELP.TITLE}</a></li>}
+        {blackmailLink && <li><a href="#child-threatened">{EMERGENCY_ORDER.blackmailLink.label}</a></li>}
+        {!pictureHelpHeld() && <li><a href="#bullying">{BULLYING_HELP.TITLE}</a></li>}
+        {SITUATIONS.map((s) => (
+          <li key={s.id}><a href={`#${s.id}`}>{s.id === "image-shared" && !pictureHelpHeld() ? PICTURE_HELP.TITLE : s.label}</a></li>
+        ))}
+        {!homeAbuseHelpHeld() && <li><a href="#more-help">{HOME_ABUSE_HELP.TITLE}</a></li>}
+      </ul>
+    </nav>
   );
 }
 

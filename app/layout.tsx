@@ -10,6 +10,8 @@ import { SHARE_METADATA } from "@/lib/search";
 import { Analytics } from "@/components/Analytics";
 import { PreviewBanner } from "@/components/PreviewBanner";
 import { SkipLink } from "@/components/SkipLink";
+import { EarlyLeave } from "@/components/free-tools/EarlyLeave";
+import { homeAbuseHelpHeld } from "@/lib/safety/home-abuse-help";
 import { OfflineReading } from "@/components/OfflineReading";
 import FileSupport from "@/components/FileSupport";
 import { appOfflineEnabled } from "@/lib/pwa/app-offline";
@@ -47,6 +49,8 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html:
           `if(navigator.userAgent.includes(${JSON.stringify(STORE_APP_MARKER)})){const root=document.documentElement;root.classList.add("kw-store-app");if(root.setAttribute)root.setAttribute("data-app","1")}`
         }} />
+        {/* First, so it is ready before the skip link can be pressed. See components/free-tools/EarlyLeave.tsx. */}
+        {!homeAbuseHelpHeld() && <EarlyLeave path="/emergency" />}
       </head>
       <body>
         <SkipLink />
