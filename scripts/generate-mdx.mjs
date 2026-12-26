@@ -108,7 +108,23 @@ async function scamTextBodies({ check = false } = {}) {
 /** Published legacy library MDX (contentTrace) and the public guides: the only content/ MDX the app serves. */
 function servedContent() {
   const published = new Set(contentTrace(root).published.map((file) => file.replace(/^\.\//, "")));
-  return (rel) => published.has(rel) || /^content\/guides\/[^/]+\.mdx$/.test(rel);
+  return (rel, data) => servedDoc(rel, data, published);
+}
+
+/**
+ * Whether one content/ file (path from the repository root, "/" separators) is served, given its frontmatter and the
+ * published legacy files. A public guide is served only when it is published or has no status (the same rule the
+ * legacy library uses): a draft guide never reaches the guide pages or the sitemap. Public delivery reads the
+ * frontmatter `type`, so a file whose type does not match its folder stops the build: a member file labelled
+ * `guide` would otherwise be published whole, and a guide labelled anything else would land in the member library.
+ */
+export function servedDoc(rel, data, published) {
+  const inGuides = /^content\/guides\/[^/]+\.mdx$/.test(rel);
+  const served = inGuides ? data.status === undefined || data.status === "published" : published.has(rel);
+  if (served && inGuides !== (data.type === "guide")) {
+    throw new Error(`${rel}: type "${data.type}" does not match its folder. Only content/guides/ holds guides, and every file there is type: guide.`);
+  }
+  return served;
 }
 
 /**
@@ -134,7 +150,7 @@ export async function collectMdx({ check = false } = {}) {
       }
       if (!raw.endsWith(content)) throw new Error(`${rel}: gray-matter body is not the end of the file`);
       frontmatter[sha256(raw)] = [data, content.length];
-      if (dir === "content" && served(rel.split(path.sep).join("/"))) {
+      if (dir === "content" && served(rel.split(path.sep).join("/"), data)) {
         docs.push({ file: rel.split(path.sep).join("/"), data, body: content });
         bodies.add(content);
       }
