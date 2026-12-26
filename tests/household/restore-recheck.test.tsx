@@ -73,6 +73,8 @@ describe("J06-3: what the page shows after a restore", () => {
     expect(apply).toContain("saved = readBackup(schema)");
     expect(apply).toContain("setBackup(saved)");
     expect(apply).not.toContain("setBackup(incoming)");
+    // A double-clicked Replace: the second press finds the selection moved on and says nothing (review, 26 Dec).
+    expect(apply).toContain("selection.current += 1");
   });
   it("says kept answers were kept once restore-kept is open (Astra's words); closed, the earlier line", async () => {
     const { restoredMessage } = await import("../../components/MemberHousehold");

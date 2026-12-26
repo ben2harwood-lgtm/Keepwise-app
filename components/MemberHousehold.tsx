@@ -167,6 +167,8 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
     setBackup(saved);
     setPendingBackup(null);
     confirmed.current = null;
+    // A second press still waiting on its sharing check (a double click) must not report on this finished restore.
+    selection.current += 1;
     setReady(true);
     setMessage(restoredMessage(keptAnswers));
   }
