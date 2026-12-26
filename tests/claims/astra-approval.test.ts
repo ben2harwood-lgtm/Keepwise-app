@@ -430,9 +430,19 @@ describe("ways round the check that Astra found on 26 December", () => {
     "## ANSWERS\n### 1. Fine?\nYes.\n\n## BLOCKERS\nD1.1 names the wrong menu.\n",
     "## ANSWERS\n### 1. Fine?\nNo. D1.1 names the wrong menu.\n",
     "## LATER\nShorter lines.\n\n## One more fault\nD1.1 names the wrong menu.\n",
+    "## NEW FINDINGS\nJ01-1 the menu.\nSources: https://example.com\n\nJ01-2 blocker, D1.1: wrong menu.\n",
+    "## ANSWERS\n1. Yes.\nSources:\nhttps://example.com\n2. No. D1.1 is wrong.\n",
+    "## ANSWERS\n1. Yes.\nLater: shorter lines.\n2. No. D1.1 is wrong.\n",
+    "VERDICT: FIX FIRST\nVERSION CHECKED: abc\nD1.1 is wrong.\n",
+    "## FINDINGS\nD1.0-D1.2 clash.\n",
   ])("reads a fault wherever the answer puts it: %j", (text) => {
     record("one", { answer: `${text}\nLINE RECORD\nPASSED: D1.1-D1.4` });
     expect(check()).toContain("Astra did not pass D1.1");
+  });
+
+  it("still leaves out an idea for later", () => {
+    record("one", { answer: "## FINDINGS\nNone.\n\nLATER\nD1.1 could be shorter.\n\nLINE RECORD\nPASSED: D1.1-D1.4" });
+    expect(check()).toBe("");
   });
 
   it("stops at a page heading it can't read, or a line numbered for another page", () => {

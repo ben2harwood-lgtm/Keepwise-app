@@ -150,10 +150,14 @@ function run(text) {
   return to ? Array.from({ length: to - from + 1 }, (_, i) => `${prefix}${+from + i}`) : [`${prefix}${from}${letter}`];
 }
 
+const byNumber = new Intl.Collator("en", { numeric: true }).compare;
+
 /** The other parts of an answer, which end a list. */
 const NEXT_PART = /^(JOB|VERSION|MODEL|VERDICT|FINDINGS|ANSWERS|LINE RECORD|MISSING|LATER|SOURCES|DISAGREEMENTS|END OF)\b[^:\d]{0,40}(?:\([^()]*\)\s*)?(?::|$)/i;
 /** Parts that can name a line without finding fault with it, such as an idea for later. Any other part, named or not, finds fault. */
-const NO_FAULT = /^(?:JOB|VERSION|MODEL|LINE RECORD|LATER|SOURCES|END OF)$/i;
+const NO_FAULT = /^(?:LINE RECORD|LATER|END OF)$/i;
+/** Labels that cover their own line and start no part, because a finding or an answer can hold one. */
+const OWN_LINE = /^(?:JOB|VERSION|MODEL|SOURCES)\b|^LATER\b[^:]*:\s*\S/i;
 /** What ends FINDINGS, MISSING or DISAGREEMENTS. A finding has lines of its own, such as "Sources:" or "Later versions:", which don't. */
 const AFTER_FAULTS = /^(?:FINDINGS|ANSWERS|LINE RECORD|MISSING|LATER|DISAGREEMENTS|END OF)\b/;
 /**
@@ -183,13 +187,15 @@ function verdicts(answer) {
       lists[label] = rest ?? "";
     } else if (NEXT_PART.test(line)) {
       label = null;
-      if (!/^(?:FINDINGS|MISSING|DISAGREEMENTS)$/i.test(part) || AFTER_FAULTS.test(line)) [part, depth] = [NEXT_PART.exec(line)[1], level ?? Infinity];
+      // LATER switches reading off, so only a heading, or the word alone in capitals, starts it.
+      const starts = !/^(?:JOB|VERSION|MODEL|SOURCES)\b/i.test(line) && (!/^LATER\b/i.test(line) || level || /^LATER:?$/.test(line));
+      if (starts && (!/^(?:FINDINGS|MISSING|DISAGREEMENTS)$/i.test(part) || AFTER_FAULTS.test(line))) [part, depth] = [NEXT_PART.exec(line)[1], level ?? Infinity];
     } else if (level && level <= depth) [part, depth] = ["", level];
     if (start || NEXT_PART.test(line)) { /* Read above. */ }
     else if (label && !line) ended = Boolean(lists[label]);
     else if (label && !ended && !/^\s*#/.test(raw)) lists[label] += ` ${line.replace(/^\d+[.)]\s+/, "")}`;
     else if ((label || /^(?:PASSED|FAILED|NOT CHECKED)\b/.test(line)) && anyRun().test(line)) found.unclear.push(line);
-    if (!label && !NO_FAULT.test(part)) {
+    if (!label && !NO_FAULT.test(part) && !(OWN_LINE.test(line) && NEXT_PART.test(line))) {
       for (const one of line.replace(/\bJ\d+[-\u2010-\u2015]\d+\b/g, " ").match(anyRun()) ?? []) for (const item of named(one)) found.remarked.push([/^MISSING$/i.test(part) ? "not checked" : /^ANSWERS$/i.test(part) ? "answers" : "findings", item]);
     }
   }
@@ -265,8 +271,10 @@ function read(root, path) {
   const order = [...sent.matchAll(new RegExp(`^\\[(${ID})\\] `, "gm"))].map(([, item]) => item);
   answer.remarked = answer.remarked.flatMap(([verdict, one]) => {
     if (!Array.isArray(one)) return [[verdict, one]];
+    // By place in the text and by number, because either end may be a number that wasn't sent.
     const at = one.map((item) => order.indexOf(item)).filter((i) => i >= 0);
-    return order.slice(Math.min(...at), Math.max(...at) + 1).map((item) => [verdict, item]);
+    const [low, high] = [...one].sort(byNumber);
+    return order.filter((item, i) => (at.length && i >= Math.min(...at) && i <= Math.max(...at)) || (byNumber(low, item) <= 0 && byNumber(item, high) <= 0)).map((item) => [verdict, item]);
   });
   need(!order.some((item) => /^J\d/.test(item)), "was sent with lines numbered J, which is kept for finding numbers");
   for (const [item, why] of Object.entries(reconciled)) need(order.includes(item) && String(why).trim().length >= 10, `reconciles ${item}, which must be a line sent, with a reason`);
@@ -307,7 +315,7 @@ function uncovered(root, all) {
     const using = done.filter((record) => (kind === "log" ? record.delivered?.log : record[kind])?.file === file);
     if (!using.length) return [`${file} is not named by any record`];
     if (kind !== "answer") return [];
-    return jobsIn(readFileSync(join(root, file), "utf8")).filter(({ job, text }) => (verdicts(text) || (job && /^#+ FINDINGS/im.test(text))) && !using.some((record) => record.job === job))
+    return jobsIn(readFileSync(join(root, file), "utf8")).filter(({ job, text }) => (verdicts(text) || (job && /^[#*\s]*FINDINGS\b/m.test(text))) && !using.some((record) => record.job === job))
       .map(({ job }) => `${file} has verdicts ${job === undefined ? "outside its jobs" : `in Job ${job}`} that no record covers`);
   });
 }
