@@ -7,7 +7,7 @@ import { OFFLINE_KEPT_WINDOW_MS } from "./offline-window";
 type Checked = NonNullable<Awaited<ReturnType<typeof browserSession>>>;
 // member and offline (A4) are optional: without them nothing is kept for offline opening.
 // kept: whether the server remembers a saved plan in this browser (unknown offline, so absent there).
-type Account = Omit<Checked, "member" | "offline" | "kept"> & Partial<Pick<Checked, "member" | "offline" | "kept">>;
+type Account = Omit<Checked, "member" | "offline" | "kept" | "ends"> & Partial<Pick<Checked, "member" | "offline" | "kept" | "ends">>;
 export type CheckSession = () => Promise<Account | null>;
 export const OWNER_KEY = "keepwise:member-owner:v1";
 /**
@@ -20,6 +20,25 @@ const CLEARING = "clearing";
 export const PENDING_KEY = "keepwise:sign-out-pending:v1";
 /** Longer than the server can take to answer. */
 export const PENDING_MS = 30_000;
+/**
+ * The adult who signed out or confirmed deleting their account in this tab, kept in sessionStorage so another tab that
+ * is still signed in can't remove it. Their plans go once the server sends this tab to a page saying they have gone.
+ */
+export const LEAVING_KEY = "keepwise:leaving:v1";
+/** Longer than a slow phone needs. After this the page offers "Try again" instead of staying unusable. */
+export const CHECK_MS = 15_000;
+
+/** No answer in time counts as no connection. The server may still answer later, so a late answer is dropped. */
+export function inTime(check: CheckSession): CheckSession {
+  return async () => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    try {
+      return await Promise.race([check(), new Promise<never>((_, reject) => {
+        timer = setTimeout(() => reject(new TypeError("The account check did not answer")), CHECK_MS);
+      })]);
+    } finally { clearTimeout(timer); }
+  };
+}
 const owner = () => window.localStorage.getItem(OWNER_KEY);
 const inApp = () => typeof navigator !== "undefined" && isStoreApp(navigator.userAgent);
 type OfflinePass = { owner: string; expires: number; issued: number; seen: number };
@@ -108,6 +127,21 @@ export function lockBrowser() {
   active = null;
   verify = undefined;
 }
+/** Unlike signing out, deleting can be refused, so on its own this locks and clears nothing. */
+export function beginLeaving() {
+  try {
+    const adult = owner();
+    if (adult) window.sessionStorage.setItem(LEAVING_KEY, adult);
+  } catch { /* Signing out or deleting at the server must still work. */ }
+}
+const leaving = () => { try { return window.sessionStorage.getItem(LEAVING_KEY); } catch { return null; } };
+function stopLeaving() {
+  try { window.sessionStorage.removeItem(LEAVING_KEY); } catch { /* Nothing is kept without storage. */ }
+}
+/** Whether a sign-out pressed now clears this browser: choices saved before any sign-in belong to nobody and stay. */
+export function signOutClears(): boolean {
+  try { return owner() !== null; } catch { return false; }
+}
 /** Invalidate other tabs at sign-out, even if the redirect never finishes loading. */
 export function beginSignOut() {
   lockBrowser();
@@ -141,15 +175,20 @@ export function checkMember() {
   return account;
 }
 /**
- * A plan opened offline has just passed a check with the server. The open page takes the new end time and download key,
- * and the offline record is renewed or removed, as if it had been opened online. The same object stays bound, so work
- * already waiting on this account carries on. False when the page is locked or the browser has changed adult.
+ * The open page has just passed another check with the server. It takes the new end time and download key, and the
+ * offline record is renewed or removed, as if it had been opened now. The same object stays bound, so work already
+ * waiting on this account carries on. False when the page is locked, the browser has changed adult or their
+ * membership has opened or closed: the page they have no longer fits.
  */
-export function confirmOpened(now: Account, asked: number): boolean {
-  if (locked || !active || now.member !== true || active.owner !== now.owner || owner() !== now.owner) return false;
+export function extendOpened(now: Account, asked: number): boolean {
+  if (locked || !active || active.owner !== now.owner || active.member !== now.member || owner() !== now.owner) return false;
   Object.assign(active, now);
   rememberOffline(window.localStorage.getItem(PENDING_KEY) === null ? now : null, asked);
   return true;
+}
+/** The same for a plan opened offline, which needs library access to stay open. */
+export function confirmOpened(now: Account, asked: number): boolean {
+  return now.member === true && extendOpened(now, asked);
 }
 export async function verifyAccount() {
   const account = currentAccount();
@@ -211,7 +250,12 @@ async function clearSavedChoices() {
 }
 
 export type Choice = "attach" | "discard";
-export async function openBrowser(check: CheckSession, choose: () => Promise<Choice>, signedOut = false) {
+/**
+ * An address alone never clears anything: an old "signed out" or "deleted" page can be reopened long after another
+ * sign-in. Signing out leaves its own marks (CLEARING or PENDING_KEY). left is the server's word that the adult has
+ * signed out or their account has gone, and it counts only for the adult who pressed that in this tab.
+ */
+export async function openBrowser(check: CheckSession, choose: () => Promise<Choice>, left = false) {
   lockBrowser();
   const started = generation;
   const previous = owner();
@@ -229,8 +273,9 @@ export async function openBrowser(check: CheckSession, choose: () => Promise<Cho
   if (generation !== started || owner() !== previous) throw new Error("Account changed");
   // A server that says signed out, expired or no membership ends offline opening at once, whatever happens next.
   if (checked && account?.member !== true) rememberOffline(null);
+  const gone = left && previous !== null && leaving() === previous;
   // An expired session is not a request to erase a returning adult's work.
-  if (!next && previous && previous !== CLEARING && !signedOut &&
+  if (!next && previous && previous !== CLEARING && !gone &&
       window.localStorage.getItem(PENDING_KEY) === null) return "expired" as const;
 
   let discard = previous !== null;
@@ -250,6 +295,8 @@ export async function openBrowser(check: CheckSession, choose: () => Promise<Cho
       if (next) window.localStorage.setItem(OWNER_KEY, next);
       else window.localStorage.removeItem(OWNER_KEY);
     }
+    // Still signed in, or already cleared: it was refused, or it is done.
+    stopLeaving();
     // Still signed in: the sign-out may be on its way, or it failed and must not clear anything later.
     const pressed = window.localStorage.getItem(PENDING_KEY);
     if (pressed !== null && (previous !== next || !next || !(Date.now() - Number(pressed) < PENDING_MS))) signOutFailed();

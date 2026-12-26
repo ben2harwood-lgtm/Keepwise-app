@@ -2,7 +2,7 @@
 
 import React from "react";
 import { longDay } from "../logic/days";
-import { bankDate, checkInDate, complaintDate, lastBankDate, nextAction, ombudsmanDate, stepDone, STEPS } from "../logic/path";
+import { bankDate, canComplain, checkInDate, complaintDate, lastBankDate, nextAction, ombudsmanDate, stepDone, STEPS } from "../logic/path";
 import { changed, CONTACTS, emptyRecord, KEEP, OUTCOMES, parseRecord, PAYMENTS, SECURE, type PathRecord } from "../logic/record";
 import { CHECK_INS, NATIONS, PEOPLE, toggled } from "../logic/shared";
 import {
@@ -73,7 +73,6 @@ function Chase(part: MoneyPart) {
   const { contacts, payment, outcome } = record;
   const claim = contacts.bank;
   const due = bankDate(record);
-  const refused = outcome === "part" || outcome === "refused";
   const complaintDue = complaintDate(record);
   return <>
     <P>{APPROVED.refund}</P>
@@ -98,9 +97,9 @@ function Chase(part: MoneyPart) {
       <Choice legend="What did the bank say?" options={["none", ...OUTCOMES] as const} words={OUTCOME_WORDS} value={outcome ?? "none"}
         onChange={(next) => change({ outcome: next === "none" ? null : next })} />
     </>}
-    {refused && <>
-      <h4>If you disagree with the bank</h4>
-      <P>{NEW.complaint}</P>
+    {canComplain(record, today) && <>
+      <h4>{outcome ? "If you disagree with the bank" : "If the bank doesn’t answer"}</h4>
+      <P>{outcome ? NEW.disagree : NEW.delay} {NEW.complaint}</P>
       <ContactForm id="complaint" words={CONTACT_WORDS.complaint} part={part} />
       {contacts.complaint && <>
         <Due label="The bank should reply by" on={complaintDue} context="Answer to your complaint" />
@@ -142,7 +141,7 @@ function After({ record, change, today }: MoneyPart) {
 function rows(record: PathRecord, today: string): Row[] {
   const { contacts, payment, outcome, who } = record;
   const bank = bankDate(record);
-  const challenging = (outcome === "part" || outcome === "refused") && !record.settled;
+  const challenging = outcome !== "refunded" && contacts.complaint !== undefined && !record.settled;
   return [
     ["Who it happened to", who && PEOPLE_WORDS[who]],
     ["How the money was paid", payment && PAYMENT_WORDS[payment]],

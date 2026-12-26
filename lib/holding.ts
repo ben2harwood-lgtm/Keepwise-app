@@ -1,4 +1,4 @@
-import { isFreeSiteOnly, isSalesPath } from "./account-release.mjs";
+import { isFreeSiteOnly, isSalesPath, SUBSCRIPTION_BILLING_READY } from "./account-release.mjs";
 import { OCR_ASSETS } from "./launch";
 import { isPreviewSite } from "./preview";
 
@@ -15,10 +15,17 @@ export function holdingOn(host: string | null | undefined, value: string | undef
 }
 /** Opened for everyone, whatever address is asked for. */
 export function siteOpened(value: string | undefined = process.env.KEEPWISE_HOLDING): boolean {
-  return isPreviewSite() || value?.trim().toLowerCase() === "off";
+  return isPreviewSite() || (value?.trim().toLowerCase() === "off" && !salesTooEarly());
+}
+/**
+ * The sales release (r1) can't open keepwise.uk while live buying is still shut in code: every page would offer a
+ * membership nobody can buy. The quiet opening stays up instead. Open the free site with r0 or r0m.
+ */
+function salesTooEarly(): boolean {
+  return process.env.KEEPWISE_RELEASE?.trim().toLowerCase() === "r1" && !SUBSCRIPTION_BILLING_READY && configuredHost() === LIVE_HOST;
 }
 /** A request that arrives without its host is judged by the address this Worker is set up for, so it stays closed too. */
-function configuredHost(): string {
+export function configuredHost(): string {
   try { return new URL(process.env.APP_URL ?? "").hostname; } catch { return ""; }
 }
 

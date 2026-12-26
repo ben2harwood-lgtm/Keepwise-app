@@ -99,7 +99,7 @@ export const PICTURE_NEXT: Record<PictureNextId, { title: string; text: string }
   "wait-school": { title: "Give the school until this day", text: "If anything new happens, tell the school straight away. If there are threats or you're worried about abuse, don't wait. Go back to step 2." },
   "review-school": { title: "Go back to the school", text: "Ask what's been done. Then tick that part as finished in step 4, or put in the next day you agree." },
   "check-in": { title: "Check in with your child", text: "See step 5 for what to say." },
-  finished: { title: "Nothing left to do", text: "Every step is marked complete by you. If it comes back, change your answer in step 3." },
+  finished: { title: "Nothing left to do", text: "Every step is marked complete by you. If it comes back, go back to step 3 and report it again. If there are threats or pressure, or an adult may be involved, go back to step 2 first and check your answers there." },
 };
 
 export const PICTURE_CONTACT_WORDS: Record<PictureContact, { save: string; saved: string }> = {

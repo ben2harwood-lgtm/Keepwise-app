@@ -9,7 +9,7 @@ import { membershipAccessDays } from "../membership";
 import { isPreviewSite } from "../preview";
 import { expectedPence, gbpPence, isPlan, plans, type Plan } from "../pricing";
 import { STRIPE_API_VERSION } from "./stripe-api-version.mjs";
-import { isSubscriptionEventType, subscriptionProjection, subscriptionRefundProjection, subscriptionEventDigest, endRefundedSubscription, settleRenewalAfterRefund,
+import { isSubscriptionEventType, subscriptionProjection, subscriptionRefundProjection, subscriptionEventDigest, endRefundedSubscription, settleRenewalAfterRefund, voidOpenInvoices, returnLateRenewal, lateRenewalRefunded,
   persistSubscriptionEvent, completeSubscriptionCheckout } from "./subscription-events";
 export const BILLING_KINDS = ["paid", "refunded", "failed", "abandoned", "canceled", "reactivated"] as const;
 export interface BillingEvent {
@@ -414,14 +414,17 @@ export async function receiveStripeEvent(request: Request, config: StripeConfig,
     // KW-S2: auto-renewing memberships. Subscription events, and refunds of subscription invoices,
     // go to the subscription projection; everything else stays on the one-off path below.
     if (isSubscriptionEventType(event.type)) {
+      if (await returnLateRenewal(event, config, db, fetcher)) return new Response(null, { status: 204, headers });
       const projection = await subscriptionProjection(event, config, db, fetcher);
       if (projection) await persistSubscriptionEvent(db, projection, subscriptionEventDigest(event));
+      if (event.type === "customer.subscription.deleted") await voidOpenInvoices(config, providerId(object(object(event.data).object).id, "sub"), fetcher);
       // A renewal collected across a refund made outside the account: recorded first, then refunded (Astra round 6).
       if (projection?.kind === "invoice_paid") await settleRenewalAfterRefund(projection, config, fetcher);
       return new Response(null, { status: 204, headers });
     }
     const subscriptionRefund = await subscriptionRefundProjection(event, config, db, fetcher);
     if (subscriptionRefund) {
+      if (await lateRenewalRefunded(subscriptionRefund, config, db, fetcher)) return new Response(null, { status: 204, headers });
       await persistSubscriptionEvent(db, subscriptionRefund, subscriptionEventDigest(event));
       // Recorded first, then the subscription ends: a failure here answers 503, Stripe retries, and the record is
       // the same event again (no-op).

@@ -366,6 +366,35 @@ async function endSubscription(id: string, refundedPayment: string, config: Stri
   if (ended.id !== id || ended.status !== "canceled") throw new Error("stripe_subscription");
 }
 
+/** A failed renewal need not be the only open invoice. Never accept a partial list or another membership's invoice. */
+export async function openInvoices(config: StripeConfig, id: string, fetcher: typeof fetch, status: "open" | "uncollectible" = "open") {
+  const query = new URLSearchParams({ subscription: id, status, limit: "100" });
+  return list(await stripeRequest(config, `/v1/invoices?${query}`, undefined, undefined, fetcher)).map((entry) => {
+    const invoice = modeObject(entry, "invoice", config);
+    const parent = object(invoice.parent);
+    if (invoice.status !== status || parent.type !== "subscription_details" ||
+        object(parent.subscription_details).subscription !== id) throw new Error("stripe_invoice");
+    return providerId(invoice.id, "in");
+  });
+}
+
+/**
+ * Clears every unpaid bill on a subscription that has ended. Stripe stops asking for them by itself but leaves its payment
+ * page open, so a member could still pay there for a membership they no longer have.
+ */
+export async function voidOpenInvoices(config: StripeConfig, id: string, fetcher: typeof fetch): Promise<void> {
+  // Stripe can still take payment for a bill it has marked uncollectible.
+  const unpaid = async () => [...await openInvoices(config, id, fetcher), ...await openInvoices(config, id, fetcher, "uncollectible")];
+  // A void is terminal. Re-list on retry instead of replaying a cached Stripe v1 error with a fixed key.
+  for (const invoice of await unpaid()) {
+    const voided = modeObject(await stripeRequest(config, `/v1/invoices/${invoice}/void`, new URLSearchParams(), undefined, fetcher)
+      // End now and Stripe's own message about it can both get here. Whoever is second finds it already void.
+      .catch(() => stripeRequest(config, `/v1/invoices/${invoice}`, undefined, undefined, fetcher)), "invoice", config);
+    if (voided.id !== invoice || voided.status !== "void") throw new Error("stripe_invoice");
+  }
+  if ((await unpaid()).length) throw new Error("stripe_invoice_open");
+}
+
 interface SubscriptionCharge { paymentId: string; amount: number; created: string; refunded: number }
 
 /** The first full refund and the remaining payments on the subscription, from Stripe's own record. */
@@ -454,14 +483,62 @@ async function refundChargesSince(charges: SubscriptionCharge[], since: string, 
 
 /**
  * A full refund ends the membership even if its webhook hasn't arrived. Recheck after cancellation
- * for payments collected between the refund and the end of the subscription.
+ * for payments collected between the refund and the end of the subscription. A renewal paid once the membership has
+ * ended buys nothing either (Stripe's payment page was still open, say), so it is given back too.
  */
 export async function settleRenewalAfterRefund(paid: InvoicePaid, config: StripeConfig, fetcher: typeof fetch = fetch): Promise<void> {
   if (!paid.renewal) return;
-  const { firstRefund } = await subscriptionCharges(providerId(paid.subscription, "sub"), config, fetcher);
-  if (!firstRefund) return;
+  const id = providerId(paid.subscription, "sub");
+  const { firstRefund, charges } = await subscriptionCharges(id, config, fetcher);
+  if (!firstRefund) {
+    const sub = modeObject(await stripeRequest(config, `/v1/subscriptions/${id}`, undefined, undefined, fetcher), "subscription", config);
+    if (sub.id !== id) throw new Error("stripe_subscription");
+    if (sub.status === "canceled" && sub.ended_at !== null) await refundChargesSince(charges, timestamp(sub.ended_at), config, fetcher);
+    return;
+  }
   await endSubscription(providerId(paid.subscription, "sub"), firstRefund.paymentId, config, fetcher);
   await refundPaymentsAfterRefund(paid.subscription, config, fetcher);
+}
+
+/**
+ * A renewal paid after the membership had already ended buys nothing, so it never enters our record: that would send a
+ * "your membership renewed" email, and once the period has passed too the record would refuse it for good. Returns when the
+ * membership ended, or null for any payment that is recorded as usual.
+ */
+async function lateRenewalSince(invoiceId: string, config: StripeConfig, db: SupabaseClient, fetcher: typeof fetch): Promise<string | null> {
+  const invoice = await fetchInvoice(invoiceId, config, fetcher);
+  if (invoice.billing_reason !== "subscription_cycle" || invoice.status !== "paid" || typeof invoice.amount_paid !== "number" ||
+      invoice.amount_paid <= 0) return null;
+  const id = invoiceSubscription(invoice);
+  const sub = modeObject(await stripeRequest(config, `/v1/subscriptions/${id}`, undefined, undefined, fetcher), "subscription", config);
+  if (sub.id !== id) throw new Error("stripe_subscription");
+  if (sub.status !== "canceled" || sub.ended_at === null) return null;
+  const endedAt = timestamp(sub.ended_at);
+  const { paidAt } = await verifiedInvoicePayment(invoice, invoiceId, invoice.amount_paid, config, fetcher);
+  if (paidAt < endedAt) return null;
+  await boundSubscription(db, id);
+  const recorded = await db.from("billing_payments").select("invoice_id").eq("invoice_id", invoiceId).maybeSingle();
+  if (recorded.error) throw new Error("billing_unavailable");
+  return recorded.data ? null : endedAt;
+}
+
+/** Gives a late renewal straight back. True when it did, so there is nothing to record. */
+export async function returnLateRenewal(event: Record<string, unknown>, config: StripeConfig, db: SupabaseClient,
+  fetcher: typeof fetch = fetch): Promise<boolean> {
+  if (event.type !== "invoice.paid") return false;
+  const notification = modeObject(object(event.data).object, "invoice", config);
+  const invoiceId = providerId(notification.id, "in");
+  const endedAt = await lateRenewalSince(invoiceId, config, db, fetcher);
+  if (!endedAt) return false;
+  const { charges } = await subscriptionCharges(invoiceSubscription(await fetchInvoice(invoiceId, config, fetcher)), config, fetcher);
+  await refundChargesSince(charges, endedAt, config, fetcher);
+  return true;
+}
+
+/** Stripe also reports the refund of that late renewal. We hold no record of the payment, so there is nothing to change. */
+export async function lateRenewalRefunded(refund: InvoiceRefunded, config: StripeConfig, db: SupabaseClient,
+  fetcher: typeof fetch = fetch): Promise<boolean> {
+  return await lateRenewalSince(refund.invoice, config, db, fetcher) !== null;
 }
 
 /** Projects one of SUBSCRIPTION_EVENT_TYPES. Null means "verified, nothing to record". */

@@ -50,7 +50,7 @@ export default async function EmailsPage(props: { searchParams?: Promise<{ resul
         <li>{YEARLY_REMINDERS}</li>
         <li>Monthly memberships only. {MONTHLY_REMINDERS}</li>
         <li>A note on the day your membership renews, saying you have 14 days to cancel and get that payment back.</li>
-        <li>A record when you cancel or ask for a refund.</li>
+        <li>A record when you cancel your membership or ask for a refund of it.</li>
       </ul>
       {purchase && <ConfirmationDownload invoice={purchase.invoice} />}
       <p>We always send the renewal emails, so they can’t be turned off while your membership renews. For memberships bought from 1 January 2027 the law requires the reminders too, and for yearly memberships the renewal note. <a href="/account">Cancel or manage your membership</a>.</p>

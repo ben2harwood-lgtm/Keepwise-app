@@ -91,6 +91,15 @@ try {
       // Expiry follows the page clock, so steps that move the clock keep the session.
       window.testSession = async () => { const s = await window.nodeSession(); return s && { ...s, expires: Date.now() + 3600000 }; };
     });
+    // Pressing "Sign out" is what clears this browser. The address the server then sends it to does not, on its own.
+    const signOut = async () => {
+      await page.evaluate(() => {
+        const form = document.body.appendChild(document.createElement("form"));
+        form.setAttribute("action", "/auth/sign-out");
+        form.dispatchEvent(new SubmitEvent("submit", { bubbles: true }));
+      });
+      await page.goto(`${origin}/sign-in?signed_out=1`);
+    };
     const pages = ["/", "/start", "/plan", "/library/first-phone", "/library/first-phone/pack", "/sign-in?signed_out=1"].map(path => origin + path);
     await context.route("**/*", (route) => {
       const url = route.request().url();
@@ -121,8 +130,6 @@ try {
       assert.deepEqual(issues, [], `axe on ${label} at ${name}`);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth));
     };
-    // With the family times approved, the school-night time is set once for the household, under Routines.
-    const schoolNights = page.getByRole("group", { name: "Family phone times", exact: true }).getByLabel("School nights");
     const mapSlice = () => page.evaluate(() => JSON.parse(localStorage.getItem("member:slices:v2"))["household-map"]);
     const firstRun = (tab) => tab.getByRole("heading", { name: "Who would you like to start with?" });
     const who = firstRun(page);
@@ -340,6 +347,18 @@ try {
     // Grandad is the fictional grandparent. Only the adult uses the plan.
     await relativeView.getByText(/fictional caller/).waitFor();
     assert.equal(await relativeView.locator("input, textarea, select").count(), 0);
+    // For the fridge: one A4 sheet, with a blank line to write on where the screen says "Not answered yet".
+    const sheets = async () => {
+      await page.emulateMedia({ media: "print" });
+      const pdf = Buffer.from(await page.pdf({ format: "A4", preferCSSPageSize: true })).toString("latin1");
+      await page.emulateMedia({ media: "screen" });
+      return (pdf.match(/\/Type\s*\/Page[^s]/g) ?? []).length;
+    };
+    assert.equal(await sheets(), 1, `relative view prints on one A4 sheet before practice at ${name}`);
+    await page.emulateMedia({ media: "print" });
+    assert.equal(await relativeView.getByText("Not answered yet").isVisible(), false, `no "Not answered yet" on paper at ${name}`);
+    await page.emulateMedia({ media: "screen" });
+    await relativeView.getByRole("definition").filter({ hasText: "Not answered yet" }).waitFor();
     await relativeView.getByRole("button", { name: "We practised together" }).click();
     const practised = await readSlices();
     assert.deepEqual(practised["household-map"], added["household-map"]);
@@ -364,6 +383,7 @@ try {
       other: getComputedStyle(document.querySelector("[data-household]").nextElementSibling ?? document.querySelector("[data-household] [role=status]")).visibility,
     }));
     assert.deepEqual(printed, { title: "visible", line: "visible", other: "hidden" }, `print at ${name}`);
+    assert.equal(await sheets(), 1, `relative view prints on one A4 sheet after practice at ${name}`);
     await page.emulateMedia({ media: "screen" });
     await page.getByRole("button", { name: "Back to the map" }).click();
     await page.getByRole("heading", { name: "Large-type view" }).waitFor();
@@ -509,7 +529,7 @@ try {
     await page.getByRole("heading", { name: "Preview household download" }).waitFor();
     await page.evaluate(() => localStorage.setItem("keepwise:course:v1", "a"));
     adult = null;
-    await page.goto(`${origin}/sign-in?signed_out=1`);
+    await signOut();
     await page.waitForFunction(() => !localStorage.getItem("keepwise:member-owner:v1"));
     assert.deepEqual(await page.evaluate(() => Object.keys(localStorage).filter((key) =>
       key.startsWith("member:") || /first-phone|course/.test(key))), []);
@@ -557,7 +577,7 @@ try {
     await who.waitFor();
     assert.equal(await page.evaluate(() => localStorage.getItem("member:slices:v2")), null);
     adult = null;
-    await page.goto(`${origin}/sign-in?signed_out=1`);
+    await signOut();
     await page.waitForFunction(() => !localStorage.getItem("keepwise:member-owner:v1"));
     await page.evaluate(() => localStorage.setItem("keepwise:course:v1", "anonymous"));
     adult = "d";

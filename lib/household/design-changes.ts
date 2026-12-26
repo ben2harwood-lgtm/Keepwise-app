@@ -25,6 +25,14 @@
  * - addChildAiTools: the add-a-child form asks for AI tools too, with the editor's own AI tools control. Off: AI tools
  *   are set under Edit once the child is added, as approved.
  */
+/**
+ * eveningBesideTimes drops Today's foot list of nine links, saying the menu holds them. Four of the nine have no place in
+ * the menu yet (lib/member/menu.ts): your plan, set-up steps, your printable pack and browse household tools. Give each a
+ * place in the menu before this switch opens. tests/household/evening-foot-links.test.ts fails if the switch is on while
+ * any of them is missing from the menu.
+ */
+export const EVENING_FOOT_LINKS_NOT_IN_MENU = ["/plan", "/library/first-phone", "/library/first-phone/pack", "/library/tools"] as const;
+
 export const DESIGN_CHANGES = { ageUpDueOnly: false, phoneTimesNeedChildren: false, timesStepCounts: false, eveningBesideTimes: false, holidayStartsFromTerm: false,
   checkedDevicesOnly: false, answeredCounts: false, addChildAiTools: false } as const;
 export type DesignChanges = { readonly [K in keyof typeof DESIGN_CHANGES]: boolean };

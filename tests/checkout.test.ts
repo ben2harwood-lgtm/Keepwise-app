@@ -436,6 +436,20 @@ describe("KW-A8B mode and price-transition fixtures", () => {
     expect(createSession).not.toHaveBeenCalled();
     expect(f.rpc.mock.calls.map(([name]) => name)).toEqual(["kws_create_intent"]); // reads original intent; no second allocation
   });
+  it.each([["another price after 16 minutes", { amount_pence: 4900 }, 16 * 60_000, true], ["the same offer after 24 hours", {}, 24 * 3_600_000, true],
+    ["the same offer after an hour", {}, 3_600_000, false]] as const)("starts afresh for a checkout that never reached Stripe: %s", async (_, over, age, fresh) => {
+    nativeEnv(); const f = nativeFixture();
+    const old = { ...f.row, ...over, id: "stuck", session_id: null, created_at: new Date(Date.now() - age).toISOString() };
+    let retired = false;
+    const rpc = vi.fn(async (name: string) => {
+      if (name === "kws_retire_unstarted") retired = true;
+      return { data: retired ? f.row : old, error: null };
+    });
+    const store = databaseCheckoutIo({ ...f.db, rpc } as unknown as SupabaseClient, { ...adult, id: "adult" }, io().createSession, "price_system",
+      nativeTerminalUnpaid(stripeConfig()!, "https://keepwise.test", f.fetcher), f.intent.providerContext!);
+    expect((await store.createIntent("adult", "system")).id).toBe(fresh ? f.row.id : "stuck");
+    expect(retired).toBe(fresh); expect(f.fetcher).not.toHaveBeenCalled();
+  });
   it("refuses a terminal result different from the existing binding without re-binding, retiring or allocating again", async () => {
     nativeEnv(); const f = nativeFixture();
     const old = { ...f.row, amount_pence: 4900, price_id: "price_old", session_id: f.session.id };

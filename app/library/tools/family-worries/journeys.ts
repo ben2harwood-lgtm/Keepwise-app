@@ -1,3 +1,4 @@
+import { approved } from "../../../../lib/household/copy";
 /** Private adult-facing draft. Fixed choices only; no incident inputs or saved state. */
 export type Choice = {
   label: string; action: string; href: string; next: string; practice?: boolean; routeGroup?: "device" | "account" | "money";
@@ -14,6 +15,23 @@ const tool = (slug: string) => `/library/tools/${slug}`;
 export const agreementRoute = (id: number) => `/library?agreement=${id === 1 ? "shorts" : "bedtime"}`;
 const agreement = agreementRoute(1);
 const help = "/emergency";
+const blackmail = "/emergency#child-threatened";
+/**
+ * Practice check, 25 Dec: pending lines, each behind its own closed group (lib/household/approval.mjs). Closed,
+ * worries 17 and 20 read as before.
+ * CLM-3994 (worries-999, emergency wording): 999 for threats of violence, beside the 101 line (A18 F8). It repeats a
+ * sentence Ben approved for the offline emergency page (CLM-324-001).
+ * CLM-3995 (worries-bank): freeze the cards and banking on a lost or stolen phone, in the same words as /first-hour (A18 F9).
+ * CLM-3996 (worries-rhc, child-safety wording): a parent can fill in Report Harmful Content's form for a child under 13
+ * (A19 F2; reportharmfulcontent.com, "What to remember when reporting to us").
+ */
+const VIOLENCE_999 = approved("worries-999") ? "If someone is threatening violence, call 999 now. " : "";
+const FREEZE_CARDS = approved("worries-bank")
+  ? "If it was stolen, or someone could get into it, call your bank on the number on your card or statement to freeze the cards and banking on the phone.\n"
+  : "";
+const UNDER_13 = approved("worries-rhc")
+  ? "If your child is under 13, you can fill in the form for them, or use platform reporting and Childline (under-19s)"
+  : "If under 13, use platform reporting and Childline (under-19s)";
 /**
  * Help by situation (/library/x/situation-help) stays off on 3 January. Its worries (8 and 17) link only to /emergency
  * through their own choices, and no journey may name it as a capability (tests/ult/fin-r4-family-journeys).
@@ -88,7 +106,7 @@ export const journeys: readonly Journey[] = [
     { label: "Details or money already sent", action: "", href: help, next: "Find official reporting and support routes" },
   ], capability: { slug: "first-earnings-lab", label: "Try the existing fictional first-earnings practice" }, review: "Check each new opportunity independently. Nothing here establishes a job, buyer or sponsor as genuine." },
   { id: 17, title: "The phone is lost or the account is locked", task: "From a second device, choose the situation. Make a paper fallback containing only the provider name, official help route and which adult owns the recovery channel. No passwords or recovery codes.", choices: [
-    { label: "Lost phone or tablet", routeGroup: "device", action: "Was someone hurt or threatened, is it happening now, or is a child missing? Call 999.\nUse another phone or computer you trust. Open Find My for an iPhone or iPad, or Find Hub for Android, and mark the device as lost.\nIf it has a SIM, call your mobile network to block it, even if you couldn’t lock the device.\nIf it was stolen, report it to the police on 101. If you see it on the map, tell the police where it is. Don’t go there yourself.\nKeepWise can’t find or lock a device for you.", href: lostOrHacked, next: "Open the free lost phone steps" },
+    { label: "Lost phone or tablet", routeGroup: "device", action: "Was someone hurt or threatened, is it happening now, or is a child missing? Call 999.\nUse another phone or computer you trust. Open Find My for an iPhone or iPad, or Find Hub for Android, and mark the device as lost.\n" + FREEZE_CARDS + "If it has a SIM, call your mobile network to block it, even if you couldn’t lock the device.\nIf it was stolen, report it to the police on 101. If you see it on the map, tell the police where it is. Don’t go there yourself.\nKeepWise can’t find or lock a device for you.", href: lostOrHacked, next: "Open the free lost phone steps" },
     { label: "Locked account or unfamiliar activity", routeGroup: "account", action: "If money has gone, or someone may have your bank login, a bank code or your card details, call your bank now on the number on your card or statement, even if nothing has left your account.\nUse the service’s own account recovery, from a device you trust. Type its address yourself, and never use a link from a message. Start with your email account.\nIf you’re only practising, don’t sign in.", href: lostOrHacked, next: "Open the free hacked account steps" },
   ], review: "Recheck the paper route after an account or device change. Recovery is not guaranteed." },
   { id: 18, title: "They saw violent or explicit material. What do I say?", task: "", choices: [
@@ -96,11 +114,13 @@ export const journeys: readonly Journey[] = [
     { label: "I am worried about someone", action: "", href: help, next: "Find official support" },
   ], review: "" },
   { id: 19, title: "Someone threatens to share a real or fabricated intimate image", task: "", choices: [
-    { label: "It happened to me", action: "", href: "https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/", next: "Under-18 image: Report Remove (Childline + IWF)" },
-    { label: "I want help for someone else", action: "", href: "https://www.ceop.police.uk/ceop-reporting/", next: "Online child sexual abuse: CEOP reporting" },
+    // A18 F12: both go to the emergency page's blackmail help (999, 101, don't pay, Report Remove and CEOP), under its
+    // approved link words (CLM-324-046).
+    { label: "It happened to me", action: "", href: blackmail, next: "Go straight to help with threats and blackmail." },
+    { label: "I want help for someone else", action: "", href: blackmail, next: "Go straight to help with threats and blackmail." },
   ], review: "" },
   { id: 20, title: "I passed on the harmful post", task: "", choices: [
-    { label: "I passed on a bullying post", action: "Report it to the platform first, using its block and report controls. If that does not resolve it, Report Harmful Content is an optional UK route for ages 13 and over for non-criminal harmful content; it operates on a limited basis and does not take sexual-image reports involving under-18s. Find it through the general official-help link below. If under 13, use platform reporting and Childline (under-19s); outside the UK, use platform reporting and local official support. Harassment, threats or hate: UK police 101. Immediate danger in the UK: 999.", href: "/library/platforms", next: "Find the app’s block and report controls first" },
+    { label: "I passed on a bullying post", action: "Report it to the platform first, using its block and report controls. If that does not resolve it, Report Harmful Content is an optional UK route for ages 13 and over for non-criminal harmful content; it operates on a limited basis and does not take sexual-image reports involving under-18s. Find it through the general official-help link below. " + UNDER_13 + "; outside the UK, use platform reporting and local official support. " + VIOLENCE_999 + "Harassment, threats or hate: UK police 101. Immediate danger in the UK: 999.", href: "/library/platforms", next: "Find the app’s block and report controls first" },
     { label: "It may involve an intimate image", action: "If a nude or sexual image of anyone under 18 is involved, do not save, screenshot, copy, download or forward the image itself. If it shows another child, report it to the police. UK non-emergency: 101; use the GOV.UK police contact options. Outside the UK, use your local police contact route. Immediate danger in the UK: 999. This is a police contact route, not an image-removal service.", href: "https://www.gov.uk/contact-police", next: "Someone else’s image: UK non-emergency police contact options" },
   ], review: "" },
   { id: 21, title: "They won’t tell me, or home isn’t the place to tell", task: "", choices: [

@@ -1,4 +1,6 @@
 import { OFFLINE_NOTICE } from "../../lib/household/offline-copy";
+import { capabilityVisible } from "../../features/_shell/catalogue";
+import { manifest as somethingHappened } from "../../features/something-happened/manifest";
 import { appOfflineEnabled } from "../../lib/pwa/app-offline";
 import { claims } from "../../lib/trust/claims-slim.generated.json";
 import { searchMetadata } from "@/lib/search";

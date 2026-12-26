@@ -12,6 +12,7 @@ import { formatDay } from "./parts";
 import { useViewer } from "./viewer";
 import styles from "./household.module.css";
 import { printPage } from "../../lib/files/output";
+import { urgentLine } from "../../lib/safety/line-fixes";
 
 export function RelativeView({ map, person, practice, today, save, onClose }: {
   map: HouseholdMap; person: Person; practice: PlannedAction; today: string; save: (map: HouseholdMap) => boolean; onClose: () => void;
@@ -32,7 +33,7 @@ export function RelativeView({ map, person, practice, today, save, onClose }: {
       {helper && (mine ? ` On the map, you check with ${phrase(helper)}.` : ` On your map, they check with ${phrase(helper)}.`)}
       {" "}Write names and numbers on the printout by hand. We only record the day you practise.
     </p>
-    <p className={styles.relativeLine}><strong>If someone is in danger, or a crime is happening right now, call 999.</strong></p>
+    <p className={styles.relativeLine}><strong>{urgentLine()}</strong></p>
     <h2 id="relative-title" ref={top} tabIndex={-1} className={styles.relativeTitle}>If a call, text or message feels wrong</h2>
     <ol className={styles.relativeSteps}>
       <li><strong>Stop.</strong> Anyone real will wait while you check.</li>
@@ -51,7 +52,9 @@ export function RelativeView({ map, person, practice, today, save, onClose }: {
     </div>
     <dl className={styles.relativeNumbers} aria-label="Numbers to write in by hand">
       {["I check with", "Or", "Or"].map((label, i) => <div key={i}><dt>{label}</dt><dd>
-        {i === 0 && (person.checksWith === "unsure" ? "Not answered yet" : person.checksWith === "outside" ? "Someone outside the household" : null)}
+        {/* On paper the line stays blank for a name and number written by hand. */}
+        {i === 0 && (person.checksWith === "unsure" || person.checksWith === "outside") && <span className={styles.noPrint}>
+          {person.checksWith === "unsure" ? "Not answered yet" : "Someone outside the household"}</span>}
         <span className="visually-hidden">Write a name and number here</span>
       </dd></div>)}
     </dl>

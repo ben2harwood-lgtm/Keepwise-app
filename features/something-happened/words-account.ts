@@ -13,8 +13,8 @@ export const ACCOUNT = {
   money: "Look for payments, orders or game purchases you don't recognise, in the account itself and in your bank app.",
   tricked: "Were you tricked into sending money? Go back and choose “Money was sent to a scammer” instead.",
   homeAsk: "Could it be a partner, an ex or someone you live with?",
-  homeCard: "Could it be a partner, an ex or someone you live with? Read the warning in step 2 first.",
-  home: "Changing a password can show them that you know. If you're afraid of them, get advice first, from a phone they can't check.",
+  homeCard: "Could it be a partner, an ex or someone you live with? Read the warning in step 2 before you do anything else, even calling the bank.",
+  home: "Changing a password, signing out a device or freezing a card can show them that you know. If you're afraid of them, get advice first, from a phone they can't check.",
   homeLines: "Who to call",
   homeHours: "These lines are free, and open day and night unless they say otherwise.",
   helpers: "Anyone who messages offering to get an account back for you is very likely a scammer, even if other people say it worked.",
@@ -66,7 +66,7 @@ export const ACCOUNT_STEP_WORDS: Record<AccountStep, { title: string; done: stri
 
 export const ACCOUNT_NEXT: Record<AccountNextId, { title: string; text: string }> = {
   money: { title: "Check for money first", text: "One quick question, because a bank can sometimes stop a payment if it knows soon." },
-  bank: { title: "Call the bank", text: "Do this before anything else on the page." },
+  bank: { title: "Call the bank", text: "Do this before anything else, unless you're afraid of someone close to you. If you are, read the warning in step 2 first." },
   email: { title: "Check your email first", text: "Whoever controls your email can reset everything else." },
   "email-again": { title: "Get your email back", text: "Use your email service's own recovery page. When you're back in, make the check in step 2 and change your answer there." },
   access: { title: "Try to sign in", text: "Your answer sets the next steps." },

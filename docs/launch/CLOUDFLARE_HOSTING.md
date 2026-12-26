@@ -30,7 +30,8 @@ the page on any address, for testing.
    and show it to visitors, and no rule that forwards keepwise.uk to www.
 2. Add keepwise.uk and www.keepwise.uk. Open both straight away in a private window: each must show the "opening soon" page.
    Check /emergency, /first-hour and /privacy as well, and /sign-in in r0m and r1.
-3. To open the site with sales, deploy the `r1` build first, then set `KEEPWISE_HOLDING` to `off` and deploy that change in
+3. To open the site with sales, first switch on `SUBSCRIPTION_BILLING_READY` (Ben's paid release decision). Until then an `r1`
+   build keeps the "opening soon" page on keepwise.uk whatever this setting says. Then deploy the `r1` build, then set `KEEPWISE_HOLDING` to `off` and deploy that change in
    the dashboard. The setting itself needs no rebuild. Opening is Ben's decision.
 4. To close it again, delete the setting and deploy that change in the dashboard. After any rollback, open the site in a
    private window: a version from before this page existed (or one with the setting at `off`) shows the whole site.

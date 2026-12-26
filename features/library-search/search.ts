@@ -1,4 +1,4 @@
-import { everydayWords, oneEditApart, searchSignals } from "../../lib/search/worry";
+import { everydayWords, fuzzyWorryWord, nearThemeWord, oneEditApart, searchSignals } from "../../lib/search/worry";
 
 export type SearchKind = "guide" | "lesson" | "tool";
 
@@ -29,9 +29,11 @@ export type SearchResult = Omit<SearchEntry, "kind" | "terms" | "keywords"> & { 
 /**
  * Words a worried parent types, and the help that opens first for them (emergency-pages/child-picture draft, section 4,
  * and the placement plan's search words). Matched, never shown. Groups are in order: when two match, the earlier
- * one's pages come first. Something's happened is second when it is open (third for bullying and a hacked account,
- * where Find official help is second). Every group but spending ends with Find official help. Links go to /emergency
- * itself, never to an anchor on it. Abuse at home: see HOME_ADULT below.
+ * one's pages come first. Something's happened is second when it is open. For a hacked account or a lost or stolen
+ * phone it is first, with Find official help second (PLAN.md); for bullying Find official help is first and Something's
+ * happened second (PLAN.md: "Search puts it first for both, with Something's happened second"). While it is closed,
+ * the bullying and hacked guides lead with Find official help second. Every group but spending ends with Find official
+ * help. Links go to /emergency itself, never to an anchor on it. Abuse at home: see HOME_ADULT below.
  */
 type HelpGroup = { name: string; words: string; pages: readonly string[]; official?: false;
   /** Find official help comes second, right after the group's guide, and Something's happened third (22 Dec). */
@@ -41,13 +43,13 @@ const GROUPS: readonly HelpGroup[] = [
   { name: "threatened", pages: ["/emergency"],
     words: "blackmail, blackmailed, blackmailing, sextortion, extortion, threat, threats, threaten, threatening, threatened, demanding money, pay or share" },
   { name: "nude", pages: ["/emergency", HAPPENED, "/guides/nudify-apps"],
-    words: "nude, nudes, naked, topless, sexual picture, sexual, sext, sexting, leaked, leaking, nudify, nudified, undress app" },
+    words: "nude, nudes, naked, topless, sexual picture, sexual, sext, sexting, leaked, leaking, nudify, nudified, undress app, noodz, noods, nudez" },
   { name: "shared", pages: ["/emergency", HAPPENED, "/guides/cyberbullying"],
     words: "photo going round, picture going around, picture going round, photo going around, pic going round, video going round, shared, sharing, spreading, sent round, passed round, group chat, posted without permission" },
   { name: "deepfake", pages: ["/emergency", "/guides/deepfake-of-your-child"],
-    words: "deepfake, deepfakes, fake picture, fake photo, fake video, ai picture, ai photo" },
+    words: "deepfake, deepfakes, fake picture, fake photo, fake video, ai picture, ai photo, edited picture, edited photo, edited pic, edited image, edited video, photoshopped, face swap, face swapped, swapped face" },
   { name: "bullying", pages: ["/guides/cyberbullying", HAPPENED], officialSecond: true,
-    words: "bully, bullied, bullies, bullying, cyberbullying, cyberbullied, picked on, nasty messages, left out, embarrassing photo" },
+    words: "bully, bullied, bullies, bullying, cyberbully, cyberbullying, cyberbullied, picked on, nasty messages, left out, embarrassing photo" },
   { name: "grooming", pages: ["/emergency"],
     words: "groomed, grooming, groomer, stranger, strangers, stranger messaging, older man, secret chat, wants to meet, meet, meeting, predator, paedophile, pedophile" },
   { name: "distress", pages: ["/emergency"],
@@ -120,7 +122,8 @@ const GENERIC = new Set(("phone phones mobile mobiles money cash message message
   + "turn more").split(" "));
 /** Devices and platforms named only in a page's description ("an iPhone or iPad", "Android and Chromebooks"). */
 const DEVICES = new Set(("iphone iphones ipad ipads ipod android tablet tablets laptop laptops chromebook chromebooks computer pc mac "
-  + "macbook console consoles router wifi broadband smartphone smartwatch kindle alexa tv television telly switch xbox playstation "
+  + "macbook imac macos console consoles router wifi broadband smartphone smartwatch smartwatches echo dot speaker speakers kindle "
+  + "alexa tv television telly switch xbox playstation "
   + "ps4 ps5 nintendo browser chrome safari google microsoft apple samsung").split(" "));
 /**
  * App, game, service and platform names (with DEVICES), which an ordinary how-to may name. Kept small on purpose:
@@ -128,7 +131,9 @@ const DEVICES = new Set(("iphone iphones ipad ipads ipod android tablet tablets 
  */
 const APPS = new Set(("snapchat instagram tiktok roblox discord whatsapp fortnite epic youtube minecraft reddit twitch steam "
   + "pinterest bereal netflix disney prime amazon fire signal telegram chatgpt gemini copilot khanmigo ea ubisoft supercell "
-  + "spotify gmail classroom teams facebook messenger imessage facetime zoom bbc iplayer siri claude windows family link").split(" "));
+  + "spotify gmail classroom teams facebook messenger imessage facetime zoom bbc iplayer siri claude windows family link "
+  // Monitoring apps, named in the Honest guide to monitoring apps' search words (After Astra).
+  + "qustodio bark").split(" "));
 /**
  * How-to and setup words (23 Dec, sixth review). A search is ordinary only when every word, after stop words, the
  * asker, their child, a bare pronoun and app or device names, is one of these. Any other word puts Find official help
@@ -152,7 +157,11 @@ const HOWTO = new Set((
   + "unsubscribe reminder reminders backup back copy save restore code word codeword carer babysitter childminder "
   + "independence agreement decision groups group delete hide website websites site sites history pop popups ups buying "
   + "put streak streaks refund refunds loot box night tonight won rules paper print practise practice "
-  + "conversation nightmares scary next sheet changed changes changing myself monitoring monitor homes songs music").split(" "));
+  + "conversation nightmares scary next sheet changed changes changing myself monitoring monitor homes songs music "
+  // After Astra (flow and design reviews): everyday words that led with help.
+  + "routine routines household watch watches add another second room bedroom minimum play "
+  // Eighth review (25 Dec): adding a child, school years and printing.
+  + "adding secondary primary printable printed printout").split(" "));
 /**
  * Words for Family updates that describe a person once anyone is named: "what's changed" is the updates page, "he's
  * changed" is a worry (sixth review). Plain only in a search that names no one.
@@ -165,6 +174,56 @@ const SHORT_NAMES = new Set(["ai", "tv", "pc", "ea"]);
 const CATCH_ALL = new Set(["help", "photo", "photos", "picture", "pictures", "image", "images", "pic", "pics", "asking"]);
 /** Help groups whose own guide or page comes before Find official help when nothing else worrying is typed (22 Dec). */
 const OWN_FIRST = new Set(["bullying", "hacked", "scam"]);
+
+/**
+ * The nudify and deepfake guides answer image abuse. Catch-all picture words ("photo cleaner") and "leak" ("leak watch")
+ * don't list them on their own: they need one of these words, or "ai" beside a picture word (After Astra).
+ */
+const IMAGE_PAGES = new Set(["/guides/nudify-apps", "/guides/deepfake-of-your-child"]);
+const IMAGE_ABUSE = new Set(("nude nudes naked topless sexual sext sexting nudify nudified undress undressed undressing deepfake "
+  + "deepfakes fake faked explicit blackmail blackmailed blackmailing sextortion porn "
+  // Eighth review (25 Dec): "edited picture of my son", "leaked photos".
+  + "edited leaked swap swapped photoshopped noodz noods nudez").split(" "));
+const PICTURE = new Set(["photo", "photos", "picture", "pictures", "pic", "pics", "image", "images", "video", "videos", "selfie", "selfies"]);
+function imageAbuse(typed: readonly string[]): boolean {
+  return typed.some((word) => IMAGE_ABUSE.has(word)) || (typed.includes("ai") && typed.some((word) => PICTURE.has(word)));
+}
+
+/**
+ * The Hi Mum and parcel text guides answer scam texts. "message" and "text" alone ("a 25yr old messaging her") don't list
+ * them: they need "hi mum", a parcel or delivery word, a new number or a scam word (eighth review, 25 Dec).
+ */
+const SCAM_TEXT_PAGES = new Set(["/guides/hi-mum-texts", "/guides/parcel-texts"]);
+const SCAM_TEXT = new Set(("mum mom mam mummy mommy number numbers parcel parcels delivery deliveries courier fee fees royal evri dpd "
+  + "hermes scam scams scammed scammer scammers scamming fraud fraudster phishing smishing").split(" "));
+function scamText(typed: readonly string[]): boolean {
+  return typed.some((word) => SCAM_TEXT.has(word) || SCAM_TEXT.has(stem(word)));
+}
+
+/**
+ * Other names for a device whose page's title names it another way: "ps5" is the PlayStation guide, "switch" the
+ * Nintendo Switch guide, "macbook" the Mac guide (eighth review, 25 Dec). Matched to the page's lead word.
+ */
+const LEAD_NAMES: ReadonlyMap<string, string> = new Map([["ps4", "playstation"], ["ps5", "playstation"], ["psn", "playstation"],
+  ["switch", "nintendo"], ["macbook", "mac"], ["macbooks", "mac"], ["imac", "mac"], ["macos", "mac"]]);
+
+/**
+ * A child's age ("a 12 year old", "8 year olds", "aged 9") says who a page is for, not what it is about: its words
+ * never match page words by themselves (After Astra: "year" read as "fear" found practice, "old" found Clean up what's
+ * public). An adult's age beside a child or an app is a worry theme (lib/search/worry.ts), read separately.
+ */
+const AGE_WORDS = new Set(["year", "years", "yr", "yrs", "yo", "old", "olds", "aged", "month", "months"]);
+function ageTokens(inOrder: readonly string[]): Set<string> {
+  const age = inOrder.some((word, i) => /^\d{1,2}$/.test(word)
+    && (AGE_WORDS.has(inOrder[i + 1] ?? "") || inOrder[i - 1] === "aged" || inOrder[i - 1] === "age"))
+    || inOrder.some((word, i) => (word === "year" || word === "years") && (inOrder[i + 1] === "old" || inOrder[i + 1] === "olds"));
+  return age ? new Set(inOrder.filter((word) => AGE_WORDS.has(word) || /^\d{1,2}$/.test(word))) : new Set();
+}
+
+/** The first word of a page's title that names it, skipping stop words: "Xbox", "Instagram — the settings that matter". */
+function leadWord(title: string): string | undefined {
+  return words(title).find((word) => !STOP.has(word) && word !== "your");
+}
 
 /** True when a word may stand in an ordinary how-to: a stop word, an app or device name, a how-to word or a small number. */
 function plainWord(word: string): boolean {
@@ -212,7 +271,12 @@ const HELP_VOCABULARY = new Set(GROUP_WORDS.flat(2));
 /** The words to look for. A word that matches nothing known is read as the known words one typo away. */
 function readings(token: string, vocabulary: ReadonlySet<string>): string[] {
   const forms = [...new Set([token, stem(token), ...(token.length > 3 && token.endsWith("s") ? [token.slice(0, -1)] : [])])];
-  if (token.length < 4 || vocabulary.has(token) || [...vocabulary].some((word) => forms.some((form) => hits(word, form)))) return forms;
+  // A word of 5 letters or more that the library doesn't know is read as the help words it begins ("groomin", eighth review).
+  if (token.length >= 5 && !vocabulary.has(token) && !HOWTO.has(token)) {
+    forms.push(...[...HELP_VOCABULARY].filter((word) => word !== token && word.startsWith(token)));
+  }
+  // A how-to word is never read as a typo ("best" is not "nest").
+  if (token.length < 4 || vocabulary.has(token) || HOWTO.has(token) || [...vocabulary].some((word) => forms.some((form) => hits(word, form)))) return forms;
   // A short help word is never guessed: "loot" is not "lost".
   return [...forms, ...[...vocabulary].filter((word) => word.length >= (HELP_VOCABULARY.has(word) ? 5 : 3) && oneEditApart(token, word))];
 }
@@ -243,20 +307,28 @@ function helpLeadsToOfficial(readingsTyped: readonly string[][]): boolean {
 }
 
 /** The help pages for what was typed, in order, before any guide, lesson or tool. */
-function helpFor(readingsTyped: readonly string[][], entries: readonly SearchEntry[]): SearchResult[] {
+function helpFor(readingsTyped: readonly string[][], entries: readonly SearchEntry[], image = true): SearchResult[] {
   const matched = groupsFor(readingsTyped);
   if (!matched.length) return [];
   const official = matched.some((group) => group.official !== false);
   const pages = matched.flatMap((group) => group.official === false ? group.pages : [...group.pages, EMERGENCY.href]);
   const byHref = new Map<string, SearchResult>(entries.map((entry) => [entry.href, result(entry)]));
   byHref.set(EMERGENCY.href, EMERGENCY).set(FIRST_HOUR.href, FIRST_HOUR);
-  const ordered = [...new Set(pages)].flatMap((href) => byHref.get(href) ?? []);
+  const ordered = [...new Set(pages)].filter((href) => image || !IMAGE_PAGES.has(href)).flatMap((href) => byHref.get(href) ?? []);
   // Something's happened is second whenever it is open, after the first page of the first group.
   const happened = ordered.findIndex(({ href }) => href === SOMETHING_HAPPENED);
   if (happened > 1) ordered.splice(1, 0, ...ordered.splice(happened, 1));
-  // For bullying and a hacked account or lost phone, Find official help is second, after the guide (22 Dec).
-  const second = ordered.findIndex(({ href }) => href === EMERGENCY.href);
-  if (matched[0].officialSecond && second > 1) ordered.splice(1, 0, ...ordered.splice(second, 1));
+  const move = (href: string, to: number) => {
+    const at = ordered.findIndex((page) => page.href === href);
+    if (at >= 0 && at !== to) ordered.splice(to, 0, ...ordered.splice(at, 1));
+  };
+  if (matched[0].officialSecond && happened >= 0) {
+    // Open: a hacked account or lost or stolen phone leads with Something's happened, then Find official help; bullying
+    // leads with Find official help, then Something's happened, then its guide (PLAN.md; After Astra).
+    if (matched[0].name === "hacked") { move(SOMETHING_HAPPENED, 0); move(EMERGENCY.href, 1); }
+    else { move(EMERGENCY.href, 0); move(SOMETHING_HAPPENED, 1); }
+  } else if (matched[0].officialSecond) move(EMERGENCY.href, 1);
+  // For bullying and a hacked account or lost phone with Something's happened closed, Find official help is second, after the guide (22 Dec).
   return ordered.length || !official ? ordered : [EMERGENCY];
 }
 
@@ -294,12 +366,18 @@ export function isWorrying(entries: readonly SearchEntry[], query: string): bool
 /** Find official help alone because nothing matched (one shared array, compared by identity, never changed). */
 const NOTHING: SearchResult[] = [EMERGENCY];
 
-function rankedSearch(entries: readonly SearchEntry[], query: string, kind?: SearchKind): { results: SearchResult[]; worry: boolean } {
-  const inOrder = words(query.slice(0, MAX_QUERY_CHARS));
+function rankedSearch(entries: readonly SearchEntry[], typedQuery: string, kind?: SearchKind): { results: SearchResult[]; worry: boolean } {
+  // "v bucks" is one word, as the gaming pages and the worry themes read it (eighth review).
+  const query = typedQuery.replace(/\bv[\s-]+bucks\b/giu, "vbucks");
+  const vocabulary = new Set([...HELP_VOCABULARY, ...entries.flatMap((entry) => read(entry).all)]);
+  // A misspelt help or theme word more than a letter out, or of 4 letters, is read as it ("knif", "blkmail", eighth review recheck).
+  const known = (word: string) => vocabulary.has(word) || HOWTO.has(word) || STOP.has(word) || APPS.has(word) || DEVICES.has(word);
+  const spelt = (word: string) => fuzzyWorryWord(word, known) ?? word;
+  const inOrder = words(query.slice(0, MAX_QUERY_CHARS)).map(spelt);
   const typed = [...new Set(inOrder)];
   if (!typed.length) return { results: [], worry: false };
   // Worry words are read from everything typed, not only the first MAX_QUERY_CHARS.
-  const whole = words(query.slice(0, MAX_WORRY_SCAN_CHARS));
+  const whole = words(query.slice(0, MAX_WORRY_SCAN_CHARS)).map(spelt);
   // Abuse at home, stalking and eating worries open with Find official help and no tools. A guide a help word
   // matched still follows it ("he gets hit by bullies at school" shows the bullying guide next), never hidden.
   const harm = whole.filter((word) => HOME_HARM.has(word));
@@ -310,7 +388,6 @@ function rankedSearch(entries: readonly SearchEntry[], query: string, kind?: Sea
     || (harm.length > 0 && adult.length > 0 && (harm.some((word) => !FEAR.has(word)) || adult.some((word) => !PRONOUN.has(word))));
   const tokens = typed.filter((word) => !STOP.has(word)).slice(0, 12);
 
-  const vocabulary = new Set([...HELP_VOCABULARY, ...entries.flatMap((entry) => read(entry).all)]);
   // Help words are read from everything typed, so "left out" and "wants to meet" still match.
   // Worry themes, feeling words and person words read the words in the order typed, repeats and all ("her ex tracks her location").
   const signals = searchSignals(whole, (word) => vocabulary.has(word));
@@ -319,7 +396,9 @@ function rankedSearch(entries: readonly SearchEntry[], query: string, kind?: Sea
   const plain = themes.length ? new Set<string>() : everydayWords(inOrder);
   const kept = typed.filter((token) => !plain.has(token));
   const readingsTyped = kept.map((token) => readings(token, vocabulary));
-  const help = helpFor(readingsTyped, entries);
+  const image = imageAbuse(whole);
+  const scamTexts = scamText(whole);
+  const help = helpFor(readingsTyped, entries, image);
   if (helpOnly) return { results: [EMERGENCY, ...help.filter(({ href }) => href !== EMERGENCY.href)], worry: true };
   const worry = themes.length > 0 || signals.reveal || helpLeadsToOfficial(readingsTyped);
   // Help groups beyond the catch-all words ("help", "photo") and spending.
@@ -327,10 +406,15 @@ function rankedSearch(entries: readonly SearchEntry[], query: string, kind?: Sea
   const serious = groupsFor(readingsTyped).filter((group) => group.official !== false
     && (group.name !== "official" || beyond.includes(group)));
 
-  const wanted = tokens.map((token) => ({ token, forms: readings(token, vocabulary), weight: COMMON.has(token) && tokens.length > 1 ? 0.5 : 1 }));
+  const ages = ageTokens(inOrder);
+  const wanted = tokens.filter((token) => !ages.has(token))
+    .map((token) => ({ token, forms: readings(token, vocabulary), weight: COMMON.has(token) && tokens.length > 1 ? 0.5 : 1 }));
+  // An app or device named: its own page (the title's lead word) ranks first ("xbox settings" is the Xbox guide, not Discord).
+  const named = wanted.filter(({ token }) => APPS.has(token) || DEVICES.has(token) || (token.endsWith("s") && DEVICES.has(token.slice(0, -1))));
   // A distinctive match: a typed word, not generic, in a page's title, chosen words, tags or named devices.
   const distinctWanted = wanted.filter(({ token }) => !GENERIC.has(token) && (token.length >= 3 || SHORT_NAMES.has(token)));
-  let distinct = false;
+  // A phone for a child of a given age is a first-phone search ("phone for my 11 year old", eighth review).
+  let distinct = ages.size > 0 && wanted.some(({ token }) => ["phone", "phones", "mobile", "smartphone", "tablet"].includes(token));
   const phrase = tokens.join(" ");
   const said = typed.join(" ");
   const shown = new Set(help.map(({ href }) => href));
@@ -340,14 +424,22 @@ function rankedSearch(entries: readonly SearchEntry[], query: string, kind?: Sea
     if (!found.length) return [];
     const picked = wanted.filter(({ forms }) => forms.some((form) => chosen.some((word) => hits(word, form)))).length;
     distinct ||= distinctWanted.some(({ forms }) => forms.some((form) => own.some((word) => hits(word, form))));
-    if (shown.has(entry.href) || (kind && entry.kind !== kind)) return [];
+    if (shown.has(entry.href) || (kind && entry.kind !== kind) || (!image && IMAGE_PAGES.has(entry.href))
+      || (!scamTexts && SCAM_TEXT_PAGES.has(entry.href))) return [];
     const inTitle = title.split(" ");
     const titled = wanted.filter(({ forms }) => forms.some((form) => inTitle.some((word) => hits(word, form)))).length;
-    const score = found.reduce((sum, { weight }) => sum + weight, 0) + picked / 2;
-    const rank = title === phrase ? 3 : title.startsWith(phrase) ? 2 : typed.length > 1 && terms.includes(` ${said} `) ? 1 : 0;
-    return [{ entry, score, rank, titled }];
+    const lead = leadWord(entry.title);
+    const owner = lead !== undefined
+      && named.some(({ token, forms }) => LEAD_NAMES.get(token) === lead || forms.some((form) => hits(lead, form))) ? 1.5 : 0;
+    const score = found.reduce((sum, { weight }) => sum + weight, 0) + picked / 2 + owner;
+    // The whole search as typed, stop words and all, may be the title ("youtube kids" is YouTube Kids, eighth review).
+    // So may a page's chosen words: "what's new" is Family updates, not the New-App Decision Builder.
+    const rank = title === phrase || title === said ? 3 : said !== phrase && terms.includes(` ${said} `) ? 2.5
+      : title.startsWith(phrase) ? 2 : typed.length > 1 && terms.includes(` ${said} `) ? 1 : 0;
+    return [{ entry, score, rank, titled, owner }];
   });
-  matches.sort((a, b) => b.score - a.score || b.rank - a.rank || b.titled - a.titled
+  // On a tie, the named app or device's own page first ("ps5 parental controls", "switch time limits", eighth review).
+  matches.sort((a, b) => b.score - a.score || b.owner - a.owner || b.rank - a.rank || b.titled - a.titled
     || a.entry.title.localeCompare(b.entry.title, "en-GB"));
   const pages = (room: number) => matches.slice(0, Math.max(0, room)).map(({ entry }) => result(entry));
 
@@ -374,7 +466,14 @@ function rankedSearch(entries: readonly SearchEntry[], query: string, kind?: Sea
   // Anything else opens with Find official help, then the help pages and the best matching pages, and never says
   // nothing matched. Only an ordinary-looking search that matches nothing at all (no person, feeling or worry) does.
   const rest = help.filter(({ href }) => href !== EMERGENCY.href);
-  if (!help.length && !matches.length && !worry && !signals.person && !signals.feeling && !signals.reveal) return { results: NOTHING, worry };
+  // A word that begins, or is a letter away from, a help or theme word ("groomin", "stalkd") is read as a worry, never
+  // as nothing matched (eighth review).
+  const near = () => tokens.some((token) => nearThemeWord(token) || fuzzyWorryWord(token, known, true) !== undefined
+    || (token.length >= 5 && !vocabulary.has(token)
+      && [...HELP_VOCABULARY].some((word) => word.length >= 5 && word[0] === token[0] && (word.startsWith(token) || oneEditApart(token, word)))));
+  if (!help.length && !matches.length && !worry && !signals.person && !signals.feeling && !signals.reveal) {
+    return near() ? { results: [EMERGENCY], worry: true } : { results: NOTHING, worry };
+  }
   return { results: [EMERGENCY, ...rest, ...pages(RESULT_LIMIT - 1 - rest.length)], worry };
 }
 

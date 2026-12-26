@@ -2,25 +2,29 @@ import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterAll, describe, expect, it, vi } from "vitest";
 import { pictureHelpHeld } from "../../lib/safety/picture-help";
+import { missingChildHelpHeld } from "../../lib/safety/missing-child-help";
 import { parsePage } from "../../scripts/content/free-launch-link-audit.mjs";
 
-/** The website's page with the picture and bullying help held or on. */
-async function website(held: boolean) {
+/** The website's page with the picture and bullying help, and the missing child help, held or on. */
+async function website(held: boolean, missingHeld: boolean) {
   vi.resetModules();
   vi.doMock("../../lib/safety/picture-help", async (original) => ({
     ...(await original<typeof import("../../lib/safety/picture-help")>()), pictureHelpHeld: () => held,
   }));
+  vi.doMock("../../lib/safety/missing-child-help", async (original) => ({
+    ...(await original<typeof import("../../lib/safety/missing-child-help")>()), missingChildHelpHeld: () => missingHeld,
+  }));
   const { default: EmergencyPage } = await import("../../app/emergency/page");
   return parsePage(renderToStaticMarkup(EmergencyPage()));
 }
-afterAll(() => { vi.doUnmock("../../lib/safety/picture-help"); vi.resetModules(); });
+afterAll(() => { vi.doUnmock("../../lib/safety/picture-help"); vi.doUnmock("../../lib/safety/missing-child-help"); vi.resetModules(); });
 
 const shipped = "mobile/www/emergency.html";
 const next = "mobile/held/emergency.html";
 const versions = [
-  { name: "the page in the apps", file: shipped, web: await website(pictureHelpHeld()), count: pictureHelpHeld() ? 8 : 9 },
+  { name: "the page in the apps", file: shipped, web: await website(pictureHelpHeld(), missingChildHelpHeld()), count: 8 + Number(!pictureHelpHeld()) + Number(!missingChildHelpHeld()) },
   // Checked now so it's ready to replace the shipped page in the same change that takes the hold off. Then delete it.
-  { name: "the next page, with the picture and bullying help on", file: next, web: await website(false), count: 9 },
+  { name: "the next page, with the missing child, picture and bullying help on", file: next, web: await website(false, false), count: 10 },
 ];
 
 type Element = (typeof versions)[number]["web"];
@@ -31,7 +35,9 @@ const hrefs = (card: Element, selector: string) => card.querySelectorAll(selecto
 
 for (const { name, file, web, count } of versions) describe(name, () => {
   const offline = parsePage(readFileSync(file, "utf8"));
-  const articles = web.querySelectorAll("article.emergency-card");
+  const articles = web.querySelectorAll("article.emergency-card")
+    // The abuse at home card is only on the website: its button needs scripts, and the offline page has none.
+    .filter((card: Element) => card.getAttribute("id") !== "more-help");
   const cards = offline.querySelectorAll("main section.card");
 
   it("keeps every incident in web order, including the image route above harmful content", () => {

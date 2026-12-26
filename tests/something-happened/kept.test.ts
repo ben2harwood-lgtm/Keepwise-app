@@ -15,7 +15,7 @@ import { emptyBackup } from "../../lib/member/state";
 const schema = { lessonKeys: [], practice: [], tools: [], phoneStepKeys: [], sliceReaders };
 const attach = async () => "attach" as const;
 const signIn = (id: string) => openBrowser(async () => ({ owner: id, backup: btoa(id.repeat(32)), expires: Date.now() + 60_000 }), attach);
-const signOut = () => openBrowser(async () => null, attach, true);
+const signOut = () => { beginSignOut(); return openBrowser(async () => null, attach); };
 const slot = { problem: "money", parse: parseRecord } as const;
 const stored = () => window.localStorage.getItem(incidentKey("money"));
 

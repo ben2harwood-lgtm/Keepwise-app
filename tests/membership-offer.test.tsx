@@ -389,6 +389,9 @@ describe("KW-A8B checkout page", () => {
     const { SUBSCRIPTION_BILLING_READY, liveCheckoutAllowed } = await import("../lib/checkout");
     expect(SUBSCRIPTION_BILLING_READY).toBe(false);
     expect(liveCheckoutAllowed("live")).toBe(false); expect(liveCheckoutAllowed("test")).toBe(true);
+    // Test keys left on the real site would open a real membership to anyone with Stripe's public test card.
+    vi.stubEnv("APP_URL", "https://keepwise.uk");
+    expect(liveCheckoutAllowed("test")).toBe(false);
   });
   it.each(["test"] as const)("%s shows the offer, the key information, terms and continue button", async mode => {
     configure(mode);

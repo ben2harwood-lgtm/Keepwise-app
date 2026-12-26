@@ -21,7 +21,7 @@ export default async function HouseholdPage() {
   const tools = getTools().map(({ id, title }) => ({ id, title }));
   return <MemberFrame title="Your household">
     <SavedOnPhone copy={offlinePlanCopy()} syncOn={syncOn} />
-    <StorageNotice baseSchema={schema} markKept={markPlanKept} restoreHref="#backup" />
+    <StorageNotice baseSchema={schema} markKept={markPlanKept} restoreHref="#keep-a-copy" />
     <HouseholdSync baseSchema={schema} enabled={syncOn} />
     <HouseholdPageBody app={{ baseSchema: schema, syncOn, syncPaused: syncPaused(), corrections: shouldServe("/trust/corrections", process.env.LAUNCH_ALL),
       childCard: childCardShown() }} facts={{ apps, pairings, steps }} courses={courses} tools={tools} forgetKept={forgetPlanKept} />

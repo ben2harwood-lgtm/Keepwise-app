@@ -13,7 +13,7 @@ import { confirmationSaved, waitingConfirmation } from "../../lib/notices/waitin
 import { ConfirmationGate } from "../../components/notices/ConfirmationGate";
 import { renderToStaticMarkup } from "react-dom/server";
 import { radarIssueFor, validIssue } from "../../lib/notices/radar";
-import { confirmationFor, DEFAULT_WINDOWS, runNotices, definitelyNotSent, nearUkMidnight } from "../../lib/notices/job";
+import { confirmationFor, DEFAULT_WINDOWS, runNotices, UNREADABLE, definitelyNotSent, nearUkMidnight } from "../../lib/notices/job";
 import { gbpPence, expectedPence, offer } from "../../lib/pricing";
 import { paymentRefund } from "../../lib/billing/membership-account";
 import { deliveryEvent, verifyEvent } from "../../lib/notices/events";
@@ -548,6 +548,29 @@ describe("the gift buyer's confirmation email", () => {
       { origin: "https://keepwise.test", now: NOW, dryRun: false, only: "confirmations" });
     expect(report.sent.purchase_confirmation).toBe(1);
     expect(report.exceptions).toEqual([{ kind: "gift_confirmation", key: "list-unreadable", lastSafeDay: "2027-12-20", reason: "failed" }]);
+  });
+
+  it.each(["kwn_due_confirmations", "kwn_due_gift_confirmations", "kwn_due_acks", "kwn_due_cooling_off", "kwn_due_optin"])(
+    "still sends a renewal reminder, and says so, when %s can't be read", async (broken) => {
+      const { db } = fakeDb({ renewals: [renewalRow(1)] });
+      const rpc = (db as { rpc: (name: string, args: object) => unknown }).rpc;
+      Object.assign(db, { rpc: async (name: string, args: object) => name === broken ? { data: null, error: { message: "timeout" } } : rpc(name, args) });
+      const report = await runNotices(db, { name: "outbox", send: async () => ({ id: "em_1" }) } as EmailSender,
+        { origin: "https://keepwise.test", now: new Date("2028-01-13T08:00:00Z"), dryRun: false });
+      expect(report.sent.renewal_late).toBe(1);
+      expect(report.exceptions.some((e) => e.key === UNREADABLE)).toBe(true);
+    });
+
+  it("records a cancelled gift without describing a membership", async () => {
+    const { db } = fakeDb({ acks: [{ user_id: USER, email: "buyer@example.test", key: `gift:${reference}`, action: "refund",
+      ends_at: "2027-01-13T09:00:00Z", past_due: false, amount_pence: 9900 }] });
+    const sent: EmailMessage[] = [];
+    await runNotices(db, { name: "outbox", send: async (m: EmailMessage) => { sent.push(m); return { id: "em_1" }; } } as EmailSender,
+      { origin: "https://keepwise.test", now: NOW, dryRun: false, only: { acknowledgement: `gift:${reference}` } });
+    expect(sent).toHaveLength(1);
+    expect(sent[0].text).toContain(`On 13 January 2027 you asked us to cancel your KeepWise gift. Reference: ${reference}.`);
+    expect(sent[0].text).toContain("the full £99 to the card you paid with");
+    expect(sent[0].text).not.toMatch(/membership/i);
   });
 
   it("carries the whole contract, the least refund time and the next step, and never a code or a release date", () => {

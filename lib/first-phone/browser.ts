@@ -28,6 +28,11 @@ function clearStoredKey(): boolean {
 
 export function readAnswers() {
   if (temporary) return { ...temporary, apps: [...temporary.apps] };
+  return readStored();
+}
+
+/** The answers kept on this device, ignoring this tab's answers. Throws if the kept record can't be read. */
+function readStored() {
   if (storageClearFailed || typeof window === "undefined") return null;
   let stored: string | null;
   try {
@@ -53,10 +58,19 @@ export function answersKept() {
   return temporary === null && readAnswers() !== null;
 }
 
-/** Called after a household restore or clear. It also removes any saved record, so none can come back. */
-export function restoreTemporaryAnswers(choices: FirstPhoneChoices | null) {
+/** True when this device holds a readable kept record (the parent ticked Keep), whatever this tab shows. */
+export function keptOnDevice(): boolean {
+  try { return readStored() !== null; } catch { return false; }
+}
+
+/**
+ * Called after a household restore, a clear or a sign-out. By default it also removes any saved record, so none can
+ * come back. A restore passes keepStored: the file holds no Keep tick, so its answers last for this tab only, and the
+ * answers this device was keeping stay until the parent's own Keep tick replaces them (practice check A08 F3).
+ */
+export function restoreTemporaryAnswers(choices: FirstPhoneChoices | null, { keepStored = false } = {}) {
   const next = checkedCopy(choices);
-  clearStoredKey();
+  if (!keepStored) clearStoredKey();
   temporary = next;
 }
 

@@ -49,7 +49,7 @@
       "state": "changed",
       "date": "2026-09-14",
       "title": "New parental controls for iPhone, iPad and Mac",
-      "changed": "Apple’s version 27 software adds new controls for children’s accounts. You can choose to approve each new website before your child opens it in Safari or another supported browser. Communication Safety now covers gore and violent content as well as nudity.",
+      "changed": "Apple’s version 27 software adds new controls for children’s accounts. You can choose to approve each new website before your child opens it in Safari or another supported browser. Communication Safety, which already looked for nudity, now looks for gore and violence too. Apple’s support page says that works in FaceTime video messages, not live calls, so don’t rely on it to catch everything.",
       "means": "You’ll only get these once your devices are updated. For the new Screen Time, Apple says to update every eligible device in your Family Sharing group, then upgrade Screen Time as a separate step. After that, website approval is on by default for children under 13, so your child may start sending you requests. Some features may not be available in every region or on every model.",
       "todo": "Update your devices and your child’s. On yours, open Settings (System Settings on a Mac), choose Family, then Get Started and Upgrade Now. After that, use Apple’s steps to choose which websites need your approval, and check that Communication Safety is on.",
       "link": { "href": "https://support.apple.com/en-gb/105121", "label": "Open Apple’s steps" },
@@ -59,12 +59,13 @@
         { "title": "Apple Support: about iOS 27 updates", "url": "https://support.apple.com/en-gb/149076", "checkedOn": "2026-12-22" },
         { "title": "Apple Support: set up parental controls on your child’s iPhone or iPad", "url": "https://support.apple.com/en-gb/105121", "checkedOn": "2026-12-22" },
         { "title": "Apple Support: approve the websites your child can access (iPhone, iPad and Mac)", "url": "https://support.apple.com/en-gb/127512", "checkedOn": "2026-12-22" },
+        { "title": "Apple Support: about Communication Safety on your child’s Apple device", "url": "https://support.apple.com/en-gb/105069", "checkedOn": "2026-12-23" },
         { "title": "Apple: update your family devices for the new parental controls", "url": "https://support.apple.com/guide/child-safety/update-family-devices-parental-controls-jrzvk3ml3unm/web", "checkedOn": "2026-12-22" }
       ],
       "publishedOn": "2026-12-22",
       "reviewBy": "2027-03-15",
       "checkedBy": "Claude, family updates thread",
-      "reviewedBy": "Claude Opus 5.6, second reader (22 December 2026)"
+      "reviewedBy": "Claude Opus 5.6, second reader (25 December 2026)"
     },
     {
       "id": "CHG-004",

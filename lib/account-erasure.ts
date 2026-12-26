@@ -15,7 +15,7 @@ const nativeTerminal: TerminalUnpaid = async intent => {
 };
 
 /**
- * Read-only provider proof that each of the adult's unpaid, unretired checkouts has ended (expired, or a cancelled
+ * Provider proof, read only at Stripe, that each of the adult's unpaid, unretired checkouts has ended (expired, or a cancelled
  * payment), so erasure may retire them. Throws payment_in_progress when any checkout may still be paid. SQL
  * rechecks and retires under the billing user lock.
  */
@@ -31,7 +31,11 @@ export async function terminalProofs(db: SupabaseClient, userId: string,
       proofs.push({ intent: row.id, provider_session: row.session_id, billing_off: true });
       continue;
     }
-    if (!row.session_id) throw new Error("payment_in_progress");
+    if (!row.session_id) {
+      // Never reached Stripe, so there is nothing to prove. Set it aside, or it would hold the account for good.
+      if ((await db.rpc("kws_retire_unstarted", { intent: row.id })).error) throw new Error("payment_in_progress");
+      continue;
+    }
     let provider_session: string;
     try {
       provider_session = await terminalUnpaid({ id: row.id, tier: row.tier, plan: row.plan, amountPence: row.amount_pence,

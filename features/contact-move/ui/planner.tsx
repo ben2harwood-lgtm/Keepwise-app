@@ -95,6 +95,6 @@ export function ContactMove({ baseSchema }: { baseSchema: MemberSchema }) {
       </a>
     </p>}
     <p><Link prefetch={false} href="/library/x/recovery-map">Open the recovery dependency map</Link></p>
-    <p><Link prefetch={false} href="/library/x/household-data">Manage saved household choices</Link></p>
+    <p><Link prefetch={false} href="/library/household#backup">Manage saved household choices</Link></p>
   </>;
 }

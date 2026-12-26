@@ -56,6 +56,17 @@ describe("the quiet opening", () => {
     vi.stubEnv("APP_URL", "https://keepwise.uk");
     expect(await kind(await bare())).toBe("holding");
   });
+  it("keeps the real address closed while the sales release can't sell yet", async () => {
+    vi.stubEnv("KEEPWISE_HOLDING", "off"); vi.stubEnv("APP_URL", "https://keepwise.uk"); vi.stubEnv("KEEPWISE_RELEASE", "r1");
+    expect(await kind(await visit("/"))).toBe("holding");
+    expect(await kind(await visit("/pricing"))).not.toBe("site");
+    expect(await kind(await visit("/emergency"))).toBe("site");
+    vi.stubEnv("KEEPWISE_RELEASE", "r0m");
+    expect(await kind(await visit("/"))).toBe("site");
+    // A rehearsal on another address still opens.
+    vi.stubEnv("KEEPWISE_RELEASE", "r1"); vi.stubEnv("APP_URL", "https://rehearsal.example");
+    expect(await kind(await visit("/", {}, "GET", "https://rehearsal.example"))).toBe("site");
+  });
   it.each(["r0", "r0m", "r1"])("sells nothing to anyone in %s", async (release) => {
     vi.stubEnv("KEEPWISE_RELEASE", release);
     for (const path of ["/pricing", "/checkout/system", "/gift", "/api/billing/checkout", "/api/billing/gift"]) {

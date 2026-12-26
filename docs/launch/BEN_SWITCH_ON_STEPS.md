@@ -55,7 +55,7 @@ Send each answer to the Keepwise coordinator chat. Words in quotes are ready to 
 7. **Email sender.** The sign-in service's own sender only reaches your team, two emails an hour. Real parents need a
    separate sender (a new paid service): pick one and connect it.
 8. **Hosting.** Put the site on a host with the settings from setup notes section 4. Leave `LAUNCH_ALL` and
-   `LIBRARY_PREVIEW` unset, `MEMBERSHIP_ACCESS_DAYS=365`, and `BILLING_MODE=test` until step 9.
+   `LIBRARY_PREVIEW` unset, `MEMBERSHIP_ACCESS_DAYS=365`, and `BILLING_MODE=off` until step 9. Test mode is refused on keepwise.uk, so rehearse with it on another address.
    Host: Cloudflare Workers Free, see CLOUDFLARE_HOSTING.md.
 9. **Go live.** Complete the decisions and approvals above and pass a hosted test-mode rehearsal with the actual
    providers. Live settings and sales remain off until the 8 January review and separate approval from Ben.

@@ -82,7 +82,8 @@ export default async function DeleteAccountPage({ searchParams }: { searchParams
     ? await getDb()?.from("kwe_erasure_jobs").select("subject").eq("receipt_hash", receiptHash(receipt)).maybeSingle() : null;
   const validReceipt = !!job?.data && !job.error;
   const done = validReceipt && job?.data?.subject === null && session.status === "absent";
-  // Only this address clears the plans saved here (components/household/BrowserBoundary.tsx), so never say they were cleared anywhere else.
+  // Only this address clears the plans saved here, and only after deletion was confirmed in this browser
+  // (components/household/BrowserBoundary.tsx), so never say they were cleared anywhere else.
   if (done && state !== "done") redirect("/account/delete?state=done");
   return <main className={`kw-backdrop ${styles.screen}`}>
   <div className="container narrow"><div className="kw-glass">

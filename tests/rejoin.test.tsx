@@ -55,6 +55,13 @@ it.each([["paid", "confirming"], ["unpaid", "pending"]])("shows a new payment th
   const { db, fetcher } = fakes(true, { payment_status });
   expect(await purchaseDetails(adult, db, fetcher)).toEqual({ standing });
 });
+it("makes no offer when it can't read whether the next one has been paid for", async () => {
+  const { db } = fakes(true, { payment_status: "paid" });
+  const found = await purchaseDetails(adult, db, async () => { throw new Error("timeout"); });
+  expect(found.standing).toBe("closed"); expect(found.rejoin).toBeUndefined();
+  const unread = { rpc: async () => ({ data: true, error: null }), from: () => ({ select: () => ({ eq: () => ({ eq: async () => ({ data: null, error: {} }) }) }) }) };
+  expect((await purchaseDetails(adult, unread as unknown as SupabaseClient)).rejoin).toBeUndefined();
+});
 it("puts the link on the ended note, hidden in the store apps and gone when sales close", () => {
   const note = (open: boolean, rejoin: boolean) => renderToStaticMarkup(<StandingNote standing="closed" state={membershipState(adult, ended)} rejoin={rejoin} sales={open} />);
   expect(note(true, true)).toMatch(/<p data-kw-buy="true"><a[^>]*href="\/checkout\/system"[^>]*>See the membership<\/a>/);
