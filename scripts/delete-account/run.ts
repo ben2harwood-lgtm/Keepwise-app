@@ -1,5 +1,5 @@
 /** The steps behind scripts/delete-account.mjs. The deletion itself is the website's own (lib/account-erasure.ts). */
-import { randomBytes } from "node:crypto";
+import { createHmac, randomBytes } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { deletionState, eraseAccount, finishErasure, receiptHash, refusal } from "../../lib/account-erasure";
 import { getDb } from "../../lib/db";
@@ -107,9 +107,13 @@ async function verified(run: Run): Promise<boolean> {
   return true;
 }
 
+/** Twenty random characters, then five that check the address. They catch a mistyped address and can't be turned back into one. */
+export function makeReference(email: string, random = randomBytes(10).toString("hex")): string {
+  return (random + createHmac("sha256", random).update(email).digest("hex").slice(0, 5)).match(/.{5}/g)!.join("-");
+}
 /** The last two steps before anything changes: the reference is written down, then the address is typed again. */
 async function certain(run: Run): Promise<boolean> {
-  run.reference = randomBytes(10).toString("hex").match(/.{5}/g)!.join("-");
+  run.reference = makeReference(run.email);
   run.talk.say(`\nWrite this reference in the private record now: ${run.reference}`);
   run.talk.say("If this stops halfway, only the reference can finish it.");
   run.talk.say("Deleting can't be undone.");
@@ -132,10 +136,9 @@ async function finish(run: Run): Promise<Outcome> {
     }
   }
   talk.say(`\nDeleted. The deletion with reference ${run.reference} is finished.`);
-  if (!run.email) run.email = await answer(talk, "Type the address it was for, to check the forms: ");
   const now = await find(db, run.email);
   if (now.accounts.length || now.sign_ins.length) {
-    talk.say("\nThere is an account or a sign-in at this address now. It was made after that deletion, or this isn't the address it was for.");
+    talk.say("\nThere is an account or a sign-in at this address now. It was made after that deletion.");
     talk.say("It hasn't been touched. Don't tell them that everything is gone. Tell Ben, and treat it as a new request.");
     return "unfinished";
   }
@@ -241,7 +244,12 @@ async function deleteSignIn(run: Run, found: Found): Promise<Outcome> {
 
 async function resume(run: Run, typed: string): Promise<Outcome> {
   const { db, talk } = run;
-  if (!/^[a-f0-9]{5}(-[a-f0-9]{5}){3}$/.test(typed)) return stop(talk, "Type new, or a reference such as 1a2b3-4c5d6-7e8f9-0a1b2.");
+  if (!/^[a-f0-9]{5}(-[a-f0-9]{5}){4}$/.test(typed)) return stop(talk, "Type new, or a reference such as 1a2b3-4c5d6-7e8f9-0a1b2-c3d4e.");
+  run.email = await answer(talk, "Type the address it was for: ");
+  if (makeReference(run.email, typed.replace(/-/g, "").slice(0, 20)) !== typed) {
+    talk.say("\nStopped. This run changed nothing. The address and the reference don't belong together. Check both and try again.");
+    return "stopped";
+  }
   if (!(await jobsOf(db, typed)).length) {
     talk.say("\nStopped. Nothing was found with this reference in this project. That doesn't show that anything was deleted.");
     talk.say("Check the reference and the project, wait a minute and try again. If it still finds nothing, tell Ben.");
@@ -278,7 +286,7 @@ export async function runDeletion(talk: Talk, client?: SupabaseClient): Promise<
       return await verified(run) ? await forms(run) : stop(talk, "The answers didn't match.");
     }
     talk.say("\nNothing was found with this address in this project. That doesn't show that an earlier deletion finished.");
-    talk.say("To check an earlier deletion, run this again with its reference. Otherwise send the standard answer, and don't say that there is no account.");
+    talk.say("To check an earlier deletion, run this again with its reference. Otherwise follow \"If nothing is found\" in the support drill.");
     return "stopped";
   } catch {
     if (run.step === "started") return await unknown(run);

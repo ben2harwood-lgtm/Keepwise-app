@@ -5,7 +5,7 @@ import { createServer, type AddressInfo } from "node:net";
 import path from "node:path";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { startStack } from "../scripts/local-stack/stack.mjs";
-import { runDeletion } from "../scripts/delete-account/run";
+import { makeReference, runDeletion } from "../scripts/delete-account/run";
 import { getDb } from "../lib/db";
 
 let stack: Awaited<ReturnType<typeof startStack>>; let db: SupabaseClient;
@@ -50,7 +50,7 @@ type Answer = string | (() => Promise<string>);
 const sure = ["confirmed", "K7P2QX", "k7p2qx"];
 /** A new request where writing to the address is safe. */
 const run = (email: string, ...answers: Answer[]) => talk("new", "yes", email, ...answers);
-const referenceIn = (text: string) => /record now: ([a-f0-9-]{23})/.exec(text)![1];
+const referenceIn = (text: string) => /record now: ([a-f0-9-]{29})/.exec(text)![1];
 /** Answers in order. A function runs first, so something can change while the question waits. */
 async function talk(...answers: Answer[]) {
   const said: string[] = []; const left = [...answers];
@@ -244,7 +244,7 @@ describe("deleting an account asked for by email", () => {
   });
 
   it("says only that nothing was found for an unknown address or reference", async () => {
-    for (const { result, text } of [await run("nobody@example.test"), await talk("00000-00000-00000-00000")]) {
+    for (const { result, text } of [await run("nobody@example.test"), await talk(makeReference("nobody@example.test"), "nobody@example.test")]) {
       expect(result).toBe("stopped"); expect(text).toMatch(/Nothing was found with this (address|reference) in this project\./); expect(text).not.toMatch(/Deleted|[Yy]ou can tell them/);
     }
   });
@@ -260,6 +260,16 @@ describe("deleting an account asked for by email", () => {
     expect(first.result).toBe("unfinished"); expect(first.text).toContain("NOT FINISHED"); expect(first.text).not.toContain("Deleted.");
     expect(await one("select subject from kwe_erasure_jobs where subject = $1", [who.subject])).toBeTruthy();
     expect((await talk(referenceIn(first.text), who.email, "cleared")).result).toBe("deleted"); expect(await traces(who.subject)).toEqual([]);
+  });
+
+  it("won't carry on with a reference when the address typed isn't the one it was made for", async () => {
+    const who = await member(); await stack.sql("insert into enquiries (kind, contact_name, email) values ('concierge', 'Made-up Person', $1)", [who.email]);
+    const down = vi.spyOn(db.auth.admin, "deleteUser").mockResolvedValue({ data: null, error: { code: "unexpected_failure" } } as never);
+    const reference = referenceIn((await run(who.email, ...sure, who.email)).text); down.mockRestore(); const before = await everything();
+    const wrong = await talk(reference, `x${who.email}`, "cleared");
+    expect(wrong.result).toBe("stopped"); expect(wrong.unasked).toBe(1); expect(wrong.text).toContain("don't belong together"); expect(wrong.text).not.toMatch(/Deleted|You can tell them/);
+    expect(await everything()).toEqual(before);
+    expect((await talk(reference, ` ${who.email.toUpperCase()} `, "cleared")).result).toBe("deleted");
   });
 
   it("finds an address stored with capitals, and stops when two accounts match", async () => {

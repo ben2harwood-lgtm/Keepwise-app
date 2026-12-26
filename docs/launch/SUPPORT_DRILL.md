@@ -158,10 +158,11 @@ Rehearse this with made-up people before sign-in opens, once from the account's 
 
 1. If writing is safe, write a new email to the account's address, even if the request seemed to come from it. A sender's
    address can be faked, so don't press reply.
-2. Put a new code in it: six random letters and numbers, used once. Write: "Someone asked us to delete the KeepWise account at
-   this address. If you want that, reply with yes and this code within 14 days. Deleting can't be undone. If you didn't ask,
-   tell us and we won't delete anything." They can also delete it themselves at
-   [`/account`](../../app/account/page.tsx).
+2. Put a new code in it: six random letters and numbers, used once. Write: "Someone asked us to delete anything KeepWise holds
+   for this email address, including any account. If you want that, reply with yes and this code within 14 days. Deleting can't
+   be undone. If there is an account, any free year or unused gift code ends with it. If you didn't ask, tell us and we won't
+   delete anything." Send the same words whether or not there is an account, and don't look first. Don't add that they can
+   delete it themselves at [`/account`](../../app/account/page.tsx) unless they ask how.
 3. Go on only if the reply says yes and has the code.
 4. If the answer is no, stop and tell Ben.
 5. If nobody answers in 14 days, delete nothing and close the request. They can ask again at any time.
@@ -185,7 +186,8 @@ If there's any doubt, delete nothing.
 2. It asks for the website's settings. Check the project's host against your own notes. Never put a key in the command, a file or chat.
 3. Check the joining date and membership it shows against the request. It uses the same steps for an address that asked for a code and never joined.
 4. Write down the reference before you type the address again. Nothing is deleted before that.
-5. If it says NOT FINISHED or NOT CONFIRMED, wait a minute, run it again and type that reference. Don't tell them it's done.
+5. If it says NOT FINISHED or NOT CONFIRMED, wait a minute, run it again and type that reference,
+   then the same address. Don't tell them it's done.
 6. If it finds a new sign-in at the same address, stop. That may be another person. It needs its own request and its own check.
 7. Don't just remove the person in the Supabase dashboard. That leaves their address in our own records.
 
@@ -217,6 +219,13 @@ Write only when the script says you can tell them, and only to the safe address:
 sign-in and what you sent through our forms. We keep payment records for six years from the end of the financial year, without your address,
 because the law asks us to. Plans saved on your own devices stay there until you clear them. If you're unhappy with this, you
 can complain to us by replying, complain to the Information Commissioner's Office at ico.org.uk, or go to court." Leave out what doesn't apply, and add anything else we kept and why.
+
+**If nothing is found.** Check that you typed the address correctly. If they replied with our code, send this to that address
+only: "Thank you for confirming. There's nothing under this email address now, apart from our emails about this request. We can
+only answer for this address. If you may have used another one, write to us from it and we'll check it in the same way. If you're
+unhappy with this, you can complain to us by replying, complain to the Information Commissioner's Office at ico.org.uk, or go to
+court." If their emails to us are still in the inbox, deal with those first. If they didn't reply with our code, use step 7 and
+don't say what you found.
 
 **9. Keep a small private record**
 
