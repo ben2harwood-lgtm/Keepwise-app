@@ -73,8 +73,8 @@ describe.each(Object.entries(pages))("%s phone numbers", (route, page) => {
     for (const node of main.querySelectorAll("a") as Node[]) node.remove();
     // One line on the abuse at home card is for people who can't make a voice call, so its numbers aren't links on purpose.
     for (const node of main.querySelectorAll("#more-help p") as Node[]) if (text(node).startsWith("Deaf,")) node.remove();
-    // 159 also appears in the sentences that explain it, which aren't instructions to dial.
-    const left = text(main).match(/\b(999|101|111|116 123|0[38]\d\d(?: \d{3,4}){1,2})\b|dial 159/g) ?? [];
+    // 159 is plain text on purpose: see app/first-hour/numbers.tsx.
+    const left = text(main).match(/\b(999|101|111|116 123|0[38]\d\d(?: \d{3,4}){1,2})\b/g) ?? [];
     expect(left).toEqual([]);
   });
 });

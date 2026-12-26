@@ -173,7 +173,7 @@ export const AREAS: readonly TopicArea[] = [
     line: "Calm, practical guidance for the harder conversations, with official help routes.",
     items: ["Cyberbullying", "Online challenges", "Livestreaming", "Doxxing"],
     pillar: "Grow up AI-wise and online-wise",
-    aiAge: !LINE_FIXES.ONLINE_HARMS.held ? LINE_FIXES.ONLINE_HARMS.text : "AI has added new forms of old harms, such as fake images of real people. The first steps stay the same: keep the evidence, and get help from a trusted adult and the official services.",
+    aiAge: !LINE_FIXES.ONLINE_HARMS.held ? LINE_FIXES.ONLINE_HARMS.text : "AI has added new forms of old harms, such as fake images of real people.",
     free: [EMERGENCY],
     planned: ["More topics, once our safeguarding review clears them"],
   },

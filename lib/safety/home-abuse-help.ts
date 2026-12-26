@@ -10,11 +10,13 @@ export const homeAbuseHelpHeld = (): boolean => true;
 export const HOME_ABUSE_HELP = {
   TITLE: "Afraid of someone at home?",
   LEAVE: "Leave this page now",
-  DANGER: { lead: "If you're in danger, call 999 now.", rest: "Speak if you can, even in a whisper." },
-  SILENT: "If you can't speak, cough or tap the phone. On a mobile, press 55 if you're asked to, or the call may be ended. On a landline, stay on the line. 55 only works on a mobile.",
-  ADDRESS: "Pressing 55 doesn't tell the police where you are, so give your address if you can.",
-  TEXT_999: "Deaf, or have a speech impairment? For sign language, use the 999 BSL app or 999bsl.co.uk, with no need to register. You can also call 18000 in the Relay UK app. You can text 999 only if your phone is already registered, and don't assume help is coming until you get a reply. To register for next time, text REGISTER to 999 when nobody can see your phone, read the reply, then text YES. These messages can stay on your phone.",
-  TRACES: "This page stays in your browser history, and calls, texts and chats can show on your phone. If someone checks your phone, use one they can't see, if you can.",
+  DANGER: { lead: "If you're in danger, call 999 now.", rest: "Listen to the operator. Speak, whisper, cough or tap only if nobody who might hurt you can hear." },
+  SILENT: "On a mobile, press 55 when you're asked to, or the call may be ended. On a landline, stay on the line. 55 only works on a mobile.",
+  ADDRESS: "Pressing 55 doesn't tell the police where you are. Say where you need help only if nobody who might hurt you can hear.",
+  TRACES: "Leaving this page doesn't erase your browser history, and Back may still bring you here. Calls, texts and chats can leave traces too. If you can, use a device the other person can't use or check.",
+  BSL: "Deaf, hard of hearing or have a speech impairment? If you use British Sign Language, make a video call with the 999 BSL app or at 999bsl.co.uk. You don't need to register.",
+  RELAY: "If you've set up Relay UK, tap 999 in the app and confirm, or dial 18000 on your phone. Tap Join when you're asked.",
+  TEXT_999: "Only text 999 if you have no other option and your mobile is already registered. Say which service you need, what's happening and exactly where you are. A delivery report isn't a reply, so don't assume help is coming until they confirm it. No reply after a couple of minutes? Dial 18000, or ask someone you trust to call 999.",
   ANY_TIME: "For free help at any time of day:",
   ENGLAND: "England, for women: 0808 2000 247",
   ENGLAND_ANYONE: "England, for anyone, including men: Victim Support, 0808 168 9111",
@@ -22,8 +24,9 @@ export const HOME_ABUSE_HELP = {
   WALES: "Wales, for anyone: 0808 80 10 800",
   NI: "Northern Ireland, for anyone aged 18 or over: 0808 802 1414",
   MEN: "Men can also call the Men's Advice Line on 0808 801 0327, 10am to 5pm, Monday to Friday. It may close on bank holidays.",
-  NO_CALL: "Can't call a helpline? In Wales, text 07860 077333. In Scotland, text 07401 288595. In Northern Ireland, chat at dsahelpline.org. In England, chat at victimsupport.org.uk. All four are open at any time.",
-  UNDER_18: "If you're under 18, call Childline free, any time, on 0800 1111.",
+  NO_CALL: "Can't call a helpline? Use a phone the other person can't check, because a reply may come later. In Wales, text 07860 077333. Standard text charges apply, and a reply can take up to four hours. In Scotland, text 07401 288595. They aim to reply within two hours. Both send an automatic reply. In England, chat at victimsupport.org.uk. In Northern Ireland, if you're 18 or over, chat at dsahelpline.org.",
+  UNDER_18: "If you're under 19, you can call Childline free, any time, on 0800 1111, or chat at childline.org.uk.",
+  REGISTER: { lead: "Registering to text 999 in future.", rest: "Only do this when nobody can see your phone. Text REGISTER to 999, read the whole reply, then text YES. Wait for the message that says you're registered. These messages can stay on your phone." },
 } as const;
 
 /** Every line that needs a recorded approval before the hold comes off, as it reads on the page. */

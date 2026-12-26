@@ -3,7 +3,8 @@ import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { brand } from "../../lib/brand";
-import { LINE_FIXES, urgentLine } from "../../lib/safety/line-fixes";
+import { FIRST_HOUR_LINES as NEW, helpPageLinesHeld } from "../../lib/safety/help-page-lines";
+import { urgentLine } from "../../lib/safety/line-fixes";
 import { PrintButton } from "../../components/free-tools/PrintButton";
 import { WhatNext } from "../../components/free-tools/WhatNext";
 import { EasyRead, EasyReadLink } from "../../components/free-tools/LearningExtras";
@@ -28,6 +29,9 @@ export const metadata: Metadata = {
  *  - Facts checked 6 Dec 2026, steps 1 to 3 re-checked 21 Dec 2026 (sources listed at the foot of the page). Recheck monthly.
  */
 
+/** The corrections from 26 December are off until Ben signs them. Then delete each old line that a new one replaces. */
+const fixed = !helpPageLinesHeld();
+
 const STEPS = [
   { id: "stop", title: "Stop all contact" },
   { id: "bank", title: "Call your bank" },
@@ -35,7 +39,7 @@ const STEPS = [
   { id: "evidence", title: "Write down what happened" },
   { id: "report", title: "Report it" },
   { id: "rules", title: "What rules may apply" },
-  { id: "family", title: "Tell your family" },
+  { id: "family", title: fixed ? NEW.TELL_TITLE : "Tell your family" },
 ] as const;
 
 const REMOVE_APP = "If you installed an app because someone asked you to, remove it. Don't use online banking on that device until it has been checked.";
@@ -121,8 +125,12 @@ export default function FirstHourPage() {
 
         <div className={`narrow ${styles.stack}`}>
           <Step n={1} id="stop" title="Stop all contact">
-            <p className={styles.doFirst}>{COPY.SCREEN}</p>
+            {!fixed && <p className={styles.doFirst}>{COPY.SCREEN}</p>}
             <p className={styles.doFirst}>Hang up, stop replying, and don&apos;t send any more money.</p>
+            {fixed && <>
+              <p className={styles.doFirst}>{NEW.SCREEN}</p>
+              <p className={styles.doFirst}><Line text={NEW.STILL_HAPPENING} /></p>
+            </>}
             <ul>
               <li>Don&apos;t argue or tell them you know. Just stop.</li>
               <li>If they call back pretending to be your bank, the police or a lawyer, hang up. Real ones will never ask you to move money to keep it safe.</li>
@@ -130,23 +138,26 @@ export default function FirstHourPage() {
           </Step>
 
           <Step n={2} id="bank" title="Call your bank">
+            {/* The landline warning goes above the bank's number once the corrections are on (Astra A09 J01-22). */}
+            {fixed && <p className={styles.doFirst}>{COPY.LANDLINE}</p>}
             <p className={styles.doFirst}><Line text={COPY.CALL_BANK} /></p>
-            <p>{COPY.LANDLINE}</p>
+            {!fixed && <p>{COPY.LANDLINE}</p>}
             <p>{COPY.ABOUT_159}</p>
             <ul>
               <li>{COPY.CALL_EVEN_IF}</li>
               <li>{COPY.RECEIVED}</li>
               <li>Ask the bank to try to stop or recall the payment, block your cards, and check for any other payments or new payees.</li>
               <li>Write down the date, the time, who you spoke to and any reference number.</li>
-              <li>Paid by card on a website? Call your card provider in the same way.</li>
+              <li>{fixed ? NEW.PAID_BY_CARD : "Paid by card on a website? Call your card provider in the same way."}</li>
             </ul>
           </Step>
 
           <Step n={3} id="secure" title="Secure your accounts">
+            {fixed && <p><Line text={NEW.WATCHED} /></p>}
             <p className={styles.doFirst}>{COPY.PASSWORD}</p>
             <ul>
               <li>{COPY.CODE}</li>
-              <li>Your email can reset everything else, so do it first. Then banking, then anything that uses the same password.</li>
+              <li>{fixed ? NEW.EMAIL_FIRST : "Your email can reset everything else, so do it first. Then banking, then anything that uses the same password."}</li>
               <li>Turn on 2-step verification wherever you can.</li>
               <li>{REMOVE_APP}</li>
               <li>{COPY.CARD}</li>
@@ -161,6 +172,7 @@ export default function FirstHourPage() {
             </div>
             <p className={styles.doFirst}>Don&apos;t delete other evidence yet. Write down what happened while it&apos;s fresh.</p>
             <ul>
+              {fixed && <li>{NEW.DONT_REOPEN}</li>}
               {/* Red-team F2: the condition comes first so a stressed reader sees it before "screenshot". */}
               <li><strong>Only if no image or video is visible, and never an image or video of anyone under 18:</strong> screenshot the messages, the profile and any website address.</li>
               <li>Note the number that called you, the time, and the account details you paid.</li>
@@ -177,6 +189,7 @@ export default function FirstHourPage() {
               <li>
                 <strong>Scotland:</strong> call Police Scotland on <Tel n="101" />.
               </li>
+              {fixed && <li><Line text={NEW.NI_POLICE} /> <Line text={NEW.NI_101} /></li>}
               <li><strong>{IMAGE_WARNING}</strong> Only forward messages that contain text alone.</li>
               <li>Forward a scam text to <span className={styles.number}>7726</span>. It&apos;s free.</li>
               <li>Forward a scam email to <a href="mailto:report@phishing.gov.uk">report@phishing.gov.uk</a>.</li>
@@ -185,22 +198,22 @@ export default function FirstHourPage() {
           </Step>
 
           <Step n={6} id="rules" title="What rules may apply">
-            <p className={styles.doFirst}>We can&apos;t tell you whether you&apos;ll get money back. Your bank decides, and you can challenge its answer.</p>
+            <p className={styles.doFirst}>{fixed ? NEW.OUTCOME : "We can't tell you whether you'll get money back. Your bank decides, and you can challenge its answer."}</p>
             <ul>
               <li>
-                <strong>A bank transfer you were tricked into making.</strong> Since October 2024, UK banks and payment firms have had to reimburse many victims of these scams when the money went by Faster Payments or CHAPS, up to £85,000 per claim. They can take off up to £100, and they can refuse in a few cases, such as gross negligence, which is a high bar. Neither applies if something about your circumstances made it harder for you to protect yourself from the scam, so tell your bank if that was true for you.
+                <strong>A bank transfer you were tricked into making.</strong> {fixed ? NEW.TRANSFER : "Since October 2024, UK banks and payment firms have had to reimburse many victims of these scams when the money went by Faster Payments or CHAPS, up to £85,000 per claim. They can take off up to £100, and they can refuse in a few cases, such as gross negligence, which is a high bar. Neither applies if something about your circumstances made it harder for you to protect yourself from the scam, so tell your bank if that was true for you."}
               </li>
               <li>
-                <strong>A card payment.</strong> Ask your card provider about a chargeback. If you paid at least part of it on a credit card and the item&apos;s cash price was more than £100 and no more than £30,000, Section 75 of the Consumer Credit Act may also help.
+                <strong>A card payment.</strong> {fixed ? NEW.CARD : "Ask your card provider about a chargeback. If you paid at least part of it on a credit card and the item's cash price was more than £100 and no more than £30,000, Section 75 of the Consumer Credit Act may also help."}
               </li>
               <li>
-                <strong>A payment you didn&apos;t make or agree to.</strong> Different rules apply. Tell your bank it was taken without your permission.
+                <strong>A payment you didn&apos;t make or agree to.</strong> {fixed ? NEW.NOT_AGREED : "Different rules apply. Tell your bank it was taken without your permission."}
               </li>
               <li>
-                <strong>Cash, cryptocurrency or gift cards.</strong> The rules above usually don&apos;t cover these, but report it anyway.
+                <strong>Cash, cryptocurrency or gift cards.</strong> {fixed ? NEW.OTHER_MONEY : "The rules above usually don't cover these, but report it anyway."}
               </li>
               <li>
-                <strong>If you disagree with your bank,</strong> complain to the bank first, then to the free <a href="https://www.financial-ombudsman.org.uk/">Financial Ombudsman Service</a>.
+                <strong>If you disagree with your bank,</strong> complain to the bank first, then to the free <a href="https://www.financial-ombudsman.org.uk/">Financial Ombudsman Service</a>.{fixed && ` ${NEW.DISAGREE}`}
               </li>
             </ul>
             <div className={styles.callout}>
@@ -216,7 +229,7 @@ export default function FirstHourPage() {
               <li>Warn family and friends if the scammer used your name, number or accounts.</li>
               <li>When you&apos;re ready, agree a <Link href="/code-word">family code word and callback rule</Link> together, so the next call is easier to check.</li>
               <li>
-                If this has left you very low, talk to someone now: Samaritans, any time, on <Tel n="116 123" />.
+                {fixed && <><Line text={NEW.LOW} /> </>}If this has left you very low, talk to someone now: Samaritans, any time, on <Tel n="116 123" />.
               </li>
             </ul>
           </Step>
@@ -226,12 +239,16 @@ export default function FirstHourPage() {
             <div className={styles.panelBody}>
               <h3 className={styles.legend}>An account has been hacked</h3>
               <p>
-                Use the service&apos;s own recovery page: type its address yourself, never use a link from a message. Start with your email account. Then change the password, turn on 2-step verification, check the recovery phone and email, and tell your contacts not to trust messages from that account for now. The <a href="https://www.ncsc.gov.uk/guidance/recovering-a-hacked-account">National Cyber Security Centre</a> has step-by-step help.
+                {fixed ? NEW.HACKED : "Use the service's own recovery page: type its address yourself, never use a link from a message. Start with your email account. Then change the password, turn on 2-step verification, check the recovery phone and email, and tell your contacts not to trust messages from that account for now."} The <a href="https://www.ncsc.gov.uk/guidance/recovering-a-hacked-account">National Cyber Security Centre</a> has step-by-step help.
               </p>
               <h3 className={styles.legend}>A phone is lost or stolen</h3>
-              <p>
-                From another device you trust, try to lock the phone. Open Find My for an iPhone or Find Hub for Android and mark the phone as lost. {!LINE_FIXES.STOLEN_PHONE_BANK.held && `${LINE_FIXES.STOLEN_PHONE_BANK.text} `}Call your mobile network to block the SIM even if you couldn&apos;t lock the phone. If it was stolen, report it to the police on <Tel n="101" />. Then change your email and banking passwords.
-              </p>
+              {fixed ? <>
+                <p><strong><Line text={NEW.THEFT} /></strong></p>
+                <p>{NEW.LOCK} {NEW.PHONE_BANK} {NEW.SIM}</p>
+                <p><Line text={NEW.THEFT_REPORT} /></p>
+              </> : <p>
+                From another device you trust, try to lock the phone. Open Find My for an iPhone or Find Hub for Android and mark the phone as lost. Call your mobile network to block the SIM even if you couldn&apos;t lock the phone. If it was stolen, report it to the police on <Tel n="101" />. Then change your email and banking passwords.
+              </p>}
               <h3 className={styles.legend}>A private or intimate image or video has been shared</h3>
               <p>{"Don't pay, and don't save, screenshot or forward it."}</p>
               <p>
@@ -248,8 +265,8 @@ export default function FirstHourPage() {
             <p><strong><Line text={urgentLine()} /></strong></p>
             <ImmediateSteps
               titles={[STEPS[0].title, STEPS[1].title, STEPS[2].title]}
-              disconnect={precautions.disconnect}
-              bank={<><li><Line text={COPY.CALL_BANK} /></li><li>{COPY.LANDLINE}</li><li>{COPY.ABOUT_159}</li></>}
+              disconnect={fixed ? NEW.EASY_DISCONNECT : precautions.disconnect}
+              bank={<>{fixed && <li>{COPY.LANDLINE}</li>}<li><Line text={COPY.CALL_BANK} /></li>{!fixed && <li>{COPY.LANDLINE}</li>}<li>{COPY.ABOUT_159}</li></>}
               beforePasswords={precautions.beforePasswords}
             />
             <h3>4. {STEPS[3].title}</h3>
@@ -262,13 +279,15 @@ export default function FirstHourPage() {
             <ul>
               <li><Line text="England, Wales and Northern Ireland: Report Fraud. Phone 0300 123 2040." /></li>
               <li><Line text="Scotland: phone Police Scotland on 101." /></li>
-              <li>Forward scam texts to 7726. It is free.</li>
+              {fixed && <li><Line text={NEW.EASY_NI} /></li>}
+              <li>{fixed ? NEW.EASY_7726 : "Forward scam texts to 7726. It is free."}</li>
             </ul>
             <ul className={styles.easyReadAfter}>
               <li>We can&apos;t tell you whether you&apos;ll get money back.</li>
-              <li>Your bank decides.</li>
+              <li>{fixed ? NEW.EASY_REFUND : "Your bank decides."}</li>
               <li>You can ask them to look again.</li>
               <li>{"Tell one person you trust. If you're under 18, tell a trusted adult."}</li>
+              {fixed && <li><Line text={NEW.EASY_LOW} /></li>}
               <li><Line text="Feeling very low? Samaritans, any time: 116 123." /></li>
             </ul>
           </EasyRead>

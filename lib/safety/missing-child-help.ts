@@ -8,9 +8,10 @@
 export const missingChildHelpHeld = (): boolean => true;
 
 export const MISSING_CHILD_HELP = {
-  TITLE: "You can't find or reach your child",
-  EMERGENCY: "Call 999 now if they're a young child, may be in danger, might hurt themselves, could easily come to harm, or may be with someone they only know online. If you're not sure, call 999.",
-  OTHERWISE: "If you're sure none of that applies, quickly check your home, your messages, their friends and family, and where they were last seen. Small children can hide in small spaces. If you still can't find them, call 999. Tell the police what you've checked.",
+  TITLE: "You think your child is missing",
+  EMERGENCY: "Call 999 now if they're a young child, may be in danger, might hurt themselves, could easily come to harm, or may be with someone they only know online. If you're not sure whether they're in danger, call 999.",
+  YOUNG: "For a young child, call 999 first. Then check small spaces nearby.",
+  OTHERWISE: "If you're sure none of that applies, quickly try calling your child, check messages, and contact friends and family. If they're still missing, call the police on 101 now. Don't wait until you've finished searching. If you become worried that they're in danger, call 999 straight away.",
   NO_WAIT: "You don't have to wait 24 hours to report a child missing.",
 } as const;
 

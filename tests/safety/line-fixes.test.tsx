@@ -8,36 +8,46 @@ type Fixes = typeof import("../../lib/safety/line-fixes");
 const fixes = async (held: boolean) => {
   vi.resetModules();
   vi.doMock("../../lib/safety/line-fixes", async (original) => {
-    const { LINE_FIXES, QUICK_EXIT_LINE, URGENT_LINE } = await original<Fixes>();
-    return { URGENT_LINE, urgentLine: () => (held ? URGENT_LINE.signed : URGENT_LINE.text), QUICK_EXIT_LINE: { ...QUICK_EXIT_LINE, held }, LINE_FIXES: Object.fromEntries(Object.entries(LINE_FIXES).map(([id, line]) => [id, { ...line, held }])) };
+    const { LINE_FIXES, QUICK_EXIT_LINE, urgentLine } = await original<Fixes>();
+    return { urgentLine, QUICK_EXIT_LINE: { ...QUICK_EXIT_LINE, held }, LINE_FIXES: Object.fromEntries(Object.entries(LINE_FIXES).map(([id, line]) => [id, { ...line, held }])) };
   });
 };
+/** Every sentence of a correction, the panel's list of numbers included. */
+const words = (line: object): string[] => Object.values(line).flat().filter((value) => typeof value === "string");
 afterEach(() => { vi.doUnmock("../../lib/safety/line-fixes"); vi.resetModules(); });
 
 describe("corrections to safety lines on the site", () => {
   it("shows a new line only once Ben has approved it", async () => {
     const { LINE_FIXES, QUICK_EXIT_LINE } = await import("../../lib/safety/line-fixes");
-    expect(unapproved([...Object.values(LINE_FIXES), QUICK_EXIT_LINE].filter((line) => !line.held).map((line) => line.text))).toEqual([]);
+    expect(unapproved([...Object.values(LINE_FIXES), QUICK_EXIT_LINE].filter((line) => !line.held).flatMap(words))).toEqual([]);
   });
 
-  it("opens with a 999 line Ben has signed", async () => {
-    const { URGENT_LINE, urgentLine } = await import("../../lib/safety/line-fixes");
-    expect(unapproved([urgentLine(), URGENT_LINE.signed])).toEqual([]);
+  it("opens both pages with the 999 line Ben has signed", async () => {
+    const { urgentLine } = await import("../../lib/safety/line-fixes");
+    expect(unapproved([urgentLine()])).toEqual([]);
     const { default: Emergency } = await import("../../app/emergency/page");
-    expect(parsePage(renderToStaticMarkup(<Emergency />)).text.replace(/\s+/g, " ")).toContain(URGENT_LINE.signed);
+    expect(parsePage(renderToStaticMarkup(<Emergency />)).text.replace(/\s+/g, " ")).toContain(urgentLine());
     const { default: FirstHour } = await import("../../app/first-hour/page");
     const page = parsePage(renderToStaticMarkup(<FirstHour />)).text.replace(/\s+/g, " ");
     expect(page.split(urgentLine())).toHaveLength(3);
-    expect(page.includes(URGENT_LINE.text)).toBe(!URGENT_LINE.held);
+    // Sending every crime happening now to 999 was never signed, and is wrong for a scam online.
+    expect(page).not.toContain("a crime is happening right now");
   });
 
   it("keeps the words sent for the outside check", async () => {
     const { LINE_FIXES, QUICK_EXIT_LINE } = await import("../../lib/safety/line-fixes");
-    expect([...Object.values(LINE_FIXES), QUICK_EXIT_LINE].map((line) => line.text)).toMatchInlineSnapshot(`
+    expect([...Object.values(LINE_FIXES), QUICK_EXIT_LINE].flatMap(words)).toMatchInlineSnapshot(`
       [
-        "AI has added new forms of old harms, such as fake images of real people. The first steps stay the same: write down what happened, and get help from a trusted adult and the official services. Never screenshot, save or forward a nude or sexual image or video of anyone under 18, even as evidence.",
-        "If it was stolen, or someone could get into it, call your bank on the number on your card or statement to freeze the cards and banking on the phone.",
-        "The Quick exit button at the top of this page leaves this page at once, but it doesn’t clear your browser history or call log.",
+        "AI has added new forms of old harms, such as fake images of real people. If anyone is in immediate danger, call 999 now. Otherwise, get help from a trusted adult and use the emergency signpost to find the right service. You don't need to collect evidence before you report it. Never open, screenshot, save or forward a nude or sexual picture or video of someone who was under 18 when it was made, even as evidence. That includes fakes.",
+        "Use Quick exit to leave this page. It doesn’t erase your browser history or call log, and Back may still bring you here.",
+        "Calls can show in your phone’s call log. If someone checks your phone, use one they can’t check, if you can.",
+        "In danger now? Call 999. Listen to the operator. Speak, whisper, cough or tap only if nobody who might hurt you can hear. On a mobile, press 55 when you’re asked to. On a landline, stay on the line.",
+        "England, for women: 0808 2000 247",
+        "England, for anyone, including men: Victim Support, 0808 168 9111",
+        "Scotland, for anyone: 0800 027 1234",
+        "Wales, for anyone: 0808 80 10 800",
+        "Northern Ireland, for anyone aged 18 or over: 0808 802 1414",
+        "Men’s Advice Line: 0808 801 0327, 10am to 5pm, Monday to Friday",
       ]
     `);
   });
@@ -48,17 +58,9 @@ describe("corrections to safety lines on the site", () => {
     const { AREAS } = await import("../../lib/topics/areas");
     const { aiAge } = AREAS.find((area) => area.slug === "online-harms")!;
     expect(aiAge === LINE_FIXES.ONLINE_HARMS.text).toBe(!held);
-    expect(aiAge.includes("keep the evidence")).toBe(held);
-  });
-
-  it.each([true, false])("puts the bank straight after locking a stolen phone (held: %s)", async (held) => {
-    await fixes(held);
-    const { LINE_FIXES } = await import("../../lib/safety/line-fixes");
-    const { default: FirstHour } = await import("../../app/first-hour/page");
-    const page = parsePage(renderToStaticMarkup(<FirstHour />)).text.replace(/\s+/g, " ");
-    const bank = held ? "" : ` ${LINE_FIXES.STOLEN_PHONE_BANK.text}`;
-    expect(page).toContain(`mark the phone as lost.${bank} Call your mobile network`);
-    expect(page.includes(LINE_FIXES.STOLEN_PHONE_BANK.text)).toBe(!held);
+    // Until it's signed the page shows only the first sentence. The old second one could mean saving a picture (Astra A12 J02-1).
+    if (held) expect(aiAge).toBe(LINE_FIXES.ONLINE_HARMS.text.split(". ")[0] + ".");
+    expect(aiAge).not.toContain("keep the evidence");
   });
 
   it.each([
@@ -69,9 +71,9 @@ describe("corrections to safety lines on the site", () => {
     await fixes(held);
     const { QUICK_EXIT_LINE } = await import("../../lib/safety/line-fixes");
     const { HelpIfWorried, QuickExit } = await import("../../components/sync/HelpIfWorried");
-    const words = parsePage(renderToStaticMarkup(<HelpIfWorried />)).text;
-    expect(words.includes(QUICK_EXIT_LINE.text)).toBe(!held);
-    expect(words.includes("opens a weather page at once")).toBe(held);
+    const panel = parsePage(renderToStaticMarkup(<HelpIfWorried />)).text;
+    for (const line of words(QUICK_EXIT_LINE)) expect(panel.includes(line)).toBe(!held);
+    expect(panel.includes("opens a weather page at once")).toBe(held);
 
     const replace = vi.fn(), setTimeout = vi.fn();
     const documentElement = { dataset: { app }, style: { display: "" } };

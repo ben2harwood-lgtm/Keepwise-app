@@ -29,11 +29,13 @@ describe("help for abuse at home", () => {
       [
         "Afraid of someone at home?",
         "Leave this page now",
-        "If you're in danger, call 999 now. Speak if you can, even in a whisper.",
-        "If you can't speak, cough or tap the phone. On a mobile, press 55 if you're asked to, or the call may be ended. On a landline, stay on the line. 55 only works on a mobile.",
-        "Pressing 55 doesn't tell the police where you are, so give your address if you can.",
-        "Deaf, or have a speech impairment? For sign language, use the 999 BSL app or 999bsl.co.uk, with no need to register. You can also call 18000 in the Relay UK app. You can text 999 only if your phone is already registered, and don't assume help is coming until you get a reply. To register for next time, text REGISTER to 999 when nobody can see your phone, read the reply, then text YES. These messages can stay on your phone.",
-        "This page stays in your browser history, and calls, texts and chats can show on your phone. If someone checks your phone, use one they can't see, if you can.",
+        "If you're in danger, call 999 now. Listen to the operator. Speak, whisper, cough or tap only if nobody who might hurt you can hear.",
+        "On a mobile, press 55 when you're asked to, or the call may be ended. On a landline, stay on the line. 55 only works on a mobile.",
+        "Pressing 55 doesn't tell the police where you are. Say where you need help only if nobody who might hurt you can hear.",
+        "Leaving this page doesn't erase your browser history, and Back may still bring you here. Calls, texts and chats can leave traces too. If you can, use a device the other person can't use or check.",
+        "Deaf, hard of hearing or have a speech impairment? If you use British Sign Language, make a video call with the 999 BSL app or at 999bsl.co.uk. You don't need to register.",
+        "If you've set up Relay UK, tap 999 in the app and confirm, or dial 18000 on your phone. Tap Join when you're asked.",
+        "Only text 999 if you have no other option and your mobile is already registered. Say which service you need, what's happening and exactly where you are. A delivery report isn't a reply, so don't assume help is coming until they confirm it. No reply after a couple of minutes? Dial 18000, or ask someone you trust to call 999.",
         "For free help at any time of day:",
         "England, for women: 0808 2000 247",
         "England, for anyone, including men: Victim Support, 0808 168 9111",
@@ -41,8 +43,9 @@ describe("help for abuse at home", () => {
         "Wales, for anyone: 0808 80 10 800",
         "Northern Ireland, for anyone aged 18 or over: 0808 802 1414",
         "Men can also call the Men's Advice Line on 0808 801 0327, 10am to 5pm, Monday to Friday. It may close on bank holidays.",
-        "Can't call a helpline? In Wales, text 07860 077333. In Scotland, text 07401 288595. In Northern Ireland, chat at dsahelpline.org. In England, chat at victimsupport.org.uk. All four are open at any time.",
-        "If you're under 18, call Childline free, any time, on 0800 1111.",
+        "Can't call a helpline? Use a phone the other person can't check, because a reply may come later. In Wales, text 07860 077333. Standard text charges apply, and a reply can take up to four hours. In Scotland, text 07401 288595. They aim to reply within two hours. Both send an automatic reply. In England, chat at victimsupport.org.uk. In Northern Ireland, if you're 18 or over, chat at dsahelpline.org.",
+        "If you're under 19, you can call Childline free, any time, on 0800 1111, or chat at childline.org.uk.",
+        "Registering to text 999 in future. Only do this when nobody can see your phone. Text REGISTER to 999, read the whole reply, then text YES. Wait for the message that says you're registered. These messages can stay on your phone.",
       ]
     `);
   });
@@ -68,7 +71,7 @@ describe("help for abuse at home", () => {
     const links: Link[] = card.querySelectorAll("a");
     expect(links.map((a) => a.getAttribute("href"))).toEqual([
       "https://www.bbc.co.uk/weather", "tel:999", "https://999bsl.co.uk/", "tel:08082000247", "tel:08081689111", "tel:08000271234", "tel:08088010800", "tel:08088021414", "tel:08088010327",
-      "sms:07860077333", "sms:07401288595", "https://dsahelpline.org/", "https://www.victimsupport.org.uk/help-and-support/get-help/support-near-you/live-chat/", "tel:08001111",
+      "sms:07860077333", "sms:07401288595", "https://www.victimsupport.org.uk/help-and-support/get-help/support-near-you/live-chat/", "https://dsahelpline.org/", "tel:08001111", "https://www.childline.org.uk/get-support/1-2-1-counsellor-chat/",
     ]);
     for (const link of links.filter((a) => /^(tel|sms):/.test(a.getAttribute("href")))) expect(link.getAttribute("href").slice(4)).toBe(link.text.replace(/ /g, ""));
     // GOV.UK's page gave this other number for Wales on 22 December 2026. The helpline's own page doesn't.
