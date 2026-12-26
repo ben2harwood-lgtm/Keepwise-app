@@ -68,4 +68,13 @@ describe("Change my answers keeps the Keep choice (flow review, 23 Dec)", () => 
     expect(data.has(STORAGE_KEY)).toBe(false);
     expect(browser.readAnswers()).toEqual(after);
   });
+
+  it("changing answers loaded from a file leaves the kept ones alone (A05 J03-9)", async () => {
+    const browser = await import("../lib/first-phone/browser");
+    browser.setAnswers(before, true);
+    browser.setTabAnswers(after);
+    await answerAgain({ ...(after as object), apps: [] });
+    expect(browser.readAnswers()).toMatchObject({ apps: [] });
+    expect(JSON.parse(data.get(STORAGE_KEY)!)).toEqual({ keep: true, choices: before });
+  });
 });

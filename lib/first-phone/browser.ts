@@ -74,33 +74,44 @@ export function restoreTemporaryAnswers(choices: FirstPhoneChoices | null, { kee
   temporary = next;
 }
 
+/**
+ * Without keep, any saved record must go too. Throws when it did not, or when the browser won't say: the parent is
+ * never told answers were removed when that failed. When the browser won't say, the new answers still last for
+ * this tab, so blocked storage doesn't stop a plan being made (Astra A05 J03-8).
+ */
 export function setAnswers(choices: FirstPhoneChoices | null, keep = false) {
   if (choices && keep) {
     window.localStorage.setItem(STORAGE_KEY, serialiseKeptChoices(choices));
     storageClearFailed = false;
     temporary = null;
-  } else {
-    const next = checkedCopy(choices);
-    const previousClearFailed = storageClearFailed;
-    if (!clearStoredKey()) {
-      let stillKept = false;
-      try {
-        const remaining = window.localStorage.getItem(STORAGE_KEY);
-        if (remaining !== null) {
-          let legacy = false;
-          try {
-            legacy = remaining.length <= MAX_ANSWERS_FILE_CHARS && parseChoices(JSON.parse(remaining)) !== null;
-          } catch { /* a corrupt record counts as still stored */ }
-          // An old auto-save is already hidden, so it does not block saving temporary answers.
-          stillKept = !legacy;
-        }
-      } catch { /* unreadable */ }
-      if (stillKept) {
-        // The kept record is still on disk and still readable. Do not pretend it was withdrawn.
-        storageClearFailed = previousClearFailed;
-        throw new Error("Could not clear saved choices");
-      }
-    }
-    temporary = next;
+    return;
   }
+  const next = checkedCopy(choices);
+  const previousClearFailed = storageClearFailed;
+  let unconfirmed = false;
+  if (!clearStoredKey()) {
+    let remaining: string | null = null;
+    try { remaining = window.localStorage.getItem(STORAGE_KEY); } catch { unconfirmed = true; }
+    let legacy = false;
+    try {
+      legacy = remaining !== null && remaining.length <= MAX_ANSWERS_FILE_CHARS && parseChoices(JSON.parse(remaining)) !== null;
+    } catch { /* a corrupt record counts as still stored */ }
+    // An old auto-save is already hidden, so it does not block saving temporary answers.
+    if (remaining !== null && !legacy) {
+      // The kept record is still on disk and still readable. Do not pretend it was withdrawn.
+      storageClearFailed = previousClearFailed;
+      throw new Error("Could not clear saved choices");
+    }
+  }
+  temporary = next;
+  if (unconfirmed) throw new Error("Could not confirm that saved choices were cleared");
+}
+
+/**
+ * Answers for this tab only: from a loaded file, or changed while such answers are shown. Answers this device is
+ * keeping stay until the parent ticks Keep for the new ones or clears them (Astra A05 J03-9).
+ */
+export function setTabAnswers(choices: FirstPhoneChoices) {
+  if (keptOnDevice()) restoreTemporaryAnswers(choices, { keepStored: true });
+  else setAnswers(choices);
 }
