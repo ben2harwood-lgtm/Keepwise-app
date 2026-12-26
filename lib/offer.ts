@@ -78,6 +78,40 @@ export const offer = {
   ],
 } as const;
 
+/**
+ * The whole membership beside what is free, for /pricing. lib/pricing-page.ts shows a line only while its feature is
+ * open ("needs", in components/marketing/product.ts), and shows none of this until every line is signed off.
+ */
+export const wholeOffer = {
+  title: "One membership for your whole household",
+  lede: "Start free, and stay free if that’s all you need. Membership adds one place to plan what to do, practise what to say and keep your plan current.",
+  free: [
+    { needs: "guides", name: "App, game and device guides", what: "Settings to check and things to talk about, with the sources we used." },
+    { needs: "codeWord", name: "A family code word card", what: "Choose a word and a call-back rule together, then print cards for the fridge and your wallets." },
+    { needs: "firstHour", name: "Help after a scam", what: "Who to ring, what to lock down and what to keep. You don’t need an account." },
+    { needs: "emergency", name: "Urgent help", what: "Who to contact when something is wrong, on one page. You don’t need an account." },
+  ],
+  memberIntro: "Everything that’s free, and these for your household.",
+  member: [
+    { needs: "household", name: "Your family dashboard", what: "Up to three steps for this week, with about how long each one takes. You can choose which adult is doing each step." },
+    { needs: "household", name: "Household map", what: "People, devices, apps and AI tools in one place, and who can help each person get back into their main account." },
+    { needs: "parentCourses", name: "15 parent courses", what: "Three short lessons in each, on subjects such as first phones, gaming, group chats, and AI and homework. Every lesson ends with something to use at home." },
+    { needs: "practice", name: "30 conversations to practise", what: "Made-up situations for adults. Choose an opening, then see one way it might be answered and what you could say next." },
+    { needs: "programmes", name: "Plans for big changes", what: "Step-by-step plans for a new device, a first AI app, starting secondary school, a relative going online, a trip away and a new games console." },
+    { needs: "household", name: "Family check-in", what: "Every three months, fifteen minutes together: what has changed, one thing to look at again, one practice and one talk about AI." },
+    { needs: "household", name: "A page for an older relative", what: "What to do if a call or message feels wrong, in large type. Show it on your screen or print it for the fridge." },
+    { needs: "familyUpdates", name: "Family updates", what: "Changes we’ve checked to the apps and devices on your household map, with what to do about each one." },
+  ],
+  setUpName: "First-phone set-up and pack",
+  yearTitle: "How you could use it over a year",
+  year: [
+    { needs: "household", name: "In your first week", what: "Answer three questions to start your household map, then do the first step it gives you." },
+    { needs: "programmes", name: "When something changes", what: "Open the plan for that change and work through it a step at a time." },
+    { needs: "household", name: "Every three months", what: "Sit down together for the check-in, update your map and look again at one thing you set up." },
+  ],
+  oneAdult: "One adult signs in. Your household map and plan are kept in the browser you use, so they won’t appear on your other devices or on other adults’ phones.",
+} as const;
+
 /** Where to go with a current concern (same services as the locked signpost in lib/signpost.ts). */
 export const concernLinks = [
   { label: "NSPCC", href: "https://www.nspcc.org.uk/" },

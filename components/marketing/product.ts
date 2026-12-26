@@ -41,6 +41,10 @@ export const availability = {
   pack: { access: "member", status: "now", memberPath: "/library/first-phone/pack" },
   household: { access: "member", status: "now", href: "/library/household" },
   programmes: { access: "member", status: "now", href: "/library/programmes" },
+  parentCourses: { access: "member", status: "now", href: "/library/courses" },
+  practice: { access: "member", status: "now", href: "/library/practice" },
+  // Matched notices of app and device changes. Switch to "now" in the release that opens them on /library/whats-changing.
+  familyUpdates: { access: "member", status: "planned" },
   householdRadar: { access: "member", status: "planned" },
   pact: { access: "free", status: "planned" },
   course: { access: "member", status: "planned" },

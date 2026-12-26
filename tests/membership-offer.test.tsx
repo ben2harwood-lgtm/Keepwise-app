@@ -46,7 +46,7 @@ describe("B8 free and paid first-phone comparison", () => {
     for (const flag of [undefined, "0", "true"]) {
       vi.stubEnv("PRICING_COMPARISON", flag);
       const copy = text(renderToStaticMarkup(await PricingPage()));
-      expect(copy).toContain("A first-phone plan made from your answers, on screen at once.");
+      expect(copy).toContain(offer.youGet[1]);
       for (const line of drafts) expect(copy).not.toContain(line);
     }
   });
@@ -131,7 +131,8 @@ describe("KW-A1 membership offer", () => {
     expect(t).toContain(offer.startLine);
     expect(t).toContain("Get a full refund within 14 days of every payment, including renewals.");
     expect(pricingMetadata().description).toBe(offer.priceLine);
-    for (const line of offer.youGet) expect(t).toContain(line);
+    // Line 1 is free, so it leaves this list once the whole offer is signed off (tests/pricing-page.test.tsx).
+    for (const line of offer.youGet.slice(1)) expect(t).toContain(line);
     for (const html of [pricingHtml, pricingMetadata().description, homeHtml, checkoutHtml, renderToStaticMarkup(await TermsPage())]) {
       expect(html).not.toMatch(/Family Plus|£199|plus-year/);
     }

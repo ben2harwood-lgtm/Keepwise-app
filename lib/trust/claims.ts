@@ -31,3 +31,9 @@ export function trustClaim(wording: string, surface: string) {
   const matches = claims.filter(c => c.owner === "KW-TRUST-A" && c.wording === wording);
   return matches.length === 1 && signedOff(matches[0]) && matches[0].surfaces?.includes(surface);
 }
+
+// Copy that replaces older copy on a live page shows only once every new line is signed off for that page.
+export function wordingSignedOff(lines: readonly string[], surface: string) {
+  return lines.every(line => claims.some(c => signedOff(c) && c.surfaces?.includes(surface) &&
+    (c.wording === line || (c.lines as string[]).includes(line))));
+}
