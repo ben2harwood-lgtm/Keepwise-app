@@ -10,14 +10,17 @@ alter table kwe_deletion_queue enable row level security;
 revoke all on kwe_deletion_queue from public, anon, authenticated, service_role;
 grant select, delete on kwe_deletion_queue to service_role;
 
--- Only durable billing work, not historical notices or mail delivery alone.
+-- Only durable billing work, not historical notices or mail delivery alone. A gift refund asked for and not yet confirmed
+-- by Stripe counts too. gift_only marks the case where that is all there is, so it never stands in the way of a membership.
 create function kwe_deletion_state(adult uuid) returns jsonb
 language sql stable set search_path = public, pg_temp as $$
   select jsonb_build_object(
     'due', (select q.due from kwe_deletion_queue q where q.user_id = adult),
-    'pending', exists(select from notice_acknowledgements a where a.user_id = adult
-      and a.subscription_id is not null and a.completed_at is null and a.resumed_at is null)
-  );
+    'pending', w.membership or w.gift, 'gift_only', w.gift and not w.membership)
+  from (select exists(select from notice_acknowledgements a where a.user_id = adult
+      and a.subscription_id is not null and a.completed_at is null and a.resumed_at is null) as membership,
+    exists(select from billing_intents i join kws_gifts g on g.intent_id = i.id where i.user_id = adult
+      and g.refund_requested_at is not null and not i.refunded) as gift) w;
 $$;
 
 -- Always record the stop with the deletion: cancel_at_period_end can lag a resume.
@@ -136,8 +139,13 @@ begin
     end if;
     -- Re-check after both locks. A subscription bound meanwhile is 'incomplete', so it is live here;
     -- one still uncommitted makes the user delete fail on its "on delete restrict" key.
-    if exists(select 1 from billing_subscriptions s where s.user_id = uid and s.ended_at is null
-        and s.status in ('incomplete','trialing','active','past_due','unpaid','paused')) then
+    -- Over means Stripe has ended it and that time has passed. Any other mix, such as active with an end date, is held.
+    -- Family time restored after a Plus refund ends later, but Stripe has already cancelled it (kws_plus_upgrade.sql).
+    if exists(select 1 from billing_subscriptions s where s.user_id = uid
+        and (s.status in ('canceled','incomplete_expired') and (s.ended_at <= clock_timestamp()
+          or exists(select 1 from billing_payments up join billing_payments family on family.invoice_id = s.family_invoice
+            where up.invoice_id = s.upgrade_invoice and up.refunded and s.status = 'canceled' and s.ended_at = family.period_end)))
+          is not true) then
       raise exception 'subscription_live';
     end if;
     update billing_subscriptions set user_id = null, auth_subject = null where user_id = uid;
@@ -145,8 +153,8 @@ begin
   perform kwe_erase_account_core(subject, receipt_hash, terminal_proofs);
 end $$;
 
--- Keep the private core private. The service supplies the exact intent and session
--- observed in explicit billing-off mode, including null for an unbound intent.
+-- Keep the private core private. The billing-off proof is only for a checkout with no Stripe
+-- session. Its buyer was never sent to pay, and kw005_bind_session refuses it once retired.
 create or replace function kwe_erase_account_core(subject uuid, receipt_hash text, terminal_proofs jsonb default '[]'::jsonb) returns void
 language plpgsql set search_path = public, pg_temp as $$
 #variable_conflict use_variable
@@ -168,12 +176,12 @@ begin
     and paid_at is null and not refunded and retired_at is null for update loop
     if exists(select from jsonb_array_elements(terminal_proofs) p
         where p->>'intent' = i.id::text and p->'billing_off' = 'true'::jsonb
-          and p ? 'provider_session' and (p->>'provider_session') is not distinct from i.session_id) then
+          and p->'provider_session' = 'null'::jsonb and i.session_id is null) then
       update billing_intents set retired_at = now() where id = i.id;
       continue;
     end if;
     select p->>'provider_session' into proof_session from jsonb_array_elements(terminal_proofs) p
-      where p->>'intent'=i.id::text;
+      where p->>'intent'=i.id::text and not p ? 'billing_off';
     if i.session_id is null or proof_session is null or proof_session <> i.session_id then
       raise exception 'payment_in_progress';
     end if;

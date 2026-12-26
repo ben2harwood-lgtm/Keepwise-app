@@ -437,6 +437,9 @@ function setup(options: Fixture = {}) {
     if (refunded && url.pathname === "/v1/refunds" && url.searchParams.get("charge") === refund.charge) {
       return Response.json({ object: "list", has_more: false, data: [{ ...refund, created: Date.now() / 1000 }] });
     }
+    if (url.pathname === "/v1/refunds" && !optionsInit?.method?.startsWith("POST") && url.searchParams.get("payment_intent") === payment) {
+      return Response.json({ object: "list", has_more: false, data: refunded ? [{ ...refund, created: Date.now() / 1000 }] : [] });
+    }
     // Only the real membership route may write to Stripe.
     if (url.pathname === "/v1/refunds" && optionsInit?.method === "POST") {
       if (provider.cancellation_details.comment !== "kws-refund:" + payment ||

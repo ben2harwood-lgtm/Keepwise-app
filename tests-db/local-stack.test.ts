@@ -1486,6 +1486,31 @@ describe("prepaid gift memberships", () => {
     expect((await late.redeem(late.details.buyer)).error).toBeNull();
   });
 
+  it("keeps the buyer's account until Stripe confirms their gift refund, under the lock deletion takes", async () => {
+    const { details, terms } = await paidGift();
+    const [{ auth_subject: subject }] = (await stack.sql("select auth_subject from users where id=$1", [details.buyer])).rows;
+    const erase = "select kwe_erase_account($1,$2)"; const receipt = hash(`erase-${details.intent}`);
+    const state = async () => (await db.rpc("kwe_deletion_state", { adult: details.buyer })).data;
+    expect(await state()).toEqual({ due: null, pending: false, gift_only: false });
+    const [refund, deletion] = [await stack.connect(), await stack.connect()];
+    try {
+      await refund.query("begin");
+      await refund.query("select kws_refund_gift($1,$2,'test')", [details.buyer, details.intent]);
+      const racing = deletion.query(erase, [subject, receipt]).then(() => "deleted", (error: Error) => error.message);
+      await vi.waitFor(async () => expect((await stack.sql(
+        "select 1 from pg_stat_activity where wait_event_type='Lock' and query like '%kwe_erase_account%' and pid <> pg_backend_pid()")).rowCount).toBe(1));
+      await refund.query("commit");
+      expect(await racing).toMatch(/cancellation_pending/);
+    } finally { await refund.end(); await deletion.end(); }
+    expect(await state()).toEqual({ due: null, pending: true, gift_only: true });
+    await applyEvent({ ...madeUpEvent("refunded", terms), occurredAt: new Date().toISOString() });
+    expect(await state()).toMatchObject({ pending: false });
+    await stack.sql(erase, [subject, receipt]);
+    expect((await stack.sql("select 1 from users where id=$1", [details.buyer])).rowCount).toBe(0);
+    // Asked for once the account has gone: refused, and nothing is recorded against it.
+    expect((await db.rpc("kws_refund_gift", details)).error).toBeTruthy();
+  });
+
   it("allows exactly one winner when a refund races redemption on separate connections", async () => {
     const { details, digest } = await paidGift();
     await stack.sql("update kws_gifts set code_hash=$2 where intent_id=$1", [details.intent, digest]);

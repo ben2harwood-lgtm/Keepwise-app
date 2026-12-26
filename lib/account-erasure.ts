@@ -27,11 +27,12 @@ export async function terminalProofs(db: SupabaseClient, userId: string,
   if (pending.error || !pending.data) throw new Error("payment_in_progress");
   const proofs: TerminalProof[] = [];
   for (const row of pending.data) {
-    if (process.env.BILLING_MODE === "off") {
-      proofs.push({ intent: row.id, provider_session: row.session_id, billing_off: true });
-      continue;
-    }
     if (!row.session_id) {
+      // Billing off proves nothing about a checkout Stripe already knows. One without a session was never handed to anyone.
+      if (process.env.BILLING_MODE === "off") {
+        proofs.push({ intent: row.id, provider_session: null, billing_off: true });
+        continue;
+      }
       // Never reached Stripe, so there is nothing to prove. Set it aside, or it would hold the account for good.
       if ((await db.rpc("kws_retire_unstarted", { intent: row.id })).error) throw new Error("payment_in_progress");
       continue;

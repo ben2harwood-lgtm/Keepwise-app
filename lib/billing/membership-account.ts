@@ -10,7 +10,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { isPlan } from "../pricing";
 import type { AccessUser } from "../access";
 import { type StripeConfig, stripeRequest, modeObject, list, object, providerId } from "./fulfilment";
-import { refundPaymentsSince, unrefundedSince, type Plan, openInvoices, voidOpenInvoices } from "./subscription-events";
+import { endNowCutoff, payableRenewal, refundPayment, refundPaymentsSince, unrefundedSince, type Plan, openInvoices, voidOpenInvoices } from "./subscription-events";
 import { refundWindow } from "./subscription";
 
 export interface MemberPayment {
@@ -126,28 +126,20 @@ function providerTime(seconds: unknown, fallback: string): string {
 
 const END_NOW = "kws-end-now";
 
-/** The cutoff is recorded at Stripe with the accepted cancellation (kws-end-now:<epoch seconds>), so a retry reuses it. */
-function endNowCutoff(provider: Record<string, unknown>): Date | null {
-  const comment = provider.status === "canceled" ? object(provider.cancellation_details ?? {}).comment : null;
-  const match = typeof comment === "string" ? /^kws-end-now:(\d{1,12})$/.exec(comment) : null;
-  return match ? new Date(Number(match[1]) * 1000) : null;
-}
-
 /**
  * Stripe's own page for the failed renewal, where the adult can pay with another card. Asked for afresh each time,
  * because these addresses expire. The card used becomes the one for later renewals: the old one is still on the
  * subscription, and without this the next renewal would fail too.
  */
-export async function failedRenewalPage(config: StripeConfig, sub: MemberSubscription, fetcher: typeof fetch = fetch): Promise<string> {
+export async function failedRenewalPage(db: SupabaseClient, config: StripeConfig, sub: MemberSubscription, fetcher: typeof fetch = fetch): Promise<string> {
   const provider = await liveSubscription(config, sub, fetcher);
   if (sub.endedAt || provider.status !== "past_due" || provider.ended_at !== null) throw new Error("membership_not_past_due");
   const id = providerId(provider.latest_invoice, "in");
   // Only ever one bill at a time. With an older one also open, the new card could be charged for a month already gone.
   const open = await openInvoices(config, sub.providerSubscription, fetcher);
   if (open.length !== 1 || open[0] !== id) throw new Error("stripe_invoice");
-  const invoice = modeObject(await stripeRequest(config, `/v1/invoices/${id}`, undefined, undefined, fetcher), "invoice", config);
-  if (invoice.id !== id || invoice.status !== "open" || invoice.billing_reason !== "subscription_cycle" || invoice.currency !== "gbp" ||
-      typeof invoice.hosted_invoice_url !== "string") throw new Error("stripe_invoice");
+  const invoice = await payableRenewal(id, config, db, fetcher);
+  if (typeof invoice.hosted_invoice_url !== "string") throw new Error("stripe_invoice");
   const url = new URL(invoice.hosted_invoice_url);
   if (url.origin !== "https://invoice.stripe.com" || url.username || url.password || !url.pathname.startsWith("/i/")) throw new Error("stripe_url");
   const saved = modeObject(await stripeRequest(config, `/v1/subscriptions/${sub.providerSubscription}`,
@@ -244,8 +236,8 @@ export async function settledAtStripe(config: StripeConfig, sub: MemberSubscript
 /**
  * Full refund of one payment, which ends the membership straight away (terms section 6). The
  * subscription is ended first so no renewal can be charged meanwhile, then the payment is refunded
- * in full. Both steps are safe to repeat: an ended subscription is left alone, and the refund
- * carries a fixed idempotency key per payment.
+ * in full. Both steps are safe to repeat: an ended subscription is left alone, and refundPayment
+ * never asks twice for money that has gone back or is on its way.
  */
 export async function refundAndEnd(config: StripeConfig, sub: MemberSubscription, payment: MemberPayment,
   now = new Date(), fetcher: typeof fetch = fetch): Promise<boolean> {
@@ -257,10 +249,5 @@ export async function refundAndEnd(config: StripeConfig, sub: MemberSubscription
   const accepted = endedFor(provider, marker);
   if (!accepted && !paymentRefund(payment, now).right) throw new Error("refund_window_ended");
   if (provider.status !== "canceled") await cancelImmediately(config, sub.providerSubscription, marker, fetcher);
-  const refund = await stripeRequest(config, "/v1/refunds", new URLSearchParams({
-    payment_intent: payment.paymentId, amount: String(payment.amountPence), reason: "requested_by_customer",
-  }), `kws-refund-${payment.paymentId}`, fetcher);
-  if (refund.object !== "refund" || refund.payment_intent !== payment.paymentId || refund.amount !== payment.amountPence ||
-      refund.currency !== "gbp" || !["succeeded", "pending"].includes(String(refund.status))) throw new Error("stripe_refund");
-  return refund.status === "succeeded";
+  return refundPayment(payment.paymentId, payment.amountPence, config, fetcher);
 }

@@ -6,6 +6,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { after } from "next/server";
 import { senderFromEnv } from "../lib/notices/provider";
+import { recurringPrice, subscriptionLine } from "./helpers/subscription-line";
 import { coolingOffNotice } from "../lib/notices/templates";
 const requestHeaders = vi.hoisted(() => new Headers());
 vi.mock("next/headers", () => ({ headers: async () => requestHeaders }));
@@ -56,7 +57,8 @@ function fixture(opts: { paidAt?: string; renewal?: boolean; otherAdult?: boolea
   const fetcher = vi.fn(async (input: string | URL | Request, init?: RequestInit) => {
     const path = new URL(String(input)).pathname; const method = init?.method ?? "GET";
     const body = new URLSearchParams(String(init?.body ?? ""));
-    calls.push({ method, path, body, key: new Headers(init?.headers).get("Idempotency-Key") });
+    // Looking at past refunds is not a refund: keep the two apart, so the lists below hold only what was asked for.
+    calls.push({ method, path: path === "/v1/refunds" && method === "GET" ? "/v1/refunds (read)" : path, body, key: new Headers(init?.headers).get("Idempotency-Key") });
     if (failures.has(`${method} ${path}`)) return new Response("timeout", { status: 500 });
     if (path === "/v1/subscriptions/sub_mine") {
       if (capture && method === "GET") vi.setSystemTime(now + 2000);
@@ -106,16 +108,20 @@ function fixture(opts: { paidAt?: string; renewal?: boolean; otherAdult?: boolea
       return Response.json({ ...invoice, status: "void" });
     }
     if (path === "/v1/refunds" && method === "POST" && refundFails) { refundFails = false; return new Response("timeout", { status: 500 }); }
-    if (path === "/v1/refunds" && method === "GET") return Response.json({ object: "list", has_more: false, data: renewalRefunded ? [
-      { object: "refund", id: "re_1", livemode: false, charge: "ch_renew", status: "succeeded", created: Math.floor(Date.now() / 1000), currency: "gbp", amount: 9900 },
+    if (path === "/v1/refunds" && method === "GET") return Response.json({ object: "list", has_more: false,
+      data: renewalRefunded && !["pi_first", "pi_older"].includes(new URL(String(input)).searchParams.get("payment_intent")!) ? [
+      { object: "refund", id: "re_1", livemode: false, charge: "ch_renew", payment_intent: "pi_renew", status: "succeeded", created: Math.floor(Date.now() / 1000), currency: "gbp", amount: 9900 },
     ] : [] });
     if (path === "/v1/refunds" && method === "POST" && body.get("payment_intent") === "pi_renew") renewalRefunded = true;
     if (path === "/v1/refunds" && method === "POST") return Response.json({ object: "refund", id: "re_1", payment_intent: body.get("payment_intent"),
       amount: Number(body.get("amount")), currency: "gbp", status: failures.has("pending") ? "pending" : "succeeded" });
     throw new Error(`unexpected ${method} ${path}`);
   });
-  const from = vi.fn((table: string) => ({ select: vi.fn(() => ({ eq: vi.fn(async (_k: string, _v: string) =>
-    ({ error: null, data: table === "billing_subscriptions" ? [subRow] : [payRow, ...extraPay] })) })) }));
+  const binding = { provider_subscription: "sub_mine", plan: "family-year", checkout_plan: "family-year", access_starts: subRow.access_starts,
+    contract_made: "2026-02-01T12:00:00Z", billing_intents: { price_id: "price_year" } };
+  const from = vi.fn((table: string) => ({ select: vi.fn(() => ({ eq: vi.fn((_k: string, _v: string) => Object.assign(
+    Promise.resolve({ error: null, data: table === "billing_subscriptions" ? [subRow] : [payRow, ...extraPay] }),
+    { single: async () => ({ error: null, data: binding }) })) })) }));
   let original: string | undefined;
   const rpc = vi.fn().mockImplementation(async (name, args) => {
     if (name === "kws_prepare_upgrade") return { data: { attempt: "42", retry: false } };
@@ -552,7 +558,11 @@ describe("KW-S2 account membership actions", () => {
     const HOSTED = "https://invoice.stripe.com/i/acct_1/test_x";
     function failed(over: Record<string, unknown> = {}) {
       const f = pastDue(); Object.assign(f.provider, { latest_invoice: "in_renewal" }); f.invoices[1].status = "void";
-      Object.assign(f.invoices[0], { currency: "gbp", hosted_invoice_url: HOSTED, ...over });
+      const start = now / 1000 - 3600; const end = start + 365 * 86400;
+      Object.assign(f.provider, { currency: "gbp", items: { object: "list", has_more: false,
+        data: [{ current_period_start: start, current_period_end: end, price: recurringPrice("price_year", 9900, "year"), quantity: 1 }] } });
+      Object.assign(f.invoices[0], { currency: "gbp", hosted_invoice_url: HOSTED, amount_due: 9900, amount_paid: 0, amount_remaining: 9900,
+        lines: { object: "list", has_more: false, data: [subscriptionLine("price_year", 9900, start, end)] }, ...over });
       f.rpc.mockImplementation(async () => ({ data: { due: null, pending: false }, error: null }));
       return f;
     }
@@ -568,6 +578,23 @@ describe("KW-S2 account membership actions", () => {
       const f = failed(over); if ("older" in over) f.invoices[1].status = "open";
       expect((await post("action=pay")).headers.get("location")).toBe("/account?result=pay-held");
       expect(f.calls.every(c => c.method === "GET")).toBe(true);
+    });
+    const line = (price: string, amount: number, from: number, to: number) =>
+      ({ lines: { object: "list", has_more: false, data: [subscriptionLine(price, amount, now / 1000 + from, now / 1000 + to)] } });
+    it.each([["another currency", { currency: "usd" }], ["another amount", { amount_due: 8900, amount_remaining: 8900 }],
+      ["a part-paid bill", { amount_paid: 900, amount_remaining: 9000 }],
+      ["another price", line("price_other", 9900, -3600, 365 * 86400)], ["another line amount", line("price_year", 8900, -3600, 365 * 86400)],
+      ["a period already over", line("price_year", 9900, -366 * 86400, -86400)],
+      ["an added line", { lines: { object: "list", has_more: false, data: Array(2).fill(line("price_year", 9900, -3600, 365 * 86400).lines.data[0]) } }],
+    ])("never sends anyone to pay a bill with %s, which the payment record would refuse", async (_, over) => {
+      const f = failed(over);
+      expect((await post("action=pay")).headers.get("location")).toBe("/account?result=pay-held");
+      expect(f.calls.every(c => c.method === "GET")).toBe(true);
+    });
+    it("lets a renewal be paid while the only thing unfinished is a gift refund", async () => {
+      const f = failed();
+      f.rpc.mockImplementation(async () => ({ data: { due: null, pending: true, gift_only: true }, error: null }));
+      expect((await post("action=pay")).headers.get("location")).toBe(HOSTED);
     });
     it("refuses a membership Stripe says is not overdue, one being ended, and an account waiting for deletion", async () => {
       const f = failed(); f.provider.status = "active";
@@ -962,7 +989,7 @@ describe("scheduled cancellation recovery", () => {
     expect(send).not.toHaveBeenCalled();
     expect(f.calls).toHaveLength(0);
     expect((await scheduled()).status).toBe(200);
-    expect(f.calls.map(c => c.method)).toEqual(["GET", "DELETE", "POST"]);
+    expect(f.calls.map(c => c.method)).toEqual(["GET", "DELETE", "GET", "POST"]); // Earlier refunds are read before one is asked for.
     expect(send).toHaveBeenCalledWith(expect.objectContaining({ to: "hello@keepwise.uk" }));
     const body = send.mock.calls[0][0].text;
     expect(body).toMatch(/case1.*unknown/i);

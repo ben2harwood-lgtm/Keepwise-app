@@ -4,12 +4,14 @@
 -- Rollback: put back kws_refund_gift from kws_gift.sql and kw005_bind_session from kwa8b_billing_mode.sql.
 begin;
 
--- As in kws_gift.sql. The one change: the first accepted request also queues the buyer's record. It has no subscription,
+-- As in kws_gift.sql, but the adult is locked first and the first accepted request also queues the buyer's record. It has no subscription,
 -- so nothing here can touch a membership. The key names the purchase and can only be used once.
 create or replace function kws_refund_gift(buyer uuid, intent uuid, mode text) returns jsonb
 language plpgsql set search_path = public, pg_temp as $$
 declare i billing_intents; t timestamptz; asked timestamptz;
 begin
+  -- The adult first, as in kwe_erase_account: a deletion either sees this refund or has already finished.
+  perform 1 from users where id = buyer for update;
   select * into strict i from billing_intents where id = intent and tier = 'gift' and user_id = buyer
     and starts_with(session_id, 'cs_' || mode || '_') and not refunded and payment_id is not null for update;
   t := clock_timestamp();
@@ -41,13 +43,13 @@ language sql stable set search_path = public, pg_temp as $$
   order by i.refunded, g.refund_requested_at;
 $$;
 
--- As in kwa8b_billing_mode.sql, but never for a checkout that has been set aside. A buyer is only sent to Stripe once
+-- As in kwa8b_billing_mode.sql, but never for a checkout that has been set aside or whose buyer's account is gone. A buyer is only sent to Stripe once
 -- this has saved the session, so a checkout set aside without one can never be paid.
 create or replace function kw005_bind_session(intent uuid, provider_session text) returns void
 language plpgsql set search_path = public, pg_temp as $$
 begin
   if provider_session is null or provider_session !~ '^cs_(test|live)_[A-Za-z0-9_]{1,120}$' then raise exception 'invalid_session'; end if;
-  update billing_intents set session_id = provider_session where id = intent and retired_at is null
+  update billing_intents set session_id = provider_session where id = intent and retired_at is null and erased_at is null
     and (session_id is null or session_id = provider_session);
   if not found then raise exception 'session_conflict'; end if;
 end $$;

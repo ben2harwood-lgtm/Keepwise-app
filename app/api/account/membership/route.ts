@@ -56,9 +56,9 @@ export async function POST(request: Request): Promise<Response> {
     if (action === "pay") {
       const config = stripeConfig();
       const queue = await db.rpc("kwe_deletion_state", { adult: session.user.id });
-      // Nobody pays for a membership they have asked us to end or delete.
-      if (!config || queue.error || !queue.data || queue.data.due || queue.data.pending) return back("pay-held");
-      return new Response(null, { status: 303, headers: { ...AUTH_HEADERS, Location: await failedRenewalPage(config, sub) } });
+      // Nobody pays for a membership they have asked us to end or delete. A gift being refunded is a separate purchase.
+      if (!config || queue.error || !queue.data || queue.data.due || (queue.data.pending && !queue.data.gift_only)) return back("pay-held");
+      return new Response(null, { status: 303, headers: { ...AUTH_HEADERS, Location: await failedRenewalPage(db, config, sub) } });
     }
     if (action === "resume") {
       const config = stripeConfig();

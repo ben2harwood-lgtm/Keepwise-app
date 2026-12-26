@@ -629,15 +629,39 @@ describe("requested erasure (migration 32)", () => {
     }
   });
 
-  it("requires the exact billing-off proof and retains the provider id", async () => {
+  it("takes a billing-off proof only for a checkout with no Stripe session, which can never be given one afterwards", async () => {
     const subject = randomUUID();
-    const { intent } = await adultWithIntent(subject);
+    const { user, intent } = await adultWithIntent(subject);
     const [{ session_id }] = await rows("select session_id from billing_intents where id=$1", [intent]);
     const erase = (provider_session: unknown) => rows("select kwe_erase_account($1,$2,$3::jsonb)",
       [subject, digest(randomUUID()), JSON.stringify([{ intent, billing_off: true, provider_session }])]);
     await expect(erase(null)).rejects.toThrow(/payment_in_progress/);
-    await erase(session_id);
+    await expect(erase(session_id)).rejects.toThrow(/payment_in_progress/);
+    expect(await rows("select 1 from users where id=$1", [user])).toHaveLength(1);
+    // The other order: Stripe answers a slow first request only after the account has gone.
+    await rows("update billing_intents set session_id=null where id=$1", [intent]);
+    await expect(erase(session_id)).rejects.toThrow(/payment_in_progress/);
+    await erase(null);
+    await expect(rows("select kw005_bind_session($1,$2)", [intent, session_id])).rejects.toThrow(/session_conflict/);
     expect(await rows("select user_id, session_id, retired_at is not null as retired from billing_intents where id=$1", [intent]))
-      .toEqual([{ user_id: null, session_id, retired: true }]);
+      .toEqual([{ user_id: null, session_id: null, retired: true }]);
+  });
+
+  it("never binds a session to an erased checkout that was not set aside", async () => {
+    const { intent } = await adultWithIntent();
+    await rows("update billing_intents set session_id=null, user_id=null, auth_subject=null, erased_at=now() where id=$1", [intent]);
+    await expect(rows("select kw005_bind_session($1,$2)", [intent, id("cs_test")])).rejects.toThrow(/session_conflict/);
+  });
+
+  it.each([
+    ["active with an end date", "active", "now() - interval '1 day'"], ["active with a future end date", "active", "now() + interval '1 day'"],
+    ["cancelled with a future end date", "canceled", "now() + interval '1 day'"], ["cancelled with no end date", "canceled", "null"],
+  ])("holds a membership that contradicts itself: %s", async (_, status, endedAt) => {
+    const m = await member("active");
+    await rows(`update billing_subscriptions set status=$2, ended_at=${endedAt} where id=$1`, [m.sub, status]);
+    await expect(m.erase()).rejects.toThrow(/subscription_live/);
+    expect(await rows("select 1 from users where id=$1", [m.user])).toHaveLength(1);
+    await rows("update billing_subscriptions set status='canceled', ended_at=now() - interval '1 day' where id=$1", [m.sub]);
+    await m.erase();
   });
 });
