@@ -11,7 +11,7 @@ export const verifiedRecord: PrivacyVerification = {
   supportEmailRetention: "private evidence: monthly Zoho clear-out, first done today", supportInboxAddress: "support@fixture.example",
   supportInboxWords: "Zoho keeps our inbox in the EU, whose data protection arrangements the UK recognises.",
   emailSenderRetentionDays: 30, databaseProject: "abcdefghijklmnopqrst", signInEmailRoute: "private evidence: sign-in codes arrive through Resend", databaseBackupDays: 7, databaseLogDays: 9,
-  transfers: { cloudflare: agreed("Cloudflare"), supportInbox: agreed("Zoho"), stripe: agreed("Stripe"), databaseAndSignIn: agreed("Supabase"), emailSender: agreed("Resend") },
+  transfers: { cloudflare: agreed("Cloudflare"), supportInbox: agreed("Zoho"), stripe: agreed("Stripe"), databaseAndSignIn: "private evidence: Supabase project region is London, agreement saved", emailSender: agreed("Resend") },
   accountRetention: "private evidence: the daily job ran and removed a made-up account", paymentRecordRetention: "private evidence: yearly purge is written down",
   stripeWords: "Stripe handles payment information in the UK, the EU and the United States.",
 };

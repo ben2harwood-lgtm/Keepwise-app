@@ -186,9 +186,9 @@ When a payment is made or refunded, Stripe tells us the amount, the date and its
 
 **What stays on your device.**
 
-Your browser makes your first-phone plan from your answers. We do not receive your answers or plan. New answers, including those loaded from a file, disappear when you reload or close this tab unless you tick “Keep my answers on this device”. This is optional and off by default. Anyone using this browser can see saved answers. They stay until you replace them, untick the box, choose “Clear my answers from this device” on the plan or clear this site’s data. Downloads are separate.
+Your browser makes your first-phone plan from your answers. We do not receive your answers or plan. New answers, including those loaded from a file, disappear when you reload or close this tab unless you tick “Keep my answers on this device”. This is optional and off by default. Anyone using this browser can see saved answers. They stay until you replace them, untick the box, choose “Clear my answers from this device” on the plan or clear this site’s data. Downloads are separate. Saved answers can also be removed when you sign out here, another account signs in here, or your browser clears stored data.
 
-If you have already chosen to keep answers, changes are saved too. Loading an answers file replaces the answers saved here. The answers you load are temporary until you tick the box again. Download your old answers first if you want to keep them. An answers file holds only your four answers, not your plan or progress.
+If you have already chosen to keep answers, changes are saved too. Answers you load from a file stay in this tab and do not replace the answers saved here. To save them instead, untick the box, then tick it again. An answers file holds only your four answers, not your plan or progress.
 
 Names and numbers you type on the callback card stay on the page. We do not save or receive them. Keep any downloads and printouts private. Clearing the browser does not remove those copies.
 
@@ -197,6 +197,12 @@ Your browser makes guide reminders as calendar files. We do not receive them. If
 An adult may enter information about a child or another trusted person when using these tools. The browser uses it to make the plan or card. We do not receive those entries. Only enter what you need, and tell the other person where it is safe and appropriate to do so.
 
 Your progress in the library, including which family course sessions you chose to mark finished, and anything you note in the household planner are kept in your browser on your device. They are not sent to us and we cannot see them. [Confirm at build: while household sharing is served (or paused), the page adds ", with one exception: if you share your household plan, it is sent to us locked, and while sharing is on every later change you make to the household map is sent automatically", and a full "If you share your household plan" section follows.] Clearing this site's data in your browser removes what is kept there.
+
+That includes your household map and what you save in the member tools: plan steps and who does them, agreements and dates, checklists, which recovery option and storage place you chose, and your format and support preferences.
+
+The browser can also remember spending amounts you enter in tools, practice choices, progress for each numbered child, check-in dates and recent changes to your household plan.
+
+Files and printouts you make can contain private information. This includes saved answers, household backups and calendar reminders. A full household backup can also hold first-phone answers that are only in the open tab. Clearing KeepWise does not remove those copies. On a shared device, a download may not be safe either.
 
 Household sharing is closed. Other adults cannot open your plan through their own KeepWise accounts. Someone with access to this browser or your files may still see it.
 
@@ -223,6 +229,8 @@ Emails we send then adds: “If you join as a Founding Family, we would also lik
 **About children.**
 
 The first-phone questions do not ask for a child's name, date of birth, school, photos, messages or account names. The family course certificate has an optional box for names: you can leave it blank, and names typed there stay on that page and are only used to print it. Anyone with access to the PDF or printer may see them.
+
+The household map can hold, for each child, fixed choices you pick: an age band and when you last confirmed it, devices, apps and AI tools, phone times and where their phone charges, when their phone was last replaced, the school’s rules on AI and devices at home, spending rules, and whether they live across two homes. It has no space for names, dates of birth, schools or addresses. It stays in your browser. Accounts and memberships are for adults. Children do not sign in. For each child, it can also hold what kind of main account they have, such as Apple or Google, who can get them back into it and who they check with.
 
 **Emails we send.**
 

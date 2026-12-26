@@ -40,7 +40,7 @@ export type PrivacyVerification = {
   databaseLogDays: number | null;
   /** Evidence for what the notice says about each company's destinations and safeguards (PROVIDER_WORDS, or the words above). */
   transfers: ProviderText;
-  /** How accounts are removed 24 months after a membership ends: the live job or, while it is off, that the notice says so. Payment records after six years. */
+  /** How accounts are removed 24 months after a membership ends: the live daily job, and unused sign-in records after 30 days. Payment records after six years. */
   accountRetention: string | null;
   paymentRecordRetention: string | null;
   /** Public words, whole sentences: where Stripe handles payment information and what protects it. */
@@ -116,7 +116,7 @@ function read(record: PrivacyVerification, field: string): unknown {
   return provider ? (value as Record<string, unknown> | undefined)?.[provider] : value;
 }
 /** A note that something is still to do is not evidence, and "[TO CONFIRM]" must never reach the public page. */
-const UNFINISHED = /\[|\bto (?:confirm|do|check)\b|\bto be (?:confirmed|checked)\b|\b(?:not|never) (?:yet |been |independently )*(?:signed|accepted|checked|known|verified|confirmed|proved|done|found|sure)\b|n['’]t (?:yet )?(?:signed|accepted|checked|known|verified|confirmed|find|know)\b|\b(?:tbc|tbd|todo|fixme|awaiting|unsigned|pending|unknown|unverified|unconfirmed|unclear|assumed?|presumably|probably)\b/i;
+const UNFINISHED = /\[|\bto (?:confirm|do|check)\b|\bto be (?:confirmed|checked)\b|\b(?:not|never) (?:yet |been |independently )*(?:signed|accepted|checked|known|verified|confirmed|proved|done|found|sure)\b|\bno\b[^.]*\bagreement\b|\bnot find\b|\bnever run\b|n['’]t (?:yet )?(?:signed|accepted|checked|known|verified|confirmed|find|know)\b|\b(?:tbc|tbd|todo|fixme|awaiting|unsigned|pending|unknown|unverified|unconfirmed|unclear|assumed?|presumably|probably)\b/i;
 /** Evidence says something: more than a word or two. */
 const saysSomething = (value: string) => value.trim().length >= 20 && value.trim().split(/\s+/).length >= 4;
 /** A real day, no later than today and no older than RECHECK_DAYS. */
@@ -133,6 +133,9 @@ function valid(record: PrivacyVerification, field: string): boolean {
   if (field === "databaseProject") return /^[a-z0-9]{20}$/.test(value);
   const [name, provider] = field.split(".");
   const company = provider ? provider as Provider : NAMES[name];
+  // The notice says "in London", so the evidence has to. Automatic deletion that is switched off removes nobody.
+  if (field === "transfers.databaseAndSignIn" && !/\bLondon\b/i.test(value)) return false;
+  if (field === "accountRetention" && /\b(?:switched|turned|still|is) off\b/i.test(value)) return false;
   return saysSomething(value) && (!company || value.toLowerCase().includes(COMPANY[company].toLowerCase()));
 }
 const partComplete = (record: PrivacyVerification, part: NoticeScope) => SCOPE_FIELDS[part].every(field => valid(record, field));

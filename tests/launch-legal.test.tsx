@@ -57,6 +57,8 @@ const fixture = () => {
   vi.stubEnv("SUPABASE_URL", "https://abcdefghijklmnopqrst.supabase.co");
   vi.stubEnv("RETENTION_JOB_SECRET", "x".repeat(32));
   vi.stubEnv("RETENTION_ERASE", "1");
+  // The household tools' part of the notice is approved.
+  vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "notice");
   verified.value = true;
   vi.stubEnv("NEXT_PUBLIC_BRAND_NAME", "Fixture Brand");
 };
@@ -259,6 +261,16 @@ describe("legal notices by release", () => {
     } finally {
       vi.useRealTimers();
     }
+  });
+
+  it("stays a draft for accounts until the household tools' part of the notice is approved", async () => {
+    fixture();
+    vi.stubEnv("KEEPWISE_RELEASE", "r0m");
+    const { noticesReady } = await import("../lib/legal");
+    expect(noticesReady("accounts", "support@fixture.example", true)).toBe(true);
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "");
+    expect(noticesReady("accounts", "support@fixture.example", true)).toBe(false);
+    expect(noticesReady("site", "support@fixture.example", true)).toBe(true);
   });
 
   it("offers inherited access only while sharing is live", async () => {

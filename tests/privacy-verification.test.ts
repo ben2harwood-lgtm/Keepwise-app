@@ -57,6 +57,17 @@ describe("evidence that proves nothing (outside check A16, J01-3)", () => {
     "Cloudflare logs are probably off on our account", "Our dashboard shows all of the logs are switched off"])("refuses %j", note => {
     expect(verificationComplete({ ...full, cloudflareLogsOff: note }, "site")).toBe(false);
   });
+  it("refuses a sentence that denies the fact it stands for", () => {
+    const site = (patch: object) => verificationComplete({ ...full, ...patch }, "site");
+    expect(site({ agreements: { ...full.agreements, supportInbox: "Zoho has no signed data agreement with us today" } })).toBe(false);
+    expect(site({ agreements: { ...full.agreements, supportInbox: "We could not find the Zoho agreement on our account" } })).toBe(false);
+    expect(site({ supportEmailRetention: "The monthly Zoho clear-out was never run on our inbox" })).toBe(false);
+    const accounts = (patch: object) => verificationComplete({ ...full, ...patch }, "accounts");
+    expect(accounts({ accountRetention: "The daily deletion job is switched off on our account" })).toBe(false);
+    expect(accounts({ transfers: { ...full.transfers, databaseAndSignIn: "Supabase project region is Frankfurt, agreement saved" } })).toBe(false);
+    // Logs that are switched off are exactly what this one has to prove.
+    expect(site({ cloudflareLogsOff: "Cloudflare logs and exports are switched off on our account" })).toBe(true);
+  });
   it("refuses evidence about another company, an old check, a different sending period and a made-up project", () => {
     expect(verificationComplete(full)).toBe(true);
     expect(verificationComplete({ ...full, transfers: { ...full.transfers, supportInbox: full.transfers.cloudflare } }, "site")).toBe(false);

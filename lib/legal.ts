@@ -7,6 +7,7 @@ import { getCurrentUser } from "./access";
 import { accountPurchases } from "./billing/account";
 import { stripeConfig } from "./billing/fulfilment";
 import { hasSubscription } from "./billing/membership-account";
+import { approved as groupApproved } from "./household/copy";
 import { checkoutOpenNow, liveCheckoutAllowed } from "./checkout";
 import { getDb } from "./db";
 import { senderSettings } from "./notices/provider";
@@ -127,7 +128,8 @@ function setUpAsChecked(scope: NoticeScope | undefined, email: string | null): b
 
 /** The notice and the terms leave Draft only together: company details, the ICO line, every provider check and a matching set-up. */
 export function noticesReady(scope: NoticeScope | undefined, email: string | null, icoShown: boolean): boolean {
-  return legalReady() && icoShown && privacyChecked(scope) && setUpAsChecked(scope, email);
+  // Accounts come with the household tools, so their part of the notice ("notice", lib/household/approval.mjs) must be approved too.
+  return legalReady() && icoShown && privacyChecked(scope) && setUpAsChecked(scope, email) && (scope === "site" || groupApproved("notice"));
 }
 
 function companyReady(): boolean {
@@ -146,7 +148,7 @@ export function canSell(): boolean {
 
 /** Household sharing is described on the legal pages while it is live or paused (lib/sync/switch.ts). */
 export function syncLive(): boolean { return syncDisclosed(); }
-/** Automatic deletion is switched on: the job secret is set AND RETENTION_ERASE=1 (set only with the monthly erase schedule). */
+/** Automatic deletion is switched on: the job secret is set AND RETENTION_ERASE=1 (set only once the daily timer is deployed). */
 export function retentionRunning(secret: string | undefined = process.env.RETENTION_JOB_SECRET,
   erase: string | undefined = process.env.RETENTION_ERASE): boolean {
   return (secret ?? "").length >= 32 && erase === "1";

@@ -31,7 +31,8 @@ People don't have to use a form or the right words. Anyone can ask by email or p
 Our inbox isn't an emergency service, and the notice says so. We don't investigate and we don't watch it around the clock.
 
 1. **Danger now:** call 999. Outside that, use the police on 101, or the children's services of the council where the child lives.
-2. Point the person to [`/emergency`](../../app/emergency/page.tsx) in its own words. Never ask for pictures, screenshots or the full story.
+2. If anything suggests someone else reads the inbox they wrote from, do not reply there. Tell Ben. Otherwise, reply without quoting their
+   message, with a plain subject line, and point the person to [`/emergency`](../../app/emergency/page.tsx) in its own words. Never ask for pictures, screenshots or the full story.
 3. Share only what the police, emergency services or children's services need. Ben decides, or the stand-in if Ben can't be reached and waiting
    could lead to harm.
 4. Never contact anyone else in the home, or the account's address, until it is clear that this is safe.

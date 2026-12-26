@@ -53975,6 +53975,66 @@
       "owner": "KW-PRIVACY-OPENING",
       "status": "pending-ben",
       "withdrawWhen": "The law, a provider or what the site collects changes."
+    },
+    {
+      "id": "CLM-8734",
+      "wording": "A message before your free year ends. It will not renew or charge you.",
+      "sources": ["app/library/emails/page.tsx"],
+      "surfaces": ["/library/emails"],
+      "kind": "access",
+      "evidence": "Same promise as the privacy notice's Founding Families section. The message is sent by hand until it is automatic (docs/launch/PRIVACY_PROCEDURES.md).",
+      "scope": "Signed-in adults with a free year, while Founding Families is open or closed to new invitations.",
+      "owner": "KW-TRUST-B",
+      "status": "pending-ben",
+      "withdrawWhen": "The message stops being sent, or a free year can renew."
+    },
+    {
+      "id": "CLM-8735",
+      "wording": "We may also ask for feedback. You can stop those messages at any time by emailing hello@keepwise.uk.",
+      "sources": ["app/library/emails/page.tsx"],
+      "surfaces": ["/library/emails"],
+      "kind": "privacy",
+      "evidence": "Same promise as the privacy notice's Founding Families section (docs/launch/PRIVACY_PROCEDURES.md, Founding Families).",
+      "scope": "Signed-in adults with a free year.",
+      "owner": "KW-TRUST-B",
+      "status": "pending-ben",
+      "withdrawWhen": "Feedback messages end or the way to stop them changes."
+    },
+    {
+      "id": "CLM-8736",
+      "wording": "Saved answers can also be removed when you sign out here, another account signs in here, or your browser clears stored data.",
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "Words from the outside check A05, 26 Dec 2026 (J03-10). lib/household/browser-privacy.ts clears an account's saved answers on sign-out here and when another account signs in.",
+      "scope": "The notice once accounts are open.",
+      "owner": "KW-TRUST-B",
+      "status": "pending-ben",
+      "withdrawWhen": "Saved answers survive sign-out or a change of account."
+    },
+    {
+      "id": "CLM-8737",
+      "wording": "Saved answers can also be removed when your browser clears stored data.",
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "The free site's half of the outside check A05, 26 Dec 2026 (J03-10). It has no sign-in.",
+      "scope": "The free site's notice.",
+      "owner": "KW-TRUST-B",
+      "status": "pending-ben",
+      "withdrawWhen": "Answers are kept anywhere other than the browser."
+    },
+    {
+      "id": "CLM-8738",
+      "wording": "Answers you load from a file stay in this tab and do not replace the answers saved here. To save them instead, untick the box, then tick it again.",
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "lib/first-phone/browser.ts, setTabAnswers. See tests/first-phone-browser-storage.test.ts (outside check A05, J03-9).",
+      "scope": "Both notices.",
+      "owner": "KW-TRUST-B",
+      "status": "pending-ben",
+      "withdrawWhen": "Loading a file replaces or removes saved answers."
     }
   ]
 }

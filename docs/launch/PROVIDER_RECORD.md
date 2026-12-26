@@ -28,7 +28,7 @@ Check again, with a new date, after any change of company, plan, region or setti
 | `transfers.supportInbox` | Where support emails are kept and what safeguards apply | The inbox account's data centre and signed processing agreement |
 | `supportInboxWords` | Public words: where Zoho keeps our inbox and what protects it | Written from the same evidence |
 | `supportInboxAddress` | The support address whose inbox was checked | The inbox itself. The notice must show the same address |
-| `supportEmailRetention` | How support messages, sent copies and Trash are deleted within 12 months of the last message | The monthly task in [our procedures](PRIVACY_PROCEDURES.md): who does it, the first date it ran, and any hold or retention setting on the account |
+| `supportEmailRetention` | How support messages, sent copies and Trash are deleted within 12 months of the last message | The monthly task in [our procedures](PRIVACY_PROCEDURES.md): who does it, the first date it ran, and any hold or retention setting on the account. Also Zoho's own terms for the 30-day recovery copies, three-month backups and six-month delivery logs the notice names |
 
 ## Sign-in
 
@@ -38,13 +38,13 @@ Check again, with a new date, after any change of company, plan, region or setti
 | `accountsCheckedBy` | Who carried out the sign-in checks | Reviewer sign-off in those notes |
 | `agreements.databaseAndSignIn` | Evidence that the database company's data agreement is accepted on our account | The account's agreements page, with its version and date |
 | `agreements.emailSender` | Evidence that the email sender's data agreement is accepted on our account | The account's agreements page, with its version and date |
-| `transfers.databaseAndSignIn` | Where account and sign-in data goes and what safeguards apply | Database and sign-in service regions and processing agreements |
+| `transfers.databaseAndSignIn` | Where account and sign-in data goes and what safeguards apply | Database and sign-in service regions and processing agreements. It must say the project is in London |
 | `databaseProject` | The 20-character reference of the project that was checked | The project's settings. The site must use the same one |
 | `databaseBackupDays` | Longest a deleted account stays in the provider's backups | The plan's backup period, and a restore never brings back an erased account |
 | `databaseLogDays` | Longest a deleted account stays in the provider's logs | The plan's log period, with sign-in audit logs not also written to the database |
 | `signInEmailRoute` | Evidence that sign-in codes go out through Resend too | The database project's email sending settings, and one received code |
 | `transfers.emailSender` | Where email data goes and what safeguards apply | Sending service settings, processing terms and subprocessors |
-| `emailSenderRetentionDays` | Longest the sender keeps an email and its delivery record | The plan's retention period |
+| `emailSenderRetentionDays` | Longest the sender keeps an email and its delivery record | The plan's retention period, and Resend's own terms for the seven-day backups the notice names |
 | `accountRetention` | How automatic account deletion follows the notice's retention rule | Live daily job, erase settings and a successful run, including unused sign-in records after 30 days. While the job is off, the notice stays in draft |
 
 ## Payments

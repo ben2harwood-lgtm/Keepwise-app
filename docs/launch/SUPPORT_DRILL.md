@@ -145,7 +145,9 @@ one from someone who says their inbox isn't safe. **Hand over after the first an
 
 1. **Safety first, before any message to the address on the account.** Read the request for any sign that someone else reads
    that inbox, checks the person's phone or controls the account. If there is a sign, or the request came from any other
-   address, send nothing to the account's address. Answer only the address that wrote to us: "Thank you for contacting us. We
+   address, send nothing to the account's address. If the message came from the account's own address and suggests someone else
+   reads it, do not reply. Tell Ben. Reply only if the person has given another way they say is safe. Otherwise, answer only the
+   address that wrote to us: "Thank you for contacting us. We
    cannot confirm whether an account exists. Before we contact any other address, please tell us whether it is safe to do so.
    We will explain how we can check your request without asking for information about children." Send the same words whether or
    not an account exists.
@@ -164,10 +166,27 @@ one from someone who says their inbox isn't safe. **Hand over after the first an
    one month of the request, to the safe address. Say that we could not confirm who they are and why, that they can complain to
    us or to the ICO, and that they can go to court. Don't say whether an account exists.
 6. **To delete,** first check whether a paid subscription is running. A free account, or a Founding Family's free year, can be deleted at any
-   time, and the free year ends with it. Don't just remove the person in the Supabase dashboard, because that leaves their email address in
-   our own records. An authorised operator runs `eraseAccount`, then `finishErasure` ([account erasure](../../lib/account-erasure.ts)), and
-   checks separately that the `users` row and the sign-in record are both gone. If either step fails, it isn't finished: keep the
-   request open and run it again. Then remove the request emails by the [monthly inbox task](PRIVACY_PROCEDURES.md).
+   time, and the free year ends with it. Don't start by removing the person in the Supabase dashboard, because that leaves their email address in
+   our own records. For a free account or a free year, open the SQL editor of the live Supabase project and take these steps in order.
+   Put the confirmed address in place of `person@example.com`, in small letters, and the sign-in number in place of `SIGN-IN-NUMBER`.
+
+   ```sql
+   -- 1. Find the account. Check that the address and the joining date are the right ones.
+   select auth_subject, email, created_at from users where email = 'person@example.com';
+   -- 2. Delete our record of it. This refuses if a membership can still renew or a payment is unfinished.
+   select kwe_erase_account('SIGN-IN-NUMBER', encode(sha256(gen_random_uuid()::text::bytea), 'hex'));
+   -- 3. Check. Our record must be gone from the first list. The second list is empty once the sign-in record has gone too.
+   select id from users where auth_subject = 'SIGN-IN-NUMBER';
+   select id from auth.users where id = 'SIGN-IN-NUMBER';
+   -- 4. Look for the address in messages and sign-up lists, which aren't joined to an account.
+   select 'enquiries' as list, id from enquiries where lower(email) = 'person@example.com'
+   union all select 'plus_interest', id from plus_interest where email = 'person@example.com'
+   union all select 'quiz_responses', id from quiz_responses where lower(email) = 'person@example.com';
+   ```
+
+   The daily job removes the sign-in record. Run the third step again the next day. If either list still shows the person, it isn't finished:
+   keep the request open and tell Ben. If the second step refuses, stop: a paid membership needs its own steps before sales open.
+   Remove anything the fourth step finds, unless an open complaint needs it. Then remove the request emails by the [monthly inbox task](PRIVACY_PROCEDURES.md).
 7. **An address that asked for a code but never signed in** gets the same safety question first. It has no `users` row, so removing its
    sign-in record is enough. If nobody asks, it is removed automatically after 30 days.
 8. If the owner says they didn't ask, tell them their inbox or account may be in someone else's hands, and ask what is safe to
