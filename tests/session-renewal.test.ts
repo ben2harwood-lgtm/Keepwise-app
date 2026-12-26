@@ -79,6 +79,22 @@ describe("renewing with the provider", () => {
       expect(await renewSession("renew-token")).toEqual({ status: "unavailable" });
     }
   });
+  it.each([400, 401, 403])("a %i ends it only for an answer that finishes this token (A02 J01-7)", async status => {
+    for (const code of ["refresh_token_not_found", "refresh_token_already_used", "session_not_found", "session_expired", "user_banned"]) {
+      vi.stubGlobal("fetch", answer(status, { code: status, error_code: code, msg: "No" }));
+      expect(await renewSession("renew-token"), code).toEqual({ status: "ended" });
+      // The 2024-01-01 format names the code `code`.
+      vi.stubGlobal("fetch", answer(status, { code, message: "No" }));
+      expect(await renewSession("renew-token"), `${code} as code`).toEqual({ status: "ended" });
+    }
+    vi.stubGlobal("fetch", answer(status, { error: "invalid_grant", error_description: "Invalid Refresh Token" }));
+    expect(await renewSession("renew-token")).toEqual({ status: "ended" });
+    for (const body of [{ error_code: "" }, { error_code: "validation_failed" }, { error_code: "over_request_rate_limit" },
+      { error_code: "bad_jwt" }, { code: "unexpected_failure" }, { error: "invalid_client" }, { code: status, msg: "No" }]) {
+      vi.stubGlobal("fetch", answer(status, body));
+      expect(await renewSession("renew-token"), JSON.stringify(body)).toEqual({ status: "unavailable" });
+    }
+  });
   it.each([429, 500, 503])("a %i keeps the cookie for next time", async status => {
     vi.stubGlobal("fetch", answer(status)); expect(await renewSession("renew-token")).toEqual({ status: "unavailable" });
   });
