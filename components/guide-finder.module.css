@@ -22,6 +22,10 @@
 .which { display: grid; gap: var(--kw-space-2); }
 .chips + .which, .which + .which { margin-top: var(--kw-space-4); }
 .which .chips a { background: var(--kw-color-surface); color: var(--kw-color-text-strong); box-shadow: inset 0 0 0 1px var(--kw-color-text-muted); }
+.urgent { display: grid; gap: var(--kw-space-1); }
+.urgent a { display: inline-flex; align-items: center; min-height: var(--kw-tap); font-weight: 700; }
+.yours .urgent { margin-top: var(--kw-space-4); }
+.answers .which { margin-bottom: var(--kw-space-5); }
 .missing summary { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.4em; min-height: var(--kw-tap); cursor: pointer; }
 .change { display: inline-flex; align-items: center; min-height: var(--kw-tap); }
 
@@ -60,7 +64,7 @@
 .group { margin: 0 0 var(--kw-space-1); color: var(--kw-color-text-muted); font-family: var(--kw-font-text); font-weight: 700; font-size: var(--kw-text-small); }
 .names { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(8rem, 21%), 1fr)); column-gap: var(--kw-space-4); margin: 0; padding: 0; list-style: none; }
 .names li { border-top: 1px solid var(--kw-color-border); }
-.names a {
+.names a, .names span {
   display: flex;
   align-items: center;
   min-height: 48px;
@@ -71,5 +75,8 @@
   text-decoration: none;
   overflow-wrap: anywhere;
 }
+/* Words to search for, not a link: a full line in ordinary weight. */
+.names li:has(> span) { grid-column: 1 / -1; }
+.names span { font-weight: 400; }
 .names a:hover { text-decoration: underline; }
 .chips a:focus-visible, .names a:focus-visible, .change:focus-visible, .find input:focus-visible, .find:focus-visible { outline: 3px solid var(--kw-color-focus); outline-offset: 2px; }

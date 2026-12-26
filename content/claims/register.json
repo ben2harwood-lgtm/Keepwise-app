@@ -50283,7 +50283,8 @@
       "status": "pending-ben",
       "withdrawWhen": "A guide is added or removed, or the page’s behaviour changes.",
       "fixedParts": [
-        "Change what they use"
+        "Change what they use",
+        " Age "
       ]
     },
     {
@@ -50347,7 +50348,7 @@
     },
     {
       "id": "CLM-417-006",
-      "wording": "Check who can contact your child or see their posts or location. Find out how to block and report someone. Check the app’s age rules, what your child might see and whether they can spend money in it.",
+      "wording": "Check the app’s age rules. Together, check who can contact your child, see their posts or find their location. Show them how to report and block someone. Check what they might see and whether they can spend money.",
       "sources": [
         "components/GuideFinder.tsx"
       ],
@@ -50359,7 +50360,11 @@
       "scope": "Member page listing the app and device guides. It says which guides exist, not that an app suits a child.",
       "owner": "KW-352/app-guides",
       "status": "pending-ben",
-      "withdrawWhen": "A guide is added or removed, or the page’s behaviour changes."
+      "withdrawWhen": "A guide is added or removed, or the page’s behaviour changes.",
+      "fixedParts": [
+        "If anyone is in immediate danger or someone is threatening violence, call 999 now.",
+        "Something happening now? Get official help"
+      ]
     },
     {
       "id": "CLM-417-007",
@@ -50380,7 +50385,8 @@
         "Chat and social",
         "Games and consoles",
         "Video and music",
-        "Devices and home Wi-Fi"
+        "Devices and home Wi-Fi",
+        "AI"
       ]
     },
     {
@@ -50407,12 +50413,20 @@
         "Other AI apps",
         "AI companions",
         "Which tablet do they use?",
-        "Kindle e-reader (Amazon’s help)"
+        "Where do they use it?",
+        "Alexa or Google speaker",
+        "iPhone or iPad settings",
+        "Android settings",
+        "AI chatbots",
+        "iPhone and iPad",
+        "Android tablet",
+        "Fire tablet",
+        "Kindle e-reader: search Amazon’s help for “Create a Child Profile on Your Kindle E-Reader”."
       ]
     },
     {
       "id": "CLM-417-009",
-      "wording": "Console setup overview",
+      "wording": "Set up console controls",
       "sources": [
         "lib/member/guide-list.ts"
       ],
@@ -50429,6 +50443,7 @@
         "EA account settings",
         "Ubisoft Connect account settings",
         "Supercell games",
+        "Apple TV 4K",
         "Which service do they play on?",
         "Epic Games account (Epic’s help)"
       ]
