@@ -45666,208 +45666,8 @@
       "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
     },
     {
-      "id": "CLM-366-801",
-      "wording": "If a child is in immediate danger, call **999** now.",
-      "sources": [
-        "content/platforms/twitch.mdx"
-      ],
-      "surfaces": [
-        "/library/platforms/twitch"
-      ],
-      "kind": "boundary",
-      "evidence": "Practice check A19 answer 6 (fresh Opus reviewer, 25 Dec 2026, astra-batches/practice-25-dec/A19.md): put 999 first. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
-      "scope": "UK emergency and reporting routes as at 25 December 2026. Not legal advice.",
-      "owner": "Content: emergency fixes from the 25 Dec practice check (guides thread)",
-      "status": "pending-ben",
-      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
-    },
-    {
-      "id": "CLM-366-802",
-      "wording": "If your child has been contacted, threatened or pressured, stay calm and use the official routes — see [our emergency page](/emergency).",
-      "sources": [
-        "content/platforms/twitch.mdx"
-      ],
-      "surfaces": [
-        "/library/platforms/twitch"
-      ],
-      "kind": "boundary",
-      "evidence": "Practice check A19 answer 6 (fresh Opus reviewer, 25 Dec 2026, astra-batches/practice-25-dec/A19.md): put 999 first. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
-      "scope": "UK emergency and reporting routes as at 25 December 2026. Not legal advice.",
-      "owner": "Content: emergency fixes from the 25 Dec practice check (guides thread)",
-      "status": "pending-ben",
-      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
-    },
-    {
-      "id": "CLM-366-803",
-      "wording": "Is a child in immediate danger? Call **999**.",
-      "sources": [
-        "content/platforms/ai-chatbots.mdx"
-      ],
-      "surfaces": [
-        "/library/platforms/ai-chatbots"
-      ],
-      "kind": "boundary",
-      "evidence": "Practice check A19 answer 3 (25 Dec 2026): CEOP takes online sexual abuse and grooming only (https://www.ceop.police.uk/ceop-reporting/); police on 101 first, as on /emergency. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
-      "scope": "UK emergency and reporting routes as at 25 December 2026. Not legal advice.",
-      "owner": "Content: emergency fixes from the 25 Dec practice check (guides thread)",
-      "status": "pending-ben",
-      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
-    },
-    {
-      "id": "CLM-366-804",
-      "wording": "Is someone sexually abusing or grooming a child online? Call the police on **101**.",
-      "sources": [
-        "content/platforms/ai-chatbots.mdx"
-      ],
-      "surfaces": [
-        "/library/platforms/ai-chatbots"
-      ],
-      "kind": "boundary",
-      "evidence": "Practice check A19 answer 3 (25 Dec 2026): CEOP takes online sexual abuse and grooming only (https://www.ceop.police.uk/ceop-reporting/); police on 101 first, as on /emergency. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
-      "scope": "UK emergency and reporting routes as at 25 December 2026. Not legal advice.",
-      "owner": "Content: emergency fixes from the 25 Dec practice check (guides thread)",
-      "status": "pending-ben",
-      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
-    },
-    {
-      "id": "CLM-366-805",
-      "wording": "You can also report it to [CEOP](https://www.ceop.police.uk/ceop-reporting/).",
-      "sources": [
-        "content/platforms/ai-chatbots.mdx",
-        "content/platforms/reddit.mdx"
-      ],
-      "surfaces": [
-        "/library/platforms/ai-chatbots",
-        "/library/platforms/reddit"
-      ],
-      "kind": "boundary",
-      "evidence": "Practice check A19 answer 3 (25 Dec 2026): CEOP takes online sexual abuse and grooming only (https://www.ceop.police.uk/ceop-reporting/); police on 101 first, as on /emergency. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
-      "scope": "UK emergency and reporting routes as at 25 December 2026. Not legal advice.",
-      "owner": "Content: emergency fixes from the 25 Dec practice check (guides thread)",
-      "status": "pending-ben",
-      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
-    },
-    {
-      "id": "CLM-366-806",
-      "wording": "If an app or chatbot showed your child sexual content, report it in the app.",
-      "sources": [
-        "content/platforms/ai-chatbots.mdx"
-      ],
-      "surfaces": [
-        "/library/platforms/ai-chatbots"
-      ],
-      "kind": "boundary",
-      "evidence": "Practice check A19 answer 3 (25 Dec 2026): CEOP takes online sexual abuse and grooming only (https://www.ceop.police.uk/ceop-reporting/); police on 101 first, as on /emergency. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
-      "scope": "UK emergency and reporting routes as at 25 December 2026. Not legal advice.",
-      "owner": "Content: emergency fixes from the 25 Dec practice check (guides thread)",
-      "status": "pending-ben",
-      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
-    },
-    {
-      "id": "CLM-366-807",
-      "wording": "If a nude or sexual image of an under-18 is online, they can use [Report Remove](https://www.childline.org.uk).",
-      "sources": [
-        "content/platforms/ai-chatbots.mdx"
-      ],
-      "surfaces": [
-        "/library/platforms/ai-chatbots"
-      ],
-      "kind": "boundary",
-      "evidence": "Practice check A19 answer 3 (25 Dec 2026): CEOP takes online sexual abuse and grooming only (https://www.ceop.police.uk/ceop-reporting/); police on 101 first, as on /emergency. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
-      "scope": "UK emergency and reporting routes as at 25 December 2026. Not legal advice.",
-      "owner": "Content: emergency fixes from the 25 Dec practice check (guides thread)",
-      "status": "pending-ben",
-      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
-    },
-    {
-      "id": "CLM-366-808",
-      "wording": "Worried someone is grooming a child or contacting them sexually online?",
-      "sources": [
-        "content/platforms/reddit.mdx"
-      ],
-      "surfaces": [
-        "/library/platforms/reddit"
-      ],
-      "kind": "boundary",
-      "evidence": "Practice check A19 answers 3 and 4 (25 Dec 2026): CEOP scope (https://www.ceop.police.uk/ceop-reporting/); Report Remove is for images already online, Take It Down for images that may be shared (https://takeitdown.ncmec.org/faq/, https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
-      "scope": "UK emergency and reporting routes as at 25 December 2026. Not legal advice.",
-      "owner": "Content: emergency fixes from the 25 Dec practice check (guides thread)",
-      "status": "pending-ben",
-      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
-    },
-    {
-      "id": "CLM-366-809",
-      "wording": "Call the police on **101**, or **999** if a child is in immediate danger.",
-      "sources": [
-        "content/platforms/reddit.mdx"
-      ],
-      "surfaces": [
-        "/library/platforms/reddit"
-      ],
-      "kind": "boundary",
-      "evidence": "Practice check A19 answers 3 and 4 (25 Dec 2026): CEOP scope (https://www.ceop.police.uk/ceop-reporting/); Report Remove is for images already online, Take It Down for images that may be shared (https://takeitdown.ncmec.org/faq/, https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
-      "scope": "UK emergency and reporting routes as at 25 December 2026. Not legal advice.",
-      "owner": "Content: emergency fixes from the 25 Dec practice check (guides thread)",
-      "status": "pending-ben",
-      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
-    },
-    {
-      "id": "CLM-366-810",
-      "wording": "If a nude or sexual image of an under-18 is already online, they can use [Report Remove](https://www.childline.org.uk) (Childline and the IWF).",
-      "sources": [
-        "content/platforms/reddit.mdx",
-        "content/platforms/pinterest-bereal.mdx"
-      ],
-      "surfaces": [
-        "/library/platforms/reddit",
-        "/library/platforms/pinterest-bereal"
-      ],
-      "kind": "boundary",
-      "evidence": "Practice check A19 answers 3 and 4 (25 Dec 2026): CEOP scope (https://www.ceop.police.uk/ceop-reporting/); Report Remove is for images already online, Take It Down for images that may be shared (https://takeitdown.ncmec.org/faq/, https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
-      "scope": "UK emergency and reporting routes as at 25 December 2026. Not legal advice.",
-      "owner": "Content: emergency fixes from the 25 Dec practice check (guides thread)",
-      "status": "pending-ben",
-      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
-    },
-    {
-      "id": "CLM-366-811",
-      "wording": "If they're worried it will be shared, [Take It Down](https://takeitdown.ncmec.org/) can help stop it spreading on platforms that take part.",
-      "sources": [
-        "content/platforms/reddit.mdx",
-        "content/platforms/pinterest-bereal.mdx"
-      ],
-      "surfaces": [
-        "/library/platforms/reddit",
-        "/library/platforms/pinterest-bereal"
-      ],
-      "kind": "boundary",
-      "evidence": "Practice check A19 answers 3 and 4 (25 Dec 2026): CEOP scope (https://www.ceop.police.uk/ceop-reporting/); Report Remove is for images already online, Take It Down for images that may be shared (https://takeitdown.ncmec.org/faq/, https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
-      "scope": "UK emergency and reporting routes as at 25 December 2026. Not legal advice.",
-      "owner": "Content: emergency fixes from the 25 Dec practice check (guides thread)",
-      "status": "pending-ben",
-      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
-    },
-    {
-      "id": "CLM-366-812",
-      "wording": "If someone is threatening to share it, call the police on **101** now, or **999** if anyone is in danger.",
-      "sources": [
-        "content/platforms/reddit.mdx",
-        "content/platforms/pinterest-bereal.mdx"
-      ],
-      "surfaces": [
-        "/library/platforms/reddit",
-        "/library/platforms/pinterest-bereal"
-      ],
-      "kind": "boundary",
-      "evidence": "Practice check A19 answers 3 and 4 (25 Dec 2026): CEOP scope (https://www.ceop.police.uk/ceop-reporting/); Report Remove is for images already online, Take It Down for images that may be shared (https://takeitdown.ncmec.org/faq/, https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
-      "scope": "UK emergency and reporting routes as at 25 December 2026. Not legal advice.",
-      "owner": "Content: emergency fixes from the 25 Dec practice check (guides thread)",
-      "status": "pending-ben",
-      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
-    },
-    {
       "id": "CLM-366-813",
-      "wording": "If your child sees something upsetting on a school device, tell the school's safeguarding or child-protection lead.",
+      "wording": "If your child sees something upsetting on a school device, tell the school's safeguarding or child-protection lead. They may need you to explain it because their systems might not show it.",
       "sources": [
         "content/platforms/school-devices.mdx"
       ],
@@ -45875,47 +45675,15 @@
         "/library/platforms/school-devices"
       ],
       "kind": "boundary",
-      "evidence": "Practice check A18 F11 (25 Dec 2026): report threats, grooming or sexual contact to the police without waiting for school, as the signed /emergency lines say. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
-      "scope": "UK emergency and reporting routes as at 25 December 2026. Not legal advice.",
-      "owner": "Content: emergency fixes from the 25 Dec practice check (guides thread)",
-      "status": "pending-ben",
-      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
-    },
-    {
-      "id": "CLM-366-814",
-      "wording": "If anyone has threatened, groomed or sexually contacted your child, call the police on **101** first, or **999** if a child is in danger.",
-      "sources": [
-        "content/platforms/school-devices.mdx"
-      ],
-      "surfaces": [
-        "/library/platforms/school-devices"
-      ],
-      "kind": "boundary",
-      "evidence": "Practice check A18 F11 (25 Dec 2026): report threats, grooming or sexual contact to the police without waiting for school, as the signed /emergency lines say. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
-      "scope": "UK emergency and reporting routes as at 25 December 2026. Not legal advice.",
-      "owner": "Content: emergency fixes from the 25 Dec practice check (guides thread)",
-      "status": "pending-ben",
-      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
-    },
-    {
-      "id": "CLM-366-815",
-      "wording": "Don't wait for the school.",
-      "sources": [
-        "content/platforms/school-devices.mdx"
-      ],
-      "surfaces": [
-        "/library/platforms/school-devices"
-      ],
-      "kind": "boundary",
-      "evidence": "Practice check A18 F11 (25 Dec 2026): report threats, grooming or sexual contact to the police without waiting for school, as the signed /emergency lines say. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
-      "scope": "UK emergency and reporting routes as at 25 December 2026. Not legal advice.",
-      "owner": "Content: emergency fixes from the 25 Dec practice check (guides thread)",
+      "evidence": "Astra A18 J01-23 (item 157, Y1.157 replacement) and A20 J01-10 (26 Dec 2026), after the shared part 4 staff line: school monitoring standards (https://www.gov.uk/guidance/meeting-digital-and-technology-standards-in-schools-and-colleges/filtering-and-monitoring-core-standard). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
       "status": "pending-ben",
       "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
     },
     {
       "id": "CLM-366-816",
-      "wording": "If you can't find your child:",
+      "wording": "You think your child is missing",
       "sources": [
         "content/guides/smartwatches.mdx"
       ],
@@ -45923,9 +45691,9 @@
         "/guides/smartwatches"
       ],
       "kind": "boundary",
-      "evidence": "Practice check A18 F7 (25 Dec 2026), matched to the /emergency missing-child card (emergency-pages/practice-fixes/draft-2026-12-25.md P2 to P4): Missing People says if the missing person is a child, always dial 999 (https://www.missingpeople.org.uk/); Met Police: call 999 now for a young child, someone vulnerable or in immediate danger, children can fit into small spaces, no need to wait 24 hours (https://www.met.police.uk/advice/advice-and-information/missing-person/missing-persons/what-to-do-when-someone-goes-missing/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
-      "scope": "UK emergency and reporting routes as at 25 December 2026. Not legal advice.",
-      "owner": "Content: emergency fixes from the 25 Dec practice check (guides thread)",
+      "evidence": "Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md), 'A child who may be missing', title. Astra A20 J01-12 (26 Dec 2026). Missing People (https://www.missingpeople.org.uk/get-help/report-a-missing-person); Police.uk missing persons (https://www.police.uk/advice/advice-and-information/missing-person/missing-persons/what-to-do-when-someone-goes-missing/); PSNI Philomena Protocol (https://www.psni.police.uk/safety-and-support/advice-and-information/missing-persons/philomena-protocol). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
       "status": "pending-ben",
       "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
     },
@@ -45939,9 +45707,89 @@
         "/guides/smartwatches"
       ],
       "kind": "boundary",
-      "evidence": "Practice check A18 F7 (25 Dec 2026), matched to the /emergency missing-child card (emergency-pages/practice-fixes/draft-2026-12-25.md P2 to P4): Missing People says if the missing person is a child, always dial 999 (https://www.missingpeople.org.uk/); Met Police: call 999 now for a young child, someone vulnerable or in immediate danger, children can fit into small spaces, no need to wait 24 hours (https://www.met.police.uk/advice/advice-and-information/missing-person/missing-persons/what-to-do-when-someone-goes-missing/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
-      "scope": "UK emergency and reporting routes as at 25 December 2026. Not legal advice.",
-      "owner": "Content: emergency fixes from the 25 Dec practice check (guides thread)",
+      "evidence": "Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md), 'A child who may be missing'. Astra A20 H7.2 (not checked for the online-only contact part), A19, A23. Missing People (https://www.missingpeople.org.uk/get-help/report-a-missing-person); Police.uk missing persons (https://www.police.uk/advice/advice-and-information/missing-person/missing-persons/what-to-do-when-someone-goes-missing/); PSNI Philomena Protocol (https://www.psni.police.uk/safety-and-support/advice-and-information/missing-persons/philomena-protocol). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-828",
+      "wording": "If you're not sure whether they're in danger, call 999.",
+      "sources": [
+        "content/guides/smartwatches.mdx"
+      ],
+      "surfaces": [
+        "/guides/smartwatches"
+      ],
+      "kind": "boundary",
+      "evidence": "Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md), 'A child who may be missing'. Astra A20 J01-13 (26 Dec 2026): uncertainty is about the child's safety. Missing People (https://www.missingpeople.org.uk/get-help/report-a-missing-person); Police.uk missing persons (https://www.police.uk/advice/advice-and-information/missing-person/missing-persons/what-to-do-when-someone-goes-missing/); PSNI Philomena Protocol (https://www.psni.police.uk/safety-and-support/advice-and-information/missing-persons/philomena-protocol). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-830",
+      "wording": "For a young child, call 999 first. Then check small spaces nearby.",
+      "sources": [
+        "content/guides/smartwatches.mdx"
+      ],
+      "surfaces": [
+        "/guides/smartwatches"
+      ],
+      "kind": "boundary",
+      "evidence": "Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md), 'A child who may be missing'. Astra A20 J01-14 (26 Dec 2026): small-space search goes beside the young-child 999 line, after the call. Missing People (https://www.missingpeople.org.uk/get-help/report-a-missing-person); Police.uk missing persons (https://www.police.uk/advice/advice-and-information/missing-person/missing-persons/what-to-do-when-someone-goes-missing/); PSNI Philomena Protocol (https://www.psni.police.uk/safety-and-support/advice-and-information/missing-persons/philomena-protocol). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-829",
+      "wording": "If you're sure none of that applies, quickly try calling your child, check messages, and contact friends and family.",
+      "sources": [
+        "content/guides/smartwatches.mdx"
+      ],
+      "surfaces": [
+        "/guides/smartwatches"
+      ],
+      "kind": "boundary",
+      "evidence": "Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md), 'A child who may be missing'. Astra A20 J01-14 (26 Dec 2026): try the child's phone or watch first. Missing People (https://www.missingpeople.org.uk/get-help/report-a-missing-person); Police.uk missing persons (https://www.police.uk/advice/advice-and-information/missing-person/missing-persons/what-to-do-when-someone-goes-missing/); PSNI Philomena Protocol (https://www.psni.police.uk/safety-and-support/advice-and-information/missing-persons/philomena-protocol). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-831",
+      "wording": "If they're still missing, call the police on 101 now. Don't wait until you've finished searching.",
+      "sources": [
+        "content/guides/smartwatches.mdx"
+      ],
+      "surfaces": [
+        "/guides/smartwatches"
+      ],
+      "kind": "boundary",
+      "evidence": "Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md), 'A child who may be missing' (101 for the lower-risk case, chosen by the emergency thread). Astra A20 J01-13 (26 Dec 2026). Missing People (https://www.missingpeople.org.uk/get-help/report-a-missing-person); Police.uk missing persons (https://www.police.uk/advice/advice-and-information/missing-person/missing-persons/what-to-do-when-someone-goes-missing/); PSNI Philomena Protocol (https://www.psni.police.uk/safety-and-support/advice-and-information/missing-persons/philomena-protocol). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-832",
+      "wording": "If you become worried that they're in danger, call 999 straight away.",
+      "sources": [
+        "content/guides/smartwatches.mdx"
+      ],
+      "surfaces": [
+        "/guides/smartwatches"
+      ],
+      "kind": "boundary",
+      "evidence": "Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md), 'A child who may be missing'. Astra A20 J01-13 (26 Dec 2026). Missing People (https://www.missingpeople.org.uk/get-help/report-a-missing-person); Police.uk missing persons (https://www.police.uk/advice/advice-and-information/missing-person/missing-persons/what-to-do-when-someone-goes-missing/); PSNI Philomena Protocol (https://www.psni.police.uk/safety-and-support/advice-and-information/missing-persons/philomena-protocol). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
       "status": "pending-ben",
       "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
     },
@@ -45955,15 +45803,15 @@
         "/guides/smartwatches"
       ],
       "kind": "boundary",
-      "evidence": "Practice check A18 F7 (25 Dec 2026), matched to the /emergency missing-child card (emergency-pages/practice-fixes/draft-2026-12-25.md P2 to P4): Missing People says if the missing person is a child, always dial 999 (https://www.missingpeople.org.uk/); Met Police: call 999 now for a young child, someone vulnerable or in immediate danger, children can fit into small spaces, no need to wait 24 hours (https://www.met.police.uk/advice/advice-and-information/missing-person/missing-persons/what-to-do-when-someone-goes-missing/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
-      "scope": "UK emergency and reporting routes as at 25 December 2026. Not legal advice.",
-      "owner": "Content: emergency fixes from the 25 Dec practice check (guides thread)",
+      "evidence": "Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md), 'A child who may be missing'. Astra A20 answer 4 (26 Dec 2026); mygov.scot (https://www.mygov.scot/report-missing-person). Missing People (https://www.missingpeople.org.uk/get-help/report-a-missing-person); Police.uk missing persons (https://www.police.uk/advice/advice-and-information/missing-person/missing-persons/what-to-do-when-someone-goes-missing/); PSNI Philomena Protocol (https://www.psni.police.uk/safety-and-support/advice-and-information/missing-persons/philomena-protocol). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
       "status": "pending-ben",
       "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
     },
     {
       "id": "CLM-366-819",
-      "wording": "If someone you don't know has contacted your child, go to the [emergency signpost](/emergency).",
+      "wording": "For other worrying contact, go to the [emergency signpost](/emergency).",
       "sources": [
         "content/guides/smartwatches.mdx"
       ],
@@ -45971,31 +45819,837 @@
         "/guides/smartwatches"
       ],
       "kind": "boundary",
-      "evidence": "Practice check A18 F7 (25 Dec 2026), matched to the /emergency missing-child card (emergency-pages/practice-fixes/draft-2026-12-25.md P2 to P4): Missing People says if the missing person is a child, always dial 999 (https://www.missingpeople.org.uk/); Met Police: call 999 now for a young child, someone vulnerable or in immediate danger, children can fit into small spaces, no need to wait 24 hours (https://www.met.police.uk/advice/advice-and-information/missing-person/missing-persons/what-to-do-when-someone-goes-missing/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
-      "scope": "UK emergency and reporting routes as at 25 December 2026. Not legal advice.",
-      "owner": "Content: emergency fixes from the 25 Dec practice check (guides thread)",
+      "evidence": "Astra A20 J01-2 (26 Dec 2026, H7.4) and A18 J01-2 (item 65): serious contact gets 999 and 101 before the pointer, even if the child knows the person (https://www.ceop.police.uk/Safety-Centre/Should-I-make-a-report-to-CEOP-YP/Should-I-make-a-report-to-CEOP-parent/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
       "status": "pending-ben",
       "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
     },
     {
-      "id": "CLM-366-820",
-      "wording": "If it was stolen, or someone could get into it, call your bank on the number on your card or statement to freeze the cards and banking on the phone.",
+      "id": "CLM-366-840",
+      "wording": "If anyone is in immediate danger or someone is threatening violence, call **999** now.",
       "sources": [
-        "content/guides/hacked-account-or-lost-phone.mdx"
+        "content/guides/ai-and-schoolwork.mdx",
+        "content/guides/discord-family-center.mdx",
+        "content/guides/first-android.mdx",
+        "content/guides/first-iphone.mdx",
+        "content/guides/instagram-teen-accounts.mdx",
+        "content/guides/minecraft-settings.mdx",
+        "content/guides/pinterest-and-bereal.mdx",
+        "content/guides/reddit-for-teens.mdx",
+        "content/guides/roblox-chat-and-spending.mdx",
+        "content/guides/smartwatches.mdx",
+        "content/guides/snapchat-family-center.mdx",
+        "content/guides/tablets.mdx",
+        "content/guides/tiktok-family-pairing.mdx",
+        "content/guides/twitch-settings.mdx",
+        "content/guides/windows-pc.mdx",
+        "content/platforms/ai-chatbots.mdx",
+        "content/platforms/broadband-router.mdx",
+        "content/platforms/game-consoles.mdx",
+        "content/platforms/minecraft.mdx",
+        "content/platforms/pinterest-bereal.mdx",
+        "content/platforms/reddit.mdx",
+        "content/platforms/school-devices.mdx",
+        "content/platforms/steam.mdx",
+        "content/platforms/twitch.mdx"
       ],
       "surfaces": [
-        "/guides/hacked-account-or-lost-phone"
+        "/guides/ai-and-schoolwork",
+        "/guides/discord-family-center",
+        "/guides/first-android",
+        "/guides/first-iphone",
+        "/guides/instagram-teen-accounts",
+        "/guides/minecraft-settings",
+        "/guides/pinterest-and-bereal",
+        "/guides/reddit-for-teens",
+        "/guides/roblox-chat-and-spending",
+        "/guides/smartwatches",
+        "/guides/snapchat-family-center",
+        "/guides/tablets",
+        "/guides/tiktok-family-pairing",
+        "/guides/twitch-settings",
+        "/guides/windows-pc",
+        "/library/platforms/ai-chatbots",
+        "/library/platforms/broadband-router",
+        "/library/platforms/game-consoles",
+        "/library/platforms/minecraft",
+        "/library/platforms/pinterest-bereal",
+        "/library/platforms/reddit",
+        "/library/platforms/school-devices",
+        "/library/platforms/steam",
+        "/library/platforms/twitch"
       ],
       "kind": "boundary",
-      "evidence": "Practice check A18 F9 (25 Dec 2026): the Met says to contact banks so they can cancel or freeze accounts linked to a stolen phone (https://www.met.police.uk/cp/crime-prevention/personal-safety-how-to-stay-safe/mobile-phone-advice/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
-      "scope": "UK emergency and reporting routes as at 25 December 2026. Not legal advice.",
-      "owner": "Content: emergency fixes from the 25 Dec practice check (guides thread)",
+      "evidence": "Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md), part 1, signed by Ben. Astra A18 J01-1, J01-2, J01-19 and answer 8; A19 J01-7; A20 J01-1, J01-2, J01-3, J01-10 (26 Dec 2026): 999 first, before any link. Police.uk (https://www.police.uk/pu/contact-us). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
       "status": "pending-ben",
       "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
     },
     {
-      "id": "CLM-366-828",
-      "wording": "If you're not sure, call 999.",
+      "id": "CLM-366-841",
+      "wording": "If you suspect online child sexual abuse or grooming, call **999** if a child is in immediate danger. Otherwise call the police on **101** now.",
+      "sources": [
+        "content/platforms/ai-chatbots.mdx",
+        "content/platforms/broadband-router.mdx",
+        "content/platforms/game-consoles.mdx",
+        "content/platforms/minecraft.mdx",
+        "content/platforms/pinterest-bereal.mdx",
+        "content/platforms/reddit.mdx",
+        "content/platforms/school-devices.mdx",
+        "content/platforms/steam.mdx",
+        "content/platforms/twitch.mdx"
+      ],
+      "surfaces": [
+        "/library/platforms/ai-chatbots",
+        "/library/platforms/broadband-router",
+        "/library/platforms/game-consoles",
+        "/library/platforms/minecraft",
+        "/library/platforms/pinterest-bereal",
+        "/library/platforms/reddit",
+        "/library/platforms/school-devices",
+        "/library/platforms/steam",
+        "/library/platforms/twitch"
+      ],
+      "kind": "boundary",
+      "evidence": "Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md), part 7, before CEOP. Astra A18 J01-27 and answer 8; A20 J01-3, J01-5 (26 Dec 2026). Police Scotland grooming advice (https://www.scotland.police.uk/advice/cybercrime/online-grooming/); PSNI (https://www.psni.police.uk/safety-and-support/online-safety/online-grooming). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-842",
+      "wording": "For suspected online child sexual abuse or grooming, you can also report to [CEOP](https://www.ceop.police.uk/ceop-reporting/). If you've already reported it to the police or children's social care, you don't need to report it again to CEOP.",
+      "sources": [
+        "content/platforms/ai-chatbots.mdx",
+        "content/platforms/broadband-router.mdx",
+        "content/platforms/game-consoles.mdx",
+        "content/platforms/minecraft.mdx",
+        "content/platforms/pinterest-bereal.mdx",
+        "content/platforms/reddit.mdx",
+        "content/platforms/school-devices.mdx",
+        "content/platforms/steam.mdx",
+        "content/platforms/twitch.mdx"
+      ],
+      "surfaces": [
+        "/library/platforms/ai-chatbots",
+        "/library/platforms/broadband-router",
+        "/library/platforms/game-consoles",
+        "/library/platforms/minecraft",
+        "/library/platforms/pinterest-bereal",
+        "/library/platforms/reddit",
+        "/library/platforms/school-devices",
+        "/library/platforms/steam",
+        "/library/platforms/twitch"
+      ],
+      "kind": "boundary",
+      "evidence": "Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md), part 7 CEOP line (signed by Ben), then Astra A20 J01-4's sentence (also A18 J01-27, A19 J01-4, J01-5; A20 J01-5): CEOP's form says another report isn't needed once police or children's social care know (https://www.ceop.police.uk/ceop-reporting/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-843",
+      "wording": "Is someone threatening you or your child, or pushing for money, pictures or anything else? Call the police on **101** now. Stop replying. Don't pay, don't send any more images or videos, and don't agree to meet. If money has already gone, also contact your bank or payment provider as soon as you can do that without risk.",
+      "sources": [
+        "content/platforms/ai-chatbots.mdx",
+        "content/platforms/broadband-router.mdx",
+        "content/platforms/game-consoles.mdx",
+        "content/platforms/minecraft.mdx",
+        "content/platforms/pinterest-bereal.mdx",
+        "content/platforms/reddit.mdx",
+        "content/platforms/school-devices.mdx",
+        "content/platforms/steam.mdx",
+        "content/platforms/twitch.mdx"
+      ],
+      "surfaces": [
+        "/library/platforms/ai-chatbots",
+        "/library/platforms/broadband-router",
+        "/library/platforms/game-consoles",
+        "/library/platforms/minecraft",
+        "/library/platforms/pinterest-bereal",
+        "/library/platforms/reddit",
+        "/library/platforms/school-devices",
+        "/library/platforms/steam",
+        "/library/platforms/twitch"
+      ],
+      "kind": "boundary",
+      "evidence": "Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md), part 6 (pointer question, stop line which Ben signs again, money line). Astra A20 J01-9 and A18 J01-8 (26 Dec 2026): police before removal services, stop complying. Met Police sextortion advice (https://www.met.police.uk/advice/advice-and-information/online-safety/online-safety/sextortion/sextortion-reporting-it-to-us/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-844",
+      "wording": "Do not save, screenshot, copy, download, forward, or ask a child to resend a nude or sexual image or video of an under-18. If you already have it, in a message or on your device, ask the police straight away what to do with it, and don't keep it longer than they tell you to.",
+      "sources": [
+        "content/platforms/ai-chatbots.mdx",
+        "content/platforms/broadband-router.mdx",
+        "content/platforms/game-consoles.mdx",
+        "content/platforms/minecraft.mdx",
+        "content/platforms/pinterest-bereal.mdx",
+        "content/platforms/reddit.mdx",
+        "content/platforms/school-devices.mdx",
+        "content/platforms/steam.mdx",
+        "content/platforms/twitch.mdx"
+      ],
+      "surfaces": [
+        "/library/platforms/ai-chatbots",
+        "/library/platforms/broadband-router",
+        "/library/platforms/game-consoles",
+        "/library/platforms/minecraft",
+        "/library/platforms/pinterest-bereal",
+        "/library/platforms/reddit",
+        "/library/platforms/school-devices",
+        "/library/platforms/steam",
+        "/library/platforms/twitch"
+      ],
+      "kind": "boundary",
+      "evidence": "Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md), part 5, both lines signed by Ben. Astra A20 J01-7 and A18 answer 8 (26 Dec 2026). NSPCC (https://www.nspcc.org.uk/keeping-children-safe/online-safety/sexting-sending-nudes/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-845",
+      "wording": "If a message might have a nude or sexual picture or video of anyone under 18, don't ask your child to open it or show you. They can tell you what happened. You can report without collecting evidence first. Keep other messages if you can do that without risk.",
+      "sources": [
+        "content/platforms/ai-chatbots.mdx",
+        "content/platforms/broadband-router.mdx",
+        "content/platforms/game-consoles.mdx",
+        "content/platforms/minecraft.mdx",
+        "content/platforms/pinterest-bereal.mdx",
+        "content/platforms/reddit.mdx",
+        "content/platforms/school-devices.mdx",
+        "content/platforms/steam.mdx",
+        "content/platforms/twitch.mdx"
+      ],
+      "surfaces": [
+        "/library/platforms/ai-chatbots",
+        "/library/platforms/broadband-router",
+        "/library/platforms/game-consoles",
+        "/library/platforms/minecraft",
+        "/library/platforms/pinterest-bereal",
+        "/library/platforms/reddit",
+        "/library/platforms/school-devices",
+        "/library/platforms/steam",
+        "/library/platforms/twitch"
+      ],
+      "kind": "boundary",
+      "evidence": "Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md), part 5 (asking to see messages; keeping other messages). Astra A20 J01-7, J01-9 (26 Dec 2026): you can report without seeing it. CEOP Education (https://www.ceopeducation.co.uk/parents/articles/FMSE/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-846",
+      "wording": "[Report Remove](https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/) (Childline + Internet Watch Foundation) can help under-18s remove a sexual image or video of themselves that is online. The child does it, so offer to sit with them. It includes fake ones that look like them.",
+      "sources": [
+        "content/platforms/ai-chatbots.mdx",
+        "content/platforms/broadband-router.mdx",
+        "content/platforms/game-consoles.mdx",
+        "content/platforms/minecraft.mdx",
+        "content/platforms/pinterest-bereal.mdx",
+        "content/platforms/reddit.mdx",
+        "content/platforms/school-devices.mdx",
+        "content/platforms/steam.mdx",
+        "content/platforms/twitch.mdx"
+      ],
+      "surfaces": [
+        "/library/platforms/ai-chatbots",
+        "/library/platforms/broadband-router",
+        "/library/platforms/game-consoles",
+        "/library/platforms/minecraft",
+        "/library/platforms/pinterest-bereal",
+        "/library/platforms/reddit",
+        "/library/platforms/school-devices",
+        "/library/platforms/steam",
+        "/library/platforms/twitch"
+      ],
+      "kind": "boundary",
+      "evidence": "Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md), part 7 Report Remove line (signed by Ben) and its note. Astra A20 J01-7 and A18 J01-28 (26 Dec 2026): link the tool directly. Childline Report Remove (https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-847",
+      "wording": "[Take It Down](https://takeitdown.ncmec.org/) can help the person pictured stop a sexual image or video spreading on platforms that take part, if they were under 18 when it was taken. That includes one they're worried will be shared. They need to have it on their own device already. Never get another copy to use it.",
+      "sources": [
+        "content/platforms/ai-chatbots.mdx",
+        "content/platforms/broadband-router.mdx",
+        "content/platforms/game-consoles.mdx",
+        "content/platforms/minecraft.mdx",
+        "content/platforms/pinterest-bereal.mdx",
+        "content/platforms/reddit.mdx",
+        "content/platforms/school-devices.mdx",
+        "content/platforms/steam.mdx",
+        "content/platforms/twitch.mdx"
+      ],
+      "surfaces": [
+        "/library/platforms/ai-chatbots",
+        "/library/platforms/broadband-router",
+        "/library/platforms/game-consoles",
+        "/library/platforms/minecraft",
+        "/library/platforms/pinterest-bereal",
+        "/library/platforms/reddit",
+        "/library/platforms/school-devices",
+        "/library/platforms/steam",
+        "/library/platforms/twitch"
+      ],
+      "kind": "boundary",
+      "evidence": "Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md), part 7 Take It Down line (signed by Ben) and the line after it. Astra A20 J01-8 and A18 J01-28 (26 Dec 2026). Take It Down FAQ (https://takeitdown.ncmec.org/faq/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-848",
+      "wording": "If you already know the public web address of a suspected sexual picture or video of a child, you can report that address yourself with the [Internet Watch Foundation's public form](https://www.iwf.org.uk/en/uk-report/). Your child doesn't have to make that report. Tell them what you're doing and why. Don't search for it, or open it to find the address. If you don't have the address, report the account in the app. You can still tell the police or the school without a link or a copy.",
+      "sources": [
+        "content/platforms/ai-chatbots.mdx",
+        "content/platforms/broadband-router.mdx",
+        "content/platforms/game-consoles.mdx",
+        "content/platforms/minecraft.mdx",
+        "content/platforms/pinterest-bereal.mdx",
+        "content/platforms/reddit.mdx",
+        "content/platforms/school-devices.mdx",
+        "content/platforms/steam.mdx",
+        "content/platforms/twitch.mdx"
+      ],
+      "surfaces": [
+        "/library/platforms/ai-chatbots",
+        "/library/platforms/broadband-router",
+        "/library/platforms/game-consoles",
+        "/library/platforms/minecraft",
+        "/library/platforms/pinterest-bereal",
+        "/library/platforms/reddit",
+        "/library/platforms/school-devices",
+        "/library/platforms/steam",
+        "/library/platforms/twitch"
+      ],
+      "kind": "boundary",
+      "evidence": "Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md), part 7 IWF and no-address lines. Astra A20 J01-6 and A18 J01-29 (26 Dec 2026). IWF public reporting (https://www.iwf.org.uk/en/uk-report/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-849",
+      "wording": "If an app shows your child sexual content, report it in the app.",
+      "sources": [
+        "content/platforms/ai-chatbots.mdx",
+        "content/platforms/broadband-router.mdx",
+        "content/platforms/game-consoles.mdx",
+        "content/platforms/minecraft.mdx",
+        "content/platforms/pinterest-bereal.mdx",
+        "content/platforms/reddit.mdx",
+        "content/platforms/school-devices.mdx",
+        "content/platforms/steam.mdx",
+        "content/platforms/twitch.mdx"
+      ],
+      "surfaces": [
+        "/library/platforms/ai-chatbots",
+        "/library/platforms/broadband-router",
+        "/library/platforms/game-consoles",
+        "/library/platforms/minecraft",
+        "/library/platforms/pinterest-bereal",
+        "/library/platforms/reddit",
+        "/library/platforms/school-devices",
+        "/library/platforms/steam",
+        "/library/platforms/twitch"
+      ],
+      "kind": "boundary",
+      "evidence": "Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md), part 7, sexual content in an app that isn't of a child. Astra A20 J01-6, A19 J01-4 (26 Dec 2026). Ofcom (https://www.ofcom.org.uk/online-safety/illegal-and-harmful-content/support). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-850",
+      "wording": "Adults worried about a child can call the **NSPCC** on **0808 800 5000**, Monday to Friday, 10am to 4pm. Under-19s can contact **Childline** free on **0800 1111** or through online chat. Opening hours can change, and some lines close over bank holidays and Christmas.",
+      "sources": [
+        "content/platforms/ai-chatbots.mdx",
+        "content/platforms/broadband-router.mdx",
+        "content/platforms/game-consoles.mdx",
+        "content/platforms/minecraft.mdx",
+        "content/platforms/pinterest-bereal.mdx",
+        "content/platforms/reddit.mdx",
+        "content/platforms/school-devices.mdx",
+        "content/platforms/steam.mdx",
+        "content/platforms/twitch.mdx"
+      ],
+      "surfaces": [
+        "/library/platforms/ai-chatbots",
+        "/library/platforms/broadband-router",
+        "/library/platforms/game-consoles",
+        "/library/platforms/minecraft",
+        "/library/platforms/pinterest-bereal",
+        "/library/platforms/reddit",
+        "/library/platforms/school-devices",
+        "/library/platforms/steam",
+        "/library/platforms/twitch"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra A18 answer 8 words (26 Dec 2026) for the two helplines, numbers and hours checked by Astra A20 answer 1 (https://www.nspcc.org.uk/about-us/our-services/nspcc-helpline, https://www.childline.org.uk/about/about-childline/); last sentence from Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md), part 9. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-851",
+      "wording": "See [Emergency help](/emergency) for the other routes.",
+      "sources": [
+        "content/platforms/ai-chatbots.mdx",
+        "content/platforms/broadband-router.mdx",
+        "content/platforms/game-consoles.mdx",
+        "content/platforms/minecraft.mdx",
+        "content/platforms/pinterest-bereal.mdx",
+        "content/platforms/reddit.mdx",
+        "content/platforms/school-devices.mdx",
+        "content/platforms/steam.mdx",
+        "content/platforms/twitch.mdx"
+      ],
+      "surfaces": [
+        "/library/platforms/ai-chatbots",
+        "/library/platforms/broadband-router",
+        "/library/platforms/game-consoles",
+        "/library/platforms/minecraft",
+        "/library/platforms/pinterest-bereal",
+        "/library/platforms/reddit",
+        "/library/platforms/school-devices",
+        "/library/platforms/steam",
+        "/library/platforms/twitch"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra A18 answer 8, shared library contact block (26 Dec 2026). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-852",
+      "wording": "If you suspect abuse, blackmail or sexual pressure, call the police on **101** now. Don't wait for the school.",
+      "sources": [
+        "content/platforms/school-devices.mdx"
+      ],
+      "surfaces": [
+        "/library/platforms/school-devices"
+      ],
+      "kind": "boundary",
+      "evidence": "Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md), part 4, police first. Astra A18 J01-23 and A20 J01-10 (26 Dec 2026). PSNI (https://www.psni.police.uk/safety-and-support/keeping-safe/child-exploitation). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-853",
+      "wording": "If a child may be unsafe for another reason and it can't wait, contact the police or your local children's social services. In Northern Ireland, that's the Gateway team at your Health and Social Care Trust.",
+      "sources": [
+        "content/platforms/school-devices.mdx"
+      ],
+      "surfaces": [
+        "/library/platforms/school-devices"
+      ],
+      "kind": "boundary",
+      "evidence": "Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md), part 4. Astra A20 J01-10 (26 Dec 2026). nidirect (https://www.nidirect.gov.uk/articles/reporting-child-abuse-and-neglect); GOV.UK (https://www.gov.uk/report-child-abuse). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-854",
+      "wording": "If someone who works at the school may be involved, don't speak to that person about it. If a child is in immediate danger or someone is threatening violence, call 999. If you suspect abuse, there are other threats, a child may be unsafe, or there may be a nude or sexual picture of a child, call the police on 101 first. Otherwise tell the head teacher. If the head teacher may be involved, use the school's published complaints steps for that, or contact the council or education authority for your area.",
+      "sources": [
+        "content/platforms/school-devices.mdx"
+      ],
+      "surfaces": [
+        "/library/platforms/school-devices"
+      ],
+      "kind": "boundary",
+      "evidence": "Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md), part 4, staff involved, put before any line about telling the school. Astra A18 J01-23 (J01-20 wording) and A20 J01-10 (26 Dec 2026). Welsh school complaints guidance (https://www.gov.wales/school-complaints-procedures-guidance-html); NI safeguarding guidance (https://www.education-ni.gov.uk/publications/child-protection-and-safeguarding-education-guidance). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-855",
+      "wording": "If any child may be unsafe, tell the school's safeguarding or child-protection lead today as well, even if your child says no. Explain who you're telling and why.",
+      "sources": [
+        "content/platforms/school-devices.mdx"
+      ],
+      "surfaces": [
+        "/library/platforms/school-devices"
+      ],
+      "kind": "boundary",
+      "evidence": "Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md), part 4, school. Astra A20 J01-10 (26 Dec 2026). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-856",
+      "wording": "Schools follow the safeguarding requirements for their part of the UK. In England, Keeping Children Safe in Education 2026 requires appropriate filtering and monitoring. Ask your school how its arrangements work on devices used at home.",
+      "sources": [
+        "content/platforms/school-devices.mdx"
+      ],
+      "surfaces": [
+        "/library/platforms/school-devices"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra A20 J01-11 (26 Dec 2026), exact words: the old KCSIE 2025 line was England-only and out of date. DfE (https://www.gov.uk/government/publications/keeping-children-safe-in-education--2); filtering and monitoring standard (https://www.gov.uk/guidance/meeting-digital-and-technology-standards-in-schools-and-colleges/filtering-and-monitoring-core-standard). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-857",
+      "wording": "The limits you meet on a school device are the school meeting those requirements — not the school being unhelpful.",
+      "sources": [
+        "content/platforms/school-devices.mdx"
+      ],
+      "surfaces": [
+        "/library/platforms/school-devices"
+      ],
+      "kind": "boundary",
+      "evidence": "Follows Astra A20 J01-11 (26 Dec 2026): 'that guidance' became 'those requirements' so the sentence fits all four nations. Own words, no new fact. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-858",
+      "wording": "For a scam, see [what to do in the first hour](/first-hour). For other worries, find [official help](/emergency).",
+      "sources": [
+        "content/guides/first-android.mdx",
+        "content/guides/first-iphone.mdx",
+        "content/guides/tablets.mdx",
+        "content/guides/windows-pc.mdx"
+      ],
+      "surfaces": [
+        "/guides/first-android",
+        "/guides/first-iphone",
+        "/guides/tablets",
+        "/guides/windows-pc"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra A18 J01-1 (26 Dec 2026), item 59 (Y1.59) replacement, after the signed 999 line; 'other safety concerns' reworded to 'other worries'. Police contact guidance (https://www.gov.uk/contact-police). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-859",
+      "wording": "Is a real or AI-made picture or video being shared that might show someone under 18 nude or sexually?",
+      "sources": [
+        "content/guides/ai-and-schoolwork.mdx"
+      ],
+      "surfaces": [
+        "/guides/ai-and-schoolwork"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra A18 J01-19 (26 Dec 2026), item 60 (Y1.60) replacement, put as a question before the shared part 5 line; 'image' becomes 'picture or video'. NSPCC (https://www.nspcc.org.uk/keeping-children-safe/online-safety/sexting-sending-nudes/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-860",
+      "wording": "Don't open, save, screenshot, copy, download or forward it, or ask your child to show or resend it.",
+      "sources": [
+        "content/guides/ai-and-schoolwork.mdx",
+        "content/guides/snapchat-family-center.mdx"
+      ],
+      "surfaces": [
+        "/guides/ai-and-schoolwork",
+        "/guides/snapchat-family-center"
+      ],
+      "kind": "boundary",
+      "evidence": "Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md), part 5, shorter line. Astra A18 J01-19 (26 Dec 2026), items 60 and 66. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-861",
+      "wording": "Note what happened without copying it. For this or any other AI-made picture of a real child being shared, go to the [emergency signpost](/emergency).",
+      "sources": [
+        "content/guides/ai-and-schoolwork.mdx"
+      ],
+      "surfaces": [
+        "/guides/ai-and-schoolwork"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra A18 J01-19 (26 Dec 2026), item 60 (Y1.60): 'Note what happened without copying the image and use Emergency help'; the second sentence keeps the guide's old pointer for AI pictures that aren't sexual. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-862",
+      "wording": "If someone is pressuring your teen for sexual pictures, money or a meeting, call the police on **101** now.",
+      "sources": [
+        "content/guides/discord-family-center.mdx",
+        "content/guides/instagram-teen-accounts.mdx",
+        "content/guides/pinterest-and-bereal.mdx",
+        "content/guides/reddit-for-teens.mdx",
+        "content/guides/snapchat-family-center.mdx",
+        "content/guides/tiktok-family-pairing.mdx",
+        "content/guides/twitch-settings.mdx"
+      ],
+      "surfaces": [
+        "/guides/discord-family-center",
+        "/guides/instagram-teen-accounts",
+        "/guides/pinterest-and-bereal",
+        "/guides/reddit-for-teens",
+        "/guides/snapchat-family-center",
+        "/guides/tiktok-family-pairing",
+        "/guides/twitch-settings"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra A18 J01-19 (26 Dec 2026), items 63 and 66 (Y1.63, Y1.66), after the signed 999 line. CEOP parent guidance (https://www.ceop.police.uk/Safety-Centre/Should-I-make-a-report-to-CEOP-YP/Should-I-make-a-report-to-CEOP-parent/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-863",
+      "wording": "If someone is pressuring your child for sexual pictures, money or a meeting, call the police on **101** now.",
+      "sources": [
+        "content/guides/minecraft-settings.mdx",
+        "content/guides/roblox-chat-and-spending.mdx"
+      ],
+      "surfaces": [
+        "/guides/minecraft-settings",
+        "/guides/roblox-chat-and-spending"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra A18 J01-19 (26 Dec 2026), item 63 (Y1.63) in the guides that say 'your child'. CEOP parent guidance (https://www.ceop.police.uk/Safety-Centre/Should-I-make-a-report-to-CEOP-YP/Should-I-make-a-report-to-CEOP-parent/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-864",
+      "wording": "Stop replying. Don't pay, don't send any more images or videos, and don't agree to meet.",
+      "sources": [
+        "content/guides/discord-family-center.mdx",
+        "content/guides/instagram-teen-accounts.mdx",
+        "content/guides/minecraft-settings.mdx",
+        "content/guides/pinterest-and-bereal.mdx",
+        "content/guides/reddit-for-teens.mdx",
+        "content/guides/roblox-chat-and-spending.mdx",
+        "content/guides/snapchat-family-center.mdx",
+        "content/guides/tiktok-family-pairing.mdx",
+        "content/guides/twitch-settings.mdx",
+        "content/platforms/ai-chatbots.mdx",
+        "content/platforms/broadband-router.mdx",
+        "content/platforms/game-consoles.mdx",
+        "content/platforms/minecraft.mdx",
+        "content/platforms/pinterest-bereal.mdx",
+        "content/platforms/reddit.mdx",
+        "content/platforms/school-devices.mdx",
+        "content/platforms/steam.mdx",
+        "content/platforms/twitch.mdx"
+      ],
+      "surfaces": [
+        "/guides/discord-family-center",
+        "/guides/instagram-teen-accounts",
+        "/guides/minecraft-settings",
+        "/guides/pinterest-and-bereal",
+        "/guides/reddit-for-teens",
+        "/guides/roblox-chat-and-spending",
+        "/guides/snapchat-family-center",
+        "/guides/tiktok-family-pairing",
+        "/guides/twitch-settings",
+        "/library/platforms/ai-chatbots",
+        "/library/platforms/broadband-router",
+        "/library/platforms/game-consoles",
+        "/library/platforms/minecraft",
+        "/library/platforms/pinterest-bereal",
+        "/library/platforms/reddit",
+        "/library/platforms/school-devices",
+        "/library/platforms/steam",
+        "/library/platforms/twitch"
+      ],
+      "kind": "boundary",
+      "evidence": "Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md), part 6 stop line (Ben signs this again). Astra A18 J01-19 'stop contact. Don't send anything' and A20 J01-9 (26 Dec 2026). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-865",
+      "wording": "For other worries about a contact, go to the [emergency signpost](/emergency).",
+      "sources": [
+        "content/guides/discord-family-center.mdx",
+        "content/guides/instagram-teen-accounts.mdx",
+        "content/guides/minecraft-settings.mdx",
+        "content/guides/pinterest-and-bereal.mdx",
+        "content/guides/reddit-for-teens.mdx",
+        "content/guides/roblox-chat-and-spending.mdx",
+        "content/guides/snapchat-family-center.mdx",
+        "content/guides/tiktok-family-pairing.mdx",
+        "content/guides/twitch-settings.mdx"
+      ],
+      "surfaces": [
+        "/guides/discord-family-center",
+        "/guides/instagram-teen-accounts",
+        "/guides/minecraft-settings",
+        "/guides/pinterest-and-bereal",
+        "/guides/reddit-for-teens",
+        "/guides/roblox-chat-and-spending",
+        "/guides/snapchat-family-center",
+        "/guides/tiktok-family-pairing",
+        "/guides/twitch-settings"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra A18 J01-19 (26 Dec 2026), items 63 and 66: 'For other worries about contact, see Emergency help' (link text kept as the guides' 'emergency signpost'). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-866",
+      "wording": "Has someone sent your teen a nude or sexual picture or video?",
+      "sources": [
+        "content/guides/snapchat-family-center.mdx"
+      ],
+      "surfaces": [
+        "/guides/snapchat-family-center"
+      ],
+      "kind": "boundary",
+      "evidence": "Item 66 kept the old 'has sent ... images' case; Astra A18 J01-19 (26 Dec 2026) and the shared part 5 line that follows it. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-867",
+      "wording": "If there's a payment you didn't agree to, contact the payment provider now. If your child heard something upsetting, go to the [emergency signpost](/emergency).",
+      "sources": [
+        "content/guides/smart-speakers.mdx"
+      ],
+      "surfaces": [
+        "/guides/smart-speakers"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra A18 J01-8 (26 Dec 2026), item 64 (Y1.64), exact words except the link text kept as 'emergency signpost'. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-868",
+      "wording": "If money has gone or bank details may be at risk, call your bank now from a phone you trust.",
+      "sources": [
+        "content/guides/fortnite-settings.mdx",
+        "content/guides/game-consoles.mdx",
+        "content/guides/roblox-chat-and-spending.mdx",
+        "content/guides/steam-families.mdx",
+        "content/guides/whatsapp-settings.mdx"
+      ],
+      "surfaces": [
+        "/guides/fortnite-settings",
+        "/guides/game-consoles",
+        "/guides/roblox-chat-and-spending",
+        "/guides/steam-families",
+        "/guides/whatsapp-settings"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra A18 J01-8 (26 Dec 2026), item 68 (Y1.68), with 'from a safe phone' reworded after the shared part 2 lines ('money or bank details may be at risk', 'a phone or computer you trust'). Government fraud recovery advice (https://stopthinkfraud.campaign.gov.uk/recovery-from-fraud/recovering-losses/what-to-do-if-youve-lost-money/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-869",
+      "wording": "Then see [the first hour after a scam](/first-hour).",
+      "sources": [
+        "content/guides/fortnite-settings.mdx",
+        "content/guides/game-consoles.mdx",
+        "content/guides/roblox-chat-and-spending.mdx"
+      ],
+      "surfaces": [
+        "/guides/fortnite-settings",
+        "/guides/game-consoles",
+        "/guides/roblox-chat-and-spending"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra A18 J01-8 (26 Dec 2026), item 68 (Y1.68): 'Then see The first hour after a scam'. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-870",
+      "wording": "Then, or if an account has been taken over, see [the first hour after a scam](/first-hour).",
+      "sources": [
+        "content/guides/steam-families.mdx",
+        "content/guides/whatsapp-settings.mdx"
+      ],
+      "surfaces": [
+        "/guides/steam-families",
+        "/guides/whatsapp-settings"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra A18 J01-8 (26 Dec 2026), item 68 twin in guides that also send a taken-over account to the first-hour page; own joining words. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-871",
+      "wording": "If you suspect abuse, blackmail or sexual pressure, call the police on **101** now.",
+      "sources": [
+        "content/guides/smartwatches.mdx",
+        "content/platforms/school-devices.mdx"
+      ],
+      "surfaces": [
+        "/guides/smartwatches",
+        "/library/platforms/school-devices"
+      ],
+      "kind": "boundary",
+      "evidence": "Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md), part 4, police first. Astra A20 J01-2 (26 Dec 2026, H7.4): serious contact gets 101 even if the child knows the person. PSNI online grooming (https://www.psni.police.uk/safety-and-support/online-safety/online-grooming). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-872",
+      "wording": "This applies even if your child knows the person.",
       "sources": [
         "content/guides/smartwatches.mdx"
       ],
@@ -46003,15 +46657,15 @@
         "/guides/smartwatches"
       ],
       "kind": "boundary",
-      "evidence": "Practice check A18 F7 (25 Dec 2026), matched to the /emergency missing-child card (emergency-pages/practice-fixes/draft-2026-12-25.md P2 to P4): Missing People says if the missing person is a child, always dial 999 (https://www.missingpeople.org.uk/); Met Police: call 999 now for a young child, someone vulnerable or in immediate danger, children can fit into small spaces, no need to wait 24 hours (https://www.met.police.uk/advice/advice-and-information/missing-person/missing-persons/what-to-do-when-someone-goes-missing/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
-      "scope": "UK emergency and reporting routes as at 25 December 2026. Not legal advice.",
-      "owner": "Content: emergency fixes from the 25 Dec practice check (guides thread)",
+      "evidence": "Astra A20 J01-2 (26 Dec 2026), exact words. CEOP parent guidance (https://www.ceop.police.uk/Safety-Centre/Should-I-make-a-report-to-CEOP-YP/Should-I-make-a-report-to-CEOP-parent/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
       "status": "pending-ben",
       "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
     },
     {
-      "id": "CLM-366-829",
-      "wording": "If you're sure none of that applies, quickly check your home, your messages, their friends and family, and where they were last seen.",
+      "id": "CLM-366-873",
+      "wording": "Someone has contacted your child",
       "sources": [
         "content/guides/smartwatches.mdx"
       ],
@@ -46019,57 +46673,9 @@
         "/guides/smartwatches"
       ],
       "kind": "boundary",
-      "evidence": "Practice check A18 F7 (25 Dec 2026), matched to the /emergency missing-child card (emergency-pages/practice-fixes/draft-2026-12-25.md P2 to P4): Missing People says if the missing person is a child, always dial 999 (https://www.missingpeople.org.uk/); Met Police: call 999 now for a young child, someone vulnerable or in immediate danger, children can fit into small spaces, no need to wait 24 hours (https://www.met.police.uk/advice/advice-and-information/missing-person/missing-persons/what-to-do-when-someone-goes-missing/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
-      "scope": "UK emergency and reporting routes as at 25 December 2026. Not legal advice.",
-      "owner": "Content: emergency fixes from the 25 Dec practice check (guides thread)",
-      "status": "pending-ben",
-      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
-    },
-    {
-      "id": "CLM-366-830",
-      "wording": "Small children can hide in small spaces.",
-      "sources": [
-        "content/guides/smartwatches.mdx"
-      ],
-      "surfaces": [
-        "/guides/smartwatches"
-      ],
-      "kind": "boundary",
-      "evidence": "Practice check A18 F7 (25 Dec 2026), matched to the /emergency missing-child card (emergency-pages/practice-fixes/draft-2026-12-25.md P2 to P4): Missing People says if the missing person is a child, always dial 999 (https://www.missingpeople.org.uk/); Met Police: call 999 now for a young child, someone vulnerable or in immediate danger, children can fit into small spaces, no need to wait 24 hours (https://www.met.police.uk/advice/advice-and-information/missing-person/missing-persons/what-to-do-when-someone-goes-missing/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
-      "scope": "UK emergency and reporting routes as at 25 December 2026. Not legal advice.",
-      "owner": "Content: emergency fixes from the 25 Dec practice check (guides thread)",
-      "status": "pending-ben",
-      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
-    },
-    {
-      "id": "CLM-366-831",
-      "wording": "If you still can't find them, call 999.",
-      "sources": [
-        "content/guides/smartwatches.mdx"
-      ],
-      "surfaces": [
-        "/guides/smartwatches"
-      ],
-      "kind": "boundary",
-      "evidence": "Practice check A18 F7 (25 Dec 2026), matched to the /emergency missing-child card (emergency-pages/practice-fixes/draft-2026-12-25.md P2 to P4): Missing People says if the missing person is a child, always dial 999 (https://www.missingpeople.org.uk/); Met Police: call 999 now for a young child, someone vulnerable or in immediate danger, children can fit into small spaces, no need to wait 24 hours (https://www.met.police.uk/advice/advice-and-information/missing-person/missing-persons/what-to-do-when-someone-goes-missing/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
-      "scope": "UK emergency and reporting routes as at 25 December 2026. Not legal advice.",
-      "owner": "Content: emergency fixes from the 25 Dec practice check (guides thread)",
-      "status": "pending-ben",
-      "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
-    },
-    {
-      "id": "CLM-366-832",
-      "wording": "Tell the police what you've checked.",
-      "sources": [
-        "content/guides/smartwatches.mdx"
-      ],
-      "surfaces": [
-        "/guides/smartwatches"
-      ],
-      "kind": "boundary",
-      "evidence": "Practice check A18 F7 (25 Dec 2026), matched to the /emergency missing-child card (emergency-pages/practice-fixes/draft-2026-12-25.md P2 to P4): Missing People says if the missing person is a child, always dial 999 (https://www.missingpeople.org.uk/); Met Police: call 999 now for a young child, someone vulnerable or in immediate danger, children can fit into small spaces, no need to wait 24 hours (https://www.met.police.uk/advice/advice-and-information/missing-person/missing-persons/what-to-do-when-someone-goes-missing/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
-      "scope": "UK emergency and reporting routes as at 25 December 2026. Not legal advice.",
-      "owner": "Content: emergency fixes from the 25 Dec practice check (guides thread)",
+      "evidence": "Heading for the smartwatch contact lines; Astra A20 J01-2 (26 Dec 2026). Own words. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
       "status": "pending-ben",
       "withdrawWhen": "A police, helpline or reporting service changes the route or scope this relies on, or Ben's sign-off changes the words."
     }
