@@ -8,6 +8,8 @@ let temporary: FirstPhoneChoices | null = null;
 let storageClearFailed = false;
 // This tab shows other answers (from a file) while the kept ones stay on this device.
 let keptBeside = false;
+// Changed answers could not be saved over the kept ones, so they last for this tab only.
+let saveFailed = false;
 
 function checkedCopy(choices: FirstPhoneChoices | null): FirstPhoneChoices | null {
   if (choices === null) return null;
@@ -60,6 +62,11 @@ export function answersKept() {
   return temporary === null && readAnswers() !== null;
 }
 
+/** Why this tab's answers differ from the kept ones: they came from a file, or could not be saved. Null when they don't. */
+export function besideKept(): "file" | "unsaved" | null {
+  return keptBeside ? saveFailed ? "unsaved" : "file" : null;
+}
+
 /** For a backup: the kept answers come first, because a loaded file's answers are already in that file. */
 export function answersToBackUp() {
   return (keptBeside && readStored()) || readAnswers();
@@ -79,6 +86,7 @@ export function restoreTemporaryAnswers(choices: FirstPhoneChoices | null, { kee
   const next = checkedCopy(choices);
   if (!keepStored) clearStoredKey();
   keptBeside = keepStored && next !== null && keptOnDevice();
+  saveFailed = false;
   temporary = next;
 }
 
@@ -91,7 +99,7 @@ export function setAnswers(choices: FirstPhoneChoices | null, keep = false) {
   if (choices && keep) {
     window.localStorage.setItem(STORAGE_KEY, serialiseKeptChoices(choices));
     storageClearFailed = false;
-    keptBeside = false;
+    keptBeside = saveFailed = false;
     temporary = null;
     return;
   }
@@ -112,16 +120,22 @@ export function setAnswers(choices: FirstPhoneChoices | null, keep = false) {
       throw new Error("Could not clear saved choices");
     }
   }
-  keptBeside = false;
+  keptBeside = saveFailed = false;
   temporary = next;
   if (unconfirmed) throw new Error("Could not confirm that saved choices were cleared");
 }
 
-/**
- * Answers for this tab only: from a loaded file, or changed while such answers are shown. Answers this device is
- * keeping stay until the parent ticks Keep for the new ones or clears them (Astra A05 J03-9).
- */
+/** Answers from a loaded file, for this tab only. Answers this device is keeping stay (Astra A05 J03-9). */
 export function setTabAnswers(choices: FirstPhoneChoices) {
   if (keptOnDevice()) restoreTemporaryAnswers(choices, { keepStored: true });
   else setAnswers(choices);
+}
+
+/** Changed answers. The parent's Keep tick stands until they untick it, so they replace the kept ones when it is ticked. */
+export function changeAnswers(choices: FirstPhoneChoices) {
+  if (!keptOnDevice()) return setAnswers(choices);
+  try { setAnswers(choices, true); } catch {
+    setTabAnswers(choices);
+    saveFailed = true;
+  }
 }

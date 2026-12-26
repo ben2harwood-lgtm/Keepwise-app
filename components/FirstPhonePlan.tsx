@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { BuyBox } from "./BuyBox";
-import { answersKept, keptOnDevice, readAnswers, setAnswers, setTabAnswers } from "../lib/first-phone/browser";
+import { besideKept, keptOnDevice, readAnswers, setAnswers, setTabAnswers } from "../lib/first-phone/browser";
 import { DEVICE_ONLY_LINE, STORAGE_PROBLEM } from "./FirstPhoneQuestions";
 import {
   assemblePlan,
@@ -298,7 +298,9 @@ export function FirstPhonePlan({ children, facts, isMember, keepNote, storedNote
     }
     const onDevice = keptOnDevice();
     setKept(onDevice);
-    setStored(onDevice && !answersKept());
+    const beside = besideKept();
+    setStored(beside === "file");
+    if (beside) setMessage(beside === "file" ? LOADED_MESSAGE : STORAGE_PROBLEM);
     setPlan(assemblePlan(facts, saved, todayLocal()));
   }, [facts]);
 
