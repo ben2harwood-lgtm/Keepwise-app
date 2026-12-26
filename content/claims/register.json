@@ -50554,7 +50554,7 @@
     },
     {
       "id": "CLM-415-023",
-      "wording": "Is it still happening? Call 999 if someone is coming to collect cash or a card, and don’t hand anything over. If not, call the police on 101.",
+      "wording": "Is it still happening? Call 999 if someone is coming to collect cash or a card, and don’t hand anything over. If it’s still happening but nobody is coming, call the police on 101.",
       "sources": [
         "app/library/tools/family-worries/words.ts"
       ],
@@ -50622,7 +50622,7 @@
     },
     {
       "id": "CLM-415-027",
-      "wording": "If it was stolen, someone could get into it, or a bank card was with it, contact every bank and payment provider linked to the phone straight away, even if you couldn’t lock it. Use a number from your card or statement. Ask them to secure your accounts and cards.",
+      "wording": "If the missing phone has banking apps or payment cards on it, or a bank card was with it, contact each bank or card provider straight away, whether the phone was lost or stolen. Use another phone and the number on your card or statement. Ask them to secure banking access on the missing phone and suspend its wallet payments. Report any payment you don’t recognise. Don’t wait for the lock to work.",
       "sources": [
         "app/library/tools/family-worries/words.ts"
       ],
