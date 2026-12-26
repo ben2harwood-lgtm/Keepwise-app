@@ -43,9 +43,27 @@ function stepCount(progress: MemberBackup["progress"]) {
   return plans.reduce((count, plan) => count + Object.keys(plan.completed).length, 0);
 }
 
-/** True only when every saved choice reads as empty. Unreadable storage is not empty. */
-function savedNothing(schema: MemberSchema): boolean {
-  try { return JSON.stringify(readBackup(schema)) === JSON.stringify(emptyBackup(schema)); } catch { return false; }
+/** What is saved in this browser right now, as one string to compare (Astra A08 J06-2). Unreadable is its own value. */
+export function savedNow(schema: MemberSchema): string {
+  try { return JSON.stringify(readBackup(schema)); } catch { return "unreadable"; }
+}
+
+/**
+ * Saved choices changed after the adult last saw them (another tab, another window, a sync): never replace them on
+ * the earlier press (Astra A08 J06-2). With CLM-3997 (group restore-recheck, pending) the preview stays and asks for a
+ * fresh press. Closed: the preview closes with the existing "Preview closed." and nothing is replaced.
+ */
+export function changedSincePreview(): { keepPreview: boolean; message: string } {
+  return approved("restore-recheck")
+    ? { keepPreview: true, message: "Your saved choices changed after this preview opened. Restoring replaces them as they are now. Press Replace saved choices again to go ahead." }
+    : { keepPreview: false, message: "Preview closed." };
+}
+
+/** After a restore that kept this device's first-phone answers (Astra A08 J06-3; CLM-3998, group restore-kept, pending). */
+export function restoredMessage(keptAnswers: boolean): string {
+  return keptAnswers && approved("restore-kept")
+    ? "Your existing first-phone answers and dated steps were kept. The other saved choices were restored from your file."
+    : "Household choices restored in this browser.";
 }
 
 /**
@@ -98,9 +116,8 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
 }) {
   const [backup, setBackup] = useState<MemberBackup>(() => emptyBackup(schema));
   const [pendingBackup, setPendingBackup] = useState<MemberBackup | null>(null);
-  // Whether this browser had no saved choices when the preview opened, and whether we have asked again since.
-  const [emptyAtPreview, setEmptyAtPreview] = useState(false);
-  const [overwriteAsked, setOverwriteAsked] = useState(false);
+  // What was saved here when the adult last confirmed (the preview opening, or a fresh press after a change).
+  const confirmed = useRef<string | null>(null);
   const [ready, setReady] = useState(false);
   const [message, setMessage] = useState("");
   const [scope, setScope] = useState<ClearScope | null>(null);
@@ -142,11 +159,16 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
     return true;
   }
   function applyBackup(incoming: MemberBackup) {
+    const keptAnswers = !!incoming.choices && keptOnDevice();
     restoreBackup(incoming, schema);
-    setBackup(incoming);
+    // Show what was actually saved: kept first-phone answers and their steps stay as they were (Astra A08 J06-3).
+    let saved = incoming;
+    try { saved = readBackup(schema); } catch { /* Shown as the file; the load listener corrects it. */ }
+    setBackup(saved);
     setPendingBackup(null);
+    confirmed.current = null;
     setReady(true);
-    setMessage("Household choices restored in this browser.");
+    setMessage(restoredMessage(keptAnswers));
   }
   async function download() {
     try {
@@ -281,6 +303,8 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
           if (!selected) return;
           const sequence = ++selection.current;
           setPendingBackup(null);
+          // What is saved as the adult picks the file. Anything that changes it later asks again (Astra A08 J06-2).
+          const before = savedNow(schema);
           if (selected.size > MAX_DOWNLOAD_BYTES) { setMessage("That file is too large. Nothing was loaded."); return; }
           try {
             const text = await selected.text();
@@ -288,12 +312,19 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
             const parsed = checkMember() ? await openBackup(text, schema) : parseBackupFile(text, schema);
             if (sequence !== selection.current) return;
             if (!parsed) { setMessage("Choose a household download made with this account. Older files without an account link cannot be restored here."); return; }
-            if (needsPreview(schema, parsed, backup)) {
+            // Compare with what is saved now, not the page's earlier copy (Astra A08 J06-2).
+            let current = backup;
+            try { current = readBackup(schema); } catch { /* Unreadable: the earlier copy decides, as before. */ }
+            const preview = () => {
+              confirmed.current = savedNow(schema);
               setPendingBackup(parsed);
-              setEmptyAtPreview(savedNothing(schema));
-              setOverwriteAsked(false);
               setMessage("Download ready to preview.");
-            } else if (!await refusedWhileSharing() && sequence === selection.current) applyBackup(parsed);
+            };
+            if (needsPreview(schema, parsed, current)) preview();
+            else if (!await refusedWhileSharing() && sequence === selection.current) {
+              // Saved choices changed during the sharing check: show the preview rather than replace them unseen.
+              if (savedNow(schema) !== before) preview(); else applyBackup(parsed);
+            }
           } catch { if (sequence === selection.current) setMessage("Could not restore the file. Check that browser storage is available."); }
         }} />
       </label>
@@ -307,19 +338,21 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
         <button type="button" style={memberButton} className="button button-primary" onClick={async () => {
           const sequence = selection.current;
           if (await refusedWhileSharing() || sequence !== selection.current) return;
-          // A note may have said the plan had gone (Safari's seven-day rule). If choices are back, from another tab or
-          // window, ask once more before replacing them.
-          if (approved("storage") && emptyAtPreview && !overwriteAsked) {
-            if (!savedNothing(schema)) {
-              setOverwriteAsked(true);
-              setMessage("This browser has saved choices again since this preview opened. Restoring replaces them. Press Replace saved choices again to go ahead.");
-              return;
-            }
+          // Saved choices changed since the adult last confirmed: ask again, whatever the wording state (A08 J06-2).
+          const now = savedNow(schema);
+          if (now !== confirmed.current) {
+            const { keepPreview, message: line } = changedSincePreview();
+            selection.current += 1;
+            if (keepPreview) confirmed.current = now; else { setPendingBackup(null); confirmed.current = null; }
+            setMessage(line);
+            return;
           }
           try { applyBackup(pendingBackup); }
           catch { setMessage("Could not restore the file. Check that browser storage is available."); }
         }}>Replace saved choices</button>{" "}
         <button type="button" style={memberButton} className="button button-secondary" onClick={() => {
+          // Any restore still waiting on its sharing check must not finish after Cancel (Astra A08 J06-1).
+          selection.current += 1; confirmed.current = null;
           setPendingBackup(null); setMessage("Preview closed.");
         }}>Cancel restore</button>
       </div>}

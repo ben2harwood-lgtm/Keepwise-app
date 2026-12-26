@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 import { cookieOptions } from "../auth/policy";
 import { getAdultSession } from "../auth/session";
 import { approved } from "./copy";
+import { PLAN_REMINDERS } from "./reminders-switch";
 import { PLAN_KEPT_COOKIE, PLAN_KEPT_SECONDS, planKeptTag } from "./plan-kept-cookie";
 
 /**
@@ -12,7 +13,8 @@ import { PLAN_KEPT_COOKIE, PLAN_KEPT_SECONDS, planKeptTag } from "./plan-kept-co
  * restore prompt later.
  */
 export async function markPlanKept(): Promise<boolean> {
-  if (!approved("storage")) return false;
+  // Off for the opening whatever the wording state (lib/household/reminders-switch.ts).
+  if (!PLAN_REMINDERS || !approved("storage")) return false;
   try {
     const session = await getAdultSession();
     if (session.status !== "authenticated") return false;

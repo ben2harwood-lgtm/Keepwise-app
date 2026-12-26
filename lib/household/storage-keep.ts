@@ -5,6 +5,7 @@
  */
 import { currentAccount } from "./browser-privacy";
 import { isStoreApp } from "../store-app";
+import { PLAN_REMINDERS } from "./reminders-switch";
 
 /** When this adult last downloaded a backup in this browser. Owner-bound, so another adult never sees it. */
 export const BACKUP_AT_KEY = "keepwise:backup-at:v1";
@@ -15,6 +16,7 @@ export const BACKUP_AT_KEY = "keepwise:backup-at:v1";
  */
 export const PLAN_HERE_KEY = "keepwise:plan-here:v1";
 export function notePlanHere(): void {
+  if (!PLAN_REMINDERS) return;
   try { window.localStorage.setItem(PLAN_HERE_KEY, "1"); } catch { /* Storage blocked. */ }
 }
 export function planHereNoted(): boolean {
@@ -62,6 +64,8 @@ export function lastBackup(): string | null {
   } catch { return null; }
 }
 export function recordBackup(on: string): void {
+  // Never written before reminders are on (Astra A08 J06-5, A16 J01-19): approval of the words is not consent.
+  if (!PLAN_REMINDERS) return;
   const who = owner();
   if (!who) return;
   try { window.localStorage.setItem(BACKUP_AT_KEY, JSON.stringify({ owner: who, on })); } catch { /* Storage blocked. */ }

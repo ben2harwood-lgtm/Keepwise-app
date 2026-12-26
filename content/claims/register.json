@@ -29493,6 +29493,38 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
+      "id": "CLM-3997",
+      "wording": "Your saved choices changed after this preview opened. Restoring replaces them as they are now. Press Replace saved choices again to go ahead.",
+      "sources": [
+        "components/MemberHousehold.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/MemberHousehold.tsx (changedSincePreview): Replace saved choices compares what is saved now with what was saved when the adult last confirmed, and asks again if it differs. Astra A08 J06-2 (26 Dec). Closed: the preview closes with \"Preview closed.\" and nothing is replaced. tests/household/restore-recheck.test.tsx.",
+      "scope": "Member household page. Adult-held; local record only.",
+      "owner": "KW-352/restore-recheck",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-3998",
+      "wording": "Your existing first-phone answers and dated steps were kept. The other saved choices were restored from your file.",
+      "sources": [
+        "components/MemberHousehold.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/MemberHousehold.tsx (restoredMessage): after a restore while this device keeps first-phone answers, lib/member/browser.ts restoreBackup leaves them and their steps as stored. Words from Astra A08 J06-3 (26 Dec). Closed: \"Household choices restored in this browser.\" tests/household/restore-recheck.test.tsx.",
+      "scope": "Member household page. Adult-held; local record only.",
+      "owner": "KW-352/restore-kept",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
       "id": "CLM-3991",
       "wording": "Wales, Live Fear Free:",
       "lines": [
@@ -44182,7 +44214,7 @@
       "evidence": "Shown only when the browser had no saved choices when the restore preview opened and has some now (another tab or window), so a restore never replaces newer choices without a second press. Opus review 22 Dec.",
       "scope": "Safari storage notes for signed-in members; shown only once the whole \"storage\" group is approved. Adult-held.",
       "owner": "KW-352/storage",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "WebKit changes the seven-day rule, the cookie changes, or the wording or behaviour changes.",
       "fixedParts": []
     },
