@@ -29,7 +29,7 @@ HELD by launch rule 4, though some guides mention it already: the under-16 rules
 | J04-10 | The tick box beside its label, and a named link to the tool each lesson uses. |
 | J04-11 (first part) | "A short list makes the set-up easier" is an opinion. |
 | J04-12 | Clearer steps for purchase approval on a tablet, with three Apple and Google links. |
-| J04-3, J04-5 (links) | Clickable CEOP and GOV.UK links inside a lesson. Each lesson page already links to /emergency, which has them. |
+| J04-3, J04-5 (links) | Clickable CEOP and GOV.UK links inside a lesson. Each lesson page already links to /emergency, which has the CEOP link. The GOV.UK link still needs adding. |
 | J04-13 (last part), J04-14 | A plainer first-phone line, and a smaller job for one sitting. |
 | J04-16 (first part) | "Payment surfaces" is jargon, and "half past" has no hour. |
 | J04-17 (last part) | A line for muting a chat without giving a reason. |
