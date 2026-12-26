@@ -865,6 +865,9 @@ describe("notices job", () => {
     expect(sent.map((m) => m.to)).toEqual(["p1@example.test", "p2@example.test"]);
     expect(report.skipped.capped).toBe(1);
     expect(calls.filter((c) => c.name === "kwn_finish").map((c) => c.args.outcome)).toEqual(["sent", "sent"]);
+    // Each send is finished with its own claim's time (A02 J01-10).
+    expect(calls.filter((c) => c.name === "kwn_finish").map((c) => c.args.claimed))
+      .toEqual(calls.filter((c) => c.name === "kwn_claim").slice(0, 2).map((c) => c.args.at));
     expect(sent[0].idempotencyKey).toBe(`claim-1:${Date.parse("2027-12-20T07:00:00Z")}`);
   });
   it("stops the run when the provider refuses the key, and marks that send failed", async () => {

@@ -80,6 +80,23 @@ describe("kwn_notices", () => {
     for (const u of [far, cancelled, ended, pastDue]) expect(mine(due, u)).toHaveLength(0);
   });
 
+  it("a send is finished only by the claim that took it, never by a slower earlier worker (A02 J01-10)", async () => {
+    const u = await adult(); await subscription(u, { renewsInDays: 10 });
+    const [d] = mine(await dueRenewals(), u);
+    const firstAt = NOW.toISOString();
+    const send = await claim(u, d.kind, d.key, firstAt);
+    // The first worker stalls past its lease; a second takes the same send again.
+    const secondAt = at(0.03);
+    expect(await claim(u, d.kind, d.key, secondAt)).toBe(send);
+    await expect(rows("select kwn_finish($1, 'failed', null, $2, $3)", [send, at(0.031), firstAt])).rejects.toThrow(/not_claimed/);
+    const accepted = pid("em");
+    await rows("select kwn_finish($1, 'sent', $3, $2, $4)", [send, at(0.032), accepted, secondAt]);
+    const [row] = await rows<{ state: string; provider_id: string }>("select state, provider_id from notice_sends where id = $1", [send]);
+    expect(row).toEqual({ state: "sent", provider_id: accepted });
+    // Once finished, neither claim can finish it again.
+    await expect(rows("select kwn_finish($1, 'unknown', null, $2, $3)", [send, at(0.033), secondAt])).rejects.toThrow(/not_claimed/);
+  });
+
   it("changes reminder exactly where the wording says: 30 to 8 days before, then the last 7", async () => {
     const kinds: Record<number, string[]> = {};
     for (const days of [31, 30, 8, 7, 1]) {
