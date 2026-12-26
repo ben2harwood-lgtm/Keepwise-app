@@ -153,7 +153,7 @@ export function canEndNow(status: string) {
 }
 
 /** Only the scheduler can retry a queued end-now after the failed renewal has been collected. */
-export async function endNow(config: StripeConfig, sub: MemberSubscription, notifiedAt: Date,
+export async function endNow(db: SupabaseClient, config: StripeConfig, sub: MemberSubscription, notifiedAt: Date,
   fetcher: typeof fetch = fetch, attempt: "initial" | "recovery" = "initial"): Promise<string> {
   const eligible = canEndNow(sub.status) && !sub.endedAt;
   if (attempt !== "recovery" && !eligible && sub.status !== "canceled") throw new Error("membership_not_past_due");
@@ -170,7 +170,7 @@ export async function endNow(config: StripeConfig, sub: MemberSubscription, noti
     provider = await cancelImmediately(config, id, `${END_NOW}:${Math.floor(startedAt.getTime() / 1000)}`, fetcher);
   }
   await voidOpenInvoices(config, id, fetcher);
-  if (!await refundPaymentsSince(id, startedAt, config, fetcher)) throw new Error("stripe_refund_pending");
+  if (!await refundPaymentsSince(id, startedAt, config, db, fetcher)) throw new Error("stripe_refund_pending");
   return providerTime(provider.ended_at, sub.endedAt ?? startedAt.toISOString());
 }
 
@@ -180,11 +180,11 @@ export function needsEndNowCheck(sub: MemberSubscription, result?: string): bool
 }
 
 /** A redirect alone cannot confirm that the unpaid renewal was cleared. */
-export async function endNowProgress(config: StripeConfig, sub: MemberSubscription, fetcher: typeof fetch = fetch) {
+export async function endNowProgress(db: SupabaseClient, config: StripeConfig, sub: MemberSubscription, fetcher: typeof fetch = fetch) {
   const cutoff = endNowCutoff(await liveSubscription(config, sub, fetcher));
   if (!cutoff) return null;
   if ((await openInvoices(config, sub.providerSubscription, fetcher)).length) return "pending";
-  return (await unrefundedSince(sub.providerSubscription, cutoff, config, fetcher)) ? "pending" : "complete";
+  return (await unrefundedSince(sub.providerSubscription, cutoff, config, db, fetcher)) ? "pending" : "complete";
 }
 
 /**
@@ -239,7 +239,7 @@ export async function settledAtStripe(config: StripeConfig, sub: MemberSubscript
  * in full. Both steps are safe to repeat: an ended subscription is left alone, and refundPayment
  * never asks twice for money that has gone back or is on its way.
  */
-export async function refundAndEnd(config: StripeConfig, sub: MemberSubscription, payment: MemberPayment,
+export async function refundAndEnd(db: SupabaseClient, config: StripeConfig, sub: MemberSubscription, payment: MemberPayment,
   now = new Date(), fetcher: typeof fetch = fetch): Promise<boolean> {
   if (!sub.payments.some((p) => p.invoice === payment.invoice && p.paymentId === payment.paymentId)) throw new Error("payment_unknown");
   const provider = await liveSubscription(config, sub, fetcher);
@@ -249,5 +249,5 @@ export async function refundAndEnd(config: StripeConfig, sub: MemberSubscription
   const accepted = endedFor(provider, marker);
   if (!accepted && !paymentRefund(payment, now).right) throw new Error("refund_window_ended");
   if (provider.status !== "canceled") await cancelImmediately(config, sub.providerSubscription, marker, fetcher);
-  return refundPayment(payment.paymentId, payment.amountPence, config, fetcher);
+  return refundPayment(payment.paymentId, payment.amountPence, config, db, fetcher);
 }

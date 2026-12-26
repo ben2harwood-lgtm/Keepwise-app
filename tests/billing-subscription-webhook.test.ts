@@ -48,9 +48,10 @@ function fixture(opts: { renewal?: boolean; plan?: string; amount?: number; boun
     provider_subscription: "sub_fixture", upgrade_request_id: null as number | null };
   const family = { invoice_id: "in_family", paid_at: "2026-12-01T11:00:00Z", period_end: "2027-01-01T11:00:00Z",
     cancel_info_at: "2026-12-01T11:01:00Z" as string | null, refunded: false, renewal: false };
-  const recorded = new Set<string>();
+  const recorded = new Set<string>(); const closed = new Set<string>(); // Closed: support returned that payment another way.
   const from = vi.fn((table: string) => ({ select: vi.fn(() => ({ eq: vi.fn((_k: string, value: string) => ({
-    maybeSingle: vi.fn(async () => ({ error: null, data: table === "billing_payments" && recorded.has(value) ? { invoice_id: value } : null })),
+    maybeSingle: vi.fn(async () => ({ error: null, data: table === "billing_payments" && recorded.has(value) ? { invoice_id: value } :
+      table === "kws_refund_holds" && closed.has(value) ? { closed_at: iso(seconds) } : null })),
     single: vi.fn(async () => bound
       ? { error: null, data: table === "kwn_payment_dates" ? family : { ...binding, provider_subscription: value } }
       : { error: { message: "no rows" }, data: null }),
@@ -88,7 +89,7 @@ function fixture(opts: { renewal?: boolean; plan?: string; amount?: number; boun
     throw new Error("unexpected fixture request");
   });
   vi.mocked(getDb).mockReturnValue(db); vi.stubGlobal("fetch", fetcher);
-  return { recorded, invoice, payment, charge, refund, refundParts, subscription, invoicePayments, rpc, from, fetcher, db, binding, family, request };
+  return { recorded, closed, invoice, payment, charge, refund, refundParts, subscription, invoicePayments, rpc, from, fetcher, db, binding, family, request };
 }
 function notification(type: string, object: unknown, id = "evt_sub") {
   return { object: "event", livemode: false, id, created: seconds - 10, type, data: { object } };
@@ -389,7 +390,7 @@ describe("a renewal collected across a refund made outside the account is refund
     "holds a renewal without verified capture evidence (%j)", async (change) => {
       const f = withRenewal({ firstRefunded: true });
       Object.assign(f.renewalCharge, change);
-      await expect(refundPaymentsAfterRefund("sub_fixture", stripeConfig()!, f.fetcher)).rejects.toThrow("stripe_capture_time");
+      await expect(refundPaymentsAfterRefund("sub_fixture", stripeConfig()!, f.db as unknown as SupabaseClient, f.fetcher)).rejects.toThrow("stripe_capture_time");
       expect(f.refunds).toHaveLength(0);
     });
   it.each(webhookOrders)("%s webhook first: a renewal paid before the refund is left alone", async (_label, first, second) => {
@@ -513,6 +514,29 @@ describe("a renewal collected across a refund made outside the account is refund
     for (let n = 0; n < 3; n++) expect((await tell("refund.failed", settle(n, "failed"))).status).toBe(503);
     expect((await POST(signed(renewalPaid()))).status).toBe(503);
     expect(f.keys).toEqual(["kws-refund-pi_renew", "kws-refund-pi_renew-1", "kws-refund-pi_renew-2"]);
+    expect(f.rpc).toHaveBeenLastCalledWith("kws_hold_refund", { payment: "pi_renew", refund: "re_r0", gave_up: true });
+    f.closed.add("pi_renew");
+    expect((await tell("refund.failed", "re_r2")).status).toBe(204);
+    expect((await POST(signed(renewalPaid()))).status).toBe(204);
+    expect(f.keys).toHaveLength(3);
+  });
+  it("keeps a refund Stripe refuses outright for support, but not one it could not be asked for", async () => {
+    const f = lateRenewal(); refundsAtStripe(f, "pending"); const real = f.fetcher.getMockImplementation()!;
+    for (const [status, held] of [[500, 0], [400, 1]]) {
+      f.fetcher.mockImplementation(async (input, init) => init?.method === "POST" ? new Response("{}", { status }) : real(input, init));
+      expect((await POST(signed(renewalPaid()))).status).toBe(503);
+      expect(f.rpc).toHaveBeenCalledTimes(held);
+    }
+    expect(f.rpc).toHaveBeenCalledWith("kws_hold_refund", { payment: "pi_renew", refund: null, gave_up: true });
+  });
+  it("keeps a gift refund that fails after it was recorded, before answering", async () => {
+    const f = lateRenewal(); const { stripe, tell } = refundsAtStripe(f, "succeeded");
+    f.invoicePayments.data = []; // No invoice: a gift or other one-off payment.
+    stripe.made.set("gift", { ...f.refund, id: "re_gift", charge: "ch_renew", payment_intent: "pi_renew", status: "failed" });
+    expect((await tell("refund.failed", "re_gift")).status).toBe(503);
+    expect(f.rpc.mock.calls).toEqual([["kws_hold_refund", { payment: "pi_renew", refund: "re_gift", gave_up: false }]]);
+    f.closed.add("pi_renew");
+    expect((await tell("refund.failed", "re_gift")).status).toBe(204);
   });
   it.each(["refund", "renewal"])("holds the %s message while a renewal taken across a refund is still being returned", async (first) => {
     vi.setSystemTime(now + 90_000);
@@ -531,6 +555,7 @@ describe("a renewal collected across a refund made outside the account is refund
       stripe.made.set("dashboard", { ...f.refund, id: "re_hand", charge: "ch_renew", payment_intent: "pi_renew", status: "failed" });
       expect((await tell("refund.failed", "re_hand")).status).toBe(503);
       expect(f.keys).toEqual([]);
+      expect(f.rpc.mock.calls).toEqual([["kws_hold_refund", { payment: "pi_renew", refund: "re_hand", gave_up: false }]]);
     });
   it("asks again for a payment the account's own refund ended the membership for", async () => {
     const f = lateRenewal(); const { stripe, tell } = refundsAtStripe(f, "succeeded");
@@ -538,6 +563,7 @@ describe("a renewal collected across a refund made outside the account is refund
     stripe.made.set("kws-refund-pi_renew", { ...f.refund, id: "re_first", charge: "ch_renew", payment_intent: "pi_renew", status: "failed" });
     expect((await tell("refund.failed", "re_first")).status).toBe(204);
     expect(f.keys).toEqual(["kws-refund-pi_renew-1"]);
+    expect(f.rpc.mock.calls.map(([name]) => name)).toEqual(["kws_hold_refund", "kws_release_refund"]);
   });
   it.each([["failed", 204], ["canceled", 204], ["pending", 503], ["requires_action", 503]])("a %s try beside a full refund answers %i", async (status, answer) => {
     const f = fixture(); Object.assign(f.charge, { refunded: true, amount_refunded: 9900 });

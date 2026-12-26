@@ -143,7 +143,8 @@ export async function stripeRequest(config: StripeConfig, path: string, body?: U
       ...(idempotencyKey ? { "Idempotency-Key": idempotencyKey } : {}),
     }, ...(body ? { body: body.toString() } : {}),
   });
-  if (!response.ok) throw new Error("stripe_unavailable");
+  // 400 is Stripe's answer to the request itself, so asking again won't help.
+  if (!response.ok) throw new Error(response.status === 400 ? "stripe_refused" : "stripe_unavailable");
   return object(await response.json());
 }
 export function list(value: unknown): Record<string, unknown>[] {
@@ -161,8 +162,8 @@ export async function refundsFor(on: "charge" | "payment_intent", id: string, co
       !refundModeMatches(r, config) || r[on] !== id || r.currency !== "gbp" || typeof r.amount !== "number" ||
       !Number.isSafeInteger(r.amount) || r.amount <= 0)) throw new Error("stripe_refund");
   const succeeded = refunds.filter(r => r.status === "succeeded");
-  const failed = refunds.filter(r => r.status === "failed" || r.status === "canceled").length;
-  return { succeeded, failed, waiting: refunds.length > succeeded.length + failed,
+  const failed = refunds.filter(r => r.status === "failed" || r.status === "canceled").map(r => String(r.id));
+  return { succeeded, failed, waiting: refunds.length > succeeded.length + failed.length,
     returned: succeeded.reduce((sum, r) => sum + Number(r.amount), 0) };
 }
 export function validatePrice(value: unknown, intent: Pick<CheckoutIntent, "plan" | "priceId" | "amountPence">, config: StripeConfig, recurring: boolean, requireActive = false): void {
@@ -431,17 +432,17 @@ export async function receiveStripeEvent(request: Request, config: StripeConfig,
       if (projection) await persistSubscriptionEvent(db, projection, subscriptionEventDigest(event));
       if (event.type === "customer.subscription.deleted") await voidOpenInvoices(config, providerId(object(object(event.data).object).id, "sub"), fetcher);
       // A renewal collected across a refund made outside the account: recorded first, then refunded (Astra round 6).
-      if (projection?.kind === "invoice_paid") await settleRenewalAfterRefund(projection, config, fetcher);
+      if (projection?.kind === "invoice_paid") await settleRenewalAfterRefund(projection, config, db, fetcher);
       return new Response(null, { status: 204, headers });
     }
-    if (await retryFailedRefund(event, config, fetcher)) return new Response(null, { status: 204, headers });
+    if (await retryFailedRefund(event, config, db, fetcher)) return new Response(null, { status: 204, headers });
     const subscriptionRefund = await subscriptionRefundProjection(event, config, db, fetcher);
     if (subscriptionRefund) {
       if (await lateRenewalRefunded(subscriptionRefund, config, db, fetcher)) return new Response(null, { status: 204, headers });
       await persistSubscriptionEvent(db, subscriptionRefund, subscriptionEventDigest(event));
       // Recorded first, then the subscription ends: a failure here answers 503, Stripe retries, and the record is
       // the same event again (no-op).
-      await endRefundedSubscription(subscriptionRefund, config, fetcher);
+      await endRefundedSubscription(subscriptionRefund, config, db, fetcher);
       return new Response(null, { status: 204, headers });
     }
     const projection = await nativeProjection(event, config, db, fetcher);

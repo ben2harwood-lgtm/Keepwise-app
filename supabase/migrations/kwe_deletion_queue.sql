@@ -10,8 +10,62 @@ alter table kwe_deletion_queue enable row level security;
 revoke all on kwe_deletion_queue from public, anon, authenticated, service_role;
 grant select, delete on kwe_deletion_queue to service_role;
 
+-- A refund that failed and won't be asked for again. Stripe's own ids only, nothing about a person. Support is told
+-- until someone returns the money another way and closes it with a short case reference.
+create table kws_refund_holds (
+  payment_id text primary key check (payment_id ~ '^pi_[A-Za-z0-9_]{1,120}$'),
+  refund_id text check (refund_id ~ '^re_[A-Za-z0-9_]{1,120}$'),
+  held_at timestamptz not null default now(),
+  closed_at timestamptz,
+  case_ref text check (case_ref ~ '^[A-Za-z0-9_-]{1,64}$'),
+  check ((closed_at is null) = (case_ref is null))
+);
+alter table kws_refund_holds enable row level security;
+revoke all on kws_refund_holds from public, anon, authenticated, service_role;
+grant select on kws_refund_holds to service_role;
+
+create function kws_gift_refund_open(payment text) returns boolean
+language sql stable set search_path = public, pg_temp as $$
+  select exists(select from billing_intents i join kws_gifts g on g.intent_id = i.id
+    where i.payment_id = payment and g.refund_requested_at is not null and not i.refunded)
+$$;
+
+-- The notices job retries an unfinished gift refund by itself, so that is only held once it has given up.
+create function kws_hold_refund(payment text, refund text, gave_up boolean) returns void
+language plpgsql security definer set search_path = public, pg_temp as $$
+begin
+  if gave_up is not true and kws_gift_refund_open(payment) then return; end if;
+  insert into kws_refund_holds(payment_id, refund_id) values (payment, refund) on conflict (payment_id) do nothing;
+end $$;
+
+create function kws_release_refund(payment text) returns void
+language sql security definer set search_path = public, pg_temp as $$
+  delete from kws_refund_holds where payment_id = payment and closed_at is null;
+$$;
+
+-- "Returned another way." Only for a refund that is held, or one the member or gift buyer is still waiting for.
+create function kws_close_refund(payment text, case_ref text) returns void
+language plpgsql security definer set search_path = public, pg_temp as $$
+#variable_conflict use_column
+begin
+  if kws_close_refund.case_ref is null then raise exception 'case_required'; end if;
+  if not (exists(select from kws_refund_holds h where h.payment_id = payment) or kws_gift_refund_open(payment)
+    or exists(select from billing_payments p join notice_acknowledgements a on a.subscription_id = p.subscription_id
+      where p.payment_id = payment and not p.refunded and a.completed_at is null and a.resumed_at is null
+        and (a.action = 'end-now' or a.invoice_id = p.invoice_id))) then
+    raise exception 'refund_not_open';
+  end if;
+  insert into kws_refund_holds as h (payment_id, closed_at, case_ref) values (payment, now(), kws_close_refund.case_ref)
+    on conflict (payment_id) do update set closed_at = excluded.closed_at, case_ref = excluded.case_ref where h.closed_at is null;
+  if not found then raise exception 'refund_not_open'; end if;
+end $$;
+revoke all on function kws_gift_refund_open(text), kws_hold_refund(text,text,boolean), kws_release_refund(text),
+  kws_close_refund(text,text) from public, anon, authenticated;
+grant execute on function kws_hold_refund(text,text,boolean), kws_release_refund(text),
+  kws_close_refund(text,text) to service_role;
+
 -- Only durable billing work, not historical notices or mail delivery alone. A gift refund asked for and not yet confirmed
--- by Stripe counts too. gift_only marks the case where that is all there is, so it never stands in the way of a membership.
+-- by Stripe counts too, unless support has closed it. gift_only marks the case where that is all there is, so it never stands in the way of a membership.
 create function kwe_deletion_state(adult uuid) returns jsonb
 language sql stable set search_path = public, pg_temp as $$
   select jsonb_build_object(
@@ -20,7 +74,8 @@ language sql stable set search_path = public, pg_temp as $$
   from (select exists(select from notice_acknowledgements a where a.user_id = adult
       and a.subscription_id is not null and a.completed_at is null and a.resumed_at is null) as membership,
     exists(select from billing_intents i join kws_gifts g on g.intent_id = i.id where i.user_id = adult
-      and g.refund_requested_at is not null and not i.refunded) as gift) w;
+      and g.refund_requested_at is not null and not i.refunded
+      and not exists(select from kws_refund_holds h where h.payment_id = i.payment_id and h.closed_at is not null)) as gift) w;
 $$;
 
 -- Always record the stop with the deletion: cancel_at_period_end can lag a resume.

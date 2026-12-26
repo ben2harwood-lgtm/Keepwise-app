@@ -1511,6 +1511,36 @@ describe("prepaid gift memberships", () => {
     expect((await db.rpc("kws_refund_gift", details)).error).toBeTruthy();
   });
 
+  it("lets the buyer's account go once support has returned a gift refund the card would not take", async () => {
+    const { details, terms } = await paidGift();
+    const payment = madeUpEvent("paid", terms).paymentId!;
+    const [{ auth_subject: subject }] = (await stack.sql("select auth_subject from users where id=$1", [details.buyer])).rows;
+    const erase = () => stack.sql("select kwe_erase_account($1,$2)", [subject, hash(`erase-${details.intent}`)]);
+    const close = async (case_ref: string | null, id = payment) => (await db.rpc("kws_close_refund", { payment: id, case_ref })).error?.message;
+    const holds = async () => (await db.from("kws_refund_holds").select("payment_id,refund_id,case_ref").eq("payment_id", payment)).data;
+    const work = async () => (await db.rpc("kws_gift_refund_work", { at: new Date().toISOString() })).data.filter((row: { intent: string }) => row.intent === details.intent);
+    expect(await close("case-1")).toMatch(/refund_not_open/); // Nobody has asked for this one.
+    expect((await db.rpc("kws_refund_gift", details)).error).toBeNull();
+    const hold = (gave_up: boolean) => db.rpc("kws_hold_refund", { payment, refund: "re_gift", gave_up });
+    await hold(false); // The job is still trying.
+    expect(await holds()).toEqual([]);
+    await hold(true); await hold(true);
+    expect(await holds()).toEqual([{ payment_id: payment, refund_id: "re_gift", case_ref: null }]);
+    expect((await db.rpc("kws_refund_gift", details)).error).toBeTruthy(); // Not asked for again while a person returns it.
+    await expect(erase()).rejects.toThrow(/cancellation_pending/);
+    expect(await close(null)).toMatch(/case_required/);
+    expect(await close("someone@example.test")).toMatch(/case_ref/);
+    expect(await close("case-1", "pi_unknown")).toMatch(/refund_not_open/);
+    await expect(erase()).rejects.toThrow(/cancellation_pending/);
+    expect(await close("case-1")).toBeUndefined();
+    expect(await close("case-2")).toMatch(/refund_not_open/);
+    await db.rpc("kws_release_refund", { payment });
+    expect(await holds()).toEqual([{ payment_id: payment, refund_id: "re_gift", case_ref: "case-1" }]);
+    expect(await work()).toEqual([expect.objectContaining({ refund_due: false })]); // Only the buyer's record is left to send.
+    await erase();
+    expect((await stack.sql("select 1 from users where id=$1", [details.buyer])).rowCount).toBe(0);
+  });
+
   it("allows exactly one winner when a refund races redemption on separate connections", async () => {
     const { details, digest } = await paidGift();
     await stack.sql("update kws_gifts set code_hash=$2 where intent_id=$1", [details.intent, digest]);

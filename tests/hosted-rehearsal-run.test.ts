@@ -64,7 +64,7 @@ function accountFixture(start: string) {
     }], error: null };
     if (table === "kw_founding_grants") return { data: [], error: null };
     const data = table === "billing_subscriptions" ? [sub] : payments;
-    return { data, error: null, single: () => ({ data: data[0], error: null }) };
+    return { data, error: null, single: () => ({ data: data[0], error: null }), maybeSingle: () => ({ data: null, error: null }) };
   } }) });
   const seen = new Map<string, string>();
   const rpc = vi.fn(async (name: string, { e, digest }: { e: SubscriptionEvent; digest: string }) => {

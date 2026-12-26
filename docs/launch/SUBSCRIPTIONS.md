@@ -180,9 +180,17 @@ and the s266 notice for contracts from 1 January 2027. Delivery of cancellation 
   - `invoice.payment_failed` records the subscription's state.
   - `customer.subscription.updated` and `customer.subscription.deleted` record the subscription's state.
   - Refunds of subscription payments are resolved through `invoice_payments`, and only full refunds are recorded.
-  - A refund we owe on an ended membership counts only once Stripe reports it as succeeded. Until then the message is held. If the refund later fails, `refund.failed` or `refund.updated` brings it back and it is asked for again with a new key. After three failures it is held for a person, who returns the money another way.
+  - A refund we owe on an ended membership counts only once Stripe reports it as succeeded. Until then the message is held. If the refund later fails, `refund.failed` or `refund.updated` brings it back and it is asked for again with a new key. After three failures, or when it is not clear the money is owed, it is held for a person (next section).
   Anything unexplained is held with a 503 response.
 - **Access.** `lib/auth/session.ts` reads the window. `lib/access.ts` keeps the library closed until access starts.
+
+### A refund that failed
+
+The support email says how many refunds the card would not take back. It keeps saying so until each one is closed. A stuck refund request also blocks account deletion.
+
+1. Run `select payment_id, refund_id from kws_refund_holds where closed_at is null;` and open each payment in Stripe. If a refund there is pending, wait. If one has gone through, go to step 3.
+2. Return the money another way and note it in the support case.
+3. Run `select kws_close_refund('<payment id>', '<case reference>');` in the database. The reference is letters, numbers, `-` or `_`, never a name or email. We never ask Stripe for that refund again. A gift buyer can then delete their account at once. A member can after the next notices run, usually within five minutes.
 
 ### As built: step 4 and erasure
 

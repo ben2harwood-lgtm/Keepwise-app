@@ -136,7 +136,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
     if (membership) past = await pastMemberships(db, session.user, membership.id);
     if (membership && needsEndNowCheck(membership, searchParams?.result)) {
       const config = stripeConfig();
-      if (config) progress = await endNowProgress(config, membership);
+      if (config) progress = await endNowProgress(db, config, membership);
     } else if (membership && searchParams?.result) {
       const config = stripeConfig();
       if (config) membership = await settledAtStripe(config, membership, searchParams.result).catch(() => { settled = false; return membership; });

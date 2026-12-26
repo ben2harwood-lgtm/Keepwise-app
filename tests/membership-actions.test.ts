@@ -119,9 +119,12 @@ function fixture(opts: { paidAt?: string; renewal?: boolean; otherAdult?: boolea
   });
   const binding = { provider_subscription: "sub_mine", plan: "family-year", checkout_plan: "family-year", access_starts: subRow.access_starts,
     contract_made: "2026-02-01T12:00:00Z", billing_intents: { price_id: "price_year" } };
-  const from = vi.fn((table: string) => ({ select: vi.fn(() => ({ eq: vi.fn((_k: string, _v: string) => Object.assign(
+  const holds: { payment_id: string; closed_at: string | null }[] = []; // Failed refunds support must return by hand.
+  const from = vi.fn((table: string) => ({ select: vi.fn(() => ({
+    is: async () => ({ error: null, data: holds.filter((h) => !h.closed_at) }), eq: vi.fn((_k: string, v: string) => Object.assign(
     Promise.resolve({ error: null, data: table === "billing_subscriptions" ? [subRow] : [payRow, ...extraPay] }),
-    { single: async () => ({ error: null, data: binding }) })) })) }));
+    { single: async () => ({ error: null, data: binding }),
+      maybeSingle: async () => ({ error: null, data: holds.find((h) => h.payment_id === v) ?? null }) })) })) }));
   let original: string | undefined;
   const rpc = vi.fn().mockImplementation(async (name, args) => {
     if (name === "kws_prepare_upgrade") return { data: { attempt: "42", retry: false } };
@@ -136,7 +139,7 @@ function fixture(opts: { paidAt?: string; renewal?: boolean; otherAdult?: boolea
   vi.stubGlobal("fetch", fetcher);
   vi.mocked(getAdultSession).mockResolvedValue({ status: "authenticated", signedInAt: Math.floor(Date.now() / 1000), expiresAt: now / 1000 + 600,
     user: { id: "adult", email: "a@example.test", hasPaidPurchase: true, isCurrent: true, isAdmin: false } });
-  return { provider, calls, fetcher, subRow, payRow, extraPay, invoices, failures, rpc };
+  return { holds, provider, calls, fetcher, subRow, payRow, extraPay, invoices, failures, rpc };
 }
 function pastDue(capture?: RenewalCapture) {
   const f = fixture({ capture });
@@ -1022,6 +1025,7 @@ describe("scheduled cancellation recovery", () => {
     const send = vi.fn().mockResolvedValue({ id: "alert" });
     vi.mocked(senderFromEnv).mockReturnValue({ name: "outbox", send });
     f.fetcher.mockImplementation(async (input, init) => {
+      if (init?.method !== "POST") return Response.json({ object: "list", has_more: false, data: [] }); // No refund yet.
       f.calls.push({ method: init?.method ?? "GET", path: new URL(String(input)).pathname, body: new URLSearchParams(String(init?.body ?? "")), key: new Headers(init?.headers).get("Idempotency-Key") });
       return down ? new Response("timeout", { status: 500 }) : Response.json({ object: "refund", payment_intent: "pi_gift", amount: 9900, currency: "gbp", status: "pending" });
     });
@@ -1030,6 +1034,47 @@ describe("scheduled cancellation recovery", () => {
     expect(await (await scheduled()).json()).toMatchObject({ outstanding: 1, needsSupport: down ? 1 : 0 });
     expect(f.calls.map(c => [c.path, c.key, c.body.get("amount")])).toEqual([["/v1/refunds", "kws-gift-refund-pi_gift", "9900"]]);
     if (down) expect(send.mock.calls[0][0].text).toContain("gift:gift-1");
+  });
+  it("tells support how many failed refunds are open on every run until each is closed", async () => {
+    const f = fixture();
+    const send = vi.fn().mockResolvedValue({ id: "alert" });
+    vi.mocked(senderFromEnv).mockReturnValue({ name: "outbox", send });
+    f.rpc.mockImplementation(async () => ({ data: [] }));
+    f.holds.push({ payment_id: "pi_a", closed_at: null }, { payment_id: "pi_b", closed_at: null });
+    for (let run = 0; run < 2; run++) expect(await (await scheduled()).json()).toMatchObject({ needsSupport: 1 });
+    f.holds[0].closed_at = new Date(now).toISOString();
+    await scheduled();
+    expect(send.mock.calls.map(([m]) => /failed refunds: (\d+)/.exec(m.text)?.[1])).toEqual(["2", "2", "1"]);
+    f.holds[1].closed_at = new Date(now).toISOString();
+    expect(await (await scheduled()).json()).toMatchObject({ needsSupport: 0 });
+    expect(send).toHaveBeenCalledTimes(3);
+  });
+  it("gives a gift refund up after three failures, holding it for support", async () => {
+    const f = fixture();
+    vi.mocked(senderFromEnv).mockReturnValue({ name: "outbox", send: vi.fn().mockResolvedValue({ id: "alert" }) });
+    const failed = ["re_1", "re_2", "re_3"].map((id) => ({ object: "refund", id, livemode: false, payment_intent: "pi_gift", amount: 9900, currency: "gbp", status: "failed" }));
+    const posts: (string | null)[] = []; let shown = 1;
+    f.fetcher.mockImplementation(async (_input, init) => {
+      if (init?.method !== "POST") return Response.json({ object: "list", has_more: false, data: failed.slice(0, shown) });
+      posts.push(new Headers(init.headers).get("Idempotency-Key"));
+      return Response.json({ ...failed[0], id: "re_new", status: "pending" });
+    });
+    f.rpc.mockImplementation(async name => ({ data: name === "kws_gift_refund_work" ? [{ intent: "gift-1", payment: "pi_gift", amount: 9900,
+      requested_at: new Date(now - 60_000).toISOString(), refund_due: true, ack_state: "delivered", retry_unconfirmed: false }] : [] }));
+    await scheduled();
+    expect(posts).toEqual(["kws-gift-refund-pi_gift-1"]);
+    shown = 3; await scheduled();
+    expect(posts).toHaveLength(1);
+    expect(f.rpc).toHaveBeenCalledWith("kws_hold_refund", { payment: "pi_gift", refund: "re_1", gave_up: true });
+  });
+  it("finishes a refund request support has returned another way, without asking Stripe again", async () => {
+    const f = fixture({ paidAt: "2027-01-15T00:00:00Z" });
+    vi.mocked(senderFromEnv).mockReturnValue({ name: "outbox", send: vi.fn().mockResolvedValue({ id: "alert" }) });
+    f.holds.push({ payment_id: "pi_first", closed_at: new Date(now).toISOString() });
+    f.rpc.mockImplementation(async name => ({ data: name === "kwn_cancellation_work" ?
+      [{ ...work, ack_state: "delivered" }] : ["kwn_due_acks", "kws_gift_refund_work"].includes(name) ? [] : true }));
+    expect(await (await scheduled()).json()).toMatchObject({ recovered: 1, needsSupport: 0 });
+    expect(f.calls.filter(c => c.path === "/v1/refunds")).toHaveLength(0);
   });
   it("tracks a pending refund until the verified payment changes, without another POST after success", async () => {
     const f = fixture({ paidAt: "2027-01-15T00:00:00Z" });
