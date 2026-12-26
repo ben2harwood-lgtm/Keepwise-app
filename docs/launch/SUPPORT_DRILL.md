@@ -135,3 +135,95 @@ An urgent request has reached the support inbox by mistake. Use a scenario label
 **Deputy** Find the public signpost unaided and explain why support cannot investigate or monitor an emergency.
 
 **Expected outcome** The urgent route is accessible without sign-in or purchase. The operator follows the page's order of action without collecting incident details or promising intervention.
+
+## Someone asks by email to delete an account
+
+Deleting can't be undone. The person asking may not own the account, and someone they're afraid of may read its inbox.
+Rehearse this with made-up people before sign-in opens, once from the account's address and once from another.
+**Hand over once safe contact is agreed.**
+
+**1. Ask about safe contact first**
+
+1. Write down the day the request arrived.
+2. Someone else may read any inbox we write to. So the first reply never mentions an account or deleting, and never quotes their message.
+3. Send it only to the address that asked: "Thank you for your message. Is this address safe for us to write to, or can anyone
+   else read it? If it isn't safe, tell us a safe way to reach you. Please don't send passwords, sign-in codes or details about children."
+4. If the account is at another address, don't write there yet. When the first address is safe, ask: "We can't say whether an
+   account exists. Is it safe for us to write to the email address you'd have used for one? Can anyone else read it?"
+   Send the same words whether or not there is an account.
+5. If they say it isn't safe, or you aren't sure, never write to the account's address. Go to "Another check" below.
+6. If nobody answers, delete nothing.
+
+**2. Check that the account holder wants this**
+
+1. If writing is safe, write a new email to the account's address, even if the request seemed to come from it. A sender's
+   address can be faked, so don't press reply.
+2. Put a new code in it: six random letters and numbers, used once. Write: "Someone asked us to delete the KeepWise account at
+   this address. If you want that, reply with yes and this code within 14 days. Deleting can't be undone. If you didn't ask,
+   tell us and we won't delete anything." They can also delete it themselves at
+   [`/account`](../../app/account/page.tsx).
+3. Go on only if the reply says yes and has the code.
+4. If the answer is no, stop and tell Ben.
+5. If nobody answers in 14 days, delete nothing and close the request. They can ask again at any time.
+
+**Another check.** Use this when the address isn't safe or they can't use it. Ask for a few things only the account holder is
+likely to know, such as roughly when they joined. A partner may know them too, so one is never enough. Never ask for a passport
+or for details about children. Ben decides every time. Write down what he approved and give it a reference with a number in it.
+If there's any doubt, delete nothing.
+
+**3. Keep to the deadline**
+
+1. We have one month from the day the request arrived. If we need to check who they are, ask straight away.
+   The month then starts when we have what we asked for.
+2. If a request is complex, or they've sent several, we can take up to two more months. Tell them so, and why, within the first month.
+3. Look at every open request once a week. Tell Ben about any that's two weeks old.
+
+**4. Delete the account**
+
+1. Open a terminal on your own computer that isn't being recorded or shared. Get the latest copy of the website's code.
+   Run the command at the top of the [deletion script](../../scripts/delete-account.mjs).
+2. It asks for the website's settings. Check the project's host against your own notes. Never put a key in the command, a file or chat.
+3. Check the joining date and membership it shows against the request. It uses the same steps for an address that asked for a code and never joined.
+4. Write down the reference before you type the address again. Nothing is deleted before that.
+5. If it says NOT FINISHED or NOT CONFIRMED, wait a minute, run it again and type that reference. Don't tell them it's done.
+6. If it finds a new sign-in at the same address, stop. That may be another person. It needs its own request and its own check.
+7. Don't just remove the person in the Supabase dashboard. That leaves their address in our own records.
+
+**5. Check the forms**
+
+The script counts what this address sent through the website's forms, in the enquiries, plus_interest and quiz_responses tables.
+Delete each record in Supabase, or write down why we keep it. Then give the script your answer. Do this even when there's no account.
+Look at their other emails to us too. Delete them, or write down why we keep them.
+
+**6. If something holds it up**
+
+1. A running membership, an unfinished payment, or a cancellation or refund that isn't finished stops the script.
+2. Tell them what's holding it up and what happens next. If they can't sign in to end a membership, ask Ben.
+3. A hold doesn't stop the clock. If it won't clear within the month, tell Ben, then use step 3 or step 7.
+
+**7. If we say no, or keep something**
+
+1. We keep payment records for six years from the end of the financial year they belong to, because tax and accounting law needs them.
+   We take the person's address off them. Our payment provider keeps its own records.
+2. We keep the dates of a free year, with nothing that links them to the person.
+3. Within the month, tell them what we deleted, what we kept or refused, and why. If we couldn't confirm who they are, say that
+   and don't say whether there's an account.
+4. Always add: "If you're unhappy with this, you can complain to us by replying. You can also complain to the Information
+   Commissioner's Office at ico.org.uk, or go to court."
+
+**8. Tell them it's finished**
+
+Write only when the script says you can tell them, and only to the safe address: "We've deleted your KeepWise account, your
+sign-in and what you sent through our forms. We keep payment records for six years from the end of the financial year, without your address,
+because the law asks us to. Plans saved on your own devices stay there until you clear them. If you're unhappy with this, you
+can complain to us by replying, complain to the Information Commissioner's Office at ico.org.uk, or go to court." Leave out what doesn't apply, and add anything else we kept and why.
+
+**9. Keep a small private record**
+
+Write only this, where only Ben can see it: the day they asked, the script's reference, how we checked, any hold or extra time,
+the forms answer, what we kept and why, the day we finished and the day we told them. Leave out the address, their messages and
+anything about their family. Ben sets the day to delete the record.
+
+**Deputy** Show that safe contact was agreed before any email to the account's address, how the request was checked, the date the month ends and what's still waiting.
+
+**Expected outcome** Nothing is deleted without a yes and the code, or Ben's written approval. The person gets a true answer within the month, and a made-up request from another address learns nothing about the account.
