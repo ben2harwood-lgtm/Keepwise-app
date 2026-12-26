@@ -50554,7 +50554,7 @@
     },
     {
       "id": "CLM-415-023",
-      "wording": "Is it still happening? Call the police on 101, or 999 if someone is coming to collect cash or a card. Don’t hand anything over.",
+      "wording": "Is it still happening? Call 999 if someone is coming to collect cash or a card, and don’t hand anything over. If not, call the police on 101.",
       "sources": [
         "app/library/tools/family-worries/words.ts"
       ],

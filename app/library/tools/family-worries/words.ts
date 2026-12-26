@@ -15,7 +15,7 @@ export const WORDS = {
   screen: "Can someone see or control your screen? Disconnect that device from the internet now.",
   landline: "On a call with them? Hang up, and use a different phone for your bank if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
   scamBank: "Sent money, approved a payment, or shared a bank login, bank code or card details? Call your bank or card provider now on the number on your card or statement, or dial 159 yourself, even if nothing has left your account.",
-  scamReport: "Is it still happening? Call the police on 101, or 999 if someone is coming to collect cash or a card. Don’t hand anything over.",
+  scamReport: "Is it still happening? Call 999 if someone is coming to collect cash or a card, and don’t hand anything over. If not, call the police on 101.",
   scamNi: "Then report it, using the links below. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could stop more money going.",
   scamNext: "Open the fraud reporting steps for your UK nation",
   // A lost or stolen phone.
