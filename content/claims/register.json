@@ -10178,7 +10178,7 @@
     },
     {
       "id": "CLM-3876",
-      "wording": "In Wales: Live Fear Free helpline",
+      "wording": "Wales — Live Fear Free, 0808 80 10 800, free, 24 hours",
       "sources": [
         "features/recovery-map/ui/editors.tsx"
       ],
@@ -10186,12 +10186,35 @@
         "/library/x/recovery-map"
       ],
       "kind": "boundary",
-      "evidence": "gov.wales/live-fear-free/contact-live-fear-free (\"Call: 0808 80 10 800\", 24 hours) and Welsh Women's Aid, read 22 Dec 2026. Added because GOV.UK's domestic abuse page lists a wrong Wales number. Independent check of all five sharing-page numbers in the same review.",
+      "evidence": "gov.wales/live-fear-free/contact-live-fear-free (\"Call: 0808 80 10 800\", 24 hours) and Welsh Women's Aid, read 22 Dec 2026. Astra A10 J01-12 (26 Dec): put Wales first in these words, and link each nation's service directly instead of GOV.UK's list, which still shows a wrong Wales number.",
       "scope": "Recovery map tool (dark), support panel for a sensitive access change. Adult-held.",
       "owner": "KW-tools/recovery-map",
       "status": "pending-ben",
-      "withdrawWhen": "The helpline's name or page changes, or GOV.UK corrects its Wales number and the link is no longer needed.",
+      "withdrawWhen": "The helpline's name, number, hours or page changes.",
       "fixedParts": []
+    },
+    {
+      "id": "CLM-3999",
+      "wording": "Specialist support for pressure or controlling behaviour. Calls are free.",
+      "sources": [
+        "features/recovery-map/ui/editors.tsx"
+      ],
+      "surfaces": [
+        "/library/x/recovery-map"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra A10 J01-12 (26 Dec). Each number as the emergency thread's shared helpline list (chosen words, 26 Dec), on the services' own pages: nationaldahelpline.org.uk (0808 2000 247), victimsupport.org.uk domestic abuse (0808 168 9111, for anyone), sdafmh.org.uk (0800 027 1234), dsahelpline.org (0808 802 1414, aged 18 or over; Astra A18 J01-12). All free.",
+      "scope": "Recovery map tool (dark), support panel for a sensitive access change. Adult-held.",
+      "owner": "KW-tools/recovery-map",
+      "status": "pending-ben",
+      "withdrawWhen": "Any service's name, number, eligibility or page changes.",
+      "fixedParts": [],
+      "lines": [
+        "England, for women: 0808 2000 247",
+        "England, for anyone, including men: Victim Support, 0808 168 9111",
+        "Scotland, for anyone: 0800 027 1234",
+        "Northern Ireland, for anyone aged 18 or over: 0808 802 1414"
+      ]
     },
     {
       "id": "CLM-1441",

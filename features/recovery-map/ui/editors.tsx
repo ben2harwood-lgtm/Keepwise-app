@@ -135,11 +135,17 @@ export function AccessMap({ map, change, locationSources }: EditorProps & { loca
     <h2 id={heading}>Access connections</h2>
     <p>Record what a role can access, who owns that access, why it exists and when to review it. A review date is a reminder to check; it does not send a notification.</p>
     {support ? <div>
-      <p><a href="https://www.gov.uk/guidance/domestic-abuse-how-to-get-help#get-help-and-support" rel="noreferrer">
-        UK specialist support for pressure or controlling behaviour
-      </a> · Source checked 27 November 2026.</p>
-      {/* GOV.UK's page still lists the wrong Wales number (22 Dec 2026), so readers in Wales also get their own helpline's page. */}
-      <p><a href="https://www.gov.wales/live-fear-free/contact-live-fear-free" rel="noreferrer">In Wales: Live Fear Free helpline</a> · Source checked 22 December 2026.</p>
+      {/* Astra A10 J01-12 (26 Dec): Wales first, with its own number, and direct links to each nation's service in
+          place of GOV.UK's list, which still shows a wrong Wales number. Words as the emergency thread's shared helpline
+          list (emergency-pages/practice-fixes/chosen-words-2026-12-26.md). Sources checked 26 December 2026. */}
+      <p>Specialist support for pressure or controlling behaviour. Calls are free.</p>
+      <ul>
+        <li><a href="https://www.gov.wales/live-fear-free/contact-live-fear-free" rel="noreferrer">Wales — Live Fear Free, 0808 80 10 800, free, 24 hours</a></li>
+        <li><a href="https://www.nationaldahelpline.org.uk/" rel="noreferrer">England, for women: 0808 2000 247</a></li>
+        <li><a href="https://www.victimsupport.org.uk/crime-info/types-crime/domestic-abuse/" rel="noreferrer">England, for anyone, including men: Victim Support, 0808 168 9111</a></li>
+        <li><a href="https://sdafmh.org.uk/" rel="noreferrer">Scotland, for anyone: 0800 027 1234</a></li>
+        <li><a href="https://dsahelpline.org/" rel="noreferrer">Northern Ireland, for anyone aged 18 or over: 0808 802 1414</a></li>
+      </ul>
       <p><a href="/emergency">Get urgent help</a></p>
       <button type="button" onClick={() => setSupport(false)}>Return to access map</button>
     </div> : <>
