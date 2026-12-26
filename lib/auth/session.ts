@@ -4,6 +4,7 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
 import { unstable_noStore as noStore } from "next/cache";
 import { getDb } from "../db";
+import { fetchWithoutRedirects } from "../no-redirect-fetch";
 import type { AccessUser } from "../access";
 import type { AdultIdentity } from "../household/contracts";
 import { appOrigin, SESSION_COOKIE, tokenExpiry } from "./policy";
@@ -65,7 +66,7 @@ function createAuthClient(url: string, key: string, signal?: AbortSignal): Supab
     global: { fetch: (input, init) => {
       const deadline = signal ?? AbortSignal.timeout(AUTH_REQUEST_TIMEOUT_MS);
       const requestSignal = init?.signal ? AbortSignal.any([deadline, init.signal]) : deadline;
-      return fetch(input, { ...init, cache: "no-store", redirect: "manual", signal: requestSignal });
+      return fetchWithoutRedirects(input, { ...init, cache: "no-store", signal: requestSignal });
     } },
   });
 }

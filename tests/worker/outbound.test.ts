@@ -32,6 +32,7 @@ export default { async fetch(request) {
     case "/stripe-write": return Response.json(await settle(() => stripeRequest(stripeConfig(), "/v1/refunds", new URLSearchParams({ a: "b" }), "once")));
     case "/stripe-delete": return Response.json(await settle(() => stripeRequest(stripeConfig(), "/v1/subscriptions/sub_madeup", undefined, undefined, fetch, "DELETE")));
     case "/database": return Response.json(await settle(async () => { const { data, error } = await getDb().from("users").select("id"); return { data, failed: !!error }; }));
+    case "/database-write": return Response.json(await settle(async () => { const { error } = await getDb().rpc("kws_madeup", { a: 1 }); return { failed: !!error }; }));
     case "/sign-out-everywhere": return Response.json(await settle(async () => ({ failed: !!(await getDb().auth.admin.signOut("madeup", "global")).error })));
     case "/sign-in-email": return Response.json(await settle(async () => ({ failed: !!(await getAuthClient().auth.signInWithOtp({ email: "adult@example.test" })).error })));
     case "/code": case "/link": return Response.json(await settle(async () => {
@@ -136,6 +137,14 @@ it.each([301, 302, 303, 307, 308])("never follows a %s with a key or token, and 
   expect((await ask("/sign-in-email")).value).toEqual({ failed: true });
   expect((await ask("/email")).error).toBe(`send_failed:status_${status}`);
   expect(calls).toHaveLength(8);
+  expect(calls.filter(call => call.url.includes("elsewhere"))).toEqual([]);
+});
+
+it.each([301, 302, 303, 307, 308])("a %s whose body is JSON null is still a failed database write or sign-out", async status => {
+  answer = () => new WorkerResponse("null", { status, headers: { location: "https://elsewhere.example/", "content-type": "application/json" } });
+  expect((await ask("/database-write")).value).toEqual({ failed: true });
+  expect((await ask("/database")).value).toMatchObject({ failed: true });
+  expect((await ask("/sign-out-everywhere")).value).toEqual({ failed: true });
   expect(calls.filter(call => call.url.includes("elsewhere"))).toEqual([]);
 });
 
