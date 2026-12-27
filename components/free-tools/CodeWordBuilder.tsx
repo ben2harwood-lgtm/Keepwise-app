@@ -5,6 +5,7 @@ import { BlankNumbers, CALLBACK_RULE } from "./CallbackCard";
 import { ShareToFamily } from "./ShareToFamily";
 import styles from "./FreeTools.module.css";
 import { PrintButton } from "./PrintButton";
+import { CODE_WORD_FIXES as FIX, LANDLINE, SIGNED_999 } from "../../lib/free-tools/code-word-fixes";
 
 /**
  * Family code word and callback card (signature moment 1, free, no account).
@@ -47,7 +48,11 @@ const EMPTY: Person[] = [
 
 export { CALLBACK_RULE };
 
-export function CodeWordBuilder() {
+/** A row with only a name or only a number can't be used on a frightening call (Astra B35 J01-B9). */
+export const halfFilled = (p: Person) => !p.name.trim() !== !p.number.trim();
+
+/** `fixed`: Astra B35 and B36 corrections (lib/free-tools/code-word-fixes.ts), held by the page until Ben signs them. */
+export function CodeWordBuilder({ fixed = false }: { fixed?: boolean } = {}) {
   const [suggestion, setSuggestion] = useState<string | null>(null);
   const [family, setFamily] = useState("");
   const [people, setPeople] = useState<Person[]>(EMPTY);
@@ -69,6 +74,15 @@ export function CodeWordBuilder() {
         </div>
         <div className={styles.panelBody}>
           <p className={styles.doFirst}>Sit together for two minutes and agree one word or short phrase.</p>
+          {fixed ? (
+            <ul>
+              <li><strong>Good:</strong> two everyday words that don&apos;t go together, like &ldquo;kettle zebra&rdquo;. {FIX.REMEMBER} Don&apos;t use the examples on this page as your own word.</li>
+              <li><strong>Avoid:</strong> pet names, birthdays, street names, football teams, or anything that has ever been posted online or in a group chat.</li>
+              <li><strong>Keep it spoken:</strong> don&apos;t text it, email it or type it into an app, including this one. Tell new people face to face.</li>
+              <li><strong>{FIX.HANG_UP_FIRST.lead}</strong> {FIX.HANG_UP_FIRST.rest}</li>
+              <li>{FIX.PRIVATELY}</li>
+            </ul>
+          ) : (
           <ul>
             <li><strong>Good:</strong> two everyday words that don&apos;t go together, like &ldquo;kettle zebra&rdquo;. Easy to remember when you&apos;re frightened. Don&apos;t use the examples on this page as your own word.</li>
             <li><strong>Avoid:</strong> pet names, birthdays, street names, football teams, or anything that has ever been posted online or in a group chat.</li>
@@ -76,10 +90,16 @@ export function CodeWordBuilder() {
             <li><strong>Ask, never offer:</strong> if a call worries you, ask them for the word. Never say it for them.</li>
             <li><strong>Change it</strong> if you think someone outside the family has heard it.</li>
           </ul>
+          )}
           <div className={styles.actions}>
             <button type="button" className={`button button-secondary ${styles.toolButton}`} onClick={() => setSuggestion(suggestWord())}>
               {suggestion ? "Suggest another" : "Suggest a word pair"}
             </button>
+            {fixed && suggestion && (
+              <button type="button" className={`button button-secondary ${styles.toolButton}`} onClick={() => setSuggestion(null)}>
+                {FIX.HIDE}
+              </button>
+            )}
           </div>
           <div aria-live="polite">
             {suggestion && (
@@ -107,9 +127,11 @@ export function CodeWordBuilder() {
           <div className={styles.callout}>
             <p><strong>Our rule:</strong> {CALLBACK_RULE}</p>
           </div>
+          {fixed && <p>{FIX.NO_ANSWER}</p>}
+          {fixed && <p className={styles.privacyNote}>{FIX.CARDS_SEEN}</p>}
           <label className={styles.field} style={{ marginTop: "var(--kw-space-4)" }}>
             <span>Who do you call if you can&apos;t reach them? (optional)</span>
-            <input className={styles.input} value={backup} onChange={(e) => setBackup(e.target.value)} placeholder="For example: Auntie Sam, or their school office" autoComplete="off" maxLength={60} />
+            <input className={styles.input} value={backup} onChange={(e) => setBackup(e.target.value)} placeholder={fixed ? "For example: Auntie Sam" : "For example: Auntie Sam, or their school office"} autoComplete="off" maxLength={60} />
           </label>
         </div>
       </section>
@@ -127,18 +149,22 @@ export function CodeWordBuilder() {
             <span>Card title (optional)</span>
             <input className={styles.input} value={family} onChange={(e) => setFamily(e.target.value)} placeholder="For example: The Okafor family" autoComplete="off" maxLength={40} />
           </label>
-          {people.map((person, index) => (
+          {people.map((person, index) => {
+            const half = fixed && halfFilled(person);
+            return (
             <div className={styles.personRow} key={index} role="group" aria-label={`Person ${index + 1}`}>
               <label className={styles.field}>
                 <span>Name {index + 1}</span>
-                <input className={styles.input} value={person.name} onChange={(e) => update(index, "name", e.target.value)} placeholder={index === 0 ? "Mum" : index === 1 ? "Grandad" : ""} autoComplete="off" maxLength={30} />
+                <input className={styles.input} value={person.name} onChange={(e) => update(index, "name", e.target.value)} aria-describedby={half ? `check-${index}` : undefined} placeholder={index === 0 ? "Mum" : index === 1 ? "Grandad" : ""} autoComplete="off" maxLength={30} />
               </label>
               <label className={styles.field}>
                 <span>Number {index + 1}</span>
-                <input className={styles.input} type="tel" inputMode="tel" value={person.number} onChange={(e) => update(index, "number", e.target.value)} autoComplete="off" maxLength={20} />
+                <input className={styles.input} type="tel" inputMode="tel" value={person.number} onChange={(e) => update(index, "number", e.target.value)} aria-describedby={half ? `check-${index}` : undefined} autoComplete="off" maxLength={20} />
               </label>
+              {half && <p id={`check-${index}`} className={styles.privacyNote}>{FIX.CHECK_ROW}</p>}
             </div>
-          ))}
+            );
+          })}
           <p className={styles.privacyNote}>
             Nothing you type here is saved or sent. Close the page and it&apos;s gone, so print before you leave.
           </p>
@@ -158,9 +184,13 @@ export function CodeWordBuilder() {
             <div>
               <div className={`${styles.printCard} ${styles.walletCard}`} aria-label="Wallet card preview">
                 <h3>Stop. Hang up. Call back.</h3>
-                <p>Money, codes or secrecy asked for? Call back on a saved number, even if they sound right or know our word.</p>
+                {fixed && <p><strong>{SIGNED_999}</strong></p>}
+                {fixed
+                  ? <p>{FIX.WALLET_ASKED}</p>
+                  : <p>Money, codes or secrecy asked for? Call back on a saved number, even if they sound right or know our word.</p>}
                 <Numbers people={filled} />
                 {backup.trim() && <p>Can&apos;t reach them? Call {backup.trim()}.</p>}
+                {fixed && <p>{FIX.NO_ANSWER}</p>}
                 <p>Worried about your bank? Call <strong>159</strong>.</p>
               </div>
               <p className={`${styles.cardCaption} ${styles.screenOnly}`}>Wallet card, 85 × 54 mm</p>
@@ -168,15 +198,22 @@ export function CodeWordBuilder() {
             <div>
               <div className={`${styles.printCard} ${styles.fridgeCard}`} aria-label="Fridge card preview">
                 <h3>{heading}</h3>
+                {fixed && <p><strong>{SIGNED_999}</strong></p>}
                 <ol>
                   <li><strong>Stop.</strong> Money, a code, a password or &ldquo;don&apos;t tell anyone&rdquo;? That&apos;s the signal.</li>
-                  <li><strong>Hang up.</strong> Ask for our word if you like, but never say it for them.</li>
+                  {fixed
+                    ? <li><strong>{FIX.HANG_UP_FIRST.lead}</strong> {FIX.HANG_UP_FIRST.rest}</li>
+                    : <li><strong>Hang up.</strong> Ask for our word if you like, but never say it for them.</li>}
                   <li><strong>Call back</strong> on a number we already have. Even if they knew the word.</li>
                 </ol>
                 <Numbers people={filled} />
                 {backup.trim() && <p>If we can&apos;t reach them, we call {backup.trim()}.</p>}
+                {fixed && <p>{FIX.NO_ANSWER}</p>}
+                {fixed && <p>{FIX.NEVER_TELL}</p>}
                 <p>No one in this family gets told off for checking.</p>
+                {fixed && <p>{LANDLINE}</p>}
                 <p>Bank worries: 159. Report a scam: Report Fraud 0300 123 2040, or Police Scotland on 101 in Scotland.</p>
+                {fixed && <p>{FIX.NORTHERN_IRELAND}</p>}
               </div>
               <p className={`${styles.cardCaption} ${styles.screenOnly}`}>Fridge card, A5</p>
             </div>
