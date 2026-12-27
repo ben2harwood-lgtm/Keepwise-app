@@ -310,7 +310,8 @@ describe("saves and answers that change while a page is open (fresh review, 27 D
   it("goes back to the saved ticks only when a save being tried has finished, and loses no newer tick", async () => {
     answers("11-12", [1]); ticks(1, { 1: {} }); walk();
     noLocks(); steps().onToggle(first, true); await settle();
-    const open = hold(); steps().onRetry(); steps().onReload(); steps().onToggle(second, true);
+    const open = hold(); steps().onRetry(); steps().onToggle(second, true); steps().onReload();
+    steps().onToggle(third, true); // Too late: the saved ticks have been asked for, so this isn't shown or lost later.
     open(); await settle();
     expect(Object.keys(saved()).sort()).toEqual([first, second].sort());
     expect(Object.keys(steps().progress!.completed).sort()).toEqual([first, second].sort());
@@ -340,5 +341,22 @@ describe("saves and answers that change while a page is open (fresh review, 27 D
     expect(Object.keys(steps().progress!.completed)).toEqual([first]);
     (walk().props as unknown as { onChild: (child: number) => void }).onChild(2); await settle();
     expect(html(walk())).toMatch(/Changes on this page have not been saved.*Which child are these answers for\?/);
+  });
+
+  it("doesn't bring a first tick back after its answers were cleared, or write answers another tab has replaced", async () => {
+    answers("11-12", [1]); walk();
+    let open = hold(); steps().onToggle(first, true);
+    data.clear(); open(); await settle();
+    expect(data.size).toBe(0);
+    expect(html(walk())).toContain("four questions");
+
+    // The child is named in the same turn as the tick, on whatever answers are kept by then.
+    hooks.slots = []; hooks.effects = [];
+    answers("11-12", []); walk();
+    open = hold(); steps().onToggle(first, true);
+    expect(kept().children).toBeUndefined();
+    answers("15-16", []); open(); await settle();
+    expect(kept()).toMatchObject({ choices: { ageBand: "15-16" } });
+    expect(kept().children).toBeUndefined();
   });
 });

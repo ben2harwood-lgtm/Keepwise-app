@@ -41,11 +41,13 @@ export class ProgressCleared extends Error {}
  * Makes the changes to the record as it is now, so another tab's ticks stay. Throws, with the saved record as it was, when
  * it can't be read or written, when another adult has signed in, or when this browser has no locks. `known` says that
  * this page has seen a saved record: if there is none now, somebody cleared it, and a late save must not bring it back.
+ * `first` runs in the same turn, before the ticks: it may name the child on the answers, and throw ProgressCleared.
  */
-export function changeProgress(phoneStepKeys: string[], phone: ChildPhone, changes: readonly ProgressChange[], known = false): Promise<PhonePlans> {
+export function changeProgress(phoneStepKeys: string[], phone: ChildPhone, changes: readonly ProgressChange[], known = false, first?: () => void): Promise<PhonePlans> {
   return onlyWriter(() => {
     checkMember();
     if (known && window.localStorage.getItem(PROGRESS_KEY) === null) throw new ProgressCleared();
+    first?.();
     const plans = changes.reduce((current, change) => change(current), readSavedProgress(phoneStepKeys, phone).plans);
     const raw = JSON.stringify(plans);
     window.localStorage.setItem(PROGRESS_KEY, raw);

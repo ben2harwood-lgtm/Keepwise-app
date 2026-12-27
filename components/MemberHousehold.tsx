@@ -153,7 +153,7 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
   async function applyBackup(incoming: MemberBackup) {
     await inTurn(() => restoreBackup(incoming, schema));
     // As saved: answers kept on this device stay, whatever the file held.
-    setBackup(readBackup(schema));
+    try { setBackup(readBackup(schema)); } catch { setBackup(incoming); }
     setPendingBackup(null);
     setReady(true);
     setMessage("Household choices restored in this browser.");
@@ -235,7 +235,7 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
   const portal = (dialog: React.ReactElement) => folded ? <BodyPortal>{dialog}</BodyPortal> : dialog;
   const pairing = plan && <PairingNote pairing={plan.pairing} maker={plan.choices.childPhone === "iphone" ? "Apple" : "Google"} />;
   const stepList = (shown: NonNullable<typeof plan>) => <ul>
-    {keysFor(shown).map((key) => <li key={key}>{taskLabels.get(key)} — {isTicked(progress, key) ? tickLine(progress.completed[key]) : "Still open."}</li>)}
+    {keysFor(shown).map((key) => <li key={key}>{taskLabels.get(key)}{belong && <> — {isTicked(progress, key) ? tickLine(progress.completed[key]) : "Still open."}</>}</li>)}
   </ul>;
   const clearButtons = <>
     <button type="button" style={memberButton} className="button button-secondary" aria-haspopup="dialog" onClick={() => { setFrom("clear"); askToClear("all"); }}>Clear everything saved in this browser</button>
@@ -343,7 +343,7 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
         {folded ? <Fold id="first-phone-pairing" level={3} title="How your phones work together" hint={plan.pairing.title}>{pairing}</Fold> : pairing}
         <p>Sources last checked {plan.lastChecked}. {review?.finishedOn ? `30-day re-check on ${review.recheck}.` : `30-day re-check — ${review?.recheck}${review?.recheck.endsWith(".") ? "" : "."}`}</p>
         {folded ? <Fold id="first-phone-steps" level={3} title={stepsTitle}
-          hint={`${keysFor(plan).filter((key) => isTicked(progress, key)).length} of ${keysFor(plan).length} done`}>{stepList(plan)}</Fold>
+          hint={belong ? `${keysFor(plan).filter((key) => isTicked(progress, key)).length} of ${keysFor(plan).length} done` : undefined}>{stepList(plan)}</Fold>
           : <><h3>{stepsTitle}</h3>{stepList(plan)}</>}
       </>}
       <p><Link prefetch={false} href="/plan">Open your plan</Link> · <Link prefetch={false} href="/library/first-phone">Continue set-up</Link> · <Link prefetch={false} href="/library/first-phone/pack">Print the unified handover pack</Link></p>

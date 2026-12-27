@@ -319,7 +319,9 @@ describe("household clear controls", () => {
   it.each([[all, "Confirm clear everything"], [mapOnly, "Confirm clear map"]])("rolls back a failed write and reports it for %s", async (open, confirm) => {
     const before = new Map(bytes);
     const write = storage.setItem.getMockImplementation()!;
-    storage.setItem.mockImplementationOnce(write).mockImplementationOnce(() => { throw new Error("quota"); });
+    // The first write goes in and the next step fails: a second write for the map, a removal for everything.
+    if (open === mapOnly) storage.setItem.mockImplementationOnce(write).mockImplementationOnce(() => { throw new Error("quota"); });
+    else storage.removeItem.mockImplementationOnce(() => { throw new Error("quota"); });
     screen().click(open);
     await screen().click(confirm);
     expect(bytes).toEqual(before);

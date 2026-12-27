@@ -116,9 +116,10 @@ export function answersFor(): number[] {
 
 /**
  * The adult says that these answers are for this child too. Kept answers remember it, or this tab does if they can't.
+ * Call it in the lock (lock.ts) to change the kept record; with store off, only this tab remembers.
  * False, with nothing changed, when the answers here are no longer these ones: another tab has kept others.
  */
-export function answersAreFor(child: number, choices: FirstPhoneChoices): boolean {
+export function answersAreFor(child: number, choices: FirstPhoneChoices, store = true): boolean {
   if (!sameChoices(answersNow().choices, choices)) return false;
   if (temporary) {
     temporaryFor = [...new Set([...temporaryFor, child])];
@@ -128,6 +129,7 @@ export function answersAreFor(child: number, choices: FirstPhoneChoices): boolea
   if (stored.state !== "kept" || !sameChoices(stored.choices, choices)) return false;
   if (answersFor().includes(child)) return true;
   const children = [...answersFor(), child];
+  if (!store) { namedHere = { raw: stored.raw, children }; return true; }
   try { window.localStorage.setItem(STORAGE_KEY, serialiseKeptChoices(stored.choices, children)); }
   catch { namedHere = { raw: stored.raw, children }; }
   return true;
@@ -167,6 +169,7 @@ export function savedUnreadable(): boolean {
  */
 export function keepAnswersFrom(choices: FirstPhoneChoices, keep: boolean, seen: FirstPhoneChoices | null): "done" | "changed" {
   const stored = storedAnswers();
+  if (stored.state === "blocked") throw new Error("Could not read saved choices");
   if (stored.state === "kept" && !sameChoices(stored.choices, seen) && !sameChoices(stored.choices, choices)) {
     setTabAnswers(choices, null); // They are in no record now, so this tab holds them.
     return "changed";

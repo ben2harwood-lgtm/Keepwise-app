@@ -351,9 +351,9 @@ export function FirstPhonePlan({ children, facts, isMember, keepNote, storedNote
     }
   }
 
-  function clear() {
+  async function clear() {
     try {
-      setAnswers(null);
+      await inTurn(() => setAnswers(null));
     } catch {
       setMessage(removeProblem || STORAGE_PROBLEM);
       return;
@@ -380,7 +380,7 @@ export function FirstPhonePlan({ children, facts, isMember, keepNote, storedNote
         message={message}
         onDownload={download}
         onLoad={() => fileInput.current?.click()}
-        onClear={clear}
+        onClear={() => { void clear(); }}
         kept={kept}
         onKeep={(keep) => { void keepAnswers(keep); }}
         keepNote={keepNote}

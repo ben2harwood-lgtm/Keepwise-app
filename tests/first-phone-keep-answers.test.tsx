@@ -62,6 +62,21 @@ describe("Change my answers keeps the Keep choice (flow review, 23 Dec)", () => 
     expect((await import("../lib/first-phone/browser")).readAnswers()).toEqual(after);
   });
 
+  it("goes on replacing the kept answers when the plan is asked for twice", async () => {
+    const browser = await import("../lib/first-phone/browser");
+    const { FirstPhoneQuestions } = await import("../components/FirstPhoneQuestions");
+    browser.setAnswers(before, true);
+    hooks.cursor = 0;
+    const { onFinish } = (FirstPhoneQuestions() as unknown as { props: { onFinish: (c: unknown) => void } }).props;
+    onFinish(after);
+    await vi.waitFor(() => expect(push).toHaveBeenCalledTimes(1));
+    const last = { ...(after as object), apps: [] };
+    onFinish(last);
+    await vi.waitFor(() => expect(push).toHaveBeenCalledTimes(2));
+    expect(browser.besideKept()).toBeNull();
+    expect(JSON.parse(data.get(STORAGE_KEY)!).choices).toEqual(last);
+  });
+
   it("leaves answers that were not kept for this tab only, as before", async () => {
     const browser = await import("../lib/first-phone/browser");
     browser.setAnswers(before);

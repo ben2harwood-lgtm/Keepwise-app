@@ -265,6 +265,8 @@ export function FirstPhoneQuestions() {
   async function finish(choices: FirstPhoneChoices) {
     try {
       await inTurn(() => changeAnswers(choices, started.current));
+      // Pressed again, after being offline or going back, these are the answers it began from.
+      started.current = answersNow().started;
     } catch {
       // The answers are still available in memory when storage is blocked.
     }

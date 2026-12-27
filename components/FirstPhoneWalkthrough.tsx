@@ -11,7 +11,7 @@ import {
   type FirstPhonePlan as Plan,
   type PublicStep,
 } from "../lib/first-phone/assemble";
-import { answersAreFor, answersNow, sameChoices } from "../lib/first-phone/browser";
+import { answersAreFor, answersKept, answersNow, sameChoices } from "../lib/first-phone/browser";
 import { STORAGE_KEY } from "../lib/first-phone/choices";
 import type { Step } from "../lib/first-phone/facts";
 import {
@@ -553,6 +553,9 @@ export function FirstPhoneWalkthrough({ facts }: { facts: FactSet<Step> }) {
   // Something to do once the save in hand has finished: another tab changed something, or the adult asked for the saved ticks.
   const next = useRef<"look" | "drop" | null>(null);
   const reload = useRef<() => void>(() => undefined);
+  // Children to name on the kept answers in the next save's turn, and whether this page's answers were kept ones.
+  const naming = useRef(new Set<number>());
+  const keptHere = useRef(false);
 
   /** Puts the waiting changes into the saved record, on top of whatever another tab has saved by then. */
   const save = useCallback(async () => {
@@ -563,7 +566,15 @@ export function FirstPhoneWalkthrough({ facts }: { facts: FactSet<Step> }) {
       while (waiting.current.length) {
         const batch = [...waiting.current];
         const phone = latest.current!.plan!.choices.childPhone;
-        const saved = await changeProgress(allKeys(facts), phone, batch, known.current);
+        const { choices } = latest.current!.plan!;
+        const children = [...naming.current];
+        const saved = await changeProgress(allKeys(facts), phone, batch, known.current, () => {
+          // Kept answers that have gone were cleared, so their ticks aren't written either.
+          const now = answersNow();
+          if (keptHere.current && !now.choices && !now.problem) throw new ProgressCleared();
+          for (const child of children) if (!answersAreFor(child, choices)) next.current ??= "look";
+        });
+        for (const child of children) naming.current.delete(child);
         known.current = true;
         waiting.current.splice(0, batch.length);
         const now = latest.current!;
@@ -597,6 +608,8 @@ export function FirstPhoneWalkthrough({ facts }: { facts: FactSet<Step> }) {
       waiting.current = [];
       next.current = null;
       known.current = saved?.known ?? false;
+      naming.current.clear();
+      keptHere.current = answersKept();
       setUnreadable(null);
       const plans = saved?.plans ?? NO_PLANS;
       show({ plan, plans, belong: plan !== null && answersBelong(plans, plan.choices) });
@@ -643,6 +656,7 @@ export function FirstPhoneWalkthrough({ facts }: { facts: FactSet<Step> }) {
   /** Shows a change at once, then saves it. Ticks made because the saved ones can't be read are never saved. */
   const change = (edit: ProgressChange) => {
     const now = latest.current!;
+    if (next.current === "drop") return; // The adult has asked for the saved ticks, and they are on their way.
     const plans = edit(now.plans);
     if (now.unsaved === "blank") return show({ ...now, plans });
     waiting.current.push(edit);
@@ -657,7 +671,9 @@ export function FirstPhoneWalkthrough({ facts }: { facts: FactSet<Step> }) {
 
   /** Says whose answers these are. When they aren't the saved answers any more, the page looks again once it can. */
   const name = () => {
-    if (unsaved !== "blank" && !answersAreFor(child, plan.choices)) next.current ??= "look";
+    if (unsaved === "blank") return;
+    if (!answersAreFor(child, plan.choices, false)) next.current ??= "look";
+    naming.current.add(child);
   };
   const onRetry = () => { void save(); };
 
