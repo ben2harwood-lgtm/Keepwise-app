@@ -6,7 +6,7 @@
  * public facts only (see `publicFacts` in plan.ts) without the members' text being sent to it.
  */
 import {
-  AGE_BAND_LABELS,
+  PLAN_AGE_LABELS,
   parseChoices,
   type AppId,
   type ChildPhone,
@@ -97,7 +97,7 @@ function summaryFor(choices: FirstPhoneChoices): string {
     choices.parentPhone === "iphone" ? "You use an iPhone."
     : choices.parentPhone === "android" ? "You use an Android phone."
     : "You don't have a smartphone.";
-  return `For a child aged ${AGE_BAND_LABELS[choices.ageBand]} with ${child}. ${parent}`;
+  return `For a child aged ${PLAN_AGE_LABELS[choices.ageBand]} with ${child}. ${parent}`;
 }
 
 /**
@@ -130,7 +130,7 @@ export function assemblePlan<S extends PublicStep>(
       id,
       name: app.name,
       minAge: app.minAge,
-      line: `${app.ageLine} Your age band is ${AGE_BAND_LABELS[choices.ageBand]}.`,
+      line: `${app.ageLine} Your age band is ${PLAN_AGE_LABELS[choices.ageBand]}.`,
       conditions: app.conditions,
       parentPages: app.parentPages,
       parentNote: app.parentNote,

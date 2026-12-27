@@ -32,6 +32,10 @@ export const AGE_BAND_LABELS: Record<AgeBand, string> = {
   "15-16": "15 to 16",
   "17-18": "17 to 18",
 };
+/** The first-phone plan starts at 5, and app rules are checked from 5, so its youngest label says so (Astra B16 J01-15). */
+export const PLAN_AGE_LABELS: Record<AgeBand, string> = { ...AGE_BAND_LABELS, "5-10": "5 to 10" };
+export const PLAN_AGE_HINT =
+  "This plan is for ages 5 to 18. From 18 your child runs their own accounts, so some parent controls stop.";
 export const CHILD_PHONE_LABELS: Record<ChildPhone, string> = {
   iphone: "iPhone",
   android: "Android (Samsung, Pixel and most others)",

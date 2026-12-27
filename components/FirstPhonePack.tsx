@@ -1,10 +1,12 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import Link from "next/link";
 import { PairingNote } from "./FirstPhonePlan";
 import {
   CONVERSATION_STAGES,
+  CannotRead,
   NoAnswersYet,
   isTicked,
   makerOf,
@@ -14,9 +16,9 @@ import {
   tickLine,
 } from "./FirstPhoneWalkthrough";
 import { formatDay, type FactSet, type FirstPhonePlan as Plan, type PlanAppLine } from "../lib/first-phone/assemble";
-import type { AgeBand } from "../lib/first-phone/choices";
+import { STORAGE_KEY, type AgeBand, type AppId } from "../lib/first-phone/choices";
 import type { Step } from "../lib/first-phone/facts";
-import { progressFor, taskKey, todayLocal, type PhonePlans, type Progress } from "../lib/first-phone/progress";
+import { EMPTY_PROGRESS, PROGRESS_KEY, progressFor, taskKey, todayLocal, type ChildNumber, type PhonePlans, type Progress } from "../lib/first-phone/progress";
 import { checkMember } from "../lib/household/browser-privacy";
 import { SLICE, readHouseholdMap, type StoredMap } from "../lib/household/state";
 import { MAX_SLICES_CHARS, MEMBER_SLICES_KEY } from "../lib/member/state";
@@ -28,26 +30,48 @@ import { printPage } from "../lib/files/output";
  */
 
 export const CHILD_LINES = [
-  "If something on my phone worries or upsets me, I will tell you.",
+  "If something worries or upsets me, I can tell an adult I trust, at home or somewhere else, or call Childline free on 0800 1111.",
   "We check new apps together before they go on.",
   "Downloads, spending and payment links are ask-first.",
-  "If someone pressures me to keep a secret or move to a private chat, I will pause and tell you.",
-  "My phone charges outside my bedroom overnight.",
+  "If someone pressures me to keep a secret or move to a private chat, I can stop and get help from someone I trust.",
+  "We agree where my phone charges overnight. I can still reach a phone if I need help.",
 ];
+
+/** Makers that let a younger child in only through a parent: "minimum age 13" alone would be wrong for these. */
+const YOUNGER_ONLY_IF: Partial<Record<AppId, string>> = {
+  whatsapp: "under 13, only an account a parent manages, where WhatsApp offers one.",
+  youtube: "under 13, only a version a parent has turned on.",
+};
+/** The one condition a family must not miss, from the maker's rule in lib/first-phone/facts.ts. */
+const ALSO: Partial<Record<AppId, string>> = {
+  youtube: "Under 18, YouTube asks for a parent’s permission.",
+  minecraft: "Check the PEGI 7 rating, multiplayer and chat first.",
+  fortnite: "Check the age rating of each game in it first.",
+  discord: "Under 18, a parent has to agree to the terms.",
+  chatgpt: "Under 18, OpenAI asks for a parent’s permission and for you to read the terms together.",
+  gemini: "A supervised Google Account in the UK can’t use Gemini Apps.",
+};
 
 export function appAgreementLine(app: PlanAppLine, ageBand: AgeBand): string {
   const youngest = Number(ageBand.split("-")[0]);
   if (app.minAge !== null && youngest < app.minAge) {
-    return `${app.name}: minimum age ${app.minAge}. We’ll wait before deciding.`;
+    return `${app.name}: ${YOUNGER_ONLY_IF[app.id] ?? `minimum age ${app.minAge}.`} We’ll wait before deciding.`;
   }
-  return `${app.name}: if we agree to use it, we set it up together and look at its privacy settings together.`;
+  const line = `${app.name}: if we agree to use it, we set it up together and look at its privacy settings together.`;
+  return ALSO[app.id] ? `${line} ${ALSO[app.id]}` : line;
 }
+
+export const AGREEMENT_NOTE = "These are suggested promises. Tick the ones you agree together and leave the rest. Signing is optional. A child can ask for help whatever is ticked or signed.";
+export const APP_AGE_NOTE = "An account age does not mean an app suits your child.";
+/** The apps the government says it expects the 2027 rules to cover (gov.uk, 7 December 2026). */
+const EXPECTED_AT_16: AppId[] = ["youtube", "snapchat", "tiktok", "instagram", "discord"];
+export const AGE_16_NOTE = "Checked in December 2026: the UK government plans a minimum age of 16 for some social media from 26 May 2027. The final list of apps is not out yet. Check the latest rules before opening an account.";
 
 export function adultLines({ finishedOn, recheck }: ReturnType<typeof recheckFor>): string[] {
   return [
-    "You will not be in trouble for telling us about a problem, even if a rule was broken.",
+    "You can come to us, another adult you trust or Childline. You will not be in trouble for asking for help, even if a rule was broken.",
     "We will explain every setting we turn on and why.",
-    "Our phones charge outside bedrooms overnight too.",
+    "Our phones charge overnight where we agreed too.",
     finishedOn
       ? `We will look at this agreement again together on ${recheck}.`
       : `We will look at this agreement again together. ${recheck}`,
@@ -78,7 +102,7 @@ export function SignpostBlock({ text }: { text: string }) {
  * The number the household map gives the child this plan is for: the one child on the map in the plan's age band,
  * counted as the map counts (personLabel in lib/household/state.ts). Null when the map can't tell: no map, a single
  * child (the map then says "Your child"), no child of that age, or two of the same age. The pack then keeps the
- * number its ticks are saved under, as before.
+ * number its ticks are saved under. When the two numbers differ, the adult chooses (whichChild).
  */
 export function mapChildNumber(map: Pick<StoredMap, "people"> | null, ageBand: AgeBand): number | null {
   const children = map?.people.filter((p) => p.role === "child") ?? [];
@@ -116,7 +140,8 @@ export function FirstPhonePackView({
 }: {
   plan: Plan<Step>;
   progress: Progress;
-  child?: number;
+  /** Null when the saved ticks can't be read, so no child can be named. */
+  child?: number | null;
   signpost: string;
   agreementTicks?: Record<string, boolean>;
   onAgreementTick?: (line: string, checked: boolean) => void;
@@ -135,7 +160,7 @@ export function FirstPhonePackView({
             <input
               id={id}
               type="checkbox"
-              checked={agreementTicks[line] ?? (side === "adults" || CHILD_LINES.includes(line))}
+              checked={agreementTicks[line] ?? false}
               onChange={(e) => tickAgreement(line, e.target.checked)}
             />
             <label htmlFor={id}>{line}</label>
@@ -155,13 +180,14 @@ export function FirstPhonePackView({
           Back to the set-up steps
         </Link>
         <p className="fine">
-          This page is made on this device. Ticking or unticking a line changes this printout only. Nothing on this page is
-          sent or kept.
+          This pack uses the answers and ticks saved in this browser. Changes to the agreement boxes last only while this
+          page is open. Other people may see a printed copy or PDF, so keep it somewhere private.
         </p>
       </div>
 
       <section className="pack-section" data-pack-section="checklist">
-        <h2 className="fp-heading">Your first-phone checklist for Child {child}</h2>
+        <h2 className="fp-heading">Your first-phone checklist{child === null ? "" : ` for Child ${child}`}</h2>
+        {child === null && <p>We couldn’t read your saved ticks, so none are shown here.</p>}
         <p className="fp-summary">{plan.summary}</p>
         <PairingNote pairing={plan.pairing} maker={makerOf(plan)} />
         <ol className="pack-checklist">
@@ -186,8 +212,11 @@ export function FirstPhonePackView({
 
       <section className="pack-section" data-pack-section="agreement">
         <h2 className="fp-heading">Our family agreement</h2>
+        <p className="fine">{AGREEMENT_NOTE}</p>
         <h3>The child&apos;s side</h3>
         {agreementList(childLines, "child")}
+        {plan.apps.length > 0 && <p className="fine">{APP_AGE_NOTE}</p>}
+        {plan.apps.some((app) => EXPECTED_AT_16.includes(app.id)) && <p className="fine">{AGE_16_NOTE}</p>}
         <h3>The adults&apos; side</h3>
         {agreementList(adultLines(review), "adults")}
         <div className="pack-signatures">
@@ -223,45 +252,113 @@ export function FirstPhonePackView({
   );
 }
 
+/** Everything a pack is made from, read again each time so an open page can't print an older version. */
+interface Loaded {
+  plan: Plan<Step> | null;
+  plans: PhonePlans | null;
+  onMap: number | null;
+  unreadable: "answers" | "ticks" | null;
+}
+
+export function readPack(facts: FactSet<Step>): Loaded {
+  const loaded: Loaded = { plan: null, plans: null, onMap: null, unreadable: "answers" };
+  try {
+    loaded.plan = readSavedPlan(facts, todayLocal());
+    loaded.unreadable = "ticks";
+    if (loaded.plan) {
+      loaded.onMap = mapChildNumber(storedHouseholdMap(), loaded.plan.choices.ageBand);
+      loaded.plans = readSavedProgress(facts, loaded.plan.choices.childPhone).plans;
+    }
+    loaded.unreadable = null;
+  } catch { /* unreadable says which record it was */ }
+  return loaded;
+}
+
+/**
+ * One child for the heading and the ticks (Astra B16 J01-9). An age band can't prove which child this is, so when the
+ * household map and the saved ticks give different numbers, this is null until the adult chooses.
+ */
+export function whichChild(ticksChild: number, onMap: number | null, chosen: number | null): number | null {
+  if (onMap === null || onMap === ticksChild) return ticksChild;
+  return chosen === ticksChild || chosen === onMap ? chosen : null;
+}
+
+export function ChooseChild({ ticksChild, onMap, onChoose }: { ticksChild: number; onMap: number; onChoose: (child: number) => void }) {
+  return (
+    <div role="alert" data-choose-child>
+      <p>These answers and saved ticks may belong to different children. Your ticks are saved for Child {ticksChild}. Your household map has a child of this age as Child {onMap}. Choose which child this pack is for before printing.</p>
+      {[ticksChild, onMap].sort((a, b) => a - b).map((child) => (
+        <React.Fragment key={child}>
+          <button type="button" className="button button-secondary" onClick={() => onChoose(child)}>Child {child}</button>{" "}
+        </React.Fragment>
+      ))}
+    </div>
+  );
+}
+
 export function FirstPhonePack({ facts, signpost }: { facts: FactSet<Step>; signpost: string }) {
-  const [plan, setPlan] = useState<Plan<Step> | null>(null);
-  const [plans, setPlans] = useState<PhonePlans | null>(null);
-  const [onMap, setOnMap] = useState<number | null>(null);
+  const [loaded, setLoaded] = useState<Loaded | null>(null);
+  const [chosen, setChosen] = useState<{ child: number; from: string } | null>(null);
+  const [blank, setBlank] = useState(false);
   const [agreementTicks, setAgreementTicks] = useState<Record<string, boolean>>({});
-  const [ready, setReady] = useState(false);
+  const shown = useRef<HTMLDivElement>(null);
+
+  const load = useCallback(() => setLoaded(readPack(facts)), [facts]);
 
   useEffect(() => {
-    const current = readSavedPlan(facts, todayLocal());
-    setPlan(current);
-    setOnMap(current && mapChildNumber(storedHouseholdMap(), current.choices.ageBand));
-    try {
-      setPlans(current && readSavedProgress(facts, current.choices.childPhone).plans);
-    } catch {
-      setPlans(null);
-    }
-    setReady(true);
-  }, [facts]);
+    load();
+    const changed = (event: StorageEvent) => {
+      if (event.key === null || [STORAGE_KEY, PROGRESS_KEY, MEMBER_SLICES_KEY].includes(event.key)) load();
+    };
+    // The browser's own print command takes no press of our button, so the page is brought up to date first.
+    const beforePrint = () => flushSync(load);
+    window.addEventListener("storage", changed);
+    window.addEventListener("focus", load);
+    window.addEventListener("beforeprint", beforePrint);
+    return () => {
+      window.removeEventListener("storage", changed);
+      window.removeEventListener("focus", load);
+      window.removeEventListener("beforeprint", beforePrint);
+    };
+  }, [load]);
 
-  if (!ready) {
+  if (!loaded) {
     return (
       <p className="fp-summary" data-pack-waiting>
         Your pack is made on this device from your saved answers and ticks.
       </p>
     );
   }
+  const { plan, plans, onMap, unreadable } = loaded;
+  if (unreadable === "answers" || (unreadable === "ticks" && !blank)) {
+    return <CannotRead what={unreadable} onRetry={load} blankLabel="Open an unticked pack"
+      onBlank={unreadable === "ticks" ? () => setBlank(true) : undefined} />;
+  }
   if (!plan) return <NoAnswersYet />;
-  if (!plans) return <p role="alert">We couldn’t read your saved ticks. Your progress is unchanged.</p>;
+
+  // A choice stands only for the answers and numbers it was made for.
+  const from = plans ? [plans.child, onMap, plan.choices.ageBand, plan.choices.childPhone].join() : "";
+  const child = plans && whichChild(plans.child, onMap, chosen?.from === from ? chosen.child : null);
+  if (plans && child === null) {
+    return <ChooseChild ticksChild={plans.child} onMap={onMap!} onChoose={(picked) => setChosen({ child: picked, from })} />;
+  }
 
   return (
-    <FirstPhonePackView
-      plan={plan}
-      child={onMap ?? plans.child}
-      progress={progressFor(plans, plan.choices.childPhone)}
-      signpost={signpost}
-      agreementTicks={agreementTicks}
-      onAgreementTick={(line, checked) =>
-        setAgreementTicks((current) => ({ ...current, [line]: checked }))}
-      onPrint={() => void printPage()}
-    />
+    <div ref={shown}>
+      <FirstPhonePackView
+        plan={plan}
+        child={child}
+        progress={plans && child ? progressFor({ ...plans, child: child as ChildNumber }, plan.choices.childPhone) : EMPTY_PROGRESS}
+        signpost={signpost}
+        agreementTicks={agreementTicks}
+        onAgreementTick={(line, checked) =>
+          setAgreementTicks((current) => ({ ...current, [line]: checked }))}
+        onPrint={() => {
+          flushSync(load);
+          // The pack may have given way to a question or a problem. Then there is nothing to print yet.
+          if (shown.current) void printPage();
+        }}
+      />
+    </div>
   );
 }

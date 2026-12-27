@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { brand } from "../lib/brand";
 import { PairingNote } from "./FirstPhonePlan";
@@ -13,7 +13,7 @@ import {
   type PublicStep,
 } from "../lib/first-phone/assemble";
 import { readAnswers } from "../lib/first-phone/browser";
-import { type ChildPhone } from "../lib/first-phone/choices";
+import { STORAGE_KEY, type ChildPhone } from "../lib/first-phone/choices";
 import type { Step } from "../lib/first-phone/facts";
 import {
   CHILD_NUMBERS,
@@ -77,9 +77,9 @@ export const CONVERSATION_STAGES: ConversationStage[] = [
     tasks: [
       {
         id: "come-to-me",
-        title: "“Whatever happens on here, you can come to me.”",
+        title: "“Whatever happens on here, you can come to me or another adult you trust.”",
         detail:
-          "Add: “You will not be in trouble for telling me—even if a rule was broken.” The promise matters most when it is tested.",
+          "Add: “You can also call Childline free on 0800 1111. You will not be in trouble for asking for help, even if a rule was broken.” The promise matters most when it is tested.",
       },
       {
         id: "show-world",
@@ -96,7 +96,7 @@ export const CONVERSATION_STAGES: ConversationStage[] = [
       {
         id: "private-chat",
         title:
-          "“If someone pressures you to keep a secret or move to a private chat, pause and tell me.”",
+          "“If someone pressures you to keep a secret or move to a private chat, stop and get help from someone you trust.”",
         detail:
           "Keep the wording calm and practical. Online, people are not always who they say they are.",
       },
@@ -104,13 +104,13 @@ export const CONVERSATION_STAGES: ConversationStage[] = [
         id: "money-rule",
         title: "“Downloads, spending and payment links are ask-first.”",
         detail:
-          "Codes, logins and urgent requests for money are checked through another route before anyone acts.",
+          "Never give anyone your password or a one-time code. If someone asks for money or sends a payment link, stop and contact them separately, using a number you already trust.",
       },
       {
         id: "night-rule",
-        title: "“Phones charge outside bedrooms overnight—adults included.”",
+        title: "“We agree where phones charge overnight, adults included.”",
         detail:
-          "Adults modelling the same habit makes this a family norm rather than a child-only restriction.",
+          "Everyone must still be able to reach a phone for help at night. Make exceptions for safety, health and accessibility.",
       },
     ],
   },
@@ -149,9 +149,9 @@ export const CONVERSATION_STAGES: ConversationStage[] = [
       },
       {
         id: "repeat-promise",
-        title: "Repeat the come-to-me promise",
+        title: "Repeat the promise about getting help",
         detail:
-          "Say it when nothing is wrong: telling you about a problem will not automatically cost them the phone.",
+          "Say it when nothing is wrong: they can tell you, another adult they trust or Childline, and asking for help will not automatically cost them the phone.",
       },
     ],
   },
@@ -274,6 +274,8 @@ export function FirstPhoneWalkthroughView({
   unsaved,
   onToggle,
   onStage,
+  onRetry,
+  onReload,
 }: {
   plan: Plan<Step>;
   progress: Progress;
@@ -282,6 +284,9 @@ export function FirstPhoneWalkthroughView({
   unsaved?: boolean;
   onToggle?: (key: string, checked: boolean) => void;
   onStage?: (stage: StageId) => void;
+  /** Only used while changes are unsaved. */
+  onRetry?: () => void;
+  onReload?: () => void;
 }) {
   const toggle = onToggle ?? (() => undefined);
   const goTo = onStage ?? (() => undefined);
@@ -314,7 +319,11 @@ export function FirstPhoneWalkthroughView({
       </label>
       <p className="fine">Choose a different number for each child, even if their answers are the same.</p>
       {unsaved && (
-        <p role="alert">We couldn’t save your progress. Changes are only on this page. Your saved ticks and printable pack are unchanged.</p>
+        <div role="alert" data-unsaved>
+          <p>Changes on this page have not been saved. Leaving this page will lose them. Try saving again, or go back to the saved ticks before you open the printable pack.</p>
+          <button type="button" className="button button-primary" onClick={onRetry}>Try saving again</button>{" "}
+          <button type="button" className="button button-secondary" onClick={onReload}>Go back to the saved ticks</button>
+        </div>
       )}
       <p className="fp-summary">
         {plan.summary} <Link href="/start">Change my answers</Link>
@@ -414,7 +423,7 @@ export function FirstPhoneWalkthroughView({
             <button type="button" className="button button-primary" onClick={() => goTo(STAGE_ORDER[activeIndex + 1])}>
               Continue to {tabs[activeIndex + 1].tab.toLowerCase()}
             </button>
-          ) : (
+          ) : !unsaved && (
             <Link className="button button-primary" href="/library/first-phone/pack">
               Your printable pack
             </Link>
@@ -422,7 +431,7 @@ export function FirstPhoneWalkthroughView({
         </div>
       </section>
 
-      {allComplete && (
+      {allComplete && !unsaved && (
         <section className="first-phone-record" id="first-phone-record" aria-live="polite" data-record>
           <p className="eyebrow">Completion record</p>
           <h2>First phone walkthrough marked complete</h2>
@@ -437,13 +446,13 @@ export function FirstPhoneWalkthroughView({
 
       <div className="first-phone-notes">
         <p>
-          {!unsaved && "Progress is saved only in this browser. "}{brand.name} receives no names, dates of birth, account details or answers from this walkthrough.
+          {!unsaved && "Progress is saved only in this browser. Anyone who can use this browser may be able to see it, and clearing browser data can remove it. "}{brand.name} receives no names, dates of birth, account details or answers from this walkthrough.
         </p>
         <p>
           Settings can move. Use the linked official instructions if a menu differs. Controls can reduce exposure but cannot guarantee outcomes.
         </p>
         <p>
-          <Link href="/library/first-phone/pack">Your printable pack</Link> has the checklist, the family agreement and the
+          {unsaved ? "Your printable pack" : <Link href="/library/first-phone/pack">Your printable pack</Link>} has the checklist, the family agreement and the
           re-check date. If something is happening now, use the <Link href="/emergency">emergency signpost</Link>.
         </p>
       </div>
@@ -451,17 +460,15 @@ export function FirstPhoneWalkthroughView({
   );
 }
 
-/** Builds the plan from the answers saved on this device, or null when there are none. */
+/** The plan from this device's answers, or null when there are none. Throws when saved answers can't be read. */
 export function readSavedPlan(facts: FactSet<Step>, today: string): Plan<Step> | null {
-  try {
-    const saved = readAnswers();
-    return saved ? assemblePlan(facts, saved, today) : null;
-  } catch {
-    return null;
-  }
+  const saved = readAnswers();
+  if (saved) return assemblePlan(facts, saved, today);
+  window.localStorage.getItem(STORAGE_KEY); // Blocked storage throws here: it must not look like "no answers".
+  return null;
 }
 
-interface SavedPlans {
+export interface SavedPlans {
   raw: string | null;
   plans: PhonePlans;
   unsaved?: boolean;
@@ -481,13 +488,15 @@ export function readSavedProgress(facts: FactSet<PublicStep>, phone: ChildPhone,
   return migrate ? saveProgress({ raw, plans }, plans) : { raw, plans };
 }
 
-/** One atomic replacement. A read error, stale tab or refused write leaves the saved record alone. */
+/** Replaces the whole record. A read error, stale tab or refused write leaves the saved record alone. */
 export function saveProgress(previous: SavedPlans, plans: PhonePlans): SavedPlans {
   try {
     const storage = window.localStorage;
     if (storage.getItem(PROGRESS_KEY) !== previous.raw) throw new Error("Progress changed in another tab");
     const raw = JSON.stringify(plans);
     storage.setItem(PROGRESS_KEY, raw);
+    // Another tab wrote straight after the check above: never say this was saved.
+    if (storage.getItem(PROGRESS_KEY) !== raw) throw new Error("Progress changed in another tab");
     return { raw, plans };
   } catch {
     // Keep edits for this visit and retry against the same record on the next change.
@@ -503,21 +512,56 @@ export function NoAnswersYet() {
   );
 }
 
+/** Saved answers or ticks that can't be read. Nothing is replaced until the adult chooses to. */
+export function CannotRead({ what, onRetry, onBlank, blankLabel }: {
+  what: "answers" | "ticks"; onRetry: () => void; onBlank?: () => void; blankLabel?: string;
+}) {
+  return (
+    <div role="alert" data-cannot-read={what}>
+      {what === "answers"
+        ? <p>We couldn’t open your saved answers. We have not changed them. Try again, or <Link href="/start">answer the four questions again</Link>. New answers replace the saved ones.</p>
+        : <p>We couldn’t read your saved ticks. We have not changed them. Try again, or carry on without them.</p>}
+      <button type="button" className="button button-primary" onClick={onRetry}>Try again</button>{" "}
+      {onBlank && <button type="button" className="button button-secondary" onClick={onBlank}>{blankLabel}</button>}
+    </div>
+  );
+}
+
+/** Ticks for this visit only, kept apart from a record that can't be read, so a save can never replace it. */
+export const BLANK_PLANS: SavedPlans = { raw: "", plans: { version: 3, child: 1, completed: {} }, unsaved: true };
+
 export function FirstPhoneWalkthrough({ facts }: { facts: FactSet<Step> }) {
   const [plan, setPlan] = useState<Plan<Step> | null>(null);
   const [saved, setSaved] = useState<SavedPlans | null>(null);
+  const [unreadable, setUnreadable] = useState<"answers" | "ticks" | null>(null);
   const [ready, setReady] = useState(false);
+  const unsaved = useRef(false);
+  unsaved.current = saved?.unsaved === true;
 
-  useEffect(() => {
-    const current = readSavedPlan(facts, todayLocal());
-    setPlan(current);
+  const load = useCallback(() => {
+    let reading: "answers" | "ticks" = "answers";
     try {
+      const current = readSavedPlan(facts, todayLocal());
+      setPlan(current);
+      reading = "ticks";
       setSaved(current && readSavedProgress(facts, current.choices.childPhone, true));
+      setUnreadable(null);
     } catch {
       setSaved(null);
+      setUnreadable(reading);
     }
     setReady(true);
   }, [facts]);
+
+  useEffect(() => {
+    load();
+    // Another tab changed the answers or ticks: show the saved version, unless this tab holds unsaved changes.
+    const changed = (event: StorageEvent) => {
+      if ((event.key === null || event.key === STORAGE_KEY || event.key === PROGRESS_KEY) && !unsaved.current) load();
+    };
+    window.addEventListener("storage", changed);
+    return () => window.removeEventListener("storage", changed);
+  }, [load]);
 
   if (!ready) {
     return (
@@ -526,9 +570,12 @@ export function FirstPhoneWalkthrough({ facts }: { facts: FactSet<Step> }) {
       </p>
     );
   }
+  if (unreadable) {
+    return <CannotRead what={unreadable} onRetry={load} blankLabel="Open the steps without ticks"
+      onBlank={unreadable === "ticks" ? () => { setSaved(BLANK_PLANS); setUnreadable(null); } : undefined} />;
+  }
   if (!plan) return <NoAnswersYet />;
-
-  if (!saved) return <p role="alert">We couldn’t read your saved ticks. Your progress is unchanged.</p>;
+  if (!saved) return null;
 
   const { plans } = saved;
   const phone = plan.choices.childPhone;
@@ -542,6 +589,8 @@ export function FirstPhoneWalkthrough({ facts }: { facts: FactSet<Step> }) {
       child={plans.child}
       onChild={(child) => save({ ...plans, child })}
       unsaved={saved.unsaved}
+      onRetry={() => save(plans)}
+      onReload={load}
       onToggle={(key, checked) => save(withProgress(plans, phone, setTick(progress, key, checked, todayLocal())))}
       onStage={(stage) => {
         save(withProgress(plans, phone, { ...progress, activeStage: stage }));

@@ -99,7 +99,7 @@ export interface AppFact {
 
 // A16
 const ANDROID_17_ON_DEVICE =
-  "If your child's phone has Android 17 or later, a parent can set controls on the phone itself instead, locked by a PIN: Settings > Parental controls > Set up parental controls PIN. In the UK, a child under 13 still needs a parent to manage their Google Account.";
+  "If your child's phone has Android 17 or later, with its latest update, a parent can set controls on the phone itself instead, locked by a PIN: Settings > Parental controls > Set up parental controls PIN. In the UK, a child under 13 still needs a parent to manage their Google Account.";
 // A13
 const FAMILY_LINK_IN_A_BROWSER =
   "Some settings can be managed in a web browser at familylink.google.com. Google's FAQ says nearly all settings can be managed there. Its getting-started page says only some can, and that the app is needed to find the child's device or to manage screen time and apps remotely.";
@@ -111,10 +111,16 @@ const SAME_COUNTRY = "Parent and child must live in the same country.";
 // A15
 const GOOGLE_PARENT_CANNOT =
   "Where supervision was added to a child's existing account, Google says a parent cannot view the screen remotely, see past searches, Chrome history or YouTube watch history, see or reset the password, read emails or messages, listen to calls, or set a new screen lock on the child's phone.";
-// A15 limit
+// A15 limit (checked again 27 Dec 2026)
 const GOOGLE_PASSWORD_RESET =
-  "For an account you created for a child under 13, a separate Google page says you can reset the child's password.";
+  "For an account you created for a child under 13, a separate Google page says you can reset the child's password. That signs them out, and supervision stops working until they sign in again. It also turns off 2-Step Verification, so turn that back on afterwards.";
+// A10 (checked again 27 Dec 2026)
+const GOOGLE_APPROVAL_GAPS =
+  "Purchase approvals only cover Google Play's own billing. Updates, earlier downloads and Family Library items do not need approval.";
 
+// A2 (checked again 27 Dec 2026)
+const NO_APPLE_DEVICE =
+  "Most of Apple's instructions are for a parent using their own iPhone, iPad or Mac. If you have no Apple device, Apple says you can still create a Child Account directly on your child's iPhone. It also says to set a Screen Time passcode your child does not know.";
 /** The route Apple documents for a parent without their own iPhone, iPad or Mac. */
 const IPHONE_ON_CHILD_PHONE = {
   where: [
@@ -125,13 +131,13 @@ const IPHONE_ON_CHILD_PHONE = {
     // A3
     "Content: Settings > Screen Time > Apps & Websites for web and app content, and Content & Privacy Restrictions for films, music and books.",
     // A3
-    "Lock: Settings > Screen Time > Passcode & Management > Lock Screen Time Settings, then enter a four-digit passcode twice.",
+    "Lock, if Family Sharing is not managing your child's account: Settings > Screen Time > Passcode & Management > Lock Screen Time Settings, then enter a four-digit passcode twice. If it is, set the passcode on the parent's device instead.",
     // A3 (the path is the iOS 27 one), B4-iPhone limit (earlier names)
     "These menu names are the version 27 ones. On older iPhone software the names are Downtime and App Limits.",
   ],
   can: [
     // A3
-    "Add a Screen Time Passcode Recovery: an Apple Account that can reset the passcode. Apple advises this when the passcode is set on the phone itself.",
+    "Add a Screen Time Passcode Recovery: an Apple Account that can reset the passcode. Use one you control, not your child's. Apple advises this when the passcode is set on the phone itself.",
     // A4
     "Set up a new iPhone without a second device, using the Set Up Without Another Device option.",
     // A5 (needs the child to have an account; for a child under 13 that means the family group in the first limit below)
@@ -139,7 +145,9 @@ const IPHONE_ON_CHILD_PHONE = {
   ],
   cannot: [
     // A4
-    "In the UK a child under 13 cannot have an Apple Account without a parent's help and consent, and must be in a Family Sharing group. The organiser must be an adult and sets the group up from their own device.",
+    "In the UK a child under 13 cannot have an Apple Account without a parent's help and consent, and must be in a Family Sharing group. The organiser must be an adult.",
+    // A5 (checked again 27 Dec 2026)
+    "Changing the date of birth to an age under 13 needs a Family Sharing group and the organiser's approval.",
     // A4
     "If you choose a child age range at set-up, the phone works straight away with age-appropriate defaults. To download apps or change parental controls, you have to finish creating a Child Account and add it to a family group. That can be started on the child's iPhone at Settings > Connect to Family.",
     // A6 limit
@@ -147,7 +155,7 @@ const IPHONE_ON_CHILD_PHONE = {
     // A6, A6 limit. Conditional because of A8 (UNVERIFIED): Apple does not say this works without a family group.
     "Where a family group is set up, Apple says a parent who is with the child can approve a request on the child's phone: for an app, open it in the App Store, tap Approve and enter the parent's Apple Account password; for a website or more time, enter the Screen Time passcode.",
     // A5 ("a family member's" device: it rests on the family group)
-    "Where a family group is set up, a family member's missing device can be located with Find Devices on iCloud.com.",
+    "Where a family group is set up, Find Devices on iCloud.com can look for a family member's missing device. It only shows where the device is if it was already sharing its location.",
     // A3 limit
     "If Family Sharing is managing your child's account, the Screen Time passcode has to be set and reset on the parent's device, not the child's.",
     // A3 limit
@@ -158,7 +166,7 @@ const IPHONE_ON_CHILD_PHONE = {
   notSaid: [
     {
       // A7 (UNVERIFIED)
-      text: "Apple's pages do not say whether an adult with no Apple device can be the family organiser, or can finish Connect to Family on the child's iPhone.",
+      text: "Apple's pages do not say whether an adult with no Apple device can be the family organiser. Apple's steps for finishing Connect to Family on the child's iPhone use a parent's device. If you get stuck there, ask Apple Support.",
       link: { label: "Apple's page on setting up a family group", url: "https://support.apple.com/en-gb/108380" },
     },
     {
@@ -206,7 +214,7 @@ export const pairings: Pairing[] = [
     title: "Your iPhone, your child's iPhone",
     where: [
       // A1
-      "You set up and change everything from your own iPhone, at Settings > Family > [child's name]. The settings sync to your child's phone.",
+      "You set up and change most things from your own iPhone, at Settings > Family > [child's name]. The settings sync to your child's phone. A few steps need your child's phone or their approval.",
       // A1
       "This needs Family Sharing set up, and your child's own Child Account in the family group.",
     ],
@@ -214,25 +222,29 @@ export const pairings: Pairing[] = [
       // A1
       "Set a schedule and time allowances, and choose apps and people that are always allowed.",
       // A1
-      "Approve downloads, purchases and new websites. Requests from your child arrive in Messages on your device.",
+      "Approve most new downloads and purchases, and new websites in Safari and other supported browsers. Requests arrive in Messages, so the approving adult has to be in your child's contacts.",
       // A1
       "Allow or block named apps and websites, and set age ratings for content.",
       // A1
-      "Choose who your child can call and message, and turn on checks for sensitive images.",
+      "Choose who your child can call and message in Phone, FaceTime and Messages, and turn on checks for sensitive images. Managing their contacts also needs their approval on their own device.",
       // A1
-      "Lock it all with a Screen Time passcode.",
+      "Lock the Screen Time settings with a passcode your child does not know.",
       // A1
-      "See activity, pause the phone, or allow unlimited use for a while.",
+      "See activity, pause the phone, or allow unlimited use for a while. Apps and people you always allow can still work.",
     ],
     cannot: [
       // Read-first 1, A1 limit
-      "Apple says every device in your Family Sharing group needs version 27 before its newest controls appear. Until then you see the earlier Screen Time, with its old names (Downtime, App Limits), and you may need to change settings on your child's own device using the Screen Time passcode.",
+      "Apple says every device in your Family Sharing group needs version 27 before its newest controls appear. Until then you see the earlier Screen Time, with its old names (Downtime, App Limits), and you may need to change settings on your child's own device using the Screen Time passcode. If Settings > Family offers Get Started, follow it and choose Upgrade Now.",
+      // A6 (checked again 27 Dec 2026)
+      "Updates, and apps your child has already bought or downloaded, do not need approval.",
+      // A1 (checked again 27 Dec 2026)
+      "The call and message limits do not cover every app. Check WhatsApp, games and other apps separately.",
       // A1 limit
       "Not every control exists on every Apple device.",
       // A1 limit
       "Some controls are on by default by age and region and cannot be removed.",
       // A1 limit
-      "Apple's pages give no list of what a parent cannot see. They describe no tool for viewing a child's messages.",
+      "Apple says parents can't read a child's messages or listen to their conversations with these controls.",
     ],
     notSaid: [],
     stepsNote: null,
@@ -251,7 +263,9 @@ export const pairings: Pairing[] = [
     title: "Your Android phone, your child's iPhone",
     where: [
       // A2
-      "Apple's instructions only cover a parent using their own iPhone, iPad or Mac. No Apple page describes an Android app or a parent using an Android phone.",
+      NO_APPLE_DEVICE,
+      // A2
+      "No Apple page we read describes an Android app for parents.",
       ...IPHONE_ON_CHILD_PHONE.where,
     ],
     can: IPHONE_ON_CHILD_PHONE.can,
@@ -276,7 +290,7 @@ export const pairings: Pairing[] = [
     title: "No smartphone of your own, your child's iPhone",
     where: [
       // A2
-      "Apple's instructions only cover a parent using their own iPhone, iPad or Mac.",
+      NO_APPLE_DEVICE,
       ...IPHONE_ON_CHILD_PHONE.where,
     ],
     can: IPHONE_ON_CHILD_PHONE.can,
@@ -309,6 +323,7 @@ export const pairings: Pairing[] = [
     cannot: [
       // A10 limit, B3-Android limit
       "On an iPhone you can only approve a request for paid content on your child's phone itself.",
+      GOOGLE_APPROVAL_GAPS, // A10
       FAMILY_LINK_CANNOT_SUPERVISE, // A14 limit, B1-Android limit
       SAME_COUNTRY, // A14 limit, A22
       GOOGLE_PARENT_CANNOT, // A15
@@ -347,7 +362,7 @@ export const pairings: Pairing[] = [
     title: "Your Android phone, your child's Android phone",
     where: [
       // A14
-      "You do everything in Google's Family Link app on your own phone. Select your child at the top left, then use the Screen time, Controls and Location tabs.",
+      "You manage most settings in Google's Family Link app on your own phone. Some set-up steps and approvals happen on your child's phone. Select your child at the top left, then use the Screen time, Controls and Location tabs.",
       // A14
       "Purchase approvals can also be set in the Google Play app: profile picture > Settings > Family > Manage family members > [name] > Purchase approvals.",
     ],
@@ -355,18 +370,19 @@ export const pairings: Pairing[] = [
       // A14
       "Change some account settings.",
       // A14
-      "Approve or block apps, and set app permissions.",
+      "Approve or block most apps, and set app permissions. Apps the phone needs cannot be blocked.",
       // A14
-      "Set daily limits, downtime and school time, and lock the phone.",
+      "Set daily limits, downtime and school time, and lock the phone. Each device has its own daily limit. Calls still work on a locked phone if it has a calling plan.",
       // A14
-      "See the phone's location.",
+      "See the phone's location, once you have turned on location sharing. It can be late, or missing if the phone is off, offline or not used lately. Do not rely on it in an emergency.",
       // A14
       "Filter Google Play, Chrome and Search.",
       // A14
-      "All of these apply when your child is signed in on their Android phone.",
+      "These apply on an Android phone signed in to your child's supervised Google Account. They do not cover other user profiles on the phone, so lock those with a PIN or password.",
       ANDROID_17_ON_DEVICE, // A16
     ],
     cannot: [
+      GOOGLE_APPROVAL_GAPS, // A10
       FAMILY_LINK_CANNOT_SUPERVISE, // A14 limit
       SAME_COUNTRY, // A14 limit
       GOOGLE_PARENT_CANNOT, // A15
@@ -391,17 +407,19 @@ export const pairings: Pairing[] = [
     title: "No smartphone of your own, your child's Android phone",
     where: [
       // Read-first 3, A16
-      "On a phone with Android 17 or later, parental controls are built into the phone's Settings and locked by a PIN. They need no parent app and no parent phone.",
+      "On a phone with Android 17 or later, with its latest update, parental controls are built into the phone's Settings and locked by a PIN. They need no parent app and no parent phone. A child under 13 still needs a parent to manage their Google Account.",
       // A16
       "On the child's phone: Settings > Parental controls > Set up parental controls PIN.",
       // A16, A9
-      "Google's fuller option is Family Link. To run the Family Link app, a parent needs an Android device, an iPhone or iPad, or a suitable Chromebook.",
+      "Google's fuller option is Family Link. To run the Family Link app, a parent needs an Android device, an iPhone or iPad, or a suitable Chromebook. Check the app store page first, as older devices may not run it.",
     ],
     can: [
       // A16
       "Set a PIN of at least four digits. Then set, on the phone itself: a daily limit, downtime, app limits, blocked apps, web content filters and app store filters.",
       // A16
-      "Add a recovery account that can reset a forgotten PIN.",
+      "Add a recovery account you control, then choose Verify recovery email if the phone shows it. It can reset a forgotten PIN.",
+      // B4-Android (checked again 27 Dec 2026)
+      "If you already supervise your child's Google Account, change the daily limit on their phone with your own sign-in or a parent access code.",
       // B1-Android, A22
       "Create a Google Account for a child under 13 on a brand-new Android phone: at the Google sign-in step tap Create account (or More options > For my child), enter your child's details, then sign in as the parent to give consent.",
       FAMILY_LINK_IN_A_BROWSER, // A13
@@ -410,11 +428,11 @@ export const pairings: Pairing[] = [
       // A16 limit
       "The on-device controls need Android 17 or later, and cannot be turned on if the phone has more than one profile.",
       // A16 limit
-      "Forgetting the PIN with no recovery account means a factory reset.",
+      "Forgetting the PIN with no recovery account means a factory reset, which deletes what is stored on the phone.",
       // A16 limit
-      "Web filters only work in the Google app, Chrome and apps that have chosen to support them. App store filters do not apply to apps already installed.",
+      "Web filters only work in up-to-date versions of the Google app, Chrome, Android System WebView and other apps that support them. App store filters do not apply to apps already installed.",
       // A16
-      "Google presents Family Link as the fuller option, with school time, location and all the child's devices.",
+      "Google presents Family Link as the fuller option, with school time, location and the supported devices your child signs in to. It cannot supervise an iPhone or iPad.",
       // A22
       "Below 13, Google says a parent creates the child's Google Account and manages it with Family Link.",
     ],
@@ -1238,7 +1256,7 @@ export const apps: AppFact[] = [
     ],
     parentPages: [{ label: "WhatsApp's page on parent-managed accounts", url: "https://faq.whatsapp.com/899820539143195" }], // C1
     // C1 parent tool
-    parentNote: "On a parent-managed account the parent controls contacts and privacy. By default only saved contacts can message or call. There is no Meta AI, Channels, Status, location sharing or disappearing messages. The account moves to a normal one at 13.",
+    parentNote: "On a parent-managed account the parent controls contacts and privacy. By default only saved contacts can message or call, and the parent reviews requests from other people. The account can change to a standard one around 13, so go through the settings together again then.",
     notSaid: {
       // C1b (UNVERIFIED)
       text: "WhatsApp's page says only that parent-managed accounts are rolling out gradually and may not be available in every region. It does not say whether they are available in the UK today.",
@@ -1282,7 +1300,7 @@ export const apps: AppFact[] = [
       { label: "YouTube Kids help (Google)", url: "https://support.google.com/youtubekids/answer/6172308?hl=en-GB" }, // C3
     ],
     // C3
-    parentNote: "YouTube Kids settings sit behind a parent lock in the app, in the parent's YouTube settings, or in Family Link > select child > Controls > YouTube.",
+    parentNote: "In the YouTube Kids app, open Settings and answer the maths question or enter your own passcode. Set a passcode if your child could answer the question. You can also use Family Centre in your own YouTube app, or Family Link > select child > Controls > YouTube.",
     notSaid: null,
     source: "https://support.google.com/youtube/answer/10314940?hl=en-GB", // C3
     otherSources: [
@@ -1299,28 +1317,28 @@ export const apps: AppFact[] = [
     conditions: [
       "Anyone under 18 must create the account together with a parent or guardian, who accepts the terms for them.", // C4
       "Some features must be switched on by a parent.", // C4
-      "The terms are worldwide. They give no separate UK age.", // C4 limit
+      "Roblox has separate terms for the UK, the European Economic Area and Switzerland. They give the same age.", // C4 limit
     ],
     parentPages: [{ label: "Roblox's Parental Controls overview", url: "https://en.help.roblox.com/hc/en-us/articles/30428310121620-Parental-Controls-Overview" }], // C4
     // C4 parent tool
-    parentNote: "Parental Controls cover content, chat, spending, screen time and friends, by linking a parent account or using Parent mode on the child's device. From 13 the child takes over screen time and blocking, and spending limits end.",
+    parentNote: "Parental Controls cover content, chat, spending, screen time and friends. Link a parent account to change them from your own device and get alerts. Parent mode on the child's device gives no spending alerts. Spending has no limit until you set one, and the limit does not cover gift cards or some consoles. From 13 the child takes over screen time and blocking, and spending limits end.",
     notSaid: null,
-    source: "https://en.help.roblox.com/hc/en-us/articles/115004647846-Roblox-Terms-of-Use", // C4
-    otherSources: [],
+    source: "https://en.help.roblox.com/hc/en-us/articles/52986395990932-Roblox-Terms-of-Use-for-the-European-Economic-Area-the-United-Kingdom-and-Switzerland", // C4
+    otherSources: ["https://en.help.roblox.com/hc/en-us/articles/115004647846-Roblox-Terms-of-Use"], // C4
     lastChecked: LAST_CHECKED,
   },
   {
     id: "minecraft", // C5
     name: "Minecraft",
     minAge: null, // C5: no minimum age is stated
-    ageLine: "Minecraft's terms state no minimum age.", // C5
+    ageLine: "Minecraft's terms state no minimum age. Its guide for parents gives a PEGI 7 rating.", // C5
     conditions: [
       "Minecraft needs a Microsoft (Xbox) account. For a minor, the parent is responsible for creating that account and accepting the terms.", // C5
       "Microsoft lists the United Kingdom at 13: below that a parent must manage the account.", // C5
     ],
     parentPages: [{ label: "Minecraft's page on parental controls", url: "https://www.minecraft.net/en-us/article/parental-controls" }], // C5
     // C5 parent tool
-    parentNote: "Multiplayer, friends and chat are set by the parent in Xbox and Microsoft family settings, managed at account.xbox.com/settings and account.microsoft.com/family.",
+    parentNote: "Multiplayer, friends and chat are set by the parent in Xbox and Microsoft family settings, managed at account.xbox.com/settings and account.microsoft.com/family. They do not work on modified versions, or on versions older than 1.16.4.",
     notSaid: {
       // C5b (UNVERIFIED)
       text: "Minecraft's page does not say at what age a UK account is treated as a child account.",
@@ -1337,17 +1355,17 @@ export const apps: AppFact[] = [
     id: "fortnite", // C6
     name: "Fortnite",
     minAge: null, // C6: no minimum age is stated
-    ageLine: "Epic's pages state no minimum age for Fortnite.", // C6
+    ageLine: "Epic's pages state no minimum age for Fortnite. Games inside Fortnite can have different age ratings, so check each one.", // C6
     conditions: [
       // C6
-      "A player who says they are under 13, or under their country's age of digital consent if that is higher, gets a restricted Cabined Account until a parent consents by email. It has no voice or free-text chat and no spending of real money.",
+      "A player who says they are under 13, or under their country's age of digital consent if that is higher, gets a restricted Cabined Account until a parent agrees and finishes the set-up, or the player reaches that age. It has no voice or free-text chat and no spending of real money. A Fortnite gift card can still be used.",
       "A parent who accepts the terms for a minor is responsible for the account.", // C6
       // C6 limit
       "Epic says the purchase PIN does not cover payments made through game platforms such as PlayStation, Xbox, Nintendo Switch or Steam, or spending of in-game currency.",
     ],
     parentPages: [{ label: "Epic's page on Parental Controls", url: "https://safety.epicgames.com/parental-controls" }], // C6
     // C6 parent tool
-    parentNote: "Epic Parental Controls are locked by a PIN and cover chat limits, friend requests and purchases. Under-10s are capped at friends-only chat, and there is a daily spending cap for under-13s.",
+    parentNote: "Epic Parental Controls are locked by a PIN and cover chat limits, friend requests and purchases. Under-10s can have friends-only chat at most. Under-13s have a daily limit of 100 US dollars on Epic's own payments, which the PIN can override. Set the purchase PIN as well.",
     notSaid: {
       // C6 limit, Could-not-verify 11
       text: "Epic's page gives the rule but does not name the UK's age of digital consent.",
@@ -1364,11 +1382,11 @@ export const apps: AppFact[] = [
     ageLine: "Snap's terms say Snapchat is not for anyone under 13.", // C7
     conditions: [
       "The user must confirm they are old enough and may be asked to prove their age.", // C7
-      "Under-age accounts are removed.", // C7
+      "If Snap learns that a user is under age, it says it will stop the service and lock or delete the account.", // C7
     ],
     parentPages: [{ label: "Snapchat's Family Centre page", url: "https://parents.snapchat.com/family-center" }], // C7
     // C7 parent tool
-    parentNote: "Family Centre shows the teen's friends and who they are chatting with, not what is said. It also covers time spent, shared location and reporting.",
+    parentNote: "The teen has to accept an invitation first. Family Centre then shows their friends and who they are chatting with, not what is said. It also covers time spent and reporting. A parent can ask to see location, which the teen shares separately.",
     notSaid: null,
     source: "https://www.snap.com/terms", // C7
     otherSources: [],
@@ -1398,7 +1416,7 @@ export const apps: AppFact[] = [
     conditions: [
       "Everyone aged 13 to 17 is placed in a Teen Account with stricter default settings.", // C9 ("protective defaults", which the same entry says can be loosened)
       // C9 ("Under-16s" on an app whose minimum is 13 is 13 to 15)
-      "Those aged 13 to 15 need a parent's permission to loosen those settings. 16 and 17 year olds can change them unless a parent is supervising.",
+      "Those aged 13 to 15 need a parent's permission to loosen those settings. 16 and 17 year olds can change some of them unless a parent is supervising. Everyone under 18 needs a parent's permission to leave the 13+ content setting.",
     ],
     parentPages: [
       { label: "Instagram's page on Supervision", url: "https://help.instagram.com/472274307935829" }, // C9
@@ -1420,10 +1438,10 @@ export const apps: AppFact[] = [
       "A user below the age of majority needs a parent or guardian to agree to the terms for them.", // C10
     ],
     parentPages: [{ label: "Discord's Family Center page", url: "https://discord.com/safety-family-center" }], // C10
-    parentNote: "Family Center gives an activity feed, a weekly email summary and some privacy settings.", // C10 parent tool
+    parentNote: "Once the teen accepts the connection, Family Center shows the last seven days of activity, sends a weekly email summary and has some privacy settings. It does not show what messages say.", // C10 parent tool
     notSaid: {
       // C10b (UNVERIFIED)
-      text: "Discord's terms point to a page as the list of minimum ages by country, but that page no longer shows a country list. Discord publishes no UK line; 13 is the floor.",
+      text: "Discord's page on minimum ages shows no country list. Discord publishes no UK line; 13 is the floor.",
       link: { label: "Discord's page on minimum ages", url: "https://support.discord.com/hc/en-us/articles/360040724612" },
     },
     source: "https://discord.com/terms", // C10
@@ -1436,11 +1454,11 @@ export const apps: AppFact[] = [
     minAge: 13, // C11
     ageLine: "OpenAI's terms for the UK say 13 or over, or the country's minimum age for consent if that is higher.", // C11
     conditions: [
-      "Under-18s must have a parent or guardian's permission.", // C11
+      "Under-18s must have a parent or guardian's permission, and must ask them to read the terms with them.", // C11
     ],
     parentPages: [{ label: "OpenAI's page on parental controls", url: "https://help.openai.com/en/articles/12315553" }], // C11
     // C11 parent tool
-    parentNote: "Parent and teen accounts are linked by invitation. The parent manages some settings and schedules but cannot read conversations. Either side can unlink.",
+    parentNote: "Parent and teen accounts are linked by invitation. The parent manages some settings and schedules but cannot read conversations. A parent may get an alert if OpenAI sees signs that the teen may be in serious distress. Either side can unlink, and the parent is told if the teen does.",
     notSaid: null,
     source: "https://openai.com/en-GB/policies/eu-terms-of-use/", // C11
     otherSources: [],
@@ -1454,10 +1472,10 @@ export const apps: AppFact[] = [
     ageLine: "Google says a user must be 13 (or their country's age) to use Gemini with a personal Google Account they manage themselves. The UK is not on Google's list of higher ages.",
     conditions: [
       // C12
-      "Google states that Gemini Apps are not available for supervised accounts in the UK. It follows that a UK child on a Family Link account cannot use it.",
+      "Google states that Gemini Apps are not available for supervised accounts in the UK. Some Gemini features can be used without signing in, so check the phone's web browser too.",
     ],
     parentPages: [{ label: "Google's page on Gemini and Family Link", url: "https://support.google.com/families/answer/16109150?hl=en-GB" }], // C12
-    parentNote: "Where it is offered, the parent control is at Family Link > select child > Controls > Gemini.", // C12 parent tool
+    parentNote: "Where it is offered, the parent control is at Family Link > select child > Controls > Gemini > Gemini Apps.", // C12 parent tool
     notSaid: null,
     source: "https://support.google.com/gemini/answer/13278668?hl=en-GB", // C12
     otherSources: ["https://support.google.com/families/answer/16109150?hl=en-GB"], // C12
@@ -1471,11 +1489,11 @@ export const apps: AppFact[] = [
     conditions: [
       "Microsoft says under-18s get extra protections.", // C13
       // C13 limit
-      "Microsoft says its page applies to the Copilot app as updated from 18 August 2026. A separate page covers the older app, with the same age rule.",
+      "Microsoft says its page applies to the Copilot app as updated from 18 August 2026. A separate page covers the older app, with the same age rule. It does not cover work or school accounts, or Copilot in Microsoft 365.",
     ],
     parentPages: [{ label: "Microsoft's page on Copilot and young people", url: "https://support.microsoft.com/en-gb/privacy/microsoft-copilot/young-people" }], // C13
     // C13 parent tool
-    parentNote: "Microsoft Family Safety, or the phone's own controls, can block Copilot, set hours and choose features. Some of this needs the child in the parent's Microsoft family group.",
+    parentNote: "Microsoft Family Safety, or the phone's own controls, can block Copilot, set hours and choose features. Check the web version as well as the app. Some of this needs the child in the parent's Microsoft family group.",
     notSaid: null,
     source: "https://support.microsoft.com/en-gb/privacy/microsoft-copilot/young-people", // C13
     otherSources: [
