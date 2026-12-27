@@ -35,8 +35,8 @@
         "limits": [
           "UK English offline exercise. No service or account required.",
           "Aim: after this, you can choose a practical way to pause or plan a gaming session when a new round is offered.",
-          "Adult or facilitator note: if a choice goes wrong, say 'Many people pick that first. What would you look at next?' Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.",
-          "Talk questions: What made it hard to stop? What line could you say to your team? Say your plan aloud to someone."
+          "Adult or facilitator note: if a choice goes wrong, say ‘Thanks for giving it a go. What would you look at next?’ Keep it light and short, and read aloud if that is easier. Stop if it feels like a real situation or someone is upset. They don’t have to say why.",
+          "Talk questions: What made it hard to stop? What line could you say to your team? You can say your plan, point to it or just think it."
         ]
       }
     ],
@@ -106,15 +106,15 @@
         },
         {
           "id": "shame",
-          "text": "Say the player has no self-control.",
-          "feedback": "That describes the person and leaves the next choice unclear. Try a specific stopping cue instead.",
+          "text": "Tell the player to just try harder to stop.",
+          "feedback": "It can be hard to stop when your friends are playing. Telling someone off doesn’t help. What could they say to their friends?",
           "nextNodeId": "reset",
           "rationale": "A practical next move is more useful than a label.",
           "kind": "repair"
         },
         {
           "id": "plan",
-          "text": "Say this was the last match, and agree the last-start time next session.",
+          "text": "Say, ‘That was my last game.’ Next time, agree when to stop before playing.",
           "feedback": "That gives teammates a clear stopping point and keeps the next plan predictable.",
           "nextNodeId": "chosen",
           "rationale": "A time or event boundary fits the activity.",
@@ -122,8 +122,8 @@
         },
         {
           "id": "setting",
-          "text": "Turn off the next-match prompt in this fictional settings menu.",
-          "feedback": "That can remove one prompt. The player can still choose a clear end point for the session.",
+          "text": "Turn off the ‘Next match’ message and tell friends I’m stopping now.",
+          "feedback": "That takes away the reminder, and your friends know you’re stopping.",
           "nextNodeId": "chosen",
           "rationale": "One reversible setting can support a chosen boundary.",
           "kind": "alternative"
@@ -135,12 +135,12 @@
     },
     {
       "id": "reset",
-      "prompt": "The next start is still optional. Pick a next step.",
+      "prompt": "The next round hasn’t started yet. What could they do?",
       "choices": [
         {
           "id": "pause",
-          "text": "Pause to ask how long dinner preparation will take before deciding.",
-          "feedback": "You can keep the next round unstarted while you check.",
+          "text": "Ask how long there is before dinner.",
+          "feedback": "Good idea. Wait to start until you know.",
           "nextNodeId": "pending",
           "rationale": "The timetable is uncertain.",
           "kind": "uncertain"
@@ -150,7 +150,7 @@
           "text": "Say yes and join without checking the time.",
           "kind": "repair",
           "nextNodeId": "pending",
-          "feedback": "Dinner and the timing are still open. Say out loud what you will do, or ask how long you have.",
+          "feedback": "The round might run into dinner. Ask how long you have, or stop now.",
           "rationale": "Added so the node has three or more plausible options."
         },
         {
@@ -168,18 +168,18 @@
     },
     {
       "id": "chosen",
-      "prompt": "Stopping cue chosen",
+      "prompt": "You found a way to stop",
       "choices": [],
       "outcome": "completed",
-      "feedback": "You found a way to keep the valued activity and make the stopping point clearer. Your plan: If a game offers another round near dinner, then I say that was my last one and agree when I stop next time. Tell one person your plan this week, and try it again on a new example next time.",
+      "feedback": "You can enjoy playing and still stop in time for dinner. Your plan: If a game offers another round near dinner, I say that was my last one and agree when I stop next time. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
       "assetIds": []
     },
     {
       "id": "pending",
-      "prompt": "Timing still open",
+      "prompt": "How much time is left?",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "The timing is still open. Before any new round, you can ask how long there is, or stop here. Your plan: If a game offers another round near dinner, then I say that was my last one and agree when I stop next time. Tell one person your plan this week, and try it again on a new example next time.",
+      "feedback": "Before you start another round, ask how long you have. You can also stop here. Stopping is always fine. Your plan: If a game offers another round near dinner, I say that was my last one and agree when I stop next time. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
       "assetIds": []
     }
   ],

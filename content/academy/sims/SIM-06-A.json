@@ -30,9 +30,9 @@
         "region": "GB",
         "limits": [
           "UK English offline exercise. No service or account required.",
-          "Aim: after this, you can choose independent verification or disengage from an offer asking for a login code.",
-          "Adult or facilitator note: sit beside them and read aloud if they prefer. If a choice goes wrong, say 'Good one to try. What would you look at next?' Keep it light, praise the pause, and stop if they are upset or if it matches something real.",
-          "Talk questions: What did the card ask you to send? Which adult could you show an offer like this to? Say your plan aloud to someone."
+          "Aim: after this, you can leave a message alone when it asks for your sign-in code, or check in the game you already use.",
+          "Adult or facilitator note: sit beside them and read aloud if they like. If a choice goes wrong, say ‘Thanks for thinking it through. What might happen next?’ Keep it light. Stop if they are upset or if it matches something real. They don’t have to say why.",
+          "Talk questions: What did the message ask you to send? How could a trusted adult help, without seeing the code? You can say your plan, point to it or just think it."
         ]
       },
       {
@@ -100,28 +100,28 @@
   "nodes": [
     {
       "id": "offer",
-      "prompt": "Recall first: who should ever see your sign-in code? Fictional card: “Free game currency for the next five players. Send your sign-in code.” There is no address or login field in this exercise. What would you do?",
+      "prompt": "Recall first: who should ever see your sign-in code? Imagine a message that offers free game coins to the next five players. It asks for your sign-in code. You can’t send anything here. What would you do?",
       "choices": [
         {
           "id": "enter",
           "text": "Send the sign-in code.",
-          "feedback": "Stop before you send it. A sign-in code can let someone else into your account. If you have already sent one for real, tell an adult you trust straight away. Together, open the real game or app to change your password (and anywhere else you used it), sign out other devices, and use its official help if you cannot get in. If a payment card is linked, the adult should check with the bank.",
+          "feedback": "That’s a tempting one, because it looks quick and free. But a sign-in code can let someone else into your account. Already sent one for real? Tell an adult you trust now. If money or a bank card could be at risk, the person whose card it is should call the bank first. Then the adult can help you open the real game, change the password and sign out other devices.",
           "nextNodeId": "repair",
           "rationale": "The code is a credential and the message is an unofficial request.",
           "kind": "repair"
         },
         {
           "id": "inspect",
-          "text": "Inspect the wording and branding.",
-          "feedback": "Reading the words shows you what it wants: your sign-in code. A logo or familiar style can be copied, so it does not prove who sent it. Choose another way to check.",
+          "text": "Look at the words and the logo.",
+          "feedback": "The words show you what it wants: your sign-in code. A logo can be copied, so it doesn’t show who sent the message. What else could you do?",
           "nextNodeId": "repair",
           "rationale": "Appearance is weak evidence for the offer.",
           "kind": "uncertain"
         },
         {
           "id": "official",
-          "text": "Close it and open the known game or official store independently.",
-          "feedback": "That separates the claim from the place you check it and keeps the code private.",
+          "text": "Close the message and open the game or store I normally use.",
+          "feedback": "You can check somewhere you know, and your code stays private. If you have already sent a code for real, tell an adult you trust now.",
           "nextNodeId": "checked",
           "rationale": "The source is independent of the message.",
           "kind": "preferred"
@@ -129,10 +129,18 @@
         {
           "id": "friends",
           "text": "Ask friends to try the offer first.",
-          "feedback": "That would pass an unconfirmed request to more people. Keep it out of the group and choose another way to check.",
+          "feedback": "Your friends could be tricked too. Don’t pass the message on. What else could you do?",
           "nextNodeId": "repair",
           "rationale": "Forwarding shifts exposure to other players.",
           "kind": "repair"
+        },
+        {
+          "id": "leave",
+          "text": "Leave it alone. I don’t have to answer.",
+          "feedback": "Good choice. You don’t have to find out if the offer is real, and your code stays private. If you have already sent a code for real, tell an adult you trust now.",
+          "nextNodeId": "checked",
+          "rationale": "Disengaging is a complete answer.",
+          "kind": "alternative"
         }
       ],
       "outcome": null,
@@ -141,21 +149,21 @@
     },
     {
       "id": "repair",
-      "prompt": "The message is still unconfirmed. Which next step would you take?",
+      "prompt": "No code has been sent in this story. The message is still there, and you still don’t know if the offer is real. What would you do next?",
       "choices": [
         {
           "id": "own-route",
           "text": "Use the game or official help I already know.",
-          "feedback": "You can check for the offer without engaging the message.",
+          "feedback": "You can check there without replying to the message.",
           "nextNodeId": "checked",
           "rationale": "A known provider route supplies more relevant evidence.",
           "kind": "preferred"
         },
         {
           "id": "close",
-          "text": "Leave it alone and optionally ask an adult for help.",
-          "feedback": "That keeps your sign-in code private. You do not have to answer the offer. An adult you trust can help you check it.",
-          "nextNodeId": "open-question",
+          "text": "Leave it alone. I can ask an adult I trust for help.",
+          "feedback": "Good choice. Your code stays private, and you don’t have to answer. You can choose which adult, and a teacher is fine too.",
+          "nextNodeId": "checked",
           "rationale": "Disengaging is a valid response even when the claim is unresolved.",
           "kind": "alternative"
         },
@@ -164,7 +172,7 @@
           "text": "Reply and ask whether the offer is real.",
           "kind": "repair",
           "nextNodeId": "open-question",
-          "feedback": "A reply goes to the same sender, so it cannot show who they are. Check in the game or store you already know instead.",
+          "feedback": "Don’t reply. If it’s a trick, the person who sent it can just say yes. Leave it alone, or check in the game you already know.",
           "rationale": "Added so the node has three or more plausible options."
         }
       ],
@@ -174,18 +182,18 @@
     },
     {
       "id": "checked",
-      "prompt": "Independent check chosen",
+      "prompt": "You kept your code private",
       "choices": [],
       "outcome": "completed",
-      "feedback": "You chose the official route and kept the sign-in code private. Practise the same move if the next offer uses a different reward. Your plan: If an offer asks for my sign-in code, then I keep it private and check in the game or store I already use. Tell one person your plan this week, and try it again on a new example next time.",
+      "feedback": "You didn’t need the message to find out if the offer was real. Checking in the game and leaving it alone are both good choices. Your plan: If a message asks for my sign-in code, I keep it private. I check in the game I already use, or I leave the message alone. If I have already sent a code, I tell an adult I trust now. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
       "assetIds": []
     },
     {
       "id": "open-question",
-      "prompt": "Offer unconfirmed",
+      "prompt": "We don’t know if the offer is real",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "You stopped without passing along the offer or its request. There is too little evidence here to establish whether a promotion exists. Your plan: If an offer asks for my sign-in code, then I keep it private and check in the game or store I already use. Tell one person your plan this week, and try it again on a new example next time.",
+      "feedback": "A reply can’t show you that. Leave the message alone and keep your code private. If you replied or sent anything for real, don’t wait. Tell an adult you trust now. Your plan: If a message asks for my sign-in code, I keep it private. I check in the game I already use, or I leave the message alone. If I have already sent a code, I tell an adult I trust now. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
       "assetIds": []
     }
   ],
@@ -195,5 +203,5 @@
   ],
   "maxDepth": 2,
   "replay": "allowed",
-  "notice": null
+  "notice": "This is a made-up story. Already sent a real code? Stop here and tell an adult you trust now. You’re not in trouble. If the adult with you is the worry, tell a different one, such as a teacher. If money or a bank card could be at risk, the person whose card it is should call the bank first."
 }

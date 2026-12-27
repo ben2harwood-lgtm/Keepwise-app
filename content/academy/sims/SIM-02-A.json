@@ -41,8 +41,8 @@
         "limits": [
           "Adult-led fictional practice.",
           "Aim: after this, you can check a fictional citation and school task rule before deciding how to use a generated answer.",
-          "Adult or facilitator note: if a choice goes wrong, say 'Many people pick that first. What would you look at next?' Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.",
-          "Talk questions: Which record did you trust for the opening date, and why? What did the teacher's rule change about your answer? Say your plan aloud to someone."
+          "Adult or facilitator note: if a choice goes wrong, say ‘It’s fine to change your mind. What would you look at next?’ Keep it light and short, and read aloud if that is easier. Stop if it feels like a real situation or someone is upset.",
+          "Talk questions: Which record would you check for the opening date, and why? What would you ask the teacher before handing in an answer? You can say your plan, point to it or just think it."
         ]
       }
     ],
@@ -259,15 +259,15 @@
       "prompt": "Evidence and permission",
       "choices": [],
       "outcome": "completed",
-      "feedback": "A cited title, a factual date and task permission each need their own check. Your plan: If an AI answer gives me a date or a source, then I look for the original record and check the task rule before I use it. Tell one person your plan this week, and try it again on a new example next time.",
+      "feedback": "A cited title, a factual date and task permission each need their own check. Your plan: If an AI answer gives me a date or a source, then I look for the original record and check the task rule before I use it. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
       "assetIds": []
     },
     {
       "id": "pause",
-      "prompt": "Leave it open",
+      "prompt": "Check before handing it in",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "Set aside the generated answer until you have the relevant record and know the task rule. Your plan: If an AI answer gives me a date or a source, then I look for the original record and check the task rule before I use it. Tell one person your plan this week, and try it again on a new example next time.",
+      "feedback": "Look at the original record, and ask what help is allowed. If the tool is only allowed for revision, write the answer yourself. Your plan: If an AI answer gives me a date or a source, then I look for the original record and check the task rule before I use it. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
       "assetIds": []
     }
   ],

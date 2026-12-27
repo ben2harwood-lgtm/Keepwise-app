@@ -30,9 +30,9 @@
         "region": "GB",
         "limits": [
           "UK English offline exercise. No service or account required.",
-          "Aim: after this, you can select checks for both the visible image and the file information in a synthetic sample.",
-          "Adult or facilitator note: sit beside them and read aloud if they prefer. If a choice goes wrong, say 'Good one to try. What would you look at next?' Keep it light, praise the pause, and stop if they are upset or if it matches something real.",
-          "Talk questions: What clues were in the picture and what clues were in the file panel? Who could look at a photo with you before it is posted? Say your plan aloud to someone."
+          "Aim: after this, you can look for clues in a photo and in the details saved with it, and keep the photo private if you’re not sure.",
+          "Adult or facilitator note: sit beside them and read aloud if they like. If a choice goes wrong, say ‘Thanks for thinking it through. What might happen next?’ Keep it light. Stop if they are upset or if it matches something real. They don’t have to say why.",
+          "Talk questions: What two things could give away the place? What could a trusted adult help the person in the story to check? You can say your plan, point to it or just think it."
         ]
       }
     ],
@@ -91,39 +91,47 @@
   "nodes": [
     {
       "id": "sample",
-      "prompt": "Recall first: besides what a picture shows, where else might a file carry details? Synthetic photo described in words. A toy boat sits near a sign saying 'Fictional Workshop'. A file information panel says 'Camera location field present'. The task is to show the boat. What would you do?",
+      "prompt": "Recall first: besides what a picture shows, where else might a file carry details? Imagine a photo of a toy boat beside a workshop sign. The sign gives the name of the place. The photo’s details say the camera saved the location too. You only want to show the boat. What would you do?",
       "choices": [
         {
           "id": "metadata",
-          "text": "Remove the camera-location field only.",
-          "feedback": "That addresses the field if removal succeeds. The sign is still in the image.",
+          "text": "Remove just the saved location.",
+          "feedback": "That’s one clue. But people can still see the sign in the photo.",
           "nextNodeId": "second-look",
           "rationale": "A single change can leave a different clue visible.",
           "kind": "repair"
         },
         {
           "id": "redact",
-          "text": "Crop the sign from the copy.",
-          "feedback": "Cropping can remove the sign. Reopen the intended copy and check file information separately.",
+          "text": "Cut the sign out of a copy of the photo.",
+          "feedback": "That takes the sign out of the copy. But the location could still be saved in the file.",
           "nextNodeId": "second-look",
           "rationale": "Image editing and metadata inspection answer different questions.",
           "kind": "alternative"
         },
         {
           "id": "both",
-          "text": "Inspect the visible image and the file panel before preparing a copy.",
-          "feedback": "That checks both routes by which someone might learn about the place.",
+          "text": "Look at the picture and its saved details before I share anything.",
+          "feedback": "You looked for clues in both places and found two. Looking doesn’t make a photo fine to send. It helps you decide.",
           "nextNodeId": "second-look",
           "rationale": "Inspecting both kinds of clue is more informative.",
           "kind": "preferred"
         },
         {
           "id": "anonymised",
-          "text": "Treat the sample as anonymous once any one clue is gone.",
-          "feedback": "One absent clue tells you about that clue only. Check whether the other remains.",
+          "text": "Decide that nobody can tell where it was, once one clue is gone.",
+          "feedback": "One clue is gone, but the other could still give the place away.",
           "nextNodeId": "second-look",
           "rationale": "A single edit cannot establish anonymity.",
           "kind": "repair"
+        },
+        {
+          "id": "keep-private",
+          "text": "Don’t send the photo. Tell people about the boat instead.",
+          "feedback": "Good choice. You never have to share a photo. If you have already sent one and it worries you, tell an adult you trust now.",
+          "nextNodeId": "complete",
+          "rationale": "Not sharing is a complete answer.",
+          "kind": "alternative"
         }
       ],
       "outcome": null,
@@ -132,28 +140,28 @@
     },
     {
       "id": "second-look",
-      "prompt": "Your example copy shows only the boat. The file-information viewer cannot display location fields. What can you say?",
+      "prompt": "Now you have a copy that shows only the boat. The app can’t tell you if a location is saved in the file. What would you do?",
       "choices": [
         {
           "id": "check",
-          "text": "Hold the copy and plan to inspect it with a viewer that shows the relevant fields.",
-          "feedback": "That is a relevant follow-up. Do not assume a result in advance.",
+          "text": "Don’t send it yet. I can’t tell if the location is still saved.",
+          "feedback": "Exactly. The app can’t tell you. Keep the photo private. An adult you trust can help you check. If you still can’t tell, don’t send it.",
           "nextNodeId": "complete",
           "rationale": "You have chosen a way to resolve the specific gap.",
           "kind": "preferred"
         },
         {
           "id": "limited",
-          "text": "The sign is absent in this copy. The metadata check is still open.",
-          "feedback": "That records the visible result and preserves the uncertainty.",
+          "text": "Send it, because the sign has gone.",
+          "feedback": "That’s a tempting one, because the photo looks fine now. But the file could still give away the place. If you can’t tell, don’t send it.",
           "nextNodeId": "open",
-          "rationale": "An unavailable check cannot establish a field is absent.",
-          "kind": "uncertain"
+          "rationale": "Removing one clue does not settle the other, so the copy stays private.",
+          "kind": "repair"
         },
         {
           "id": "alternative",
-          "text": "Choose a plain-text description of the boat or keep the image private.",
-          "feedback": "This meets the example purpose without using the photo file, or avoids sharing altogether.",
+          "text": "Tell people about the boat in words, or keep the photo private.",
+          "feedback": "Good choice. You can talk about the boat without sending the photo.",
           "nextNodeId": "complete",
           "rationale": "A different output can meet the purpose with less disclosure.",
           "kind": "alternative"
@@ -165,18 +173,18 @@
     },
     {
       "id": "open",
-      "prompt": "One check remains open",
+      "prompt": "We still can’t tell about the location",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "You checked the visible clue. The viewer did not show whether the location field was absent. Your plan: If I share a picture, then I look at the picture and the file details before I send it. Tell one person your plan this week, and try it again on a new example next time.",
+      "feedback": "The sign is gone from the copy, but the file could still give away the place. So this photo stays private. You can tell people about the boat instead. Your plan: Before I share a photo, I look for clues in the picture and in its saved details. If I can’t tell whether they give away a place, I don’t send it. If I have already sent one and I’m worried, I tell an adult I trust now. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
       "assetIds": []
     },
     {
       "id": "complete",
-      "prompt": "A bounded option chosen",
+      "prompt": "You kept the photo private",
       "choices": [],
       "outcome": "completed",
-      "feedback": "You separated what the picture shows from what the file can carry and chose a way to proceed within that limit. Your plan: If I share a picture, then I look at the picture and the file details before I send it. Tell one person your plan this week, and try it again on a new example next time.",
+      "feedback": "A sign or a saved location could give away the place. Checking helps, but it can’t prove a photo gives nothing away. Not sharing is always fine. Your plan: Before I share a photo, I look for clues in the picture and in its saved details. If I can’t tell whether they give away a place, I don’t send it. If I have already sent one and I’m worried, I tell an adult I trust now. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
       "assetIds": []
     }
   ],
@@ -186,5 +194,5 @@
   ],
   "maxDepth": 2,
   "replay": "allowed",
-  "notice": null
+  "notice": "This is a made-up photo, described in words. Already sent a real photo that worries you? Stop here and tell an adult you trust now. You can tell them what happened. You don’t have to show them."
 }
