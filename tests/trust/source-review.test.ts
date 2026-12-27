@@ -1,0 +1,56 @@
+import fs from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import { getGuides } from "../../lib/guides";
+import { REVIEWS_DIR, confirmedCheck, guideFingerprint, parseReview } from "../../lib/trust/source-review";
+
+/** A guide's check date needs a matching review of this exact version (Astra B61, J01-2). */
+
+const raw = `---\ntitle: "Example"\nupdatedAt: "2026-12-20"\nsourcesCheckedOn: "2026-12-21"\n---\n\n1. Open Settings.\n`;
+const review = (changes: Record<string, string | null> = {}, rows = "| 1 | Open Settings | Help 1 | Match. |") => {
+  const fields = { Date: "21 December 2026", Reviewer: "AI model", Result: "PASS after corrections", "Guide text": `sha256 ${guideFingerprint(raw)}`, ...changes };
+  const head = Object.entries(fields).filter(([, v]) => v !== null).map(([k, v]) => `- ${k}: ${v}`).join("\n");
+  return `# Source review: example\n\n${head}\n\n| Step | Says | Source | Result |\n|---|---|---|---|\n${rows}\n`;
+};
+const links = [{ consultedOn: "2026-12-21" }, {}];
+const check = (md: string | null, claimed: unknown = "2026-12-21", text = raw, l = links) => confirmedCheck("example", claimed, text, l, () => md);
+
+describe("confirmed source checks", () => {
+  it("accepts a passing review of this version, on the same day, with every dated source read that day", () => {
+    expect(check(review())).toBe("2026-12-21");
+  });
+
+  it("ignores edits to the date lines only", () => {
+    expect(check(review(), "2026-12-21", raw.replace('updatedAt: "2026-12-20"', 'updatedAt: "2026-12-26"'))).toBe("2026-12-21");
+  });
+
+  it.each([
+    ["no review file", null, undefined],
+    ["a different day", review({ Date: "20 December 2026" }), undefined],
+    ["an impossible frontmatter date", review(), "2026-02-30"],
+    ["a failed review", review({ Result: "FAIL" }), undefined],
+    ["no reviewer", review({ Reviewer: null }), undefined],
+    ["no version recorded", review({ "Guide text": null }), undefined],
+    ["an open step", review({}, "| 1 | Open Settings | Help 1 | Open: page didn't load. |"), undefined],
+    ["an unverified step", review({}, "| 1 | Open Settings | Help 1 | Unverified, kept. |"), undefined],
+  ])("refuses %s", (_, md, claimed) => {
+    expect(check(md, claimed ?? "2026-12-21")).toBeUndefined();
+  });
+
+  it("refuses an older version of the guide and a source read on another day", () => {
+    expect(check(review(), "2026-12-21", raw.replace("Open Settings", "Open Settings, then Family"))).toBeUndefined();
+    expect(check(review(), "2026-12-21", raw, [{ consultedOn: "2026-12-21" }, { consultedOn: "2026-12-12" }])).toBeUndefined();
+    expect(check(review(), "2026-12-21", raw, [{}])).toBeUndefined();
+  });
+
+  it("reads the real records and confirms no guide yet, because none records the version it covers", () => {
+    const files = fs.readdirSync(REVIEWS_DIR).filter((f) => f.endsWith(".md") && f !== "README.md");
+    expect(files.length).toBeGreaterThan(30);
+    for (const f of files) {
+      const parsed = parseReview(fs.readFileSync(path.join(REVIEWS_DIR, f), "utf8"));
+      expect(parsed.date, f).toMatch(/^2026-12-\d{2}$/);
+      expect(parsed.reviewer, f).toMatch(/AI model/);
+    }
+    expect(getGuides().filter((g) => g.sourcesCheckedOn)).toEqual([]);
+  });
+});

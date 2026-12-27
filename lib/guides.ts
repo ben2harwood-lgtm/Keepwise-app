@@ -5,11 +5,12 @@ import { readRecord, text, validDay } from "../contracts/primitives";
 import { byType, type ContentDoc } from "./content";
 import { parseFrontmatter } from "./frontmatter";
 import { getArea, type TopicArea } from "./topics/areas";
+import { confirmedCheck } from "./trust/source-review";
 
 /**
  * Public funnel guides (Team 8, lane in docs/LANES.md). One MDX file per guide in content/guides/, served free at
  * /guides/[slug]. Unlike member library guides, the whole body is public. Each guide lists the official pages it
- * was checked against, with links, and the date it was last checked.
+ * relies on, with links, the date it was last edited and, where a review confirms it, the date of its full source check.
  */
 export interface GuideSource {
   title: string;
@@ -26,8 +27,9 @@ export interface Guide extends ContentDoc {
   areaSlug: string;
   sourceLinks: GuideSource[];
   /**
-   * The day a full review checked every step the guide relies on against its sources. Not the edit date
-   * (`updatedAt`) and not one link's consultation date. Absent until such a review is recorded.
+   * The day a full review checked the guide's product instructions against their sources. Not the edit date
+   * (`updatedAt`) and not one link's consultation date. Set only when the review record confirms it for this exact
+   * version of the guide (lib/trust/source-review.ts); a frontmatter date alone is not enough (Astra B61, J01-2).
    */
   sourcesCheckedOn?: string;
   /** A recorded walkthrough of this guide. Only date and device are public. */
@@ -38,22 +40,24 @@ const GUIDES_DIR = path.join(process.cwd(), "content", "guides");
 
 function extras(slug: string): Pick<Guide, "kind" | "areaSlug" | "sourceLinks" | "deviceTest" | "sourcesCheckedOn"> {
   const file = path.join(GUIDES_DIR, `${slug}.mdx`);
-  const data = fs.existsSync(file) ? parseFrontmatter(fs.readFileSync(file, "utf8")).data : {};
+  const raw = fs.existsSync(file) ? fs.readFileSync(file, "utf8") : "";
+  const data = raw ? parseFrontmatter(raw).data : {};
   const links = Array.isArray(data.sourceLinks) ? data.sourceLinks : [];
+  const sourceLinks = links
+    .filter((link: GuideSource) => typeof link?.title === "string" && link.title.trim()
+      && typeof link.url === "string" && link.url.startsWith("https://") && URL.canParse(link.url))
+    .map(({ title, url, consultedOn, makerHelp }: GuideSource) => ({
+      title, url, makerHelp: makerHelp === true,
+      consultedOn: validDay(consultedOn) ? consultedOn : undefined,
+    }));
   return {
     kind: typeof data.kind === "string" ? data.kind : "Guide",
     areaSlug: typeof data.area === "string" ? data.area : "",
-    sourcesCheckedOn: validDay(data.sourcesCheckedOn) ? data.sourcesCheckedOn : undefined,
+    sourcesCheckedOn: confirmedCheck(slug, data.sourcesCheckedOn, raw, sourceLinks),
     deviceTest: readRecord<NonNullable<Guide["deviceTest"]>>(data.deviceTest, {
       date: validDay, device: text(100), record: text(500),
     }) ?? undefined,
-    sourceLinks: links
-      .filter((link: GuideSource) => typeof link?.title === "string" && link.title.trim()
-        && typeof link.url === "string" && link.url.startsWith("https://") && URL.canParse(link.url))
-      .map(({ title, url, consultedOn, makerHelp }: GuideSource) => ({
-        title, url, makerHelp: makerHelp === true,
-        consultedOn: validDay(consultedOn) ? consultedOn : undefined,
-      })),
+    sourceLinks,
   };
 }
 

@@ -19,6 +19,7 @@ import { Testimonials } from "../../components/trust/Testimonials";
 import people from "../../content/trust/people.json";
 import { claims } from "../../lib/trust/claims-slim.generated.json";
 import { addPendingClaims } from "../setup/pending-claims";
+import * as guides from "../../lib/guides";
 import { getGuides } from "../../lib/guides";
 import { freshnessSummary } from "../../lib/trust/freshness";
 import * as release from "../../lib/release";
@@ -171,14 +172,25 @@ it("links the reachable page, research, company and recorded checks only after c
   expect(footer).toContain('href="/about"');
   expect(footer).toContain('href="/trust/corrections"');
   expect(footer).toContain("Report a mistake / see corrections");
-  const latest = freshnessSummary(today).guides.map(g => g.checkedOn).filter(d => d && d <= today).sort().at(-1);
-  expect(footer).toContain(`Sources checked <time dateTime="${latest}"`);
+  // Only a confirmed full source check gives the footer a date (Astra B61, J01-2).
+  expect(freshnessSummary(today).guides.every(g => !g.checkedOn)).toBe(true);
+  expect(footer).not.toContain("Sources checked");
+  vi.spyOn(guides, "getGuides").mockReturnValue([{ ...guide, sourcesCheckedOn: "2026-12-01" }, { ...guide, slug: "later", sourcesCheckedOn: "2999-01-01" }]);
+  expect(render(<SiteFooter />)).toContain('Sources checked <time dateTime="2026-12-01"');
+  vi.mocked(guides.getGuides).mockRestore();
   expect(footer).toContain("KeepWise is a trading name of FRM SYSTEMS LTD, registered in England and Wales, no. 17364736");
   expect(footer).toContain(`mailto:${company.contactEmail}`);
   expect(about).toContain(company.registeredOffice);
   const page = render(<GuidePage guide={guide} />);
-  expect(page).toContain(`Last checked <time dateTime="${guide.updatedAt}"`);
-  expect(render(<GuidePage guide={{ ...guide, updatedAt: "2999-12-01" }} />)).not.toContain("Last checked <time");
+  // The edit date is "Updated", never a check. A check date shows only when a review confirms this version.
+  expect(page).toContain(`Updated <time dateTime="${guide.updatedAt}"`);
+  expect(page).not.toMatch(/Last checked|AI checked/);
+  expect(page).toContain("No full source check confirmed for this version.");
+  expect(render(<GuidePage guide={{ ...guide, updatedAt: "2999-12-01" }} />)).not.toContain("Updated <time");
+  const checked = render(<GuidePage guide={{ ...guide, sourcesCheckedOn: "2026-12-01" }} />);
+  expect(checked).toContain('AI checked the product instructions against official sources on <time dateTime="2026-12-01">1 December 2026</time>.');
+  expect(checked).not.toContain("No full source check confirmed");
+  expect(render(<GuidePage guide={{ ...guide, sourcesCheckedOn: "2999-12-01" }} />)).not.toContain("AI checked");
   for (const html of [about, render(<Trust />), page]) {
     expect(html).toContain("Research we draw on");
     expect(html).toContain("We cite these sources. None of them endorse KeepWise.");

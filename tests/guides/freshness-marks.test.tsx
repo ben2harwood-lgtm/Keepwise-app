@@ -83,7 +83,8 @@ describe("public source checks", () => {
       expect(html).toContain(source.url);
     }
     rechecking(guideHtml({ sourceLinks: [] }));
-    rechecking(guideHtml({ updatedAt: "2026-09-16" }));
+    // An edit date neither earns nor withdraws a check: only the consultation dates count.
+    expect(guideHtml({ updatedAt: "2026-09-16" })).toContain(`We consulted <a href="${source.url}"`);
     rechecking(appHtmlForMissingGuide());
   });
 

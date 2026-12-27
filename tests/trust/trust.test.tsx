@@ -10,7 +10,7 @@ import { getGuides } from "../../lib/guides";
 import { TRUST_PAGES } from "../../components/trust/TrustShell";
 import TrustPage from "../../app/trust/page";
 import CorrectionsPage from "../../app/trust/corrections/page";
-import FreshnessPage from "../../app/trust/freshness/page";
+import FreshnessPage, { metadata as freshnessMetadata } from "../../app/trust/freshness/page";
 import PeoplePage from "../../app/trust/people/page";
 import ReportPage from "../../app/trust/report/page";
 import EvidenceLibrary from "../../app/trust/evidence/page";
@@ -20,13 +20,14 @@ import config from "../../scripts/gate/config.json";
 
 /** Trust centre (Team 10): freshness maths, the correction log's shape, and that every page renders with live links. */
 
-const guide = { slug: "x", title: "X", kind: "Setup guide", updatedAt: "2026-12-07" };
+// Freshness runs from a confirmed full source check only, never the edit date (Astra B61, J01-2, J01-14).
+const guide = { slug: "x", title: "X", kind: "Setup guide", sourcesCheckedOn: "2026-12-07" };
 
 describe("freshness", () => {
   it("uses each kind's window, with a default", () => {
     expect(windowFor("Setup guide")).toBe(90);
     expect(windowFor("AI guide")).toBe(60);
-    expect(windowFor("Family guide")).toBe(180);
+    expect(windowFor("Family guide")).toBe(90);
     expect(windowFor("Something new")).toBe(DEFAULT_FRESHNESS_DAYS);
   });
 
@@ -37,8 +38,11 @@ describe("freshness", () => {
   });
 
   it("marks a guide with no real check date as unknown, never in window", () => {
-    expect(guideFreshness({ ...guide, updatedAt: "" }, "2026-12-07").state).toBe("unknown");
-    expect(guideFreshness({ ...guide, updatedAt: "7 Dec" }, "2026-12-07").state).toBe("unknown");
+    for (const sourcesCheckedOn of [undefined, "", "7 Dec", "2026-02-30", "2026-12-08"]) {
+      expect(guideFreshness({ ...guide, sourcesCheckedOn }, "2026-12-07").state, String(sourcesCheckedOn)).toBe("unknown");
+    }
+    // An edit date alone never earns a check.
+    expect(guideFreshness({ ...guide, sourcesCheckedOn: undefined, updatedAt: "2026-12-07" } as never, "2026-12-07").state).toBe("unknown");
   });
 
   it("lists overdue guides first and counts only in-window ones", () => {
@@ -103,6 +107,14 @@ describe("trust centre pages", () => {
           : fs.existsSync(path.join(process.cwd(), "app", clean, "page.tsx")) || fs.existsSync(path.join(process.cwd(), "app", clean, "route.ts"));
       expect(ok, `${href} links to ${link}`).toBe(true);
     }
+  });
+
+  it("keeps the pending check wording off /trust and /trust/freshness, and never leaves a half-empty table (Astra B61)", () => {
+    const trust = renderToStaticMarkup(<TrustPage />);
+    expect(trust).not.toMatch(/every changed page|Every guide shows|automatic checks that|AI model checked|We show confirmed/);
+    const fresh = renderToStaticMarkup(<FreshnessPage />);
+    expect(fresh).not.toMatch(/<table|<caption|confirmed source check|Review date not confirmed/);
+    expect(freshnessMetadata.description).toBeUndefined();
   });
 
   it("never says expert reviewed", () => {

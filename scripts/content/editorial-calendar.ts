@@ -17,6 +17,8 @@ function memberKind({ type, topics }: ContentDoc) {
 
 type Article = Pick<ContentDoc, "slug" | "title" | "updatedAt"> & {
   type: string;
+  /** A confirmed full source check (lib/guides.ts sets it only from a matching review record). */
+  sourcesCheckedOn?: string;
   kind: string;
   sources?: string[];
   sourceLinks?: { url: string; consultedOn?: string }[];
@@ -64,12 +66,17 @@ function withdrawalTrigger(kind: string) {
   return `Unsupported ${subject[kind] ?? "advice"} without a sourced fix`;
 }
 
+const FIRST = "FIRST CHECK NEEDED";
+
+/**
+ * Reviews follow the same confirmed check dates as the public pages (Astra B61, J01-8): an edit never starts or
+ * restarts a window. An article with no confirmed check needs a first check, listed separately and not given a
+ * deadline it hasn't earned.
+ */
 export function schedule(article: Article, today: string) {
-  // Internal planning only: the editorial calendar schedules the next review from the last edit. Public pages never
-  // present that edit date as a source check (lib/trust/freshness.ts uses sourcesCheckedOn).
-  const { dueOn, windowDays, state, checkedOn } = guideFreshness({ ...article, sourcesCheckedOn: article.updatedAt }, today);
-  if (!dueOn || checkedOn !== article.updatedAt || article.updatedAt > today) {
-    return { ...article, windowDays, dueOn: null, status: "UNKNOWN", checks: 0 };
+  const { dueOn, windowDays, state, checkedOn } = guideFreshness(article, today);
+  if (!dueOn || !checkedOn) {
+    return { ...article, windowDays, dueOn: null, status: FIRST, checks: 0 };
   }
   // Count the next 365 days including today. Clear overdue work once today, then restart its window.
   const first = Math.max(0, (Date.parse(dueOn) - Date.parse(today)) / 86_400_000);
@@ -80,9 +87,9 @@ export function schedule(article: Article, today: string) {
 
 function workload(rows: ReturnType<typeof schedule>[]) {
   const overdue = rows.filter(r => r.status === "OVERDUE").length;
-  const unknown = rows.filter(r => !r.dueOn).length;
+  const first = rows.filter(r => r.status === FIRST).length;
   const checks = rows.reduce((sum, r) => sum + r.checks, 0);
-  return `Overdue ${overdue} · Unknown dates ${unknown} · Annual checks ${checks}`;
+  return `Overdue ${overdue} · First checks needed ${first} · Annual checks ${checks}`;
 }
 
 export function editorialReport(today: string) {
@@ -106,8 +113,8 @@ export function editorialReport(today: string) {
     const rows = articles.map(a => schedule(a, today))
       .sort((a, b) => (a.dueOn ?? "~").localeCompare(b.dueOn ?? "~") || a.slug.localeCompare(b.slug));
     lines.push(`## ${name} (${rows.length})`, "", workload(rows), "",
-      "| Article | Kind | updatedAt | Window (days) | Next due | Status | Annual checks | Exposure | Evidence | Review owner | Withdrawal trigger |",
-      "| --- | --- | --- | ---: | --- | --- | ---: | --- | --- | --- | --- |");
+      "| Article | Kind | updatedAt | Window (days) | Next due | Status | Annual checks | Exposure | Evidence | Review owner | Withdrawal trigger | Confirmed check |",
+      "| --- | --- | --- | ---: | --- | --- | ---: | --- | --- | --- | --- | --- |");
     for (const r of rows) {
       total += r.checks;
       const routes = exposure(r);
@@ -117,6 +124,7 @@ export function editorialReport(today: string) {
       const cells = [
         `${r.type}/${r.slug}`, r.kind, r.updatedAt || "—", r.windowDays, r.dueOn ?? "—", r.status,
         r.dueOn ? r.checks : "—", audience, sources, "Team 8 Content", withdrawalTrigger(r.kind),
+        r.sourcesCheckedOn ?? "—",
       ];
       lines.push(`| ${cells.join(" | ")} |`);
     }
@@ -125,7 +133,7 @@ export function editorialReport(today: string) {
   const run = getLastWatchRun();
   lines.unshift(`# Editorial calendar for ${today}`, "",
     `Exposed articles ${exposed.length} · ${workload(exposed)}`, "",
-    "Release lists only. Source consultations and edit dates do not establish a full article review.",
+    "Release lists only. Source consultations and edit dates do not establish a full article review. Windows run from confirmed checks only.",
     `Latest watcher run: ${run?.on ?? "none recorded"}. Named editor and cover pending.`, "");
   lines.push(`Annual checks for dated items (next 365 days, including today): ${total}`);
   return lines.join("\n");

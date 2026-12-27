@@ -18,3 +18,26 @@ Rules:
 ## Removing a caution (added 21 December 2026, after review round 7)
 
 A page that didn't load, or loaded only in part, is not evidence that a limit or exception is gone. Before removing an exception, limit or safety step, try a second first-party route: another locale, the help-centre search, or a companion help article. If it still can't be read, record "unverified, kept" and keep the step when it makes the advice more cautious. Removing a caution is a substantive change and needs a cited reason.
+
+## What makes a check date show (added 26 December 2026, Astra B61 J01-2)
+
+A `sourcesCheckedOn` date in a guide's frontmatter shows only when this folder's
+record for that guide confirms it (lib/trust/source-review.ts). All of these
+must hold, or the guide shows no check date:
+
+- `- Date:` is the same day as `sourcesCheckedOn`.
+- `- Result:` starts with `PASS`, and no step's result starts with "Open" or
+  "Unverified".
+- `- Reviewer:` names who did the checking.
+- `- Guide text: sha256 <hash>` matches the guide as it is now. The hash covers
+  the whole guide file except its `updatedAt` and `sourcesCheckedOn` lines, so
+  any edit to the steps, summary or source links needs a new review. Print it
+  with `npx tsx scripts/content/guide-fingerprint.ts <slug>`.
+- Every source link in the guide that carries `consultedOn` carries this date.
+
+The review covers product instructions. Family advice is marked "advice" and
+recorded separately; it isn't checked against a maker's page.
+
+None of the records below has a `Guide text` line yet: each was written for an
+earlier version of its guide, so no guide shows a check date until it is
+reviewed again.

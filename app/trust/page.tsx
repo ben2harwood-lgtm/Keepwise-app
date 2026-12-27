@@ -5,7 +5,6 @@ import type { Metadata } from "next";
 import { Research } from "../../components/trust/Research";
 import { TrustShell } from "../../components/trust/TrustShell";
 import { claimSignedOff, trustPageClaim } from "../../lib/trust/claims";
-import { FRESHNESS_DAYS } from "../../lib/trust/freshness";
 import { salesShown, servedPath } from "../../lib/release";
 import { brand } from "../../lib/brand";
 import { legal } from "../../lib/legal";
@@ -15,17 +14,23 @@ const LEDE = "Seven straight answers about where KeepWise's advice comes from, h
 const INDEPENDENCE = "No app, phone or games company pays us to appear or to be recommended, and our guides carry no affiliate links.";
 const REVIEW = "No outside specialist has reviewed our advice yet.";
 // Round 6 (Astra B4): the old "every guide shows the date it was last checked" promise was false. These replace it
-// and stay hidden until Ben signs each one.
+// and stay hidden until Ben signs each one. Round 7 (Astra B61) narrowed them to what the review records hold: a full
+// check covers product instructions, an AI model does it, and only some pages get browser checks.
 const LINK_DATE = "A date beside a link tells you when that source was consulted.";
-const FULL_CHECK = "A full check means every step was compared with its sources.";
-const SEE_GAPS = "See full checks and gaps for every guide.";
-const AIM = "We aim to check each step against the original instructions.";
+const FULL_CHECK = "A full source check covers the instructions about how products work.";
+const ADVICE = "We record family advice separately.";
+const AIM = "We aim to compare each product instruction with the maker's official guidance.";
 const SCREEN = "If a screen differs, follow the maker's current help.";
-const FLAG = "flag unsupported claims about what a setting can do;";
-const SHOWN = "Where a guide has a recorded full source check, it shows the date.";
-const EDIT = "An edit alone doesn't count as a check.";
-const AI_CHECK = "The full checks recorded so far were made by an AI model reading the official pages, not by a human editor.";
-const WINDOWS = "Each kind of guide must be rechecked within a set time: setup and scam guides within 90 days, AI guides within 60 days, and family guides within 90 days.";
+const AUTO = "Our automatic checks look for certain unsupported promises and unregistered figures.";
+const BROWSER = "We also run accessibility and layout checks on selected pages before release.";
+const AI_CHECK = "An AI model checked the product instructions against official pages.";
+const NOT_HUMAN = "A human editor did not carry out those checks.";
+const BEN = "Ben approves the wording separately.";
+const SHOWN = "We show confirmed check dates and any gaps in our guide list.";
+const EDIT = "Editing a guide doesn't renew its source check.";
+const WINDOWS = "We aim to review AI guides every 60 days and setup, scam and family guides every 90 days.";
+const OVERDUE = "We show when a review is overdue.";
+const SEE_GAPS = "See guide check dates and gaps.";
 
 export const metadata: Metadata = {
   ...searchMetadata("/trust"),
@@ -69,7 +74,7 @@ export default function TrustPage() {
                 From the official pages of the company or public body involved: Apple, Google, the app makers, the
                 National Cyber Security Centre, Report Fraud, Ofcom and others.
                 {trustPageClaim("CLM-7486", LINK_DATE) && ` ${LINK_DATE}`}
-                {trustPageClaim("CLM-7487", FULL_CHECK) && ` ${FULL_CHECK}`}
+                {trustPageClaim("CLM-7487", FULL_CHECK) && trustPageClaim("CLM-433-001", ADVICE) && ` ${FULL_CHECK} ${ADVICE}`}
               </p>
               <p>
                 For our main advice, such as calling back on a number you already have, <Link href="/trust/evidence">why
@@ -84,12 +89,11 @@ export default function TrustPage() {
             <h2 id="q-how" className={styles.h2}>3. How is it checked?</h2>
             <div className={styles.prose}>
               {trustPageClaim("CLM-7489", AIM) && trustPageClaim("CLM-7490", SCREEN) && <p>{AIM} {SCREEN}</p>}
-              <p>Every change to the site runs automatic checks that:</p>
-              <ul>
-                {trustPageClaim("CLM-7491", FLAG) && <li>{FLAG}</li>}
-                <li>refuse any figure or comparison that isn&rsquo;t in our claims register with its source, scope and an end date;</li>
-                <li>test every changed page for accessibility at phone and desktop size, in light and dark mode, and zoomed to twice the size.</li>
-              </ul>
+              {/* Who did the checking sits with how it is checked (Astra B61, J01-6). Signed as one statement. */}
+              {trustPageClaim("CLM-7494", AI_CHECK) && trustPageClaim("CLM-433-002", NOT_HUMAN) && trustPageClaim("CLM-433-003", BEN) &&
+                <p>{AI_CHECK} {NOT_HUMAN} {BEN}</p>}
+              {/* The old list promised a check of every claim and every changed page. Both overstated it (Astra B61, J01-7). */}
+              {trustPageClaim("CLM-366-821", AUTO) && trustPageClaim("CLM-7491", BROWSER) && <p>{AUTO} {BROWSER}</p>}
               <p>
                 Anything touching payments, personal data, privacy or legal wording is also checked by a second AI model
                 from a different company before it goes live.
@@ -101,12 +105,9 @@ export default function TrustPage() {
           <section className={`kw-glass ${styles.panel}`} aria-labelledby="q-current">
             <h2 id="q-current" className={styles.h2}>4. How do you know it&rsquo;s still right?</h2>
             <div className={styles.prose}>
-              <p>
-                {trustPageClaim("CLM-7492", SHOWN) && `${SHOWN} `}
-                {trustPageClaim("CLM-7493", EDIT) && `${EDIT} `}
-                {trustPageClaim("CLM-7494", AI_CHECK) && `${AI_CHECK} `}
-                {trustPageClaim("CLM-7495", WINDOWS) && WINDOWS}
-              </p>
+              {trustPageClaim("CLM-7492", SHOWN) && <p>{SHOWN}</p>}
+              {trustPageClaim("CLM-7493", EDIT) && trustPageClaim("CLM-7495", WINDOWS) && trustPageClaim("CLM-433-004", OVERDUE) &&
+                <p>{EDIT} {WINDOWS} {OVERDUE}</p>}
               {trustPageClaim("CLM-7488", SEE_GAPS) && <p><Link href="/trust/freshness">{SEE_GAPS}</Link></p>}
             </div>
           </section>

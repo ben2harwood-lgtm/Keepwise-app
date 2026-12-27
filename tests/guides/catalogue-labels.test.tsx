@@ -74,18 +74,20 @@ describe("catalogue evidence labels", () => {
     }
   });
 
-  it("keeps undated and future sources out of Checked against", async () => {
+  // With no confirmed full source check, dated links sit under "Sources consulted", not "Checked against" (Astra B61, J01-2).
+  it("keeps undated and future sources out of Sources consulted", async () => {
     const help = { title: "Help page", url: "https://example.org/help", makerHelp: true };
     const later = { title: "Other page", url: "https://example.org/later", consultedOn: "2999-01-01" };
     const dated = { title: "Terms", url: "https://example.org/terms", consultedOn: "2026-11-01" };
     const html = await renderGuide({ ...roblox, sourceLinks: [help, dated, later] });
-    const checked = html.split("Checked against</h2>")[1].split("</ul>")[0];
+    expect(html).not.toContain("Checked against");
+    const checked = html.split("Sources consulted</h2>")[1].split("</ul>")[0];
     expect(checked).toContain(dated.url);
     expect(checked).not.toContain(help.url);
     expect(checked).not.toContain(later.url);
     const undated = await renderGuide({ ...roblox, sourceLinks: [help, later] });
     expect(undated).toContain(later.url);
-    expect(undated).not.toMatch(/Checked against|Source consulted|Device-tested/);
+    expect(undated).not.toMatch(/Checked against|Sources? consulted|Device-tested/);
   });
 
   it("ties each dated source to the recorded audit and makes no current device claim", () => {
@@ -133,7 +135,7 @@ describe("catalogue evidence labels", () => {
 
   it("keeps the indexed Steam FAQ as maker help and dates the article the editor opened", async () => {
     const guide = getGuide("steam-families")!;
-    const [intro, sources] = (await renderGuide(guide)).split("Checked against</h2>");
+    const [intro, sources] = (await renderGuide(guide)).split("Sources consulted</h2>");
     const [checked, further] = sources.split("Further reading</h2>");
     expect(intro).toContain("Pointer to the maker’s help");
     expect(intro).toContain("help.steampowered.com");

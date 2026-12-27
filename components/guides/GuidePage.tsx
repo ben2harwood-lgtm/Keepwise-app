@@ -15,6 +15,9 @@ import { WhyWeAdvise } from "../trust/WhyWeAdvise";
 import { TwoPhoneTest } from "./TwoPhoneTest";
 import styles from "./GuidePage.module.css";
 
+const CHECKED = "AI checked the product instructions against official sources on [date].";
+const UNCONFIRMED = "No full source check confirmed for this version.";
+
 function SourceList({ heading, links, showDates = true }: { heading: string; links: Guide["sourceLinks"]; showDates?: boolean }) {
   if (!links.length) return null;
   return (
@@ -99,15 +102,16 @@ export function GuidePage({ guide, showFreshness }: { guide: Guide; showFreshnes
             listClassName={styles.sourceList}
           />
 
-          {/* An edit is not a source check. Only a recorded full review of every step earns "Sources checked". */}
+          {/* An edit is not a source check. sourcesCheckedOn is set only when a review record confirms this version
+              (lib/trust/source-review.ts), and the line says an AI model did the checking (Astra B61, J01-2, J01-6). */}
           {recordedDay(guide.updatedAt) && guideTemplateClaim("Updated [date]", guide.slug) && (
             <p className={styles.note}>Updated <time dateTime={guide.updatedAt}>{checkedLabel(guide.updatedAt)}</time></p>
           )}
-          {recordedDay(guide.sourcesCheckedOn) && guideTemplateClaim("Sources checked on [date]", guide.slug) && (
-            <p className={styles.note}>Sources checked on <time dateTime={guide.sourcesCheckedOn}>{checkedLabel(guide.sourcesCheckedOn!)}</time></p>
+          {recordedDay(guide.sourcesCheckedOn) && guideTemplateClaim(CHECKED, guide.slug) && (
+            <p className={styles.note}>AI checked the product instructions against official sources on <time dateTime={guide.sourcesCheckedOn}>{checkedLabel(guide.sourcesCheckedOn!)}</time>.</p>
           )}
-          {!recordedDay(guide.sourcesCheckedOn) && guideTemplateClaim("Full source check not recorded.", guide.slug) && (
-            <p className={styles.note}>Full source check not recorded.</p>
+          {!recordedDay(guide.sourcesCheckedOn) && guideTemplateClaim(UNCONFIRMED, guide.slug) && (
+            <p className={styles.note}>{UNCONFIRMED}</p>
           )}
           <Research surface="/guides/[slug]" />
           <p className={styles.back}>

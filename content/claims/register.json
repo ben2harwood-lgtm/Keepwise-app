@@ -45681,15 +45681,17 @@
     },
     {
       "id": "CLM-366-626",
-      "wording": "Sources checked on [date]",
+      "wording": "AI checked the product instructions against official sources on [date].",
       "sources": [
-        "components/guides/GuidePage.tsx"
+        "components/guides/GuidePage.tsx",
+        "components/guides/MemberGuideChanges.tsx"
       ],
       "surfaces": [
-        "/guides/[slug]"
+        "/guides/[slug]",
+        "/library/whats-changed"
       ],
       "kind": "sources",
-      "evidence": "Guide frontmatter sourcesCheckedOn, set only after a recorded review of every step the guide relies on against its sources.",
+      "evidence": "Guide frontmatter sourcesCheckedOn, set only after a recorded review of every step the guide relies on against its sources. Reworded 27 Dec 2026 after Astra B61 J01-2, J01-6 (shown only when the review record confirms this version: lib/trust/source-review.ts). Source checked: https://github.com/ben2harwood-lgtm/Keepwise-app/blob/7b6bd978/docs/content/source-reviews/README.md. Ben has not read this wording.",
       "scope": "Shown only when a full source review is recorded for this guide.",
       "owner": "KW-TRUST-A",
       "status": "pending-ben",
@@ -45697,15 +45699,17 @@
     },
     {
       "id": "CLM-366-627",
-      "wording": "Full source check not recorded.",
+      "wording": "No full source check confirmed for this version.",
       "sources": [
-        "components/guides/GuidePage.tsx"
+        "components/guides/GuidePage.tsx",
+        "app/trust/freshness/page.tsx"
       ],
       "surfaces": [
-        "/guides/[slug]"
+        "/guides/[slug]",
+        "/trust/freshness"
       ],
       "kind": "sources",
-      "evidence": "Shown when the guide has no sourcesCheckedOn.",
+      "evidence": "Shown when the guide has no sourcesCheckedOn. Reworded 27 Dec 2026 after Astra B61 J01-5, J01-11 (also the empty date cell on /trust/freshness). Source checked: https://github.com/ben2harwood-lgtm/Keepwise-app/blob/7b6bd978/lib/guides.ts. Ben has not read this wording.",
       "scope": "Honest absence: no full source review is recorded for this guide.",
       "owner": "KW-TRUST-A",
       "status": "pending-ben",
@@ -45729,7 +45733,7 @@
     },
     {
       "id": "CLM-7487",
-      "wording": "A full check means every step was compared with its sources.",
+      "wording": "A full source check covers the instructions about how products work.",
       "sources": [
         "app/trust/page.tsx"
       ],
@@ -45737,7 +45741,7 @@
         "/trust"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 6 review (B4): the trust page describes what a dated link and a full source check mean, and the recheck windows in lib/trust/freshness.ts (FRESHNESS_DAYS). Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review (B4): the trust page describes what a dated link and a full source check mean, and the recheck windows in lib/trust/freshness.ts (FRESHNESS_DAYS). Ben has not checked it yet. Reworded 27 Dec 2026 after Astra B61 J01-4. Source checked: https://github.com/ben2harwood-lgtm/Keepwise-app/blob/7b6bd978/docs/content/source-reviews/README.md. Ben has not read this wording.",
       "scope": "How KeepWise records guide source checks, as of the trust page edition date.",
       "owner": "Team 10 Trust and sources",
       "status": "pending-ben",
@@ -45745,7 +45749,7 @@
     },
     {
       "id": "CLM-7488",
-      "wording": "See full checks and gaps for every guide.",
+      "wording": "See guide check dates and gaps.",
       "sources": [
         "app/trust/page.tsx"
       ],
@@ -45753,7 +45757,7 @@
         "/trust"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 6 review (B4): the trust page describes what a dated link and a full source check mean, and the recheck windows in lib/trust/freshness.ts (FRESHNESS_DAYS). Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review (B4): the trust page describes what a dated link and a full source check mean, and the recheck windows in lib/trust/freshness.ts (FRESHNESS_DAYS). Ben has not checked it yet. Reworded 27 Dec 2026 after Astra B61 J01-6. Source checked: https://github.com/ben2harwood-lgtm/Keepwise-app/blob/7b6bd978/app/trust/page.tsx. Ben has not read this wording.",
       "scope": "How KeepWise records guide source checks, as of the trust page edition date.",
       "owner": "Team 10 Trust and sources",
       "status": "pending-ben",
@@ -45761,7 +45765,7 @@
     },
     {
       "id": "CLM-7489",
-      "wording": "We aim to check each step against the original instructions.",
+      "wording": "We aim to compare each product instruction with the maker's official guidance.",
       "sources": [
         "app/trust/page.tsx"
       ],
@@ -45769,7 +45773,7 @@
         "/trust"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 6 review (B4): the trust page describes what a dated link and a full source check mean, and the recheck windows in lib/trust/freshness.ts (FRESHNESS_DAYS). Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review (B4): the trust page describes what a dated link and a full source check mean, and the recheck windows in lib/trust/freshness.ts (FRESHNESS_DAYS). Ben has not checked it yet. Reworded 27 Dec 2026 after Astra B61 J01-4. Source checked: https://github.com/ben2harwood-lgtm/Keepwise-app/blob/7b6bd978/docs/content/source-reviews/README.md. Ben has not read this wording.",
       "scope": "How KeepWise records guide source checks, as of the trust page edition date.",
       "owner": "Team 10 Trust and sources",
       "status": "pending-ben",
@@ -45793,7 +45797,7 @@
     },
     {
       "id": "CLM-7491",
-      "wording": "flag unsupported claims about what a setting can do;",
+      "wording": "We also run accessibility and layout checks on selected pages before release.",
       "sources": [
         "app/trust/page.tsx"
       ],
@@ -45801,7 +45805,7 @@
         "/trust"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 6 review (B4): the trust page describes what a dated link and a full source check mean, and the recheck windows in lib/trust/freshness.ts (FRESHNESS_DAYS). Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review (B4): the trust page describes what a dated link and a full source check mean, and the recheck windows in lib/trust/freshness.ts (FRESHNESS_DAYS). Ben has not checked it yet. Reworded 27 Dec 2026 after Astra B61 J01-7. Source checked: https://github.com/ben2harwood-lgtm/Keepwise-app/blob/7b6bd978/.github/workflows/browser.yml. Ben has not read this wording.",
       "scope": "How KeepWise records guide source checks, as of the trust page edition date.",
       "owner": "Team 10 Trust and sources",
       "status": "pending-ben",
@@ -45809,7 +45813,7 @@
     },
     {
       "id": "CLM-7492",
-      "wording": "Where a guide has a recorded full source check, it shows the date.",
+      "wording": "We show confirmed check dates and any gaps in our guide list.",
       "sources": [
         "app/trust/page.tsx"
       ],
@@ -45817,7 +45821,7 @@
         "/trust"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 6 review (B4): the trust page describes what a dated link and a full source check mean, and the recheck windows in lib/trust/freshness.ts (FRESHNESS_DAYS). Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review (B4): the trust page describes what a dated link and a full source check mean, and the recheck windows in lib/trust/freshness.ts (FRESHNESS_DAYS). Ben has not checked it yet. Reworded 27 Dec 2026 after Astra B61 J01-6. Source checked: https://github.com/ben2harwood-lgtm/Keepwise-app/blob/7b6bd978/app/trust/freshness/page.tsx. Ben has not read this wording.",
       "scope": "How KeepWise records guide source checks, as of the trust page edition date.",
       "owner": "Team 10 Trust and sources",
       "status": "pending-ben",
@@ -45825,7 +45829,7 @@
     },
     {
       "id": "CLM-7493",
-      "wording": "An edit alone doesn't count as a check.",
+      "wording": "Editing a guide doesn't renew its source check.",
       "sources": [
         "app/trust/page.tsx"
       ],
@@ -45833,7 +45837,7 @@
         "/trust"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 6 review (B4): the trust page describes what a dated link and a full source check mean, and the recheck windows in lib/trust/freshness.ts (FRESHNESS_DAYS). Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review (B4): the trust page describes what a dated link and a full source check mean, and the recheck windows in lib/trust/freshness.ts (FRESHNESS_DAYS). Ben has not checked it yet. Reworded 27 Dec 2026 after Astra B61 J01-8. Source checked: https://github.com/ben2harwood-lgtm/Keepwise-app/blob/7b6bd978/lib/trust/freshness.ts. Ben has not read this wording.",
       "scope": "How KeepWise records guide source checks, as of the trust page edition date.",
       "owner": "Team 10 Trust and sources",
       "status": "pending-ben",
@@ -45841,7 +45845,7 @@
     },
     {
       "id": "CLM-7494",
-      "wording": "The full checks recorded so far were made by an AI model reading the official pages, not by a human editor.",
+      "wording": "An AI model checked the product instructions against official pages.",
       "sources": [
         "app/trust/page.tsx"
       ],
@@ -45849,7 +45853,7 @@
         "/trust"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 6 review (B4): the trust page describes what a dated link and a full source check mean, and the recheck windows in lib/trust/freshness.ts (FRESHNESS_DAYS). Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review (B4): the trust page describes what a dated link and a full source check mean, and the recheck windows in lib/trust/freshness.ts (FRESHNESS_DAYS). Ben has not checked it yet. Reworded 27 Dec 2026 after Astra B61 J01-6 (moved under question 3). Source checked: https://github.com/ben2harwood-lgtm/Keepwise-app/blob/7b6bd978/docs/content/source-reviews/README.md. Ben has not read this wording.",
       "scope": "How KeepWise records guide source checks, as of the trust page edition date.",
       "owner": "Team 10 Trust and sources",
       "status": "pending-ben",
@@ -45857,7 +45861,7 @@
     },
     {
       "id": "CLM-7495",
-      "wording": "Each kind of guide must be rechecked within a set time: setup and scam guides within 90 days, AI guides within 60 days, and family guides within 90 days.",
+      "wording": "We aim to review AI guides every 60 days and setup, scam and family guides every 90 days.",
       "sources": [
         "app/trust/page.tsx"
       ],
@@ -45865,7 +45869,7 @@
         "/trust"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 6 review (B4): the trust page describes what a dated link and a full source check mean, and the recheck windows in lib/trust/freshness.ts (FRESHNESS_DAYS). Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review (B4): the trust page describes what a dated link and a full source check mean, and the recheck windows in lib/trust/freshness.ts (FRESHNESS_DAYS). Ben has not checked it yet. Reworded 27 Dec 2026 after Astra B61 J01-8 (FRESHNESS_DAYS). Source checked: https://github.com/ben2harwood-lgtm/Keepwise-app/blob/7b6bd978/lib/trust/freshness.ts. Ben has not read this wording.",
       "scope": "How KeepWise records guide source checks, as of the trust page edition date.",
       "owner": "Team 10 Trust and sources",
       "status": "pending-ben",
@@ -45873,7 +45877,7 @@
     },
     {
       "id": "CLM-8176",
-      "wording": "Every free guide, the date of its last full source check where one is recorded, and when it is next due.",
+      "wording": "See which free guides have a confirmed source check and when those checks are due again.",
       "sources": [
         "app/trust/freshness/page.tsx"
       ],
@@ -45881,7 +45885,7 @@
         "/trust/freshness"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026. Describes lib/trust/freshness.ts: only a recorded sourcesCheckedOn counts (Astra round 6, B4). Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026. Describes lib/trust/freshness.ts: only a recorded sourcesCheckedOn counts (Astra round 6, B4). Ben has not checked it yet. Reworded 27 Dec 2026 after Astra B61 J01-9 (also the search description, under the same approval). Source checked: https://github.com/ben2harwood-lgtm/Keepwise-app/blob/7b6bd978/app/trust/freshness/page.tsx. Ben has not read this wording.",
       "scope": "Page template copy, as of 20 December 2026.",
       "owner": "KW-TRUST-A",
       "status": "pending-ben",
@@ -45889,7 +45893,7 @@
     },
     {
       "id": "CLM-8177",
-      "wording": "No guide has a recorded full source check yet. Use the official links to check the steps.",
+      "wording": "We haven't confirmed full source checks for these versions of the guides.",
       "sources": [
         "app/trust/freshness/page.tsx"
       ],
@@ -45897,7 +45901,7 @@
         "/trust/freshness"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026. Shown only when no guide has a recorded full source check (Astra round 6, B4). Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026. Shown only when no guide has a recorded full source check (Astra round 6, B4). Ben has not checked it yet. Reworded 27 Dec 2026 after Astra B61 J01-5. Source checked: https://github.com/ben2harwood-lgtm/Keepwise-app/blob/7b6bd978/app/trust/freshness/page.tsx. Ben has not read this wording.",
       "scope": "Page template copy, as of 20 December 2026.",
       "owner": "KW-TRUST-A",
       "status": "pending-ben",
@@ -45905,7 +45909,7 @@
     },
     {
       "id": "CLM-8178",
-      "wording": "[n] awaiting a first full check.",
+      "wording": "Guides without a confirmed check date: [n].",
       "sources": [
         "app/trust/freshness/page.tsx"
       ],
@@ -45913,7 +45917,7 @@
         "/trust/freshness"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026. Count of guides with no recorded full source check (Astra round 6, B4). [n] is \"1 is\" or \"N are\". Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026. Count of guides with no recorded full source check (Astra round 6, B4). [n] is \"1 is\" or \"N are\". Ben has not checked it yet. Reworded 27 Dec 2026 after Astra B61 J01-10 (registered as rendered). Source checked: https://github.com/ben2harwood-lgtm/Keepwise-app/blob/7b6bd978/lib/trust/freshness.ts. Ben has not read this wording.",
       "scope": "Page template copy, as of 20 December 2026.",
       "owner": "KW-TRUST-A",
       "status": "pending-ben",
@@ -45929,15 +45933,15 @@
         "/trust/freshness"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026. Table cell for a guide with no recorded full source check (Astra round 6, B4). Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026. Table cell for a guide with no recorded full source check (Astra round 6, B4). Ben has not checked it yet. Withdrawn 27 Dec 2026 after Astra B61 J01-5: replaced by CLM-366-627, which now covers this cell too.",
       "scope": "Page template copy, as of 20 December 2026.",
       "owner": "KW-TRUST-A",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The template changes or the line no longer describes what the page does."
     },
     {
       "id": "CLM-8180",
-      "wording": "Awaiting first full check",
+      "wording": "Review date not confirmed.",
       "sources": [
         "app/trust/freshness/page.tsx"
       ],
@@ -45945,7 +45949,7 @@
         "/trust/freshness"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026. Recheck-due cell for a guide with no recorded full source check (Astra round 6, B4). Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026. Recheck-due cell for a guide with no recorded full source check (Astra round 6, B4). Ben has not checked it yet. Reworded 27 Dec 2026 after Astra B61 J01-10. Source checked: https://github.com/ben2harwood-lgtm/Keepwise-app/blob/7b6bd978/lib/trust/freshness.ts. Ben has not read this wording.",
       "scope": "Page template copy, as of 20 December 2026.",
       "owner": "KW-TRUST-A",
       "status": "pending-ben",
@@ -45953,7 +45957,7 @@
     },
     {
       "id": "CLM-8181",
-      "wording": "Full checks and next review dates, where recorded",
+      "wording": "Free guides, confirmed source checks and next review dates.",
       "sources": [
         "app/trust/freshness/page.tsx"
       ],
@@ -45961,7 +45965,7 @@
         "/trust/freshness"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026. Table caption for screen readers (Astra round 6, B4). Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026. Table caption for screen readers (Astra round 6, B4). Ben has not checked it yet. Reworded 27 Dec 2026 after Astra B61 J01-11. Source checked: https://github.com/ben2harwood-lgtm/Keepwise-app/blob/7b6bd978/app/trust/freshness/page.tsx. Ben has not read this wording.",
       "scope": "Page template copy, as of 20 December 2026.",
       "owner": "KW-TRUST-A",
       "status": "pending-ben",
@@ -45969,7 +45973,7 @@
     },
     {
       "id": "CLM-8182",
-      "wording": "No full guide source checks are recorded yet.",
+      "wording": "No full source checks are confirmed for the current guides.",
       "sources": [
         "components/guides/MemberGuideChanges.tsx"
       ],
@@ -45978,7 +45982,7 @@
         "/library/whats-changing"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026. Member page absence line (Astra round 6, B4). Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026. Member page absence line (Astra round 6, B4). Ben has not checked it yet. Reworded 27 Dec 2026 after Astra B61 J01-5, J01-12 (checked against the route it is on). Source checked: https://github.com/ben2harwood-lgtm/Keepwise-app/blob/7b6bd978/components/guides/MemberGuideChanges.tsx. Ben has not read this wording.",
       "scope": "Page template copy, as of 20 December 2026.",
       "owner": "KW-TRUST-A",
       "status": "pending-ben",
@@ -45986,7 +45990,7 @@
     },
     {
       "id": "CLM-8183",
-      "wording": "These dates show when a full review last checked every step of a guide against its sources. Edits alone don’t count.",
+      "wording": "These dates show when the product instructions were checked against their sources.",
       "sources": [
         "components/guides/MemberGuideChanges.tsx"
       ],
@@ -45995,7 +45999,7 @@
         "/library/whats-changing"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026. Member page explanation: only sourcesCheckedOn counts (Astra round 5, B7; round 6, B4). Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026. Member page explanation: only sourcesCheckedOn counts (Astra round 5, B7; round 6, B4). Ben has not checked it yet. Reworded 27 Dec 2026 after Astra B61 J01-4. Source checked: https://github.com/ben2harwood-lgtm/Keepwise-app/blob/7b6bd978/docs/content/source-reviews/README.md. Ben has not read this wording.",
       "scope": "Page template copy, as of 20 December 2026.",
       "owner": "KW-TRUST-A",
       "status": "pending-ben",
@@ -46012,7 +46016,7 @@
         "/library/whats-changing"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026. Shown when a guide's recheck is overdue; overdue checks come first (Astra round 6, B4). Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026. Shown when a guide's recheck is overdue; overdue checks come first (Astra round 6, B4). Ben has not checked it yet. Kept 27 Dec 2026 after Astra B61 J01-12: shown only for a confirmed review that is overdue, checked against the route it is on.",
       "scope": "Page template copy, as of 20 December 2026.",
       "owner": "KW-TRUST-A",
       "status": "pending-ben",
@@ -46020,7 +46024,7 @@
     },
     {
       "id": "CLM-366-821",
-      "wording": "Every change to the site runs automatic checks that:",
+      "wording": "Our automatic checks look for certain unsupported promises and unregistered figures.",
       "sources": [
         "app/trust/page.tsx"
       ],
@@ -46028,11 +46032,188 @@
         "/trust"
       ],
       "kind": "boundary",
-      "evidence": "Lead-in to the existing list of automatic checks on /trust. PR 366 (Astra round 6, B4) removed the sentence before it, which promised every step is compared before publishing; this is what is left of the old sentence. Ben has not read this wording.",
-      "scope": "Describes the site's automatic checks, as at 25 December 2026.",
+      "evidence": "Lead-in to the existing list of automatic checks on /trust. PR 366 (Astra round 6, B4) removed the sentence before it, which promised every step is compared before publishing; this is what is left of the old sentence. Ben has not read this wording. Reworded 27 Dec 2026 after Astra B61 J01-7 (replaces the lead-in and the whole list). Source checked: https://github.com/ben2harwood-lgtm/Keepwise-app/blob/7b6bd978/scripts/gate/claims-lint.mjs. Ben has not read this wording.",
+      "scope": "Describes the site's automatic checks, as at 27 December 2026.",
       "owner": "KW-TRUST-A",
       "status": "pending-ben",
       "withdrawWhen": "The automatic checks change or stop running on every change."
+    },
+    {
+      "id": "CLM-433-001",
+      "wording": "We record family advice separately.",
+      "sources": [
+        "app/trust/page.tsx"
+      ],
+      "surfaces": [
+        "/trust"
+      ],
+      "kind": "sources",
+      "evidence": "Added 27 Dec 2026 after Astra B61 J01-4, using Astra's words. Source checked: https://github.com/ben2harwood-lgtm/Keepwise-app/blob/7b6bd978/docs/content/source-reviews/README.md. Ben has not read this wording.",
+      "scope": "How KeepWise records guide source checks, as of the trust page edition date.",
+      "owner": "Team 10 Trust and sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The way source checks are recorded or the recheck windows change."
+    },
+    {
+      "id": "CLM-433-002",
+      "wording": "A human editor did not carry out those checks.",
+      "sources": [
+        "app/trust/page.tsx"
+      ],
+      "surfaces": [
+        "/trust"
+      ],
+      "kind": "sources",
+      "evidence": "Added 27 Dec 2026 after Astra B61 J01-6, using Astra's words. Source checked: https://github.com/ben2harwood-lgtm/Keepwise-app/blob/7b6bd978/docs/content/source-reviews/README.md. Ben has not read this wording.",
+      "scope": "How KeepWise records guide source checks, as of the trust page edition date.",
+      "owner": "Team 10 Trust and sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The way source checks are recorded or the recheck windows change."
+    },
+    {
+      "id": "CLM-433-003",
+      "wording": "Ben approves the wording separately.",
+      "sources": [
+        "app/trust/page.tsx"
+      ],
+      "surfaces": [
+        "/trust"
+      ],
+      "kind": "sources",
+      "evidence": "Added 27 Dec 2026 after Astra B61 J01-6, using Astra's words. Source checked: https://github.com/ben2harwood-lgtm/Keepwise-app/blob/7b6bd978/docs/content/source-reviews/README.md. Ben has not read this wording.",
+      "scope": "How KeepWise records guide source checks, as of the trust page edition date.",
+      "owner": "Team 10 Trust and sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The way source checks are recorded or the recheck windows change."
+    },
+    {
+      "id": "CLM-433-004",
+      "wording": "We show when a review is overdue.",
+      "sources": [
+        "app/trust/page.tsx"
+      ],
+      "surfaces": [
+        "/trust"
+      ],
+      "kind": "sources",
+      "evidence": "Added 27 Dec 2026 after Astra B61 J01-8, using Astra's words. Source checked: https://github.com/ben2harwood-lgtm/Keepwise-app/blob/7b6bd978/app/trust/freshness/page.tsx. Ben has not read this wording.",
+      "scope": "How KeepWise records guide source checks, as of the trust page edition date.",
+      "owner": "Team 10 Trust and sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The way source checks are recorded or the recheck windows change."
+    },
+    {
+      "id": "CLM-433-005",
+      "wording": "Use the official links to check the steps.",
+      "sources": [
+        "app/trust/freshness/page.tsx"
+      ],
+      "surfaces": [
+        "/trust/freshness"
+      ],
+      "kind": "sources",
+      "evidence": "Added 27 Dec 2026 after Astra B61 J01-5, using Astra's words. Source checked: https://github.com/ben2harwood-lgtm/Keepwise-app/blob/7b6bd978/app/trust/freshness/page.tsx. Ben has not read this wording.",
+      "scope": "Page template copy, as of 27 December 2026.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The template changes or the line no longer describes what the page does."
+    },
+    {
+      "id": "CLM-433-006",
+      "wording": "An AI model checked the product instructions against official pages.",
+      "sources": [
+        "app/trust/freshness/page.tsx"
+      ],
+      "surfaces": [
+        "/trust/freshness"
+      ],
+      "kind": "sources",
+      "evidence": "Added 27 Dec 2026 after Astra B61 J01-6 (beside the dates), using Astra's words. Source checked: https://github.com/ben2harwood-lgtm/Keepwise-app/blob/7b6bd978/docs/content/source-reviews/README.md. Ben has not read this wording.",
+      "scope": "Page template copy, as of 27 December 2026.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The template changes or the line no longer describes what the page does."
+    },
+    {
+      "id": "CLM-433-007",
+      "wording": "A human editor did not carry out those checks.",
+      "sources": [
+        "app/trust/freshness/page.tsx"
+      ],
+      "surfaces": [
+        "/trust/freshness"
+      ],
+      "kind": "sources",
+      "evidence": "Added 27 Dec 2026 after Astra B61 J01-6 (beside the dates), using Astra's words. Source checked: https://github.com/ben2harwood-lgtm/Keepwise-app/blob/7b6bd978/docs/content/source-reviews/README.md. Ben has not read this wording.",
+      "scope": "Page template copy, as of 27 December 2026.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The template changes or the line no longer describes what the page does."
+    },
+    {
+      "id": "CLM-433-008",
+      "wording": "As at [date]",
+      "sources": [
+        "app/trust/freshness/page.tsx"
+      ],
+      "surfaces": [
+        "/trust/freshness"
+      ],
+      "kind": "sources",
+      "evidence": "Added 27 Dec 2026 after Astra B61 J01-9 (the page is worked out when the site is built), using Astra's words. Source checked: https://github.com/ben2harwood-lgtm/Keepwise-app/blob/7b6bd978/app/trust/freshness/page.tsx. Ben has not read this wording.",
+      "scope": "Page template copy, as of 27 December 2026.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The template changes or the line no longer describes what the page does."
+    },
+    {
+      "id": "CLM-433-009",
+      "wording": "Next source review due on [date] for [guide].",
+      "sources": [
+        "components/guides/MemberGuideChanges.tsx"
+      ],
+      "surfaces": [
+        "/library/whats-changed",
+        "/library/whats-changing"
+      ],
+      "kind": "sources",
+      "evidence": "Added 27 Dec 2026 after Astra B61 J01-13, using Astra's words. Source checked: https://github.com/ben2harwood-lgtm/Keepwise-app/blob/7b6bd978/components/guides/MemberGuideChanges.tsx. Ben has not read this wording.",
+      "scope": "Page template copy, as of 27 December 2026.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The template changes or the line no longer describes what the page does."
+    },
+    {
+      "id": "CLM-433-010",
+      "wording": "Editing a guide doesn't count.",
+      "sources": [
+        "components/guides/MemberGuideChanges.tsx"
+      ],
+      "surfaces": [
+        "/library/whats-changed"
+      ],
+      "kind": "sources",
+      "evidence": "Added 27 Dec 2026 after Astra B61 J01-4, using Astra's words. Source checked: https://github.com/ben2harwood-lgtm/Keepwise-app/blob/7b6bd978/docs/content/source-reviews/README.md. Ben has not read this wording.",
+      "scope": "Page template copy, as of 27 December 2026.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The template changes or the line no longer describes what the page does."
+    },
+    {
+      "id": "CLM-433-011",
+      "wording": "See confirmed guide checks and gaps.",
+      "sources": [
+        "components/guides/MemberGuideChanges.tsx"
+      ],
+      "surfaces": [
+        "/library/whats-changed"
+      ],
+      "kind": "sources",
+      "evidence": "Added 27 Dec 2026 after Astra B61 J01-12, using Astra's words. Source checked: https://github.com/ben2harwood-lgtm/Keepwise-app/blob/7b6bd978/components/guides/MemberGuideChanges.tsx. Ben has not read this wording.",
+      "scope": "Page template copy, as of 27 December 2026.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The template changes or the line no longer describes what the page does."
     }
   ]
 }
