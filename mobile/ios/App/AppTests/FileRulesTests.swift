@@ -122,16 +122,63 @@ final class FileRulesTests: XCTestCase {
     }
 
     func testShareSheetWaitsWhileAnExtensionIsCancelledInsideIt() {
-        // A share extension was cancelled but the sheet is still open: keep waiting.
-        XCTAssertEqual(FileRules.sheetStep(completed: false, activityChosen: true, failed: false, stillPresented: true), .wait)
-        XCTAssertEqual(FileRules.sheetStep(completed: false, activityChosen: true, failed: true, stillPresented: true), .wait)
-        // Finished: an action completed, the sheet was closed, or it is no longer on screen.
-        XCTAssertEqual(FileRules.sheetStep(completed: true, activityChosen: true, failed: false, stillPresented: true), .shared)
-        XCTAssertEqual(FileRules.sheetStep(completed: true, activityChosen: true, failed: false, stillPresented: false), .shared)
-        XCTAssertEqual(FileRules.sheetStep(completed: false, activityChosen: false, failed: false, stillPresented: true), .cancelled)
-        XCTAssertEqual(FileRules.sheetStep(completed: false, activityChosen: true, failed: false, stillPresented: false), .cancelled)
-        XCTAssertEqual(FileRules.sheetStep(completed: false, activityChosen: false, failed: true, stillPresented: false), .failed)
-        XCTAssertEqual(FileRules.sheetStep(completed: false, activityChosen: true, failed: true, stillPresented: false), .failed)
+        // A share extension was cancelled but the sheet is still open: keep waiting, then a later share completes.
+        var outcome = FileRules.ShareOutcome()
+        XCTAssertNil(outcome.callback(completed: false, activityChosen: true, failed: false))
+        XCTAssertNil(outcome.check(presented: true))
+        XCTAssertEqual(outcome.callback(completed: true, activityChosen: true, failed: false), .shared)
+        XCTAssertEqual(outcome.answer, .shared)
+        // Closed by the sheet itself (no activity): cancelled, or failed if an error came with it.
+        var closed = FileRules.ShareOutcome()
+        XCTAssertEqual(closed.callback(completed: false, activityChosen: false, failed: false), .cancelled)
+        var broken = FileRules.ShareOutcome()
+        XCTAssertEqual(broken.callback(completed: false, activityChosen: false, failed: true), .failed)
+    }
+
+    func testShareSheetSettlesOnceWhateverOrderTheCallbacksComeIn() {
+        // J08-6: the cancel's follow-up check sees the sheet gone once, then the success arrives: still shared.
+        var late = FileRules.ShareOutcome()
+        XCTAssertNil(late.callback(completed: false, activityChosen: true, failed: false))
+        XCTAssertNil(late.check(presented: false))
+        XCTAssertEqual(late.callback(completed: true, activityChosen: true, failed: false), .shared)
+        // Settled once: nothing later changes the answer.
+        XCTAssertNil(late.callback(completed: false, activityChosen: false, failed: true))
+        XCTAssertNil(late.check(presented: false))
+        XCTAssertNil(late.check(presented: false))
+        XCTAssertEqual(late.answer, .shared)
+        // The sheet disappears with no further callback: answered from the recorded result, never left busy.
+        var vanished = FileRules.ShareOutcome()
+        XCTAssertNil(vanished.callback(completed: false, activityChosen: true, failed: false))
+        XCTAssertNil(vanished.check(presented: true))
+        XCTAssertNil(vanished.check(presented: false))
+        XCTAssertEqual(vanished.check(presented: false), .cancelled)
+        // A failed extension is remembered when the sheet goes.
+        var failed = FileRules.ShareOutcome()
+        XCTAssertNil(failed.callback(completed: false, activityChosen: true, failed: true))
+        XCTAssertNil(failed.check(presented: false))
+        XCTAssertEqual(failed.check(presented: false), .failed)
+        // Back on screen between checks: the count starts again.
+        var flicker = FileRules.ShareOutcome()
+        XCTAssertNil(flicker.check(presented: false))
+        XCTAssertNil(flicker.check(presented: true))
+        XCTAssertNil(flicker.check(presented: false))
+        XCTAssertEqual(flicker.check(presented: false), .cancelled)
+    }
+
+    func testCleanupIsRetriedWhenProtectedDataReturns() throws {
+        // J08-7: whatever a sweep couldn't remove (protected files while locked) goes on the next try.
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("FileRulesTests-" + UUID().uuidString)
+        let sheets = FileSheets(root: root)
+        defer { try? FileManager.default.removeItem(at: root) }
+        _ = try XCTUnwrap(sheets.write(Data("left".utf8), name: "left.txt"))
+        NotificationCenter.default.post(name: UIApplication.protectedDataDidBecomeAvailableNotification, object: nil)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: root.path))
+        // Never while a sheet is open.
+        let open = try XCTUnwrap(sheets.write(Data("open".utf8), name: "open.txt"))
+        XCTAssertTrue(sheets.claim())
+        NotificationCenter.default.post(name: UIApplication.protectedDataDidBecomeAvailableNotification, object: nil)
+        XCTAssertTrue(FileManager.default.fileExists(atPath: open.path))
+        sheets.release()
     }
 
     func testBecomingActiveChecksAnOpenSheetBeforeSweeping() throws {

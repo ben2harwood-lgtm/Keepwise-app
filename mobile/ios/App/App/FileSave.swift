@@ -16,15 +16,42 @@ enum FileRules {
     /// Never offered in the share sheet: no Save to Photos for text, no contact photos, no clipboard.
     static let excludedActivities: [UIActivity.ActivityType] = [.saveToCameraRoll, .assignToContact, .copyToPasteboard]
 
-    enum SheetStep: Equatable { case wait, shared, cancelled, failed }
+    enum SheetStep: Equatable { case shared, cancelled, failed }
 
-    /// What a share sheet callback means. From iOS 13, cancelling a share extension calls back with completed false
-    /// and an activity type while the sheet stays open: keep waiting then. The sheet is finished only when an action
-    /// completed, the sheet itself was closed (no activity type), or it is no longer on screen.
-    static func sheetStep(completed: Bool, activityChosen: Bool, failed: Bool, stillPresented: Bool) -> SheetStep {
-        if completed { return .shared }
-        if activityChosen && stillPresented { return .wait }
-        return failed ? .failed : .cancelled
+    /// J08-6: what one share sheet answers, settled once. Each callback's result is recorded as it arrives, and a
+    /// later one replaces it (from iOS 13, cancelling a share extension calls back with completed false and an
+    /// activity type while the sheet stays open, and another action can still complete). The sheet is finished
+    /// when an action completes, when the sheet itself is closed (a callback with no activity type), or when it has
+    /// been seen off screen on two checks in a row; the recorded result is then the answer.
+    struct ShareOutcome {
+        private(set) var answer: SheetStep?
+        private var recorded: SheetStep?
+        private var goneChecks = 0
+
+        mutating func callback(completed: Bool, activityChosen: Bool, failed: Bool) -> SheetStep? {
+            guard answer == nil else { return nil }
+            if completed { return settle(.shared) }
+            let result: SheetStep = failed || recorded == .failed ? .failed : .cancelled
+            if !activityChosen { return settle(result) }
+            recorded = result
+            goneChecks = 0
+            return nil
+        }
+
+        mutating func check(presented: Bool) -> SheetStep? {
+            guard answer == nil else { return nil }
+            if presented {
+                goneChecks = 0
+                return nil
+            }
+            goneChecks += 1
+            return goneChecks >= 2 ? settle(recorded ?? .cancelled) : nil
+        }
+
+        private mutating func settle(_ step: SheetStep) -> SheetStep {
+            answer = step
+            return step
+        }
     }
 
     /// J08-3: the StoreRules calls that only the KeepWise site's own main frame may make.
@@ -93,8 +120,9 @@ enum FileRules {
 }
 
 /// A8: the one save or print sheet that can be open, and the temporary folder a shared file waits in.
-/// Files go only in tmp/KeepWiseFiles/<random>/, with complete file protection, and are deleted when the sheet
-/// closes, whatever the outcome. The folder is swept on start and on becoming active, never while a sheet is open.
+/// Files go only in tmp/KeepWiseFiles/<random>/, with complete file protection. The folder is swept when a sheet
+/// finishes, on start, on becoming active and when protected data becomes available again (J08-7: a removal that
+/// fails is retried by the next sweep), never while a sheet is open.
 final class FileSheets {
     static let shared = FileSheets()
     private(set) var isOpen = false
@@ -102,6 +130,9 @@ final class FileSheets {
 
     init(root: URL = FileManager.default.temporaryDirectory.appendingPathComponent("KeepWiseFiles", isDirectory: true)) {
         self.root = root
+        // J08-7: files with complete protection can't be removed while the device is locked; retry once it unlocks.
+        NotificationCenter.default.addObserver(forName: UIApplication.protectedDataDidBecomeAvailableNotification,
+                                               object: nil, queue: nil) { [weak self] _ in self?.sweep() }
     }
 
     /// Claims the one sheet. False if one is already open.
@@ -244,8 +275,8 @@ extension StoreRulesPlugin {
                     // Still allowed now the work is done (the page may have changed or been covered meanwhile).
                     guard presenter.viewIfLoaded?.window != nil, presenter.presentedViewController == nil,
                           FileRules.isSite(webView.url, site: self.keepWiseSite), !self.filesBlocked else {
-                        sheets.remove(file.deletingLastPathComponent())
                         sheets.release()
+                        sheets.sweep()
                         return call.reject("unavailable")
                     }
                     self.presentShareSheet(file: file, call: call, webView: webView, presenter: presenter)
@@ -255,44 +286,45 @@ extension StoreRulesPlugin {
     }
 
     private func presentShareSheet(file: URL, call: CAPPluginCall, webView: WKWebView, presenter: UIViewController) {
-            let sheets = FileSheets.shared
-            let folder = file.deletingLastPathComponent()
-            let sheet = UIActivityViewController(activityItems: [file], applicationActivities: nil)
-            sheet.excludedActivityTypes = FileRules.excludedActivities
-            if let popover = sheet.popoverPresentationController {
-                popover.sourceView = webView
-                popover.sourceRect = CGRect(x: webView.bounds.midX, y: webView.bounds.midY, width: 1, height: 1)
-                popover.permittedArrowDirections = []
+        let sheets = FileSheets.shared
+        let sheet = UIActivityViewController(activityItems: [file], applicationActivities: nil)
+        sheet.excludedActivityTypes = FileRules.excludedActivities
+        if let popover = sheet.popoverPresentationController {
+            popover.sourceView = webView
+            popover.sourceRect = CGRect(x: webView.bounds.midX, y: webView.bounds.midY, width: 1, height: 1)
+            popover.permittedArrowDirections = []
+        }
+        var outcome = FileRules.ShareOutcome()
+        var watcher: Timer?
+        func finish(_ step: FileRules.SheetStep?) {
+            guard let step else { return }
+            watcher?.invalidate()
+            watcher = nil
+            sheet.completionWithItemsHandler = nil
+            switch step {
+            case .shared: call.resolve(["outcome": "shared"])
+            case .cancelled: call.resolve(["outcome": "cancelled"])
+            case .failed: call.reject("failed")
             }
-            var answered = false
-            var failed = false
-            func settle(completed: Bool, activityChosen: Bool) {
-                guard !answered else { return }
-                let presented = sheet.presentingViewController != nil && !sheet.isBeingDismissed
-                switch FileRules.sheetStep(completed: completed, activityChosen: activityChosen, failed: failed,
-                                           stillPresented: presented) {
-                case .wait: return
-                case .shared: call.resolve(["outcome": "shared"])
-                case .cancelled: call.resolve(["outcome": "cancelled"])
-                case .failed: call.reject("Save failed")
-                }
-                answered = true
-                sheet.completionWithItemsHandler = nil
-                sheets.remove(folder)
-                sheets.release()
+            // J08-7: the temporary copy goes now; whatever can't be removed yet, a later sweep retries.
+            sheets.release()
+            sheets.sweep()
+        }
+        func check() {
+            finish(outcome.check(presented: sheet.presentingViewController != nil && !sheet.isBeingDismissed))
+        }
+        // J08-6: every result is recorded the moment it arrives; the sheet's closing is watched, not guessed.
+        sheet.completionWithItemsHandler = { activity, completed, _, error in
+            DispatchQueue.main.async {
+                finish(outcome.callback(completed: completed, activityChosen: activity != nil, failed: error != nil))
             }
-            sheet.completionWithItemsHandler = { activity, completed, _, error in
-                DispatchQueue.main.async {
-                    if error != nil { failed = true }
-                    // Checked on the next turn, once the sheet has had the chance to close.
-                    DispatchQueue.main.async { settle(completed: completed, activityChosen: activity != nil) }
-                    // A sheet still closing on that turn is checked once more.
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 1) { settle(completed: false, activityChosen: true) }
-                }
-            }
-            // Gone without a final callback: the next becoming-active check finishes it.
-            sheets.openSheetCheck = { settle(completed: false, activityChosen: true) }
-            presenter.present(sheet, animated: true)
+        }
+        // Back in the app: look at once, in case the sheet went while the app was away.
+        sheets.openSheetCheck = { check() }
+        presenter.present(sheet, animated: true) {
+            guard outcome.answer == nil else { return }
+            watcher = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: true) { _ in check() }
+        }
     }
 
     /// Prints the page on screen with the system print sheet. Creates no file.

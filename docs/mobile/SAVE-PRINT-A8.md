@@ -27,8 +27,7 @@ One sheet at a time: a second save or print while one is open rejects with "busy
 ## How each app does it
 
 - **iPhone and iPad.** The file is written to `tmp/KeepWiseFiles/<random>/` with complete file protection and
-  shared with the system share sheet (no Save to Photos, no Assign to Contact, no Copy). The folder is deleted when
-  the sheet closes, whatever happened. `shared` only when the sheet reports it completed. Cancelling a share
+  shared with the system share sheet (no Save to Photos, no Assign to Contact, no Copy). The app attempts to remove its temporary copy when sharing finishes and retries cleanup when it next starts or becomes active. `shared` only when the sheet reports it completed. Cancelling a share
   extension inside the sheet doesn't finish it; a sheet that disappears without a final callback is finished on the
   next return to the app. The whole `KeepWiseFiles` folder is
   swept on start and whenever the app becomes active, never while a sheet is open. On iPad the sheet points at the
