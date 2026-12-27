@@ -200,7 +200,8 @@ describe("Today's first step, step links and slots (22 Dec)", () => {
   it("makes Do one thing now and Today's first step the same plan step", () => {
     const map = setFamilyTime(family(), "weekend", "21:30");
     const first = steps(html(map))[0];
-    expect(first[0]).toMatch(/^\/library\/household#step-/);
+    // The step travels in this tab's memory, never in the address (Astra B05 J05-4).
+    expect(first[0]).toBe("/library/household#this-week");
     const page = home(map, true);
     expect(page).toMatch(new RegExp("Do one thing now It takes about \\d+ minutes?\\. Everything else waits in your plan\\. " + first[1].replace(/[.?*+()]/g, "\\$&")));
   });

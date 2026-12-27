@@ -99,7 +99,8 @@ export const twoStepSources: Record<Provider, { href: string; checkedOn?: string
 
 export const AGREEMENT_DAYS = 30;
 
-const practiceTitle = () => approved("practise-title") ? "Practise the callback together" : "We practised the callback together";
+// Astra B07 J02-1 (26 Dec): the title stands on its own on Today, so it says what the practice is (CLM-422-301).
+const practiceTitle = () => approved("practise-title") ? "Practise hanging up and calling back on a number you know" : "We practised the callback together";
 
 /** The map's questions already answered: each one is asked (personActions, "answer") only while it is still "unsure". */
 function answeredQuestions(map: HouseholdMap): number {

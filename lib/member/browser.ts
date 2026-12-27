@@ -127,12 +127,13 @@ export function downloadBackup(backup: MemberBackup, schema: MemberSchema): Prom
   if (!account) return saveBackupFile(JSON.stringify(file, null, 2));
   return sealBackup(file).then((file) => {
     if (currentAccount() !== account) throw new Error("Account changed");
-    return saveBackupFile(file);
+    // Checked again just before the hand-over, after the app's waits (Astra B34 J03-2).
+    return saveBackupFile(file, () => { try { return currentAccount() === account; } catch { return false; } });
   });
 }
 /** Resolves how the save went (lib/files/output); callers say "prepared" only when fileDone. */
-function saveBackupFile(file: string): Promise<SaveOutcome> {
-  return saveOutput({ name: "household-choices.json", type: "application/json", data: file });
+function saveBackupFile(file: string, stillValid?: () => boolean): Promise<SaveOutcome> {
+  return saveOutput({ name: "household-choices.json", type: "application/json", data: file }, stillValid);
 }
 export function useMember(schema: MemberSchema) {
   const [state, setState] = useState<MemberState>(() => emptyMember(schema));

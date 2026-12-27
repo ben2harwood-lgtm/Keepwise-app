@@ -29372,6 +29372,23 @@
       "evidence": "lib/household/plan.ts: the title of the step for an older relative (key practised:<id>). Replaces \"We practised the callback together\", which read as already done while still a step to do (flow review, 23 Dec). Shown only when the practise-title group is open; closed, the old title shows as before. tests/household/returns.test.ts.",
       "scope": "Member dashboard and household page. Adult-held; local record only.",
       "owner": "KW-352/practise-title",
+      "status": "withdrawn",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-301",
+      "wording": "Practise hanging up and calling back on a number you know",
+      "sources": [
+        "lib/household/plan.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/plan.ts: the title of the step for an older relative (key practised:<id>). Astra B07 J02-1 (26 Dec): \"the callback\" alone could read as returning the incoming call; the title now says to use a number you know. Replaces CLM-3987 (withdrawn). Closed: \"We practised the callback together\", as before. tests/household/returns.test.ts.",
+      "scope": "Member dashboard and household page. Adult-held; local record only.",
+      "owner": "KW-352/practise-title",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
@@ -29402,6 +29419,28 @@
       ],
       "kind": "boundary",
       "evidence": "components/household/MapHome.tsx (PersonCard): \"Remove\", then the person's map label, then this wording, shown after the first press of Remove from the map while editing a person. removePerson (lib/household/state.ts) takes the person and their done marks with them. The buttons reuse the page's own words, \"Remove from the map\" and \"Keep it\". Shown only when the remove-confirm group is open; closed, one press removes as before. tests/household/remove-confirm.test.tsx.",
+      "scope": "Member household page. Adult-held; local record only.",
+      "owner": "KW-352/remove-confirm",
+      "status": "withdrawn",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "lines": [
+        "Remove … from the map?"
+      ],
+      "fixedParts": [
+        "Remove"
+      ]
+    },
+    {
+      "id": "CLM-422-302",
+      "wording": "from the map? Their completed steps and programme progress will be deleted. Any ‘Checks with’ or ‘Who can get them back in’ answers naming them will reset to ‘Not answered yet’.",
+      "sources": [
+        "components/household/MapHome.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/MapHome.tsx (PersonCard): \"Remove\", the person's map label, then this wording, after the first press of Remove from the map. removePerson (lib/household/state.ts) deletes their done marks and programme progress and resets only the answers that name them. Astra B07 J02-2 (26 Dec): the earlier line read as if those people lost all their answers. Replaces CLM-3989 (withdrawn). Closed: one press removes, as before. tests/household/remove-confirm.test.tsx.",
       "scope": "Member household page. Adult-held; local record only.",
       "owner": "KW-352/remove-confirm",
       "status": "pending-ben",
@@ -29462,6 +29501,22 @@
       ],
       "kind": "boundary",
       "evidence": "components/MemberHousehold.tsx (restoreDateLines): in the restore preview, when this browser holds something done after the copy was saved (lib/member/copy-date.ts copyIsOlder: lessons, dated steps, check-ins, record entries, done marks, academy and programme steps, never a day still to come, and never after today; a copy without a saved date is judged by the newest thing it records as done). \"Download your saved plan\" is the folded page's own button label (CLM-3934 to 3942). Practice check B03 F4 (25 Dec). Shown only when the restore-date group is open; closed, nothing shows, and an older copy still goes through the preview's Replace saved choices press. tests/household/restore-date.test.ts.",
+      "scope": "Member household page. Adult-held; local record only.",
+      "owner": "KW-352/restore-date",
+      "status": "withdrawn",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-303",
+      "wording": "This copy may be missing changes saved in this browser. If you’re not sure which to keep, download your saved plan first.",
+      "sources": [
+        "components/MemberHousehold.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/MemberHousehold.tsx (restoreDateLines): shown in the restore preview when lib/member/copy-date.ts copyIsOlder finds the copy's date, or for an undated copy its last recorded activity, before the latest change saved here. Astra B07 J02-3 (26 Dec): \"older\" claimed more than an undated copy shows. Replaces CLM-3993 (withdrawn). Closed: no line, as before. tests/household/restore-date.test.tsx.",
       "scope": "Member household page. Adult-held; local record only.",
       "owner": "KW-352/restore-date",
       "status": "pending-ben",
@@ -29544,6 +29599,501 @@
       "evidence": "components/MemberHousehold.tsx (restoredMessage): after a restore while this device keeps first-phone answers, lib/member/browser.ts restoreBackup leaves them and their steps as stored. Words from Astra A08 J06-3 (26 Dec). Closed: \"Household choices restored in this browser.\" tests/household/restore-recheck.test.tsx.",
       "scope": "Member household page. Adult-held; local record only.",
       "owner": "KW-352/restore-kept",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-305",
+      "wording": "Find official help",
+      "sources": [
+        "app/library/layout.tsx"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "boundary",
+      "evidence": "app/library/layout.tsx: the link to /emergency after the 999 line, Astra B01 J01-2's words. Group library-999; closed, the earlier band shows. tests/household/astra-26-dec.test.tsx.",
+      "scope": "Every member library page (/library/**). Adult-held.",
+      "owner": "KW-352/library-999",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-306",
+      "wording": "The event is called ‘Household recheck’ or ‘Household review’. Anyone who can see your calendar may see the event and date.",
+      "sources": [
+        "components/household/LearnRow.tsx"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "privacy",
+      "evidence": "components/household/LearnRow.tsx (CALENDAR_WORDS.note), before any calendar download in What's due this week. features/calendar-reminders/logic.ts writes only SUMMARY (Household recheck or Household review) and the date. Astra B01 J01-12 (26 Dec), Astra's words. Group calendar-words, which w3-due needs; closed, as before. tests/household/astra-26-dec.test.tsx.",
+      "scope": "Member dashboard calendar buttons (/library). Adult-held; local plan dates only.",
+      "owner": "KW-352/calendar-words",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-307",
+      "wording": "Your calendar file is ready. Open it in your calendar app and choose where to save the date.",
+      "sources": [
+        "components/household/LearnRow.tsx"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/LearnRow.tsx (CALENDAR_WORDS.done), passed to features/calendar-reminders/ui/button.tsx, shown only when lib/files/output fileDone. Astra B01 J01-12 (26 Dec), Astra's words, in place of \"Nothing was sent anywhere\". Group calendar-words; closed, as before. tests/household/astra-26-dec.test.tsx.",
+      "scope": "Member dashboard calendar buttons (/library). Adult-held; local plan dates only.",
+      "owner": "KW-352/calendar-words",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-308",
+      "wording": "We couldn’t make the calendar file. You can add",
+      "sources": [
+        "components/household/LearnRow.tsx"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/LearnRow.tsx (CALENDAR_WORDS.failed): the date in full, then \"to your calendar yourself.\" Astra B01 J01-13 (26 Dec), Astra's words. Group calendar-words; closed, as before. tests/household/astra-26-dec.test.tsx.",
+      "scope": "Member dashboard calendar buttons (/library). Adult-held; local plan dates only.",
+      "owner": "KW-352/calendar-words",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "to your calendar yourself."
+      ]
+    },
+    {
+      "id": "CLM-422-309",
+      "wording": "Any Something’s happened records, including dates and reference numbers. These are left out of the plan download.",
+      "sources": [
+        "components/MemberHousehold.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "privacy",
+      "evidence": "components/MemberHousehold.tsx: listed in the Clear everything dialog whether or not any record is kept, so opening the dialog never shows that one was. clearRest deletes them and reports a failure. Astra B03 J03-10 (26 Dec), Astra's words. Group clear-words; closed, the line shows only when records exist, as before. tests/household/astra-26-dec.test.tsx.",
+      "scope": "Member household page. Adult-held; local record only.",
+      "owner": "KW-352/clear-words",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-310",
+      "wording": "This file has no household map. Restoring it will remove the map and completed steps saved here.",
+      "sources": [
+        "components/MemberHousehold.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/MemberHousehold.tsx (noMapLine): in the restore preview when the file has no household map and this browser has one; lib/member/browser.ts restoreBackup replaces the saved slices with the file's. Astra B03 J03-5 (26 Dec), Astra's words. Group restore-no-map; closed, no line. tests/household/astra-26-dec.test.tsx.",
+      "scope": "Member household page. Adult-held; local record only.",
+      "owner": "KW-352/restore-no-map",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-311",
+      "wording": "Call 999 now if anyone is in immediate danger, a crime is happening now, or someone is seriously hurt or dangerously ill. Tell them where you are. Follow their instructions.",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra B04 J04-1 (26 Dec). components/household/CarerBrief.tsx (CARER_SAFETY); tests/household/carer-homes.test.tsx. Group carer-safety, which w3-carer and w3-two-homes need; closed, the brief stays closed as before. Astra's words; the first instruction under the title, before any routine or call-back line. Emergency and safeguarding wording: flagged for Ben's page.",
+      "scope": "Adult-held carer brief, on screen or printed on its own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/carer-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-312",
+      "wording": "Unexpected calls and messages",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra B04 J04-2, J04-7 (26 Dec). components/household/CarerBrief.tsx (CARER_SAFETY); tests/household/carer-homes.test.tsx. Group carer-safety, which w3-carer and w3-two-homes need; closed, the brief stays closed as before. The heading replaces \"Family code word\": whether a word exists is no longer printed.",
+      "scope": "Adult-held carer brief, on screen or printed on its own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/carer-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-313",
+      "wording": "If someone may be in immediate danger, call 999 yourself. For any other unusual request, hang up or stop replying. Don’t send money or give out details. Check with an adult you trust using a number you already know is theirs.",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra B04 J04-2 (26 Dec). components/household/CarerBrief.tsx (CARER_SAFETY); tests/household/carer-homes.test.tsx. Group carer-safety, which w3-carer and w3-two-homes need; closed, the brief stays closed as before. Astra's words, with \"a safe adult\" written as \"an adult you trust\" (the word rule). Emergency and safeguarding wording: flagged for Ben's page.",
+      "scope": "Adult-held carer brief, on screen or printed on its own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/carer-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-314",
+      "wording": "If a child tells you something worrying, listen. Say ‘You did the right thing telling me. It isn’t your fault. I need to tell someone who can help.’ Don’t promise to keep it secret. Don’t contact anyone who may be involved. Get help straight away, even if you can reach a parent.",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra B04 J04-3 (26 Dec). components/household/CarerBrief.tsx (CARER_SAFETY); tests/household/carer-homes.test.tsx. Group carer-safety, which w3-carer and w3-two-homes need; closed, the brief stays closed as before. Astra's words, without \"or make things less safe\" (the word rule). Emergency and safeguarding wording: flagged for Ben's page.",
+      "scope": "Adult-held carer brief, on screen or printed on its own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/carer-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-315",
+      "wording": "If a child may be unsafe, don’t wait for a helpline to open. Call 999 if they’re in immediate danger. Otherwise call the police on 101, or contact children’s social services where the child lives. In Northern Ireland, that’s the Gateway team in office hours, and the Regional Emergency Social Work Service on 0800 197 9995 at other times.",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra B04 J04-4 (26 Dec). components/household/CarerBrief.tsx (CARER_SAFETY); tests/household/carer-homes.test.tsx. Group carer-safety, which w3-carer and w3-two-homes need; closed, the brief stays closed as before. Copied word for word from emergency-pages/practice-fixes/chosen-words-2026-12-26.md (part 11, children's services at night). Replaces CLM-7434. Emergency and safeguarding wording: flagged for Ben's page.",
+      "scope": "Adult-held carer brief, on screen or printed on its own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/carer-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-316",
+      "wording": "Don’t open, save, screenshot, copy, download or forward a nude or sexual image or video of an under-18, and don’t ask a child to show or resend it.",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra B04 J04-5 (26 Dec). components/household/CarerBrief.tsx (CARER_SAFETY); tests/household/carer-homes.test.tsx. Group carer-safety, which w3-carer and w3-two-homes need; closed, the brief stays closed as before. Copied word for word from emergency-pages/practice-fixes/chosen-words-2026-12-26.md (part 5, the warning Ben signs again). Replaces CLM-7435. Emergency and safeguarding wording: flagged for Ben's page.",
+      "scope": "Adult-held carer brief, on screen or printed on its own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/carer-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-318",
+      "wording": "The brief leaves out personal names, personal phone numbers and the code word. Check what it shows before printing. Keep it private and collect it afterwards.",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "privacy",
+      "evidence": "Astra B04 J04-8 (26 Dec). components/household/CarerBrief.tsx (CARER_SAFETY); tests/household/carer-homes.test.tsx. Group carer-safety, which w3-carer and w3-two-homes need; closed, the brief stays closed as before. Astra's words, on screen only. Replaces CLM-7400.",
+      "scope": "Adult-held carer brief, on screen or printed on its own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/carer-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Back to the map",
+        "Print the brief",
+        "Print the list"
+      ]
+    },
+    {
+      "id": "CLM-422-319",
+      "wording": "Before you leave, agree who the carer can contact and how. Check they know where they are in case they need 999.",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra B04 J04-6 (26 Dec). components/household/CarerBrief.tsx (CARER_SAFETY); tests/household/carer-homes.test.tsx. Group carer-safety, which w3-carer and w3-two-homes need; closed, the brief stays closed as before. Astra's words, on screen only. Who to ask now lists only the adult who printed it, with space to write others by hand (lib/household/carer.ts): being on the map says nothing about whether an adult is one to call. Emergency and safeguarding wording: flagged for Ben's page.",
+      "scope": "Adult-held carer brief, on screen or printed on its own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/carer-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-320",
+      "wording": "No devices listed for this child.",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra B04 J04-8 (26 Dec). components/household/CarerBrief.tsx (CARER_SAFETY); tests/household/carer-homes.test.tsx. Group carer-safety, which w3-carer and w3-two-homes need; closed, the brief stays closed as before. Astra's words, in place of CLM-7407's \"No devices on our map.\", which was wrong when another child has devices.",
+      "scope": "Adult-held carer brief, on screen or printed on its own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/carer-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Phone-free places",
+        "The children",
+        "Our child",
+        "Age",
+        "Devices:",
+        "Phone charges overnight in"
+      ]
+    },
+    {
+      "id": "CLM-422-321",
+      "wording": "Choose a printer you trust. Check who can see the printout or any saved copy.",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "privacy",
+      "evidence": "Astra B04 J04-10 (26 Dec). components/household/CarerBrief.tsx (CARER_SAFETY); tests/household/carer-homes.test.tsx. Group carer-safety, which w3-carer and w3-two-homes need; closed, the brief stays closed as before. Astra's words, on screen only, in the brief and the shared rules. Replaces CLM-7426 (\"Printing this sends nothing to anyone\"): a printer can use a network queue.",
+      "scope": "Adult-held carer brief, on screen or printed on its own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/carer-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-322",
+      "wording": "These are the phone rules shown on our map.",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra B04 J04-11 (26 Dec). components/household/CarerBrief.tsx (CARER_SAFETY); tests/household/carer-homes.test.tsx. Group carer-safety, which w3-carer and w3-two-homes need; closed, the brief stays closed as before. Astra's words. Replaces CLM-7403, which said the family agreed them even when none were set.",
+      "scope": "Adult-held carer brief, on screen or printed on its own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/carer-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-323",
+      "wording": "Tonight’s phone time isn’t shown here. Check it with the adult before they leave.",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra B04 J04-11, B05 J05-24 (26 Dec). components/household/CarerBrief.tsx (CARER_SAFETY); tests/household/carer-homes.test.tsx. Group carer-safety, which w3-carer and w3-two-homes need; closed, the brief stays closed as before. Astra's words, whenever no time shows: none agreed, or the times wording (group times) still closed. Replaces CLM-7405 and 7406.",
+      "scope": "Adult-held carer brief, on screen or printed on its own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/carer-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Tonight",
+        "Phones away by"
+      ]
+    },
+    {
+      "id": "CLM-422-324",
+      "wording": "If tomorrow is a school day, phones stay away until",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra B04 J04-12 (26 Dec). components/household/CarerBrief.tsx (CARER_SAFETY); tests/household/carer-homes.test.tsx. Group carer-safety, which w3-carer and w3-two-homes need; closed, the brief stays closed as before. Astra's words, then the agreed morning time; shown whenever a morning time is agreed, not from a weekday guess. The kicker adds tonight's date.",
+      "scope": "Adult-held carer brief, on screen or printed on its own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/carer-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-325",
+      "wording": "Print a brief for a babysitter, grandparent or carer using the choices on your map.",
+      "sources": [
+        "components/household/MapHome.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra B04 J04-13 (26 Dec). components/household/CarerBrief.tsx (CARER_SAFETY); tests/household/carer-homes.test.tsx. Group carer-safety, which w3-carer and w3-two-homes need; closed, the brief stays closed as before. Astra's words, on the household page above Open the carer brief. Replaces CLM-7428: \"one-page\" is not checked for the fullest household.",
+      "scope": "Adult-held carer brief, on screen or printed on its own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/carer-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Carers and other homes",
+        "Open the carer brief",
+        "Homes"
+      ]
+    },
+    {
+      "id": "CLM-422-326",
+      "wording": "Open the rules to discuss",
+      "sources": [
+        "components/household/MapHome.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra B04 J04-9 (26 Dec), Astra's words: the household page's button. components/household/MapHome.tsx. Group two-homes-safety, which w3-two-homes needs; closed, the view stays closed. tests/household/carer-homes.test.tsx.",
+      "scope": "Adult-held shared rules for a child who also lives in another home. Fixed map choices only.",
+      "owner": "KW-352/two-homes-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-327",
+      "wording": "What we could agree across both homes",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra B04 J04-9 (26 Dec), Astra's words: the view's heading, in place of CLM-7416. One adult's map is not an agreement between homes. tests/household/carer-homes.test.tsx.",
+      "scope": "Adult-held shared rules for a child who also lives in another home. Fixed map choices only.",
+      "owner": "KW-352/two-homes-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-328",
+      "wording": "Rules to discuss",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra B04 J04-9 (26 Dec), Astra's words: the view's kicker. tests/household/carer-homes.test.tsx.",
+      "scope": "Adult-held shared rules for a child who also lives in another home. Fixed map choices only.",
+      "owner": "KW-352/two-homes-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-329",
+      "wording": "These are the choices on this map. Share them only if you can do that without risk. Follow any arrangements already in place for contact and handovers.",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra B04 J04-9 (26 Dec): Astra's words, with \"only if it is safe\" written as \"only if you can do that without risk\" (the word rule; the phrase is from the shared words, part 5). Replaces CLM-7417, 7418 and 7419, which told the adult to go through the rules at handover. Emergency and safeguarding wording: flagged for Ben's page. tests/household/carer-homes.test.tsx.",
+      "scope": "Adult-held shared rules for a child who also lives in another home. Fixed map choices only.",
+      "owner": "KW-352/two-homes-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-330",
+      "wording": "This course relates to a programme in your household plan.",
+      "sources": [
+        "components/household/NextLesson.tsx"
+      ],
+      "surfaces": [
+        "/library/courses"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra B04 J04-16 (26 Dec), Astra's words: lib/academy/course-fallback.ts matches a programme and a person, not one lesson to one step. Replaces CLM-7604. Group lesson-words, which w3-lesson needs. tests/household/learn.test.tsx.",
+      "scope": "Top of Learn (/library/courses). Adult-held; fixed choices only.",
+      "owner": "KW-352/lesson-words",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Suggested next lesson",
+        "Open the lesson",
+        "about",
+        "min"
+      ]
+    },
+    {
+      "id": "CLM-422-331",
+      "wording": "This course relates to a device, app or AI tool on your map.",
+      "sources": [
+        "components/household/NextLesson.tsx"
+      ],
+      "surfaces": [
+        "/library/courses"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra B04 J04-17 (26 Dec), Astra's words: an AI tool alone gives this reason. Replaces CLM-7605. tests/household/learn.test.tsx.",
+      "scope": "Top of Learn (/library/courses). Adult-held; fixed choices only.",
+      "owner": "KW-352/lesson-words",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-332",
+      "wording": "This is the first unfinished lesson in a course you’ve started here.",
+      "sources": [
+        "components/household/NextLesson.tsx"
+      ],
+      "surfaces": [
+        "/library/courses"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra B04 J04-18 (26 Dec), Astra's words: the pick is the first lesson not marked done in this browser, which may come before one already done. Replaces CLM-7606. tests/household/learn.test.tsx.",
+      "scope": "Top of Learn (/library/courses). Adult-held; fixed choices only.",
+      "owner": "KW-352/lesson-words",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-333",
+      "wording": "This lesson is for adults managing the family plan.",
+      "sources": [
+        "components/household/NextLesson.tsx"
+      ],
+      "surfaces": [
+        "/library/courses"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra B04 J04-19 (26 Dec), Astra's words: no duration is known for a parent course, so no \"short\". Replaces CLM-7608. tests/household/learn.test.tsx.",
+      "scope": "Top of Learn (/library/courses). Adult-held; fixed choices only.",
+      "owner": "KW-352/lesson-words",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-334",
+      "wording": "Each course has three practical lessons. Where a tool is available, you’ll find a link in the course.",
+      "sources": [
+        "app/library/courses/page.tsx"
+      ],
+      "surfaces": [
+        "/library/courses"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra B04 J04-19 (26 Dec), Astra's words: components/MemberCourse.tsx shows Open the linked tool only when that tool is served, and every shown course has three lessons (lib/member/data/courses.json). Group lesson-words; closed, the earlier line. tests/household/learn.test.tsx.",
+      "scope": "Member courses page. Adult-held.",
+      "owner": "KW-352/lesson-words",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
@@ -44681,7 +45231,7 @@
       "evidence": "lib/academy/next-lesson.ts, lib/academy/course-fallback.ts and tests/household/learn.test.tsx. Fixed reasons only; no names; academy pages appear only when switched on.",
       "scope": "Top of Learn (/library/courses), off Today since 22 Dec, and academy practice. Adult-held; local plan dates and fixed choices only.",
       "owner": "KW-352/w3-learn",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Suggested next lesson",
@@ -44703,7 +45253,7 @@
       "evidence": "lib/academy/next-lesson.ts, lib/academy/course-fallback.ts and tests/household/learn.test.tsx. Fixed reasons only; no names; academy pages appear only when switched on.",
       "scope": "Top of Learn (/library/courses), off Today since 22 Dec, and academy practice. Adult-held; local plan dates and fixed choices only.",
       "owner": "KW-352/w3-learn",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -44719,7 +45269,7 @@
       "evidence": "lib/academy/next-lesson.ts, lib/academy/course-fallback.ts and tests/household/learn.test.tsx. Fixed reasons only; no names; academy pages appear only when switched on.",
       "scope": "Top of Learn (/library/courses), off Today since 22 Dec, and academy practice. Adult-held; local plan dates and fixed choices only.",
       "owner": "KW-352/w3-learn",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -44751,7 +45301,7 @@
       "evidence": "lib/academy/next-lesson.ts, lib/academy/course-fallback.ts and tests/household/learn.test.tsx. Fixed reasons only; no names; academy pages appear only when switched on.",
       "scope": "Top of Learn (/library/courses), off Today since 22 Dec, and academy practice. Adult-held; local plan dates and fixed choices only.",
       "owner": "KW-352/w3-learn",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -44933,9 +45483,7 @@
       "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
       "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
       "owner": "KW-352/w3-homes",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
+      "status": "withdrawn",
       "editor": "Ben",
       "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
@@ -44994,7 +45542,7 @@
       "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
       "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
       "owner": "KW-352/w3-homes",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -45026,7 +45574,7 @@
       "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
       "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
       "owner": "KW-352/w3-homes",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Tonight",
@@ -45048,7 +45596,7 @@
       "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
       "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
       "owner": "KW-352/w3-homes",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -45064,7 +45612,7 @@
       "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
       "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
       "owner": "KW-352/w3-homes",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Phone-free places",
@@ -45088,7 +45636,7 @@
       "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
       "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
       "owner": "KW-352/w3-homes",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Family code word"
@@ -45107,7 +45655,7 @@
       "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
       "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
       "owner": "KW-352/w3-homes",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -45123,7 +45671,7 @@
       "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
       "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
       "owner": "KW-352/w3-homes",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -45139,7 +45687,7 @@
       "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
       "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
       "owner": "KW-352/w3-homes",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -45155,7 +45703,7 @@
       "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
       "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
       "owner": "KW-352/w3-homes",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -45190,9 +45738,7 @@
       "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
       "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
       "owner": "KW-352/w3-homes",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
+      "status": "withdrawn",
       "editor": "Ben",
       "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
@@ -45210,9 +45756,7 @@
       "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
       "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
       "owner": "KW-352/w3-homes",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
+      "status": "withdrawn",
       "editor": "Ben",
       "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
@@ -45230,7 +45774,7 @@
       "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
       "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
       "owner": "KW-352/w3-homes",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Shared rules for both homes"
@@ -45249,7 +45793,7 @@
       "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
       "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
       "owner": "KW-352/w3-homes",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -45265,7 +45809,7 @@
       "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
       "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
       "owner": "KW-352/w3-homes",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -45281,7 +45825,7 @@
       "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
       "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
       "owner": "KW-352/w3-homes",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -45404,9 +45948,7 @@
       "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
       "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
       "owner": "KW-352/w3-homes",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
+      "status": "withdrawn",
       "editor": "Ben",
       "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
@@ -45445,7 +45987,7 @@
       "evidence": "components/household/MapHome.tsx and tests/household/carer-homes.test.tsx. Check held and approved states.",
       "scope": "Household page entry for the carer brief and the two-homes view. Adult-held.",
       "owner": "KW-352/w3-homes",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Carers and other homes",
@@ -45550,9 +46092,7 @@
       "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
       "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
       "owner": "KW-352/w3-homes",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
+      "status": "withdrawn",
       "editor": "Ben",
       "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
@@ -45570,9 +46110,7 @@
       "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
       "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
       "owner": "KW-352/w3-homes",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
+      "status": "withdrawn",
       "editor": "Ben",
       "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
@@ -45590,9 +46128,7 @@
       "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
       "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
       "owner": "KW-352/w3-homes",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
+      "status": "withdrawn",
       "editor": "Ben",
       "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."

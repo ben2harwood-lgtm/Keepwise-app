@@ -142,7 +142,23 @@ export function MemberMenu({ menu, baseSchema }: { menu: Menu; baseSchema: Membe
   // On the rail, the same: a link to this page moves focus to its section (after the router has scrolled there).
   const railPick = (href: string) => { if (samePage(href, window.location)) window.setTimeout(() => focusTarget(href), 50); };
   // A link opened from the panel changes the page under a layout that stays mounted, so close the panel.
-  useEffect(() => { close(); }, [pathname]);
+  // Only on a real change of page: the browser's own command can open the panel before scripts start, and the first
+  // run of this effect must not close it under someone reading (Astra B01 J01-15).
+  const shownPath = useRef(pathname);
+  useEffect(() => {
+    if (shownPath.current === pathname) return;
+    shownPath.current = pathname;
+    close();
+  }, [pathname]);
+  // Widening past the rail's breakpoint hides the panel by CSS; close it too, so the page is never left inert behind
+  // an invisible dialog (Astra B05 J05-19). Matches menu.module.css (the panel shows at 960px and below).
+  useEffect(() => {
+    const wide = window.matchMedia?.("(min-width: 961px)");
+    if (!wide) return;
+    const change = () => { if (wide.matches && panel.current?.open) close(); };
+    wide.addEventListener?.("change", change);
+    return () => wide.removeEventListener?.("change", change);
+  }, []);
   const happened = shown.top.find((item) => item.id === "happened");
 
   return <>

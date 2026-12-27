@@ -49,13 +49,20 @@ it("requires a complete register, Ben and a dated editor for every section", () 
     .every(c => page.has(c.id) && c.approvedBy === "Ben" && c.editor === "Ben" && c.approvedOn === "2026-12-22")).toBe(true);
   // CLM-7601 was withdrawn on 22 Dec ("What's due this week" now hides when nothing is due): no group uses it.
   // CLM-3887 was withdrawn on 26 Dec: Replace now asks again whenever saved choices changed (Astra A08 J06-2, CLM-3997).
-  expect(rows.every(c => c.status === "approved" || c.status === "pending-ben" || (c.status === "withdrawn" && ["CLM-7601", "CLM-3887"].includes(c.id)))).toBe(true);
+  // 26 Dec, Astra's group B answers: the rows below were replaced by CLM-422-301 to 334 (each in its own closed group).
+  const replaced26 = ["CLM-3987","CLM-3989","CLM-3993","CLM-7400","CLM-7403","CLM-7405","CLM-7406","CLM-7407","CLM-7408","CLM-7409","CLM-7410",
+    "CLM-7411","CLM-7412","CLM-7414","CLM-7415","CLM-7416","CLM-7417","CLM-7418","CLM-7419","CLM-7426","CLM-7428","CLM-7433","CLM-7434","CLM-7435",
+    "CLM-7604","CLM-7605","CLM-7606","CLM-7608"];
+  expect(rows.every(c => c.status === "approved" || c.status === "pending-ben" || (c.status === "withdrawn" && ["CLM-7601", "CLM-3887", ...replaced26].includes(c.id)))).toBe(true);
   expect(dashboardApprovals(undefined,"2026-12-21")).toBe("dashboard,times,child");
-  const signed = rows.map(c => c.status === "withdrawn" ? c : ({...c,status:"approved",approvedBy:"Ben",approvedOn:"2026-12-11",editor:"fixture",editedOn:"2026-12-10"}));
+  const sign = (c: typeof rows[number]) => c.status === "withdrawn" ? c : ({...c,status:"approved",approvedBy:"Ben",approvedOn:"2026-12-11",editor:"fixture",editedOn:"2026-12-10"});
+  // Search also shows library search's own rows (Astra B05 J05-9): signed here too.
+  const searchRows = ["CLM-3770", "CLM-6050", "CLM-6051", "CLM-6052"];
+  const signed = [...rows.map(sign), ...claims.filter(c => searchRows.includes(c.id)).map(sign)];
   const W3 = "w3-birthday,w3-school,w3-carer,w3-two-homes,w3-due,w3-lesson,w3-look-closer";
   // 22 Dec: the household page's folds and labels, the times step, the problem line and the singular summary words,
   // then PR 417's short app guides page, then the 23 Dec groups.
-  const LATER = "household-page,problem-line,times-step,plurals,app-guides,practise-title,restore-answers,remove-confirm,holiday-times,restore-date,worries-999,worries-bank,worries-rhc,restore-recheck,restore-kept";
+  const LATER = "household-page,problem-line,times-step,plurals,app-guides,practise-title,restore-answers,remove-confirm,holiday-times,restore-date,worries-999,worries-bank,worries-rhc,restore-recheck,restore-kept,library-999,calendar-words,clear-words,restore-no-map,carer-safety,two-homes-safety,lesson-words";
   expect(dashboardApprovals(signed,"2026-12-11")).toBe(`dashboard,times,child,provider,directory,${W3},notice,sharing-details,storage,relative,yearly-check-in,menu,search,${LATER}`);
   // The wave 3 features open only with the privacy notice lines that describe them, never before.
   const noNotice = signed.map(c => c.owner === "KW-352/notice" && c.id === "CLM-7824" ? {...c,status:"pending-ben"} : c);
@@ -64,23 +71,24 @@ it("requires a complete register, Ben and a dated editor for every section", () 
   const pend = (...ids: string[]) => signed.map(c => ids.includes(c.id) ? {...c,status:"pending-ben"} : c);
   expect(dashboardApprovals(pend("CLM-7200"),"2026-12-11")).toBe(`dashboard,times,child,provider,directory,${W3.replace("w3-school,","")},notice,sharing-details,storage,relative,yearly-check-in,menu,search,${LATER}`);
   // The carer brief opens without the two-homes page, and the lesson and the due list without Look closer.
-  expect(dashboardApprovals(pend("CLM-7416"),"2026-12-11")).toContain("w3-carer,w3-due");
-  expect(dashboardApprovals(pend("CLM-7416"),"2026-12-11")).not.toContain("w3-two-homes");
+  expect(dashboardApprovals(pend("CLM-7420"),"2026-12-11")).toContain("w3-carer,w3-due");
+  expect(dashboardApprovals(pend("CLM-7420"),"2026-12-11")).not.toContain("w3-two-homes");
   expect(dashboardApprovals(pend("CLM-7610"),"2026-12-11")).toContain("w3-due,w3-lesson,notice");
   expect(dashboardApprovals(pend("CLM-7610"),"2026-12-11")).not.toContain("w3-look-closer");
-  expect(dashboardApprovals(pend("CLM-7605"),"2026-12-11")).toContain("w3-due,w3-look-closer");
+  expect(dashboardApprovals(pend("CLM-7607"),"2026-12-11")).toContain("w3-due,w3-look-closer");
   // The notice never opens on its own: with no wave 3 group complete it stays closed too.
   const noW3 = signed.map(c => /^KW-352\/w3-/.test(c.owner) ? {...c,status:"pending-ben"} : c);
   expect(dashboardApprovals(noW3,"2026-12-11")).toBe(`dashboard,times,child,provider,directory,sharing-details,storage,relative,yearly-check-in,menu,search,${LATER}`);
   // A new row under a split owner that no group claims closes every group of that owner until it is placed.
-  const stray = [...signed, {...signed.find(c => c.id === "CLM-7400")!, id:"CLM-7499"}];
+  const stray = [...signed, {...signed.find(c => c.id === "CLM-7401")!, id:"CLM-7499"}];
   expect(dashboardApprovals(stray,"2026-12-11")).not.toMatch(/w3-carer|w3-two-homes/);
   // Find a guide or tool (22 Dec): its own group, closed in this build, and only its own row keeps it closed.
   expect(dashboardApprovals()).not.toContain("search");
   expect(dashboardApprovals(pend("CLM-3976"),"2026-12-11")).toBe(`dashboard,times,child,provider,directory,${W3},notice,sharing-details,storage,relative,yearly-check-in,menu,${LATER}`);
   // Each of the 22 Dec groups is closed today and opens on its own: one pending row closes only its own group.
   for (const group of LATER.split(",")) expect(dashboardApprovals()).not.toContain(group);
-  for (const [id, group] of [["CLM-3940","household-page"],["CLM-3896","problem-line"],["CLM-3897","times-step"],["CLM-3977","plurals"],["CLM-3987","practise-title"],["CLM-3988","restore-answers"],["CLM-3989","remove-confirm"],["CLM-3990","holiday-times"],["CLM-3992","restore-date"],["CLM-3993","restore-date"],["CLM-3994","worries-999"],["CLM-3995","worries-bank"],["CLM-3996","worries-rhc"]])
+  for (const [id, group] of [["CLM-3940","household-page"],["CLM-3896","problem-line"],["CLM-3897","times-step"],["CLM-3977","plurals"],["CLM-422-301","practise-title"],["CLM-3988","restore-answers"],["CLM-422-302","remove-confirm"],["CLM-3990","holiday-times"],["CLM-3992","restore-date"],["CLM-422-303","restore-date"],
+    ["CLM-422-305","library-999"],["CLM-422-309","clear-words"],["CLM-422-310","restore-no-map"],["CLM-3994","worries-999"],["CLM-3995","worries-bank"],["CLM-3996","worries-rhc"]])
     expect(dashboardApprovals(pend(id),"2026-12-11")).toBe(`dashboard,times,child,provider,directory,${W3},notice,sharing-details,storage,relative,yearly-check-in,menu,search,${LATER}`.replace(","+group, ""));
   // CLM-3979 and CLM-3980: Keep a copy's plain words (launch review, 22 Dec), a second run of the same group.
   // CLM-3984 to CLM-3986: Saved sheets and practice in plain words (23 Dec), a third run.
@@ -92,9 +100,25 @@ it("requires a complete register, Ben and a dated editor for every section", () 
   expect(rows.filter(c => c.owner === "KW-352/search").map(c => [c.id, c.wording, c.status])).toEqual([["CLM-3976", "Find a guide or tool", "pending-ben"],
     ["CLM-3981", "First-phone set-up steps", "pending-ben"], ["CLM-3983", "Nothing matched your search.", "pending-ben"]]);
   expect(dashboardApprovals(pend("CLM-3983"),"2026-12-11")).not.toContain("search");
-  // CLM-3982 (23 Dec): the carer heading sits in w3-carer, so the carer brief waits for it, and two-homes doesn't.
+  // CLM-3982 (23 Dec): the carer heading sits in w3-carer, so the carer brief waits for it. Two-homes now waits for the
+  // carer brief too: its Homes choice and print line are the brief's words (Astra B05 J05-8).
   expect(dashboardApprovals(pend("CLM-3982"),"2026-12-11").split(",")).not.toContain("w3-carer");
-  expect(dashboardApprovals(pend("CLM-3982"),"2026-12-11").split(",")).toContain("w3-two-homes");
+  expect(dashboardApprovals(pend("CLM-3982"),"2026-12-11").split(",")).not.toContain("w3-two-homes");
+  // Astra 26 Dec: the carer brief and two-homes view never open without their safety lines, the due list without its
+  // calendar lines, the lesson card without its reasons, and search without library search's rows or the dashboard.
+  const without = (id: string) => dashboardApprovals(pend(id),"2026-12-11").split(",");
+  expect(without("CLM-422-311")).not.toContain("w3-carer");
+  expect(without("CLM-422-311")).not.toContain("w3-two-homes");
+  expect(without("CLM-422-311")).not.toContain("carer-safety");
+  expect(without("CLM-422-311")).toContain("w3-due");
+  expect(without("CLM-422-327")).not.toContain("w3-two-homes");
+  expect(without("CLM-422-327")).toContain("w3-carer");
+  expect(without("CLM-422-306")).not.toContain("w3-due");
+  expect(without("CLM-422-306")).toContain("w3-lesson");
+  expect(without("CLM-422-330")).not.toContain("w3-lesson");
+  expect(without("CLM-422-330")).toContain("w3-due");
+  for (const id of searchRows) expect(without(id)).not.toContain("search");
+  expect(without("CLM-1800")).not.toContain("search");
   // Search's page names (CLM-3981) keep it closed too, and it never opens before the menu, whose names it lists.
   expect(dashboardApprovals(pend("CLM-3981"),"2026-12-11")).not.toContain("search");
   expect(dashboardApprovals(pend("CLM-3956"),"2026-12-11")).not.toMatch(/menu|search/);

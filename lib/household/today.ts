@@ -10,7 +10,7 @@
  *   memory only and never saved: the set-up says so). Otherwise the first step that is answered on the map, so it
  *   can be finished on the spot, or else the plan's first step.
  */
-import type { FirstConcern, HouseholdMap, PersonId } from "./state";
+import type { HouseholdMap } from "./state";
 import type { Plan, PlannedAction } from "./plan";
 import { modeOf, nightOf } from "./routine";
 import { checkInState } from "./plan";
@@ -25,14 +25,11 @@ export const TODAY_STEPS = 3;
 /** The family code word step (lib/household/plan.ts householdActions). */
 const CODE_WORD_KEY = "codeword";
 
-let remembered: { concern: FirstConcern; person: PersonId } | null = null;
-/** Set-up's concern, for this tab's memory only. Cleared on reload; never written to storage or sent. */
-export function rememberConcern(concern: FirstConcern | null, person?: PersonId) {
-  remembered = concern && person ? { concern, person } : null;
-}
-export const setupConcern = () => remembered;
+import { rememberConcern, setupConcern } from "./concern";
+export { rememberConcern, setupConcern };
+type Remembered = ReturnType<typeof setupConcern>;
 
-const tonightAgreed = (map: HouseholdMap, today: string) => {
+export const tonightAgreed = (map: HouseholdMap, today: string) => {
   const time = map.times?.[nightOf(today, modeOf(map))];
   return !!time && time !== "not-decided";
 };
@@ -42,7 +39,7 @@ export function timesFirst(map: HouseholdMap, today: string, times: boolean) {
   return times && map.people.some((p) => p.role === "child") && !tonightAgreed(map, today);
 }
 
-function fitsConcern(action: PlannedAction, { concern, person }: NonNullable<typeof remembered>) {
+function fitsConcern(action: PlannedAction, { concern, person }: NonNullable<Remembered>) {
   const [kind, who] = action.key.split(":");
   if (concern === "scams") return (kind === "checks" && who === person) || kind === "codeword";
   if (who !== person) return false;
@@ -51,7 +48,7 @@ function fitsConcern(action: PlannedAction, { concern, person }: NonNullable<typ
 }
 
 /** The plan step that fits the set-up concern, else the first answer step, else the first step. */
-function nextAction(week: readonly PlannedAction[], concern: typeof remembered): PlannedAction | undefined {
+function nextAction(week: readonly PlannedAction[], concern: Remembered): PlannedAction | undefined {
   const byConcern = concern ? week.filter((a) => fitsConcern(a, concern))
     .sort((a, b) => Number(b.key.endsWith(":" + concern.person)) - Number(a.key.endsWith(":" + concern.person)))[0] : undefined;
   return byConcern ?? week.find((a) => a.answer) ?? week[0];
@@ -71,12 +68,23 @@ export function orderedWeek(plan: Plan, concern = setupConcern()): PlannedAction
   return second ? [first, second, ...rest.filter((a) => a !== second)] : [first, ...rest];
 }
 
-/** The steps in Today's order, at most TODAY_STEPS. */
+/**
+ * The steps in Today's order, at most TODAY_STEPS. `times` is the times and times-step groups together: closed, This
+ * week keeps the plan's own order, as approved on 20 December (Astra B05 J05-11).
+ */
 export function todaySteps(map: HouseholdMap, plan: Plan, today: string, times: boolean, concern = setupConcern()): TodayStep[] {
-  const steps: TodayStep[] = orderedWeek(plan, concern).map((action) => ({ kind: "action", action }));
+  const steps: TodayStep[] = (times ? orderedWeek(plan, concern) : plan.thisWeek).map((action) => ({ kind: "action", action }));
   if (timesFirst(map, today, times)) steps.unshift({ kind: "times", minutes: TIMES_STEP.minutes });
   return steps.slice(0, TODAY_STEPS);
 }
+
+/**
+ * The step a Today link opens, held in this tab's memory only, never in the address (Astra B05 J05-4). Taken once by
+ * the household page.
+ */
+let aimedStep: string | null = null;
+export const aimAtStep = (key: string) => { aimedStep = key; };
+export const takeStepTarget = () => { const key = aimedStep; aimedStep = null; return key; };
 
 /** The household page id of a plan step's card, for links that open that step. */
 export const stepId = (key: string) => "step-" + key.replace(/[^a-zA-Z0-9-]/g, "-");

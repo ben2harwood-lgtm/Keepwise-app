@@ -132,7 +132,10 @@ describe("deleting it", () => {
     const gate = read("components/household/BrowserBoundary.tsx");
     expect(gate).toContain("void dropOldRecord();");
     expect(gate).toContain(".sweepRecords()");
-    expect(read("components/MemberHousehold.tsx")).toContain('scope === "all" && hasIncidents() && !deleteRecords()');
+    // Clear everything tries the records whatever happened to course progress, and when the check can't read them
+    // (Astra B03 J03-2): tests/household/astra-26-dec.test.tsx.
+    expect(read("components/MemberHousehold.tsx")).toContain('const left = scope === "all" ? clearRest() : [];');
+    expect(read("components/MemberHousehold.tsx")).toContain("if (incidents() !== false && !deleteIncidents())");
   });
 });
 

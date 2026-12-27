@@ -2,7 +2,7 @@
 /**
  * The carer brief (wave 3, w3-carer) and the shared rules for both homes (w3-two-homes): one-page views made from the household map,
  * on screen or printed on their own. Fixed choices only: no names, numbers, addresses or the code word itself.
- * Adults write names and numbers on the printout by hand. Printing sends nothing to anyone.
+ * Adults write names and numbers on the printout by hand. The print itself goes wherever the adult's printer sends it.
  */
 import NextLink from "next/link";
 import React, { useEffect, useRef } from "react";
@@ -31,27 +31,54 @@ function useFocus() {
   return top;
 }
 
-/** A one-page brief for a babysitter, grandparent or carer, for tonight. */
+/**
+ * The brief's safety lines (Astra B04, 26 Dec; group carer-safety, which w3-carer needs). 999 comes first, before any
+ * routine; the 101, children's services and picture lines are the shared words (emergency-pages chosen words, 26 Dec).
+ */
+export const CARER_SAFETY = {
+  first: "Call 999 now if anyone is in immediate danger, a crime is happening now, or someone is seriously hurt or dangerously ill. Tell them where you are. Follow their instructions.",
+  callsHeading: "Unexpected calls and messages",
+  calls: "If someone may be in immediate danger, call 999 yourself. For any other unusual request, hang up or stop replying. Don’t send money or give out details. Check with an adult you trust using a number you already know is theirs.",
+  tells: "If a child tells you something worrying, listen. Say ‘You did the right thing telling me. It isn’t your fault. I need to tell someone who can help.’ Don’t promise to keep it secret. Don’t contact anyone who may be involved. Get help straight away, even if you can reach a parent.",
+  night: "If a child may be unsafe, don’t wait for a helpline to open. Call 999 if they’re in immediate danger. Otherwise call the police on 101, or contact children’s social services where the child lives. In Northern Ireland, that’s the Gateway team in office hours, and the Regional Emergency Social Work Service on 0800 197 9995 at other times.",
+  picture: "Don’t open, save, screenshot, copy, download or forward a nude or sexual image or video of an under-18, and don’t ask a child to show or resend it.",
+  already: "If you already have it, in a message or on your device, ask the police straight away what to do with it, and don’t keep it longer than they tell you to.",
+  privacy: "The brief leaves out personal names, personal phone numbers and the code word. Check what it shows before printing. Keep it private and collect it afterwards.",
+  contacts: "Before you leave, agree who the carer can contact and how. Check they know where they are in case they need 999.",
+  noDevices: "No devices listed for this child.",
+  printer: "Choose a printer you trust. Check who can see the printout or any saved copy.",
+  intro: "These are the phone rules shown on our map.",
+  noTime: "Tonight’s phone time isn’t shown here. Check it with the adult before they leave.",
+  morning: "If tomorrow is a school day, phones stay away until",
+} as const;
+
+const briefDay = (day: string) => new Date(day + "T12:00:00Z").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
+
+/** A brief for a babysitter, grandparent or carer, for tonight. */
 export function CarerBrief({ map, today, onClose }: { map: HouseholdMap; today: string; onClose: () => void }) {
   const { viewer } = useViewer(map);
   const top = useFocus();
-  if (!approved("w3-carer")) return null;
+  if (!approved("w3-carer") || !approved("carer-safety")) return null;
   const brief = carerBrief(map, today, viewer);
+  // A saved time shows only with its wording (group times); otherwise the brief says it isn't shown, never "not set".
   const times = approved("times");
   return <section className={styles.brief} data-carer-brief aria-labelledby="carer-title">
     <Controls onClose={onClose} print="Print the brief" />
-    <p className={`${styles.muted} ${styles.noPrint}`}>The brief uses only the choices on your map, so it has no names, phone numbers or code word on it. Add names and numbers by hand once it’s printed.</p>
-    <p className={styles.briefKicker}>Carer brief · {NIGHT_WORDS[brief.night]}</p>
+    <p className={`${styles.muted} ${styles.noPrint}`}>{CARER_SAFETY.privacy} Add names and numbers by hand once it’s printed.</p>
+    <p className={`${styles.muted} ${styles.noPrint}`}>{CARER_SAFETY.contacts}</p>
+    <p className={`${styles.muted} ${styles.noPrint}`}>{CARER_SAFETY.printer}</p>
+    <p className={styles.briefKicker}>Carer brief · {NIGHT_WORDS[brief.night]} · {briefDay(today)}</p>
     <h2 id="carer-title" ref={top} tabIndex={-1} className={styles.briefTitle}>{brief.children.length > 1
       ? "While you’re looking after the children" : "While you’re looking after our child"}</h2>
-    <p className={styles.briefLine}>These are the phone times and places we agreed as a family. You don’t need to look through anyone’s phone or messages.</p>
+    <p className={styles.briefBig} data-carer-first>{CARER_SAFETY.first}</p>
+    <p className={styles.briefLine}>{CARER_SAFETY.intro} You don’t need to look through anyone’s phone or messages.</p>
 
     <div className={styles.briefPart}>
       <h3 className={styles.h3}>Tonight</h3>
       {times && brief.tonight
         ? <p className={styles.briefBig}>Phones away by {spokenTime(brief.tonight)}.</p>
-        : <p className={styles.briefLine}>No phone time is set on our map for tonight. Ask us, or write it here:<span className={styles.briefWrite} aria-hidden="true" /></p>}
-      {times && brief.morning && <p className={styles.briefLine}>Phones not before {spokenTime(brief.morning)} tomorrow morning.</p>}
+        : <p className={styles.briefLine}>{CARER_SAFETY.noTime}</p>}
+      {times && brief.morning && <p className={styles.briefLine}>{CARER_SAFETY.morning} {spokenTime(brief.morning)}.</p>}
     </div>
 
     {brief.free.length > 0 && <div className={styles.briefPart}>
@@ -63,16 +90,14 @@ export function CarerBrief({ map, today, onClose }: { map: HouseholdMap; today: 
       <h3 className={styles.h3}>{brief.children.length > 1 ? "The children" : "Our child"}</h3>
       <ul className={styles.briefList}>{brief.children.map((child) => <li key={child.id}>
         <strong>{child.label}</strong> · Age {child.age}
-        <br />{child.devices.length ? <>Devices: {child.devices.join(", ")}</> : "No devices on our map."}
+        <br />{child.devices.length ? <>Devices: {child.devices.join(", ")}</> : CARER_SAFETY.noDevices}
         {child.charge && <><br />Phone charges overnight in {child.charge}.</>}
       </li>)}</ul>
     </div>}
 
     <div className={styles.briefPart}>
-      <h3 className={styles.h3}>Family code word</h3>
-      <p className={styles.briefLine}>{brief.codeWord
-        ? "We have a family code word. If a call or message says it’s from us and asks for something unusual, don’t act on it. Stop and call us back on a number written on this sheet."
-        : "We haven’t agreed a family code word yet. If a call or message says it’s from us and asks for something unusual, call us back first."}</p>
+      <h3 className={styles.h3}>{CARER_SAFETY.callsHeading}</h3>
+      <p className={styles.briefLine}>{CARER_SAFETY.calls}</p>
     </div>
 
     <div className={styles.briefPart}>
@@ -82,28 +107,35 @@ export function CarerBrief({ map, today, onClose }: { map: HouseholdMap; today: 
       </dl>
     </div>
 
-    <p className={styles.briefBig}>If anyone is in immediate danger or badly hurt, call 999 first. If something else feels wrong, stop and call the parent on a number written on this sheet.</p>
-    <p className={styles.briefLine}>Call 999 if a child is in immediate danger. Otherwise, if you can’t reach the parent and you’re worried about a child’s safety, or if you suspect abuse, call the police on 101 or contact local children’s social services (in Northern Ireland, the Gateway team at the local Health and Social Care Trust).</p>
-    <p className={styles.briefLine}>Don’t open, save, screenshot, copy or forward a nude or sexual image of anyone under 18, even to show us.</p>
-    <p className={`${styles.briefLine} ${styles.muted}`}>We’d always rather you called.</p>
+    <p className={styles.briefLine}>{CARER_SAFETY.tells}</p>
+    <p className={styles.briefLine}>{CARER_SAFETY.night}</p>
+    <p className={styles.briefLine}>{CARER_SAFETY.picture} {CARER_SAFETY.already}</p>
   </section>;
 }
+
+/**
+ * The shared rules for both homes as rules to discuss (Astra B04 J04-9, group two-homes-safety): one adult's map is not
+ * an agreement between homes, and a handover may not be a time to talk.
+ */
+export const TWO_HOMES_SAFETY = {
+  heading: "What we could agree across both homes",
+  kicker: "Rules to discuss",
+  share: "These are the choices on this map. Share them only if you can do that without risk. Follow any arrangements already in place for contact and handovers.",
+} as const;
 
 /** The agreed times and rules that travel with a child who also spends time in another home. */
 export function SharedRules({ map, onClose, sheet }: { map: HouseholdMap; onClose: () => void; sheet: [string, string][] }) {
   const { label } = useViewer(map);
   const top = useFocus();
-  if (!approved("w3-two-homes")) return null;
+  if (!approved("w3-two-homes") || !approved("two-homes-safety") || !approved("carer-safety")) return null;
   const rules = sharedRules(map);
   const times = approved("times");
   const sheetHref = servedPath(SHEET_HREF);
   return <section className={styles.brief} data-shared-rules aria-labelledby="homes-title">
     <Controls onClose={onClose} print="Print the list" />
-    <p className={styles.briefKicker}>Shared rules for both homes</p>
-    <h2 id="homes-title" ref={top} tabIndex={-1} className={styles.briefTitle}>What stays the same in both homes</h2>
-    <p className={styles.briefLine}>These are the times and rules on your map. {rules.coParent
-      ? "Go through them with the co-parent at handover, so both homes say the same thing."
-      : "Go through them with the adult in the other home at handover, so both homes say the same thing."}</p>
+    <p className={styles.briefKicker}>{TWO_HOMES_SAFETY.kicker}</p>
+    <h2 id="homes-title" ref={top} tabIndex={-1} className={styles.briefTitle}>{TWO_HOMES_SAFETY.heading}</h2>
+    <p className={styles.briefLine}>{TWO_HOMES_SAFETY.share}</p>
     <p className={`${styles.briefLine} ${styles.muted}`}>They are agreements between adults, not a way to check up on a child.</p>
 
     <div className={styles.briefPart}>
@@ -137,6 +169,6 @@ export function SharedRules({ map, onClose, sheet }: { map: HouseholdMap; onClos
         ? "Change the caregiver and two-home sheet" : "Fill in the caregiver and two-home sheet"}</NextLink></p>}
     </div>
 
-    <p className={`${styles.briefLine} ${styles.muted}`}>Printing this sends nothing to anyone.</p>
+    <p className={`${styles.briefLine} ${styles.muted} ${styles.noPrint}`}>{CARER_SAFETY.printer}</p>
   </section>;
 }

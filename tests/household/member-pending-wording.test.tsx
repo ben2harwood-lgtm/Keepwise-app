@@ -176,7 +176,8 @@ async function memberMarkup(groups: string) {
 const approvedText = claims.filter((c) => c.status === "approved")
   .flatMap((c) => [c.wording, ...((c as { fixedParts?: string[] }).fixedParts ?? [])]).map((w) => normalise(visibleText(w)));
 // Labels the page already showed before this branch, now also a fixed part of a pending row (CLM-3941's fold title).
-const BEFORE = ["Clear everything saved in this browser"];
+// "Find official help": the link at the foot of Today (app/library/page.tsx), now also the 999 band's link (CLM-422-305).
+const BEFORE = ["Clear everything saved in this browser", "Find official help"];
 /**
  * Whole lines these pages showed before this branch, unchanged, that a pending row from another branch now quotes in
  * part (the joined build). Each comes out only as the exact element its named source renders: the source is rendered
@@ -422,11 +423,15 @@ describe("the member frame and the top of Learn (22 Dec)", () => {
   });
 
   it("with w3-lesson open, put the next lesson at the top of Learn, opening the lesson it names", async () => {
-    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", `${OPEN},w3-lesson`);
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", `${OPEN},w3-lesson,lesson-words`);
     const html = normalise(await coursesPage());
     expect(html).toMatch(/^.*Suggested next lesson Make the first-week plan Their First Phone/);
-    expect(html.indexOf("Suggested next lesson")).toBeLessThan(html.indexOf("Choose a course"));
+    expect(html.indexOf("Suggested next lesson")).toBeLessThan(html.indexOf("Each course has three practical lessons"));
     expect(await coursesPage()).toContain('href="/library/courses/their-first-phone#lesson-1"');
+    // Without its reasons (lesson-words) the card stays closed, and the page keeps its earlier line.
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", `${OPEN},w3-lesson`);
+    expect(normalise(await coursesPage())).not.toContain("Suggested next lesson");
+    expect(normalise(await coursesPage())).toContain("Choose a course");
   });
 });
 

@@ -454,7 +454,10 @@ describe("household clear controls", () => {
     expect(initial.html).toContain("Your set-up and conversation steps");
 
     initial.click(all);
-    screen({ courses, tools }).click("Download first");
+    const downloading = screen({ courses, tools }).click("Download first");
+    // Confirm clear waits for the download to finish (Astra B03 J03-3).
+    expect(screen({ courses, tools }).button("Confirm clear everything")!.props.disabled).toBe(true);
+    await downloading;
     const blob = url.mock.calls[0][0];
     if (!(blob instanceof Blob)) throw new Error("Expected a JSON download");
     const file = new File([blob], "household-choices.json");

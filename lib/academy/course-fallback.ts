@@ -8,10 +8,11 @@
  * next-course work, dashboard/old-tool-pages/next-lesson-not-used.patch). A course about something no child uses is
  * never offered, and a children's course never to a home without children. A course for an age band (COURSE_RULES
  * bands, the course's audience) is offered only for a child in that band, and the one that fits the youngest child wins
- * a tie: a home with children of 15-16 and 17-18 never gets "Their First Phone".
+ * a tie: a home with children of 15-16 and 17-18 never gets the first-phone course.
  *
- * Client-safe: the course catalogue itself (lib/member/data/courses.json) is server-only, so the titles this needs are
- * copied here and tests/household/learn.test.tsx keeps them in step. Worked out from the map's fixed choices, the plan's
+ * Client-safe: this module holds no course or lesson titles. The course catalogue (lib/member/data/courses.json) is
+ * member content and server-only, so the signed-in courses page passes the titles in (lib/academy/course-titles.ts,
+ * Astra B05 J05-10): they never sit in a script anyone can download. Worked out from the map's fixed choices, the plan's
  * open steps and the lessons this browser has marked done (`${course}:${index}`); nothing new is stored.
  */
 import { AGE_BANDS, CONSOLES, PHONES, type AgeBand, type AppKey, type DeviceId } from "../household/catalogue";
@@ -21,26 +22,11 @@ import type { ProgrammeId } from "../programmes/catalogue";
 import type { LessonReason } from "./next-lesson";
 
 export interface CourseRef { id: string; title: string; lessons: readonly string[] }
+/** Course and lesson titles by course id, from the server (lib/academy/course-titles.ts). */
+export type CourseTitles = Readonly<Record<string, { title: string; lessons: readonly string[] }>>;
 
-/** Parent courses the fallback can suggest, with their lesson titles (checked against courses.json in tests). */
-export const FALLBACK_COURSES = {
-  "their-first-phone": { title: "Their First Phone", lessons: ["Make the first-week plan", "Try the set-up together", "Make a handover pack"] },
-  "their-first-tablet": { title: "Their First Tablet", lessons: ["Choose what the tablet is for", "Set up the device before the apps", "Make handover a shared activity"] },
-  "starting-secondary-school": { title: "Starting Secondary School", lessons: ["Map the first week", "Agree the after-school routine", "Run one rehearsal"] },
-  "group-chats-and-messaging": { title: "Group Chats and Messaging", lessons: ["Decide which chats matter", "Make leaving an ordinary option", "Agree what stays in the group"] },
-  "understanding-gaming": { title: "Understanding Gaming", lessons: ["See what the game involves", "Put purchases in pounds", "Plan the end of a session"] },
-  "social-media-and-online-pressure": { title: "Social Media and Online Pressure", lessons: ["Find the reason behind the request", "Look at audience and prompts", "Set a date to talk again"] },
-  "ai-and-homework": { title: "AI and Homework: Keeping the Thinking", lessons: ["Find the rule for this task", "Give help a clear stopping point", "Write the homework agreement"] },
-  "screen-routines": { title: "Screen Routines That Fit Your Family", lessons: ["Choose the thing you want more room for", "Make the next action easy", "Adjust after a real week"] },
-  "conversations-without-the-lecture": { title: "Conversations Without the Lecture", lessons: ["Start when things are going well", "Try two ways of responding", "Make an adult promise you can keep"] },
-  "more-independence-less-guesswork": { title: "More Independence, Less Guesswork", lessons: ["Choose one responsibility to hand over", "Review age and account changes", "Look for something you can observe"] },
-  "scams-deepfakes-and-persuasive-content": { title: "Scams, Deepfakes and Persuasive Content", lessons: ["Notice the pressure to act", "Find a separate route to the source", "Make forwarding a decision"] },
-  "privacy-photos-and-digital-footprints": { title: "Privacy, Photos and Digital Footprints", lessons: ["See what a photo gives away", "Choose a rule everyone can apply", "Include the adults"] },
-  "ai-explained-for-parents": { title: "AI Explained for Parents", lessons: ["See what the tool is doing", "Choose a low-stakes use", "Talk about what stays private"] },
-  "ai-companions": { title: "AI Companions and Emotional Boundaries", lessons: ["Notice how the tool presents itself", "Agree what belongs with a person", "Plan an ordinary follow-up"] },
-  "getting-more-from-technology": { title: "Getting More from Technology", lessons: ["Choose an outcome someone can see", "Use help for a specific part", "Keep one habit that helped"] },
-} as const satisfies Record<string, Omit<CourseRef, "id">>;
-type CourseId = keyof typeof FALLBACK_COURSES;
+/** Lessons per parent course the fallback can suggest (checked against courses.json in tests). */
+const LESSONS_PER_COURSE = 3;
 
 const TABLETS: readonly DeviceId[] = ["ipad", "android-tablet"];
 const GAMES: readonly AppKey[] = ["roblox", "minecraft", "fortnite", "steam"];
@@ -58,7 +44,12 @@ interface CourseRule {
   onlyIfUsed?: true;
 }
 
-/** Every course in FALLBACK_COURSES, most useful first: earlier wins a tie. */
+type CourseId = "their-first-phone" | "their-first-tablet" | "starting-secondary-school" | "group-chats-and-messaging"
+  | "understanding-gaming" | "social-media-and-online-pressure" | "ai-and-homework" | "screen-routines"
+  | "conversations-without-the-lecture" | "more-independence-less-guesswork" | "scams-deepfakes-and-persuasive-content"
+  | "privacy-photos-and-digital-footprints" | "ai-explained-for-parents" | "ai-companions" | "getting-more-from-technology";
+
+/** Every parent course the fallback can suggest, most useful first: earlier wins a tie. */
 export const COURSE_RULES: Readonly<Record<CourseId, CourseRule>> = {
   "their-first-phone": { bands: ["5-10", "11-12", "13-14"], devices: PHONES, onlyIfUsed: true },
   "their-first-tablet": { bands: ["5-10"], devices: TABLETS, onlyIfUsed: true },
@@ -86,7 +77,7 @@ export interface CoursePick { course: CourseRef; lesson: string; index: number; 
  * components/MemberCourse.tsx). A course already started comes first. Null when nothing fits or every fitting course is done.
  */
 export function courseFallback(map: HouseholdMap, done: Readonly<Record<string, string>>,
-  served: (href: string) => boolean = () => true, actions: readonly PlannedAction[] = []): CoursePick | null {
+  served: (href: string) => boolean = () => true, actions: readonly PlannedAction[] = [], titles: CourseTitles = {}): CoursePick | null {
   const children = map.people.filter((p) => p.role === "child");
   // The youngest child's band: the courses written for that age come first among those that fit.
   const youngest = children.map((p) => p.ageBand).filter((band): band is AgeBand => !!band)
@@ -94,8 +85,8 @@ export function courseFallback(map: HouseholdMap, done: Readonly<Record<string, 
   let best: { id: CourseId; index: number; reason: LessonReason; score: number } | null = null;
   (Object.keys(COURSE_RULES) as CourseId[]).forEach((id, order) => {
     const rule = COURSE_RULES[id];
-    const { lessons } = FALLBACK_COURSES[id];
-    const index = lessons.findIndex((_, i) => !done[`${id}:${i}`]);
+    const lessons = Array.from({ length: titles[id]?.lessons.length ?? LESSONS_PER_COURSE }, (_, i) => i);
+    const index = lessons.findIndex((i) => !done[`${id}:${i}`]);
     if (index < 0 || !served(`/library/courses/${id}`)) return;
     const people: readonly Person[] = rule.home ? map.people
       : rule.bands ? children.filter((p) => p.ageBand && rule.bands!.includes(p.ageBand)) : children;
@@ -103,10 +94,13 @@ export function courseFallback(map: HouseholdMap, done: Readonly<Record<string, 
     const ids = new Set(people.map((p) => p.id));
     const byStep = actions.some((a) => STILL_TO_DO.has(a.status) && a.programme && rule.programmes?.includes(a.programme)
       && a.people.some((person) => ids.has(person)));
-    const byUse = people.some((p) => p.devices.some((d) => rule.devices?.includes(d)) || p.apps.some((a) => rule.apps?.includes(a))
-      || (!!rule.ai && p.ai.length > 0));
-    const started = lessons.some((_, i) => !!done[`${id}:${i}`]);
-    if (rule.onlyIfUsed && !byUse && !byStep && !started) return;
+    // A damaged or older record may lack a list: treat it as empty rather than fail (Astra B05 J05-27).
+    const byUse = people.some((p) => (p.devices ?? []).some((d) => rule.devices?.includes(d)) || (p.apps ?? []).some((a) => rule.apps?.includes(a))
+      || (!!rule.ai && (p.ai ?? []).length > 0));
+    const started = lessons.some((i) => !!done[`${id}:${i}`]);
+    // A started course is still about something a child uses, or a step still open: a removed tablet or game ends it
+    // (Astra B04 J04-15, B05 J05-28).
+    if (rule.onlyIfUsed && !byUse && !byStep) return;
     const reason: LessonReason = started ? "started" : byStep ? "programme" : byUse ? "device" : rule.bands ? "band" : "adults";
     const score = (started ? 1000 : 0) + (byStep ? 60 : 0) + (byUse ? 50 : 0) + (rule.bands ? 5 : 0)
       + (youngest && rule.bands?.includes(youngest) ? 20 : 0) + (rule.home && children.length ? -30 : 0) - order;
@@ -114,6 +108,7 @@ export function courseFallback(map: HouseholdMap, done: Readonly<Record<string, 
   });
   if (!best) return null;
   const { id, index, reason } = best as { id: CourseId; index: number; reason: LessonReason };
-  const course = { id, ...FALLBACK_COURSES[id] };
-  return { course, lesson: course.lessons[index], index, href: `/library/courses/${id}#lesson-${index + 1}`, reason };
+  const named = titles[id];
+  const course = { id, title: named?.title ?? "", lessons: named?.lessons ?? [] };
+  return { course, lesson: course.lessons[index] ?? "", index, href: `/library/courses/${id}#lesson-${index + 1}`, reason };
 }

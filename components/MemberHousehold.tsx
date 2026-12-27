@@ -22,13 +22,38 @@ import { recordBackup } from "../lib/household/storage-keep";
 import { deleteRecords } from "../features/something-happened/browser";
 import { INCIDENT_KEYS } from "../features/something-happened/key";
 import { PairingNote } from "./FirstPhonePlan";
+import { rememberConcern } from "../lib/household/concern";
 import { CONVERSATION_STAGES, isTicked, keysFor, recheckFor, tickLine } from "./FirstPhoneWalkthrough";
 import { COPY_ALSO, COPY_HOLDS, COPY_OTHERS, COPY_PARTS, PRACTICE_NONE, PRACTICE_SAVED, UPDATES_LINK } from "../lib/household/fold-words";
 
 type ClearScope = "all" | "map";
 
-function hasIncidents() {
-  try { return INCIDENT_KEYS.some((key) => window.localStorage.getItem(key) !== null); } catch { return false; }
+/** Whether Something's happened records are kept here; null when storage can't be read (Astra B03 J03-2). */
+function hasIncidents(): boolean | null {
+  try { return INCIDENT_KEYS.some((key) => window.localStorage.getItem(key) !== null); } catch { return null; }
+}
+
+/**
+ * Clear everything's line for Something's happened records. With clear-words open (CLM-422-309) it is listed whether or
+ * not any exist, so opening the dialog never shows that a record was kept (Astra B03 J03-10). Closed: as before, only
+ * when records exist.
+ */
+export function incidentLine(records: boolean | null): string | null {
+  if (approved("clear-words")) return "Any Something’s happened records, including dates and reference numbers. These are left out of the plan download.";
+  return records ? "Your Something’s happened records, with their dates and reference numbers (the household download leaves this out)" : null;
+}
+
+/**
+ * Clear everything's last two parts, each tried whatever happened to the other, so a course progress failure never
+ * leaves Something's happened records behind (Astra B03 J03-2, B34 J03-8). An unreadable check counts as records that
+ * may be there: deletion is tried and checked. Returns every part that may remain, in the existing words.
+ */
+export function clearRest(forgetCourses: () => boolean = forgetCourseProgress, incidents: () => boolean | null = hasIncidents,
+  deleteIncidents: () => boolean = () => deleteRecords()): string[] {
+  const left: string[] = [];
+  if (!forgetCourses()) left.push("Household choices were cleared, but we couldn’t clear course progress. Try again.");
+  if (incidents() !== false && !deleteIncidents()) left.push("Household choices were cleared, but we couldn’t clear your Something’s happened records. Try again.");
+  return left;
 }
 
 async function prepareClear() {
@@ -105,8 +130,19 @@ export function needsPreview(schema: MemberSchema, incoming: MemberBackup, curre
 export function restoreDateLines(incoming: MemberBackup, current: MemberBackup): string[] {
   if (!approved("restore-date")) return [];
   const lines = incoming.savedOn ? [`Saved on ${formatDay(incoming.savedOn)}.`] : [];
-  if (copyIsOlder(incoming, current)) lines.push("This copy is older than changes saved in this browser. If you’re not sure which to keep, download your saved plan first.");
+  // An undated copy is compared by its last recorded activity, so "older" claimed more than is known (Astra B07 J02-3).
+  if (copyIsOlder(incoming, current)) lines.push("This copy may be missing changes saved in this browser. If you’re not sure which to keep, download your saved plan first.");
   return lines;
+}
+
+/**
+ * The preview's warning when the file has no household map and this browser has one: restoring removes it (Astra B03
+ * J03-5; CLM-422-310, group restore-no-map, pending). Closed: no line, as before.
+ */
+export function noMapLine(incoming: MemberBackup, current: MemberBackup): string | null {
+  const hasMap = (backup: MemberBackup) => backup.version === 2 && backup.member.slices[SLICE] !== undefined;
+  return approved("restore-no-map") && hasMap(current) && !hasMap(incoming)
+    ? "This file has no household map. Restoring it will remove the map and completed steps saved here." : null;
 }
 export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
   schema: MemberSchema; facts: FactSet;
@@ -122,6 +158,8 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
   const [message, setMessage] = useState("");
   const [scope, setScope] = useState<ClearScope | null>(null);
   const [clearing, setClearing] = useState(false);
+  // A download in progress: Confirm clear waits for it, and a result that lands after a clear is dropped (B03 J03-3).
+  const [downloading, setDownloading] = useState(false);
   const confirmation = useRef<HTMLDialogElement>(null);
   const file = useRef<HTMLInputElement>(null);
   const selection = useRef(0);
@@ -166,6 +204,7 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
     try { saved = readBackup(schema); } catch { /* Shown as the file; the load listener corrects it. */ }
     setBackup(saved);
     setPendingBackup(null);
+    rememberConcern(null);
     confirmed.current = null;
     // A second press still waiting on its sharing check (a double click) must not report on this finished restore.
     selection.current += 1;
@@ -173,22 +212,30 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
     setMessage(restoredMessage(keptAnswers));
   }
   async function download() {
+    if (downloading) return;
+    const attempt = selection.current;
+    // A new attempt never leaves the last one's "prepared" line on screen (Astra B34 J03-4).
+    setMessage("");
+    setDownloading(true);
     try {
       const current = readBackup(schema);
       const outcome = await downloadBackup(current, schema);
+      // Cleared or restored meanwhile: the old choices never come back on screen (Astra B03 J03-3).
+      if (attempt !== selection.current) return;
       if (outcome === "cancelled" || outcome === "busy") return;
       if (!fileDone(outcome)) { setMessage("Could not download valid saved choices. Nothing was changed."); return; }
       recordBackup(todayLocal());
       setBackup(current);
       setMessage("Download prepared from your saved choices.");
-    } catch { setMessage("Could not download valid saved choices. Nothing was changed."); }
+    } catch { if (attempt === selection.current) setMessage("Could not download valid saved choices. Nothing was changed."); }
+    finally { setDownloading(false); }
   }
   function askToClear(value: ClearScope) {
     if (ready) setMessage("");
     setScope(value);
   }
   async function clear() {
-    if (!scope || clearing) return;
+    if (!scope || clearing || downloading) return;
     setClearing(true);
     selection.current += 1;
     const mark = await prepareClear().catch(() => "unknown" as const);
@@ -214,14 +261,9 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
         void forgetKept?.().catch(() => undefined);
       }
       setPendingBackup(null);
-      if (scope === "all" && !forgetCourseProgress()) {
-        setMessage("Household choices were cleared, but we couldn’t clear course progress. Try again." + pause);
-        return;
-      }
-      if (scope === "all" && hasIncidents() && !deleteRecords()) {
-        setMessage("Household choices were cleared, but we couldn’t clear your Something’s happened records. Try again." + pause);
-        return;
-      }
+      rememberConcern(null);
+      const left = scope === "all" ? clearRest() : [];
+      if (left.length) { setMessage(left.join(" ") + pause); return; }
       setMessage((scope === "map"
         ? "Household map, done marks and programme progress cleared. Your other choices are still here."
         : "All the listed choices and progress were cleared from this browser.") + pause);
@@ -281,7 +323,7 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
               <li>First-phone answers and dated steps</li>
               <li>Practice choices</li>
               <li>Saved sheets, tools and their choices</li>
-              {hasIncidents() && <li>Your Something’s happened records, with their dates and reference numbers (the household download leaves this out)</li>}
+              {(() => { const line = incidentLine(hasIncidents()); return line && <li>{line}</li>; })()}
             </>}
             <li>The household map and its done marks</li>
             <li>Programme progress</li>
@@ -291,8 +333,8 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
           <p>If this browser shares the plan, sharing here must pause before we can clear it. Other adults keep their copy.</p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem" }}>
             <button type="button" style={memberButton} className="button button-secondary" disabled={clearing} onClick={() => setScope(null)}>Cancel</button>
-            <button type="button" style={memberButton} className="button button-secondary" disabled={!ready || clearing} data-kw-save onClick={download}>Download first</button>
-            <button type="button" style={memberButton} className="button button-primary" disabled={clearing} onClick={clear}>{scope === "all" ? "Confirm clear everything" : "Confirm clear map"}</button>
+            <button type="button" style={memberButton} className="button button-secondary" disabled={!ready || clearing || downloading} data-kw-save onClick={download}>Download first</button>
+            <button type="button" style={memberButton} className="button button-primary" disabled={clearing || downloading} onClick={clear}>{scope === "all" ? "Confirm clear everything" : "Confirm clear map"}</button>
           </div>
           <p role="status">{clearing ? "Clearing…" : message}</p>
         </>}
@@ -334,6 +376,7 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
         <h3>Preview household download</h3>
         {(() => { const line = restoredAnswersLine(!!pendingBackup.choices, keptOnDevice()); return line && <p>{line}</p>; })()}
         {restoreDateLines(pendingBackup, backup).map((line) => <p key={line}>{line}</p>)}
+        {(() => { const line = noMapLine(pendingBackup, backup); return line && <p>{line}</p>; })()}
         <p>{Object.keys(pendingBackup.member.lessons).length} lesson records, {Object.keys(pendingBackup.member.tools).length} saved sheets and {stepCount(pendingBackup.progress)} step records.</p>
         <p>{pendingSlices.length > 0 ? `This download includes choices for ${pendingSlices.map((slug) => slug.replace(/-/g, " ")).join(", ")}.` : "No choices from additional tools."}</p>
         <p>Restoring replaces this browser’s household choices and progress.</p>

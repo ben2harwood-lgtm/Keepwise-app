@@ -17,6 +17,12 @@ import { MenuShell } from "@/components/member/MenuShell";
  */
 export const dynamic = "force-dynamic";
 
+/** The band's words with group library-999 open (CLM-422-304, 305). */
+const LIBRARY_999 = {
+  line: "If anyone is in immediate danger or someone is threatening violence, call 999 now.",
+  link: "Find official help",
+} as const;
+
 export default function LibraryLayout({
   children,
 }: {
@@ -28,10 +34,14 @@ export default function LibraryLayout({
       <ClearSharedFragment />
       {/* A labelled landmark, so screen reader users can find it and no content sits outside a landmark. */}
       <aside className={`emergency-band ${styles.emergency}`} aria-label="Emergency help">
-        <div className="container">
+        {/* The 999 line first, word for word as signed for /emergency (Astra B01 J01-2; group library-999, pending).
+            Closed: the earlier band. */}
+        {approved("library-999") ? <div className="container">
+          {LIBRARY_999.line} <Link href="/emergency">{LIBRARY_999.link}</Link>
+        </div> : <div className="container">
           If something is happening right now, see the{" "}
           <Link href="/emergency">emergency signpost</Link>.
-        </div>
+        </div>}
       </aside>
       {/* Closed, members see exactly what they saw before (the ten links above each page title stay). */}
       {approved("menu") ? <MenuShell>{children}</MenuShell> : children}

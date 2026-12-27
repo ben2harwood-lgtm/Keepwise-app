@@ -129,8 +129,11 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, 
     if (firstRunView) setDrafting(true);
     else if (!rechecking) setDrafting(false);
   }, [firstRunView, rechecking]);
-  function start(made: HouseholdMap) {
-    if (display.view === "empty" && save(made)) setJustMade(true);
+  /** True once the new map is saved. */
+  function start(made: HouseholdMap): boolean {
+    if (display.view !== "empty" || !save(made)) return false;
+    setJustMade(true);
+    return true;
   }
 
   return <div className={styles.root} data-household>

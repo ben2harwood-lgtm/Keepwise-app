@@ -12,7 +12,7 @@ const CONCERNS = { scams: "Scam calls and messages", apps: "Apps and games", ai:
 type Answers = { devices: DeviceId[]; confirmed: ReturnType<typeof firstSuggestion> };
 const empty: Answers = { devices: [], confirmed: null };
 
-export function FirstRun({ today, onDone }: { today: string; onDone: (map: HouseholdMap) => void }) {
+export function FirstRun({ today, onDone }: { today: string; onDone: (map: HouseholdMap) => boolean | void }) {
   const [step, setStep] = useState(0);
   const [who, setWho] = useState<FirstPerson>("you");
   const [concern, setConcern] = useState<FirstConcern>("scams");
@@ -65,9 +65,10 @@ export function FirstRun({ today, onDone }: { today: string; onDone: (map: House
       {step === 2 && <button type="button" className={`button button-primary ${styles.button}`}
         onClick={() => {
           const map = firstMap(who, answers.devices, answers.confirmed, today);
-          // The concern leads the first step in this tab only. It is never saved (lib/household/today.ts).
-          rememberConcern(concern, map.people.at(-1)!.id);
-          onDone(map);
+          // The concern leads the first step in this tab only. It is never saved (lib/household/today.ts), and only
+          // remembered once the map is saved, so a failed save leaves nothing behind for another map (Astra B05 J05-21).
+          if (onDone(map) !== false) rememberConcern(concern, map.people.at(-1)!.id);
+          else rememberConcern(null);
         }}>Draw my household map</button>}
     </div>}
   </section>;

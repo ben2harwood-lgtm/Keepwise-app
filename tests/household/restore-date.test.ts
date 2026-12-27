@@ -72,7 +72,8 @@ describe("The restore preview", () => {
     vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,restore-date");
     expect(restoreDateLines(file, current)).toEqual([
       "Saved on 5 December 2026.",
-      "This copy is older than changes saved in this browser. If you’re not sure which to keep, download your saved plan first.",
+      // Astra B07 J02-3: an undated copy is compared by its last activity, so "may be missing", never "older".
+      "This copy may be missing changes saved in this browser. If you’re not sure which to keep, download your saved plan first.",
     ]);
     expect(restoreDateLines({ ...file, savedOn: "2026-12-10" }, current)).toEqual(["Saved on 10 December 2026."]);
     expect(restoreDateLines(withLesson("2026-12-12"), current)).toEqual([]);

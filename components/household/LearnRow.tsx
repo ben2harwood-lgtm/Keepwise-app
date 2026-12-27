@@ -14,6 +14,17 @@ import { approved } from "../../lib/household/copy";
 import { DUE_SHOWN, dueThisWeek, type DueItem } from "../../lib/household/due";
 import type { Plan } from "../../lib/household/plan";
 import type { HouseholdMap } from "../../lib/household/state";
+
+const longDay = (day: string) => new Date(day + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+/**
+ * What the calendar file shows and who may see it, before and after the download (Astra B01 J01-12, J01-13; group
+ * calendar-words, which w3-due needs). The file holds the event's name and date only (features/calendar-reminders/logic.ts).
+ */
+export const CALENDAR_WORDS = {
+  note: "The event is called ‘Household recheck’ or ‘Household review’. Anyone who can see your calendar may see the event and date.",
+  done: "Your calendar file is ready. Open it in your calendar app and choose where to save the date.",
+  failed: (date: string) => `We couldn’t make the calendar file. You can add ${longDay(date)} to your calendar yourself.`,
+} as const;
 import styles from "./learn.module.css";
 
 const home = "/library/household";
@@ -42,11 +53,12 @@ export function LearnRow({ map, plan, today }: {
       <ul className={styles.list}>
         {shown.map(item => <li key={item.key}>
           <span><b>{item.title}</b><small data-kind={item.kind}>{when(item)}</small></span>
-          {item.day > today && <CalendarReminderButton date={item.day} kind="recheck" context={item.title} className={`button button-secondary ${styles.calendar}`} />}
+          {item.day > today && <CalendarReminderButton date={item.day} kind="recheck" context={item.title} className={`button button-secondary ${styles.calendar}`}
+            words={approved("calendar-words") ? CALENDAR_WORDS : undefined} />}
         </li>)}
       </ul>
       {items.length > shown.length && <NextLink className={styles.more} href={home + "#this-week"}>{items.length - shown.length} more in your household plan</NextLink>}
-      <p className={styles.note}>A calendar file says only “Household recheck” or “Household review”.</p>
+      <p className={styles.note}>{approved("calendar-words") ? CALENDAR_WORDS.note : "A calendar file says only “Household recheck” or “Household review”."}</p>
     </section>}
 
   </div>;

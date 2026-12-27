@@ -7,7 +7,8 @@ import { LearnRow } from "../../components/household/LearnRow";
 import { LESSON_REASONS, NextLessonCard } from "../../components/household/NextLesson";
 import { LookCloser } from "../../components/academy/LookCloser";
 import { nextLesson } from "../../lib/academy/next-lesson";
-import { COURSE_RULES, FALLBACK_COURSES, courseFallback } from "../../lib/academy/course-fallback";
+import { COURSE_RULES, courseFallback } from "../../lib/academy/course-fallback";
+import { fallbackTitles } from "../../lib/academy/course-titles";
 import { CARDS, CARD_TRACKS, ROUND_SIZE, cardsFor, roundFrom, shuffle } from "../../lib/academy/look-closer";
 import { EMPTY_ACADEMY, markActivity } from "../../lib/academy/progress";
 import { TRACKS } from "../../lib/academy/tracks";
@@ -89,7 +90,7 @@ describe("what's due this week", () => {
   });
 });
 
-const W3_LEARN = "dashboard,times,w3-due,w3-lesson,w3-look-closer";
+const W3_LEARN = "dashboard,times,w3-due,w3-lesson,w3-look-closer,calendar-words,lesson-words";
 
 describe("dashboard row (w3-due and w3-lesson)", () => {
   beforeEach(() => {
@@ -128,7 +129,7 @@ describe("dashboard row (w3-due and w3-lesson)", () => {
   it("puts the lesson card at the top of Learn: a parent course while the academy is closed, opening at that lesson", () => {
     vi.stubEnv("KEEPWISE_DASHBOARD_COPY", W3_LEARN);
     const map = family();
-    const card = (done: Record<string, string> = {}) => renderToStaticMarkup(<NextLessonCard map={map} today={day} academy={EMPTY_ACADEMY} done={done} />);
+    const card = (done: Record<string, string> = {}) => renderToStaticMarkup(<NextLessonCard map={map} today={day} academy={EMPTY_ACADEMY} done={done} titles={fallbackTitles()} />);
     expect(text(card())).toContain("Suggested next lesson Make the first-week plan Their First Phone");
     expect(text(card())).toContain(LESSON_REASONS.device);
     expect(card()).toContain('href="/library/courses/their-first-phone#lesson-1"');
@@ -215,56 +216,80 @@ describe("w3-learn claims", () => {
       if (["CLM-7602", "CLM-7603", "CLM-7615"].includes(row.id)) expect(row).toMatchObject({ status: "approved", approvedBy: "Ben", editor: "Ben" });
       // 22 Dec: the "nothing comes back" line was withdrawn; the list hides instead.
       else if (row.id === "CLM-7601") expect(row.status).toBe("withdrawn");
+      // 26 Dec: four reasons replaced by lesson-words (Astra B04 J04-16 to J04-19).
+      else if (["CLM-7604", "CLM-7605", "CLM-7606", "CLM-7608"].includes(row.id)) expect(row.status).toBe("withdrawn");
       else expect(row.status).toBe("pending-ben");
     });
   });
 });
 
 describe("parent course fallback", () => {
+  const T = fallbackTitles();
   const courses = JSON.parse(readFileSync("lib/member/data/courses.json", "utf8")) as { id: string; title: string; visibility?: string; lessons: { title: string }[] }[];
 
-  it("knows all 15 shown courses by their real titles, lesson counts and lesson titles, and only those", () => {
+  it("knows all 15 shown courses by their real titles, from the server, and only those", () => {
     const shown = courses.filter((c) => c.visibility === undefined);
     expect(shown).toHaveLength(15);
-    expect(Object.keys(FALLBACK_COURSES).sort()).toEqual(shown.map((c) => c.id).sort());
-    expect(Object.keys(COURSE_RULES).sort()).toEqual(Object.keys(FALLBACK_COURSES).sort());
-    for (const [id, course] of Object.entries(FALLBACK_COURSES)) {
+    const titles = fallbackTitles();
+    expect(Object.keys(titles).sort()).toEqual(shown.map((c) => c.id).sort());
+    expect(Object.keys(COURSE_RULES).sort()).toEqual(Object.keys(titles).sort());
+    for (const [id, course] of Object.entries(titles)) {
       const real = shown.find((c) => c.id === id)!;
       expect(course.title, id).toBe(real.title);
-      expect(course.lessons.length, id).toBe(real.lessons.length);
       expect(course.lessons).toEqual(real.lessons.map((l) => l.title));
+      expect(course.lessons.length, id).toBe(3);
     }
+  });
+
+  it("keeps every course and lesson title out of the client script (Astra B05 J05-10)", () => {
+    const client = readFileSync("lib/academy/course-fallback.ts", "utf8") + readFileSync("components/household/NextLesson.tsx", "utf8");
+    for (const course of courses) {
+      expect(client, course.id).not.toContain(course.title);
+      for (const lesson of course.lessons) expect(client, lesson.title).not.toContain(lesson.title);
+    }
+    // The courses page passes them only while the card can show.
+    const page = readFileSync("app/library/courses/page.tsx", "utf8");
+    expect(page).toMatch(/approved\("w3-lesson"\) && approved\("lesson-words"\) \? fallbackTitles\(\) : undefined/);
+  });
+
+  it("drops a started course once nothing on the map or in the plan calls for it (Astra B04 J04-15)", () => {
+    const young = updatePerson(startMap({ adults: [], children: ["5-10"], older: [] }, day), "p2", { devices: ["ipad"] });
+    expect(courseFallback(young, {}, undefined, [], T)?.course.id).toBe("their-first-tablet");
+    const started = { "their-first-tablet:0": day };
+    expect(courseFallback(young, started, undefined, [], T)).toMatchObject({ course: { id: "their-first-tablet" }, reason: "started" });
+    // The tablet goes from the map: the tablet course is no longer offered, started or not.
+    expect(courseFallback(updatePerson(young, "p2", { devices: [] }), started, undefined, [], T)?.course.id).not.toBe("their-first-tablet");
   });
 
   it("follows the map's fixed choices, skips finished courses and closed pages", () => {
     const adults = startMap({ adults: ["partner"], children: [], older: [] }, day);
-    expect(courseFallback(adults, {})?.course.id).toBe("scams-deepfakes-and-persuasive-content");
-    expect(courseFallback(adults, {})?.reason).toBe("adults");
+    expect(courseFallback(adults, {}, undefined, [], T)?.course.id).toBe("scams-deepfakes-and-persuasive-content");
+    expect(courseFallback(adults, {}, undefined, [], T)?.reason).toBe("adults");
     const map = family();
     const done = { "their-first-phone:0": day, "their-first-phone:1": day, "their-first-phone:2": day };
-    expect(courseFallback(map, {})?.course.id).toBe("their-first-phone");
+    expect(courseFallback(map, {}, undefined, [], T)?.course.id).toBe("their-first-phone");
     // Their first phone finished: the age band's course comes next.
-    expect(courseFallback(map, done)).toMatchObject({ course: { id: "starting-secondary-school" }, reason: "band" });
-    expect(courseFallback(map, {}, () => false)).toBeNull();
-    const all = Object.fromEntries(Object.entries(FALLBACK_COURSES).flatMap(([id, c]) => c.lessons.map((_, i) => [`${id}:${i}`, day])));
-    expect(courseFallback(map, all)).toBeNull();
+    expect(courseFallback(map, done, undefined, [], T)).toMatchObject({ course: { id: "starting-secondary-school" }, reason: "band" });
+    expect(courseFallback(map, {}, () => false, [], T)).toBeNull();
+    const all = Object.fromEntries(Object.entries(T).flatMap(([id, c]) => c.lessons.map((_, i) => [`${id}:${i}`, day])));
+    expect(courseFallback(map, all, undefined, [], T)).toBeNull();
   });
 
   it("finishes a course already started first, at the right lesson", () => {
-    const pick = courseFallback(family(), { "screen-routines:0": day, "screen-routines:1": day });
+    const pick = courseFallback(family(), { "screen-routines:0": day, "screen-routines:1": day }, undefined, [], T);
     expect(pick).toMatchObject({ course: { id: "screen-routines" }, index: 2, lesson: "Adjust after a real week", reason: "started",
       href: "/library/courses/screen-routines#lesson-3" });
   });
 
   it("never offers a course about something no child uses, or a children's course to a home without children", () => {
     const young = updatePerson(startMap({ adults: [], children: ["5-10"], older: [] }, day), "p2", {});
-    expect(courseFallback(young, {})?.course.id).toBe("screen-routines");
-    expect(courseFallback(updatePerson(young, "p2", { devices: ["ipad"] }), {})?.course.id).toBe("their-first-tablet");
-    expect(courseFallback(updatePerson(young, "p2", { devices: ["switch"] }), {})?.course.id).toBe("understanding-gaming");
+    expect(courseFallback(young, {}, undefined, [], T)?.course.id).toBe("screen-routines");
+    expect(courseFallback(updatePerson(young, "p2", { devices: ["ipad"] }), {}, undefined, [], T)?.course.id).toBe("their-first-tablet");
+    expect(courseFallback(updatePerson(young, "p2", { devices: ["switch"] }), {}, undefined, [], T)?.course.id).toBe("understanding-gaming");
     const teen = updatePerson(startMap({ adults: [], children: ["15-16"], older: [] }, day), "p2", { apps: ["instagram"] });
-    expect(courseFallback(teen, {})?.course.id).toBe("social-media-and-online-pressure");
+    expect(courseFallback(teen, {}, undefined, [], T)?.course.id).toBe("social-media-and-online-pressure");
     const nobody = startMap({ adults: [], children: [], older: ["parent"] }, day);
-    const offered = courseFallback(nobody, {})!;
+    const offered = courseFallback(nobody, {}, undefined, [], T)!;
     expect(["scams-deepfakes-and-persuasive-content", "getting-more-from-technology"]).toContain(offered.course.id);
   });
 
@@ -273,25 +298,25 @@ describe("parent course fallback", () => {
     let older = startMap({ adults: ["partner"], children: ["15-16", "17-18"], older: [] }, day);
     for (const p of older.people.filter((person) => person.role === "child")) older = updatePerson(older, p.id, { devices: ["iphone"] });
     for (const done of [{}, { "their-first-phone:0": day }] as Record<string, string>[]) {
-      const pick = courseFallback(older, done)!;
+      const pick = courseFallback(older, done, undefined, [], T)!;
       expect(pick.course.id).not.toBe("their-first-phone");
       expect(pick.course.id).toBe("more-independence-less-guesswork");
     }
     // Every band course offered fits a child on the map.
     for (const bands of [["15-16"], ["17-18"], ["13-14", "17-18"], ["5-10", "15-16"]] as const) {
       const map = startMap({ adults: [], children: [...bands], older: [] }, day);
-      const pick = courseFallback(map, {});
+      const pick = courseFallback(map, {}, undefined, [], T);
       const rule = pick && COURSE_RULES[pick.course.id as keyof typeof COURSE_RULES];
       if (rule?.bands) expect(rule.bands.some((band) => (bands as readonly string[]).includes(band)), pick!.course.id).toBe(true);
     }
     // Two children: the course for the youngest's band beats the one for the eldest's.
     const mixed = startMap({ adults: [], children: ["11-12", "17-18"], older: [] }, day);
-    expect(courseFallback(mixed, {})?.course.id).toBe("starting-secondary-school");
+    expect(courseFallback(mixed, {}, undefined, [], T)?.course.id).toBe("starting-secondary-school");
   });
 
   it("links every pick to the lesson it names", () => {
     for (const done of [{}, { "their-first-phone:0": day }, { "their-first-phone:0": day, "their-first-phone:1": day }] as Record<string, string>[]) {
-      const pick = courseFallback(family(), done)!;
+      const pick = courseFallback(family(), done, undefined, [], T)!;
       expect(pick.href).toBe(`/library/courses/${pick.course.id}#lesson-${pick.index + 1}`);
       expect(pick.lesson).toBe(pick.course.lessons[pick.index]);
     }
