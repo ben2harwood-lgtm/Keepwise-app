@@ -42,80 +42,99 @@ export interface SourceReview {
   /** True only for the one reviewer wording an AI-only review uses (Astra Q08, J01-3). */
   aiOnly: boolean;
   fingerprint: string | null;
-  /** Rows that aren't a step with a resolved result, and tables that aren't step tables. Any at all confirms nothing. */
+  /** Lines this parser can't read as a resolved step, a header field, a heading or plain prose. Any at all confirms nothing. */
   openSteps: number;
   /** Steps with a resolved product result (Advice rows not counted). */
   steps: number;
 }
 
 /**
- * A review confirms a date only in this exact shape (Astra Q08). Every table is a step table whose header names a
- * "Step" and a "Result" column; notes go in their own column. Each row has a step and a result that is exactly one
- * resolved status, nothing added. Anything else, including a table of another kind, means the review confirms nothing.
+ * A review confirms a date only in one exact shape, read line by line, and anything else confirms nothing (Astra Q08
+ * and two reviews of the fix). Allowed lines:
+ * - the four header fields, each once, as "- Name: value", together in one block followed by a blank line;
+ * - step tables: a "| … |" header naming Step and Result (other columns only Says, What the guide says, Source,
+ *   Source read or Notes, none twice), its delimiter on the very next line, then rows with exactly as many cells,
+ *   each with a step and a result that is exactly one resolved status;
+ * - headings and plain prose lines that say nothing about results, status or open questions;
+ * - blank lines.
+ * Lists, quotes, code, HTML, comments, a stray "|" or any other form of a field make the review unreadable.
  */
+const FIELDS = ["Date", "Reviewer", "Result", "Guide text"] as const;
 const RESOLVED = new Set(["match", "corrected", "removed", "reworded", "restored", "rewritten", "added"]);
 const ADVICE = "advice";
+const COLUMNS = new Set(["step", "says", "what the guide says", "source", "source read", "result", "notes"]);
 const PASSED = /^PASS(?: after corrections)?\.?$/;
 const AI_REVIEWER = /^AI model \(Claude [A-Za-z]+ \d+(?:\.\d+)?\), reading official (?:help )?pages(?: and legislation)? through a web reader\.?$/;
+/** Words that can only belong in a header field or a result cell. Anywhere else they make the review unreadable. */
+const LOADED = /\b(?:results?|status(?:es)?|verdicts?|outcomes?|pending|review date|reviewers?|reviewed by|guide text|unverified|unresolved|unread(?:able)?|not readable|not checked|unchecked|open|fail(?:s|ed|ure)?|todo)\b/i;
+const ROW = /^\|.*\|$/;
+const DELIMITER = /^\|(?:[ \t]*:?-+:?[ \t]*\|)+$/;
 
-/** Splits a GFM table row, with or without its outer pipes. */
 function cells(line: string): string[] {
-  let row = line.trim();
-  if (row.startsWith("|")) row = row.slice(1);
-  if (row.endsWith("|") && !row.endsWith("\\|")) row = row.slice(0, -1);
-  return row.split(/(?<!\\)\|/).map((c) => c.trim());
+  return line.slice(1, -1).split("|").map((c) => c.trim());
 }
-/** A GFM delimiter row: cells of hyphens with optional colons, such as | :-: | --- | (GFM example 199). */
-const isDelimiter = (line: string) => line.includes("|") && cells(line).every((c) => /^:?-+:?$/.test(c));
-/** A line that starts another block ends a table (GFM); any other non-blank line is a row. */
-const endsTable = (line: string) => !line.trim() || /^\s*(?:#|>|```|~~~|[-*+] |\d+[.)] )/.test(line);
 const plain = (text: string) => text.replace(/\*\*|__|[*_`]/g, "").trim();
+const isProse = (line: string) => !/^[\s\-*+>#|<`~]|^\d+[.)]/.test(line) && !/[|<>]/.test(line) && !LOADED.test(line);
 
-/** Reads the header lines and every table of one review record. */
+/** Reads one review record. */
 export function parseReview(markdown: string): SourceReview {
-  const lines = markdown.replace(/\r\n/g, "\n").split("\n");
-  // A header field counts only when it is named once, as "- Name: value" on one line, and the next line starts
-  // something new (blank, another "- " item, a heading or a table). A repeated field or a continuation line makes it
-  // unreadable, so the review confirms nothing (review of 5f9e0a5f).
-  const field = (name: string) => {
-    const named = lines.map((line, i) => ({ line, i }))
-      .filter(({ line }) => new RegExp(`^[\\s>*+\\-]*(?:\\*\\*|__)?${name}(?:\\*\\*|__)?[ \\t]*:`, "i").test(line));
-    if (named.length !== 1) return null;
-    const { line, i } = named[0];
-    const m = new RegExp(`^-[ \\t]+${name}:[ \\t]*(.*)$`).exec(line);
-    const next = lines[i + 1] ?? "";
-    if (!m || !(next.trim() === "" || /^(?:- |#|\|)/.test(next))) return null;
-    return plain(m[1]) || null;
-  };
-  const date = field("Date");
-  const result = field("Result");
-  const reviewer = field("Reviewer");
-  const fingerprint = /^sha256 ([0-9a-f]{64})$/.exec(field("Guide text") ?? "")?.[1] ?? null;
-
+  const lines = markdown.replace(/\r\n/g, "\n").split("\n").map((line) => line.replace(/[ \t]+$/, ""));
+  let unreadable = 0;
   let steps = 0;
-  // A fenced or indented code block, or an HTML comment, can hide or fake a step table: treat it as unresolved.
-  let openSteps = lines.filter((line) => /^\s*(?:```|~~~)|<!--/.test(line) || (/^(?: {4}|\t)/.test(line) && line.includes("|"))).length;
-  for (let i = 1; i < lines.length; i++) {
-    if (!isDelimiter(lines[i]) || endsTable(lines[i - 1])) continue;
-    const header = cells(lines[i - 1]).map((c) => plain(c).toLowerCase());
-    const step = header.indexOf("step");
-    const at = header.indexOf("result");
-    if (step < 0 || at < 0 || header.length !== cells(lines[i]).length) {
-      openSteps++; // A table that isn't a step table, or whose header doesn't match its columns.
+  const values = new Map<string, string | null>();
+  const fieldAt: number[] = [];
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (line === "") continue;
+    const field = /^- (Date|Reviewer|Result|Guide text): (.+)$/.exec(line);
+    if (field) {
+      // A field named twice is unreadable.
+      values.set(field[1], values.has(field[1]) ? null : plain(field[2]) || null);
+      if (values.get(field[1]) === null) unreadable++;
+      fieldAt.push(i);
       continue;
     }
-    let rows = 0;
-    for (let j = i + 1; j < lines.length && !endsTable(lines[j]); j++) {
-      const row = cells(lines[j]).map(plain);
-      const status = row[at]?.replace(/\.$/, "").toLowerCase() ?? "";
-      rows++;
-      if (!row[step] || !(RESOLVED.has(status) || status === ADVICE)) openSteps++;
-      else if (status !== ADVICE) steps++;
+    if (/^#{1,3} [^|<>]+$/.test(line) && !LOADED.test(line.replace(/^# Source review:.*$/, "#"))) continue;
+    if (ROW.test(line)) {
+      const header = cells(line).map((c) => plain(c).toLowerCase());
+      const delimiter = lines[i + 1] ?? "";
+      const step = header.indexOf("step");
+      const result = header.indexOf("result");
+      const notes = header.indexOf("notes");
+      if (!DELIMITER.test(delimiter) || cells(delimiter).length !== header.length || step < 0 || result < 0 ||
+        new Set(header).size !== header.length || header.some((c) => !COLUMNS.has(c))) {
+        unreadable++;
+        continue;
+      }
+      let rows = 0;
+      let j = i + 2;
+      for (; j < lines.length && lines[j] !== ""; j++) {
+        rows++;
+        const row = ROW.test(lines[j]) ? cells(lines[j]).map(plain) : [];
+        const status = row[result]?.replace(/\.$/, "").toLowerCase() ?? "";
+        if (row.length !== header.length || !row[step] || /[<>]/.test(lines[j]) ||
+          (notes >= 0 && LOADED.test(row[notes])) || !(RESOLVED.has(status) || status === ADVICE)) unreadable++;
+        else if (status !== ADVICE) steps++;
+      }
+      if (rows === 0) unreadable++;
+      i = j - 1;
+      continue;
     }
-    if (rows === 0) openSteps++;
+    if (isProse(line)) continue;
+    unreadable++;
   }
+
+  // The header fields sit together in one block, each once, with a blank line after it.
+  const block = fieldAt.length === FIELDS.length && fieldAt.every((at, k) => k === 0 || at === fieldAt[k - 1] + 1) &&
+    (lines[fieldAt[fieldAt.length - 1] + 1] ?? "") === "";
+  if (!block) unreadable++;
+  const value = (name: (typeof FIELDS)[number]) => values.get(name) ?? null;
+  const date = value("Date");
+  const reviewer = value("Reviewer");
+  const fingerprint = /^sha256 ([0-9a-f]{64})$/.exec(value("Guide text") ?? "")?.[1] ?? null;
   const aiOnly = !!reviewer && AI_REVIEWER.test(reviewer);
-  return { date: date ? isoDay(date) : null, passed: PASSED.test(result ?? ""), reviewer, aiOnly, fingerprint, openSteps, steps };
+  return { date: date ? isoDay(date) : null, passed: PASSED.test(value("Result") ?? ""), reviewer, aiOnly, fingerprint, openSteps: unreadable, steps };
 }
 
 /**

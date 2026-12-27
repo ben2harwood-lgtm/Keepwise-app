@@ -43,6 +43,13 @@ must hold, or the guide shows no check date:
 The review covers product instructions. Family advice is marked "advice" and
 recorded separately; it isn't checked against a maker's page.
 
+The four header lines (`- Date:`, `- Reviewer:`, `- Result:`, `- Guide text:`)
+sit together, each once, with a blank line after them. Everything else in the
+file is headings, plain sentences or step tables with outer pipes. Lists,
+quotes, code, HTML, comments, any other form of these four fields, or the words
+result, status, verdict, outcome, pending, open or failed outside a result cell
+all mean the record confirms nothing.
+
 None of the records below has a `Guide text` line yet, and their result cells
 carry notes, so they need the format above when they're redone: each was written for an
 earlier version of its guide, so no guide shows a check date until it is

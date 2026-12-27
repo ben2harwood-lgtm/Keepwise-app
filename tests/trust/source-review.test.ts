@@ -18,7 +18,7 @@ const check = (md: string | null, claimed: unknown = "2026-12-21", text = raw, l
 describe("confirmed source checks", () => {
   it("accepts a passing review of this version, on the same day, with every dated source read that day", () => {
     expect(check(review())).toBe("2026-12-21");
-    expect(check(review({}, "| 1 | Open Settings | Help 1 | Match. |\n2 | Tap Family | Help 2 | **Corrected**\n| 3 | Talk first | — | Advice |"))).toBe("2026-12-21");
+    expect(check(review({}, "| 1 | Open Settings | Help 1 | Match. |\n| 2 | Tap Family | Help 2 | **Corrected** |\n| 3 | Talk first | — | Advice |"))).toBe("2026-12-21");
     // Notes sit in their own column.
     const notes = review().replace("| Step | Says | Source | Result |\n|---|---|---|---|\n| 1 | Open Settings | Help 1 | Match. |",
       "| Step | Says | Source | Result | Notes |\n| :-: | --- | --- | --- | --- |\n| 1 | Open Settings | Help 1 | Corrected | The menu moved. |");
@@ -82,6 +82,45 @@ describe("confirmed source checks", () => {
       expect(check(`${noSteps}\n${wrap}\n`), wrap).toBeUndefined();
       expect(check(`${review()}\n${wrap}\n`), wrap).toBeUndefined();
     }
+  });
+
+  // A second review of 651b75ea: any other form of a field, a table it can't read or a stray line gives no date.
+  it("refuses every other form of a field, table or qualifier", () => {
+    const fp = guideFingerprint(raw);
+    const head = (extra = "") => `# Source review: example\n\n- Date: 21 December 2026\n- Reviewer: AI model (Claude Opus 5.5), reading official pages through a web reader\n- Result: PASS after corrections\n- Guide text: sha256 ${fp}\n${extra}\n| Step | Says | Source | Result |\n|---|---|---|---|\n| 1 | Open Settings | Help 1 | Match. |\n`;
+    expect(check(head(), "2026-12-21", raw, [{ consultedOn: "2026-12-21" }])).toBe("2026-12-21");
+    const cases: [string, string][] = [
+ ["numbered Result FAIL", head() + "\n1. Result: FAIL\n"],
+ ["heading Result FAIL", head() + "\n## Result: FAIL\n"],
+ ["heading Reviewer Ben", head() + "\n### Reviewer: Ben (human)\n"],
+ ["lazy pipe continuation", head().replace("- Result: PASS after corrections\n","- Result: PASS after corrections\n| except step 4, not verified |\n")],
+ ["next list item qualifier", head().replace("- Result: PASS after corrections\n","- Result: PASS after corrections\n- (still pending: step 4 unread)\n")],
+ ["dup Result column", head().replace("| Step | Says | Source | Result |\n|---|---|---|---|\n| 1 | Open Settings | Help 1 | Match. |","| Step | Result | Result |\n|---|---|---|\n| 1 | Match | Open |")],
+ ["Status column open", head().replace("| Step | Says | Source | Result |\n|---|---|---|---|\n| 1 | Open Settings | Help 1 | Match. |","| Step | Result | Status |\n|---|---|---|\n| 1 | Match | Unresolved, page didn't load |")],
+ ["blockquote table open", head() + "\n> | Step | Result |\n> |---|---|\n> | 2 | Open |\n"],
+ ["list-item table open", head() + "\n- Second pass:\n\n  | Step | Result |\n  |---|---|\n  | 2 | Open |\n"],
+ ["list-item table direct", head() + "\n- | Step | Result |\n  |---|---|\n  | 2 | Open |\n"],
+ ["html table open", head() + "\n<table><tr><th>Step</th><th>Result</th></tr><tr><td>2</td><td>Open</td></tr></table>\n"],
+ ["free text FAIL", head() + "\nOverall result: FAIL. Step 3 unresolved.\n"],
+ ["Result (final): FAIL", head() + "\n- Result (final): FAIL\n"],
+ ["Date twice diff label", head() + "\n- Review date: 20 December 2026\n"],
+ ["2-space indented table", head() + "\n  | Step | Result |\n  |---|---|\n  | 2 | Open |\n"],
+ ["setext heading", head() + "\nResult: FAIL\n===\n"],
+ ["html details", head() + "\n<details>\n\n| Step | Result |\n|---|---|\n| 2 | Match |\n\n</details>\n"],
+ ["delimiter w/o header pipes", head() + "\nStep | Result\n--- | ---\n2 | Open\n"],
+ ["row with extra cell FAIL", head().replace("| 1 | Open Settings | Help 1 | Match. |","| 1 | Open Settings | Help 1 | Match. | FAIL |")],
+ ["Result: PASS + 2nd Result unicode", head() + "\n- Ｒesult: FAIL\n"],
+ ["front matter style", head() + "\n---\nresult: FAIL\n---\n"],
+ ["star bullet result fail", head() + "\n* Result: FAIL\n"],
+ ["star bullet only", head().replace("- Result:","* Result:")],
+ ["Reviewer cont on next as heading", head().replace("web reader\n","web reader\n# and Ben\n")],
+ ["table heading row hidden by html comment inline", head().replace("| 1 | Open Settings | Help 1 | Match. |","| 1 | Open Settings | Help 1 | Match. |\n| 2 | x | y | Match <span hidden>Open</span> |")],
+ ["link ref def", head() + "\n[Result]: FAIL\n"],
+ ["step table header separated by blank", head() + "\n| Step | Result |\n\n|---|---|\n| 2 | Open |\n"],
+ ["trailing backslash", head().replace("| 1 | Open Settings | Help 1 | Match. |","| 1 | Open Settings | Help 1 | Match. \\|")],
+];
+
+    for (const [name, md] of cases) expect(check(md, "2026-12-21", raw, [{ consultedOn: "2026-12-21" }]), name).toBeUndefined();
   });
 
   it("refuses an older version of the guide and a source read on another day", () => {
