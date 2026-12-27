@@ -25,6 +25,14 @@ final class FileRulesTests: XCTestCase {
         for name in refused { XCTAssertNil(FileRules.mimeType(name: name, type: "text/plain"), String(describing: name)) }
     }
 
+    func testExtraDotsAreRefusedEvenWithTheRightTypeForTheLastExtension() {
+        // J08-12: with the matching type, only the name rule can refuse these, so a broken dot check would show.
+        XCTAssertNil(FileRules.mimeType(name: "notes.txt.pdf", type: "application/pdf"))
+        XCTAssertNil(FileRules.mimeType(name: "backup.2026.json", type: "application/json"))
+        XCTAssertNil(FileRules.mimeType(name: "card.exe.png", type: "image/png"))
+        XCTAssertNil(FileRules.mimeType(name: "a..txt", type: "text/plain"))
+    }
+
     func testTypeMustMatchTheExtension() {
         XCTAssertNil(FileRules.mimeType(name: "notes.txt", type: "application/json"))
         XCTAssertNil(FileRules.mimeType(name: "plan.pdf", type: "text/plain"))

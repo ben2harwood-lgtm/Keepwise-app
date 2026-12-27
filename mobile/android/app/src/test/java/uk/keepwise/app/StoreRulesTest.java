@@ -111,6 +111,15 @@ public class StoreRulesTest {
     }
 
     @Test
+    public void extraDotsAreRefusedEvenWithTheRightTypeForTheLastExtension() {
+        // J08-12: with the matching type, only the name rule can refuse these, so a broken dot check would show.
+        assertNull(StoreRules.fileMimeType("notes.txt.pdf", "application/pdf"));
+        assertNull(StoreRules.fileMimeType("backup.2026.json", "application/json"));
+        assertNull(StoreRules.fileMimeType("card.exe.png", "image/png"));
+        assertNull(StoreRules.fileMimeType("a..txt", "text/plain"));
+    }
+
+    @Test
     public void fileTypeMustMatchTheExtension() {
         assertNull(StoreRules.fileMimeType("notes.txt", "application/json"));
         assertNull(StoreRules.fileMimeType("plan.pdf", "text/plain"));
