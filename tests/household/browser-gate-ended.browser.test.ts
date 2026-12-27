@@ -157,6 +157,24 @@ describe.skipIf(!existsSync(chrome))("a saved plan when the sign-in is over", ()
     expect(await plan(other)).toBe("mine");
   });
 
+  // Whose page is drawn is read from the check it was opened with.
+  it.each([["another adult", "b"], ["the same adult", "a"]])("never brings a locked tab's old page back once %s has taken over this browser", async (_, owner) => {
+    const page = await saved();
+    await page.evaluate(() => { document.getElementById("held")!.dataset.old = "yes"; });
+    const other = await open("/start");
+    // A plain sign-out that never reached the server, or another adult's sign-in, clears the plan here first.
+    await other.evaluate(() => localStorage.setItem("keepwise:member-owner:v1", "clearing"));
+    session = { ...signedIn()!, owner };
+    const next = await open("/library");
+    await ready(next);
+    const state = () => page.evaluate(() => [document.documentElement.hidden, document.getElementById("held")?.dataset.old]).catch(() => null);
+    const seen: unknown[] = [];
+    await expect.poll(async () => { const now = await state(); seen.push(now); return now && !now[0] && !now[1]; }, { timeout: 15_000, interval: 50 }).toBe(true);
+    // From the moment it was locked, the old page was never on screen again.
+    expect(seen).not.toContainEqual([false, "yes"]);
+    expect(await page.evaluate(() => localStorage.getItem("keepwise:member-owner:v1"))).toBe(owner);
+  });
+
   it("still opens sign-in and the account when the browser blocks storage (A06 J01-13)", async () => {
     session = signedIn();
     await context.addInitScript(() => Object.defineProperty(window, "localStorage", { get() { throw new Error("blocked"); } }));
