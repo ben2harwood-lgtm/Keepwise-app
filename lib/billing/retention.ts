@@ -11,6 +11,7 @@ import { deleteProviderUser, finishErasure, receiptHash, terminalProofs, type Te
 import { membershipAccessDays } from "../membership";
 
 const PAGE = 100;
+const EXPECTED_HOLD = /^(?:not_lapsed|cancellation_pending|payment_in_progress|subscription_live)$/;
 
 /**
  * The run time passed to the database: a minute behind this server's clock, so a small clock difference can never
@@ -25,6 +26,8 @@ export type RetentionResult = { at: string; pending: number; finished: number; f
   held: { user: string; reason: string }[]; dryRun: boolean;
   /** Sign-in accounts whose adult never finished signing in (no account row), and how many were deleted. */
   signIns: { found: number; erased: number; held: number };
+  /** Something that should have gone could not be removed, for no reason we expect. The run answers with a fault. */
+  faults: number;
   /** Finished deletion receipts, unused invitation codes and old unlinked grants removed (kws_short_retention.sql). */
   cleared: { receipts: number; codes: number; grants: number } | null };
 
@@ -75,7 +78,7 @@ export async function eraseLapsedMembers(db: SupabaseClient, now: Date,
 
   const at = retentionRunTime(now).toISOString();
   const result: RetentionResult = { at, pending: pending.length, finished, found: 0, erased: 0, held: [], dryRun,
-    signIns: { found: 0, erased: 0, held: 0 }, cleared: null };
+    signIns: { found: 0, erased: 0, held: 0 }, faults: dryRun ? 0 : pending.length - finished, cleared: null };
   let after: { due: string; id: string } | null = null;
   while (result.found < maxAccounts) {
     const listed = await db.rpc("kws_lapsed_members", { at, max_rows: Math.min(PAGE, maxAccounts - result.found),
@@ -92,7 +95,10 @@ export async function eraseLapsedMembers(db: SupabaseClient, now: Date,
         await finish(db, key);
         result.erased += 1;
       } catch (error) {
-        result.held.push({ user: row.user_id, reason: error instanceof Error ? error.message : "erasure_unavailable" });
+        const reason = error instanceof Error ? error.message : "erasure_unavailable";
+        result.held.push({ user: row.user_id, reason });
+        // An open checkout or subscription holds an account on purpose, and a rule that changed since the listing is fine.
+        if (!EXPECTED_HOLD.test(reason)) result.faults += 1;
       }
     }
     if (rows.length < PAGE) break;
@@ -111,7 +117,9 @@ export async function eraseLapsedMembers(db: SupabaseClient, now: Date,
     result.signIns.found += rows.length;
     if (!dryRun) for (const row of rows) {
       const erased = await db.rpc("kws_erase_signin", { subject: row.auth_subject, at });
-      if (erased.error) result.signIns.held += 1; else result.signIns.erased += 1;
+      if (!erased.error) { result.signIns.erased += 1; continue; }
+      result.signIns.held += 1;
+      if (!/not_lapsed/.test(erased.error.message)) result.faults += 1;
     }
     if (rows.length < PAGE) break;
     const last = rows[rows.length - 1];

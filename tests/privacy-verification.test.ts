@@ -64,7 +64,7 @@ describe("evidence that proves nothing (outside check A16, J01-3)", () => {
     expect(site({ supportEmailRetention: "The monthly Zoho clear-out was never run on our inbox" })).toBe(false);
     const accounts = (patch: object) => verificationComplete({ ...full, ...patch }, "accounts");
     expect(accounts({ accountRetention: "The daily deletion job is switched off on our account" })).toBe(false);
-    for (const word of ["is disabled", "has stopped", "ran as a dry run", "failed on its last run", "didn't run"]) {
+    for (const word of ["did not run", "has not run since launch", "is absent", "is on but erased no accounts", "answered dryRun true and one account erased", "is disabled", "has stopped", "ran as a dry run", "failed on its last run", "didn't run"]) {
       expect(accounts({ accountRetention: `On project abcdefghijklmnopqrst the daily deletion job ${word}` })).toBe(false);
     }
     // Another project's run, no run, an old one or one after the checks proves nothing (Astra R10 J01-9).

@@ -145,7 +145,7 @@ function valid(record: PrivacyVerification, field: string): boolean {
   const company = provider ? provider as Provider : NAMES[name];
   // The notice says "in London", so the evidence has to. Automatic deletion that is switched off removes nobody.
   if (field === "transfers.databaseAndSignIn" && !/\bLondon\b/i.test(value)) return false;
-  if (field === "accountRetention" && /\b(?:off|disabled|inactive|stopped|paused|dry[- ]run|fail(?:s|ed|ing)?|not running|(?:isn|doesn|didn|hasn)['’]t)\b/i.test(value)) return false;
+  if (field === "accountRetention" && /\b(?:off|disabled|inactive|stopped|paused|dry[- ]?run|fail(?:s|ed|ing)?|not|never|absent|missing|without|n['’]t|(?:erased|removed|deleted|found) (?:no|none|nothing|zero|0))\b|n['’]t\b/i.test(value)) return false;
   // It names the project that was checked, so a run on a test project never counts.
   if (field === "accountRetention" && !(record.databaseProject && value.includes(record.databaseProject))) return false;
   return saysSomething(value) && (!company || value.toLowerCase().includes(COMPANY[company].toLowerCase()));

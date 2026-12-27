@@ -119,6 +119,10 @@ describe("first-phone answers in this browser", () => {
     expect(reloaded.readAnswers()).toMatchObject({ ageBand: "11-12", apps: [] });
     expect(reloaded.besideKept()).toBe("file");
     expect(JSON.parse(data.get(STORAGE_KEY)!).choices).toEqual(kept);
+    // Another tab clears the kept ones: this tab no longer says anything is saved here.
+    const record = data.get(STORAGE_KEY)!; data.delete(STORAGE_KEY);
+    expect(reloaded.besideKept()).toBeNull();
+    data.set(STORAGE_KEY, record);
     // Clearing removes both.
     reloaded.setTabAnswers(a);
     reloaded.setAnswers(null);

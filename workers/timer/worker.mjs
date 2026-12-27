@@ -67,12 +67,13 @@ async function tellSupport(env, failures, now, fetcher) {
   const names = failures.map((f) => f.name).join("-");
   const text = ["The KeepWise timer could not finish these jobs, after trying twice:", "",
     ...failures.map((f) => `${f.name}: ${f.problem}`), "",
-    "It tries again every five minutes. See docs/notices/NOTICES.md, The timer."].join("\n");
+    failures.some((f) => f.name === "retention") ? "Deletion (retention) tries again within six hours. Other jobs try again when they are next due." : "It tries again when the job is next due.",
+    "See docs/notices/NOTICES.md, The timer."].join("\n");
   const response = await fetcher("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json",
       "Idempotency-Key": `timer:${now.toISOString().slice(0, 10)}:${names}` },
-    body: JSON.stringify({ from: env.NOTICES_FROM, to: [SUPPORT], subject: "KeepWise membership emails are not running", text }),
+    body: JSON.stringify({ from: env.NOTICES_FROM, to: [SUPPORT], subject: "KeepWise timer: a job did not finish", text }),
     redirect: "manual", signal: AbortSignal.timeout(TIMEOUT_MS),
   });
   await response.body?.cancel().catch(() => undefined);

@@ -71,7 +71,8 @@ export function answersKept() {
 
 /** Why this tab's answers differ from the kept ones: they came from a file, or could not be saved. Null when they don't. */
 export function besideKept(): "file" | "unsaved" | null {
-  return keptBeside ? saveFailed ? "unsaved" : "file" : null;
+  // Another tab may have cleared the kept ones since.
+  return keptBeside && keptOnDevice() ? saveFailed ? "unsaved" : "file" : null;
 }
 
 /** For a backup: the kept answers come first, because a loaded file's answers are already in that file. */
