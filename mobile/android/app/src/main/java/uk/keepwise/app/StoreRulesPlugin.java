@@ -543,13 +543,22 @@ public class StoreRulesPlugin extends Plugin {
             String jobName = "KeepWise";
             PrintDocumentAdapter adapter = new FinishingAdapter(view().createPrintDocumentAdapter(jobName));
             printing = call;
+            PrintJob job;
             try {
-                printJob = manager.print(jobName, adapter, new PrintAttributes.Builder().build());
+                job = manager.print(jobName, adapter, new PrintAttributes.Builder().build());
             } catch (RuntimeException e) {
+                job = null;
+            }
+            // Already answered by its own callbacks: nothing more to do.
+            if (printing != call) return;
+            // J08-4: print() can return null when it fails. No sheet opened, so nothing would ever clear the busy state.
+            if (job == null) {
                 printing = null;
                 printJob = null;
-                call.reject("Print unavailable");
+                call.reject("failed");
+                return;
             }
+            printJob = job;
         });
     }
 
