@@ -72,7 +72,7 @@ export function CodeWordBuilder() {
           <ul>
             <li><strong>Good:</strong> two everyday words that don&apos;t go together, like &ldquo;kettle zebra&rdquo;. Easy to remember when you&apos;re frightened. Don&apos;t use the examples on this page as your own word.</li>
             <li><strong>Avoid:</strong> pet names, birthdays, street names, football teams, or anything that has ever been posted online or in a group chat.</li>
-            <li><strong>Keep it spoken:</strong> don&apos;t text it, email it or type it into an app, including this one. Tell new people face to face.</li>
+            <li><strong>Keep it spoken:</strong> don&apos;t text it, email it or type it into an app, including this one. Only tell close family who are part of the plan, face to face.</li>
             <li><strong>Ask, never offer:</strong> if a call worries you, ask them for the word. Never say it for them.</li>
             <li><strong>Change it</strong> if you think someone outside the family has heard it.</li>
           </ul>
@@ -102,7 +102,7 @@ export function CodeWordBuilder() {
         <div className={styles.panelBody}>
           <p className={styles.doFirst}>The word is a second check. The callback is the routine.</p>
           <p>
-            A voice can be copied from a few seconds of video, and a word can be overheard or said under pressure. So the rule is the same every time: hang up, then call back on a number you already have saved. Not the number that called you, and not one they give you.
+            A voice can be copied from a few seconds of video, and a word can be overheard or said under pressure. So the rule is the same every time: hang up, then call back on a number you already have saved. Not the number that called you, and not one they give you. If the landline they rang is your only phone, first ring someone whose voice you know, or wait at least 10 to 15 minutes.
           </p>
           <div className={styles.callout}>
             <p><strong>Our rule:</strong> {CALLBACK_RULE}</p>
@@ -140,7 +140,7 @@ export function CodeWordBuilder() {
             </div>
           ))}
           <p className={styles.privacyNote}>
-            Nothing you type here is saved or sent. Close the page and it&apos;s gone, so print before you leave.
+            We don’t save or receive what you type here. Print before you leave. On a shared device, clear the boxes when you finish.
           </p>
         </div>
       </section>
@@ -158,10 +158,11 @@ export function CodeWordBuilder() {
             <div>
               <div className={`${styles.printCard} ${styles.walletCard}`} aria-label="Wallet card preview">
                 <h3>Stop. Hang up. Call back.</h3>
-                <p>Money, codes or secrecy asked for? Call back on a saved number, even if they sound right or know our word.</p>
+                <p>Never share a code or password. Asked for money? Call back on a saved number, even if they know our word.</p>
+                <p>Landline? Use another line or wait 10 to 15 minutes before calling back.</p>
                 <Numbers people={filled} />
                 {backup.trim() && <p>Can&apos;t reach them? Call {backup.trim()}.</p>}
-                <p>Worried about your bank? Call <strong>159</strong>.</p>
+                <p>Bank worries? Call <strong>159</strong> or the number on your card.</p>
               </div>
               <p className={`${styles.cardCaption} ${styles.screenOnly}`}>Wallet card, 85 × 54 mm</p>
             </div>
@@ -170,13 +171,13 @@ export function CodeWordBuilder() {
                 <h3>{heading}</h3>
                 <ol>
                   <li><strong>Stop.</strong> Money, a code, a password or &ldquo;don&apos;t tell anyone&rdquo;? That&apos;s the signal.</li>
-                  <li><strong>Hang up.</strong> Ask for our word if you like, but never say it for them.</li>
-                  <li><strong>Call back</strong> on a number we already have. Even if they knew the word.</li>
+                  <li><strong>Hang up,</strong> even if they know our word. Never say it for them, and never share a code.</li>
+                  <li><strong>Call back</strong> on a number we already have. On the same landline, wait at least 10 to 15 minutes first.</li>
                 </ol>
                 <Numbers people={filled} />
                 {backup.trim() && <p>If we can&apos;t reach them, we call {backup.trim()}.</p>}
                 <p>No one in this family gets told off for checking.</p>
-                <p>Bank worries: 159. Report a scam: Report Fraud 0300 123 2040, or Police Scotland on 101 in Scotland.</p>
+                <p>If anyone is in immediate danger or someone is threatening violence, call 999 now. Bank worries? Hang up on the scammer. Use a different phone if you can, because the scammer may still be on the landline. Don’t wait to call 999. If you must call your bank on the same landline, wait at least 10 to 15 minutes after hanging up. Call 159 or the number on your bank card. Report a scam: Report Fraud 0300 123 2040, or Police Scotland on 101 in Scotland.</p>
               </div>
               <p className={`${styles.cardCaption} ${styles.screenOnly}`}>Fridge card, A5</p>
             </div>

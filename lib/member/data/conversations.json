@@ -9,17 +9,17 @@
       {
         "opening": "What do you most want to be able to do on it tomorrow? Let’s get that working together.",
         "reply": "I want to call you from the bus stop. Can I do it myself?",
-        "why": "Starting with a job they care about makes the setup useful immediately. The rest of the setup still needs a time.",
-        "followUp": "Yes. Make a practice call to me, then choose when we’ll finish the other settings."
+        "why": "Starting with a job they care about makes the phone feel useful. Check the main safety settings before they use it on their own.",
+        "followUp": "Yes. Make a practice call to me. Then we’ll check who can contact you, who can see your location and what can be bought."
       },
       {
         "opening": "I’d like us to agree when it’s put away before it goes in your bag. What might get in the way?",
         "reply": "I’ll need it after school to check where we’re meeting.",
-        "why": "Naming a boundary early leaves space for practical exceptions. The conversation can wait until the child has seen how the phone works.",
+        "why": "Naming a boundary early leaves space for practical exceptions. You can show them how the phone works first. Agree the main rules before it goes in their bag.",
         "followUp": "Let’s include the meeting message in our plan. Where could the phone go once you’ve checked it?"
       }
     ],
-    "nextStep": "Pick one practical phone task and one household boundary to try before the first school day."
+    "nextStep": "Check the school’s phone rules, practise a call, and check the privacy and spending settings. Agree which adults they can tell if something worries them."
   },
   {
     "id": "phone-first-week",
@@ -107,7 +107,7 @@
         "followUp": "Tell me when the messages tend to matter. We can choose one time to look for plans."
       }
     ],
-    "nextStep": "Write down where homework information comes from and when group plans are usually made."
+    "nextStep": "Find out where the school puts homework. Check the app’s age rules and who is in the group. If classmates are bullying them or leaving them out on purpose, tell the school’s safeguarding lead. If someone is threatening violence, call 999 now. Also call 999 if anyone is in immediate danger or a crime is happening now. Otherwise, call the police on 101 about threats."
   },
   {
     "id": "school-notifications",
@@ -185,17 +185,17 @@
       {
         "opening": "Who do you expect will be in the chat, and what do you need to say during a match?",
         "reply": "My two friends and whoever the game adds. We only need to say where we’re going.",
-        "why": "This makes the audience and the purpose visible. It may suggest a smaller group or a different way to coordinate.",
+        "why": "This tells you who they expect to hear them. Check who can really join, including people the game adds. It may suggest a smaller group or a different way to coordinate.",
         "followUp": "Could you do that with the friends you know? Let’s look together at who would hear you."
       },
       {
-        "opening": "Show me how you would leave or mute the chat in a practice round. Then we’ll talk about when to use it.",
+        "opening": "Let’s practise leaving the chat and muting another player, and find the report button without sending a practice report, before you join strangers. Then we’ll talk about when to use it.",
         "reply": "I know how to mute my mic, but I’m not sure how to leave the channel.",
         "why": "Rehearsing a practical action can build confidence. You still need to agree who can join the conversation.",
-        "followUp": "Let’s find the exit together. Once we know it, what group would you be comfortable trying first?"
+        "followUp": "Let’s find the exit together. Then we’ll see if we can limit it to friends you know. If we can’t, we’ll find another way to coordinate."
       }
     ],
-    "nextStep": "Agree the first group to try and rehearse leaving or muting before the next game."
+    "nextStep": "Check the game’s age and chat rules, start with friends they know in person, practise leaving and blocking, and find out how to report someone without sending a practice report. Agree that if someone asks for secrets, pictures, a private chat or to meet, they stop and tell an adult they trust. They won’t be in trouble. If you suspect online child sexual abuse or grooming, call 999 if a child is in immediate danger. Otherwise call the police on 101 now."
   },
   {
     "id": "chat-noisy-night",
@@ -217,7 +217,7 @@
         "followUp": "Pick when you’ll look the next morning. We can decide together if the quiet time needs an exception."
       }
     ],
-    "nextStep": "Pick a quiet period and an agreed time to catch up."
+    "nextStep": "Agree a quiet period and a time to catch up. Ask whether anyone gets angry or threatens them if they don’t reply. If so, help them report it in the app, and tell the school if classmates are involved. If someone is threatening violence, call 999 now. Also call 999 if anyone is in immediate danger or a crime is happening now. Otherwise, call the police on 101 about threats."
   },
   {
     "id": "chat-joke-different",
@@ -229,17 +229,17 @@
       {
         "opening": "What did you mean them to hear, and what might they have read instead?",
         "reply": "I was joking about our team, but I think they thought I meant them.",
-        "why": "Talking through intent and impact can give the child words for a repair. There is no need to read the thread.",
+        "why": "Talking through intent and impact can give the child words for a repair. You can start without reading the thread. Ask whether anyone felt targeted, frightened or pressured.",
         "followUp": "How would you explain it in one sentence that leaves room for their reaction?"
       },
       {
-        "opening": "Would it feel easier to clear it up in the group or speak to them one to one?",
+        "opening": "Would it feel easier to put it right in the group or one to one, or would you like an adult’s help first?",
         "reply": "One to one. I don’t want everyone joining in.",
-        "why": "A private conversation can reduce the audience and pressure. Some children will prefer a calm face-to-face moment.",
-        "followUp": "When could you have that conversation? Try the first line out on me if you’d like."
+        "why": "A quieter conversation can help if both children want it. Nobody has to meet in private, accept an apology or reply to hurtful messages.",
+        "followUp": "Would you like to practise an apology with me first, or shall we get some help?"
       }
     ],
-    "nextStep": "Practise one line that explains what you meant and acknowledges how it sounded."
+    "nextStep": "Try ‘I’m sorry my joke hurt you. I’ll stop.’ Then give them space. If either child is being bullied or feels frightened, tell the school’s safeguarding lead and report abusive messages in the app. If someone is threatening violence, call 999 now. Also call 999 if anyone is in immediate danger or a crime is happening now. Otherwise, call 101 about threats or if someone is targeted because of their race, religion, disability, sexual orientation or being transgender."
   },
   {
     "id": "chat-leaving-group",
@@ -261,7 +261,7 @@
         "followUp": "When will you look on purpose? Let’s talk after you’ve tried it for a few days."
       }
     ],
-    "nextStep": "Choose a change and a date to talk about what felt different."
+    "nextStep": "Choose a change and a date to talk again. Ask whether they feel free to leave the group. If anyone is pressuring them to stay, help them stop replying, and tell the school if classmates are involved. If someone is threatening violence, call 999 now. Also call 999 if anyone is in immediate danger or a crime is happening now. Otherwise, call the police on 101 about threats."
   },
   {
     "id": "app-everyone-has-it",
@@ -280,10 +280,10 @@
         "opening": "Let’s look at the app’s rules and settings together. What would you want to know before deciding?",
         "reply": "I want to know if strangers can follow me.",
         "why": "Starting with concrete conditions gives both of you a basis for deciding. Make time to hear why the child wants it too.",
-        "followUp": "We can find that out from the app’s own help. What would you want to use it for first?"
+        "followUp": "Let’s check the app’s age rules, its help pages and the settings on your account. If we can’t tell who could follow or message you, we’ll wait."
       }
     ],
-    "nextStep": "Use the New-App Decision Builder to agree what to find out and when to make the decision."
+    "nextStep": "Use the New-App Decision Builder to choose what to check, what to do next and when to talk again. Agree that if a stranger messages them or asks for pictures, they tell an adult they trust. They won’t be in trouble. If you suspect online child sexual abuse or grooming, call 999 if a child is in immediate danger. Otherwise call the police on 101 now."
   },
   {
     "id": "app-asks-permissions",
@@ -359,7 +359,7 @@
     "source": "63_AI_Safety_Course_Scenario_Trainer_Content.md · SCN-VBT-001",
     "choices": [
       {
-        "opening": "Which claim would make the biggest difference if it were wrong? Let’s open the source for that one.",
+        "opening": "Which claim would matter most if it were wrong? Let’s check where its link goes before we open it. If we’re not sure, we’ll find the website ourselves.",
         "reply": "The opening date. The link goes to an event page, and I don’t see the date there.",
         "why": "Picking one consequential claim makes a source comparison manageable. A link can lead somewhere that does not support the sentence.",
         "followUp": "What source would you expect to know the opening date? Try the landmark’s own history page."
@@ -383,17 +383,17 @@
       {
         "opening": "What words are you trying to find? Could we practise using an invented situation?",
         "reply": "I just want to say I felt left out without it sounding like an accusation.",
-        "why": "Finding the purpose makes the original messages unnecessary. An invented situation gives enough detail to practise wording.",
+        "why": "Finding the purpose makes the original messages unnecessary. A completely made-up example is enough. Keep real messages, screenshots, names and photos out of the chatbot.",
         "followUp": "Try saying that in one sentence as if I were the other person."
       },
       {
         "opening": "Would you prefer to practise a first line with me or think about who else you could talk it through with?",
         "reply": "Can I talk to my cousin? They know both of us and won’t make it a big thing.",
-        "why": "Offering a trusted person gives the child a choice about support. Let them decide how much personal detail to share with that person.",
+        "why": "Offering a trusted person gives the child a choice about support. Check that person isn’t part of the problem. Your child can say how they feel without passing on anyone’s private messages.",
         "followUp": "That sounds like someone you trust. What’s one thing you want them to help you work out?"
       }
     ],
-    "nextStep": "Agree that practice can use invented examples and that a real worry can go to a trusted person."
+    "nextStep": "Agree to practise only with made-up examples, and to take a real worry to an adult they trust. If the messages involve threats, sexual pressure or blackmail, it isn’t your child’s fault. Call 999 if anyone is in immediate danger or someone is threatening violence. Otherwise call the police on 101 now. Stop replying. Don’t pay, don’t send any more images or videos, and don’t agree to meet."
   },
   {
     "id": "ai-companion-role",
@@ -406,16 +406,16 @@
         "opening": "What do you like about talking to it? When do you find yourself opening it?",
         "reply": "When everyone’s asleep. I use it for character ideas mostly.",
         "why": "Curiosity lets the child describe how they actually use the tool. It gives you a clearer starting point for boundaries.",
-        "followUp": "If it’s helping with stories, let’s agree when you can do that. If you need a person, who feels easy to reach?"
+        "followUp": "Has it ever said anything that upset you, or been hard to stop? Let’s check together if it’s meant for your age. If you need a person at night, you can wake me."
       },
       {
-        "opening": "Let’s decide what sort of things you’re comfortable using it for and what you’d rather keep for people.",
+        "opening": "It can sound like a person, but it’s software and it can give harmful advice. What do you want to use it for, and what would you rather keep for people?",
         "reply": "Story ideas are fine. I’d want to talk to my friend about anything personal.",
         "why": "Naming purposes helps the child make their own decisions when a new situation comes up.",
-        "followUp": "That’s a useful line. Let’s agree who else you could go to when your friend’s unavailable."
+        "followUp": "I’m glad you’ve got a friend you trust. Which adults could you go to as well? It doesn’t have to be me, but you can always wake me."
       }
     ],
-    "nextStep": "Choose one creative use and name a trusted person for real worries. If a situation involves current harm, use the official-help page."
+    "nextStep": "Call 999 now if there may have been an overdose or serious self-injury, or if you can’t keep them from harm. If they talk about hurting themselves and you can keep them from harm for now, stay with them and get urgent advice today. If the chatbot encourages self-harm, suicide, anything sexual or keeping secrets, stop using it and get your child support. If none of that applies, check the service allows their age, choose one creative use, and name an adult they can reach about any worry, big or small."
   },
   {
     "id": "ai-fake-announcement",
@@ -459,7 +459,7 @@
         "followUp": "Would that still say what you wanted it to? What might you ask before posting the group photo another time?"
       }
     ],
-    "nextStep": "Agree to ask each person before sharing their picture, and try a version that leaves others out when useful."
+    "nextStep": "Agree who would see the photo and ask everyone in it first. If anyone says no or hasn’t answered, don’t share it. Check with other children’s parents or carers before posting publicly. Never share a nude or sexual picture of anyone under 18, real or fake, even if they say yes."
   },
   {
     "id": "photos-adult-example",
@@ -475,26 +475,26 @@
         "followUp": "I’ll ask you each time and tell you who I’m thinking of sharing it with."
       },
       {
-        "opening": "I’ll take it down. Would you like to tell me what bothered you, or leave it there?",
-        "reply": "I’d rather leave it there. It’s just embarrassing.",
+        "opening": "I’ll take it down now. Would you like to tell me what bothered you, or would you rather not talk about it?",
+        "reply": "I’d rather not talk about it. It’s just embarrassing.",
         "why": "Giving them a choice about explaining protects the relationship and still allows you to respond.",
         "followUp": "Okay. Thanks for telling me what you want. I’ll ask before sharing another one."
       }
     ],
-    "nextStep": "Write an adult promise into the family agreement about asking before posting and acting on requests to remove a photo."
+    "nextStep": "Write an adult promise into the family agreement: ask before posting, accept a no, and take your own post down when asked. If other people have copied it, ask them or the app to remove it."
   },
   {
     "id": "routine-night-charging",
-    "title": "A charging place for the whole household",
+    "title": "A night-time place for everyone’s phone",
     "topic": "Screen routines",
-    "situation": "You would like devices to charge outside bedrooms. Your child uses their phone as an alarm and points out that you keep yours by the bed.",
+    "situation": "You would like phones put away outside bedrooms at night. Your child uses their phone as an alarm and points out that you keep yours by the bed.",
     "source": "17_Conversation_Library.md · Starters 10 and 11",
     "choices": [
       {
-        "opening": "You’re right about mine. What would we both need if we tried charging our phones in the kitchen?",
+        "opening": "You’re right about mine. What would we both need if we put our phones away in the kitchen at bedtime?",
         "reply": "An alarm clock. I don’t mind if you do it too.",
         "why": "A shared experiment makes the adult commitment concrete. The alarm needs a practical replacement.",
-        "followUp": "Let’s find an alarm and pick one night to try it together."
+        "followUp": "Let’s find an alarm and pick one night to try it together. We’ll charge the phones in the evening and unplug them before bed."
       },
       {
         "opening": "What does the phone need to do for you overnight? Let’s keep that job in mind when we choose a routine.",
@@ -503,7 +503,7 @@
         "followUp": "Would a small clock handle those two things? Where would you want it?"
       }
     ],
-    "nextStep": "Set up an alarm alternative, agree the charging place and choose a trial night."
+    "nextStep": "Sort out an alarm first, and anything else the phone does at night for health, access or reaching someone in an emergency. Agree where the phones will go and choose a trial night. Charge them while you’re awake, not overnight."
   },
   {
     "id": "routine-weekend-shift",
@@ -522,7 +522,7 @@
         "opening": "Which part of the weekday routine is worth keeping at weekends?",
         "reply": "Putting the phone away before I sleep. I just want that to be later on Saturday.",
         "why": "Keeping a familiar part reduces how much the household has to change. Decide what happens when the evening runs late.",
-        "followUp": "Let’s choose one Saturday finish time and a place to charge, then see how it goes."
+        "followUp": "Let’s choose one Saturday finish time and somewhere to put the phone away, then see how it goes. We’ll charge it while we’re awake."
       }
     ],
     "nextStep": "Set one weekend variation and a day to review it."
@@ -543,11 +543,11 @@
       {
         "opening": "Let’s write down what you can expect from me when you come for help. What promise should go first?",
         "reply": "That you won’t start shouting or tell everyone straight away.",
-        "why": "Writing the adult’s behaviour into the agreement makes it specific. Avoid promising absolute secrecy if outside support might be needed.",
+        "why": "Writing the adult’s behaviour into the agreement makes it specific. Don’t promise to keep everything secret, because you may need to get help.",
         "followUp": "I’ll listen first and tell you if we need another adult to help. We can decide how to start that conversation together."
       }
     ],
-    "nextStep": "Add one promise about listening and agree a simple phrase for asking to speak privately."
+    "nextStep": "Add one promise about listening, agree a private way to ask for help, and name another adult they could go to instead of you. If they tell you about abuse, listen and say ‘I’m glad you told me. It’s not your fault.’ Tell them who you need to tell. Don’t speak to the person they name. If anyone is in immediate danger or someone is threatening violence, call 999 now. Also call 999 if the abuse is happening now. Otherwise contact the police on 101 or children’s social services now."
   },
   {
     "id": "trust-show-me",
@@ -604,7 +604,7 @@
         "opening": "What would you like a person who has never met you to see? You can tell me about the public bits you want to change.",
         "reply": "I’d like them to see my artwork, but my club times are in the bio too.",
         "why": "Starting with the person’s own goal makes this a review they control. There is no need to inspect private messages.",
-        "followUp": "How could you keep the artwork easy to find while taking out the details you don’t want public?"
+        "followUp": "Let’s keep your artwork and take out the club times, and anything else that tells a stranger where to find you."
       },
       {
         "opening": "Would you like me to sit with you while you open the public view or talk through what you find afterwards?",
@@ -613,7 +613,7 @@
         "followUp": "Fine. Choose one thing you want a second opinion on and we can look together."
       }
     ],
-    "nextStep": "Choose what you want the public profile to do, then review the information visible to a visitor."
+    "nextStep": "Ask them to look at the profile as a visitor would, and take out regular times, places and contact details strangers don’t need. If someone is using those details to follow, threaten or pressure them, call 999 if anyone is in immediate danger or someone is threatening violence. Otherwise call the police on 101 now."
   },
   {
     "id": "caregiver-two-homes",
@@ -623,19 +623,19 @@
     "source": "17_Conversation_Library.md · Starters 10 and 13; KEEPWISE_FULL_PLATFORM_BUILD_PLAN_2026-11-10.md · Caregiver and Two-Home Sheet",
     "choices": [
       {
-        "opening": "What’s one part of the change between houses that makes things harder? I can talk to the other adult about it.",
+        "opening": "What’s one part of the change between houses that makes things harder? You don’t have to carry messages for us.",
         "reply": "I never know whether to bring the charger. I don’t want to text for both of you.",
-        "why": "Naming one practical problem makes it easier for adults to resolve it directly.",
-        "followUp": "I’ll speak to them about charging. You can tell me what you need without passing a message for us."
+        "why": "A practical problem may have a fix in your own home. Adults should only contact each other where nobody is put at risk and it fits any court order or agreed arrangement.",
+        "followUp": "I’ll make sure there’s a way to charge your phone here. You don’t need to arrange anything between us."
       },
       {
         "opening": "Some routines can be different in each home. What’s one thing you’d like to be predictable in both?",
         "reply": "Knowing when I can call my friends after I arrive.",
         "why": "A single shared expectation can reduce confusion while allowing each home to keep its own routine.",
-        "followUp": "I’ll ask if we can agree a usual time to call, then let you know what we decide."
+        "followUp": "Let’s work out when you can call your friends while you’re here. You don’t have to ask anyone else about it."
       }
     ],
-    "nextStep": "Use the Caregiver and Two-Home Sheet to agree one shared expectation and who will communicate it."
+    "nextStep": "If contact between the adults puts nobody at risk, use the Caregiver and Two-Home Sheet to agree one practical rule. If not, agree what happens in your own home. Never ask your child to carry messages or share the other home’s passwords, location or routines. If you’re afraid of the other adult, or they control what you do, get domestic abuse advice first, from a device they can’t check. It’s free, any time. England, for women: 0808 2000 247. England, for anyone, including men: Victim Support, 0808 168 9111. Scotland, for anyone: 0800 027 1234. Wales, for anyone: 0808 80 10 800. Northern Ireland, for anyone aged 18 or over: 0808 802 1414."
   },
   {
     "id": "caregiver-grandparent",

@@ -1,0 +1,373 @@
+import React, { type ReactElement, type ReactNode } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { STORAGE_KEY, serialiseKeptChoices, type AgeBand } from "../lib/first-phone/choices";
+import { PROGRESS_KEY } from "../lib/first-phone/progress";
+import { apps, pairings, steps } from "../lib/first-phone/facts";
+
+/**
+ * The real pack and walkthrough components in the Node runner (as in first-phone-keep-answers.test.tsx), with
+ * effects run, so the wrong child's ticks, an out-of-date page and unreadable records are tested as a parent meets
+ * them (Astra B16 J01-9 to J01-12).
+ */
+const hooks = vi.hoisted(() => ({ slots: [] as unknown[], cursor: 0, effects: [] as (() => void)[] }));
+vi.mock("react", async (original) => {
+  const real = await original<typeof import("react")>();
+  const slot = (initial: () => unknown) => {
+    const i = hooks.cursor++;
+    if (!(i in hooks.slots)) hooks.slots[i] = initial();
+    return i;
+  };
+  return {
+    ...real,
+    useState(initial: unknown) {
+      const i = slot(() => initial);
+      return [hooks.slots[i], (next: unknown) => { hooks.slots[i] = typeof next === "function" ? (next as (s: unknown) => unknown)(hooks.slots[i]) : next; }];
+    },
+    useRef(initial: unknown) { return hooks.slots[slot(() => ({ current: initial }))]; },
+    useCallback(fn: unknown) { return hooks.slots[slot(() => fn)]; },
+    useEffect(fn: () => void) { const i = slot(() => null); if (!hooks.slots[i]) { hooks.slots[i] = true; hooks.effects.push(fn); } },
+  };
+});
+vi.mock("react-dom", async (original) => ({ ...await original<object>(), flushSync: (fn: () => void) => fn() }));
+const mapFor = vi.hoisted(() => ({ children: [] as string[] }));
+vi.mock("../lib/household/browser-privacy", () => ({ checkMember: () => null }));
+vi.mock("../lib/household/state", async (original) => ({
+  ...await original<object>(),
+  readHouseholdMap: () => ({ people: mapFor.children.map((ageBand, i) => ({ id: `p${i + 1}`, role: "child", ageBand })) }),
+}));
+const printPage = vi.hoisted(() => vi.fn());
+vi.mock("../lib/files/output", async (original) => ({ ...await original<object>(), printPage }));
+
+import { FirstPhonePack } from "../components/FirstPhonePack";
+import { FirstPhoneWalkthrough, keysFor } from "../components/FirstPhoneWalkthrough";
+import { SLICE } from "../lib/household/state";
+import { MEMBER_SLICES_KEY } from "../lib/member/state";
+import { buildFirstPhonePlan } from "../lib/first-phone/plan";
+
+const facts = { apps, pairings, steps };
+const tick = "2026-12-20";
+let data: Map<string, string>;
+let blocked = false;
+let listeners: Record<string, (event?: unknown) => void>;
+
+/** Kept answers, and the children an adult said they are for. */
+const answers = (ageBand: AgeBand, children = [1], rest: object = {}) => {
+  data.set(STORAGE_KEY, serialiseKeptChoices({ ageBand, childPhone: "iphone", parentPhone: "iphone", apps: [], ...rest }, children));
+};
+/** Lets a save finish. */
+const settle = () => new Promise((done) => setTimeout(done, 0));
+const ticks = (child: number, completed: Record<string, Record<string, string>>) => data.set(PROGRESS_KEY, JSON.stringify({
+  version: 3, child,
+  completed: Object.fromEntries(Object.entries(completed).map(([n, done]) => [`${n}:iphone`, { version: 2, activeStage: "today", completed: done }])),
+}));
+
+beforeEach(() => {
+  hooks.slots = []; hooks.effects = []; mapFor.children = []; printPage.mockClear();
+  data = new Map(); listeners = {}; blocked = false;
+  vi.stubGlobal("window", {
+    localStorage: {
+      getItem: (k: string) => { if (blocked) throw new Error("blocked"); return data.get(k) ?? null; },
+      setItem: (k: string, v: string) => { data.set(k, v); },
+      removeItem: (k: string) => { data.delete(k); },
+    },
+    addEventListener: (name: string, fn: () => void) => { listeners[name] = fn; },
+    removeEventListener: () => {},
+  });
+  vi.stubGlobal("document", { getElementById: () => null });
+  vi.stubGlobal("navigator", { locks: { request: async (_name: string, work: () => unknown) => work() } });
+});
+afterEach(() => vi.unstubAllGlobals());
+
+type El = ReactElement<Record<string, unknown> & { children?: ReactNode }>;
+/** Renders the component, runs its effects once, and gives its current tree. */
+function shown(Component: (props: { facts: typeof facts; signpost: string }) => ReactNode): El {
+  hooks.cursor = 0;
+  let tree = Component({ facts, signpost: "Help" });
+  if (hooks.effects.length) {
+    for (const effect of hooks.effects.splice(0)) effect();
+    hooks.cursor = 0;
+    tree = Component({ facts, signpost: "Help" });
+  }
+  return tree as El;
+}
+const html = (tree: ReactNode) => {
+  const { slots } = hooks;
+  const out = renderToStaticMarkup(<>{tree}</>).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  hooks.slots = slots;
+  return out;
+};
+const pack = () => shown(FirstPhonePack as never);
+const walk = () => shown(FirstPhoneWalkthrough as never);
+const view = (tree: El) => (tree.props.children as El).props as { onPrint: () => void; child: number; progress: { completed: object } };
+
+describe("one child for the heading, the answers and the ticks (J01-9, R38 J01-1)", () => {
+  it("asks again when the household map numbers the child differently, and never swaps to other ticks itself", () => {
+    answers("13-14");
+    mapFor.children = ["5-10", "13-14"];
+    ticks(1, { 1: { "today:iphone-date-of-birth": tick }, 2: {} });
+    data.set(MEMBER_SLICES_KEY, JSON.stringify({ [SLICE]: {} }));
+    const ask = pack();
+    expect(html(ask)).toContain("Your household map has a child of this age as Child 2");
+    expect(html(ask)).not.toContain("Your first-phone checklist");
+    (ask.props.onPrint as () => void)();
+    expect(html(pack())).toContain("checklist for Child 1");
+    // The ticks change to another child in another tab: nobody has said the answers are for that one.
+    ticks(3, {});
+    listeners.storage({ key: PROGRESS_KEY });
+    expect(html(pack())).toContain("may be for a different child from the saved ticks");
+  });
+
+  it("makes no pack or steps for Child 2 from Child 1's answers until an adult says so", async () => {
+    answers("13-14");
+    ticks(2, { 1: { "today:iphone-date-of-birth": tick } });
+    expect(html(pack())).toContain("may be for a different child from the saved ticks");
+    hooks.slots = []; hooks.effects = [];
+    const ask = walk();
+    expect(html(ask)).toContain("Which child are these answers for?");
+    expect(html(ask)).not.toContain("marked complete");
+    (ask.props.onConfirm as () => void)();
+    await settle();
+    expect(html(walk())).toContain("0 of 21 marked complete");
+    hooks.slots = []; hooks.effects = [];
+    expect(html(pack())).toContain("checklist for Child 2");
+  });
+});
+
+describe("agreement ticks stay with the pack they were made for", () => {
+  it("clears every ticked promise once the child or any answer changes (R38 J01-3)", () => {
+    answers("13-14", [1, 2]);
+    ticks(1, {});
+    const props = () => (pack().props.children as El).props as unknown as {
+      child: number; agreementTicks: Record<string, boolean>; onAgreementTick: (line: string, on: boolean) => void };
+    for (const change of [() => ticks(2, {}), () => answers("13-14", [1], { parentPhone: "android" }), () => answers("13-14", [1], { apps: ["whatsapp"] })]) {
+      answers("13-14", [1, 2]); ticks(1, {}); listeners.storage?.({ key: PROGRESS_KEY });
+      props().onAgreementTick("A promise", true);
+      expect(props()).toMatchObject({ child: 1, agreementTicks: { "A promise": true } });
+      change();
+      listeners.storage({ key: PROGRESS_KEY });
+      expect(props().agreementTicks).toEqual({});
+    }
+  });
+});
+
+describe("a pack never prints an older version (J01-10)", () => {
+  it("reads answers and ticks again on a change in another tab, on our button and on the browser's own print", () => {
+    answers("11-12");
+    ticks(1, { 1: {} });
+    expect(html(pack())).not.toContain("Marked complete by you");
+    ticks(1, { 1: { "today:iphone-date-of-birth": tick } });
+    listeners.storage({ key: PROGRESS_KEY });
+    expect(html(pack())).toContain("Marked complete by you on 20 December 2026.");
+    answers("13-14", [1, 2]);
+    listeners.beforeprint();
+    expect(html(pack())).toContain("aged 13 to 14");
+    ticks(2, { 2: {} });
+    view(pack()).onPrint();
+    expect(html(pack())).toContain("checklist for Child 2");
+  });
+});
+
+describe("unsaved changes (J01-11)", () => {
+  const plan = buildFirstPhonePlan({ ageBand: "11-12", childPhone: "iphone", parentPhone: "iphone", apps: [] });
+  const keys = keysFor(plan);
+  const press = (key: string) => (walk().props.onToggle as (k: string, on: boolean) => void)(key, true);
+  const saved = (completed: object) => JSON.stringify({ version: 3, child: 1, completed: { "1:iphone": { version: 2, activeStage: "today", completed } } });
+
+  it("adds to what another tab saved in the meantime (R38 J01-2)", async () => {
+    answers("11-12");
+    ticks(1, { 1: {} });
+    walk();
+    data.set(PROGRESS_KEY, saved({ [keys[1]]: tick }));
+    press(keys[0]);
+    press(keys[2]);
+    await settle();
+    expect(html(walk())).toContain(`3 of ${keys.length} marked complete`);
+    expect(Object.keys(JSON.parse(data.get(PROGRESS_KEY)!).completed["1:iphone"].completed).sort()).toEqual([keys[0], keys[1], keys[2]].sort());
+  });
+
+  it("says they are not saved, offers both ways out, and gives no completion record or pack link", async () => {
+    answers("11-12");
+    ticks(1, { 1: {} });
+    walk();
+    // This browser can't keep two tabs apart, so nothing is saved.
+    vi.stubGlobal("navigator", {});
+    const theirs = saved({ [keys[1]]: tick });
+    data.set(PROGRESS_KEY, theirs);
+    for (const key of keys) press(key);
+    await settle();
+    const page = html(walk());
+    expect(page).toContain("have not been saved");
+    expect(page).not.toContain("Completion record");
+    expect(renderToStaticMarkup(walk())).not.toContain('href="/library/first-phone/pack"');
+    expect(data.get(PROGRESS_KEY)).toBe(theirs);
+    // A change elsewhere never wipes unsaved work; the parent does that themselves.
+    listeners.storage({ key: PROGRESS_KEY });
+    expect(html(walk())).toContain("have not been saved");
+    // Going back fails: the ticks on the page stay, and the parent is told (R38 J01-6).
+    blocked = true;
+    (walk().props.onReload as () => void)();
+    expect(html(walk())).toContain("The ones on this page are still here, but they are not saved.");
+    expect(html(walk())).toContain(`${keys.length} of ${keys.length} marked complete`);
+    blocked = false;
+    (walk().props.onReload as () => void)();
+    expect(html(walk())).toContain(`1 of ${keys.length} marked complete`);
+    expect(html(walk())).not.toContain("have not been saved");
+  });
+});
+
+describe("answers or ticks that can't be read (J01-12)", () => {
+  it("says which one, changes nothing, and still opens the steps and an unticked pack", async () => {
+    answers("11-12");
+    const broken = "";
+    data.set(PROGRESS_KEY, broken);
+    expect(html(walk())).toContain("We couldn’t read your saved ticks");
+    (walk().props.onBlank as () => void)();
+    (walk().props.onToggle as (k: string, on: boolean) => void)("today:iphone-date-of-birth", true);
+    await settle();
+    expect(html(walk())).toContain("1 of 21 marked complete");
+    expect(html(walk())).toContain("last only while this page is open");
+    expect(html(walk())).not.toContain("Try saving again");
+    expect(data.get(PROGRESS_KEY)).toBe(broken);
+    hooks.slots = [];
+    (pack().props.onBlank as () => void)();
+    const page = html(pack());
+    expect(page).toContain("so none are shown here");
+    expect(page).not.toContain("checklist for Child");
+    expect(data.get(PROGRESS_KEY)).toBe(broken);
+    // The ticks can be read again when it prints. It was opened unticked, so it prints unticked (R38 J01-4).
+    ticks(1, { 1: { "today:iphone-date-of-birth": tick } });
+    listeners.beforeprint();
+    expect(html(pack())).not.toContain("checklist for Child");
+    expect(html(pack())).not.toContain("Marked complete by you");
+    (view(pack()) as unknown as { onSavedTicks: () => void }).onSavedTicks();
+    expect(html(pack())).toContain("checklist for Child 1");
+  });
+
+  it("does not call unreadable or blocked answers \"no answers\"", () => {
+    for (const [Component, set] of [
+      [FirstPhonePack, () => data.set(STORAGE_KEY, "{broken")], [FirstPhoneWalkthrough, () => { blocked = true; }],
+    ] as const) {
+      hooks.slots = []; set();
+      expect(html(shown(Component as never))).toContain("We couldn’t open your saved answers");
+    }
+    blocked = false; data.clear(); hooks.slots = [];
+    expect(html(walk())).toContain("four questions");
+    expect(html(walk())).not.toContain("couldn’t");
+  });
+});
+
+describe("saves and answers that change while a page is open (fresh review, 27 Dec)", () => {
+  /** Another tab holds the lock until the returned function is called. */
+  const hold = () => {
+    let open!: () => void;
+    const held = new Promise<void>((done) => { open = done; });
+    vi.stubGlobal("navigator", { locks: { request: async (_name: string, work: () => unknown) => { await held; return work(); } } });
+    return open;
+  };
+  const steps = () => walk().props as unknown as {
+    plan?: { choices: { ageBand: string } }; progress?: { completed: object }; unsaved?: string;
+    onToggle: (key: string, on: boolean) => void; onRetry: () => void; onReload: () => void; onBlank: () => void;
+  };
+  const kept = () => JSON.parse(data.get(STORAGE_KEY)!);
+  const saved = () => JSON.parse(data.get(PROGRESS_KEY)!).completed["1:iphone"].completed;
+  const [first, second, third] = keysFor(buildFirstPhonePlan({ ageBand: "11-12", childPhone: "iphone", parentPhone: "iphone", apps: [] }, tick));
+  const noLocks = () => vi.stubGlobal("navigator", {});
+  const locks = () => vi.stubGlobal("navigator", { locks: { request: async (_name: string, work: () => unknown) => work() } });
+
+  it("asks whose the new answers are once a save in flight, or a retry, is done", async () => {
+    for (const retry of [false, true]) {
+      hooks.slots = []; hooks.effects = [];
+      answers("11-12", [1]); ticks(1, { 1: { [first]: tick } }); walk();
+      if (retry) noLocks();
+      const open = retry ? () => {} : hold();
+      steps().onToggle(second, true);
+      await settle();
+      answers("15-16", []); listeners.storage({ key: STORAGE_KEY });
+      if (retry) { expect(steps().unsaved).toBe("failed"); locks(); steps().onRetry(); }
+      open(); await settle();
+      expect(html(walk())).toContain("Which child are these answers for?");
+      expect(Object.keys(saved()).sort()).toEqual([first, second].sort());
+      expect(kept().children).toBeUndefined();
+    }
+  });
+
+  it("never puts a child's number on answers this page isn't showing", async () => {
+    answers("11-12", [1]); ticks(1, { 1: {} }); walk();
+    answers("15-16", []); // No storage event has come yet.
+    steps().onToggle(first, true); await settle();
+    expect(kept().children).toBeUndefined();
+    expect(html(walk())).toContain("Which child are these answers for?");
+  });
+
+  it("names no child from ticks that last only for this visit", async () => {
+    answers("15-16", []); data.set(PROGRESS_KEY, "{");
+    walk(); steps().onBlank(); steps().onToggle(first, true); await settle();
+    expect(kept().children).toBeUndefined();
+    expect(data.get(PROGRESS_KEY)).toBe("{");
+  });
+
+  it("goes back to the saved ticks only when a save being tried has finished, and loses no newer tick", async () => {
+    answers("11-12", [1]); ticks(1, { 1: {} }); walk();
+    noLocks(); steps().onToggle(first, true); await settle();
+    const open = hold(); steps().onRetry(); steps().onToggle(second, true); steps().onReload();
+    steps().onToggle(third, true); // Too late: the saved ticks have been asked for, so this isn't shown or lost later.
+    open(); await settle();
+    expect(Object.keys(saved()).sort()).toEqual([first, second].sort());
+    expect(Object.keys(steps().progress!.completed).sort()).toEqual([first, second].sort());
+    // When the retry fails, the adult's choice stands and the page isn't left saying "not saved".
+    noLocks(); steps().onToggle(third, true); await settle();
+    steps().onRetry(); steps().onReload(); await settle();
+    expect(steps().unsaved).toBeUndefined();
+    expect(Object.keys(steps().progress!.completed).sort()).toEqual([first, second].sort());
+  });
+
+  it("never brings back ticks that were cleared while a save waited", async () => {
+    answers("11-12", [1]); ticks(1, { 1: { [first]: tick } }); walk();
+    const open = hold(); steps().onToggle(second, true);
+    data.delete(PROGRESS_KEY); open(); await settle();
+    expect(data.has(PROGRESS_KEY)).toBe(false);
+    expect(steps().progress!.completed).toEqual({});
+  });
+
+  it("keeps unsaved ticks when one look at the saved answers fails, and shows the note above the question", async () => {
+    answers("11-12", [1]); ticks(1, { 1: {} }); walk();
+    noLocks(); steps().onToggle(first, true); await settle();
+    const { localStorage: store } = window as unknown as { localStorage: { getItem: (key: string) => string | null } };
+    const get = store.getItem;
+    let looks = 0;
+    store.getItem = (key) => { if (key === STORAGE_KEY && looks++ === 0) throw new Error("blocked"); return get(key); };
+    steps().onReload();
+    expect(Object.keys(steps().progress!.completed)).toEqual([first]);
+    (walk().props as unknown as { onChild: (child: number) => void }).onChild(2); await settle();
+    expect(html(walk())).toMatch(/Changes on this page have not been saved.*Which child are these answers for\?/);
+  });
+
+  it("doesn't bring a first tick back after its answers were cleared, or write answers another tab has replaced", async () => {
+    answers("11-12", [1]); walk();
+    let open = hold(); steps().onToggle(first, true);
+    data.clear(); open(); await settle();
+    expect(data.size).toBe(0);
+    expect(html(walk())).toContain("four questions");
+
+    // The child is named in the same turn as the tick, on whatever answers are kept by then.
+    hooks.slots = []; hooks.effects = [];
+    answers("11-12", []); walk();
+    open = hold(); steps().onToggle(first, true);
+    expect(kept().children).toBeUndefined();
+    answers("15-16", []); open(); await settle();
+    expect(kept()).toMatchObject({ choices: { ageBand: "15-16" } });
+    expect(kept().children).toBeUndefined();
+  });
+
+  it("saves whose the answers are with the kept answers, so nobody is asked again after a reload", async () => {
+    answers("11-12", []); walk();
+    steps().onToggle(first, true); await settle();
+    expect(kept().children).toEqual([1]);
+
+    hooks.slots = []; hooks.effects = []; data.clear();
+    answers("13-14", []); ticks(2, { 1: { [first]: tick } }); walk();
+    (walk().props as unknown as { onConfirm: () => void }).onConfirm(); await settle();
+    expect(kept().children).toEqual([2]);
+  });
+});

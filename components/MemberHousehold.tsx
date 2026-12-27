@@ -18,6 +18,8 @@ import { copyIsOlder } from "../lib/member/copy-date";
 import { formatDay } from "../lib/first-phone/assemble";
 import { keptOnDevice } from "../lib/first-phone/browser";
 import { MEMBER_CHANGE_EVENT, NotPutBack, downloadBackup, readBackup, restoreBackup, updateMember } from "../lib/member/browser";
+import { inTurn } from "../lib/first-phone/lock";
+import { answersBelong } from "../lib/member/first-phone";
 import { recordBackup } from "../lib/household/storage-keep";
 import { deleteRecords } from "../features/something-happened/browser";
 import { INCIDENT_KEYS } from "../features/something-happened/key";
@@ -131,7 +133,10 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
   const pendingSlices = pendingBackup?.version === 2 ? Object.keys(pendingBackup.member.slices) : [];
   const phone = backup.choices?.childPhone;
   const plans = backup.progress.version === 3 ? backup.progress : phone && migrateProgress(backup.progress, phone);
-  const progress = plans && phone ? progressFor(plans, phone) : EMPTY_PROGRESS;
+  // No child's number or ticks until an adult has said that these answers are for that child (R38 J01-1).
+  const belong = !!plans && !!backup.choices && answersBelong(plans, backup.choices);
+  const progress = plans && phone && belong ? progressFor(plans, phone) : EMPTY_PROGRESS;
+  const stepsTitle = belong ? <>Your set-up and conversation steps for Child {plans?.child}</> : "Your set-up and conversation steps";
   const review = plan ? recheckFor(plan, progress) : null;
   /** A shared household plan is never replaced from a file: the next sync would read it as edits for every adult. */
   async function refusedWhileSharing(): Promise<boolean> {
@@ -145,9 +150,10 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
       : "Couldn’t check whether this browser shares the household plan, so nothing was replaced. Try again, or open the Sharing page.");
     return true;
   }
-  function applyBackup(incoming: MemberBackup) {
-    restoreBackup(incoming, schema);
-    setBackup(incoming);
+  async function applyBackup(incoming: MemberBackup) {
+    await inTurn(() => restoreBackup(incoming, schema));
+    // As saved: answers kept on this device stay, whatever the file held.
+    try { setBackup(readBackup(schema)); } catch { setBackup(incoming); }
     setPendingBackup(null);
     setReady(true);
     setMessage("Household choices restored in this browser.");
@@ -189,7 +195,7 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
           return { ...member, slices };
         });
       } else {
-        restoreBackup(emptyBackup(schema), schema, { clear: true });
+        await inTurn(() => restoreBackup(emptyBackup(schema), schema, { clear: true }));
         // Cleared on purpose: no note later saying the plan has gone.
         void forgetKept?.().catch(() => undefined);
       }
@@ -229,7 +235,7 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
   const portal = (dialog: React.ReactElement) => folded ? <BodyPortal>{dialog}</BodyPortal> : dialog;
   const pairing = plan && <PairingNote pairing={plan.pairing} maker={plan.choices.childPhone === "iphone" ? "Apple" : "Google"} />;
   const stepList = (shown: NonNullable<typeof plan>) => <ul>
-    {keysFor(shown).map((key) => <li key={key}>{taskLabels.get(key)} — {isTicked(progress, key) ? tickLine(progress.completed[key]) : "Still open."}</li>)}
+    {keysFor(shown).map((key) => <li key={key}>{taskLabels.get(key)}{belong && <> — {isTicked(progress, key) ? tickLine(progress.completed[key]) : "Still open."}</>}</li>)}
   </ul>;
   const clearButtons = <>
     <button type="button" style={memberButton} className="button button-secondary" aria-haspopup="dialog" onClick={() => { setFrom("clear"); askToClear("all"); }}>Clear everything saved in this browser</button>
@@ -297,7 +303,7 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
               setEmptyAtPreview(savedNothing(schema));
               setOverwriteAsked(false);
               setMessage("Download ready to preview.");
-            } else if (!await refusedWhileSharing() && sequence === selection.current) applyBackup(parsed);
+            } else if (!await refusedWhileSharing() && sequence === selection.current) await applyBackup(parsed);
           } catch (error) { if (sequence === selection.current) setMessage(restoreProblem(error)); }
         }} />
       </label>
@@ -320,7 +326,7 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
               return;
             }
           }
-          try { applyBackup(pendingBackup); }
+          try { await applyBackup(pendingBackup); }
           catch (error) { setMessage(restoreProblem(error)); }
         }}>Replace saved choices</button>{" "}
         <button type="button" style={memberButton} className="button button-secondary" onClick={() => {
@@ -336,9 +342,9 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
         <p>{plan.summary}</p>
         {folded ? <Fold id="first-phone-pairing" level={3} title="How your phones work together" hint={plan.pairing.title}>{pairing}</Fold> : pairing}
         <p>Sources last checked {plan.lastChecked}. {review?.finishedOn ? `30-day re-check on ${review.recheck}.` : `30-day re-check — ${review?.recheck}${review?.recheck.endsWith(".") ? "" : "."}`}</p>
-        {folded ? <Fold id="first-phone-steps" level={3} title={<>Your set-up and conversation steps for Child {plans?.child}</>}
-          hint={`${keysFor(plan).filter((key) => isTicked(progress, key)).length} of ${keysFor(plan).length} done`}>{stepList(plan)}</Fold>
-          : <><h3>Your set-up and conversation steps for Child {plans?.child}</h3>{stepList(plan)}</>}
+        {folded ? <Fold id="first-phone-steps" level={3} title={stepsTitle}
+          hint={belong ? `${keysFor(plan).filter((key) => isTicked(progress, key)).length} of ${keysFor(plan).length} done` : undefined}>{stepList(plan)}</Fold>
+          : <><h3>{stepsTitle}</h3>{stepList(plan)}</>}
       </>}
       <p><Link prefetch={false} href="/plan">Open your plan</Link> · <Link prefetch={false} href="/library/first-phone">Continue set-up</Link> · <Link prefetch={false} href="/library/first-phone/pack">Print the unified handover pack</Link></p>
       <p>The pack keeps its agreement checkboxes for that printout only. {folded

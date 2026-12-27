@@ -118,9 +118,11 @@ describe("actual existing storage contracts", () => {
     restoreBackup(filled(), schema);
     setAnswers(readAnswers(), true);
     const before = new Map(store);
-    const originalSet = storage.setItem.getMockImplementation()!;
-    storage.setItem.mockImplementationOnce(originalSet).mockImplementationOnce(() => { throw new Error("quota"); });
+    // Clearing removes the ticks' record, so a late save elsewhere can see that it went. The last removal fails here.
+    const remove = storage.removeItem.getMockImplementation()!;
+    storage.removeItem.mockImplementation((key: string) => { if (key === PROGRESS_KEY) throw new Error("quota"); remove(key); });
     expect(() => restoreBackup(emptyBackup(), schema, { clear: true })).toThrow("quota");
+    storage.removeItem.mockImplementation(remove);
     expect(store).toEqual(before);
     expect(answersKept()).toBe(true);
   });

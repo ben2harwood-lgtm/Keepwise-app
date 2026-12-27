@@ -468,6 +468,17 @@ textarea.input {
     padding: 3mm;
     font-size: 7.5pt;
   }
+  .walletCard h3 {
+    font-size: 10pt;
+    margin-bottom: 1mm;
+  }
+  .walletCard p,
+  .walletCard .numbers {
+    margin-bottom: 1mm;
+  }
+  .walletCard p:last-child {
+    margin-bottom: 0;
+  }
   .fridgeCard {
     width: 148mm;
     padding: 8mm;

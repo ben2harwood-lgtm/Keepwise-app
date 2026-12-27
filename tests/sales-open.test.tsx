@@ -107,7 +107,13 @@ describe.each([["closed", "", false], ["open", "off", true]])("with sales built 
     expect(buyer).toContain("Monthly memberships only.");
     expect(buyer.includes("A confirmation of your household membership purchase")).toBe(claimSignedOff("CLM-400-017"));
     expect(buyer.includes("A refund request can be acknowledged before the money is returned.")).toBe(claimSignedOff("CLM-400-018"));
-    expect(buyer).not.toContain("Nothing here is being bought");
+    expect(buyer).not.toContain("Buying is closed here");
+  });
+  it("your emails never tells a buyer there are no purchase emails, even if the confirmation can't be read", async () => {
+    request.session.mockResolvedValue({ status: "authenticated", user: { ...user, hasPaidPurchase: true }, expiresAt: Date.now() / 1000 + 600 });
+    const html = renderToStaticMarkup(await EmailsPage({}));
+    expect(html).toContain("Monthly memberships only.");
+    expect(html).not.toContain("Buying is closed here");
   });
   it("the terms and privacy notice say membership is on sale only when it is", async () => {
     request.session.mockResolvedValue({ status: "absent", user: null });
@@ -128,7 +134,7 @@ describe.each([["closed", "", false], ["open", "off", true]])("with sales built 
  * Never add a page here that is rendered per request.
  */
 const BUILT_IN_ADVANCE = ["app/checklist/page.tsx", "app/how-it-works/page.tsx", "app/page.tsx", "app/sample/page.tsx",
-  "app/trust/page.tsx", "app/what-you-get/page.tsx"];
+  "app/trust/page.tsx", "app/trust/report/page.tsx", "app/what-you-get/page.tsx"];
 /** Shown on those pages too. The header's "Pricing" link is the same known gap, on every page. */
 const SHARED = ["components/SiteHeader.tsx", "components/TrustNotes.tsx", "components/free-tools/WhatNext.tsx"];
 /** Only on buying routes, which middleware closes to everyone (isSalesPath). */

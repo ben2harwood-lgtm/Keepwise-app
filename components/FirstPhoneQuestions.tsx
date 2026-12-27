@@ -1,12 +1,14 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { changeAnswers, readAnswers, startingRecord } from "../lib/first-phone/browser";
+import { answersNow, changeAnswers } from "../lib/first-phone/browser";
+import { inTurn } from "../lib/first-phone/lock";
 import React, { useEffect, useReducer, useRef, useState } from "react";
 import { OFFLINE_QUESTIONS } from "./OfflineNote";
 import {
   AGE_BANDS,
-  AGE_BAND_LABELS,
+  PLAN_AGE_HINT,
+  PLAN_AGE_LABELS,
   APP_IDS,
   APP_LABELS,
   CHILD_PHONES,
@@ -133,6 +135,7 @@ export function FirstPhoneQuestionsView({
       <h2 className="fp-question" id="fp-question" tabIndex={-1}>
         {QUESTIONS[step]}
       </h2>
+      {step === 0 && <p className="fp-hint">{PLAN_AGE_HINT}</p>}
       {step === 3 && <p className="fp-hint">Tap every one that applies.</p>}
 
       {step === 0 && (
@@ -140,7 +143,7 @@ export function FirstPhoneQuestionsView({
           {AGE_BANDS.map((band) => (
             <Option
               key={band}
-              label={AGE_BAND_LABELS[band]}
+              label={PLAN_AGE_LABELS[band]}
               selected={state.ageBand === band}
               onClick={() => onAction({ type: "age", value: band })}
             />
@@ -244,13 +247,10 @@ export function FirstPhoneQuestions() {
 
   // Start from the answers already kept on this device, if there are any.
   useEffect(() => {
-    try {
-      const saved = readAnswers();
-      started.current = startingRecord();
-      if (saved) dispatch({ type: "restore", choices: saved });
-    } catch {
-      // Blocked storage does not prevent making a temporary plan.
-    }
+    // Storage that can't be read does not prevent making a temporary plan.
+    const now = answersNow();
+    started.current = now.started;
+    if (now.choices) dispatch({ type: "restore", choices: now.choices });
   }, []);
 
   // Move focus to the new question when the screen changes.
@@ -262,9 +262,11 @@ export function FirstPhoneQuestions() {
 
   const [problem, setProblem] = useState<string | null>(null);
 
-  function finish(choices: FirstPhoneChoices) {
+  async function finish(choices: FirstPhoneChoices) {
     try {
-      changeAnswers(choices, started.current);
+      await inTurn(() => changeAnswers(choices, started.current));
+      // Pressed again, after being offline or going back, these are the answers it began from.
+      started.current = answersNow().started;
     } catch {
       // The answers are still available in memory when storage is blocked.
     }
@@ -280,5 +282,5 @@ export function FirstPhoneQuestions() {
   // Only the second press of a double press on the last answer is dropped (it lands on See my plan as the screen
   // changes). A separate press, however soon, opens the plan.
   return <FirstPhoneQuestionsView state={state} onAction={act}
-    onFinish={(choices, press) => { if (!(settling.current && (press?.detail ?? 1) > 1)) finish(choices); }} problem={problem} />;
+    onFinish={(choices, press) => { if (!(settling.current && (press?.detail ?? 1) > 1)) void finish(choices); }} problem={problem} />;
 }

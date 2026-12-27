@@ -109,7 +109,7 @@ export function restoreBackup(backup: MemberBackup, schema: MemberSchema, { clea
   const keep = !clear && stored.state === "kept";
   replaceEntries([
     ...memberEntries(parsed.member),
-    ...(keep ? [] : [[STORAGE_KEY, null] as const, [PROGRESS_KEY, JSON.stringify(parsed.progress)] as const]),
+    ...(keep ? [] : [[STORAGE_KEY, null] as const, [PROGRESS_KEY, clear ? null : JSON.stringify(parsed.progress)] as const]),
   ], clear || stored.state === "none" ? [] : [[STORAGE_KEY, stored.raw]]);
   // The saved record is already as it should be, so this only sets what this tab shows.
   restoreTemporaryAnswers(keep ? null : parsed.choices, { keepStored: true });

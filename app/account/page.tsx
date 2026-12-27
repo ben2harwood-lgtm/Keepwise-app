@@ -89,7 +89,7 @@ function Membership({ sub, state, progress, canUpgrade, queued, storeApp, paymen
       <input type="hidden" name="action" value={state.control.value} />
       <button className="button button-secondary" type="submit">{state.control.label}</button>
     </form>}
-    {renews && <p>Cancelling takes one step. Your membership stays open until {ukDay(state.date)} and then stops. Nothing more is charged.</p>}
+    {renews && <p>Cancelling renewal takes one step. Your membership stays open until {ukDay(state.date)}, with no further renewal charge.{sub.payments.some(payment => !payment.refunded && paymentRefund(payment, now).right) && " To cancel your purchase and get money back, use “Refund this payment” below."}</p>}
     {progress === "complete" && <p role="status">Nothing more will be taken for this membership.</p>}
     {progress === "pending" && <form action="/api/account/membership" method="post">
       <p role="alert">Your renewal payment is still due. Finish cancelling it now.</p>
@@ -109,7 +109,9 @@ function Membership({ sub, state, progress, canUpgrade, queued, storeApp, paymen
         ended >= Date.parse(payment.paidAt) && paymentRefund(payment, new Date(ended)).right !== null;
       return <li key={payment.invoice}>
         <p>{storeApp ? "Paid" : gbpPence(payment.amountPence)} on {ukDay(payment.paidAt)}{payment.invoice === sub.upgradeInvoice ? ", Family Plus upgrade" : payment.renewal ? ", renewal" : `, first ${plans[sub.checkoutPlan ?? sub.plan].interval}`}. {payment.refunded ? "Refunded." : ""}</p>
-        {!payment.refunded && refund.statutory && <p>Legal cancellation deadline – {refundDeadline(refund.statutory)}.</p>}
+        {/* With no record that the cancellation details arrived, the legal date is only the longest it could be: say less.
+            The refund deadline below is never earlier. */}
+        {!payment.refunded && refund.statutory && payment.cancelInfoAt && <p>Legal cancellation deadline – {refundDeadline(refund.statutory)}.</p>}
         {!payment.refunded && (!refund.right || !payment.cancelInfoAt) && <p>{refundMessage(payment)}</p>}
         {refund.right && refund.until && <form action="/api/account/membership" method="post">
           <input type="hidden" name="action" value="refund" /><input type="hidden" name="invoice" value={payment.invoice} />

@@ -358,7 +358,7 @@ When you open a page, our website gets the page address, the time and a number y
 
 Someone using this device might see which pages you visited. An adult can also save things about your phone and apps on this device. We cannot read their saved answers.
 
-You can ask what we know about you. You can ask us to correct it, delete it or stop using it. You can complain to us too. You can do this yourself or ask somebody you trust to help. If you email us, we will see your email address and message. Use an email account only you can open. Someone who can read your emails could see your message and our reply. If the law says we must, or we need to protect someone, we may tell the police, emergency services or people whose job is to protect children and adults at risk. We share only what they need to know. We cannot give emergency help by email. Our email address is [EMAIL].
+You can ask what we know about you. You can ask us to correct it, delete it or stop using it. You can complain to us too. You can do this yourself or ask somebody you trust to help. If you email us, we will see your email address and message. Use an email account only you can open. Someone who can read your emails could see your message and our reply. If the law says we must, or we need to protect someone, we may tell the police, emergency services or people whose job is to look after children and adults at risk. We share only what they need to know. We cannot give emergency help by email. Our email address is [EMAIL].
 
 You can also ask the ICO for help at ico.org.uk.
 

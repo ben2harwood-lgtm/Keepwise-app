@@ -3,7 +3,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { BuyBox } from "./BuyBox";
-import { answersKept, besideKept, keptOnDevice, readAnswers, savedUnreadable, setAnswers, setTabAnswers } from "../lib/first-phone/browser";
+import { answersKept, besideKept, keepAnswersFrom, keptChoices, keptOnDevice, readAnswers, savedUnreadable, setAnswers, setTabAnswers } from "../lib/first-phone/browser";
+import { inTurn } from "../lib/first-phone/lock";
 import { DEVICE_ONLY_LINE, STORAGE_PROBLEM } from "./FirstPhoneQuestions";
 import {
   assemblePlan,
@@ -286,6 +287,8 @@ export function FirstPhonePlan({ children, facts, isMember, keepNote, storedNote
   const [kept, setKept] = useState(false);
   const [stored, setStored] = useState(false);
   const fileInput = useRef<HTMLInputElement>(null);
+  // The kept answers this page last knew of. Only those are ever replaced or removed by the Keep box.
+  const seen = useRef<FirstPhoneChoices | null>(null);
 
   // The plan is made here, on the device, from the saved answers. With none saved, go to the questions.
   useEffect(() => {
@@ -300,6 +303,7 @@ export function FirstPhonePlan({ children, facts, isMember, keepNote, storedNote
       return;
     }
     const beside = besideKept();
+    seen.current = keptChoices();
     setKept(answersKept() || beside !== null);
     setStored(beside !== null);
     if (beside === "file" || beside === "unsaved") setMessage(beside === "file" ? LOADED_MESSAGE : STORAGE_PROBLEM);
@@ -324,6 +328,7 @@ export function FirstPhonePlan({ children, facts, isMember, keepNote, storedNote
       setTabAnswers(loaded);
       // The box stays ticked while answers are saved here: unticking it removes them.
       const onDevice = keptOnDevice();
+      seen.current = keptChoices();
       setKept(onDevice);
       setStored(onDevice);
       setMessage(LOADED_MESSAGE);
@@ -332,21 +337,23 @@ export function FirstPhonePlan({ children, facts, isMember, keepNote, storedNote
     }
   }
 
-  function keepAnswers(keep: boolean) {
+  async function keepAnswers(keep: boolean) {
     if (!plan) return;
     try {
-      setAnswers(plan.choices, keep);
-      setKept(keep);
-      setStored(false);
+      const done = await inTurn(() => keepAnswersFrom(plan.choices, keep, seen.current));
+      seen.current = keptChoices();
+      // Another tab has kept other answers since. They stay, and the parent is asked which to save.
+      setKept(done === "changed" || keep);
+      setStored(done === "changed");
       setMessage(null);
     } catch {
       setMessage(keep ? STORAGE_PROBLEM : removeProblem || STORAGE_PROBLEM);
     }
   }
 
-  function clear() {
+  async function clear() {
     try {
-      setAnswers(null);
+      await inTurn(() => setAnswers(null));
     } catch {
       setMessage(removeProblem || STORAGE_PROBLEM);
       return;
@@ -373,9 +380,9 @@ export function FirstPhonePlan({ children, facts, isMember, keepNote, storedNote
         message={message}
         onDownload={download}
         onLoad={() => fileInput.current?.click()}
-        onClear={clear}
+        onClear={() => { void clear(); }}
         kept={kept}
-        onKeep={keepAnswers}
+        onKeep={(keep) => { void keepAnswers(keep); }}
         keepNote={keepNote}
         storedNote={stored && storedNote}
       >

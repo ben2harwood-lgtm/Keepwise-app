@@ -12,7 +12,7 @@ import type { MemberSchema } from "../../lib/member/types";
 import { MARKS_SLICE, SLICE, isPersonId, joinHousehold, personLabel, personPhrase, readHouseholdMap, readHouseholdMarks, type HouseholdMap, type Person, type PersonId } from "../../lib/household/state";
 import { PHASES, PROGRAMMES, PROGRAMME_IDS, fitsPerson, type Phase, type ProgrammeId } from "../../lib/programmes/catalogue";
 import {
-  EMPTY, MAX_RUNS, PROGRAMMES_SLICE, finish, forMap, markStep, pruneRuns, readProgrammes, remove, start, viewRun,
+  EMPTY, MAX_RUNS, PROGRAMMES_SLICE, finish, forMap, markStep, pruneRuns, readProgrammes, remove, start, viewRun, wouldReplace,
   type Run, type RunStep, type StoredProgrammes, type Who,
 } from "../../lib/programmes/state";
 import { useSharingHere } from "../../lib/sync/viewer";
@@ -35,9 +35,9 @@ export function ProgrammesApp({ baseSchema, syncOn = false }: { baseSchema: Memb
   const { state, ready: memberReady, message, update } = useMember(schema);
   // Hold person labels until the shared-plan viewer is known, so a partner never briefly sees the maker as "You".
   const ready = memberReady && loaded;
-  const [person, setPerson] = useState<Person["id"] | null>(null);
+  const [person, setPerson] = useState<Person["id"] | "unknown" | null>(null);
   const [started, setStarted] = useState<string | null>(null);
-  const [refused, setRefused] = useState(false);
+  const [refused, setRefused] = useState<"full" | "failed" | null>(null);
   const today = todayLocal();
 
   // "#person=p2" from a person on the household map preselects them. A fragment never reaches the server, and only a
@@ -45,7 +45,7 @@ export function ProgrammesApp({ baseSchema, syncOn = false }: { baseSchema: Memb
   useEffect(() => {
     const read = () => {
       const value = new URLSearchParams(window.location.hash.slice(1)).get("person");
-      setPerson(isPersonId(value) ? value : null);
+      setPerson(value === null ? null : isPersonId(value) ? value : "unknown");
     };
     read();
     window.addEventListener("hashchange", read);
@@ -75,7 +75,7 @@ export function ProgrammesApp({ baseSchema, syncOn = false }: { baseSchema: Memb
     return saved && changed;
   }
 
-  const lede = <p className={styles.lede}>Guided plans for the moments that change a household’s setup, from the week before to a month after. Kept in this browser only. Nothing here is sent to KeepWise.</p>;
+  const lede = <p className={styles.lede}>Guided plans for the moments that change a household’s setup, with steps for getting started and a look back later. Start whenever you’re ready: later dates count from the day you start. Kept in this browser only. Nothing here is sent to KeepWise.</p>;
 
   // Until the browser record is read, hold the space the no-map panel takes so the page does not jump.
   if (!ready || !map) return <div className={styles.root} aria-busy={!ready}>
@@ -92,11 +92,15 @@ export function ProgrammesApp({ baseSchema, syncOn = false }: { baseSchema: Memb
   const running = runs.filter((run) => run.end === undefined);
   const finished = runs.filter((run) => run.end !== undefined);
   const focus = person && map.people.find(({ id }) => id === person);
+  // The link asked for someone who isn't on the map now. Nobody else is chosen for the adult.
+  const link = focus ? focus.id : person ? "unknown" as const : null;
 
   return <div className={styles.root} data-programmes>
     {lede}
     {started && <p className={styles.celebrate} role="status">Started. The first steps are below.</p>}
-    {refused && <p role="status">{`You have ${MAX_RUNS} programmes kept. Remove a finished one, or finish one that’s running, to start another.`}</p>}
+    {refused && <p role="status">{refused === "full"
+      ? `You have ${MAX_RUNS} saved programmes. Remove a finished one to start another. You can finish a running one first.`
+      : "This programme couldn’t be started. Your saved choices were not replaced."}</p>}
 
     {running.length > 0 && <section aria-labelledby="running">
       <h2 id="running" className={styles.h2}>Running now</h2>
@@ -108,11 +112,13 @@ export function ProgrammesApp({ baseSchema, syncOn = false }: { baseSchema: Memb
     <section aria-labelledby="start-one">
       <h2 id="start-one" className={styles.h2}>{focus ? `Start a programme for ${personPhrase(map, focus, viewer)}` : "Start a programme"}</h2>
       <ul className={styles.grid}>{PROGRAMME_IDS.map((id) => <li key={id}>
-        <StartCard map={map} viewer={viewer} id={id} runs={running} preselect={person} onStart={(who, pick) => {
-          const ok = save((current) => start(current, map, id, who, pick, today));
-          setStarted(ok ? `${id}/${who}` : null);
-          setRefused(!ok);
-        }} />
+        <StartCard map={map} viewer={viewer} id={id} runs={running} preselect={link}
+          replaces={(who, pick) => wouldReplace(programmes, id, who, pick, today)} onStart={(who, pick, replace) => {
+            const ok = save((current) => start(current, map, id, who, pick, today, replace));
+            setStarted(ok ? `${id}/${who}` : null);
+            const full = runs.length >= MAX_RUNS && !runs.some((run) => run.p === id && run.who === who && run.on === today);
+            setRefused(ok ? null : full ? "full" : "failed");
+          }} />
       </li>)}</ul>
     </section>
 
@@ -130,15 +136,19 @@ export function ProgrammesApp({ baseSchema, syncOn = false }: { baseSchema: Memb
   </div>;
 }
 
-function StartCard({ map, viewer, id, runs, preselect, onStart }: {
-  map: HouseholdMap; viewer: PersonId | null; id: ProgrammeId; runs: Run[]; preselect: Person["id"] | null; onStart: (who: Who, pick: string | undefined) => void;
+function StartCard({ map, viewer, id, runs, preselect, replaces, onStart }: {
+  map: HouseholdMap; viewer: PersonId | null; id: ProgrammeId; runs: Run[]; preselect: Person["id"] | "unknown" | null;
+  replaces: (who: Who, pick: string | undefined) => boolean; onStart: (who: Who, pick: string | undefined, replace: boolean) => void;
 }) {
   const programme = PROGRAMMES[id];
   const busy = (who: Who) => runs.some((run) => run.p === id && run.who === who);
   const people = programme.household ? [] : map.people.filter((p) => fitsPerson(programme, p) && !busy(p.id));
-  const initial = people.find((p) => p.id === preselect)?.id ?? people[0]?.id;
-  const [who, setWho] = useState<Person["id"] | undefined>(initial);
-  useEffect(() => { setWho(initial); }, [initial]);
+  // A link for one person must never quietly start a programme for another.
+  const wanted = programme.household ? undefined : map.people.find((p) => p.id === preselect);
+  const initial = preselect === "unknown" ? undefined : wanted ? people.find((p) => p.id === wanted.id)?.id : people[0]?.id;
+  // Worked out while rendering, so there's never a moment when someone else is selected. A new link resets the choice.
+  const [choice, setChoice] = useState<{ link: Person["id"] | "unknown" | null; id: Person["id"] }>();
+  const who = choice && choice.link === preselect && people.some((p) => p.id === choice.id) ? choice.id : initial;
   const chosen = people.find((p) => p.id === who);
   const options = chosen && programme.pick ? programme.pick.options(chosen) : {};
   const optionKeys = Object.keys(options);
@@ -146,6 +156,8 @@ function StartCard({ map, viewer, id, runs, preselect, onStart }: {
   useEffect(() => { setPick(optionKeys[0]); }, [who, optionKeys[0]]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const unavailable = programme.household ? busy("home") : people.length === 0;
+  const target: Who | undefined = programme.household ? "home" : chosen?.id;
+  const replacing = target !== undefined && replaces(target, programme.pick ? pick : undefined);
   return <article className={`${styles.glass} ${styles.card}`} aria-labelledby={`start-${id}`}>
     <h3 id={`start-${id}`} className={styles.h3}>{programme.title}</h3>
     <p className={styles.muted} style={{ margin: 0 }}>{programme.lead}</p>
@@ -156,19 +168,25 @@ function StartCard({ map, viewer, id, runs, preselect, onStart }: {
       : <>
         {!programme.household && <label className={styles.field}>
           <span className={styles.small}>Who is it for?</span>
-          <select className={styles.select} value={who} onChange={(e) => setWho(e.target.value as Person["id"])}>
+          <select className={styles.select} value={who ?? ""} onChange={(e) => setChoice({ link: preselect, id: e.target.value as Person["id"] })}>
+            {!chosen && <option value="" disabled>Choose someone</option>}
             {people.map((p) => <option key={p.id} value={p.id}>{personLabel(map, p, viewer)}</option>)}
           </select>
         </label>}
-        {programme.pick && <label className={styles.field}>
+        {preselect === "unknown" && !chosen && !programme.household && <p className={styles.small} style={{ margin: 0 }}>The person in that link isn’t on your household map now. Choose who this is for.</p>}
+        {wanted && !chosen && <p className={styles.small} style={{ margin: 0 }}>{busy(wanted.id)
+          ? "This programme is already running for the person you selected."
+          : "This programme doesn’t fit the person you selected. Choose someone else."}</p>}
+        {programme.pick && chosen && <label className={styles.field}>
           <span className={styles.small}>{programme.pick.question}</span>
           <select className={styles.select} value={pick} onChange={(e) => setPick(e.target.value)}>
             {optionKeys.map((key) => <option key={key} value={key}>{options[key as keyof typeof options]}</option>)}
           </select>
         </label>}
-        <p style={{ margin: 0 }}><button type="button" className={`button button-primary ${styles.button}`}
-          onClick={() => onStart(programme.household ? "home" : who!, programme.pick ? pick : undefined)}>
-          Start this programme
+        {replacing && <p className={styles.small} style={{ margin: 0 }}>You already finished this programme today. Starting it for a different choice will replace that saved progress.</p>}
+        <p style={{ margin: 0 }}><button type="button" className={`button button-primary ${styles.button}`} disabled={target === undefined}
+          onClick={() => onStart(target!, programme.pick ? pick : undefined, replacing)}>
+          {replacing ? "Replace it and start" : "Start this programme"}
         </button></p>
       </>}
   </article>;
@@ -189,6 +207,8 @@ function RunCard({ map, viewer, run, today, save, open }: {
       <span className={styles.tag}>{whoLabel(map, run.who, viewer)}</span>
     </div>
     <p className={styles.small} style={{ margin: 0 }}>Started {formatDay(run.on)}. {view.done} of {view.total} steps done.</p>
+    {run.who !== "home" && map.people.some((p) => p.id === run.who && !fitsPerson(programme, p))
+      && <p className={styles.small} style={{ margin: 0 }}>This programme was started in an earlier age band. You can review or finish it.</p>}
     <div className={styles.meter} role="img" aria-label={`${view.done} of ${view.total} steps done`}><span style={{ width: `${pct}%` }} /></div>
     {view.next
       ? <>
@@ -232,7 +252,7 @@ function StepCard({ step, onToggle }: { step: RunStep; onToggle: (done: boolean)
     <p style={{ margin: 0 }}>
       <button type="button" className={`button ${done ? "button-secondary" : "button-primary"} ${styles.button}`} onClick={() => onToggle(!done)}
         aria-label={done ? `Undo: ${step.title}` : `Mark done: ${step.title}`}>
-        {done ? "Undo" : "Mark done"}
+        {done ? "Undo" : step.status === "soon" ? "I’ve already done this" : "Mark done"}
       </button>
     </p>
   </div>;

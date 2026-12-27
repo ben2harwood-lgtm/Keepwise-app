@@ -114,8 +114,8 @@ describe("first-phone answers in this browser", () => {
     expect(reloaded.answersKept()).toBe(true);
     // Editing the file's answers doesn't save them either: only the parent's own Keep tick does (R10 J01-1).
     reloaded.setTabAnswers(a);
-    reloaded.changeAnswers({ ...(a as object), apps: ["roblox"] } as never, reloaded.startingRecord());
-    reloaded.changeAnswers({ ...(a as object), apps: [] } as never, reloaded.startingRecord());
+    reloaded.changeAnswers({ ...(a as object), apps: ["roblox"] } as never, reloaded.answersNow().started);
+    reloaded.changeAnswers({ ...(a as object), apps: [] } as never, reloaded.answersNow().started);
     expect(reloaded.readAnswers()).toMatchObject({ ageBand: "11-12", apps: [] });
     expect(reloaded.besideKept()).toBe("file");
     expect(JSON.parse(data.get(STORAGE_KEY)!).choices).toEqual(kept);
@@ -152,7 +152,7 @@ describe("first-phone answers in this browser", () => {
     const record = (choices: unknown) => JSON.stringify({ keep: true, choices });
     const mine = { ...(a as object), apps: [] } as never;
     // Nothing was kept at the start. Another tab keeps some before this parent finishes.
-    const started = b.startingRecord();
+    const started = b.answersNow().started;
     data.set(STORAGE_KEY, record(a));
     b.changeAnswers(mine, started);
     expect(data.get(STORAGE_KEY)).toBe(record(a));
@@ -160,7 +160,7 @@ describe("first-phone answers in this browser", () => {
     expect(b.besideKept()).toBe("elsewhere");
     // Some were kept at the start, and another tab changed them.
     b.setAnswers(a, true);
-    const first = b.startingRecord();
+    const first = b.answersNow().started;
     const other = record({ ...(a as object), apps: ["roblox"] });
     data.set(STORAGE_KEY, other);
     b.changeAnswers(mine, first);
@@ -178,13 +178,13 @@ describe("first-phone answers in this browser", () => {
     const mine = { ...(a as object), apps: [] } as never;
     const write = window.localStorage.setItem;
     window.localStorage.setItem = () => { throw new Error("full"); };
-    b.changeAnswers(mine, b.startingRecord());
+    b.changeAnswers(mine, b.answersNow().started);
     expect([b.besideKept(), data.get(STORAGE_KEY)]).toEqual(["unsaved", kept]);
     // Saving them on purpose fails too, and what was kept is still there (roll-6 J01-4).
     expect(() => b.setAnswers(mine, true)).toThrow("full");
     expect([b.readAnswers(), data.get(STORAGE_KEY)]).toEqual([mine, kept]);
     window.localStorage.setItem = write;
-    const began = b.startingRecord();
+    const began = b.answersNow().started;
     expect(began).toBe(kept);
     b.changeAnswers(mine, began);
     expect([b.answersKept(), b.readAnswers()]).toEqual([true, mine]);
@@ -216,5 +216,37 @@ describe("first-phone answers in this browser", () => {
     window.localStorage.removeItem = () => {};
     expect(() => b.setAnswers(null)).toThrow("Could not clear saved choices");
     expect(() => b.restoreTemporaryAnswers(null)).toThrow();
+  });
+
+  it("replaces or removes only the kept answers this page knew of (fresh review S6)", async () => {
+    vi.resetModules();
+    const b = await import("../lib/first-phone/browser");
+    const { serialiseKeptChoices } = await import("../lib/first-phone/choices");
+    const mine = { ageBand: "11-12", childPhone: "iphone", parentPhone: "iphone", apps: [] } as never;
+    const others = { ageBand: "15-16", childPhone: "iphone", parentPhone: "iphone", apps: [] } as never;
+    for (const [keep, seen] of [[true, null], [false, mine]] as const) {
+      window.localStorage.setItem("first-phone:choices:v1", serialiseKeptChoices(others));
+      expect(b.keepAnswersFrom(mine, keep, seen)).toBe("changed");
+      expect(b.keptChoices()).toEqual(others);
+      expect(b.readAnswers()).toEqual(mine);
+      expect(b.besideKept()).toBe("elsewhere");
+      // Asked again, the page now knows of them.
+      expect(b.keepAnswersFrom(mine, keep, b.keptChoices())).toBe("done");
+      expect(b.keptChoices()).toEqual(keep ? mine : null);
+      b.setAnswers(null);
+    }
+  });
+
+  it("still replaces the answers a parent began from when another tab only added a child's number", async () => {
+    vi.resetModules();
+    const b = await import("../lib/first-phone/browser");
+    const { serialiseKeptChoices } = await import("../lib/first-phone/choices");
+    const mine = { ageBand: "11-12", childPhone: "iphone", parentPhone: "iphone", apps: [] };
+    b.setAnswers(mine as never, true);
+    const { started } = b.answersNow();
+    window.localStorage.setItem("first-phone:choices:v1", serialiseKeptChoices(mine as never, [2]));
+    b.changeAnswers({ ...mine, apps: ["roblox"] } as never, started);
+    expect(b.keptChoices()).toMatchObject({ apps: ["roblox"] });
+    expect(b.answersFor()).toEqual([]);
   });
 });

@@ -1,12 +1,12 @@
 /**
- * Household programmes (Team 11): guided plans for a life event, from the week before to a month after.
+ * Household programmes (Team 11): guided plans for a life event, from getting ready to about a month on.
  *
  * A programme is worked out from the household map each time and never stored. Only which programme was started,
  * for whom, the fixed choice it was started with (a device, an AI tool or a console from the map's catalogue), and
  * the days steps were marked done are stored (lib/programmes/state.ts). Copy rules: calm and specific, no "safe",
  * "protected" or "guarantee", no claims that an app or tool suits an age, and no names.
  */
-import { AI_TOOLS, CONSOLES, DEVICES, PHONES, type AiToolId, type DeviceId } from "../household/catalogue";
+import { AI_TOOLS, CONSOLES, DEVICES, isMobile, type AiToolId, type DeviceId } from "../household/catalogue";
 import type { Pillar } from "../household/plan";
 import { isViewer, personPhrase, type HouseholdMap, type Person, type PersonId } from "../household/state";
 
@@ -61,6 +61,8 @@ export interface Programme {
   household?: true;
   /** Can it be started for this person? */
   fits?: (person: Person) => boolean;
+  /** Does a run already started stay with this person? Absent: the same rule as `fits`. */
+  keeps?: (person: Person) => boolean;
   /** A fixed choice asked when starting, from the map's own catalogue. */
   pick?: { question: string; options: (person: Person) => Partial<Record<Pick, string>> };
   /** Every step id the programme can ever produce, for the stored-state reader. */
@@ -69,7 +71,6 @@ export interface Programme {
 }
 
 const isChild = (p?: Person) => p?.role === "child";
-const youngest = (p?: Person) => p?.ageBand === "5-10";
 const apple = (d?: string) => d === "iphone" || d === "ipad" || d === "mac";
 const google = (d?: string) => d === "android-phone" || d === "android-tablet" || d === "chromebook";
 
@@ -89,9 +90,35 @@ function words(context: Context) {
 }
 
 function controlsLink(device?: string): ProgrammeStep["link"] {
+  if (device === "mac") return { href: "/guides/mac-screen-time", label: "Open the Mac Screen Time guide" };
+  if (device === "windows") return { href: "/guides/windows-pc", label: "Open the Windows computer guide" };
+  if (device === "chromebook") return { href: "/guides/chromebook", label: "Open the Chromebook guide" };
+  if (device === "android-tablet") return { href: "/guides/tablets", label: "Open the tablet guide, with Fire set-up" };
   if (apple(device)) return { href: "/library/platforms/apple-screen-time", label: "Open the Screen Time guide" };
   if (google(device)) return { href: "/library/platforms/google-family-link", label: "Open the Family Link guide" };
   return { href: "/library/first-phone", label: "Open the set-up walkthrough" };
+}
+
+/** The line that makes a child's account, true for every kind of device the choice covers. */
+function childAccount(device?: string): string {
+  if (apple(device)) return "If not, add a child Apple Account in your Family Sharing group. A teenager with their own account may be able to join it instead.";
+  if (device === "android-tablet") return "If not, use a Google child account with Family Link on an Android tablet, or an Amazon Kids child profile on a Fire tablet.";
+  if (google(device)) return "If not, make a child Google Account in Family Link. A teenager with their own account has to agree to supervision.";
+  return "If not, give them a separate child account, so family controls can apply.";
+}
+
+function updatesLine(device?: string): string {
+  if (device === "chromebook") return "A Chromebook updates itself, but not for ever. In Settings, open About ChromeOS, then Additional details. Check when updates end under Update schedule.";
+  if (device === "windows") return "Open Settings, then Windows Update. Resume updates if paused, check for updates and restart if asked.";
+  return "Turn on automatic updates in the device’s settings.";
+}
+
+function findLine(device?: string): string {
+  if (apple(device)) return "Check Find My is on, so a lost device can be found or erased.";
+  if (device === "android-phone") return "Check Find Hub (called Find My Device on older phones) is on, so a lost device can be found or erased.";
+  if (device === "android-tablet") return "On an Android tablet, check Find Hub is on. On a Fire tablet, check what Amazon offers for a lost device.";
+  if (device === "chromebook") return "Find Hub and Family Link don’t show where a Chromebook is. If it goes missing, sign it out from the Google Account.";
+  return "Check the device’s own find-or-erase feature is on, if it has one.";
 }
 
 /* ---------- New device ---------- */
@@ -99,7 +126,7 @@ function controlsLink(device?: string): ProgrammeStep["link"] {
 function newDevice(context: Context): ProgrammeStep[] {
   const w = words(context);
   const device = context.pick as NewDevice | undefined;
-  const name = device ? DEVICES[device] : "new device";
+  const name = device === "basic-phone" ? "basic mobile" : device ? DEVICES[device] : "new device";
   const child = isChild(context.person);
   const older = context.person?.role === "older";
   const basic = device === "basic-phone";
@@ -111,12 +138,9 @@ function newDevice(context: Context): ProgrammeStep[] {
     why: "The main account unlocks email, photos and backups. Choosing it before setup saves undoing it later.",
     steps: child
       ? [
-        apple(device)
-          ? "Make, or reuse, a child Apple Account inside your Family Sharing group, rather than an adult account."
-          : google(device)
-            ? "Make, or reuse, a child Google Account in Family Link, rather than an adult account."
-            : "Use a separate child account rather than an adult one, so family controls can apply.",
-        "Give the account the real date of birth. Age-based settings depend on it.",
+        "First check whether they already have their own account and are in a family group.",
+        childAccount(device),
+        "Use their real date of birth. Before moving an account between family groups or homes, check what changes.",
       ]
       : [
         "Use the person’s own account, not a shared one.",
@@ -128,26 +152,29 @@ function newDevice(context: Context): ProgrammeStep[] {
   steps.push({
     id: "old-device", phase: "before", pillar: "setup", minutes: 15,
     title: "Clear the old device before it’s passed on or sold",
-    why: "A phone or tablet that changes hands still signed in can open someone’s email, photos and payments.",
+    why: "A phone, tablet or computer that changes hands still signed in can open someone’s email, photos and payments.",
     steps: [
-      "Make sure the new device has everything you need from the old one first.",
-      "Sign out of the main account, and turn off Find My on Apple devices.",
-      "Then erase it: on an iPhone, Settings, General, Transfer or Reset iPhone, Erase All Content and Settings. On Android, Settings, System, Reset options, Erase all data.",
+      "First back up everything you want to keep. Check your photos, contacts and other files on the new device. If there’s a memory card, first check you have a working backup of the files you need. Follow the maker’s steps to decrypt it if needed and eject it in Settings.",
+      "Move any phone numbers you’re keeping. Check banking and sign-in codes work on the new device before continuing. Switch the phone off before taking out any physical SIM or memory card.",
+      "On the device you’re handing over, turn off Stolen Device Protection first if it’s an iPhone and that setting is on. Turn off Find My on Apple devices. Sign out of your accounts. On Android, remove your Google accounts from the old device in Settings.",
+      "If a number you’re keeping hasn’t moved successfully, stop and contact your network. Then follow the maker’s steps to erase the old device, including all your eSIMs on it. It should restart at the welcome screen.",
+      "On an iPhone: Settings, General, Transfer or Reset iPhone, Erase All Content and Settings. On a Google Pixel: Settings, System, Reset options, Erase all data (factory reset).",
     ],
   });
 
-  if (!basic) steps.push({
+  steps.push(basic ? {
+    id: "basics", phase: "day-one", pillar: "setup", minutes: 10,
+    title: `Check the lock and settings on the ${name}`,
+    why: "What a basic mobile can do differs by model. A short look shows what it has.",
+    steps: ["If it has a screen lock, set a private PIN.", "Check calls and texts work. If it can go online, check its internet settings."],
+  } : {
     id: "basics", phase: "day-one", pillar: "setup", minutes: 10,
     title: `Turn on a screen lock and automatic updates on the ${name}`,
     why: "A screen lock helps keep a lost device closed. Updates fix known weaknesses that malware and some scams use.",
     steps: [
-      "Set a passcode, and fingerprint or face unlock if it has one.",
-      "Turn on automatic updates in the device’s settings.",
-      apple(device)
-        ? "Check Find My is on, so a lost device can be found or erased."
-        : google(device)
-          ? "Check Find Hub (called Find My Device on older phones) is on, so a lost device can be found or erased."
-          : "Check the device’s own find-or-erase feature is on, if it has one.",
+      "Set a private passcode. Only the owner adds their own fingerprint or face. For a child, check the maker’s age advice first.",
+      updatesLine(device),
+      findLine(device),
     ],
   });
 
@@ -157,8 +184,9 @@ function newDevice(context: Context): ProgrammeStep[] {
     why: "Doing it together means they know what’s on and why, and you can agree the settings rather than impose them.",
     steps: [
       "Open the guide next to the device and go through it together.",
-      "Check content limits, purchases (ask before buying) and who can contact them.",
-      "Agree where it charges overnight. Outside the bedroom is easiest to keep to.",
+      ...(device === "android-tablet" ? ["On an Android tablet, use Family Link. On a Fire tablet, use Amazon Kids and its Parent Dashboard."] : []),
+      "Check content limits, buying and who can contact them. Check each app and game too.",
+      "Agree where it stays overnight. Outside the bedroom is easiest to keep to.",
     ],
     link: controlsLink(device),
   });
@@ -169,7 +197,10 @@ function newDevice(context: Context): ProgrammeStep[] {
     why: `The callback rule only works if the real numbers are already saved, under names ${w.self ? "you" : "they"} recognise.`,
     steps: [
       w.self ? "Save the numbers of the people you’d check with, under names you’d recognise." : "Save the numbers of the people they’d check with, under names they’d recognise.",
-      "Agree the rule: an urgent request for money, codes or a picture waits until you’ve called back on a saved number.",
+      "Agree the rule: if anyone asks for money, stop and check by calling a number you already trust.",
+      child
+        ? "Never share a password or code, or send a nude or sexual picture. If someone pushes or threatens you, tell a trusted adult. You won’t be in trouble."
+        : "Never give anyone your password, PIN or sign-in code, or send an intimate picture because someone asks or threatens you.",
       older ? "Put the callback card by the phone too." : "Make the callback card if you haven’t yet.",
     ],
     link: { href: "/code-word", label: "Make the callback card" },
@@ -181,22 +212,27 @@ function newDevice(context: Context): ProgrammeStep[] {
     why: "If the screen is hard to read, people tap things they didn’t mean to, and warnings get missed.",
     steps: w.self ? [
       "Turn up the text size in the display or accessibility settings.",
-      "Put the apps you’ll use most on the first screen, and move the rest off it.",
-      "If it helps, ask someone in the household to sit with you while you do each step yourself.",
+      "Put the apps you’ll use most somewhere easy to reach, like the home screen or Start menu.",
+      "If it helps, ask someone you trust to sit with you. Do each step yourself and keep passwords and codes private.",
     ] : [
       "Turn up the text size in the display or accessibility settings.",
-      "Put the apps they’ll use most on the first screen, and move the rest off it.",
-      "Let them do each step themselves while you watch, rather than doing it for them.",
+      "Put the apps they’ll use most somewhere easy to reach, like the home screen or Start menu.",
+      "Let them choose and make the changes themselves. Look away while they type passwords or codes.",
     ],
   });
 
-  steps.push({
+  if (!basic) steps.push({
     id: "apps", phase: "first-weeks", pillar: child ? "setup" : "spot", minutes: 15,
     title: `Look at which apps arrived on the ${name}`,
     why: "The first week is when apps get added in a hurry. A look now catches the ones nobody chose.",
     steps: child
       ? [`Ask ${w.label} to show you what they’ve added.`, "For each app with chat, check who can message them, using its guide.", "Add any new rule to your family pact."]
-      : [w.self ? "Go through your apps." : "Go through the apps together.", "Delete any you don’t recognise or won’t use.", "Check none was installed from a link in a message."],
+      : [
+        w.self ? "Go through your apps." : "Go through the apps together. The owner decides what goes.",
+        "Before removing one, check what it does and that you can still sign in without it.",
+        "Removing an app doesn’t cancel a subscription.",
+        "Check none was installed from a link in a message.",
+      ],
     link: child ? { href: "/library/platforms", label: "Find an app’s guide" } : undefined,
   });
 
@@ -213,11 +249,16 @@ function newDevice(context: Context): ProgrammeStep[] {
   steps.push({
     id: "recheck", phase: "later", pillar: "setup", minutes: 15,
     title: `Look at the ${name} again${w.with}`,
-    why: "Updates and new apps change settings. A short look after a month catches what moved.",
-    steps: child
-      ? ["Go through the family controls again, together.", "Ask what’s been good and what’s been annoying. Adjust one setting if it helps."]
-      : ["Check updates are still on and the screen lock is set.", w.self ? "If anything has been confusing or worrying, talk it through with someone in the household." : "Ask if anything has been confusing or worrying."],
-    link: child ? controlsLink(device) : undefined,
+    why: basic ? "A short look after a month can help you spot anything that isn’t working." : "Updates and new apps change settings. A short look after a month catches what moved.",
+    steps: [
+      ...(basic
+        ? ["Check the saved numbers still work, and the lock if it has one."]
+        : child
+          ? ["Go through the family controls again, together.", "Ask what’s been good and what’s been annoying. Adjust one setting if it helps."]
+          : ["Check updates are still on and the screen lock is set."]),
+      ...(child && !basic ? [] : [w.self ? "If anything has been confusing or worrying, talk it through with someone in the household." : "Ask if anything has been confusing or worrying."]),
+    ],
+    link: child && !basic ? controlsLink(device) : undefined,
   });
   return steps;
 }
@@ -226,26 +267,43 @@ function newDevice(context: Context): ProgrammeStep[] {
 
 function firstAiApp(context: Context): ProgrammeStep[] {
   const w = words(context);
-  const tool = context.pick && context.pick in AI_TOOLS ? AI_TOOLS[context.pick as AiToolId] : "the AI tool";
+  // Two of the map's labels don't read well mid-sentence.
+  const tool = context.pick === "voice-assistant" ? "the voice assistant" : context.pick === "meta-ai" ? "Meta AI"
+    : context.pick && context.pick in AI_TOOLS ? AI_TOOLS[context.pick as AiToolId] : "the AI tool";
   const child = isChild(context.person);
   const steps: ProgrammeStep[] = [{
     id: "terms", phase: "before", pillar: "grow", minutes: 10,
-    title: `Check ${tool}’s minimum age and which account it uses`,
-    why: "Each AI tool sets its own minimum age and terms. Knowing them first avoids a row later.",
+    title: `Check the age and account rules for ${tool}`,
+    why: "Each AI tool sets its own age rules and terms. Some are for adults only.",
     steps: [
-      "Find the minimum age in the provider’s own help pages or terms.",
-      "Check which account it signs in with, and whether chats are kept or used for training. Turn that off if you can.",
-      child ? "If they’re under the minimum age, agree what they’ll use instead, or use it only together." : "Decide whether to use the free version or a paid one before signing up.",
+      "Read the age, account and parental permission rules in the provider’s own help pages or terms.",
+      "Check what it saves, how to delete it, and whether chats or recordings are used to improve it. Check each privacy setting.",
+      child
+        ? "If the rules don’t allow your child to use it, stop here and finish this programme. Never change a date of birth to get in."
+        : "Check whether there’s a charge or subscription before signing up.",
     ],
     link: { href: "/library/platforms/ai-chatbots", label: "Open the AI chatbots guide" },
-  }, {
-    id: "together", phase: "day-one", pillar: "grow", minutes: 15,
-    title: child ? `Use ${tool} together for the first time` : w.self ? `Try ${tool} once, carefully` : `Try ${tool} together once`,
-    why: "Seeing how it answers, and how often it sounds sure when it’s wrong, is the best introduction.",
+  }];
+  if (child) steps.push({
+    id: "school", phase: "before", pillar: "grow", minutes: 10,
+    title: "Check the school’s rule on AI before any homework",
+    why: "Schools and exam boards set their own rules. Knowing them first avoids trouble over coursework.",
     steps: [
+      "Before using AI for homework or assessed work, ask the teacher or check the school’s policy.",
+      "The work must be their own. Where AI is allowed, they say how they used it, and keep what they asked and got back if required.",
+      "If unsure, ask before using it.",
+    ],
+    link: { href: "/guides/ai-and-schoolwork", label: "Open the AI and schoolwork guide" },
+  });
+  steps.push({
+    id: "together", phase: "day-one", pillar: "grow", minutes: 15,
+    title: child ? `Use ${tool} together, if its rules allow` : w.self ? `Try ${tool} once, carefully` : `Try ${tool} together once`,
+    why: "Seeing how it answers, and how it can sound sure when it’s wrong, is the best introduction.",
+    steps: [
+      ...(child ? ["Only do this if its age rules allow your child to use it."] : []),
       w.self ? "Ask it something you already know the answer to, and see how it does." : "Ask it something you both already know the answer to, and see how it does.",
-      "Ask it something it can’t know, like what’s in your fridge, and see what it says.",
-      "Notice that it sounds just as confident either way.",
+      "Ask it something you haven’t told it, like a word you’ve just written on paper.",
+      "Does it say it doesn’t know, or guess? A confident answer can still be wrong.",
     ],
   }, {
     id: "never", phase: "day-one", pillar: "grow", minutes: 5,
@@ -254,26 +312,20 @@ function firstAiApp(context: Context): ProgrammeStep[] {
     steps: child
       ? ["Full name, school, address and photos of themselves stay out.", "So do passwords and codes, and other people’s details.", "If it says something odd or upsetting, stop and tell an adult."]
       : ["Bank details, passwords and codes stay out.", "So do other people’s personal details and photos of children."],
-  }];
+  });
   if (child) steps.push({
     id: "pact", phase: "day-one", pillar: "grow", minutes: 15,
     title: `Agree family rules for ${tool}`,
     why: "Rules they helped write are the ones that stick.",
-    steps: ["Discuss when this tool can help and when to ask an adult instead.", "Write down your rules and put them where you’ll both see them."],
+    steps: ["Skip this if its rules don’t allow them to use it.", "Discuss when this tool can help and when to ask an adult instead.", "Write down your rules and put them where you’ll both see them."],
     link: { href: "/guides/ai-and-schoolwork", label: "Read the AI and schoolwork guide" },
-  });
-  if (child && !youngest(context.person)) steps.push({
-    id: "school", phase: "first-weeks", pillar: "grow", minutes: 10,
-    title: "Check the school’s rule on AI and homework",
-    why: "Schools and exam boards set their own rules. Knowing them first avoids trouble over coursework.",
-    steps: ["Read the guide together.", "Find the school’s AI policy, or ask a teacher.", "Add the rule to your pact."],
-    link: { href: "/guides/ai-and-schoolwork", label: "Open the AI and schoolwork guide" },
   });
   steps.push({
     id: "check-answer", phase: "first-weeks", pillar: "spot", minutes: 10,
     title: "Check one of its answers against a second source",
     why: "AI tools can make things up. The habit of checking one answer is worth more than any setting.",
     steps: [
+      ...(child ? ["Skip this if its rules don’t allow them to use it."] : []),
       `Pick something ${tool} told ${w.them} this week.`,
       "Find the same fact in a book, an official site or from someone who knows.",
       "Talk about what you found, whichever way it went.",
@@ -283,8 +335,10 @@ function firstAiApp(context: Context): ProgrammeStep[] {
     title: child ? `Ask ${w.label} to show you how they use ${tool} now` : `Look back at how ${tool} is going`,
     why: "A month in, use has settled. Seeing it tells you more than any setting.",
     steps: child
-      ? ["Let them lead. Ask what it’s good for and what it got wrong.", "Check the pact still fits, and change it if it doesn’t."]
-      : ["Is anything going in that shouldn’t?", "Check the history and privacy settings are still how you left them."],
+      ? ["Skip this if its rules don’t allow them to use it.", "Let them lead. Ask what it’s good for and what it got wrong.", "Check the pact still fits, and change it if it doesn’t."]
+      : w.self
+        ? ["Is anything going in that shouldn’t?", "Check the history and privacy settings are still how you left them."]
+        : ["Ask if anything is going in that shouldn’t.", "Ask them to check their own history and privacy settings. They choose what to show you."],
   });
   return steps;
 }
@@ -293,22 +347,26 @@ function firstAiApp(context: Context): ProgrammeStep[] {
 
 function secondarySchool(context: Context): ProgrammeStep[] {
   const w = words(context);
-  const phone = context.person?.devices.some((d) => PHONES.includes(d));
+  const phone = context.person?.devices.find(isMobile);
   return [{
     id: "phone-decision", phase: "before", pillar: "setup", minutes: 20,
     title: phone ? "Check the phone is set up for the school year" : "Decide about a phone for the journey to school",
-    why: "Many children get a first phone or more freedom at this point. Deciding calmly, before September, beats deciding at the school gate.",
+    why: "Many children get a first phone or more freedom at this point. Deciding calmly, before term starts, beats deciding at the school gate.",
     steps: phone
-      ? ["Run the set-up walkthrough again with the phone in hand.", "Check the school’s rules on phones during the day."]
-      : ["Read the first-phone walkthrough together.", "A basic phone for calls and texts is a fine first step.", "Check the school’s rules on phones during the day."],
+      ? [
+        phone === "basic-phone" ? "Check calls, texts and saved numbers work." : "Run the set-up walkthrough again with the phone in hand.",
+        "Check your school’s term dates and its rules on phones.",
+      ]
+      : ["Read the first-phone walkthrough together.", "A basic phone for calls and texts is a fine first step.", "Check your school’s term dates and its rules on phones."],
     link: { href: "/library/first-phone", label: "Open the first-phone walkthrough" },
   }, {
     id: "group-chat", phase: "before", pillar: "setup", minutes: 15,
-    title: "Agree the class group chat rules",
-    why: "Year 7 group chats get big fast, with people your child doesn’t know. Agreeing how they’ll handle it first helps.",
+    title: "Agree rules for class and friendship chats",
+    why: "New group chats can get big fast, with people your child doesn’t know. Agreeing how they’ll handle one first helps.",
     steps: [
-      "Check who can add them to groups, using the WhatsApp guide.",
-      "Agree they can mute a chat, or leave it, and that you won’t be cross if they do.",
+      "Your child doesn’t need a group chat. Check each app’s minimum age first.",
+      "Under 13, only use WhatsApp with a parent-managed account. If that isn’t offered, wait until 13.",
+      "If they join a chat, agree they can mute it or leave it, and that you won’t be cross.",
       "Agree that replies can wait until morning.",
     ],
     link: { href: "/library/platforms/whatsapp", label: "Open the WhatsApp guide" },
@@ -317,22 +375,25 @@ function secondarySchool(context: Context): ProgrammeStep[] {
     title: "Agree what happens if the phone is lost or a message asks for money",
     why: "Children travelling on their own are a story scammers use: “I’ve lost my phone, this is my new number.”",
     steps: [
+      "Call 999 now if the theft is happening or has just happened, the person who took the phone may still be nearby, someone has been hurt or threatened, or anyone feels unsafe.",
+      "If the phone is lost, your child goes somewhere with people, such as a shop or school, and asks a trusted adult for help.",
+      "An adult locks the phone if they can and tells the mobile provider. If it has banking apps or payment cards on it, contact each bank or card provider straight away.",
       "Agree the callback rule and a family code word, said out loud and not written on the card.",
       "Make sure they know one number by heart, or keep it on paper in their bag.",
     ],
     link: { href: "/code-word", label: "Make the callback card" },
   }, {
+    id: "school-ai", phase: "before", pillar: "grow", minutes: 10,
+    title: "Find the school’s rules on AI for homework",
+    why: "Rules differ between schools and subjects. Knowing them before AI is used for homework avoids trouble later.",
+    steps: ["Read the guide together.", "Before using AI for any homework, ask the teacher or check the school’s AI policy.", "Add the rule to your family pact."],
+    link: { href: "/guides/ai-and-schoolwork", label: "Open the AI and schoolwork guide" },
+  }, {
     id: "quiet-hours", phase: "day-one", pillar: "setup", minutes: 10,
     title: "Set quiet hours for school nights",
     why: "Late messages from a big new chat are a common reason for tired mornings.",
-    steps: ["Choose a time phones go quiet, and where they charge overnight.", "Agree a rule for the adults too."],
+    steps: ["Choose a time phones go quiet, and where they stay overnight.", "Agree a rule for the adults too."],
     link: { href: "/guides/screen-time-agreement", label: "Open the screen time agreement guide" },
-  }, {
-    id: "school-ai", phase: "first-weeks", pillar: "grow", minutes: 10,
-    title: "Find the school’s rules on AI for homework",
-    why: "Rules differ between schools and subjects. Knowing them in the first weeks avoids trouble later.",
-    steps: ["Read the guide together.", "Look for the school’s AI policy, or ask at the first parents’ evening.", "Add the rule to your family pact."],
-    link: { href: "/guides/ai-and-schoolwork", label: "Open the AI and schoolwork guide" },
   }, {
     id: "school-device", phase: "first-weeks", pillar: "setup", minutes: 10,
     title: "Understand any school laptop, tablet or app",
@@ -341,12 +402,12 @@ function secondarySchool(context: Context): ProgrammeStep[] {
     link: { href: "/library/platforms/school-devices", label: "Open the school devices guide" },
   }, {
     id: "check-in", phase: "later", pillar: "grow", minutes: 15,
-    title: `Ask ${w.label} how the group chats are going`,
-    why: "After half a term the chats have settled. A calm question now makes the next one easier.",
+    title: `Ask ${w.label} how school and friends are going`,
+    why: "After about a month, a calm question makes the next one easier.",
     steps: [
-      "Ask an open question, like: “What’s the group chat like?”",
+      "Ask an open question, like: “How are friendships and any group chats going?”",
       "Listen more than you talk. Agree one change if they want one.",
-      "Look at the phone settings together again.",
+      "If they have a phone, look at its settings together again.",
     ],
     link: { href: "/guides/growing-up-online", label: "Open the growing up online guide" },
   }];
@@ -356,7 +417,8 @@ function secondarySchool(context: Context): ProgrammeStep[] {
 
 function relativeOnline(context: Context): ProgrammeStep[] {
   const w = words(context);
-  if (w.self) return relativeOnlineSelf();
+  const older = context.person?.role === "older";
+  if (w.self) return relativeOnlineSelf(older);
   return [{
     id: "ask-first", phase: "before", pillar: "setup", minutes: 10,
     title: `Ask ${w.label} what they want to be able to do`,
@@ -370,27 +432,31 @@ function relativeOnline(context: Context): ProgrammeStep[] {
     title: "Agree how they’d get back in if they’re locked out",
     why: "Being locked out after a forgotten password is a common reason people stop using a device. A way back in that they chose helps.",
     steps: [
-      "Set up their account with a recovery phone and email that they use.",
-      "If they’d like, add you as an Apple Recovery Contact, which helps them get back in without letting you see their account. For other accounts, agree together whether your email or phone is used for recovery, since that can reset their password.",
-      "Write the main account name on paper and keep it at home, not with the device.",
+      "Let them enter their own recovery details, using a phone number or email address they control where asked.",
+      "If they’d like, add you as an Apple Recovery Contact, which helps them get back in without letting you see their account. Let them decide in private.",
+      "Don’t add your own email or phone for recovery. That could let you reset their password.",
+      "If it helps, they can note the account name at home, never with a password or code.",
     ],
-    link: { href: "/library/household", label: "Note it on the household map" },
+    link: { href: "/library/household", label: "Note the account type on the household map" },
   }, {
     id: "readable", phase: "day-one", pillar: "setup", minutes: 15,
     title: "Make the device easy to read and use",
     why: "Bigger text and fewer icons mean fewer taps on the wrong thing.",
     steps: [
       "Turn up the text size in the display or accessibility settings.",
-      "Put their two or three apps on the first screen.",
-      "Turn on automatic updates and a screen lock.",
+      "Put their two or three apps somewhere easy to reach.",
+      "Ask before you look at their device. They set their own screen lock, out of your sight.",
+      "Show them how to turn on automatic updates. They decide what changes.",
     ],
   }, {
     id: "numbers", phase: "day-one", pillar: "spot", minutes: 10,
     title: "Save the family’s numbers and leave the callback card",
-    why: "Caller ID and voices can be faked. Hanging up and calling back on a saved number is the most reliable check.",
+    why: "Caller ID and voices can be faked. Hang up and check on a number you already have.",
     steps: [
       "Save family numbers under names they recognise.",
-      "Agree: if anyone asks for money or a code, hang up and call back on a saved number.",
+      "Agree: if anyone asks for money, hang up and call back on a number you already trust. Use a different phone line if you can, such as a mobile. Two handsets can share the same line.",
+      "Tell them: “If the landline they rang is your only phone, first ring someone whose voice you know, or wait at least 10 to 15 minutes.”",
+      "Never give a caller a password, PIN or sign-in code.",
       "Leave the card by the phone.",
     ],
     link: { href: "/code-word", label: "Make the callback card" },
@@ -400,7 +466,9 @@ function relativeOnline(context: Context): ProgrammeStep[] {
     why: "Calls that claim to be the bank or the police are a common way people are talked into moving money.",
     steps: [
       "A bank or the police will never ask you to move money to a “safe account”.",
-      "If a call says it’s the bank, hang up and call the number on the back of the card, or 159, which connects you to many UK banks.",
+      "If a call says it’s the bank, hang up. Use a different phone if you can.",
+      "If the landline they rang is your only phone, first ring someone whose voice you know, or wait at least 10 to 15 minutes.",
+      "Then call the number on the back of the card, or dial 159 yourself if your bank takes part. Your provider may charge for 159.",
     ],
     link: { href: "/first-hour", label: "Open the first-hour steps" },
   }, {
@@ -415,8 +483,8 @@ function relativeOnline(context: Context): ProgrammeStep[] {
     why: "By now they’ll have questions. Answering them keeps them using it with confidence.",
     steps: [
       "Ask what’s been easy and what’s been confusing.",
-      "Check updates are on and nothing unexpected has been installed.",
-      "Print the large-type page for them if it would help.",
+      "If they’d like, check updates and installed apps together. They decide what changes.",
+      ...(older ? ["Ask if they’d like their large-type page printed, and where they’d keep it."] : []),
     ],
     link: { href: "/library/household", label: "Open the household map" },
   }];
@@ -426,7 +494,7 @@ function relativeOnline(context: Context): ProgrammeStep[] {
  * The same programme, same step ids, when the person going online is the adult reading it (a shared plan).
  * Written to them, with whoever helps them named as the helper, never as "you".
  */
-function relativeOnlineSelf(): ProgrammeStep[] {
+function relativeOnlineSelf(older: boolean): ProgrammeStep[] {
   return [{
     id: "ask-first", phase: "before", pillar: "setup", minutes: 10,
     title: "Decide what you want to be able to do",
@@ -440,27 +508,31 @@ function relativeOnlineSelf(): ProgrammeStep[] {
     title: "Choose how you’d get back in if you’re locked out",
     why: "Being locked out after a forgotten password is a common reason people stop using a device. A way back in that you chose helps.",
     steps: [
-      "Set up your account with a recovery phone and email that you use.",
-      "If you’d like, add someone you trust as an Apple Recovery Contact, which helps you get back in without letting them see your account. For other accounts, think carefully before using someone else’s email or phone for recovery, since that can reset your password.",
-      "Write the main account name on paper and keep it at home, not with the device.",
+      "Set up the recovery options your account offers, using a phone number or email address you control.",
+      "If you’d like, add someone you trust as an Apple Recovery Contact, which helps you get back in without letting them see your account.",
+      "Don’t use someone else’s email or phone for recovery. That could let them reset your password.",
+      "Keep passwords and sign-in codes private. If it helps, note the account name at home.",
     ],
-    link: { href: "/library/household", label: "Note it on the household map" },
+    link: { href: "/library/household", label: "Note the account type on the household map" },
   }, {
     id: "readable", phase: "day-one", pillar: "setup", minutes: 15,
     title: "Make the device easy to read and use",
     why: "Bigger text and fewer icons mean fewer taps on the wrong thing.",
     steps: [
       "Turn up the text size in the display or accessibility settings.",
-      "Put your two or three apps on the first screen.",
-      "Turn on automatic updates and a screen lock.",
+      "Put your two or three apps somewhere easy to reach.",
+      "Set your own screen lock privately, and turn on automatic updates.",
+      "You decide what you want help with.",
     ],
   }, {
     id: "numbers", phase: "day-one", pillar: "spot", minutes: 10,
     title: "Save the family’s numbers and keep the callback card",
-    why: "Caller ID and voices can be faked. Hanging up and calling back on a saved number is the most reliable check.",
+    why: "Caller ID and voices can be faked. Hang up and check on a number you already have.",
     steps: [
       "Save family numbers under names you recognise.",
-      "Keep to the rule: if anyone asks for money or a code, hang up and call back on a saved number.",
+      "Keep to the rule: if anyone asks for money, hang up and call back on a number you already trust. Use a different phone line if you can. If the landline they rang is your only phone, first ring someone whose voice you know, or wait at least 10 to 15 minutes.",
+      "If the landline they rang is your only phone, first ring someone whose voice you know, or wait at least 10 to 15 minutes.",
+      "Never give a caller your password, PIN or sign-in code.",
       "Keep the card by the phone.",
     ],
     link: { href: "/code-word", label: "Make the callback card" },
@@ -470,7 +542,9 @@ function relativeOnlineSelf(): ProgrammeStep[] {
     why: "Calls that claim to be the bank or the police are a common way people are talked into moving money.",
     steps: [
       "A bank or the police will never ask you to move money to a “safe account”.",
-      "If a call says it’s the bank, hang up and call the number on the back of the card, or 159, which connects you to many UK banks.",
+      "If a call says it’s the bank, hang up. Use a different phone if you can.",
+      "If the landline they rang is your only phone, first ring someone whose voice you know, or wait at least 10 to 15 minutes.",
+      "Then call the number on the back of the card, or dial 159 yourself if your bank takes part. Your provider may charge for 159.",
     ],
     link: { href: "/first-hour", label: "Open the first-hour steps" },
   }, {
@@ -486,7 +560,7 @@ function relativeOnlineSelf(): ProgrammeStep[] {
     steps: [
       "Note what’s been easy and what’s been confusing, and ask someone in the household about it.",
       "Check updates are on and nothing unexpected has been installed.",
-      "Print the large-type page if it would help.",
+      ...(older ? ["Print the large-type page if you’d like one."] : []),
     ],
     link: { href: "/library/household", label: "Open the household map" },
   }];
@@ -500,9 +574,10 @@ function travel(): ProgrammeStep[] {
     title: "Back up everyone’s phone and check Find My or Find Hub",
     why: "Phones are more easily lost or broken on trips. A recent backup, and a way to find or erase the device, help keep photos and contacts from being lost too.",
     steps: [
-      "Run a backup on each phone the night before.",
-      "Check Find My (Apple) or Find Hub (Android) is on.",
-      "Check each person knows their own passcode without the phone’s help.",
+      "Start backups a few days before, and check they finished.",
+      "Keep important photos, contacts and travel documents somewhere else too.",
+      "Check Find My (Apple) or Find Hub (Android) is on, where the phone has it.",
+      "Check each person could get into their accounts without their phone.",
     ],
   }, {
     id: "numbers", phase: "before", pillar: "spot", minutes: 10,
@@ -518,8 +593,10 @@ function travel(): ProgrammeStep[] {
     title: "Agree what to do if someone gets separated or a phone is lost",
     why: "A plan made calmly at home is easier to follow than one made in a crowd.",
     steps: [
-      "Pick a meeting point for each busy place.",
-      "Agree that a message from a “new number” asking for money gets a callback first, trip or no trip.",
+      "Child missing? Call 999 now if they’re a young child, may be in danger, or you’re not sure. Otherwise call 101 now. You don’t have to wait 24 hours. Abroad, use the local emergency number.",
+      "Pick a meeting point for each busy place. Agree to ask staff or a trusted adult for help.",
+      "If a phone is lost or stolen, tell the mobile provider and lock it if you can. If it has banking apps or payment cards on it, contact each bank or card provider straight away.",
+      "A “new number” asks for money? Don’t use that number to check. Call the person’s saved number or someone else you trust before sending anything.",
     ],
     link: { href: "/code-word", label: "Check your callback card" },
   }, {
@@ -527,25 +604,38 @@ function travel(): ProgrammeStep[] {
     title: "Check roaming charges and in-app spending",
     why: "Data and game purchases abroad can cost more than expected.",
     steps: [
-      "Check each phone plan’s roaming charges, or turn data roaming off.",
-      "Check purchases on children’s devices still need your approval.",
+      "Check what calls, texts and data cost where you’re going, including on ferries or cruises.",
+      "Turn off data roaming if you don’t need it. Calls and texts may still cost money.",
+      "On children’s devices, check purchase permissions, saved cards and in-game balances.",
     ],
   }, {
     id: "booking", phase: "before", pillar: "spot", minutes: 5,
     title: "Watch for booking and parcel texts",
     why: "When you’re expecting travel emails or parcels, it’s easy to tap a fake booking change or “missed delivery” text by mistake.",
-    steps: ["Check any booking change in the booking app or site itself, never through a link in a message."],
+    steps: [
+      "Open the booking app or site yourself. Never use a link or number from a message.",
+      "Asked for payment or card details, even inside the app? Check with the company using contact details you find yourself.",
+    ],
     link: { href: "/guides/parcel-texts", label: "Open the parcel texts guide" },
   }, {
     id: "location", phase: "day-one", pillar: "setup", minutes: 5,
-    title: "Turn on location sharing for the trip, if you’ve agreed it",
+    title: "Decide about location sharing for the trip",
     why: "Sharing where you are can help in a busy place. Agreeing it together, and when it ends, keeps it fair.",
-    steps: ["Agree who shares with whom, and that it’s for the trip only.", "Use a mobile data connection you trust for banking or payments."],
+    steps: [
+      "It’s optional. Check who can already see each location, including family groups.",
+      "Share only if everyone freely agrees. Set it to stop when the trip ends, or turn it off that day.",
+      "If changing it could put someone at risk, get advice first. They may notice the change.",
+      "Use a mobile data connection you trust for banking or payments.",
+    ],
   }, {
     id: "after", phase: "later", pillar: "setup", minutes: 10,
-    title: "Tidy up after the trip",
+    title: "When you get home: tidy up",
     why: "Trip settings left on, and card payments nobody checks, are easy to forget.",
-    steps: ["Turn off any trip-only location sharing.", "Check bank statements for anything you don’t recognise.", "Delete any travel apps you won’t use again."],
+    steps: [
+      "On the day you get home, turn off any trip-only location sharing. Don’t wait for this date.",
+      "Check bank statements for anything you don’t recognise.",
+      "Before removing a travel app, check you don’t need its tickets or sign-in codes. Cancel any subscription separately.",
+    ],
   }];
 }
 
@@ -563,42 +653,62 @@ function newConsole(context: Context): ProgrammeStep[] {
   const id = context.pick && (CONSOLES as readonly string[]).includes(context.pick) ? context.pick as ConsoleId : undefined;
   const name = id ? DEVICES[id] : "console";
   const tool = id ? CONSOLE_TOOL[id] : "the console maker’s family app";
+  const account: Record<ConsoleId, string> = {
+    playstation: `Use ${tool}.`,
+    xbox: `Use ${tool}.`,
+    switch: "In the adult administrator’s Nintendo Account, choose Family group, then Create family group if it’s your first member, or Add a member. For a new account for someone under 16, choose Create a child account. Then use the Nintendo Switch Parental Controls app.",
+    "pc-games": `Use ${tool}. Steam Families needs the player’s own account.`,
+  };
+  const spending: Record<ConsoleId, string> = {
+    playstation: "In Family Management, check their monthly spending limit is £0.",
+    xbox: "Turn on “Ask a parent” for buying, and check any money already on their account.",
+    switch: "In your Nintendo Account’s Family Group, choose their supervised account, tick Spending Restrictions, then select Save changes.",
+    "pc-games": "Check the payment and purchase settings in every launcher. No one setting covers them all.",
+  };
   return [{
     id: "child-account", phase: "before", pillar: "setup", minutes: 20,
-    title: `Make a child account for the ${name} in your family group`,
+    title: `Set up the right account for the ${name}`,
     why: "Most family controls, especially spending and chat limits, rely on a child account linked to yours. It’s much easier before the first game is played.",
     steps: [
-      `Use ${tool}.`,
-      "Give the account the real date of birth, so age settings apply.",
+      "Check the maker’s minimum age. If they’re too young for an account, stick to offline play.",
+      id ? account[id] : `Use ${tool}.`,
+      "Give the account the real date of birth, so age settings apply. An adult uses their own account.",
       "Keep your own account’s password to yourself.",
     ],
     link: { href: "/library/platforms/game-consoles", label: "Open the game consoles guide" },
   }, {
+    id: "free-stuff", phase: "before", pillar: "spot", minutes: 10,
+    title: "Before online play, talk about “free” game currency and private chats",
+    why: "Offers of free V-Bucks, Robux or skins are a common way to take accounts and passwords.",
+    steps: [
+      "Agree: never give anyone your password or sign-in code. Don’t follow links promising free currency or items.",
+      "If someone asks you to move to a private chat, stop and tell a trusted adult. You can block and report them.",
+      "You won’t be in trouble for asking for help.",
+    ],
+  }, {
     id: "spending", phase: "day-one", pillar: "setup", minutes: 10,
-    title: "Set spending to ask first",
-    why: "In-game purchases are designed to be quick. A request to you slows them down.",
-    steps: ["Don’t save a card to the child account, or set a monthly limit of zero.", "Agree how they can ask, and how often."],
+    title: "Control spending",
+    why: "In-game purchases are designed to be quick. A limit or a request to you slows them down.",
+    steps: [id ? spending[id] : "Check the spending limits or purchase approval.", "Check saved cards, balances and buying inside each game.", "Agree how they can ask, and how often."],
     link: { href: "/library/platforms/game-consoles", label: "Open the game consoles guide" },
   }, {
     id: "chat", phase: "day-one", pillar: "setup", minutes: 10,
     title: `Choose who can chat and send friend requests to ${w.label}`,
     why: "Online games let strangers talk to players. Choosing the setting together means they know why.",
     steps: [
-      "Set voice and text chat to friends only, or off, to start.",
+      "To start, switch chat off where you can, or limit it to people they actually know.",
+      "Check the console, each game and any chat app: friend requests, voice, text and video.",
+      ...(id === "switch" ? ["On Switch 2, check GameChat too."] : []),
       "Agree that friend requests from people they don’t know get checked with you.",
     ],
   }, {
     id: "play-time", phase: "day-one", pillar: "grow", minutes: 10,
     title: "Agree play time and where the console lives",
     why: "A clear stopping point, agreed in advance, saves arguments at the end of every game.",
-    steps: ["Agree school-night and weekend limits together.", "Use the console’s timer if it helps, and a warning before time’s up."],
-  }, {
-    id: "free-stuff", phase: "first-weeks", pillar: "spot", minutes: 10,
-    title: "Talk about “free” game currency and account offers",
-    why: "Offers of free V-Bucks, Robux or skins are a common way to take accounts and passwords.",
     steps: [
-      "Agree: anything offering free currency, or asking for a password or a code, gets shown to you first.",
-      "Agree that if someone in a game wants to move the chat to another app, they tell you.",
+      "Agree school-night and weekend limits together.",
+      "If you set a timer, check whether it only warns or stops play, and whether it covers everyone who uses it.",
+      "Allow time to save the game.",
     ],
   }, {
     id: "play-together", phase: "first-weeks", pillar: "grow", minutes: 20,
@@ -648,15 +758,17 @@ export const PROGRAMMES: Record<ProgrammeId, Programme> = {
   },
   "secondary-school": {
     id: "secondary-school", title: "Starting secondary school",
-    lead: "Phone, group chats, the journey and school AI rules, from the summer to half-term.",
+    lead: "Phone, group chats, the journey and school AI rules, from before term to about a month in.",
     forWhom: "A child in the 10 or under, or 11 to 12, age band on the map.",
     fits: (person) => person.role === "child" && (person.ageBand === "5-10" || person.ageBand === "11-12"),
+    // Growing into the next age band must not hide or delete the progress already made.
+    keeps: (person) => person.role === "child",
     stepIds: ["phone-decision", "group-chat", "lost-phone", "quiet-hours", "school-ai", "school-device", "check-in"],
     steps: secondarySchool,
   },
   "relative-online": {
     id: "relative-online", title: "A relative going online",
-    lead: "Help them set up a device their way, with the callback rule and a way back in.",
+    lead: "Set up a device its owner’s way, with a callback rule and a way back into the account.",
     forWhom: "An older relative or another adult on the map.",
     fits: (person) => person.role === "older" || person.role === "adult",
     stepIds: ["ask-first", "recovery", "readable", "numbers", "bank-rule", "practice", "follow-up"],
@@ -685,6 +797,7 @@ export const PROGRAMMES: Record<ProgrammeId, Programme> = {
 };
 
 export const fitsPerson = (programme: Programme, person: Person) => !programme.household && (programme.fits?.(person) ?? true);
+export const keepsRun = (programme: Programme, person: Person) => !programme.household && ((programme.keeps ?? programme.fits)?.(person) ?? true);
 
 /** Every value a stored pick can take, across all programmes. */
 export const ALL_PICKS: readonly string[] = [...NEW_DEVICES, ...Object.keys(AI_TOOLS), ...CONSOLES];

@@ -4,6 +4,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ClearSharedFragment } from "@/components/check-anything/ClearSharedFragment";
 import { approved } from "@/lib/household/copy";
+import { urgentLine } from "@/lib/safety/line-fixes";
 import { MenuShell } from "@/components/member/MenuShell";
 
 /**
@@ -29,7 +30,7 @@ export default function LibraryLayout({
       {/* A labelled landmark, so screen reader users can find it and no content sits outside a landmark. */}
       <aside className={`emergency-band ${styles.emergency}`} aria-label="Emergency help">
         <div className="container">
-          If something is happening right now, see the{" "}
+          {urgentLine()} For other urgent problems, see the{" "}
           <Link href="/emergency">emergency signpost</Link>.
         </div>
       </aside>

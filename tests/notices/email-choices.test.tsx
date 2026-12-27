@@ -46,35 +46,19 @@ describe("weekly radar sign-up hold", () => {
       member.open = false; // No purchase, a free Founding year, or cover from someone else's membership.
       const html = renderToStaticMarkup(await EmailsPage({}));
       expect(db.rpc).toHaveBeenCalledWith("kwn_member_open", { adult, at: expect.any(String) });
-      expect(html).toContain("Quarterly check-in reminders are unavailable just now.");
+      expect(html).toContain("Quarterly check-in reminders are only for adults with their own paid membership.");
       expect(html).not.toMatch(/first reminder|type="checkbox"/);
       // Someone who already chose them can still see and stop them, without being promised another.
       db.maybeSingle.mockResolvedValue({ data: { checkin_since: "2026-12-01" }, error: null });
       const lapsed = renderToStaticMarkup(await EmailsPage({}));
       expect(lapsed).toContain('name="checkin"');
-      expect(lapsed).not.toContain("first reminder");
-      // A failed eligibility check, or a sender that is switched off, never hides the way to stop them (Astra R75 J01-2).
+      expect(lapsed).toContain("If you stay eligible, your first reminder comes");
       member.open = null; // Not a yes or a no.
+      // A failed eligibility check never hides the way to stop them (Astra R75 J01-2).
       expect(renderToStaticMarkup(await EmailsPage({}))).toContain('name="checkin"');
-      vi.stubEnv("NOTICES_SENDER", "");
-      const off = renderToStaticMarkup(await EmailsPage({}));
-      expect(off).toContain('name="checkin"'); expect(off).not.toContain("first reminder");
-      db.maybeSingle.mockResolvedValue({ data: null, error: { message: "down" } });
-      expect(renderToStaticMarkup(await EmailsPage({}))).toContain("We couldn’t load your choices just now.");
+      db.maybeSingle.mockResolvedValue({ data: null, error: null });
+      expect(renderToStaticMarkup(await EmailsPage({}))).toContain("Quarterly check-in reminders are unavailable just now.");
     } finally { member.open = true; }
-  });
-
-  it("says a choice is saved only when the saved choice agrees (Astra R75 J01-1)", async () => {
-    const page = async (result: string) => renderToStaticMarkup(await EmailsPage({ searchParams: Promise.resolve({ result }) }));
-    db.maybeSingle.mockResolvedValue({ data: { checkin_since: "2026-12-01" }, error: null });
-    expect(await page("on")).toContain("Saved. Your email choices are updated.");
-    for (const result of ["off", "saved", "constructor"]) expect(await page(result)).not.toContain("Saved.");
-    db.maybeSingle.mockResolvedValue({ data: null, error: null });
-    expect(await page("off")).toContain("Saved. Your email choices are updated.");
-    expect(await page("on")).not.toContain("Saved.");
-    db.maybeSingle.mockResolvedValue({ data: null, error: { message: "down" } });
-    for (const result of ["on", "off"]) expect(await page(result)).not.toContain("Saved.");
-    expect(await page("held")).toContain("Nothing has changed.");
   });
 
   it("tells a Founding Family about the message before their free year ends, and nobody else", async () => {
@@ -101,9 +85,9 @@ describe("weekly radar sign-up hold", () => {
   });
 
   it("still lets members start and stop check-ins", async () => {
-    expect((await save("form=emails&checkin=on")).headers.get("location")).toBe("/library/emails?result=on");
+    expect((await save("form=emails&checkin=on")).headers.get("location")).toBe("/library/emails?result=saved");
     expect(db.rpc).toHaveBeenCalledWith("kwn_set_choices", { adult, checkin: true, radar: false, at: expect.any(String) });
-    expect((await save("form=emails")).headers.get("location")).toBe("/library/emails?result=off");
+    expect((await save("form=emails")).headers.get("location")).toBe("/library/emails?result=saved");
     expect(db.rpc).toHaveBeenCalledWith("kwn_unsubscribe", { adult, what: "checkin", at: expect.any(String) });
   });
 
@@ -118,7 +102,7 @@ describe("weekly radar sign-up hold", () => {
 
   it("never clears or re-grants an existing radar choice when starting check-ins", async () => {
     db.maybeSingle.mockResolvedValue({ data: { radar_since: "2026-12-01" } });
-    expect((await save("form=emails&checkin=on")).headers.get("location")).toBe("/library/emails?result=on");
+    expect((await save("form=emails&checkin=on")).headers.get("location")).toBe("/library/emails?result=saved");
     expect(db.rpc).not.toHaveBeenCalled();
     expect(db.update).toHaveBeenCalledWith({ checkin_since: expect.any(String), updated_at: expect.any(String) });
     expect(db.eq).toHaveBeenLastCalledWith("user_id", adult);
@@ -127,7 +111,7 @@ describe("weekly radar sign-up hold", () => {
 
   it("leaves both timestamps alone when check-ins are already on", async () => {
     db.maybeSingle.mockResolvedValue({ data: { checkin_since: "2026-11-01", radar_since: "2026-12-01" } });
-    expect((await save("form=emails&checkin=on")).headers.get("location")).toBe("/library/emails?result=on");
+    expect((await save("form=emails&checkin=on")).headers.get("location")).toBe("/library/emails?result=saved");
     expect(db.rpc).not.toHaveBeenCalled();
     expect(db.update).not.toHaveBeenCalled();
   });
@@ -138,4 +122,28 @@ describe("weekly radar sign-up hold", () => {
     expect(db.rpc).not.toHaveBeenCalled();
     expect(db.update).not.toHaveBeenCalled();
   });
+  it("still lets someone stop reminders while the sender is off", async () => {
+    vi.stubEnv("NOTICES_SENDER", "");
+    db.maybeSingle.mockResolvedValue({ data: { checkin_since: "2026-12-01" }, error: null });
+    const html = renderToStaticMarkup(await EmailsPage({}));
+    expect(html).toContain("Stop quarterly reminders");
+    expect(html).not.toContain('type="checkbox"');
+  });
+
+  it("says saved only with the stored choice, and never that nothing changed", async () => {
+    const page = async (result: string) => renderToStaticMarkup(await EmailsPage({ searchParams: Promise.resolve({ result }) }));
+    expect(await page("saved")).toContain("Quarterly reminders are off.");
+    expect(await page("held")).toContain("We couldn’t confirm whether your change was saved.");
+    db.maybeSingle.mockResolvedValue({ error: { message: "unavailable" } });
+    const unread = await page("saved");
+    expect(unread).not.toContain("Saved.");
+    expect(unread).toContain("To stop an optional email, use its unsubscribe link or email hello@keepwise.uk.");
+  });
+
+  it("names a way to stop radar when no signed link can be made", async () => {
+    vi.stubEnv("NOTICES_TOKEN_SECRET", "");
+    db.maybeSingle.mockResolvedValue({ data: { radar_since: "2026-12-01" }, error: null });
+    expect(renderToStaticMarkup(await EmailsPage({}))).toContain("To stop your weekly scam radar emails, email hello@keepwise.uk.");
+  });
+
 });

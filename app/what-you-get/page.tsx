@@ -34,10 +34,10 @@ export default function WhatYouGetPage() {
           <div className="container">
             <p className="kw-home-label">Everything you get</p>
             <h1 id="kw-wyg-title" className="kw-home-title kw-mk-title">
-              Everything your family meets online. <span>One plan.</span>
+              Help with your family’s life online. <span>One plan.</span>
             </h1>
             <p className="kw-home-lede">
-              Scam calls and texts, AI fakes and chatbots, every app, game and device, screen time, privacy and what
+              Scam calls and texts, AI fakes and chatbots, common apps, games and devices, screen time, privacy and what
               to do when something goes wrong. {brand.name} brings it together for the whole household, sourced,
               dated and kept current.
             </p>
