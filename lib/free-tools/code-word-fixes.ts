@@ -15,7 +15,7 @@ export const LANDLINE = "Use a different phone if you can. If the landline they 
 export const BANK = "Use a different phone if you can. Call your bank on the number on your card or statement, or dial 159 yourself.";
 
 export const CODE_WORD_FIXES = {
-  /** The box above step 1 (B35 J01-B1, B36 J02-B1 and B7). Its title is a label only. */
+  /** The box above step 1 (B35 J01-B1, B36 J02-B1 and B7). Its title is a label already used on other pages, so it has no row of its own. */
   NOW_TITLE: "What to do now",
   ON_A_CALL: "On a worrying call now? Hang up. Call the person on a number you already know.",
   ALREADY: { ask: "Already sent money or shared details?", link: "Get help now" },

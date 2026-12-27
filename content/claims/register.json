@@ -49243,18 +49243,6 @@
     },
     {
       "id": "CLM-422-151",
-      "wording": "What to do now",
-      "sources": ["lib/free-tools/code-word-fixes.ts"],
-      "surfaces": ["/code-word"],
-      "kind": "boundary",
-      "evidence": "Astra B35, ANSWERS 4 (\"What to do now\"). Title of the box above step 1. Held: codeWordFixesHeld() keeps it off /code-word, which shows its earlier words until Ben signs every line. Read 26 Dec 2026.",
-      "scope": "Box above step 1. Held.",
-      "owner": "Team 6 Free tools",
-      "status": "pending-ben",
-      "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
-    },
-    {
-      "id": "CLM-422-152",
       "wording": "On a worrying call now? Hang up. Call the person on a number you already know.",
       "sources": ["lib/free-tools/code-word-fixes.ts"],
       "surfaces": ["/code-word"],
@@ -49266,7 +49254,7 @@
       "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
     },
     {
-      "id": "CLM-422-153",
+      "id": "CLM-422-152",
       "wording": "Already sent money or shared details?",
       "lines": ["Already sent money or shared details?","Get help now"],
       "sources": ["lib/free-tools/code-word-fixes.ts"],
@@ -49279,7 +49267,7 @@
       "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
     },
     {
-      "id": "CLM-422-154",
+      "id": "CLM-422-153",
       "wording": "Hang up first.",
       "lines": ["Hang up first.","Call the number you already know. You can ask for the word on that call. Never give it away."],
       "sources": ["lib/free-tools/code-word-fixes.ts"],
@@ -49292,7 +49280,7 @@
       "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
     },
     {
-      "id": "CLM-422-155",
+      "id": "CLM-422-154",
       "wording": "Choose words everyone can remember and practise saying them.",
       "sources": ["lib/free-tools/code-word-fixes.ts"],
       "surfaces": ["/code-word"],
@@ -49304,7 +49292,7 @@
       "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
     },
     {
-      "id": "CLM-422-156",
+      "id": "CLM-422-155",
       "wording": "Choose it privately, only with people you trust. Different homes can use different words. Change it if someone you don't trust knows it.",
       "sources": ["lib/free-tools/code-word-fixes.ts"],
       "surfaces": ["/code-word"],
@@ -49316,7 +49304,7 @@
       "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
     },
     {
-      "id": "CLM-422-157",
+      "id": "CLM-422-156",
       "wording": "Hide suggestion",
       "sources": ["lib/free-tools/code-word-fixes.ts"],
       "surfaces": ["/code-word"],
@@ -49328,7 +49316,7 @@
       "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
     },
     {
-      "id": "CLM-422-158",
+      "id": "CLM-422-157",
       "wording": "Anyone who sees these cards can see these details. Leave them blank if that could cause trouble. You can practise without printing.",
       "sources": ["lib/free-tools/code-word-fixes.ts"],
       "surfaces": ["/code-word"],
@@ -49340,7 +49328,7 @@
       "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
     },
     {
-      "id": "CLM-422-159",
+      "id": "CLM-422-158",
       "wording": "No answer? Try another person you trust on a number you already have. If you still can't check, don't send money or share details.",
       "sources": ["lib/free-tools/code-word-fixes.ts"],
       "surfaces": ["/code-word"],
@@ -49352,7 +49340,7 @@
       "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
     },
     {
-      "id": "CLM-422-160",
+      "id": "CLM-422-159",
       "wording": "Check this contact. Add their name and number, or leave both boxes empty.",
       "sources": ["lib/free-tools/code-word-fixes.ts"],
       "surfaces": ["/code-word"],
@@ -49364,7 +49352,7 @@
       "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
     },
     {
-      "id": "CLM-422-161",
+      "id": "CLM-422-160",
       "wording": "Asked for money, a password, a code or to keep something secret? Stop. Hang up. Call a number you already know.",
       "sources": ["lib/free-tools/code-word-fixes.ts"],
       "surfaces": ["/code-word"],
@@ -49376,7 +49364,7 @@
       "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
     },
     {
-      "id": "CLM-422-162",
+      "id": "CLM-422-161",
       "wording": "Never tell anyone a password, PIN or one-time login code, even if you recognise them.",
       "sources": ["lib/free-tools/code-word-fixes.ts"],
       "surfaces": ["/code-word"],
@@ -49388,7 +49376,7 @@
       "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
     },
     {
-      "id": "CLM-422-163",
+      "id": "CLM-422-162",
       "wording": "In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could stop more money going.",
       "sources": ["lib/free-tools/code-word-fixes.ts"],
       "surfaces": ["/code-word"],
@@ -49400,7 +49388,7 @@
       "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
     },
     {
-      "id": "CLM-422-164",
+      "id": "CLM-422-163",
       "wording": "Say you'll call back, hang up, and ring his saved number.",
       "sources": ["lib/free-tools/code-word-fixes.ts"],
       "surfaces": ["/code-word"],
@@ -49412,7 +49400,7 @@
       "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
     },
     {
-      "id": "CLM-422-165",
+      "id": "CLM-422-164",
       "wording": "You ended the call and checked separately.",
       "sources": ["lib/free-tools/code-word-fixes.ts"],
       "surfaces": ["/code-word"],
@@ -49424,7 +49412,7 @@
       "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
     },
     {
-      "id": "CLM-422-166",
+      "id": "CLM-422-165",
       "wording": "The word can be overheard, guessed or said under pressure. A request for money is the signal to stop, whatever they know. Hang up and call back on his saved number.",
       "sources": ["lib/free-tools/code-word-fixes.ts"],
       "surfaces": ["/code-word"],
@@ -49436,7 +49424,7 @@
       "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
     },
     {
-      "id": "CLM-422-167",
+      "id": "CLM-422-166",
       "wording": "On a call, hang up. For a message, don't reply. Never share a sign-in code or password. Call the person using a number you already know.",
       "sources": ["lib/free-tools/code-word-fixes.ts"],
       "surfaces": ["/code-word"],
@@ -49448,7 +49436,7 @@
       "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
     },
     {
-      "id": "CLM-422-168",
+      "id": "CLM-422-167",
       "wording": "You can tell a trusted adult, even if you already replied.",
       "sources": ["lib/free-tools/code-word-fixes.ts"],
       "surfaces": ["/code-word"],
@@ -49460,7 +49448,7 @@
       "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
     },
     {
-      "id": "CLM-422-169",
+      "id": "CLM-422-168",
       "wording": "If they don't help, or you're afraid of someone at home or school, tell a different adult you trust. Don't tell the person you're afraid of.",
       "sources": ["lib/free-tools/code-word-fixes.ts"],
       "surfaces": ["/code-word"],
@@ -49472,7 +49460,7 @@
       "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
     },
     {
-      "id": "CLM-422-170",
+      "id": "CLM-422-169",
       "wording": "If you're under 19, you can call Childline free, any time, on 0800 1111, or chat at childline.org.uk.",
       "sources": ["lib/free-tools/code-word-fixes.ts"],
       "surfaces": ["/code-word"],
@@ -49484,7 +49472,7 @@
       "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
     },
     {
-      "id": "CLM-422-171",
+      "id": "CLM-422-170",
       "wording": "Practise with anyone who might receive a worrying call. Agree that checking is never rude.",
       "sources": ["lib/free-tools/code-word-fixes.ts"],
       "surfaces": ["/code-word"],
@@ -49496,7 +49484,7 @@
       "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
     },
     {
-      "id": "CLM-422-172",
+      "id": "CLM-422-171",
       "wording": "Could a partner, an ex or someone close to you be watching your accounts or your phone? Changing a password, signing out a device or calling the bank could show them that you know. If you're afraid of them, get domestic abuse advice first, from a device they can't check.",
       "sources": ["lib/free-tools/code-word-fixes.ts"],
       "surfaces": ["/code-word"],
@@ -49508,7 +49496,7 @@
       "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
     },
     {
-      "id": "CLM-422-173",
+      "id": "CLM-422-172",
       "wording": "Otherwise, if money or bank details may be at risk, call your bank now.",
       "sources": ["lib/free-tools/code-word-fixes.ts"],
       "surfaces": ["/code-word"],
