@@ -90,9 +90,9 @@ it("keeps Help by situation closed in every release, and sends money, lost phone
   mocks.capability.mockImplementation((slug) => ({ manifest: { slug }, Screen: () => null }));
   expect(renderToStaticMarkup(await FamilyWorriesPage())).not.toContain("situation-help");
   const routed = journeys.flatMap((row) => row.choices).filter((choice) => choice.routeGroup);
-  expect(routed.map((choice) => choice.routeGroup)).toEqual(["money", "device", "account"]);
+  expect(routed.map((choice) => choice.routeGroup)).toEqual(["money", "money", "device", "account"]);
   const guide = "/guides/hacked-account-or-lost-phone";
-  for (const preview of [true, false]) expect(routed.map((choice) => choiceDestination(choice, preview).href)).toEqual(["/emergency", guide, guide]);
+  for (const preview of [true, false]) expect(routed.map((choice) => choiceDestination(choice, preview).href)).toEqual(["/emergency", "/emergency", guide, guide]);
   for (const release of ["r0", "r0m", "r1"]) {
     vi.stubEnv("KEEPWISE_RELEASE", release);
     expect(shouldServe(guide, undefined), release).toBe(true);
@@ -272,7 +272,7 @@ it("uses distinct existing specialist destinations with the generic official sig
   // Row 20 is a bystander, not the depicted person's removal request or an abuse diagnosis.
   const [bullying, image] = journeys[19].choices;
   expect(bullying.href).toBe("/library/platforms");
-  expect(bullying.action).toContain("Report it to the platform first");
+  expect(bullying.action).not.toContain("platform first"); // Astra, B14 E14.168: never ahead of the police
   expect(image.href).toBe("https://www.gov.uk/contact-police");
   const bystanderSource = readFileSync("content/playbooks/cyberbullying.mdx", "utf8");
   const policeSource = readFileSync("68_AI_Safety_Course_Source_Recheck_Log.md", "utf8");

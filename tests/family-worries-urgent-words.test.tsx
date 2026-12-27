@@ -39,7 +39,8 @@ describe("closed", () => {
     for (const groups of ["", "worries-help"]) {
       const { html } = await load(groups);
       for (const failed of ["ages 13 and over", "If under 13", "UK police 101", "Was someone hurt or threatened",
-        "For distress, use official support", "If money has gone, or someone", "report it to the police on 101", "never use a link from a message"])
+        "For distress, use official support", "If money has gone, or someone", "report it to the police on 101", "never use a link from a message",
+        "Leave unknown fees open", "Leave an uncertain opportunity open", "needs a pause and official guidance", "Report it to the platform first", "report controls first"])
         expect(html, failed).not.toContain(failed);
     }
   });
@@ -81,9 +82,20 @@ describe("open", () => {
     expect(scam.href).toBe("/emergency#scam");
     expect(readFileSync("app/emergency/page.tsx", "utf8")).toContain('id="scam"');
   });
+  it("tells a teenager not to pay for a job or move money, and to call the bank now if they have (B14 E14.138 to 142)", async () => {
+    const { journeys, WORDS } = await load("worries-help");
+    expect(choice(journeys, 16, "First job").action).toBe(WORDS.job);
+    expect(choice(journeys, 16, "Marketplace or sponsorship").action.startsWith(WORDS.mule)).toBe(true);
+    const sent = choice(journeys, 16, "Details or money already sent");
+    inOrder(sent.action, [WORDS.violence, WORDS.hangUp, WORDS.landline, WORDS.scamReport, WORDS.scamBank, WORDS.password]);
+    expect(sent.href).toBe("/emergency#scam");
+    const closed = await load("");
+    expect(choice(closed.journeys, 16, "Details or money already sent").action).toContain("Call your bank or card provider now");
+    expect(choice(closed.journeys, 16, "Marketplace or sponsorship").action).toContain("Don’t send it. Tell your bank now.");
+  });
   it("says it isn't for practice before any step, in each urgent answer", async () => {
     const { WORDS, html } = await load("worries-help");
-    expect(html.split(WORDS.practising).length - 1).toBe(3);
+    expect(html.split(WORDS.practising).length - 1).toBe(4);
     inOrder(html, [WORDS.practising, WORDS.hangUp]);
     inOrder(html.slice(html.indexOf('id="worry-17"')), [WORDS.practising, WORDS.theft]);
   });
