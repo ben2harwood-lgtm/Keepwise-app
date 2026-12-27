@@ -201,6 +201,19 @@ describe("wording Astra has checked", () => {
     expect(check({ wording: raised })).toContain("isn't the whole of line");
   });
 
+  it("counts a guide whose address changed as the page it was sent for, and never the other way round", () => {
+    for (const [old, now, other] of [["/guides/nudify-apps", "/guides/ai-photo-apps", "/guides/picture-help"], ["/guides/deepfake-of-your-child", "/guides/picture-help", "/guides/ai-photo-apps"]]) {
+      const checked = (sent: string, page: string) => {
+        const wide = { surfaces: [page], approvedBy: "Ben" };
+        record("one", { pages: [[sent, wording]], parts: { passed: "W1.1" }, claims: [{ id: "CLM-1234", ...wide, scope: base.scope, lines: [line(wording, "W1.1")] }] });
+        return check(wide);
+      };
+      expect(checked(old, now)).not.toContain("wasn't sent for");
+      expect(checked(old, other)).toContain(`wasn't sent for ${other}`);
+      expect(checked(now, old)).toContain(`wasn't sent for ${old}`);
+    }
+  });
+
   it("needs the line sent for every page the claim lists", () => {
     const wide = { surfaces: ["/guides/tablets", "/guides/windows-pc"] };
     const claims = [{ id: "CLM-1234", ...wide, scope: base.scope, lines: [line(wording, "W1.1")] }];

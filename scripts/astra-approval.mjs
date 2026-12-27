@@ -198,6 +198,8 @@ const spaced = (text) => marked(String(text)).replace(/\s+/g, " ").trim();
 const sameList = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 const LINES = "## The lines";
+/** Guides whose address changed on 27 December 2026, and nothing else: old address to new. A line sent for the old one was sent for the new one. */
+const RENAMED = { "/guides/nudify-apps": "/guides/ai-photo-apps", "/guides/deepfake-of-your-child": "/guides/picture-help" };
 /** One job as it was sent: its run, its pages and its numbered lines. "problem" says what isn't in the layout. */
 function sentJob(text) {
   const all = text.split(/\r?\n/);
@@ -226,7 +228,7 @@ function sentJob(text) {
     if (!line.trim()) continue;
     if (heading) {
       if (+heading[1] !== ++page) return { ...job, problem: `has page W${heading[1]} out of order` };
-      [pages, claims, noted, count] = [heading[2].split("; "), [], false, 0];
+      [pages, claims, noted, count] = [heading[2].split("; ").flatMap((at) => (Object.hasOwn(RENAMED, at) ? [at, RENAMED[at]] : [at])), [], false, 0];
     } else if (words) {
       if (+words[1] !== page || +words[2] !== ++count) return { ...job, problem: `has line W${words[1]}.${words[2]} out of order` };
       items.set(`W${page}.${count}`, { text: words[3], pages, claims });
