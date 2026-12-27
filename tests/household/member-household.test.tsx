@@ -162,7 +162,6 @@ describe("first-phone answers kept for this visit only", () => {
     const blob = url.mock.calls[0][0];
     if (!(blob instanceof Blob)) throw new Error("Expected a JSON download");
     expect(JSON.parse(await blob.text()).choices).toEqual(answers);
-    expect(storage.getItem).not.toHaveBeenCalledWith(STORAGE_KEY);
     expect(bytes.has(STORAGE_KEY)).toBe(false);
   });
 

@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { SLICE, portableMap, readHouseholdMap } from "../household/state";
 import { checkMember, currentAccount } from "../household/browser-privacy";
 import { belongsToAccount, sealBackup } from "../household/backup";
-import { answersToBackUp, keptOnDevice, restoreTemporaryAnswers } from "../first-phone/browser";
+import { answersToBackUp, restoreTemporaryAnswers, storedAnswers } from "../first-phone/browser";
 import { STORAGE_KEY } from "../first-phone/choices";
 import { PROGRESS_KEY, todayLocal } from "../first-phone/progress";
 import type { MemberSchema } from "./types";
@@ -63,20 +63,31 @@ function memberEntries(member: MemberState): StorageEntry[] {
   }
   return entries;
 }
-function replaceEntries(entries: readonly StorageEntry[]): void {
+/** The replacement failed, and so did putting everything back. */
+export class NotPutBack extends Error {}
+/**
+ * All of the entries, or none: a write that fails, or a removal that did nothing, puts back what was there. `seen` is what
+ * a key held when the caller decided; if it holds something else now, nothing is changed.
+ */
+function replaceEntries(entries: readonly StorageEntry[], seen: readonly StorageEntry[] = []): void {
   checkMember();
   const storage = window.localStorage;
   const before = entries.map(([key]) => [key, storage.getItem(key)] as const);
+  if (seen.some(([key, value]) => storage.getItem(key) !== value)) throw new Error("Saved choices changed");
   function write([key, value]: StorageEntry) {
     if (value === null) storage.removeItem(key); else storage.setItem(key, value);
+    if (storage.getItem(key) !== value) throw new Error("Browser storage did not change");
   }
+  let done = 0;
   try {
-    for (const entry of entries) write(entry);
+    for (const entry of entries) { done += 1; write(entry); }
   } catch (error) {
-    for (const entry of before) {
-      try { write(entry); } catch { /* Storage remains unavailable. */ }
+    // Last change first, so each step back needs only the room it had on the way in.
+    let lost = false;
+    for (const [key, value] of before.slice(0, done).reverse()) {
+      try { if (storage.getItem(key) !== value) write([key, value]); } catch { lost = true; }
     }
-    throw error;
+    throw lost ? new NotPutBack("Could not put saved choices back") : error;
   }
 }
 /**
@@ -84,7 +95,8 @@ function replaceEntries(entries: readonly StorageEntry[]): void {
  * or replaces first-phone answers this device is keeping (practice check A08 F3, and its review): while a readable kept
  * record exists, it and its dated steps stay exactly as stored, and the Keep box stays ticked, whatever the file holds.
  * The file's answers and steps are restored only where nothing is kept (for this tab, as the file holds no Keep tick).
- * Only `clear` (Clear everything) removes the kept record. An unreadable record is cleared, as before.
+ * Only `clear` (Clear everything) removes the kept record. A record that is damaged for certain is replaced, because the
+ * file is how a parent recovers. When the browser won't say what is there, nothing changes (Astra roll-6 J01-2).
  */
 export function restoreBackup(backup: MemberBackup, schema: MemberSchema, { clear = false } = {}): void {
   const parsed = parseBackup(backup, schema);
@@ -92,12 +104,15 @@ export function restoreBackup(backup: MemberBackup, schema: MemberSchema, { clea
   if (checkMember() && !belongsToAccount(backup) && JSON.stringify(parsed) !== JSON.stringify(emptyBackup(schema))) {
     throw new Error("Invalid backup account");
   }
-  const keep = !clear && keptOnDevice();
+  const stored = storedAnswers();
+  if (stored.state === "blocked") throw new Error("Could not read saved choices");
+  const keep = !clear && stored.state === "kept";
   replaceEntries([
     ...memberEntries(parsed.member),
     ...(keep ? [] : [[STORAGE_KEY, null] as const, [PROGRESS_KEY, JSON.stringify(parsed.progress)] as const]),
-  ]);
-  restoreTemporaryAnswers(keep ? null : parsed.choices, { keepStored: keep });
+  ], clear || stored.state === "none" ? [] : [[STORAGE_KEY, stored.raw]]);
+  // The saved record is already as it should be, so this only sets what this tab shows.
+  restoreTemporaryAnswers(keep ? null : parsed.choices, { keepStored: true });
   announce();
 }
 export function updateMember(schema: MemberSchema, change: (current: MemberState) => MemberState): MemberState {

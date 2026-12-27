@@ -19,7 +19,8 @@ vi.mock("react", async (original) => {
       if (!(i in hooks.slots)) hooks.slots[i] = typeof initial === "function" ? (initial as () => unknown)() : initial;
       return [hooks.slots[i], (next: unknown) => { hooks.slots[i] = typeof next === "function" ? (next as (s: unknown) => unknown)(hooks.slots[i]) : next; }];
     },
-    useEffect() { hooks.cursor++; },
+    // Runs once, after the slots are made, as mounting does. It records which kept answers the parent began from.
+    useEffect(effect: () => void) { const i = hooks.cursor++; if (!(i in hooks.slots)) { hooks.slots[i] = true; effect(); } },
   };
 });
 const push = vi.fn();
@@ -97,6 +98,6 @@ describe("Change my answers keeps the Keep choice (flow review, 23 Dec)", () => 
     await answerAgain({ ...(after as object), apps: [] });
     expect(browser.readAnswers()).toMatchObject({ ageBand: "13-14", apps: [] });
     expect(JSON.parse(data.get(STORAGE_KEY)!).choices).toEqual(before);
-    expect(browser.besideKept()).toBeNull();
+    expect(browser.besideKept()).toBe("elsewhere");
   });
 });

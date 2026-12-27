@@ -50214,7 +50214,7 @@
     },
     {
       "id": "CLM-400-068",
-      "wording": "The answers from your file are only in this tab. The answers saved on this device are the ones you kept before. To save these instead, untick the box, then tick it again.",
+      "wording": "These answers are only in this tab. The answers saved on this device are the ones kept before. To save these in their place, choose “Save these answers instead”.",
       "sources": ["app/plan/page.tsx"],
       "surfaces": ["/plan"],
       "kind": "privacy",
@@ -50381,6 +50381,32 @@
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",
       "withdrawWhen": "The browser stores saved work separately for each adult."
+    },
+    {
+      "id": "CLM-400-091",
+      "wording": "Keep a copy of each before clearing browser data.",
+      "lines": ["Open your first-phone plan to download or clear your four first-phone answers."],
+      "sources": ["app/account/page.tsx"],
+      "surfaces": ["/account"],
+      "kind": "privacy",
+      "evidence": "/plan's Download my answers holds the four first-phone answers. The household file (lib/member/state.ts) holds the plan and progress. Astra roll-6 J01-6 asked for both to be named.",
+      "scope": "Saved plans and progress on this browser. Renumber to the real pull request.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "What either download holds changes."
+    },
+    {
+      "id": "CLM-400-092",
+      "wording": "To keep your household plan and progress, download them from",
+      "lines": ["To keep your household plan and progress, download them from Household."],
+      "sources": ["app/account/page.tsx"],
+      "surfaces": ["/account"],
+      "kind": "privacy",
+      "evidence": "/plan's Download my answers holds the four first-phone answers. The household file (lib/member/state.ts) holds the plan and progress. Astra roll-6 J01-6 asked for both to be named.",
+      "scope": "Saved plans and progress on this browser. Renumber to the real pull request.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "What either download holds changes."
     },
     {
       "id": "CLM-415-002",
@@ -54129,7 +54155,7 @@
     {
       "id": "CLM-8738",
       "wording": "Answers you load from a file stay in this tab and do not replace the answers saved here.",
-      "lines": ["To save them instead, untick the box, then tick it again.", "To save them instead, untick “Keep my answers on this device”, then tick it again."],
+      "lines": ["To save them instead, choose “Save these answers instead” on your plan."],
       "sources": ["app/privacy/page.tsx", "app/terms/page.tsx"],
       "surfaces": ["/privacy", "/terms"],
       "kind": "privacy",

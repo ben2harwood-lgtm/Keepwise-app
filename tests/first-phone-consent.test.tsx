@@ -168,3 +168,10 @@ it("keeps only an explicit choice, forgets it on withdrawal, and resets for repl
   setAnswers(null);
   expect(readAnswers()).toBeNull();
 });
+
+it("offers to save this tab's answers in one step only beside the note that explains it", () => {
+  const view = (extra: object) => renderToStaticMarkup(<FirstPhonePlanView sales plan={assemblePlan(publicFacts, { ...choices, apps: [] })}
+    isMember={false} onKeep={vi.fn()} {...extra} />);
+  expect(view({ storedNote: <p>Only in this tab</p> })).toContain("Save these answers instead</button>");
+  expect(view({})).not.toContain("Save these answers instead");
+});
