@@ -120,7 +120,7 @@ function fixture(opts: { paidAt?: string; renewal?: boolean; otherAdult?: boolea
   });
   const binding = { provider_subscription: "sub_mine", plan: "family-year", checkout_plan: "family-year", access_starts: subRow.access_starts,
     contract_made: "2026-02-01T12:00:00Z", billing_intents: { price_id: "price_year" } };
-  const holds: { payment_id: string; closed_at: string | null }[] = []; // Failed refunds support must return by hand.
+  const holds: { payment_id: string; closed_at: string | null; amount_pence?: number }[] = []; // Failed refunds support must return by hand.
   const from = vi.fn((table: string) => ({ select: vi.fn(() => ({
     is: async () => ({ error: null, data: holds.filter((h) => !h.closed_at) }), eq: vi.fn((_k: string, v: string) => Object.assign(
     Promise.resolve({ error: null, data: table === "billing_subscriptions" ? [subRow] : [payRow, ...extraPay] }),
@@ -1067,16 +1067,22 @@ describe("scheduled cancellation recovery", () => {
     expect(posts).toEqual(["kws-gift-refund-pi_gift-1"]);
     shown = 3; await scheduled();
     expect(posts).toHaveLength(1);
-    expect(f.rpc).toHaveBeenCalledWith("kws_hold_refund", { payment: "pi_gift", refund: "re_1", gave_up: true });
+    expect(f.rpc).toHaveBeenCalledWith("kws_hold_refund", { payment: "pi_gift", refund: "re_1", amount: 9900, gave_up: true });
   });
   it("finishes a refund request support has returned another way, without asking Stripe again", async () => {
     const f = fixture({ paidAt: "2027-01-15T00:00:00Z" });
     vi.mocked(senderFromEnv).mockReturnValue({ name: "outbox", send: vi.fn().mockResolvedValue({ id: "alert" }) });
-    f.holds.push({ payment_id: "pi_first", closed_at: new Date(now).toISOString() });
+    f.holds.push({ payment_id: "pi_first", closed_at: new Date(now).toISOString(), amount_pence: 9900 });
     f.rpc.mockImplementation(async name => ({ data: name === "kwn_cancellation_work" ?
       [{ ...work, ack_state: "delivered" }] : ["kwn_due_acks", "kws_gift_refund_work"].includes(name) ? [] : true }));
     expect(await (await scheduled()).json()).toMatchObject({ recovered: 1, needsSupport: 0 });
     expect(f.calls.filter(c => c.path === "/v1/refunds")).toHaveLength(0);
+  });
+  it("still asks Stripe for the full refund when support closed only a small failed one", async () => {
+    const f = fixture();
+    f.holds.push({ payment_id: "pi_first", closed_at: new Date(now).toISOString(), amount_pence: 1000 });
+    await post("action=refund&invoice=in_first");
+    expect(f.calls.filter(c => c.path === "/v1/refunds" && c.method === "POST").map(c => c.body.get("amount"))).toEqual(["9900"]);
   });
   it("tracks a pending refund until the verified payment changes, without another POST after success", async () => {
     const f = fixture({ paidAt: "2027-01-15T00:00:00Z" });

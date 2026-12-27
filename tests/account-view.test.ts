@@ -1083,6 +1083,26 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     expect(await show({ data: null, error: { message: "offline" } })).toBe(false);
     if (result === "plus-refund") expect(await show({ data: done, error: null }, { invoice: "in_1" })).toBe(false);
   });
+  it("says an upgrade payment is being checked only while a recent request is on record, and shows no unapproved words", async () => {
+    const line = "We are checking your upgrade payment.";
+    const show = async (sub_: Partial<MemberSubscription>, requested_at: string | null, result = "upgrading") => {
+      const rows = { eq: () => rows, maybeSingle: async () => ({ data: requested_at && { requested_at }, error: null }) };
+      database.now = { from: () => ({ select: () => rows }), rpc: async () => ({ data: null, error: null }) };
+      vi.mocked(memberSubscription).mockResolvedValueOnce(sub(sub_));
+      return renderToStaticMarkup(await AccountPage({ searchParams: Promise.resolve({ result }) }));
+    };
+    expect(await show({ upgradeRequest: 7 }, "2027-06-01T11:50:00Z")).toContain(line);
+    for (const [request, at] of [[null, "2027-06-01T11:50:00Z"], [7, "2027-06-01T10:59:00Z"], [7, null]] as const) {
+      const html = await show({ upgradeRequest: request }, at);
+      expect(html).not.toContain(line); expect(html).toContain("data-unconfirmed");
+    }
+    const done = await show({ upgradeRequest: 7, upgradeInvoice: "in_up" }, "2027-06-01T11:50:00Z");
+    expect(done).not.toContain(line); expect(done).not.toContain("data-unconfirmed");
+    const held = await show({}, null, "pay-held");
+    expect(held.includes("We could not open the payment page.")).toBe(claimSignedOff("CLM-400-067"));
+    expect(held.includes("data-unconfirmed")).toBe(!claimSignedOff("CLM-400-067"));
+    expect(held.includes("Need help? Email <a")).toBe(!claimSignedOff("CLM-400-067") && !claimSignedOff("CLM-400-014"));
+  });
   it("does not confirm an end just because the URL says so", async () => {
     vi.mocked(memberSubscription).mockResolvedValueOnce(sub());
     const html = renderToStaticMarkup(await AccountPage({ searchParams: Promise.resolve({ result: "ended" }) }));

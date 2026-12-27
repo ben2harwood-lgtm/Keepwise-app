@@ -275,6 +275,8 @@ declare claimed uuid; tries integer; basis timestamptz;
   -- the try that actually goes, never an earlier one that may not have.
   fresh boolean := what in ('purchase_confirmation', 'cooling_off');
 begin
+  -- The adult first, as every deletion does, so the two can't deadlock.
+  perform 1 from users u where u.id = adult for key share;
   -- Someone may have unsubscribed, or their membership ended, since the list was read. The lock makes an unsubscribe
   -- under way finish first. Required notices never depend on a choice.
   if not statutory then

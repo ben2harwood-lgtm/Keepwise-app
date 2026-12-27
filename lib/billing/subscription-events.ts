@@ -500,10 +500,10 @@ export async function unrefundedSince(subscription: string, since: Date, config:
   return (await stillOwed(charges, since.toISOString(), db)).length > 0;
 }
 
-/** Payments since the cutoff, without any that support has closed as returned another way. */
+/** Payments since the cutoff, without any that support has closed as returned in full another way. */
 async function stillOwed(charges: SubscriptionCharge[], since: string, db: SupabaseClient): Promise<SubscriptionCharge[]> {
   const owed: SubscriptionCharge[] = [];
-  for (const charge of charges) if (charge.created >= since && !await returnedAnotherWay(db, charge.paymentId)) owed.push(charge);
+  for (const charge of charges) if (charge.created >= since && !await returnedAnotherWay(db, charge.paymentId, charge.amount)) owed.push(charge);
   return owed;
 }
 
@@ -525,16 +525,19 @@ async function returnChargesSince(charges: SubscriptionCharge[], since: string, 
 /** After this many failures the card can't take the money back, so a person has to return it another way. */
 const REFUND_TRIES = 3;
 
-/** True once support has closed this payment's refund with kws_close_refund. It is then never asked for again. */
-async function returnedAnotherWay(db: SupabaseClient, paymentId: string): Promise<boolean> {
-  const { data, error } = await db.from("kws_refund_holds").select("closed_at").eq("payment_id", paymentId).maybeSingle();
+/**
+ * True once support has closed a refund of this whole payment with kws_close_refund. It is then never asked for again.
+ * Closing a smaller one settles only that one, named by `refund`: the rest of the payment may still be owed.
+ */
+async function returnedAnotherWay(db: SupabaseClient, paymentId: string, amount: unknown, refund?: string): Promise<boolean> {
+  const { data, error } = await db.from("kws_refund_holds").select("closed_at,amount_pence,refund_id").eq("payment_id", paymentId).maybeSingle();
   if (error) throw new Error("billing_unavailable");
-  return !!data?.closed_at;
+  return !!data?.closed_at && ((typeof amount === "number" && data.amount_pence >= amount) || (!!refund && data.refund_id === refund));
 }
 
 /** Keeps a failed refund on the support alert until someone closes it. A gift refund the job still retries is left to the job. */
-async function holdRefund(db: SupabaseClient, payment: string, refund: string | null, gave_up: boolean): Promise<void> {
-  if ((await db.rpc("kws_hold_refund", { payment, refund, gave_up })).error) throw new Error("billing_unavailable");
+async function holdRefund(db: SupabaseClient, payment: string, refund: string | null, amount: unknown, gave_up: boolean): Promise<void> {
+  if ((await db.rpc("kws_hold_refund", { payment, refund, amount, gave_up })).error) throw new Error("billing_unavailable");
 }
 
 /**
@@ -543,12 +546,12 @@ async function holdRefund(db: SupabaseClient, payment: string, refund: string | 
  */
 export async function refundPayment(paymentId: string, amount: number, config: StripeConfig, db: SupabaseClient, fetcher: typeof fetch,
   key = `kws-refund-${paymentId}`): Promise<boolean> {
-  if (await returnedAnotherWay(db, paymentId)) return true;
+  if (await returnedAnotherWay(db, paymentId, amount)) return true;
   const { failed, waiting, returned } = await refundsFor("payment_intent", paymentId, config, fetcher);
   if (waiting) return false;
   if (returned === amount) return true;
   if (failed.length && (returned || failed.length >= REFUND_TRIES)) {
-    await holdRefund(db, paymentId, failed[0], true);
+    await holdRefund(db, paymentId, failed[0], amount, true);
     throw new Error("stripe_refund_failed");
   }
   if (returned) throw new Error("stripe_partial_refund_held");
@@ -556,7 +559,7 @@ export async function refundPayment(paymentId: string, amount: number, config: S
     payment_intent: paymentId, amount: String(amount), reason: "requested_by_customer",
   }), `${key}${failed.length ? `-${failed.length}` : ""}`, fetcher).catch(async (error: Error) => {
     // Refused outright, so there may be no refund at Stripe to point to.
-    if (error.message === "stripe_refused") await holdRefund(db, paymentId, failed[0] ?? null, true);
+    if (error.message === "stripe_refused") await holdRefund(db, paymentId, failed[0] ?? null, amount, true);
     throw error;
   });
   if (refund.object !== "refund" || !refundModeMatches(refund, config) || refund.payment_intent !== paymentId || refund.amount !== amount ||
@@ -574,9 +577,9 @@ export async function retryFailedRefund(event: Record<string, unknown>, config: 
   const refund = await fetchRefund(object(object(event.data).object), config, fetcher);
   if (refund.status !== "failed" && refund.status !== "canceled") return false;
   const { charge, paymentId, invoiceId } = await chargeInvoice(providerId(refund.charge, "ch"), config, fetcher);
-  if (await returnedAnotherWay(db, paymentId)) return true;
+  if (await returnedAnotherWay(db, paymentId, charge.amount, String(refund.id))) return true;
   // Before anything that can fail, so it is never lost if Stripe stops sending this message.
-  await holdRefund(db, paymentId, String(refund.id), false);
+  await holdRefund(db, paymentId, String(refund.id), refund.amount, false);
   if (!invoiceId) return false;
   const release = async () => {
     if ((await db.rpc("kws_release_refund", { payment: paymentId })).error) throw new Error("billing_unavailable");

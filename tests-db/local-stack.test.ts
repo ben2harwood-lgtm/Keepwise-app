@@ -1523,7 +1523,13 @@ describe("prepaid gift memberships", () => {
     const work = async () => (await db.rpc("kws_gift_refund_work", { at: new Date().toISOString() })).data.filter((row: { intent: string }) => row.intent === details.intent);
     expect(await close("case-1")).toMatch(/refund_not_open/); // Nobody has asked for this one.
     expect((await db.rpc("kws_refund_gift", details)).error).toBeNull();
-    const hold = (gave_up: boolean) => db.rpc("kws_hold_refund", { payment, refund: "re_gift", gave_up });
+    const hold = (gave_up: boolean) => db.rpc("kws_hold_refund", { payment, refund: "re_gift", amount: 9900, gave_up });
+    // A small goodwill refund that failed and was closed earlier leaves the gift's own refund owed.
+    await stack.sql("insert into kws_refund_holds(payment_id, refund_id, amount_pence, closed_at, case_ref) values ($1,'re_small',1000,now(),'case-0')", [payment]);
+    expect(await work()).toEqual([expect.objectContaining({ refund_due: true })]);
+    await expect(erase()).rejects.toThrow(/cancellation_pending/);
+    expect((await db.rpc("kws_refund_gift", details)).error).toBeNull();
+    await stack.sql("delete from kws_refund_holds where payment_id=$1", [payment]);
     await hold(false); // The job is still trying.
     expect(await holds()).toEqual([]);
     await hold(true); await hold(true);

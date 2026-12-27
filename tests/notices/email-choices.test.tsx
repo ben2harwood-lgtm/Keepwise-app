@@ -6,10 +6,11 @@ import { readUnsubscribe } from "../../lib/notices/tokens";
 
 const adult = "0b7e3c1a-9a4f-4c4e-8f6a-2d3e4f5a6b7c";
 const origin = "https://keepwise.example";
+const member = { open: true as boolean | null };
 const db = {
   from: vi.fn().mockReturnThis(), select: vi.fn().mockReturnThis(), eq: vi.fn().mockReturnThis(),
   maybeSingle: vi.fn(), update: vi.fn().mockReturnThis(), is: vi.fn().mockReturnThis(),
-  rpc: vi.fn().mockResolvedValue({ error: null }),
+  rpc: vi.fn(async (name: string): Promise<{ data?: unknown; error: unknown }> => name === "kwn_member_open" ? { data: member.open, error: null } : { error: null }),
 };
 vi.mock("../../lib/auth/session", () => ({ getAdultSession: async () =>
   ({ status: "authenticated", user: { id: adult, email: "adult@example.test" } }) }));
@@ -36,6 +37,18 @@ describe("weekly radar sign-up hold", () => {
     const html = renderToStaticMarkup(await EmailsPage({}));
     expect(html).toContain('name="checkin"');
     expect(html).not.toMatch(/radar|week/i);
+  });
+
+  it("offers no reminders to anyone the sender would not send to", async () => {
+    try {
+      member.open = false; // No purchase, a free Founding year, or cover from someone else's membership.
+      const html = renderToStaticMarkup(await EmailsPage({}));
+      expect(db.rpc).toHaveBeenCalledWith("kwn_member_open", { adult, at: expect.any(String) });
+      expect(html).toContain("Quarterly check-in reminders are unavailable just now.");
+      expect(html).not.toMatch(/first reminder|type="checkbox"/);
+      member.open = null; // Not a yes or a no.
+      expect(renderToStaticMarkup(await EmailsPage({}))).toContain("We couldn’t load your choices just now.");
+    } finally { member.open = true; }
   });
 
   it("does not promise radar when the sender is off", async () => {

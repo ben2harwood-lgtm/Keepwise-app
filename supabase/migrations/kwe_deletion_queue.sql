@@ -15,6 +15,8 @@ grant select, delete on kwe_deletion_queue to service_role;
 create table kws_refund_holds (
   payment_id text primary key check (payment_id ~ '^pi_[A-Za-z0-9_]{1,120}$'),
   refund_id text check (refund_id ~ '^re_[A-Za-z0-9_]{1,120}$'),
+  -- The refund that failed, so closing a small one never settles the whole payment.
+  amount_pence integer not null check (amount_pence > 0),
   held_at timestamptz not null default now(),
   closed_at timestamptz,
   case_ref text check (case_ref ~ '^[A-Za-z0-9_-]{1,64}$'),
@@ -31,11 +33,16 @@ language sql stable set search_path = public, pg_temp as $$
 $$;
 
 -- The notices job retries an unfinished gift refund by itself, so that is only held once it has given up.
-create function kws_hold_refund(payment text, refund text, gave_up boolean) returns void
+-- A larger refund, or another one after the first was closed, is held afresh.
+create function kws_hold_refund(payment text, refund text, amount integer, gave_up boolean) returns void
 language plpgsql security definer set search_path = public, pg_temp as $$
 begin
   if gave_up is not true and kws_gift_refund_open(payment) then return; end if;
-  insert into kws_refund_holds(payment_id, refund_id) values (payment, refund) on conflict (payment_id) do nothing;
+  insert into kws_refund_holds as h (payment_id, refund_id, amount_pence) values (payment, refund, amount)
+    on conflict (payment_id) do update set refund_id = excluded.refund_id, amount_pence = excluded.amount_pence,
+      held_at = now(), closed_at = null, case_ref = null
+      where excluded.amount_pence > h.amount_pence
+        or (h.closed_at is not null and excluded.refund_id is distinct from h.refund_id);
 end $$;
 
 create function kws_release_refund(payment text) returns void
@@ -55,13 +62,17 @@ begin
         and (a.action = 'end-now' or a.invoice_id = p.invoice_id))) then
     raise exception 'refund_not_open';
   end if;
-  insert into kws_refund_holds as h (payment_id, closed_at, case_ref) values (payment, now(), kws_close_refund.case_ref)
+  -- With nothing held yet, the whole payment is what was asked for.
+  insert into kws_refund_holds as h (payment_id, amount_pence, closed_at, case_ref) values (payment,
+      coalesce((select amount_pence from kws_refund_holds o where o.payment_id = payment),
+        (select amount_pence from billing_payments p where p.payment_id = payment),
+        (select amount_pence from billing_intents i where i.payment_id = payment)), now(), kws_close_refund.case_ref)
     on conflict (payment_id) do update set closed_at = excluded.closed_at, case_ref = excluded.case_ref where h.closed_at is null;
   if not found then raise exception 'refund_not_open'; end if;
 end $$;
-revoke all on function kws_gift_refund_open(text), kws_hold_refund(text,text,boolean), kws_release_refund(text),
+revoke all on function kws_gift_refund_open(text), kws_hold_refund(text,text,integer,boolean), kws_release_refund(text),
   kws_close_refund(text,text) from public, anon, authenticated;
-grant execute on function kws_hold_refund(text,text,boolean), kws_release_refund(text),
+grant execute on function kws_hold_refund(text,text,integer,boolean), kws_release_refund(text),
   kws_close_refund(text,text) to service_role;
 
 -- Only durable billing work, not historical notices or mail delivery alone. A gift refund asked for and not yet confirmed
@@ -75,7 +86,8 @@ language sql stable set search_path = public, pg_temp as $$
       and a.subscription_id is not null and a.completed_at is null and a.resumed_at is null) as membership,
     exists(select from billing_intents i join kws_gifts g on g.intent_id = i.id where i.user_id = adult
       and g.refund_requested_at is not null and not i.refunded
-      and not exists(select from kws_refund_holds h where h.payment_id = i.payment_id and h.closed_at is not null)) as gift) w;
+      and not exists(select from kws_refund_holds h where h.payment_id = i.payment_id and h.closed_at is not null
+        and h.amount_pence >= i.amount_pence)) as gift) w;
 $$;
 
 -- Always record the stop with the deletion: cancel_at_period_end can lag a resume.

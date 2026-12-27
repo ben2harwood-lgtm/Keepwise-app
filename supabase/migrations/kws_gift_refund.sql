@@ -15,7 +15,8 @@ begin
   select * into strict i from billing_intents where id = intent and tier = 'gift' and user_id = buyer
     and starts_with(session_id, 'cs_' || mode || '_') and not refunded and payment_id is not null for update;
   -- Support is returning this one, or has (kwe_deletion_queue.sql).
-  if exists(select from kws_refund_holds h where h.payment_id = i.payment_id) then raise exception 'gift_unavailable'; end if;
+  if exists(select from kws_refund_holds h where h.payment_id = i.payment_id
+      and (h.closed_at is null or h.amount_pence >= i.amount_pence)) then raise exception 'gift_unavailable'; end if;
   t := clock_timestamp();
   update kws_gifts set code_hash = null, refund_requested_at = coalesce(refund_requested_at, t)
     where intent_id = intent and redeemed_at is null and i.paid_at <= t
@@ -38,7 +39,7 @@ language sql stable set search_path = public, pg_temp as $$
       else coalesce(n.state, 'queued') end,
     coalesce(n.ambiguous or n.attempts > 1, false)
   from kws_gifts g join billing_intents i on i.id = g.intent_id
-  left join kws_refund_holds h on h.payment_id = i.payment_id
+  left join kws_refund_holds h on h.payment_id = i.payment_id and h.amount_pence >= i.amount_pence
   left join notice_acknowledgements a on a.key = 'gift:' || i.id::text
   left join notice_sends n on n.kind = 'acknowledgement' and n.key = a.key
   where g.refund_requested_at is not null and i.payment_id is not null

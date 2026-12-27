@@ -4,7 +4,7 @@ import { getAdultSession } from "../../../lib/auth/session";
 import { getDb } from "../../../lib/db";
 import { MemberFrame } from "../../../lib/member/ui";
 import { MONTHLY_REMINDERS, YEARLY_REMINDERS } from "../../../lib/notices/schedule";
-import { readChoices, type NoticeChoices } from "../../../lib/notices/choices";
+import { optInOpen, readChoices, type NoticeChoices } from "../../../lib/notices/choices";
 import { optInEmailsReady } from "../../../lib/notices/provider";
 import { unsubscribeQuery } from "../../../lib/notices/tokens";
 import { latestPurchaseCopyFor } from "../../../lib/notices/waiting";
@@ -25,7 +25,12 @@ export default async function EmailsPage(props: { searchParams?: Promise<{ resul
   if (session.status !== "authenticated") redirect("/sign-in?next=%2Flibrary%2Femails");
   const params = (await props.searchParams) ?? {};
   let choices: NoticeChoices | null = null;
-  try { const db = getDb(); if (db) choices = await readChoices(db, session.user.id); } catch { choices = null; }
+  // Nobody is offered reminders the sender would not send them.
+  let sends = true;
+  try {
+    const db = getDb();
+    if (db) [choices, sends] = await Promise.all([readChoices(db, session.user.id), optInOpen(db, session.user.id)]);
+  } catch { choices = null; }
   const purchase = await latestPurchaseCopyFor(session.user.id);
   const stopRadar = choices?.radar && unsubscribeQuery(session.user.id, "radar");
   // Someone who has bought still gets these emails while buying is closed.
@@ -33,7 +38,7 @@ export default async function EmailsPage(props: { searchParams?: Promise<{ resul
   return <MemberFrame title="Your emails">
     {params.result && RESULTS[params.result] && <p role="status">{RESULTS[params.result]}</p>}
     <p>We email {session.user.email}. We never send marketing, and no email says anything about what’s in your household plan.</p>
-    {!optInEmailsReady() ? <article className="card"><h2>Emails you can choose</h2>
+    {!optInEmailsReady() || !sends ? <article className="card"><h2>Emails you can choose</h2>
       <p>Quarterly check-in reminders are unavailable just now.</p></article>
     : choices ? <form action="/api/notices/choices" method="post" className="card">
       <input type="hidden" name="form" value="emails" />
