@@ -48,7 +48,7 @@ async function membershipOptions(session: Awaited<ReturnType<typeof getAdultSess
     {immediate ? <p>{sub.status === "past_due" ? "Your renewal payment failed (past due)." : `Your membership is ${sub.status}.`}</p>
       : running ? <p>{sub.cancelAtPeriodEnd ? "Your membership will not renew." : queue.due ? "We are checking that renewal has stopped." : "Your membership is set to renew."} Your current period ends on {ukDay(sub.currentPeriodEnd)}.</p>
       : <p>{membership.message || "You have no membership of your own."}</p>}
-    {eligible && <p>For a faster option, <Link prefetch={false} href="/account">ask for a refund</Link> now. You have a payment within the 14-day refund window or an extension. Check how a refund affects your access before confirming.</p>}
+    {eligible && <p>You have a payment within the 14-day refund window or an extension. You can <Link prefetch={false} href="/account">ask for a refund</Link> now. A refund can end your membership straight away. It does not delete your account: that is a separate step.</p>}
     {state === "cancelled" && !queue.due && <p role="status">There is no scheduled deletion for your account.</p>}
     {queue.due && <ScheduledDeletion due={queue.due} />}
     {queue.pending || (immediate && state === "ending") ? finishing

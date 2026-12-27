@@ -109,4 +109,28 @@ describe("weekly radar sign-up hold", () => {
     expect(db.rpc).not.toHaveBeenCalled();
     expect(db.update).not.toHaveBeenCalled();
   });
+  it("still lets someone stop reminders while the sender is off", async () => {
+    vi.stubEnv("NOTICES_SENDER", "");
+    db.maybeSingle.mockResolvedValue({ data: { checkin_since: "2026-12-01" }, error: null });
+    const html = renderToStaticMarkup(await EmailsPage({}));
+    expect(html).toContain("Stop quarterly reminders");
+    expect(html).not.toContain('type="checkbox"');
+  });
+
+  it("says saved only with the stored choice, and never that nothing changed", async () => {
+    const page = async (result: string) => renderToStaticMarkup(await EmailsPage({ searchParams: Promise.resolve({ result }) }));
+    expect(await page("saved")).toContain("Saved. Quarterly reminders are off.");
+    expect(await page("held")).toContain("We couldn’t confirm whether your change was saved.");
+    db.maybeSingle.mockResolvedValue({ error: { message: "unavailable" } });
+    const unread = await page("saved");
+    expect(unread).not.toContain("Saved.");
+    expect(unread).toContain("To stop an optional email, use its unsubscribe link or email hello@keepwise.uk.");
+  });
+
+  it("names a way to stop radar when no signed link can be made", async () => {
+    vi.stubEnv("NOTICES_TOKEN_SECRET", "");
+    db.maybeSingle.mockResolvedValue({ data: { radar_since: "2026-12-01" }, error: null });
+    expect(renderToStaticMarkup(await EmailsPage({}))).toContain("To stop your weekly scam radar emails, email hello@keepwise.uk.");
+  });
+
 });

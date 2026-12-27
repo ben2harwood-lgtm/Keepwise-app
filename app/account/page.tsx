@@ -82,7 +82,7 @@ function Membership({ sub, state, progress, canUpgrade, queued, storeApp, sales 
       <input type="hidden" name="action" value={state.control.value} />
       <button className="button button-secondary" type="submit">{state.control.label}</button>
     </form>}
-    {renews && <p>Cancelling takes one step. Your membership stays open until {ukDay(state.date)} and then stops. Nothing more is charged.</p>}
+    {renews && <p>Cancelling renewal takes one step. Your membership stays open until {ukDay(state.date)}, with no further renewal charge.{sub.payments.some(payment => !payment.refunded && paymentRefund(payment, now).right) && " To cancel your purchase and get money back, use “Refund this payment” below."}</p>}
     {progress === "complete" && <p role="status">Nothing more will be taken for this membership.</p>}
     {progress === "pending" && <form action="/api/account/membership" method="post">
       <p role="alert">Your renewal payment is still due. Finish cancelling it now.</p>
@@ -102,7 +102,9 @@ function Membership({ sub, state, progress, canUpgrade, queued, storeApp, sales 
         ended >= Date.parse(payment.paidAt) && paymentRefund(payment, new Date(ended)).right !== null;
       return <li key={payment.invoice}>
         <p>{storeApp ? "Paid" : gbpPence(payment.amountPence)} on {ukDay(payment.paidAt)}{payment.invoice === sub.upgradeInvoice ? ", Family Plus upgrade" : payment.renewal ? ", renewal" : `, first ${plans[sub.checkoutPlan ?? sub.plan].interval}`}. {payment.refunded ? "Refunded." : ""}</p>
-        {!payment.refunded && refund.statutory && <p>Legal cancellation deadline – {refundDeadline(refund.statutory)}.</p>}
+        {/* With no record that the cancellation details arrived, the legal date is only the longest it could be: say less.
+            The refund deadline below is never earlier. */}
+        {!payment.refunded && refund.statutory && payment.cancelInfoAt && <p>Legal cancellation deadline – {refundDeadline(refund.statutory)}.</p>}
         {!payment.refunded && (!refund.right || !payment.cancelInfoAt) && <p>{refundMessage(payment)}</p>}
         {refund.right && refund.until && <form action="/api/account/membership" method="post">
           <input type="hidden" name="action" value="refund" /><input type="hidden" name="invoice" value={payment.invoice} />
@@ -269,7 +271,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
       <h3>Saved plans and progress on this browser</h3>
       {/* Once the fuller words beside the buttons are signed off, this shorter promise goes (outside check A16, J01-17). */}
       {clearsHere ? <p>While you’re signed in, anyone using this browser can see your saved plans and progress. Remove downloaded copies separately.</p>
-        : <p>While you’re signed in, anyone using this browser can see your saved plans and progress. Signing out clears them from this browser, so download a copy first if you want to keep them. Remove downloaded copies separately.</p>}
+        : <p>While you’re signed in, anyone using this browser can see your saved plans and progress. Signing out normally clears them from this browser, but it can fail. Download a copy first if you want to keep them. On a shared device, also clear this site’s data in the browser settings. Remove downloaded copies separately.</p>}
       <p>Your household answers and plan stay in your browser. <Link prefetch={false} href="/plan">Open your plan</Link> to download or clear your answers.{session.user.isCurrent && <> Download your household map from <Link prefetch={false} href="/library/household">Household</Link>.</>} Keep a copy before clearing browser data. On a shared browser, check whose answers are saved before downloading or clearing them.</p>
       <BrowserPrivacy />
       <h3>Account correction or deletion</h3>
