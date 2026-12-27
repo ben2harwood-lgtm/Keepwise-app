@@ -44,7 +44,10 @@ export function retrieve(question: string, idx: Index = libraryIndex()): { passa
   const needed = Math.ceil(wanted.length * MIN_COVERAGE);
   const usable = hits.filter(h => h.matched.length >= needed && h.score >= top.score * 0.6);
   if (usable[0] !== top) return { reason: "unsure" };
-  return { passages: usable.slice(0, MAX_PASSAGES).map(h => h.passage) };
+  // A passage that matched only on its page title or heading has no sentence to quote. Short ones like that can
+  // outrank the passages that answer, so pass on those that hold a question word in their own text first.
+  const quotable = [...usable.filter(h => h.quotable), ...usable.filter(h => !h.quotable)];
+  return { passages: quotable.slice(0, MAX_PASSAGES).map(h => h.passage) };
 }
 
 /**

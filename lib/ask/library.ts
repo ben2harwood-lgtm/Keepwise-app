@@ -25,7 +25,20 @@ export interface AskPassage {
   /** The library's own "last checked" date for that page (YYYY-MM-DD) or "" when none is recorded. */
   checkedOn: string;
   official: AskSource[];
+  /** Extra search words, never quoted or shown (ASK_KEYWORDS). */
+  keywords?: string[];
 }
+
+/**
+ * Search words for guides whose address, tab title and meta description are kept neutral so they can't give away a
+ * watched child (Astra roll-11 Q04 J01-1). They help a question that names the subject find the guide. They live
+ * only here, on the server, inside the Ask answer route: no page, head tag, link preview or browser file holds them,
+ * and citations (citedSources) never include them.
+ */
+export const ASK_KEYWORDS: Readonly<Record<string, readonly string[]>> = {
+  "ai-photo-apps": ["nudify apps", "undress apps"],
+  "picture-help": ["deepfake"],
+};
 
 /** Sentences that read like instructions to an assistant are never quoted, whatever page they appear on. */
 export const INSTRUCTION_LIKE =
@@ -100,6 +113,7 @@ export function buildLibrary(): AskPassage[] {
     sections(guide.body).forEach((s, i) => passages.push({
       id: `guide:${guide.slug}#${i + 1}`, kind: "guide", slug: guide.slug, title: guide.title, heading: s.heading,
       text: s.text, url: `/guides/${guide.slug}`, checkedOn: guide.updatedAt, official,
+      ...(ASK_KEYWORDS[guide.slug] && { keywords: [...ASK_KEYWORDS[guide.slug]] }),
     }));
   }
   for (const platform of byType("platform")) {
