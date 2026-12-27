@@ -46,6 +46,7 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 /** The destinations and authentication decisions stay native. No URL argument from JS. */
 @CapacitorPlugin(name = "StoreRules")
@@ -70,7 +71,10 @@ public class StoreRulesPlugin extends Plugin {
     private PluginCall printing;
     private PrintJob printJob;
     private ActivityResultLauncher<Intent> savePicker;
-    private final ExecutorService fileWriter = Executors.newSingleThreadExecutor();
+    // J08-9: an accepted write belongs to the process, not to this activity. It runs to the end on one shared
+    // worker even if the activity is rebuilt, and until it ends no save or print can start, in any activity.
+    private static final ExecutorService FILE_WRITER = Executors.newSingleThreadExecutor();
+    private static final AtomicBoolean WRITING = new AtomicBoolean();
 
     @Override public void load() {
         ((MainActivity) getActivity()).rules = this;
@@ -398,7 +402,7 @@ public class StoreRulesPlugin extends Plugin {
         return page != null && page.startsWith(getContext().getString(R.string.keepwise_site) + "/");
     }
 
-    private boolean sheetOpen() { return saving != null || printing != null; }
+    private boolean sheetOpen() { return saving != null || printing != null || WRITING.get(); }
 
     /**
      * J08-3: plugin calls can only have come from the main frame of an allowed origin. Capacitor delivers them that
@@ -471,16 +475,27 @@ public class StoreRulesPlugin extends Plugin {
         }
         Intent data = result.getData();
         Uri target = data == null ? null : data.getData();
-        if (result.getResultCode() != Activity.RESULT_OK || target == null) { call.reject("Save failed"); return; }
+        if (result.getResultCode() != Activity.RESULT_OK || target == null) { call.reject("failed"); return; }
+        // A write left running by an earlier, rebuilt activity: never two at once.
+        if (!WRITING.compareAndSet(false, true)) { call.reject("busy"); return; }
         // The next save waits until this write has finished.
         saving = call;
         Context context = getContext().getApplicationContext();
-        fileWriter.execute(() -> {
-            String base64 = call.getString("base64");
-            call.getData().remove("base64");
-            boolean done = writeNewDocument(context, target, base64);
-            getActivity().runOnUiThread(() -> {
-                if (saving == call) saving = null;
+        Activity activity = getActivity();
+        String base64 = call.getString("base64");
+        call.getData().remove("base64");
+        FILE_WRITER.execute(() -> {
+            boolean done;
+            try {
+                done = writeNewDocument(context, target, base64);
+            } finally {
+                WRITING.set(false);
+            }
+            // The activity that asked has gone: the write still finished, but nobody is told.
+            if (activity.isFinishing() || activity.isDestroyed()) return;
+            activity.runOnUiThread(() -> {
+                if (saving != call) return;
+                saving = null;
                 if (done) {
                     JSObject response = new JSObject();
                     response.put("outcome", "shared");
@@ -639,11 +654,11 @@ public class StoreRulesPlugin extends Plugin {
     }
 
     @Override protected void handleOnDestroy() {
-        // A pending save dies with the activity: nothing is written later.
+        // A save whose picker is still open dies with the activity: nothing is written later. A write already
+        // accepted finishes on the shared worker and keeps every new save and print waiting until it has (J08-9).
         saving = null;
         printing = null;
         printJob = null;
-        fileWriter.shutdown();
         super.handleOnDestroy();
     }
 
