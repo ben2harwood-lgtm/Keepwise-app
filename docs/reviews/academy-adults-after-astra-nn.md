@@ -16,6 +16,7 @@ Date: 2026-12-27
 - CLM-9237 approved for Academy adults: Say it as an if-then: “If a child is in danger now, then I call 999. If I suspect abuse, I call the police on 101 or children’s services. If something else worries me, I tell their parents that day. If the worry is about a parent or someone at home, or telling them could put the child at risk, I don’t tell them. I ask children’s services what to do.”
 - CLM-9239 approved for Academy adults: The parents set the everyday rules, and you carry them on. Homes can have different rules, and the child doesn’t have to explain them or pass on messages. If a child is worried or needs help, no phone rule stands in the way. If they need the phone for their health, to communicate or because of a disability, it stays with them, day and night.
 - CLM-9240 approved for Academy adults: Facilitator: if someone has given card details to a page they don’t trust, or sees a payment they didn’t agree to, stop the practice. If they’re afraid of someone who may be watching their accounts or phone, they should get domestic abuse advice first, from a device that person can’t check. Otherwise, they should contact their bank now, on the number on their card. In the practice, if someone would have paid, say “you’d love to say yes, who could you ask first?” Keep it off how much anyone has spent. Stop if money is a sore subject today.
+- CLM-9145 approved for Academy adults: Has this really happened? If you’re in danger, or afraid of someone who may be watching your accounts, start with “Need help now?” on this page. Otherwise, if your bank doesn’t know yet, call it now. The practice can wait. For practice, choose a time this week and open the first-hour guide.
 - CLM-398-019 approved for Academy adults: England, for women: 0808 2000 247
 - CLM-398-019 approved for Academy adults: England, for anyone, including men: Victim Support, 0808 168 9111
 - CLM-398-019 approved for Academy adults: Scotland, for anyone: 0800 027 1234
@@ -23,12 +24,14 @@ Date: 2026-12-27
 - CLM-398-019 approved for Academy adults: Northern Ireland, for anyone aged 18 or over: 0808 802 1414
 - CLM-398-019 approved for Academy adults: Need help now?
 - CLM-398-019 approved for Academy adults: If anyone is in immediate danger or someone is threatening violence, call 999 now.
+- CLM-398-019 approved for Academy adults: If you’re afraid of someone who may be watching your accounts or phone, open the first question below before you call your bank or change a password.
 - CLM-398-019 approved for Academy adults: Afraid of someone close to you?
 - CLM-398-019 approved for Academy adults: Could a partner, an ex or someone close to you be watching your accounts or your phone? Changing a password, signing out a device or calling the bank could show them that you know. If you’re afraid of them, get domestic abuse advice first, from a device they can’t check.
 - CLM-398-019 approved for Academy adults: Domestic abuse advice, free, any time
 - CLM-398-019 approved for Academy adults: Is a scam still happening?
 - CLM-398-019 approved for Academy adults: Call 999 if someone is coming to collect cash or a card, and don’t hand anything over. If it’s still happening but nobody is coming, call the police on 101.
 - CLM-398-019 approved for Academy adults: Already paid, or shared bank details or a code?
+- CLM-398-019 approved for Academy adults: If you’re afraid of someone who may be watching your accounts, open the first question above before you call.
 - CLM-398-019 approved for Academy adults: If money or bank details may be at risk, call your bank now. Did a scammer ring you? Hang up. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Then use the number on your card.
 - CLM-398-019 approved for Academy adults: See the first steps after a scam
 - CLM-398-019 approved for Academy adults: Lost your phone, or locked out?
@@ -36,4 +39,3 @@ Date: 2026-12-27
 - CLM-398-019 approved for Academy adults: Worried about a child?
 - CLM-398-019 approved for Academy adults: See what to say and who to call
 - CLM-398-019 approved for Academy adults: You can finish without marking this done. Marking it done saves the activity and the date in this browser, where anyone else using it may see them.
-- CLM-9145 approved for Academy adults: Has this really happened? If you’re in danger, or afraid of someone who may be watching your accounts, start with “Need help now?” on this page. Otherwise, if your bank doesn’t know yet, call it now. The practice can wait. For practice, choose a time this week and open the first-hour guide.

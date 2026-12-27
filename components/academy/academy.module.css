@@ -55,3 +55,9 @@
 .instruction { margin: 0; white-space: pre-line; }
 @media (prefers-reduced-motion: reduce) { .button { transition: none; } }
 @media print { .noPrint { display: none; } }
+
+/* The adults' help box: each question is a full-width tap target. */
+.help { border-top: 1px solid var(--kw-glass-border); }
+.help:first-of-type { margin-top: var(--kw-space-3); }
+.help summary { min-height: 44px; padding: var(--kw-space-3) 0; cursor: pointer; font-weight: 600; }
+.help p, .help ul { margin: 0 0 var(--kw-space-3); }
