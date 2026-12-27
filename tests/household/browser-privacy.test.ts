@@ -1,7 +1,7 @@
 import { createRequire } from "node:module";
 import { IDBFactory } from "fake-indexeddb";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { beginLeaving, beginSignOut, beginSignOutEverywhere, CHECK_MS, inTime, LEAVING_KEY, openBrowser, OWNER_KEY, PENDING_KEY, PENDING_MS, signOutFailed } from "../../lib/household/browser-privacy";
+import { answersPress, beginLeaving, beginSignOut, beginSignOutEverywhere, CHECK_MS, inTime, LEAVING_KEY, openBrowser, OWNER_KEY, PENDING_KEY, PENDING_MS, signOutFailed } from "../../lib/household/browser-privacy";
 import { openBackup, sealBackup } from "../../lib/household/backup";
 import { downloadBackup, readBackup, restoreBackup, updateMember } from "../../lib/member/browser";
 import { emptyBackup, MEMBER_KEY, MEMBER_SLICES_KEY } from "../../lib/member/state";
@@ -254,11 +254,24 @@ it("excludes legacy helper lists and personal routines from both backup formats 
 describe("sign out everywhere", () => {
   const visit = (id: string | null) => openBrowser(async () => id ? adult(id) : null, choose);
   const press = async () => { await signIn("a"); saveLesson(); beginSignOutEverywhere(); };
-  it("locks the page at once and clears this browser even if the answer never arrived", async () => {
+  it("locks the page at once, and clears this browser only once the server has confirmed this press (A06 J01-4)", async () => {
     await press();
     expect(saveLesson).toThrow();
-    expect(await visit(null)).toBeNull();
+    // The answer never arrived: hidden, but kept.
+    expect(await visit(null)).toBe("expired");
+    expect(window.localStorage.getItem(MEMBER_KEY)).not.toBeNull();
+    const mine = window.sessionStorage.getItem(LEAVING_KEY)!.split(" ")[0];
+    expect([null, "", "f".repeat(32), mine].map(answersPress)).toEqual([false, false, false, true]);
+    expect(await openBrowser(async () => null, choose, true)).toBeNull();
     for (const key of [MEMBER_KEY, OWNER_KEY, PENDING_KEY]) expect(window.localStorage.getItem(key)).toBeNull();
+    expect(answersPress(mine)).toBe(false);
+  });
+  it("forgets the press when the server says it failed, so an old address can't clear anything (A05 J03-6)", async () => {
+    await press();
+    signOutFailed();
+    expect(await visit(null)).toBe("expired");
+    expect(await openBrowser(async () => null, choose, true)).toBe("expired");
+    expect(window.localStorage.getItem(MEMBER_KEY)).not.toBeNull();
   });
   it("keeps plans while still signed in, and forgets the press once it must have failed", async () => {
     await press();
@@ -306,7 +319,7 @@ it("forgets a deletion the server refused, and never clears another adult's plan
   await signIn("a"); // Refused: still signed in.
   expect(window.sessionStorage.getItem(LEAVING_KEY)).toBeNull();
   expect(await openBrowser(async () => null, choose, true)).toBe("expired");
-  window.sessionStorage.setItem(LEAVING_KEY, "b");
+  window.sessionStorage.setItem(LEAVING_KEY, "press b");
   expect(await openBrowser(async () => null, choose, true)).toBe("expired");
   expect(window.localStorage.getItem(MEMBER_KEY)).not.toBeNull();
 });

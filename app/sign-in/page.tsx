@@ -4,13 +4,12 @@ import { cookies } from "next/headers";
 import Link from "next/link";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
-import { ClearHiddenChoices } from "../../components/household/ClearSavedChoices";
+import { ClearHiddenChoices, OtherAccountClears, SignedOutNotice } from "../../components/household/ClearSavedChoices";
 import { brand } from "../../lib/brand";
 import { authConfigured, getAdultSession } from "../../lib/auth/session";
 import { safeReturnPath } from "../../lib/auth/policy";
 import { claimSignedOff } from "../../lib/trust/claims";
 import { keptSignIn } from "../../lib/auth/renewal";
-import { justSignedOutEverywhere } from "../../lib/auth/signed-out";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Adult sign in", robots: { index: false, follow: false } };
@@ -43,8 +42,8 @@ export default async function SignInPage(props: {
           ? "That link has expired, or it was opened in a different browser from the one that asked. Go back to the browser where you asked and type the code from the email there, or request a new email here."
           : reason === "link-required"
             ? "This sign-in could not be linked to an existing account. Please contact support using the details on your receipt."
-            : signedOut && searchParams?.signed_out === "everywhere" && justSignedOutEverywhere(searchParams.at) ? "You are signed out on every device."
-              : signedOut && (searchParams?.signed_out === "1" || searchParams?.signed_out === "everywhere") ? "You are signed out on this browser."
+            : signedOut && (searchParams?.signed_out === "1" || searchParams?.signed_out === "everywhere")
+              ? <SignedOutNotice everywhereLine={claimSignedOff("CLM-400-069") ? "We’ve ended your sign-ins. Other devices may still show an open page until they check again." : null} />
               : searchParams?.sent === "1" ? "Your sign-in request was accepted. If an email can be sent to that address, it holds a link and a code. Open the link in this browser, or type the code below." : null;
   const codeForm = available ? (
               <form method="post" action="/auth/code" data-sign-in-code>
@@ -75,7 +74,8 @@ export default async function SignInPage(props: {
               <>
                 {paying ? <p>To carry on, use a new sign-in email to confirm it’s you.</p> : deleting && <p>Sign in again to review and confirm account deletion.</p>}
                 <p className="page-lede">Use your own adult email address. We will email you a one-use sign-in link and code; there is no password to remember.</p>
-                {notice ? <p className="memo" role="status">{notice}</p> : null}
+                {typeof notice === "string" ? <p className="memo" role="status">{notice}</p> : notice}
+                <OtherAccountClears line={claimSignedOff("CLM-400-052") && "Signing in to a different account clears the saved choices and progress in this browser. To keep your plan, sign back in to the original account and download a copy first."} />
                 {codeAsked ? codeForm : null}
                 <form method="post" action="/auth/request">
                   <input type="hidden" name="next" value={next} />
@@ -87,7 +87,7 @@ export default async function SignInPage(props: {
                 </form>
                 {codeAsked ? null : codeForm}
                 <p className="fine">The email has a link and a code for the same sign-in. Use one of them, once, within ten minutes. Open the link in this browser, or, if you read the email on another device or in a mail app, type the code here. Without the 30-day tick, you are signed out after an hour. Signing in does not purchase anything.</p>
-                {codeAsked ? null : <ClearHiddenChoices otherEmailClears={claimSignedOff("CLM-400-052")} />}
+                {codeAsked ? null : <ClearHiddenChoices />}
               </>
             )}
           </div>

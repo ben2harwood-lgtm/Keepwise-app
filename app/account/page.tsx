@@ -144,7 +144,8 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
   }
   catch { unavailable = true; }
   // Any browser of this adult still registered in a shared household: always leavable, live or paused.
-  let browsers = 0;
+  // -1: not known, so nothing is said about them.
+  let browsers = -1;
   // A Founding Families grant is free and invited, and is shown in its own words, never as a gift or a purchase.
   let founding: string | null = null;
   if (session.user.viaGift) { const db = getDb(); if (db) founding = await foundingEnds(db, session.user.id).catch(() => null); }
@@ -181,16 +182,17 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
   // Informational only: these promise no outcome, so they need no confirmation from our records.
   const progressNotes: Record<string, string> = {
     upgrading: "We are checking your upgrade payment. Reload your account in a moment. You do not need to pay again.",
-    ...(claimSignedOff("CLM-400-006") && { "past-refund": "We have requested your refund. Refunds usually take 5 to 10 working days to arrive." }),
+    // Only for an adult whose records could hold that request: an address alone shows nothing.
+    ...(claimSignedOff("CLM-400-006") && past.some(sub => sub.payments.length) && { "past-refund": "We have requested your refund. Refunds usually take 5 to 10 working days to arrive." }),
     "pay-held": "We could not open the payment page. If you have just paid, wait a moment and check your account again.",
-    "plus-refund": "We have requested your Family Plus refund. Reload your account to check your Family access.",
+    ...(membership?.upgradeInvoice && { "plus-refund": "We have requested your Family Plus refund. Reload your account to check your Family access." }),
   };
   const unconfirmed = result && Object.prototype.hasOwnProperty.call(messages, result) && !confirmed;
   const earlier = past.map(sub => ({ sub, state: membershipState(session.user, sub, { purchase: purchases.find(p => p.id === sub.intentId), own: true }) }));
   if (membership) purchases = purchases.filter(p => p.id !== membership.intentId && !past.some(sub => sub.intentId === p.id));
   const accessNote = state.source === "covered" || (!membership && state.kind !== "refunded") ? state.message : null;
   // Beside both buttons, because either one clears this browser. Hidden until the register has it signed off.
-  const clearsHere = claimSignedOff("CLM-400-010") && <p>Signing out also clears your saved plans and progress from this browser. To keep your plans, download a copy first.</p>;
+  const clearsHere = claimSignedOff("CLM-400-010") && <p>Signing out clears this account’s saved plans and progress from this browser. First download anything you want to keep, under “Saved plans and progress on this browser”. The first-phone answers file doesn’t include your progress.</p>;
   return <><SiteHeader /><main className={`kw-backdrop ${styles.screen}`} data-membership-state={unavailable ? undefined : state.kind}>
   <div className="container narrow">
     <div className={`kw-glass kw-glass--tinted ${styles.intro}`}>
@@ -280,7 +282,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
       {clearsHere}
       <form action="/auth/sign-out" method="post"><button className="button button-secondary">Sign out</button></form>
       <h3>Lost a phone, or signed in on a shared one?</h3>
-      <p>This signs you out on every phone, tablet and computer, including this one. It can’t remove plans saved on your other devices.</p>
+      {claimSignedOff("CLM-400-070") && <p>This ends your sign-ins on every phone, tablet and computer, including this one. Other devices may still show an open page until they check again. It can’t remove plans saved on your other devices.</p>}
       {appOfflineEnabled() && <p>{OFFLINE_NOTICE.everywhere.wording}</p>}
       {clearsHere}
       <form action="/auth/sign-out-everywhere" method="post"><button className="button button-secondary">Sign out everywhere</button></form>

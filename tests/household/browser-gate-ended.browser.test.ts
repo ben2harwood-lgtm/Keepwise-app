@@ -22,9 +22,12 @@ const app = `
   const form = (action, fields) => React.createElement("form", { action, method: "post", id: action.split("/").pop() }, fields,
     React.createElement("button", null, action));
   const field = (value) => React.createElement("input", { type: "hidden", name: "confirm", value });
-  createRoot(document.getElementById("root")).render(React.createElement(BrowserGate,
+  const root = createRoot(document.getElementById("root"));
+  // A refresh hands the gate a new copy of the same server action.
+  window.refresh = () => root.render(React.createElement(BrowserGate,
     { checkAction: async () => (await fetch("/check")).json() },
     React.createElement("main", { id: "held" }, form("/auth/sign-out"), form("/auth/sign-out-everywhere"), form("/auth/delete-account", field("delete")))));
+  window.refresh();
 `;
 const site = "http://127.0.0.1:9";
 const PLAN = "member:plan";
@@ -38,6 +41,7 @@ describe.skipIf(!existsSync(chrome))("a saved plan when the sign-in is over", ()
   let silent = false;
   let refused = false;
   let slow = Promise.resolve();
+  let concealed = false;
   const signedIn = (seconds = 3600): Session => ({ owner: "a", backup: "key", expires: Date.now() + seconds * 1000, member: true, offline: 0 });
   const ready = (page: Page) => page.waitForFunction(() => document.getElementById("held") && !document.querySelector("[inert]"));
   const open = async (path: string) => { const page = await context.newPage(); await page.goto(site + path); return page; };
@@ -57,18 +61,19 @@ describe.skipIf(!existsSync(chrome))("a saved plan when the sign-in is over", ()
   }, 60_000);
   afterAll(async () => { await browser?.close(); });
   beforeEach(async () => {
-    silent = refused = false;
+    silent = refused = concealed = false;
     await context?.close();
     context = await browser.newContext();
     // A real origin with a pretend server. Nothing leaves the browser.
     slow = Promise.resolve();
     await context.route("**/*", async (route) => {
       const { pathname } = new URL(route.request().url());
+      if (pathname === "/concealed") { concealed = true; return route.fulfill({ body: "" }); }
       if (pathname === "/check") return silent ? undefined : route.fulfill({ json: session });
       if (route.request().method() === "POST") {
         await slow;
         if (!refused) session = null;
-        const to = pathname === "/auth/sign-out" ? "/sign-in?signed_out=1" : pathname === "/auth/sign-out-everywhere" ? "/sign-in?signed_out=everywhere" : `/account/delete?state=${refused ? "payment" : "done"}`;
+        const to = pathname === "/auth/sign-out" ? "/sign-in?signed_out=1" : pathname === "/auth/sign-out-everywhere" ? `/sign-in?signed_out=everywhere&press=${new URLSearchParams(route.request().postData() ?? "").get("press")}` : `/account/delete?state=${refused ? "payment" : "done"}`;
         return route.fulfill({ contentType: "text/html", body: `<script>location.replace(${JSON.stringify(to)})</script>` });
       }
       return route.fulfill({ contentType: "text/html", body: `<!doctype html><html lang="en-GB"><body><div id="root"></div><script>${script}</script></body></html>` });
@@ -98,7 +103,7 @@ describe.skipIf(!existsSync(chrome))("a saved plan when the sign-in is over", ()
   it.each([["#sign-out", "/sign-in?signed_out=1"], ["#sign-out-everywhere", "/sign-in?signed_out=everywhere"], ["#delete-account", "/account/delete?state=done"]])("clears it after %s is pressed here", async (form, path) => {
     const page = await saved();
     await page.click(`${form} button`);
-    await page.waitForURL(site + path);
+    await page.waitForURL((url) => url.href.startsWith(site + path));
     await ready(page);
     await page.waitForFunction((key) => localStorage.getItem(key) === null, PLAN);
   });
@@ -113,7 +118,61 @@ describe.skipIf(!existsSync(chrome))("a saved plan when the sign-in is over", ()
     // As after a sign-out that took longer than the shared mark lasts.
     await other.evaluate(() => localStorage.removeItem("keepwise:sign-out-pending:v1"));
     answer();
-    await page.waitForURL(site + path);
+    await page.waitForURL((url) => url.href.startsWith(site + path));
+    await page.waitForFunction((key) => localStorage.getItem(key) === null, PLAN);
+  });
+
+  const hiddenNow = (page: Page) => page.waitForFunction(() => document.documentElement.hidden, null, { polling: 100 });
+  it.each(["#sign-out", "#sign-out-everywhere", "#delete-account"])("shows nothing private, here or in another tab, while %s is on its way", async (form) => {
+    const page = await saved();
+    const other = await open("/library");
+    await ready(other);
+    await page.evaluate(() => new MutationObserver(() => { if (!document.getElementById("held")) void fetch("/concealed"); })
+      .observe(document.body, { childList: true, subtree: true }));
+    let answer = () => {};
+    slow = new Promise<void>((resolve) => { answer = resolve; });
+    await page.click(`${form} button`, { noWaitAfter: true });
+    // The page can't be asked anything while its form is on the way, so it tells the pretend server itself.
+    await expect.poll(() => concealed, { timeout: 5000 }).toBe(true);
+    await hiddenNow(other);
+    // The other tab asking meanwhile never cancels the form: the page still gets its answer.
+    await page.waitForTimeout(2500);
+    answer();
+    await page.waitForURL(/signed_out|state=done/);
+    await page.waitForFunction((key) => localStorage.getItem(key) === null, PLAN, { polling: 100 });
+    // The other tab then draws again, signed out.
+    const shown = () => other.evaluate(() => !document.documentElement.hidden && !document.querySelector("[inert]") && !!document.getElementById("held")).catch(() => false);
+    await expect.poll(shown, { timeout: 20_000 }).toBe(true);
+  });
+
+  it("gives the other tab its page back, with what was typed, when the deletion is refused", async () => {
+    const page = await saved();
+    const other = await open("/library");
+    await ready(other);
+    await other.evaluate(() => { document.getElementById("held")!.dataset.typed = "yes"; });
+    refused = true;
+    await page.click("#delete-account button");
+    await page.waitForURL(site + "/account/delete?state=payment");
+    await other.waitForFunction(() => !document.documentElement.hidden && document.getElementById("held")?.dataset.typed === "yes");
+    expect(await plan(other)).toBe("mine");
+  });
+
+  it("still opens sign-in and the account when the browser blocks storage (A06 J01-13)", async () => {
+    session = signedIn();
+    await context.addInitScript(() => Object.defineProperty(window, "localStorage", { get() { throw new Error("blocked"); } }));
+    for (const path of ["/sign-in", "/account", "/account/delete"]) await ready(await open(path));
+    await (await open("/library")).getByRole("heading", { name: "Saved choices are unavailable" }).waitFor();
+  });
+
+  it("closes a refreshed page once the server says someone else is signed in (A06 J01-2)", async () => {
+    const page = await saved();
+    await page.evaluate(() => { (window as unknown as { kept: boolean }).kept = true; });
+    await page.evaluate(() => (window as unknown as { refresh: () => void }).refresh());
+    await page.waitForTimeout(300);
+    expect(await page.evaluate(() => (window as unknown as { kept?: boolean }).kept)).toBe(true);
+    session = { ...signedIn()!, owner: "b" };
+    await page.evaluate(() => (window as unknown as { refresh: () => void }).refresh());
+    await page.waitForFunction(() => !(window as unknown as { kept?: boolean }).kept);
     await page.waitForFunction((key) => localStorage.getItem(key) === null, PLAN);
   });
 

@@ -23104,11 +23104,9 @@
       ],
       "kind": "privacy",
       "evidence": "lib/auth/renewal.ts. tests/session-renewal.test.ts and tests/auth-routes.test.ts; walked in a browser on 21 December 2026.",
-      "scope": "Shown after Sign out everywhere succeeds.",
+      "scope": "Shown after Sign out everywhere succeeds. Withdrawn 27 December 2026: an open page elsewhere can still show until it checks again (Astra A05 J03-2, A06 J01-7).",
       "owner": "KW-R0M",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
+      "status": "withdrawn",
       "withdrawWhen": "How long a sign-in lasts, how it renews or what signing out does changes, or Ben withdraws sign-off."
     },
     {
@@ -23122,11 +23120,9 @@
       ],
       "kind": "privacy",
       "evidence": "lib/auth/renewal.ts. tests/session-renewal.test.ts and tests/auth-routes.test.ts; walked in a browser on 21 December 2026.",
-      "scope": "Beside the Sign out everywhere button.",
+      "scope": "Beside the Sign out everywhere button. Withdrawn 27 December 2026: an open page elsewhere can still show until it checks again (Astra A05 J03-2, A06 J01-7).",
       "owner": "KW-R0M",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
+      "status": "withdrawn",
       "withdrawWhen": "How long a sign-in lasts, how it renews or what signing out does changes, or Ben withdraws sign-off."
     },
     {
@@ -49547,7 +49543,7 @@
     },
     {
       "id": "CLM-400-010",
-      "wording": "Signing out also clears your saved plans and progress from this browser. To keep your plans, download a copy first.",
+      "wording": "Signing out clears this account’s saved plans and progress from this browser. First download anything you want to keep, under “Saved plans and progress on this browser”. The first-phone answers file doesn’t include your progress.",
       "sources": ["app/account/page.tsx"],
       "surfaces": ["/account"],
       "kind": "privacy",
@@ -50039,35 +50035,21 @@
     },
     {
       "id": "CLM-400-052",
-      "wording": "Signing in with a different email address deletes them from this browser.",
-      "sources": [
-        "components/household/ClearSavedChoices.tsx"
-      ],
-      "surfaces": [
-        "/sign-in"
-      ],
+      "wording": "Signing in to a different account clears the saved choices and progress in this browser. To keep your plan, sign back in to the original account and download a copy first.",
+      "sources": ["app/sign-in/page.tsx"],
+      "surfaces": ["/sign-in"],
       "kind": "privacy",
       "evidence": "lib/household/browser-privacy.ts openBrowser clears the last adult's saved plans and progress when another adult signs in. See tests/household/browser-privacy.test.ts.",
-      "scope": "Shown under “Saved choices are hidden because the session ended.” Hidden until approved. Renumber to the real pull request.",
+      "scope": "Before the email and the code, while saved choices are hidden because the session ended. Hidden until approved. Renumber to the real pull request.",
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",
       "withdrawWhen": "A second adult signing in no longer clears the first adult's plans."
     },
     {
       "id": "CLM-400-053",
-      "wording": "You’ll be signed out within 5 minutes. Before then, keep or write down anything you’ve typed here.",
-      "sources": [
-        "components/household/BrowserBoundary.tsx"
-      ],
-      "surfaces": [
-        "/account",
-        "/checkout",
-        "/course",
-        "/library",
-        "/plan",
-        "/sign-in",
-        "/start"
-      ],
+      "wording": "Your sign-in may end soon. Save or write down anything you want to keep now.",
+      "sources": ["components/household/BrowserBoundary.tsx"],
+      "surfaces": ["/account", "/checkout", "/course", "/library", "/plan", "/sign-in", "/start"],
       "kind": "access",
       "evidence": "lib/household/browser-session.ts sends this only when the sign-in can't be renewed: no “Keep me signed in”, or its 30 days end first. lib/household/session-watch.ts shows it in the last 5 minutes. See tests/household/session-watch.test.ts.",
       "scope": "Signed-in adults with the page open. Hidden until approved. Renumber to the real pull request.",
@@ -50254,6 +50236,30 @@
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",
       "withdrawWhen": "Loading a file replaces or removes saved answers."
+    },
+    {
+      "id": "CLM-400-069",
+      "wording": "We’ve ended your sign-ins. Other devices may still show an open page until they check again.",
+      "sources": ["app/sign-in/page.tsx"],
+      "surfaces": ["/sign-in"],
+      "kind": "privacy",
+      "evidence": "app/auth/sign-out-everywhere/route.ts answers this way only after the provider has ended every sign-in, and components/household/BrowserBoundary.tsx shows it only in the tab that asked. Every request checks the sign-in with the provider (lib/auth/session.ts). An open page elsewhere checks when it is looked at again and before its hour ends (lib/household/session-watch.ts).",
+      "scope": "Shown after Sign out everywhere succeeds. Until approved the page says “You are signed out on this browser.” Replaces CLM-5526. Renumber to the real pull request.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "How a sign-in ends, or how open pages check it, changes."
+    },
+    {
+      "id": "CLM-400-070",
+      "wording": "This ends your sign-ins on every phone, tablet and computer, including this one. Other devices may still show an open page until they check again. It can’t remove plans saved on your other devices.",
+      "sources": ["app/account/page.tsx"],
+      "surfaces": ["/account"],
+      "kind": "privacy",
+      "evidence": "As CLM-400-069. Saved plans stay in each browser's own storage.",
+      "scope": "Beside the Sign out everywhere button. Hidden until approved. Replaces CLM-5527. Renumber to the real pull request.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "How a sign-in ends, or how open pages check it, changes."
     },
     {
       "id": "CLM-415-002",

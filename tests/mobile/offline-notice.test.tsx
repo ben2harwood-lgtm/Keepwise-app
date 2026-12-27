@@ -60,7 +60,7 @@ it("shows the line beside Sign out everywhere only while the switch works", asyn
     vi.doMock("@/lib/db", () => ({ getDb: () => null }));
     const { default: Account } = await import("@/app/account/page");
     const html = renderToStaticMarkup(await Account({}));
-    expect(html).toContain("This signs you out on every phone, tablet and computer");
+    expect(html).toContain("Sign out everywhere</button>");
     expect(html.includes(OFFLINE_NOTICE.everywhere.wording)).toBe(shown);
   }
   for (const path of ["next/headers", "@/lib/auth/session", "@/lib/db"]) vi.doUnmock(path);

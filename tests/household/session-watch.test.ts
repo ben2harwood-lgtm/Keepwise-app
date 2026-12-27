@@ -1,7 +1,7 @@
 // An open page closes when its check runs out, and a plan opened offline is checked once the phone reconnects.
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { OFFLINE_KEY } from "../../lib/household/browser-privacy";
-import { ENDING_MS, RECHECK_MS, RENEW_MS, watchSession } from "../../lib/household/session-watch";
+import { ENDING_MS, RECHECK_MS, RENEW_MS, SEEN_MS, watchSession } from "../../lib/household/session-watch";
 
 // The bound account is covered with the real functions in offline-reconnect.test.ts.
 const [confirm, extend] = vi.hoisted(() => [vi.fn(), vi.fn()]);
@@ -154,7 +154,6 @@ it("carries on after a sleep past the end when the kept sign-in renews", async (
 });
 
 it.each([
-  ["signed out elsewhere", async () => null, true],
   ["another adult, or access that changed", async () => answer(), false],
   ["no answer", offline, true],
 ])("closes at the end, not before, on %s", async (_, check, same) => {
@@ -164,6 +163,47 @@ it.each([
   expect(reload).not.toHaveBeenCalled();
   await vi.advanceTimersByTimeAsync(1);
   await settle();
+  expect(reload).toHaveBeenCalledTimes(1);
+});
+
+it.each([
+  ["signed out elsewhere", async () => null],
+  ["another adult", async () => answer("b")],
+])("closes at once when the server says %s, near the end or when the page is looked at again (A06 J01-6)", async (_, check) => {
+  extend.mockReturnValue(false);
+  watch(check, "key", HOUR);
+  await vi.advanceTimersByTimeAsync(HOUR - RENEW_MS);
+  expect(covered).toEqual([true]);
+  expect(reload).toHaveBeenCalledTimes(1);
+  stop?.(); reload.mockClear(); covered = [];
+  watch(check, "key", HOUR);
+  page.dispatchEvent(new Event("visibilitychange"));
+  await settle();
+  expect(reload).not.toHaveBeenCalled(); // Only just asked.
+  await vi.advanceTimersByTimeAsync(SEEN_MS);
+  page.dispatchEvent(new Event("visibilitychange"));
+  await settle();
+  expect(covered).toEqual([true]);
+  expect(reload).toHaveBeenCalledTimes(1);
+});
+
+it("keeps the page when it is looked at again and there is no answer, or the same one", async () => {
+  for (const check of [offline, async () => answer()]) {
+    watch(check, "key", HOUR);
+    await vi.advanceTimersByTimeAsync(SEEN_MS);
+    page.dispatchEvent(new Event("visibilitychange"));
+    await settle();
+    stop?.();
+  }
+  expect(covered).toEqual([]);
+  expect(reload).not.toHaveBeenCalled();
+});
+
+it("never asks in a loop when the last questions fail (A06 J01-10)", async () => {
+  const check = vi.fn(offline);
+  watch(check, "key", HOUR);
+  await vi.advanceTimersByTimeAsync(HOUR);
+  expect(check).toHaveBeenCalledTimes(4); // 45, 30 and 15 seconds before, and at the end.
   expect(reload).toHaveBeenCalledTimes(1);
 });
 

@@ -39,6 +39,8 @@ export async function browserSession() {
   const kept = jar.get(PLAN_KEPT_COOKIE)?.value === planKeptTag(session.user.id);
   // This sign-in stops at "expires": there is no "Keep me signed in" to renew it, or its 30 days are over by then.
   // The page may only say so once the words are approved (components/household/BrowserBoundary.tsx, SessionEnding).
-  const ends = claimSignedOff("CLM-400-053") && keep <= expires - now;
+  // Whole seconds on both sides, so a sign-in stopping at its 30 days is never a fraction short of saying so.
+  const keepUntil = keep > 0 ? Math.floor(now / 1000) + keep / 1000 : 0;
+  const ends = claimSignedOff("CLM-400-053") && keepUntil <= session.expiresAt;
   return { owner: tag("browser"), backup: tag("household-download"), expires, member, offline, kept, ends };
 }

@@ -1,10 +1,10 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, it } from "vitest";
-import { ClearHiddenChoices, HiddenChoices } from "../components/household/ClearSavedChoices";
+import { ClearHiddenChoices, OtherAccountClears, SignedOutNotice, SignOutState, type SignOut } from "../components/household/ClearSavedChoices";
 import { SHARED_COPIES } from "../lib/deletion-copies";
 
-const page = (hidden: boolean) => renderToStaticMarkup(<HiddenChoices.Provider value={hidden}><ClearHiddenChoices /></HiddenChoices.Provider>);
+const page = (hidden: boolean) => renderToStaticMarkup(<SignOutState.Provider value={{ hidden }}><ClearHiddenChoices /></SignOutState.Provider>);
 
 it("offers to clear saved choices on the sign-in page only while they are hidden", () => {
   expect(page(false)).toBe("");
@@ -15,4 +15,16 @@ it("offers to clear saved choices on the sign-in page only while they are hidden
 });
 it("says a deletion asked for by email leaves the household plan on every browser", () => {
   expect(SHARED_COPIES).toContain("on all of them if you schedule deletion or ask us to delete your account by email");
+});
+it("says every sign-in has ended only in the tab that asked, and nothing once someone has signed in (A05 J03-1, J03-4)", () => {
+  const says = (state: SignOut, line: string | null = "Ended.") => renderToStaticMarkup(<SignOutState.Provider value={state}><SignedOutNotice everywhereLine={line} /></SignOutState.Provider>);
+  expect(says({ everywhere: true })).toContain("Ended.");
+  expect(says({ everywhere: true }, null)).toContain("You are signed out on this browser.");
+  expect(says({})).toContain("You are signed out on this browser.");
+  expect(says({ signedIn: true, everywhere: true })).toBe("");
+});
+it("warns about another account only while someone's choices are hidden and the words are approved", () => {
+  const warns = (hidden: boolean, line: string | false) => renderToStaticMarkup(<SignOutState.Provider value={{ hidden }}><OtherAccountClears line={line} /></SignOutState.Provider>);
+  expect(warns(true, "Clears.")).toBe("<p>Clears.</p>");
+  expect(warns(true, false) + warns(false, "Clears.")).toBe("");
 });

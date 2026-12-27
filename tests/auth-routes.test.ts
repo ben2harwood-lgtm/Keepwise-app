@@ -13,7 +13,6 @@ vi.mock("../lib/db", () => ({ getDb: mocks.getDb }));
 import { POST as requestLink } from "../app/auth/request/route";
 import { GET as callback } from "../app/auth/callback/route";
 import { POST as signOut } from "../app/auth/sign-out/route";
-import { justSignedOutEverywhere } from "../lib/auth/signed-out";
 import { POST as signOutEverywhere } from "../app/auth/sign-out-everywhere/route";
 import { KEEP_COOKIE, KEPT_COOKIE, RENEW_COOKIE } from "../lib/auth/renewal";
 import { POST as typeCode } from "../app/auth/code/route";
@@ -274,11 +273,18 @@ describe("sign out", () => {
     expect(failed.headers.get("location")).toBe(`${ORIGIN}/account?result=still-signed-in`);
     expect(failed.headers.get("set-cookie")).toBeNull();
     mocks.revokeProviderSession.mockResolvedValueOnce(true);
-    const done = await signOutEverywhere(post("/auth/sign-out-everywhere"));
+    const press = "0123456789abcdef".repeat(2);
+    const done = await signOutEverywhere(post("/auth/sign-out-everywhere", `press=${press}`));
     expect(mocks.revokeProviderSession).toHaveBeenLastCalledWith(TOKEN, "global");
     const landed = new URL(done.headers.get("location")!);
-    expect(justSignedOutEverywhere(landed.searchParams.get("at"))).toBe(true);
-    expect(landed.pathname + "?signed_out=" + landed.searchParams.get("signed_out")).toBe("/sign-in?signed_out=everywhere");
+    expect(landed.pathname + landed.search).toBe(`/sign-in?signed_out=everywhere&press=${press}`);
+    // Anything else in that field is dropped, and with no sign-in here nothing has been ended (A05 J03-5, A06 J01-4).
+    for (const body of ["", "press=x%26next%3Dhttps://evil.test"]) {
+      mocks.revokeProviderSession.mockResolvedValueOnce(true);
+      expect((await signOutEverywhere(post("/auth/sign-out-everywhere", body))).headers.get("location")).toBe(`${ORIGIN}/sign-in?signed_out=everywhere`);
+    }
+    const nobody = new NextRequest(`${ORIGIN}/auth/sign-out-everywhere`, { method: "POST", headers: { origin: ORIGIN } });
+    expect((await signOutEverywhere(nobody)).headers.get("location")).toBe(`${ORIGIN}/sign-in?reason=still-signed-in&next=/account`);
     expect(done.cookies.get(SESSION_COOKIE)?.maxAge).toBe(0); expect(done.cookies.get(RENEW_COOKIE)?.maxAge).toBe(0); expect(done.cookies.get(KEPT_COOKIE)?.maxAge).toBe(0);
     expect((await signOutEverywhere(post("/auth/sign-out-everywhere", "", "https://evil.test"))).status).toBe(403);
   });

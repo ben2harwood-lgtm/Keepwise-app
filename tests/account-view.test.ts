@@ -190,7 +190,7 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     expect(renderToStaticMarkup(await AccountPage({}))).not.toContain("We could not sign you out everywhere");
   });
   it("warns beside every sign-out button that this browser is cleared, once the words are signed off", async () => {
-    const line = "Signing out also clears your saved plans and progress from this browser. To keep your plans, download a copy first.";
+    const line = "Signing out clears this account’s saved plans and progress from this browser. First download anything you want to keep, under “Saved plans and progress on this browser”. The first-phone answers file doesn’t include your progress.";
     const signed = vi.spyOn(trust, "claimSignedOff").mockReturnValue(false);
     expect(renderToStaticMarkup(await AccountPage({}))).not.toContain(line);
     signed.mockReturnValue(true);
